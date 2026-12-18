@@ -301,7 +301,10 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
 .rival-toggle[data-r=on]{color:var(--on)}
 .rival-toggle[data-r=lnp]{background:color-mix(in srgb,var(--lnp) 10%,var(--bg))}
 .rival-toggle[data-r=on]{background:color-mix(in srgb,var(--on) 12%,var(--bg))}
-@media(max-width:899px){.rival-toggle{gap:4px;padding:4px 7px;font-size:12px}.rival-toggle::before{width:7px;height:7px}}
+.rival-toggle span[aria-hidden]{display:none}
+/* small screens borrow the Votes margin's inline switch: the rival's name in
+   its party colour beside ⇄, with no pill or dot competing with the figures */
+@media(max-width:899px){.rival-toggle,.rival-toggle[data-r=lnp],.rival-toggle[data-r=on]{padding:0;border:0;border-radius:0;background:none;gap:4px;min-height:32px;font-size:13.5px;line-height:1.3}.rival-toggle::before{display:none}.rival-toggle span[aria-hidden]{display:inline;color:var(--mute);font-weight:400}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
@@ -405,8 +408,8 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
     <div class="ctl">
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
-      <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="publication">publication date</option><option value="fieldwork">fieldwork date</option></select></div>
-      <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp">Coalition</button></div>
+      <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
+      <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <div class="seg fopt" role="radiogroup" aria-label="Two-party basis" data-for="twopp"><button type="button" role="radio" aria-checked="true" data-b="imp">Implied</button><button type="button" role="radio" aria-checked="false" data-b="pub">Published</button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
@@ -577,7 +580,7 @@ const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle');
 function cycleOptions(){
   const past=CYCLE_TERMS.map((c,i)=>({c,next:CYCLE_TERMS[i+1]})).filter(x=>!x.c.current)
     .map(({c,next})=>({id:String(c.year),label:String(next.year)})).reverse();
-  return [{id:'current',label:'current'},...past,{id:'all',label:'all'}];
+  return [{id:'current',label:'current'},{id:'all',label:'all'},...past];
 }
 function cycleWording(){
   const current=cycleSelect.querySelector('option[value="current"]'),all=cycleSelect.querySelector('option[value="all"]');
@@ -1445,7 +1448,7 @@ $('#rival').addEventListener('click',e=>{
   const button=e.currentTarget;
   CONTEST=CONTEST==='lnp'?'on':'lnp';
   button.dataset.r=CONTEST;
-  button.textContent=CONTEST==='lnp'?'Coalition':'One Nation';
+  button.querySelector('[data-rival-name]').textContent=CONTEST==='lnp'?'Coalition':'One Nation';
   button.setAttribute('aria-checked',String(CONTEST==='on'));
   fillHouses();render();
 });
@@ -1458,7 +1461,7 @@ async function chooseCycle(id){
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
   ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
-  const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');rival.textContent='Coalition';
+  const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');rival.querySelector('[data-rival-name]').textContent='Coalition';
   sel.value='';q.value='';cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
   if(CYCLE==='current'||HISTORY.length)return;
   $('#list').innerHTML='<p class="empty">Loading historical polls…</p>';
