@@ -387,6 +387,11 @@ try {
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => /^published /.test(e.textContent) && getComputedStyle(e).textAlign === "center")), "published 2PP sublines centre inside their desktop figure cells");
+  for (const facet of ["direction", "leaders"]) {
+    await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
+    await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
+    assert(await page.$$eval("#list td.value > span.f > em", (els) => els.length > 0 && els.every((e) => /^±/.test(e.textContent) && getComputedStyle(e).textAlign === "center")), `${facet}: margins centre beneath their desktop figures`);
+  }
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
