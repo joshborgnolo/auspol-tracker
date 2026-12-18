@@ -135,6 +135,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.r === "lnp");
   await checkPhone("lnp");
   const phoneSankeyHeight = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().height);
+  const phoneSankeyDocTop = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().top + scrollY);
 
   await page.click("#flow-edit");
   await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
@@ -155,7 +156,7 @@ try {
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
-    assert.equal(await page.$eval("#flow-dek", (el) => el.hidden), true, "the explanatory dek stays hidden throughout this dialog state");
+    assert.equal(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "hidden", "the explanatory dek is hidden without collapsing its space");
     assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, name, "the panel switch names only the current rival");
@@ -170,6 +171,8 @@ try {
     assert.equal(s.color, s.partyColor, "the panel switch takes the current party's colour");
     const height = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().height);
     assert.ok(height >= phoneSankeyHeight - 0.1, `the settings panel does not compress the phone Sankey: ${height} vs ${phoneSankeyHeight}`);
+    const docTop = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().top + scrollY);
+    assert.ok(Math.abs(docTop - phoneSankeyDocTop) < 0.1, `the settings panel leaves the two-party figures in place: ${docTop} vs ${phoneSankeyDocTop}`);
     if (!custom) await checkPhone(expected);
   };
   await checkPanel("lnp");
@@ -183,7 +186,7 @@ try {
   await page.click("#flow-pop-contest");
   await checkPanel("lnp");
   await page.click("#flow-pop-done");
-  assert.equal(await page.$eval("#flow-dek", (el) => el.hidden), false, "Done restores the explanatory dek and its opener");
+  assert.equal(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "visible", "Done restores the explanatory dek and its opener");
 
   /* Resizing hides the phone's one switch; it never turns the desktop's two
      static figure headings into another pair of opponent controls. */
@@ -199,12 +202,15 @@ try {
   assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation"], "fresh desktop Sankeys retain both static figure headings after drawing");
   assert.equal(await page.$$eval(".rival-toggle, #flow-ctl, #rival-toggle", (els) => els.length), 0, "fresh desktop contains neither an opponent switch nor the old pill");
   const beforePanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
+  const beforeTops = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
   await page.click("#flow-edit");
   await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
   await page.$eval("#fp-lnp-grn", (el) => { el.value = Math.max(0, Number(el.value) - 1); el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const afterPanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
+  const afterTops = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
   afterPanel.forEach((height, i) => assert.ok(height >= beforePanel[i] - 0.1, `the flow panel does not compress desktop Sankey ${i + 1}`));
+  afterTops.forEach((top, i) => assert.ok(Math.abs(top - beforeTops[i]) < 0.1, `desktop Sankey ${i + 1} does not move vertically when the dialog opens`));
   await page.click("#flow-pop-done");
   assert.deepEqual(errors, [], "no page errors during phone/desktop opponent switches and redraws");
   console.log(`PASS: phone inline Coalition ⇄ / One Nation ⇄ switch drives the model lead, Sankey, 2PP and keys; desktop keeps two static pair headings (Coalition ${coalition.margin}, One Nation ${oneNation.margin})`);
