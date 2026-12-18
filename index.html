@@ -37,9 +37,9 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/commissioner-latin.737ec8f2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="prefetch" href="hist.2dad7633.json" as="fetch" crossorigin data-hist>
+<link rel="prefetch" href="hist.9d84b944.json" as="fetch" crossorigin data-hist>
 <link rel="alternate" type="application/json" href="groups.9c1ecb5e.json" data-groups>
-<link rel="alternate" type="application/json" href="ghist.8a517c43.json" data-ghist>
+<link rel="alternate" type="application/json" href="ghist.7dabe80a.json" data-ghist>
 <style>
 /*@shared css*/
 /* VOICE calm, plain and numerate: a quiet morning paper, not a trading screen
@@ -3294,16 +3294,16 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 /* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
-   Return as soon as the released scroll starts down that lane, without fighting a finger still dragging. */
+   React only at the real end, without fighting a mid-panel scroll or adding a second snap animation. */
 const finalBounce={touches:0,returning:false};
 function bounceFinal(){
-  const last=$('#tpp');
+  const last=$('main>#tpp:last-child');
   if(!last)return;
-  const top=last.offsetTop;
+  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight;
   if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
-  if(finalBounce.touches||finalBounce.returning||scrollY<=top+2||!matchMedia('(pointer:coarse)').matches)return;
+  if(finalBounce.touches||finalBounce.returning||scrollY<max-2||!matchMedia('(pointer:coarse)').matches)return;
   finalBounce.returning=true;
-  scrollTo({top,behavior:reduce?'auto':'smooth'});
+  scrollTo({top,behavior:'auto'});
 }
 addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
 addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});

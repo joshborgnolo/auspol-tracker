@@ -414,10 +414,27 @@ try {
     const { top, max } = await page.evaluate(() => ({ top: document.querySelector("#tpp").offsetTop, max: document.documentElement.scrollHeight - innerHeight }));
     await page.evaluate((y) => scrollTo(0, y), top);
     await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, {}, top);
-    await page.evaluate((y) => scrollTo(0, y), max);
-    await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, { timeout: 700 }, top);
-    const y = await page.evaluate(() => scrollY);
-    assert.ok(Math.abs(y - top) < 1, `${expanded ? "expanded" : "default"} final panel immediately returns to its top: ${y} vs ${top}`);
+    const result = await page.evaluate(({ top, max }) => {
+      const descriptor = Object.getOwnPropertyDescriptor(window, "scrollY"), nativeScrollTo = window.scrollTo, calls = [];
+      try {
+        Object.defineProperty(window, "scrollY", { configurable: true, get: () => window.__testScrollY });
+        window.scrollTo = (options) => calls.push(options);
+        window.__testScrollY = top + 40;
+        dispatchEvent(new Event("scroll"));
+        const interior = calls.slice();
+        window.__testScrollY = max;
+        dispatchEvent(new Event("scroll"));
+        const bottom = calls.slice();
+        window.__testScrollY = top;
+        dispatchEvent(new Event("scroll"));
+        return { interior, bottom };
+      } finally {
+        Object.defineProperty(window, "scrollY", descriptor);
+        window.scrollTo = nativeScrollTo;
+      }
+    }, { top, max });
+    assert.deepEqual(result.interior, [], `${expanded ? "expanded" : "default"} interior scroll leaves the helper inactive`);
+    assert.deepEqual(result.bottom, [{ top, behavior: "auto" }], `${expanded ? "expanded" : "default"} bottom causes one immediate return to the top`);
   };
   await expectFinalBounce(false);
   await page.click("#cmp-ext");

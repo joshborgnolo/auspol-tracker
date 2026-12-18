@@ -884,16 +884,16 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 /* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
-   Return as soon as the released scroll starts down that lane, without fighting a finger still dragging. */
+   React only at the real end, without fighting a mid-panel scroll or adding a second snap animation. */
 const finalBounce={touches:0,returning:false};
 function bounceFinal(){
-  const last=$('#tpp');
+  const last=$('main>#tpp:last-child');
   if(!last)return;
-  const top=last.offsetTop;
+  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight;
   if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
-  if(finalBounce.touches||finalBounce.returning||scrollY<=top+2||!matchMedia('(pointer:coarse)').matches)return;
+  if(finalBounce.touches||finalBounce.returning||scrollY<max-2||!matchMedia('(pointer:coarse)').matches)return;
   finalBounce.returning=true;
-  scrollTo({top,behavior:reduce?'auto':'smooth'});
+  scrollTo({top,behavior:'auto'});
 }
 addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
 addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});
