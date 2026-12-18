@@ -250,7 +250,9 @@ body:is([data-f=primary],[data-f=seats]):not(.intervals-on) .poll em,body[data-f
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
 .other-cell .f>i{display:none}
 .other-cell .lab{text-align:left}
-body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(.value,.basis) :is(em,.lab){display:block;margin-left:0;margin-right:0;text-align:center}
+.value .readout,.basis .readout{display:inline-flex;flex-direction:column;align-items:center}
+.readout .fraction{width:auto}
+.value .readout em,.basis .readout em{margin-left:0;margin-right:0}
 body:is([data-f=primary],[data-f=seats],[data-f=demographics]) .poll>.basis{padding-left:0}
 .ledger .bar{min-width:0}
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
@@ -1015,6 +1017,7 @@ const tpCells=(p,c)=>{const v=p[tpKeyOf(c)],ab=c==='lnp'?'v L/NP':'v ON';
   return [`<span class="f"><i>${ab}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}</span>`
     ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
+function readout(markup){return `<span class="readout">${markup}</span>`}
 function ranges(p){
   if(!p.cons)return [];
   return [
@@ -1051,7 +1054,7 @@ const FACETS={
       if(g==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
       const [whole,fraction]=sg(Math.round(g*10)/10).split('.'),m=gapMoe(p,pr,k),ciFmt=v=>f1(v).replace(/^-/,'−');
       const ci=m==null?'':`<em>${ciFmt(g-m)}–${ciFmt(g+m)}</em>`;
-      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci}</td>`;
+      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci}`)}</td>`;
     });
     cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);
     return cells},
@@ -1063,7 +1066,7 @@ const FACETS={
         const s=sp[k]||{},v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null;
         if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
         const [whole,fraction]=String(v).split('.'),range=s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
-        return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}</td>`;
+        return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}`)}</td>`;
       });
       cells.push(`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`);
       return cells;
@@ -1133,10 +1136,10 @@ function resultCells(p){
     const cells=ORDER.map(k=>{
       const v=shares[k],[whole,fraction]=num(v).split('.');
       const ci=tier?considerationInterval(p,v,shares):intervalText(p,v);
-      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci?'<em>'+ci+'</em>':''}</td>`;
+      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci?'<em>'+ci+'</em>':''}`)}</td>`;
     });
     if(consideration)cells.push('<td class="basis">'+esc(tier?tier[1]:'Voting intention')+'</td>');
-    else cells.push(`<td class="basis"><span class="basis-short">${esc(undecided(p))}</span><span class="basis-long">${esc(undecidedPhrase(p))}</span>${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}</td>`);
+    else cells.push(`<td class="basis">${readout(`<span class="basis-short">${esc(undecided(p))}</span><span class="basis-long">${esc(undecidedPhrase(p))}</span>${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}`)}</td>`);
     return cells.join('');
   }
   return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
