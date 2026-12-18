@@ -565,7 +565,8 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("Newspoll-YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
   await page.select("#cycle", "all");
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections" && document.querySelector("#cycle-for").textContent === "For" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && document.querySelector("#cycle-for").textContent === "For" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
+  assert.equal(await page.$eval("#cycle option[value=all]", (o) => o.textContent), "all", "the all-elections menu keeps its short label");
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
   assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());

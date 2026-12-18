@@ -405,11 +405,11 @@ function cycleWording(){
   if(current)current.textContent='next';
   if(all)all.textContent='all';
 }
-/* the term filter reads as part of the dek's sentence: "For the next federal election", "For the 2025 federal election", "For all federal elections" */
+/* the term filter reads as part of the dek's sentence: "For the next federal election", "For the 2025 federal election", "For all federal elections (since 1943)" */
 function cyclePhrase(){
   const v=cycleSelect.value,o=cycleSelect.querySelector(`option[value="${v}"]`);
   $('#cycle-for').textContent=v==='all'?'For':'For the';
-  return v==='current'?'next federal election':v==='all'?'all federal elections':(o?o.textContent:v)+' federal election';
+  return v==='current'?'next federal election':v==='all'?'all federal elections (since 1943)':(o?o.textContent:v)+' federal election';
 }
 function fillCycles(){
   cycleSelect.innerHTML=cycleOptions().map(o=>`<option value="${o.id}">${o.label}</option>`).join('');
