@@ -361,7 +361,7 @@ export const ppmDek = (L) => "% preferring each as prime minister, of those who 
      (or "second worst on record" where there is none).
    Ranks compare point estimates, and the page says so. */
 export const CYCLE_STATS = [
-  { key: "tpp", name: "Government’s two-party vote", unit: "points since the election", change: true, who: "govLead" },
+  { key: "tpp", name: "Government’s two-party-preferred vote", unit: "points since the election", change: true, who: "govLead" },
   { key: "primary", name: "Government’s primary vote", unit: "points since the election", change: true, who: "govLead" },
   { key: "net", name: "PM’s net approval", unit: "net points", who: "pm" },
   { key: "ppmm", name: "PM’s lead as preferred PM", unit: "points", who: "pm" },
@@ -370,8 +370,8 @@ export const CYCLE_STATS = [
 ];
 /* the point every term is compared at: the last of the weekly grid, the days this term has run */
 export const cycleNow = (C) => C.days.length - 1;
-/* the primary votes can be read in points or as a share of the starting vote */
-export const SHARE_KEYS = ["primary", "oppr"];
+/* each vote measure can be read in points or as a share of its starting vote */
+export const SHARE_KEYS = ["primary", "tpp", "oppr"];
 export const cycleMode = (key) => (SHARE_KEYS.includes(key) ? "share" : "points");
 /* a term's figure at point m, in either reading */
 export const cycleValue = (t, key, m, mode = cycleMode(key)) => {
@@ -408,7 +408,7 @@ export const cycleChapeau = (C) => C.months + (C.months === 1 ? " month in:" : "
 /* each chart's head: the same rank, as a sentence */
 const HEADS = {
   primary: { who: "government", did: "lost this much primary vote", more: "lost more primary vote", thing: "The government’s primary vote", up: "The government’s primary vote has not fallen since the election" },
-  tpp: { who: "government", did: "lost this much two-party vote", more: "lost more two-party vote", thing: "The government’s two-party vote", up: "The government’s two-party vote has not fallen since the election" },
+  tpp: { who: "government", did: "lost this much two-party-preferred vote", more: "lost more two-party-preferred vote", thing: "The government’s two-party-preferred vote", up: "The government’s two-party-preferred vote has not fallen since the election" },
   oppr: { who: "opposition", did: "lost this much primary vote", more: "lost more primary vote", thing: "The opposition’s primary vote", up: "The opposition’s primary vote has not fallen since the election" },
   net: { who: "prime minister", did: "been rated this low", more: "been rated lower", thing: "The prime minister’s net approval" },
   oppnet: { who: "opposition leader", did: "been rated this low", more: "been rated lower", thing: "The opposition leader’s net approval" },
@@ -418,11 +418,11 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
   const r = cycleRank(C, key, mode), H = HEADS[key], when = " " + C.months + " months in";
   const termOf = (w) => w.who + "’s " + w.year + " term";
   if (mode === "share" && r.kind !== "gain" && r.kind !== "unread") {
-    const own = " share of its primary vote";
+    const measure = key === "tpp" ? "two-party-preferred vote" : "primary vote", own = " share of its " + measure;
     if (r.kind === "record") return "No " + H.who + " on record has lost a larger" + own + when;
     if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (H.who === "opposition" ? "an " : "a ") + H.who + " lost this large a" + own + when;
     if (r.kind === "second") return "Only one " + H.who + (r.W ? " since " + termOf(r.W) : " on record") + " has lost a larger" + own + when;
-    return "The share of its primary vote the " + H.who + " has lost is the " + ordinal(r.place) + " largest of " + r.of + " terms" + when;
+    return "The share of its " + measure + " the " + H.who + " has lost is the " + ordinal(r.place) + " largest of " + r.of + " terms" + when;
   }
   if (r.kind === "record") return "No " + H.who + " on record has " + H.did + when;
   if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (/^[aeiou]/.test(H.who) ? "an " : "a ") + H.who + " " + H.did + when;
@@ -433,7 +433,7 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
 }
 const CYCLE_DEKS = {
   primary: "Change in the government’s primary vote since each election, points",
-  tpp: "Change in the government’s two-party vote since each election, points",
+  tpp: "Change in the government’s two-party-preferred vote since each election, points",
   net: "The prime minister’s net approval, % approving less % disapproving",
   ppmm: "The prime minister’s lead as preferred PM, points, among those who chose one of the two",
   oppr: "Change in the opposition’s primary vote since each election, points",
@@ -441,6 +441,7 @@ const CYCLE_DEKS = {
 };
 const SHARE_DEKS = {
   primary: "Change in the government’s primary vote since each election, as a % of the vote it won there",
+  tpp: "Change in the government’s two-party-preferred vote since each election, as a % of the vote it won there",
   oppr: "Change in the opposition’s primary vote since each election, as a % of the vote it won there",
 };
 /* past terms that have lost more points than this one but a smaller share, which
@@ -454,7 +455,7 @@ export function morePoints(C, key) {
     .map((t) => ({ year: t.year, who: t[who] }));
 }
 export function morePointsLine(C, key) {
-  const m = morePoints(C, key), side = key === "primary" ? "government" : "opposition";
+  const m = morePoints(C, key), side = key === "oppr" ? "opposition" : "government";
   if (!m.length) return "";
   if (m.length > 3) return m.length + " past " + side + "s lost more points by this stage, but from larger starting votes.";
   const names = m.map((w) => w.who + "’s " + w.year + " term");
@@ -485,7 +486,7 @@ export function cycleStatsHtml(C) {
   const h = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const signed = (v) => (v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1));
   return CYCLE_STATS.map((s) => {
-    const r = cycleRank(C, s.key);
+    const r = cycleRank(C, s.key, s.key === "tpp" ? "points" : cycleMode(s.key));
     const unit = s.key === "tpp" && C.tppRival === "onp" ? "points, now against One Nation" : s.unit;
     /* a primary vote shows its points, then the share its rank is read on */
     const share = r.mode === "share" && r.cur.v != null;

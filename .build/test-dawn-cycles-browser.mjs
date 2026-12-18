@@ -57,11 +57,16 @@ try {
       const value = panes.find((p) => p.key === "net")[prop];
       assert.ok(panes.every((p) => p[prop] === value), `${width}px: all panes share ${prop}; nested 2PP cannot add a second height`);
     }
-    assert.equal(await page.$eval("#tpp", (el) => el.querySelector(".cy-mode")), null, "the 2PP chart is in points, with no primary-share switch");
-    assert.match(await page.$eval("#tpp-h", (el) => el.textContent), /two-party vote/i, "the panel carries its data-written 2PP headline");
+    assert.equal(await page.$$eval("#tpp .cy-mode", (els) => els.length), 1, "2PP has the share-of-starting-vote / points switch");
+    assert.match(await page.$eval("#tpp-h", (el) => el.textContent), /two-party-preferred vote/i, "the panel carries its data-written 2PP headline");
     assert.match(await page.$eval("#tpp .src", (el) => el.textContent), /two-party model/, "the panel carries the 2PP methodology note");
-    assert.match(await page.$eval("#tpp table caption", (el) => el.textContent), /points$/, "the accessible table is in points");
-    assert.equal(await page.$$eval("#tpp .cy-mode", (els) => els.length), 0);
+    assert.match(await page.$eval("#tpp table caption", (el) => el.textContent), /% of the starting vote$/, "2PP opens as a share of the starting vote");
+    await page.click('#tpp .cy-mode [data-m="points"]');
+    for (const key of ["primary", "tpp", "oppr"]) assert.equal(await page.$eval(`#${key} .cy-mode [data-m="points"]`, (el) => el.getAttribute("aria-checked")), "true", `${key}: the vote charts share a points reading`);
+    assert.match(await page.$eval("#tpp table caption", (el) => el.textContent), /points$/, "the 2PP accessible table follows the points reading");
+    await page.click('#tpp .cy-mode [data-m="share"]');
+    for (const key of ["primary", "tpp", "oppr"]) assert.equal(await page.$eval(`#${key} .cy-mode [data-m="share"]`, (el) => el.getAttribute("aria-checked")), "true", `${key}: the vote charts share a starting-vote reading`);
+    assert.match(await page.$eval("#tpp .src", (el) => el.textContent), /divided by that party’s vote at the same election/, "the share note names the election baseline");
     assert.ok(await page.$$eval("#tpp .cy-chip", (els) => els.some((el) => el.dataset.y === String(JSON.parse(document.querySelector("#dawn-data").textContent).terms.find((t) => t.current).year))), "the current term is brought out");
     const year = D.terms.find((t) => !t.current && !D.lit.tpp.includes(t.year) && t.tpp[D.days.length - 1] != null)?.year;
     assert.ok(year, "a past 2PP term is available to bring out");

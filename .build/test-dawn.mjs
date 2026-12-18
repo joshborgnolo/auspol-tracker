@@ -1591,7 +1591,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(t74.brk.net.length >= 1, "a line breaks where the leader changes");
   eq(cycleChapeau(C0), C0.months + " months in:", "said in whole months");
   /* every branch of the rank */
-  const mk = (vals, now, key = "primary") => ({ months: 18, days: [0, 7], terms: [...vals.map((v, i) => ({ base: { primary: 100, oppr: 100 }, year: 1990 + 3 * i, govLead: "L" + i, pm: "L" + i, oppParty: "O" + i, oppLeader: "O" + i, [key]: [0, v] })), { base: { primary: 100, oppr: 100 }, year: 2025, current: 1, govLead: "Now", pm: "Now", oppParty: "Opp", [key]: [0, now] }] });
+  const mk = (vals, now, key = "primary") => ({ months: 18, days: [0, 7], terms: [...vals.map((v, i) => ({ base: { primary: 100, tpp: 100, oppr: 100 }, year: 1990 + 3 * i, govLead: "L" + i, pm: "L" + i, oppParty: "O" + i, oppLeader: "O" + i, [key]: [0, v] })), { base: { primary: 100, tpp: 100, oppr: 100 }, year: 2025, current: 1, govLead: "Now", pm: "Now", oppParty: "Opp", [key]: [0, now] }] });
   const line = (vals, now, key) => cycleRankLine(cycleRank(mk(vals, now, key), key || "primary"));
   eq(line([1, -2, 3, 0], -5), "Worst on record, back to 1990");
   eq(line([-9, 2, 1, 0], -5), "Worst since 1990 (L0)");
@@ -1602,8 +1602,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(line([-9, 20, 30, 10], 4, "net"), "Worst since 1990 (L0)", "a leader figure ranks whatever its sign");
   eq(line([-5, 2, 3, 4], -5), "Worst since 1990 (L0)", "a tie counts against this term");
   eq(cycleHead(mk([1, 2, 3], -5), "primary", "points"), "No government on record has lost this much primary vote 18 months in", "the record head");
-  eq(cycleHead(mk([1, 2, 3], -5, "tpp"), "tpp"), "No government on record has lost this much two-party vote 18 months in");
-  eq(cycleHead(mk([1, 2, 3], 2, "tpp"), "tpp"), "The government’s two-party vote has not fallen since the election, 18 months in");
+  eq(cycleHead(mk([1, 2, 3], -5, "tpp"), "tpp", "points"), "No government on record has lost this much two-party-preferred vote 18 months in");
+  eq(cycleHead(mk([1, 2, 3], 2, "tpp"), "tpp", "points"), "The government’s two-party-preferred vote has not fallen since the election, 18 months in");
+  eq(cycleHead(mk([1, 2, 3], -5, "tpp"), "tpp"), "No government on record has lost a larger share of its two-party-preferred vote 18 months in");
   eq(cycleHead(mk([1, 2, 3], -5), "primary"), "No government on record has lost a larger share of its primary vote 18 months in", "the primary charts open on the share");
   eq(cycleHead(mk([1, 2, 3, -5], -5), "primary"), "Only one government on record has lost a larger share of its primary vote 18 months in", "the second-place headline uses larger too");
   eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary", "points"), "Not since L0’s 1990 term has a government lost this much primary vote 18 months in");
@@ -1618,8 +1619,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(cycleDek(two, "primary").endsWith(". L0’s 1990 term lost more points by this stage, but from a larger starting vote."), "the share dek names a term that lost more points");
   ok(!cycleDek(two, "primary", "points").includes("starting vote"), "and the points dek has no need to");
   eq(cycleHead(mk([-9, 2, 1, 0], -5, "oppnet"), "oppnet"), "Not since O0’s 1990 term has an opposition leader been rated this low 18 months in");
-  eq(cycleMode("net") + cycleMode("tpp") + cycleMode("ppmm"), "pointspointspoints", "only the primary votes are read as shares");
-  for (const k of ["primary", "oppr"]) {
+  eq(cycleMode("net") + cycleMode("tpp") + cycleMode("ppmm"), "pointssharepoints", "the three vote measures open as shares, the leader measures stay in points");
+  for (const k of ["primary", "tpp", "oppr"]) {
     ok(C0.terms.every((x) => x[k][N] == null || x.base[k] > 0), `${k}: every term read has its starting vote`);
     eq(r1(cur.base[k]), r1(site[k][0]), `this term's ${k} starting vote is the site's`);
   }
@@ -1642,10 +1643,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const order = ["primary", "tpp", "net", "ppmm", "oppr", "oppnet"].map((k) => built.indexOf(`id="${k}-svg"`));
   ok(order.every((v, i) => v > 0 && (!i || v > order[i - 1])), "the six panels in order");
   ok(indexed(built), "cycles: indexed under its own address");
-  eq((built.match(/class="seg cy-mode"/g) || []).length, 2, "both primary charts carry the share / points switch");
+  eq((built.match(/class="seg cy-mode"/g) || []).length, 3, "all three vote charts carry the share-of-starting-vote / points switch");
   const PG = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]), V = PG.views;
   eq(PG.lit.tpp.join(), cycleLit(C0, "tpp").join(), "the 2PP chart opens with the terms its rank names");
-  for (const k of ["primary", "oppr"]) for (const m of ["share", "points"]) ok(V[k][m].head === cycleHead(C0, k, m) && V[k][m].dek === cycleDek(C0, k, m) && V[k][m].lit.join() === cycleLit(C0, k, m).join(), `${k} ${m}: the switch's words and terms`);
+  for (const k of ["primary", "tpp", "oppr"]) for (const m of ["share", "points"]) ok(V[k][m].head === cycleHead(C0, k, m) && V[k][m].dek === cycleDek(C0, k, m) && V[k][m].lit.join() === cycleLit(C0, k, m).join(), `${k} ${m}: the switch's words and terms`);
   const weekly = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vote-history-weekly.json"), "utf8")), model = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vote-history-model.json"), "utf8"));
   eq(weekly.input, model.input, "the weekly history is built from the same inputs as the monthly model");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html"]) ok(/href="(\.\.\/)?past-cycles\/">past cycles</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists past cycles`);

@@ -50,12 +50,16 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
-    const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => ({
-      k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.textContent.slice(0, 2),
-    })));
+    const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => {
+      const r = el.getBoundingClientRect(), date = el.previousElementSibling.getBoundingClientRect();
+      return { k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.textContent.slice(0, 2),
+        margin: getComputedStyle(el).marginLeft, gap: r.left - date.right, sameLine: Math.abs(r.top - date.top) <= 0.5 };
+    }));
     let known = 0, effNumbers = 0;
     for (const row of rows) {
       assert.equal(row.separator, row.text.trim() ? ", " : "", `${width}px ${row.k}: the comma is inside the sample-coloured span`);
+      assert.equal(row.margin, "0px", `${width}px ${row.k}: no margin opens a gap before the comma`);
+      if (row.text.trim() && row.sameLine) assert.ok(Math.abs(row.gap) <= 0.5, `${width}px ${row.k}: the comma follows the date directly (${row.gap}px)`);
       const p = byKey[row.k];
       if (!p) continue;
       known++;
