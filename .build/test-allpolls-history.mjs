@@ -507,7 +507,7 @@ try {
     }));
   }, key);
   const resolveCells = await leadershipCells("resolve-2026-10-10");
-  assert.deepEqual(resolveCells.map((c) => c.label), ["PM", "Opposition", "Hanson", "Albanese fav", "Taylor fav", "Hanson fav"], "all net-approval columns precede the separately named favourability columns");
+  assert.deepEqual(resolveCells.map((c) => c.label), ["PM appr.", "Opp. appr.", "Hanson appr.", "PM fav.", "Opp. fav.", "Hanson fav."], "all net-approval columns precede the separately named favourability columns");
   assert.deepEqual(resolveCells.map((c) => c.value), ["−18", "+7", "+4", "−15", "+8", "0"], "Resolve keeps approval and alternate favourability as separate net series");
   const redbridgeCells = await leadershipCells("redbridge-accent-2026-11-06");
   assert.deepEqual(redbridgeCells.map((c) => c.value), ["–", "–", "–", "−23", "−5", "−14"], "favourability-only waves leave approval blank instead of duplicating favourability");
