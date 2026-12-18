@@ -481,6 +481,21 @@ try {
       return Math.abs(group.left + group.width / 2 - own.left - own.width / 2) < 0.75;
     })), `${facet}: each margin shares its figure group's centre line`);
   }
+  const leadershipCells = (key) => page.evaluate((wanted) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(wanted));
+    if (!row) throw new Error("missing leadership row: " + wanted);
+    return [...row.querySelectorAll("td.value .f")].slice(1).map((cell) => ({
+      label: cell.querySelector("i").textContent,
+      value: cell.querySelector("b").textContent,
+    }));
+  }, key);
+  const resolveCells = await leadershipCells("resolve-2026-10-10");
+  assert.deepEqual(resolveCells.map((c) => c.label), ["PM", "Albanese fav", "Opposition", "Taylor fav", "Hanson", "Hanson fav"], "approval uses offices while favourability keeps leader names");
+  assert.deepEqual(resolveCells.map((c) => c.value), ["−18", "−15", "+7", "+8", "+4", "0"], "Resolve keeps approval and alternate favourability as separate net series");
+  const redbridgeCells = await leadershipCells("redbridge-accent-2026-11-06");
+  assert.deepEqual(redbridgeCells.map((c) => c.value), ["–", "−23", "–", "−5", "–", "−14"], "favourability-only waves leave approval blank instead of duplicating favourability");
+  const netOnlyCells = await leadershipCells("newspoll-2026-02-26");
+  assert.deepEqual(netOnlyCells.map((c) => c.value), ["−15", "–", "−3", "–", "–", "–"], "stored nets survive when the wave has no approve/disapprove splits");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
@@ -504,6 +519,17 @@ try {
   assert.equal(noConsider.hidden, false);
   assert(noConsider.text.includes("Voting intention (%)"), "voting intention stays as the historical title");
   assert(await page.$eval("#vote-mode [aria-hidden=\"true\"]", (e) => getComputedStyle(e).display === "none"), "the toggle arrow is absent when there is no consideration measure");
+  const ppmPartyPair = async (prefix) => page.evaluate((key) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(key));
+    if (!row) throw new Error("missing historical PPM row: " + key);
+    const cells = [...row.querySelectorAll("td.value")], shares = [...cells[0].querySelectorAll("b")];
+    return {
+      values: shares.map((b) => b.textContent),
+      tokens: shares.map((b) => b.style.getPropertyValue("--c")),
+      colours: shares.map((b) => getComputedStyle(b).color),
+      nets: [cells[1], cells[3]].map((cell) => getComputedStyle(cell.querySelector("b")).color),
+    };
+  }, prefix);
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
     const expected = { leaders: ["Leadership", "Net approval or favourability"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
@@ -519,9 +545,29 @@ try {
     assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
     if (f === "demographics") assert(/[+−−-]/.test(text), "historical subgroup gaps draw their stored values");
     if (f === "confidence") assert(!/eff\. undisclosed/.test(await page.$eval("tr.poll td.sample", (e) => e.textContent)), "confidence does not invent an effective-sample label");
+    if (f === "leaders") {
+      const pair = await ppmPartyPair("2022|leader|Newspoll|2025-05-01|");
+      assert.deepEqual(pair.values, ["51", "35"], "the May 2025 preferred-PM shares remain verbatim");
+      assert.deepEqual(pair.tokens, ["var(--alp)", "var(--lnp)"], "Labor's PM share is red and the Coalition opposition share is blue");
+      assert.deepEqual(pair.colours, pair.nets, "both preferred-PM shares use the same party inks as their net ratings");
+      const cells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
+      assert.deepEqual(cells.map((c) => c.label), ["PM", "PM fav", "Opposition", "Opposition fav"], "historical ratings join the same office and metric columns");
+      assert.deepEqual(cells.map((c) => c.value), ["−10", "–", "−28", "–"], "approval-only history does not invent favourability readings");
+    }
     await page.$eval("tr.poll .expand", (b) => b.click());
     assert(await page.$eval("#list .det", (e) => e.textContent.length > 10), `${f} has a populated expanded row`);
   }
+  await page.select("#cycle", "2019");
+  await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelector("tr.poll .expand"));
+  {
+    const pair = await ppmPartyPair("2019|leader|Newspoll|2022-04-03|");
+    assert.deepEqual(pair.values, ["43", "42"], "the Coalition-era preferred-PM shares remain verbatim");
+    assert.deepEqual(pair.tokens, ["var(--lnp)", "var(--alp)"], "a Coalition PM is blue and a Labor opposition leader is red");
+  }
+  await page.select("#cycle", "2022");
+  await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => r.textContent.includes("Newspoll") && r.textContent.includes("eff. 980"))), true, "final 2025 Newspoll shows effective n=980");
   await page.$$eval(".poll .expand", (bs) => { const b = bs.find((x) => x.textContent.includes("Newspoll") && !x.closest(".extra")); if (b) b.click(); });
@@ -569,6 +615,12 @@ try {
   assert.equal(await page.$eval("#cycle option[value=all]", (o) => o.textContent), "all", "the all-elections menu keeps its short label");
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
   assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
+  await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "leaders");
+  const mixedHistoryCells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.label), resolveCells.map((c) => c.label), "mixed-cycle historical and current rows share the same leadership columns");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "–", "−28", "–", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
+  assert.equal((await leadershipCells("resolve-2026-10-10")).length, mixedHistoryCells.length, "mixed-cycle rows cannot become ragged");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   await page.select("#cycle", "current");

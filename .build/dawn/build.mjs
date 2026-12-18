@@ -348,7 +348,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const cycleSourceFile = side("cycle-source.json", "cycle-source");
     const PD = JSON.parse(fs.readFileSync(pollsPath, "utf8")), PL = PD.polls, L = D.weeks.length - 1;
     PD.cycleSource = "/" + cycleSourceFile;
-    PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current }));
+    PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current, gov: c.gov, opp: c.opp }));
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */

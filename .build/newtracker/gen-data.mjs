@@ -13338,7 +13338,10 @@ if (!JUR && PRIMM && TPM) {
       if (q.tppAlt && q.tppAlt.alp != null) o.to = q.tppAlt.alp;
       const yd = ydOf(q); if (yd) o.yd = yd;
       if (q.seats) o.seats = q.seats;
-      if (q.appr && (q.appr.alb || q.appr.taylor || q.appr.hanson)) o.ap = { alb: q.appr.alb || null, taylor: q.appr.taylor || null, hanson: q.appr.hanson || null, mb: q.appr.metricBy || null };
+      if (q.appr && (q.appr.alb || q.appr.taylor || q.appr.hanson || q.appr.albNet != null || q.appr.taylorNet != null || q.appr.hansonNet != null || q.appr.alt)) o.ap = {
+        alb: q.appr.alb || null, taylor: q.appr.taylor || null, hanson: q.appr.hanson || null,
+        nets: { alb: q.appr.albNet ?? null, taylor: q.appr.taylorNet ?? null, hanson: q.appr.hansonNet ?? null },
+        ...(q.appr.alt ? { alt: q.appr.alt } : {}), mb: q.appr.metricBy || null };
       if (q.ppm) o.ppm = q.ppm;
       if (q.ppmSets) o.ppms = q.ppmSets;
       if (q.dir) o.dir = { right: q.dir.right, wrong: q.dir.wrong, unsure: q.dir.unsure, net: q.dir.net, ...(q.dir.chg ? { chg: q.dir.chg, ref: q.dir.ref } : {}), ...(q.dir.bg ? { bg: q.dir.bg } : {}) };
