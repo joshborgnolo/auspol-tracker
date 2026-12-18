@@ -165,7 +165,7 @@ try {
     ok(a.rows.every((r) => Math.abs(r.top - a.rows[0].top) < 1), `${width}px: all three figures sit on one line`);
     ok(a.rows.every((r, i) => !i || r.left > a.rows[i - 1].left), `${width}px: the figures read left to right`);
     ok(a.rows.every((r) => !r.overflow), `${width}px: no editor overflows its cell`);
-    const titleParties = a.expected[0] === "grn" ? ["grn", "on", "oth", "alp", "lnp", "lnp"] : ["lnp", "grn", "oth", "alp", "on", "on"];
+    const titleParties = a.expected[1] === "on" ? ["grn", "on", "oth", "alp", "lnp", "lnp"] : ["grn", "lnp", "oth", "alp", "on", "on"];
     eq(a.title.map((r) => r.party).join(","), titleParties.join(","), `${width}px: every source, Labor, the opponent and its switch use their party names`);
     ok(a.title.every((r) => r.colour === r.partyColour), `${width}px: every party name in the title uses its party colour`);
     const c = a.controlRow;
@@ -193,14 +193,14 @@ try {
     const beforeAddress = await page.evaluate(() => new URL(location.href).searchParams.get("flows"));
     const modelDefaults = await page.evaluate((c) => {
       const flows = JSON.parse(document.querySelector("#dawn-data").textContent).flows;
-      return (c === "lnp" ? ["grn", "onp", "oth"] : ["lnp", "grn", "oth"]).map((k) => flows[c][k] * 100);
+      return (c === "lnp" ? ["grn", "onp", "oth"] : ["grn", "lnp", "oth"]).map((k) => flows[c][k] * 100);
     }, contest);
     const beforeStored = (await addressValues(contest)) || modelDefaults;
     const rival = contest === "lnp" ? "the Coalition" : "One Nation", nameOf = { grn: "Greens", on: "One Nation", oth: "Others", lnp: "Coalition" };
-    const order = contest === "lnp" ? ["grn", "on", "oth"] : ["lnp", "grn", "oth"];
+    const order = contest === "lnp" ? ["grn", "on", "oth"] : ["grn", "lnp", "oth"], editedIndex = contest === "on" ? 1 : 0;
     const checkDirection = async (inverted) => {
       const s = await copyState(), recipient = inverted ? rival : "Labor", opponent = inverted ? "Labor" : rival;
-      const sources = contest === "lnp" ? "the Greens, One Nation, and others" : "the Coalition, the Greens, and others";
+      const sources = contest === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
       eq(s.inverted, inverted, `${contest}: direction state follows Invert`);
       eq(s.title, `Share of preferences from ${sources} reaching ${recipient} versus ${opponent}`, `${contest}: the heading reverses its recipient and opponent`);
       ok(s.note.startsWith(`Against ${opponent}: where`), `${contest}: the note follows the reversed “Against …” opponent`);
@@ -225,8 +225,9 @@ try {
       near(inverted[i] + value, 100, 0.1, `${contest}: Invert visibly complements the displayed figure`);
       near(afterStored[i], 100 - beforeStored[i], 0.051, `${contest}: the stored Labor share is complemented`);
     }
-    await page.waitForFunction(() => !document.querySelector("#flow-mine").hidden);
-    eq(await page.$eval("#flow-mine", (el) => el.hidden), false, `${contest}: inversion marks the flows as mine`);
+    eq(await page.$eval("#flow-mine", (el) => el.hidden), !beforeAddress, `${contest}: a preset inversion preserves, but never creates, custom ownership`);
+    eq(await page.$eval("#tpp-mine", (el) => el.hidden), !beforeAddress, `${contest}: the chart keeps the same ownership banner state`);
+    if (!beforeAddress) ok(!(await page.$eval("#flow-note", (el) => el.textContent)).includes("Under your flows"), `${contest}: a preset alone does not claim manual ownership`);
     await page.waitForFunction(() => !!new URL(location.href).searchParams.get("flows"));
     ok(await page.$eval(svg, (el, old) => el.getAttribute("aria-label") !== old, {}, beforeLabel), `${contest}: inversion redraws the Sankey`);
     if (contest === "on") {
@@ -236,11 +237,13 @@ try {
       eq((await copyState()).inverted, true, "returning to One Nation restores its inverted copy");
     }
     await page.$eval("#flow-rows input[type=number]", (el) => { el.value = "41.2"; el.dispatchEvent(new Event("input", { bubbles: true })); });
-    await page.waitForFunction((c) => {
+    await page.waitForFunction((c, ix) => {
       const part = (new URL(location.href).searchParams.get("flows") || "").split("|").find((p) => p.startsWith(c + ":"));
-      return part && Math.abs(Number(part.slice(c.length + 1).split(",")[0]) - 41.2) < 1e-9;
-    }, {}, contest);
-    near((await addressValues(contest))[0], 41.2, 1e-9, `${contest}: an inverted edit stores the displayed share`);
+      return part && Math.abs(Number(part.slice(c.length + 1).split(",")[ix]) - 41.2) < 1e-9;
+    }, {}, contest, editedIndex);
+    near((await addressValues(contest))[editedIndex], 41.2, 1e-9, `${contest}: an inverted edit stores the displayed share at its stable URL position`);
+    await page.waitForFunction(() => !document.querySelector("#flow-mine").hidden && !document.querySelector("#tpp-mine").hidden);
+    eq(await page.evaluate(() => document.querySelector("#flow-mine").hidden && document.querySelector("#tpp-mine").hidden), false, `${contest}: a real numeric edit does disclose custom assumptions`);
     await page.$eval("#flow-rows input[type=number]", (el, value) => { el.value = String(value); el.dispatchEvent(new Event("input", { bubbles: true })); }, inverted[0]);
     await page.click("#flow-invert");
     await checkDirection(false);
@@ -248,6 +251,7 @@ try {
     for (const [i, value] of before.entries()) near(restored[i], value, 1e-9, `${contest}: a second inversion restores the share`);
     await page.waitForFunction((selector, old) => document.querySelector(selector).getAttribute("aria-label") === old, {}, svg, beforeLabel);
     await page.waitForFunction((expected) => new URL(location.href).searchParams.get("flows") === expected, {}, beforeAddress);
+    eq(await page.$eval("#flow-mine", (el) => el.hidden), !beforeAddress, `${contest}: restored defaults stay uncustomised; prior edits remain disclosed`);
   };
   await exerciseInversion("lnp");
   await page.$eval("#fp-lnp-grn", (el) => { el.focus(); el.value = ""; });
@@ -255,7 +259,7 @@ try {
   await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.startsWith("lnp:55.5"));
   eq(await page.$eval("#flow-mine", (el) => el.hidden), false, "editing a big digit marks the flows as mine");
   await page.click("#flow-pop-contest");
-  checkAudit(await audit(["lnp", "grn", "oth"]), 1280);
+  checkAudit(await audit(["grn", "lnp", "oth"]), 1280);
   ok((await page.$eval("#flow-pop-note", (el) => el.textContent)).endsWith("No federal election has counted this pair."), "the One Nation note specifies no federal election");
   await page.$eval("#fp-on-lnp", (el) => { el.focus(); el.value = ""; });
   await page.keyboard.type("44.4");
@@ -265,7 +269,7 @@ try {
   await page.waitForFunction((expected) => new URL(location.href).searchParams.get("flows") === expected, {}, beforeInvertUrl);
   eq(await page.evaluate(() => new URL(location.href).searchParams.get("flows")), beforeInvertUrl, "inverting one contest preserves the other's flows and restores its address");
   await page.setViewport({ width: 390, height: 844 });
-  checkAudit(await audit(["lnp", "grn", "oth"]), 390);
+  checkAudit(await audit(["grn", "lnp", "oth"]), 390);
   await page.click("#flow-invert");
   eq((await copyState("on")).inverted, true, "One Nation is inverted before the reset check");
   await page.click('#flow-pop .fp-foot [data-flow-reset]');

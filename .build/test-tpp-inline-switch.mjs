@@ -154,13 +154,13 @@ try {
       };
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
-    const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Coalition, the Greens, and others";
+    const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
     assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, name, "the panel switch names only the current rival");
     assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
     assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");
-    assert.deepEqual(s.rows, expected === "lnp" ? ["grn", "on", "oth"] : ["lnp", "grn", "oth"], "the flow inputs follow the panel switch");
+    assert.deepEqual(s.rows, expected === "lnp" ? ["grn", "on", "oth"] : ["grn", "lnp", "oth"], "the flow inputs put Greens before either Coalition party listed, then the other source");
     assert.equal(s.background, "rgba(0, 0, 0, 0)", "the panel switch has no pill background");
     assert.equal(s.radius, "0px", "the panel switch has no rounded pill outline");
     assert.equal(s.border, "0px", "the panel switch has no border");
