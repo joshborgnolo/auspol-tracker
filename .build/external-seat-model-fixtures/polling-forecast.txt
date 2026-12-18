@@ -2,8 +2,8 @@ Skip to content
 AUSTRALIA
 Next federal election
 by 20 May 2028
-in 521 days
-Hung parliament 97%
+in 519 days
+Hung parliament 98%
 Labor majority under 1%
 Calendar
 Track record
@@ -32,31 +32,31 @@ All countries / Australia
 Federal election
 /
 Due by 20 May 2028
-One Nation leads on 26.0% with three parties within 1.5 points
+Albanese backs all 74 antisemitism findings as Labor trails on 24.5%
 
-OUR TAKE · 16 DECEMBER
+OUR TAKE · 18 DECEMBER
 
-One Nation would be the largest party with 60 seats; no party reaches 76 in 97% of our simulations.
+One Nation leads our average on 26.0% and the Coalition is on 25.4; no party reaches 76 seats in 98% of our simulations.
 
-Anthony Albanese ended the G20 summit in Miami saying the world cannot "flick the switch" to turn off artificial intelligence and that he will hold a virtual national cabinet meeting next week on AI and cyber security. Angus Taylor said the prime minister should have pressed China about its AI models (ABC News). In Sydney, police are investigating after windows were smashed at the home of Mike Newman, One Nation's NSW leader (ABC News).
+The royal commission on antisemitism and social cohesion handed down its final report on Friday, with 74 recommendations, and Anthony Albanese said the government supports all of them in principle (ABC News; Prime Minister's office). Attorney-General Michelle Rowland said a formal response would come early in 2027. Angus Taylor, the opposition leader, said the report was "not good enough" because none of its recommendations names Islamist extremism (SBS News).
 
-In our average One Nation is on 26.0%, up 0.5 points over the last week of polling, the Coalition 25.6, up 1.0, and Labor 24.5, down 0.9. The Greens are on 14.1, up 0.6, and others on 9.8. Essential Research's poll, finished on 16 December, has Labor and One Nation level on 26.7 with the Coalition on 25.7. Our two-party-preferred figure, worked out from the primaries, has Labor on 48.9.
+Three parties are within 1.5 points of each other in our average. One Nation is on 26.0%, up 0.1 points over the last week of polling, the Coalition 25.4, up 0.9, and Labor 24.5, down 0.5. The Greens are on 13.9, up 0.3. Our two-party-preferred figure, worked out from the primaries, has Labor on 49.0.
 
-In seats One Nation leads: our projection gives it 60, Labor 50, the Coalition 22, independents 10, the Greens 7 and Centre Alliance 1. No party reaches 76 in 97% of our simulations. The Coalition and One Nation together would have 82 and reach 76 in 76%. The next election is due by May 2028.
+One Nation would win 60 seats on our projection, Labor 50, the Coalition 22, independents 10, the Greens 7 and Centre Alliance 1. No party reaches 76 in 98% of our simulations. The Coalition and One Nation together would have 82 seats and reach 76 in 76%. The next election is due by May 2028.
 
 WHAT WE'RE WATCHING
-16 December
+18 December
 
-18 December:
-the antisemitism royal commission's recommendations are due (ABC News).
+Early 2027:
+the government's formal response to the royal commission's 74 recommendations (Prime Minister's office).
 Next week:
 Albanese holds a virtual national cabinet meeting on AI and cyber security (ABC News).
-Early 2027:
-the Australia-EU free trade agreement is due to be signed (ABC News).
-Bradfield:
-Gisele Kapterian has won Liberal preselection, setting up a rematch with independent Nicolette Boele (ABC News).
+The states:
+the report asks every police force for an armed rapid response unit, and the Prime Minister says states must explain themselves if they reject its advice on guns (ABC News; Prime Minister's office).
+The first polls after the report:
+the latest in our average finished on 16 December.
 The three-way race:
-One Nation 26.0%, Coalition 25.6, Labor 24.5 in our average; no party reaches 76 seats in 97% of our simulations.
+One Nation 26.0%, Coalition 25.4, Labor 24.5 in our average; no party reaches 76 seats in 98% of our simulations.
 60
 One Nation
 76 FOR A MAJORITY
@@ -64,17 +64,17 @@ One Nation
 Labor
 26.0%
 One Nation, share of the vote in our forecast
-97%
+98%
 Chance: Hung parliament
-0.4pts
+0.6pts
 One Nation's lead over the Coalition in the poll average
 12
 Polls in the last 30 days
 
-Forecast updated 16 Dec, 11:58 pm AEDT · latest poll 16 December · latest federal polls from 6 pollsters · 150 seats · What changed →
+Forecast updated 19 Dec, 2:31 am AEDT · latest poll 16 December · latest federal polls from 6 pollsters · 150 seats · What changed →
 
-Analysis · 16 Dec
-Essential puts Labor and One Nation level on 26.7
+Analysis · 18 Dec
+Royal commission makes 74 recommendations and Labor backs them in principle
 
 Latest polls
 All polls →
@@ -102,6 +102,9 @@ Coalition 26, One Nation 26, Labor 25 · Resolve Strategic · 5 Dec
 Voting intention
 One Nation +3
 One Nation 28, Labor 25, Coalition 25 · RedBridge Group with Accent Research · 3 Dec
+Voting intention
+One Nation +1
+One Nation 26, Labor 25, Coalition 24 · DemosAU · 2 Dec
 Voting intention
 One Nation +3
 One Nation 27, Labor 24, Coalition 23 · YouGov AustraliaNOTE · 1 Dec
@@ -136,11 +139,11 @@ Voting intention
 One Nation +2
 One Nation 28, Labor 26, Coalition 25 · RedBridge Group with Accent Research · 6 Nov
 Voting intention
-One Nation +3
-One Nation 28, Labor 25, Coalition 24 · Spectre Strategy · 3 Nov
-Voting intention
 One Nation +2
 One Nation 27, Labor 25, Coalition 23 · YouGov Australia · 3 Nov
+Voting intention
+One Nation +3
+One Nation 28, Labor 25, Coalition 24 · Spectre Strategy · 3 Nov
 Voting intention
 One Nation +1
 One Nation 28, Labor 27, Coalition 21 · Newspoll · 29 Oct
@@ -168,9 +171,6 @@ Labor 26, One Nation 24, Coalition 21.5 · Roy Morgan Research · 11 Oct
 Angus Taylor
 Net +8
 For 41, Against 33 · Resolve · 10 Oct
-Pauline Hanson
-Net +4
-For 45, Against 41 · Resolve · 10 Oct
 What if the polls are wrong?
 One Nation falls short of a majority in every case
 Our forecast, then the seats if today's polls are as wrong as at each of the last 6 elections.
@@ -180,9 +180,9 @@ Our forecast
 Like 2025
 52
 Like 2022
-64
+65
 Like 2019
-54
+55
 Like 2016
 61
 Like 2013
@@ -196,14 +196,14 @@ One Nation
 26.0
 ▼1.1
 Coalition
-25.6
-▲4.1
+25.4
+▲3.8
 Labor
 24.5
-▼2.2
+▼2.1
 Greens
-14.1
-▲0.8
+13.9
+▲0.6
 Our seat forecast, 90 days
 History →
 One Nation
@@ -214,10 +214,10 @@ Labor
 ▼3
 Coalition
 22
-▲5
+▲6
 Independents
 10
-▲1
+0
 Your prediction
 Set the vote, see the map
 
@@ -243,18 +243,18 @@ Others
 10.0%
 11
 Every party, the map and every seat →
+NEW POLL · 15 DEC
+YouGov puts One Nation three points ahead, with Labor on 22.5
+One Nation is on 26.5%, the Coalition 23.5, Labor 22.5 and the Greens 15.7 in a poll finished on 15 December.
+ANALYSIS · 15 DEC
+Albanese meets Trump in Miami as Labor hits record Newspoll low
+The prime minister's G20 trip drew criticism at home; in our average Labor has fallen to third, 1.9 points behind One Nation.
 NEW POLL · 14 DEC
 Roy Morgan puts the Coalition first on 27.5, One Nation second
 The Coalition is on 27.5%, One Nation 23 and Labor 22.5 in a poll finished on 13 December.
 NEW POLL · 13 DEC
 Newspoll has the Coalition and One Nation level on 26
 Labor is a point behind on 25 in a poll finished on 10 December, with the Greens on 15.
-ANALYSIS · 11 DEC
-Mid-year update finds $13.2bn in savings, mostly after 2028
-Chalmers calls it the most responsible update on record; Labor is on 25.5% in our average and short of a majority in our forecast.
-ANALYSIS · 8 DEC
-Chalmers sets Friday for a mid-year update with 100 savings
-Six of the measures are worth more than $1 billion each; two new polls put Labor's primary vote at 25.
 Explore the full map
 →
 
@@ -293,19 +293,19 @@ Projected seats
 22
 	SEATS	80% RANGE	SHARE	2025
 
-One Nation	60	48–70	26.0	0
+One Nation	60	49–69	26.0	0
 
 Labor	50	40–62	24.5	94
 
-Coalition	22	14–33	25.6	43
+Coalition	22	13–32	25.4	43
 
-Independent	10	7–13		10
+Independent	10	7–14		10
 
-Greens	7	3–8	14.1	1
+Greens	7	3–8	13.9	1
 
 Centre Alliance	1	1–1		1
 
-Other	0	0–0	9.8	0
+Other	0	0–0	10.1	0
 
 Tick parties to add up their seats.
 
@@ -340,10 +340,10 @@ South Australia
 Sturt
 Toss-up
 Labor
-Australian Capital Territory
-Bean
+Queensland
+Fisher
 Toss-up
-Independent
+Coalition
 
 Click a division to zoom into its state, or use + and − on the map.
 
@@ -423,13 +423,13 @@ December 2026
 One Nation
 26.0
 Coalition
-25.6
+25.4
 Labor
 24.5
 Greens
-14.1
+13.9
 Others
-9.8
+10.1
 ▶
 Every poll →
 On a knife edge
@@ -444,18 +444,19 @@ One Nation
 24.2% of the vote
 Hughes
 Coalition
-26.4% of the vote
+34%
+26.3% of the vote
 Cowper
 One Nation
 36%
-27.0% of the vote
+26.9% of the vote
 Dickson
 Labor
-42%
+41%
 28.4% of the vote
 Gilmore
 One Nation
-43%
+44%
 24.2% of the vote
 
 Figure: our chance for the projected winner. Line: 50%.
@@ -463,6 +464,10 @@ Figure: our chance for the projected winner. Line: 50%.
 Every seat →
 Analysis
 What the polls are saying
+Flower Memorial at Bondi Pavilion, 2025-12
+Analysis · 18 Dec
+Royal commission makes 74 recommendations and Labor backs them in principle
+Virginia Bell wants armed rapid response police in every state and a ban on campus encampments; Angus Taylor says the report avoids naming Islamist extremism.
 P20260503DT-0457 President Donald J. Trump at the Doral Championship in Miami, Florida
 Analysis · 15 Dec
 Albanese meets Trump in Miami as Labor hits record Newspoll low
@@ -483,10 +488,6 @@ Anthony Albanese at the 2026 Australian Labor Party National Conference (028A907
 Analysis · 3 Dec
 Labor keeps its tax changes as party elders urge a rethink
 Peter Beattie and Bill Kelty want the trust and capital gains changes revisited after Victoria; Labor is on 25.5% in our average.
-Ellen Sandell and Adam Pulford, Brunswick pre-poll press conference
-Analysis · 29 Nov
-Victoria's Greens could end up with more seats than Labor
-With 20 seats in doubt the Greens have won 7 to Labor's 3. Federally our forecast still has Labor and One Nation within a point of each other.
 
 Every article →
 
@@ -553,9 +554,9 @@ Labor
 Coalition
 One Nation 60 (+60) · 26.0%
 Labor 50 (−44) · 24.5%
-Coalition 22 (−21) · 25.6%
+Coalition 22 (−21) · 25.4%
 Independents 10 (0)
-Greens 7 (+6) · 14.1%
+Greens 7 (+6) · 13.9%
 Centre Alliance 1 (0)
 The party leaders
 
@@ -567,16 +568,16 @@ One Nation
 ▼ 0.4
 Angus Taylor and Matt Canavan
 Coalition
-25.6%
-▲ 2.3
+25.4%
+▲ 2.1
 Anthony Albanese
 Labor
 24.5%
 ▼ 1.3
 David Shoebridge
 Greens
-14.1%
-▲ 0.5
+13.9%
+▲ 0.3
 
 Every poll →
 
@@ -618,65 +619,6 @@ Same votes, different seats
 Comeback calculator
 Can the runner-up still catch up?
 Every tool, ten countries →
-How the vote works
-Preferences decide 150 seats
-
-Our projection: each party's share of the vote, and of the 150 seats it turns into.
-
-Votes
-Seats
-One Nation
-26% → 40%
-+14
-Labor
-24% → 33%
-+9
-Coalition
-26% → 15%
-−11
-Greens
-14% → 5%
-−9
-
-One Nation turns 26% of the vote into 40% of the seats; Coalition, 26% into 15%. Voters number every candidate. If nobody has half the first preferences, the last candidate is out and their votes move to each voter's next choice, until someone passes half. Seats where a minor party reaches the final two are the hardest to call.
-
-How it works →
-
-Forecast
-Map
-
-All 150 divisions on a hex or real map
-
-What's happening
-The Coalition up 4.1 points since September
-
-The poll average puts One Nation on 26.0%, 0.4 points ahead of the Coalition on 25.6%.
-
-The rest: Labor 24.5, the Greens 14.1, Others 9.8.
-The last election's result, with today's average against it: One Nation 6.4 (+19.6) and the Coalition 31.8 (−6.2).
-Over the last week of polling the biggest change was Others, −1.2 to 9.8.
-The biggest shift since September: the Coalition has climbed 4.1 points, from 21.6 to 25.6.
-The newest numbers come from Essential Research (16 December): Labor 27, One Nation 27, the Coalition 26.
-Across the last 6 polls, One Nation ranges from 23 to 28. 12 polls in the past month from 6 pollsters. 4 are from the last week.
-Against the last election, the others have moved: Labor −10.1, the Greens +1.9, Others −5.2.
-
-Polling Forecast · 16 December 2026
-
-What moved this week
-
-Change in the pollster average over seven days, before any correction. 4 new polls.
-
-Others
-	−1.2	to 9.8
-
-Coalition
-	+1.0	to 25.6
-
-Labor
-	−0.9	to 24.5
-
-Greens
-	+0.6	to 14.1
 Past results
 The Coalition came first at 4 of the last 5 elections
 
@@ -694,6 +636,88 @@ Coalition 42
 Coalition 46
 
 Each election: polls against the result →
+
+Pollster spotlight
+Galaxy Research has the best record in Australia
+
+Its final polls at 2 elections since 2000 missed by 0.8 points per party on average, the best of 8 pollsters we rate here. Each dot is an election; the dotted line is the average for all pollsters.
+
+Galaxy Research
+0.8
+YouGov Australia
+2.3
+
+0
+3 points
+
+Galaxy Research's record → · All ratings
+
+Forecast
+Battleground
+
+The closest seats on today's polls
+
+What's happening · Poll round-up
+Visit of Ursula von der Leyen, to New York, United States of America and participation in the 2026 United Nations General Assembly (UNGA) (P-070500-00-05). Photo: Dati Bendo, CC BY 4.0
+Three polls, three leaders, and no party above 27.5%
+
+One Nation leads our average on 26.0%, the Coalition is up 0.9 points to 25.4 and Labor is third on 24.5.
+
+Three federal polls came out this week and each has a different party in front or sharing the lead. Our average puts One Nation first on 26.0%, up 0.1 points in a week. The Coalition is on 25.4%, up 0.9, and Labor 24.5%, down 0.5. The Greens are on 13.9%, up 0.3.
+
+Only 1.5 points separate first from third. That is less than the normal scatter of a single poll, so the order could change with the next one.
+
+Who each poll has in front
+
+Essential Research, which finished on 16 December, has Labor and One Nation level on 26.7%, with the Coalition on 25.7 and the Greens on 11.9.
+
+Polling Forecast · 18 December 2026 · Read the whole round-up →
+
+What moved this week
+
+Change in the pollster average over seven days, before any correction. 3 new polls.
+
+Coalition
+	+0.9	to 25.4
+
+Others
+	−0.8	to 10.1
+
+Labor
+	−0.5	to 24.5
+How the vote works
+Preferences decide 150 seats
+
+Our projection: each party's share of the vote, and of the 150 seats it turns into.
+
+Votes
+Seats
+One Nation
+26% → 40%
++14
+Labor
+25% → 33%
++9
+Coalition
+25% → 15%
+−11
+Greens
+14% → 5%
+−9
+
+One Nation turns 26% of the vote into 40% of the seats; Coalition, 25% into 15%. Voters number every candidate. If nobody has half the first preferences, the last candidate is out and their votes move to each voter's next choice, until someone passes half. Seats where a minor party reaches the final two are the hardest to call.
+
+How it works →
+
+Forecast
+Map
+
+All 150 divisions on a hex or real map
+
+Forecast
+States
+
+Projected seats and the state polls
 
 The polls
 The latest polls
@@ -878,11 +902,11 @@ Greens
 A state's quota is 14.3% of the vote; we count each state's six seats with preferences, from today's polls.
 See the Senate →
 The 2PP test
-Pollsters' 2PP gives Labor 46.3%; counted from the primaries, 48.9%
+Pollsters' 2PP gives Labor 46.3%; counted from the primaries, 49.0%
 Pollsters' 2PP
 46.3
 Ours, from primaries
-48.9
+49.0
 We rebuild the two-party vote ourselves from each group's primary and the 2025 preference flows, rather than take each pollster's own (latest from 3 pollsters).
 See the 2PP →
 States and by-elections

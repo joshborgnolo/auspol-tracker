@@ -102,7 +102,8 @@ export const SOURCES = [
     id: "polling-forecast", name: "Polling Forecast", model: "nowcast",
     url: "https://www.pollingforecast.com/au", mode: "browser",
     read(text) {
-      const m = text.match(/In seats[^:]*:\s*our projection gives it\s+([\d.]+),\s*Labor\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*independents\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+Centre Alliance\s+([\d.]+)/i);
+      const m = text.match(/In seats[^:]*:\s*our projection gives it\s+([\d.]+),\s*Labor\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*independents\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+Centre Alliance\s+([\d.]+)/i)
+        || text.match(/One Nation would win\s+([\d.]+)\s+seats on our projection,\s*Labor\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*independents\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+Centre Alliance\s+([\d.]+)/i);
       if (!m) throw new Error("Polling Forecast: national projection sentence not found");
       return result(stat("projection", [
         row("One Nation", m[1]), row("Labor", m[2]), row("Coalition", m[3]), row("Independents", m[4]), row("Greens", m[5]), row("Centre Alliance", m[6]),
