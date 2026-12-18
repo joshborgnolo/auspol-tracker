@@ -670,7 +670,7 @@ const leaderDefs=p=>{
   const base=p&&CYCLE!=='all'&&p.cycle?HIST_LEAD:LEAD;
   return [
     ...base.map(([k,nm,c])=>[k,nm,c,'approval']),
-    ...base.map(([k,,c,person])=>[k,person+' fav',c,'fav']),
+    ...base.map(([k,,c,person])=>[k,person==='Opposition'?'Opp. fav':person+' fav',c,'fav']),
   ];
 };
 const ppmShape=s=>{

@@ -85,8 +85,9 @@ try {
       const r = el.getBoundingClientRect();
       return { text: el.textContent.replace(/\s+/g, " ").trim(), top: r.top, left: r.left };
     })));
-    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opposition fav"));
-    assert.ok(past, "a past-cycle five-figure leadership row is present");
+    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opp. fav"));
+    assert.ok(past, "past-cycle opposition favourability reads Opp. fav");
+    assert.ok(past[3].text.startsWith("PM fav"), "past-cycle PM favourability keeps its label");
     assert.ok(Math.abs(past[1].top - past[0].top) <= 1, "past-cycle approvals share the PPM row");
     assert.ok(Math.abs(past[2].top - past[0].top) <= 1, "past-cycle opposition approval shares the PPM row");
     assert.ok(past[3].top > past[0].top, "past-cycle PM favourability moves to the second row");
