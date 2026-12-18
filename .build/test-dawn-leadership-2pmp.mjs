@@ -115,6 +115,14 @@ try {
     assert.match(currentDesktop[0].text, /Two-PM preferred/, `${width}px: 2PMP is labelled inside the first column`);
     assert.match(currentDesktop[0].text, /47 – 53/, `${width}px: the 47–53 reading stays in the first column`);
     assert.ok(currentDesktop[0].second > currentDesktop[0].top, `${width}px: 2PMP sits beneath the three-way figures`);
+    for (const [index, label] of ["PM appr.", "Opp. appr.", "Hanson appr.", "PM fav.", "Opp. fav.", "Hanson fav."].entries()) {
+      assert.ok(currentDesktop[index + 1].text.startsWith(label), `${width}px: ${label} is explicitly named on desktop; got ${currentDesktop[index + 1].text}`);
+    }
+    const proportions = await page.$eval('tr.poll[data-poll="newspoll-2026-12-10"]', (row) => ({
+      date: row.querySelector(".date").getBoundingClientRect().width,
+      ppm: row.querySelector("td.other-cell").getBoundingClientRect().width,
+    }));
+    assert.ok(proportions.date < proportions.ppm, `${width}px: the enlarged preferred-PM column is wider than fieldwork`);
     assert.ok(currentDesktop.slice(1).every((c) => !c.text.includes("Two-PM preferred")), `${width}px: no rating column contains the second PPM contest`);
     const desktopHeaders = await page.$$eval("#list .measure-head", (els) => els.map((el) => el.textContent));
     assert.ok(desktopHeaders.every((s) => !s.includes("Two-PM preferred")), `${width}px: no separate 2PMP column header`);
