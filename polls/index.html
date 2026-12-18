@@ -630,9 +630,71 @@ function fillCycles(){
   cycleSelect.value=CYCLE;cycleWording();
 }
 function cycleSourceYear(id){return id;}
+/* one poll, one record. A past term's polls arrive as separate facet lists (voting intention, leaders,
+   direction, demographic cuts), so a wave's fieldwork, release, sample and links lived only on whichever list
+   recorded them. Every row of a wave now reads one merged record: a wave is a house (under its aliases) and a
+   fieldwork end, and a facet row dated inside exactly one of the house's voting-intention fieldworks joins that
+   wave too. A row whose own fieldwork start contradicts the wave's is a different survey ending the same day
+   (Roy Morgan's confidence rating, a pooled quarter's demographic cut) and stays its own record. A facet that
+   states its own sample or publication date keeps it: a wave's leader ratings can be printed the day after its
+   voting intention, or on a different base; those differences are listed on rows.differ. */
+const WAVE_META=['c','pub','fieldStart','fieldEnd','releaseUrl','methodUrl','methodMode','methodSampling','methodWeighting',
+  'methodTier','methodModeTier','methodSamplingTier','methodWeightingTier','n','se','b','ns'];
+function coupleWaves(rows,alias={},span=null){
+  const isVi=r=>!!(r.p&&Object.values(r.p).some(v=>v!=null)),startOf=r=>r.start||r.fieldStart||null,
+    houseOf=h=>alias[h]||h,byHouse=new Map(),coupled=new Map(),apart=[],differ=[];
+  for(const r of rows){if(r.conf||!r.h)continue;const h=houseOf(r.h);if(!byHouse.has(h))byHouse.set(h,[]);byHouse.get(h).push(r)}
+  const join=(r,a)=>{if(!coupled.has(a))coupled.set(a,[a]);if(r!==a&&!coupled.get(a).includes(r))coupled.get(a).push(r)};
+  for(const rs of byHouse.values()){
+    const vi=rs.filter(isVi),lone=new Map();
+    for(const r of rs){
+      if(isVi(r))continue;
+      let m=vi.filter(v=>v.d===r.d);
+      /* otherwise the fieldworks must overlap with nothing stated against it: a date-only row dated inside one
+         fieldwork, a fieldwork that holds a date-only poll's date, or two stating the same start whose ends are
+         recorded up to two days apart (listed on rows.differ). Two stated, different starts are two surveys. */
+      if(!m.length)m=vi.filter(v=>{const rs=startOf(r),vs=startOf(v);
+        return rs&&vs?rs===vs&&Math.abs(Date.parse(v.d)-Date.parse(r.d))<=2*864e5:rs?rs<=v.d&&v.d<=r.d:vs?vs<=r.d&&r.d<=v.d:false});
+      if(m.length!==1){if(!m.length){const key=r.d;if(!lone.has(key))lone.set(key,[]);lone.get(key).push(r)}continue}
+      const a=m[0];
+      if(startOf(r)&&startOf(a)&&startOf(r)!==startOf(a)){apart.push([r,a]);continue}
+      join(r,a);
+    }
+    /* facet rows with no voting intention that share a house and a date are one wave among themselves */
+    for(const group of lone.values()){
+      if(group.length<2)continue;
+      const a=group.slice().sort((x,y)=>WAVE_META.filter(f=>y[f]!=null).length-WAVE_META.filter(f=>x[f]!=null).length)[0];
+      for(const r of group){
+        if(r===a)continue;
+        if(startOf(r)&&startOf(a)&&startOf(r)!==startOf(a)){apart.push([r,a]);continue}
+        join(r,a);
+      }
+    }
+  }
+  for(const [a,members] of coupled){
+    const merged={},start=startOf(a)||members.map(startOf).find(Boolean)||null,links=[],sources=[];
+    for(const f of WAVE_META)for(const r of members)if(r[f]!=null){merged[f]=r[f];break}
+    for(const r of members){
+      for(const l of r.links||[])if(l.href&&!links.some(x=>x.href===l.href))links.push(l);
+      for(const x of r.sources||[])if(!sources.some(y=>y.url===x.url&&y.label===x.label))sources.push(x);
+    }
+    for(const r of members){
+      for(const f of ['n','pub'])if(r[f]!=null&&merged[f]!=null&&String(r[f])!==String(merged[f]))differ.push({wave:a.k,row:r.k,field:f,own:r[f],wave_value:merged[f]});
+      for(const f of WAVE_META)if(r[f]==null&&merged[f]!=null)r[f]=merged[f];
+      if(!startOf(r)&&start){r.start=start;if(r.fieldStart==null)r.fieldStart=start}
+      if(r.d!==a.d){if(r.start&&r.start===start)differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d});r.fieldEnd=r.fieldEnd||a.d}
+      if(r.f==null)r.f=start&&span?span(start,a.d):a.f??null;
+      if(links.length)r.links=links.slice();
+      if(sources.length)r.sources=sources.slice();
+      r.wave=a.k;
+    }
+  }
+  rows.apart=apart;rows.differ=differ;
+  return rows;
+}
 function mapHistory(source,cycle){
   const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
-    houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
+    houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan','Morgan Gallup':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
     waveKey=(house,date)=>(houseAlias[house]||house)+'|'+date,
     fieldSpan=(start,end)=>{
       if(!start)return null;
@@ -733,7 +795,7 @@ function mapHistory(source,cycle){
         if(Object.keys(values).length===1){const [group,v]=Object.entries(values)[0];Object.assign(groups,{name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:PK.map(k=>v[k].g)}]})}
         dem[dim]=groups;
       }
-      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,
+      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,...(w.start?{start:w.start}:{}),
         ...(links.length?{links}:{}),
         f:fieldSpan(start,w.date),n:w.sample,pub:w.published??meta?.pub??null,
         ...(w.sources.length?{sources:w.sources}:{}),
@@ -741,7 +803,7 @@ function mapHistory(source,cycle){
         dem,cycle:cycleYear});
     }
   }
-  return rows;
+  return coupleWaves(rows,houseAlias,fieldSpan);
 }
 const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY):HISTORY;
 

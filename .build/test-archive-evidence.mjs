@@ -14,7 +14,7 @@ const source = readJson(".build/newtracker/assets/cycle-source.json");
 const dawn = readJson(".build/newtracker/assets/dawn-polls.json");
 const rawWaves = readJson("data/group-history-waves.json");
 const productionPk = vm.runInNewContext(template.match(/const PK=(\[[^\]]+\])/)[1]);
-const mapper = template.slice(template.indexOf("function mapHistory("), template.indexOf("const archiveRows="));
+const mapper = template.slice(template.indexOf("const WAVE_META="), template.indexOf("const archiveRows="));
 const history = vm.runInNewContext(`
   const PK=${JSON.stringify(productionPk)}, MONF=${JSON.stringify(Array.from({length: 12}, (_, i) => "month" + (i + 1)))},
     cycleSourceYear=id=>id,
