@@ -2273,7 +2273,7 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 /* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
-   React only at the real end, without fighting a mid-panel scroll or adding a second snap animation. */
+   React only at the real end, and suspend native snap for one return so Safari cannot scroll it again. */
 const finalBounce={touches:0,returning:false};
 function bounceFinal(){
   const last=$('main>#tpp:last-child');
@@ -2282,7 +2282,10 @@ function bounceFinal(){
   if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
   if(finalBounce.touches||finalBounce.returning||scrollY<max-2||!matchMedia('(pointer:coarse)').matches)return;
   finalBounce.returning=true;
+  const snap=root.style.scrollSnapType;
+  root.style.scrollSnapType='none';
   scrollTo({top,behavior:'auto'});
+  requestAnimationFrame(()=>{root.style.scrollSnapType=snap;finalBounce.returning=false});
 }
 addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
 addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});

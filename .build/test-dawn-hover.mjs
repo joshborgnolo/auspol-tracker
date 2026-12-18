@@ -419,22 +419,26 @@ try {
       try {
         Object.defineProperty(window, "scrollY", { configurable: true, get: () => window.__testScrollY });
         window.scrollTo = (options) => calls.push(options);
+        const snapBefore = document.documentElement.style.scrollSnapType;
         window.__testScrollY = top + 40;
         dispatchEvent(new Event("scroll"));
-        const interior = calls.slice();
+        const interior = calls.slice(), snapInside = document.documentElement.style.scrollSnapType;
         window.__testScrollY = max;
         dispatchEvent(new Event("scroll"));
-        const bottom = calls.slice();
+        const bottom = calls.slice(), snapDuring = document.documentElement.style.scrollSnapType;
         window.__testScrollY = top;
         dispatchEvent(new Event("scroll"));
-        return { interior, bottom };
+        return { interior, bottom, snapBefore, snapInside, snapDuring };
       } finally {
         Object.defineProperty(window, "scrollY", descriptor);
         window.scrollTo = nativeScrollTo;
       }
     }, { top, max });
     assert.deepEqual(result.interior, [], `${expanded ? "expanded" : "default"} interior scroll leaves the helper inactive`);
+    assert.equal(result.snapInside, result.snapBefore, `${expanded ? "expanded" : "default"} interior does not alter native snapping`);
     assert.deepEqual(result.bottom, [{ top, behavior: "auto" }], `${expanded ? "expanded" : "default"} bottom causes one immediate return to the top`);
+    assert.equal(result.snapDuring, "none", `${expanded ? "expanded" : "default"} native snap cannot repeat the return`);
+    await page.waitForFunction(() => !document.documentElement.style.scrollSnapType);
   };
   await expectFinalBounce(false);
   await page.click("#cmp-ext");
