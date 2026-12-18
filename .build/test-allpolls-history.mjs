@@ -337,6 +337,7 @@ try {
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference flows at last election", "the implied Coalition subtitle names the election's flows");
+  assert(await page.$$eval("#list td.value .f > i", (els) => els.every((e) => e.textContent === "lean" || e.textContent === "house")), "no v L/NP or v ON label remains in the figure rows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "the Coalition");
   assert.equal(rivalStyle.color, "rgb(42, 92, 180)", "the phone rival name takes the Coalition colour");
