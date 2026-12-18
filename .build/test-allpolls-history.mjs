@@ -337,6 +337,7 @@ try {
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference flows at last election", "the implied Coalition subtitle names the election's flows");
+  assert(await page.$$eval("#list td.value .f > i", (els) => els.every((e) => e.textContent === "lean" || e.textContent === "house")), "no v L/NP or v ON label remains in the figure rows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "the Coalition");
   assert.equal(rivalStyle.color, "rgb(42, 92, 180)", "the phone rival name takes the Coalition colour");
@@ -384,7 +385,25 @@ try {
   assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor v", "wide screens keep the short contest prefix");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "Coalition", "wide screens keep Coalition without the article");
   assert(await page.$eval(".rival-pick", (e) => e.hidden), "the wide two-contest layout has no rival switch");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated using preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
+  assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
+  assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => {
+    if (!/^published /.test(e.textContent)) return true;
+    const dashes = [...e.closest(".readout.tp-pair").children].filter((x) => x.classList.contains("tp-dash"));
+    return dashes.length === 2 && dashes.every((d) => {
+      const a = dashes[0].getBoundingClientRect(), b = d.getBoundingClientRect();
+      return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
+    });
+  })), "main and published en dashes line up on the same desktop centre line");
+  for (const facet of ["direction", "leaders"]) {
+    await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
+    await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
+    assert(await page.$$eval("#list td.value .readout > em", (els) => els.length > 0 && els.every((e) => {
+      if (!/^±/.test(e.textContent)) return false;
+      const group = e.closest(".readout").getBoundingClientRect(), own = e.getBoundingClientRect();
+      return Math.abs(group.left + group.width / 2 - own.left - own.width / 2) < 0.75;
+    })), `${facet}: each margin shares its figure group's centre line`);
+  }
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
