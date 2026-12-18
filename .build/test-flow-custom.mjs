@@ -133,6 +133,20 @@ try {
   await page.$eval("#fp-lnp-on", (el) => el.focus());
   eq(await page.evaluate(() => scrollY), keyboardY, "moving between editable figures does not move the document");
   eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), keyboardSnap, "the new focus also leaves snap enabled");
+  const checkFocusOutline = async () => {
+    const ring = await page.evaluate(() => {
+      const input = document.activeElement, rect = input.getBoundingClientRect(), style = getComputedStyle(input);
+      const pct = input.parentElement.querySelector("span[aria-hidden]").getBoundingClientRect();
+      const width = parseFloat(style.outlineWidth), offset = parseFloat(style.outlineOffset);
+      return { width, offset, style: style.outlineStyle, inputRight: rect.right,
+        outlineRight: rect.right + offset + width / 2, percentLeft: pct.left };
+    });
+    eq(ring.width, 1, "the selected number takes the requested 1px outline");
+    eq(ring.offset, -2, "the outline sits inside the selected number's own box");
+    eq(ring.style, "solid", "focus stays an unmistakable solid indicator");
+    ok(ring.outlineRight < ring.inputRight && ring.outlineRight <= ring.percentLeft, `the inset outline cannot cross the percent glyph: ${JSON.stringify(ring)}`);
+  };
+  await checkFocusOutline();
   const audit = (groups) => page.evaluate((expected) => {
     const partyVar = { alp: "--alp", grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
     const expectedColour = (party) => {
@@ -280,6 +294,8 @@ try {
   eq(await page.evaluate(() => new URL(location.href).searchParams.get("flows")), beforeInvertUrl, "inverting one contest preserves the other's flows and restores its address");
   await page.setViewport({ width: 390, height: 844 });
   checkAudit(await audit(["grn", "lnp", "oth"]), 390);
+  await page.$eval("#fp-on-oth", (el) => el.focus());
+  await checkFocusOutline();
   await page.click("#flow-invert");
   eq((await copyState("on")).inverted, true, "One Nation is inverted before the reset check");
   await page.click('#flow-pop .fp-foot [data-flow-reset]');
