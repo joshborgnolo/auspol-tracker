@@ -346,12 +346,12 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .flow-mine button,.flow-tag button{position:relative;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .flow-mine button::before,.flow-tag button::before{content:"";position:absolute;inset:-14px -8px}
 .flow-tag{font-weight:500;color:var(--ink2);border:1px solid var(--rule2);border-radius:99px;padding:2px 10px}
-.flow-pop{margin:10px 0 0;max-width:30rem;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 32px rgb(20 10 40/.12);padding:10px 12px 8px}
+.flow .hd{position:relative}
+.flow-pop{position:absolute;z-index:4;top:100%;inset-inline-start:0;width:min(30rem,100%);margin:10px 0 0;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 32px rgb(20 10 40/.12);padding:10px 12px 8px}
 .flow-pop[hidden]{display:none}
 .fp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .fp-top h3{margin:6px 0 0;font:600 14px/1.3 var(--sans);color:var(--ink)}
 .fp-x{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;border:0;background:none;color:var(--mute);font:400 24px/1 var(--sans);cursor:pointer}
-.fp-c{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
 .fp-contest{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0;border:0;border-radius:0;background:none;color:var(--lnp);font:500 13.5px/1.3 var(--sans);white-space:nowrap;cursor:pointer}
 .fp-contest[data-r=on]{color:var(--on)}
 .fp-contest span[aria-hidden]{color:var(--mute);font-weight:400}
@@ -563,10 +563,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <header class="hd">
       <h2 id="flows-h">{{flowsHead}}</h2>
       <p class="dek" id="flow-dek"><span id="flow-dek-t">% of the vote received by Labor versus the Coalition after preferences are distributed under</span> <button type="button" class="flow-edit" id="flow-edit" aria-expanded="false" aria-controls="flow-pop" aria-haspopup="dialog">preference-flow assumptions</button></p>
-      <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
       <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden>
-        <div class="fp-top"><h3 id="flow-pop-h">Share of each party’s preferences reaching Labor</h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
-        <div class="fp-c" role="group" aria-label="Contest"><span>Labor versus</span> <button type="button" class="fp-contest" id="flow-pop-contest" role="switch" aria-checked="false" aria-label="Labor versus the Coalition" data-r="lnp"><span data-flow-contest-name>the Coalition</span> <span aria-hidden="true">⇄</span></button></div>
+        <div class="fp-top"><h3 id="flow-pop-h">Share of preferences from <span id="flow-pop-sources">the Greens, One Nation, and others</span> reaching Labor versus <button type="button" class="fp-contest" id="flow-pop-contest" role="switch" aria-checked="false" aria-label="Labor versus the Coalition" data-r="lnp"><span data-flow-contest-name>the Coalition</span> <span aria-hidden="true">⇄</span></button></h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
+        <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
         <div id="flow-rows"></div>
         <p class="fp-note" id="flow-pop-note"></p>
         <div class="fp-foot"><button type="button" data-flow-reset>Reset to the site’s flows</button><button type="button" class="fp-done" id="flow-pop-done">Done</button></div>
@@ -2242,6 +2241,7 @@ function flowPanel(){
   button.setAttribute('aria-checked',String(c==='on'));
   button.setAttribute('aria-label','Labor versus '+label);
   button.querySelector('[data-flow-contest-name]').textContent=label;
+  $('#flow-pop-sources').textContent=c==='lnp'?'the Greens, One Nation, and others':'the Coalition, the Greens, and others';
   fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
     return `<div class="fp-row" data-k="${k}"><label for="${id}">${FP_LAB[k]}</label><span class="fp-n"><input type="number" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to Labor, percent"><span aria-hidden="true">%</span></span><input type="range" id="${id}" min="0" max="100" step="1" value="${v}" aria-valuetext="${v}% to Labor"><span class="fp-def">${fpDef(c,k)}</span></div>`}).join('');
   $('#flow-pop-note').textContent=c==='lnp'?'Against the Coalition: where the Greens’, One Nation’s and others’ preferences end up.':'Against One Nation: where the Coalition’s, the Greens’ and others’ preferences end up. No election has counted this pair.';

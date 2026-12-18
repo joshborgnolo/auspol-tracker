@@ -134,17 +134,18 @@ try {
   await page.click("#flow-margin-head .rival-toggle");
   await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.r === "lnp");
   await checkPhone("lnp");
+  const phoneSankeyHeight = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().height);
 
   await page.click("#flow-edit");
   await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
-  const checkPanel = async (expected) => {
+  const checkPanel = async (expected, custom = false) => {
     const s = await page.evaluate(() => {
       const button = document.querySelector("#flow-pop-contest"), style = getComputedStyle(button), text = (el) => el.textContent.replace(/\s+/g, " ").trim();
       const probe = document.createElement("span");
       probe.style.color = `var(--${button.dataset.r})`; document.body.append(probe);
       const partyColor = getComputedStyle(probe).color; probe.remove();
       return {
-        text: text(document.querySelector(".fp-c")), name: text(button.querySelector("[data-flow-contest-name]")),
+        text: text(document.querySelector("#flow-pop-h")), name: text(button.querySelector("[data-flow-contest-name]")),
         checked: button.getAttribute("aria-checked"), aria: button.getAttribute("aria-label"),
         rows: [...document.querySelectorAll("#flow-rows .fp-row")].map((row) => row.dataset.k),
         background: style.backgroundColor, radius: style.borderRadius, border: style.borderWidth,
@@ -153,7 +154,8 @@ try {
       };
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
-    assert.equal(s.text, `Labor versus ${name} ⇄`, "the custom-flow panel uses the polls table's inline contest wording");
+    const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Coalition, the Greens, and others";
+    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name} ⇄`, "the title names the flow sources and contest in one sentence");
     assert.equal(s.name, name, "the panel switch names only the current rival");
     assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
     assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");
@@ -164,9 +166,16 @@ try {
     assert.deepEqual(s.font, ["13.5px", "500"], "the panel switch matches the polls table's compact type");
     assert.equal(s.dot, "none", "the panel switch has no party dot");
     assert.equal(s.color, s.partyColor, "the panel switch takes the current party's colour");
-    await checkPhone(expected);
+    const height = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().height);
+    assert.ok(height >= phoneSankeyHeight - 0.1, `the settings panel does not compress the phone Sankey: ${height} vs ${phoneSankeyHeight}`);
+    if (!custom) await checkPhone(expected);
   };
   await checkPanel("lnp");
+  await page.$eval("#fp-lnp-grn", (el) => { el.value = Math.max(0, Number(el.value) - 1); el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await checkPanel("lnp", true);
+  await page.$eval("#flow-pop .fp-foot [data-flow-reset]", (el) => el.click());
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await page.click("#flow-pop-contest");
   await checkPanel("on");
   await page.click("#flow-pop-contest");
@@ -186,6 +195,14 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#flow-svg-lnp .big2").length === 2 && document.querySelectorAll("#flow-svg-on .big2").length === 2);
   assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation"], "fresh desktop Sankeys retain both static figure headings after drawing");
   assert.equal(await page.$$eval(".rival-toggle, #flow-ctl, #rival-toggle", (els) => els.length), 0, "fresh desktop contains neither an opponent switch nor the old pill");
+  const beforePanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
+  await page.click("#flow-edit");
+  await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
+  await page.$eval("#fp-lnp-grn", (el) => { el.value = Math.max(0, Number(el.value) - 1); el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const afterPanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
+  afterPanel.forEach((height, i) => assert.ok(height >= beforePanel[i] - 0.1, `the flow panel does not compress desktop Sankey ${i + 1}`));
+  await page.click("#flow-pop-done");
   assert.deepEqual(errors, [], "no page errors during phone/desktop opponent switches and redraws");
   console.log(`PASS: phone inline Coalition ⇄ / One Nation ⇄ switch drives the model lead, Sankey, 2PP and keys; desktop keeps two static pair headings (Coalition ${coalition.margin}, One Nation ${oneNation.margin})`);
 } finally {
