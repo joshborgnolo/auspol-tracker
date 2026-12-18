@@ -43,7 +43,7 @@ try {
 
     const initial = await read();
     await choose("hero-grp-sel", "Retired");
-    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, initial.hero[0].figure);
+    await page.waitForFunction(() => !document.getElementById("pv").classList.contains("live"), { timeout: 5000 });
     const heroRetired = await read();
     assert.notDeepEqual(heroRetired.hero, initial.hero, `${width}px: the hero selector changes the hero's model`);
     assert.deepEqual(heroRetired.chart, initial.chart, `${width}px: that choice leaves the chart pane's series alone`);
@@ -99,7 +99,6 @@ try {
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
     await choose("hero-grp-sel", "Gen Z");
-    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, chartWomen.hero[0].figure);
     await page.waitForFunction(() => !document.getElementById("pv").classList.contains("live"));
     const genZ = await read();
     const menuStyle = await page.evaluate(async () => {
