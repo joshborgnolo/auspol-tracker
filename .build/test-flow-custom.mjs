@@ -8,12 +8,16 @@
      calculation;
    - a hand-checked case on a small made-up week and poll;
    - the address round-trips and refuses what it cannot read;
-   - the page carries the control, the panel and the inlined script. */
+   - the page carries the control, the panel and the inlined script;
+   - its three party-coloured fields stay on one line and edit in place. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = vm.createContext({});
@@ -95,6 +99,82 @@ ok(/<button type="button" class="flow-edit" id="flow-edit" aria-expanded="false"
 ok(/id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden/.test(html), "the panel is a labelled dialog, shut at first");
 ok(html.includes('id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button>'), "'Using your assumptions · Reset' under the headline");
 ok(html.includes('id="tpp-mine" hidden>Custom flows · <button type="button" data-flow-reset>Reset</button>'), "the chart says when its flows are custom");
-ok(/\.fp-row input\[type=range\]\{[^}]*height:44px/.test(html) && /\.fp-x\{[^}]*width:44px;height:44px/.test(html), "44px targets in the panel");
+ok(!html.includes('<input type="range"'), "the flow panel carries no sliders");
+ok(/#flow-rows\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html), "the three flow figures share one grid row");
+ok(/\.fp-row input\[type=number\]\{[^}]*min-height:64px/.test(html) && /\.fp-x\{[^}]*width:44px;height:44px/.test(html), "the big number inputs and close button keep full-size targets");
+
+const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let file = new URL(req.url, "http://localhost").pathname;
+  if (file.endsWith("/")) file += "index.html";
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(full)] || "application/octet-stream");
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
+try {
+  const page = await browser.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "domcontentloaded" });
+  await page.click("#flow-edit");
+  await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
+  eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
+  const audit = (groups) => page.evaluate((expected) => {
+    const partyVar = { grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
+    const rows = [...document.querySelectorAll("#flow-rows .fp-row")].map((row) => {
+      const input = row.querySelector("input[type=number]"), label = row.querySelector("label"), rect = input.getBoundingClientRect();
+      const probe = document.createElement("span");
+      probe.style.color = `var(${partyVar[row.dataset.party]})`;
+      probe.style.display = "none";
+      row.append(probe);
+      const partyColour = getComputedStyle(probe).color;
+      probe.remove();
+      return { key: row.dataset.k, label: label.textContent, labelFor: label.htmlFor, inputId: input.id,
+        inputColour: getComputedStyle(input).color, labelColour: getComputedStyle(label).color, partyColour,
+        fontSize: parseFloat(getComputedStyle(input).fontSize), height: rect.height, top: rect.top, left: rect.left,
+        overflow: row.scrollWidth > row.clientWidth, labelled: input.getAttribute("aria-label") };
+    });
+    const pop = document.querySelector("#flow-pop").getBoundingClientRect();
+    return { rows, expected, rangeCount: document.querySelectorAll("#flow-pop input[type=range]").length,
+      panelRight: pop.right, viewport: innerWidth, documentWidth: document.documentElement.scrollWidth };
+  }, groups);
+  const checkAudit = (a, width) => {
+    eq(a.rangeCount, 0, `${width}px: no slider survives`);
+    eq(a.rows.length, 3, `${width}px: exactly three preference figures`);
+    eq(a.rows.map((r) => r.key).join(","), a.expected.join(","), `${width}px: the contest's three sources`);
+    ok(a.rows.every((r) => r.fontSize >= 32 && r.height >= 64), `${width}px: large editable digits and touch targets`);
+    ok(a.rows.every((r) => r.inputColour === r.partyColour && r.labelColour === r.partyColour), `${width}px: each figure and label uses its source party's colour`);
+    ok(a.rows.every((r) => r.labelFor === r.inputId && r.labelled), `${width}px: every input keeps its accessible party label`);
+    ok(a.rows.every((r) => Math.abs(r.top - a.rows[0].top) < 1), `${width}px: all three figures sit on one line`);
+    ok(a.rows.every((r, i) => !i || r.left > a.rows[i - 1].left), `${width}px: the figures read left to right`);
+    ok(a.rows.every((r) => !r.overflow), `${width}px: no editor overflows its cell`);
+    ok(a.panelRight <= width && a.documentWidth <= width, `${width}px: the panel and document do not overflow`);
+  };
+  checkAudit(await audit(["grn", "on", "oth"]), 1280);
+  await page.$eval("#fp-lnp-grn", (el) => { el.focus(); el.value = ""; });
+  await page.keyboard.type("55.5");
+  await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.startsWith("lnp:55.5"));
+  eq(await page.$eval("#flow-mine", (el) => el.hidden), false, "editing a big digit marks the flows as mine");
+  await page.click("#flow-pop-contest");
+  checkAudit(await audit(["lnp", "grn", "oth"]), 1280);
+  await page.$eval("#fp-on-lnp", (el) => { el.focus(); el.value = ""; });
+  await page.keyboard.type("44.4");
+  await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.includes("on:44.4"));
+  await page.setViewport({ width: 390, height: 844 });
+  checkAudit(await audit(["lnp", "grn", "oth"]), 390);
+  await page.click("#flow-pop .fp-foot [data-flow-reset]");
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has("flows"));
+  eq(await page.$eval("#flow-mine", (el) => el.hidden), true, "reset returns to the site's flows");
+  await page.click("#flow-pop-contest");
+  checkAudit(await audit(["grn", "on", "oth"]), 390);
+  eq(errors.length, 0, "the flow panel runs without page errors");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
 
 console.log(`test-flow-custom: ${checks} checks passed`);
