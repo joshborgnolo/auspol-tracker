@@ -95,11 +95,6 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    taller than the screen scrolls freely inside it: a lazy swipe was spent on the blank strip at its foot.
    The panels clip with overflow:clip: hidden would make each a scroller, which keeps .snap to itself */
 .snap{position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-/* There is no next panel after the homepage's 2PP chart, so its snap area spans the whole panel: Safari may scroll
-   through the toolbar extension to the foot instead of pulling those final pixels back to the top. The bottom
-   marker is a second resting place for short screens, where auto-height panels use whole-box snapping. */
-main>#tpp:last-child>.snap{height:100%}
-main>#tpp:last-child>.snap-end{display:block;top:auto;bottom:0;height:1px;scroll-snap-align:end}
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 .wash{position:absolute;inset:0}
@@ -1263,6 +1258,22 @@ function onScroll(){
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
+/* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
+   Return as soon as the released scroll starts down that lane, without fighting a finger still dragging. */
+const finalBounce={touches:0,returning:false};
+function bounceFinal(){
+  const last=$('#tpp');
+  if(!last)return;
+  const top=last.offsetTop;
+  if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
+  if(finalBounce.touches||finalBounce.returning||scrollY<=top+2||!matchMedia('(pointer:coarse)').matches)return;
+  finalBounce.returning=true;
+  scrollTo({top,behavior:reduce?'auto':'smooth'});
+}
+addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
+addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});
+addEventListener('touchcancel',()=>{finalBounce.touches=0},{passive:true});
+addEventListener('scroll',bounceFinal,{passive:true});
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
