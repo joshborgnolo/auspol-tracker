@@ -1373,7 +1373,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     tax: taxData(tax),
     debt: debtData(debt, spend.fiscal),
     spend: spendData(spend, SPEND_BREAK),
-    asOf, election, terms, events: econEvents(base.events),
+    asOf, election, nextElection: base.nextElection, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },

@@ -21,7 +21,17 @@ const server = http.createServer((req, res) => {
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
     res.setHeader("Content-Type", types[path.extname(file)] || "application/octet-stream");
-    fs.createReadStream(file).pipe(res);
+    if (file.endsWith("economy/index.html")) {
+      /* Exercise the real renderer through its block-local window selector, only in this fixture. */
+      res.end(fs.readFileSync(file, "utf8").replace("paintBandKeys();", `paintBandKeys();
+      window.__econSceneAt = (id, kind) => {
+        const before = WIN;
+        WIN = winZoom(WIN, kind);
+        const scene = ecScene(specs[id](), false);
+        WIN = before;
+        return { id, start: scene.x0, end: scene.x1, names: scene.ends.map(e => e.abbr), latest: Math.max(...scene.lines.flatMap(line => line.pts.map(p => p.x))), now: NOWX, deadline: isoX(DATA.nextElection.date) };
+      };`));
+    } else fs.createReadStream(file).pipe(res);
   } catch { res.writeHead(400); res.end(); }
 });
 server.listen(0, "127.0.0.1");
@@ -68,7 +78,7 @@ try {
     await page.click('#living-view [data-v="actual"]');
     await page.waitForFunction(() => document.querySelector("#living-src").textContent.includes("June quarter 2012 = 100"));
     assert.match(await page.$eval("#living-h", element => element.textContent), /nominal Wage Price Index/);
-    assert.match(await page.$eval("#living-reads", element => element.textContent), /163\.9/); checks += 2;
+    assert.match(await page.$eval("#living-table", element => element.textContent), /163\.9/); checks += 2;
 
     await choose("living", "gdpFy", () => document.querySelector("#living-h").textContent.includes("Real GDP grew"));
     const gdp = await page.evaluate(() => ({ head: document.querySelector("#living-h").textContent, note: document.querySelector("#living-src").textContent, width: document.documentElement.scrollWidth }));
@@ -97,6 +107,61 @@ try {
     assert.match(treasuryDollars.note, /printed AUD \$m|shown here in \$ billions/);
     assert.ok(treasuryDollars.width <= width, `Treasury dollar debt causes horizontal overflow at ${width}`); checks += 3;
 
+    const legends = await page.evaluate(() => ['consumers', 'inflation', 'living', 'jobs', 'businesses', 'population', 'prices', 'housing', 'tax', 'spend', 'debt'].map(id => {
+      const key = document.querySelector(`#${id}-reads`), fig = document.querySelector(`#${id}-fig`);
+      return {
+        id, below: key.getBoundingClientRect().top >= fig.getBoundingClientRect().bottom,
+        wraps: getComputedStyle(key).flexWrap === 'wrap',
+        names: [...key.querySelectorAll('.full, .ab, b, small')].map(el => el.textContent),
+        shortKeys: [...key.children].filter(el => el.tagName !== 'SELECT').every(el => el.querySelector('i')),
+        explanatoryNotes: [...key.querySelectorAll('.cy-pick option')].map(el => el.value),
+      };
+    }));
+    for (const legend of legends) {
+      assert.ok(legend.below, `${legend.id}: legend follows the chart at ${width}px`);
+      assert.ok(legend.wraps, `${legend.id}: legend wraps at ${width}px`);
+      assert.deepEqual(legend.names, [], `${legend.id}: legend omits duplicate value/date cards`);
+      assert.ok(legend.shortKeys, `${legend.id}: every legend item has a marker`);
+      assert.ok(await page.$eval(`#${legend.id}-reads`, el => getComputedStyle(el).flexWrap === 'wrap'));
+      checks += 4;
+    }
+    await page.click('#population [data-w="6"]');
+    const chartIds = legends.map(({ id }) => id);
+    const sixMonths = await page.evaluate((ids) => ({
+      selected: document.querySelector('#population [data-w="6"]').getAttribute('aria-checked'),
+      out: ids.map(id => window.__econSceneAt(id, '6')),
+    }), chartIds);
+    assert.equal(sixMonths.selected, 'true');
+    const yearToNow = sixMonths.out[0].now;
+    for (const scene of sixMonths.out) {
+      assert.ok(scene.end <= yearToNow + 1e-6, `${scene.id}: six-month view does not enter future time`);
+      assert.ok(scene.end - scene.start <= .5 + 1e-6, `${scene.id}: six-month view stays six months wide`);
+      assert.ok(!scene.names.some(name => /Budget forecast/.test(name)), `${scene.id}: forecast labels stay outside this short view`);
+      checks += 3;
+    }
+    const currentTerms = await page.evaluate((ids) => {
+      const out = ids.map(id => window.__econSceneAt(id, 'term'));
+      const all = ids.map(id => window.__econSceneAt(id, 'all'));
+      return { out, all };
+    }, chartIds);
+    const nextElection = currentTerms.out[0].deadline;
+    for (const scene of currentTerms.out) {
+      assert.ok(scene.end <= nextElection + 1e-6, `${scene.id}: current term stops at the election deadline`);
+      checks++;
+    }
+    assert.ok(currentTerms.all.some(scene => scene.latest > nextElection), 'the all view keeps forecasts beyond the next election');
+    assert.ok(currentTerms.all.every(scene => scene.end >= scene.latest), 'each all-view scene includes its full projection');
+    checks += 2;
+
+    await page.click('#price-view [data-v="countries"]');
+    await page.waitForFunction(() => document.querySelectorAll('#prices-reads .cy-chip').length > 1);
+    const countryCount = await page.$$eval('#prices-reads .cy-chip', els => els.length);
+    await page.click('#prices-reads [data-c="nz"]');
+    assert.equal(await page.$$eval('#prices-reads .cy-chip', els => els.length), countryCount - 1, 'a legend country can be removed without its value card');
+    await page.select('#prices-reads .cy-pick', 'nz');
+    assert.equal(await page.$$eval('#prices-reads .cy-chip', els => els.length), countryCount, 'a legend country can be added again');
+    checks += 2;
+
     /* NOM outlook: click the actual measure switch, verify totals remain actual-only, then return
        to Growth for the two sourced overlay lanes and their per-source tooltip labels. */
     await page.click('#pop-view [data-v="sums"]');
@@ -105,13 +170,14 @@ try {
     assert.doesNotMatch(totals.reads, /ABS leading|Budget forecast/);
     assert.match(totals.head, /Australia’s population is/); checks += 2;
     await page.click('#pop-view [data-v="change"]');
-    await page.waitForFunction(() => document.querySelector('#pop-view [data-v="change"]').getAttribute('aria-checked') === 'true' && document.querySelector('#population-reads').textContent.includes('ABS leading indicator'));
+    await page.waitForFunction(() => document.querySelector('#pop-view [data-v="change"]').getAttribute('aria-checked') === 'true' && document.querySelector('#population-reads').textContent.includes('ABS leading'));
     const population = await page.evaluate(() => {
       const data = JSON.parse(document.querySelector('#dawn-data').textContent);
       const lanes = data.population.lanes;
       return {
         head: document.querySelector('#population-h').textContent,
-        reads: document.querySelector('#population-reads').textContent,
+        reads: [...document.querySelectorAll('#population-reads > span')].map(el => el.textContent.trim()),
+        legendDashes: document.querySelectorAll('#population-reads > span > i.dash').length,
         note: document.querySelector('#population-src').textContent,
         aria: document.querySelector('#population-svg').getAttribute('aria-label'),
         dashes: [...document.querySelectorAll('#population-svg path')].map(el => getComputedStyle(el).strokeDasharray).filter(value => value && value !== 'none'),
@@ -131,9 +197,8 @@ try {
     assert.equal(population.leading.basis[0].nomPeople, 254400);
     assert.equal(population.leading.basis[0].quarterlyNomPeople, 53930);
     assert.deepEqual(population.treasury.basis.map(row => row.denominatorThousands), [27614, 28012, 28364, 28700, 29036]);
-    assert.match(population.reads, /ABS leading indicator/);
-    assert.match(population.reads, /Treasury 2026–27 Budget forecast/);
-    assert.match(population.reads, /derived rate/);
+    assert.deepEqual(population.reads, ['All', 'Natural', 'Migration', 'ABS leading', 'Budget forecast'], 'population legend is a simple, accurate colour key');
+    assert.ok(population.legendDashes >= 2, 'dotted projections retain dashed legend markers');
     assert.match(population.note, /early ABS modelling, not an official NOM result/);
     assert.match(population.note, /53,930/);
     assert.match(population.note, /Budget forecasts, not targets/);

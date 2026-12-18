@@ -16,17 +16,12 @@
 :root{--cy0:#cf3a2f;--cy1:#7e52a8;--cy2:#10998d;--cy3:#b9770a;--cy4:#2a5cb4;--cy5:#b0306b;--cy6:#4f7d1f;--cy7:#7a5230}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}}
 :root[data-theme=dark]{--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}
-.cy-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;font:500 13px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.cy-chip{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0;border:0;border-radius:0;background:none;color:var(--ink2);font:500 13.5px/1.2 var(--sans);cursor:pointer}
 .cy-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
-.cy-chip b{font-variant-numeric:tabular-nums}
-.cy-chip small{color:var(--mute);font-size:12px}
 .cy-chip em{font-style:normal;color:var(--mute);font-size:14px;line-height:1}
-.cy-chip[disabled]{cursor:default;color:var(--ink);opacity:1}
+.cy-chip[disabled]{cursor:default;color:var(--ink2);opacity:1}
 .cy-pick{font:500 13px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 10px;max-width:11em}
-.ec-reads.keys-row{gap:6px 8px;align-items:center}
-.ec-reads.keys-row .cy-chip i{height:9px;width:9px;border-radius:50%}
-/* on a phone the countries keep to one row, swiped sideways, the menu first */
-@media(max-width:720px){.ec-reads.keys-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x pan-y}.ec-reads.keys-row>*{flex:none;order:1}.ec-reads.keys-row>.cy-pick{order:0}.ec-reads.keys-row::-webkit-scrollbar{display:none}}
+.ec-reads.keys-row{gap:6px 16px;align-items:center}
 /* three views in one row on a narrow phone */
 @media(max-width:420px){#price-view button{padding-left:9px;padding-right:9px;font-size:12.5px}}
 /* the public sector's own colour, on the housing chart */
@@ -48,33 +43,27 @@
 #living-view[hidden],#living-split[hidden]{display:none}
 @media (min-width:900px){.ecp .ctl{margin-top:16px}.ecp .fig{margin-top:8px}}
 #tax [data-win],#tax .ctl>button,#spend [data-win],#spend .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
-.ec-reads{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
-.ec-reads span{display:inline-flex;align-items:baseline;gap:6px}
-.ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
+.ecp>.ec-reads{order:1}
+.ecp>.keys{order:2}
+.ecp>.src,.ecp>.ec-about{order:3}
+.ecp>.sr{order:4}
+.ec-reads{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.ec-reads span{display:inline-flex;align-items:center;gap:6px}
+.ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c);flex:none}
 .ec-reads i.dash{background:linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px,var(--c) 7px 11px,transparent 11px)}
 .ec-reads i.rings{height:8px;border-radius:0;background:radial-gradient(circle,var(--bg) 1.6px,var(--c) 2.1px 3.5px,transparent 4px),linear-gradient(var(--c),var(--c)) 0 50%/100% 1.5px no-repeat}
-.ec-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-.ec-reads small{color:var(--mute);font-size:12px}
 .ec-keys{margin-top:6px}
 /* an event's sentence wraps, over the chart, on a card of its own */
 .ecp .tip.evw{white-space:normal;width:max-content;max-width:min(440px,100%);padding:7px 11px 8px;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;box-shadow:0 6px 22px rgb(0 0 0/.16);z-index:4}
-.ec-reads em{font-style:normal}.ec-reads em.ab{display:none}
+.ec-reads em{font-style:normal}
 .ec-about{display:none}
 @media(max-width:720px){
   .ecp{position:relative}
   .ec-about{display:inline-flex;align-self:flex-start;align-items:center;margin-top:4px;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .ecp .src{display:none}
   .ecp .src.open{display:block;position:absolute;left:0;right:0;bottom:34px;z-index:3;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--rule2);border-radius:12px;box-shadow:0 8px 28px rgb(0 0 0/.18);color:var(--ink2)}
-  .ec-reads.tri{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 10px;margin-top:6px}
-  .ec-reads.tri span{display:block;line-height:1.25;min-width:0}
-  .ec-reads.tri em.full{display:none}.ec-reads.tri em.ab{display:inline;font-size:12.5px}
-  .ec-reads.tri i{display:inline-block;vertical-align:middle;width:10px;margin-right:5px}
-  .ec-reads.tri em.ab::after{content:"";display:block}
-  .ec-reads.tri b{font-size:15px;margin-right:4px}
-  .ec-reads.tri small{font-size:10.5px;white-space:nowrap}
 }
-@media(max-width:360px){.ec-reads.tri small{white-space:normal}}
-@media(max-width:720px) and (min-height:601px) and (max-height:700px){[data-sec=economy] h2{font-size:22px;line-height:1.1}[data-sec=economy] .dek{margin-top:4px;font-size:13.5px;line-height:1.32}[data-sec=economy] .ctl{margin-top:8px}[data-sec=economy] .src{font-size:11.5px;line-height:1.3}[data-sec=economy] .fig{min-height:140px}.ec-reads{margin-top:5px;gap:1px 12px;font-size:12.5px}.ec-reads b{font-size:14px}}
+@media(max-width:720px) and (min-height:601px) and (max-height:700px){[data-sec=economy] h2{font-size:22px;line-height:1.1}[data-sec=economy] .dek{margin-top:4px;font-size:13.5px;line-height:1.32}[data-sec=economy] .ctl{margin-top:8px}[data-sec=economy] .src{font-size:11.5px;line-height:1.3}[data-sec=economy] .fig{min-height:140px}.ec-reads{margin-top:5px;gap:4px 12px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -328,8 +317,11 @@ const niceStep=(span,steps,most=6)=>steps.find(s=>span/s<=most)||steps[steps.len
 /* spec: {lanes, unit, neutral?, zero?, rbaFrom?, band?, dots:'conf'|'prints', ends:'names'|'values'} */
 function ecScene(spec,narrow){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
-  const lastX=Math.max(...spec.lanes.map(l=>l.line[l.line.length-1][0])),hasFc=spec.lanes.some(l=>l.fc!=null);
-  const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=spec.endAtData?(b>=NOWX?lastX+.02:Math.min(b,lastX+.02)):b>=NOWX?Math.max(NOWX,lastX)+.02:b;
+  const lastX=Math.max(...spec.lanes.map(l=>l.line[l.line.length-1][0])),hasFc=spec.lanes.some(l=>l.fc!=null),absNow=b>=NOWX;
+  let x1=WIN.kind==='all'&&absNow?Math.max(NOWX,lastX)+.02:spec.endAtData?Math.min(b,lastX+.02):b;
+  if(WIN.kind==='span'&&absNow)x1=Math.min(x1,NOWX);
+  if(WIN.kind==='term'&&(TERMS.find(t=>t.year===WIN.year)||CUR).current)x1=Math.min(x1,isoX(DATA.nextElection.date));
+  const x0=curOnly&&WIN.kind==='term'?ELX-.01:a;
   const U=UNIT[spec.unit],S={x0,x1,ys:5,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],tags:[],fmt:U.fmt,tick:U.tick};
   const dotsOn=span<=4.6;
   const seen=[];
@@ -420,11 +412,10 @@ function ecScene(spec,narrow){
 }
 
 /* ---------- reads: where each series stands, as printed ---------- */
-const lastOf=L=>L.line[L.line.length-1];
-const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
+const confRead=L=>`<span style="--c:${L.color}"><i></i><em>${esc(L.abbr||L.name)}</em></span>`;
 /* a financial-year line (L.fy) sits at its year's 1 July and is named 2025–26, not 2025 */
 const yrOf=(L,iso)=>L&&L.fy?iso.slice(0,4)+'–'+String(+iso.slice(0,4)+1).slice(2):String(iso).slice(0,4);
-const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):L.two?(L.observed??p[1]).toFixed(2)+'%':UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}${L.derived?' · derived rate':''}</small></span>`};
+const printRead=L=>`<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em>${esc(L.abbr||L.name)}</em></span>`;
 const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name+(L.derived?' (derived rate)':''),L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:L.two?p[1].toFixed(2)+'%':UNIT[unit].fmt(p[1]),L]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?yrOf(r[3],r[1]):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
 
 /* ---------- the charts ---------- */
@@ -565,30 +556,30 @@ const notes={
 const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
 /* each coloured country with its latest figure and when it was, removable; and the rest to add */
 const countryKeys=()=>{const rest=greyLanes().sort((a,b)=>a.name.localeCompare(b.name));
-  return litLanes().map(L=>{const iso=L.dates.at(-1);return `<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.ratio.fmt(lastOf(L)[1])}</b><small>${L.annual?iso.slice(0,4):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`}).join('')
+  return litLanes().map(L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.abbr||L.name)}${L.pick?'<em aria-hidden="true">×</em>':''}</button>`).join('')
     +(LIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const priceKeys=()=>{const all=rebased(),lit=priceLit(all),rest=all.filter(L=>!HPLIT.has(L.id)).sort((a,b)=>a.name.localeCompare(b.name));
   const gone=[...HPLIT.keys()].filter(id=>!all.some(L=>L.id===id)).map(id=>PRICES_ABROAD.find(L=>L.id===id));
-  const chip=(L,figure,pick)=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:var(--cy${HPLIT.get(L.id)})"${pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} ${figure}${pick?'<em aria-hidden="true">×</em>':''}</button>`;
-  return lit.map(L=>chip(L,`<b>${f1(lastOf(L)[1])}</b><small>${qtr(L.dates.at(-1))}</small>`,L.pick)).join('')
-    +gone.map(L=>chip(L,`<small>from ${qtr(L.dates[0])}</small>`,L.id!=='au')).join('')
+  const chip=(L,pick)=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:var(--cy${HPLIT.get(L.id)})"${pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.abbr||L.name)}${pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.map(L=>chip(L,L.pick)).join('')
+    +gone.map(L=>chip(L,L.id!=='au')).join('')
     +(HPLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const taxKeys=()=>{const all=taxAll(),lit=taxLit(all),rest=taxGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
-  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
-  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.abbr||L.name)}${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(printRead).join('')
     +(TAXLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const spendKeys=()=>{const all=spendAll(),lit=spendLit(all),rest=spendGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
-  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
-  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.abbr||L.name)}${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(printRead).join('')
     +(SPENDLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const debtKeys=()=>{const all=debtAll(),lit=debtLit(all),rest=debtGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
-  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
-  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.abbr||L.name)}${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(printRead).join('')
     +(DEBTLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
   spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,spendUnit(),iso=>yrOf(L,iso))).join('')
     /* the federal view's grey rule, keyed beside the line it is read against */
-    +(SPEND_V==='federal'&&DATA.spend.federalAvg?`<span style="--c:var(--mute)"><i class="dash"></i><em class="full">${esc(DATA.spend.federalAvg.label)}</em><em class="ab">${esc(DATA.spend.federalAvg.label.replace(/–\d\d/g,''))}</em> <b>${UNIT.pct.fmt(DATA.spend.federalAvg.v)}</b></span>`:''),
+    +(SPEND_V==='federal'&&DATA.spend.federalAvg?`<span style="--c:var(--mute)"><i class="dash"></i><em>${esc(DATA.spend.federalAvg.label)}</em></span>`:''),
   debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,debtUnit(),iso=>treasuryDebtOn()?yrOf(L,iso):iso.slice(0,4))).join(''),
   tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join(''),
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
