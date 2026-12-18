@@ -177,7 +177,8 @@ try {
     const cr = contest.getBoundingClientRect(), ir = invert.getBoundingClientRect();
     const controlRow = { left: cr.left, right: ir.right, rowLeft: row.left, rowRight: row.right,
       centre: (cr.top + cr.bottom) / 2, invertCentre: (ir.top + ir.bottom) / 2,
-      contestRight: cr.right, invertLeft: ir.left, invertHeight: ir.height, labelledBy: document.querySelector("#flow-pop").getAttribute("aria-labelledby") };
+      contestRight: cr.right, invertLeft: ir.left, invertHeight: ir.height, labelledBy: document.querySelector("#flow-pop").getAttribute("aria-labelledby"),
+      contestText: contest.querySelector("[data-flow-contest-name]").textContent, contestName: contest.getAttribute("aria-label") };
     return { rows, title, controlRow, expected, rangeCount: document.querySelectorAll("#flow-pop input[type=range]").length,
       panelRight: pop.right, viewport: innerWidth, documentWidth: document.documentElement.scrollWidth };
   }, groups);
@@ -194,7 +195,9 @@ try {
     const titleParties = a.expected[1] === "on" ? ["grn", "on", "oth", "alp", "lnp", "lnp"] : ["grn", "lnp", "oth", "alp", "on", "on"];
     eq(a.title.map((r) => r.party).join(","), titleParties.join(","), `${width}px: every source, Labor, the opponent and its switch use their party names`);
     ok(a.title.every((r) => r.colour === r.partyColour), `${width}px: every party name in the title uses its party colour`);
-    const c = a.controlRow;
+    const c = a.controlRow, contestLabel = a.expected[1] === "on" ? "Coalition" : "One Nation";
+    eq(c.contestText, contestLabel, `${width}px: the contest switch says ${contestLabel}, never the Coalition`);
+    eq(c.contestName, `Labor versus ${contestLabel}`, `${width}px: the switch's accessible name matches its visible label`);
     eq(c.labelledBy, "flow-pop-h", `${width}px: the complete dynamic heading labels the dialog`);
     ok(Math.abs(c.left - c.rowLeft) < 1 && Math.abs(c.right - c.rowRight) < 1, `${width}px: switch left, Invert right`);
     ok(Math.abs(c.centre - c.invertCentre) < 1 && c.invertLeft > c.contestRight && c.invertHeight >= 44, `${width}px: both controls share one touch-sized row`);

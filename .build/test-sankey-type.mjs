@@ -32,6 +32,34 @@ try {
     const selector = width >= 900 ? "#flow-svg-lnp" : "#flow-svg";
     await page.waitForFunction((id) => document.querySelectorAll(id + " text.big2").length === 2, {}, selector);
     await page.evaluate(() => document.fonts.ready);
+    if (width >= 900) {
+      const headings = await page.$$eval(".flow-match h3", (els) => {
+        const partyColour = (party) => {
+          const probe = document.createElement("span");
+          probe.style.color = `var(--${party})`;
+          probe.style.display = "none";
+          document.body.append(probe);
+          const colour = getComputedStyle(probe).color;
+          probe.remove();
+          return colour;
+        };
+        return els.map((heading) => ({
+          text: heading.textContent,
+          parties: [...heading.querySelectorAll("[data-party]")].map((el) => ({
+            text: el.textContent, party: el.dataset.party,
+            colour: getComputedStyle(el).color, expected: partyColour(el.dataset.party),
+          })),
+        }));
+      });
+      assert.deepEqual(headings.map((h) => h.text), ["Labor v Coalition", "Labor v One Nation"], "the desktop carries both Sankey headings");
+      checks++;
+      assert.deepEqual(headings.map((h) => h.parties.map((p) => [p.text, p.party])), [[["Labor", "alp"], ["Coalition", "lnp"]], [["Labor", "alp"], ["One Nation", "on"]]], "every party name is separately marked up with its party");
+      checks++;
+      for (const heading of headings) for (const part of heading.parties) {
+        assert.equal(part.colour, part.expected, `${heading.text}: ${part.text} uses its party colour`);
+        checks++;
+      }
+    }
     const figures = await page.$$eval(`${selector} text.big2`, (els) => els.map((text) => {
       /* Exercise the user's overlap case verbatim, without changing the data. */
       const numerical = text.firstChild;
