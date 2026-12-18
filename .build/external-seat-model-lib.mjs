@@ -102,6 +102,43 @@ export function weekOf(date) {
   return local.toISOString().slice(0, 10);
 }
 
+export const DEFAULT_MODEL_MAX_AGE_DAYS = 45;
+
+export function modelDate(value, now = new Date()) {
+  if (!value) return null;
+  const text = String(value).trim();
+  const iso = text.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+  if (iso) {
+    const date = new Date(`${iso}T00:00:00.000Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : null;
+  }
+  const match = text.match(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i);
+  if (!match) return null;
+  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(match[2].slice(0, 3).toLowerCase());
+  const yearMatch = text.slice(match.index + match[0].length).match(/^\W{0,3}(\d{4})\b/);
+  let year = yearMatch ? Number(yearMatch[1]) : now.getUTCFullYear();
+  if (!yearMatch && now.getUTCMonth() === 0 && month === 11) year -= 1;
+  const date = new Date(Date.UTC(year, month, Number(match[1])));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month && date.getUTCDate() === Number(match[1])
+    ? date.toISOString().slice(0, 10) : null;
+}
+
+export function assessModelFreshness(result, source, now = new Date()) {
+  const maxAgeDays = source.maxAgeDays ?? DEFAULT_MODEL_MAX_AGE_DAYS;
+  let basis = null;
+  let asOf = null;
+  for (const field of ["inputThrough", "publishedAt"]) {
+    asOf = modelDate(result[field], now);
+    if (asOf) {
+      basis = field;
+      break;
+    }
+  }
+  if (!asOf) return { status: "unknown", basis: null, asOf: null, ageDays: null, maxAgeDays, checkedAt: sydneyDay(now) };
+  const ageDays = Math.floor((Date.parse(`${sydneyDay(now)}T00:00:00.000Z`) - Date.parse(`${asOf}T00:00:00.000Z`)) / 86_400_000);
+  return { status: ageDays > maxAgeDays ? "stale" : "fresh", basis, asOf, ageDays, maxAgeDays, checkedAt: sydneyDay(now) };
+}
+
 export function nextDoc(doc, health) {
   return {
     schemaVersion: 1,
@@ -134,18 +171,24 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
     sources.sort((a, b) => a.id.localeCompare(b.id));
   }
   const before = doc.health[source.id] || {};
-  const error = results.filter((row) => row.error).map((row) => row.error).join(" | ") || null;
+  const outcomes = results.map((result) => ({
+    ...result,
+    ...(!result.error ? { freshness: result.freshness || assessModelFreshness(result, source, now) } : {}),
+  }));
+  const outcomeFreshness = outcomes.find((result) => result.freshness)?.freshness || before.freshness || null;
+  const successes = outcomes.filter((row) => !row.error && row.freshness?.status !== "stale");
+  const error = outcomes.filter((row) => row.error).map((row) => row.error).join(" | ") || null;
   const health = {
     ...doc.health,
     [source.id]: {
       ...before,
       lastAttempt: collectedAt,
-      lastSuccess: error ? before.lastSuccess || null : collectedAt,
+      lastSuccess: successes.length ? collectedAt : before.lastSuccess || null,
       failures: error ? (before.failures || 0) + 1 : 0,
       error,
+      ...(outcomeFreshness ? { freshness: outcomeFreshness } : {}),
     },
   };
-  const successes = results.filter((row) => !row.error);
   const incoming = successes.map((result) => ({
     week: weekOf(now),
     day: sydneyDay(now),

@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
-import { loadDoc, mergeStore, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { assessModelFreshness, loadDoc, mergeStore, modelDate, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
 import { readPoliwaveProjection } from "./poliwave-api.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
@@ -35,13 +35,15 @@ const status = runner(output);
 const hasNativeSix = sourceSupportedOn(SOURCE_BY_ID.get("six-news"), process.platform);
 assert.deepEqual(status.failures.sort(), hasNativeSix ? ["six-news"] : [], "authorised Poliwave must not be treated as an expected failure");
 assert.deepEqual(status.manualOnly, hasNativeSix ? [] : ["six-news"], "an unavailable macOS reader is never a capture or a fabricated result");
-assert.equal(status.captured, 22);
+assert.equal(status.captured, 21);
+assert.deepEqual(status.stale.map((row) => row.source), ["the-margin"]);
+assert.deepEqual(status.freshnessUnknown, ["global-election-simulator", "election-forecast-net", "polls-down-under", "election-enjoyer", "civic-ballot"]);
 assert.equal(SOURCE_BY_ID.get("76-to-win").readyText, "Weighted average of polls to", "76toWin waits for its polling model, not an empty baseline");
 assert.equal(SOURCE_BY_ID.get("auspoll-au").readyText, "This model (held today)", "AusPoll.au waits for its comparison table after the connection check");
 const doc = loadDoc(output);
 assert.equal(doc.schemaVersion, 1);
 assert.equal(doc.updatedAt, "2026-12-16T02:00:00.000Z");
-assert.equal(doc.snapshots.length, 22);
+assert.equal(doc.snapshots.length, 21);
 assert.equal(doc.sources.length, 23);
 for (const snapshot of doc.snapshots) {
   assert.equal(snapshot.week, "2026-12-14");
@@ -63,8 +65,61 @@ assert.ok(doc.snapshots.find((row) => row.source === "aef-regular").statistics[0
 assert.ok(doc.snapshots.find((row) => row.source === "polls-down-under").statistics.some((s) => s.type === "median"));
 assert.ok(doc.snapshots.find((row) => row.source === "demosau-mrp").proof.committedMRP);
 
+const marginSource = SOURCE_BY_ID.get("the-margin");
+const marginReading = readSource(marginSource, readFileSync(join(FIXTURES, "the-margin.txt"), "utf8"), {});
+assert.equal(marginReading.inputThrough, "2026-06-22");
+assert.equal(modelDate(marginReading.publishedAt), "2026-12-16", "a current page update cannot replace the polling-input date");
+assert.equal(doc.snapshots.some((row) => row.source === "the-margin"), false);
+assert.equal(doc.health["the-margin"].lastSuccess, null, "a stale read is not a successful collection");
+assert.equal(doc.health["the-margin"].error, null, "an upstream stale model is not a parser failure");
+assert.equal(doc.health["the-margin"].failures, 0);
+assert.deepEqual(doc.health["the-margin"].freshness, {
+  status: "stale", basis: "inputThrough", asOf: "2026-06-22", ageDays: 177, maxAgeDays: 45, checkedAt: "2026-12-16",
+});
+const twoReading = readSource(SOURCE_BY_ID.get("two-seventy-one"), readFileSync(join(FIXTURES, "two-seventy-one.txt"), "utf8"), {});
+assert.equal(twoReading.inputThrough, "14 Dec");
+assert.ok(twoReading.publishedAt == null, "polling cutoff is not a publication timestamp");
+assert.deepEqual(doc.health["two-seventy-one"].freshness, {
+  status: "fresh", basis: "inputThrough", asOf: "2026-12-14", ageDays: 2, maxAgeDays: 45, checkedAt: "2026-12-16",
+});
+assert.equal(readSource(SOURCE_BY_ID.get("canberra-projector"), readFileSync(join(FIXTURES, "canberra-projector.txt"), "utf8"), {}).inputThrough, "2026-12-01");
+assert.equal(readSource(SOURCE_BY_ID.get("parl-search"), readFileSync(join(FIXTURES, "parl-search.txt"), "utf8"), {}).inputThrough, "2026-12-15");
+assert.equal(readSource(SOURCE_BY_ID.get("redbridge-accent-mrp"), readFileSync(join(FIXTURES, "redbridge-accent-mrp.txt"), "utf8"), {}).inputThrough, "3 December 2026");
+assert.equal(doc.snapshots.find((row) => row.source === "stephen-oates").inputThrough, "2026-12-14");
+assert.equal(doc.health["demosau-mrp"].freshness.maxAgeDays, 120);
+assert.equal(doc.health["redbridge-accent-mrp"].freshness.status, "fresh");
+assert.equal(doc.health["civic-ballot"].freshness.status, "unknown");
+assert.equal(modelDate("2026-02-31"), null, "an invalid source date never looks fresh");
+assert.equal(modelDate("14 Dec", new Date("2027-01-03T00:00:00.000Z")), "2026-12-14");
+assert.equal(modelDate("16 December 2026"), "2026-12-16");
+const freshnessNow = new Date("2026-12-16T02:00:00.000Z");
+assert.equal(assessModelFreshness({ inputThrough: "2026-11-01" }, {}, freshnessNow).status, "fresh", "the age boundary is inclusive");
+assert.equal(assessModelFreshness({ inputThrough: "2026-10-31" }, {}, freshnessNow).status, "stale");
+assert.equal(assessModelFreshness({ inputThrough: "2026-11-01" }, { maxAgeDays: 120 }, freshnessNow).status, "fresh");
+assert.equal(assessModelFreshness({ inputThrough: "2026-11-01" }, { maxAgeDays: 44 }, freshnessNow).status, "stale");
+assert.equal(assessModelFreshness({}, {}, freshnessNow).status, "unknown");
+const publicationFallback = assessModelFreshness({ inputThrough: "not a date", publishedAt: "2026-12-14" }, {}, freshnessNow);
+assert.equal(publicationFallback.status, "fresh");
+assert.equal(publicationFallback.basis, "publishedAt");
+const marginHistory = mergeStore(nextDoc({ sources: [] }, {}), {
+  source: marginSource,
+  results: [marginReading],
+  collectedAt: "2026-06-25T02:00:00.000Z",
+  now: new Date("2026-06-25T02:00:00.000Z"),
+});
+assert.equal(marginHistory.snapshots.length, 1);
+const staleMerge = mergeStore(marginHistory, {
+  source: marginSource,
+  results: [marginReading],
+  collectedAt: "2026-12-16T02:00:00.000Z",
+  now: freshnessNow,
+});
+assert.deepEqual(staleMerge.snapshots, marginHistory.snapshots, "a stale read preserves earlier waves without adding another");
+assert.equal(staleMerge.health["the-margin"].lastSuccess, "2026-06-25T02:00:00.000Z");
+assert.equal(staleMerge.health["the-margin"].error, null);
+
 const repeated = loadDoc(output);
-assert.equal(runner(output).captured, 22);
+assert.equal(runner(output).captured, 21);
 assert.equal(loadDoc(output).snapshots.length, repeated.snapshots.length, "rerunning the same week adds no duplicate rows");
 const seatsAfterFailure = doc.snapshots.length;
 const failed = mergeStore(doc, {

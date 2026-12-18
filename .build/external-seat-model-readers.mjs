@@ -25,7 +25,10 @@ export const SOURCES = [
       return result([
         stat("average", parsed.map((r) => row(r.label, r.average, range(r.range)))),
         stat("seatLeader", parsed.map((r) => row(r.label, r.leader))),
-      ], { periodLabel: text.match(/Polling average on ([^\n]+)/)?.[1] || null });
+      ], {
+        periodLabel: text.match(/Polling average on ([^\n]+)/)?.[1] || null,
+        inputThrough: text.match(/Polling average on ([^\n]+)/)?.[1] || null,
+      });
     },
   },
   ...["regular", "nowcast"].map((mode) => ({
@@ -58,7 +61,10 @@ export const SOURCES = [
       const components = [...section.matchAll(/([\d.]+)\s+[+−–-]?\d+\s+(Liberal|LNP|CLP|Nationals)\s+%/g)]
         .map((m) => ({ label: m[2], seats: Number(m[1]) }));
       if (components.length === 4) projection.parties.find((p) => p.canonical === "LNP").components = components;
-      return result(projection, { periodLabel: text.match(/Average last changed ([^:]+):/)?.[1] || null });
+      return result(projection, {
+        periodLabel: text.match(/Average last changed ([^:]+):/)?.[1] || null,
+        publishedAt: text.match(/Average last changed (\d{1,2} [A-Za-z]+)/)?.[1] || null,
+      });
     },
   },
   {
@@ -98,7 +104,9 @@ export const SOURCES = [
     read(text) {
       const m = text.match(/In seats[^:]*:\s*our projection gives it\s+([\d.]+),\s*Labor\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*independents\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+Centre Alliance\s+([\d.]+)/i);
       if (!m) throw new Error("Polling Forecast: national projection sentence not found");
-      return one("projection", [row("One Nation", m[1]), row("Labor", m[2]), row("Coalition", m[3]), row("Independents", m[4]), row("Greens", m[5]), row("Centre Alliance", m[6])]);
+      return result(stat("projection", [
+        row("One Nation", m[1]), row("Labor", m[2]), row("Coalition", m[3]), row("Independents", m[4]), row("Greens", m[5]), row("Centre Alliance", m[6]),
+      ]), { inputThrough: text.match(/Forecast updated[^\n]*latest poll (\d{1,2} [A-Za-z]+)/i)?.[1] || null });
     },
   },
   {
@@ -145,7 +153,9 @@ export const SOURCES = [
       const combined = rows.filter((r) => /LNP|Nationals/.test(r.label));
       const coalition = row("Liberal–National Coalition", combined.reduce((s, r) => s + Number(r.seats), 0), [0, 1].map((i) => combined.reduce((s, r) => s + Number(r.range[i]), 0)));
       coalition.components = combined;
-      return one("estimate", [...rows.filter((r) => !/LNP|Nationals/.test(r.label)), coalition]);
+      return result(stat("estimate", [...rows.filter((r) => !/LNP|Nationals/.test(r.label)), coalition]), {
+        inputThrough: text.match(/federal average uses the 10 most recent national polls \(currently [^)]+ to ([^)]+)\)/)?.[1] || null,
+      });
     },
   },
   {
@@ -183,13 +193,14 @@ export const SOURCES = [
       if (!match || match[1] !== match[3] || match[2] !== match[5]) throw new Error("TwoSeventyOne: inconsistent national seat cards");
       return one("projection", [row("Labor", match[1]), row("Crossbench", match[4]), row("Coalition", match[2])]);
     },
-    publication: /Polls to ([^|\n]+)/,
+    inputThrough: /Polls to ([^|\n]+)/,
   },
   {
     id: "stephen-oates", name: "Stephen Oates", model: "next-federal-election",
     url: "https://srepho.github.io/predictions/australia-next.html", mode: "plain-json",
     read(json) {
-      const table = (json.payload || json).tables.find((t) => t.title === "Seats by party");
+      const doc = json.payload || json;
+      const table = doc.tables.find((t) => t.title === "Seats by party");
       if (!table) throw new Error("Stephen Oates: seat table missing");
       const get = (label, field) => {
         const row_ = table.rows.find((r) => r.party === label);
@@ -201,7 +212,7 @@ export const SOURCES = [
       return result([
         stat("median", names.map((label) => row(label, get(label, "median").value, range(get(label, "range").value))), { aliases }),
         stat("mean", names.map((label) => row(label, get(label, "mean").value)), { aliases }),
-      ]);
+      ], { inputThrough: doc.as_of || null });
     },
   },
   {
@@ -280,7 +291,7 @@ export const SOURCES = [
       const rows = [...section.matchAll(/(Labor|Coalition|One Nation|Independent \/ crossbench|Greens|Other)\s+([\d.]+)\s+[±+\-–]?\d+/g)]
         .map((m) => row(m[1], m[2]));
       if (rows.length !== 6) throw new Error(`Canberra Projector: expected six rows, got ${rows.length}`);
-      return one("projection", rows, { inputThrough: text.match(/WEIGHTED AGGREGATE · \d+ POLLS · LATEST (\d{4}-\d{2}-\d{2})/)?.[1] || null });
+      return result(stat("projection", rows), { inputThrough: text.match(/WEIGHTED AGGREGATE · \d+ POLLS · LATEST (\d{4}-\d{2}-\d{2})/)?.[1] || null });
     },
   },
   {
@@ -309,11 +320,11 @@ export const SOURCES = [
       });
       const input = text.match(/Polling average \(ours\), as at (\d{4}-\d{2}-\d{2})/);
       if (!input) throw new Error("ParlSearch: not on its published polling-average preset");
-      return one("scenario", rows, { inputThrough: input[1] });
+      return result(stat("scenario", rows), { inputThrough: input[1] });
     },
   },
   {
-    id: "six-news", name: "6 News / AusPoll", model: "latest-federal-seat-estimate",
+    id: "six-news", name: "6 News / AusPoll", model: "latest-federal-seat-estimate", maxAgeDays: 120,
     url: "https://x.com/AusPoll6", mode: "six-news",
     read(input, context) {
       const rows = context.ocrRows;
@@ -340,7 +351,7 @@ export const SOURCES = [
     },
   },
   {
-    id: "demosau-mrp", name: "DemosAU", model: "latest-mrp",
+    id: "demosau-mrp", name: "DemosAU", model: "latest-mrp", maxAgeDays: 120,
     url: "https://demosau.com/", mode: "demosau",
     read(input, context) {
       const poll = context.poll;
@@ -360,7 +371,7 @@ export const SOURCES = [
     },
   },
   {
-    id: "redbridge-accent-mrp", name: "RedBridge/Accent Research", model: "latest-mrp",
+    id: "redbridge-accent-mrp", name: "RedBridge/Accent Research", model: "latest-mrp", maxAgeDays: 120,
     url: "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-federal-vote-intention-mrp", mode: "plain",
     read(text) {
       const match = text.match(/Coalition as the favourite in\s+([\d.]+)\s+seats,\s*Labor\s+in\s+([\d.]+)\s+and\s+One Nation\s+in\s+([\d.]+)/i);
@@ -371,7 +382,7 @@ export const SOURCES = [
       };
       const rows = [row("Coalition", match[1], rangeFor("Coalition")), row("Labor", match[2], rangeFor("Labor")), row("One Nation", match[3], rangeFor("One Nation"))];
       return result(stat("favoured", rows, { total: null, partial: true }), {
-        inputThrough: text.match(/fieldwork\s+(?:from|between)\s+([^.;]+)/i)?.[1] || null,
+        inputThrough: text.match(/conducted between\s+[^.;]+?\band\s+(\d{1,2} [A-Za-z]+ \d{4})/i)?.[1] || null,
         publishedAt: text.match(/(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})/)?.[1] || null,
       });
     },
@@ -389,5 +400,9 @@ export function readSource(source, input, context = {}) {
   const meta = context && typeof context === "object" ? context : {};
   if (source.publication && typeof text === "string") meta.publishedAt = text.match(source.publication)?.[1] || null;
   if (source.inputThrough && typeof text === "string") meta.inputThrough = text.match(source.inputThrough)?.[1] || null;
-  return source.read(input, meta);
+  const result = source.read(input, meta);
+  for (const key of ["publishedAt", "inputThrough"]) {
+    if (result[key] == null && meta[key]) result[key] = meta[key];
+  }
+  return result;
 }

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { writeJsonAtomic } from "./atomic-write.mjs";
-import { loadDoc, mergeStore, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { assessModelFreshness, loadDoc, mergeStore, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
 import { read76ToWin, WIN76_BASE, WIN76_POLLS, WIN76_DEPENDENCIES } from "./76to-win-engine.mjs";
 
@@ -256,6 +256,8 @@ for (const source of SOURCES) {
 }
 let changed = false;
 const failures = [];
+const stale = [];
+const freshnessUnknown = [];
 const summaries = [];
 for (const source of sources) {
   let result;
@@ -277,12 +279,20 @@ for (const source of sources) {
     result = { error: error.message };
     failures.push({ source: source.id, error: error.message });
   }
+  if (!result.error) result.freshness = assessModelFreshness(result, source, NOW);
   const output = mergeStore(doc, { source, results: [result], collectedAt: NOW.toISOString(), now: NOW });
   if (JSON.stringify(output) !== JSON.stringify(doc)) changed = true;
   Object.assign(doc, output);
   if (result.error) console.error(`${source.id}: FAIL ${result.error}`);
-  else {
+  else if (result.freshness.status === "stale") {
+    stale.push({ source: source.id, ...result.freshness });
+    console.log(`${source.id}: STALE ${result.freshness.asOf} (${result.freshness.ageDays} days old; ${result.freshness.maxAgeDays}-day limit); new snapshot skipped`);
+  } else {
     summaries.push(source.id);
+    if (result.freshness.status === "unknown") {
+      freshnessUnknown.push(source.id);
+      console.log(`${source.id}: freshness UNVERIFIED (no usable input/publication date)`);
+    }
     for (const item of result.statistics) console.log(`${source.id} ${item.type}: ${item.parties.map((party) => `${party.canonical} ${party.seats}${party.range ? ` [${party.range[0]}–${party.range[1]}]` : ""}`).join("; ")}${item.partial ? " (partial)" : ""}`);
   }
 }
@@ -291,6 +301,6 @@ if (manualOnly.length) console.log(`Manual-only on this platform: ${manualOnly.j
 if (APPLY && changed) writeJsonAtomic(OUT, doc);
 console.log("MODEL_STATUS " + JSON.stringify({
   changed, apply: APPLY, captured: summaries.length,
-  failures: failures.map((f) => f.source), manualOnly, out: OUT, week: weekOf(NOW),
+  failures: failures.map((f) => f.source), stale, freshnessUnknown, manualOnly, out: OUT, week: weekOf(NOW),
 }));
 if ((failures.length || manualOnly.length) && process.env.MODEL_REQUIRE_ALL === "1") process.exitCode = 2;
