@@ -568,7 +568,7 @@ try {
       assert.deepEqual(pair.tokens, ["var(--alp)", "var(--lnp)"], "Labor's PM share is red and the Coalition opposition share is blue");
       assert.deepEqual(pair.colours, pair.nets, "both preferred-PM shares use the same party inks as their net ratings");
       const cells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-      assert.deepEqual(cells.map((c) => c.label), ["PM", "Opposition", "PM fav", "Opp. fav"], "historical ratings join the same approval-first office columns");
+      assert.deepEqual(cells.map((c) => c.label), ["PM appr.", "Opp. appr.", "PM fav.", "Opp. fav."], "historical ratings join the same approval-first office columns");
       assert.deepEqual(cells.map((c) => c.value), ["−10", "−28", "–", "–"], "approval-only history does not invent favourability readings");
     }
     await page.$eval("tr.poll .expand", (b) => b.click());
@@ -635,9 +635,9 @@ try {
   await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "leaders");
   const mixedHistoryCells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-  assert.deepEqual(mixedHistoryCells.map((c) => c.label), resolveCells.map((c) => c.label), "mixed-cycle historical and current rows share the same leadership columns");
-  assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "−28", "–", "–", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
-  assert.equal((await leadershipCells("resolve-2026-10-10")).length, mixedHistoryCells.length, "mixed-cycle rows cannot become ragged");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.label), ["PM appr.", "Opp. appr.", "PM fav.", "Opp. fav."], "the all-elections view keeps approval and favourability in distinct office fields");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "−28", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
+  assert.equal(mixedHistoryCells.length, 4, "historical rows use the two office fields, without inventing Hanson entries");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   await page.select("#cycle", "current");
