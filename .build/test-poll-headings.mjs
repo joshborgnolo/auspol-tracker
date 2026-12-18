@@ -21,6 +21,15 @@ try {
   for (const width of [1280, 390]) {
     const page = await browser.newPage();
     await page.setViewport({ width, height: 900 });
+    for (const facet of ["primary", "twopp", "leaders", "direction", "demographics", "seats"]) {
+      await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "networkidle0" });
+      await page.waitForFunction(wanted => document.body.dataset.f === wanted, {}, facet);
+      if (["primary", "demographics", "seats"].includes(facet)) await page.$eval("#intervals", el => { if (!el.checked) el.click(); });
+      const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis em", els =>
+        els.filter(el => el.getClientRects().length).map(el => ({ text: el.textContent, align: getComputedStyle(el).textAlign })));
+      assert.ok(notes.length > 0, `${width}px ${facet}: annotations are present for the alignment check`);
+      assert.ok(notes.every(note => note.align === "left"), `${width}px ${facet}: every range and published-band annotation is left aligned`);
+    }
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
     assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
     assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Party rated as best on key issues (with lead on runner-up)");
