@@ -54,8 +54,18 @@ try {
       }
       console.log(`PASS: ${id} ${width}px — PPM / approvals, then 2PMP / favourabilities`);
     }
-    const placeholder = await page.$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell:nth-of-type(7)', (el) => el.textContent);
-    assert.match(placeholder, /not asked/, "another wave retains a placeholder rather than shifting favourability left");
+    const noPmp = await page.$$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell', (els) => els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { text: el.textContent.replace(/\s+/g, " ").trim(), display: getComputedStyle(el).display, top: r.top, left: r.left };
+    }));
+    const empty = noPmp.find((c) => c.text.includes("not asked"));
+    assert.ok(empty, "the desktop-only alignment placeholder is present in the table cell list");
+    assert.equal(empty.display, "none", "a wave without 2PMP shows no vacant phone-grid position");
+    const visible = noPmp.filter((c) => c.display !== "none");
+    assert.equal(visible.length, 7, "the remaining seven figures fill the two phone rows without a spare cell");
+    assert.match(visible[4].text, /\bfav\b/i, "the first favourability figure takes the absent 2PMP slot");
+    assert.ok(visible[4].top > visible[0].top, "the first favourability figure remains on the second row");
+    assert.ok(Math.abs(visible[4].left - visible[0].left) <= 1, "the first favourability figure fills the old placeholder's left edge");
     const headings = await page.$$eval("#list .measure-head", (els) => els.map((el) => el.textContent.replace(/\s+/g, " ")));
     assert.ok(headings.some((s) => /Preferred PM/.test(s)), "the desktop header says Preferred PM");
     assert.ok(headings.some((s) => /Two-PM preferred/.test(s)), "the desktop header includes Two-PM preferred");

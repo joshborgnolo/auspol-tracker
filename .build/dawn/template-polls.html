@@ -276,6 +276,7 @@ body[data-f=leaders] .poll>td:has(> .fav-col-1){grid-column:1}
 body[data-f=leaders] .poll>td:has(> .fav-col-2){grid-column:2}
 body[data-f=leaders] .poll>td:has(> .fav-col-3){grid-column:3}
 body[data-f=leaders] .poll>td:has(> .fav-col-4){grid-column:4}
+body[data-f=leaders] .poll>td:has(> .ppm2-empty){display:none}
 .other-cell:has(.wide){grid-column:1/-1}
 .other-cell:has(.f:empty){display:none}
 body:is([data-f=primary],[data-f=seats]) .poll,body:is([data-f=primary],[data-f=seats]) .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
@@ -730,11 +731,12 @@ const FACETS={
       return ['Preferred PM',...approvals,...(hasPpm2()?['Two-PM preferred']:[]),...favs];
     },
     fig:p=>{
-      const ppmFig=(pp,heading=false)=>`<span class="f">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}</span>`;
+      const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}</span>`;
+      const two=ppm2Of(p);
       const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
-        cls=kind==='fav'?` rating-fav fav-col-${(hasPpm2()?2:1)+i}`:'';
+        cls=kind==='fav'?` rating-fav fav-col-${(two?2:1)+i}`:'';
         return `<span class="f${cls}"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`});
-      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(hasPpm2()?[ppmFig(ppm2Of(p))]:[]),...netFigs('fav')];
+      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[]),...netFigs('fav')];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
