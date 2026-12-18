@@ -126,6 +126,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .f b{font-weight:600;color:var(--c,var(--ink))}
 .f em{font-style:normal;font-size:11.5px;color:var(--mute);margin-left:3px}
 .f .lab{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.f .lab.tp-left{white-space:nowrap}
 .tag{font-size:12px;color:var(--mute);border:1px solid var(--rule2);border-radius:99px;padding:1px 7px;white-space:nowrap}
 .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;width:100%;min-width:90px;max-width:220px;margin-top:3px;background:var(--rule)}
 .bar i{display:block;height:100%}
@@ -249,7 +250,7 @@ body[data-f=demographics] .poll>td.value{text-align:center}
 body:is([data-f=twopp],[data-f=direction],[data-f=leaders]) .poll>td.value:has(>span.f>.readout){text-align:center}
 body[data-f=twopp] .readout.tp-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 .tp-pair>i{grid-column:1/-1}
-.tp-pair > .lab.tp-left{grid-column:1;text-align:right}
+body[data-f=twopp] .tp-pair > .tp-left{grid-column:1;text-align:right}
 .tp-pair .tp-dash{grid-column:2;text-align:center}
 .tp-pair .tp-right{grid-column:3;text-align:left}
 body:is([data-f=direction],[data-f=leaders]) .poll>td.value .readout>em{text-align:center}
@@ -1027,7 +1028,7 @@ const tpCells=(p,c)=>{const v=p[tpKeyOf(c)];
   const pair = compact.matches
     ? `<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab tp-left">${publishedWord()}${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}`
     : `<b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab tp-left">${publishedWord()}${num(pub)}</span><span class="lab tp-dash" aria-hidden="true">–</span><b class="lab tp-right" style="--c:var(--${rc})">${num(Math.round((100-pub)*10)/10)}</b>`:''}`;
-  return [`<span class="f"><span class="readout tp-pair">${pair}</span></span>`
+  return [`<span class="f">${compact.matches?pair:`<span class="readout tp-pair">${pair}</span>`}</span>`
     ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
 function readout(markup){return `<span class="readout">${markup}</span>`}

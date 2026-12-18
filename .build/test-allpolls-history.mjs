@@ -398,6 +398,13 @@ try {
       return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
     });
   })), "main and published en dashes line up on the same desktop centre line");
+  const mainSpacing = await page.evaluate(() => {
+    const pair = document.querySelector("#list .tp-pair"), number = pair.querySelector("b.tp-left"), dash = pair.querySelector(":scope > .tp-dash:not(.lab)"), ink = document.createRange();
+    ink.selectNodeContents(number);
+    return { alignment: getComputedStyle(number).textAlign, gap: dash.getBoundingClientRect().left - ink.getBoundingClientRect().right };
+  });
+  assert.equal(mainSpacing.alignment, "right", "the main figure's left number is right-aligned against its dash");
+  assert.equal(mainSpacing.gap, 0, "no space opens between the main figure and its en dash");
   const abbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
     el.style.width = "32px";
