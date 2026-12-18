@@ -11,7 +11,7 @@ waits about a second between requests; ~1-2 minutes in all).
 import json, time, urllib.parse, urllib.request
 from datetime import date, timedelta
 
-KEY = "8f4650ce-2fa3-4e75-b302-9dc4abedec80"  # or your own free key from open-platform.theguardian.com
+KEY = "test"  # or your own free key from open-platform.theguardian.com
 API = "https://content.guardianapis.com/search"
 
 def search(frm, to):
