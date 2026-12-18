@@ -220,6 +220,7 @@ async function collect(source) {
     const scripts = await Promise.all(WIN76_DEPENDENCIES.map(async ([name, url]) => [name, await fetchRemote(url)]));
     const page = await (await getBrowser()).newPage();
     try {
+      context.engineInputs = { base: baseData.next, polls: pollData, scripts };
       context.tally = await read76ToWin(page, { scripts, base: baseData.next, polls: pollData });
       context.inputThrough = pollData.polls.map((poll) => poll.end).filter(Boolean).sort().at(-1) || null;
       context.publishedAt = pollData.updated || null;

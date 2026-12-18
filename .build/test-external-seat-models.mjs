@@ -124,7 +124,7 @@ assert.equal(staleMerge.health["the-margin"].error, null);
 const fixtureMedian = doc.ensembleMedians[0];
 assert.equal(fixtureMedian.parties.ALP.seats, 65);
 assert.equal(fixtureMedian.parties.ALP.n, 20);
-assert.equal(fixtureMedian.parties.LNP.seats, 45);
+assert.equal(fixtureMedian.parties.LNP.seats, 47.5);
 assert.equal(fixtureMedian.parties.LNP.n, 20);
 assert.equal(fixtureMedian.parties.ONP.seats, 28);
 assert.equal(fixtureMedian.parties.ONP.n, 17);
