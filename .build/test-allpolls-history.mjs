@@ -299,6 +299,7 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference flows at last election", "the implied Coalition subtitle names the election's flows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "Coalition");
   assert.equal(rivalStyle.color, "rgb(42, 92, 180)", "the phone rival name takes the Coalition colour");
@@ -307,8 +308,25 @@ try {
   assert.equal(rivalStyle.dot, "none", "the phone switch drops the party dot");
   assert.notEqual(rivalStyle.glyph, "none", "the phone switch shows the switch glyph");
   assert(rivalStyle.text.includes("⇄"), "the phone switch has exactly one switch glyph");
+  assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
+  const switchOrder = await page.evaluate(() => {
+    const basis = document.querySelector("#basis-toggle"), rival = document.querySelector("#rival");
+    const a = basis.getBoundingClientRect(), b = rival.getBoundingClientRect();
+    return { sameLine: Math.abs(a.top - b.top) < 2, basisFirst: a.right <= b.left, text: basis.textContent.includes("⇄"), radius: getComputedStyle(basis).borderRadius, background: getComputedStyle(basis).backgroundColor };
+  });
+  assert(switchOrder.sameLine && switchOrder.basisFirst, "phone order is Implied 2PP then Labor v Coalition on the same control line");
+  assert(switchOrder.text && switchOrder.radius === "0px" && switchOrder.background === "rgba(0, 0, 0, 0)", "the basis switch is plain text and a switch glyph, not a segmented pill");
+  await page.click("#basis-toggle");
+  assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
+  assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the basis flip updates the measure itself");
+  assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
+  await page.click("#basis-toggle");
+  assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   await page.click("#rival");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "One Nation");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Using preference-flow estimates (see votes)", "the implied One Nation subtitle points to the preference-flow estimates");
+  assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "votes is italicised in the One Nation subtitle");
   assert.equal(await page.$eval("#rival", (b) => getComputedStyle(b).color), "rgb(220, 106, 22)", "the phone rival name follows One Nation's colour");
   assert(await page.$eval("#rival", (b) => b.textContent.includes("Coalition") === false && b.textContent.includes("⇄")), "a contest flip changes only the name, not the switch glyph");
   await page.click("#rival");

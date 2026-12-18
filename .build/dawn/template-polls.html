@@ -336,8 +336,8 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
       <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
+      <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span></button></div>
       <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
-      <div class="seg fopt" role="radiogroup" aria-label="Two-party basis" data-for="twopp"><button type="button" role="radio" aria-checked="true" data-b="imp">Implied</button><button type="button" role="radio" aria-checked="false" data-b="pub">Published</button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <span class="count" id="count" aria-live="polite"></span>
@@ -641,7 +641,7 @@ const tpKeyOf=c=>c==='lnp'?(BASIS==='imp'?'i':'t'):(BASIS==='imp'?'io':'to');
 const ydKeyOf=c=>c==='lnp'?(BASIS==='imp'?'imp':'lnp'):(BASIS==='imp'?'onimp':'onp');
 const tpKey=()=>tpKeyOf(CONTEST);
 /* on a wide screen the 2PP facet draws both contests side by side, so nothing needs switching; the compact
-   layout keeps one contest at a time behind the Labor v pill */
+   layout keeps one contest at a time behind the Labor v flip */
 const LANES=()=>F==='twopp'&&CYCLE==='current'&&!compact.matches;
 /* one contest's three cells: the two-party figure, the poll's lean on the line at its fieldwork, and its house's lean */
 const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'var(--'+c+')';
@@ -908,7 +908,7 @@ function render(){
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
   const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
-  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(CONTEST==='on'?'Using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
@@ -1036,7 +1036,15 @@ $('#rival').addEventListener('click',e=>{
 let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,120)});
 offcutSel.addEventListener('change',()=>{fillHouses();render()});
 splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();fillHouses();render()});
-$$('.seg[data-for=twopp] button').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement;$$('button',g).forEach(x=>x.setAttribute('aria-checked',String(x===b)));BASIS=b.dataset.b;fillHouses();render()}));
+$('#basis-toggle').addEventListener('click',e=>{
+  const button=e.currentTarget;
+  BASIS=BASIS==='imp'?'pub':'imp';
+  const pub=BASIS==='pub';
+  button.setAttribute('aria-checked',String(pub));
+  button.setAttribute('aria-label',(pub?'Published':'Implied')+' two-party preferred; switch to '+(pub?'implied figures through preference flows':'the pollsters’ published figures'));
+  button.querySelector('[data-basis-name]').textContent=pub?'Published 2PP':'Implied 2PP';
+  fillHouses();render();
+});
 async function chooseCycle(id){
   const token=++historyToken;
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
