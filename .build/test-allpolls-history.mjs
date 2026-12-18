@@ -307,7 +307,7 @@ try {
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2025 federal election", "an older cycle is labelled by the election that ended it");
-  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim().replace(/ Click| Tap/, " X")), "For the 2025 federal election. X a poll for details.");
+  assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim().replace(/ Click| Tap/, " X")), "For the 2025 federal election. X a poll for details.");
   const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
   for (const f of ["primary", "twopp", "leaders", "direction", "demographics", "confidence"]) assert(pastFacets.includes(f), `2022–25 has its ${f} facet`);
   assert(!pastFacets.includes("issues"), "current-vocabulary issues are not grafted onto older releases");
@@ -452,9 +452,9 @@ try {
     await page.reload({ waitUntil: "networkidle0" });
   };
   await pointerMode("fine");
-  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim()), "For the next federal election. Click a poll for details.");
+  assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim()), "For the next federal election. Click a poll for details.");
   await pointerMode("coarse");
-  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim()), "For the next federal election. Tap a poll for details.");
+  assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim()), "For the next federal election. Tap a poll for details.");
   assert.deepEqual(errors, [], "no page errors during cycle switches, sorting and details");
   console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, inline term phrase on both layouts, and sortable figures on both sites`);
 } finally {
