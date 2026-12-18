@@ -401,8 +401,7 @@ try {
   const workLine = await page.$$eval("#working figure.gl", (els) => els.map((el) => JSON.parse(el.dataset.line)));
   assert.equal(workLine.length, 1, "work status gets its own chart, not another facet's");
   assert.ok(workLine[0].frames.length > 1, "the work-status replay has real monthly model rows");
-  if (await page.$("#working .caption-short:not([hidden]) .caption-toggle")) await page.click("#working .caption-short:not([hidden]) .caption-toggle");
-  assert.match(await page.$eval("#working", (el) => el.innerText), /ABS census and Labour Force surveys for work; retirement surveys for retirees/, "its population-share footnote names the ABS work and retirement sources after the full note is opened");
+  assert.match(await page.$eval("#working .src:not(.st-key):not(.caption-short)", (el) => el.dataset.fullNote || el.textContent), /ABS census and Labour Force surveys for work; retirement surveys for retirees/, "its population-share footnote keeps the ABS work and retirement sources on hover");
   await page.click('.facets [aria-controls="finding-gender"]');
   assert.equal(await page.$eval("#finding-gender", (el) => el.hidden), false, "the next facet switch still works");
   assert.equal(await page.$eval("#finding-working", (el) => el.hidden), true, "work status closes again without stale state");

@@ -251,8 +251,6 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .note{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2);text-wrap:pretty}
 .src{margin:5px 0 0;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
 [hidden]{display:none!important}
-.caption-toggle{margin:0 0 0 3px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
-.caption-less{display:block;margin-top:3px;margin-left:0}
 
 /* the time window: steps and spans, shared by both charts */
 .win{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1057,8 +1055,8 @@ const isoX=iso=>{const [y,m,d]=iso.split('-').map(Number);return y+(Date.UTC(y,m
 const fdate=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const xMonth=(x,full)=>{const y=Math.floor(x+1e-9);return (full?MONF:MON)[Math.max(0,Math.min(11,Math.floor((x-y)*12+1e-6)))]+' '+y};
 const monthSpan=(a,b)=>a+'–'+(a.slice(0,3)===b.slice(0,3)?b.slice(4):b);
-/* Keep the rendered note to three closed lines. The author retains the original
-   node (and its IDs, controls and live updates); a sibling shows the short text. */
+/* Keep the rendered note to three lines. The original node and its interactive
+   controls survive; the separate short wording carries the full text on hover. */
 const CHART_NOTE_SELECTORS = {
   "/": "#votes-src,#tpp-src,#flow-src,#flow-note",
   "/decidedness/": "#undecided-src,#soft-src,#party-src,#age-src,#party .sp-key,#age .sp-key",
@@ -1091,47 +1089,20 @@ function captionLines(el) {
   const css = getComputedStyle(el), line = parseFloat(css.lineHeight) || parseFloat(css.fontSize) * 1.5;
   return Math.ceil(el.getBoundingClientRect().height / line - 0.02);
 }
-function captionButton(text, id) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "caption-toggle";
-  b.textContent = text;
-  b.setAttribute("aria-controls", id);
-  b.setAttribute("aria-expanded", "false");
-  return b;
-}
-function captionSourceFocus(el) {
-  el.tabIndex = -1;
-  el.focus({ preventScroll: true });
-}
 function captionSetup(el) {
   const existing = captionStates.get(el);
   if (existing) return existing;
-  if (!el.id) el.id = "chart-note-full-" + (++captionSerial);
+  if (!el.id) el.id = "chart-note-" + (++captionSerial);
   const short = el.cloneNode(false);
   short.removeAttribute("id");
-  short.removeAttribute("title");
   short.classList.add("caption-short");
   short.hidden = true;
   short.dataset.captionShort = "true";
-  const text = document.createElement("span"), more = captionButton("Full note", el.id);
-  more.setAttribute("aria-label", "Read the full chart note");
+  const text = document.createElement("span");
   text.className = "caption-summary";
-  short.append(text, document.createTextNode(" "), more);
-  const less = captionButton("Less", el.id);
-  less.classList.add("caption-less");
-  less.hidden = true;
-  less.setAttribute("aria-expanded", "true");
+  short.append(text);
   el.after(short);
-  short.after(less);
-  const state = { el, short, text, more, less, open: false, condensed: false, applied: "", fullText: "", resize: null };
-  more.addEventListener("click", () => { state.open = true; fitChartNote(el); less.focus({ preventScroll: true }); });
-  less.addEventListener("click", () => {
-    state.open = false;
-    fitChartNote(el);
-    if (state.condensed) more.focus({ preventScroll: true });
-    else captionSourceFocus(el);
-  });
+  const state = { el, short, text, condensed: false, applied: "", fullText: "", resize: null };
   if (typeof ResizeObserver !== "undefined") {
     state.resize = new ResizeObserver(() => {
       if (!state.condensed || el.getClientRects().length) queueChartNote(el);
@@ -1151,26 +1122,26 @@ function captionCandidates(el, full) {
 function fitChartNote(el) {
   const state = captionStates.get(el);
   if (!state || !el.isConnected) return;
-  const { short, text, more, less } = state;
-  if (!short.isConnected || short.previousElementSibling !== el) el.after(short);
-  if (!less.isConnected || less.previousElementSibling !== short) short.after(less);
+  const { short, text } = state;
+  const rich = state.rich || !!el.querySelector(":scope > a,:scope > button");
+  if (!rich && (!short.isConnected || short.previousElementSibling !== el)) el.after(short);
   const shortHadFocus = short.contains(document.activeElement);
-  state.open = state.open && state.condensed;
   if (captionRoute === "/economy/" && innerWidth <= 720) {
     short.hidden = true;
-    less.hidden = true;
     el.hidden = false;
-    state.open = false;
     state.condensed = false;
     delete el.dataset.condensed;
     state.applied = el.innerHTML;
     return;
   }
-  /* An author may have updated a hidden source since the previous fit. Measure
-     it visible again, but retain the reader's deliberately opened full view. */
+  if (rich) {
+    if (el.innerHTML !== state.applied || !state.fullChildren) state.fullChildren = [...el.childNodes];
+    /* Keep the author's actual link and button nodes and their listeners.
+       Non-interactive source text alone is hidden when it is too long. */
+    el.replaceChildren(...state.fullChildren);
+  }
   el.hidden = false;
-  state.applied = el.innerHTML;
-  const full = captionPlain(el);
+  const full = captionPlain(el), fullLines = captionLines(el);
   state.fullText = full;
   if (full) {
     el.dataset.fullNote = full;
@@ -1179,45 +1150,60 @@ function fitChartNote(el) {
     delete el.dataset.fullNote;
     el.removeAttribute("title");
   }
-  if (state.open) {
-    short.hidden = true;
-    less.hidden = false;
-    state.condensed = true;
-    el.dataset.condensed = "true";
-    return;
-  }
-  less.hidden = true;
   short.hidden = true;
   state.condensed = false;
   delete el.dataset.condensed;
-  if (!full || captionLines(el) <= 3 || !el.getClientRects().length) {
-    short.hidden = true;
+  if (!full || fullLines <= 3 || !el.getClientRects().length) {
     el.hidden = false;
-    if (shortHadFocus && el.getClientRects().length) captionSourceFocus(el);
+    if (shortHadFocus && el.getClientRects().length) {
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+    }
+    state.rich = rich;
+    state.applied = el.innerHTML;
     return;
   }
   for (const candidate of captionCandidates(el, full)) {
     text.textContent = candidate;
+    let controls = [];
+    if (rich) {
+      const whole = document.createElement("span");
+      whole.hidden = true;
+      whole.className = "caption-retained";
+      const retained = state.fullChildren.filter(child => child.nodeType !== 1 || !child.matches("a,button"));
+      whole.append(...retained);
+      controls = state.fullChildren.filter(child => child.nodeType === 1 && child.matches("a,button")).flatMap(control => {
+        if (!control.classList.contains("q-open")) return [document.createTextNode(" "), control];
+        const label = document.createElement("span");
+        label.textContent = " Questions: ";
+        return [label, control];
+      });
+      el.replaceChildren(short, ...controls, whole);
+    } else {
+      short.hidden = false;
+      el.hidden = true;
+    }
     short.hidden = false;
-    el.hidden = true;
-    if (captionLines(short) <= 3) {
+    if (captionLines(rich ? el : short) <= 3) {
+      state.rich = rich;
       state.condensed = true;
       el.dataset.condensed = "true";
       short.dataset.fullNote = full;
       short.title = full;
       el.title = full;
+      state.applied = el.innerHTML;
       return;
     }
   }
-  /* The final candidate always fits on one or two lines, but leave no stale
-     fragment behind if a caller-supplied summary was itself still too long. */
   text.textContent = "About the figures shown.";
+  state.rich = rich;
   short.hidden = false;
-  el.hidden = true;
+  el.hidden = !rich;
   state.condensed = true;
   el.dataset.condensed = "true";
   short.dataset.fullNote = full;
   short.title = full;
+  state.applied = el.innerHTML;
 }
 function queueChartNote(el) {
   if (!captionStates.has(el)) return;
@@ -1251,7 +1237,6 @@ function removeChartNote(el) {
   captionQueue.delete(el);
   if (state.resize) state.resize.disconnect();
   if (state.short.isConnected) state.short.remove();
-  if (state.less.isConnected) state.less.remove();
   captionStates.delete(el);
 }
 const captionMutations = new MutationObserver(records => {
@@ -1263,7 +1248,7 @@ const captionMutations = new MutationObserver(records => {
     }
     if (record.type === "childList") {
       for (const node of record.addedNodes) {
-        if (node.nodeType !== 1 || node.matches(".caption-short,.caption-toggle")) continue;
+        if (node.nodeType !== 1 || node.matches(".caption-short")) continue;
         if (node.matches(captionSelector)) {
           if (captionStates.has(node)) queueChartNote(node);
           else registerChartNotes(node.parentNode || document);
