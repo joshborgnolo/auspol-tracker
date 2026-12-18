@@ -409,8 +409,8 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
       <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
-      <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span></button></div>
-      <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
+      <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span><span id="basis-comma" aria-hidden="true" hidden>,</span></button></div>
+      <div class="rival-pick fopt" data-for="twopp" hidden><span id="rival-prefix">Labor v</span> <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <span class="count" id="count" aria-live="polite"></span>
@@ -1254,6 +1254,11 @@ function render(){
   rows.sort(comparePollRows);
   document.body.dataset.f=F;
   const lane=LANES();
+  $('#rival-prefix').textContent=compact.matches?'Labor versus':'Labor v';
+  const rivalName=CONTEST==='lnp'?(compact.matches?'the Coalition':'Coalition'):'One Nation';
+  $('#rival [data-rival-name]').textContent=rivalName;
+  $('#rival').setAttribute('aria-label',(compact.matches?'Labor versus ':'Labor v ')+rivalName);
+  $('#basis-comma').hidden=lane||CYCLE!=='current';
   $$('.fopt').forEach(e=>e.hidden=!(e.dataset.for||'').split(/\s+/).includes(F)||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
   const hasConsideration=archiveRows().some(p=>p.cons||p.consLoose);
   $('#vote-mode').hidden=F!=='primary';
@@ -1269,7 +1274,7 @@ function render(){
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
   const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
-  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(CONTEST==='on'?'Using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated from preference-flow assumptions':CONTEST==='on'?'Using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
@@ -1448,7 +1453,6 @@ $('#rival').addEventListener('click',e=>{
   const button=e.currentTarget;
   CONTEST=CONTEST==='lnp'?'on':'lnp';
   button.dataset.r=CONTEST;
-  button.querySelector('[data-rival-name]').textContent=CONTEST==='lnp'?'Coalition':'One Nation';
   button.setAttribute('aria-checked',String(CONTEST==='on'));
   fillHouses();render();
 });
@@ -1469,7 +1473,7 @@ async function chooseCycle(id){
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
   ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
-  const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');rival.querySelector('[data-rival-name]').textContent='Coalition';
+  const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
   sel.value='';q.value='';cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
   if(CYCLE==='current'||HISTORY.length)return;
   $('#list').innerHTML='<p class="empty">Loading historical polls…</p>';

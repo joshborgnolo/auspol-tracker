@@ -301,7 +301,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference flows at last election", "the implied Coalition subtitle names the election's flows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
-  assert.equal(rivalStyle.name, "Coalition");
+  assert.equal(rivalStyle.name, "the Coalition");
   assert.equal(rivalStyle.color, "rgb(42, 92, 180)", "the phone rival name takes the Coalition colour");
   assert.equal(rivalStyle.radius, "0px", "the phone switch has no pill");
   assert.equal(rivalStyle.background, "rgba(0, 0, 0, 0)", "the phone switch has no tinted pill background");
@@ -309,6 +309,8 @@ try {
   assert.notEqual(rivalStyle.glyph, "none", "the phone switch shows the switch glyph");
   assert(rivalStyle.text.includes("⇄"), "the phone switch has exactly one switch glyph");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
+  assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor versus", "the compact contest label spells out versus");
+  assert.equal(await page.$eval("#basis-comma", (e) => e.hidden), false, "the compact basis switch carries its comma");
   const switchOrder = await page.evaluate(() => {
     const basis = document.querySelector("#basis-toggle"), rival = document.querySelector("#rival");
     const a = basis.getBoundingClientRect(), b = rival.getBoundingClientRect();
@@ -319,6 +321,7 @@ try {
   await page.click("#basis-toggle");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
+  assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the basis flip updates the measure itself");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.click("#basis-toggle");
@@ -334,6 +337,12 @@ try {
   await page.setViewport({ width: 1280, height: 850 });
   assert.equal(await page.$eval("#rival span[aria-hidden]", (e) => getComputedStyle(e).display), "none", "the desktop pill keeps no extra glyph");
   assert.equal(await page.$eval("#rival", (b) => getComputedStyle(b, "::before").display), "block", "the desktop form keeps its party dot");
+  await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
+  assert.equal(await page.$eval("#basis-comma", (e) => e.hidden), true, "the comma is absent in the wide two-contest layout");
+  assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor v", "wide screens keep the short contest prefix");
+  assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "Coalition", "wide screens keep Coalition without the article");
+  assert(await page.$eval(".rival-pick", (e) => e.hidden), "the wide two-contest layout has no rival switch");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
