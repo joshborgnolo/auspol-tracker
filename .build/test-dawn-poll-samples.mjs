@@ -20,7 +20,10 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
     dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: () => "eff. undisclosed", effWord: () => "TBC",
   });
   vm.runInContext(renderRow, ctx);
-  const short = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
+  const html = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx);
+  const short = (p) => html(p).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
+  assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span>, <span class="short-sample">n 4,962 D (eff. 4,174)</span>'), "a comma separates date and sample");
+  assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
   assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), "n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
   assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), "n 1,504 D (eff. TBC)", "TBC rides the phone row");
   assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), " (eff. missing)", "missing appears even when no raw n is stated");
@@ -47,9 +50,12 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
-    const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => ({ k: el.closest("tr").dataset.poll, text: el.textContent })));
+    const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => ({
+      k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.previousSibling.nodeType === 3 ? el.previousSibling.textContent : "",
+    })));
     let known = 0, effNumbers = 0;
     for (const row of rows) {
+      assert.equal(row.separator, row.text.trim() ? ", " : "", `${width}px ${row.k}: a comma separates the phone date and sample where one is shown`);
       const p = byKey[row.k];
       if (!p) continue;
       known++;
