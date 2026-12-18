@@ -159,7 +159,13 @@ try {
           assert.equal(await page.$eval("#" + id.slice(0, -4) + " .ec-about", el => el.getAttribute("aria-expanded")), "true", `${id}: Economy's own phone disclosure opens`);
           assert.ok(await page.$eval("#" + id, el => el.getBoundingClientRect().height > 0), `${id}: Economy's existing full note is revealed`);
           await page.$eval("#" + id.slice(0, -4) + " .ec-about", el => el.click());
-        } else await checkCaption(page, "#" + id, `${width}px ${route} #${id}`);
+        } else {
+          const out = await checkCaption(page, "#" + id, `${width}px ${route} #${id}`);
+          if (out.condensed && route === "/past-cycles/" && ["primary", "tpp", "oppr"].includes(await page.$eval("#" + id, el => el.closest("section").dataset.key))) {
+            assert.notEqual(out.text, "About the figures shown.", `${id}: no generic fallback on vote-cycle charts`);
+            assert.match(out.text, /^Weekly .+ since each term’s election\. Small rank gaps are effectively level\./, `${id}: identifies the measure and ranking comparison`);
+          }
+        }
       }
       if (route === "/mood/") {
         assert.ok(await page.$("#direction .q-open"), "Mood's existing question guide remains available");

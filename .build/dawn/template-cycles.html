@@ -230,6 +230,15 @@ const NOTES={
   oppnet:'Each line is the model’s estimate week by week for whoever led the opposition then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the opposition leader changes.',
   ppmm:'Each line is the model’s estimate week by week of the prime minister’s share less the opposition leader’s, among those who chose one of the two. A line breaks where either leader changes.',
 };
+const SHORT_NOTES={
+  primary:'Weekly government primary-vote change since each term’s election. Small rank gaps are effectively level.',
+  tpp:'Weekly government two-party-preferred change since each term’s election. Small rank gaps are effectively level.',
+  oppr:'Weekly opposition primary-vote change since each term’s election. Small rank gaps are effectively level.',
+};
+function chartNoteCandidates(el){
+  const key=el.closest('section[data-key]')?.dataset.key;
+  return SHORT_NOTES[key]?[SHORT_NOTES[key]]:[];
+}
 
 function cycleChart(section){
   const key=section.dataset.key,fig=$('.fig',section),svg=$('svg',fig),tip=$('.tip',fig),keys=$('.cy-keys',section);
