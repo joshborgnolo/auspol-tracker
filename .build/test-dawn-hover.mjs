@@ -191,6 +191,52 @@ try {
   for (const id of ["ratings", "ppm", "fav"]) await page.click(`#${id} [data-w="term"]`);
   await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.hidden));
   assert.deepEqual(await leadershipState(), weekly, "a current-only window returns to the untouched weekly model");
+  /* Mood offers the same display smoother on its long windows and all-history
+     series, but never on the yearly Scanlon readings. */
+  await page.goto(`http://127.0.0.1:${port}/mood/`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => ["direction", "trust", "life", "cohesion"].every((id) => document.querySelectorAll(`#${id}-svg .series`).length));
+  await page.evaluate(() => document.fonts.ready);
+  const moodState = () => page.evaluate(() => Object.fromEntries(["direction", "trust", "life", "cohesion"].map((id) => {
+    const svg = document.querySelector(`#${id}-svg`);
+    return [id, { paths: [...svg.querySelectorAll(".series")].map((el) => el.getAttribute("d")),
+      ticks: [...svg.querySelectorAll(".ax")].map((el) => el.textContent), ends: svg.querySelector(".ends")?.textContent || "",
+      source: document.querySelector(`#${id === "cohesion" ? "cohesion-note" : id + "-src"}`).textContent,
+      table: document.querySelector(`#${id}-table`).textContent }];
+  })));
+  const moodCurrent = await moodState();
+  const moodButtons = await page.$$eval("[data-smooth]", (els) => els.map((el) => ({ hidden: el.hidden, on: el.getAttribute("aria-checked") })));
+  assert.deepEqual(moodButtons, [{ hidden: true, on: "true" }, { hidden: true, on: "true" }, { hidden: true, on: "true" }, { hidden: false, on: "true" }], "mood defaults current-only switches hidden and all-history smoothing on");
+  for (const id of ["direction", "trust", "life"]) await page.click(`#${id} [data-w="10"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => !el.hidden && el.getAttribute("aria-checked") === "true"));
+  const moodSmoothed = await moodState();
+  for (const id of ["direction", "trust", "life"]) assert.match(moodSmoothed[id].source, /Smoothed across months for display/, id + " names display smoothing");
+  await page.click("#direction [data-smooth]");
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.getAttribute("aria-checked") === "false"));
+  const moodRaw = await moodState();
+  for (const id of ["direction", "trust", "life", "cohesion"]) {
+    assert.notDeepEqual(moodRaw[id].paths, moodSmoothed[id].paths, id + " switches between smoothed and monthly views");
+    assert.deepEqual(moodRaw[id].ticks, moodSmoothed[id].ticks, id + " keeps its scale through the switch");
+    assert.deepEqual(moodRaw[id].ends, moodSmoothed[id].ends, id + " keeps its published end figures");
+    assert.deepEqual(moodRaw[id].table, moodSmoothed[id].table, id + " keeps its raw accessible figures");
+    assert.doesNotMatch(moodRaw[id].source, /Smoothed across months for display/, id + " says when the estimate is unsmoothed");
+  }
+  await page.click('#cohesion-view [data-measure="index"]');
+  assert.equal(await page.$eval('#cohesion [data-smooth]', (el) => el.hidden), true, "yearly Scanlon scores never offer smoothing");
+  const indexState = await moodState();
+  await page.click("#trust [data-smooth]");
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.getAttribute("aria-checked") === "true"));
+  assert.deepEqual((await moodState()).cohesion, indexState.cohesion, "another chart's switch leaves yearly Scanlon readings untouched");
+  await page.click('#cohesion-view [data-measure="sec"]');
+  assert.deepEqual(await moodState(), moodSmoothed, "another mood chart's switch restores the smoothed set");
+  for (const id of ["direction", "trust", "life"]) await page.click(`#${id} [data-w="term"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].slice(0, 3).every((el) => el.hidden));
+  assert.deepEqual(await moodState(), moodCurrent, "mood returns to untouched current-term models except all-history cohesion");
+  await page.click("#cohesion [data-smooth]");
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.getAttribute("aria-checked") === "false"));
+  const cohesionRaw = (await moodState()).cohesion;
+  assert.deepEqual(cohesionRaw.table, moodCurrent.cohesion.table, "all-history cohesion leaves the accessible readings raw");
+  assert.notDeepEqual(cohesionRaw.paths, moodCurrent.cohesion.paths, "cohesion's switch changes its rendered lines");
+  await page.click("#cohesion [data-smooth]");
   /* The preference history selector: every flip carries all of a view's words,
      basis, key and accessible figures with it, including repeated flips. */
   await page.goto(`http://127.0.0.1:${port}/preference-flows/`, { waitUntil: "domcontentloaded" });

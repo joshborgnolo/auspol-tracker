@@ -1543,6 +1543,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(built.slice(built.lastIndexOf("<script>") + 8, built.lastIndexOf("</script>"))); n++;
   ok([moodHead(M0), moodDek(M0), trustHead(M0), trustDek(M0), lifeHead(M0), lifeDek(M0)].every((w) => built.includes(w)), "mood: its words are today's rules");
   ok(built.includes('id="life-svg"') && built.includes("wLife=windowedChart"), "mood: life satisfaction has its own chart window");
+  eq((built.match(/aria-checked="true" data-smooth hidden/g) || []).length, 4, "all four long-series mood charts have a default-on display smoother");
+  ok(built.includes("let SMOOTH=true;") && !built.includes("/*{{SHARED:smoothing}}*/"), "mood reuses the vote page's display smoother and default");
   eq((built.match(/S\.govShade=1/g) || []).length, 3, "direction, trust and life satisfaction opt into retained government shading under long-window events");
   for (const id of ["direction", "trust", "life", "cohesion"]) {
     ok(built.includes('aria-controls="questions-' + id + '"') && built.includes('<dialog class="q-panel" id="questions-' + id + '"'), "mood: question link opens the guide for " + id);
