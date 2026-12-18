@@ -8,8 +8,9 @@
    1. markup attrs — <script src>, <link href>, media srcs, resolved the way
       the browser does (site-absolute and doc-relative)
    2. inline-<style> url() — fonts/art ride the document's own CSS
-   3. bare "assets/…" strings — loader config (AP_LATE / AP_CYCLE_SRC /
-      AP_ONEOFF_SRC and any future sibling), taken root-relative
+   3. bare "assets/…" and root-relative asset strings — loader config
+      (AP_LATE / AP_CYCLE_SRC / AP_ONEOFF_SRC and any future sibling),
+      including Dawn's rooted cycle-source sidecar
 
    referencedAssets(ref, root) computes the set over a COMMITTED tree: the
    guards must judge what a commit lands, not the worktree the build
@@ -29,8 +30,10 @@ const STYLE_RE = /<style[^>]*>([\s\S]*?)<\/style>/gi;
 const URL_RE = /url\(\s*(["']?)([^"')]+)\1\s*\)/g;
 /* the trailing lookahead keeps `.js` from matching the head of `.json`
    (alternation order alone doesn't: regex takes the first alternative that
-   completes, js inside json, dropping the tail on the floor) */
-const BARE_RE = /\bassets\/[A-Za-z0-9._~/-]*\.(?:json|webmanifest|woff2|css|js|png|svg|ico|xml|txt)(?![A-Za-z0-9])(?:\?[A-Za-z0-9=&_%+.-]*)?/g;
+   completes, js inside json, dropping the tail on the floor). The rooted
+   alternative must follow a string/config delimiter, so prose paths do not
+   become asset references. */
+const BARE_RE = /(?:\bassets\/|(?<=["'=:\s])\/)[A-Za-z0-9._~/-]*\.(?:json|webmanifest|woff2|css|js|png|svg|ico|xml|txt)(?![A-Za-z0-9])(?:\?[A-Za-z0-9=&_%+.-]*)?/g;
 const SKIP = /^(?:https?:)?\/\/|^(?:data|mailto|tel|sms|javascript):/i;
 /* #f and its url-encoded twin %23f are internal svg fragments, never paths */
 const FRAG = /^#|^%23/i;

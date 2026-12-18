@@ -34,6 +34,7 @@ assert.ok(existsSync(CHECK), "check-asset-refs.mjs must exist beside this test")
      <link rel="stylesheet" href="assets/site-shell.css?v=deadbeef">
      <style>.a{background:url("assets/tile.svg#t")}</style>
      <script>window.AP_SRC="/assets/cycle-source.dddddddd.json";</script>
+     <script>const DATA={cycleSource:"/cycle-source.eeeeeeee.json"};</script>
      <a href="https://example.com/assets/not-ours.js">x</a>`,
     "index.html",
   );
@@ -42,6 +43,7 @@ assert.ok(existsSync(CHECK), "check-asset-refs.mjs must exist beside this test")
   assert.ok(refs.has("assets/site-shell.css"), "query suffix stripped");
   assert.ok(refs.has("assets/tile.svg"), "inline-css url lane, hash fragment stripped");
   assert.ok(refs.has("assets/cycle-source.dddddddd.json"), "site-absolute normalised");
+  assert.ok(refs.has("cycle-source.eeeeeeee.json"), "root-relative config string normalised");
   assert.ok(!refs.has("assets/not-ours.js"), "external host never counts");
 
   const nested = refsOfDocument(`<script src="../assets/js/deep.eeeeeeee.js"></script>`, "vic/index.html");
@@ -74,11 +76,13 @@ write("index.html", `<!doctype html><html><head>
 <style>@font-face{src:url("assets/fonts/f.cccccccc.woff2")}</style>
 </head><body></body></html>`);
 write("tab/index.html", `<script>window.AP_SRC="/assets/cycle-source.dddddddd.json";</script>`);
+write("polls/index.html", `<script>const DATA={cycleSource:"/cycle-source.eeeeeeee.json"};</script>`);
 write("assets/js/app.aaaaaaaa.js", "x");
 write("assets/js/late-css.bbbbbbbb.js", "x");
 write("assets/site-shell.css", "x");
 write("assets/fonts/f.cccccccc.woff2", "x");
 write("assets/cycle-source.dddddddd.json", "{}");
+write("cycle-source.eeeeeeee.json", "{}");
 git("add", "-A");
 git("commit", "-qm", "whole tree");
 
@@ -90,6 +94,25 @@ const run = (cwd, ...args) => spawnSync("node", [CHECK, ...args], {
   const r = run(root, "--tree", "HEAD");
   assert.equal(r.status, 0, `a whole tree passes:\n${r.stderr}\n${r.stdout}`);
   assert.match(r.stdout, /asset-refs OK \(tree HEAD\):/, "pass line names the tree mode");
+}
+
+// Dawn's JSON config carries the same deletion risk outside assets/.
+git("rm", "-q", "cycle-source.eeeeeeee.json");
+git("commit", "-qm", "root sidecar deletion");
+{
+  const r = run(root, "--tree", "HEAD");
+  assert.equal(r.status, 1, "a root-relative config ref must be guarded");
+  assert.match(r.stderr, /polls\/index\.html: cycle-source\.eeeeeeee\.json/, "names the root sidecar and its referrer");
+  const back = run(root, "--tree", "HEAD~1");
+  assert.equal(back.status, 0, "the still-whole parent passes when named explicitly");
+}
+write("polls/index.html", `<script>const DATA={cycleSource:"/cycle-source.ffffffff.json"};</script>`);
+write("cycle-source.ffffffff.json", "{}");
+git("add", "-A");
+git("commit", "-qm", "root sidecar re-point and delete together");
+{
+  const r = run(root, "--tree", "HEAD");
+  assert.equal(r.status, 0, `root sidecar deletion + re-point together is coherent:\n${r.stderr}\n${r.stdout}`);
 }
 
 /* the incident's exact shape: delete an asset only a bare JS string names,
