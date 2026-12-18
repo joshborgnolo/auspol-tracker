@@ -202,6 +202,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .headings button .sort-arr{font-size:10px;margin-left:3px}
 .headings th:nth-child(-n+2),.basis{text-align:left}
 .headings th:first-child{padding-left:0}
+@media(min-width:64em){body[data-f=leaders] .ledger .sample-col{width:7%}}
 .measure-head abbr,.short-date,.short-sample,.basis-long{display:none}
 .poll>th,.poll>td{padding:10px 6px;vertical-align:top;border-bottom:1px solid var(--rule)}
 .poll>th{padding-left:0;text-align:left;font-weight:400}
@@ -657,7 +658,7 @@ const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null};
 const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>[k,+own[k]]).sort((a,b)=>b[1]-a[1]);if(!ps.length)return null;const lead=ps.length>1?ps[0][1]-ps[1][1]:null;return {who:ps[0][0],v:ps[0][1],b:ps[1]?ps[1][1]:null,lead,level:lead!=null&&lead<.5}};
 /* leaders: each net from its own approve and disapprove; preferred-PM contests stay distinct */
-const LEAD=[['alb','PM','alp','Albanese'],['taylor','Opposition','lnp','Taylor'],['hanson','Hanson','on','Hanson']],HIST_LEAD=[['pm','PM','alp','PM'],['opp','Opposition','lnp','Opposition']];
+const LEAD=[['alb','PM','alp','Albanese'],['taylor','Opposition','lnp','Taylor'],['hanson','Hanson','on','Hanson']],HIST_LEAD=[['pm','PM appr.','alp','PM'],['opp','Opp. appr.','lnp','Opposition']];
 const netOf=(p,k,kind='approval')=>{
   const ap=p.ap||{},slot=p.cycle&&CYCLE==='all'?({alb:'pm',taylor:'opp'}[k]||k):k,primary=ap.mb?.[slot]||p.apMetric||'approval';
   if(kind==='fav'&&primary!=='fav'){const alt=ap.alt?.[slot];return typeof alt?.net==='number'?{v:alt.net}:null}
@@ -667,10 +668,10 @@ const netOf=(p,k,kind='approval')=>{
   return v==null?null:{v,m:a.app!=null&&a.dis!=null?diffMoe(p,a.app,a.dis):null,fav:kind==='fav'};
 };
 const leaderDefs=p=>{
-  const base=p&&CYCLE!=='all'&&p.cycle?HIST_LEAD:LEAD;
+  const base=CYCLE==='current'?LEAD:HIST_LEAD;
   return [
     ...base.map(([k,nm,c])=>[k,nm,c,'approval']),
-    ...base.map(([k,,c,person])=>[k,person==='Opposition'?'Opp. fav':person+' fav',c,'fav']),
+    ...base.map(([k,,c,person])=>[k,person==='Opposition'?'Opp. fav.':person==='PM'?'PM fav.':person+' fav',c,'fav']),
   ];
 };
 const ppmShape=s=>{

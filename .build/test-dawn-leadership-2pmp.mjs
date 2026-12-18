@@ -88,9 +88,12 @@ try {
       const r = el.getBoundingClientRect();
       return { text: el.textContent.replace(/\s+/g, " ").trim(), top: r.top, left: r.left };
     })));
-    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opp. fav"));
-    assert.ok(past, "past-cycle opposition favourability reads Opp. fav");
-    assert.ok(past[3].text.startsWith("PM fav"), "past-cycle PM favourability keeps its label");
+    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opp. fav."));
+    assert.ok(past, "past-cycle opposition favourability reads Opp. fav.");
+    assert.ok(past[1].text.startsWith("PM appr."), "past-cycle prime-minister approval is abbreviated");
+    assert.ok(past[2].text.startsWith("Opp. appr."), "past-cycle opposition approval is abbreviated");
+    assert.ok(past[3].text.startsWith("PM fav."), "past-cycle PM favourability carries its full stop");
+    assert.ok(past.every((cell) => !/hanson/i.test(cell.text)), "past-cycle rows have no Hanson column or figure slot");
     assert.ok(Math.abs(past[1].top - past[0].top) <= 1, "past-cycle approvals share the PPM row");
     assert.ok(Math.abs(past[2].top - past[0].top) <= 1, "past-cycle opposition approval shares the PPM row");
     assert.ok(past[3].top > past[0].top, "past-cycle PM favourability moves to the second row");
@@ -99,6 +102,23 @@ try {
     assert.ok(Math.abs(past[3].left - past[0].left) <= 1, "PM favourability remains below preferred PM");
     assert.ok(past[4].left > past[3].left, "Opposition favourability follows PM favourability");
     console.log(`PASS: past-cycle ${width}px — both favourabilities share the second row`);
+  }
+  for (const width of [1280, 1440]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#cycle option[value=\"2022\"]");
+    await page.select("#cycle", "2022");
+    await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 10);
+    await page.waitForFunction(() => [...document.querySelectorAll(".measure-head")].some((el) => /Opp. fav./.test(el.textContent)));
+    const widths = await page.$$eval("#list .ledger", (els) => els.filter((el) => el.querySelector(".headings th:nth-child(4)")?.textContent.includes("Preferred PM")).map((el) => ({
+      sample: el.querySelector(".headings th:nth-child(3)")?.getBoundingClientRect().width || 0,
+      full: el.getBoundingClientRect().width,
+    })));
+    console.log(JSON.stringify({ width, widths }));
+    assert.ok(widths.length && widths.every((w) => w.sample > 0 && w.sample / w.full <= 0.08), `${width}px: the leadership sample column is deliberately smaller`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
+    assert.ok(await page.$eval("#list .measure-head", (el) => !/Hanson/.test(el.textContent)), `${width}px: historical leadership has no Hanson header`);
+    console.log(`PASS: ${width}px — contracted sample column and no historical Hanson column`);
   }
   assert.deepEqual(errors, [], "no page errors");
 } finally {
