@@ -226,7 +226,7 @@ body:is([data-f=twopp],[data-f=direction],[data-f=leaders]) .poll>td.value:has(>
 body[data-f=twopp] .readout.tp-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 .tp-pair>i{grid-column:1/-1}
 body[data-f=twopp] .tp-pair > .tp-left{grid-column:1;text-align:right}
-.tp-pair > .lab.tp-left{text-align:left}
+body[data-f=twopp] .tp-pair > .lab.tp-left{text-align:left}
 .tp-pair .tp-dash{grid-column:2;text-align:center}
 .tp-pair .tp-right{grid-column:3;text-align:left}
 body:is([data-f=direction],[data-f=leaders]) .poll>td.value .readout>em{text-align:center}
@@ -662,12 +662,16 @@ const LANES=()=>F==='twopp'&&CYCLE==='current'&&!compact.matches;
 /* one contest's three cells: the two-party figure, the poll's lean on the line at its fieldwork, and its house's lean */
 const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'var(--'+c+')';
 const publishedWord=()=>'<span class="pub-prefix"><span class="pub-long">published</span><span class="pub-short" hidden>pub.</span></span> ';
+const impliedWord=()=>'<span class="pub-prefix"><span class="pub-long">implied</span><span class="pub-short" hidden>imp.</span></span> ';
+const estimatedWord=()=>'<span class="pub-prefix"><span class="pub-long">estimated</span><span class="pub-short" hidden>est.</span></span> ';
 const tpCells=(p,c)=>{const v=p[tpKeyOf(c)];
   if(v==null)return [`<span class="f"><b style="--c:var(--mute)">–</b></span>`,'<span class="f"><i>lean</i><b style="--c:var(--mute)">–</b></span>','<span class="f"><i>house</i><b style="--c:var(--mute)">–</b></span>'];
   const y=p.yd&&p.yd[ydKeyOf(c)],lean=y?v-y[0]:null,he=y?y[1]:null,rc=c,pub=BASIS==='imp'?p[c==='lnp'?'t':'to']:null;
+  const alt=BASIS==='pub'?(c==='lnp'?p.i:p.io):null;
+  const other=pub!=null?{word:publishedWord(),v:pub}:alt!=null?{word:c==='lnp'?impliedWord():estimatedWord(),v:alt}:null;
   const pair = compact.matches
-    ? `<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab tp-left">${publishedWord()}${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}`
-    : `<b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab tp-left">${publishedWord()}${num(pub)}</span><span class="lab tp-dash" aria-hidden="true">–</span><b class="lab tp-right" style="--c:var(--${rc})">${num(Math.round((100-pub)*10)/10)}</b>`:''}`;
+    ? `<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${other?`<span class="lab tp-left">${other.word}${num(other.v)}–${num(Math.round((100-other.v)*10)/10)}</span>`:''}`
+    : `<b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${other?`<span class="lab tp-left">${other.word}${num(other.v)}</span><span class="lab tp-dash" aria-hidden="true">–</span><b class="lab tp-right" style="--c:var(--${rc})">${num(Math.round((100-other.v)*10)/10)}</b>`:''}`;
   return [`<span class="f">${compact.matches?pair:`<span class="readout tp-pair">${pair}</span>`}</span>`
     ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
@@ -976,7 +980,8 @@ function fitPublishedLabels(){
     const prefix=left.querySelector('.pub-prefix'),rest=document.createRange(),cv=document.createElement('canvas');
     rest.selectNodeContents(left);rest.setStartAfter(prefix);
     const space=cv.getContext('2d');space.font=getComputedStyle(left).font;
-    const overflow=rest.getBoundingClientRect().left-prefix.getBoundingClientRect().right>space.measureText(' ').width+0.5;
+    const gap=rest.getBoundingClientRect().left-prefix.getBoundingClientRect().right;
+    const overflow=gap<0||gap>space.measureText(' ').width+0.5;
     full.hidden=overflow;short.hidden=!overflow;
   });
 }
