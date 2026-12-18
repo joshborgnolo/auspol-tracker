@@ -40,4 +40,23 @@ const conflict = merge([
 assert.equal(conflict.length, 1);
 assert.equal(conflict[0].leader, "", "conflicting figures never borrow a Trove leader name");
 assert.equal(conflict[0].dis, 59, "conflicting figures are never changed to adopt the named source");
-console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded`);
+
+const user2019 = records(".build/leader-splits-src/newspoll-2019-user-splits.csv");
+const net2019 = records("data/newspoll-leader-net-satisfaction.csv");
+assert.equal(user2019.length, 12, "all six dual-leader Newspoll waves carry a split");
+for (const row of user2019) {
+  const total = Number(row.approve) + Number(row.disapprove) + Number(row.uncommitted);
+  assert.equal(total, 100, `${row.date}/${row.leader}: stated uncommitted completes the triplet`);
+  const r = derived.find((out) => out.house === row.house && out.leader === row.leader
+    && Math.abs(Date.parse(out.date) - Date.parse(row.date)) <= 3 * 86400000);
+  assert.ok(r, `${row.date}/${row.role}: the raw wave exists within the extractor's three-day match window`);
+  const net = Number(net2019.find((out) => Math.abs(Date.parse(out.date) - Date.parse(row.date)) <= 3 * 86400000)[row.role === "pm" ? "scott_morrison" : "bill_shorten"]);
+  assert.ok(Math.abs(Number(r.approve) - Number(r.disapprove) - net) <= 1, `${row.date}/${row.role}: split stays within one point of the recorded net`);
+}
+const rendered = records("data/leader-splits.csv");
+for (const row of user2019) assert.ok(rendered.some((out) => out.house === row.house && out.leader === row.leader
+  && Math.abs(Date.parse(out.date) - Date.parse(row.date)) <= 3 * 86400000
+  && Number(out.approve) === Number(row.approve) && Number(out.disapprove) === Number(row.disapprove) && Number(out.uncommitted) === Number(row.uncommitted)),
+  `${row.date}/${row.role}: generated CSV preserves the stated uncommitted share`);
+
+console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded; 12 supplied 2019 uncommitted shares preserved`);

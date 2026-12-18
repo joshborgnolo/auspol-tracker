@@ -9684,7 +9684,8 @@ const LDM = JUR ? null : (() => {
     const used = new Set();
     for (const { r, x } of pairs) {
       if (r.sR != null || used.has(x.i)) continue;
-      used.add(x.i); r.sR = +x.approve; r.sW = +x.disapprove; r.sU = Math.max(0, 100 - r.sR - r.sW);
+      used.add(x.i); r.sR = +x.approve; r.sW = +x.disapprove;
+      r.sU = x.uncommitted != null && x.uncommitted !== "" ? +x.uncommitted : Math.max(0, 100 - r.sR - r.sW);
     }
   }
   /* this term: the approval rows every leadership figure reads (apprAgg) */

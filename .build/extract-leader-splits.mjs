@@ -259,13 +259,19 @@ export function newsBankApprovalSources() {
 }
 
 function sources() {
-  const out = [], add = (rank, source, r) => { if (r.date && Number.isFinite(r.app) && Number.isFinite(r.dis) && r.app >= 0 && r.dis >= 0 && r.app + r.dis <= 101) out.push({ rank, source, ...r }); };
+  const out = [], add = (rank, source, r) => {
+    const und = r.uncommitted == null || r.uncommitted === "" ? null : Number(r.uncommitted);
+    if (und != null && und >= 0 && r.app + r.dis + und <= 101) { out.push({ rank, source, ...r, und }); return; }
+    if (und != null) throw new Error(`${r.date}|${r.house || "newspoll"}|${r.role}: invalid uncommitted ${r.uncommitted}`);
+    if (r.date && Number.isFinite(r.app) && Number.isFinite(r.dis) && r.app >= 0 && r.dis >= 0 && r.app + r.dis <= 101) out.push({ rank, source, ...r });
+  };
   for (const r of csv(path.join(SRC, "adjudicated.csv"))) add(-1, "Adjudicated", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
-  for (const r of csv(NP_CSV)) add(0, "Newspoll release", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
+  for (const r of csv(NP_CSV)) add(0, "Newspoll release", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied, uncommitted: r.uncommitted });
   for (const r of csv(path.join(SRC, "newspoll-2007-2012.csv"))) add(1, "emma-chisit", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "newspoll-pm-1985-2015.csv"))) add(1, "emma-chisit PM", { house: "newspoll", date: r.end, role: "pm", leader: "", app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "mumble-newspoll-opposition.csv"))) add(1.5, "Mumble", { house: "newspoll", date: r.date, role: "opp", leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "press-and-blogs.csv"))) add(3, "Press and blogs", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
+  for (const r of csv(path.join(SRC, "newspoll-2019-user-splits.csv"))) add(3, "User-supplied Newspoll report", { house: houseKey(r.house), date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove, uncommitted: r.uncommitted });
   /* a table names the leader, not the office: the office is who held it that day */
   const PM = [["2007-11-24", "Howard"], ["2010-06-24", "Rudd"], ["2013-06-27", "Gillard"], ["2013-09-18", "Rudd"], ["2015-09-15", "Abbott"], ["2018-08-24", "Turnbull"], ["2022-05-23", "Morrison"], ["2099-01-01", "Albanese"]];
   const pmOn = (d) => PM.find((p) => d < p[0])[1];
@@ -317,6 +323,7 @@ export function merge(rows) {
         twin.agree++;
         // A named corroborating source may fill a blank label, never a figure.
         if (!twin.leader && r.source === "Trove" && r.leader) twin.leader = r.leader;
+        if (twin.und == null && r.und != null) twin.und = r.und;
       }
       continue;
     }
@@ -327,7 +334,7 @@ export function merge(rows) {
 }
 const build = () => {
   const all = sources(), m = merge(all);
-  return { all, m, text: table(["date", "house", "role", "leader", "approve", "disapprove", "source", "others", "agree"], m.map((r) => ({ ...r, approve: r.app, disapprove: r.dis }))) };
+  return { all, m, text: table(["date", "house", "role", "leader", "approve", "disapprove", "uncommitted", "source", "others", "agree"], m.map((r) => ({ ...r, approve: r.app, disapprove: r.dis, uncommitted: r.und }))) };
 };
 export const splitsTable = () => build().text;
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
