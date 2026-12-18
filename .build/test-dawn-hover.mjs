@@ -406,8 +406,30 @@ try {
   assert.equal(await page.$eval("#finding-gender", (el) => el.hidden), false, "the next facet switch still works");
   assert.equal(await page.$eval("#finding-working", (el) => el.hidden), true, "work status closes again without stale state");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the added facet and three work groups fit the phone");
+
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#tpp .snap");
+  const scrollToFinalFoot = async (expanded) => {
+    const { top, max } = await page.evaluate(() => ({ top: document.querySelector("#tpp").offsetTop, max: document.documentElement.scrollHeight - innerHeight }));
+    await page.evaluate((y) => scrollTo(0, y), top);
+    await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, {}, top);
+    await page.evaluate((y) => scrollTo(0, y), max);
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 750)));
+    const y = await page.evaluate(() => scrollY);
+    assert.ok(Math.abs(y - max) < 1, `${expanded ? "expanded" : "default"} final panel reaches and holds its foot: ${y} vs ${max}`);
+  };
+  await scrollToFinalFoot(false);
+  await page.click("#cmp-ext");
+  await page.waitForFunction(() => document.querySelector("#cmp-ext").getAttribute("aria-checked") === "true" && !document.querySelector("#ext-key").hidden);
+  await scrollToFinalFoot(true);
+  await page.setViewport({ width: 390, height: 560, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#tpp", { visible: true });
+  await scrollToFinalFoot(false);
+
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel reaches its foot");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
