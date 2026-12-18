@@ -32,7 +32,6 @@ html.wait{background:#0a1230}html.wait body{visibility:hidden}
 html{height:100%;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
 body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 @media (min-width:900px) and (pointer:fine){html{scroll-snap-type:y proximity}}
-html.flow-editing{scroll-snap-type:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;contain:strict;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -2277,8 +2276,8 @@ fpRows.addEventListener('input',e=>{
   MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
   flowsChanged(true);
 });
-function openFlows(){root.classList.add('flow-editing');fpPop.hidden=false;fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=number]');if(r)r.focus({preventScroll:true})}
-function closeFlows(back){if(fpPop.hidden)return;fpPop.hidden=true;fpBtn.setAttribute('aria-expanded','false');if(fpPop.contains(document.activeElement))document.activeElement.blur();root.classList.remove('flow-editing');if(back)fpBtn.focus({preventScroll:true})}
+function openFlows(){fpPop.hidden=false;fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=number]');if(r)r.focus({preventScroll:true})}
+function closeFlows(back){if(fpPop.hidden)return;fpPop.hidden=true;fpBtn.setAttribute('aria-expanded','false');if(fpPop.contains(document.activeElement))document.activeElement.blur();if(back)fpBtn.focus({preventScroll:true})}
 fpBtn.addEventListener('click',e=>{e.stopPropagation();if(fpPop.hidden)openFlows();else closeFlows(true)});
 $('#flow-pop-x').addEventListener('click',()=>closeFlows(true));
 $('#flow-pop-done').addEventListener('click',()=>closeFlows(true));

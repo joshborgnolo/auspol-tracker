@@ -123,10 +123,11 @@ try {
   await page.click("#flow-edit");
   await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
   eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
-  const keyboardY = await page.evaluate(() => scrollY);
-  eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", "the editor releases mandatory scroll snapping while keyboard focus is inside");
+  const keyboardY = await page.evaluate(() => scrollY), keyboardSnap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
+  ok(["y", "y proximity"].includes(keyboardSnap), "opening preserves the desktop scroll-snap setting");
   await page.$eval("#fp-lnp-on", (el) => el.focus());
   eq(await page.evaluate(() => scrollY), keyboardY, "moving between editable figures does not move the document");
+  eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), keyboardSnap, "the new focus also leaves snap enabled");
   const audit = (groups) => page.evaluate((expected) => {
     const partyVar = { alp: "--alp", grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
     const expectedColour = (party) => {
