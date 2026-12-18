@@ -2114,9 +2114,10 @@ const rivName=k=>k==='lnp'?'the Coalition':'One Nation';
 const NOTES={{FLOWNOTES}};
 const labNow=r=>['alp','lnp','on','grn','oth'].reduce((s,k)=>s+PV[k]*toLab(k,FLOWS[r],r),0);
 function flowNote(){
-  if(!mineEdited(RIV)){$('#flow-note').textContent=NOTES[RIV];return}
+  if(!mineEdited(RIV)){$('#flow-note').textContent=NOTES[RIV];fitChartNote($('#flow-note'));return}
   const lab=labNow(RIV);
   $('#flow-note').textContent=`Under your flows, Labor finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${rivName(RIV)}.`;
+  fitChartNote($('#flow-note'));
 }
 /*@shared spread*/
 /* labels spread along one line: each as near its own spot as the others allow, none touching,
@@ -2207,7 +2208,7 @@ document.addEventListener('click',e=>{
   sankeyClears.forEach((clear,svg)=>{if(!svg.contains(e.target))clear()});
 });
 /* where a phone has no room for each party's share to Labor on the drawing, the note under it names them */
-const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(RIV)?'; the preference flows are yours.':'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.'};
+const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(RIV)?'; the preference flows are yours.':'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.';fitChartNote($('#flow-src'))};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
   $('#flow-dek-t').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under';
@@ -2225,7 +2226,7 @@ function setRiv(r){
 }
 /* the phone header is redrawn with its Sankey: delegate once, never bind another button per draw */
 document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});
-flowNote();flowSrc();paintKeys();tppSrc();
+drawFlows();paintKeys();tppSrc();
 
 /* ---------- the reader's own preference flows ---------- */
 const fpBtn=$('#flow-edit'),fpPop=$('#flow-pop'),fpRows=$('#flow-rows');

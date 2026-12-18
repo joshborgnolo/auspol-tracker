@@ -428,8 +428,37 @@ try {
   await page.waitForSelector("#tpp", { visible: true });
   await expectFinalBounce(false);
 
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#tpp .snap");
+  await page.evaluateOnNewDocument(() => {
+    window.__sankeyFrames = [];
+    const t0 = performance.now();
+    const sample = () => {
+      const fig = document.querySelector("#flow-fig"), t = performance.now() - t0, rect = fig?.getBoundingClientRect();
+      window.__sankeyFrames.push({ t, y: scrollY, top: rect ? rect.top + scrollY : null, height: rect?.height ?? null });
+      if (t < 600) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  const refreshSankeySteady = async () => {
+    await page.evaluate(() => document.querySelector("#tpp").scrollIntoView({ behavior: "instant", block: "start" }));
+    await page.waitForFunction(() => Math.abs(scrollY - document.querySelector("#tpp").offsetTop) < 1);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 750)));
+    const frames = await page.evaluate(() => window.__sankeyFrames);
+    const final = frames.at(-1);
+    assert.ok(final && final.height > 0, "the restored Sankey has a drawn frame");
+    const comparable = frames.filter((frame) => frame.height > 0 && frame.y === final.y);
+    assert.ok(comparable.every((frame) => Math.abs(frame.top - final.top) <= 1 && Math.abs(frame.height - final.height) <= 1), `Sankey holds its box through a 2PP refresh: ${JSON.stringify(comparable)}`);
+  };
+  await refreshSankeySteady();
+  await page.click("#flow-margin-head .rival-toggle");
+  await page.waitForFunction(() => document.querySelector("#flow-margin-head [data-rival-name]").textContent.includes("One Nation"));
+  await refreshSankeySteady();
+
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top; the Sankey stays steady on refresh");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

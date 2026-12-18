@@ -961,7 +961,8 @@ const captionStates = new WeakMap();
 const captionQueue = new Set();
 let captionSerial = 0, captionFrame = 0;
 
-const captionPlain = (el) => el.innerText.replace(/\s+/g, " ").trim();
+/* innerText is empty under the boot veil, but the caption's layout must be final before it lifts. */
+const captionPlain = (el) => (el.innerText || (document.documentElement.classList.contains("wait") ? el.textContent : "")).replace(/\s+/g, " ").trim();
 function captionSentences(text) {
   const bits = text.match(/[^.!?]+[.!?]+(?:"|”|’|'|\))?|[^.!?]+$/gu) || [];
   return bits.map(s => s.trim()).filter(Boolean);
