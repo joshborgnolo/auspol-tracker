@@ -51,6 +51,7 @@ function checkRows(rows, label) {
       if (m.length !== 1) continue;
       const own = r.start, theirs = startOf(m[0]);
       if (own && theirs && own !== theirs) { ok(!r.wave || r.wave !== m[0].k, `${label}: ${r.k} states its own start, so it stays apart`); continue; }
+      if (r.pub && String(r.pub).slice(0, 10) < m[0].d && !(m[0].pub && String(m[0].pub).slice(0, 10) < m[0].d)) { ok(r.wave !== m[0].k, `${label}: ${r.k} was printed before ${m[0].k} ended, so it is an earlier wave`); continue; }
       ok(r.wave, `${label}: ${r.k} (${r.h} ${r.d}) is linked to ${m[0].k}`);
       linked++;
     }
@@ -112,6 +113,10 @@ ok(np.wave && np.n === 1786 && np.f === "15–18 Jun", "Newspoll leader ratings 
 // Resolve, Wednesday to Saturday 12–15 Jul 2023, sample 1610: the cut keeps its days, the poll gains the sample.
 const rd = at("Resolve", "2023-07-15", (r) => r.dem && !isVi(r)), rv = at("Resolve", "2023-07-16", isVi);
 ok(rd.wave === rv.k && startOf(rd) === "2023-07-12" && rv.n === 1610 && !startOf(rv), "Resolve's demographic cut and poll share a sample, each keeps its own days");
+// Kept apart: a report printed before the poll's fieldwork ended (Morgan's preferred-PM report of 24 Jul 1991,
+// inside the 20 and 27 Jul wave) is an earlier wave, and the poll does not take its publication date.
+const pp = at("Roy Morgan", "1991-07-24", (r) => r.ap || r.ppms?.length), pv = at("Roy Morgan", "1991-07-27", isVi);
+ok(pp && !pp.wave && pv && !(pv.pub && pv.pub < pv.d), "a report printed mid-fieldwork stays its own record");
 // Kept apart: Morgan's 17 Nov 1990 leader figures are the second weekend alone.
 ok(!at("Roy Morgan", "1990-11-17", (r) => r.ap).wave, "a second-weekend sub-sample stays its own record");
 

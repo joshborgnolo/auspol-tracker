@@ -468,6 +468,9 @@ function coupleWaves(rows,alias={},span=null){
       if(m.length!==1){if(!m.length){const key=r.d;if(!lone.has(key))lone.set(key,[]);lone.get(key).push(r)}continue}
       const a=m[0];
       if(startOf(r)&&startOf(a)&&startOf(r)!==startOf(a)){apart.push([r,a]);continue}
+      /* a report printed before the poll's fieldwork ended is of an earlier wave: a row dated by the week it
+         was published (Morgan's preferred-PM report of 24 Jul 1991) can fall inside a later wave's fieldwork (unless the poll itself is printed before its recorded end: then its end is wrong) */
+      if(r.pub&&String(r.pub).slice(0,10)<a.d&&!(a.pub&&String(a.pub).slice(0,10)<a.d)){apart.push([r,a]);continue}
       join(r,a);
     }
     /* facet rows with no voting intention that share a house and a date are one wave among themselves */
