@@ -80,7 +80,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq([...buttons.matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
     "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
   eq([...buttons.matchAll(/aria-controls="finding-[^"]+">([^<]+)/g)].map((m) => m[1]).join(","),
-    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State/territory,Language,Gender", "demographic facet labels match the primaries menu's category names");
+    "Generation,Age,Housing,Rurality,Employment,Education,State/territory,Language,Gender", "demographic facet labels match the primaries menu's category names");
   const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
   eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
   eq(work.labels.join(","), "full-time workers,part-time workers,retirees", "work-status display labels match the primaries menu without changing the model keys");
@@ -903,7 +903,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       "subpopulation menus use the owner's names, read after Among");
     ok(Object.values(words.GRP_WORDS).every(([name, short]) => !short || short.split("|").every((f, i, all) => f.length < name.length && (!i || f.length < all[i - 1].length))), "every short form is shorter than its name, and each fallback shorter again");
     eq(words.GRP_WORDS["English only"][1] + " / " + words.GRP_WORDS["Other language"][1], "English-only speakers|English only / other-language speakers|other language", "the language groups' short names are people, falling back to the old labels");
-    eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Geography / urbanity|Employment", "the menus' categories are the owner's");
+    eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Rurality|Employment", "the menus' categories are the owner's");
   }
   ok(html.includes(".hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(13.75rem,100vw - 32px);gap:4px}") && html.includes("text-wrap:balance;white-space:normal}"), "long subpopulation names wrap in an evenly balanced second line, not a wider menu");
   ok(html.includes('for (const form of short.split("|"))'), "a closed menu tries each short form in turn");
