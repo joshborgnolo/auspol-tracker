@@ -1,0 +1,1242 @@
+{
+ "_note": "Sample sizes for voting-intention rows that had none, filled 2026-12-19. Order of sources: the pollster's own release (Essential's voting-intention tables and reports, YouGov's results file, Accent Research's project pages), then The Poll Bludger. No Guardian articles are on file in the repo, and Wikipedia's tables carry no samples for these rows. Each row's primary votes were checked against the source before filling. Essential's 2013-2017 figures are the two-week sample printed under its voting-intention table; its 2020-21 figures are the weekly survey's sample, which the 10 Aug 2020 report shows is also the voting-intention base.",
+ "waves": [
+  {
+   "house": "AMR",
+   "end": "2013-09-01",
+   "field": "sample",
+   "value": 1101,
+   "source": "https://www.pollbludger.net/2013/09/04/reachtel-52-48-to-coalition-2/",
+   "quote": "conducted between Friday and Monday from a sample of 1101."
+  },
+  {
+   "house": "Essential",
+   "end": "2012-11-04",
+   "field": "sample",
+   "value": 1863,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-4",
+   "quote": "Sample size = 1,863 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2013-01-13",
+   "field": "sample",
+   "value": 1878,
+   "source": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-147",
+   "quote": "Sample size = 1,878 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2013-04-22",
+   "field": "sample",
+   "value": 1905,
+   "source": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-160",
+   "quote": "Sample size = 1,905 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-01-26",
+   "field": "sample",
+   "value": 1933,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-19",
+   "quote": "Sample size = 1,933 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-02-02",
+   "field": "sample",
+   "value": 1885,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-20",
+   "quote": "Sample size = 1,885 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-02-09",
+   "field": "sample",
+   "value": 1871,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-21",
+   "quote": "Sample size = 1,871 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-02-16",
+   "field": "sample",
+   "value": 1842,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-22",
+   "quote": "Sample size = 1,842 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-02-23",
+   "field": "sample",
+   "value": 1847,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-23",
+   "quote": "Sample size = 1,847 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-03-05",
+   "field": "sample",
+   "value": 1842,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-24",
+   "quote": "Sample size = 1,842 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-03-09",
+   "field": "sample",
+   "value": 1860,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-25",
+   "quote": "Sample size = 1,860 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-03-18",
+   "field": "sample",
+   "value": 1912,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-26",
+   "quote": "Sample size = 1,912 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-03-25",
+   "field": "sample",
+   "value": 1873,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-27",
+   "quote": "Sample size = 1,873 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-03-30",
+   "field": "sample",
+   "value": 1867,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-28",
+   "quote": "Sample size = 1,867 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-04-08",
+   "field": "sample",
+   "value": 1918,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-29",
+   "quote": "Sample size = 1,918 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-04-15",
+   "field": "sample",
+   "value": 1887,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-30",
+   "quote": "Sample size = 1,887 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-04-20",
+   "field": "sample",
+   "value": 1842,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-31",
+   "quote": "Sample size = 1,842 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-05-11",
+   "field": "sample",
+   "value": 1883,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-34",
+   "quote": "Sample size = 1,883 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-05-20",
+   "field": "sample",
+   "value": 1855,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-35",
+   "quote": "Sample size = 1,855 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-05-27",
+   "field": "sample",
+   "value": 1895,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-36",
+   "quote": "Sample size = 1,895 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-06-01",
+   "field": "sample",
+   "value": 1936,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-37",
+   "quote": "Sample size = 1,936 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-06-08",
+   "field": "sample",
+   "value": 1916,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-38",
+   "quote": "Sample size = 1,916 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-06-15",
+   "field": "sample",
+   "value": 1828,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-39",
+   "quote": "Sample size = 1,828 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-06-22",
+   "field": "sample",
+   "value": 1817,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-40",
+   "quote": "Sample size = 1,817 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-07-01",
+   "field": "sample",
+   "value": 1835,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-41",
+   "quote": "Sample size = 1,835 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-07-06",
+   "field": "sample",
+   "value": 1804,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-42",
+   "quote": "Sample size = 1,804 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-07-13",
+   "field": "sample",
+   "value": 1818,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-43",
+   "quote": "Sample size = 1,818 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-07-20",
+   "field": "sample",
+   "value": 1965,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-44",
+   "quote": "Sample size = 1,965 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-07-27",
+   "field": "sample",
+   "value": 1982,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-45",
+   "quote": "Sample size = 1,982 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-08-03",
+   "field": "sample",
+   "value": 1873,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-46",
+   "quote": "Sample size = 1,873 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-08-10",
+   "field": "sample",
+   "value": 1845,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-47",
+   "quote": "Sample size = 1,845 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-08-19",
+   "field": "sample",
+   "value": 1838,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-48",
+   "quote": "Sample size = 1,838 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-08-24",
+   "field": "sample",
+   "value": 1823,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-49",
+   "quote": "Sample size = 1,823 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-08-31",
+   "field": "sample",
+   "value": 1802,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-50",
+   "quote": "Sample size = 1,802 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-09-07",
+   "field": "sample",
+   "value": 1775,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-51",
+   "quote": "Sample size = 1,775 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-09-14",
+   "field": "sample",
+   "value": 1736,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-52",
+   "quote": "Sample size = 1,736 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-09-21",
+   "field": "sample",
+   "value": 1756,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-53",
+   "quote": "Sample size = 1,756 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-09-28",
+   "field": "sample",
+   "value": 1796,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-54",
+   "quote": "Sample size = 1,796 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-10-07",
+   "field": "sample",
+   "value": 1796,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-55",
+   "quote": "Sample size = 1,796 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-10-14",
+   "field": "sample",
+   "value": 1805,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-56",
+   "quote": "Sample size = 1,805 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-10-21",
+   "field": "sample",
+   "value": 1801,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-57",
+   "quote": "Sample size = 1,801 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-10-28",
+   "field": "sample",
+   "value": 1772,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-58",
+   "quote": "Sample size = 1,772 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-11-11",
+   "field": "sample",
+   "value": 1786,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-60",
+   "quote": "Sample size = 1,786 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-11-25",
+   "field": "sample",
+   "value": 1745,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-62",
+   "quote": "Sample size = 1,745 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-12-02",
+   "field": "sample",
+   "value": 1761,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-63",
+   "quote": "Sample size = 1,761 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-12-07",
+   "field": "sample",
+   "value": 1778,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-64",
+   "quote": "Sample size = 1,778 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2014-12-16",
+   "field": "sample",
+   "value": 1792,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-65",
+   "quote": "Sample size = 1,792 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-01-20",
+   "field": "sample",
+   "value": 1775,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-67",
+   "quote": "Sample size = 1,775 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-01-27",
+   "field": "sample",
+   "value": 1774,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-68",
+   "quote": "Sample size = 1,774 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-02-01",
+   "field": "sample",
+   "value": 1799,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-69",
+   "quote": "Sample size = 1,799 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-02-08",
+   "field": "sample",
+   "value": 1780,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-70",
+   "quote": "Sample size = 1,780 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-03-01",
+   "field": "sample",
+   "value": 1820,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-73",
+   "quote": "Sample size = 1,820 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-03-10",
+   "field": "sample",
+   "value": 1797,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-74",
+   "quote": "Sample size = 1,797 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-03-17",
+   "field": "sample",
+   "value": 1787,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-75",
+   "quote": "Sample size = 1,787 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-03-22",
+   "field": "sample",
+   "value": 1782,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-76",
+   "quote": "Sample size = 1,782 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-03-29",
+   "field": "sample",
+   "value": 1786,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-77",
+   "quote": "Sample size = 1,786 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-04-05",
+   "field": "sample",
+   "value": 1794,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-78",
+   "quote": "Sample size = 1,794 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-04-14",
+   "field": "sample",
+   "value": 1795,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-79",
+   "quote": "Sample size = 1,795 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-05-17",
+   "field": "sample",
+   "value": 1768,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-83",
+   "quote": "Sample size = 1,768 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-05-26",
+   "field": "sample",
+   "value": 1779,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-84",
+   "quote": "Sample size = 1,779 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-06-02",
+   "field": "sample",
+   "value": 1821,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-85",
+   "quote": "Sample size = 1,821 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-06-16",
+   "field": "sample",
+   "value": 1796,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-87",
+   "quote": "Sample size = 1,796 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-06-21",
+   "field": "sample",
+   "value": 1813,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-88",
+   "quote": "Sample size = 1,813 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-06-28",
+   "field": "sample",
+   "value": 1816,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-89",
+   "quote": "Sample size = 1,816 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-07-05",
+   "field": "sample",
+   "value": 1781,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-90",
+   "quote": "Sample size = 1,781 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-08-23",
+   "field": "sample",
+   "value": 1781,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-97",
+   "quote": "Sample size = 1,781 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-09-06",
+   "field": "sample",
+   "value": 1772,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-99",
+   "quote": "Sample size = 1,772 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-10-13",
+   "field": "sample",
+   "value": 1766,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-104",
+   "quote": "Sample size = 1,766 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-10-20",
+   "field": "sample",
+   "value": 1784,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-105",
+   "quote": "Sample size = 1,784 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-10-27",
+   "field": "sample",
+   "value": 1792,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-106",
+   "quote": "Sample size = 1,792 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-11-03",
+   "field": "sample",
+   "value": 1760,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-107",
+   "quote": "Sample size = 1,760 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-11-10",
+   "field": "sample",
+   "value": 1722,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-108",
+   "quote": "Sample size = 1,722 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-11-15",
+   "field": "sample",
+   "value": 1729,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-109",
+   "quote": "Sample size = 1,729 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-11-24",
+   "field": "sample",
+   "value": 1771,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-110",
+   "quote": "Sample size = 1,771 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-12-01",
+   "field": "sample",
+   "value": 1771,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-111",
+   "quote": "Sample size = 1,771 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-12-08",
+   "field": "sample",
+   "value": 1757,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-112",
+   "quote": "Sample size = 1,757 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2015-12-15",
+   "field": "sample",
+   "value": 1764,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-113",
+   "quote": "Sample size = 1,764 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-01-24",
+   "field": "sample",
+   "value": 1783,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-115",
+   "quote": "Sample size = 1,783 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-01-31",
+   "field": "sample",
+   "value": 1811,
+   "source": "https://essentialvision.com.au/federal-politics-voting-intention-116",
+   "quote": "Sample size = 1,811 respondents"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-03-13",
+   "field": "sample",
+   "value": 1754,
+   "source": "https://essentialvision.com.au/federal-voting-intention-6",
+   "quote": "Sample = 1,754."
+  },
+  {
+   "house": "Essential",
+   "end": "2016-07-03",
+   "field": "sample",
+   "value": 1723,
+   "source": "https://essentialvision.com.au/federal-voting-intention-23",
+   "quote": "Sample = 1,723."
+  },
+  {
+   "house": "Essential",
+   "end": "2016-09-04",
+   "field": "sample",
+   "value": 1834,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2016/09/Essential-Report_160906-1.pdf",
+   "quote": "NB. Sample = 1,834. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-09-18",
+   "field": "sample",
+   "value": 1830,
+   "source": "https://essentialvision.com.au/federal-voting-intention-33",
+   "quote": "Sample = 1,830."
+  },
+  {
+   "house": "Essential",
+   "end": "2016-09-25",
+   "field": "sample",
+   "value": 1800,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2016/09/Essential-Report_160927.pdf",
+   "quote": "NB. Sample = 1,800. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-10-02",
+   "field": "sample",
+   "value": 1780,
+   "source": "https://essentialvision.com.au/federal-voting-intention-35",
+   "quote": "Sample = 1,780."
+  },
+  {
+   "house": "Essential",
+   "end": "2016-10-23",
+   "field": "sample",
+   "value": 1783,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2016/10/Essential-Report_161024_FULL-REPORT.pdf",
+   "quote": "NB. Sample = 1,783. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2016-12-04",
+   "field": "sample",
+   "value": 1833,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161206.pdf",
+   "quote": "NB. Sample = 1,833. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-01-29",
+   "field": "sample",
+   "value": 1790,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/01/Essential-Report_170131.pdf",
+   "quote": "NB. Sample = 1,790. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-02-26",
+   "field": "sample",
+   "value": 1799,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/02/Essential-Report_170228-1.pdf",
+   "quote": "NB. Sample = 1,799. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-05-07",
+   "field": "sample",
+   "value": 1795,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/05/Essential-Report_170509.pdf",
+   "quote": "NB. Sample = 1,795. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-05-23",
+   "field": "sample",
+   "value": 1804,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/05/Essential-Report_170523-Full.pdf",
+   "quote": "NB. Sample = 1,804. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-05-28",
+   "field": "sample",
+   "value": 1783,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/05/Essential-Report_170530.pdf",
+   "quote": "NB. Sample = 1,783. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-06-04",
+   "field": "sample",
+   "value": 1774,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/06/Essential-Report_170606.pdf",
+   "quote": "NB. Sample = 1,774. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-06-14",
+   "field": "sample",
+   "value": 1785,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/06/Essential-Report_170613.pdf",
+   "quote": "NB. Sample = 1,785. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-06-18",
+   "field": "sample",
+   "value": 1790,
+   "source": "https://essentialvision.com.au/federal-voting-intention-69",
+   "quote": "Sample = 1,790."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-06-25",
+   "field": "sample",
+   "value": 1792,
+   "source": "https://essentialvision.com.au/federal-voting-intention-70",
+   "quote": "Sample = 1,792."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-07-02",
+   "field": "sample",
+   "value": 1797,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/07/Essential-Report_170704.pdf",
+   "quote": "NB. Sample = 1,797. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-07-09",
+   "field": "sample",
+   "value": 1826,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/07/Essential-Report_170711-2.pdf",
+   "quote": "NB. Sample = 1,826. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-07-18",
+   "field": "sample",
+   "value": 1830,
+   "source": "https://essentialvision.com.au/federal-voting-intention-73",
+   "quote": "Sample = 1,830."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-07-25",
+   "field": "sample",
+   "value": 1798,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/07/Essential-Report_250711.pdf",
+   "quote": "NB. Sample = 1,798. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-08-01",
+   "field": "sample",
+   "value": 1805,
+   "source": "https://essentialvision.com.au/federal-voting-intention-75",
+   "quote": "Sample = 1,805."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-08-15",
+   "field": "sample",
+   "value": 1815,
+   "source": "https://essentialvision.com.au/federal-voting-intention-77",
+   "quote": "Sample = 1,815."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-08-22",
+   "field": "sample",
+   "value": 1817,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/08/Essential-Report_220817.pdf",
+   "quote": "NB. Sample = 1,817. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-08-29",
+   "field": "sample",
+   "value": 1776,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/08/Essential-Report_290817.pdf",
+   "quote": "NB. Sample = 1,776. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-09-12",
+   "field": "sample",
+   "value": 1826,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/09/Essential-Report_120917.pdf",
+   "quote": "NB. Sample = 1,826. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-09-19",
+   "field": "sample",
+   "value": 1808,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/09/Essential-Report_190917.pdf",
+   "quote": "NB. Sample = 1,808. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-09-26",
+   "field": "sample",
+   "value": 1803,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/09/Essential-Report_260917.pdf",
+   "quote": "NB. Sample = 1,803. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-10-04",
+   "field": "sample",
+   "value": 1841,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/10/Essential-Report_031017.pdf",
+   "quote": "NB. Sample = 1,841. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-10-24",
+   "field": "sample",
+   "value": 1859,
+   "source": "https://essentialvision.com.au/federal-voting-intention-87",
+   "quote": "Sample = 1,859."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-11-05",
+   "field": "sample",
+   "value": 1792,
+   "source": "https://essentialvision.com.au/federal-voting-intention-89",
+   "quote": "Sample = 1,792."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-11-14",
+   "field": "sample",
+   "value": 1815,
+   "source": "https://essentialvision.com.au/federal-voting-intention-90",
+   "quote": "Sample = 1,815."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-11-21",
+   "field": "sample",
+   "value": 1803,
+   "source": "https://essentialvision.com.au/federal-voting-intention-91",
+   "quote": "Sample = 1,803."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-11-28",
+   "field": "sample",
+   "value": 1805,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/11/Essential-Report_281117.pdf",
+   "quote": "NB. Sample = 1,805. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2017-12-05",
+   "field": "sample",
+   "value": 1836,
+   "source": "https://essentialvision.com.au/federal-voting-intention-93",
+   "quote": "Sample = 1,836."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-12-12",
+   "field": "sample",
+   "value": 1831,
+   "source": "https://essentialvision.com.au/federal-voting-intention-94",
+   "quote": "Sample = 1,831."
+  },
+  {
+   "house": "Essential",
+   "end": "2017-12-19",
+   "field": "sample",
+   "value": 1817,
+   "source": "https://www.essentialvision.com.au/wp-content/uploads/2017/12/Essential-Report_191217.pdf",
+   "quote": "NB. Sample = 1,817. (two-week voting intention table)"
+  },
+  {
+   "house": "Essential",
+   "end": "2020-06-08",
+   "field": "sample",
+   "value": 1073,
+   "source": "https://www.pollbludger.net/2020/06/11/essential-research-robodebt-protests-coronavirus-latest/",
+   "quote": "The poll was conducted online from Thursday to Sunday from a sample of 1073."
+  },
+  {
+   "house": "Essential",
+   "end": "2020-06-15",
+   "field": "sample",
+   "value": 1087,
+   "source": "https://www.pollbludger.net/2020/06/16/essential-research-protests-union-power-coronavirus-support/",
+   "quote": "The poll was conducted Thursday to Sunday from a sample of 1087"
+  },
+  {
+   "house": "Essential",
+   "end": "2020-08-10",
+   "field": "sample",
+   "value": 1010,
+   "source": "https://essentialvision.com.au/wp-content/uploads/2020/08/Essential-Report-100820.pdf",
+   "quote": "The survey was conducted online from 6th to 9th August 2020 and is based on 1,010 respondents."
+  },
+  {
+   "house": "Essential",
+   "end": "2020-08-24",
+   "field": "sample",
+   "value": 1068,
+   "source": "https://www.pollbludger.net/2020/08/25/essential-research-coronavirus-latest-roy-morgan-federal-voting-intention/",
+   "quote": "The poll was conducted from 1068 respondents from Thursday to Sunday"
+  },
+  {
+   "house": "Essential",
+   "end": "2020-09-07",
+   "field": "sample",
+   "value": 1076,
+   "source": "https://www.pollbludger.net/2020/09/08/essential-research-leadership-covid-19-approval-ratings/",
+   "quote": "The poll was conducted Thursday to Sunday from a sample of 1076."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-03-29",
+   "field": "sample",
+   "value": 1100,
+   "source": "https://www.pollbludger.net/2021/03/31/essential-research-morrison-approval-and-gender-issues/",
+   "quote": "The poll was conducted Wednesday to Sunday from a sample of 1100."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-05-24",
+   "field": "sample",
+   "value": 1100,
+   "source": "https://www.pollbludger.net/2021/05/26/essential-research-budget-covid-19-election-timing/",
+   "quote": "The poll was conducted Wednesday to Sunday from a sample of 1100."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-06-21",
+   "field": "sample",
+   "value": 1087,
+   "source": "https://www.pollbludger.net/2021/06/23/essential-research-and-redbridge-group-victorian-poll/",
+   "quote": "The poll was conducted online from Wednesday to Sunday with a sample of 1087."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-07-05",
+   "field": "sample",
+   "value": 1099,
+   "source": "https://www.pollbludger.net/2021/07/07/essential-research-leadership-and-covid-polling/",
+   "quote": "The poll was conducted Wednesday to Sunday from a sample of 1099"
+  },
+  {
+   "house": "Essential",
+   "end": "2021-07-19",
+   "field": "sample",
+   "value": 1100,
+   "source": "https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-190721_V2.pdf",
+   "quote": "The survey was conducted online from 14th to 18th July 2021 and is based on 1,100 respondents."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-08-02",
+   "field": "sample",
+   "value": 1057,
+   "source": "https://www.pollbludger.net/2021/08/04/essential-research-leadership-ratings-and-covid-management-2/",
+   "quote": "The poll was conducted Wednesday to Sunday from a sample of 1057."
+  },
+  {
+   "house": "Essential",
+   "end": "2021-08-16",
+   "field": "sample",
+   "value": 1100,
+   "source": "https://www.pollbludger.net/2021/08/18/essential-research-jws-research-and-more/",
+   "quote": "The poll was conducted Wednesday to Sunday from a sample of 1100."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2008-11-17",
+   "field": "sample",
+   "value": 1004,
+   "source": "https://www.pollbludger.net/2008/11/17/acnielsen-55-45-5/",
+   "quote": "(UPDATE: It's 1004 for Galaxy, 1400 for ACNielsen)."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-08-19",
+   "field": "sample",
+   "value": 1200,
+   "source": "https://www.pollbludger.net/2010/08/19/newspoll-50-50-2/",
+   "quote": "The sample was 1200, bigger than the Galaxy norm."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2011-08-03",
+   "field": "sample",
+   "value": 2000,
+   "source": "https://www.pollbludger.net/2011/08/03/galaxy-56-44-2/",
+   "quote": "The sample, remarkably, is 2000, producing a low margin of error of 2.2 per cent."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2014-05-04",
+   "field": "sample",
+   "value": 1391,
+   "source": "https://www.pollbludger.net/2014/05/03/galaxy-52-48-to-labor-4/",
+   "quote": "conducted on Wednesday and Thursday from a sample of 1391."
+  },
+  {
+   "house": "Ipsos",
+   "end": "2015-05-17",
+   "field": "sample",
+   "value": 1403,
+   "source": "https://www.pollbludger.net/2015/05/17/fairfax-ipsos-50-50/",
+   "quote": "The poll was conducted Thursday to Saturday from a sample of 1403."
+  },
+  {
+   "house": "Ipsos",
+   "end": "2018-07-20",
+   "field": "sample",
+   "value": 1200,
+   "source": "https://www.pollbludger.net/2018/07/23/ipsos-51-49-labor-2/",
+   "quote": "The poll was conducted Wednesday to Saturday from a sample of 1200."
+  },
+  {
+   "house": "Morgan",
+   "end": "2011-05-04",
+   "field": "sample",
+   "value": 882,
+   "source": "https://www.pollbludger.net/2011/05/06/morgan-53-5-46-5-to-coalition-phone-poll-52-48-face-to-face/",
+   "quote": "a phone poll from a solid sample of 882 respondents."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2014-11-04",
+   "field": "sample",
+   "value": 1175,
+   "source": "https://www.pollbludger.net/2014/11/03/newspoll-54-46-to-labor-5/",
+   "quote": "The poll was conducted from Friday to Sunday from a sample of 1175."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2014-11-18",
+   "field": "sample",
+   "value": 1166,
+   "source": "https://www.pollbludger.net/2014/11/17/newspoll-55-45-to-labor-2/",
+   "quote": "The poll was conducted from Friday to Sunday from a sample of 1166."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2015-06-02",
+   "field": "sample",
+   "value": 1169,
+   "source": "https://www.pollbludger.net/2015/06/01/newspoll-52-48-to-labor-11/",
+   "quote": "The poll was conducted from Friday to Sunday from a sample of 1169."
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2019-09-29",
+   "field": "sample",
+   "value": 1658,
+   "source": "https://www.pollbludger.net/2019/09/29/newspoll-51-49-coalition-3/",
+   "quote": "Update to the post gives the sample as 1658 (the post first said \"no sample size is provided\")."
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2019-10-20",
+   "field": "sample",
+   "value": 1634,
+   "source": "https://www.pollbludger.net/2019/10/20/newspoll-51-49-to-coalition-9/",
+   "quote": "Update to the post gives the sample as 1634."
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2020-04-03",
+   "field": "sample",
+   "value": 1508,
+   "source": "https://www.pollbludger.net/2020/04/05/newspoll-51-49-to-coalition-10/",
+   "quote": "The poll was conducted Wednesday to Friday ... from a sample of 1508"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-05-15",
+   "field": "sample",
+   "value": 1506,
+   "source": "https://www.pollbludger.net/2021/05/16/newspoll-51-49-to-labor-9/",
+   "quote": "The poll was conducted Thursday to Sunday from a sample of 1506."
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-01-30",
+   "field": "sample",
+   "value": 1526,
+   "source": "https://www.pollbludger.net/2022/01/30/newspoll-56-44-to-labor/",
+   "quote": "The poll was conducted Tuesday to Friday from a sample of 1526."
+  },
+  {
+   "house": "RedBridge/Accent",
+   "end": "2025-02-11",
+   "field": "sample",
+   "value": 1002,
+   "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-1",
+   "quote": "The sample of N = 1,002 Australian voters aged 18 and older was recruited over online panel"
+  },
+  {
+   "house": "RedBridge/Accent",
+   "end": "2025-02-25",
+   "field": "sample",
+   "value": 1004,
+   "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-2--",
+   "quote": "The sample of N = 1,004 Australian voters aged 18 and older"
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2021-04-16",
+   "field": "sample",
+   "value": 2000,
+   "source": "https://www.pollbludger.net/2021/04/20/resolve-strategic-coalition-38-labor-33-greens-13/",
+   "quote": "The poll was conducted by phone and online from a sample of 2000"
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2021-06-13",
+   "field": "sample",
+   "value": 1600,
+   "source": "https://www.pollbludger.net/2021/06/16/resolve-strategic-coalition-40-labor-36-greens-10/",
+   "quote": "Full results from the poll, which was conducted last Tuesday to Saturday from a sample of 1600"
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2021-07-18",
+   "field": "sample",
+   "value": 1607,
+   "source": "https://www.pollbludger.net/2021/07/21/resolve-strategic-essential-research-and-more/",
+   "quote": "The poll was conducted last Tuesday to Saturday from a sample of 1607."
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2021-08-22",
+   "field": "sample",
+   "value": 1607,
+   "source": "https://www.pollbludger.net/2021/08/24/resolve-strategic-coalition-40-labor-32-greens-12/",
+   "quote": "The poll was conducted Tuesday to Saturday from a sample of 1607."
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2021-11-20",
+   "field": "sample",
+   "value": 1606,
+   "source": "https://www.pollbludger.net/2021/11/24/resolve-strategic-coalition-39-labor-32-greens-11/",
+   "quote": "Full results from the poll, which was conducted Wednesday to Sunday from a sample of 1606"
+  },
+  {
+   "house": "Resolve Strategic",
+   "end": "2023-10-05",
+   "field": "sample",
+   "value": 4728,
+   "source": "https://www.pollbludger.net/2023/10/10/resolve-strategic-labor-37-coalition-31-greens-12-open-thread/",
+   "quote": "The voting intention numbers are from the same juiced-up sample of 4728"
+  },
+  {
+   "house": "YouGov",
+   "end": "2017-11-14",
+   "field": "sample",
+   "value": 1034,
+   "source": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/1u2lux7k1h/Copy%20of%2050AcresResults_171113_Wave15.pdf",
+   "quote": "Sample Size: 1034 Australian Adults"
+  },
+  {
+   "house": "uComms",
+   "end": "2019-02-27",
+   "field": "sample",
+   "value": 2134,
+   "source": "https://www.pollbludger.net/2019/03/07/bludgertrack-53-2-47-8-labor-still/",
+   "quote": "conducted by uComms/ReachTEL for Greenpeace last Wednesday from a sample of 2134"
+  }
+ ],
+ "conflicts": [
+  "Essential 2016-03-27 (Labor 38, L/NP 43): Essential's page federal-voting-intention-8 prints 'Sample = 1,779' and federal-voting-intention-9 prints 'Sample = 1,790.' for the same late-March week, so no sample was filled."
+ ],
+ "unfilled": [
+  "Essential 2008-07-20, 2008-07-27, 2008-08-17, 2009-03-08, 2009-04-12, 2009-06-07, 2009-11-15, 2010-01-31, 2010-04-04, 2010-08-22: Essential's pages say only 'Sample is the culmination of two week's data' and Poll Bludger gives no sample.",
+  "Essential 2013-09-08, 2014-01-12, 2015-01-13, 2015-04-21, 2016-01-18, 2016-02-07, 2016-02-14, 2016-02-21: no sample printed on Essential's table for that week.",
+  "Essential 2016-04-03 and 2016-11-20: the linked Essential page's latest column does not match the row's primaries.",
+  "Essential 2020-06-22, 2020-06-29, 2020-07-13, 2021-06-07: Essential's pages print no sample and Poll Bludger's posts give none.",
+  "Roy Morgan weekly rows of mid-2022 to October 2023 (36): Roy Morgan published no sample; Poll Bludger, 1 Mar 2023: 'no detail provided on sample size or survey method.'",
+  "Newspoll 2010-08-01, 2014-09-23, 2014-10-21, 2015-05-04, 2015-06-16: Poll Bludger's posts give no sample.",
+  "Galaxy 2007-07-30, 2007-11-23: Poll Bludger gives no sample. Galaxy 2010-08-08: Poll Bludger only presumes 800, so not used.",
+  "Morgan 2012-03-11, 2013-06-10, 2014-11-26: Poll Bludger gives no sample for the face-to-face or multi-mode poll."
+ ]
+}

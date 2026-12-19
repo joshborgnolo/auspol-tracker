@@ -1022,6 +1022,12 @@
       "value": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf"
     },
     {
+      "house": "AMR",
+      "end": "2013-09-01",
+      "field": "sample",
+      "value": 1101
+    },
+    {
       "house": "ANOP",
       "end": "1977-12-02",
       "field": "client",
@@ -1725,6 +1731,24 @@
     },
     {
       "house": "Essential",
+      "end": "2012-11-04",
+      "field": "sample",
+      "value": 1863
+    },
+    {
+      "house": "Essential",
+      "end": "2013-01-13",
+      "field": "sample",
+      "value": 1878
+    },
+    {
+      "house": "Essential",
+      "end": "2013-04-22",
+      "field": "sample",
+      "value": 1905
+    },
+    {
+      "house": "Essential",
       "end": "2013-09-29",
       "field": "published",
       "value": "2013-10-01"
@@ -1809,6 +1833,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-01-26",
+      "field": "sample",
+      "value": 1933
+    },
+    {
+      "house": "Essential",
       "end": "2014-01-27",
       "field": "published",
       "value": "2014-01-28"
@@ -1818,6 +1848,12 @@
       "end": "2014-02-02",
       "field": "published",
       "value": "2014-02-04"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-02-02",
+      "field": "sample",
+      "value": 1885
     },
     {
       "house": "Essential",
@@ -1833,6 +1869,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-02-09",
+      "field": "sample",
+      "value": 1871
+    },
+    {
+      "house": "Essential",
       "end": "2014-02-10",
       "field": "published",
       "value": "2014-02-11"
@@ -1842,6 +1884,12 @@
       "end": "2014-02-16",
       "field": "published",
       "value": "2014-02-18"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-02-16",
+      "field": "sample",
+      "value": 1842
     },
     {
       "house": "Essential",
@@ -1857,9 +1905,21 @@
     },
     {
       "house": "Essential",
+      "end": "2014-02-23",
+      "field": "sample",
+      "value": 1847
+    },
+    {
+      "house": "Essential",
       "end": "2014-02-24",
       "field": "published",
       "value": "2014-02-25"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-03-05",
+      "field": "sample",
+      "value": 1842
     },
     {
       "house": "Essential",
@@ -1869,9 +1929,27 @@
     },
     {
       "house": "Essential",
+      "end": "2014-03-09",
+      "field": "sample",
+      "value": 1860
+    },
+    {
+      "house": "Essential",
       "end": "2014-03-10",
       "field": "published",
       "value": "2014-03-11"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-03-18",
+      "field": "sample",
+      "value": 1912
+    },
+    {
+      "house": "Essential",
+      "end": "2014-03-25",
+      "field": "sample",
+      "value": 1873
     },
     {
       "house": "Essential",
@@ -1881,15 +1959,39 @@
     },
     {
       "house": "Essential",
+      "end": "2014-03-30",
+      "field": "sample",
+      "value": 1867
+    },
+    {
+      "house": "Essential",
       "end": "2014-03-31",
       "field": "published",
       "value": "2014-04-01"
     },
     {
       "house": "Essential",
+      "end": "2014-04-08",
+      "field": "sample",
+      "value": 1918
+    },
+    {
+      "house": "Essential",
+      "end": "2014-04-15",
+      "field": "sample",
+      "value": 1887
+    },
+    {
+      "house": "Essential",
       "end": "2014-04-20",
       "field": "published",
       "value": "2014-04-22"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-04-20",
+      "field": "sample",
+      "value": 1842
     },
     {
       "house": "Essential",
@@ -1935,15 +2037,39 @@
     },
     {
       "house": "Essential",
+      "end": "2014-05-11",
+      "field": "sample",
+      "value": 1883
+    },
+    {
+      "house": "Essential",
       "end": "2014-05-12",
       "field": "published",
       "value": "2014-05-13"
     },
     {
       "house": "Essential",
+      "end": "2014-05-20",
+      "field": "sample",
+      "value": 1855
+    },
+    {
+      "house": "Essential",
+      "end": "2014-05-27",
+      "field": "sample",
+      "value": 1895
+    },
+    {
+      "house": "Essential",
       "end": "2014-06-01",
       "field": "published",
       "value": "2014-06-03"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-06-01",
+      "field": "sample",
+      "value": 1936
     },
     {
       "house": "Essential",
@@ -1959,6 +2085,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-06-08",
+      "field": "sample",
+      "value": 1916
+    },
+    {
+      "house": "Essential",
       "end": "2014-06-09",
       "field": "published",
       "value": "2014-06-11"
@@ -1968,6 +2100,12 @@
       "end": "2014-06-15",
       "field": "published",
       "value": "2014-06-17"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-06-15",
+      "field": "sample",
+      "value": 1828
     },
     {
       "house": "Essential",
@@ -1983,15 +2121,33 @@
     },
     {
       "house": "Essential",
+      "end": "2014-06-22",
+      "field": "sample",
+      "value": 1817
+    },
+    {
+      "house": "Essential",
       "end": "2014-06-23",
       "field": "published",
       "value": "2014-06-24"
     },
     {
       "house": "Essential",
+      "end": "2014-07-01",
+      "field": "sample",
+      "value": 1835
+    },
+    {
+      "house": "Essential",
       "end": "2014-07-06",
       "field": "published",
       "value": "2014-07-08"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-07-06",
+      "field": "sample",
+      "value": 1804
     },
     {
       "house": "Essential",
@@ -2007,6 +2163,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-07-13",
+      "field": "sample",
+      "value": 1818
+    },
+    {
+      "house": "Essential",
       "end": "2014-07-14",
       "field": "published",
       "value": "2014-07-15"
@@ -2016,6 +2178,12 @@
       "end": "2014-07-20",
       "field": "published",
       "value": "2014-07-22"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-07-20",
+      "field": "sample",
+      "value": 1965
     },
     {
       "house": "Essential",
@@ -2031,6 +2199,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-07-27",
+      "field": "sample",
+      "value": 1982
+    },
+    {
+      "house": "Essential",
       "end": "2014-07-28",
       "field": "published",
       "value": "2014-07-29"
@@ -2040,6 +2214,12 @@
       "end": "2014-08-03",
       "field": "published",
       "value": "2014-08-05"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-08-03",
+      "field": "sample",
+      "value": 1873
     },
     {
       "house": "Essential",
@@ -2055,15 +2235,33 @@
     },
     {
       "house": "Essential",
+      "end": "2014-08-10",
+      "field": "sample",
+      "value": 1845
+    },
+    {
+      "house": "Essential",
       "end": "2014-08-11",
       "field": "published",
       "value": "2014-08-12"
     },
     {
       "house": "Essential",
+      "end": "2014-08-19",
+      "field": "sample",
+      "value": 1838
+    },
+    {
+      "house": "Essential",
       "end": "2014-08-24",
       "field": "published",
       "value": "2014-08-26"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-08-24",
+      "field": "sample",
+      "value": 1823
     },
     {
       "house": "Essential",
@@ -2079,6 +2277,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-08-31",
+      "field": "sample",
+      "value": 1802
+    },
+    {
+      "house": "Essential",
       "end": "2014-09-01",
       "field": "published",
       "value": "2014-09-02"
@@ -2088,6 +2292,12 @@
       "end": "2014-09-07",
       "field": "published",
       "value": "2014-09-09"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-09-07",
+      "field": "sample",
+      "value": 1775
     },
     {
       "house": "Essential",
@@ -2103,6 +2313,12 @@
     },
     {
       "house": "Essential",
+      "end": "2014-09-14",
+      "field": "sample",
+      "value": 1736
+    },
+    {
+      "house": "Essential",
       "end": "2014-09-15",
       "field": "published",
       "value": "2014-09-16"
@@ -2112,6 +2328,12 @@
       "end": "2014-09-21",
       "field": "published",
       "value": "2014-09-23"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-09-21",
+      "field": "sample",
+      "value": 1756
     },
     {
       "house": "Essential",
@@ -2127,9 +2349,39 @@
     },
     {
       "house": "Essential",
+      "end": "2014-09-28",
+      "field": "sample",
+      "value": 1796
+    },
+    {
+      "house": "Essential",
       "end": "2014-09-29",
       "field": "published",
       "value": "2014-09-30"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-10-07",
+      "field": "sample",
+      "value": 1796
+    },
+    {
+      "house": "Essential",
+      "end": "2014-10-14",
+      "field": "sample",
+      "value": 1805
+    },
+    {
+      "house": "Essential",
+      "end": "2014-10-21",
+      "field": "sample",
+      "value": 1801
+    },
+    {
+      "house": "Essential",
+      "end": "2014-10-28",
+      "field": "sample",
+      "value": 1772
     },
     {
       "house": "Essential",
@@ -2145,9 +2397,27 @@
     },
     {
       "house": "Essential",
+      "end": "2014-11-11",
+      "field": "sample",
+      "value": 1786
+    },
+    {
+      "house": "Essential",
       "end": "2014-11-17",
       "field": "published",
       "value": "2014-11-18"
+    },
+    {
+      "house": "Essential",
+      "end": "2014-11-25",
+      "field": "sample",
+      "value": 1745
+    },
+    {
+      "house": "Essential",
+      "end": "2014-12-02",
+      "field": "sample",
+      "value": 1761
     },
     {
       "house": "Essential",
@@ -2157,15 +2427,45 @@
     },
     {
       "house": "Essential",
+      "end": "2014-12-07",
+      "field": "sample",
+      "value": 1778
+    },
+    {
+      "house": "Essential",
       "end": "2014-12-08",
       "field": "published",
       "value": "2014-12-09"
     },
     {
       "house": "Essential",
+      "end": "2014-12-16",
+      "field": "sample",
+      "value": 1792
+    },
+    {
+      "house": "Essential",
+      "end": "2015-01-20",
+      "field": "sample",
+      "value": 1775
+    },
+    {
+      "house": "Essential",
+      "end": "2015-01-27",
+      "field": "sample",
+      "value": 1774
+    },
+    {
+      "house": "Essential",
       "end": "2015-02-01",
       "field": "published",
       "value": "2015-02-03"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-02-01",
+      "field": "sample",
+      "value": 1799
     },
     {
       "house": "Essential",
@@ -2178,6 +2478,12 @@
       "end": "2015-02-08",
       "field": "published",
       "value": "2015-02-10"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-02-08",
+      "field": "sample",
+      "value": 1780
     },
     {
       "house": "Essential",
@@ -2217,15 +2523,39 @@
     },
     {
       "house": "Essential",
+      "end": "2015-03-01",
+      "field": "sample",
+      "value": 1820
+    },
+    {
+      "house": "Essential",
       "end": "2015-03-02",
       "field": "published",
       "value": "2015-03-03"
     },
     {
       "house": "Essential",
+      "end": "2015-03-10",
+      "field": "sample",
+      "value": 1797
+    },
+    {
+      "house": "Essential",
+      "end": "2015-03-17",
+      "field": "sample",
+      "value": 1787
+    },
+    {
+      "house": "Essential",
       "end": "2015-03-22",
       "field": "published",
       "value": "2015-03-24"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-03-22",
+      "field": "sample",
+      "value": 1782
     },
     {
       "house": "Essential",
@@ -2241,6 +2571,12 @@
     },
     {
       "house": "Essential",
+      "end": "2015-03-29",
+      "field": "sample",
+      "value": 1786
+    },
+    {
+      "house": "Essential",
       "end": "2015-03-30",
       "field": "published",
       "value": "2015-03-31"
@@ -2253,9 +2589,21 @@
     },
     {
       "house": "Essential",
+      "end": "2015-04-05",
+      "field": "sample",
+      "value": 1794
+    },
+    {
+      "house": "Essential",
       "end": "2015-04-06",
       "field": "published",
       "value": "2015-04-08"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-04-14",
+      "field": "sample",
+      "value": 1795
     },
     {
       "house": "Essential",
@@ -2295,9 +2643,27 @@
     },
     {
       "house": "Essential",
+      "end": "2015-05-17",
+      "field": "sample",
+      "value": 1768
+    },
+    {
+      "house": "Essential",
       "end": "2015-05-18",
       "field": "published",
       "value": "2015-05-19"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-05-26",
+      "field": "sample",
+      "value": 1779
+    },
+    {
+      "house": "Essential",
+      "end": "2015-06-02",
+      "field": "sample",
+      "value": 1821
     },
     {
       "house": "Essential",
@@ -2313,9 +2679,21 @@
     },
     {
       "house": "Essential",
+      "end": "2015-06-16",
+      "field": "sample",
+      "value": 1796
+    },
+    {
+      "house": "Essential",
       "end": "2015-06-21",
       "field": "published",
       "value": "2015-06-23"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-06-21",
+      "field": "sample",
+      "value": 1813
     },
     {
       "house": "Essential",
@@ -2331,6 +2709,12 @@
     },
     {
       "house": "Essential",
+      "end": "2015-06-28",
+      "field": "sample",
+      "value": 1816
+    },
+    {
+      "house": "Essential",
       "end": "2015-06-29",
       "field": "published",
       "value": "2015-06-30"
@@ -2340,6 +2724,12 @@
       "end": "2015-07-05",
       "field": "published",
       "value": "2015-07-07"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-07-05",
+      "field": "sample",
+      "value": 1781
     },
     {
       "house": "Essential",
@@ -2373,6 +2763,12 @@
     },
     {
       "house": "Essential",
+      "end": "2015-08-23",
+      "field": "sample",
+      "value": 1781
+    },
+    {
+      "house": "Essential",
       "end": "2015-08-24",
       "field": "published",
       "value": "2015-08-25"
@@ -2382,6 +2778,12 @@
       "end": "2015-09-06",
       "field": "published",
       "value": "2015-09-08"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-09-06",
+      "field": "sample",
+      "value": 1772
     },
     {
       "house": "Essential",
@@ -2421,9 +2823,45 @@
     },
     {
       "house": "Essential",
+      "end": "2015-10-13",
+      "field": "sample",
+      "value": 1766
+    },
+    {
+      "house": "Essential",
+      "end": "2015-10-20",
+      "field": "sample",
+      "value": 1784
+    },
+    {
+      "house": "Essential",
+      "end": "2015-10-27",
+      "field": "sample",
+      "value": 1792
+    },
+    {
+      "house": "Essential",
+      "end": "2015-11-03",
+      "field": "sample",
+      "value": 1760
+    },
+    {
+      "house": "Essential",
+      "end": "2015-11-10",
+      "field": "sample",
+      "value": 1722
+    },
+    {
+      "house": "Essential",
       "end": "2015-11-15",
       "field": "published",
       "value": "2015-11-17"
+    },
+    {
+      "house": "Essential",
+      "end": "2015-11-15",
+      "field": "sample",
+      "value": 1729
     },
     {
       "house": "Essential",
@@ -2433,9 +2871,39 @@
     },
     {
       "house": "Essential",
+      "end": "2015-11-24",
+      "field": "sample",
+      "value": 1771
+    },
+    {
+      "house": "Essential",
+      "end": "2015-12-01",
+      "field": "sample",
+      "value": 1771
+    },
+    {
+      "house": "Essential",
+      "end": "2015-12-08",
+      "field": "sample",
+      "value": 1757
+    },
+    {
+      "house": "Essential",
+      "end": "2015-12-15",
+      "field": "sample",
+      "value": 1764
+    },
+    {
+      "house": "Essential",
       "end": "2016-01-24",
       "field": "published",
       "value": "2016-01-27"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-01-24",
+      "field": "sample",
+      "value": 1783
     },
     {
       "house": "Essential",
@@ -2448,6 +2916,12 @@
       "end": "2016-01-31",
       "field": "published",
       "value": "2016-02-02"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-01-31",
+      "field": "sample",
+      "value": 1811
     },
     {
       "house": "Essential",
@@ -2502,6 +2976,12 @@
       "end": "2016-03-13",
       "field": "published",
       "value": "2016-03-15"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-03-13",
+      "field": "sample",
+      "value": 1754
     },
     {
       "house": "Essential",
@@ -2625,6 +3105,12 @@
     },
     {
       "house": "Essential",
+      "end": "2016-07-03",
+      "field": "sample",
+      "value": 1723
+    },
+    {
+      "house": "Essential",
       "end": "2016-07-17",
       "field": "published",
       "value": "2016-07-19"
@@ -2640,6 +3126,12 @@
       "end": "2016-09-04",
       "field": "published",
       "value": "2016-09-06"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-09-04",
+      "field": "sample",
+      "value": 1834
     },
     {
       "house": "Essential",
@@ -2661,6 +3153,12 @@
     },
     {
       "house": "Essential",
+      "end": "2016-09-18",
+      "field": "sample",
+      "value": 1830
+    },
+    {
+      "house": "Essential",
       "end": "2016-09-19",
       "field": "published",
       "value": "2016-09-20"
@@ -2670,6 +3168,12 @@
       "end": "2016-09-25",
       "field": "published",
       "value": "2016-09-27"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-09-25",
+      "field": "sample",
+      "value": 1800
     },
     {
       "house": "Essential",
@@ -2685,6 +3189,12 @@
     },
     {
       "house": "Essential",
+      "end": "2016-10-02",
+      "field": "sample",
+      "value": 1780
+    },
+    {
+      "house": "Essential",
       "end": "2016-10-03",
       "field": "published",
       "value": "2016-10-05"
@@ -2694,6 +3204,12 @@
       "end": "2016-10-23",
       "field": "published",
       "value": "2016-10-25"
+    },
+    {
+      "house": "Essential",
+      "end": "2016-10-23",
+      "field": "sample",
+      "value": 1783
     },
     {
       "house": "Essential",
@@ -2757,6 +3273,12 @@
     },
     {
       "house": "Essential",
+      "end": "2016-12-04",
+      "field": "sample",
+      "value": 1833
+    },
+    {
+      "house": "Essential",
       "end": "2016-12-05",
       "field": "published",
       "value": "2016-12-06"
@@ -2781,6 +3303,12 @@
     },
     {
       "house": "Essential",
+      "end": "2017-01-29",
+      "field": "sample",
+      "value": 1790
+    },
+    {
+      "house": "Essential",
       "end": "2017-01-30",
       "field": "published",
       "value": "2017-01-31"
@@ -2802,6 +3330,12 @@
       "end": "2017-02-26",
       "field": "published",
       "value": "2017-02-28"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-02-26",
+      "field": "sample",
+      "value": 1799
     },
     {
       "house": "Essential",
@@ -2853,6 +3387,12 @@
     },
     {
       "house": "Essential",
+      "end": "2017-05-07",
+      "field": "sample",
+      "value": 1795
+    },
+    {
+      "house": "Essential",
       "end": "2017-05-08",
       "field": "published",
       "value": "2017-05-09"
@@ -2877,9 +3417,21 @@
     },
     {
       "house": "Essential",
+      "end": "2017-05-23",
+      "field": "sample",
+      "value": 1804
+    },
+    {
+      "house": "Essential",
       "end": "2017-05-28",
       "field": "published",
       "value": "2017-05-30"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-05-28",
+      "field": "sample",
+      "value": 1783
     },
     {
       "house": "Essential",
@@ -2895,15 +3447,33 @@
     },
     {
       "house": "Essential",
+      "end": "2017-06-04",
+      "field": "sample",
+      "value": 1774
+    },
+    {
+      "house": "Essential",
       "end": "2017-06-06",
       "field": "published",
       "value": "2017-06-06"
     },
     {
       "house": "Essential",
+      "end": "2017-06-14",
+      "field": "sample",
+      "value": 1785
+    },
+    {
+      "house": "Essential",
       "end": "2017-06-18",
       "field": "published",
       "value": "2017-06-20"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-06-18",
+      "field": "sample",
+      "value": 1790
     },
     {
       "house": "Essential",
@@ -2919,6 +3489,12 @@
     },
     {
       "house": "Essential",
+      "end": "2017-06-25",
+      "field": "sample",
+      "value": 1792
+    },
+    {
+      "house": "Essential",
       "end": "2017-06-26",
       "field": "published",
       "value": "2017-06-27"
@@ -2928,6 +3504,12 @@
       "end": "2017-07-02",
       "field": "published",
       "value": "2017-07-04"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-07-02",
+      "field": "sample",
+      "value": 1797
     },
     {
       "house": "Essential",
@@ -2943,9 +3525,33 @@
     },
     {
       "house": "Essential",
+      "end": "2017-07-09",
+      "field": "sample",
+      "value": 1826
+    },
+    {
+      "house": "Essential",
       "end": "2017-07-10",
       "field": "published",
       "value": "2017-07-11"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-07-18",
+      "field": "sample",
+      "value": 1830
+    },
+    {
+      "house": "Essential",
+      "end": "2017-07-25",
+      "field": "sample",
+      "value": 1798
+    },
+    {
+      "house": "Essential",
+      "end": "2017-08-01",
+      "field": "sample",
+      "value": 1805
     },
     {
       "house": "Essential",
@@ -2961,6 +3567,24 @@
     },
     {
       "house": "Essential",
+      "end": "2017-08-15",
+      "field": "sample",
+      "value": 1815
+    },
+    {
+      "house": "Essential",
+      "end": "2017-08-22",
+      "field": "sample",
+      "value": 1817
+    },
+    {
+      "house": "Essential",
+      "end": "2017-08-29",
+      "field": "sample",
+      "value": 1776
+    },
+    {
+      "house": "Essential",
       "end": "2017-09-05",
       "field": "published",
       "value": "2017-09-05"
@@ -2970,6 +3594,30 @@
       "end": "2017-09-05",
       "field": "sample",
       "value": 1784
+    },
+    {
+      "house": "Essential",
+      "end": "2017-09-12",
+      "field": "sample",
+      "value": 1826
+    },
+    {
+      "house": "Essential",
+      "end": "2017-09-19",
+      "field": "sample",
+      "value": 1808
+    },
+    {
+      "house": "Essential",
+      "end": "2017-09-26",
+      "field": "sample",
+      "value": 1803
+    },
+    {
+      "house": "Essential",
+      "end": "2017-10-04",
+      "field": "sample",
+      "value": 1841
     },
     {
       "house": "Essential",
@@ -2985,15 +3633,63 @@
     },
     {
       "house": "Essential",
+      "end": "2017-10-24",
+      "field": "sample",
+      "value": 1859
+    },
+    {
+      "house": "Essential",
       "end": "2017-11-05",
       "field": "published",
       "value": "2017-11-06"
     },
     {
       "house": "Essential",
+      "end": "2017-11-05",
+      "field": "sample",
+      "value": 1792
+    },
+    {
+      "house": "Essential",
       "end": "2017-11-06",
       "field": "published",
       "value": "2017-11-06"
+    },
+    {
+      "house": "Essential",
+      "end": "2017-11-14",
+      "field": "sample",
+      "value": 1815
+    },
+    {
+      "house": "Essential",
+      "end": "2017-11-21",
+      "field": "sample",
+      "value": 1803
+    },
+    {
+      "house": "Essential",
+      "end": "2017-11-28",
+      "field": "sample",
+      "value": 1805
+    },
+    {
+      "house": "Essential",
+      "end": "2017-12-05",
+      "field": "sample",
+      "value": 1836
+    },
+    {
+      "house": "Essential",
+      "end": "2017-12-12",
+      "field": "sample",
+      "value": 1831
+    },
+    {
+      "house": "Essential",
+      "end": "2017-12-19",
+      "field": "sample",
+      "value": 1817
     },
     {
       "house": "Essential",
@@ -3006,6 +3702,78 @@
       "end": "2018-08-12",
       "field": "published",
       "value": "2018-08-14"
+    },
+    {
+      "house": "Essential",
+      "end": "2020-06-08",
+      "field": "sample",
+      "value": 1073
+    },
+    {
+      "house": "Essential",
+      "end": "2020-06-15",
+      "field": "sample",
+      "value": 1087
+    },
+    {
+      "house": "Essential",
+      "end": "2020-08-10",
+      "field": "sample",
+      "value": 1010
+    },
+    {
+      "house": "Essential",
+      "end": "2020-08-24",
+      "field": "sample",
+      "value": 1068
+    },
+    {
+      "house": "Essential",
+      "end": "2020-09-07",
+      "field": "sample",
+      "value": 1076
+    },
+    {
+      "house": "Essential",
+      "end": "2021-03-29",
+      "field": "sample",
+      "value": 1100
+    },
+    {
+      "house": "Essential",
+      "end": "2021-05-24",
+      "field": "sample",
+      "value": 1100
+    },
+    {
+      "house": "Essential",
+      "end": "2021-06-21",
+      "field": "sample",
+      "value": 1087
+    },
+    {
+      "house": "Essential",
+      "end": "2021-07-05",
+      "field": "sample",
+      "value": 1099
+    },
+    {
+      "house": "Essential",
+      "end": "2021-07-19",
+      "field": "sample",
+      "value": 1100
+    },
+    {
+      "house": "Essential",
+      "end": "2021-08-02",
+      "field": "sample",
+      "value": 1057
+    },
+    {
+      "house": "Essential",
+      "end": "2021-08-16",
+      "field": "sample",
+      "value": 1100
     },
     {
       "house": "Essential",
@@ -3549,6 +4317,12 @@
     },
     {
       "house": "Galaxy",
+      "end": "2008-11-17",
+      "field": "sample",
+      "value": 1004
+    },
+    {
+      "house": "Galaxy",
       "end": "2010-05-16",
       "field": "published",
       "value": "2010-05-17"
@@ -3588,6 +4362,18 @@
       "end": "2010-07-18",
       "field": "start",
       "value": "2010-07-17"
+    },
+    {
+      "house": "Galaxy",
+      "end": "2010-08-19",
+      "field": "sample",
+      "value": 1200
+    },
+    {
+      "house": "Galaxy",
+      "end": "2011-08-03",
+      "field": "sample",
+      "value": 2000
     },
     {
       "house": "Galaxy",
@@ -3648,6 +4434,12 @@
       "end": "2014-03-30",
       "field": "published",
       "value": "2014-03-31"
+    },
+    {
+      "house": "Galaxy",
+      "end": "2014-05-04",
+      "field": "sample",
+      "value": 1391
     },
     {
       "house": "Galaxy",
@@ -3729,6 +4521,12 @@
     },
     {
       "house": "Ipsos",
+      "end": "2015-05-17",
+      "field": "sample",
+      "value": 1403
+    },
+    {
+      "house": "Ipsos",
       "end": "2015-07-04",
       "field": "published",
       "value": "2015-07-05"
@@ -3750,6 +4548,12 @@
       "end": "2017-12-02",
       "field": "published",
       "value": "2017-12-03"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2018-07-20",
+      "field": "sample",
+      "value": 1200
     },
     {
       "house": "Ipsos",
@@ -14127,6 +14931,12 @@
     },
     {
       "house": "Morgan",
+      "end": "2011-05-04",
+      "field": "sample",
+      "value": 882
+    },
+    {
+      "house": "Morgan",
       "end": "2011-05-08",
       "field": "method_url",
       "value": "https://web.archive.org/web/20120205181628id_/http://www.roymorgan.com:80/news/polls/2011/4667/"
@@ -15171,9 +15981,27 @@
     },
     {
       "house": "Newspoll",
+      "end": "2014-11-04",
+      "field": "sample",
+      "value": 1175
+    },
+    {
+      "house": "Newspoll",
+      "end": "2014-11-18",
+      "field": "sample",
+      "value": 1166
+    },
+    {
+      "house": "Newspoll",
       "end": "2015-02-22",
       "field": "published",
       "value": "2015-02-24"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2015-06-02",
+      "field": "sample",
+      "value": 1169
     },
     {
       "house": "Newspoll",
@@ -15963,6 +16791,30 @@
     },
     {
       "house": "Newspoll-YouGov",
+      "end": "2019-09-29",
+      "field": "sample",
+      "value": 1658
+    },
+    {
+      "house": "Newspoll-YouGov",
+      "end": "2019-10-20",
+      "field": "sample",
+      "value": 1634
+    },
+    {
+      "house": "Newspoll-YouGov",
+      "end": "2020-04-03",
+      "field": "sample",
+      "value": 1508
+    },
+    {
+      "house": "Newspoll-YouGov",
+      "end": "2021-05-15",
+      "field": "sample",
+      "value": 1506
+    },
+    {
+      "house": "Newspoll-YouGov",
       "end": "2021-07-17",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf"
@@ -16002,6 +16854,12 @@
       "end": "2021-12-04",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll-YouGov",
+      "end": "2022-01-30",
+      "field": "sample",
+      "value": 1526
     },
     {
       "house": "Newspoll-YouGov",
@@ -17764,6 +18622,12 @@
     {
       "house": "RedBridge/Accent",
       "end": "2025-02-11",
+      "field": "sample",
+      "value": 1002
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-02-11",
       "field": "sampling",
       "value": "Quota sample from an online panel"
     },
@@ -17784,6 +18648,12 @@
       "end": "2025-02-25",
       "field": "method_url",
       "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-2--"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-02-25",
+      "field": "sample",
+      "value": 1004
     },
     {
       "house": "RedBridge/Accent",
@@ -17883,9 +18753,45 @@
     },
     {
       "house": "Resolve Strategic",
+      "end": "2021-04-16",
+      "field": "sample",
+      "value": 2000
+    },
+    {
+      "house": "Resolve Strategic",
+      "end": "2021-06-13",
+      "field": "sample",
+      "value": 1600
+    },
+    {
+      "house": "Resolve Strategic",
+      "end": "2021-07-18",
+      "field": "sample",
+      "value": 1607
+    },
+    {
+      "house": "Resolve Strategic",
+      "end": "2021-08-22",
+      "field": "sample",
+      "value": 1607
+    },
+    {
+      "house": "Resolve Strategic",
+      "end": "2021-11-20",
+      "field": "sample",
+      "value": 1606
+    },
+    {
+      "house": "Resolve Strategic",
       "end": "2022-05-17",
       "field": "sampling",
       "value": "Online panel and telephone (telephone selection not stated)"
+    },
+    {
+      "house": "Resolve Strategic",
+      "end": "2023-10-05",
+      "field": "sample",
+      "value": 4728
     },
     {
       "house": "Resolve Strategic",
@@ -20745,6 +21651,12 @@
     },
     {
       "house": "YouGov",
+      "end": "2017-11-14",
+      "field": "sample",
+      "value": 1034
+    },
+    {
+      "house": "YouGov",
       "end": "2023-09-29",
       "field": "client",
       "value": "—"
@@ -21360,6 +22272,12 @@
       "end": "2025-04-25",
       "field": "weighting",
       "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location"
+    },
+    {
+      "house": "uComms",
+      "end": "2019-02-27",
+      "field": "sample",
+      "value": 2134
     }
   ]
 }
