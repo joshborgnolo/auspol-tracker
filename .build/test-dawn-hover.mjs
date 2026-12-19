@@ -93,12 +93,13 @@ try {
   await page.waitForFunction(() => document.querySelector("#replay").getAttribute("aria-pressed") === "false" && document.querySelectorAll("#pv .rv.rest").length === 10);
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
+  const isSvgLifetimeError = (error) => error.message === "Node is either not clickable or not an Element" || error.message === "Node is detached from document";
   const clickSvgControl = async (selector) => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try { await page.click(selector); return; }
       catch (e) {
         // Redraws replace SVG nodes; reacquire after settle only for that lifetime race.
-        if (attempt === 2 || !String(e.message).includes("Node is either not clickable or not an Element")) throw e;
+        if (attempt === 2 || !isSvgLifetimeError(e)) throw e;
         await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       }
     }
@@ -470,6 +471,9 @@ try {
   await page.waitForFunction(() => document.querySelector("#flow-margin-head [data-rival-name]").textContent.includes("One Nation"));
   await refreshSankeySteady();
 
+  assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
+  assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
+  assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top; the Sankey stays steady on refresh");
 } finally {
