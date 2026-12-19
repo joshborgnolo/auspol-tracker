@@ -1,0 +1,187 @@
+                                                                                          Ground Floor, 2-12 Mountain Street
+                                                                                                           Ultimo NSW 2007
+                                                                                                            +61 2 9406 5800
+                                                                                                              au.yougov.com
+
+Public Polling Methodology Statement: Newspoll
+Publication date: 7 June 2021
+
+ Short Methodology Statement
+ Research company                            YouGov Galaxy Pty Ltd
+
+ Client commissioning the research           The Australian, News Corp Australia
+
+ End client                                  The Australian, News Corp Australia
+
+ Fieldwork dates                             2-5 June 2021
+
+ Mode of data collection                     Online recruited from research panel (100%)
+
+ Target population                           Australians who are eligible to vote
+
+ Sample size                                 1516
+
+ Australian Polling Council compliant        Yes
+
+ URL of Long Methodology statement           https://au.yougov.com/results/apc
+
+ Is voting intention published?              Yes
+
+
+
+
+ Long Methodology Statement
+ Effective sample size after weighting
+                                             1058
+ applied
+
+ Margin of error associated with effective
+                                             ±3.0
+ sample size
+
+ Variables used in weighting                 Age x gender x location, Age x education, AEC region x household income
+
+ Weighting method used                       Rim weighting
+
+ Full question text, responses categories
+                                             See below
+ and randomisation
+
+ Proportion of landline/mobile completed
+                                             N/A
+ interviews
+
+                                             Selected from previously recruited online panels of research participants to fill
+ Source of online sample
+                                             quotas loosely based on weighting frame and past vote
+
+ Positioning of voting intention questions
+                                             Immediately after demographics
+ in questionnaire?
+
+                                             Undecided respondents who answered “don’t know” were asked a leaner
+                                             question which also included a “don’t know” option. Those who answered don’t
+ How were undecided voters handled?
+                                             know were excluded from published voting intention figures but not from the
+                                             survey. 7% were thus excluded from published voting intention figures.
+
+ 2PP calculation method                      Calculated according to preference flows at previous federal and state elections
+
+
+
+
+                                                                         YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+Full Question Text of Published Questions
+
+  A2        Thinking about federal politics. If a federal election for the House of Representatives   Ask if eligible to vote
+            was held today, which one of the following would you vote for?
+            Please select one option only
+            Single select ROTATE 1-7
+       1.   The Labor Party                                                                           Show all
+       2.   The Liberal Party                                                                         Show only in electorates
+                                                                                                      where Liberal ran in 2019
+       3.   The Nationals                                                                             Show only in electorates
+                                                                                                      where Nationals ran in 2019
+       4.   The LNP                                                                                   Show only in QLD
+       5.   The Greens                                                                                Show all
+       6.   Pauline Hanson’s One Nation                                                               Show only in electorates
+                                                                                                      where PHON ran in 2019
+       7.   Named other parties (not published separately)                                            Show only in electorates
+                                                                                                      where selected parties ran in
+                                                                                                      2019
+       8.   Another party or candidate                                                                Fixed
+       9.   Don’t know                                                                                Fixed
+
+  A3        To which one of the following do you have a leaning?                                      Ask if don’t know i.e. code 9 in
+            Please select one option only                                                             A2. Code 1-8 go to A4
+
+            Single select ROTATE 1-7
+       1.   The Labor Party                                                                           Show all
+       2.   The Liberal Party                                                                         Show only in electorates
+                                                                                                      where Liberal ran in 2019
+       3.   The Nationals                                                                             Show only in electorates
+                                                                                                      where Nationals ran in 2019
+       4.   The LNP                                                                                   Show only in QLD
+       5.   The Greens                                                                                Show all
+       6.   Pauline Hanson’s One Nation                                                               Show only in electorates
+                                                                                                      where PHON ran in 2019
+       7.   Named other parties (not published separately)                                            Show only in electorates
+                                                                                                      where selected parties ran in
+                                                                                                      2019
+       8.   Another party or candidate                                                                Fixed
+       9.   Don’t know                                                                                Fixed
+
+ A14        You must allocate preferences for all parties. Between these parties, which would
+            you rank highest?                                                                         ASK IF A2=5-8 or A3 = 5-9
+
+            Single select ROTATE 1-3
+       1.   Labor
+       2.   Liberal/Nationals                                                                         Show outside QLD
+       3.   The LNP                                                                                   Show only in QLD
+       4.   Refused/ will just follow how to vote cards/don’t know
+
+  A4        Thinking now about the leaders of the parties. Are you satisfied or dissatisfied with     Ask if eligible to vote i.e.
+            the way Scott Morrison is doing his job as Prime Minister?                                code 1 in A1
+            Please select one option only
+            Single select
+       1.   Satisfied
+       2.   Dissatisfied
+       3.   Don’t know
+
+  A5        On balance, and while you may have no strong feelings either way, would you be            Ask if don’t know i.e. code 3
+            more inclined to say you have been satisfied or dissatisfied with the way Scott           in A4. Code 1-2 go to A6
+            Morrison is doing his job as Prime Minister?
+            Please select one option only
+            Single select
+
+
+
+
+                                                                              YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+        1.   Satisfied
+        2.   Dissatisfied
+        3.   Don’t know
+
+   A6        Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as   Ask all eligible to vote i.e.
+             Leader of the Opposition?                                                             code 1 in A1
+             Please select one option only
+             Single select
+        1.   Satisfied
+        2.   Dissatisfied
+        3.   Don’t know
+
+   A7        On balance, and while you may have no strong feelings either way, would you be        Ask if don’t know i.e. code 3
+             more inclined to say you have been satisfied or dissatisfied with the way Anthony     in A6. Code 1-2 go to A8
+             Albanese is doing his job as Leader of the Opposition?
+             Please select one option only
+             Single select
+        1.   Satisfied
+        2.   Dissatisfied
+        3.   Don’t know
+
+   A8        Who do you think would make the better Prime Minister?                                Ask all eligible to vote i.e.
+             Please select one option only                                                         code 1 in A1
+             Single select; ROTATE 1-2
+        1.   Scott Morrison
+        2.   Anthony Albanese
+        3.   Don’t know                                                                            Fixed
+
+   A9        If you had to choose, which one of the two leaders do you think would make the        Ask if don’t know i.e. code 3
+             better Prime Minister?                                                                in A8. Code 1-2 go to C1
+             Please select one option only
+             Single select; ROTATE 1-2
+        1.   Scott Morrison
+        2.   Anthony Albanese
+        3.   Don’t know                                                                            Fixed
+
+
+
+
+YouGov is a member of the Australian Polling Council and complies with its Code of Conduct as it pertains to the public release
+of polling data. The purpose of this Code is to increase public confidence through greater transparency.
+
+
+
+
+                                                                              YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+

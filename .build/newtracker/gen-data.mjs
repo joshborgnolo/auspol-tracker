@@ -11646,6 +11646,7 @@ const cycHistoryMeta = (p) => {
     ...(p.sample == null && h.n != null ? { sample: h.n } : {}),
     ...(p.sampleEff == null && h.nEff != null ? { sampleEff: h.nEff } : {}),
     ...(p.sampleBase == null && h.base ? { sampleBase: h.base } : {}),
+    ...(p.methodUrl == null && h.methodUrl ? { methodUrl: h.methodUrl } : {}),
     ...(p.published == null && h.published ? { published: h.published } : {}),
   } : {};
 };

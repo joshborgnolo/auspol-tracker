@@ -130,6 +130,9 @@ const wave17Evidence = sampleEvidenceOf("Sample Size: 1032 Australian Adults\nFi
 assert.equal(wave17Evidence.sample, 1032);
 assert(!("sampleEff" in wave17Evidence), "raw n and effective n stay independent");
 assert.deepEqual(fieldPeriodOf("Fieldwork: 7th - 10th December 2017"), { start: "2017-12-07", end: "2017-12-10" });
+const regionalBoost = sampleEvidenceOf("Fieldwork dates 15-18 September 2021\n\n2144. Extra interviews were conducted in NSW (604), VIC (604), QLD (604)\nSample size\nLong Methodology Statement\nEffective sample size after weighting\n1325\napplied");
+assert.equal(regionalBoost.sample, 2144, "regional-boost layout reads raw n before its state sample variants");
+assert.equal(regionalBoost.sampleEff, 1325, "effective n comes from its own statement cell, not from raw n");
 const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").slice(
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),

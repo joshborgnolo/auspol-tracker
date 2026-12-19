@@ -13515,7 +13515,8 @@
       "alp": 33,
       "lnp": 46,
       "grn": 9,
-      "oth": 12
+      "oth": 12,
+      "published": "2013-09-07"
     },
     {
       "house": "Nielsen",
@@ -13725,7 +13726,8 @@
       "alp": 31,
       "lnp": 47,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": "2013-10-29"
     },
     {
       "house": "Essential",
@@ -13777,7 +13779,8 @@
       "alp": 32,
       "lnp": 45,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2013-11-12"
     },
     {
       "house": "Essential",
@@ -13854,7 +13857,8 @@
       "alp": 35,
       "lnp": 43,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": "2013-11-26"
     },
     {
       "house": "Roy Morgan",
@@ -13908,7 +13912,8 @@
       "alp": 38,
       "lnp": 40,
       "grn": 9,
-      "oth": 13
+      "oth": 13,
+      "published": "2013-12-10"
     },
     {
       "house": "Essential",
@@ -14185,7 +14190,8 @@
       "alp": 35,
       "lnp": 41,
       "grn": 11,
-      "oth": 13
+      "oth": 13,
+      "published": "2014-03-11"
     },
     {
       "house": "Roy Morgan",
@@ -14251,7 +14257,8 @@
       "alp": 36,
       "lnp": 40,
       "grn": 13,
-      "oth": 11
+      "oth": 11,
+      "published": "2014-03-25"
     },
     {
       "house": "Roy Morgan",
@@ -14479,7 +14486,8 @@
       "alp": 34,
       "lnp": 38,
       "grn": 14,
-      "oth": 14
+      "oth": 14,
+      "published": "2014-05-06"
     },
     {
       "house": "Roy Morgan",
@@ -14571,7 +14579,8 @@
       "alp": 38,
       "lnp": 36,
       "grn": 11,
-      "oth": 15
+      "oth": 15,
+      "published": "2014-05-18"
     },
     {
       "house": "Roy Morgan",
@@ -14626,7 +14635,8 @@
       "alp": 37,
       "lnp": 36,
       "grn": 12,
-      "oth": 15
+      "oth": 15,
+      "published": "2014-06-03"
     },
     {
       "house": "Roy Morgan",
@@ -14704,7 +14714,8 @@
       "alp": 36,
       "lnp": 37,
       "grn": 10,
-      "oth": 17
+      "oth": 17,
+      "published": "2014-06-17"
     },
     {
       "house": "Roy Morgan",
@@ -14781,7 +14792,8 @@
       "alp": 37,
       "lnp": 35,
       "grn": 13,
-      "oth": 15
+      "oth": 15,
+      "published": "2014-07-01"
     },
     {
       "house": "Roy Morgan",
@@ -14835,7 +14847,8 @@
       "alp": 37,
       "lnp": 36,
       "grn": 11,
-      "oth": 16
+      "oth": 16,
+      "published": "2014-07-14"
     },
     {
       "house": "Roy Morgan",
@@ -14925,7 +14938,8 @@
       "alp": 36,
       "lnp": 36,
       "grn": 12,
-      "oth": 16
+      "oth": 16,
+      "published": "2014-07-29"
     },
     {
       "house": "Roy Morgan",
@@ -14977,7 +14991,8 @@
       "alp": 34,
       "lnp": 40,
       "grn": 13,
-      "oth": 13
+      "oth": 13,
+      "published": "2014-08-12"
     },
     {
       "house": "Roy Morgan",
@@ -15042,7 +15057,8 @@
       "alp": 34,
       "lnp": 40,
       "grn": 11,
-      "oth": 15
+      "oth": 15,
+      "published": "2014-08-26"
     },
     {
       "house": "Roy Morgan",
@@ -15094,7 +15110,8 @@
       "alp": 35,
       "lnp": 39,
       "grn": 14,
-      "oth": 12
+      "oth": 12,
+      "published": "2014-09-09"
     },
     {
       "house": "Roy Morgan",
@@ -15469,7 +15486,7 @@
     {
       "house": "Newspoll",
       "method": "phone-live",
-      "start": "2014-11-29",
+      "start": "2014-11-28",
       "end": "2014-11-30",
       "n": 1164,
       "base": "D+L",
@@ -15477,7 +15494,8 @@
       "alp": 37,
       "lnp": 37,
       "grn": 13,
-      "oth": 13
+      "oth": 13,
+      "published": "2014-12-02"
     },
     {
       "house": "Roy Morgan",
@@ -15575,14 +15593,15 @@
       "house": "Newspoll",
       "method": "phone-live",
       "start": "2014-12-12",
-      "end": "2014-12-15",
-      "n": 1155,
+      "end": "2014-12-14",
+      "n": 1084,
       "base": "D+L",
       "und": 7,
       "alp": 39,
       "lnp": 38,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2014-12-15"
     },
     {
       "house": "Roy Morgan",
@@ -15751,7 +15770,8 @@
       "alp": 41,
       "lnp": 35,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2015-02-08"
     },
     {
       "house": "Roy Morgan",
@@ -15816,7 +15836,8 @@
       "alp": 38,
       "lnp": 38,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2015-02-23"
     },
     {
       "house": "Roy Morgan",
@@ -15860,7 +15881,7 @@
     {
       "house": "Newspoll",
       "method": "phone-live",
-      "start": "2015-03-07",
+      "start": "2015-03-06",
       "end": "2015-03-08",
       "published": "2015-03-09",
       "n": 1161,
@@ -15917,7 +15938,7 @@
       "method": "phone-live",
       "start": "2015-03-20",
       "end": "2015-03-22",
-      "published": "2015-03-25",
+      "published": "2015-03-23",
       "n": 1148,
       "base": "D+L",
       "und": 9,
@@ -16204,7 +16225,8 @@
       "alp": 37,
       "lnp": 40,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2015-05-17"
     },
     {
       "house": "Roy Morgan",
@@ -16253,7 +16275,7 @@
       "method": "phone-live",
       "start": "2015-05-28",
       "end": "2015-05-31",
-      "published": "2015-06-02",
+      "published": "2015-06-01",
       "n": 1169,
       "base": "D+L",
       "und": 6,
@@ -16334,7 +16356,7 @@
       "start": "2015-06-10",
       "end": "2015-06-14",
       "published": "2015-06-15",
-      "n": 1170,
+      "n": 1086,
       "base": "D+L",
       "und": 6,
       "alp": 34,
@@ -16437,9 +16459,9 @@
     {
       "house": "Newspoll",
       "method": "mixed:online+robo (IVR)",
-      "start": "2015-07-04",
+      "start": "2015-07-02",
       "end": "2015-07-05",
-      "published": "2015-07-06",
+      "published": "2015-07-05",
       "n": 1631,
       "base": "D+L",
       "alp": 37,
@@ -16504,7 +16526,7 @@
       "method": "mixed:online+robo (IVR)",
       "start": "2015-07-16",
       "end": "2015-07-19",
-      "published": "2015-07-21",
+      "published": "2015-07-20",
       "n": 1638,
       "base": "D+L",
       "alp": 39,
@@ -16655,7 +16677,8 @@
       "alp": 39,
       "lnp": 38,
       "grn": 13,
-      "oth": 10
+      "oth": 10,
+      "published": "2015-08-24"
     },
     {
       "house": "Roy Morgan",
@@ -16976,7 +16999,8 @@
       "alp": 35,
       "lnp": 45,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2015-10-26"
     },
     {
       "house": "Essential",
@@ -17030,7 +17054,8 @@
       "alp": 34,
       "lnp": 46,
       "grn": 10,
-      "oth": 10
+      "oth": 10,
+      "published": "2015-11-09"
     },
     {
       "house": "Essential",
@@ -17156,7 +17181,7 @@
     {
       "house": "Newspoll",
       "method": "mixed:online+robo (IVR)",
-      "start": "2015-12-04",
+      "start": "2015-12-03",
       "end": "2015-12-06",
       "n": 1616,
       "base": "D+L",
@@ -17164,7 +17189,8 @@
       "alp": 33,
       "lnp": 45,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2015-12-07"
     },
     {
       "house": "Essential",
@@ -17282,7 +17308,8 @@
       "alp": 34,
       "lnp": 46,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2016-01-31"
     },
     {
       "house": "Essential",
@@ -17382,7 +17409,8 @@
       "alp": 35,
       "lnp": 43,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2016-02-21"
     },
     {
       "house": "Roy Morgan",
@@ -17434,7 +17462,8 @@
       "alp": 35,
       "lnp": 43,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2016-03-07"
     },
     {
       "house": "Roy Morgan",
@@ -17564,7 +17593,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "published": "2016-04-04"
     },
     {
       "house": "Roy Morgan",
@@ -17642,7 +17672,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "published": "2016-04-17"
     },
     {
       "house": "Roy Morgan",
@@ -17768,7 +17799,7 @@
       "house": "Newspoll",
       "method": "mixed:online+robo (IVR)",
       "start": "2016-05-05",
-      "end": "2016-05-08",
+      "end": "2016-05-07",
       "published": "2016-05-08",
       "n": 1739,
       "base": "D+L",
@@ -18077,7 +18108,8 @@
       "alp": 36,
       "lnp": 43,
       "grn": 9,
-      "oth": 12
+      "oth": 12,
+      "published": "2016-06-26"
     },
     {
       "house": "Galaxy",
@@ -18138,7 +18170,7 @@
       "method": "mixed:online+robo (IVR)",
       "start": "2016-06-28",
       "end": "2016-07-01",
-      "published": "2016-07-02",
+      "published": "2016-07-01",
       "n": 4135,
       "base": "D+L",
       "alp": 35,
@@ -21943,7 +21975,8 @@
       "lnp": 44,
       "grn": 10,
       "onp": 4,
-      "oth": 8
+      "oth": 8,
+      "published": "2020-07-19"
     },
     {
       "house": "Roy Morgan",
@@ -22507,7 +22540,8 @@
       "lnp": 41,
       "grn": 12,
       "onp": 2,
-      "oth": 9
+      "oth": 9,
+      "methodUrl": "https://docs.cdn.yougov.com/8sz0wdplk3/16052021_Newspoll_Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Resolve",
@@ -22544,7 +22578,7 @@
       "method": "online",
       "start": "2021-06-02",
       "end": "2021-06-05",
-      "published": "2021-06-07",
+      "published": "2021-06-06",
       "n": 1516,
       "nEff": 1058,
       "base": "D+L",
@@ -22553,7 +22587,8 @@
       "lnp": 41,
       "grn": 11,
       "onp": 3,
-      "oth": 9
+      "oth": 9,
+      "methodUrl": "https://docs.cdn.yougov.com/c4kuadg9c1/Newspoll%207%20June%202021%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -22634,7 +22669,7 @@
       "method": "online",
       "start": "2021-06-23",
       "end": "2021-06-26",
-      "published": "2021-06-28",
+      "published": "2021-06-27",
       "n": 1513,
       "nEff": 1020,
       "base": "D+L",
@@ -22643,7 +22678,8 @@
       "lnp": 41,
       "grn": 11,
       "onp": 3,
-      "oth": 8
+      "oth": 8,
+      "methodUrl": "https://docs.cdn.yougov.com/apdxz76597/210607%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -22666,7 +22702,7 @@
       "method": "online",
       "start": "2021-07-14",
       "end": "2021-07-17",
-      "published": "2021-07-19",
+      "published": "2021-07-18",
       "n": 1506,
       "nEff": 1116,
       "base": "D+L",
@@ -22675,7 +22711,8 @@
       "lnp": 39,
       "grn": 10,
       "onp": 3,
-      "oth": 9
+      "oth": 9,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Resolve",
@@ -22756,7 +22793,7 @@
       "method": "online",
       "start": "2021-08-04",
       "end": "2021-08-07",
-      "published": "2021-08-09",
+      "published": "2021-08-08",
       "n": 1527,
       "nEff": 1078,
       "base": "D+L",
@@ -22765,7 +22802,8 @@
       "lnp": 39,
       "grn": 11,
       "onp": 3,
-      "oth": 8
+      "oth": 8,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/210802%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -22816,7 +22854,7 @@
       "method": "online",
       "start": "2021-08-25",
       "end": "2021-08-28",
-      "published": "2021-08-30",
+      "published": "2021-08-29",
       "n": 1528,
       "nEff": 1138,
       "base": "D+L",
@@ -22825,7 +22863,8 @@
       "lnp": 36,
       "grn": 10,
       "onp": 3,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -22892,7 +22931,7 @@
       "method": "online",
       "start": "2021-09-15",
       "end": "2021-09-18",
-      "published": "2021-09-20",
+      "published": "2021-09-19",
       "n": 2144,
       "nEff": 1325,
       "base": "D+L",
@@ -22901,7 +22940,8 @@
       "lnp": 37,
       "grn": 10,
       "onp": 3,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/210904%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Resolve",
@@ -22952,7 +22992,7 @@
       "method": "online",
       "start": "2021-09-29",
       "end": "2021-10-02",
-      "published": "2021-10-04",
+      "published": "2021-10-03",
       "n": 1545,
       "nEff": 1035,
       "base": "D+L",
@@ -22961,7 +23001,8 @@
       "lnp": 37,
       "grn": 11,
       "onp": 2,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/210905%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Roy Morgan",
@@ -22998,7 +23039,7 @@
       "method": "online",
       "start": "2021-10-20",
       "end": "2021-10-23",
-      "published": "2021-10-25",
+      "published": "2021-10-24",
       "n": 1515,
       "nEff": 1057,
       "base": "D+L",
@@ -23007,7 +23048,8 @@
       "lnp": 35,
       "grn": 11,
       "onp": 3,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/211007%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -23088,7 +23130,7 @@
       "method": "online",
       "start": "2021-11-10",
       "end": "2021-11-13",
-      "published": "2021-11-15",
+      "published": "2021-11-14",
       "n": 1524,
       "nEff": 1083,
       "base": "D+L",
@@ -23097,7 +23139,8 @@
       "lnp": 37,
       "grn": 11,
       "onp": 2,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/211104%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -23149,14 +23192,16 @@
       "start": "2021-12-01",
       "end": "2021-12-04",
       "n": 1518,
-      "nEff": 990,
+      "nEff": 998,
       "base": "D+L",
       "und": 7,
       "alp": 38,
       "lnp": 36,
       "grn": 10,
       "onp": 3,
-      "oth": 13
+      "oth": 13,
+      "published": "2021-12-05",
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Essential",
@@ -23265,7 +23310,7 @@
       "method": "online",
       "start": "2022-01-25",
       "end": "2022-01-28",
-      "published": "2022-01-31",
+      "published": "2022-01-30",
       "n": 1526,
       "nEff": 1071,
       "base": "D+L",
@@ -23274,7 +23319,8 @@
       "lnp": 34,
       "grn": 11,
       "onp": 3,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-apac-220103-First-Public-Polling-Methodology-Statement-January-2022.pdf"
     },
     {
       "house": "Roy Morgan",
@@ -23554,7 +23600,9 @@
       "lnp": 36,
       "grn": 10,
       "onp": 3,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220316-Public-Polling-Methodology-Statement-April-2022.pdf",
+      "nEff": 1045
     },
     {
       "house": "Resolve",
@@ -23595,7 +23643,9 @@
       "lnp": 36,
       "grn": 10,
       "onp": 3,
-      "oth": 14
+      "oth": 14,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220405-Public-Polling-Methodology-Statement-apr-2022.pdf",
+      "nEff": 1077
     },
     {
       "house": "Roy Morgan",
@@ -23637,7 +23687,9 @@
       "lnp": 35,
       "grn": 12,
       "onp": 4,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 1023
     },
     {
       "house": "Roy Morgan",
@@ -23693,7 +23745,9 @@
       "lnp": 36,
       "grn": 11,
       "onp": 3,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf",
+      "nEff": 1158
     },
     {
       "house": "Roy Morgan",
@@ -23728,14 +23782,16 @@
       "method": "online",
       "start": "2022-04-27",
       "end": "2022-04-30",
-      "published": "2022-05-02",
+      "published": "2022-05-01",
       "n": 1538,
       "base": "D+L",
       "alp": 38,
       "lnp": 36,
       "grn": 11,
       "onp": 5,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf",
+      "nEff": 1055
     },
     {
       "house": "Resolve",
@@ -23817,7 +23873,10 @@
       "lnp": 35,
       "grn": 11,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2022-05-13",
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+      "nEff": 1067
     },
     {
       "house": "Roy Morgan",
@@ -23887,7 +23946,9 @@
       "lnp": 35,
       "grn": 12,
       "onp": 5,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
+      "nEff": 1505
     },
     {
       "house": "Roy Morgan",
@@ -23941,7 +24002,9 @@
       "lnp": 33,
       "grn": 12,
       "onp": 6,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf",
+      "nEff": 1003
     },
     {
       "house": "Roy Morgan",
@@ -24007,7 +24070,10 @@
       "lnp": 31,
       "grn": 13.5,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "published": "2022-09-04",
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/220904%20Public%20Polling%20Methodology%20Statement.pdf",
+      "nEff": 992
     },
     {
       "house": "Roy Morgan",
@@ -24153,7 +24219,9 @@
       "lnp": 35,
       "grn": 11,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/220909%20Public%20Polling%20Methodology%20Statement.pdf",
+      "nEff": 958
     },
     {
       "house": "Resolve",
@@ -24260,7 +24328,9 @@
       "lnp": 35,
       "grn": 11,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/221202%20Public%20Polling%20Methodology%20Statement.pdf",
+      "nEff": 975
     },
     {
       "house": "Resolve",
@@ -24435,7 +24505,9 @@
       "lnp": 34,
       "grn": 11,
       "onp": 6,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230201-Public-Polling-Methodology-Statement-feb-23.pdf",
+      "nEff": 945
     },
     {
       "house": "Roy Morgan",
@@ -24541,7 +24613,9 @@
       "lnp": 35,
       "grn": 10,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230304-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 1036
     },
     {
       "house": "Essential",
@@ -24649,7 +24723,9 @@
       "lnp": 33,
       "grn": 10,
       "onp": 8,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230402-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 846
     },
     {
       "house": "Essential",
@@ -24746,7 +24822,9 @@
       "lnp": 33,
       "grn": 11,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/AU-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 986
     },
     {
       "house": "Roy Morgan",
@@ -24924,7 +25002,9 @@
       "lnp": 34,
       "grn": 12,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230506-Public-Polling-Methodology-Statement-au.pdf",
+      "nEff": 965
     },
     {
       "house": "Roy Morgan",
@@ -25004,7 +25084,9 @@
       "lnp": 35,
       "grn": 11,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230605-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 1162
     },
     {
       "house": "Essential",
@@ -25084,7 +25166,9 @@
       "lnp": 34,
       "grn": 12,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230715-Public-Polling-Methodology-Statement.pdf",
+      "nEff": 995
     },
     {
       "house": "Resolve",
@@ -25272,7 +25356,9 @@
       "lnp": 37,
       "grn": 13,
       "onp": 7,
-      "oth": 8
+      "oth": 8,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561002/NewspollMethodologyStatement4September2023byPyxis-9kZi55DVaP9b_RjCd8iRIQ.pdf",
+      "nEff": 1031
     },
     {
       "house": "Essential",
@@ -25380,7 +25466,9 @@
       "lnp": 36,
       "grn": 11,
       "onp": 6,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561005/NewspollMethodologyStatement25September2023byPyxis-NUmCGstr40lt0irWVWFrVQ.pdf",
+      "nEff": 1001
     },
     {
       "house": "Freshwater",
@@ -25474,7 +25562,9 @@
       "lnp": 36,
       "grn": 12,
       "onp": 5,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf",
+      "nEff": 1018
     },
     {
       "house": "Roy Morgan",
@@ -25516,7 +25606,9 @@
       "lnp": 35,
       "grn": 12,
       "onp": 6,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561011/NewspollMethodologyStatement14October2023byPyxis-ihdLNq1QFKRtO2CKwv-gtg.pdf",
+      "nEff": 1575
     },
     {
       "house": "Roy Morgan",
@@ -25600,7 +25692,9 @@
       "lnp": 37,
       "grn": 12,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561013/NewspollMethodologyStatement6November2023byPyxis-fGMhCuhfStPG3PHv16MduQ.pdf",
+      "nEff": 1063
     },
     {
       "house": "Resolve",
@@ -25699,7 +25793,9 @@
       "lnp": 38,
       "grn": 13,
       "onp": 6,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561016/NewspollMethodologyStatement27November2023byPyxis-J52e4bTW3hYjCC2KSN9z-w.pdf",
+      "nEff": 962
     },
     {
       "house": "Essential",
@@ -25825,7 +25921,9 @@
       "lnp": 36,
       "grn": 13,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561017/NewspollMethodologyStatement18December2023byPyxis-26yyew_p0MDVuW1nr51fKQ.pdf",
+      "nEff": 1002
     },
     {
       "house": "Freshwater",
@@ -25968,7 +26066,9 @@
       "lnp": 36,
       "grn": 12,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561021/NewspollMethodologyStatement5February2024byPyxis-JBOSc2F2el2oWjKPCJ2wFQ.pdf",
+      "nEff": 1013
     },
     {
       "house": "Roy Morgan",
@@ -26074,13 +26174,15 @@
       "start": "2024-02-19",
       "end": "2024-02-23",
       "published": "2024-02-25",
-      "n": 1245,
+      "n": 1223,
       "base": "D+L",
       "alp": 33,
       "lnp": 36,
       "grn": 12,
       "onp": 6,
-      "oth": 13
+      "oth": 13,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561023/NewspollMethodologyStatement26February2024byPyxis-iDPLoZX7Awlb1zS_BWUoNQ.pdf",
+      "nEff": 1013
     },
     {
       "house": "Resolve",
@@ -26221,7 +26323,9 @@
       "lnp": 37,
       "grn": 13,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561029/NewspollMethodologyStatement25March2024byPyxis--zS1qdrsu-7gOsjV0qbIoA.pdf",
+      "nEff": 1003
     },
     {
       "house": "Essential",
@@ -26364,7 +26468,9 @@
       "lnp": 38,
       "grn": 12,
       "onp": 7,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561032/NewspollMethodologyStatement22April2024byPyxis-KA-KRnT1Ecy8ZDBe9vlpjA.pdf",
+      "nEff": 896
     },
     {
       "house": "Essential",
@@ -26515,13 +26621,15 @@
       "start": "2024-05-16",
       "end": "2024-05-18",
       "published": "2024-05-19",
-      "n": 1280,
+      "n": 1230,
       "base": "D+L",
       "alp": 34,
       "lnp": 37,
       "grn": 13,
       "onp": 7,
-      "oth": 9
+      "oth": 9,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561035/NewspollMethodologyStatement20May2024byPyxis-vyjRrIxJk2c9f9mV4GPmDg.pdf",
+      "nEff": 941
     },
     {
       "house": "Essential",
@@ -26649,7 +26757,9 @@
       "lnp": 39,
       "grn": 11,
       "onp": 7,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561038/NewspollMethodologyStatement10June2024byPyxis56-inqJlwXB57VxSgyFMFF35w.pdf",
+      "nEff": 837
     },
     {
       "house": "Roy Morgan",
@@ -26749,7 +26859,9 @@
       "lnp": 36,
       "grn": 13,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561041/NewspollMethodologyStatement1July2024byPyxis-GpJnLW5A0WFqt7fOwa6ilg.pdf",
+      "nEff": 1064
     },
     {
       "house": "Essential",
@@ -26864,7 +26976,9 @@
       "lnp": 38,
       "grn": 13,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561044/NewspollMethodologyStatement22July2024byPyxis-0at9qZQPXPwdxDYUr-y5Xg.pdf",
+      "nEff": 1034
     },
     {
       "house": "RedBridge",
@@ -26962,7 +27076,9 @@
       "lnp": 39,
       "grn": 12,
       "onp": 6,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561047/NewspollMethodologyStatement12August2024byPyxis-Oic7LZ2CoaQoavPs0SsDYw.pdf",
+      "nEff": 1040
     },
     {
       "house": "Essential",
@@ -27113,7 +27229,9 @@
       "lnp": 38,
       "grn": 12,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561050/NewspollMethodologyStatement2September2024byPyxis-GczyzGbnxo7PyE0Af0k0NQ.pdf",
+      "nEff": 1035
     },
     {
       "house": "Roy Morgan",
@@ -27227,7 +27345,9 @@
       "lnp": 38,
       "grn": 13,
       "onp": 6,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561056/NewspollMethodologyStatement23September2024byPyxis-logtaW738gkfclFmpJde1w.pdf",
+      "nEff": 934
     },
     {
       "house": "Essential",
@@ -27328,7 +27448,9 @@
       "lnp": 38,
       "grn": 12,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561057/NewspollMethodologyStatement14October2024byPyxis-0h8sFJ_puJjGeWqY51FOng.pdf",
+      "nEff": 972
     },
     {
       "house": "Roy Morgan",
@@ -27455,7 +27577,9 @@
       "lnp": 40,
       "grn": 11,
       "onp": 5,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561063/NewspollMethodologyStatement11November2024byPyxis-HbmxN8heN6hAAo0ANzMXxw.pdf",
+      "nEff": 823
     },
     {
       "house": "Resolve",
@@ -27625,7 +27749,9 @@
       "lnp": 39,
       "grn": 11,
       "onp": 7,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561066/NewspollMethodologyStatement9December2024byPyxis-gQSZ1TFRrpwuhKpVGDM_gQ.pdf",
+      "nEff": 888
     },
     {
       "house": "Resolve",
@@ -27810,7 +27936,9 @@
       "lnp": 39,
       "grn": 12,
       "onp": 7,
-      "oth": 11
+      "oth": 11,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561081/NewspollMethodologyStatement27January2025byPyxis-ygC5tC3jAc8R_e6zXuVV7w.pdf",
+      "nEff": 920
     },
     {
       "house": "Roy Morgan",
@@ -27911,7 +28039,9 @@
       "lnp": 38,
       "grn": 12,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561089/NewspollMethodologyStatement17February2025byPyxis-QwCu80cBbjE4h4FAfC3Frw.pdf",
+      "nEff": 900
     },
     {
       "house": "Essential",
@@ -28053,7 +28183,9 @@
       "lnp": 39,
       "grn": 12,
       "onp": 7,
-      "oth": 10
+      "oth": 10,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561093/NewspollMethodologyStatement10March2025byPyxis-HrakK8qD66sk8UWzoDVhtg.pdf",
+      "nEff": 900
     },
     {
       "house": "Roy Morgan",
@@ -28180,7 +28312,7 @@
     {
       "house": "Newspoll",
       "method": "online",
-      "start": "2025-03-27",
+      "start": "2025-03-26",
       "end": "2025-03-29",
       "published": "2025-03-30",
       "n": 1249,
@@ -28189,7 +28321,9 @@
       "lnp": 37,
       "grn": 12,
       "onp": 6,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561103/NewspollMethodologyStatement31March2025byPyxis-r_w-SwbCVrbb93Xpb2ka9A.pdf",
+      "nEff": 963
     },
     {
       "house": "Essential",
@@ -28282,7 +28416,9 @@
       "lnp": 36,
       "grn": 12,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561105/NewspollMethodologyStatement7April2025byPyxis-kJBmsmITHBqTA5c72aqBxg.pdf",
+      "nEff": 887
     },
     {
       "house": "Roy Morgan",
@@ -28310,7 +28446,9 @@
       "lnp": 35,
       "grn": 12,
       "onp": 8,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561107/NewspollMethodologyStatement14April2025byPyxis-vcHljYn88OyZTeN7FRQTfQ.pdf",
+      "nEff": 978
     },
     {
       "house": "YouGov",
@@ -28407,7 +28545,9 @@
       "lnp": 35,
       "grn": 12,
       "onp": 7,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561109/NewspollMethodologyStatement21April2025byPyxis-pMN3vObYbuO7_CrhxYz13w.pdf",
+      "nEff": 955
     },
     {
       "house": "Roy Morgan",
@@ -28456,14 +28596,16 @@
       "house": "Newspoll",
       "method": "online",
       "start": "2025-04-21",
-      "end": "2025-04-25",
+      "end": "2025-04-24",
       "n": 1254,
       "base": "D+L",
       "alp": 34,
       "lnp": 35,
       "grn": 11,
       "onp": 8,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561111/NewspollMethodologyStatement28April2025byPyxis-mY07WghoTtVBLaq5PSJqlQ.pdf",
+      "nEff": 857
     },
     {
       "house": "Essential",
@@ -28600,7 +28742,9 @@
       "lnp": 34,
       "grn": 13,
       "onp": 8,
-      "oth": 12
+      "oth": 12,
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/20561113/NewspollMethodologyStatement2May2025byPyxis-qddKWfWQBHsUBn2F15hKRg.pdf",
+      "nEff": 980
     },
     {
       "house": "YouGov",

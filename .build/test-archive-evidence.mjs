@@ -128,8 +128,11 @@ for (const f of facts.waves) {
   const p = primaries.find((p) => canonical(p.h) === canonical(f.house) && p.d === f.end);
   if (!p) continue;
   if (f.field === "method_url") {
-    const allowed = new Set([f.value, ...finalMethods.filter((r) => canonical(r.firm) === canonical(f.house) && r.fieldEnd === f.end).flatMap((r) => [r.url, r.methodUrl].filter(Boolean))]);
-    assert(allowed.has(p.methodUrl) || (p.links || []).some((l) => allowed.has(l.href)), `unsupported methodology source for ${f.house}, ${f.end}`);
+    // Final-poll method rows are keyed by election year, not the detailed fieldEnd property.
+    const allowed = new Set([f.value, ...finalMethods.filter((r) => canonical(r.firm) === canonical(f.house) && (r.fieldEnd ? r.fieldEnd === f.end : String(r.year) === String(f.end).slice(0, 4))).flatMap((r) => [r.url, r.methodUrl].filter(Boolean))]);
+    const matchingMethod = allowed.has(p.methodUrl) || (p.links || []).some((l) => allowed.has(l.href));
+    if (!matchingMethod) console.error("methodology mismatch", JSON.stringify({ record: f, methodUrl: p.methodUrl, links: p.links }));
+    assert(matchingMethod, `unsupported methodology source for ${f.house}, ${f.end}`);
   } else assert.equal(p[prop[f.field]], f.value, `exact ${f.field}: ${f.house}, ${f.end}`);
   exactFields++;
 }

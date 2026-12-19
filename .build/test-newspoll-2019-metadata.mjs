@@ -43,9 +43,10 @@ assert.deepEqual(applyNewspoll2019Metadata(stale), [], "reapplying the repairs i
 
 const national = stale.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll");
 assert.equal(national.length, 59);
+const voteKeys = ["alp", "lnp", "grn", "onp", "oth", "tpp_lnp", "tpp_alp"];
 const originalVotes = new Map(current.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll").map((p) => {
   const fixed = NEWSPOLL_2019_FIELDWORK_FIXES.find((f) => f.before === p.date);
-  return [fixed?.end || p.date, Object.fromEntries(Object.entries(p).filter(([k]) => k !== "date"))];
+  return [fixed?.end || p.date, Object.fromEntries(voteKeys.map((k) => [k, p[k]]))];
 }));
 for (const row of national) {
   const h = stale.history.polls.find((p) => p.house === "Newspoll" && p.end === row.date);
@@ -53,7 +54,7 @@ for (const row of national) {
   assert(h.start <= h.end && h.published >= h.end, `${row.date}: fieldwork precedes publication`);
   assert(Number.isInteger(h.n) && h.n > 0, `${row.date}: raw sample is positive`);
   assert(h.start && h.end && h.published, `${row.date}: all four requested fields exist`);
-  assert.deepEqual(Object.fromEntries(Object.entries(row).filter(([k]) => k !== "date")), originalVotes.get(row.date), `${row.date}: vote figures and source URL are untouched`);
+  assert.deepEqual(Object.fromEntries(voteKeys.map((k) => [k, row[k]])), originalVotes.get(row.date), `${row.date}: vote figures are preserved after metadata corrections`);
 }
 for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) {
   assert(national.some((p) => p.date === fix.end), `${fix.end}: corrected fieldwork date`);
@@ -72,8 +73,9 @@ assert(read("data/final-poll-sizes.json").polls.some((p) => p.year === 2019 && p
 const { NEWSPOLL_2019_PRIMARY_SOURCES } = await import("./backfill-newspoll-2019-metadata.mjs");
 assert.equal(Object.keys(NEWSPOLL_2019_PRIMARY_SOURCES).length, 8);
 for (const [end, url] of Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES)) {
-  assert.equal(national.find((p) => p.date === end).releaseUrl, url, `${end}: primary article retained beside the original citation`);
-  assert(national.find((p) => p.date === end).url.includes("pollbludger.net"), `${end}: original secondary source remains intact`);
+  const row = national.find((p) => p.date === end);
+  assert.equal(row.url, url, `${end}: Australian article is the primary source`);
+  assert(row.releaseUrl && row.releaseUrl.includes("pollbludger.net"), `${end}: Poll Bludger remains a separate secondary witness`);
 }
 
 for (const file of ["newspoll-primary-vote.csv", "newspoll-two-party-preferred.csv", "newspoll-better-pm.csv", "newspoll-leader-net-satisfaction.csv"]) {
