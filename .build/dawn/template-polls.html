@@ -222,6 +222,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .fraction{display:inline-block;width:1.45ch;text-align:left}
 body:is([data-f=primary],[data-f=seats]) .measure-head:not(:last-child){padding-right:calc(6px + 1.45ch)}
 .value em,.basis em{white-space:nowrap;display:block;font:400 11.5px/1.3 var(--sans);color:var(--mute);margin-top:3px;text-align:left}
+.basis-short em,.basis-long em{display:inline;margin:0}
 body:is([data-f=primary],[data-f=seats]) .poll>td.value,body:is([data-f=primary],[data-f=seats]) .poll>td.value em{text-align:center}
 body[data-f=demographics] .poll>td.value{text-align:center}
 @media(min-width:64.01em){
@@ -948,7 +949,10 @@ function resultCells(p){
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci?'<em>'+ci+'</em>':''}`)}</td>`;
     });
     if(consideration)cells.push('<td class="basis">'+esc(tier?tier[1]:'Voting intention')+'</td>');
-    else cells.push(`<td class="basis">${readout(`<span class="basis-short">${esc(undecided(p))}</span><span class="basis-long">${esc(undecidedPhrase(p))}</span>${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}`)}</td>`);
+    else {
+      const range=p.u?.label==='not allowed'?'':intervalText(p,p.u?.v,true),_ci=range?` <em>(${range}%)</em>`:'';
+      cells.push(`<td class="basis">${readout(`<span class="basis-short">${esc(undecided(p)).replace('% ','%'+_ci+' ')}</span><span class="basis-long">${esc(undecidedPhrase(p)).replace(' undecided ',' undecided'+_ci+' ')}</span>`)}</td>`);
+    }
     return cells.join('');
   }
   return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
