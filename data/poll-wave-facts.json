@@ -16043,7 +16043,7 @@
       "house": "Newspoll",
       "end": "2021-05-16",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Newspoll_Conversation_2021-05-17_page-none.pdf"
+      "value": "https://docs.cdn.yougov.com/8sz0wdplk3/16052021_Newspoll_Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Newspoll",
@@ -16065,6 +16065,18 @@
     },
     {
       "house": "Newspoll",
+      "end": "2021-06-05",
+      "field": "method_url",
+      "value": "https://docs.cdn.yougov.com/c4kuadg9c1/Newspoll%207%20June%202021%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-06-26",
+      "field": "method_url",
+      "value": "https://docs.cdn.yougov.com/apdxz76597/210607%20Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
       "end": "2021-07-17",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf"
@@ -16080,6 +16092,12 @@
       "end": "2021-08-28",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-09-18",
+      "field": "method_url",
+      "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210904%20Public%20Polling%20Methodology%20Statement.pdf"
     },
     {
       "house": "Newspoll",
@@ -16104,6 +16122,12 @@
       "end": "2021-12-04",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2022-01-28",
+      "field": "method_url",
+      "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-apac-220103-First-Public-Polling-Methodology-Statement-January-2022.pdf"
     },
     {
       "house": "Newspoll",
@@ -16173,6 +16197,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2022-05-19",
+      "field": "method_url",
+      "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf"
+    },
+    {
+      "house": "Newspoll",
       "end": "2022-07-30",
       "field": "client",
       "value": "The Australian"
@@ -16218,6 +16248,12 @@
       "end": "2022-12-03",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/221202%20Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2023-02-04",
+      "field": "method_url",
+      "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230201-Public-Polling-Methodology-Statement-feb-23.pdf"
     },
     {
       "house": "Newspoll",
@@ -16283,7 +16319,7 @@
       "house": "Newspoll",
       "end": "2023-09-01",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561002/NewspollMethodologyStatement4September2023byPyxis-9kZi55DVaP9b_RjCd8iRIQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16301,7 +16337,7 @@
       "house": "Newspoll",
       "end": "2023-09-22",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/1d949bd8232d40e492c8660bad37c7f6/newspoll-methodology-statement-25-september-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561005/NewspollMethodologyStatement25September2023byPyxis-NUmCGstr40lt0irWVWFrVQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16319,7 +16355,7 @@
       "house": "Newspoll",
       "end": "2023-10-06",
       "field": "method_url",
-      "value": "https://pyxispolling.com/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf"
     },
     {
       "house": "Newspoll",
@@ -16337,7 +16373,7 @@
       "house": "Newspoll",
       "end": "2023-10-12",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/a41c6ea972494403a5d58cde560a24f9/newspoll-methodology-statement-14-october-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561011/NewspollMethodologyStatement14October2023byPyxis-ihdLNq1QFKRtO2CKwv-gtg.pdf"
     },
     {
       "house": "Newspoll",
@@ -16355,7 +16391,7 @@
       "house": "Newspoll",
       "end": "2023-11-03",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/26530f1d05564efe8990f484e9dcc075/newspoll-methodology-statement-6-november-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561013/NewspollMethodologyStatement6November2023byPyxis-fGMhCuhfStPG3PHv16MduQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16373,7 +16409,7 @@
       "house": "Newspoll",
       "end": "2023-11-24",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/09e9ca8f74294069801575cbe517f22a/newspoll-methodology-statement-27-november-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561016/NewspollMethodologyStatement27November2023byPyxis-J52e4bTW3hYjCC2KSN9z-w.pdf"
     },
     {
       "house": "Newspoll",
@@ -16391,7 +16427,7 @@
       "house": "Newspoll",
       "end": "2023-12-15",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/700c0bff005b45a991dc1a9851c008be/newspoll-methodology-statement-18-december-2023-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561017/NewspollMethodologyStatement18December2023byPyxis-26yyew_p0MDVuW1nr51fKQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16409,7 +16445,7 @@
       "house": "Newspoll",
       "end": "2024-02-03",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/1f642840b0d2445686e6262bfef6ce27/newspoll-methodology-statement-5-february-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561021/NewspollMethodologyStatement5February2024byPyxis-JBOSc2F2el2oWjKPCJ2wFQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16422,12 +16458,18 @@
       "end": "2024-02-03",
       "field": "weighting",
       "value": "Rim weighting on age by gender by location and age by education"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-02-23",
+      "field": "method_url",
+      "value": "https://pyxispolling.com/api.php/images/document/20561023/NewspollMethodologyStatement26February2024byPyxis-iDPLoZX7Awlb1zS_BWUoNQ.pdf"
     },
     {
       "house": "Newspoll",
       "end": "2024-03-22",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561029/NewspollMethodologyStatement25March2024byPyxis--zS1qdrsu-7gOsjV0qbIoA.pdf"
     },
     {
       "house": "Newspoll",
@@ -16445,7 +16487,7 @@
       "house": "Newspoll",
       "end": "2024-04-18",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561032/NewspollMethodologyStatement22April2024byPyxis-KA-KRnT1Ecy8ZDBe9vlpjA.pdf"
     },
     {
       "house": "Newspoll",
@@ -16461,9 +16503,15 @@
     },
     {
       "house": "Newspoll",
+      "end": "2024-05-18",
+      "field": "method_url",
+      "value": "https://pyxispolling.com/api.php/images/document/20561035/NewspollMethodologyStatement20May2024byPyxis-vyjRrIxJk2c9f9mV4GPmDg.pdf"
+    },
+    {
+      "house": "Newspoll",
       "end": "2024-06-07",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561038/NewspollMethodologyStatement10June2024byPyxis56-inqJlwXB57VxSgyFMFF35w.pdf"
     },
     {
       "house": "Newspoll",
@@ -16487,7 +16535,7 @@
       "house": "Newspoll",
       "end": "2024-06-28",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561041/NewspollMethodologyStatement1July2024byPyxis-GpJnLW5A0WFqt7fOwa6ilg.pdf"
     },
     {
       "house": "Newspoll",
@@ -16529,7 +16577,7 @@
       "house": "Newspoll",
       "end": "2024-07-19",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/a578fdcab1334197acb69982a52f5bd6/newspoll-methodology-statement-22-july-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561044/NewspollMethodologyStatement22July2024byPyxis-0at9qZQPXPwdxDYUr-y5Xg.pdf"
     },
     {
       "house": "Newspoll",
@@ -16547,7 +16595,7 @@
       "house": "Newspoll",
       "end": "2024-08-09",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/ba854ff4bee84c0f940cd19a6a311a68/newspoll-methodology-statement-12-august-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561047/NewspollMethodologyStatement12August2024byPyxis-Oic7LZ2CoaQoavPs0SsDYw.pdf"
     },
     {
       "house": "Newspoll",
@@ -16565,7 +16613,7 @@
       "house": "Newspoll",
       "end": "2024-08-30",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561050/NewspollMethodologyStatement2September2024byPyxis-GczyzGbnxo7PyE0Af0k0NQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16583,7 +16631,7 @@
       "house": "Newspoll",
       "end": "2024-09-20",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561056/NewspollMethodologyStatement23September2024byPyxis-logtaW738gkfclFmpJde1w.pdf"
     },
     {
       "house": "Newspoll",
@@ -16601,7 +16649,7 @@
       "house": "Newspoll",
       "end": "2024-10-11",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/73b9d7f814724d1daf342eaf252b46d3/newspoll-methodology-statement-14-october-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561057/NewspollMethodologyStatement14October2024byPyxis-0h8sFJ_puJjGeWqY51FOng.pdf"
     },
     {
       "house": "Newspoll",
@@ -16619,7 +16667,7 @@
       "house": "Newspoll",
       "end": "2024-11-08",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/2bdf559da2364b129fa4e76834c56479/newspoll-methodology-statement-11-november-2024-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561063/NewspollMethodologyStatement11November2024byPyxis-HbmxN8heN6hAAo0ANzMXxw.pdf"
     },
     {
       "house": "Newspoll",
@@ -16632,12 +16680,18 @@
       "end": "2024-11-08",
       "field": "weighting",
       "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-12-06",
+      "field": "method_url",
+      "value": "https://pyxispolling.com/api.php/images/document/20561066/NewspollMethodologyStatement9December2024byPyxis-gQSZ1TFRrpwuhKpVGDM_gQ.pdf"
     },
     {
       "house": "Newspoll",
       "end": "2025-01-24",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/321c1f7f9a999a40bf24567f846e4051/newspoll-methodology-statement-27-january-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561081/NewspollMethodologyStatement27January2025byPyxis-ygC5tC3jAc8R_e6zXuVV7w.pdf"
     },
     {
       "house": "Newspoll",
@@ -16655,7 +16709,7 @@
       "house": "Newspoll",
       "end": "2025-02-14",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/c7d54186ea8323fa7b26d3616403c1ff/newspoll-methodology-statement-17-february-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561089/NewspollMethodologyStatement17February2025byPyxis-QwCu80cBbjE4h4FAfC3Frw.pdf"
     },
     {
       "house": "Newspoll",
@@ -16673,7 +16727,7 @@
       "house": "Newspoll",
       "end": "2025-03-07",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/3e9292ddb34da4afe74675cd69997f0d/newspoll-methodology-statement-10-march-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561093/NewspollMethodologyStatement10March2025byPyxis-HrakK8qD66sk8UWzoDVhtg.pdf"
     },
     {
       "house": "Newspoll",
@@ -16691,7 +16745,7 @@
       "house": "Newspoll",
       "end": "2025-03-29",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/08c50852bf3ddf2d277607cbce716e71/newspoll-methodology-statement-31-march-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561103/NewspollMethodologyStatement31March2025byPyxis-r_w-SwbCVrbb93Xpb2ka9A.pdf"
     },
     {
       "house": "Newspoll",
@@ -16709,7 +16763,7 @@
       "house": "Newspoll",
       "end": "2025-04-04",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561105/NewspollMethodologyStatement7April2025byPyxis-kJBmsmITHBqTA5c72aqBxg.pdf"
     },
     {
       "house": "Newspoll",
@@ -16733,7 +16787,7 @@
       "house": "Newspoll",
       "end": "2025-04-10",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561107/NewspollMethodologyStatement14April2025byPyxis-vcHljYn88OyZTeN7FRQTfQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16757,7 +16811,7 @@
       "house": "Newspoll",
       "end": "2025-04-17",
       "field": "method_url",
-      "value": "https://www.pyxispolling.com/ws/media-library/b9b1e0f3902f9b35d9809489e7e5e1a4/newspoll-methodology-statement-21-april-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561109/NewspollMethodologyStatement21April2025byPyxis-pMN3vObYbuO7_CrhxYz13w.pdf"
     },
     {
       "house": "Newspoll",
@@ -16775,7 +16829,7 @@
       "house": "Newspoll",
       "end": "2025-04-25",
       "field": "method_url",
-      "value": "https://pyxispolling.com/ws/media-library/78a16385abf52bd75f950272e76295d4/newspoll-methodology-statement-28-april-2025-by-pyxis.pdf"
+      "value": "https://pyxispolling.com/api.php/images/document/20561111/NewspollMethodologyStatement28April2025byPyxis-mY07WghoTtVBLaq5PSJqlQ.pdf"
     },
     {
       "house": "Newspoll",
@@ -16788,6 +16842,12 @@
       "end": "2025-04-25",
       "field": "weighting",
       "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2025-05-01",
+      "field": "method_url",
+      "value": "https://pyxispolling.com/api.php/images/document/20561113/NewspollMethodologyStatement2May2025byPyxis-qddKWfWQBHsUBn2F15hKRg.pdf"
     },
     {
       "house": "Newspoll-YouGov",
@@ -21632,6 +21692,12 @@
       "value": 2000
     },
     {
+      "house": "uComms",
+      "end": "2019-02-27",
+      "field": "sample",
+      "value": 2134
+    },
+    {
       "house": "Wolf & Smith",
       "end": "2024-08-29",
       "field": "mode",
@@ -22272,12 +22338,6 @@
       "end": "2025-04-25",
       "field": "weighting",
       "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location"
-    },
-    {
-      "house": "uComms",
-      "end": "2019-02-27",
-      "field": "sample",
-      "value": 2134
     }
   ]
 }

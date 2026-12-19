@@ -50,6 +50,7 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
+    await page.$eval("#intervals", (el) => { if (!el.checked) el.click(); });
     const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => {
       const r = el.getBoundingClientRect(), date = el.previousElementSibling.getBoundingClientRect(), text = el.firstChild;
       let spaceAfter = null;
@@ -77,6 +78,15 @@ try {
       assert.doesNotMatch(row.text, /eff\. undisclosed/, `${width}px ${row.k}: eff. undisclosed never appears`);
     }
     assert.ok(known > 5 && effNumbers > 0, "live polls exercise the phone formatter, including effective figures");
+    const undecidedCaptions = await page.$$eval("#list .basis .readout", (els) => els.filter((el) => el.querySelector(".basis-long")?.textContent.startsWith("4% undecided")).map((el) => {
+      const long = el.querySelector(".basis-long"), ci = long.querySelector("em");
+      return { long: long.textContent, short: el.querySelector(".basis-short").textContent,
+        display: ci && getComputedStyle(ci).display, detached: [...el.children].some((child) => child.tagName === "EM") };
+    }));
+    assert.ok(undecidedCaptions.some((row) => row.long === "4% undecided (2.8–5.5%) excluded after leaner" && row.short === "4% (2.8–5.5%) excluded"),
+      `${width}px: the undecided range rides inside its treatment phrase`);
+    assert.ok(undecidedCaptions.every((row) => row.display === "inline" && !row.detached),
+      `${width}px: inline undecided ranges leave no separate line`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: added effective samples cause no document overflow`);
     console.log(`PASS: Dawn phone poll rows — ${width}px, effective figures, TBC/missing and undisclosed states`);
   }

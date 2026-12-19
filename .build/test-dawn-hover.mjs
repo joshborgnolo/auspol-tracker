@@ -93,6 +93,17 @@ try {
   await page.waitForFunction(() => document.querySelector("#replay").getAttribute("aria-pressed") === "false" && document.querySelectorAll("#pv .rv.rest").length === 10);
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
+  const isSvgLifetimeError = (error) => error.message === "Node is either not clickable or not an Element" || error.message === "Node is detached from document";
+  const clickSvgControl = async (selector) => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { await page.click(selector); return; }
+      catch (e) {
+        // Redraws replace SVG nodes; reacquire after settle only for that lifetime race.
+        if (attempt === 2 || !isSvgLifetimeError(e)) throw e;
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+    }
+  };
   const plot = await page.$eval("#tpp-svg", (el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width * 0.45, y: r.y + r.height * 0.5 }; });
   await point(plot.x, plot.y);
   assert.equal(await page.$eval("#tpp-svg .ends", (el) => getComputedStyle(el).opacity), "0.2", "chart-value hover still fades the end labels");
@@ -121,7 +132,7 @@ try {
   assert.doesNotMatch(await page.$eval("#tpp-fig .tip", (el) => el.textContent), /tap the other tag/, "the readout does not direct readers to a hidden switch");
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
-  await page.click('#tpp-svg [data-pick="lnp"]');
+  await clickSvgControl('#tpp-svg [data-pick="lnp"]');
   await page.waitForFunction(() => document.querySelector('#tpp-svg [data-pick="lnp"]')?.getAttribute("aria-pressed") === "true");
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="lnp"]'));
@@ -460,6 +471,9 @@ try {
   await page.waitForFunction(() => document.querySelector("#flow-margin-head [data-rival-name]").textContent.includes("One Nation"));
   await refreshSankeySteady();
 
+  assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
+  assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
+  assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top; the Sankey stays steady on refresh");
 } finally {

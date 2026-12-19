@@ -1,0 +1,35 @@
+// Exit polls remain in the archive, but are not ordinary campaign waves:
+// keep them out of historical monthly aggregates and per-wave yardsticks.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, "..", "..");
+const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
+const history = JSON.parse(fs.readFileSync(path.join(HERE, "assets", "cycle-source.json"), "utf8"));
+const expected = [
+  ["2019", "2016", "2019-05-18", "YouGov-Galaxy Exit"],
+  ["2022", "2019", "2022-05-25", "Dynata Exit"],
+];
+for (const [src, year, date, firm] of expected) {
+  assert(raw.cyclePolls[src].some((p) => p.date === date && p.firm === firm), `${firm} remains in the canonical historical data`);
+  const row = history[year].polls.find((p) => p.date === date && p.firm === firm);
+  assert(row, `${firm} remains visible in the built cycle archive`);
+  assert.equal(row.yd, undefined, `${firm} has no aggregate yardstick`);
+}
+
+const generator = fs.readFileSync(path.join(HERE, "gen-data.mjs"), "utf8");
+const cycleDefs = generator.slice(generator.indexOf("const CYCLE_DEFS = "), generator.indexOf("/* The sitting term's latest point", generator.indexOf("const CYCLE_DEFS = ")));
+const historicalRows = cycleDefs.match(/const ps = \(cyclePolls\[c\.src\] \|\| \[\]\)[^\n]+/);
+assert(historicalRows, "the historical term-series input is identifiable");
+assert.match(historicalRows[0], /\/exit\/i\.test\(p\.firm \|\| ""\)/, "historical term series exclude exit polls");
+
+const yardStart = generator.indexOf("const withCycleYard = ");
+const yard = generator.slice(yardStart, generator.indexOf("const CYC_LANES", yardStart));
+const yardRows = yard.match(/const rows = polls\.filter[^\n]+/);
+assert(yardRows, "the yardstick input is identifiable");
+assert.match(yardRows[0], /\/exit\/i\.test\(p\.firm \|\| ""\)/, "yardstick calculations exclude exit polls");
+
+console.log("PASS: two historical exit polls remain displayed but outside aggregates and yardsticks");

@@ -130,6 +130,9 @@ const wave17Evidence = sampleEvidenceOf("Sample Size: 1032 Australian Adults\nFi
 assert.equal(wave17Evidence.sample, 1032);
 assert(!("sampleEff" in wave17Evidence), "raw n and effective n stay independent");
 assert.deepEqual(fieldPeriodOf("Fieldwork: 7th - 10th December 2017"), { start: "2017-12-07", end: "2017-12-10" });
+const regionalBoost = sampleEvidenceOf("Fieldwork dates 15-18 September 2021\n\n2144. Extra interviews were conducted in NSW (604), VIC (604), QLD (604)\nSample size\nLong Methodology Statement\nEffective sample size after weighting\n1325\napplied");
+assert.equal(regionalBoost.sample, 2144, "regional-boost layout reads raw n before its state sample variants");
+assert.equal(regionalBoost.sampleEff, 1325, "effective n comes from its own statement cell, not from raw n");
 const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").slice(
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),
@@ -354,6 +357,18 @@ try {
   await page.select("#house", "");
   await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction(() => !document.querySelector("#q").value);
+  await page.select("#house", "Newspoll");
+  await page.select("#cycle", "2019");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2022 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  const historicalHouses = await page.$$eval("#house option", (options) => options.map((option) => option.value));
+  assert(historicalHouses.includes("Newspoll-YouGov"), "the 2022 primary series is offered under its recorded name");
+  assert(!historicalHouses.includes("Newspoll"), "a pollster absent from the newly loaded cycle leaves the menu");
+  assert.equal(await page.$eval("#house", (select) => select.value), "", "an unavailable pollster resets to all instead of producing an empty table");
+  await page.select("#house", "Newspoll-YouGov");
+  assert(await page.$$eval("tr.poll .expand", (rows) => rows.length > 0 && rows.every((row) => row.textContent === "Newspoll-YouGov")), "the historical name filters to the 2022 voting-intention rows");
+  await page.select("#house", "");
+  await page.select("#cycle", "current");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");
   await page.setViewport({ width: 390, height: 850 });
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);

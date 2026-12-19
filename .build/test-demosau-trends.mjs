@@ -7,8 +7,8 @@
 
    Run: node .build/test-demosau-trends.mjs */
 import assert from "node:assert";
-import { loadTrends, pollOf, trendDims, trendSwitches, octRowOf, gateTrends, TREND_GROUPS, PV_FROM, DA_ALL, parseInteractive, loadInteractive, interactiveDims, interactiveFacts, interactiveApproval, parseMrpInteractive, loadMrpInteractive } from "./demosau-trends.mjs";
-import { dimsProblem, totalProblem } from "./crosstab-parse.mjs";
+import { loadTrends, pollOf, trendDims, trendSwitches, octRowOf, gateTrends, TREND_GROUPS, PV_FROM, DA_ALL, parseInteractive, loadInteractive, interactiveDims, interactiveFacts, interactiveApproval, parseMrpInteractive, loadMrpInteractive, mrpInteractiveSwitches } from "./demosau-trends.mjs";
+import { dimsProblem, totalProblem, sharesProblem } from "./crosstab-parse.mjs";
 
 const data = await loadTrends();
 const eq = assert.deepEqual.bind(assert);
@@ -138,5 +138,22 @@ assert.throws(() => parseMrpInteractive(movedNational), /national q4 does not su
 const badRange = structuredClone(mrp.data);
 badRange.ranges.find((r) => r.group === "ALP").now = [70, 80];
 assert.throws(() => parseMrpInteractive(badRange), /invalid ALP 95% range/);
+
+// -- the Q4 recalled-2025 cohorts retain native names, rows and anchors ----
+const switches = mrpInteractiveSwitches(mrp.data, mrp.wave);
+eq(Object.keys(switches.rows).sort(), ["alp", "grn", "lnp", "onp", "oth"]);
+const past = mrp.data.demo.find((dim) => dim.dim === "pastvote");
+eq(switches.rows.alp.onp, past.groups.find((g) => g.label === "Labor voters in 2025").waves.q4.ONP);
+eq(switches.rows.lnp.alp, past.groups.find((g) => g.label === "Coalition voters in 2025").waves.q4.ALP);
+eq(switches.rows.onp.onp, past.groups.find((g) => g.label === "One Nation voters in 2025").waves.q4.ONP, "One Nation retention comes from its own cohort, not an inferred split");
+eq(switches.total, { alp: 25, lnp: 24, grn: 13, onp: 26, oth: 12 });
+eq(sharesProblem(switches.rows), null, "all five complete recalled-vote rows pass the gate");
+eq(totalProblem(switches.total, { alp: 25, lnp: 24, grn: 13, onp: 26, ind: 12 }), null, "the MRP topline reconciles with the canonical row");
+const missingCohort = structuredClone(mrp.data);
+missingCohort.demo.find((dim) => dim.dim === "pastvote").groups.pop();
+assert.throws(() => mrpInteractiveSwitches(missingCohort, mrp.wave), /expected five recalled-2025 cohorts/);
+const changedCohort = structuredClone(mrp.data);
+changedCohort.demo.find((dim) => dim.dim === "pastvote").groups.find((g) => g.label === "One Nation voters in 2025").waves.q4.ONP -= 2;
+assert.throws(() => mrpInteractiveSwitches(changedCohort, mrp.wave), /One Nation voters in 2025 q4 does not sum to 100/);
 
 console.log("all demosau-trends checks pass");

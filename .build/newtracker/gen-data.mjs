@@ -10616,7 +10616,7 @@ const CYCLE_DEFS = CYC_META.map((c) => {
     // an unbounded firm test would put favourability on an approval line.
     hanPts = debiasTerm(apprAgg.filter((a) => metricOf(a.firm, "han", a.date) !== "fav").map((a) => leaderPt(a, a.han)));
   } else {
-    const ps = (cyclePolls[c.src] || []).filter((p) => !outOfNationalScope(p));
+    const ps = (cyclePolls[c.src] || []).filter((p) => !/exit/i.test(p.firm || "") && !outOfNationalScope(p));
     const as = cycleAppr[c.appr];
     const pollPt = (p, v) => ({ m: monthsSince(p.date, c.eDate), v, iso: p.date, firm: p.firm, t: Date.parse(p.date) });
     primPts = debiasTerm(ps.map((p) => pollPt(p, p[c.gov])));
@@ -11646,6 +11646,7 @@ const cycHistoryMeta = (p) => {
     ...(p.sample == null && h.n != null ? { sample: h.n } : {}),
     ...(p.sampleEff == null && h.nEff != null ? { sampleEff: h.nEff } : {}),
     ...(p.sampleBase == null && h.base ? { sampleBase: h.base } : {}),
+    ...(p.methodUrl == null && h.methodUrl ? { methodUrl: h.methodUrl } : {}),
     ...(p.published == null && h.published ? { published: h.published } : {}),
   } : {};
 };
@@ -11831,11 +11832,11 @@ const cycleClient = (p, c) => {
 };
 const withCycleYard = (polls) => {
   for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
-    const rows = polls.filter((p) => p.firm !== "Election" && !outOfNationalScope(p) && p[valueKey] != null)
+    const rows = polls.filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm || "") && !outOfNationalScope(p) && p[valueKey] != null)
       .map((p) => ({ mid: Date.parse(p.date), x: p[valueKey], n: p.sample || p.sampleEff || 1200, firm: p.firm }));
     const he = houseEffectsFor(rows);
     for (const p of polls) {
-      if (p.firm === "Election" || outOfNationalScope(p) || p[valueKey] == null) continue;
+      if (p.firm === "Election" || /exit/i.test(p.firm || "") || outOfNationalScope(p) || p[valueKey] == null) continue;
       let sw = 0, swx = 0, neighbours = 0;
       const mid = Date.parse(p.date);
       for (const q of rows) {

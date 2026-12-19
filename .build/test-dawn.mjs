@@ -80,7 +80,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq([...buttons.matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
     "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
   eq([...buttons.matchAll(/aria-controls="finding-[^"]+">([^<]+)/g)].map((m) => m[1]).join(","),
-    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State,Language,Gender", "demographic facet labels match the primaries menu's category names");
+    "Generation,Age,Housing,Rurality,Employment,Education,State/territory,Language,Gender", "demographic facet labels match the primaries menu's category names");
   const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
   eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
   eq(work.labels.join(","), "full-time workers,part-time workers,retirees", "work-status display labels match the primaries menu without changing the model keys");
@@ -95,7 +95,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(income.labels.join(","), "lower-income earners (bottom 50%),higher-income earners (top 15%)", "income labels come from the full primaries IDs rather than their shorter bare aliases");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
-  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row">Queenslanders</th>'), "demographics' tables use the primaries menu's names");
+  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row"><span class="gm-full">Queenslanders</span><span class="gm-short">Queensland</span></th>'), "demographics' tables use the primaries menu's names and responsive state labels");
   ok(!panels.includes('<th scope="row">55+</th>') && !panels.includes('<th scope="row">Qld</th>'), "the short data IDs are not shown as demographics labels");
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
   eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");
@@ -903,7 +903,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       "subpopulation menus use the owner's names, read after Among");
     ok(Object.values(words.GRP_WORDS).every(([name, short]) => !short || short.split("|").every((f, i, all) => f.length < name.length && (!i || f.length < all[i - 1].length))), "every short form is shorter than its name, and each fallback shorter again");
     eq(words.GRP_WORDS["English only"][1] + " / " + words.GRP_WORDS["Other language"][1], "English-only speakers|English only / other-language speakers|other language", "the language groups' short names are people, falling back to the old labels");
-    eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Geography / urbanity|Employment", "the menus' categories are the owner's");
+    eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Rurality|Employment", "the menus' categories are the owner's");
   }
   ok(html.includes(".hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(13.75rem,100vw - 32px);gap:4px}") && html.includes("text-wrap:balance;white-space:normal}"), "long subpopulation names wrap in an evenly balanced second line, not a wider menu");
   ok(html.includes('for (const form of short.split("|"))'), "a closed menu tries each short form in turn");
@@ -945,7 +945,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!pollScript, "the ledger's whole client is present");
   new vm.Script(pollScript[1]);
   ok(ph.includes("primary:'Voting intention (%)'") && ph.includes("const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F]"), "the primary facet names voting intention and voting consideration");
-  ok(ph.includes("$('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences'"), "the primary subtitles distinguish first preferences with an italic would-consider phrase");
+  ok(ph.includes("$('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences for the lower house, were an election held now'"), "the primary subtitles distinguish first preferences with an italic would-consider phrase");
   const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecided(p){"), ph.indexOf("function resultCells(p){")) + ";undecided", { num: String });
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
@@ -2650,6 +2650,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(Peers.peerGuard("us", PEERDATA.us.filter((r, i) => i !== 40)).length > 0, "peers: a missing quarter is refused");
     const months = new Map(Array.from({ length: 15 }, (_, i) => [new Date(Date.UTC(1999, 9 + i, 1)).toISOString().slice(0, 7), 10]));
     eq(JSON.stringify(Peers.usRows(months, new Map([["2000-09", 1000], ["2000-12", 1000]]))), JSON.stringify([["2000-09-30", 120, 1000], ["2000-12-31", 120, 1000]]), "peers: permits are added over twelve months");
+    eq(JSON.stringify([...Peers.fredMonths("observation_date,PERMITNSA_20261219\n1959-01-01,75.7\n1959-02-01,79.0")]), '[["1959-01",75.7],["1959-02",79]]', "peers: ALFRED's current-vintage CSV column reads");
+    eq(Peers.fredCsvUrl("PERMITNSA"), "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PERMITNSA", "peers: the accessible St Louis Fed CSV host");
     eq(JSON.stringify(Peers.nzRows("Period,Data_value,Series_title_1\n2000.02,5,New Zealand\n2000.03,6,New Zealand\n2000.03,9,Otago Region")), JSON.stringify([["2000-03-31", 6]]), "peers: the country's quarter ends alone");
     eq(Peers.nzReleaseUrl("2026-09").split("/").at(-1), "building-consents-issued-september-2026.zip", "peers: a release's address");
     const [au, nz, us] = EC.housing.compare;

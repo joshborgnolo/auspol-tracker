@@ -11,5 +11,5 @@ export const GRP_WORDS = {"Gen Z":["Gen Zers"],"Gen X":["Gen Xers"],"18–34":["
   "ACT/NT/Tas":["ACT/NT/Tas voters","ACT/NT/Tas"],"Non-NSW/Vic/Qld":["non-NSW/Vic/Qld voters","non-NSW/Vic/Qld"],
   "English only":["voters who speak only English at home","English-only speakers|English only"],"Other language":["voters who speak another language at home","other-language speakers|other language"],
   "Lower earners (bottom 50%)":["lower-income earners (bottom 50%)","lower earners"],"Higher earners (top 15%)":["higher-income earners (top 15%)","higher earners"]};
-export const GRP_HEADS = {"Age group":"Age","Housing tenure":"Housing","Home":"Housing","Seat type":"Geography / urbanity","Work status":"Employment","State/territory":"State","State or territory":"State","Language at home":"Language"};
+export const GRP_HEADS = {"Age group":"Age","Housing tenure":"Housing","Home":"Housing","Seat type":"Rurality","Work status":"Employment","State/territory":"State/territory","State or territory":"State/territory","Language at home":"Language"};
 export const grpName = g => (GRP_WORDS[g] || [dawnOptionLabel(g)])[0];

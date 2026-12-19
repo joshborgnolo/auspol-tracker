@@ -43,6 +43,16 @@ try {
     await page.hover("#seat-type .gl rect[data-i='0']");
     const geographyTip = await page.$eval("#seat-type .gl .tip", (el) => el.textContent);
     assert.ok(geographyTip.includes("Clearly differs from outer-metro, provincial, and rural voters"), `${width}px: geography hover compacts its shared voter suffix: ${geographyTip}`);
+    assert.equal(await page.$eval("#heading-seat-type", (el) => el.textContent), "Rurality", `${width}px: Rurality's heading has no source-note parenthetical`);
+    const subtitle = await page.$eval("#seat-type header.hd > p.src", (el) => ({
+      text: el.textContent, display: getComputedStyle(el).display, fontSize: getComputedStyle(el).fontSize,
+    }));
+    assert.deepEqual(subtitle, { text: "Following the AEC demographic classification.", display: "block", fontSize: width <= 720 ? "12px" : "13px" },
+      `${width}px: the AEC classification is a visible, small subtitle under the title`);
+    const ruralityText = await page.$eval("#seat-type", (el) => el.textContent);
+    assert.ok(!ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: the footer does not duplicate the heading attribution`);
+    assert.ok(await page.$eval("#seat-type header.hd", (hd) => hd.querySelector(".dek").getBoundingClientRect().top >= hd.querySelector("p.src").getBoundingClientRect().bottom - 1),
+      `${width}px: the subtitle stays above the deck without overlap`);
     await page.hover("#working .gl rect[data-i='2']");
     const workingTip = await page.$eval("#working .gl .tip", (el) => el.textContent);
     assert.ok(workingTip.includes("Clearly differs from full- and part-time workers"), `${width}px: work-status hover keeps the suspended hyphen: ${workingTip}`);
@@ -86,6 +96,21 @@ try {
       return right > 132.5 ? [{ text: el.textContent, right: Math.round(right * 10) / 10 }] : [];
     }));
     assert.deepEqual(educationLabelOverflow, [], `${width}px: education group labels, including phone shares, stay left of the chart`);
+    const stateTable = await page.$eval("#state-territory details", (details) => ({
+      heading: document.querySelector("#heading-state-territory").textContent,
+      column: details.querySelector("thead th").textContent,
+      rows: [...details.querySelectorAll("tbody th")].map((th) => {
+        const full = th.querySelector(".gm-full"), short = th.querySelector(".gm-short");
+        return { full: full.textContent, short: short.textContent, fullDisplay: getComputedStyle(full).display, shortDisplay: getComputedStyle(short).display };
+      }),
+    }));
+    assert.equal(stateTable.heading, "State/territory", `${width}px: the state panel has its full title`);
+    assert.equal(stateTable.column, "State/territory", `${width}px: the vote shares table's first column carries the full title`);
+    assert.deepEqual(stateTable.rows.map((row) => width <= 720 ? row.short : row.full),
+      width <= 720 ? ["NSW", "Victoria", "Queensland", "SA", "WA", "ACT/NT/Tas"] : ["NSW voters", "Victorians", "Queenslanders", "South Australians", "Western Australians", "ACT/NT/Tas voters"],
+      `${width}px: the vote shares table swaps long state labels for short names on compact screens`);
+    assert.ok(stateTable.rows.every((row) => width <= 720 ? row.fullDisplay === "none" && row.shortDisplay === "inline" : row.fullDisplay === "inline" && row.shortDisplay === "none"),
+      `${width}px: only the appropriate vote-share label form displays`);
     const stateShares = await page.$eval("#state-territory .st", (fig) => {
       const count = JSON.parse(fig.dataset.st).groups.length;
       return [...fig.querySelectorAll(".st-g")].map((el, i) => ({ first: Math.floor(i / count) === 0, label: el.childNodes[0].textContent, share: Boolean(el.querySelector(".st-sh")) }));

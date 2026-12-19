@@ -40,7 +40,10 @@ export function sampleOf(text) {
   const lines = String(text).split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const line = flat(lines.slice(i, i + 3).join(" "));
-    const m = line.match(/\b(?:sample\s+size|total\s+sample\s+n|respondents|interviews\s+(?:conducted|completed))[^\dn%]{0,75}(\d[\d,]{2,})\s*(?:australian|electors|respondents|adults|\b|$)/i);
+    // Newspoll's regional-boost statement puts the total before its state-boost
+    // paragraphs and before the printed "Sample size" label.
+    const m = line.match(/\b(?:sample\s+size|total\s+sample\s+n|respondents|interviews\s+(?:conducted|completed))[^\dn%]{0,75}(\d[\d,]{2,})\s*(?:australian|electors|respondents|adults|\b|$)/i)
+      || line.match(/(\d[\d,]*)\.\s+extra\s+interviews[\s\S]+?\bsample\s+size\b/i);
     if (!m) continue;
     const n = Number(m[1].replace(/,/g, ""));
     if (n > 50 && n < 500000) return { n, quote: line };
