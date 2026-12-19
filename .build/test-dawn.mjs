@@ -2628,6 +2628,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const done = POPDATA.completed.filter((q) => q[0] <= POPDATA.privateCompleted.at(-1)[0]);
     eq(pub.line.at(-1)[1], near((1 - sum(POPDATA.privateCompleted) / sum(done)) * 100), "housing: public is what private leaves of all completed"); }
   { const Peers = await import("./homes-peers.mjs");
+    const realFetch = globalThis.fetch, realTimeout = globalThis.setTimeout;
+    try {
+      const waits = [];
+      globalThis.setTimeout = (fn, ms) => { waits.push(ms); fn(); };
+      let calls = 0;
+      globalThis.fetch = async () => new Response("blocked", { status: ++calls < 3 ? 403 : 200 });
+      ok((await Peers.get("https://example.test/fred.csv")).ok && calls === 3, "peers: a transient 403 is retried successfully");
+      eq(waits.join(","), "1500,3000", "peers: retries pause between attempts");
+      calls = 0;
+      globalThis.fetch = async () => { calls++; return new Response("blocked", { status: 403 }); };
+      await assert.rejects(Peers.get("https://example.test/fred.csv"), /HTTP 403/);
+      eq(calls, 3, "peers: a persistent 403 still fails after the bounded retries");
+      eq(waits.join(","), "1500,3000,1500,3000", "peers: no wait follows the final failed attempt");
+    } finally {
+      globalThis.fetch = realFetch;
+      globalThis.setTimeout = realTimeout;
+    }
     for (const id of Object.keys(Peers.PEERS)) eq(Peers.peerGuard(id, PEERDATA[id]).length, 0, `peers: the filed ${id} series passes its guard`);
     ok(Peers.peerGuard("nz", PEERDATA.nz.slice(0, -1), PEERDATA.nz).length > 0, "peers: a shorter pull is refused");
     ok(Peers.peerGuard("us", PEERDATA.us.filter((r, i) => i !== 40)).length > 0, "peers: a missing quarter is refused");
