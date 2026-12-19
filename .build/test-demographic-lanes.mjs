@@ -43,6 +43,9 @@ try {
     await page.hover("#seat-type .gl rect[data-i='0']");
     const geographyTip = await page.$eval("#seat-type .gl .tip", (el) => el.textContent);
     assert.ok(geographyTip.includes("Clearly differs from outer-metro, provincial, and rural voters"), `${width}px: geography hover compacts its shared voter suffix: ${geographyTip}`);
+    assert.equal(await page.$eval("#heading-seat-type", (el) => el.textContent), "Rurality", `${width}px: the heading stays concise without a provenance parenthetical`);
+    const ruralityText = await page.$eval("#seat-type", (el) => el.textContent);
+    assert.ok(ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: Rurality’s source note names the AEC classification`);
     await page.hover("#working .gl rect[data-i='2']");
     const workingTip = await page.$eval("#working .gl .tip", (el) => el.textContent);
     assert.ok(workingTip.includes("Clearly differs from full- and part-time workers"), `${width}px: work-status hover keeps the suspended hyphen: ${workingTip}`);

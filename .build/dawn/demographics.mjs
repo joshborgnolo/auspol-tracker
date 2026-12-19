@@ -489,7 +489,7 @@ function panel(chart, { month, top }) {
   const { id, label, labels: groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
-  const basisNote = chart.shareBasis ? ` ${chart.shareBasis}` : "";
+  const basisNote = (id === "seat-type" ? "The classes are the AEC demographic classification." : "") + (chart.shareBasis ? ` ${chart.shareBasis}` : "");
   const rankNote = basisNote + ` ${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.`;
   const dumbbell = id === "language" || id === "income", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
