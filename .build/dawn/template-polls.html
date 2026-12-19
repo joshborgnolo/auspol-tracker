@@ -828,15 +828,15 @@ const FACETS={
     cols:()=>{
       const approvals=leaderDefs().filter(([,,,kind])=>kind==='approval').map(([k,label])=>approvalLabel(k,label));
       const favs=leaderDefs().filter(([,,,kind])=>kind==='fav').map(([,label])=>label);
-      return ['Preferred PM',...approvals,...(compact.matches&&hasPpm2()?['Two-PM preferred']:[]),...favs];
+      return ['Preferred PM',...approvals,...favs,...(compact.matches&&hasPpm2()?['Two-PM preferred']:[])];
     },
     fig:p=>{
       const two=ppm2Of(p);
       const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}${!compact.matches&&two&&heading?`<span class="ppm-secondary">${ppmFig(two)}</span>`:''}</span>`;
       const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
-        cls=kind==='fav'?` rating-fav fav-col-${(two?2:1)+i}`:'';
+        cls=kind==='fav'?` rating-fav fav-col-${i+1}`:'';
         return `<span class="f${cls}"><i>${kind==='approval'?approvalLabel(k,nm):nm}</i>${compact.matches?main:readout(main)}</span>`});
-      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[]),...netFigs('fav')];
+      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...netFigs('fav'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[])];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
@@ -990,9 +990,8 @@ function measureSortValue(p,index){
   }
   if(F==='leaders'){
     if(index===0){const pp=ppmOf(p);return pp?(pp.history?pp.s.PM:pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const n=leaderDefs(p).length/2,with2=compact.matches&&hasPpm2()?1:0;
-    if(with2&&index===n+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const def=leaderDefs(p)[index-1-(index>n?with2:0)];return def?netOf(p,def[0],def[3])?.v:null;
+    if(compact.matches&&hasPpm2()&&index===leaderDefs(p).length+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
+    const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
   if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;
