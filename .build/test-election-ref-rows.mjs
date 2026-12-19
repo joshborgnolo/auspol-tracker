@@ -51,6 +51,6 @@ assert.ok(refs[1955].folded.includes("dlp"), "1958: the DLP has no national figu
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
 assert.match(page, /"electionRefs":\{/, "the polls page carries the reference rows");
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
-assert.match(page, /closest\('tr\.poll:not\(\.ref-row\)'\)/, "the row opens nothing");
+assert.match(page, /<tr class="ref-row">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 console.log("election reference rows: ok");
