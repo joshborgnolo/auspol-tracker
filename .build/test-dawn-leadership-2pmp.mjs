@@ -42,9 +42,9 @@ try {
       assert.equal(cells.length, 8, `${id}: PPM, 2PMP and six ratings fill the grid`);
       for (const n of three) assert.ok(cells[0].text.includes(String(n)), `${id}: the three-way figure ${n} remains`);
       assert.match(cells[0].text, /preferred PM/i, `${id}: the first column says preferred PM`);
-      assert.match(cells[0].text, /three-way/, `${id}: its three-way sublabel names the distinct measure`);
+      assert.match(cells[0].text, /three-way PPM/, `${id}: its three-way sublabel names the distinct measure`);
       assert.doesNotMatch(cells[0].text, /better PM/i, `${id}: no better-PM label remains`);
-      assert.match(cells[4].text, /Two-PM preferred/);
+      assert.match(cells[4].text, /two-PM preferred/);
       assert.match(cells[4].text, /47/);
       assert.match(cells[4].text, /53/);
       assert.ok(cells[4].top > cells[0].top, `${id}: 2PMP sits beneath the three-way PPM`);
@@ -76,9 +76,10 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: the eight-cell grid causes no document overflow`);
     const row = { ppms: [{ alb: 42, taylor: 30, hanson: 28, unc: 0, label: "three-way" }, { alb: 47, taylor: 53, unc: 0, label: "Two-PM preferred" }] };
     const history = { ppms: [{ s: { PM: 60, Opposition: 40 } }] };
-    const helper = vm.runInNewContext(`${definitions}\n${sorter}\n;({ lab: ppmOf(historyRow).lab, twoPmp: measureSortValue(row, 4), fav: measureSortValue(row, 5), favNet: netOf(row, "alb", "fav")?.v ?? null })`,
+    const helper = vm.runInNewContext(`${definitions}\n${sorter}\n;({ lab: ppmOf(historyRow).lab, threeWay: ppmShape({ alb: 51, taylor: 26, hanson: 23 }).lab, twoPmp: measureSortValue(row, 4), fav: measureSortValue(row, 5), favNet: netOf(row, "alb", "fav")?.v ?? null })`,
       { CYCLE: "current", CYCLE_TERMS: [], F: "leaders", compact: { matches: true }, archiveRows: () => [row], row, historyRow: history, diffMoe: () => null });
     assert.equal(helper.lab, null, "historical PPM does not repeat 'Preferred prime minister' under its figures");
+    assert.equal(helper.threeWay, "three-way PPM", "every generated three-way label is explicit regardless of house");
     assert.equal(helper.twoPmp, 47, "the 2PMP sort key is the extra PPM reading, not favourability");
     assert.equal(helper.fav ?? null, helper.favNet, "the next sort key remains Albanese's favourability net");
 
@@ -112,7 +113,8 @@ try {
     })));
     assert.equal(currentDesktop.length, 7, `${width}px: desktop keeps PPM plus the six rating cells, not a separate 2PMP column`);
     assert.match(currentDesktop[0].text, /42 – 30 – 28/, `${width}px: the three-way PPM contest is in the first column`);
-    assert.match(currentDesktop[0].text, /Two-PM preferred/, `${width}px: 2PMP is labelled inside the first column`);
+    assert.match(currentDesktop[0].text, /three-way PPM/, `${width}px: the three-way label is explicit in the first column`);
+    assert.match(currentDesktop[0].text, /two-PM preferred/, `${width}px: the second contest is labelled two-PM preferred inside the first column`);
     assert.match(currentDesktop[0].text, /47 – 53/, `${width}px: the 47–53 reading stays in the first column`);
     assert.ok(currentDesktop[0].second > currentDesktop[0].top, `${width}px: 2PMP sits beneath the three-way figures`);
     for (const [index, label] of ["PM appr.", "Opp. appr.", "Hanson appr.", "PM fav.", "Opp. fav.", "Hanson fav."].entries()) {
