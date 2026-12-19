@@ -3003,6 +3003,12 @@
     },
     {
       "house": "Essential",
+      "end": "2016-03-27",
+      "field": "sample",
+      "value": 1779
+    },
+    {
+      "house": "Essential",
       "end": "2016-04-02",
       "field": "published",
       "value": "2016-04-05"
@@ -4041,9 +4047,21 @@
     },
     {
       "house": "Essential",
-      "end": "2025-04-14",
+      "end": "2025-04-13",
       "field": "published",
       "value": "2025-04-15"
+    },
+    {
+      "house": "Essential",
+      "end": "2025-04-13",
+      "field": "sample",
+      "value": 2254
+    },
+    {
+      "house": "Essential",
+      "end": "2025-04-13",
+      "field": "start",
+      "value": "2025-04-09"
     },
     {
       "house": "Freshwater",
@@ -15312,6 +15330,24 @@
       "end": "2013-08-11",
       "field": "published",
       "value": "2013-08-15"
+    },
+    {
+      "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "sample",
+      "value": 569
+    },
+    {
+      "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "start",
+      "value": "2013-08-12"
     },
     {
       "house": "Morgan",

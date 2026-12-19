@@ -30580,8 +30580,8 @@
         "grn": 3.5,
         "onp": 6,
         "oth": 11.5,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-03-15",
@@ -30602,8 +30602,8 @@
         "grn": 3,
         "onp": 7,
         "oth": 12,
-        "tpp_lnp": 49.5,
-        "tpp_alp": 50.5
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-03-26",
@@ -30646,8 +30646,8 @@
         "grn": 4,
         "onp": 7,
         "oth": 11.5,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-04-09",
@@ -30778,8 +30778,8 @@
         "grn": 3.5,
         "onp": 7,
         "oth": 11.5,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-05-14",
@@ -30822,8 +30822,8 @@
         "grn": 3.5,
         "onp": 9.5,
         "oth": 9.5,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-05-28",
@@ -30855,8 +30855,8 @@
         "grn": 4,
         "onp": 10.5,
         "oth": 8.5,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-06-11",
@@ -30910,8 +30910,8 @@
         "grn": 3.5,
         "onp": 13.5,
         "oth": 10.5,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-06-28",
@@ -35117,13 +35117,14 @@
       {
         "date": "2004-08-08",
         "firm": "Morgan",
-        "lnp": 40,
+        "lnp": 41.5,
         "alp": 43,
         "grn": 8,
         "onp": 1,
         "oth": 8,
         "tpp_lnp": 46.5,
-        "tpp_alp": 53.5
+        "tpp_alp": 53.5,
+        "sourceNote": "Coalition 41.5 (Liberal 40, National 1.5) as Roy Morgan's own primary-vote table prints the 31 Jul/1 Aug & 7/8 Aug 2004 wave; that table's shares sum to 101.5."
       },
       {
         "date": "2004-08-08",
@@ -45087,13 +45088,14 @@
       {
         "date": "2012-06-24",
         "firm": "Morgan",
-        "lnp": 43,
-        "alp": 29.5,
-        "grn": 14.5,
+        "lnp": 45.5,
+        "alp": 32.5,
+        "grn": 10,
         "onp": null,
-        "oth": 13,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "sourceNote": "Primaries as Roy Morgan's own trend table prints the June 16/17 & 23/24, 2012 face-to-face wave; this row had carried the next wave's figures. Morgan's 2PP on 2010 election preferences for this wave could not be read, so none is shown."
       },
       {
         "date": "2012-06-24",
@@ -45563,8 +45565,9 @@
         "grn": 12.5,
         "onp": null,
         "oth": 11.5,
-        "tpp_lnp": 57.5,
-        "tpp_alp": 42.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5,
+        "sourceNote": "2PP 52.5-47.5 to Labor on 2010 election preferences, as The Poll Bludger reported it (21 Oct 2012); Roy Morgan's own trend table has Labor ahead 50.5-49.5 on respondents' preferences. Morgan's release itself could not be read.",
         "url": "https://www.pollbludger.net/2012/10/21/nielsen-52-48-to-coalition-2/"
       },
       {
@@ -47067,7 +47070,8 @@
         "oth": 8,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2013/08/14/election-guide-and-bludgertrack-review/"
+        "url": "https://www.pollbludger.net/2013/08/14/election-guide-and-bludgertrack-review/",
+        "sourceNote": "A separate Morgan telephone poll of 569 respondents on 12-13 Aug 2013 (The Poll Bludger, 14 Aug 2013), not part of Morgan's multi-mode series and not in its trend table."
       },
       {
         "date": "2013-08-15",
@@ -52584,7 +52588,8 @@
         "oth": 12,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2017/07/13/yougov-fifty-acres-l-np-36-alp-33-greens-12-one-nation-7/"
+        "url": "https://www.pollbludger.net/2017/07/13/yougov-fifty-acres-l-np-36-alp-33-greens-12-one-nation-7/",
+        "sourceNote": "The 52-48 is YouGov's own published 2PP from respondents' stated preferences (The Poll Bludger, 13 Jul 2017), not 2016 election preferences."
       },
       {
         "date": "2017-07-18",
@@ -60564,8 +60569,9 @@
         "url": "https://www.roymorgan.com/findings/9866-federal-voting-intention-april-14-2025"
       },
       {
-        "date": "2025-04-14",
+        "date": "2025-04-13",
         "firm": "Essential",
+        "dateStart": "2025-04-09",
         "lnp": 32,
         "alp": 31,
         "grn": 13,
@@ -78053,18 +78059,18 @@
         "oppNet": null
       },
       {
+        "date": "2025-04-13",
+        "firm": "Essential",
+        "pmNet": -3,
+        "oppNet": -8
+      },
+      {
         "date": "2025-04-14",
         "firm": "Resolve",
         "pmNet": 2,
         "oppNet": -19,
         "pmPpm": 46,
         "oppPpm": 30
-      },
-      {
-        "date": "2025-04-14",
-        "firm": "Essential",
-        "pmNet": -3,
-        "oppNet": -8
       },
       {
         "date": "2025-04-15",

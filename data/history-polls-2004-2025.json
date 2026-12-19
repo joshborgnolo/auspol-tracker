@@ -11034,17 +11034,7 @@
       "grn": 10,
       "oth": 12
     },
-    {
-      "house": "Roy Morgan",
-      "method": "face-to-face",
-      "end": "2012-06-24",
-      "base": "D",
-      "alp": 29.5,
-      "lnp": 43,
-      "grn": 14.5,
-      "oth": 13
-    },
-    {
+        {
       "house": "Nielsen",
       "method": "phone-live",
       "start": "2012-06-28",
@@ -28571,8 +28561,8 @@
       "house": "Essential",
       "method": "online",
       "start": "2025-04-09",
-      "end": "2025-04-14",
-      "n": 2142,
+      "end": "2025-04-13",
+      "n": 2254,
       "base": "A",
       "und": 4,
       "alp": 31,
