@@ -188,9 +188,9 @@ p.gm-short{display:block}
 .mv-g{min-width:0;overflow-wrap:anywhere}
 .mv-short{display:none}
 .mv-g small,.mv-c small{display:block;font-size:11.5px;color:var(--mute)}
-.mv-x{color:var(--mute)}
-.mv-x.sig{color:var(--ink);font-weight:600}
-.mv-x b,.mv-dot{font-size:9px;margin-left:3px;vertical-align:2px;color:var(--ink)}
+.mv-x{color:var(--mute);font-weight:400}
+.mv-x.sig{color:var(--ink);font-weight:700}
+.mv-bold{font-weight:700;color:var(--ink)}
 .mv-none{margin:6px 0;color:var(--mute);font-size:14px}
 .mv-src{font-size:11.5px;line-height:1.32;margin-top:6px}
 @media(max-width:640px){.mv-cols{grid-template-columns:1fr;gap:10px}.mv-col li{padding:3px 0;font-size:14px;line-height:1.2}.mv-nat{font-size:14px;margin-bottom:6px}.mv-body{margin-top:6px}.move-ctl{margin-top:6px}#whos-moving .dek{font-size:13px}.mv-g small{display:none}.mv-full{display:none}.mv-short{display:inline}.mv-c small{display:inline;margin-left:5px}.mv-k,.mv-col li{grid-template-columns:minmax(0,1fr) 120px 44px}.votes .ctl.move-ctl{flex-wrap:nowrap;gap:8px}.move-ctl .opts{min-width:0}.move-ctl .pl{display:none}.move-ctl .seg button{padding:0 8px;font-size:12.5px}.move-ctl .fd-text{max-width:30vw}}
@@ -271,10 +271,10 @@ p.gm-short{display:block}
 <section class="sec" id="whos-moving" aria-labelledby="moving-heading">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes">
-    <header class="hd"><h2 id="moving-heading">Who’s moving</h2><p class="dek" id="moving-dek">Groups whose first preferences have moved furthest from the nation’s since <span id="moving-since">{{moveRecent}}</span>.</p></header>
+    <header class="hd"><h2 id="moving-heading">Who’s moving</h2><p class="dek" id="moving-dek">Groups whose first preferences have moved furthest from the nation’s since <span id="moving-since" data-recent="{{moveRecent}}">{{moveSince}}</span>.</p></header>
     <div class="ctl move-ctl"><div class="opts"><div class="pick"><span class="pl">Party&nbsp;</span><select id="move-pick" aria-label="Party">{{moveOptions}}</select></div></div><div class="seg" id="move-seg" role="radiogroup" aria-label="Period">{{moveSeg}}</div></div>
     <div class="mv-body" aria-live="polite">{{moveBlocks}}</div>
-    <p class="src mv-src"><span class="mv-full">Each group’s change in share from the group model, in points with the percentage change beside it. “v nation” is that change less the nation’s, in points, and groups are ranked on it, so a small group can fall by a larger percentage yet fewer points. <b class="mv-dot">●</b> marks a gap wider than the model’s 95% uncertainty (since 12 May both dates’ ranges are joined, so marks are rarer). At most one group per dimension on each side.</span><span class="mv-short">Ranked on the gap in points; <b class="mv-dot">●</b> wider than the model’s 95% uncertainty. One group per dimension each side.</span> Model estimates to {{moveAsOf}}.</p>
+    <p class="src mv-src"><span class="mv-full">Each group’s change in share from the group model, in points with the percentage change beside it. “v nation” is that change less the nation’s, in points, and groups are ranked on it, so a small group can fall by a larger percentage yet fewer points. A gap in <b class="mv-bold">bold</b> is wider than the model’s 95% uncertainty (since 12 May both dates’ ranges are joined, so fewer are bold). At most one group per dimension on each side.</span><span class="mv-short">Ranked on the gap in points. <b class="mv-bold">Bold</b>: wider than the model’s 95% uncertainty. One group per dimension each side.</span> Model estimates to {{moveAsOf}}.</p>
   </div>
 </section>
 <section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
@@ -371,8 +371,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.dra
 {
 const sec=$('#whos-moving');
 if(sec){
-  const pick=$('#move-pick'),seg=$('#move-seg'),since=$('#moving-since'),recentWords=since.textContent;
-  let party=pick.value,when='recent';
+  const pick=$('#move-pick'),seg=$('#move-seg'),since=$('#moving-since'),recentWords=since.dataset.recent;
+  let party=pick.value,when='term';
   const show=()=>{
     $$('.mv',sec).forEach(b=>{b.hidden=!(b.dataset.p===party&&b.dataset.w===when)});
     $$('button',seg).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.w===when)));

@@ -438,7 +438,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
     markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome),
-      ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "" }),
+      ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "", moveSince: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */

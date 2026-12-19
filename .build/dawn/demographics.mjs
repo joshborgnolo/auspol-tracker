@@ -624,11 +624,11 @@ const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function movingMarkup(rankings) {
   if (!rankings || !rankings.parties) return null;
-  const periods = [["recent", "Since " + dayWords(rankings.recentDate).replace(/ \d{4}$/, "")], ["term", "Since <span class=\"mv-full\">the </span>election"]];
+  const periods = [["term", "Since <span class=\"mv-full\">the </span>election"], ["recent", "Since " + dayWords(rankings.recentDate).replace(/ \d{4}$/, "")]];
   const shortName = (g) => { const w = GRP_WORDS[g]; return w && w[1] ? w[1].split("|").pop() : grpName(g); };
   const row = (r) => `<li><span class="mv-g"><span class="mv-full">${htmlEsc(capFirst(grpName(r.group)))}</span><span class="mv-short">${htmlEsc(capFirst(shortName(r.group)))}</span><small>${htmlEsc(MOVE_DIMS[r.set] || r.set)}</small></span>` +
     `<span class="mv-c">${movePts(r.changePts)}<small>${movePct(r.changePct)}</small></span>` +
-    `<span class="mv-x${r.notable ? " sig" : ""}">${movePts(r.gapPts).replace(" pts", "")}${r.notable ? '<b aria-label="wider than the model’s uncertainty">●</b>' : ""}</span></li>`;
+    `<span class="mv-x${r.notable ? " sig" : ""}">${movePts(r.gapPts).replace(" pts", "")}${r.notable ? '<span class="sr"> (wider than the model’s uncertainty)</span>' : ""}</span></li>`;
   const list = (rows) => rows.length ? `<ol>${rows.map(row).join("")}</ol>` : `<p class="mv-none">None</p>`;
   const blocks = [];
   MOVE_PARTIES.forEach(([id, name], pi) => {
@@ -637,7 +637,7 @@ export function movingMarkup(rankings) {
     for (const [w] of periods) {
       const m = p.moving[w], n = p.national && p.national[w];
       if (!m || !n) continue;
-      const on = pi === 0 && w === "recent";
+      const on = pi === 0 && w === periods[0][0];
       blocks.push(`<div class="mv" data-p="${id}" data-w="${w}"${on ? "" : " hidden"}>` +
         `<p class="mv-nat"><i style="background:var(--${id === "onp" ? "on" : id})"></i>Nationally ${htmlEsc(name)} ${movePts(m.national.changePts)} <small>(${movePct(m.national.changePct)}<span class="mv-full">, ${n.baseline.toFixed(1)}% to ${n.current.toFixed(1)}%</span>)</small></p>` +
         `<div class="mv-cols">${[["Above", m.above], ["Below", m.below]].map(([side, rows]) =>
@@ -653,5 +653,6 @@ export function movingMarkup(rankings) {
     moveBlocks: () => blocks.join("\n"),
     moveAsOf: () => dayWords(rankings.asOf),
     moveRecent: () => dayWords(rankings.recentDate),
+    moveSince: () => "the 2025 election",
   };
 }

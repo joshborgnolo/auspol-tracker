@@ -152,7 +152,9 @@ const sec = page.slice(page.indexOf('id="whos-moving"'), page.indexOf('id="demog
 assert(sec.length > 100, "the demographics page has the who's-moving panel");
 const blocks = [...sec.matchAll(/<div class="mv" data-p="(\w+)" data-w="(\w+)"( hidden)?>/g)];
 assert.equal(blocks.length, 10, "five parties by two periods");
-assert.deepEqual(blocks.filter((b) => !b[3]).map((b) => b[1] + "/" + b[2]), ["alp/recent"], "one block on show, Labor since 12 May");
+assert.deepEqual(blocks.filter((b) => !b[3]).map((b) => b[1] + "/" + b[2]), ["alp/term"], "one block on show, Labor since the election");
+assert.deepEqual([...sec.matchAll(/role="radio" data-w="(\w+)" aria-checked="(\w+)"/g)].map((m) => m[1] + ":" + m[2]), ["term:true", "recent:false"], "since the election first and chosen");
+assert(/let party=pick\.value,when='term';/.test(page), "the script starts on the election");
 assert(!/Rank|rank difference|more prominent/i.test(sec.replace(/ranked on (it|the gap)/gi, "")), "no ranks or rank differences on the page");
 assert(sec.includes("Model estimates to " + (() => { const d = new Date(live.asOf + "T00:00:00Z"); return d.getUTCDate() + " " + d.toLocaleString("en-AU", { month: "long", timeZone: "UTC" }) + " " + d.getUTCFullYear(); })()), "the as-of date");
 assert(!/loss|losing/i.test(sec), "no loss framing");
@@ -160,7 +162,9 @@ for (const b of blocks) {
   const m = live.parties[b[1]].moving[b[2]];
   const body = sec.slice(b.index, sec.indexOf('<div class="mv" ', b.index + 10) > 0 ? sec.indexOf('<div class="mv" ', b.index + 10) : undefined);
   assert.equal((body.match(/<li>/g) || []).length, m.above.length + m.below.length, `${b[1]}/${b[2]}: the generator's lists`);
-  assert.equal((body.match(/aria-label="wider than the model’s uncertainty"/g) || []).length, [...m.above, ...m.below].filter((r) => r.notable).length, `${b[1]}/${b[2]}: marks match`);
+  const marked = [...m.above, ...m.below].filter((r) => r.notable).length;
+  assert.equal((body.match(/class="mv-x sig"/g) || []).length, marked, `${b[1]}/${b[2]}: bold gaps match`);
+  assert.equal((body.match(/\(wider than the model’s uncertainty\)/g) || []).length, marked, `${b[1]}/${b[2]}: and say so to screen readers`);
 }
 // its styles apply at every size: the base rules sit at the stylesheet's top level, not inside a size query
 {
@@ -176,4 +180,7 @@ for (const b of blocks) {
   for (const sel of [".mv-cols", ".mv-k,.mv-col li", ".mv-short", ".mv-col ol", ".mv-g small,.mv-c small"]) assert(top.has(sel), `${sel} applies at every size`);
   for (const [at, sel] of nested) assert(/^@media\(max-width:640px\)( and \(max-height:700px\))?$/.test(at), `${sel} sits only in the phone queries, not in ${at}`);
 }
+assert(!sec.includes("●"), "significance is bold, not a dot");
+assert(/\.mv-x\.sig\{[^}]*font-weight:700/.test(page) && /\.mv-x\{[^}]*font-weight:400/.test(page), "bold gaps against plain ones");
+assert(sec.includes('<b class="mv-bold">Bold</b>: wider than the model’s 95% uncertainty'), "the footnote says what bold means");
 console.log(`PASS: demographic loss rankings — synthetic formula, ordering, gaps and marks; ${checked} live rank differences across five parties; the page's who's-moving panel`);
