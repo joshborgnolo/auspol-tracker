@@ -357,6 +357,18 @@ try {
   await page.select("#house", "");
   await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction(() => !document.querySelector("#q").value);
+  await page.select("#house", "Newspoll");
+  await page.select("#cycle", "2019");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2022 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  const historicalHouses = await page.$$eval("#house option", (options) => options.map((option) => option.value));
+  assert(historicalHouses.includes("Newspoll-YouGov"), "the 2022 primary series is offered under its recorded name");
+  assert(!historicalHouses.includes("Newspoll"), "a pollster absent from the newly loaded cycle leaves the menu");
+  assert.equal(await page.$eval("#house", (select) => select.value), "", "an unavailable pollster resets to all instead of producing an empty table");
+  await page.select("#house", "Newspoll-YouGov");
+  assert(await page.$$eval("tr.poll .expand", (rows) => rows.length > 0 && rows.every((row) => row.textContent === "Newspoll-YouGov")), "the historical name filters to the 2022 voting-intention rows");
+  await page.select("#house", "");
+  await page.select("#cycle", "current");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");
   await page.setViewport({ width: 390, height: 850 });
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);

@@ -1278,7 +1278,8 @@ function refillSplitOptions(){
 refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
 function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
 function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
-  if(cur&&!list.some(([h])=>h===cur))list.push([cur,0]);
+  // A pending history fetch must not clear a still-valid choice; once loaded, no zero-row choices.
+  if(cur&&!list.some(([h])=>h===cur)&&CYCLE!=='current'&&!HISTORY.length&&!historyError)list.push([cur,0]);
   sel.innerHTML=`<option value="">all pollsters</option>`+list.map(([h])=>`<option value="${esc(h)}">${esc(houseName(h))}</option>`).join('');sel.value=cur}
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
