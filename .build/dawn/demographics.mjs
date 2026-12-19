@@ -439,7 +439,7 @@ export function dumbbellData(chart) {
   return { groups: chart.labels, share: chart.share, top: chart.top, frames: chart.frames, rows };
 }
 function dumbbellFigure(chart, label) {
-  const d = dumbbellData(chart), [a, b] = chart.labels, sw = (v) => (v == null ? "" : ` (${shareWords(v)})`);
+  const d = dumbbellData(chart), [a, b] = chart.labels, sw = (v) => (v == null || chart.id === "income" ? "" : ` (${shareWords(v)})`);
   const said = d.rows.map((r) => `${r.name}: ${a} ${r.v[0].toFixed(1)}%, ${b} ${r.v[1].toFixed(1)}%`).join(". ");
   const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}${sw(chart.share[0])}</span><span><i></i>${b}${sw(chart.share[1])}</span></div>
@@ -454,7 +454,8 @@ export function dotData(chart) {
   const ord = partyKeys.map((_, p) => p), last = chart.groups.length - 1;
   const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
   const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
-  return { groups: chart.labels, share: chart.share, top: chart.top, frames: chart.frames, story,
+  const shortGroups = chart.labels.map((label, i) => GRP_WORDS[chart.groups[i]]?.[1] || label);
+  return { groups: chart.labels, shortGroups, share: chart.share, top: chart.top, frames: chart.frames, story,
     blocks: ord.map((p) => ({ p, key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -469,7 +470,8 @@ function dotFigure(chart, label) {
    clear[i] lists the states a state differs from for that party, tested for every pair by apart
    (the model's rule: the gap against its 95% margin, never interval overlap). */
 export function stateData(chart) {
-  return { groups: chart.labels, share: chart.share, top: chart.top, start: stateStart(chart), frames: chart.frames,
+  const shortGroups = chart.labels.map((label, i) => GRP_WORDS[chart.groups[i]]?.[1] || label);
+  return { groups: chart.labels, shortGroups, share: chart.share, top: chart.top, start: stateStart(chart), frames: chart.frames,
     panels: partyKeys.map((key, p) => ({ p, key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
