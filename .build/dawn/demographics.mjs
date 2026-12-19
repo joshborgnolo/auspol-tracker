@@ -525,7 +525,7 @@ function panel(chart, { month, top }) {
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${id === "seat-type" ? label + " (AEC demographic classification)" : label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl() : ""}</header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC demographic classification.</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl() : ""}</header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
