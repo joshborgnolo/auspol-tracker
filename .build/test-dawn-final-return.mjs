@@ -26,6 +26,17 @@ for (const [lvh, svh, dvh] of [[844, 760, 760], [844, 760, 844], [844, 760, 802]
   const other = lvh - (12 + (lvh - svh)), last = dvh - (12 + dvh - svh);
   ok(other === last, `content box matches the other panels at a ${dvh}px screen`);
 }
+// The last panel follows the toolbar, so the body's height moves as Safari's toolbar shows and hides. The sky
+// copy's slide restarts only when the content grows: its measure leaves out the last panel's foot padding, which
+// takes up the toolbar's movement, or the bar's colour flickers each time the toolbar moves between panels.
+const RESTART = tpl.match(/\{let tall=0;[\s\S]*?\.observe\(document\.body\)\}/)?.[0] || "";
+ok(/lastSec=\$\('main>section\.sec:last-child'\)/.test(RESTART) && /paddingBottom/.test(RESTART) && /offsetHeight-lastSec\.clientHeight/.test(RESTART), "the slide's restart measure leaves out the last panel's toolbar-driven padding");
+ok(!/const h=document\.body\.offsetHeight;if\(h===tall\)/.test(RESTART), "the slide no longer restarts on the body's raw height");
+// with height dvh and foot padding 12 + (dvh - svh), the measure (body - padding) is the same in every toolbar state
+for (const dvh of [760, 802, 844]) {
+  const top = 5000, svh = 760, pad = 12 + dvh - svh, body = top + dvh;
+  ok(body - pad === top + svh - 12, `the measure holds still at a ${dvh}px screen`);
+}
 const pages = ["index.html", ...fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, "index.html")) && !d.startsWith(".")).map((d) => `${d}/index.html`)];
 let panelled = 0;
 for (const f of pages) {

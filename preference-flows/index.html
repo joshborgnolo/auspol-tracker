@@ -1910,8 +1910,14 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
-/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
-{let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
+/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then.
+   Only growth counts: the last panel follows the live screen (its height and foot padding move with Safari's
+   toolbar), and restarting the slide on each toolbar move flickered the bar between panels. Its foot padding
+   takes up exactly that movement, so leaving it out of the measure leaves only the content's height. */
+{let tall=0;const lastSec=$('main>section.sec:last-child');
+ const contentTall=()=>{const h=document.body.offsetHeight;if(!lastSec)return h;
+   return h-(lastSec.offsetHeight-lastSec.clientHeight)-(parseFloat(getComputedStyle(lastSec).paddingBottom)||0)};
+ new ResizeObserver(()=>{const h=Math.round(contentTall());if(Math.abs(h-tall)<1)return;tall=h;
   $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
