@@ -223,6 +223,25 @@ export function parseMrpInteractive(html) {
   return { data, wave: current.wave, national: current.values, survey: data.survey };
 }
 
+const MRP_COHORTS = {
+  "Labor voters in 2025": "alp", "Coalition voters in 2025": "lnp", "Greens voters in 2025": "grn",
+  "One Nation voters in 2025": "onp", "Other voters in 2025": "oth",
+};
+export function mrpInteractiveSwitches(data, wave) {
+  const past = data.demo?.find((dim) => dim.dim === "pastvote"), rows = {};
+  for (const cohort of past?.groups || []) {
+    const from = MRP_COHORTS[cohort.label];
+    if (!from || rows[from]) throw new Error(`MRP interactive: unmapped or duplicated recalled cohort ${cohort.label}`);
+    const shares = mrpShares(cohort.waves?.[wave], `${cohort.label} ${wave}`);
+    rows[from] = Object.fromEntries(MRP_PARTIES.map((party) => [party.toLowerCase(), shares[party]]));
+  }
+  if (Object.keys(rows).length !== 5) throw new Error("MRP interactive: expected five recalled-2025 cohorts");
+  const current = data.national.find((row) => row.wave === wave);
+  if (!current) throw new Error(`MRP interactive: no national ${wave} topline`);
+  mrpShares(current.values, `national ${wave}`);
+  return { rows, total: Object.fromEntries(MRP_PARTIES.map((party) => [party.toLowerCase(), current.values[party]])) };
+}
+
 export function parseInteractive(html) {
   const data = interactivePayload(html);
   const q = data.questions?.find((r) => r.question === "vi" && r.kind === "vote");

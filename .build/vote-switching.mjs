@@ -21,10 +21,13 @@
      DemosAU (MRP) – the MRP report's "By 2025 Election Result" (Feb–Mar
                 2026) or "Past Federal Vote" chart (May–Jul 2026 on, the
                 report's own model beside the previous one), measured the
-                same way (measureMrp). The model reuses the monthly waves'
-                respondents, so gen-data keeps it out of the One Nation
-                sources panel, as the headline keeps it out of the
-                aggregates; it reaches the CSV export.
+                same way (measureMrp). Q4 2026's native dashboard supplies
+                its pastvote group rows as exact figures instead, read through
+                loadMrpInteractive / mrpInteractiveSwitches in demosau-trends,
+                with the canonical topline and respondents checked against the row.
+                The model reuses the monthly waves' respondents, so gen-data
+                keeps it out of the One Nation sources panel, as the headline
+                keeps it out of the aggregates; it reaches the CSV export.
    Nothing is saved on a guess: each row must sum to about 100, a YouGov
    table's all-voters column must match the wave's published primaries
    (crosstab-parse.mjs), and a DemosAU chart must measure close to whole
@@ -56,7 +59,7 @@ import path from "node:path";
 import { ROOT, youGovSource, youGovCrosstab, demosauReport } from "./crosstab-sources.mjs";
 import { switchingOf, sharesProblem, totalProblem } from "./crosstab-parse.mjs";
 import { measure as demosauMeasure, measureMrp, FIT_LIMIT } from "./demosau-charts.mjs";
-import { loadTrends, pollOf as trendsPollOf, trendSwitches, TRENDS_URL } from "./demosau-trends.mjs";
+import { loadTrends, pollOf as trendsPollOf, trendSwitches, loadMrpInteractive, mrpInteractiveSwitches, TRENDS_URL } from "./demosau-trends.mjs";
 
 const OUT = path.join(ROOT, "data", "vote-switching.json");
 const FIRST_TABLE = "2026-02-01";
@@ -144,6 +147,19 @@ try {
               continue;
             }
             console.log(`${k}: the trends page's rows didn't read cleanly – ${bad}; falling back to the report PDF`);
+          }
+        }
+        if (p.pollster === "DemosAU (MRP)") {
+          const interactive = p.interactiveUrl || (p.releaseUrl && /\.html(?:$|\?)/i.test(p.releaseUrl) ? p.releaseUrl : null);
+          if (interactive) {
+            const read = await loadMrpInteractive(interactive, { net: true });
+            const { rows, total } = mrpInteractiveSwitches(read.data, read.wave);
+            const bad = sharesProblem(rows) || totalProblem(total, p) ||
+              (p.sample != null && read.survey.respondents !== p.sample ? `dashboard n=${read.survey.respondents} against canonical ${p.sample}` : null);
+            if (bad) { pend(k, `the MRP dashboard's recalled-vote table didn't read cleanly – ${bad}`); continue; }
+            push({ ...base, source: interactive, read: "published table", rows, total });
+            console.log(`${k}: ${Object.keys(rows).join(",")} (the MRP dashboard)`);
+            continue;
           }
         }
         const rep = await demosauReport(p, tmp);

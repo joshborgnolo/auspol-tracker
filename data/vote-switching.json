@@ -2130,6 +2130,60 @@
     "ind": 5,
     "oth": 5
    }
+  },
+  {
+   "pollster": "DemosAU (MRP)",
+   "date": "2026-12-02",
+   "dateStart": "2026-10-13",
+   "sample": 7874,
+   "article": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/",
+   "onp": 26,
+   "source": "https://demosau.com/wp-content/uploads/DemosAU/National-MRP-Q4-2026.html",
+   "read": "published table",
+   "rows": {
+    "alp": {
+     "alp": 65,
+     "lnp": 10,
+     "grn": 6,
+     "onp": 15,
+     "oth": 4
+    },
+    "lnp": {
+     "alp": 4,
+     "lnp": 59,
+     "grn": 2,
+     "onp": 33,
+     "oth": 2
+    },
+    "grn": {
+     "alp": 7,
+     "lnp": 5,
+     "grn": 75,
+     "onp": 8,
+     "oth": 5
+    },
+    "onp": {
+     "alp": 2,
+     "lnp": 3,
+     "grn": 2,
+     "onp": 92,
+     "oth": 1
+    },
+    "oth": {
+     "alp": 6,
+     "lnp": 8,
+     "grn": 6,
+     "onp": 19,
+     "oth": 61
+    }
+   },
+   "total": {
+    "alp": 25,
+    "lnp": 24,
+    "grn": 13,
+    "onp": 26,
+    "oth": 12
+   }
   }
  ],
  "skipped": [

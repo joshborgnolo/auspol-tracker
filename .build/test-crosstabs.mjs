@@ -807,4 +807,20 @@ assert.deepEqual(shiftsVs.rows.onp, { alp: 0.7, lnp: 0.8, onp: 96, grn: 0.3, oth
 assert.deepEqual(shiftsVs.rows.oth, { alp: 5, lnp: 5, onp: 27, grn: 3, oth: 55, und: 5 });
 assert.deepEqual(shiftsVs.rows.dnr, { alp: 11, lnp: 8, onp: 18, grn: 5, oth: 12, und: 46 });
 
-console.log("PASS: crosstab readers – YouGov crosstab (income brackets too), RedBridge tables (three layouts + the July 2025 AFR fold), Resolve series, Essential Primary Vote visuals, DemosAU labels and MRP trend pages, the MRP 2025-vote charts against their printed labels, the EMRS Tasmanian-electorate cut, the gate, the common groups (place and home too, unprinted parties null), the shifts vote-switching wave");
+{
+  const q4Vs = vsWaves.find((w) => w.pollster === "DemosAU (MRP)" && w.date === "2026-12-02");
+  assert.ok(q4Vs, "the native Q4 dashboard's recalled-vote wave is filed");
+  const q4Cached = JSON.parse(readFileSync(path.join(ROOT, ".build/demosau-src/National-MRP-Q4-2026.mrp.json"), "utf8"));
+  const q4Dash = q4Cached.data;
+  for (const [label, cohort] of [["One Nation voters in 2025", "onp"], ["Labor voters in 2025", "alp"], ["Coalition voters in 2025", "lnp"]]) {
+    const published = q4Dash.demo.find((dim) => dim.dim === "pastvote").groups.find((g) => g.label === label).waves.q4;
+    assert.deepEqual(q4Vs.rows[cohort], Object.fromEntries(Object.entries(published).map(([party, share]) => [party.toLowerCase(), share])), `${label}: the native rows map exactly`);
+  }
+  assert.equal(q4Vs.source, q4Cached.url);
+  assert.equal(q4Vs.read, "published table");
+  assert.equal(q4Vs.sample, q4Dash.survey.respondents);
+  assert.equal(sharesProblem(q4Vs.rows), null);
+  assert.equal(totalProblem(q4Vs.total, poll("DemosAU (MRP)", "2026-12-02")), null);
+}
+
+console.log("PASS: crosstab readers – YouGov crosstab (income brackets too), RedBridge tables (three layouts + the July 2025 AFR fold), Resolve series, Essential Primary Vote visuals, DemosAU labels and MRP trend pages, the MRP 2025-vote charts and native recalled-vote cohorts against their sources, the EMRS Tasmanian-electorate cut, the gate, the common groups (place and home too, unprinted parties null), the shifts vote-switching wave");
