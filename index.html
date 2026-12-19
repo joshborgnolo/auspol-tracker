@@ -105,8 +105,18 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* A page's last panel has no panel below it, so the page ends at its top: it is one screen tall, without the
    strip below (--ext) that the other panels scroll through on the way to the next. A swipe down on it then meets
    the end of the page, and Safari's own bounce brings it back, with nothing scripted to fight the flick. Its
-   content box is the same as the other panels' (the strip is padding below the content). */
+   content box is the same as the other panels' (the strip is padding below the content).
+   The bounce rests where the page ends, so the page has to end exactly at the panel's top whatever the toolbar is
+   doing: the panel is the live screen's height (dvh), and its foot padding takes up the toolbar's current share
+   (dvh less svh) so its content box stays the others' and the charts never stretch. A last panel sized to its
+   content (issues) still fills the screen at least, so its top can reach the top. The 2PP panel's expanded key
+   takes its extra rows from that padding rather than growing the panel, which would leave room below. */
 main>section.sec:last-child{--ext:0px}
+@supports (height:100dvh){@media (min-height:601px){
+  main>section.sec:last-child{height:100dvh;min-height:100dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom) + 100dvh - 100svh - var(--more,0px))}
+  main>#tpp:last-child:has(#cmp-ext[aria-checked="true"]),main>#tpp:last-child:has(#ext-key:not([hidden])){--more:25.5px;height:100dvh}
+  main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){--more:57px;height:100dvh}
+}}
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 .wash{position:absolute;inset:0}

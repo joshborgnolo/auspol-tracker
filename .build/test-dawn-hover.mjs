@@ -411,7 +411,7 @@ try {
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tpp .snap");
   /* the last panel is the end of the page: scrolled to its top, the page can go no further (Safari's own bounce
-     brings a swipe back), bar the expanded comparison key's extra rows; a short screen reads down its content */
+     brings a swipe back), with the comparison key open or not; a short screen reads down its content */
   const expectFinalBounce = async (expanded, short = false) => {
     const label = `${expanded ? "expanded" : "default"}${short ? " short" : ""}`;
     const { top, max, panel, screen } = await page.evaluate(() => {
@@ -419,7 +419,7 @@ try {
       return { top: last.offsetTop, max: document.documentElement.scrollHeight - innerHeight, panel: last.offsetHeight, screen: innerHeight };
     });
     if (short) assert.ok(max >= top && panel >= screen, `${label}: a tall last panel can still be read down to its foot`);
-    else assert.ok(max - top <= (expanded ? 58 : 1), `${label}: the page ends at the last panel's top (${max - top}px past it)`);
+    else assert.ok(Math.abs(max - top) <= 1, `${label}: the page ends exactly at the last panel's top (${max - top}px off)`);
     assert.equal(await page.evaluate(() => typeof bounceFinal), "undefined", `${label}: no script returns the panel`);
   };
   await expectFinalBounce(false);

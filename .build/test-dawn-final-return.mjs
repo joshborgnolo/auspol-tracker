@@ -15,6 +15,17 @@ const tpl = fs.readFileSync(path.join(ROOT, ".build/dawn/template.html"), "utf8"
 ok(tpl.includes(RULE), "the template ends the page at the last panel");
 ok(/\.sec\{[^}]*height:calc\(100lvh \+ var\(--ext\)\)/.test(tpl), "panels take their height from --ext, so the last panel is one screen tall");
 ok(/\.sec\{[^}]*padding:[^}]*var\(--ext\)\)/.test(tpl), "the strip is padding below the content, so the last panel's content box matches the others'");
+// The bounce rests where the page ends, so the page ends exactly at the panel's top in both toolbar states: the
+// panel is the live screen tall, and its foot padding takes the toolbar's current share so its content box is
+// the others' (svh based). The 2PP key's extra rows come out of that padding, not as extra height.
+const DVH = tpl.match(/@supports \(height:100dvh\)\{@media \(min-height:601px\)\{([\s\S]*?)\}\}/)?.[1] || "";
+ok(/main>section\.sec:last-child\{height:100dvh;min-height:100dvh;padding-bottom:calc\(12px \+ env\(safe-area-inset-bottom\) \+ 100dvh - 100svh - var\(--more,0px\)\)\}/.test(DVH), "the last panel is the live screen tall, its foot padding taking the toolbar's share");
+ok(/--more:25\.5px;height:100dvh/.test(DVH) && /--more:57px;height:100dvh/.test(DVH), "the 2PP panel's expanded key takes its rows from the padding, not from extra height");
+// content box: others lvh - (12 + safe + (lvh - svh)) = svh - 12 - safe; last dvh - (12 + safe + dvh - svh - more) = svh - 12 - safe + more
+for (const [lvh, svh, dvh] of [[844, 760, 760], [844, 760, 844], [844, 760, 802]]) {
+  const other = lvh - (12 + (lvh - svh)), last = dvh - (12 + dvh - svh);
+  ok(other === last, `content box matches the other panels at a ${dvh}px screen`);
+}
 const pages = ["index.html", ...fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, "index.html")) && !d.startsWith(".")).map((d) => `${d}/index.html`)];
 let panelled = 0;
 for (const f of pages) {
