@@ -50,8 +50,8 @@
   <link rel="preload" href="../../assets/js/explained.c41a0d59.js" as="script">
   <link rel="preload" href="../../assets/js/react.d949f1c3.js" as="script">
   <link rel="preload" href="../../assets/js/react-dom.35f4f974.js" as="script">
-  <link rel="preload" href="../../assets/js/data.2fb4efb1.js" as="script">
-  <link rel="preload" href="../../assets/js/data-late.998e4725.js" as="script">
+  <link rel="preload" href="../../assets/js/data.4f51f76b.js" as="script">
+  <link rel="preload" href="../../assets/js/data-late.be92ee8f.js" as="script">
   <link rel="preload" href="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.40793041.js" as="script">
   <link rel="preload" href="../../assets/js/np-project.78f73f18.js" as="script">
   <link rel="preload" href="../../assets/js/pv-agg.0e299c6f.js" as="script">
@@ -69,7 +69,7 @@
   <link rel="preload" href="../../assets/js/rd-panels.b2b8b9ed.js" as="script">
   <link rel="preload" href="../../assets/js/rd-polls.5e26564e.js" as="script">
   <link rel="preload" href="../../assets/js/rd-cycles.628fcb42.js" as="script">
-  <link rel="preload" href="../../assets/js/rd-allpolls.f4f18459.js" as="script">
+  <link rel="preload" href="../../assets/js/rd-allpolls.e950e5e2.js" as="script">
   <link rel="preload" href="../../assets/js/rd-public-opinion.876cdb54.js" as="script">
   <link rel="preload" href="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js" as="script">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"auspol tracker","alternateName":"auspoltracker.com","url":"https://auspoltracker.com/","description":"auspol tracker averages every published Australian federal opinion poll. As of 17 December 2026, the Coalition leads Labor 51.8–48.2 two-party preferred on implied preference flows (±1.3), from 207 polls by 13 pollsters. Primary votes, every poll, and the last thirty-two elections for comparison.","inLanguage":"en-AU","publisher":{"@type":"Organization","name":"auspol tracker","url":"https://auspoltracker.com/","logo":"https://auspoltracker.com/assets/favicon-192.png"}}</script>
@@ -6945,6 +6945,11 @@ body.rd .rd-ldg-grp.rd-ldg-grpw { column-gap: 14px; }
 body.rd .rd-ldg-pgrp .rd-ldg-li.lbl { display: inline-block; min-width: 13ch; }
 body.rd .rd-ldg-pgrp .rd-ldg-li em { display: inline-block; min-width: 4ch; }
 body.rd .rd-ldg-pgrp .rd-ldg-li b { display: inline-block; min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  body.rd .rd-ldg-nat { display: none; }
+  body.rd .rd-ldg-natcell > em { position: relative; }
+  body.rd .rd-ldg-natcell > em::after { content: "*"; position: absolute; right: 0; }
+}
 body.rd .rd-mrp-chart { display: block; width: 100%; min-width: 0; margin: 0; padding: 0; }
 body.rd .rd-mrp-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 body.rd .rd-mrp-bar { display: flex; width: 100%; height: 20px; gap: 2px; border-radius: 3px; overflow: hidden; background: var(--line-2); }
@@ -7269,15 +7274,15 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
        JSX) because the plain scripts define the window aliases the components
        rely on; it is not expressed here. -->
   <script>window.AP_INITIAL_TAB="cycles";</script>
-  <script>window.AP_CYCLE_SRC="/assets/cycle-source.5e552371.json";</script>
-  <script>window.AP_GROUP_HIST="/assets/group-history.7dabe80a.json";</script>
+  <script>window.AP_CYCLE_SRC="/assets/cycle-source.d5a48ac4.json";</script>
+  <script>window.AP_GROUP_HIST="/assets/group-history.589b2750.json";</script>
   <script>window.AP_ISSUES_HIST="/assets/issues-history.85ecce31.json";</script>
-  <script>window.AP_ONEOFF_SRC="/assets/oneoffs-source.35f79403.json";</script>
+  <script>window.AP_ONEOFF_SRC="/assets/oneoffs-source.ad843ec2.json";</script>
   <script src="../../assets/js/explained.c41a0d59.js"></script>
   <script src="../../assets/js/react.d949f1c3.js"></script>
   <script src="../../assets/js/react-dom.35f4f974.js"></script>
-  <script src="../../assets/js/data.2fb4efb1.js"></script>
-  <script src="../../assets/js/data-late.998e4725.js"></script>
+  <script src="../../assets/js/data.4f51f76b.js"></script>
+  <script src="../../assets/js/data-late.be92ee8f.js"></script>
   <script src="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.40793041.js"></script>
   <script src="../../assets/js/np-project.78f73f18.js"></script>
   <script src="../../assets/js/pv-agg.0e299c6f.js"></script>
@@ -7295,7 +7300,7 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
   <script src="../../assets/js/rd-panels.b2b8b9ed.js"></script>
   <script src="../../assets/js/rd-polls.5e26564e.js"></script>
   <script src="../../assets/js/rd-cycles.628fcb42.js"></script>
-  <script src="../../assets/js/rd-allpolls.f4f18459.js"></script>
+  <script src="../../assets/js/rd-allpolls.e950e5e2.js"></script>
   <script src="../../assets/js/rd-public-opinion.876cdb54.js"></script>
   <script src="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js"></script>
 

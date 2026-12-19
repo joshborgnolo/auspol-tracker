@@ -95,6 +95,21 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    taller than the screen scrolls freely inside it: a lazy swipe was spent on the blank strip at its foot.
    The panels clip with overflow:clip: hidden would make each a scroller, which keeps .snap to itself */
 .snap{position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+/* A page's last panel has no panel below it, so the page ends at its top: it is one screen tall, without the
+   strip below (--ext) that the other panels scroll through on the way to the next. A swipe down on it then meets
+   the end of the page, and Safari's own bounce brings it back, with nothing scripted to fight the flick. Its
+   content box is the same as the other panels' (the strip is padding below the content).
+   The bounce rests where the page ends, so the page has to end exactly at the panel's top whatever the toolbar is
+   doing: the panel is the live screen's height (dvh), and its foot padding takes up the toolbar's current share
+   (dvh less svh) so its content box stays the others' and the charts never stretch. A last panel sized to its
+   content (issues) still fills the screen at least, so its top can reach the top. The 2PP panel's expanded key
+   takes its extra rows from that padding rather than growing the panel, which would leave room below. */
+main>section.sec:last-child{--ext:0px}
+@supports (height:100dvh){@media (min-height:601px){
+  main>section.sec:last-child{height:100dvh;min-height:100dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom) + 100dvh - 100svh - var(--more,0px))}
+  main>#tpp:last-child:has(#cmp-ext[aria-checked="true"]),main>#tpp:last-child:has(#ext-key:not([hidden])){--more:25.5px;height:100dvh}
+  main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){--more:57px;height:100dvh}
+}}
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 .wash{position:absolute;inset:0}
@@ -1767,29 +1782,52 @@ function onScroll(){
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
-/* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
-   React only at the real end, and suspend native snap for one return so Safari cannot scroll it again. */
-const finalBounce={touches:0,returning:false};
-function bounceFinal(){
-  const last=$('main>#tpp:last-child');
-  if(!last)return;
-  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight;
-  if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
-  if(finalBounce.touches||finalBounce.returning||scrollY<max-2||!matchMedia('(pointer:coarse)').matches)return;
-  finalBounce.returning=true;
-  const snap=root.style.scrollSnapType;
-  root.style.scrollSnapType='none';
-  scrollTo({top,behavior:'auto'});
-  requestAnimationFrame(()=>{root.style.scrollSnapType=snap;finalBounce.returning=false});
-}
-addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
-addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});
-addEventListener('touchcancel',()=>{finalBounce.touches=0},{passive:true});
-addEventListener('scroll',bounceFinal,{passive:true});
 onScroll();tintTop(nav.classList.contains('over'));
-/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
-{let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
+/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then.
+   Only growth counts: the last panel follows the live screen (its height and foot padding move with Safari's
+   toolbar), and restarting the slide on each toolbar move flickered the bar between panels. Its foot padding
+   takes up exactly that movement, so leaving it out of the measure leaves only the content's height. */
+{let tall=0;const lastSec=$('main>section.sec:last-child');
+ const contentTall=()=>{const h=document.body.offsetHeight;if(!lastSec)return h;
+   return h-(lastSec.offsetHeight-lastSec.clientHeight)-(parseFloat(getComputedStyle(lastSec).paddingBottom)||0)};
+ new ResizeObserver(()=>{const h=Math.round(contentTall());if(Math.abs(h-tall)<1)return;tall=h;
   $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
+/* ?debug=scroll: a live readout of the page's size and the screen's, and a log of each change, for chasing a
+   stutter on a phone. Nothing runs without the flag. */
+if(/[?&]debug=scroll\b/.test(location.search)){
+  const box=document.createElement('div'),pre=document.createElement('pre'),btn=document.createElement('button');
+  box.style.cssText='position:fixed;left:4px;right:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:2147483647;max-height:46vh;overflow:hidden;background:rgba(0,0,0,.78);color:#9f9;font:10px/1.3 ui-monospace,Menlo,monospace;border-radius:6px;padding:4px 6px;pointer-events:none';
+  pre.style.cssText='margin:0;white-space:pre-wrap';
+  btn.textContent='Copy log';btn.style.cssText='position:absolute;top:4px;right:4px;pointer-events:auto;font:11px system-ui;padding:3px 8px;border-radius:4px;border:0;background:#fff;color:#000';
+  box.append(btn,pre);document.body.append(box);
+  const t0=performance.now(),log=[],all=[],last=()=>$('main>section.sec:last-child');
+  const vv=window.visualViewport;
+  const snap=()=>{const l=last(),de=document.documentElement;return{ih:innerHeight,vh:vv?Math.round(vv.height*10)/10:null,vt:vv?Math.round(vv.offsetTop*10)/10:null,
+    sy:Math.round(scrollY*10)/10,sh:de.scrollHeight,max:de.scrollHeight-innerHeight,lt:l?l.offsetTop:null,lh:l?l.offsetHeight:null,
+    pb:l?Math.round(parseFloat(getComputedStyle(l).paddingBottom)*10)/10:null}};
+  const note=m=>{const line=`${((performance.now()-t0)/1000).toFixed(2)} ${m}`;log.push(line);all.push(line);if(log.length>28)log.shift()};
+  let prev=snap(),touching=0,lastY=scrollY,dir=0,still=0,moved=false;
+  note('start '+JSON.stringify(prev));
+  addEventListener('resize',()=>note(`resize ih=${innerHeight}`));
+  if(vv){vv.addEventListener('resize',()=>note(`vv.resize h=${vv.height.toFixed(1)}`))}
+  addEventListener('touchstart',()=>{touching++;note(`touchstart sy=${scrollY.toFixed(1)}`)},{passive:true});
+  addEventListener('touchend',()=>{touching=Math.max(0,touching-1);note(`touchend sy=${scrollY.toFixed(1)}`)},{passive:true});
+  addEventListener('scrollend',()=>note(`scrollend sy=${scrollY.toFixed(1)}`));
+  {const l=last();if(l)new ResizeObserver(()=>note(`RO last h=${l.offsetHeight}`)).observe(l)}
+  new ResizeObserver(()=>note(`RO body h=${document.body.offsetHeight}`)).observe(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==='class'&&m.target===document.documentElement)note(`html.class=${document.documentElement.className}`)}}).observe(document.documentElement,{attributes:true});
+  btn.addEventListener('click',()=>{const txt=all.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Copy failed'})});
+  const tick=()=>{const n=snap(),ch=[];
+    for(const k of ['ih','vh','vt','sh','max','lt','lh','pb'])if(n[k]!==prev[k])ch.push(`${k} ${prev[k]}→${n[k]}`);
+    if(ch.length)note(ch.join(' ')+` sy=${n.sy}`);
+    const dy=scrollY-lastY;
+    if(dy){moved=true;still=0;const d=Math.sign(dy);if(!touching&&dir&&d!==dir)note(`flip ${dir>0?'down→up':'up→down'} sy=${n.sy} max=${n.max}`);dir=d}
+    else if(moved&&++still===10){moved=false;dir=0;const l=last();note(`rest sy=${n.sy} max=${n.max}`+(l?` lastTop=${l.offsetTop} off=${(scrollY-l.offsetTop).toFixed(1)}`:''))}
+    lastY=scrollY;prev=n;
+    pre.textContent=`ih ${n.ih}  vv ${n.vh} (top ${n.vt})  sy ${n.sy}\nscrollH ${n.sh}  max ${n.max}  last top ${n.lt} h ${n.lh} pb ${n.pb}  max−top ${n.lt==null?'':n.max-n.lt}\n`+log.join('\n');
+    requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());

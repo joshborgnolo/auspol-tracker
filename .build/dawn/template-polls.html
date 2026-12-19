@@ -426,9 +426,106 @@ function fillCycles(){
   cycleSelect.value=CYCLE;cycleWording();
 }
 function cycleSourceYear(id){return id;}
+/* one poll, one record. A past term's polls arrive as separate facet lists (voting intention, leaders,
+   direction, demographic cuts), so a wave's fieldwork, release, sample and links lived only on whichever list
+   recorded them. Every row of a wave now reads one merged record: a wave is a house (under its aliases) and a
+   fieldwork end, and a facet row dated inside exactly one of the house's voting-intention fieldworks joins that
+   wave too. A row whose own fieldwork start contradicts the wave's is a different survey ending the same day
+   (Roy Morgan's confidence rating, a pooled quarter's demographic cut) and stays its own record. A facet that
+   states its own sample or publication date keeps it: a wave's leader ratings can be printed the day after its
+   voting intention, or on a different base; those differences are listed on rows.differ. */
+const WAVE_META=['c','pub','fieldStart','fieldEnd','releaseUrl','methodUrl','methodMode','methodSampling','methodWeighting',
+  'methodTier','methodModeTier','methodSamplingTier','methodWeightingTier','n','se','b','ns'];
+/* the same survey, recorded on different days by its two lists. Each pair was checked against the pollster's
+   own release or the paper that printed it. wave: a Morgan Gallup poll of one weekend whose voting
+   intention is dated by its Saturday and its leader ratings by its Sunday; the facet takes the wave's start and
+   keeps its own end, and the two ends are listed on rows.differ. (The two-weekend Morgan Gallup polls of 1975-92
+   now carry their printed second weekend as their end, so their leader ratings join them by date.) fieldwork: a facet dated by the
+   day it was published (Newspoll, Ipsos, Nielsen, Essential's weekly report, the Age Poll) reads the poll's
+   fieldwork. own: one sample whose lists record different days (the same stated sample, or the same printed
+   figures): each row keeps its own dates and shares everything else. Read as mode > house > facet > "row>poll". */
+const NEAR_WAVES={"wave":{"Roy Morgan":{"lead":"1991-11-24>1991-11-23 1991-12-01>1991-11-30 1992-03-01>1992-02-29"}},"own":{"Saulwick":{"lead":"1986-03-02>1986-02-28 1989-12-05>1989-12-06 1990-10-30>1990-10-31 1990-12-04>1990-12-06"},"AGB McNair":{"lead":"1992-01-09>1992-01-06 1992-06-15>1992-06-17 1994-07-03>1994-07-06"},"Roy Morgan":{"dir":"2013-04-21>2013-04-22 2013-12-15>2013-12-16 2014-01-12>2014-01-13 2014-01-26>2014-01-28 2014-03-23>2014-03-25 2014-04-06>2014-04-07 2014-04-20>2014-04-22 2014-06-29>2014-06-30 2014-10-19>2014-10-20 2014-11-16>2014-11-17 2015-01-11>2015-01-12 2015-05-03>2015-05-04 2015-05-17>2015-05-18"},"Essential":{"dir":"2022-04-19>2022-04-20"},"Resolve":{"dem":"2023-07-15>2023-07-16 2023-09-09>2023-09-10 2024-02-24>2024-02-25 2024-10-05>2024-10-06 2025-04-13>2025-04-14"},"YouGov":{"dem":"2024-03-06>2024-03-05"}},"fieldwork":{"Saulwick":{"lead":"1988-11-05>1988-11-02 1990-08-04>1990-08-02 1990-09-08>1990-09-06 1991-03-09>1991-03-06 1993-09-04>1993-09-01 1994-09-02>1994-08-31"},"Nielsen":{"lead":"2013-04-14>2013-04-13"},"Newspoll":{"lead":"2015-05-05>2015-05-04 2015-07-06>2015-07-05 2016-03-21>2016-03-20 2016-09-27>2016-09-25 2017-06-19>2017-06-18 2017-07-10>2017-07-09 2017-07-24>2017-07-23 2017-08-07>2017-08-06 2017-08-21>2017-08-20 2017-09-04>2017-09-02 2017-09-25>2017-09-24 2017-10-16>2017-10-15 2017-10-30>2017-10-29 2018-02-04>2018-02-03 2018-05-28>2018-05-27 2018-06-18>2018-06-17 2018-07-16>2018-07-15 2018-10-15>2018-10-13 2019-01-28>2019-01-27 2020-04-05>2020-04-03 2022-04-18>2022-04-17"},"Ipsos":{"lead":"2017-05-12>2017-05-11 2018-07-21>2018-07-20 2019-02-17>2019-02-15 2025-05-02>2025-05-01"},"Essential":{"lead":"2018-09-10>2018-09-09 2018-09-24>2018-09-23 2020-12-15>2020-12-14 2021-03-16>2021-03-15"}}};
+/* facet rows printed from part of a wave's sample, kept as their own record: Morgan's 17 Nov 1990 leader ratings
+   are the second weekend alone ("rows are explicitly for the second weekend", Canberra Times 1 Dec 1990). */
+const PART_WAVES={'Roy Morgan':{lead:'1990-11-17'}};
+function coupleWaves(rows,alias={},span=null){
+  const isVi=r=>!!(r.p&&Object.values(r.p).some(v=>v!=null)),startOf=r=>r.start||r.fieldStart||null,
+    houseOf=h=>alias[h]||h,byHouse=new Map(),coupled=new Map(),apart=[],differ=[],nearMode=new Map(),
+    facetOf=r=>r.dir?'dir':r.ap||r.ppms?.length?'lead':r.dem?'dem':null;
+  for(const r of rows){if(r.conf||!r.h)continue;const h=houseOf(r.h);if(!byHouse.has(h))byHouse.set(h,[]);byHouse.get(h).push(r)}
+  const join=(r,a)=>{if(!coupled.has(a))coupled.set(a,[a]);if(r!==a&&!coupled.get(a).includes(r))coupled.get(a).push(r)};
+  for(const rs of byHouse.values()){
+    const vi=rs.filter(isVi),lone=new Map();
+    for(const r of rs){
+      if(isVi(r))continue;
+      if((PART_WAVES[houseOf(r.h)]?.[facetOf(r)]||'').split(' ').includes(r.d))continue;
+      let m=vi.filter(v=>v.d===r.d);
+      /* otherwise the fieldworks must overlap with nothing stated against it: a date-only row dated inside one
+         fieldwork, a fieldwork that holds a date-only poll's date, or two stating the same start whose ends are
+         recorded up to two days apart (listed on rows.differ). Two stated, different starts are two surveys. */
+      if(!m.length)m=vi.filter(v=>{const rs=startOf(r),vs=startOf(v);
+        return rs&&vs?rs===vs&&Math.abs(Date.parse(v.d)-Date.parse(r.d))<=2*864e5:rs?rs<=v.d&&v.d<=r.d:vs?vs<=r.d&&r.d<=v.d:false});
+      if(m.length!==1){if(!m.length){const key=r.d;if(!lone.has(key))lone.set(key,[]);lone.get(key).push(r)}continue}
+      const a=m[0];
+      if(startOf(r)&&startOf(a)&&startOf(r)!==startOf(a)){apart.push([r,a]);continue}
+      /* a report printed before the poll's fieldwork ended is of an earlier wave: a row dated by the week it
+         was published (Morgan's preferred-PM report of 24 Jul 1991) can fall inside a later wave's fieldwork (unless the poll itself is printed before its recorded end: then its end is wrong) */
+      if(r.pub&&String(r.pub).slice(0,10)<a.d&&!(a.pub&&String(a.pub).slice(0,10)<a.d)){apart.push([r,a]);continue}
+      join(r,a);
+    }
+    /* facet rows with no voting intention that share a house and a date are one wave among themselves */
+    for(const group of lone.values()){
+      if(group.length<2)continue;
+      const a=group.slice().sort((x,y)=>WAVE_META.filter(f=>y[f]!=null).length-WAVE_META.filter(f=>x[f]!=null).length)[0];
+      for(const r of group){
+        if(r===a)continue;
+        if(startOf(r)&&startOf(a)&&startOf(r)!==startOf(a)){apart.push([r,a]);continue}
+        join(r,a);
+      }
+    }
+  }
+  for(const [mode,houses] of Object.entries(NEAR_WAVES))for(const [house,facets] of Object.entries(houses)){
+    const rs=byHouse.get(house)||[];
+    for(const [facet,pairs] of Object.entries(facets))for(const pair of pairs.split(' ')){
+      const [d,vd]=pair.split('>'),r=rs.filter(x=>!isVi(x)&&x.d===d&&facetOf(x)===facet),a=rs.filter(x=>isVi(x)&&x.d===vd);
+      if(r.length!==1||a.length!==1||[...coupled.values()].some(m=>m.includes(r[0])))continue;
+      nearMode.set(r[0],mode);join(r[0],a[0]);
+    }
+  }
+  for(const [a,members] of coupled){
+    const dated=r=>nearMode.get(r)!=='own',merged={},links=[],sources=[],
+      start=startOf(a)||members.filter(dated).map(startOf).find(Boolean)||null;
+    for(const f of WAVE_META)for(const r of members)if(r[f]!=null&&(dated(r)||(f!=='fieldStart'&&f!=='fieldEnd'))){merged[f]=r[f];break}
+    for(const r of members){
+      for(const l of r.links||[])if(l.href&&!links.some(x=>x.href===l.href))links.push(l);
+      for(const x of r.sources||[])if(!sources.some(y=>y.url===x.url&&y.label===x.label))sources.push(x);
+    }
+    for(const r of members){
+      for(const f of ['n','pub'])if(r[f]!=null&&merged[f]!=null&&String(r[f])!==String(merged[f]))differ.push({wave:a.k,row:r.k,field:f,own:r[f],wave_value:merged[f]});
+      const mode=nearMode.get(r);
+      for(const f of WAVE_META)if(r[f]==null&&merged[f]!=null&&(mode!=='own'||(f!=='fieldStart'&&f!=='fieldEnd')))r[f]=merged[f];
+      if(mode)r.waveMode=mode;
+      if(mode==='own'){if(r.d!==a.d)differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d})}
+      else if(mode==='wave'){
+        if(!startOf(r)&&start){r.start=start;if(r.fieldStart==null)r.fieldStart=start}
+        differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d});r.fieldEnd=r.fieldEnd||r.d;
+        if(r.f==null)r.f=start&&span?span(start,r.d):null;
+      }else{
+        if(!startOf(r)&&start){r.start=start;if(r.fieldStart==null)r.fieldStart=start}
+        if(r.d!==a.d){if(!mode&&r.start&&r.start===start)differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d});r.fieldEnd=mode?a.d:r.fieldEnd||a.d}
+        if(r.f==null)r.f=start&&span?span(start,a.d):a.f??null;
+      }
+      if(links.length)r.links=links.slice();
+      if(sources.length)r.sources=sources.slice();
+      r.wave=a.k;
+    }
+  }
+  rows.apart=apart;rows.differ=differ;
+  return rows;
+}
 function mapHistory(source,cycle){
   const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
-    houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
+    houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan','Morgan Gallup':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
     waveKey=(house,date)=>(houseAlias[house]||house)+'|'+date,
     fieldSpan=(start,end)=>{
       if(!start)return null;
@@ -529,7 +626,7 @@ function mapHistory(source,cycle){
         if(Object.keys(values).length===1){const [group,v]=Object.entries(values)[0];Object.assign(groups,{name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:PK.map(k=>v[k].g)}]})}
         dem[dim]=groups;
       }
-      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,
+      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,...(w.start?{start:w.start}:{}),
         ...(links.length?{links}:{}),
         f:fieldSpan(start,w.date),n:w.sample,pub:w.published??meta?.pub??null,
         ...(w.sources.length?{sources:w.sources}:{}),
@@ -537,7 +634,10 @@ function mapHistory(source,cycle){
         dem,cycle:cycleYear});
     }
   }
-  return rows;
+  /* one name per house across terms: the 2022-25 term filed YouGov's seat model as "YouGov MRP", the current
+     term as "YouGov (MRP)", the form every MRP takes here (and the one the MRP sample rule reads) */
+  for(const r of rows)if(r.h==='YouGov MRP')r.h='YouGov (MRP)';
+  return coupleWaves(rows,houseAlias,fieldSpan);
 }
 const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY):HISTORY;
 
@@ -681,7 +781,8 @@ const leaderDefs=p=>{
 const ppmShape=s=>{
   if(!s)return null;
   const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);
-  return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ')),colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null;
+  const lab=ks.length>2?'three-way PPM':s.label==='Two-PM preferred'?'two-PM preferred':s.label||ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ');
+  return ks.length?{ks,s,lab,colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null;
 };
 const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s,t=CYCLE_TERMS.find(t=>t.year===p.cycle)||{};return {ks:['PM','Opposition'],s,lab:null,history:true,colors:[t.gov||'alp',t.opp||'lnp']}}
   return ppmShape((p.ppms&&p.ppms[0])||p.ppm)};
@@ -733,15 +834,15 @@ const FACETS={
     cols:()=>{
       const approvals=leaderDefs().filter(([,,,kind])=>kind==='approval').map(([k,label])=>approvalLabel(k,label));
       const favs=leaderDefs().filter(([,,,kind])=>kind==='fav').map(([,label])=>label);
-      return ['Preferred PM',...approvals,...(compact.matches&&hasPpm2()?['Two-PM preferred']:[]),...favs];
+      return ['Preferred PM',...approvals,...favs,...(compact.matches&&hasPpm2()?['Two-PM preferred']:[])];
     },
     fig:p=>{
       const two=ppm2Of(p);
       const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}${!compact.matches&&two&&heading?`<span class="ppm-secondary">${ppmFig(two)}</span>`:''}</span>`;
       const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
-        cls=kind==='fav'?` rating-fav fav-col-${(two?2:1)+i}`:'';
+        cls=kind==='fav'?` rating-fav fav-col-${i+1}`:'';
         return `<span class="f${cls}"><i>${kind==='approval'?approvalLabel(k,nm):nm}</i>${compact.matches?main:readout(main)}</span>`});
-      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[]),...netFigs('fav')];
+      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...netFigs('fav'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[])];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
@@ -895,9 +996,8 @@ function measureSortValue(p,index){
   }
   if(F==='leaders'){
     if(index===0){const pp=ppmOf(p);return pp?(pp.history?pp.s.PM:pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const n=leaderDefs(p).length/2,with2=compact.matches&&hasPpm2()?1:0;
-    if(with2&&index===n+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const def=leaderDefs(p)[index-1-(index>n?with2:0)];return def?netOf(p,def[0],def[3])?.v:null;
+    if(compact.matches&&hasPpm2()&&index===leaderDefs(p).length+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
+    const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
   if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;
@@ -1109,7 +1209,7 @@ function detail(p){
     const readings=ranges(p).map(([shares,label])=>'<p><b>'+esc(label)+'</b> · '+Object.entries(shares).map(([k,v])=>{const ci=considerationInterval(p,v,shares);return esc(names[k]||k)+' '+num(v)+'%'+(ci?' ('+ci+'%)':'')}).join(', ')+'.</p>').join('');
     sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
   }
-  const first=F==='seats'?null:sec.shift();
+  const first=sec.shift();
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
   const historyNote=p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'';

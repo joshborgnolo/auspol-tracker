@@ -1,0 +1,127 @@
+Methodology Statement
+
+  Research company                                        DemosAU
+
+  Client commissioning the research                       Conducted in association with Capital Brief
+
+  Fieldwork dates                                         13 October - 2 December 2026
+
+  Mode of data collection                                 Internet panels
+
+  Target population                                       Australians 18+ eligible to vote at elections
+
+  Sample size                                             7,874
+
+  Is voting intention published?                          Yes, in this report
+
+  Effective sample size after weighting applied           n/a for MRP
+
+  Margin of error associated with effective sample size   n/a for MRP (approx. +/- 5% for MRP seat estimates).
+
+  Variables used in weighting                             Age, gender, education, income, state, region, 2025 Federal Election vote, Christianity.
+
+  Weighting method used                                   Multilevel Regression and Post-stratification
+
+  Full question text, responses categories and            See Page 2
+  randomisation
+
+  Source of sample                                        Internet panels (100%)
+
+  Positioning of voting intention questions in            Federal voting intention was first substantive question after demographic questions.
+  questionnaire?
+
+  How were undecided voters handled?                      Initial undecided voters were asked a leaner question. Remaining undecided voters were excluded from final totals.
+
+  2PP calculation method                                  See Pages 3 - 5
+
+
+
+
+                                                                                                                                                                               1
+Questions in this Poll
+
+  Q.If a Federal Election was held today, which one of the following would you vote for?
+  Answers randomly listed except DK kept last
+  Labor (with Anthony Albanese as Leader)
+  Liberal National Coalition (with Angus Taylor as Leader)
+  The Greens (with David Shoebridge as Leader)
+  One Nation (with Pauline Hanson as Leader)
+  Any Other Candidate
+  Don't Know
+
+  If respondent chose Don’t Know they were asked
+  Q. Being undecided, which of the following would you have even a slight leaning towards?
+  Answers as above
+
+  If a respondent was not undecided after the 2 voting intention questions they were asked
+
+  Q. If a federal election for the House of Representatives was held tomorrow, and the following were on the
+  ballot in your electorate, how would you vote? Please number the options from 1 to 5 in order of your
+  preference.
+  Answers as above randomly listed with don’t know not offered.
+A Note on Preferences
+ The Victorian State Election results indicated two trends relating to preferences that required updating in the preference
+ methodology of the DemosAU MRP model;
+
+ 1. In the current fragmented party environment, a full preference simulation was needed to accurately handle the
+    chances of victory for lower polling candidates.
+ 2. Last election assumptions about non-ONP preference flows, especially those of the Greens to Labor did not necessarily
+    hold in the current environment.
+
+ Therefore, we have upgraded the DemosAU MRP preference methodology from a static 3CP->2CP model to a simulated
+ full preference distribution to include all 5 party groups.
+
+ Simulated Distribution of Preferences
+ The model simulates a full distribution of preferences in each of the 150 seats, using a fitted model which is based on the
+ major nation-wide DemosAU respondent allocated preference flows and 2025 federal election preference distribution
+ data for every seat.
+
+ Each seat's count includes Labor, the Coalition, the Greens, One Nation and Others, plus any independent or minor-party
+ candidate who polled over 10% at the 2025 election. That candidate's vote is taken out of the MRP's Others share in
+ proportion to their 2025 share of it. Others are always excluded first.
+
+ Each party's voters have a fitted ranking of the other candidates, estimated from the 2025 distribution of preferences and
+ two-candidate preferred flows in every seat, with electorate variation. When a candidate is excluded, their votes are
+ shared among the candidates still in the count according to that ranking. The model tracks where every vote started, so
+ votes passed on a second time still follow their original party's preferences.
+
+ The full preference distribution is set out in the MRP Dashboard plus also a list of eliminated candidates preference flows to
+ the final 2 candidates. As the result is expressed in rounded full percentages, candidates who are eliminated on equal
+A Note on Preferences
+ rounded percentages are done so as the lowest polling candidates on an unrounded basis.
+
+ Nation-wide respondent allocated preference flows
+ To ensure the simulated preference distributions reflect current trends, the preference model is fitted to the major
+ nation-wide respondent allocated preference flows obtained by DemosAU in all three pairings of the largest polling
+ parties; Labor, Coalition and One Nation.
+
+ Given the Victorian election result and the apparent fall in preference flows to Labor, we have abandoned applying last
+ election preference flows from the Greens and Others between Labor and the Coalition. All nation-wide preference flows
+ between the three largest parties are now informed by respondent allocated preferences. The nation-wide flows used for
+ the 2026 Q4 MRP are as follows;
+
+ ALP vs L/NP
+ (nation-wide, adjusted in each electorate for its 2025 difference from the nation-wide flow):
+ Grn 85-15 ALP, ON 85-15 L/NP, Oth 55-45 L/NP
+
+ ALP vs ONP
+ Inner Metro: L/NP 56-44 ON, Grn 93-7 ALP, Oth 73-27 ALP
+ Outer Metro: L/NP 66-34 ON, Grn 82-18 ALP, Oth 64-36 ALP
+ Regional/Rural: L/NP 66-34 ON, Grn 82-18 ALP, Oth 53-47 ALP
+
+ L/NP vs ONP
+ Inner Metro: ALP 86-14 L/NP, Grn 89-11 L/NP, Oth 68-32 L/NP
+ Outer Metro: ALP 81-19 L/NP, Grn 85-15 L/NP, Oth 66-34 L/NP
+ Regional/Rural: ALP 82-18 L/NP, Grn 89-11 L/NP, Oth 66-34 L/NP
+A Note on Preferences
+ Probability Estimates
+ By including all candidates in the preference distribution, and incorporating variances of preference flows, this has
+ significantly widened the seat ranges obtained from 20,000 simulation Monte Carlo analysis.
+
+ The 20,000 simulation Monte Carlo analysis incorporates the following sources of variance.
+
+ •   primary votes from the MRP regressions' uncertainty
+ •   national preference-flow error shared by all seats
+ •   seat-level flow errors sized from how much flows varied between seats in 2025
+ •   uncertainty in each independent's share of the Others vote.
+

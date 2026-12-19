@@ -12,6 +12,8 @@ const mrp = data.polls.find((p) => p.h === "RedBridge/Accent (MRP)" && p.d === "
 assert.ok(mrp, "the median RedBridge MRP is available as a fixture");
 const olderMRP = data.polls.find((p) => p.h === "DemosAU (MRP)" && p.d === "2025-11-11");
 assert.ok(olderMRP, "November DemosAU's MRP is available as a fixture");
+const q4MRP = data.polls.find((p) => p.h === "DemosAU (MRP)" && p.d === "2026-12-02");
+assert.ok(q4MRP, "Q4 DemosAU's full projection and ranges are available as fixtures");
 const rangeOnly = data.polls.find((p) => p.h === "DemosAU" && p.d === "2026-10-26");
 assert.ok(rangeOnly?.seats?.rangeOnly, "the reported range-only DemosAU report is present");
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
@@ -124,8 +126,32 @@ try {
     if (!row) throw new Error("DemosAU report not in Seats facet");
     row.querySelector("button.expand").click();
   }, rangeOnly.k);
-  const ledger = await facetPage.evaluate(() => [...document.querySelectorAll(".det details summary")].filter((el) => el.textContent === "Seats").length);
-  assert.equal(ledger, 1, "the opened poll carries one dedicated Seats ledger section");
+  const ledger = await facetPage.evaluate((key) => document.querySelectorAll(`#d-${key} .seat-chart`).length, rangeOnly.k);
+  assert.equal(ledger, 1, "the opened poll carries one dedicated Seats chart, wherever its facet puts it");
+  await facetPage.evaluate((house) => {
+    const select = document.getElementById("house");
+    select.value = house;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }, q4MRP.h);
+  await facetPage.evaluate((key) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((el) => el.dataset.poll === key);
+    if (!row) throw new Error("Q4 DemosAU MRP row not found in Seats facet");
+    row.querySelector("button.expand").click();
+  }, q4MRP.k);
+  const activeLedger = await facetPage.evaluate((key) => {
+    const detail = document.querySelector(`#d-${key} .det`);
+    return {
+      firstClass: detail.firstElementChild?.className || "",
+      firstDisplay: getComputedStyle(detail.firstElementChild).display,
+      nestedCharts: detail.querySelectorAll("details .seat-chart").length,
+      ranges: [...detail.querySelectorAll(".seat-count small")].map((el) => el.textContent),
+    };
+  }, q4MRP.k);
+  assert.equal(activeLedger.firstClass, "seat-chart", "Seats leads its own expanded ledger instead of hiding in a fold");
+  assert.notEqual(activeLedger.firstDisplay, "none", "the active seat chart is visible without opening another section");
+  assert.equal(activeLedger.nestedCharts, 0, "the first visible chart creates no duplicate Seats ledger section");
+  const expectedRanges = ["47–70", "43–75", "10–37", "0–4", "6–13"];
+  assert.ok(expectedRanges.every((range) => activeLedger.ranges.includes(range)), "Q4's published ranges stay beneath their central seats in the first block");
   for (const width of [1280, 390]) {
     await facetPage.setViewport({ width, height: 900 });
     await facetPage.$eval("#intervals", (el) => { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); });

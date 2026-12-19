@@ -7,7 +7,7 @@
 
    Run: node .build/test-demosau-trends.mjs */
 import assert from "node:assert";
-import { loadTrends, pollOf, trendDims, trendSwitches, octRowOf, gateTrends, TREND_GROUPS, PV_FROM, DA_ALL, parseInteractive, loadInteractive, interactiveDims, interactiveFacts, interactiveApproval } from "./demosau-trends.mjs";
+import { loadTrends, pollOf, trendDims, trendSwitches, octRowOf, gateTrends, TREND_GROUPS, PV_FROM, DA_ALL, parseInteractive, loadInteractive, interactiveDims, interactiveFacts, interactiveApproval, parseMrpInteractive, loadMrpInteractive } from "./demosau-trends.mjs";
 import { dimsProblem, totalProblem } from "./crosstab-parse.mjs";
 
 const data = await loadTrends();
@@ -113,5 +113,30 @@ assert.throws(() => interactiveApproval(parseInteractive(missingRating)), /opp a
 const wrongSum = structuredClone(interactive.data);
 wrongSum.results.ppl3.total[1] -= 2;
 assert.throws(() => interactiveApproval(parseInteractive(wrongSum)), /han sums to 98, not ~100/);
+
+// -- the Q4 national MRP: native totals, all 150 seats and 95% ranges ----
+const mrpUrl = "https://demosau.com/wp-content/uploads/DemosAU/National-MRP-Q4-2026.html";
+const mrp = await loadMrpInteractive(mrpUrl);
+eq(mrp.wave, "q4");
+eq(mrp.national, { ALP: 25, LNP: 24, GRN: 13, ONP: 26, OTH: 12 });
+eq(mrp.survey, { simulations: 20000, respondents: 7874 });
+assert.equal(mrp.data.seats.length, 150);
+assert.equal(new Set(mrp.data.seats.map((s) => s.name)).size, 150);
+eq(Object.fromEntries(mrp.data.tally.filter((r) => ["ALP", "LNP", "ONP", "GRN", "OTH"].includes(r.party)).map((r) => [r.party, r.seats])),
+  { ALP: 63, LNP: 58, GRN: 1, ONP: 20, OTH: 8 });
+eq(Object.fromEntries(mrp.data.ranges.map((r) => [r.group, r.now])), {
+  ALP: [47, 70], LNP: [43, 75], LIB: [34, 60], NAT: [7, 16], GRN: [0, 4], ONP: [10, 37], OTH: [6, 13],
+});
+eq((await loadMrpInteractive(mrpUrl)).data, mrp.data, "the committed MRP cache reproduces the source without a network call");
+assert.throws(() => parseMrpInteractive("not an MRP dashboard"), /expected one poll-data block/);
+const shortSeats = structuredClone(mrp.data);
+shortSeats.seats.pop();
+assert.throws(() => parseMrpInteractive(shortSeats), /not 150 uniquely named electorates/);
+const movedNational = structuredClone(mrp.data);
+movedNational.national.at(-1).values.ALP += 2;
+assert.throws(() => parseMrpInteractive(movedNational), /national q4 does not sum to 100/);
+const badRange = structuredClone(mrp.data);
+badRange.ranges.find((r) => r.group === "ALP").now = [70, 80];
+assert.throws(() => parseMrpInteractive(badRange), /invalid ALP 95% range/);
 
 console.log("all demosau-trends checks pass");

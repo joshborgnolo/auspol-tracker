@@ -7,13 +7,13 @@
      that region's printed cells, and a press never moves the line's box
      (same width/height at every step); the groups share fixed slots (13ch
      labels, 4ch party tags, 2ch figures) so wrapped rows read as columns, and
-     the nationwide One Nation flow closes the line label-first like the
-     other groups;
+     the nationwide cohort flows close the line label-first like the other
+     groups (Q4 prints Greens, One Nation and Others);
    - the Preference flows ledger (rebuilt 2026-10-13, design B: one contest
      per tab) carries DemosAU's MRP readings as hollow triangles standing
      apart from RedBridge/Accent's line: the Labor v Coalition tab's One
-     Nation row one per filed MRP (the report's printed national One Nation
-     reading), every row of the Labor v One Nation tab one per MRP in the
+     Nation row one per filed MRP, with Q4 adding one Greens and one Others
+     reading, every row of the Labor v One Nation tab one per MRP in the
      group's colour (the site's all-regions weighting of the printed
      regional tables, flowForced demosOn), and the key names the shape.
      The triangles ride each window's TRUE midpoint (payload xm, fractional
@@ -53,10 +53,11 @@ for (const w of [1440, 1024, 768, 390]) {
   const keyOn = await page.evaluate(() => { const k = document.querySelector("#flow-drift .rd-fx-key .rd-fx-keydm"); return !!k && k.parentElement.textContent.includes("DemosAU MRP"); });
   await tabTo(0);
   const co = await rowsOf();
-  const nOn = await page.evaluate(() => window.AUSPOL.flowForced.demosOn.length);
+  const { nOn, nDemos } = await page.evaluate(() => ({ nOn: window.AUSPOL.flowForced.demosOn.length, nDemos: window.AUSPOL.flowForced.demos.length }));
   check(on.length === 3 && on.every((r) => r.tris.length === nOn), "Labor v One Nation: one hollow DemosAU triangle per filed MRP on every row (" + on.map((r) => r.tris.length) + ")");
   check(on.every((r, i) => r.tris.every((t) => t.cls === ["lnp", "grn", "oth"][i])), "the triangles ride each group's own colour");
-  check(co[1] && co[1].tris.length === 3 && co[0].tris.length === 0 && co[2].tris.length === 0, "Labor v Coalition: DemosAU's three national One Nation readings, on the One Nation row alone");
+  check(co[1] && co[1].tris.length === nDemos && co[0].tris.length === 1 && co[2].tris.length === 1,
+    `Labor v Coalition: ${nDemos} national One Nation readings, plus Q4's one Greens and one Others reading`);
   check(keyOn, "the key names the triangle as DemosAU's MRP (the weighting caveat rides the tips and the note)");
   if (w === 1440) {
     /* the triangles sit at the window's TRUE midpoint, the one mark off the
@@ -101,12 +102,12 @@ for (const w of [1440, 1024, 768, 390]) {
     await el.screenshot({ path: path.join(SHOT, `fx-${w}.png`) });
   }
   const opened = await page.evaluate(() => {
-    const k = window.AP.pollRowKey({ pollster: "DemosAU (MRP)", released: "2026-09-19" });
+    const k = window.AP.pollRowKey({ pollster: "DemosAU (MRP)", released: "2026-12-02" });
     if (!k) return false;
     window.AP.openPoll(k, "twopp", "probe");
     return true;
   });
-  check(opened, "opened the Aug–Sep MRP");
+  check(opened, "opened the Q4 MRP");
   await wait(1200);
   const steps = [];
   for (let i = 0; i < 5; i++) {
@@ -130,9 +131,26 @@ for (const w of [1440, 1024, 768, 390]) {
   if (steps.every(Boolean)) {
     console.log("   " + steps.map((s) => s.region + ": " + s.text).join("\n   "));
     check(steps.map((s) => s.region).join(">") === "All regions>Inner metro>Outer metro>Regional>All regions", "opens on All regions, cycles the three regions and wraps");
-    check(/to ALP v L\/NP ON 18, nationwide/.test(steps[0].text), "the nationwide One Nation flow closes the line, label first, comma hugging the figure");
+    check(w <= 760 ? /to ALP v L\/NP/.test(steps[0].text)
+      : /to ALP v L\/NP GRN 85, nationwide ON 15, nationwide OTH 45, nationwide/.test(steps[0].text),
+      "all three nationwide Labor-v-Coalition flows close the line, with the wide-screen suffix");
+    if (w <= 760) {
+      const nat = await page.evaluate(() => [...document.querySelectorAll(".rd-ldg-natcell")].map((el) => ({
+        party: el.querySelector("em").textContent, value: el.querySelector("b").textContent,
+        marker: getComputedStyle(el.querySelector("em"), "::after").content,
+        title: el.title, suffix: getComputedStyle(el.querySelector(".rd-ldg-nat")).display,
+      })));
+      console.log("   phone nationwide " + JSON.stringify(nat));
+      check(JSON.stringify(nat.map((x) => [x.party, x.value, x.marker, x.title, x.suffix])) === JSON.stringify([
+        ["GRN", "85", '"*"', "Nationwide respondent-allocated flow", "none"],
+        ["ON", "15", '"*"', "Nationwide respondent-allocated flow", "none"],
+        ["OTH", "45", '"*"', "Nationwide respondent-allocated flow", "none"],
+      ]), "phone keeps the three figures with an accessible compact nationwide marker");
+    }
+    check(/to ALP v ON L\/NP 37 GRN 86 OTH 61/.test(steps[0].text) && /to L\/NP v ON ALP 83 GRN 88 OTH 67/.test(steps[0].text),
+      "Q4's all-region weighted flows come from its own location tables");
     check(steps.every((s) => s.w === steps[0].w && s.h === steps[0].h && s.bw === steps[0].bw), "line and chip hold their size");
-    check(/L\/NP 48/.test(steps[1].text) && /L\/NP 37/.test(steps[2].text) && /L\/NP 30/.test(steps[3].text), "regional cells read through");
+    check(/L\/NP 44/.test(steps[1].text) && /L\/NP 34/.test(steps[2].text) && /L\/NP 34/.test(steps[3].text), "regional cells read through");
     /* digits in columns: groups flush with the line's left edge are wrapped
        rows; their figure columns must share x across those rows */
     const cols = await page.evaluate(() => {

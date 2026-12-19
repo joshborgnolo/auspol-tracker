@@ -54,7 +54,7 @@ stable({ 1975: { demographics: { sets: {
 
 const base = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
 const template = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
-const mapper = template.slice(template.indexOf("function mapHistory("), template.indexOf("const archiveRows="));
+const mapper = template.slice(template.indexOf("const WAVE_META="), template.indexOf("const archiveRows="));
 const mapped = vm.runInNewContext(`
   const PK=["alp","lnp","grn","onp","oth"],MONF=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fday=iso=>iso,cycleSourceYear=id=>id;
   ${mapper}

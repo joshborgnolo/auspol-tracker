@@ -1911,7 +1911,7 @@ function RdApDetail({
       className: "rd-apd-k"
     }, "Printed"), React.createElement("span", null, raw.length, " groups across ", rdNumWord(nCuts), " breakdown", nCuts === 1 ? "" : "s", ", ", p.grp.r === "measured from the charts" ? "read off its charts to the nearest point" : "from its own table", "."), React.createElement("span", {
       className: "rd-apd-k"
-    }, "In Who votes for whom"), p.grp.x === "reuse" ? React.createElement("span", null, "None of its groups joins the pooled figures: its fieldwork contains ", p.pollster.replace(/ \(MRP\)$/, ""), "\u2019s own regular polls, whose groups already count, and it is taken to reuse their respondents.") : React.createElement("span", null, pooled.length ? React.createElement(React.Fragment, null, pooled.length, " of its groups join") : "None of its groups joins", " the pooled figures", ar.length ? React.createElement(React.Fragment, null, pooled.length ? ", and" : ", but", " its age bands give estimates for ", rdApLdJoin(ar), ", the groups other pollsters print") : "", alone.length ? React.createElement(React.Fragment, null, "; ", rdApLdJoin(alone), " ", alone.length === 1 ? "stays" : "stay", " here alone, since no other pollster draws ", alone.length === 1 ? "that group" : "those groups", " the same way") : "", "."), T.window && React.createElement(React.Fragment, null, React.createElement("span", {
+    }, "In Who votes for whom"), p.grp.x === "reuse" ? React.createElement("span", null, "None of its groups joins the pooled figures: its fieldwork dates span those of ", p.pollster.replace(/ \(MRP\)$/, ""), "\u2019s regular polls, whose groups already count. ", p.pollster.replace(/ \(MRP\)$/, ""), " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so overlap is assumed.") : React.createElement("span", null, pooled.length ? React.createElement(React.Fragment, null, pooled.length, " of its groups join") : "None of its groups joins", " the pooled figures", ar.length ? React.createElement(React.Fragment, null, pooled.length ? ", and" : ", but", " its age bands give estimates for ", rdApLdJoin(ar), ", the groups other pollsters print") : "", alone.length ? React.createElement(React.Fragment, null, "; ", rdApLdJoin(alone), " ", alone.length === 1 ? "stays" : "stay", " here alone, since no other pollster draws ", alone.length === 1 ? "that group" : "those groups", " the same way") : "", "."), T.window && React.createElement(React.Fragment, null, React.createElement("span", {
       className: "rd-apd-k"
     }, "In today\u2019s figures"), React.createElement("span", null, inWin ? React.createElement(React.Fragment, null, "One of the polls the panel\u2019s current figures draw on (the last ", T.window, ").") : React.createElement(React.Fragment, null, "Outside the ", T.window, " the panel\u2019s current figures draw on."))));
   })();
@@ -2802,9 +2802,10 @@ function RdLgDir({
 }
 const RD_LG_PREFS_REGIONS = [["inner", "Inner metro"], ["outer", "Outer metro"], ["regional", "Regional"], ["all", "All regions"]];
 const RD_LG_PREFS_ALL = "All regions is this site’s weighting of the three regions DemosAU prints: each region’s 2025 enrolment times the group’s vote there in this MRP";
-const rdLgFlowCell = (k, v, suffix) => v != null && React.createElement("span", {
+const rdLgFlowCell = (k, v, suffix, cls, hint) => v != null && React.createElement("span", {
   key: k,
-  className: "rd-ldg-li"
+  className: "rd-ldg-li" + (cls ? " " + cls : ""),
+  title: hint
 }, React.createElement("em", {
   style: {
     color: RD_AP_PRIM_META[k] ? RD_AP_PRIM_META[k].ink : null
@@ -2814,7 +2815,7 @@ const rdLgFlowGrp = (title, cells) => cells && React.createElement("span", {
   className: "rd-ldg-grp rd-ldg-grpw rd-ldg-pgrp"
 }, React.createElement("span", {
   className: "rd-ldg-li lbl rd-ldg-lisoft"
-}, title), cells.map(([k, v, suffix]) => rdLgFlowCell(k, v, suffix)));
+}, title), cells.map(([k, v, suffix, cls, hint]) => rdLgFlowCell(k, v, suffix, cls, hint)));
 function RdLgPrefsLine({
   pf
 }) {
@@ -2828,6 +2829,9 @@ function RdLgPrefsLine({
   const at = t => rk === "all" ? pf.all && pf.all[t] || null : pf[t] ? pf[t][rk] : null;
   const a = at("alp_onp"),
     c = at("lnp_onp");
+  const national = ["grn", "onp", "oth"].map(k => [k, pf[k + "_alp_lnp"]]).filter(([, v]) => v != null).map(([k, v]) => [k, v, React.createElement("span", {
+    className: "rd-ldg-lisoft rd-ldg-nat"
+  }, ", nationwide"), "rd-ldg-natcell", "Nationwide respondent-allocated flow"]);
   return React.createElement("div", {
     className: "rd-ldg-line prefs"
   }, React.createElement("span", {
@@ -2852,9 +2856,7 @@ function RdLgPrefsLine({
     "aria-hidden": "true"
   }, "\u21BB"))), React.createElement("span", {
     className: "rd-ldg-lbody"
-  }, a && grp("to ALP v ON", [["lnp", a.lnp], ["grn", a.grn], ["oth", a.oth]]), c && grp("to L/NP v ON", [["alp", c.alp], ["grn", c.grn], ["oth", c.oth]]), pf.onp_alp_lnp != null && grp("to ALP v L/NP", [["onp", pf.onp_alp_lnp, React.createElement("span", {
-    className: "rd-ldg-lisoft"
-  }, ", nationwide")]])));
+  }, a && grp("to ALP v ON", [["lnp", a.lnp], ["grn", a.grn], ["oth", a.oth]]), c && grp("to L/NP v ON", [["alp", c.alp], ["grn", c.grn], ["oth", c.oth]]), national.length > 0 && grp("to ALP v L/NP", national)));
 }
 function RdLgFlowsLine({
   p

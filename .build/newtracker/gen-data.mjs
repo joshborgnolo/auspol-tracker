@@ -5313,7 +5313,7 @@ const linksOf = (p) => {
   const at = PENDING_AT[p.pollster] || {};
   const waiting = NEWEST_OF.get(p.pollster) === p.date && (Date.parse(LATEST_ISO) - Date.parse(p.date)) / 86400000 <= PENDING_DAYS;
   const both = rel && p.methodUrl === rel;
-  const runningData = house === "DemosAU" && p.date >= "2026-10-26";
+  const runningData = p.pollster === "DemosAU" && p.date >= "2026-10-26";
   const out = [];
   if (rel) out.push({ k: "release", t: by + "’s release" + (runningData ? " (with running data series)" : "") + (both ? ", with methodology" : ""), href: rel,
     title: both ? by + "’s own release of this poll, which includes its APC methodology statement" : by + "’s own release of this poll" });
@@ -5321,6 +5321,10 @@ const linksOf = (p) => {
     title: by + " hasn’t posted this poll’s release yet. This opens the page where it files them." });
   if (RELEASE_HUB.has(house)) out.push({ k: "series", t: "Running data series", href: RELEASE_HUB.get(house),
     title: by + "’s rolling report collection – every wave of the house’s series, the historical vote tables included" });
+  // MRP dashboards can carry all 150 electorates beside a separate news
+  // release and methodology statement; this is the full-results link.
+  if (p.interactiveUrl) out.push({ k: "interactive", t: "Full MRP dashboard (150 seats)", href: p.interactiveUrl,
+    title: by + "’s seat-by-seat MRP dashboard, primaries, preference flows and demographic tables" });
   // Newspoll's pooled waves are the only rows carrying a tablesUrl: The
   // Australian posts its demographic-tables supplement on its origin CDN
   // (no redirect off the article page), so it links alongside the release
@@ -6244,11 +6248,12 @@ const flowForced = (() => {
       kind: "part", coal: 29.8, grn: 90.0, lbl: { coal: "Liberal" },
       sub: "Green’s count of the early voting centre: 47% of the votes" },
   ];
-  /* DemosAU's MRP reports print one national respondent flow beside
-     RedBridge's: One Nation voters' share reaching Labor in Labor-v-Coalition
-     contests (pref_flows.onp_alp_lnp, from full five-option rankings over the
-     MRP sample). It rides the Labor v Coalition chart as marks, not a line –
-     three quarterly readings, another house. */
+  /* DemosAU's MRP reports print national respondent flows beside
+     RedBridge's: each cohort's share reaching Labor in Labor-v-Coalition
+     contests (from full five-option rankings over the MRP sample). Every
+     report prints One Nation's; Q4 2026 adds Greens and Others as all three
+     flows become respondent-allocated. They ride as MRP marks, never survey
+     points inferred from the primaries or a national 2PP. */
   /* xm/win for the DemosAU marks, shared by the ledger's contests. An MRP
      spans six to seven weeks, so its triangle sits at the window's TRUE
      midpoint on the ledger lines' month-index axis – xm is year·12 +
@@ -6266,7 +6271,10 @@ const flowForced = (() => {
   };
   const demos = D.polls.filter((p) => p.pollster === "DemosAU (MRP)" && p.pref_flows && p.pref_flows.onp_alp_lnp != null)
     .sort((a, b) => (a.date < b.date ? -1 : 1))
-    .map((p) => ({ date: p.date, ...mrpX(p), n: p.sample ?? null, onp: p.pref_flows.onp_alp_lnp }));
+    .map((p) => ({ date: p.date, ...mrpX(p), n: p.sample ?? null,
+                   onp: p.pref_flows.onp_alp_lnp,
+                   ...(p.pref_flows.grn_alp_lnp != null ? { grn: p.pref_flows.grn_alp_lnp } : {}),
+                   ...(p.pref_flows.oth_alp_lnp != null ? { oth: p.pref_flows.oth_alp_lnp } : {}) }));
   /* national-only, no region cells (the MRP reports' Labor-v-Coalition
      split is never regional), so a named menu region drops these triangles
      with RedBridge's waves (user 2026-10-13) */

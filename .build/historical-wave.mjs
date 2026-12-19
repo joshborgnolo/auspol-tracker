@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { impliedEraAlp2pp, FLOW_ERAS } from "./newtracker/flows.mjs";
 import { curateCandidate, holdReasonFor } from "./historical-curation.mjs";
 
@@ -6,6 +7,15 @@ export const PARTY_KEYS = ["alp", "lnp", "grn", "onp", "dem", "dlp", "oth"];
 export const RAW_KEYS = [...PARTY_KEYS, "ap", "und"];
 const ROUND = (n) => Math.round((n + Number.EPSILON) * 10) / 10;
 const canonicalFirm = (firm) => firm === "Spectrum Research" ? "Spectrum" : firm;
+/* Morgan Gallup's 1975-92 polls were re-dated to their printed second weekend; evidence gathered under the old
+   (Wednesday) date still names the row it was matched to. */
+const REDATED = (() => {
+  try {
+    const doc = JSON.parse(fs.readFileSync(new URL("../data/morgan-gallup-redated.json", import.meta.url), "utf8"));
+    return new Map(doc.moves.map((m) => [`${doc.house}|${m.old}`, m.new]));
+  } catch { return new Map(); }
+})();
+const sameWaveDate = (p, firm, date) => p.firm === firm && (p.date === date || p.date === REDATED.get(`${firm}|${date}`));
 export const isVoteFigure = (n) => n == null || (Number.isFinite(n) && n >= 0 && n <= 100);
 const DAYTIME = (s) => new Date(`${s}T00:00:00Z`);
 
@@ -174,7 +184,7 @@ function historicalEnrichmentFromEvidence(entry, result, capture, D) {
   const c = fromQuotedResult(entry, result);
   const detail = c.enrichment || {};
   assert(actualISODate(c.date) && c.cycle === entry.cycle && c.firm === entry.firm, `${entry.date}: malformed enrichment target`);
-  const existing = (D.cyclePolls[c.cycle] || []).filter((p) => p.date === c.date && p.firm === canonicalFirm(c.firm));
+  const existing = (D.cyclePolls[c.cycle] || []).filter((p) => sameWaveDate(p, canonicalFirm(c.firm), c.date));
   assert.equal(existing.length, 1, `${c.date}|${c.firm}: an enrichment needs exactly one represented wave`);
   const target = existing[0];
   const detailOnly = new Set(detail.detailOnly || []);
@@ -247,7 +257,7 @@ export function assembleHistoricalWaves(results, capture, D, { refuseOnConflict 
       }
       const wave = historicalWaveFromEvidence(entry, result, capture, bounds);
       if (seen.has(`${entry.cycle}|${wave.poll.date}|${wave.poll.firm}`)) throw new Error("a duplicate same-date house wave is present in the accepted evidence");
-      const existing = cycleRows.filter((p) => p.date === wave.poll.date && p.firm === wave.poll.firm);
+      const existing = cycleRows.filter((p) => sameWaveDate(p, wave.poll.firm, wave.poll.date));
       if (existing.length) {
         if (!refuseOnConflict) continue;
         throw new Error(`an existing wave at ${wave.poll.date}|${wave.poll.firm} is present; no historical overwrite is allowed (candidate ${entry.date}|${canonicalFirm(entry.firm)})`);

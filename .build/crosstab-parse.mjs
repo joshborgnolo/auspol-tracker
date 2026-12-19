@@ -228,7 +228,7 @@ const MRP_GROUPS = {
   state: { NSW: "NSW", Victoria: "Vic", Queensland: "Qld", "South Australia": "SA", "Western Australia": "WA",
     Tasmania: "Tas", "Australian Capital Territory": "ACT", "Northern Territory": "NT" },
 };
-const mrpKey = (s) => s.replace(/[‘’]/g, "'").replace(/[$,]/g, "").replace(/\s+/g, " ").trim();
+const mrpKey = (s) => s.replace(/[‘’]/g, "'").replace(/[$,]/g, "").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim();
 export function demosauMrpDemo(txt) {
   const byPeriod = {}, periods = [];
   let dim = null, group = null, cols = null, title = null;
@@ -269,6 +269,56 @@ export function demosauMrpDemo(txt) {
     if (groupsOf(p).length !== all.size) return { error: `the ${p} rows don't cover every charted group` };
   const period = periods[periods.length - 1];
   return { period, dims: byPeriod[period], history: Object.fromEntries(periods.slice(0, -1).map((p) => [p, byPeriod[p]])) };
+}
+
+// The standalone national-MRP dashboard carries the same tables natively in
+// script#poll-data, including the current wave's five-party total. Its
+// recalled-2025-vote table belongs to vote-switching, not the demographics
+// store; every demographic group must still map and sum exactly.
+export function demosauMrpInteractiveDemo(data) {
+  const current = Array.isArray(data?.national) ? data.national[data.national.length - 1] : null;
+  if (!current?.wave || !current.values) return { error: "the MRP dashboard has no current national wave" };
+  const shares = (values, where) => {
+    const out = {};
+    for (const [party, value] of Object.entries(values || {})) {
+      const k = MRP_PARTY[party];
+      if (!k || out[k] != null || !Number.isFinite(value) || value < 0 || value > 100)
+        return { error: `${where}: invalid or duplicate party ${party}` };
+      out[k] = value;
+    }
+    const sum = Object.values(out).reduce((a, b) => a + b, 0);
+    if (Object.keys(out).length !== 5 || Math.abs(sum - 100) > 1)
+      return { error: `${where}: the five party shares sum to ${sum}, not 100` };
+    return { shares: out };
+  };
+  const total = shares(current.values, `national ${current.wave}`);
+  if (total.error) return total;
+  const dims = {};
+  for (const section of Array.isArray(data.demo) ? data.demo : []) {
+    const dim = section?.dim;
+    if (dim === "pastvote") continue;
+    const names = MRP_GROUPS[dim];
+    if (!names || !Array.isArray(section.groups)) return { error: `unmapped demographic dimension ${dim}` };
+    const byName = new Map(Object.entries(names).map(([printed, canonical]) => [printed.toLowerCase(), canonical]));
+    const aliases = dim === "gender" ? { men: "Men", women: "Women" }
+      : dim === "education" ? { "didn't finish year 12": "Less than year 12", "year 12": "Year 12" }
+      : dim === "income" ? { "200001 and over": "$200k+" }
+      : dim === "location" ? { "regional and rural": "Reg & Rur" }
+      : dim === "state" ? { act: "ACT" } : {};
+    for (const group of section.groups) {
+      const printed = mrpKey(group?.label || "").toLowerCase();
+      const canonical = aliases[printed] || byName.get(printed);
+      if (!canonical) return { error: `${dim}: group "${group?.label}" isn't one this reader knows` };
+      if (dims[dim]?.[canonical]) return { error: `${dim} ${canonical}: duplicate group` };
+      const row = shares(group.waves?.[current.wave], `${dim} ${canonical} ${current.wave}`);
+      if (row.error) return row;
+      (dims[dim] ||= {})[canonical] = row.shares;
+    }
+    const expected = Object.values(names).sort(), got = Object.keys(dims[dim] || {}).sort();
+    if (expected.join("|") !== got.join("|")) return { error: `${dim}: expected groups ${expected.join("/")}, got ${got.join("/") || "none"}` };
+  }
+  for (const dim of Object.keys(MRP_GROUPS)) if (!dims[dim]) return { error: `the ${current.wave} dashboard has no ${dim} table` };
+  return { wave: current.wave, period: current.label, dims, total: total.shares };
 }
 
 // ---- RedBridge: the first-preference table in the cached report text ---------------

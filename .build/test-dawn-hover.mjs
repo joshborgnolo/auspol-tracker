@@ -410,35 +410,17 @@ try {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tpp .snap");
-  const expectFinalBounce = async (expanded) => {
-    const { top, max } = await page.evaluate(() => ({ top: document.querySelector("#tpp").offsetTop, max: document.documentElement.scrollHeight - innerHeight }));
-    await page.evaluate((y) => scrollTo(0, y), top);
-    await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, {}, top);
-    const result = await page.evaluate(({ top, max }) => {
-      const descriptor = Object.getOwnPropertyDescriptor(window, "scrollY"), nativeScrollTo = window.scrollTo, calls = [];
-      try {
-        Object.defineProperty(window, "scrollY", { configurable: true, get: () => window.__testScrollY });
-        window.scrollTo = (options) => calls.push(options);
-        const snapBefore = document.documentElement.style.scrollSnapType;
-        window.__testScrollY = top + 40;
-        dispatchEvent(new Event("scroll"));
-        const interior = calls.slice(), snapInside = document.documentElement.style.scrollSnapType;
-        window.__testScrollY = max;
-        dispatchEvent(new Event("scroll"));
-        const bottom = calls.slice(), snapDuring = document.documentElement.style.scrollSnapType;
-        window.__testScrollY = top;
-        dispatchEvent(new Event("scroll"));
-        return { interior, bottom, snapBefore, snapInside, snapDuring };
-      } finally {
-        Object.defineProperty(window, "scrollY", descriptor);
-        window.scrollTo = nativeScrollTo;
-      }
-    }, { top, max });
-    assert.deepEqual(result.interior, [], `${expanded ? "expanded" : "default"} interior scroll leaves the helper inactive`);
-    assert.equal(result.snapInside, result.snapBefore, `${expanded ? "expanded" : "default"} interior does not alter native snapping`);
-    assert.deepEqual(result.bottom, [{ top, behavior: "auto" }], `${expanded ? "expanded" : "default"} bottom causes one immediate return to the top`);
-    assert.equal(result.snapDuring, "none", `${expanded ? "expanded" : "default"} native snap cannot repeat the return`);
-    await page.waitForFunction(() => !document.documentElement.style.scrollSnapType);
+  /* the last panel is the end of the page: scrolled to its top, the page can go no further (Safari's own bounce
+     brings a swipe back), with the comparison key open or not; a short screen reads down its content */
+  const expectFinalBounce = async (expanded, short = false) => {
+    const label = `${expanded ? "expanded" : "default"}${short ? " short" : ""}`;
+    const { top, max, panel, screen } = await page.evaluate(() => {
+      const last = document.querySelector("main>section.sec:last-child");
+      return { top: last.offsetTop, max: document.documentElement.scrollHeight - innerHeight, panel: last.offsetHeight, screen: innerHeight };
+    });
+    if (short) assert.ok(max >= top && panel >= screen, `${label}: a tall last panel can still be read down to its foot`);
+    else assert.ok(Math.abs(max - top) <= 1, `${label}: the page ends exactly at the last panel's top (${max - top}px off)`);
+    assert.equal(await page.evaluate(() => typeof bounceFinal), "undefined", `${label}: no script returns the panel`);
   };
   await expectFinalBounce(false);
   await page.click("#cmp-ext");
@@ -447,7 +429,7 @@ try {
   await page.setViewport({ width: 390, height: 560, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tpp", { visible: true });
-  await expectFinalBounce(false);
+  await expectFinalBounce(false, true);
 
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });

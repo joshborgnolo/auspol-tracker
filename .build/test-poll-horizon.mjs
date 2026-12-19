@@ -13,7 +13,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { pollHorizon, pOfR } from "./dawn/poll-horizon.mjs";
-import { readSetting, listedElections, verdict } from "./check-election-called.mjs";
+import { readSetting, listedElections, officialElectionList, verdict } from "./check-election-called.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
 let n = 0;
@@ -97,6 +97,24 @@ ok(v2.msg.includes(`{ date: "2028-03-25", announced: true }`), "the alert says w
 eq(verdict({ date: "2028-04-01", announced: true }, listedElections(called), "2025-05-03").code, 2, "called, set to another date: alert");
 eq(verdict({ date: "2028-03-25", announced: true }, listedElections(called), "2025-05-03").code, 0, "called and set: quiet");
 eq(verdict({ date: "2028-05-20", announced: false }, listedElections("<p>redesigned</p>"), "2025-05-03").code, 1, "a page without the last election: blind");
+{
+  const realFetch = globalThis.fetch, realTimeout = globalThis.setTimeout;
+  try {
+    const replies = [new Response("denied", { status: 403 }), new Response("<p>denial page</p>"), new Response(page())];
+    let calls = 0;
+    globalThis.fetch = async () => { calls++; return replies.shift(); };
+    globalThis.setTimeout = (fn) => { fn(); };
+    eq(await officialElectionList("2025-05-03"), listedElections(page()), "AEC fetch: HTTP and anchor failures recover on bounded retries");
+    eq(calls, 3, "AEC fetch: an HTTP denial and a denial page each retry once");
+    calls = 0;
+    globalThis.fetch = async () => { calls++; return new Response("<p>denial page</p>"); };
+    await assert.rejects(officialElectionList("2025-05-03", { tries: 2 }), /no 2025-05-03 anchor/);
+    eq(calls, 2, "AEC fetch: a permanently changed/blind response still fails after the bound");
+  } finally {
+    globalThis.fetch = realFetch;
+    globalThis.setTimeout = realTimeout;
+  }
+}
 const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
 ok(/^\d{4}-\d{2}-\d{2}$/.test(setting.date) && typeof setting.announced === "boolean", "the setting reads from gen-data");
 

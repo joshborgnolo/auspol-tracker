@@ -88,6 +88,15 @@ assert.deepEqual(doc.health["two-seventy-one"].freshness, {
 assert.equal(readSource(SOURCE_BY_ID.get("canberra-projector"), readFileSync(join(FIXTURES, "canberra-projector.txt"), "utf8"), {}).inputThrough, "2026-12-01");
 assert.equal(readSource(SOURCE_BY_ID.get("parl-search"), readFileSync(join(FIXTURES, "parl-search.txt"), "utf8"), {}).inputThrough, "2026-12-15");
 assert.equal(readSource(SOURCE_BY_ID.get("redbridge-accent-mrp"), readFileSync(join(FIXTURES, "redbridge-accent-mrp.txt"), "utf8"), {}).inputThrough, "3 December 2026");
+const pollingForecastSource = SOURCE_BY_ID.get("polling-forecast");
+const pollingForecastText = readFileSync(join(FIXTURES, "polling-forecast.txt"), "utf8");
+const pollingForecastReading = readSource(pollingForecastSource, pollingForecastText, {});
+assert.equal(pollingForecastReading.inputThrough, "16 December");
+assert.deepEqual(pollingForecastReading.statistics[0].parties.map((party) => [party.canonical, party.seats]), [["ONP", 60], ["ALP", 50], ["LNP", 22], ["IND", 10], ["GRN", 7], ["CA", 1]]);
+const legacyPollingForecast = readSource(pollingForecastSource, "In seats One Nation leads: our projection gives it 60, Labor 50, the Coalition 22, independents 10, the Greens 7 and Centre Alliance 1.", {});
+assert.deepEqual(legacyPollingForecast.statistics[0].parties, pollingForecastReading.statistics[0].parties);
+assert.throws(() => readSource(pollingForecastSource, pollingForecastText.replace("Labor 50, the Coalition", "Labor, the Coalition"), {}), /national projection sentence not found/);
+assert.throws(() => readSource(pollingForecastSource, pollingForecastText.replace("and Centre Alliance 1.", "and Katter 1."), {}), /national projection sentence not found/);
 assert.equal(doc.snapshots.find((row) => row.source === "stephen-oates").inputThrough, "2026-12-14");
 assert.equal(doc.health["demosau-mrp"].freshness.maxAgeDays, 120);
 assert.equal(doc.health["redbridge-accent-mrp"].freshness.status, "fresh");

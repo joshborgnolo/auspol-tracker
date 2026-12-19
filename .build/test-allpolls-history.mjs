@@ -137,7 +137,7 @@ const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sample
 const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).replace(/\\s+/g, " ").trim(); ${sampleReader}; effectiveOf("Effective sample size after weighting\\n 1505\\n applied")`);
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
 const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
-const rawMapper = dawnPolls.slice(dawnPolls.indexOf("function mapHistory("), dawnPolls.indexOf("const archiveRows="));
+const rawMapper = dawnPolls.slice(dawnPolls.indexOf("const WAVE_META="), dawnPolls.indexOf("const archiveRows="));
 const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
 ${rawMapper}
 mapHistory({1980: {polls: [
@@ -211,7 +211,11 @@ const leaderPoll = cycleSource["2010"].polls.find((p) => p.firm === "Newspoll" &
 assert(leader && leaderPoll, "the exact historical leadership/poll wave exists");
 assert.equal(leader.c, leaderPoll.client, "leadership inherits the matching wave's client");
 assert(leader.links.some((l) => l.href === (leaderPoll.releaseUrl || leaderPoll.url)), "leadership retains the primary wave's release evidence");
-assert.equal(leader.n, null, "client joins never fill an unstated leadership sample");
+// One survey, one sample: the leadership questions were put to the same respondents
+// as the voting intention, so the row reads that wave's stated sample (and says so by
+// carrying the wave's key); a facet that states its own sample keeps it.
+assert.equal(leader.n, leaderPoll.n ?? leaderPoll.sample ?? null, "leadership reads the same survey's stated sample");
+assert.equal(leader.wave, mapped2010.find((p) => p.h === "Newspoll" && p.d === "2013-09-05" && p.p && !p.ap)?.k ?? leader.wave, "leadership is linked to its voting-intention wave");
 const unmatchedLeader = adaptHistory({2010: {approval: [{firm: "Newspoll", date: "1913-09-05"}]}})[0];
 assert.equal(unmatchedLeader.c ?? null, null, "unmatched leadership never borrows a publisher from another wave");
 assert.equal(unmatchedLeader.links ?? null, null, "unmatched leadership never borrows a source URL");

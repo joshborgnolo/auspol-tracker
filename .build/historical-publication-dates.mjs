@@ -18,6 +18,17 @@ const firmAliases = {
   "Age Poll (ASRB)": "Saulwick", "Age Poll (Saulwick)": "Saulwick", ASRB: "Saulwick", Saulwick: "Saulwick",
 };
 const firmKey = (firm) => firmAliases[firm || ""] || firm || "";
+/* Morgan Gallup's 1975-92 polls were re-dated to their printed second weekend; evidence gathered under the old
+   (Wednesday) date still belongs to the re-dated row. */
+const REDATED_FROM = (() => {
+  try {
+    const doc = read("data/morgan-gallup-redated.json");
+    return new Map(doc.moves.filter((m) => m.how === "moved").map((m) => [`${firmKey(doc.house)}|${m.new}`, `${firmKey(doc.house)}|${m.old}`]));
+  } catch { return new Map(); }
+})();
+const REDATED_TO = new Map([...REDATED_FROM].map(([now, was]) => [was, now.split("|")[1]]));
+const sameDate = (p, firm, date) => p.date === date || p.date === REDATED_TO.get(`${firmKey(firm)}|${date}`);
+const evidenceFor = (map, key) => map.get(key) || (REDATED_FROM.has(key) ? map.get(REDATED_FROM.get(key)) : null) || [];
 const captureUrl = (source) => source?.externalUrl || source?.articleUrl || source?.url || null;
 const insert = (map, key, proof) => map.set(key, [...(map.get(key) || []), proof]);
 const terms = (source) => Object.values(source).filter((v) => v && typeof v === "object");
@@ -76,9 +87,9 @@ export function primaryCandidates(source) {
   for (const r of csvFile("data/trove-primary-vote.csv")) {
     const doc = articles.get(r.article_id);
     if (!doc) continue;
-    for (const p of polls(source).filter((p) => p.date === r.date && firmKey(p.firm) === firmKey(r.pollster)
+    for (const p of polls(source).filter((p) => sameDate(p, r.pollster, r.date) && firmKey(p.firm) === firmKey(r.pollster)
       && p.alp === Number(r.alp) && p.lnp === Number(r.coalition))) {
-      addCandidates(map, `${firmKey(p.firm)}|${r.date}`, {
+      addCandidates(map, `${firmKey(p.firm)}|${p.date}`, {
         published: doc.date, publisher: doc.publication || doc.publisher,
         url: `https://trove.nla.gov.au/newspaper/article/${r.article_id}`,
       });
@@ -221,7 +232,7 @@ export function applyHistoricalPublicationDates(input) {
   const counts = { primary: 0, twopp: 0, leadership: 0, demographics: 0, direction: 0, confidence: 0 }, added = [];
   for (const src of terms(cycleSource)) {
     for (const row of src.polls || []) {
-      if (apply(row, primary.get(`${firmKey(row.firm)}|${row.date}`) || [], added)) {
+      if (apply(row, evidenceFor(primary, `${firmKey(row.firm)}|${row.date}`), added)) {
         counts.primary++;
         if (row.imp_alp != null) counts.twopp++;
       }

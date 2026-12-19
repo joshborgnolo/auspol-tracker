@@ -238,7 +238,7 @@ export function peerGuard(id, rows, before = []) {
   return bad;
 }
 
-async function get(url, method = "GET") {
+export async function get(url, method = "GET") {
   let last;
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
@@ -246,6 +246,7 @@ async function get(url, method = "GET") {
       if (res.ok || res.status === 404) return res;
       throw new Error("HTTP " + res.status);
     } catch (e) { last = e; }
+    if (n + 1 < FETCH_TRIES) await new Promise((resolve) => setTimeout(resolve, 1500 * (n + 1)));
   }
   throw new Error(url + ": " + last.message);
 }

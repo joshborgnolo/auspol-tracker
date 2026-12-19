@@ -572,7 +572,7 @@
       "modeTier": "stated",
       "sampling": "Random telephone recruitment",
       "samplingTier": "era",
-      "methodUrl": "http://web.archive.org/web/20120410172437id_/http://www.roymorgan.com/news/polls/2004/3796/",
+      "methodUrl": "https://web.archive.org/web/20120410172437id_/http://www.roymorgan.com/news/polls/2004/3796/",
       "evidence": "Morgan identifies the exact 5–6 October telephone Galaxy poll. Bonham's contemporary-era guide says primarily random telephone surveying; the exact live/IVR subtype is not established.",
       "weighting": null,
       "weightingTier": null
@@ -611,7 +611,7 @@
       "firm": "ACNielsen",
       "mode": "Telephone",
       "modeTier": "stated",
-      "methodUrl": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
+      "methodUrl": "https://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
       "evidence": "Exact detailed sheet: interviews 7–8 November 2001, n=2,024, 'conducted on the telephone nationwide'. Capital/rural reporting does not itself disclose a sample-selection design.",
       "sampling": null,
       "weighting": null,
