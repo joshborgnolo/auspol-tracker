@@ -80,7 +80,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq([...buttons.matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
     "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
   eq([...buttons.matchAll(/aria-controls="finding-[^"]+">([^<]+)/g)].map((m) => m[1]).join(","),
-    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State,Language,Gender", "demographic facet labels match the primaries menu's category names");
+    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State/territory,Language,Gender", "demographic facet labels match the primaries menu's category names");
   const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
   eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
   eq(work.labels.join(","), "full-time workers,part-time workers,retirees", "work-status display labels match the primaries menu without changing the model keys");
@@ -95,7 +95,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(income.labels.join(","), "lower-income earners (bottom 50%),higher-income earners (top 15%)", "income labels come from the full primaries IDs rather than their shorter bare aliases");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
-  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row">Queenslanders</th>'), "demographics' tables use the primaries menu's names");
+  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row"><span class="gm-full">Queenslanders</span><span class="gm-short">Queensland</span></th>'), "demographics' tables use the primaries menu's names and responsive state labels");
   ok(!panels.includes('<th scope="row">55+</th>') && !panels.includes('<th scope="row">Qld</th>'), "the short data IDs are not shown as demographics labels");
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
   eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");

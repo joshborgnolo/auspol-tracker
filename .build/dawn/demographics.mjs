@@ -521,7 +521,7 @@ function panel(chart, { month, top }) {
     }).join("");
     return `<svg class="gg-party" viewBox="-20 -12 736 ${bottom+42}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}"><text class="gg-name" x="0" y="23">${name}</text>${backgrounds.join("")}${ticks}${bars.join("")}${arcs}</svg>`;
   }).join("");
-  const table = groups.map((g, i) => `<tr><th scope="row">${g}</th>${votes.map(v => `<td>${v[i].toFixed(1)}%</td>`).join("")}</tr>`).join("");
+  const table = groups.map((g, i) => `<tr><th scope="row">${states ? `<span class="gm-full">${g}</span><span class="gm-short">${GRP_WORDS[chart.groups[i]]?.[1] || chart.labels[i]}</span>` : g}</th>${votes.map(v => `<td>${v[i].toFixed(1)}%</td>`).join("")}</tr>`).join("");
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">

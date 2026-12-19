@@ -86,6 +86,21 @@ try {
       return right > 132.5 ? [{ text: el.textContent, right: Math.round(right * 10) / 10 }] : [];
     }));
     assert.deepEqual(educationLabelOverflow, [], `${width}px: education group labels, including phone shares, stay left of the chart`);
+    const stateTable = await page.$eval("#state-territory details", (details) => ({
+      heading: document.querySelector("#heading-state-territory").textContent,
+      column: details.querySelector("thead th").textContent,
+      rows: [...details.querySelectorAll("tbody th")].map((th) => {
+        const full = th.querySelector(".gm-full"), short = th.querySelector(".gm-short");
+        return { full: full.textContent, short: short.textContent, fullDisplay: getComputedStyle(full).display, shortDisplay: getComputedStyle(short).display };
+      }),
+    }));
+    assert.equal(stateTable.heading, "State/territory", `${width}px: the state panel has its full title`);
+    assert.equal(stateTable.column, "State/territory", `${width}px: the vote shares table's first column carries the full title`);
+    assert.deepEqual(stateTable.rows.map((row) => width <= 720 ? row.short : row.full),
+      width <= 720 ? ["NSW", "Victoria", "Queensland", "SA", "WA", "ACT/NT/Tas"] : ["NSW voters", "Victorians", "Queenslanders", "South Australians", "Western Australians", "ACT/NT/Tas voters"],
+      `${width}px: the vote shares table swaps long state labels for short names on compact screens`);
+    assert.ok(stateTable.rows.every((row) => width <= 720 ? row.fullDisplay === "none" && row.shortDisplay === "inline" : row.fullDisplay === "inline" && row.shortDisplay === "none"),
+      `${width}px: only the appropriate vote-share label form displays`);
     const stateShares = await page.$eval("#state-territory .st", (fig) => {
       const count = JSON.parse(fig.dataset.st).groups.length;
       return [...fig.querySelectorAll(".st-g")].map((el, i) => ({ first: Math.floor(i / count) === 0, label: el.childNodes[0].textContent, share: Boolean(el.querySelector(".st-sh")) }));
