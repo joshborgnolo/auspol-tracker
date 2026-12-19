@@ -43,9 +43,14 @@ try {
     await page.hover("#seat-type .gl rect[data-i='0']");
     const geographyTip = await page.$eval("#seat-type .gl .tip", (el) => el.textContent);
     assert.ok(geographyTip.includes("Clearly differs from outer-metro, provincial, and rural voters"), `${width}px: geography hover compacts its shared voter suffix: ${geographyTip}`);
-    assert.equal(await page.$eval("#heading-seat-type", (el) => el.textContent), "Rurality", `${width}px: the heading stays concise without a provenance parenthetical`);
+    assert.equal(await page.$eval("#heading-seat-type", (el) => el.textContent), "Rurality (AEC demographic classification)", `${width}px: Rurality's AEC provenance is visible in the heading`);
     const ruralityText = await page.$eval("#seat-type", (el) => el.textContent);
-    assert.ok(ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: Rurality’s source note names the AEC classification`);
+    assert.ok(!ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: the footer does not duplicate the heading attribution`);
+    const headingLayout = await page.$eval("#seat-type header.hd", (hd) => ({
+      bottom: hd.querySelector("h2").getBoundingClientRect().bottom,
+      deckTop: hd.querySelector(".dek").getBoundingClientRect().top,
+    }));
+    assert.ok(headingLayout.deckTop >= headingLayout.bottom - 1, `${width}px: the full classification heading stays above the deck without overlap`);
     await page.hover("#working .gl rect[data-i='2']");
     const workingTip = await page.$eval("#working .gl .tip", (el) => el.textContent);
     assert.ok(workingTip.includes("Clearly differs from full- and part-time workers"), `${width}px: work-status hover keeps the suspended hyphen: ${workingTip}`);
