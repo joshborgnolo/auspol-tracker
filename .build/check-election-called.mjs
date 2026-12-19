@@ -21,6 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { FETCH_TRIES, fetchText } from "./extract-common.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AEC = "https://www.aec.gov.au/Elections/federal_elections/";
@@ -54,17 +55,32 @@ export function verdict(setting, listed, lastHeld) {
   return { code: 2, next, msg: `the AEC lists the ${next.year} federal election for ${next.date}, but NEXT_ELECTION_FED says ${JSON.stringify(setting)}. Set it to { date: "${next.date}", announced: true } in .build/newtracker/gen-data.mjs and rebuild.` };
 }
 
+export async function officialElectionList(lastHeld, { tries = FETCH_TRIES } = {}) {
+  let last;
+  for (let attempt = 1; attempt <= tries; attempt++) {
+    try {
+      const { text } = await fetchText(AEC, { tries: 1, ua: "Mozilla/5.0 (auspol tracker election check)", fatalStatuses: [] });
+      const listed = listedElections(text);
+      // A 200 response can also be a denial page; only a trusted election anchor clears that read.
+      if (listed.some((e) => e.date === lastHeld)) return listed;
+      throw new Error(`no ${lastHeld} anchor in the AEC response`);
+    } catch (e) { last = e; }
+    if (attempt < tries) await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+  }
+  throw last;
+}
+
 async function main() {
   const arg = process.argv.indexOf("--html");
-  let html;
-  try {
-    html = arg > 0 ? fs.readFileSync(process.argv[arg + 1], "utf8")
-      : await (await fetch(AEC, { headers: { "user-agent": "Mozilla/5.0 (auspol tracker election check)" }, signal: AbortSignal.timeout(30000) })).text();
-  } catch (e) { console.log(`blind: could not read ${AEC}: ${e.message}`); process.exit(1); }
-  const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
   const P = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "polls.json"), "utf8"));
   const lastHeld = Object.values(P.elections).map((e) => e.date).sort().pop();
-  const v = verdict(setting, listedElections(html), lastHeld);
+  let listed;
+  try {
+    listed = arg > 0 ? listedElections(fs.readFileSync(process.argv[arg + 1], "utf8"))
+      : await officialElectionList(lastHeld);
+  } catch (e) { console.log(`blind: could not read ${AEC}: ${e.message}`); process.exit(1); }
+  const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
+  const v = verdict(setting, listed, lastHeld);
   console.log(v.msg);
   process.exit(v.code);
 }
