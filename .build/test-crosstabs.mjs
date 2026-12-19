@@ -9,7 +9,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { ROOT, crosstabOfHtml, decodeUx } from "./crosstab-sources.mjs";
 import {
-  switchingOf, ygGroup, youGovDims, demosLabel, demosauMrpDemo, redbridgeTable, resolveWaves,
+  switchingOf, ygGroup, youGovDims, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves,
   essentialWaves, essentialMatch,
   sharesProblem, dimsProblem, totalProblem,
 } from "./crosstab-parse.mjs";
@@ -515,6 +515,36 @@ assert.equal(demosLabel("income", "$125K+"), "$125k+");
   // a row short a share is an error, not a partial group
   const short = src("DemosAU-Report-Aug-Sept-2026-MRP-Model-1").replace(/(Aug-Sept 26\s+26%\s+)11%\s+/, "$1");
   assert.match(demosauMrpDemo(short).error, /gender Men Aug-Sept 26: .* isn't one share per legend party/);
+}
+
+// ---- DemosAU (MRP): the native Q4 dashboard's demographic tables ----------------------
+{
+  const dashboard = JSON.parse(readFileSync(path.join(ROOT, ".build/demosau-src/National-MRP-Q4-2026.mrp.json"), "utf8")).data;
+  const q4 = demosauMrpInteractiveDemo(dashboard);
+  assert.equal(q4.error, undefined);
+  assert.equal(q4.wave, "q4");
+  assert.equal(q4.period, "Q4 2026");
+  assert.deepEqual(q4.total, { alp: 25, lnp: 24, grn: 13, onp: 26, oth: 12 });
+  assert.deepEqual(Object.fromEntries(Object.entries(q4.dims).map(([dim, rows]) => [dim, Object.keys(rows).length])),
+    { gender: 2, age: 3, education: 5, income: 5, location: 3, state: 8 });
+  assert.deepEqual(q4.dims.gender.Men, { alp: 26, lnp: 25, grn: 11, onp: 27, oth: 11 });
+  assert.deepEqual(q4.dims.age["55+"], { alp: 25, lnp: 28, grn: 5, onp: 30, oth: 12 });
+  assert.deepEqual(q4.dims.education["Year 12"], { alp: 26, lnp: 25, grn: 16, onp: 23, oth: 10 });
+  assert.deepEqual(q4.dims.location["Reg & Rur"], { alp: 18, lnp: 25, grn: 9, onp: 34, oth: 14 });
+  assert.deepEqual(q4.dims.state.ACT, { alp: 40, lnp: 22, grn: 16, onp: 10, oth: 12 });
+  assert.deepEqual(q4.dims.income["$200k+"], { alp: 23, lnp: 35, grn: 8, onp: 23, oth: 11 });
+  assert.equal(dimsProblem(q4.dims), null);
+  assert.equal(totalProblem(q4.total, { alp: 25, lnp: 24, grn: 13, onp: 26, ind: 12 }), null);
+  assert.equal(q4.dims.pastvote, undefined, "recalled vote stays out of the demographics dimensions");
+  const missing = structuredClone(dashboard);
+  delete missing.demo.find((s) => s.dim === "age").groups[0].waves.q4;
+  assert.match(demosauMrpInteractiveDemo(missing).error, /age .* shares/);
+  const changed = structuredClone(dashboard);
+  changed.demo.find((s) => s.dim === "location").groups[0].waves.q4.ALP += 2;
+  assert.match(demosauMrpInteractiveDemo(changed).error, /sum to 102, not 100/);
+  const totalChanged = structuredClone(dashboard);
+  totalChanged.national.at(-1).values.ALP += 2;
+  assert.match(demosauMrpInteractiveDemo(totalChanged).error, /national q4.*sum to 102, not 100/);
 }
 
 // ---- Essential: the Primary Vote+ visuals, matched wave by wave ----------------------------

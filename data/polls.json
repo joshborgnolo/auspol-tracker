@@ -6925,25 +6925,81 @@
         "basis": "2025 election",
         "p": {
           "alp": {
-            "est": 63
+            "est": 63,
+            "lo": 47,
+            "hi": 70,
+            "chg": -31
           },
           "lnp": {
-            "est": 58
+            "est": 58,
+            "lo": 43,
+            "hi": 75,
+            "chg": 15,
+            "note": "Nationals 7–16"
           },
           "onp": {
-            "est": 20
+            "est": 20,
+            "lo": 10,
+            "hi": 37,
+            "chg": 20
           },
           "grn": {
-            "est": 1
+            "est": 1,
+            "lo": 0,
+            "hi": 4,
+            "chg": 0
           },
           "oth": {
-            "est": 8
+            "est": 8,
+            "lo": 6,
+            "hi": 13,
+            "chg": -4
+          }
+        }
+      },
+      "pref_flows": {
+        "onp_alp_lnp": 15,
+        "grn_alp_lnp": 85,
+        "oth_alp_lnp": 45,
+        "alp_onp": {
+          "inner": {
+            "lnp": 44,
+            "grn": 93,
+            "oth": 73
+          },
+          "outer": {
+            "lnp": 34,
+            "grn": 82,
+            "oth": 64
+          },
+          "regional": {
+            "lnp": 34,
+            "grn": 82,
+            "oth": 53
+          }
+        },
+        "lnp_onp": {
+          "inner": {
+            "alp": 86,
+            "grn": 89,
+            "oth": 68
+          },
+          "outer": {
+            "alp": 81,
+            "grn": 85,
+            "oth": 66
+          },
+          "regional": {
+            "alp": 82,
+            "grn": 89,
+            "oth": 66
           }
         }
       },
       "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/",
       "releaseUrl": "https://demosau.com/news/latest-demosau-mega-poll-shows-labor-would-lose-government-if-election-held-today/",
-      "methodUrl": "https://demosau.com/wp-content/uploads/2026/12/DemosAU_Q4_2026_MRP_Methodology.pdf"
+      "methodUrl": "https://demosau.com/wp-content/uploads/2026/12/DemosAU_Q4_2026_MRP_Methodology.pdf",
+      "interactiveUrl": "https://demosau.com/wp-content/uploads/DemosAU/National-MRP-Q4-2026.html"
     },
     {
       "date": "2026-12-03",
