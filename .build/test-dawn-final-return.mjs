@@ -1,99 +1,30 @@
 #!/usr/bin/env node
-/** A page's last panel eases back to its top when it is let go past it (no browser needed): the shared nav
- * script's return is run against a stub window, frame by frame. */
+/** A page's last panel is the end of the page: it drops the strip below (--ext) that the other panels scroll
+ * through, so a swipe down on it meets the page's end and Safari's own bounce brings it back. Nothing is scripted
+ * on touch to fight the flick. Checks the template and every built page with snapping panels (no browser). */
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import vm from "node:vm";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const tpl = fs.readFileSync(new URL("./dawn/template.html", import.meta.url), "utf8");
-const a = tpl.indexOf("const finalBounce="), b = tpl.indexOf("addEventListener('scroll',()=>bounceFinal(false),{passive:true});");
-assert.ok(a > 0 && b > a, "the last-panel return is in the shared nav script");
-const code = tpl.slice(a, b + "addEventListener('scroll',()=>bounceFinal(false),{passive:true});".length);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const RULE = "main>section.sec:last-child{--ext:0px}";
 let checks = 0;
 const ok = (v, m) => { assert.ok(v, m); checks++; };
-
-function world({ top = 3000, slackPanel = true, coarse = true, reduce = false, max = 3200 } = {}) {
-  const listeners = {}, frames = [], timers = [], calls = [];
-  let now = 0;
-  const snapEl = { display: slackPanel ? "block" : "none" };
-  const last = { offsetTop: top };
-  const root = { style: { scrollSnapType: "" }, scrollHeight: max + 800 };
-  const ctx = {
-    scrollY: top, innerHeight: 800, document: { documentElement: root },
-    root, performance: { now: () => now },
-    $: (s, r) => (s === "main>section.sec:last-child" ? last : s === ".snap" ? snapEl : null),
-    getComputedStyle: (el) => ({ display: el.display }),
-    matchMedia: (q) => ({ matches: /coarse/.test(q) ? coarse : /reduce/.test(q) ? reduce : false }),
-    addEventListener: (t, f) => { (listeners[t] ||= []).push(f); },
-    requestAnimationFrame: (f) => frames.push(f),
-    setTimeout: (f, ms) => { timers.push({ f, at: now + ms }); return timers.length; },
-    clearTimeout: (id) => { if (id) timers[id - 1] = null; },
-    scrollTo: (o) => { calls.push({ ...o, snap: root.style.scrollSnapType }); ctx.scrollY = o.top; },
-  };
-  vm.createContext(ctx);
-  vm.runInContext(code, ctx);
-  const fire = (t) => (listeners[t] || []).forEach((f) => f());
-  const run = (ms) => { // advance the clock, running frames (16ms) and timers
-    const end = now + ms;
-    while (now < end) {
-      now += 16;
-      for (const [i, t] of timers.entries()) if (t && t.at <= now) { timers[i] = null; t.f(); }
-      const due = frames.splice(0); due.forEach((f) => f(now));
-    }
-  };
-  return { ctx, root, fire, run, calls };
+const tpl = fs.readFileSync(path.join(ROOT, ".build/dawn/template.html"), "utf8");
+ok(tpl.includes(RULE), "the template ends the page at the last panel");
+ok(/\.sec\{[^}]*height:calc\(100lvh \+ var\(--ext\)\)/.test(tpl), "panels take their height from --ext, so the last panel is one screen tall");
+ok(/\.sec\{[^}]*padding:[^}]*var\(--ext\)\)/.test(tpl), "the strip is padding below the content, so the last panel's content box matches the others'");
+const pages = ["index.html", ...fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, "index.html")) && !d.startsWith(".")).map((d) => `${d}/index.html`)];
+let panelled = 0;
+for (const f of pages) {
+  const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+  const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] || "";
+  const sections = [...main.matchAll(/<section class="sec"[^>]*>\s*<i class="snap/g)];
+  if (!sections.length) continue;
+  panelled++;
+  ok(html.includes(RULE), `${f}: the page ends at its last panel`);
+  ok(!/addEventListener\('touchend',[^\n]*scrollTo|bounceFinal|finalBounce/.test(html), `${f}: no scripted return fights Safari's flick`);
 }
-
-// A swipe down on the last panel, let go past its top: the return starts at release and eases back.
-{
-  const w = world();
-  w.fire("touchstart"); w.ctx.scrollY = 3090; w.fire("scroll");
-  ok(w.calls.length === 0, "nothing moves while the finger is down");
-  w.fire("touchend");
-  ok(w.calls.length === 1 && w.calls[0].top === 3090 && w.root.style.scrollSnapType === "none", "release starts the return at once, with native snap set aside");
-  w.run(700);
-  const tops = w.calls.map((c) => c.top);
-  ok(tops.at(-1) === 3000, "it lands on the panel's top");
-  ok(tops.every((t, i) => !i || t <= tops[i - 1]) && tops.length > 10, "it eases back frame by frame, never overshooting down");
-  const first = tops[0] - tops[1], late = tops.at(-3) - tops.at(-2);
-  ok(first > late, "fast at first, slow into the top, like a snap");
-  ok(w.calls.every((c) => c.behavior === "instant" && c.snap === "none"), "every frame is placed directly while snap is off");
-  ok(w.root.style.scrollSnapType === "", "native snap comes back once it has landed");
-}
-// Wheel or trackpad, no release: the return waits for the scrolling to stop.
-{
-  const w = world();
-  w.ctx.scrollY = 3050; w.fire("scroll"); w.run(48);
-  w.ctx.scrollY = 3080; w.fire("scroll"); w.run(48);
-  ok(w.calls.length === 0, "no return while the wheel is still turning");
-  w.run(700);
-  ok(w.calls.at(-1)?.top === 3000, "a stopped wheel eases back to the top");
-}
-// At rest on the panel's top, and a finger that comes back down mid-return.
-{
-  const w = world();
-  w.fire("scroll"); w.fire("touchstart"); w.fire("touchend"); w.run(300);
-  ok(w.calls.length === 0, "a panel already at its top is left alone");
-  w.ctx.scrollY = 3150; w.fire("touchend"); w.run(80);
-  const n = w.calls.length;
-  w.fire("touchstart"); w.run(200);
-  ok(w.calls.length <= n + 1 && w.root.style.scrollSnapType === "", "a new touch stops the return and gives snap back");
-}
-// A short screen, where the last panel is as tall as its content: only the very foot turns back.
-{
-  const w = world({ slackPanel: false });
-  w.ctx.scrollY = 3100; w.fire("touchend"); w.run(300);
-  ok(w.calls.length === 0, "reading down a tall last panel is not interrupted");
-  w.ctx.scrollY = 3200; w.fire("touchend"); w.run(700);
-  ok(w.calls.at(-1)?.top === 3000, "its foot still returns to the top");
-}
-// Reduced motion lands in one step; a mouse never triggers it.
-{
-  const w = world({ reduce: true });
-  w.ctx.scrollY = 3090; w.fire("touchend");
-  ok(w.calls.length === 1 && w.calls[0].top === 3000, "reduced motion returns in one step");
-  const m = world({ coarse: false });
-  m.ctx.scrollY = 3090; m.fire("scroll"); m.run(300);
-  ok(m.calls.length === 0, "a fine pointer has no foot to return from");
-}
-console.log(`PASS: dawn last panel – ${checks} checks: release eases back to the top, wheel waits for the stop, a touch interrupts, short screens and reduced motion`);
+ok(panelled >= 10, `the panelled pages were found (${panelled})`);
+console.log(`PASS: dawn last panel – ${checks} checks: each panelled page ends at its last panel, with Safari's own bounce and no touch script`);

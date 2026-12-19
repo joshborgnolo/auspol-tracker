@@ -95,6 +95,11 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    taller than the screen scrolls freely inside it: a lazy swipe was spent on the blank strip at its foot.
    The panels clip with overflow:clip: hidden would make each a scroller, which keeps .snap to itself */
 .snap{position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+/* A page's last panel has no panel below it, so the page ends at its top: it is one screen tall, without the
+   strip below (--ext) that the other panels scroll through on the way to the next. A swipe down on it then meets
+   the end of the page, and Safari's own bounce brings it back, with nothing scripted to fight the flick. Its
+   content box is the same as the other panels' (the strip is padding below the content). */
+main>section.sec:last-child{--ext:0px}
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 .wash{position:absolute;inset:0}
@@ -2270,39 +2275,6 @@ function onScroll(){
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
-/* A page's last panel has no panel below it, so a swipe down on it comes back to its top the way the other
-   panels snap on to the next: let go past its top and it eases back up. Left to itself Safari carries the flick
-   down the panel's foot (the toolbar strip) and snaps back only once the flick has died, so the return starts
-   at release, taking over the flick, and native snap is set aside until it lands so Safari cannot run a second
-   return of its own. A wheel or trackpad has no release, so its return waits for the scrolling to stop. On a
-   short screen the last panel is as tall as its content, so only its very foot turns back. */
-const finalBounce={touches:0,returning:false,idle:0};
-const finalPanel=()=>{const s=$('main>section.sec:last-child');return s&&$('.snap',s)?s:null};
-function bounceFinal(now){
-  clearTimeout(finalBounce.idle);
-  if(finalBounce.touches||finalBounce.returning||!matchMedia('(pointer:coarse)').matches)return;
-  const last=finalPanel();if(!last)return;
-  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight,
-    short=getComputedStyle($('.snap',last)).display==='none';
-  if(scrollY<=top+1||(short&&scrollY<max-2))return;
-  if(!now){finalBounce.idle=setTimeout(()=>bounceFinal(true),90);return}
-  finalBounce.returning=true;
-  const snap=root.style.scrollSnapType;root.style.scrollSnapType='none';
-  const from=scrollY,gap=from-top,still=matchMedia('(prefers-reduced-motion: reduce)').matches,
-    dur=still?0:Math.min(520,280+gap*.8),t0=performance.now();
-  const land=()=>requestAnimationFrame(()=>{root.style.scrollSnapType=snap;finalBounce.returning=false});
-  const step=t=>{
-    if(finalBounce.touches){land();return}
-    const p=dur?Math.min(1,(t-t0)/dur):1;
-    scrollTo({top:top+gap*Math.pow(1-p,3),behavior:'instant'});
-    if(p<1)requestAnimationFrame(step);else land();
-  };
-  step(t0);
-}
-addEventListener('touchstart',()=>{finalBounce.touches++;clearTimeout(finalBounce.idle)},{passive:true});
-addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal(true)},{passive:true});
-addEventListener('touchcancel',()=>{finalBounce.touches=0},{passive:true});
-addEventListener('scroll',()=>bounceFinal(false),{passive:true});
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;

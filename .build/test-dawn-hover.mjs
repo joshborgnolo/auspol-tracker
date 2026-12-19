@@ -410,39 +410,17 @@ try {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tpp .snap");
+  /* the last panel is the end of the page: scrolled to its top, the page can go no further (Safari's own bounce
+     brings a swipe back), bar the expanded comparison key's extra rows; a short screen reads down its content */
   const expectFinalBounce = async (expanded, short = false) => {
     const label = `${expanded ? "expanded" : "default"}${short ? " short" : ""}`;
-    const { top, max } = await page.evaluate(() => ({ top: document.querySelector("#tpp").offsetTop, max: document.documentElement.scrollHeight - innerHeight }));
-    await page.evaluate((y) => scrollTo(0, y), top);
-    await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, {}, top);
-    const result = await page.evaluate(async ({ top, max }) => {
-      const descriptor = Object.getOwnPropertyDescriptor(window, "scrollY"), nativeScrollTo = window.scrollTo, calls = [];
-      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      try {
-        Object.defineProperty(window, "scrollY", { configurable: true, get: () => window.__testScrollY });
-        window.scrollTo = (options) => { calls.push({ ...options, snap: document.documentElement.style.scrollSnapType }); window.__testScrollY = options.top; };
-        const snapBefore = document.documentElement.style.scrollSnapType;
-        // let go a little past the top (the panel's foot), as a swipe down does
-        window.__testScrollY = top + 40;
-        dispatchEvent(new Event("touchstart")); dispatchEvent(new Event("touchend"));
-        await wait(800);
-        const interior = calls.splice(0);
-        window.__testScrollY = max;
-        dispatchEvent(new Event("touchstart")); dispatchEvent(new Event("touchend"));
-        await wait(800);
-        const bottom = calls.splice(0), snapAfter = document.documentElement.style.scrollSnapType;
-        return { interior, bottom, snapBefore, snapAfter };
-      } finally {
-        Object.defineProperty(window, "scrollY", descriptor);
-        window.scrollTo = nativeScrollTo;
-      }
-    }, { top, max });
-    const eased = (calls, from) => calls.length > 3 && calls[0].top === from && calls.at(-1).top === top
-      && calls.every((c, i) => c.behavior === "instant" && c.snap === "none" && (!i || c.top <= calls[i - 1].top));
-    if (short) assert.deepEqual(result.interior, [], `${label}: reading down a tall last panel is left alone`);
-    else assert.ok(eased(result.interior, top + 40), `${label}: let go past its top, the panel eases back to it with native snap set aside`);
-    assert.ok(eased(result.bottom, max), `${label}: let go at its foot, it eases back to the top`);
-    assert.equal(result.snapAfter, result.snapBefore, `${label}: native snap comes back once it has landed`);
+    const { top, max, panel, screen } = await page.evaluate(() => {
+      const last = document.querySelector("main>section.sec:last-child");
+      return { top: last.offsetTop, max: document.documentElement.scrollHeight - innerHeight, panel: last.offsetHeight, screen: innerHeight };
+    });
+    if (short) assert.ok(max >= top && panel >= screen, `${label}: a tall last panel can still be read down to its foot`);
+    else assert.ok(max - top <= (expanded ? 58 : 1), `${label}: the page ends at the last panel's top (${max - top}px past it)`);
+    assert.equal(await page.evaluate(() => typeof bounceFinal), "undefined", `${label}: no script returns the panel`);
   };
   await expectFinalBounce(false);
   await page.click("#cmp-ext");
