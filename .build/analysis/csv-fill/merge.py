@@ -5,7 +5,7 @@ import json, re, datetime as dt, collections, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-SETS = ["open-items", "newspoll", "modern", "fairfax", "small", "morgan", "waves", "base"]
+SETS = ["open-items", "newspoll", "modern", "fairfax", "small", "morgan", "waves", "base", "samples-2026-12-19"]
 FIELDS = {"mode", "sampling", "weighting", "client", "base", "start", "published", "sample", "method_url"}
 MODES = {"Online", "Telephone", "Automated telephone", "Face-to-face", "SMS"}
 dropped = collections.Counter()
