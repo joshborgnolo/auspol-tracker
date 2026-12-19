@@ -21,6 +21,14 @@ export const NEWSPOLL_2019_FIELDWORK_FIXES = [
     ],
   },
   {
+    before: "2017-09-02", aliases: ["2017-09-04"], end: "2017-09-03", start: "2017-08-31", published: "2017-09-03",
+    reason: "The Conversation's contemporaneous report identifies 31 August–3 September; the 2 September VI row and 4 September leadership/archive rows are aliases of that wave.",
+    sources: [
+      "https://theconversation.com/newspoll-53-47-to-labor-but-turnbulls-better-pm-lead-blows-out-83153",
+      "https://www.pollbludger.net/2017/09/03/newspoll-53-47-labor-9/",
+    ],
+  },
+  {
     before: "2017-11-13", end: "2017-11-12", start: "2017-11-09", published: "2017-11-13",
     reason: "Poll Bludger and the contemporaneous marriage-survey polling table identify 9–12 November; The Australian's article is dated 13 November.",
     sources: [
@@ -29,7 +37,17 @@ export const NEWSPOLL_2019_FIELDWORK_FIXES = [
       "https://www.theaustralian.com.au/national-affairs/newspoll-misery-for-malcolm-turnbull-in-horror-poll-slump/news-story/3abf4f7975381d5c9707ec23fc666e6c",
     ],
   },
+  {
+    before: "2018-02-03", aliases: ["2018-02-02"], end: "2018-02-04", start: "2018-02-01", published: "2018-02-04",
+    reason: "The Conversation's contemporaneous report identifies 1–4 February 2018 and n=1,616.",
+    sources: [
+      "https://theconversation.com/turnbull-and-the-coalition-begin-the-year-on-a-positive-polling-note-but-its-still-all-about-the-economy-91215",
+      "https://www.pollbludger.net/2018/02/04/newspoll-52-48-labor-7/",
+    ],
+  },
 ];
+
+export const previousFieldworkDates = (fix) => [fix.before, ...(fix.aliases || [])];
 
 export const NEWSPOLL_2019_PUBLICATIONS = {
   "2017-03-19": "2017-03-19",
@@ -108,13 +126,13 @@ function record(changes, target, object, patch, reason, sources = []) {
 export function applyNewspoll2019Metadata({ polls, history, finalLinks }) {
   const changes = [];
   for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) {
-    const sources = fix.sources;
-    const vi = polls.cyclePolls["2019"].find((p) => p.firm === "Newspoll" && p.date === fix.before);
-    if (vi) record(changes, `cyclePolls.2019|${fix.before}|Newspoll`, vi, { date: fix.end }, fix.reason, sources);
-    const approval = polls.cycleApproval["2016"].find((p) => p.firm === "Newspoll" && p.date === fix.before);
-    if (approval) record(changes, `cycleApproval.2016|${fix.before}|Newspoll`, approval, { date: fix.end }, fix.reason, sources);
-    const historic = history.polls.find((p) => p.house === "Newspoll" && p.end === fix.before);
-    if (historic) record(changes, `history-polls|${fix.before}|Newspoll`, historic, { start: fix.start, end: fix.end, published: fix.published }, fix.reason, sources);
+    const sources = fix.sources, superseded = previousFieldworkDates(fix);
+    const vi = polls.cyclePolls["2019"].find((p) => p.firm === "Newspoll" && superseded.includes(p.date));
+    if (vi) record(changes, `cyclePolls.2019|${vi.date}|Newspoll`, vi, { date: fix.end }, fix.reason, sources);
+    const approval = polls.cycleApproval["2016"].find((p) => p.firm === "Newspoll" && superseded.includes(p.date));
+    if (approval) record(changes, `cycleApproval.2016|${approval.date}|Newspoll`, approval, { date: fix.end }, fix.reason, sources);
+    const historic = history.polls.find((p) => p.house === "Newspoll" && superseded.includes(p.end));
+    if (historic) record(changes, `history-polls|${historic.end}|Newspoll`, historic, { start: fix.start, end: fix.end, published: fix.published }, fix.reason, sources);
   }
   polls.cyclePolls["2019"].sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));
   polls.cycleApproval["2016"].sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));
@@ -146,15 +164,18 @@ export function applyNewspoll2019Metadata({ polls, history, finalLinks }) {
   return changes;
 }
 
-export function correctNewspollCsvDates(text) {
+function correctCsvDates(text, housePrefix) {
   let out = text;
-  for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) {
-    const oldLines = out.split("\n").filter((line) => line.startsWith(fix.before + ","));
-    if (oldLines.length > 1) throw new Error(`${fix.before}: duplicate historical CSV rows`);
-    if (oldLines.length === 1) out = out.replace(fix.before + ",", fix.end + ",");
+  for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) for (const before of previousFieldworkDates(fix)) {
+    const prefix = before + housePrefix;
+    const oldLines = out.split("\n").filter((line) => line.startsWith(prefix));
+    if (oldLines.length > 1) throw new Error(`${prefix}: duplicate historical CSV rows`);
+    if (oldLines.length === 1) out = out.replace(prefix, fix.end + housePrefix);
   }
   return out;
 }
+
+export const correctNewspollCsvDates = (text) => correctCsvDates(text, ",");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

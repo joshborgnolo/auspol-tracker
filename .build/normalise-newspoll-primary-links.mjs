@@ -10,12 +10,12 @@ const RECOVERED = new Map(Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES));
 for (const change of NEWSPOLL_2016_CHANGES) if (change.primary) RECOVERED.set(change.date, change.primary);
 RECOVERED.set("2017-03-19", "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-coalition-wins-back-deserters-to-regain-ground-against-labor/news-story/eee9458a078b96ca9d7b3368efec3096");
 RECOVERED.set("2017-06-18", "https://theaustralianatnewscorpau.files.wordpress.com/2017/06/web_newspoll_leaders.pdf");
-RECOVERED.set("2018-02-03", "https://www.theaustralian.com.au/news/malcolm-turnbull-extends-lead-as-preferred-pm-as-coalition-hit-back-in-polls/news-story/72975538619bedb61b0b508371b34ab7");
+RECOVERED.set("2018-02-04", "https://www.theaustralian.com.au/news/malcolm-turnbull-extends-lead-as-preferred-pm-as-coalition-hit-back-in-polls/news-story/72975538619bedb61b0b508371b34ab7");
 
 export const NEWSPOLL_SUPPLIED_PRIMARY_URLS = new Map([
   ["2017-04-02", "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-labor-gains-ground-against-coalition/news-story/ea2f0e137364713c87fc32c5489f3d3e"],
   ["2017-04-23", "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-malcolm-turnbulls-satisfaction-rating-on-the-rise/news-story/5b647895b7dbffb81caccf50ead2aae6"],
-  ["2017-09-02", "https://www.theaustralian.com.au/national-affairs/newspoll-the-coalition-regains-ground-with-voters/news-story/9d063e090849d7f5ac54e704e4b61437"],
+  ["2017-09-03", "https://www.theaustralian.com.au/national-affairs/newspoll-the-coalition-regains-ground-with-voters/news-story/9d063e090849d7f5ac54e704e4b61437"],
   ["2017-10-29", "https://www.theaustralian.com.au/national-affairs/turnbull-sinks-as-week-of-turmoil-takes-its-toll/news-story/ebdca78cce2b18f8a925dd2f2afb7c70"],
   ["2018-07-01", "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-closes-gap-on-labor/news-story/ae47bf2bdba00dae52c6757fdee16c8f"],
   ["2022-10-30", "https://www.theaustralian.com.au/nation/newspoll-budget-fails-to-touch-the-hip-pocket/news-story/3798e8afdd185518c613fd6f08d87241"],

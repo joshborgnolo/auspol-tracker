@@ -3,6 +3,7 @@ import fs from "node:fs";
 import {
   applyNewspoll2019Metadata,
   correctNewspollCsvDates,
+  previousFieldworkDates,
   NEWSPOLL_2019_FIELDWORK_FIXES,
   NEWSPOLL_2019_PUBLICATIONS,
   NEWSPOLL_2019_SAMPLE_FIXES,
@@ -30,7 +31,7 @@ for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) {
   const historic = stale.history.polls.find((p) => p.house === "Newspoll" && p.end === fix.end);
   assert(vi && approval && historic, `${fix.end}: all three date-fix consumers exist`);
   vi.date = fix.before;
-  approval.date = fix.before;
+  approval.date = previousFieldworkDates(fix).at(-1);
   historic.end = fix.before;
   delete historic.start;
 }
@@ -45,7 +46,7 @@ const national = stale.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspo
 assert.equal(national.length, 59);
 const voteKeys = ["alp", "lnp", "grn", "onp", "oth", "tpp_lnp", "tpp_alp"];
 const originalVotes = new Map(current.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll").map((p) => {
-  const fixed = NEWSPOLL_2019_FIELDWORK_FIXES.find((f) => f.before === p.date);
+  const fixed = NEWSPOLL_2019_FIELDWORK_FIXES.find((f) => previousFieldworkDates(f).includes(p.date));
   return [fixed?.end || p.date, Object.fromEntries(voteKeys.map((k) => [k, p[k]]))];
 }));
 for (const row of national) {
@@ -58,7 +59,10 @@ for (const row of national) {
 }
 for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) {
   assert(national.some((p) => p.date === fix.end), `${fix.end}: corrected fieldwork date`);
-  assert(!national.some((p) => p.date === fix.before), `${fix.before}: superseded fieldwork date`);
+  for (const before of previousFieldworkDates(fix)) {
+    assert(!national.some((p) => p.date === before), `${before}: superseded VI fieldwork date`);
+    assert(!stale.polls.cycleApproval["2016"].some((p) => p.firm === "Newspoll" && p.date === before), `${before}: superseded leadership fieldwork date`);
+  }
   assert(stale.polls.cycleApproval["2016"].some((p) => p.firm === "Newspoll" && p.date === fix.end), `${fix.end}: leadership wave shares the fieldwork end`);
   const h = stale.history.polls.find((p) => p.house === "Newspoll" && p.end === fix.end);
   assert.equal(h.start, fix.start);
@@ -81,9 +85,9 @@ for (const [end, url] of Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES)) {
 for (const file of ["newspoll-primary-vote.csv", "newspoll-two-party-preferred.csv", "newspoll-better-pm.csv", "newspoll-leader-net-satisfaction.csv"]) {
   const committed = fs.readFileSync(`data/${file}`, "utf8");
   let damaged = committed;
-  for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) damaged = damaged.replace(fix.end + ",", fix.before + ",");
+  for (const fix of NEWSPOLL_2019_FIELDWORK_FIXES) damaged = damaged.replace(fix.end + ",", previousFieldworkDates(fix).at(-1) + ",");
   assert.notEqual(damaged, committed);
   assert.equal(correctNewspollCsvDates(damaged), committed, `${file}: all four newspaper series dates reconcile exactly`);
   assert.equal(correctNewspollCsvDates(committed), committed, `${file}: committed dates are idempotent`);
 }
-console.log("PASS: all 59 2019-cycle Newspolls have fieldwork, raw sample and publication metadata; three date and three sample corrections are sourced and idempotent");
+console.log(`PASS: all 59 2019-cycle Newspolls have fieldwork, raw sample and publication metadata; ${NEWSPOLL_2019_FIELDWORK_FIXES.length} date and three sample corrections are sourced and idempotent`);
