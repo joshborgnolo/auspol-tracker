@@ -22,7 +22,7 @@ const ctx = {
   PK: ["alp","lnp","grn","onp","oth"], cycleSourceYear: (id) => id, console,
 };
 vm.createContext(ctx);
-vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;", ctx);
+vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;globalThis.NEAR_WAVES=NEAR_WAVES;", ctx);
 
 const csName = fs.readdirSync(path.join(ROOT, "assets")).find((f) => /^cycle-source\.[0-9a-f]+\.json$/.test(f));
 const cs = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", csName), "utf8"));
@@ -60,11 +60,16 @@ function checkRows(rows, label) {
   for (const [w, rs] of waves) {
     // fieldStart/fieldEnd are each row's own dates; the fieldwork text f is checked only
     // where a start is stated (a demographic cut with no stated start prints its end day alone).
-    for (const f of [...ctx.WAVE_META.filter((f) => f !== "fieldStart" && f !== "fieldEnd"), ...(rs.some(startOf) ? ["f"] : [])]) {
+    // A row linked as "own" (one sample whose two lists record different days) keeps its own dates.
+    const dated = rs.filter((r) => r.waveMode !== "own");
+    for (const f of ctx.WAVE_META.filter((f) => f !== "fieldStart" && f !== "fieldEnd")) {
       if (!rs.some((r) => r[f] != null)) continue;
       for (const r of rs) ok(r[f] != null, `${label}: ${r.k} lacks ${f}, which another row of ${w} has`);
     }
-    if (rs.some(startOf)) for (const r of rs) ok(startOf(r), `${label}: ${r.k} lacks the fieldwork start of ${w}`);
+    if (dated.some(startOf)) for (const r of dated) {
+      ok(startOf(r), `${label}: ${r.k} lacks the fieldwork start of ${w}`);
+      ok(r.f != null, `${label}: ${r.k} lacks the fieldwork text of ${w}`);
+    }
     const hrefs = (r) => (r.links || []).map((l) => l.href).sort().join(" ");
     for (const r of rs) eq(hrefs(r), hrefs(rs[0]), `${label}: ${r.k} carries the same source links as the rest of ${w}`);
   }
@@ -86,6 +91,25 @@ eq(fwLead.wave, fwVi.k, "Freshwater leaders row belongs to the voting-intention 
 eq(fwLead.f, "29 Apr–1 May", "Freshwater leaders row shows the fieldwork");
 eq(fwLead.n, 2055, "Freshwater leaders row shows the sample");
 eq(fwLead.pub, "2025-05-01", "Freshwater leaders row shows the publication date");
+
+// Same survey, dates recorded apart: every checked pair in NEAR_WAVES must still find its two rows.
+let pairs = 0, linkedNear = 0;
+for (const houses of Object.values(ctx.NEAR_WAVES)) for (const facets of Object.values(houses)) for (const list of Object.values(facets)) pairs += list.split(" ").length;
+for (const id of Object.keys(cs).filter((k) => /^\d{4}$/.test(k))) linkedNear += ctx.mapHistory(cs, id).filter((r) => r.waveMode).length;
+eq(linkedNear, pairs, "every checked same-survey pair links its facet row to its poll");
+const at = (h, d, pred) => all.find((r) => house(r.h) === h && r.d === d && pred(r));
+// Morgan Gallup, weekends of 15 and 22 Feb 1975 (The Bulletin): the leader row takes the wave's start, keeps its end.
+const mg = at("Roy Morgan", "1975-02-22", (r) => r.ap);
+ok(mg.wave && startOf(mg) === "1975-02-15" && mg.f === "15–22 Feb", "Morgan Gallup leader ratings read the two-weekend wave");
+ok(all.differ.some((x) => x.row === mg.k && x.field === "fieldEnd"), "the wave's two recorded ends are listed");
+// Newspoll leaders dated by publication read the poll's fieldwork and sample.
+const np = at("Newspoll", "2017-06-19", (r) => r.ap);
+ok(np.wave && np.n === 1786 && np.f === "15–18 Jun", "Newspoll leader ratings read their poll's fieldwork and sample");
+// Resolve, Wednesday to Saturday 12–15 Jul 2023, sample 1610: the cut keeps its days, the poll gains the sample.
+const rd = at("Resolve", "2023-07-15", (r) => r.dem && !isVi(r)), rv = at("Resolve", "2023-07-16", isVi);
+ok(rd.wave === rv.k && startOf(rd) === "2023-07-12" && rv.n === 1610 && !startOf(rv), "Resolve's demographic cut and poll share a sample, each keeps its own days");
+// Kept apart: Morgan's 17 Nov 1990 leader figures are the second weekend alone.
+ok(!at("Roy Morgan", "1990-11-17", (r) => r.ap).wave, "a second-weekend sub-sample stays its own record");
 
 // A differently timed survey ending the same day stays its own record (Roy Morgan's
 // government confidence rating, 8–12 Dec 2010, beside the 11–12 Dec voting intention).
