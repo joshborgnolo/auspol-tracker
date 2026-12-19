@@ -1,0 +1,222 @@
+[
+  {
+    "end": "2013-01-13",
+    "primaryUrl": "http://resources.news.com.au/files/2013/01/15/1226553/983802-aus-news-file-federal-newspoll.pdf",
+    "published": "2013-01-14",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2013/01/14/newspoll-51-49-to-coalition-4/",
+      "quote": "REST date=2013-01-14T22:20:39; “The result of the first Newspoll for 2013 has been reported by AAP … Labor … trail just 51-49 on two-party preferred … primary votes are 38% for Labor … Coalition … 44%.”"
+    },
+    "notes": "The News Corp table independently verifies 11–13 January and n=1152, but sits under 15 January. SMH described it as appearing in Tuesday's Australian. The exact Australian article timestamp was not recovered, so 2013-01-14 is the contemporaneous AAP/Poll Bludger release date, not the 15 January print date."
+  },
+  {
+    "end": "2013-02-03",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/labor-slumps-as-campaign-starts-newspoll/story-fn59niix-1226568212251",
+    "published": "2013-02-04",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130203233452/http://www.theaustralian.com.au/national-affairs/labor-slumps-as-campaign-starts-newspoll/story-fn59niix-1226568212251",
+      "quote": "Title: “Labor slumps as campaign starts: Newspoll”; “<span class=\"datestamp\">February 04, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger carried the figures on 3 February; the primary article's own midnight datestamp controls here."
+  },
+  {
+    "end": "2013-02-24",
+    "primaryUrl": "http://resources.news.com.au/files/2013/02/26/1226585/561009-aus-na-file-federal-newspoll.pdf",
+    "published": "2013-02-25",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.smh.com.au/national/poll-shows-clear-abbott-lead-over-gillard-20130225-2f2e8.html",
+      "quote": "article:published_time=\"2013-02-25T12:45:22.000+00:00\"; “Voter satisfaction with the prime minister has dived to its lowest since August last year and Labor's primary vote languishes at a seven-month low, according to the poll published in The Australian.”"
+    },
+    "notes": "The News Corp table confirms 22–24 February and n=1143. Its URL/print cycle is 26 February, and SBS called it “today's Newspoll” on the 26th, while SMH, The Conversation and Poll Bludger recorded its release on the 25th. No original Australian article timestamp was recovered; published here is the 25 February online/release date, not the print date."
+  },
+  {
+    "end": "2013-03-10",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/glimmer-of-hope-for-labor-mps-in-newspoll/story-fn59niix-1226595119502",
+    "published": "2013-03-12",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130315061731/http://www.theaustralian.com.au/national-affairs/glimmer-of-hope-for-labor-mps-in-newspoll/story-fn59niix-1226595119502",
+      "quote": "Title: “Glimmer of hope for Labor MPs in latest Newspoll”; “<span class=\"datestamp\">March 12, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger reported the result on 11 March; publication follows the primary article datestamp."
+  },
+  {
+    "end": "2013-03-24",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/labor-vote-slumps-after-horror-fortnight/story-fn59niix-1226605852558",
+    "published": "2013-03-25",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130325180510/http://www.theaustralian.com.au/national-affairs/labor-vote-slumps-after-horror-fortnight/story-fn59niix-1226605852558",
+      "quote": "Title: “Labor vote slumps after horror fortnight”; “<span class=\"datestamp\">March 25, 2013</span> … <span class=\"timestamp\">11:00PM</span>”"
+    },
+    "notes": "The accompanying News Corp table is under 26 March and the article says “Full details of the Newspoll will be published in The Australian and online on Tuesday.” The primary article nevertheless explicitly dates its initial publication 25 March at 11:00PM, so 26 March was not substituted."
+  },
+  {
+    "end": "2013-04-07",
+    "primaryUrl": "http://resources.news.com.au/files/2013/04/09/1226615/436730-aus-na-newspoll-results.pdf",
+    "published": "2013-04-08",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2013/04/08/newspoll-55-45-to-coalition-7/",
+      "quote": "REST date=2013-04-08T22:51:59; “GhostWhoVotes reports Newspoll has the Coalition’s lead at 55-45 … primary votes are 32% for Labor … 48% for the Coalition and 11% for the Greens.”"
+    },
+    "notes": "The News Corp table verifies 5–7 April and n=1115, but its News Corp path is 9 April. No primary article timestamp was recovered; published is the contemporaneous release date. Later print coverage is 9 April."
+  },
+  {
+    "end": "2013-04-21",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/polling/voters-umoved-by-gonski-reforms-as-coalition-retains-big-lead/story-fnc6vkbc-1226626648464",
+    "published": "2013-04-22",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2013/04/22/newspoll-55-45-to-coalition-8/",
+      "quote": "REST date=2013-04-22T22:50:27; “The Australian reports the latest fortnightly Newspoll is unchanged at 55-45, from primary votes of 32% for Labor … 46% for the Coalition down two and 10% for the Greens down one.”"
+    },
+    "notes": "The unusual “umoved” spelling is in the resolved Australian URL. No archived Australian copy or live metadata was available. The table/print cycle and ABC release coverage are 23 April; Poll Bludger's direct contemporaneous Australian-linked release evidence is 22 April."
+  },
+  {
+    "end": "2013-05-05",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/labor-fails-to-convert-widespread-support-for-ndis-to-ballot-box/story-fn59niix-1226636380425",
+    "published": "2013-05-07",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130506202713/http://www.theaustralian.com.au/national-affairs/labor-fails-to-convert-widespread-support-for-ndis-to-ballot-box/story-fn59niix-1226636380425",
+      "quote": "Title: “Labor fails to convert widespread support for NDIS to ballot box”; “<span class=\"datestamp\">May 07, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger and ABC discussed the figures on 6 May; publication follows the primary article's 7 May midnight datestamp."
+  },
+  {
+    "end": "2013-05-19",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/treasury/labor-base-rejects-wayne-swan-budget-as-alp-vote-refuses-to-budge/story-fnhi8df6-1226646351323",
+    "published": "2013-05-20",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130520101217/http://www.theaustralian.com.au/national-affairs/treasury/labor-base-rejects-wayne-swan-budget-as-alp-vote-refuses-to-budge/story-fnhi8df6-1226646351323",
+      "quote": "Title: “Labor base rejects Wayne Swan budget as ALP vote refuses to budge”; “<span class=\"datestamp\">May 20, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger reported the combined budget polling on 19 May; publication follows the primary article datestamp."
+  },
+  {
+    "end": "2013-06-02",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/both-sides-buckled-on-party-funding-but-voters-punished-julia-gillard/story-fn59niix-1226656560806",
+    "published": "2013-06-04",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130604011627/http://www.theaustralian.com.au/national-affairs/both-sides-buckled-on-party-funding-but-voters-punished-julia-gillard/story-fn59niix-1226656560806",
+      "quote": "Title: “Both sides buckled on party funding but voters punished Julia Gillard”; “<span class=\"datestamp\">June 04, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger and Guardian reported the figures on 3 June; publication follows the primary article datestamp."
+  },
+  {
+    "end": "2013-06-23",
+    "primaryUrl": "http://resources.news.com.au/files/2013/06/24/1226668/550346-130624-newspoll.pdf",
+    "published": "2013-06-23",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2013/06/23/newspoll-57-43-to-coalition-5/",
+      "quote": "REST date=2013-06-23T22:55:39; “The Australian’s Troy Bramston tweets that Newspoll has the Coalition leading 57-43 … Labor’s primary vote … down one to 29%, with the Coalition also down a point to 48% and the Greens steady on 9%.”"
+    },
+    "notes": "The primary table is dated/pathed 24 June and Fairfax coverage calls it Monday's poll, while AAP and Poll Bludger carried the result on 23 June. No primary page timestamp was recovered; published is the contemporaneous release date, not the print date."
+  },
+  {
+    "end": "2013-06-30",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/labor-out-of-the-doldrums-in-newspoll-as-kevin-rudd-picks-up-where-he-left-off/story-fn59niix-1226672261175",
+    "published": "2013-07-01",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130709150112/http://www.theaustralian.com.au/national-affairs/labor-out-of-the-doldrums-in-newspoll-as-kevin-rudd-picks-up-where-he-left-off/story-fn59niix-1226672261175",
+      "quote": "Title: “Kevin Rudd picks up where he left off in Newspoll”; “<span class=\"datestamp\">July 01, 2013</span> … <span class=\"timestamp\">4:13PM</span>”"
+    },
+    "notes": "Poll Bludger relayed the figures on 30 June. The surviving Australian report is explicitly dated 1 July at 4:13PM, which was used instead of the secondary timestamp."
+  },
+  {
+    "end": "2013-07-07",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/kevin-rudd-streaks-away-from-tony-abbott-in-latest-newspoll/story-fn59niix-1226676215141",
+    "published": "2013-07-08",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130710001942/http://www.theaustralian.com.au/national-affairs/kevin-rudd-streaks-away-from-tony-abbott-in-latest-newspoll/story-fn59niix-1226676215141",
+      "quote": "Title: “Kevin Rudd streaks away from Tony Abbott in latest Newspoll”; “<span class=\"datestamp\">July 08, 2013</span> … <span class=\"timestamp\">10:45PM</span>”"
+    },
+    "notes": "Poll Bludger did not post until 9 July after a power blackout; its date is not the release date. The Australian's own article and contemporaneous Conversation/MacroBusiness reports establish 8 July."
+  },
+  {
+    "end": "2013-07-21",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/after-the-coup-the-resurrection-comes-to-a-halt-newspoll/story-fn59niix-1226683443409",
+    "published": "2013-07-23",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130722193506/http://www.theaustralian.com.au/national-affairs/after-the-coup-the-resurrection-comes-to-a-halt-newspoll/story-fn59niix-1226683443409",
+      "quote": "Title: “After the coup, the resurrection comes to a halt: Newspoll”; “<span class=\"datestamp\">July 23, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger and Guardian discussed the figures on 22 July; publication follows the primary article datestamp. The matching primary table is resources.news.com.au/files/2013/07/23/1226683/481532-130723newspoll.pdf."
+  },
+  {
+    "end": "2013-08-04",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/polling/underdog-pm-alp-fade-with-the-voters/story-fnc6vkbc-1226691098961",
+    "published": "2013-08-05",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130805034150/http://www.theaustralian.com.au/national-affairs/polling/underdog-pm-alp-fade-with-the-voters/story-fnc6vkbc-1226691098961",
+      "quote": "Title: “Underdog PM, ALP fade with the voters”; “<span class=\"datestamp\">August 05, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger supplied the News Corp table on 4 August; publication follows the primary article's 5 August midnight datestamp."
+  },
+  {
+    "end": "2013-08-11",
+    "primaryUrl": "http://resources.news.com.au/files/2013/08/12/1226695/261022-130812-federal-newspoll.pdf",
+    "published": "2013-08-11",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2013/08/11/newspoll-52-48-to-coalition-5/",
+      "quote": "REST date=2013-08-11T22:58:10; “GhostWhoVotes tweets that Newspoll’s second weekly … poll for the campaign has the Coalition lead at 52-48 … Labor is down two (to 35%) and the Coalition up two (to 46%).”"
+    },
+    "notes": "The primary table is pathed 12 August, as are later print reports. No primary article timestamp was recovered; published is the contemporaneous 11 August release date. A separate corrected News Corp copy exists at resources.news.com.au/files/2013/08/12/1226695/778626-aus-file-newspoll-revised-120813.pdf."
+  },
+  {
+    "end": "2013-08-18",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/election-2013/kevin-rudd-support-sinks-to-record-low-in-latest-newspoll/story-fn9qr68y-1226699575981",
+    "published": "2013-08-19",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130818203138/http://www.theaustralian.com.au/national-affairs/election-2013/kevin-rudd-support-sinks-to-record-low-in-latest-newspoll/story-fn9qr68y-1226699575981",
+      "quote": "Title: “Kevin Rudd support sinks to record low in latest Newspoll”; “<span class=\"datestamp\">August 19, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger and AAP/Guardian reported figures on 18 August; publication follows the primary article datestamp."
+  },
+  {
+    "end": "2013-08-25",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/election-2013/alp-vote-recovers-but-defeat-looming-newspoll-figures-show/story-fn9qr68y-1226703816948",
+    "published": "2013-08-26",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130826062847/http://www.theaustralian.com.au/national-affairs/election-2013/alp-vote-recovers-but-defeat-looming-newspoll-figures-show/story-fn9qr68y-1226703816948",
+      "quote": "Title: “ALP vote recovers, but defeat looming, Newspoll figures show”; “<span class=\"datestamp\">August 26, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "ABC called it a poll “published today” and Poll Bludger posted on 25 August. The primary Australian article nevertheless has a 26 August midnight datestamp, which controls this field."
+  },
+  {
+    "end": "2013-09-01",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/polling/tony-abbott-overtakes-kevin-rudd-as-voters-favoured-leader-as-labor-sinks-to-33pc/story-fnc6vkbc-1226708661603",
+    "published": "2013-09-02",
+    "publicationEvidence": "primary_article_datestamp",
+    "proof": {
+      "url": "https://web.archive.org/web/20130902053239/http://www.theaustralian.com.au/national-affairs/polling/tony-abbott-overtakes-kevin-rudd-as-voters-favoured-leader-as-labor-sinks-to-33pc/story-fnc6vkbc-1226708661603",
+      "quote": "Title: “Tony Abbott overtakes Kevin Rudd as voters’ favoured leader as Labor sinks to 33pc”; “<span class=\"datestamp\">September 02, 2013</span> … <span class=\"timestamp\">12:00AM</span>”"
+    },
+    "notes": "Poll Bludger posted on 1 September and ABC's live coverage began early on 2 September. Publication follows the primary article's 2 September datestamp."
+  },
+  {
+    "end": "2013-09-05",
+    "primaryUrl": "http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+    "published": "2013-09-07",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.sbs.com.au/news/article/newspoll-tips-40-seat-win-for-abbott/isyca4eck",
+      "quote": "dateCreated/datePublished=\"2013-09-07T02:26:34+10:00\"; “The poll published in The Australian newspaper on Saturday showed the coalition with 46 per cent primary vote support compared to Labor on 33 per cent … On a two-party preferred basis that translates to 54 per cent … The poll of 2511 voters was conducted from September 3-5.”"
+    },
+    "notes": null
+  }
+]

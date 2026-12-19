@@ -1,0 +1,300 @@
+[
+  {
+    "end": "2010-09-12",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/parties-still-on-knife-edge-newspoll/story-fn59niix-1225921454296",
+    "published": "2010-09-14",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.crikey.com.au/2010/09/14/newspoll-50-50/",
+      "quote": "Crikey Sep 14, 2010: “The Australian offers a surprise Newspoll … 50-50 … Labor to 34 per cent … Coalition parties to 41 per cent … The Greens are on 14 per cent.”"
+    },
+    "notes": "Poll Bludger’s contemporaneous post links this exact Australian report. News Corp’s matching release file is …/2010/09/13/1225921/545947-100914-newspoll.pdf. An archived rolling Newspoll PDF independently prints “Newspoll 10-12 September 2010 41 34 14 11”, confirming fieldwork and figures; per-wave raw n=1153 was not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2010-10-10",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/parties-evenly-split-newspoll/story-fn59niix-1225937366491",
+    "published": "2010-10-12",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=newspoll-50-50-4",
+      "quote": "p.date=2010-10-12T00:22:08; linked The Australian report: “Labor’s primary vote on 35 per cent … the Coalition on 42 per cent … the Greens on 14 per cent.” Matching News Corp release filename: 101012-federal-newspoll.pdf."
+    },
+    "notes": "An archived rolling Newspoll PDF prints “Newspoll 8-10 October 2010 42 35 14 9”, confirming fieldwork and figures; raw n=1141 was not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2010-10-24",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/coalition-takes-lead-newspoll/story-fn59niix-1225943446993",
+    "published": "2010-10-26",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://web.archive.org/web/20101123005101id_/http://newspoll.com.au:80/image_uploads/101006%20Federal%20Voting%20Intention%20&%20Leaders%20Ratings.pdf",
+      "quote": "“Newspoll 22-24 October 2010* 43 33 14 10”; “The latest survey is based on 1,150 interviews among voters.”"
+    },
+    "notes": "Poll Bludger links the Australian report and ABC’s 26 Oct 2010 report is “Coalition edges ahead in latest Newspoll”: https://www.abc.net.au/news/2010-10-26/coalition-edges-ahead-in-latest-newspoll/2310736. Exact printed fieldwork and raw n=1150 match. Explicit filename conflict: News Corp’s original PDF is …/468633-1019026-newspoll.pdf (malformed), while the contemporaneous duplicate table is named newspoll-101026.pdf."
+  },
+  {
+    "end": "2010-11-07",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/labor-hits-four-year-low-newspoll/story-fn59niix-1225949644132",
+    "published": "2010-11-09",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=newspoll-52-48-to-coalition-2",
+      "quote": "p.date=2010-11-08T22:22:31; linked The Australian report; “Graphic …/2010/11/09/1225949/672581-101109-newspoll.pdf … Labor is up a point … to 34 per cent, the Coalition … 43 per cent and the Greens … 13 per cent.”"
+    },
+    "figures": "ALP 34, L/NP 43, Greens 13, Others 10; 2PP 48–52",
+    "notes": "The figures match the wave. The dated original News Corp release establishes the 9 Nov release, separately from Poll Bludger’s 8 Nov posting timestamp. Fieldwork start/raw n=1141 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2010-11-21",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/julia-gillard-and-labor-improve-standing-newspoll/story-fn59niix-1225958834857",
+    "published": "2010-11-23",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.sbs.com.au/news/article/labor-pulls-ahead-in-latest-newspoll/jsuy8b603",
+      "quote": "“Published 23 November 2010 7:35 am”; “Federal Labor has turned around its political fortunes and now leads the coalition 52-48 on a two-party preferred basis, the latest Newspoll showed.”"
+    },
+    "notes": "Poll Bludger links this exact Australian URL; its update prints Labor 36, Coalition 39, Greens 14 and links full tables newspoll-101123.pdf. The matching News Corp original is …/2010/11/22/1225958/865342-101123-newspoll.pdf. Fieldwork start/raw n=1132 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2010-12-05",
+    "primaryUrl": "https://www.theaustralian.com.au/news/australians-neatly-divided-on-carbon-newspoll/story-e6frg6n6-1225966651496",
+    "published": "2010-12-07",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.crikey.com.au/2010/12/07/newspoll-back-to-50-50/",
+      "quote": "Crikey Dec 7, 2010: “The latest Newspoll has the two-party vote at 50-50 … Labor has 34 per cent … the Coalition 41 per cent and the Greens 14 per cent.”"
+    },
+    "notes": "Poll Bludger links this exact Australian report and the original News Corp release …/2010/12/07/1225966/703743-101207-newspoll.pdf. Figures match; fieldwork start/raw n=1123 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-02-06",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/labor-and-julia-gillard-stuck-in-reverse/story-fn59niix-1226001085688",
+    "published": "2011-02-07",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=newspoll-44-32-to-coalition",
+      "quote": "p.date=2011-02-06T23:09:18; “Full tables … newspoll-110207.pdf … Labor’s primary vote … 32 per cent and the Coalition … 44 per cent … Greens’ primary vote … 14 per cent … two-party result is 52-48.”"
+    },
+    "notes": "A 2011-02-07T00:31:24 comment in that same release thread supplies this exact Australian URL. CDX also records original News Corp release …/2011/02/06/1226001/085903-aus-news-newspoll-070211.pdf%20070211. Figures match; fieldwork start/raw n=1140 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-02-20",
+    "primaryUrl": "https://www.theaustralian.com.au/news/gillard-support-soars/story-e6frg6n6-1226009704394",
+    "published": "2011-02-22",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.abc.net.au/news/2011-02-22/newspoll-a-warning-to-coalition-traitors/1952920",
+      "quote": "“Posted Tue 22 Feb 2011 at 11:25am”; “Newspoll a warning to Coalition ‘traitors’”; contemporaneous Poll Bludger text identifies the same wave as 50-50, Labor 36, Coalition 41, Greens 13."
+    },
+    "notes": "Poll Bludger links this exact stored Australian report rather than merely a generic Newspoll page. Fieldwork start/raw n=1133 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-03-06",
+    "primaryUrl": "https://resources.news.com.au/files/2011/03/07/1226017/334899-110308-federal-newspoll.pdf",
+    "published": "2011-03-08",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.sbs.com.au/news/article/labor-support-slumps-to-lowest-level-poll/o0xqg67mp",
+      "quote": "“Published 8 March 2011 6:20 am”; “On a two-party preferred basis, Labor is now bringing up the rear after tying with the coalition at 50 per cent a fortnight ago. It now trails 46 to 54.”"
+    },
+    "notes": "CDX records this exact original News Corp release; Poll Bludger’s matching full table is newspoll-110308.pdf and reports Labor 30, Coalition 45, Greens 15. Fieldwork start/raw n=1122 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-03-20",
+    "primaryUrl": "https://resources.news.com.au/files/2011/03/22/1226025/752537-110322-newspoll.pdf",
+    "published": "2011-03-22",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=essential-research-53-47-to-coalition",
+      "quote": "p.date=2011-03-21T23:08:56; “The Australian has managed to keep its [752537-110322-newspoll.pdf] Newspoll result … under wraps until publication”; “primary vote up … 30 per cent to … 36 per cent … reversed to a 51-49 surplus.”"
+    },
+    "notes": "The URL is the exact News Corp PDF linked by Poll Bludger, and its 110322 release code is explicit, not cadence-derived. Fieldwork start/raw n=1134 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-04-03",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/carbon-plans-take-toll-on-labor-newspoll/story-fn59niix-1226033687740",
+    "published": "2011-04-05",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/04/05/newspoll-labor-crashes-further/",
+      "quote": "2011-04-05T06:53:52 post, linking this exact Australian report and quoting: “federal Labor’s primary vote fell from 36 per cent to 32 per cent and the Coalition’s rose from 40 per cent to 45 per cent … 55 to 45 per cent.”"
+    },
+    "notes": "Figures match. A contemporaneous Poll Bludger commenter independently supplied the same URL at 2011-04-05T01:13:02. Fieldwork start/raw n=1133 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-05-01",
+    "primaryUrl": "https://resources.news.com.au/files/2011/05/02/1226048/758843-110503-newspoll.pdf",
+    "published": "2011-05-03",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.crikey.com.au/2011/05/03/newspoll-53-47-to-coalition-essential-research-54-46/",
+      "quote": "Crikey May 3, 2011: “Labor up a point to 33 per cent, Coalition down one to 44 per cent, Greens steady on 12 per cent”; full-table filename newspoll-110503.pdf."
+    },
+    "notes": "The primaryUrl is the original News Corp release recorded by CDX. Fieldwork start/raw n=1146 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-05-15",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/julia-gillards-standing-worse-than-kevin-rudds-as-voters-give-budget-thumbs-down/story-fn59niix-1226056426060",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/05/16/labor-ship-hits-iceberg-sinking-fast/",
+      "quote": "2011-05-16T15:27:56 post linking this report: “Coalition’s primary vote rose to a six-year high of 46 per cent to Labor’s unchanged 33 per cent, giving a two-party preferred calculation of 54 to 46 per cent.”"
+    },
+    "notes": "Identity is secure, but first-publication date is not. Poll Bludger first reported the release at 2011-05-15T22:14:11; its full-table duplicate is newspoll-110516.pdf and the verbatim Australian quotation is dated 16 May, while the original News Corp asset is …/2011/05/15/1226056/379618-aus-news-file-newspoll-11-05-15.pdf. Without publisher metadata distinguishing 15 May online release from the 16 May print report, published is left null. Raw n=1139 was not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-05-29",
+    "primaryUrl": "https://resources.news.com.au/files/2011/05/30/1226065/975778-110531-newspoll.pdf",
+    "published": "2011-05-31",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=newspoll-52-48-to-coalition-essential-research-54-46",
+      "quote": "p.date=2011-05-30T22:51:55; “Labor is up a point … to 34 per cent and the Coalition down two to 44 per cent … Greens … 14 per cent. Full tables … newspoll-110531.pdf.”"
+    },
+    "notes": "The primaryUrl is the matching original News Corp release recorded by CDX. Fieldwork start/raw n=1128 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-06-12",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/julia-gillards-support-hits-record-low-newspoll/story-fn59niix-1226075299938",
+    "published": "2011-06-15",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.abc.net.au/news/2011-06-15/gillard-support-slumps-again-in-newspoll/2758558",
+      "quote": "datePublished=\"2011-06-15T06:42:00+00:00\"; “Gillard support slumps again in Newspoll”; “The Australian’s latest Newspoll survey.”"
+    },
+    "notes": "A contemporaneous Poll Bludger commenter supplied the exact Australian URL at 2011-06-15T00:23:20; the release post and full-table image newspoll-110615.png identify Labor 31, Coalition 46, Greens 11 and 55-45. Fieldwork start/raw n=1150 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-06-26",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/tony-abbott-now-the-preferred-prime-minister-newspoll/story-fn59niix-1226083114864",
+    "published": "2011-06-28",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/06/28/abbott-overtakes-gillard-as-preferred-pm/",
+      "quote": "2011-06-28T07:33:15 post linking this exact report: “government’s primary vote … 30 per cent. The Coalition’s support remains at 46 per cent, with the Greens … 11 per cent … 55 per cent to 45 per cent.”"
+    },
+    "notes": "Figures match the wave exactly; this is a dated verbatim contemporaneous quotation, not a date inferred from cadence. Fieldwork start/raw n=1158 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-07-10",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/labor-support-collapses-to-27pc-in-latest-newspoll/story-fn59niix-1226092722828",
+    "published": "2011-07-12",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/07/12/labors-support-in-free-fall/",
+      "quote": "2011-07-12T07:41:05 post linking this exact report: “Labor’s primary vote fell three percentage points to … 27 per cent, while the Coalition’s support rose three points to 49 per cent … 58 per cent and the ALP … 42 per cent.”"
+    },
+    "notes": "Figures match. ABC independently has “Labor’s popularity plummets in poll”, posted Tue 12 Jul 2011. Fieldwork start/raw n=1142 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-07-24",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/newspoll-delivers-a-slight-warming-to-carbon-tax-chill/story-fn59niix-1226100968776",
+    "published": "2011-07-25",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/07/25/few-voters-taken-in-by-carbon-tax-bribe/",
+      "quote": "2011-07-25T07:42:41 post linking this exact report: “The Newspoll, conducted last weekend exclusively for The Australian … Support for the carbon tax rose six percentage points to 36 per cent.”"
+    },
+    "notes": "Poll Bludger supplies the wave identity: ALP 29, Coalition 47, Greens 13; 56-44. Two same-slug Australian IDs circulated; this 1226100968776 version was quoted verbatim by the contemporaneous source and posted first, while 1226101187792 appeared later. Fieldwork start/raw n=1155 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-08-07",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/pm-stalls-in-poll-doldrums-as-voters-stay-cool/story-fn59niix-1226111309260",
+    "published": "2011-08-09",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/08/09/labors-death-spiral/",
+      "quote": "9 August 2011 post linking this exact report: “Coalition … 47 per cent primary vote and Labor … 29 per cent … previous Newspoll conducted from July 22-24”; Poll Bludger gives 56-44 and Greens 12."
+    },
+    "notes": "ABC independently posted “Labor still behind Coalition in latest poll” at 2011-08-09; duplicate tables are newspoll-110809.pdf. Fieldwork start/raw n=1144 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-08-21",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/julia-gillard-back-to-rock-bottom-newspoll/story-fn59niix-1226120062361",
+    "published": "2011-08-23",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/08/23/labor-abandons-its-core-vote/",
+      "quote": "2011-08-23T09:05:23 post linking this exact Australian report and saying Labor’s primary vote is “back to its lowest ever: 27%”; Poll Bludger identifies Coalition 47, Greens 14 and 57-43."
+    },
+    "notes": "The dated source quotation plus Poll Bludger’s figures ties the link to this wave. Fieldwork start/raw n=1147 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-09-04",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/tony-abbotts-record-lead-over-julia-gillard/story-fn59niix-1226130102915",
+    "published": "2011-09-06",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://australianclimatemadness.com/2011/09/06/59-41-newspoll-disaster-for-labor/",
+      "quote": "2011-09-06T07:41:14 post linking this exact report: “Based on preference flows at the last election, the Coalition has an all-time high two-party-preferred vote of 59 per cent compared with Labor’s 41 per cent.”"
+    },
+    "notes": "Poll Bludger matches the primaries, Labor 27, Coalition 50, Greens 12; ABC’s “Gillard’s support dives to new low” was posted 6 Sep 2011. Fieldwork start/raw n=1152 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-09-18",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/record-newspoll-low-puts-alp-level-with-minor-parties-and-independents/story-fn59niix-1226141278793",
+    "published": "2011-09-20",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.abc.net.au/news/2011-09-20/more-pain-for-gillard-in-polls/2907124",
+      "quote": "ABC “Labor slumps to fresh low in Newspoll”, 20 Sep 2011; Poll Bludger identifies the same release as 58-42, ALP 26, Coalition 48, Greens 13."
+    },
+    "notes": "Two independent contemporaneous Poll Bludger commenters supplied this exact Australian URL on 2011-09-20. Fieldwork start/raw n=1141 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-10-09",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/coalition-storms-alp-strongholds-newspoll/story-fn59niix-1226163455233",
+    "published": "2011-10-11",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/posts?slug=newspoll-57-43-to-coalition-2",
+      "quote": "p.date=2011-10-11T00:29:40; linked exact Australian report: “Labor … 29 per cent. The Coalition … 49 per cent … 57-43 … Greens … 12 per cent.” Matching News Corp release: 111011-newspoll.pdf."
+    },
+    "notes": "Original PDF is https://resources.news.com.au/files/2011/10/11/1226163/501640-111011-newspoll.pdf. Figures match; fieldwork start/raw n=1146 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-10-23",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/coalition-and-carbon-support-fall-newspoll/story-fn59niix-1226175717066",
+    "published": "2011-10-25",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.crikey.com.au/2011/10/25/newspoll-support-falls-for-carbon-tax/",
+      "quote": "Crikey Oct 25, 2011: “Coalition lead cut to 54-46 … four point drop in the Coalition primary vote to 45 per cent … Labor … 29 per cent … Greens … 15 per cent.”"
+    },
+    "notes": "A 2011-10-25T07:49:51 Poll Bludger commenter supplied this exact Australian URL. The separate News Corp PDF …/2011/10/24/1226174/706956-111024-newspoll.pdf belongs to the New England/Lyne release and was NOT substituted for this national wave. Fieldwork start/raw n=1154 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-11-06",
+    "primaryUrl": "https://resources.news.com.au/files/2011/11/08/1226188/267805-newspoll-111108.pdf",
+    "published": "2011-11-08",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.abc.net.au/news/2011-11-08/labor-primary-vote-up/3651310",
+      "quote": "ABC, 8 Nov 2011: “The Newspoll published in The Australian newspaper shows Labor’s primary … still ahead of Labor 53 to 47 per cent”; Abbott disapproval “57 per cent”."
+    },
+    "notes": "Poll Bludger’s same-release figures are ALP 32, Coalition 44, Greens 12 and 53-47. CDX records the original News Corp PDF above. Fieldwork start/raw n=1158 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-11-20",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/globetrotting-julia-gillard-overtakes-tony-abbott-but-no-bounce-for-labor-newspoll/story-fn59niix-1226201888321",
+    "published": "2011-11-22",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/wp-json/wp/v2/comments?post=14259&search=Newspoll&per_page=100",
+      "quote": "2011-11-22T00:17:04 comment: “The Australian … [globetrotting-julia-gillard-overtakes-tony-abbott-but-no-bounce-for-labor-newspoll]”; parent release post gives Labor 30, Coalition 48, Greens 10 and 57-43."
+    },
+    "notes": "The matching News Corp release is also recorded as …/2011/11/22/1226201/972015-111122-newspoll2.pdf. Fieldwork start/raw n=1143 were not explicit in the retrieved extracts."
+  },
+  {
+    "end": "2011-12-04",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/tony-abbotts-support-at-lowest-level-as-leader/story-fn59niix-1226213680136",
+    "published": "2011-12-05",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.sbs.com.au/news/article/labor-enjoys-a-boost-with-voters-newspoll/3790uo13e",
+      "quote": "“Published 5 December 2011 9:42 am”; “Prime Minister Julia Gillard and the Labor Party have enjoyed a boost in the polls following the weekend ALP national conference.”"
+    },
+    "notes": "A 2011-12-05T00:17:12 contemporaneous Poll Bludger comment supplied this exact Australian URL; the parent release post identifies ALP 31, Coalition 44, Greens 13 and 54-46. Fieldwork start/raw n=1153 were not explicit in the retrieved extracts."
+  }
+]

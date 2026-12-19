@@ -7979,7 +7979,8 @@
       "alp": 34,
       "lnp": 41,
       "grn": 14,
-      "oth": 11
+      "oth": 11,
+      "published": "2010-09-14"
     },
     {
       "house": "Roy Morgan",
@@ -8087,7 +8088,8 @@
       "alp": 35,
       "lnp": 42,
       "grn": 14,
-      "oth": 9
+      "oth": 9,
+      "published": "2010-10-12"
     },
     {
       "house": "Essential",
@@ -8153,7 +8155,8 @@
       "alp": 33,
       "lnp": 43,
       "grn": 14,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "Essential",
@@ -8207,7 +8210,8 @@
       "alp": 34,
       "lnp": 43,
       "grn": 13,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "Essential",
@@ -8274,7 +8278,8 @@
       "alp": 36,
       "lnp": 39,
       "grn": 14,
-      "oth": 11
+      "oth": 11,
+      "published": "2010-11-23"
     },
     {
       "house": "Essential",
@@ -8328,7 +8333,8 @@
       "alp": 34,
       "lnp": 41,
       "grn": 14,
-      "oth": 11
+      "oth": 11,
+      "published": "2010-12-07"
     },
     {
       "house": "Roy Morgan",
@@ -8503,7 +8509,8 @@
       "alp": 32,
       "lnp": 44,
       "grn": 14,
-      "oth": 10
+      "oth": 10,
+      "published": "2011-02-07"
     },
     {
       "house": "Roy Morgan",
@@ -8570,7 +8577,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 13,
-      "oth": 10
+      "oth": 10,
+      "published": "2011-02-22"
     },
     {
       "house": "Roy Morgan",
@@ -8650,7 +8658,8 @@
       "alp": 30,
       "lnp": 45,
       "grn": 15,
-      "oth": 10
+      "oth": 10,
+      "published": "2011-03-08"
     },
     {
       "house": "Roy Morgan",
@@ -8755,7 +8764,8 @@
       "alp": 36,
       "lnp": 40,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-03-22"
     },
     {
       "house": "Roy Morgan",
@@ -8835,7 +8845,8 @@
       "alp": 32,
       "lnp": 45,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-04-05"
     },
     {
       "house": "Roy Morgan",
@@ -8942,7 +8953,8 @@
       "alp": 33,
       "lnp": 44,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-05-03"
     },
     {
       "house": "Roy Morgan",
@@ -9034,7 +9046,8 @@
       "alp": 33,
       "lnp": 46,
       "grn": 10,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -9088,7 +9101,8 @@
       "alp": 34,
       "lnp": 44,
       "grn": 14,
-      "oth": 8
+      "oth": 8,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -9154,7 +9168,8 @@
       "alp": 31,
       "lnp": 46,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-06-15"
     },
     {
       "house": "Essential",
@@ -9234,7 +9249,8 @@
       "alp": 30,
       "lnp": 46,
       "grn": 11,
-      "oth": 13
+      "oth": 13,
+      "published": "2011-06-28"
     },
     {
       "house": "Essential",
@@ -9288,7 +9304,8 @@
       "alp": 27,
       "lnp": 49,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-07-12"
     },
     {
       "house": "Roy Morgan",
@@ -9367,7 +9384,8 @@
       "alp": 29,
       "lnp": 47,
       "grn": 13,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-07-25"
     },
     {
       "house": "Roy Morgan",
@@ -9433,7 +9451,8 @@
       "alp": 29,
       "lnp": 47,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-08-09"
     },
     {
       "house": "Roy Morgan",
@@ -9513,7 +9532,8 @@
       "alp": 27,
       "lnp": 47,
       "grn": 14,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -9567,7 +9587,8 @@
       "alp": 27,
       "lnp": 50,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-09-06"
     },
     {
       "house": "Roy Morgan",
@@ -9633,7 +9654,8 @@
       "alp": 26,
       "lnp": 48,
       "grn": 13,
-      "oth": 13
+      "oth": 13,
+      "published": "2011-09-20"
     },
     {
       "house": "Roy Morgan",
@@ -9714,7 +9736,8 @@
       "alp": 29,
       "lnp": 49,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2011-10-11"
     },
     {
       "house": "Roy Morgan",
@@ -9808,7 +9831,8 @@
       "alp": 29,
       "lnp": 45,
       "grn": 15,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-10-25"
     },
     {
       "house": "Roy Morgan",
@@ -9901,7 +9925,8 @@
       "alp": 32,
       "lnp": 44,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-11-08"
     },
     {
       "house": "Nielsen",
@@ -9967,7 +9992,8 @@
       "alp": 30,
       "lnp": 48,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10021,7 +10047,8 @@
       "alp": 31,
       "lnp": 44,
       "grn": 13,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-12-05"
     },
     {
       "house": "Roy Morgan",
@@ -10194,7 +10221,8 @@
       "alp": 30,
       "lnp": 45,
       "grn": 12,
-      "oth": 13
+      "oth": 13,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10298,7 +10326,8 @@
       "alp": 32,
       "lnp": 46,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Essential",
@@ -10379,7 +10408,8 @@
       "alp": 35,
       "lnp": 45,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10446,7 +10476,8 @@
       "alp": 31,
       "lnp": 43,
       "grn": 12,
-      "oth": 14
+      "oth": 14,
+      "published": null
     },
     {
       "house": "Essential",
@@ -10500,7 +10531,8 @@
       "alp": 28,
       "lnp": 47,
       "grn": 11,
-      "oth": 14
+      "oth": 14,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10595,7 +10627,8 @@
       "alp": 29,
       "lnp": 48,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10687,7 +10720,8 @@
       "alp": 27,
       "lnp": 51,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Essential",
@@ -10766,7 +10800,8 @@
       "alp": 30,
       "lnp": 45,
       "grn": 12,
-      "oth": 13
+      "oth": 13,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10833,7 +10868,8 @@
       "alp": 32,
       "lnp": 46,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10900,7 +10936,8 @@
       "alp": 31,
       "lnp": 44,
       "grn": 14,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -10981,7 +11018,8 @@
       "alp": 30,
       "lnp": 46,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11059,7 +11097,8 @@
       "alp": 31,
       "lnp": 48,
       "grn": 11,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11113,7 +11152,8 @@
       "alp": 28,
       "lnp": 46,
       "grn": 11,
-      "oth": 15
+      "oth": 15,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11181,7 +11221,8 @@
       "alp": 33,
       "lnp": 45,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11235,7 +11276,8 @@
       "alp": 35,
       "lnp": 45,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11302,7 +11344,8 @@
       "alp": 33,
       "lnp": 46,
       "grn": 8,
-      "oth": 13
+      "oth": 13,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11369,7 +11412,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11463,7 +11507,8 @@
       "alp": 33,
       "lnp": 45,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -11557,7 +11602,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 10,
-      "oth": 13
+      "oth": 13,
+      "published": null
     },
     {
       "house": "Galaxy",
@@ -11624,7 +11670,8 @@
       "alp": 36,
       "lnp": 43,
       "grn": 10,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Nielsen",
@@ -11691,7 +11738,8 @@
       "alp": 36,
       "lnp": 43,
       "grn": 11,
-      "oth": 10
+      "oth": 10,
+      "published": "2012-11-25"
     },
     {
       "house": "Roy Morgan",
@@ -11771,7 +11819,8 @@
       "alp": 32,
       "lnp": 46,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Nielsen",
@@ -11824,7 +11873,8 @@
       "alp": 38,
       "lnp": 44,
       "grn": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2013-01-14"
     },
     {
       "house": "Roy Morgan",
@@ -11918,7 +11968,8 @@
       "alp": 32,
       "lnp": 48,
       "grn": 9,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12027,7 +12078,8 @@
       "alp": 31,
       "lnp": 47,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12107,7 +12159,8 @@
       "alp": 34,
       "lnp": 44,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12201,7 +12254,8 @@
       "alp": 30,
       "lnp": 50,
       "grn": 10,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12280,7 +12334,8 @@
       "alp": 32,
       "lnp": 48,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2013-04-08"
     },
     {
       "house": "Roy Morgan",
@@ -12387,7 +12442,8 @@
       "alp": 32,
       "lnp": 46,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": "2013-04-22"
     },
     {
       "house": "Roy Morgan",
@@ -12468,7 +12524,8 @@
       "alp": 31,
       "lnp": 47,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12562,7 +12619,8 @@
       "alp": 31,
       "lnp": 46,
       "grn": 9,
-      "oth": 14
+      "oth": 14,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12629,7 +12687,8 @@
       "alp": 30,
       "lnp": 49,
       "grn": 9,
-      "oth": 12
+      "oth": 12,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12776,7 +12835,8 @@
       "alp": 29,
       "lnp": 48,
       "grn": 9,
-      "oth": 14
+      "oth": 14,
+      "published": "2013-06-23"
     },
     {
       "house": "Roy Morgan",
@@ -12843,7 +12903,8 @@
       "alp": 35,
       "lnp": 43,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12895,7 +12956,8 @@
       "alp": 38,
       "lnp": 42,
       "grn": 9.5,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -12988,7 +13050,8 @@
       "alp": 37,
       "lnp": 45,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -13082,7 +13145,8 @@
       "alp": 37,
       "lnp": 44,
       "grn": 9,
-      "oth": 10
+      "oth": 10,
+      "published": null
     },
     {
       "house": "ReachTEL",
@@ -13162,7 +13226,8 @@
       "alp": 35,
       "lnp": 46,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2013-08-11"
     },
     {
       "house": "Roy Morgan",
@@ -13266,7 +13331,8 @@
       "alp": 34,
       "lnp": 47,
       "grn": 9,
-      "oth": 0
+      "oth": 0,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -13320,7 +13386,8 @@
       "alp": 37,
       "lnp": 47,
       "grn": 9,
-      "oth": 7
+      "oth": 7,
+      "published": null
     },
     {
       "house": "Roy Morgan",
@@ -13412,7 +13479,8 @@
       "alp": 33,
       "lnp": 46,
       "grn": 10,
-      "oth": 11
+      "oth": 11,
+      "published": null
     },
     {
       "house": "Roy Morgan",

@@ -1,0 +1,244 @@
+[
+  {
+    "end": "2012-01-29",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/01/29/galaxy-54-46-to-coalition/",
+      "quote": "UPDATE: The first Newspoll result of the year has just been reported ... 54-46 ... 30 per cent for Labor and 45 per cent for the Coalition"
+    },
+    "notes": "A contemporaneous reprint identifies Dennis Shanahan's report as ‘Julia Gillard and Labor flatlining with voters: Newspoll’ and carries ‘From: The Australian January 31, 2012 12:00AM’, but supplies no exact article URL. Poll Bludger already had the figures on 29 January, so 31 January is an article-specific date candidate, not proven first publication."
+  },
+  {
+    "end": "2012-02-12",
+    "primaryUrl": "http://resources.news.com.au/files/2012/02/14/1226270/301020-120214-federal-newspoll.pdf",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/02/13/newspoll-55-45-to-coalition-3/",
+      "quote": "Comment at 08:19:55 on 14 February: ‘You can see the Newspoll results here http://resources.news.com.au/files/2012/02/14/1226270/301020-120214-federal-newspoll.pdf’; the lead gives 55-45, ALP 32, L/NP 46."
+    },
+    "notes": "Exact News Corp release PDF verified by the contemporaneous comment; it now returns 403. Poll Bludger reported the wave on 13 February, while a separate verbatim reprint carries ‘From: The Australian February 14, 2012 12:00AM’. The first online release date is unresolved between 13 and 14 February."
+  },
+  {
+    "end": "2012-02-26",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/labors-support-rises-amid-turmoil/story-fn59niix-1226282033414",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/02/26/newspoll-53-47-to-coalition-2/",
+      "quote": "The Coalition’s two-party preferred lead ... 53-47 ... Labor’s primary vote up three to 35 ... Coalition’s down one to 45. Comment: ‘I bet Shanahan is reporting this through gritted teeth. http://www.theaustralian.com.au/national-affairs/labors-support-rises-amid-turmoil/story-fn59niix-1226282033414’"
+    },
+    "notes": "The contemporaneous comment verifies the exact Australian URL and wave. The initial post calls it ‘tomorrow’s Newspoll’ (27 February), but the primary link appeared on 26 February; contemporaneous print coverage also suggests a later newspaper edition. No source-specific online datePublished was recoverable."
+  },
+  {
+    "end": "2012-03-11",
+    "primaryUrl": "https://www.theaustralian.com.au/national-affairs/wayne-swans-billionaire-bashing-fails-to-stop-labor-fall-but-julia-gillard-wins-reprieve-in-latest-newspoll/story-fn59niix-1226297629987",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/03/13/newspoll-53-47-to-coalition-3/",
+      "quote": "‘Labor down four ... to 31 ... Coalition down two to 43 ... The incurably spin-happy <a href=...>Australian</a> is selling this as ‘Wayne Swan’s attacks ... failed to lift Labor’s electoral support’.’"
+    },
+    "notes": "Poll Bludger links the exact Australian article and matches every primary. Live retrieval returns the No Cookies page, so no original datePublished metadata could be read."
+  },
+  {
+    "end": "2012-03-25",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/03/26/newspoll-57-43-to-coalition-4/",
+      "quote": "‘the Coalition’s two-party lead out from 54-46 to 57-43. The primary votes are 28 per cent for Labor ... and 47 per cent for the Coalition’; a comment notes the 925-person sample."
+    },
+    "notes": "Exact wave established, but no primary Australian URL or original publication metadata was recovered in the release post or its contemporaneous comments."
+  },
+  {
+    "end": "2012-04-15",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/04/16/newspoll-and-essential-research-56-44-to-coalition/",
+      "quote": "‘Newspoll has come in at 56-44 to the Coalition ... Labor, the Coalition and the Greens all up a point at the expense of ‘others’, to 29%, 48% and 12%.’"
+    },
+    "notes": "Exact wave established. The source-links in contemporaneous comments concerned other stories; no primary report URL or datePublished evidence was found."
+  },
+  {
+    "end": "2012-04-29",
+    "primaryUrl": "http://resources.news.com.au/files/2012/05/01/1226343/230116-aus-newspoll-010512.pdf",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/04/30/newspoll-59-41-to-coalition-2/",
+      "quote": "‘Newspoll has the Coalition’s two-party lead ... 59-41 ... 27% for Labor ... 51% for the Coalition’; comment: ‘Had been informed the link was taken down. This was reposted! http://resources.news.com.au/files/2012/05/01/1226343/230116-aus-newspoll-010512.pdf’"
+    },
+    "notes": "Exact release PDF verified by the release-week comments; now 403. A verbatim Shanahan reprint carries ‘From: The Australian May 01, 2012 12:00AM’ and the same 51/59 split, but Poll Bludger reported the wave on 30 April. The first online publication date remains unresolved."
+  },
+  {
+    "end": "2012-05-13",
+    "primaryUrl": "https://www.news.com.au/finance/economy/federal-budget/budget-gives-labor-a-threepoint-boost-in-newspoll/news-story/a16a35ea51f38a24dd2a35229d0a1f43",
+    "published": "2012-05-15",
+    "publicationEvidence": "primary_metadata",
+    "proof": {
+      "url": "https://www.news.com.au/finance/economy/federal-budget/budget-gives-labor-a-threepoint-boost-in-newspoll/news-story/a16a35ea51f38a24dd2a35229d0a1f43",
+      "quote": "datePublished=\"2012-05-14T14:00:00.000Z\"; displayed ‘May 15, 2012 - 12:00AM’; ‘Labor gained three points ... back to 30 per cent ... coalition’s primary vote ... 45 per cent ... 55-45.’"
+    },
+    "notes": "Readable News Corp primary report with exact-wave figures and publisher metadata. Poll Bludger had the figures at 22:52 on 14 May, so there is an earlier-web-teaser distinction; the returned date is the primary article's Australian publication date, not a guessed print embargo."
+  },
+  {
+    "end": "2012-05-27",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/voters-unhappy-with-tony-abbott-as-julia-gillard-steadies-ship/story-fn59niix-1226370611943",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/05/28/newspoll-54-46-to-coalition-5/",
+      "quote": "‘The primary votes are 32% for Labor ... 46% for the Coalition ... 54-46’; comment at 01:25 on 29 May supplies ‘http://www.theaustralian.com.au/national-affairs/voters-unhappy-with-tony-abbott-as-julia-gillard-steadies-ship/story-fn59niix-1226370611943’"
+    },
+    "notes": "Exact Australian article verified by the release-night comment. No original datePublished metadata; 28 May witness versus 29 May link appearance is insufficient to choose an exact first-publication date."
+  },
+  {
+    "end": "2012-06-10",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/06/11/newspoll-54-46-to-coalition-6/",
+      "quote": "‘The primary votes at 31% for Labor ... 44% for the Coalition ... 14% for the Greens ... two-party lead at 54-46.’"
+    },
+    "notes": "Exact wave established. A Joe Kelly follow-up article was found but is not the poll report/release, so it was not substituted as the primary link. No primary report date metadata."
+  },
+  {
+    "end": "2012-06-24",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/06/25/newspoll-55-45-to-coalition-5/",
+      "quote": "‘The latest fortnightly Newspoll – the first in some time to be released on Sunday rather than Monday night – has Labor’s primary vote ... 30%, the Coalition’s ... 46% ... 55-45.’"
+    },
+    "notes": "The witness explicitly supports a Sunday 24 June release, while other contemporaneous commentary describes publication on Monday 25 June. No primary report URL or datePublished evidence was found to resolve that distinction."
+  },
+  {
+    "end": "2012-07-08",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/07/09/newspoll-and-essential-research-56-44-to-coalition-2/",
+      "quote": "‘the latest Newspoll result is 56-44, with primary votes of 31% for Labor, 48% for the Coalition and 11% for the Greens.’"
+    },
+    "notes": "Exact wave established from the witness. Only independent syndicated coverage was recoverable; no original Australian release URL or publication metadata."
+  },
+  {
+    "end": "2012-07-22",
+    "primaryUrl": "http://resources.news.com.au/files/2012/07/24/1226433/464757-240712-newspoll.pdf",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/07/23/newspoll-56-44-to-coalition-3/",
+      "quote": "‘Coalition lead steady at 56-44 ... 28% for Labor ... 46% for the Coalition ... ‘others’ ... 15%’; comment on 24 July: ‘Latest #Newspoll ... http://resources.news.com.au/files/2012/07/24/1226433/464757-240712-newspoll.pdf’"
+    },
+    "notes": "Exact release PDF verified by the contemporaneous comment; currently 403. Poll Bludger had the wave on 23 July while the PDF appeared in release coverage on 24 July, so the precise first-publication date remains unsettled."
+  },
+  {
+    "end": "2012-08-05",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/08/06/newspoll-54-46-to-coalition-7/",
+      "quote": "‘the latest fortnightly Newspoll ... 54-46 ... primary votes of 33% for Labor ... 45% for the Coalition ... 10% for the Greens.’"
+    },
+    "notes": "An Australian reaction piece, ‘Labor’s Newspoll rise is due to the distraction of the Olympic Games, says Coalition’, was recovered but is not the actual poll release and was not used as a substitute. No primary release URL or datePublished."
+  },
+  {
+    "end": "2012-08-19",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/08/20/newspoll-53-47-to-coalition-4/",
+      "quote": "‘The Coalition’s two-party preferred lead ... 53-47 ... primary votes are 35% for Labor ... 45% for the Coalition’; an early comment names the paywalled headline ‘Labor bounce hits 2012 high in latest Newspoll’."
+    },
+    "notes": "The contemporaneous comments identify a candidate headline but no exact URL. No primary publication metadata could be established."
+  },
+  {
+    "end": "2012-09-02",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/09/03/newspoll-54-46-to-coalition-8/",
+      "quote": "‘Newspoll has the Coalition’s two-party lead back up from 53-47 to 55-45 ... 33% for Labor ... 46% for the Coalition ... 8% for the Greens.’"
+    },
+    "notes": "Exact wave established. A related Australian Milne article was found but is not the release. No primary release URL or publication metadata."
+  },
+  {
+    "end": "2012-09-16",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/newspoll-shows-boost-for-julia-gillard-and-alp/story-fn59niix-1226475234900",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/09/16/newspoll-50-50-7/",
+      "quote": "‘the two parties locked together at 50-50 ... 36% for Labor ... 41% for the Coalition’; immediate comment: ‘Here’s Shanahan http://www.theaustralian.com.au/national-affairs/newspoll-shows-boost-for-julia-gillard-and-alp/story-fn59niix-1226475234900’"
+    },
+    "notes": "Exact Australian URL verified by the release-night comment. Poll Bludger was posted on 16 September, while a contemporaneous extract labels The Australian 17 September; a following print edition is 18 September. No original datePublished evidence resolves those source-specific dates."
+  },
+  {
+    "end": "2012-10-07",
+    "primaryUrl": null,
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/10/08/newspoll-54-46-to-coalition-9/",
+      "quote": "AAP ‘reveals that the Newspoll to be published in The Australian tomorrow will ... 54-46 ... 33% for Labor ... 45% for the Coalition ... 10% for the Greens.’"
+    },
+    "notes": "The witness explicitly points to a 9 October Australian publication, but no primary Australian URL or original datePublished metadata was recovered. The 8 October web/9 October print or web-print distinction is left unresolved."
+  },
+  {
+    "end": "2012-10-28",
+    "primaryUrl": "http://resources.news.com.au/files/2012/10/29/1226505/632544-121030-newspoll.pdf",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/10/28/newspoll-50-50-8/",
+      "quote": "‘Newspoll is back to 50-50 ... 36% for Labor ... 41% for the Coalition’; UPDATE 2 links ‘http://resources.news.com.au/files/2012/10/29/1226505/632544-121030-newspoll.pdf’ and its surplus/sexism findings."
+    },
+    "notes": "Exact same-wave News Corp PDF verified by Poll Bludger; currently 403. Poll Bludger was posted on 28 October, ABC covered the wave on 29 October, and the PDF filename is consistent with a 30 October release. These are source-specific candidates, not a basis for choosing a date."
+  },
+  {
+    "end": "2012-11-11",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/voters-turn-off-tony-abbott-according-to-latest-newspoll/story-fn59niix-1226515456838",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/11/12/newspoll-51-49-to-coalition-2/",
+      "quote": "‘Newspoll ... 51-49 ... primary ... 43%, with Labor steady on 36% ... Abbott ... approval ... 27% ... disapproval ... 63%’; comment supplies ‘Voters turn off Tony Abbott according to latest Newspoll’ at this exact Australian URL."
+    },
+    "notes": "Exact Australian article verified by two immediate comments. Poll Bludger and the article link appeared on 12 November, while other coverage is dated 13 November; no original datePublished metadata was available."
+  },
+  {
+    "end": "2012-11-25",
+    "primaryUrl": "http://www.theaustralian.com.au/national-affairs/all-out-war-leaves-voters-unmoved/story-fn59niix-1226523835607",
+    "published": "2012-11-25",
+    "publicationEvidence": "contemporaneous_release",
+    "proof": {
+      "url": "https://www.pollbludger.net/2012/11/25/newspoll-51-49-to-coalition-3/",
+      "quote": "Release-night comment: ‘All-out war leaves voters unmoved ... From: The Australian November 25, 2012 11:00PM ... Labor’s primary vote ... 36 per cent ... Coalition’s ... 43 per cent ... Paywalled: http://www.theaustralian.com.au/national-affairs/all-out-war-leaves-voters-unmoved/story-fn59niix-1226523835607’"
+    },
+    "notes": "The release-night quotation supplies the exact article, matching figures and an explicit Australian timestamp. A second URL, /all-out-war-leaves-voters-unmoved-newspoll/story-fn59niix-1226523852841, appeared on 26 November; it is a later duplicate/update, not used to move the first-publication date."
+  },
+  {
+    "end": "2012-12-09",
+    "primaryUrl": "http://resources.news.com.au/files/2012/12/11/1226534/149223-aus-na-file-federal-newspoll.pdf",
+    "published": null,
+    "publicationEvidence": "unresolved",
+    "proof": {
+      "url": "http://vitalnewsaustralia.blogspot.com/2012/12/labor-facing-election-wipeout.html",
+      "quote": "‘Today’s Newspoll has Labor’s primary vote ... 32 per cent. The Coalition’s ... 46 per cent’; its links include ‘DOWNLOAD PDF VERSION’ at resources.news.com.au/files/2012/12/11/1226534/149223-aus-na-file-federal-newspoll.pdf and an exact Australian follow-up article."
+    },
+    "notes": "Exact release PDF verified from the contemporaneous reprint; currently 403. The surviving NewsBank edition, ‘Labor ends year behind as run stalls’, is dated 11 December, but Poll Bludger already carried all figures on 10 December. Original online datePublished is unresolved."
+  }
+]

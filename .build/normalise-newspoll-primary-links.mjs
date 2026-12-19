@@ -30,7 +30,7 @@ export const NEWSPOLL_SUPPLIED_PRIMARY_URLS = new Map([
 ]);
 for (const [date, url] of NEWSPOLL_SUPPLIED_PRIMARY_URLS) RECOVERED.set(date, url);
 
-const SCOPED_CYCLES = new Set(["2016", "2019", "2022", "2025", "current"]);
+const SCOPED_CYCLES = new Set(["2013", "2016", "2019", "2022", "2025", "current"]);
 
 export function isAustralianSource(url) {
   if (!url) return false;
@@ -57,9 +57,9 @@ export function normaliseNewspollPrimaryLinks(data) {
       if (primary) {
         if (p.url !== primary) changes.push({ cycle, date: p.date, key: "url", before: original, after: primary });
         p.url = primary;
-        if (pb) { changes.push({ cycle, date: p.date, key: "releaseUrl", before: p.releaseUrl, after: pb }); p.releaseUrl = pb; }
+        if (pb && p.releaseUrl !== pb) { changes.push({ cycle, date: p.date, key: "releaseUrl", before: p.releaseUrl, after: pb }); p.releaseUrl = pb; }
       } else {
-        if (pb) { changes.push({ cycle, date: p.date, key: "releaseUrl", before: p.releaseUrl, after: pb }); p.releaseUrl = pb; }
+        if (pb && p.releaseUrl !== pb) { changes.push({ cycle, date: p.date, key: "releaseUrl", before: p.releaseUrl, after: pb }); p.releaseUrl = pb; }
         if (original !== null) changes.push({ cycle, date: p.date, key: "url", before: original, after: null });
         p.url = null;
         unresolved.push({ cycle, date: p.date, pollBludgerWitness: p.releaseUrl, reason: "no verified Australian primary article URL" });
