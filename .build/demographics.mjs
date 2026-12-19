@@ -207,10 +207,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ROOT, youGovSource, youGovCrosstab, demosauReport, resolveData } from "./crosstab-sources.mjs";
-import { youGovDims, DEMOS_DIM, demosLabel, demosauMrpDemo, redbridgeTable, resolveWaves, essentialWaves, essentialMatch, dimsProblem, totalProblem } from "./crosstab-parse.mjs";
+import { youGovDims, DEMOS_DIM, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves, essentialWaves, essentialMatch, dimsProblem, totalProblem } from "./crosstab-parse.mjs";
 import { measureCharts, FIT_LIMIT, layoutText } from "./demosau-charts.mjs";
 import { watchReminders } from "./demo-watch.mjs";
-import { loadTrends, pollOf as trendsPollOf, trendDims, TRENDS_URL, loadInteractive, interactiveDims, interactiveFacts } from "./demosau-trends.mjs";
+import { loadTrends, pollOf as trendsPollOf, trendDims, TRENDS_URL, loadInteractive, interactiveDims, interactiveFacts, loadMrpInteractive } from "./demosau-trends.mjs";
 
 const OUT = path.join(ROOT, "data", "demographics.json");
 
@@ -1840,6 +1840,17 @@ try {
       } else if (p.pollster === "DemosAU (MRP)") {
         // an MRP filed from Capital Brief has no report until DemosAU posts it
         if (p.fieldworkPending) { pend(k, "the MRP report isn't out yet (fieldwork TBC)"); continue; }
+        const interactive = p.interactiveUrl || (p.releaseUrl && /\.html(?:$|\?)/i.test(p.releaseUrl) ? p.releaseUrl : null);
+        if (interactive) {
+          const read = await loadMrpInteractive(interactive, { net: true });
+          const r = demosauMrpInteractiveDemo(read.data);
+          const bad = r.error || dimsProblem(r.dims) || totalProblem(r.total, p) ||
+            (p.sample != null && read.survey.respondents !== p.sample ? `dashboard n=${read.survey.respondents} against canonical ${p.sample}` : null);
+          if (bad) { pend(k, `the MRP dashboard's demographic tables didn't read cleanly – ${bad}`); continue; }
+          push({ ...base, source: interactive, read: "published table", dims: r.dims, total: r.total });
+          console.log(`${k}: ${r.period} – ${Object.entries(r.dims).map(([dm, g]) => `${dm}(${Object.keys(g).length})`).join(" ")} (the MRP dashboard)`);
+          continue;
+        }
         const rep = await demosauReport(p, tmp);
         if (!rep) { pend(k, "the MRP report PDF isn't reachable yet"); continue; }
         const r = demosauMrpDemo(layoutText(rep.file));

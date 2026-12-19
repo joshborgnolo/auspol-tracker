@@ -197,6 +197,21 @@ for (const d of FF.bys) {
    contests (the ledger's region menu rekeys them) */
 assert.ok(Array.isArray(FF.demosOn) && FF.demosOn.length >= 2, "demosOn carries the MRP's Labor-v-One-Nation regional carriers");
 assert.ok(Array.isArray(FF.lnpOn) && FF.lnpOn.length >= 2, "lnpOn carries the MRP's Coalition-v-One-Nation carriers");
+const q4Demos = FF.demos.find((w) => w.date === "2026-12-02");
+assert.deepEqual({ grn: q4Demos.grn, onp: q4Demos.onp, oth: q4Demos.oth }, { grn: 85, onp: 15, oth: 45 },
+  "Q4's three national respondent-allocated flows to Labor ride the Labor-v-Coalition carrier");
+assert.equal(FF.demos.filter((w) => w.grn != null || w.oth != null).length, 1,
+  "earlier reports' One Nation-only figures are not backfilled by analogy");
+const q4AlpOn = FF.demosOn.find((w) => w.date === "2026-12-02");
+assert.deepEqual({ ...q4AlpOn.inner }, { coal: 44, grn: 93, oth: 73 });
+assert.deepEqual({ ...q4AlpOn.outer }, { coal: 34, grn: 82, oth: 64 });
+assert.deepEqual({ ...q4AlpOn.regional }, { coal: 34, grn: 82, oth: 53 });
+assert.deepEqual({ ...q4AlpOn.all }, { coal: 37, grn: 86, oth: 61 }, "Q4's all-regions weighting uses its own location tables");
+const q4LnpOn = FF.lnpOn.find((w) => w.date === "2026-12-02");
+assert.deepEqual({ ...q4LnpOn.inner }, { alp: 86, grn: 89, oth: 68 });
+assert.deepEqual({ ...q4LnpOn.outer }, { alp: 81, grn: 85, oth: 66 });
+assert.deepEqual({ ...q4LnpOn.regional }, { alp: 82, grn: 89, oth: 66 });
+assert.deepEqual({ ...q4LnpOn.all }, { alp: 83, grn: 88, oth: 67 });
 
 // ---- the renderer: design B of 2026-10-13 (contest tabs, a ledger per contest, the drift chart) ----
 /* The section was rebuilt 2026-10-13 (the user: "an ill-conceived and

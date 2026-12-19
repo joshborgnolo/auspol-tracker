@@ -2115,13 +2115,13 @@ const RD_LG_PREFS_ALL = "All regions is this site’s weighting of the three reg
 /* the shared cell/group shape of a Preferences line: a contest label in its
    slot, then party-tagged figures - the MRP line and RedBridge's forced
    line both render through these */
-const rdLgFlowCell = (k, v, suffix) => v != null && (
-  <span key={k} className="rd-ldg-li"><em style={{ color: RD_AP_PRIM_META[k] ? RD_AP_PRIM_META[k].ink : null }}>{RD_AP_PRIM_META[k] ? RD_AP_PRIM_META[k].lab : k}</em> <b>{rdApNum(v)}</b>{suffix}</span>
+const rdLgFlowCell = (k, v, suffix, cls, hint) => v != null && (
+  <span key={k} className={"rd-ldg-li" + (cls ? " " + cls : "")} title={hint}><em style={{ color: RD_AP_PRIM_META[k] ? RD_AP_PRIM_META[k].ink : null }}>{RD_AP_PRIM_META[k] ? RD_AP_PRIM_META[k].lab : k}</em> <b>{rdApNum(v)}</b>{suffix}</span>
 );
 const rdLgFlowGrp = (title, cells) => cells && (
   <span className="rd-ldg-grp rd-ldg-grpw rd-ldg-pgrp">
     <span className="rd-ldg-li lbl rd-ldg-lisoft">{title}</span>
-    {cells.map(([k, v, suffix]) => rdLgFlowCell(k, v, suffix))}
+    {cells.map(([k, v, suffix, cls, hint]) => rdLgFlowCell(k, v, suffix, cls, hint))}
   </span>
 );
 function RdLgPrefsLine({ pf }) {
@@ -2134,6 +2134,9 @@ function RdLgPrefsLine({ pf }) {
   const grp = rdLgFlowGrp;
   const at = (t) => (rk === "all" ? (pf.all && pf.all[t]) || null : pf[t] ? pf[t][rk] : null);
   const a = at("alp_onp"), c = at("lnp_onp");
+  const national = ["grn", "onp", "oth"].map((k) => [k, pf[k + "_alp_lnp"]])
+    .filter(([, v]) => v != null)
+    .map(([k, v]) => [k, v, <span className="rd-ldg-lisoft rd-ldg-nat">, nationwide</span>, "rd-ldg-natcell", "Nationwide respondent-allocated flow"]);
   return <div className="rd-ldg-line prefs">
     <span className="rd-ldg-lab">Preferences<button type="button" className="rd-ldg-cyc" title={(rk === "all" ? RD_LG_PREFS_ALL + ". " : "") + "Region shown: " + rn + " — press for " + next}
             aria-label={rn + (rk === "all" ? " (" + RD_LG_PREFS_ALL + ")" : "") + " – show " + next}
@@ -2144,11 +2147,10 @@ function RdLgPrefsLine({ pf }) {
     <span className="rd-ldg-lbody">
       {a && grp("to ALP v ON", [["lnp", a.lnp], ["grn", a.grn], ["oth", a.oth]])}
       {c && grp("to L/NP v ON", [["alp", c.alp], ["grn", c.grn], ["oth", c.oth]])}
-      {/* the one flow the report prints nationally, in the same
-          contest-label-first shape as the other groups; the tail sits inside
-          the figure cell so the comma hugs it (a tail flex item would float
-          a column-gap away) */}
-      {pf.onp_alp_lnp != null && grp("to ALP v L/NP", [["onp", pf.onp_alp_lnp, <span className="rd-ldg-lisoft">, nationwide</span>]])}
+      {/* Q4 2026 prints all three cohorts nationally; earlier MRPs print
+          One Nation alone. The tail sits in each figure cell so its comma
+          hugs the figure rather than floating a column-gap away. */}
+      {national.length > 0 && grp("to ALP v L/NP", national)}
     </span>
   </div>;
 }

@@ -178,14 +178,53 @@ export function trendDims(data, poll) {
 /* The per-wave interactive release carries its full table pool in
    script#poll-data. Its VI option order differs from DA_ALL, so the JSON
    option map, not array position, assigns party ids. */
-export function parseInteractive(html) {
-  let data = html;
-  if (typeof html !== "object" || !data) {
-    const blocks = [...String(html).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-      .filter((m) => /\bid=["']poll-data["']/.test(m[1]) && /\btype=["']application\/json["']/.test(m[1]));
-    if (blocks.length !== 1) throw new Error(`interactive poll: expected one poll-data block, found ${blocks.length}`);
-    data = JSON.parse(blocks[0][2]);
+function interactivePayload(html) {
+  if (typeof html === "object" && html) return html;
+  const blocks = [...String(html).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter((m) => /\bid=["']poll-data["']/.test(m[1]) && /\btype=["']application\/json["']/.test(m[1]));
+  if (blocks.length !== 1) throw new Error(`interactive poll: expected one poll-data block, found ${blocks.length}`);
+  return JSON.parse(blocks[0][2]);
+}
+
+const MRP_PARTIES = ["ALP", "LNP", "GRN", "ONP", "OTH"];
+function mrpShares(values, where) {
+  if (!values || Object.keys(values).sort().join("|") !== [...MRP_PARTIES].sort().join("|") ||
+      MRP_PARTIES.some((p) => !Number.isFinite(values[p]) || values[p] < 0 || values[p] > 100))
+    throw new Error(`MRP interactive: ${where} does not carry the five valid party shares`);
+  if (Math.abs(MRP_PARTIES.reduce((sum, p) => sum + values[p], 0) - 100) > 1)
+    throw new Error(`MRP interactive: ${where} does not sum to 100`);
+  return values;
+}
+
+/* The national MRP dashboard uses the same script#poll-data envelope but a
+   seat-model schema, not the monthly poll's questions/results schema. */
+export function parseMrpInteractive(html) {
+  const data = interactivePayload(html);
+  if (!Array.isArray(data.national) || !data.national.length) throw new Error("MRP interactive: no national vote series");
+  const current = data.national[data.national.length - 1];
+  if (!current || typeof current.wave !== "string" || !current.wave) throw new Error("MRP interactive: current wave has no id");
+  mrpShares(current.values, `national ${current.wave}`);
+  if (!Number.isInteger(data.survey?.respondents) || data.survey.respondents <= 0 ||
+      !Number.isInteger(data.survey?.simulations) || data.survey.simulations <= 0)
+    throw new Error("MRP interactive: respondents or simulations missing");
+  if (!Array.isArray(data.seats) || data.seats.length !== 150 || new Set(data.seats.map((s) => s.name)).size !== 150)
+    throw new Error("MRP interactive: the seat inventory is not 150 uniquely named electorates");
+  const tally = new Map((data.tally || []).map((row) => [row.party, row.seats]));
+  if (MRP_PARTIES.some((p) => !Number.isInteger(tally.get(p)) || tally.get(p) < 0 || tally.get(p) > 150) ||
+      MRP_PARTIES.reduce((sum, p) => sum + tally.get(p), 0) !== 150)
+    throw new Error("MRP interactive: central party seats do not total 150");
+  const ranges = new Map((data.ranges || []).map((row) => [row.group, row.now]));
+  for (const p of MRP_PARTIES) {
+    const range = ranges.get(p);
+    if (!Array.isArray(range) || range.length !== 2 || range.some((v) => !Number.isInteger(v) || v < 0 || v > 150) || range[0] > range[1] ||
+        tally.get(p) < range[0] || tally.get(p) > range[1])
+      throw new Error(`MRP interactive: invalid ${p} 95% range`);
   }
+  return { data, wave: current.wave, national: current.values, survey: data.survey };
+}
+
+export function parseInteractive(html) {
+  const data = interactivePayload(html);
   const q = data.questions?.find((r) => r.question === "vi" && r.kind === "vote");
   if (!q) throw new Error("interactive poll: no voting-intention question");
   const opts = (data.options || []).filter((r) => r.question === "vi").sort((a, b) => a.pos - b.pos);
@@ -285,26 +324,35 @@ export function interactiveApproval(read, previousApproval = null) {
   return { approval, oppName };
 }
 
-export function interactiveCache(url) {
+export function interactiveCache(url, kind = "interactive") {
   const u = new URL(url);
   if (u.protocol !== "https:" || u.hostname !== "demosau.com" || !u.pathname.startsWith("/wp-content/uploads/DemosAU/") || !u.pathname.endsWith(".html"))
     throw new Error("interactive poll: not a DemosAU interactive release URL");
-  return path.join(ROOT, ".build", "demosau-src", path.basename(u.pathname, ".html") + ".interactive.json");
+  return path.join(ROOT, ".build", "demosau-src", path.basename(u.pathname, ".html") + `.${kind}.json`);
 }
 
-export async function loadInteractive(url, { net = false, writeCache = true } = {}) {
-  const file = interactiveCache(url);
+async function loadInteractiveWith(url, parse, file, { net = false, writeCache = true } = {}) {
   if (!net && fs.existsSync(file)) {
     const cached = JSON.parse(fs.readFileSync(file, "utf8"));
     if (cached.url !== url || cached.schema !== 1) throw new Error(`interactive poll: cache/source mismatch at ${path.relative(ROOT, file)}`);
-    return parseInteractive(cached.data);
+    return parse(cached.data);
   }
   if (!net) throw new Error(`interactive poll: no committed cache at ${path.relative(ROOT, file)}`);
-  const html = (await fetchBuffer(url)).toString("utf8"), read = parseInteractive(html);
+  const html = (await fetchBuffer(url)).toString("utf8"), read = parse(html);
   const text = JSON.stringify({ schema: 1, url, data: read.data }, null, 2) + "\n";
   if (writeCache && (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text)) {
     fs.writeFileSync(file + ".tmp", text);
     fs.renameSync(file + ".tmp", file);
   }
   return read;
+}
+
+export async function loadInteractive(url, options = {}) {
+  return loadInteractiveWith(url, parseInteractive, interactiveCache(url), options);
+}
+
+export const mrpInteractiveCache = (url) => interactiveCache(url, "mrp");
+
+export async function loadMrpInteractive(url, options = {}) {
+  return loadInteractiveWith(url, parseMrpInteractive, mrpInteractiveCache(url), options);
 }
