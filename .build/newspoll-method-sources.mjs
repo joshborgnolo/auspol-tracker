@@ -16,6 +16,7 @@ export const NEWSPOLL_METHOD_SOURCES = [
   { end: "2022-04-17", n: 1510, eff: 1023, published: "2022-04-18", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf" },
   { end: "2022-04-23", n: 1538, eff: 1158, published: "2022-04-25", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf" },
   { end: "2022-04-30", n: 1538, eff: 1055, published: "2022-05-01", url: "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf" },
+  { end: "2022-05-07", n: 1523, eff: 1092, published: "2022-05-08", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf" },
   { end: "2022-05-13", n: 1532, eff: 1067, published: "2022-05-13", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf" },
   { end: "2022-05-19", n: 2188, eff: 1505, published: "2022-05-20", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf" },
   { end: "2022-07-30", n: 1508, eff: 1003, published: "2022-07-31", url: "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf" },

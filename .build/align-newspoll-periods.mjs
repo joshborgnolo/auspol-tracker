@@ -24,7 +24,7 @@ export const NEWSPOLL_END_CORRECTIONS = {
   "2025-04-25": "2025-04-24",
 };
 
-export const UNVERIFIED_PUBLICATION_DATES = new Set(["2016-03-20", "2016-05-22", "2016-06-05"]);
+export const UNVERIFIED_PUBLICATION_DATES = new Set();
 
 const NEWSPOLL_2025_RELEASES = [
   {

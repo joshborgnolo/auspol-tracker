@@ -17528,7 +17528,8 @@
       "alp": 34,
       "lnp": 43,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2016-03-21"
     },
     {
       "house": "Roy Morgan",
@@ -17887,7 +17888,8 @@
       "alp": 36,
       "lnp": 41,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "published": "2016-05-22"
     },
     {
       "house": "ReachTEL",
@@ -17978,7 +17980,8 @@
       "alp": 35,
       "lnp": 40,
       "grn": 10,
-      "oth": 15
+      "oth": 15,
+      "published": "2016-06-05"
     },
     {
       "house": "ReachTEL",
@@ -23847,7 +23850,9 @@
       "lnp": 35,
       "grn": 11,
       "onp": 5,
-      "oth": 10
+      "oth": 10,
+      "nEff": 1092,
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf"
     },
     {
       "house": "Roy Morgan",

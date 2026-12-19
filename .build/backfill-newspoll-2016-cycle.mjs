@@ -85,9 +85,12 @@ async function applyChanges(dry) {
     if (vi.length !== 1 || hc.length !== 1) throw new Error(`${change.date}: expected exactly one cycle and history match, found ${vi.length} and ${hc.length}`);
     const row = vi[0], aux = hc[0];
     const proofUrl = change.pubProof || row.url;
-    const proof = await readSource(proofUrl, change.date);
     let publication = change.published;
     if (change.published) {
+      const proof = change.publicationProvenance === "user-transcribed"
+        ? { url: proofUrl, published: change.published, text: "", method: "user-transcribed" }
+        : await readSource(proofUrl, change.date);
+      if (change.publicationProvenance === "user-transcribed") fetchCache.set(proofUrl, Promise.resolve(proof));
       const actual = proof.published;
       const acceptedLaterWitness = change.earlierRelease && Date.parse(actual) - Date.parse(change.published) === 86400000;
       if (acceptedLaterWitness && !proof.text.includes(change.earlierRelease)) throw new Error(`${change.date}: the one-day-later source does not carry its quoted earlier-release wording`);
@@ -129,7 +132,13 @@ async function applyChanges(dry) {
       for (const [suffix, url] of [["release", change.pubProof || ""], ["sample", change.proof || ""]]) {
         if (!url) continue;
         const doc = await readSource(url, change.date + (suffix === "sample" ? "-sample" : ""));
-        writeAtomic(path.join(CACHE, cacheKey(change.date + (suffix === "sample" ? "-sample" : ""))), JSON.stringify({ url, published: doc.published, text: doc.text }, null, 2) + "\n");
+        const provenance = doc.method || change.publicationProvenance;
+        writeAtomic(path.join(CACHE, cacheKey(change.date + (suffix === "sample" ? "-sample" : ""))), JSON.stringify({
+          url,
+          published: doc.published ?? (provenance === "user-transcribed" ? change.published : undefined),
+          text: doc.text,
+          ...(provenance ? { publicationProvenance: provenance } : {}),
+        }, null, 2) + "\n");
       }
     }
     polls.cyclePolls["2016"].sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));

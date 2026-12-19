@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { alignNewspollPeriods, NEWSPOLL_END_CORRECTIONS, UNVERIFIED_PUBLICATION_DATES } from "./align-newspoll-periods.mjs";
 import { repairFebruary2026Dates } from "./repair-newspoll-feb-2026-dates.mjs";
-import { isAustralianSource as actualHost } from "./normalise-newspoll-primary-links.mjs";
+import { isAustralianSource as actualHost, NEWSPOLL_SUPPLIED_PRIMARY_URLS } from "./normalise-newspoll-primary-links.mjs";
 
 const data = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", "utf8"));
@@ -76,5 +76,22 @@ for (const key of ["polls", "approval", "ppm", "ppmHeadToHead"]) {
 }
 const preview = JSON.parse(execFileSync(process.execPath, [".build/backfill-newspoll-2016-cycle.mjs"], { encoding: "utf8" }));
 assert.equal(preview.changes.length, 0, "the 2016-cycle backfill reproduces no changes when rerun offline");
-assert.deepEqual(preview.unresolved.map((r) => r.date), ["2016-06-05"], "only the reviewer-flagged publication candidate remains unresolved by its automatic date gate");
-console.log(`PASS: ${58 + 59 + 52 + 42} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; three disputed publication dates remain explicitly unassigned`);
+assert.deepEqual(preview.unresolved, [], "no publication candidates remain unresolved by their automatic date gate");
+assert.equal(UNVERIFIED_PUBLICATION_DATES.size, 0, "all three user-supplied publication dates are recorded");
+for (const [end, published] of [["2016-03-20", "2016-03-21"], ["2016-05-22", "2016-05-22"], ["2016-06-05", "2016-06-05"]]) {
+  assert.equal(byEnd.get(end).published, published, `${end}: user-transcribed first-publication date`);
+}
+assert.equal(data.cyclePolls["2016"].find((p) => p.firm === "Newspoll" && p.date === "2016-06-05").url,
+  "https://www.theaustralian.com.au/nation/politics/election-2016-newspoll-shows-labor-and-coalition-5050/news-story/a6e87b4be140a0cab55bcb7845f2e4bd",
+  "the supplied June Australian article replaces the older-primary link");
+assert.equal(NEWSPOLL_SUPPLIED_PRIMARY_URLS.size, 14);
+for (const [date, url] of NEWSPOLL_SUPPLIED_PRIMARY_URLS) {
+  const row = Object.values(data.cyclePolls).flat().find((p) => ["Newspoll", "Newspoll-YouGov"].includes(p.firm) && p.date === date);
+  assert(row, `${date}: the supplied primary URL has an exact wave match`);
+  assert.equal(row.url, url, `${date}: the exact supplied Australian primary URL`);
+  assert(row.releaseUrl && new URL(row.releaseUrl).hostname === "www.pollbludger.net", `${date}: independent Poll Bludger witness retained, not used as the primary link`);
+}
+assert.equal(data.cyclePolls["2025"].find((p) => p.firm === "Newspoll" && p.date === "2023-10-06").releaseUrl,
+  "https://www.pollbludger.net/2023/10/08/newspoll-53-47-to-labor-open-thread-2/",
+  "October 2023 uses the confirmed 8 October Poll Bludger witness");
+console.log(`PASS: ${58 + 59 + 52 + 42} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; every scoped publication date is assigned`);
