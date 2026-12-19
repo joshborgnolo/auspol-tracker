@@ -306,6 +306,10 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   }
   const sep = rows.find((p) => p.pollster === "DemosAU" && p.released === "2026-09-14");
   if (sep) assert.ok(!sep.links.some((l) => l.t.includes("running data series")), `${label}: older releases keep their old label`);
+  const mrp = rows.find((p) => p.pollster === "DemosAU (MRP)" && p.released === "2026-12-02");
+  assert.ok(mrp, `${label}: the Q4 MRP is present`);
+  assert.equal(mrp.links.find((l) => l.k === "release")?.t, "DemosAU’s release", `${label}: MRPs never inherit the regular running-series label`);
+  assert.ok(!mrp.links.some((l) => l.t.includes("running data series")), `${label}: Q4 MRP has no series text anywhere`);
 }
 
 // ---- Auxiliary-measure waves feed their own facets, never VI ------------
