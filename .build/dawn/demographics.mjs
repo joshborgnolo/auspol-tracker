@@ -1,4 +1,4 @@
-import { GRP_HEADS, grpName } from "./group-labels.mjs";
+import { GRP_HEADS, GRP_WORDS, grpName } from "./group-labels.mjs";
 
 // The comparison bars and the five-and-one ggplot panels, drawn from the group model's figures for
 // today (the main site's demographics payload): shares, 95% intervals, curves, heads and sentences.
@@ -607,4 +607,51 @@ export function shiftsData({ demographics, demoGaps, demoIncome }) {
   }
   /* the strongest change first, its demographic's pairs together */
   return out.sort((x, y) => x.pairs[0].p - y.pairs[0].p);
+}
+
+/* "Who's moving": per party and period, the groups whose share has moved furthest above and below the national
+   change (data/demographic-loss-rankings.json `moving`, chosen within each dimension by the generator). A group's
+   own change is shown in points and percent; its gap from the nation in points, the unit its 95% uncertainty is
+   in. A gap is marked only when the generator found it wider than that uncertainty. The full ranked tables stay
+   in the JSON and Markdown. */
+const MOVE_PARTIES = [["alp", "Labor"], ["lnp", "Coalition"], ["onp", "One Nation"], ["grn", "Greens"], ["oth", "Others"]];
+const MOVE_DIMS = { age: "age", generation: "generation", gender: "gender", education: "education", state: "state",
+  location: "kind of seat", housing: "housing", language: "language at home", working: "work status" };
+export const movePts = (v) => { const s = Math.abs(v).toFixed(1); return s === "0.0" ? "0.0 pts" : (v < 0 ? "−" : "+") + s + " pts"; };
+export const movePct = (v) => { const a = Math.abs(v), s = a >= 10 ? a.toFixed(0) : a.toFixed(1); return (+s === 0 ? "" : v < 0 ? "−" : "+") + s + "%"; };
+const htmlEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function movingMarkup(rankings) {
+  if (!rankings || !rankings.parties) return null;
+  const periods = [["recent", "Since " + dayWords(rankings.recentDate).replace(/ \d{4}$/, "")], ["term", "Since <span class=\"mv-full\">the </span>election"]];
+  const shortName = (g) => { const w = GRP_WORDS[g]; return w && w[1] ? w[1].split("|").pop() : grpName(g); };
+  const row = (r) => `<li><span class="mv-g"><span class="mv-full">${htmlEsc(capFirst(grpName(r.group)))}</span><span class="mv-short">${htmlEsc(capFirst(shortName(r.group)))}</span><small>${htmlEsc(MOVE_DIMS[r.set] || r.set)}</small></span>` +
+    `<span class="mv-c">${movePts(r.changePts)}<small>${movePct(r.changePct)}</small></span>` +
+    `<span class="mv-x${r.notable ? " sig" : ""}">${movePts(r.gapPts).replace(" pts", "")}${r.notable ? '<b aria-label="wider than the model’s uncertainty">●</b>' : ""}</span></li>`;
+  const list = (rows) => rows.length ? `<ol>${rows.map(row).join("")}</ol>` : `<p class="mv-none">None</p>`;
+  const blocks = [];
+  MOVE_PARTIES.forEach(([id, name], pi) => {
+    const p = rankings.parties[id];
+    if (!p || !p.moving) return;
+    for (const [w] of periods) {
+      const m = p.moving[w], n = p.national && p.national[w];
+      if (!m || !n) continue;
+      const on = pi === 0 && w === "recent";
+      blocks.push(`<div class="mv" data-p="${id}" data-w="${w}"${on ? "" : " hidden"}>` +
+        `<p class="mv-nat"><i style="background:var(--${id === "onp" ? "on" : id})"></i>Nationally ${htmlEsc(name)} ${movePts(m.national.changePts)} <small>(${movePct(m.national.changePct)}, ${n.baseline.toFixed(1)}% to ${n.current.toFixed(1)}%)</small></p>` +
+        `<div class="mv-cols"><div class="mv-col"><h3>Above the national change</h3><p class="mv-k" aria-hidden="true"><span>Group</span><span>Change</span><span>v nation</span></p>${list(m.above)}</div>` +
+        `<div class="mv-col"><h3>Below the national change</h3><p class="mv-k" aria-hidden="true"><span>Group</span><span>Change</span><span>v nation</span></p>${list(m.below)}</div></div></div>`);
+    }
+  });
+  if (!blocks.length) return null;
+  const opts = MOVE_PARTIES.filter(([id]) => rankings.parties[id]).map(([id, name], i) => `<option value="${id}"${i ? "" : " selected"}>${htmlEsc(name)}</option>`).join("");
+  const seg = periods.map(([w, label], i) => `<button type="button" role="radio" data-w="${w}" aria-checked="${i === 0}">${label}</button>`).join("");
+  return {
+    moveOptions: () => opts,
+    moveSeg: () => seg,
+    moveBlocks: () => blocks.join("\n"),
+    moveAsOf: () => dayWords(rankings.asOf),
+    moveRecent: () => dayWords(rankings.recentDate),
+  };
 }

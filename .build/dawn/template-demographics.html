@@ -172,6 +172,31 @@ p.gm-short{display:block}
 @media(max-width:720px) and (max-height:700px){.chart-panel h2{font-size:25px}.chart-panel .dek{margin-top:3px;font-size:14px;line-height:1.3}}
 @media(max-width:720px) and (max-height:600px){
 #demographic-shifts h2{font-size:21px;line-height:1.1}
+#whos-moving .dek{margin-top:4px;font-size:13.5px;line-height:1.32}
+.move-ctl{margin-top:8px}
+.move-ctl .pick select{width:auto}
+.mv-body{margin-top:8px;min-height:0}
+.mv[hidden]{display:none}
+.mv-nat{margin:0 0 8px;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.mv-nat i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.mv-nat small{font-weight:400;color:var(--mute);font-size:13px}
+.mv-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.mv-col h3{margin:0 0 2px;font:600 12.5px/1.3 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.mv-k,.mv-col li{display:grid;grid-template-columns:minmax(0,1fr) 6.2em 4.2em;align-items:baseline;gap:8px}
+.mv-k{margin:0;font-size:11px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.mv-k span:not(:first-child),.mv-c,.mv-x{text-align:right;font-variant-numeric:tabular-nums}
+.mv-col ol{list-style:none;margin:0;padding:0}
+.mv-col li{padding:5px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.25}
+.mv-g{min-width:0;overflow-wrap:anywhere}
+.mv-short{display:none}
+.mv-g small,.mv-c small{display:block;font-size:11.5px;color:var(--mute)}
+.mv-x{color:var(--mute)}
+.mv-x.sig{color:var(--ink);font-weight:600}
+.mv-x b,.mv-dot{font-size:9px;margin-left:3px;vertical-align:2px;color:var(--ink)}
+.mv-none{margin:6px 0;color:var(--mute);font-size:14px}
+.mv-src{font-size:11.5px;line-height:1.32;margin-top:6px}
+@media(max-width:640px){.mv-cols{grid-template-columns:1fr;gap:10px}.mv-col li{padding:4px 0;font-size:14px}.mv-g small{display:none}.mv-full{display:none}.mv-short{display:inline}.mv-c small{display:inline;margin-left:5px}.mv-k,.mv-col li{grid-template-columns:minmax(0,1fr) auto 3.4em}.votes .ctl.move-ctl{flex-wrap:nowrap;gap:8px}.move-ctl .opts{min-width:0}.move-ctl .pl{display:none}.move-ctl .seg button{padding:0 8px;font-size:12.5px}.move-ctl .fd-text{max-width:30vw}}
+@media(max-width:640px) and (max-height:700px){#whos-moving h2{font-size:24px}#whos-moving .dek{font-size:12.5px}.mv-src{font-size:10.5px}.mv-col li{padding:3px 0}}
 #demographic-shifts .dek{margin-top:4px;font-size:13px;line-height:1.3}
 #demographic-shifts .shift-ctl{margin-top:7px}
 #demographic-shifts .fig{min-height:185px;margin-top:2px}
@@ -243,6 +268,15 @@ p.gm-short{display:block}
   </div>
 </section>
 {{panels}}
+<section class="sec" id="whos-moving" aria-labelledby="moving-heading">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="moving-heading">Who’s moving against the national swing</h2><p class="dek" id="moving-dek">Groups whose first preferences have moved furthest from the nation’s since <span id="moving-since">{{moveRecent}}</span>.</p></header>
+    <div class="ctl move-ctl"><div class="opts"><div class="pick"><span class="pl">Party&nbsp;</span><select id="move-pick" aria-label="Party">{{moveOptions}}</select></div></div><div class="seg" id="move-seg" role="radiogroup" aria-label="Period">{{moveSeg}}</div></div>
+    <div class="mv-body" aria-live="polite">{{moveBlocks}}</div>
+    <p class="src mv-src">Each group’s change in share from the group model, in points with the percentage change beside it. “v nation” is that change less the nation’s, in points, and groups are ranked on it, so a small group can fall by a larger percentage yet fewer points. <b class="mv-dot">●</b> marks a gap wider than the model’s 95% uncertainty (since 12 May both dates’ ranges are joined, so marks are rarer). At most one group per dimension on each side. Model estimates to {{moveAsOf}}.</p>
+  </div>
+</section>
 <section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes">
@@ -331,6 +365,25 @@ pick.addEventListener('change',()=>show(Math.max(0,PAIRS.findIndex(p=>p.id===pic
 pick.addEventListener('input',()=>menu.refresh());
 show(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.draw());
+}
+}
+/* ---------- who's moving: one party and period at a time, the blocks written at build ---------- */
+{
+const sec=$('#whos-moving');
+if(sec){
+  const pick=$('#move-pick'),seg=$('#move-seg'),since=$('#moving-since'),recentWords=since.textContent;
+  let party=pick.value,when='recent';
+  const show=()=>{
+    $$('.mv',sec).forEach(b=>{b.hidden=!(b.dataset.p===party&&b.dataset.w===when)});
+    $$('button',seg).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.w===when)));
+    since.textContent=when==='recent'?recentWords:'the 2025 election';
+  };
+  const menu=filterSelect({select:pick,label:'Party'});
+  pick.addEventListener('change',()=>{party=pick.value;show()});
+  pick.addEventListener('input',()=>menu.refresh());
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){when=b.dataset.w;show()}});
+  seg.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const bs=$$('button',seg),i=bs.findIndex(b=>b.dataset.w===when),j=(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;when=bs[j].dataset.w;show();bs[j].focus();e.preventDefault()});
+  show();
 }
 }
 /* ---------- the replay: every chart's figures run month by month from polling day, then settle on today's ---------- */

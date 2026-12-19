@@ -1,5 +1,5 @@
 import { issuesMarkup, issueHeads } from "./issues.mjs";
-import { demographicsMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
+import { demographicsMarkup, movingMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
 import { GRP_HEADS, grpName } from "./group-labels.mjs";
 /* The site's front pages, written at the root (the owner's "auspol.html"
    mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
@@ -431,10 +431,14 @@ menuThemeSwitch(document.getElementById("menu"));})();
     return { ...named, head: shiftHead(named), dek: shiftDek(named, D.election.date), who: [named.a, named.b] };
   }) }));
   const firstShift = shiftSets[0] && shiftSets[0].pairs[0];
+  /* the who's-moving panel, from the rankings the federal build writes (data/demographic-loss-rankings.json) */
+  const lossFile = path.resolve(HERE, "../../data/demographic-loss-rankings.json");
+  const moving = movingMarkup(fs.existsSync(lossFile) ? JSON.parse(fs.readFileSync(lossFile, "utf8")) : null);
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
     markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome),
+      ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */
