@@ -43,7 +43,7 @@ try {
         assert.deepEqual(signErrors, [], `${width}px Demographics: cross-zero ranges sign their positive upper bound`);
       }
       const centred = ["primary", "seats", "demographics"].includes(facet);
-      const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis em", els =>
+      const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis > .readout > em", els =>
         els.filter(el => el.getClientRects().length).map(el => {
           const cell = el.closest("td"), wrapped = el.closest(".readout");
           const figure = [wrapped?.querySelector(".number"), ...cell.querySelectorAll(":scope > .readout > span")].filter(el => el && el.getClientRects().length)[0];

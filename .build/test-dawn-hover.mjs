@@ -93,6 +93,16 @@ try {
   await page.waitForFunction(() => document.querySelector("#replay").getAttribute("aria-pressed") === "false" && document.querySelectorAll("#pv .rv.rest").length === 10);
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
+  const clickSvgControl = async (selector) => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { await page.click(selector); return; }
+      catch (e) {
+        // Redraws replace SVG nodes; reacquire after settle only for that lifetime race.
+        if (attempt === 2 || !String(e.message).includes("Node is either not clickable or not an Element")) throw e;
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+    }
+  };
   const plot = await page.$eval("#tpp-svg", (el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width * 0.45, y: r.y + r.height * 0.5 }; });
   await point(plot.x, plot.y);
   assert.equal(await page.$eval("#tpp-svg .ends", (el) => getComputedStyle(el).opacity), "0.2", "chart-value hover still fades the end labels");
@@ -121,7 +131,7 @@ try {
   assert.doesNotMatch(await page.$eval("#tpp-fig .tip", (el) => el.textContent), /tap the other tag/, "the readout does not direct readers to a hidden switch");
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
-  await page.click('#tpp-svg [data-pick="lnp"]');
+  await clickSvgControl('#tpp-svg [data-pick="lnp"]');
   await page.waitForFunction(() => document.querySelector('#tpp-svg [data-pick="lnp"]')?.getAttribute("aria-pressed") === "true");
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="lnp"]'));
