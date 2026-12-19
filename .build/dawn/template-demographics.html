@@ -420,6 +420,18 @@ function replayInit(fig,frames,targets,redraw,before,after){
       if(u<1)raf=requestAnimationFrame(step);else{raf=setTimeout(()=>{if(on){on=false;stop()}},900)}};
     raf=requestAnimationFrame(step)});
 }
+function clearList(labels){
+  if(labels.length<2)return labels.join('');
+  const words=labels.map(label=>label.split(' '));
+  let shared=0;
+  while(words.every(parts=>parts.length>shared+1&&parts.at(-shared-1)===words[0].at(-shared-1)))shared++;
+  let suffix=shared?words[0].slice(-shared).join(' '):'';
+  const ending=(words[0][words[0].length-shared-1]||'').match(/-([^-]+)$/);
+  if(ending&&words.every(parts=>(parts[parts.length-shared-1]||'').endsWith(ending[0])))suffix=ending[1]+(suffix?' '+suffix:'');
+  const stems=labels.map(label=>suffix?label.slice(0,label.length-suffix.length).trimEnd():label);
+  const list=stems.length===2?stems.join(' and '):stems.slice(0,-1).join(', ')+', and '+stems.at(-1);
+  return list+(suffix?(stems.at(-1).endsWith('-')?'':' ')+suffix:'');
+}
 /* ---------- the generation panel: one line per party, a 95% bar at each point ---------- */
 for(const fig of $$('.gl')){
   const D=JSON.parse(fig.dataset.line),svg=$('svg',fig),tip=$('.tip',fig);
@@ -495,7 +507,7 @@ for(const fig of $$('.gl')){
   }
   function show(i){
     if(sel===i)return;sel=i;
-    tip.innerHTML=`<b class="th">${esc(D.groups[i])}</b><div class="tg">`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span class="tr"><i style="background:var(${VAR[p.key]})"></i><span>${esc(p.name)}</span><strong>${F(p.v[i])}%</strong><em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)</em>${ref===i||!p.clear[i].length?'':`<small>Clearly differs from ${p.clear[i].map(j=>esc(D.groups[j])).join(' and ')}</small>`}</span>`).join('')+'</div>';
+    tip.innerHTML=`<b class="th">${esc(D.groups[i])}</b><div class="tg">`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span class="tr"><i style="background:var(${VAR[p.key]})"></i><span>${esc(p.name)}</span><strong>${F(p.v[i])}%</strong><em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)</em>${ref===i||!p.clear[i].length?'':`<small>Clearly differs from ${esc(clearList(p.clear[i].map(j=>D.groups[j])))}</small>`}</span>`).join('')+'</div>';
     tip.style.display='block';draw();
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
@@ -583,7 +595,7 @@ for(const fig of $$('.dp')){
   let sel=null,W=0,H=0,geo=null;
   function draw(){
     W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
-    const phone=W<520,LW=phone?126:214,VW=phone?42:54,B=22,T=2,pw=W-LW-VW-8;
+    const phone=W<520,LW=phone?132:214,VW=phone?42:54,B=22,T=2,pw=W-LW-VW-8;
     const unit=(H-B-T)/(NB*(NG+1.05)),HR=unit,RW=unit;   /* a block's title takes about one row */
     const x=v=>LW+pw*v/top,r=Math.max(4,Math.min(6,RW*.3));
     geo=[];let s='';
@@ -596,7 +608,7 @@ for(const fig of $$('.dp')){
         const on=sel&&sel.k===k&&sel.i===i;
         if(on)s+=`<rect class="dp-row" x="0" y="${y1}" width="${W}" height="${RW}" rx="5"/>`;
         const sh=b.key==='grn'&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(phone?'':' of voters'):'';
-        s+=`<text class="dp-g" x="0" y="${cy+4}">${esc(D.groups[i])}${sh?`<tspan class="dp-sh"> (${sh})</tspan>`:''}</text>`;
+        s+=`<text class="dp-g" x="0" y="${cy+4}">${esc(phone ? D.shortGroups[i] : D.groups[i])}${sh?`<tspan class="dp-sh"> (${sh})</tspan>`:''}</text>`;
         const lo=Math.max(0,v-b.ci[i]);
         s+=`<rect x="${x(lo).toFixed(1)}" y="${(cy-5).toFixed(1)}" width="${(x(v+b.ci[i])-x(lo)).toFixed(1)}" height="10" rx="5" fill="${c}" fill-opacity=".2"/>`;
         const solid=!D.story||i===D.story;
@@ -617,7 +629,7 @@ for(const fig of $$('.dp')){
   }
   function show(k,i){
     if(sel&&sel.k===k&&sel.i===i)return;sel={k,i};const b=D.blocks[k];
-    tip.innerHTML=`<b class="th">${esc(b.name)} · ${esc(D.groups[i])}</b><span class="tv"><strong>${f1(b.v[i])}%</strong> <em>(${f1(b.v[i]-b.ci[i])}–${f1(b.v[i]+b.ci[i])}%)</em></span><div class="tg"><small class="all">${b.clear[i].length?'Clearly differs from '+b.clear[i].map(j=>esc(D.groups[j])).join(' and '):'No clear difference from the others'}</small></div>`;
+    tip.innerHTML=`<b class="th">${esc(b.name)} · ${esc(D.groups[i])}</b><span class="tv"><strong>${f1(b.v[i])}%</strong> <em>(${f1(b.v[i]-b.ci[i])}–${f1(b.v[i]+b.ci[i])}%)</em></span><div class="tg"><small class="all">${b.clear[i].length?'Clearly differs from '+esc(clearList(b.clear[i].map(j=>D.groups[j]))):'No clear difference from the others'}</small></div>`;
     tip.style.display='block';draw();
   }
   function hide(){if(!sel)return;sel=null;tip.style.display='none';draw()}
@@ -644,7 +656,7 @@ for(const fig of $$('.st')){
   let sel=-1;
   function draw(){
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);start=liveStart(fig,D.start);
-    const phone=W<520,NW=phone?68:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24,rows=Math.ceil(D.panels.length/2);
+    const phone=W<520,NW=phone?74:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24,rows=Math.ceil(D.panels.length/2);
     const PW=(W-NW-GAP)/2,plot=PW-VW-4,bandH=(H-rows*(HD+AX)-(rows-1)*8)/rows,RW=bandH/NG,r=Math.max(3.5,Math.min(5.5,RW*.28));
     const x=(pi,v)=>NW+pi*(PW+GAP)+plot*(v-start)/(top-start);
     let s='';
@@ -653,7 +665,7 @@ for(const fig of $$('.st')){
       D.groups.forEach((g,i)=>{const y=ty+RW*i;
         if(i===sel)s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
         const sh=!phone&&b===0&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'% of voters':'';
-        s+=`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
+        s+=`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(phone ? D.shortGroups[i] : g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
       for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi];if(!P)continue;const c=`var(${VAR[P.key]})`;
         s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
         for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;

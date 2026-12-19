@@ -30,6 +30,31 @@ try {
     await page.goto(`http://127.0.0.1:${port}/demographics/`, { waitUntil: "domcontentloaded" });
     await page.$eval("#generation .gl", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
     await page.waitForFunction(() => document.querySelectorAll('#generation .gl polyline[stroke-width="2.25"]').length === 5);
+    const compactLists = await page.evaluate(() => ({
+      geography: clearList(["outer-metro voters", "provincial voters", "rural voters"]),
+      working: clearList(["part-time workers", "full-time workers"]),
+      unmatched: clearList(["university graduates", "men"]),
+    }));
+    assert.deepEqual(compactLists, {
+      geography: "outer-metro, provincial, and rural voters",
+      working: "part- and full-time workers",
+      unmatched: "university graduates and men",
+    }, `${width}px: comparison lists share repeated suffixes and leave unmatched labels intact`);
+    await page.hover("#seat-type .gl rect[data-i='0']");
+    const geographyTip = await page.$eval("#seat-type .gl .tip", (el) => el.textContent);
+    assert.ok(geographyTip.includes("Clearly differs from outer-metro, provincial, and rural voters"), `${width}px: geography hover compacts its shared voter suffix: ${geographyTip}`);
+    await page.hover("#working .gl rect[data-i='2']");
+    const workingTip = await page.$eval("#working .gl .tip", (el) => el.textContent);
+    assert.ok(workingTip.includes("Clearly differs from full- and part-time workers"), `${width}px: work-status hover keeps the suspended hyphen: ${workingTip}`);
+    const educationCase = await page.$eval("#education .dp", (fig) => {
+      const D = JSON.parse(fig.dataset.dp);
+      const rows = D.blocks.flatMap((b, k) => b.clear.flatMap((clear, i) => clear.length ? [{ k, i, list: clearList(clear.map((j) => D.groups[j])), count: clear.length }] : []));
+      return rows.find((row) => row.count > 1) || rows[0];
+    });
+    assert.ok(educationCase, `${width}px: education has a comparison to exercise`);
+    await page.hover(`#education .dp rect[data-k='${educationCase.k}'][data-i='${educationCase.i}']`);
+    const educationTip = await page.$eval("#education .dp .tip", (el) => el.textContent);
+    assert.ok(educationTip.includes("Clearly differs from " + educationCase.list), `${width}px: education hover uses the shared list formatter: ${educationTip}`);
     const lanes = await page.$$eval('#generation .gl polyline[stroke-width="2.25"]', (lines) => ["--grn", "--alp", "--oth", "--lnp", "--on"].map((token) => {
       const line = lines.find((el) => el.getAttribute("stroke") === `var(${token})`);
       return line && { key: token, x: Number(line.getAttribute("points").split(" ")[0].split(",")[0]) };
@@ -47,18 +72,34 @@ try {
       let party = null;
       for (const el of svg.children) {
         if (el.classList.contains("dp-name")) party = el.textContent;
-        if (el.classList.contains("dp-g")) rows.push({ party, share: Boolean(el.querySelector(".dp-sh")) });
+        if (el.classList.contains("dp-g")) rows.push({ party, label: el.childNodes[0].textContent, share: Boolean(el.querySelector(".dp-sh")) });
       }
       return rows;
     });
     assert.equal(educationShares.length, 15, `${width}px: every education group label is present for every party`);
     assert.ok(educationShares.every((row) => row.share === (row.party === "Greens")), `${width}px: Greens' first block carries each education share once, and the other blocks repeat bare labels`);
+    assert.deepEqual(educationShares.filter((row) => row.party === "Labor").map((row) => row.label),
+      width < 520 ? ["Year 12 or below", "TAFE or trade", "uni graduates"] : ["voters educated to Year 12 or below", "TAFE- or trade-qualified voters", "university graduates"],
+      `${width}px: education uses its short group names only on phones`);
+    const educationLabelOverflow = await page.$$eval("#education .dp-g", (els) => innerWidth >= 520 ? [] : els.flatMap((el) => {
+      const box = el.getBBox(), right = box.x + box.width;
+      return right > 132.5 ? [{ text: el.textContent, right: Math.round(right * 10) / 10 }] : [];
+    }));
+    assert.deepEqual(educationLabelOverflow, [], `${width}px: education group labels, including phone shares, stay left of the chart`);
     const stateShares = await page.$eval("#state-territory .st", (fig) => {
       const count = JSON.parse(fig.dataset.st).groups.length;
-      return [...fig.querySelectorAll(".st-g")].map((el, i) => ({ first: Math.floor(i / count) === 0, share: Boolean(el.querySelector(".st-sh")) }));
+      return [...fig.querySelectorAll(".st-g")].map((el, i) => ({ first: Math.floor(i / count) === 0, label: el.childNodes[0].textContent, share: Boolean(el.querySelector(".st-sh")) }));
     });
     assert.ok(stateShares.every((row) => row.share === (width >= 520 && row.first)), `${width}px: state shares appear only beside the first desktop label set`);
     assert.equal(await page.$$eval("#state-territory .st-sh", (els) => els.length), width < 520 ? 0 : 6, `${width}px: phones carry no separate state-share labels either`);
+    assert.deepEqual(stateShares.filter((row) => row.first).map((row) => row.label),
+      width < 520 ? ["NSW", "Victoria", "Queensland", "SA", "WA", "ACT/NT/Tas"] : ["NSW voters", "Victorians", "Queenslanders", "South Australians", "Western Australians", "ACT/NT/Tas voters"],
+      `${width}px: state groups use short place names only on phones`);
+    const stateLabelOverflow = await page.$$eval("#state-territory .st-g", (els) => innerWidth >= 520 ? [] : els.flatMap((el) => {
+      const box = el.getBBox(), right = box.x + box.width;
+      return right > 74.5 ? [{ text: el.textContent, right: Math.round(right * 10) / 10 }] : [];
+    }));
+    assert.deepEqual(stateLabelOverflow, [], `${width}px: state labels stay left of the phone charts`);
     await page.waitForSelector("#income .db .db-name");
     const income = await page.$eval("#income", (sec) => {
       const data = JSON.parse(sec.querySelector(".db").dataset.db);
@@ -69,7 +110,7 @@ try {
     assert.deepEqual(income.groups, ["lower-income earners (bottom 50%)", "higher-income earners (top 15%)"], `${width}px: income uses the two standard bands with their full shared labels`);
     assert.deepEqual(income.names.toSorted(), ["Coalition", "Greens", "Labor", "One Nation", "Others"], `${width}px: income draws all five parties`);
     assert.ok(income.frames > 1 && income.comparisons === 5, `${width}px: income has its replay and comparison card`);
-    assert.match(income.key, /lower-income earners \(bottom 50%\) \(50% of voters\).*higher-income earners \(top 15%\) \(15% of voters\)/s, `${width}px: income names each band's electorate share once`);
+    assert.equal(income.key, "lower-income earners (bottom 50%)higher-income earners (top 15%)", `${width}px: income band labels do not repeat their electorate shares`);
     assert.match(income.source, /household or personal income brackets.*bottom 50% and top 15%/s, `${width}px: income explains its standardised brackets`);
     const labelsFit = await page.$$eval("#generation .gl-end", (els) => els.every((el) => el.getBoundingClientRect().right <= innerWidth + 1));
     assert.ok(labelsFit, `${width}px: all five line-ending labels fit within the viewport`);
