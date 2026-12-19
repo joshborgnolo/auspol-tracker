@@ -775,7 +775,8 @@ const leaderDefs=p=>{
 const ppmShape=s=>{
   if(!s)return null;
   const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);
-  return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ')),colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null;
+  const lab=ks.length>2?'three-way PPM':s.label==='Two-PM preferred'?'two-PM preferred':s.label||ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ');
+  return ks.length?{ks,s,lab,colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null;
 };
 const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s,t=CYCLE_TERMS.find(t=>t.year===p.cycle)||{};return {ks:['PM','Opposition'],s,lab:null,history:true,colors:[t.gov||'alp',t.opp||'lnp']}}
   return ppmShape((p.ppms&&p.ppms[0])||p.ppm)};
