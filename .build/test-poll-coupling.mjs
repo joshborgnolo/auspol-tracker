@@ -22,7 +22,7 @@ const ctx = {
   PK: ["alp","lnp","grn","onp","oth"], cycleSourceYear: (id) => id, console,
 };
 vm.createContext(ctx);
-vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;globalThis.NEAR_WAVES=NEAR_WAVES;", ctx);
+vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;globalThis.NEAR_WAVES=NEAR_WAVES;globalThis.PART_WAVES=PART_WAVES;", ctx);
 
 const csName = fs.readdirSync(path.join(ROOT, "assets")).find((f) => /^cycle-source\.[0-9a-f]+\.json$/.test(f));
 const cs = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", csName), "utf8"));
@@ -46,6 +46,7 @@ function checkRows(rows, label) {
     const vi = rs.filter(isVi);
     for (const r of rs) {
       if (isVi(r)) continue;
+      if ((ctx.PART_WAVES[house(r.h)]?.[r.ap ? "lead" : r.dir ? "dir" : "dem"] || "").split(" ").includes(r.d)) continue;
       const m = vi.filter((v) => v.d === r.d);
       if (m.length !== 1) continue;
       const own = r.start, theirs = startOf(m[0]);
@@ -98,10 +99,13 @@ for (const houses of Object.values(ctx.NEAR_WAVES)) for (const facets of Object.
 for (const id of Object.keys(cs).filter((k) => /^\d{4}$/.test(k))) linkedNear += ctx.mapHistory(cs, id).filter((r) => r.waveMode).length;
 eq(linkedNear, pairs, "every checked same-survey pair links its facet row to its poll");
 const at = (h, d, pred) => all.find((r) => house(r.h) === h && r.d === d && pred(r));
-// Morgan Gallup, weekends of 15 and 22 Feb 1975 (The Bulletin): the leader row takes the wave's start, keeps its end.
-const mg = at("Roy Morgan", "1975-02-22", (r) => r.ap);
-ok(mg.wave && startOf(mg) === "1975-02-15" && mg.f === "15–22 Feb", "Morgan Gallup leader ratings read the two-weekend wave");
-ok(all.differ.some((x) => x.row === mg.k && x.field === "fieldEnd"), "the wave's two recorded ends are listed");
+// Morgan Gallup, weekends of 15 and 22 Feb 1975 (Morgan's trend table, The Bulletin): the poll ends on its
+// second weekend and its leader ratings share the record.
+const mg = at("Roy Morgan", "1975-02-22", (r) => r.ap), mgv = at("Roy Morgan", "1975-02-22", isVi);
+ok(mgv && startOf(mgv) === "1975-02-15" && mg.wave === mgv.k && mg.f === "15–22 Feb", "Morgan Gallup leader ratings read the two-weekend wave");
+// Morgan Gallup, one weekend (23–24 Nov 1991): the leader row takes the poll's start, keeps its Sunday.
+const m1 = at("Roy Morgan", "1991-11-24", (r) => r.ap);
+ok(m1.wave && startOf(m1) === "1991-11-23" && all.differ.some((x) => x.row === m1.k && x.field === "fieldEnd"), "a one-weekend Morgan wave's two recorded ends are listed");
 // Newspoll leaders dated by publication read the poll's fieldwork and sample.
 const np = at("Newspoll", "2017-06-19", (r) => r.ap);
 ok(np.wave && np.n === 1786 && np.f === "15–18 Jun", "Newspoll leader ratings read their poll's fieldwork and sample");
