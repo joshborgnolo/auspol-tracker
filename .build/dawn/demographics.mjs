@@ -639,9 +639,9 @@ export function movingMarkup(rankings) {
       if (!m || !n) continue;
       const on = pi === 0 && w === "recent";
       blocks.push(`<div class="mv" data-p="${id}" data-w="${w}"${on ? "" : " hidden"}>` +
-        `<p class="mv-nat"><i style="background:var(--${id === "onp" ? "on" : id})"></i>Nationally ${htmlEsc(name)} ${movePts(m.national.changePts)} <small>(${movePct(m.national.changePct)}, ${n.baseline.toFixed(1)}% to ${n.current.toFixed(1)}%)</small></p>` +
-        `<div class="mv-cols"><div class="mv-col"><h3>Above the national change</h3><p class="mv-k" aria-hidden="true"><span>Group</span><span>Change</span><span>v nation</span></p>${list(m.above)}</div>` +
-        `<div class="mv-col"><h3>Below the national change</h3><p class="mv-k" aria-hidden="true"><span>Group</span><span>Change</span><span>v nation</span></p>${list(m.below)}</div></div></div>`);
+        `<p class="mv-nat"><i style="background:var(--${id === "onp" ? "on" : id})"></i>Nationally ${htmlEsc(name)} ${movePts(m.national.changePts)} <small>(${movePct(m.national.changePct)}<span class="mv-full">, ${n.baseline.toFixed(1)}% to ${n.current.toFixed(1)}%</span>)</small></p>` +
+        `<div class="mv-cols">${[["Above", m.above], ["Below", m.below]].map(([side, rows]) =>
+          `<div class="mv-col"><div class="mv-k"><h3>${side} the nation</h3><span aria-hidden="true">Change</span><span aria-hidden="true">v nation</span></div>${list(rows)}</div>`).join("")}</div></div>`);
     }
   });
   if (!blocks.length) return null;

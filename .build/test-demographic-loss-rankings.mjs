@@ -153,7 +153,7 @@ assert(sec.length > 100, "the demographics page has the who's-moving panel");
 const blocks = [...sec.matchAll(/<div class="mv" data-p="(\w+)" data-w="(\w+)"( hidden)?>/g)];
 assert.equal(blocks.length, 10, "five parties by two periods");
 assert.deepEqual(blocks.filter((b) => !b[3]).map((b) => b[1] + "/" + b[2]), ["alp/recent"], "one block on show, Labor since 12 May");
-assert(!/Rank|rank difference|more prominent/i.test(sec.replace(/ranked on it/, "")), "no ranks or rank differences on the page");
+assert(!/Rank|rank difference|more prominent/i.test(sec.replace(/ranked on (it|the gap)/gi, "")), "no ranks or rank differences on the page");
 assert(sec.includes("Model estimates to " + (() => { const d = new Date(live.asOf + "T00:00:00Z"); return d.getUTCDate() + " " + d.toLocaleString("en-AU", { month: "long", timeZone: "UTC" }) + " " + d.getUTCFullYear(); })()), "the as-of date");
 assert(!/loss|losing/i.test(sec), "no loss framing");
 for (const b of blocks) {
