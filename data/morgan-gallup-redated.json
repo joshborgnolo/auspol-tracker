@@ -1,5 +1,5 @@
 {
-  "_note": "Morgan Gallup voting-intention polls, 1975-92, re-dated 2026-12-19 from an end on the Wednesday after their first weekend (a convention of the voting-intention CSV) to the second weekend the poll was taken over, as Roy Morgan's own trend table prints it ('February 15/22'; label quoted from .build/analysis/csv-fill/research/morgan.json) or, where that table has no entry, The Bulletin's leader table. Twelve rows that duplicated a sourced record of the same wave (same start, same figures) were merged into it. Historical-evidence matching (.build/historical-wave.mjs) reads this file so evidence keyed by the old date still finds its row.",
+  "_note": "Morgan Gallup voting-intention polls, 1975-96, re-dated 2026-12-19 (1975-92 first, then 1993-96 on Josh's word the same day) from an end on the Wednesday after their first weekend (a convention of the voting-intention CSV) to the second weekend the poll was taken over, as Roy Morgan's own trend table prints it ('February 15/22'; label quoted from .build/analysis/csv-fill/research/morgan.json) or, where that table has no entry, The Bulletin's leader table. Twelve rows that duplicated a sourced record of the same wave (same start, same figures) were merged into it. Historical-evidence matching (.build/historical-wave.mjs) reads this file so evidence keyed by the old date still finds its row.",
   "house": "Morgan",
   "moves": [
     {
@@ -2205,6 +2205,475 @@
       "new": "1992-12-05",
       "start": "1992-11-28",
       "label": "1992 Nov 28/Dec 5",
+      "how": "moved"
+    },
+    {
+      "old": "1993-01-27",
+      "new": "1993-01-30",
+      "start": "1993-01-23",
+      "label": "1993 January 23/30",
+      "how": "moved"
+    },
+    {
+      "old": "1993-03-24",
+      "new": "1993-03-27",
+      "start": "1993-03-20",
+      "label": "1993 March 20/27",
+      "how": "moved"
+    },
+    {
+      "old": "1993-04-07",
+      "new": "1993-04-10",
+      "start": "1993-04-03",
+      "label": "1993 April 3/10",
+      "how": "moved"
+    },
+    {
+      "old": "1993-04-21",
+      "new": "1993-04-24",
+      "start": "1993-04-17",
+      "label": "1993 April 17/24",
+      "how": "moved"
+    },
+    {
+      "old": "1993-05-05",
+      "new": "1993-05-08",
+      "start": "1993-05-01",
+      "label": "1993 May 1/8",
+      "how": "moved"
+    },
+    {
+      "old": "1993-05-19",
+      "new": "1993-05-23",
+      "start": "1993-05-15",
+      "label": "1993 May 15/22",
+      "how": "merged into the sourced record of the same wave"
+    },
+    {
+      "old": "1993-06-02",
+      "new": "1993-06-05",
+      "start": "1993-05-29",
+      "label": "1993 May 29/June 5",
+      "how": "moved"
+    },
+    {
+      "old": "1993-06-16",
+      "new": "1993-06-19",
+      "start": "1993-06-12",
+      "label": "1993 June 12/19",
+      "how": "moved"
+    },
+    {
+      "old": "1993-06-30",
+      "new": "1993-07-03",
+      "start": "1993-06-26",
+      "label": "1993 June 26/July 3",
+      "how": "moved"
+    },
+    {
+      "old": "1993-07-14",
+      "new": "1993-07-17",
+      "start": "1993-07-10",
+      "label": "1993 July 10/17",
+      "how": "moved"
+    },
+    {
+      "old": "1993-07-28",
+      "new": "1993-07-31",
+      "start": "1993-07-24",
+      "label": "1993 July 24/31",
+      "how": "moved"
+    },
+    {
+      "old": "1993-08-11",
+      "new": "1993-08-14",
+      "start": "1993-08-07",
+      "label": "1993 August 7/14",
+      "how": "moved"
+    },
+    {
+      "old": "1993-09-01",
+      "new": "1993-09-04",
+      "start": "1993-08-28",
+      "label": "1993 Aug 28/Sept 4",
+      "how": "moved"
+    },
+    {
+      "old": "1993-09-15",
+      "new": "1993-09-18",
+      "start": "1993-09-11",
+      "label": "1993 September 11/18",
+      "how": "moved"
+    },
+    {
+      "old": "1993-09-29",
+      "new": "1993-10-02",
+      "start": "1993-09-25",
+      "label": "1993 Sept 25/Oct 2",
+      "how": "moved"
+    },
+    {
+      "old": "1993-10-13",
+      "new": "1993-10-16",
+      "start": "1993-10-09",
+      "label": "1993 October 9/16",
+      "how": "moved"
+    },
+    {
+      "old": "1993-10-27",
+      "new": "1993-10-30",
+      "start": "1993-10-23",
+      "label": "1993 October 23/30",
+      "how": "moved"
+    },
+    {
+      "old": "1993-11-10",
+      "new": "1993-11-13",
+      "start": "1993-11-06",
+      "label": "1993 November 6/13",
+      "how": "moved"
+    },
+    {
+      "old": "1993-11-24",
+      "new": "1993-11-27",
+      "start": "1993-11-20",
+      "label": "1993 November 20/27",
+      "how": "moved"
+    },
+    {
+      "old": "1993-12-08",
+      "new": "1993-12-11",
+      "start": "1993-12-04",
+      "label": "1993 December 4/11",
+      "how": "moved"
+    },
+    {
+      "old": "1994-01-12",
+      "new": "1994-01-15",
+      "start": "1994-01-08",
+      "label": "1994 January 8/15",
+      "how": "moved"
+    },
+    {
+      "old": "1994-01-26",
+      "new": "1994-01-29",
+      "start": "1994-01-22",
+      "label": "1994 January 22/29",
+      "how": "moved"
+    },
+    {
+      "old": "1994-02-09",
+      "new": "1994-02-12",
+      "start": "1994-02-05",
+      "label": "1994 February 5/12",
+      "how": "moved"
+    },
+    {
+      "old": "1994-02-23",
+      "new": "1994-02-26",
+      "start": "1994-02-19",
+      "label": "1994 February 19/26",
+      "how": "moved"
+    },
+    {
+      "old": "1994-03-09",
+      "new": "1994-03-12",
+      "start": "1994-03-05",
+      "label": "1994 March 5/12",
+      "how": "moved"
+    },
+    {
+      "old": "1994-03-23",
+      "new": "1994-03-26",
+      "start": "1994-03-19",
+      "label": "1994 March 19/26",
+      "how": "moved"
+    },
+    {
+      "old": "1994-04-06",
+      "new": "1994-04-09",
+      "start": "1994-04-02",
+      "label": "1994 April 2/9",
+      "how": "moved"
+    },
+    {
+      "old": "1994-04-20",
+      "new": "1994-04-23",
+      "start": "1994-04-16",
+      "label": "1994 April 16/23",
+      "how": "moved"
+    },
+    {
+      "old": "1994-05-04",
+      "new": "1994-05-07",
+      "start": "1994-04-30",
+      "label": "1994 April 30/May 7",
+      "how": "moved"
+    },
+    {
+      "old": "1994-05-18",
+      "new": "1994-05-21",
+      "start": "1994-05-14",
+      "label": "1994 May 14/21",
+      "how": "moved"
+    },
+    {
+      "old": "1994-06-08",
+      "new": "1994-06-11",
+      "start": "1994-06-04",
+      "label": "1994 June 4/11",
+      "how": "moved"
+    },
+    {
+      "old": "1994-06-22",
+      "new": "1994-06-25",
+      "start": "1994-06-18",
+      "label": "1994 June 18/25",
+      "how": "moved"
+    },
+    {
+      "old": "1994-07-06",
+      "new": "1994-07-09",
+      "start": "1994-07-02",
+      "label": "1994 July 2/9",
+      "how": "moved"
+    },
+    {
+      "old": "1994-07-20",
+      "new": "1994-07-23",
+      "start": "1994-07-16",
+      "label": "1994 July 16/23",
+      "how": "moved"
+    },
+    {
+      "old": "1994-08-24",
+      "new": "1994-08-27",
+      "start": "1994-08-20",
+      "label": "1994 August 20/27",
+      "how": "moved"
+    },
+    {
+      "old": "1994-09-07",
+      "new": "1994-09-10",
+      "start": "1994-09-03",
+      "label": "1994 September 3/10",
+      "how": "moved"
+    },
+    {
+      "old": "1994-09-21",
+      "new": "1994-09-24",
+      "start": "1994-09-17",
+      "label": "1994 September 17/24",
+      "how": "moved"
+    },
+    {
+      "old": "1994-10-05",
+      "new": "1994-10-08",
+      "start": "1994-10-01",
+      "label": "1994 October 1/8",
+      "how": "moved"
+    },
+    {
+      "old": "1994-10-19",
+      "new": "1994-10-22",
+      "start": "1994-10-15",
+      "label": "1994 October 15/22",
+      "how": "moved"
+    },
+    {
+      "old": "1994-11-02",
+      "new": "1994-11-05",
+      "start": "1994-10-29",
+      "label": "1994 October 29/Nov 5",
+      "how": "moved"
+    },
+    {
+      "old": "1994-11-16",
+      "new": "1994-11-19",
+      "start": "1994-11-12",
+      "label": "1994 November 12/19",
+      "how": "moved"
+    },
+    {
+      "old": "1994-11-30",
+      "new": "1994-12-03",
+      "start": "1994-11-26",
+      "label": "1994 Nov 26/Dec 3",
+      "how": "moved"
+    },
+    {
+      "old": "1994-12-14",
+      "new": "1994-12-17",
+      "start": "1994-12-10",
+      "label": "1994 Dec 10/17",
+      "how": "moved"
+    },
+    {
+      "old": "1995-01-11",
+      "new": "1995-01-14",
+      "start": "1995-01-07",
+      "label": "1995 Jan 7/14",
+      "how": "moved"
+    },
+    {
+      "old": "1995-02-08",
+      "new": "1995-02-11",
+      "start": "1995-02-04",
+      "label": "1995 Feb 4/11",
+      "how": "moved"
+    },
+    {
+      "old": "1995-03-01",
+      "new": "1995-03-04",
+      "start": "1995-02-25",
+      "label": "1995 Feb 25/March 4",
+      "how": "moved"
+    },
+    {
+      "old": "1995-03-15",
+      "new": "1995-03-18",
+      "start": "1995-03-11",
+      "label": "1995 March 11/18",
+      "how": "moved"
+    },
+    {
+      "old": "1995-03-29",
+      "new": "1995-04-01",
+      "start": "1995-03-25",
+      "label": "1995 March 25/April 1",
+      "how": "moved"
+    },
+    {
+      "old": "1995-04-12",
+      "new": "1995-04-15",
+      "start": "1995-04-08",
+      "label": "1995 April 8/15",
+      "how": "moved"
+    },
+    {
+      "old": "1995-04-26",
+      "new": "1995-04-29",
+      "start": "1995-04-22",
+      "label": "1995 April 22/29",
+      "how": "moved"
+    },
+    {
+      "old": "1995-05-24",
+      "new": "1995-05-27",
+      "start": "1995-05-20",
+      "label": "1995 May 20/27",
+      "how": "moved"
+    },
+    {
+      "old": "1995-06-07",
+      "new": "1995-06-10",
+      "start": "1995-06-03",
+      "label": "1995 June 3/10",
+      "how": "moved"
+    },
+    {
+      "old": "1995-06-21",
+      "new": "1995-06-24",
+      "start": "1995-06-17",
+      "label": "1995 June 17/24",
+      "how": "moved"
+    },
+    {
+      "old": "1995-07-05",
+      "new": "1995-07-08",
+      "start": "1995-07-01",
+      "label": "1995 July 1/8",
+      "how": "moved"
+    },
+    {
+      "old": "1995-07-19",
+      "new": "1995-07-22",
+      "start": "1995-07-15",
+      "label": "1995 July 15/22",
+      "how": "moved"
+    },
+    {
+      "old": "1995-08-02",
+      "new": "1995-08-05",
+      "start": "1995-07-29",
+      "label": "1995 July 29/August 5",
+      "how": "moved"
+    },
+    {
+      "old": "1995-08-16",
+      "new": "1995-08-19",
+      "start": "1995-08-12",
+      "label": "1995 August 12/19",
+      "how": "moved"
+    },
+    {
+      "old": "1995-08-30",
+      "new": "1995-09-02",
+      "start": "1995-08-26",
+      "label": "1995 August 26/September 2",
+      "how": "moved"
+    },
+    {
+      "old": "1995-09-13",
+      "new": "1995-09-16",
+      "start": "1995-09-09",
+      "label": "1995 September 9/16",
+      "how": "moved"
+    },
+    {
+      "old": "1995-09-27",
+      "new": "1995-09-30",
+      "start": "1995-09-23",
+      "label": "1995 September 23/30",
+      "how": "moved"
+    },
+    {
+      "old": "1995-10-11",
+      "new": "1995-10-14",
+      "start": "1995-10-07",
+      "label": "1995 October 7/14",
+      "how": "moved"
+    },
+    {
+      "old": "1995-10-25",
+      "new": "1995-10-28",
+      "start": "1995-10-21",
+      "label": "1995 October 21/28",
+      "how": "moved"
+    },
+    {
+      "old": "1995-11-08",
+      "new": "1995-11-11",
+      "start": "1995-11-04",
+      "label": "1995 November 4/11",
+      "how": "moved"
+    },
+    {
+      "old": "1995-11-29",
+      "new": "1995-12-02",
+      "start": "1995-11-25",
+      "label": "1995 November 25/December 2",
+      "how": "moved"
+    },
+    {
+      "old": "1995-12-13",
+      "new": "1995-12-16",
+      "start": "1995-12-09",
+      "label": "1995 December 9/16",
+      "how": "moved"
+    },
+    {
+      "old": "1996-01-03",
+      "new": "1996-01-06",
+      "start": "1995-12-30",
+      "label": "1996 December 30/January 6",
+      "how": "moved"
+    },
+    {
+      "old": "1996-01-17",
+      "new": "1996-01-20",
+      "start": "1996-01-13",
+      "label": "1996 January 13/20",
       "how": "moved"
     }
   ]

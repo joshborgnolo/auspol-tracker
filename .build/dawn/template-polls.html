@@ -634,6 +634,9 @@ function mapHistory(source,cycle){
         dem,cycle:cycleYear});
     }
   }
+  /* one name per house across terms: the 2022-25 term filed YouGov's seat model as "YouGov MRP", the current
+     term as "YouGov (MRP)", the form every MRP takes here (and the one the MRP sample rule reads) */
+  for(const r of rows)if(r.h==='YouGov MRP')r.h='YouGov (MRP)';
   return coupleWaves(rows,houseAlias,fieldSpan);
 }
 const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY):HISTORY;

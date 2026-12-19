@@ -419,7 +419,7 @@
     {
       "year": 2004,
       "firm": "Galaxy",
-      "url": "http://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
+      "url": "https://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
       "fieldStart": "2004-10-05",
       "fieldEnd": "2004-10-06",
       "evidence": "Morgan's accuracy paper identifies the final Galaxy poll as a telephone survey on 5–6 October, n=1,200."
@@ -427,7 +427,7 @@
     {
       "year": 2004,
       "firm": "Newspoll",
-      "url": "http://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
+      "url": "https://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
       "fieldStart": "2004-10-06",
       "fieldEnd": "2004-10-07",
       "evidence": "The accuracy paper explicitly records the final Newspoll fieldwork as 6–7 October, n=2,500."
@@ -435,7 +435,7 @@
     {
       "year": 2004,
       "firm": "Roy Morgan",
-      "url": "http://web.archive.org/web/20050927062557/http://www.roymorgan.com:80/news/polls/2004/3795/",
+      "url": "https://web.archive.org/web/20050927062557/http://www.roymorgan.com:80/news/polls/2004/3795/",
       "fieldStart": "2004-10-07",
       "fieldEnd": "2004-10-08",
       "und": 4,
@@ -444,7 +444,7 @@
     {
       "year": 2001,
       "firm": "ACNielsen",
-      "url": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
+      "url": "https://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
       "title": "Federal Voting Intention & Leadership Approval, 7–8 November 2001",
       "publisher": "ACNielsen",
       "published": "2001-11-09",
@@ -503,7 +503,7 @@
     {
       "year": 1998,
       "firm": "ARS",
-      "url": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+      "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
       "title": "Face-to-Face Morgan Poll Most Accurate",
       "publisher": "Roy Morgan Research",
       "published": "1998-10-05",
@@ -548,7 +548,7 @@
     {
       "year": 1998,
       "firm": "Quadrant",
-      "url": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+      "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
       "title": "Face-to-Face Morgan Poll Most Accurate",
       "publisher": "Roy Morgan Research",
       "published": "1998-10-05",
@@ -560,7 +560,7 @@
     {
       "year": 1998,
       "firm": "Roy Morgan",
-      "url": "http://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+      "url": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
       "fieldStart": "1998-10-03",
       "fieldEnd": "1998-10-03",
       "und": 5,

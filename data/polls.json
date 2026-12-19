@@ -1876,7 +1876,8 @@
       "oth": null,
       "tpp_alp": 57,
       "tpp_lnp": 43,
-      "url": "https://www.afr.com/politics/federal/voters-baulk-at-expanding-gst-to-fund-tax-cuts-20250804-p5mk99"
+      "url": "https://www.afr.com/politics/federal/voters-baulk-at-expanding-gst-to-fund-tax-cuts-20250804-p5mk99",
+      "sumNote": "Only Labor (36) and the Coalition (30) are recorded from the AFR report; the other parties' shares are not recorded here, so the row sums to 66."
     },
     {
       "date": "2025-08-14",
@@ -11839,7 +11840,8 @@
         "oth": 1,
         "tpp_lnp": 51.2,
         "tpp_alp": 48.8,
-        "tppEra": "1951"
+        "tppEra": "1951",
+        "sourceNote": "The recorded shares sum to 95%; the other 5% (undecided, or parties not listed) is not recorded in the source this row comes from."
       },
       {
         "date": "1954-05-29",
@@ -12121,7 +12123,8 @@
         "tpp_lnp": 52.7,
         "tpp_alp": 47.3,
         "tppEra": "1955",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "sourceNote": "The recorded shares sum to 96%; the other 4% (undecided, or parties not listed) is not recorded in the source this row comes from."
       },
       {
         "date": "1957-09-15",
@@ -14030,7 +14033,8 @@
         "oth": 2,
         "tpp_lnp": 59.2,
         "tpp_alp": 40.8,
-        "tppEra": "1974"
+        "tppEra": "1974",
+        "sourceNote": "The recorded shares sum to 97%; the other 3% (undecided, or parties not listed) is not recorded in the source this row comes from."
       },
       {
         "date": "1974-11-10",
@@ -14493,7 +14497,8 @@
         "oth": null,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from."
       },
       {
         "date": "1975-11-29",
@@ -17292,7 +17297,8 @@
         "oth": null,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 92%); the other 8% (minor parties and any undecided) is not recorded in the source this row comes from."
       },
       {
         "date": "1980-09-28",
@@ -18996,7 +19002,8 @@
         "oth": 2,
         "tpp_alp": 52.7,
         "tpp_lnp": 47.3,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "sourceNote": "The recorded shares sum to 93%; the other 7% (undecided, or parties not listed) is not recorded in the source this row comes from."
       },
       {
         "date": "1984-11-04",
@@ -19047,7 +19054,8 @@
         "oth": null,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 87%); the other 13% (minor parties and any undecided) is not recorded in the source this row comes from."
       },
       {
         "date": "1984-11-18",
@@ -19155,7 +19163,8 @@
         "oth": null,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from."
       },
       {
         "date": "1984-11-29",
@@ -25290,17 +25299,6 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-01-27",
-        "firm": "Morgan",
-        "lnp": 42,
-        "alp": 43.5,
-        "grn": null,
-        "onp": null,
-        "oth": 14.5,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
         "date": "1993-01-28",
         "firm": "Saulwick",
         "lnp": 45,
@@ -25314,6 +25312,17 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "sourceNote": "Saulwick Age Poll, 27 and 28 January 1993, 1,000 voters by telephone, Age 1 Feb 1993 p4 (id 120455440): Labor 39, Liberal/National 45, Independent 8; Democrat and other not legible in the pie."
+      },
+      {
+        "date": "1993-01-30",
+        "firm": "Morgan",
+        "lnp": 42,
+        "alp": 43.5,
+        "grn": null,
+        "onp": null,
+        "oth": 14.5,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1993-02-07",
@@ -25640,7 +25649,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-03-24",
+        "date": "1993-03-27",
         "firm": "Morgan",
         "lnp": 39.5,
         "alp": 48,
@@ -25690,7 +25699,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-04-07",
+        "date": "1993-04-10",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 47,
@@ -25723,7 +25732,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-04-21",
+        "date": "1993-04-24",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 48,
@@ -25772,7 +25781,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-05-05",
+        "date": "1993-05-08",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 45.5,
@@ -25803,17 +25812,6 @@
         "oth": 9,
         "tpp_lnp": null,
         "tpp_alp": null
-      },
-      {
-        "date": "1993-05-19",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 45.5,
-        "grn": null,
-        "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
       },
       {
         "date": "1993-05-23",
@@ -25862,17 +25860,6 @@
       },
       {
         "date": "1993-06-02",
-        "firm": "Morgan",
-        "lnp": 42.5,
-        "alp": 44.5,
-        "grn": null,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
-      },
-      {
-        "date": "1993-06-02",
         "firm": "Saulwick",
         "lnp": 46,
         "alp": 39,
@@ -25885,6 +25872,17 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true
+      },
+      {
+        "date": "1993-06-05",
+        "firm": "Morgan",
+        "lnp": 42.5,
+        "alp": 44.5,
+        "grn": null,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 48.5,
+        "tpp_alp": 51.5
       },
       {
         "date": "1993-06-09",
@@ -25909,7 +25907,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-06-16",
+        "date": "1993-06-19",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 46,
@@ -25943,17 +25941,6 @@
       },
       {
         "date": "1993-06-30",
-        "firm": "Morgan",
-        "lnp": 42.5,
-        "alp": 44.5,
-        "grn": null,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
-      },
-      {
-        "date": "1993-06-30",
         "firm": "Saulwick",
         "lnp": 47,
         "alp": 39,
@@ -25967,6 +25954,17 @@
         "primaryOnly": true,
         "sample": 1000,
         "sourceNote": "Saulwick Age Poll, 30 June 1993, 1,000 voters, Age 5 Jul 1993 p6 (id 121092455): Labor 39, Liberal/National 47, Democrats 3, Independents 7, Other 4. Previously dated 1 July (approximate); fieldwork date is printed."
+      },
+      {
+        "date": "1993-07-03",
+        "firm": "Morgan",
+        "lnp": 42.5,
+        "alp": 44.5,
+        "grn": null,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 48.5,
+        "tpp_alp": 51.5
       },
       {
         "date": "1993-07-07",
@@ -25991,7 +25989,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-07-14",
+        "date": "1993-07-17",
         "firm": "Morgan",
         "lnp": 44.5,
         "alp": 42.5,
@@ -26025,17 +26023,6 @@
       },
       {
         "date": "1993-07-28",
-        "firm": "Morgan",
-        "lnp": 44.5,
-        "alp": 41,
-        "grn": null,
-        "onp": null,
-        "oth": 9.5,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
-      },
-      {
-        "date": "1993-07-28",
         "firm": "Saulwick",
         "lnp": 45,
         "alp": 36,
@@ -26049,6 +26036,17 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "sourceNote": "Saulwick Age Poll, 28 July 1993, 1,000 voters, Age 2 Aug 1993 p6 (id 120730303): Labor 36, Liberal/National 45, Democrats 5, Other 5 (independent slice about 9 by remainder)."
+      },
+      {
+        "date": "1993-07-31",
+        "firm": "Morgan",
+        "lnp": 44.5,
+        "alp": 41,
+        "grn": null,
+        "onp": null,
+        "oth": 9.5,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "1993-08-03",
@@ -26073,7 +26071,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-08-11",
+        "date": "1993-08-14",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 40,
@@ -26129,17 +26127,6 @@
       },
       {
         "date": "1993-09-01",
-        "firm": "Morgan",
-        "lnp": 47,
-        "alp": 34,
-        "grn": null,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 57.5,
-        "tpp_alp": 42.5
-      },
-      {
-        "date": "1993-09-01",
         "firm": "Saulwick",
         "dateStart": "1993-08-31",
         "published": "1993-09-04",
@@ -26160,6 +26147,17 @@
         "sourceId": "historical:1996:1993-09-01:Saulwick",
         "sum": 75,
         "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
+        "date": "1993-09-04",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 34,
+        "grn": null,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 57.5,
+        "tpp_alp": 42.5
       },
       {
         "date": "1993-09-05",
@@ -26184,7 +26182,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-09-15",
+        "date": "1993-09-18",
         "firm": "Morgan",
         "lnp": 49,
         "alp": 34,
@@ -26244,7 +26242,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-09-29",
+        "date": "1993-10-02",
         "firm": "Morgan",
         "lnp": 48,
         "alp": 36,
@@ -26277,7 +26275,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-10-13",
+        "date": "1993-10-16",
         "firm": "Morgan",
         "lnp": 49,
         "alp": 36,
@@ -26311,17 +26309,6 @@
       },
       {
         "date": "1993-10-27",
-        "firm": "Morgan",
-        "lnp": 47,
-        "alp": 37,
-        "grn": null,
-        "onp": null,
-        "oth": 16,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
-        "date": "1993-10-27",
         "firm": "Saulwick",
         "lnp": 46,
         "alp": 35,
@@ -26334,6 +26321,17 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true
+      },
+      {
+        "date": "1993-10-30",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 37,
+        "grn": null,
+        "onp": null,
+        "oth": 16,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "1993-11-07",
@@ -26358,7 +26356,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-11-10",
+        "date": "1993-11-13",
         "firm": "Morgan",
         "lnp": 48.5,
         "alp": 37,
@@ -26391,7 +26389,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-11-24",
+        "date": "1993-11-27",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 38.5,
@@ -26429,7 +26427,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-12-08",
+        "date": "1993-12-11",
         "firm": "Morgan",
         "lnp": 45,
         "alp": 38.5,
@@ -26473,7 +26471,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-01-12",
+        "date": "1994-01-15",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 40,
@@ -26506,7 +26504,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-01-26",
+        "date": "1994-01-29",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 42,
@@ -26554,7 +26552,7 @@
         "primaryOnly": true
       },
       {
-        "date": "1994-02-09",
+        "date": "1994-02-12",
         "firm": "Morgan",
         "lnp": 45.5,
         "alp": 41,
@@ -26587,7 +26585,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-02-23",
+        "date": "1994-02-26",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 39.5,
@@ -26636,7 +26634,7 @@
         "sourceNote": "Herald Saulwick Poll, 1-2 Mar 1994, 1,000 voters, SMH 7 Mar 1994 p2 (id 120904460): Labor 35, Coalition 45, Democrats 9, Independents/Greens 7, Other 4."
       },
       {
-        "date": "1994-03-09",
+        "date": "1994-03-12",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 39,
@@ -26669,7 +26667,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-03-23",
+        "date": "1994-03-26",
         "firm": "Morgan",
         "lnp": 43.5,
         "alp": 41,
@@ -26718,7 +26716,7 @@
         "sourceNote": "Herald Saulwick Poll, 29-30 Mar 1994, 1,000 voters, SMH 4 Apr 1994 p4 (id 120119046): Labor 34, Coalition 47, Democrats 8, Independents 9, Other 3."
       },
       {
-        "date": "1994-04-06",
+        "date": "1994-04-09",
         "firm": "Morgan",
         "lnp": 44.5,
         "alp": 40.5,
@@ -26751,7 +26749,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-04-20",
+        "date": "1994-04-23",
         "firm": "Morgan",
         "lnp": 43,
         "alp": 42.5,
@@ -26799,7 +26797,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-05-04",
+        "date": "1994-05-07",
         "firm": "Morgan",
         "lnp": 41.5,
         "alp": 43.5,
@@ -26832,7 +26830,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-05-18",
+        "date": "1994-05-21",
         "firm": "Morgan",
         "lnp": 42,
         "alp": 44.5,
@@ -26901,7 +26899,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-06-08",
+        "date": "1994-06-11",
         "firm": "Morgan",
         "lnp": 47,
         "alp": 41,
@@ -26934,7 +26932,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-06-22",
+        "date": "1994-06-25",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 42,
@@ -26981,7 +26979,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-07-06",
+        "date": "1994-07-09",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 41,
@@ -27014,7 +27012,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-07-20",
+        "date": "1994-07-23",
         "firm": "Morgan",
         "lnp": 47.5,
         "alp": 39,
@@ -27127,7 +27125,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-08-24",
+        "date": "1994-08-27",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 43,
@@ -27174,7 +27172,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-09-07",
+        "date": "1994-09-10",
         "firm": "Morgan",
         "lnp": 44.5,
         "alp": 42,
@@ -27207,7 +27205,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-09-21",
+        "date": "1994-09-24",
         "firm": "Morgan",
         "lnp": 40.5,
         "alp": 45,
@@ -27255,7 +27253,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-10-05",
+        "date": "1994-10-08",
         "firm": "Morgan",
         "lnp": 40.5,
         "alp": 45.5,
@@ -27288,7 +27286,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-10-19",
+        "date": "1994-10-22",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 44,
@@ -27336,7 +27334,7 @@
         "sourceNote": "Saulwick Age Poll, 25-26 Oct 1994, Age 29 Oct 1994 p3 (id 123007146): Labor 39, Coalition 42, Democrats 7, Independents 8, Other 4 (text: Democrats up one to 7, independents down two to 8); 2PP 51/49 Coalition. Group table is on p4 (id 123007159)."
       },
       {
-        "date": "1994-11-02",
+        "date": "1994-11-05",
         "firm": "Morgan",
         "lnp": 42,
         "alp": 43.5,
@@ -27369,7 +27367,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-11-16",
+        "date": "1994-11-19",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 45.5,
@@ -27403,17 +27401,6 @@
       },
       {
         "date": "1994-11-30",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 45.5,
-        "grn": 3.5,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 47.5,
-        "tpp_alp": 52.5
-      },
-      {
-        "date": "1994-11-30",
         "firm": "Saulwick",
         "lnp": 43,
         "alp": 40,
@@ -27426,6 +27413,17 @@
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5,
         "sourceNote": "Age Poll of 29–30 Nov 1994 (n 1,000, telephone), Age 3 Dec 1994 p6: Labor 40, Liberal/National 43, Democrats 5, Independents/Greens 9, Other 3; two-party 51.5/48.5."
+      },
+      {
+        "date": "1994-12-03",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 45.5,
+        "grn": 3.5,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5
       },
       {
         "date": "1994-12-04",
@@ -27450,7 +27448,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1994-12-14",
+        "date": "1994-12-17",
         "firm": "Morgan",
         "lnp": 41.5,
         "alp": 43.5,
@@ -27472,7 +27470,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-01-11",
+        "date": "1995-01-14",
         "firm": "Morgan",
         "lnp": 41.5,
         "alp": 42,
@@ -27538,7 +27536,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-02-08",
+        "date": "1995-02-11",
         "firm": "Morgan",
         "lnp": 47.5,
         "alp": 37.5,
@@ -27604,7 +27602,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-03-01",
+        "date": "1995-03-04",
         "firm": "Morgan",
         "lnp": 47.5,
         "alp": 37,
@@ -27637,7 +27635,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-03-15",
+        "date": "1995-03-18",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 39,
@@ -27670,7 +27668,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-03-29",
+        "date": "1995-04-01",
         "firm": "Morgan",
         "lnp": 45.5,
         "alp": 39,
@@ -27703,7 +27701,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-04-12",
+        "date": "1995-04-15",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 39.5,
@@ -27736,7 +27734,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-04-26",
+        "date": "1995-04-29",
         "firm": "Morgan",
         "lnp": 47.5,
         "alp": 37.5,
@@ -27813,7 +27811,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-05-24",
+        "date": "1995-05-27",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 41,
@@ -27846,7 +27844,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-06-07",
+        "date": "1995-06-10",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 39,
@@ -27879,7 +27877,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-06-21",
+        "date": "1995-06-24",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 39.5,
@@ -27912,7 +27910,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-07-05",
+        "date": "1995-07-08",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 38.5,
@@ -27945,7 +27943,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-07-19",
+        "date": "1995-07-22",
         "firm": "Morgan",
         "lnp": 45,
         "alp": 40.5,
@@ -27978,7 +27976,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-08-02",
+        "date": "1995-08-05",
         "firm": "Morgan",
         "lnp": 45,
         "alp": 39,
@@ -28011,7 +28009,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-08-16",
+        "date": "1995-08-19",
         "firm": "Morgan",
         "lnp": 45.5,
         "alp": 40,
@@ -28044,7 +28042,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-08-30",
+        "date": "1995-09-02",
         "firm": "Morgan",
         "lnp": 47,
         "alp": 38,
@@ -28077,7 +28075,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-09-13",
+        "date": "1995-09-16",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 39.5,
@@ -28111,7 +28109,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-09-27",
+        "date": "1995-09-30",
         "firm": "Morgan",
         "lnp": 44.5,
         "alp": 40,
@@ -28144,7 +28142,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-10-11",
+        "date": "1995-10-14",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 36.5,
@@ -28177,7 +28175,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-10-25",
+        "date": "1995-10-28",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 40,
@@ -28199,7 +28197,7 @@
         "tpp_alp": 45
       },
       {
-        "date": "1995-11-08",
+        "date": "1995-11-11",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 37,
@@ -28256,7 +28254,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-11-29",
+        "date": "1995-12-02",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 39,
@@ -28278,7 +28276,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-12-13",
+        "date": "1995-12-16",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 38.5,
@@ -28311,7 +28309,7 @@
         "tpp_alp": 48.5
       },
       {
-        "date": "1996-01-03",
+        "date": "1996-01-06",
         "firm": "Morgan",
         "lnp": 43.5,
         "alp": 39.5,
@@ -28322,7 +28320,7 @@
         "tpp_alp": 48
       },
       {
-        "date": "1996-01-17",
+        "date": "1996-01-20",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 38,
@@ -54088,7 +54086,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "sourceNote": "The recorded shares sum to 97%; the other 3% (undecided, or parties not listed) is not recorded in the source this row comes from."
       }
     ],
     "2022": [
@@ -54282,7 +54281,7 @@
         "oth": 9,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5,
-        "url": "http://www.roymorgan.com/findings/8389-l-np-government-support-jumps-as-australia-responds-to-covid-19-april-2020-202004280405"
+        "url": "https://www.roymorgan.com/findings/8389-l-np-government-support-jumps-as-australia-responds-to-covid-19-april-2020-202004280405"
       },
       {
         "date": "2020-05-16",
@@ -54354,7 +54353,7 @@
         "oth": 8.5,
         "tpp_lnp": 50.5,
         "tpp_alp": 49.5,
-        "url": "http://www.roymorgan.com/findings/8454-l-np-government-ahead-prior-to-eden-monaro-byelection-june-2020-202006250226"
+        "url": "https://www.roymorgan.com/findings/8454-l-np-government-ahead-prior-to-eden-monaro-byelection-june-2020-202006250226"
       },
       {
         "date": "2020-06-22",
@@ -54426,7 +54425,7 @@
         "oth": 9.5,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5,
-        "url": "http://www.roymorgan.com/findings/8474-l-np-government-ahead-covid-19-second-wave-july-2020-202007240519"
+        "url": "https://www.roymorgan.com/findings/8474-l-np-government-ahead-covid-19-second-wave-july-2020-202007240519"
       },
       {
         "date": "2020-07-26",
@@ -54474,7 +54473,7 @@
         "oth": 7.5,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "http://www.roymorgan.com/findings/8498-l-np-government-ahead-covid-19-second-wave-august-2020-202008210142"
+        "url": "https://www.roymorgan.com/findings/8498-l-np-government-ahead-covid-19-second-wave-august-2020-202008210142"
       },
       {
         "date": "2020-08-24",
@@ -54642,7 +54641,7 @@
         "oth": 8,
         "tpp_lnp": 50.5,
         "tpp_alp": 49.5,
-        "url": "http://www.roymorgan.com/findings/8581-roy-morgan-poll-federal-voting-intention-november-2020-202011230922"
+        "url": "https://www.roymorgan.com/findings/8581-roy-morgan-poll-federal-voting-intention-november-2020-202011230922"
       },
       {
         "date": "2020-11-28",
@@ -54726,7 +54725,7 @@
         "oth": 9,
         "tpp_lnp": 49.5,
         "tpp_alp": 50.5,
-        "url": "http://www.roymorgan.com/findings/8648-federal-voting-intention-february-2021-202102181348"
+        "url": "https://www.roymorgan.com/findings/8648-federal-voting-intention-february-2021-202102181348"
       },
       {
         "date": "2021-02-15",
@@ -54786,7 +54785,7 @@
         "oth": 9.5,
         "tpp_lnp": 49.5,
         "tpp_alp": 50.5,
-        "url": "http://www.roymorgan.com/findings/8662-federal-voting-intention-march-2021-202103160505"
+        "url": "https://www.roymorgan.com/findings/8662-federal-voting-intention-march-2021-202103160505"
       },
       {
         "date": "2021-03-15",
@@ -54954,7 +54953,7 @@
         "oth": 10,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "http://www.roymorgan.com/findings/8726-federal-voting-intention-june-2021-202106090557"
+        "url": "https://www.roymorgan.com/findings/8726-federal-voting-intention-june-2021-202106090557"
       },
       {
         "date": "2021-06-07",
@@ -54996,7 +54995,7 @@
         "oth": 8.5,
         "tpp_lnp": 49.5,
         "tpp_alp": 50.5,
-        "url": "http://www.roymorgan.com/findings/8736-federal-voting-intention-june-2021-202106230548"
+        "url": "https://www.roymorgan.com/findings/8736-federal-voting-intention-june-2021-202106230548"
       },
       {
         "date": "2021-06-21",
@@ -55074,7 +55073,7 @@
         "oth": 9.5,
         "tpp_lnp": 47.5,
         "tpp_alp": 52.5,
-        "url": "http://www.roymorgan.com/findings/8756-federal-voting-intention-july-2021-202107230640"
+        "url": "https://www.roymorgan.com/findings/8756-federal-voting-intention-july-2021-202107230640"
       },
       {
         "date": "2021-07-19",
@@ -55098,7 +55097,7 @@
         "oth": 10.5,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5,
-        "url": "http://www.roymorgan.com/findings/8766-federal-voting-intention-august-2021-202108040631"
+        "url": "https://www.roymorgan.com/findings/8766-federal-voting-intention-august-2021-202108040631"
       },
       {
         "date": "2021-08-02",
@@ -55134,7 +55133,7 @@
         "oth": 9,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "http://www.roymorgan.com/findings/8778-federal-voting-intention-august-2021-202108180625"
+        "url": "https://www.roymorgan.com/findings/8778-federal-voting-intention-august-2021-202108180625"
       },
       {
         "date": "2021-08-16",
@@ -55188,7 +55187,7 @@
         "oth": 9.5,
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5,
-        "url": "http://www.roymorgan.com/findings/8782-federal-voting-intention-september-2021-202109010638"
+        "url": "https://www.roymorgan.com/findings/8782-federal-voting-intention-september-2021-202109010638"
       },
       {
         "date": "2021-08-29",
@@ -55212,7 +55211,7 @@
         "oth": 10,
         "tpp_lnp": 47.5,
         "tpp_alp": 52.5,
-        "url": "http://www.roymorgan.com/findings/8802-federal-voting-intention-september-2021-202109140632"
+        "url": "https://www.roymorgan.com/findings/8802-federal-voting-intention-september-2021-202109140632"
       },
       {
         "date": "2021-09-12",
