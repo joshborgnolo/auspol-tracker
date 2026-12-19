@@ -1628,7 +1628,7 @@ function detail(p){
     const readings=ranges(p).map(([shares,label])=>'<p><b>'+esc(label)+'</b> · '+Object.entries(shares).map(([k,v])=>{const ci=considerationInterval(p,v,shares);return esc(names[k]||k)+' '+num(v)+'%'+(ci?' ('+ci+'%)':'')}).join(', ')+'.</p>').join('');
     sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
   }
-  const first=F==='seats'?null:sec.shift();
+  const first=sec.shift();
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
   const historyNote=p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'';

@@ -59,7 +59,7 @@
   <link rel="preload" href="../../assets/js/rd-panels.b2b8b9ed.js" as="script">
   <link rel="preload" href="../../assets/js/rd-polls.5e26564e.js" as="script">
   <link rel="preload" href="../../assets/js/rd-cycles.628fcb42.js" as="script">
-  <link rel="preload" href="../../assets/js/rd-allpolls.f4f18459.js" as="script">
+  <link rel="preload" href="../../assets/js/rd-allpolls.e950e5e2.js" as="script">
   <link rel="preload" href="../../assets/js/rd-public-opinion.876cdb54.js" as="script">
   <link rel="preload" href="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js" as="script">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"vicpol tracker – Poll disagreement","url":"https://auspoltracker.com/vic/disagreement/","description":"How much the Victorian polls disagree – how far they sit from the trend through them, month by month, against the spread sampling error alone would leave.","inLanguage":"en-AU","isPartOf":{"@type":"WebSite","name":"auspol tracker","url":"https://auspoltracker.com/"},"publisher":{"@type":"Organization","name":"auspol tracker","url":"https://auspoltracker.com/"}}</script>
@@ -6935,6 +6935,11 @@ body.rd .rd-ldg-grp.rd-ldg-grpw { column-gap: 14px; }
 body.rd .rd-ldg-pgrp .rd-ldg-li.lbl { display: inline-block; min-width: 13ch; }
 body.rd .rd-ldg-pgrp .rd-ldg-li em { display: inline-block; min-width: 4ch; }
 body.rd .rd-ldg-pgrp .rd-ldg-li b { display: inline-block; min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  body.rd .rd-ldg-nat { display: none; }
+  body.rd .rd-ldg-natcell > em { position: relative; }
+  body.rd .rd-ldg-natcell > em::after { content: "*"; position: absolute; right: 0; }
+}
 body.rd .rd-mrp-chart { display: block; width: 100%; min-width: 0; margin: 0; padding: 0; }
 body.rd .rd-mrp-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 body.rd .rd-mrp-bar { display: flex; width: 100%; height: 20px; gap: 2px; border-radius: 3px; overflow: hidden; background: var(--line-2); }
@@ -7068,7 +7073,7 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
   <script src="../../assets/js/rd-panels.b2b8b9ed.js"></script>
   <script src="../../assets/js/rd-polls.5e26564e.js"></script>
   <script src="../../assets/js/rd-cycles.628fcb42.js"></script>
-  <script src="../../assets/js/rd-allpolls.f4f18459.js"></script>
+  <script src="../../assets/js/rd-allpolls.e950e5e2.js"></script>
   <script src="../../assets/js/rd-public-opinion.876cdb54.js"></script>
   <script src="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js"></script>
 
