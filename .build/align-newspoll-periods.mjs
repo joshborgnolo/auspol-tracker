@@ -24,11 +24,52 @@ export const NEWSPOLL_END_CORRECTIONS = {
   "2025-04-25": "2025-04-24",
 };
 
-export const UNVERIFIED_PUBLICATION_DATES = new Set(["2016-03-20", "2016-05-22", "2016-06-05", "2025-04-24"]);
+export const UNVERIFIED_PUBLICATION_DATES = new Set(["2016-03-20", "2016-05-22", "2016-06-05"]);
+
+const NEWSPOLL_2025_RELEASES = [
+  {
+    end: "2025-04-04", published: "2025-04-06",
+    witness: "https://www.pollbludger.net/2025/04/06/newspoll-52-48-to-labor-open-thread-4/",
+    primary: "https://www.theaustralian.com.au/nation/politics/newspoll-labor-extends-poll-lead-over-coalition-edges-towards-majority-government/news-story/25f57e1d26f06c919c17fc97eabae860",
+  },
+  {
+    end: "2025-04-10", published: "2025-04-13",
+    witness: "https://www.pollbludger.net/2025/04/13/newspoll-52-48-to-labor-open-thread-5/",
+    primary: "https://www.theaustralian.com.au/nation/politics/newspoll-hung-parliament-looms-as-coalitions-primary-vote-drops/news-story/1143a6aa7958c52cd5674a1754f9a9c0",
+  },
+  {
+    end: "2025-04-24", published: "2025-04-27",
+    witness: "https://www.pollbludger.net/2025/04/27/newspoll-52-48-to-labor-open-thread-7/",
+    primary: "https://www.theaustralian.com.au/nation/politics/hung-parliament-looms-as-possible-outcome-newspoll-shows/news-story/8c05951a5a65e6309a053f26c1a0abab",
+  },
+];
+
+async function publicationWitness(source, row, poll) {
+  const file = path.join(ROOT, ".build", "newspoll-2016-src", source.end + ".json");
+  let record;
+  if (fs.existsSync(file)) {
+    record = JSON.parse(fs.readFileSync(file, "utf8"));
+  } else {
+    const api = `https://www.pollbludger.net/wp-json/wp/v2/posts?per_page=20&after=${source.published}T00:00:00&before=${source.published}T23:59:59`;
+    const response = await fetch(api, { signal: AbortSignal.timeout(35000), headers: { "User-Agent": "auspol-historical-metadata/1.0" } });
+    if (!response.ok) throw new Error(`${source.end}: release witness HTTP ${response.status}`);
+    const posts = (await response.json()).filter((post) => post.content.rendered.includes(source.primary));
+    if (posts.length !== 1) throw new Error(`${source.end}: the release witness does not link the exact Australian report`);
+    record = { url: source.witness, primary: source.primary, end: source.end, published: posts[0].date.slice(0, 10), text: posts[0].content.rendered };
+  }
+  if (record.url !== source.witness || record.primary !== source.primary || record.end !== source.end || record.published !== source.published || record.published < source.end) {
+    throw new Error(`${source.end}: release witness identity or publication date changed`);
+  }
+  const sample = `${Number(row.n).toLocaleString("en-AU")}`;
+  if (poll.url !== source.primary || !new RegExp(`sample\\s+of\\s+(?:${row.n}|${sample})\\b`, "i").test(String(record.text).replace(/<[^>]+>/g, " "))) {
+    throw new Error(`${source.end}: release witness does not reproduce its exact report link and raw sample`);
+  }
+  return record;
+}
 
 export async function alignNewspollPeriods({ apply = false } = {}) {
   const data = read("data/polls.json"), history = read("data/history-polls-2004-2025.json");
-  const changes = [], unresolved = [];
+  const changes = [], unresolved = [], publicationProof = [];
   const update = (target, key, after) => {
     if (after !== undefined && target[key] !== after) changes.push({ target, key, before: target[key] ?? null, after });
   };
@@ -49,6 +90,16 @@ export async function alignNewspollPeriods({ apply = false } = {}) {
         }
       }
     }
+  }
+
+  for (const source of NEWSPOLL_2025_RELEASES) {
+    const h = history.polls.find((r) => r.house === "Newspoll" && r.end === source.end);
+    const p = data.cyclePolls["2025"].find((r) => ["Newspoll", "Newspoll-YouGov"].includes(r.firm) && r.date === source.end);
+    if (!h || !p) throw new Error(`${source.end}: no exact history and cycle row for the release witness`);
+    const proof = await publicationWitness(source, h, p);
+    publicationProof.push(proof);
+    update(h, "published", proof.published);
+    update(p, "published", proof.published);
   }
 
   const july = history.polls.find((r) => r.house === "Newspoll" && r.end === "2020-07-18");
@@ -73,6 +124,11 @@ export async function alignNewspollPeriods({ apply = false } = {}) {
     for (const year of ["2013", "2019"]) if (data.cycleApproval[year]) data.cycleApproval[year].sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));
     writeAtomic(path.join(ROOT, "data/polls.json"), JSON.stringify(data, null, 2) + "\n");
     writeAtomic(path.join(ROOT, "data/history-polls-2004-2025.json"), JSON.stringify(history, null, 2) + "\n");
+    for (const proof of publicationProof) {
+      const file = path.join(ROOT, ".build", "newspoll-2016-src", proof.end + ".json");
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      writeAtomic(file, JSON.stringify(proof, null, 2) + "\n");
+    }
     for (const name of ["newspoll-primary-vote.csv", "newspoll-two-party-preferred.csv", "newspoll-better-pm.csv", "newspoll-leader-net-satisfaction.csv"]) {
       let text = fs.readFileSync(path.join(ROOT, "data", name), "utf8");
       for (const [oldDate, end] of Object.entries(NEWSPOLL_END_CORRECTIONS)) text = text.split("\n").map((line) => line.startsWith(oldDate + ",") ? end + line.slice(oldDate.length) : line).join("\n");

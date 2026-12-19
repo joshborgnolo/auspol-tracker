@@ -10,7 +10,7 @@ const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", 
 const byEnd = new Map(history.polls.filter((h) => h.house === "Newspoll").map((h) => [h.end, h]));
 assert.deepEqual(await alignNewspollPeriods({ apply: false }).then((r) => r.changes), [], "all period corrections and publication joins are idempotent");
 
-for (const [year, expected] of [["2016", 58], ["2019", 59], ["2022", 52]]) {
+for (const [year, expected] of [["2016", 58], ["2019", 59], ["2022", 52], ["2025", 42]]) {
   const rows = data.cyclePolls[year].filter((p) => ["Newspoll", "Newspoll-YouGov"].includes(p.firm));
   assert.equal(rows.length, expected);
   for (const p of rows) {
@@ -28,9 +28,8 @@ for (const [year, expected] of [["2016", 58], ["2019", 59], ["2022", 52]]) {
       assert(p.published, `${year} ${p.date}: publication present`);
       assert.equal(p.published, h.published, `${year} ${p.date}: canonical and auxiliary publication dates agree`);
       assert(p.published >= p.date, `${year} ${p.date}: publication does not precede fieldwork`);
-    }
-    if (year === "2016") {
-      if (UNVERIFIED_PUBLICATION_DATES.has(p.date)) assert.equal(p.published, undefined, `${year} ${p.date}: disputed publication date remains empty rather than guessed`);
+    } else {
+      assert.equal(p.published, undefined, `${year} ${p.date}: disputed publication date remains empty rather than guessed`);
     }
   }
 }
@@ -49,8 +48,9 @@ for (const year of [2013, 2019]) {
 }
 const july = byEnd.get("2020-07-18");
 assert.equal(july.published, "2020-07-19");
-const postUncertainty = UNVERIFIED_PUBLICATION_DATES.has("2025-04-24");
-assert(postUncertainty, "25 April release correction becomes the documented 24 April fieldwork endpoint");
+assert(!UNVERIFIED_PUBLICATION_DATES.has("2025-04-24"));
+assert.equal(byEnd.get("2025-04-04").published, "2025-04-06");
+assert.equal(byEnd.get("2025-04-24").published, "2025-04-27");
 
 const live = data.polls.filter((p) => p.pollster === "Newspoll");
 assert.equal(live.length, 22);
@@ -77,4 +77,4 @@ for (const key of ["polls", "approval", "ppm", "ppmHeadToHead"]) {
 const preview = JSON.parse(execFileSync(process.execPath, [".build/backfill-newspoll-2016-cycle.mjs"], { encoding: "utf8" }));
 assert.equal(preview.changes.length, 0, "the 2016-cycle backfill reproduces no changes when rerun offline");
 assert.deepEqual(preview.unresolved.map((r) => r.date), ["2016-06-05"], "only the reviewer-flagged publication candidate remains unresolved by its automatic date gate");
-console.log(`PASS: ${58 + 59 + 52} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; four disputed publication dates remain explicitly unassigned`);
+console.log(`PASS: ${58 + 59 + 52 + 42} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; three disputed publication dates remain explicitly unassigned`);

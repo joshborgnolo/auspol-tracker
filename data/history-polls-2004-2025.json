@@ -28418,7 +28418,8 @@
       "onp": 7,
       "oth": 12,
       "methodUrl": "https://pyxispolling.com/api.php/images/document/20561105/NewspollMethodologyStatement7April2025byPyxis-kJBmsmITHBqTA5c72aqBxg.pdf",
-      "nEff": 887
+      "nEff": 887,
+      "published": "2025-04-06"
     },
     {
       "house": "Roy Morgan",
@@ -28448,7 +28449,8 @@
       "onp": 8,
       "oth": 12,
       "methodUrl": "https://pyxispolling.com/api.php/images/document/20561107/NewspollMethodologyStatement14April2025byPyxis-vcHljYn88OyZTeN7FRQTfQ.pdf",
-      "nEff": 978
+      "nEff": 978,
+      "published": "2025-04-13"
     },
     {
       "house": "YouGov",
@@ -28605,7 +28607,8 @@
       "onp": 8,
       "oth": 12,
       "methodUrl": "https://pyxispolling.com/api.php/images/document/20561111/NewspollMethodologyStatement28April2025byPyxis-mY07WghoTtVBLaq5PSJqlQ.pdf",
-      "nEff": 857
+      "nEff": 857,
+      "published": "2025-04-27"
     },
     {
       "house": "Essential",
