@@ -976,14 +976,16 @@ function dateCells(p){
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
   const release=stamp?(yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
+  /* a printing more than 60 days after fieldwork is a later table, not the poll's release: say so rather than call it published */
+  const later=stamp&&field&&(Date.parse(stamp.slice(0,10))-Date.parse(field.slice(0,10)))/864e5>60,pubWord=later?'Later printing ':'Published ';
   const fieldwork=field?(p.f||fday(field))+(yearNeeded(field)&&!(p.f||'').includes(field.slice(0,4))?' '+field.slice(0,4):''):'Unknown';
   const withYear=(text,iso)=>{
     if(!columnSort||!/^\d{4}$/.test(String(iso||'').slice(0,4)))return text;
     const year=String(iso).slice(0,4);
     return text.includes(year)?text:text+' '+year;
   };
-  return published?{main:stamp?withYear(release,stamp):'Unknown',sub:field?withYear('Fieldwork '+fieldwork,field):'Fieldwork unknown',mobile:stamp?withYear('Published '+release,stamp):'Publication date unknown'}
-    :{main:withYear(fieldwork,field),sub:stamp?withYear('Published '+release,stamp):'Publication date unknown',mobile:field?withYear(fieldwork,field):'Fieldwork unknown'};
+  return published?{main:stamp?withYear((later?'Later printing ':'')+release,stamp):'Unknown',sub:field?withYear('Fieldwork '+fieldwork,field):'Fieldwork unknown',mobile:stamp?withYear(pubWord+release,stamp):'Publication date unknown'}
+    :{main:withYear(fieldwork,field),sub:stamp?withYear(pubWord+release,stamp):'Publication date unknown',mobile:field?withYear(fieldwork,field):'Fieldwork unknown'};
 }
 let columnSort=null;
 function measureSortValue(p,index){
