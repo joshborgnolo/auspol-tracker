@@ -162,4 +162,18 @@ for (const b of blocks) {
   assert.equal((body.match(/<li>/g) || []).length, m.above.length + m.below.length, `${b[1]}/${b[2]}: the generator's lists`);
   assert.equal((body.match(/aria-label="wider than the model’s uncertainty"/g) || []).length, [...m.above, ...m.below].filter((r) => r.notable).length, `${b[1]}/${b[2]}: marks match`);
 }
+// its styles apply at every size: the base rules sit at the stylesheet's top level, not inside a size query
+{
+  const css = [...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+  const top = new Set(), nested = [];
+  const stack = [];
+  for (const m of css.matchAll(/([^{}]*)\{|\}/g)) {
+    if (m[0] === "}") { stack.pop(); continue; }
+    const sel = m[1].replace(/\/\*[\s\S]*?\*\//g, "").trim();
+    if (!stack.length) top.add(sel); else if (/\.mv-|move-ctl/.test(sel)) nested.push([stack.join(" > "), sel]);
+    stack.push(sel);
+  }
+  for (const sel of [".mv-cols", ".mv-k,.mv-col li", ".mv-short", ".mv-col ol", ".mv-g small,.mv-c small"]) assert(top.has(sel), `${sel} applies at every size`);
+  for (const [at, sel] of nested) assert(/^@media\(max-width:640px\)( and \(max-height:700px\))?$/.test(at), `${sel} sits only in the phone queries, not in ${at}`);
+}
 console.log(`PASS: demographic loss rankings — synthetic formula, ordering, gaps and marks; ${checked} live rank differences across five parties; the page's who's-moving panel`);
