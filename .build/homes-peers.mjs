@@ -42,7 +42,8 @@ import { TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, writeAtomic } from "./extrac
 
 const OUT = "data/homes-peers.json";
 const NZ_MEMBER = "New dwellings consented per 1000 residents by region (Annual).csv";
-const FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=";
+/* ALFRED's current-vintage CSV is FRED's same series without its Akamai-blocked graph host. */
+export const fredCsvUrl = (id) => "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=" + id;
 const ESTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/";
 const EU_PERMITS = "sts_cobp_a?format=JSON&lang=en&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&unit=THS";
 const EU_POP = "demo_gind?format=JSON&lang=en&indic_de=JAN";
@@ -307,7 +308,7 @@ async function main() {
   const nz = release ? nzRows(fixture ? fixture("nz.csv") : await nzCsv(release)) : old.nz;
   const fred = async (name, id) => {
     if (fixture) return fixture(name);
-    const res = await get(FRED + id);
+    const res = await get(fredCsvUrl(id));
     if (!res.ok) throw new Error("FRED " + id + ": HTTP " + res.status);
     return res.text();
   };

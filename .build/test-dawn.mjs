@@ -2650,6 +2650,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(Peers.peerGuard("us", PEERDATA.us.filter((r, i) => i !== 40)).length > 0, "peers: a missing quarter is refused");
     const months = new Map(Array.from({ length: 15 }, (_, i) => [new Date(Date.UTC(1999, 9 + i, 1)).toISOString().slice(0, 7), 10]));
     eq(JSON.stringify(Peers.usRows(months, new Map([["2000-09", 1000], ["2000-12", 1000]]))), JSON.stringify([["2000-09-30", 120, 1000], ["2000-12-31", 120, 1000]]), "peers: permits are added over twelve months");
+    eq(JSON.stringify([...Peers.fredMonths("observation_date,PERMITNSA_20261219\n1959-01-01,75.7\n1959-02-01,79.0")]), '[["1959-01",75.7],["1959-02",79]]', "peers: ALFRED's current-vintage CSV column reads");
+    eq(Peers.fredCsvUrl("PERMITNSA"), "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PERMITNSA", "peers: the accessible St Louis Fed CSV host");
     eq(JSON.stringify(Peers.nzRows("Period,Data_value,Series_title_1\n2000.02,5,New Zealand\n2000.03,6,New Zealand\n2000.03,9,Otago Region")), JSON.stringify([["2000-03-31", 6]]), "peers: the country's quarter ends alone");
     eq(Peers.nzReleaseUrl("2026-09").split("/").at(-1), "building-consents-issued-september-2026.zip", "peers: a release's address");
     const [au, nz, us] = EC.housing.compare;
