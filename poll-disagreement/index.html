@@ -1251,25 +1251,39 @@ function onScroll(){
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
-/* Safari waits out a flick before applying the final snap, which leaves the 2PP panel poised at its foot.
-   React only at the real end, and suspend native snap for one return so Safari cannot scroll it again. */
-const finalBounce={touches:0,returning:false};
-function bounceFinal(){
-  const last=$('main>#tpp:last-child');
-  if(!last)return;
-  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight;
-  if(finalBounce.returning&&Math.abs(scrollY-top)<2){finalBounce.returning=false;return}
-  if(finalBounce.touches||finalBounce.returning||scrollY<max-2||!matchMedia('(pointer:coarse)').matches)return;
+/* A page's last panel has no panel below it, so a swipe down on it comes back to its top the way the other
+   panels snap on to the next: let go past its top and it eases back up. Left to itself Safari carries the flick
+   down the panel's foot (the toolbar strip) and snaps back only once the flick has died, so the return starts
+   at release, taking over the flick, and native snap is set aside until it lands so Safari cannot run a second
+   return of its own. A wheel or trackpad has no release, so its return waits for the scrolling to stop. On a
+   short screen the last panel is as tall as its content, so only its very foot turns back. */
+const finalBounce={touches:0,returning:false,idle:0};
+const finalPanel=()=>{const s=$('main>section.sec:last-child');return s&&$('.snap',s)?s:null};
+function bounceFinal(now){
+  clearTimeout(finalBounce.idle);
+  if(finalBounce.touches||finalBounce.returning||!matchMedia('(pointer:coarse)').matches)return;
+  const last=finalPanel();if(!last)return;
+  const top=last.offsetTop,max=document.documentElement.scrollHeight-innerHeight,
+    short=getComputedStyle($('.snap',last)).display==='none';
+  if(scrollY<=top+1||(short&&scrollY<max-2))return;
+  if(!now){finalBounce.idle=setTimeout(()=>bounceFinal(true),90);return}
   finalBounce.returning=true;
-  const snap=root.style.scrollSnapType;
-  root.style.scrollSnapType='none';
-  scrollTo({top,behavior:'auto'});
-  requestAnimationFrame(()=>{root.style.scrollSnapType=snap;finalBounce.returning=false});
+  const snap=root.style.scrollSnapType;root.style.scrollSnapType='none';
+  const from=scrollY,gap=from-top,still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+    dur=still?0:Math.min(520,280+gap*.8),t0=performance.now();
+  const land=()=>requestAnimationFrame(()=>{root.style.scrollSnapType=snap;finalBounce.returning=false});
+  const step=t=>{
+    if(finalBounce.touches){land();return}
+    const p=dur?Math.min(1,(t-t0)/dur):1;
+    scrollTo({top:top+gap*Math.pow(1-p,3),behavior:'instant'});
+    if(p<1)requestAnimationFrame(step);else land();
+  };
+  step(t0);
 }
-addEventListener('touchstart',()=>{finalBounce.touches++},{passive:true});
-addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal()},{passive:true});
+addEventListener('touchstart',()=>{finalBounce.touches++;clearTimeout(finalBounce.idle)},{passive:true});
+addEventListener('touchend',()=>{finalBounce.touches=Math.max(0,finalBounce.touches-1);bounceFinal(true)},{passive:true});
 addEventListener('touchcancel',()=>{finalBounce.touches=0},{passive:true});
-addEventListener('scroll',bounceFinal,{passive:true});
+addEventListener('scroll',()=>bounceFinal(false),{passive:true});
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
