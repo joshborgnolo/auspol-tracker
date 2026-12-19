@@ -28,6 +28,7 @@ import { shellCss, shellJs, shellDrift, mainChrome } from "../site-shell.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
 import { sunGlyph } from "./sun-glyph.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
+import { demographicLossRankingsMarkdown } from "./demographic-loss-rankings.mjs";
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -104,8 +105,14 @@ console.log(`validated ${DATA.polls.length} polls · ${exempted.length} document
 if (VIC) { process.env.GEN_DATA_POLLS = DA("polls.json"); process.env.GEN_DATA_OUT = GEN_OUT; }
 const _mutelog = console.log, _mutewarn = console.warn;
 console.log = console.warn = () => {};
-try { await import("./gen-data.mjs"); }
+let generated;
+try { generated = await import("./gen-data.mjs"); }
 finally { console.log = _mutelog; console.warn = _mutewarn; }
+if (!VIC && !process.env.BUILD_OUT && generated.DEMOGRAPHIC_LOSS_RANKINGS) {
+  const rankings = generated.DEMOGRAPHIC_LOSS_RANKINGS;
+  writeAtomic(path.join(ROOT, "data", "demographic-loss-rankings.json"), JSON.stringify(rankings, null, 2) + "\n");
+  writeAtomic(path.join(ROOT, "data", "demographic-loss-rankings.md"), demographicLossRankingsMarkdown(rankings));
+}
 /* gen-data's whole job is these files. Everything downstream of this
    line reads them by name, so if either is missing or empty the diagnosis
    belongs here, not in a readFileSync ENOENT two hundred lines later. */

@@ -115,6 +115,7 @@ const NEXT_ELECTION = (() => {
 import { HOUSE_RENAMES } from "./house-renames.mjs";
 import { fieldTbcUrl } from "./field-tbc.mjs";
 import { DEMO_TABS, DEMO_SETS, DEMO_SHARE, harmonize as harmonizeRaw, ageStandardise, INCOME_GRIDS, INCOME_STD_BANDS, INCOME_POOL_BASES, incomeQuantiles, incomeEdge, incomeFit } from "./demo-groups.mjs";
+import { buildDemographicLossRankings, DEMO_LOSS_RECENT_DATE } from "./demographic-loss-rankings.mjs";
 for (const [key, field] of [["polls", "pollster"], ["ppm", "firm"], ["approval", "firm"],
                             ["altTpp", "firm"], ["ppmHeadToHead", "firm"], ["direction", "pollster"]]) {
   if (!Array.isArray(D[key])) continue;
@@ -7388,12 +7389,19 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
   const emYm = ELECTION.date.slice(0, 7);
   const months = [{ ym: emYm, day: emDay }, ...monthsP.filter((m) => m.ym !== emYm)];
   const vhTerms = vhmOK ? VHM.terms.filter((t) => t.nest && t.days && t.days[1] <= t0E) : [];
-  const days = [...new Set([...months.map((m) => m.day), t1, t0E, ...vhTerms.flatMap((t) => [...t.days, ...t.nest.map((r) => r[0])])])].sort((a, b) => a - b);
+  const lossDay = pmDay(DEMO_LOSS_RECENT_DATE), hasLossDay = lossDay > t0E && lossDay <= t1;
+  const days = [...new Set([...months.map((m) => m.day), t1, t0E, ...(hasLossDay ? [lossDay] : []), ...vhTerms.flatMap((t) => [...t.days, ...t.nest.map((r) => r[0])])])].sort((a, b) => a - b);
   /* this term's national draws on the nested scale */
   const natNest = new Map([...months.map((m) => m.day), t1].map((d) => {
     const sh = PRIMM.fit.shares(d), n = sh.length / P;
     return [d, Array.from({ length: n }, (_, i) => nestCoords(Array.from(sh.subarray(i * P, i * P + P))))];
   }));
+  /* Extra draws use the fit's auxiliary path: adding an ordinary fit day
+     would consume random numbers and move all of the published estimates. */
+  const recentNatNest = !hasLossDay ? null : (() => {
+    const sh = drawsAt(PRIMM.fit, [lossDay]).get(lossDay), n = sh.length / P;
+    return Array.from({ length: n }, (_, i) => nestCoords(Array.from(sh.subarray(i * P, i * P + P))));
+  })();
   const resNest = nestCoords(nestCats(asObj(DEMO_STATE_ELECTION.groups.Nat), 4));
   const resSh = nestShares(resNest, 4);
   const lvlOf = (lanes) => 2 + (lanes.includes("grn") ? 1 : 0) + (lanes.includes("onp") ? 1 : 0);
@@ -7468,6 +7476,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
       cur.set(setId + "|" + group, {
         since, muOff,
         now: sumAt(t1, (i) => natNest.get(t1)[i], nN),
+        recent: recentNatNest ? sumAt(lossDay, (i) => recentNatNest[i], recentNatNest.length) : null,
         election: g.first <= t0E ? sumAt(t0E, () => resNest, nN) : null,
         monthly: months.filter((m) => m.day >= firstTerm - 15).map((m) => ({ ym: m.ym, s: sumAt(m.day, (i) => natNest.get(m.day)[i], nN) })).filter((m) => m.s),
         sources: g.sources, houses: g.houses, beta: g.beta,
@@ -7538,8 +7547,26 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
   console.log(`group model one-step test: this term's polls' group figures missed by ${predMae == null ? "–" : predMae.toFixed(2)} points on average (${predErr.length} party figures)`);
   console.log(`group model: ${raw.length} readings (${raw.filter((r) => r.src === "aes").length} AES, ${raw.filter((r) => r.src === "count").length} counts), ${cur.size} groups, past terms for ${hist.size} in ${((Date.now() - tStart) / 1000).toFixed(1)}s | settings ${JSON.stringify(settings)}`);
   if (process.env.GS_DUMP) fs.writeFileSync(process.env.GS_DUMP, JSON.stringify({ cur: Object.fromEntries(cur), hist: Object.fromEntries(hist) }));
-  return { cur, hist, vhTerms, aesYears, dotRaw };
+  const nationalMeans = (nd) => {
+    const means = PM_PARTIES.map(() => 0);
+    for (const z of nd) { const sh = nestShares(Array.from(z), 4); for (let q = 0; q < P; q++) means[q] += 100 * sh[q] / nd.length; }
+    return Object.fromEntries(PM_PARTIES.map((k, q) => [k, means[q]]));
+  };
+  const lossNational = {
+    recent: recentNatNest ? nationalMeans(recentNatNest) : null,
+    term: Object.fromEntries(PM_PARTIES.map((k, q) => [k, 100 * resSh[q]])),
+    current: nationalMeans(natNest.get(t1)),
+  };
+  return { cur, hist, vhTerms, aesYears, dotRaw, lossNational };
 })();
+const DEMOGRAPHIC_LOSS_RANKINGS = GROUP_SPAN ? buildDemographicLossRankings({
+  cur: GROUP_SPAN.cur, sets: DEMO_SETS,
+  asOf: new Date(PRIMM.t1 * 864e5).toISOString().slice(0, 10), termDate: ELECTION.date,
+  nationalRecent: GROUP_SPAN.lossNational.recent,
+  nationalTerm: GROUP_SPAN.lossNational.term,
+  nationalCurrent: GROUP_SPAN.lossNational.current,
+}) : null;
+export { DEMOGRAPHIC_LOSS_RANKINGS };
 const GROUPM = GROUP_SPAN ? GROUP_SPAN.cur : null;
 /* the past terms by group (§7gm), shipped as build.mjs's lazily fetched
    group-history file: per term its polling days and lanes, and per group

@@ -356,7 +356,8 @@ SITE_FILES=(index.html feed.xml sitemap.xml robots.txt vic/index.html
   vic/allpolls/index.html vic/info/index.html
   vic/disagreement/index.html vic/leans/index.html vic/flows/index.html
   old/changelog/index.html
-  data/changelog.json data/income-dist.json data/vote-history-model.json data/vote-history-weekly.json
+  data/changelog.json data/demographic-loss-rankings.json data/demographic-loss-rankings.md
+  data/income-dist.json data/vote-history-model.json data/vote-history-weekly.json
   assets/auspol-card.png assets/auspol-card.json assets/auspol-latest.json
   assets/favicon.svg assets/favicon-192.png assets/favicon-192.json favicon.ico
   assets/tile-art.svg assets/tile-art-dark.svg)
