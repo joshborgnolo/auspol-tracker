@@ -25,6 +25,7 @@ import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
 import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { pollHorizon } from "./poll-horizon.mjs";
+import { electionRefs } from "./election-refs.mjs";
 import { economyData, economyMarkup } from "./economy-data.mjs";
 import { prefsData } from "./prefs-data.mjs";
 import { changelogData } from "./changelog-data.mjs";
@@ -350,6 +351,10 @@ menuThemeSwitch(document.getElementById("menu"));})();
     PD.cycleSource = "/" + cycleSourceFile;
     PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current, gov: c.gov, opp: c.opp }));
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
+    /* a past term's closing election, pinned above its polls (election-refs.mjs) */
+    const phFile = path.join(root, "data", "primary-history.json");   // guarded as gen-data reads it: without it, no party is split out of Others
+    PD.electionRefs = electionRefs(JSON.parse(fs.readFileSync(path.join(assets, "cycle-source.json"), "utf8")), mainData.cycles,
+      fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null);
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
     const asked = path.join(assets, "oneoffs-source.json");

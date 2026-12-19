@@ -1,0 +1,74 @@
+/* the election reference row in the browser: on a past term it heads the Primary and 2PP lists, its
+   figures sit in the polls' columns on a laptop and a phone, it opens nothing, and the current term has none */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let file = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (file.endsWith("/")) file += "index.html";
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", types[path.extname(full)] || "application/octet-stream");
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--no-sandbox"] });
+const errors = [];
+try {
+  for (const [width, height] of [[1280, 850], [390, 714]]) {
+    const page = await browser.newPage();
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewport({ width, height });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
+    assert.equal(await page.$(".ref-ledger"), null, `${width}px: the current term has no election row`);
+    await page.select("#cycle", "2022");
+    await page.waitForFunction(() => document.querySelector("#list > .ref-ledger") && !document.querySelector("#list").textContent.includes("Loading historical"));
+    const ref = await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).electionRefs["2022"]);
+    assert.equal(ref.year, 2025, "the 2025 view's row is the 2025 election");
+    assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, `${width}px: the row heads the list`);
+    /* Primary: each figure in its party's column, as the first poll below it */
+    const cols = await page.evaluate(() => {
+      const centre = (el) => { const r = el.getBoundingClientRect(); return (r.left + r.right) / 2; };
+      const refCells = [...document.querySelectorAll(".ref-row > td.value")], poll = document.querySelector("#list table:not(.ref-ledger) tr.poll");
+      const pollCells = [...poll.querySelectorAll(":scope > td.value")];
+      return { n: refCells.length, m: pollCells.length, off: refCells.map((c, i) => Math.abs(centre(c) - centre(pollCells[i]))),
+        text: refCells.map((c) => c.textContent.trim()), party: refCells.map((c) => c.dataset.party) };
+    });
+    assert.equal(cols.n, cols.m, `${width}px Primary: one figure a party column`);
+    assert.ok(cols.off.every((d) => d < 1), `${width}px Primary: figures sit in the polls' columns (${cols.off.map((d) => d.toFixed(1))})`);
+    const want = { "L/NP": ref.p.lnp, ALP: ref.p.alp, GRN: ref.p.grn, ON: ref.p.onp, OTH: ref.p.oth };
+    cols.party.forEach((p, i) => assert.equal(Number(cols.text[i]), want[p], `${width}px Primary: ${p} reads the record`));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow`);
+    await page.click(".ref-row > td.value");
+    assert.equal(await page.$$eval("#list tr.extra:not([hidden])", (e) => e.length), 0, `${width}px: the row opens nothing`);
+    /* sorting and filtering leave it where it is */
+    if (width > 1024) {
+      await page.click("#list table:not(.ref-ledger) button[data-sort=m0]");
+      assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, "a column sort keeps the row on top");
+    }
+    /* 2PP: the result's pair, no lean */
+    await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
+    await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector(".ref-ledger"));
+    const tp = await page.$$eval(".ref-row > td.value", (cs) => cs.map((c) => c.textContent.replace(/\s+/g, "")));
+    assert.equal(tp[0], `${ref.tpp}–${Math.round((100 - ref.tpp) * 10) / 10}`, `${width}px 2PP: the result's pair`);
+    assert.ok(tp.slice(1).every((t) => t === ""), `${width}px 2PP: no lean on the result`);
+    /* Leaders: none */
+    if (await page.$("#tabs button[data-f=leaders]")) {
+      await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
+      await page.waitForFunction(() => document.body.dataset.f === "leaders");
+      assert.equal(await page.$(".ref-ledger"), null, `${width}px: no election row on Leaders`);
+    }
+    await page.close();
+  }
+  assert.deepEqual(errors, [], "no page errors");
+  console.log("PASS: the election row heads past terms' Primary and 2PP lists, in the polls' columns at 1280px and 390px");
+} finally {
+  await browser.close();
+  await new Promise((r) => server.close(r));
+}

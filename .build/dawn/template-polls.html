@@ -246,6 +246,13 @@ body:is([data-f=primary],[data-f=seats]):not(.intervals-on) .poll em,body[data-f
 body:is([data-f=primary],[data-f=seats],[data-f=demographics]) .poll>.basis{padding-left:0}
 .ledger .bar{min-width:0}
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
+/* a past term's closing election, pinned above its polls: tinted, not a poll, nothing to open */
+.ref-ledger .ref-row,.ref-ledger .ref-row:hover{cursor:default;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.ref-ledger .ref-row>th,.ref-ledger .ref-row>td{border-bottom:2px solid var(--rule2)}
+.ref-ledger .ref-row>th{padding-left:8px}
+.ref-name{font:600 15px/1.35 var(--sans);color:var(--ink)}
+a.ref-name{text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:3px}
+.ref-ledger .ref-row th small{padding-left:0}
 .extra[hidden]{display:none}
 .extra .det{padding:20px clamp(12px,2vw,26px);border-left:2px solid var(--rule2);background:color-mix(in srgb,var(--ink) 2%,var(--bg))}
 .det h3{font:400 20px/1.2 var(--serif)}
@@ -295,6 +302,10 @@ body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child
 body[data-f=demographics] .poll,body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
 body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
 }
+/* phones: the row's grid keeps the polls' columns (no side padding on the row, so the figures stay under
+   the party heads); only the label, the basis line and a 2PP cell step in off the tint's edge */
+@media(max-width:64em){.ref-ledger .ref-row{padding:9px 0;border-bottom:2px solid var(--rule2)}.ref-ledger .ref-row>th,.ref-ledger .ref-row>td{border:0}
+  .ref-ledger .ref-row>.basis,.ref-ledger .ref-row>.other-cell{padding-left:8px}}
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
 @media(max-width:19em){body:is([data-f=primary],[data-f=seats]) .headings{display:none}body:is([data-f=primary],[data-f=seats]) .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}
 .rival-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid currentColor;border-radius:999px;background:var(--bg);color:var(--lnp);font:500 13px/1.3 var(--sans);white-space:nowrap;cursor:pointer}
@@ -1073,6 +1084,30 @@ function rowMarkup(p,colCount,family){
   return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample.trimStart():''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
+/* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
+   election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
+const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
+const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
+function refTable(e,labels,colCount,colgroup){
+  const date=fdate(e.date),src=e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
+  let cells;
+  if(F==='primary'){
+    const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),fold=folded.length?' Others include '+folded.join(' and ')+'.':'';
+    cells=ORDER.map(k=>{
+      const v=e.p[k];
+      if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
+      const [whole,fraction]=num(v).split('.');
+      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
+    }).join('')+`<td class="basis">${readout(`<span class="basis-short">Formal vote.${esc(fold)}</span><span class="basis-long">Share of the formal first-preference vote.${esc(fold)}</span>`)}</td>`;
+  }else{
+    const v=e.tpp,lnp=v==null?null:Math.round((100-v)*10)/10;
+    const pair=v==null?'<b style="--c:var(--mute)">–</b>':compact.matches?`<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--lnp)">${num(lnp)}</b>`
+      :`<span class="readout tp-pair"><b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--lnp)">${num(lnp)}</b></span>`;
+    cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
+  }
+  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(label)}</span>${F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:''}</th>`).join('');
+  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+date)}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="poll ref-row"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr></tbody></table>`;
+}
 function render(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const rows=all.filter(p=>(!house||p.h===house)&&terms.every(term=>hayOf(p).includes(term)));
@@ -1107,7 +1142,8 @@ function render(){
     const abbr=F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:'';
     return sortHeader('m'+i,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
   }).join('');
-  const tables=[],byFamily=F==='demographics'&&SPLIT==='country';
+  const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
+  const refHtml=ref?refTable(ref,labels,colCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
@@ -1125,7 +1161,7 @@ function render(){
     }
     if(family)tables.push('</section>');
   }
-  $('#list').innerHTML=tables.join('')||'<p class="empty">No matches. Try another pollster or search term.</p>';
+  $('#list').innerHTML=refHtml+(tables.join('')||'<p class="empty">No matches. Try another pollster or search term.</p>');
   fitPublishedLabels();
 }
 /* Only the word is shortened when its allocated track cannot hold the full
@@ -1230,7 +1266,7 @@ function toggle(li,open){
   d.hidden=!on;btn.setAttribute('aria-expanded',String(on));
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};render();});
-$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll:not(.ref-row)');if(row&&!e.target.closest('.eff-link'))toggle(row)});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});

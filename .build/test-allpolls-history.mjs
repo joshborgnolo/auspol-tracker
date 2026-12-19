@@ -348,7 +348,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.deepEqual(await page.evaluate(() => ({ house: document.querySelector("#house").value, sort: document.querySelector("#sort").value, query: document.querySelector("#q").value })), { house: "YouGov", sort: "publication", query: "YouGov" }, "choosing an election keeps the pollster, date basis and search");
   assert(await page.$$eval("tr.poll .expand", (els) => els.length > 0 && els.every((el) => el.textContent === "YouGov")), "the 2022–25 rows are still filtered to YouGov");
-  assert(await page.$eval("#list .headings", (el) => el.textContent.includes("Published")), "publication remains the column's date basis after the cycle change");
+  assert(await page.$eval("#list table:not(.ref-ledger) .headings", (el) => el.textContent.includes("Published")), "publication remains the column's date basis after the cycle change");
   await page.select("#sort", "fieldwork");
   assert.deepEqual(await page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, house: document.querySelector("#house").value, query: document.querySelector("#q").value })), { cycle: "2022", house: "YouGov", query: "YouGov" }, "changing the date basis keeps the cycle, pollster and search");
   await page.select("#cycle", "current");
