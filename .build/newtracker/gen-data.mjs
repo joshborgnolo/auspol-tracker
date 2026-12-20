@@ -5521,6 +5521,10 @@ const individualPolls = POLLS.map((p) => {
     ...(p.releaseUrl && RELEASE_HUB.has(p.pollster) ? { releaseHub: RELEASE_HUB.get(p.pollster) } : {}),
     // the wave's APC methodology statement (YouGov/Newspoll only)
     ...(p.methodUrl ? { methodUrl: p.methodUrl } : {}),
+    // where the row's effective sample comes from, when that needs saying (a
+    // figure printed only in a later report, not the wave's own statement);
+    // the polls page shows it in the opened poll, as a past term's row note
+    ...(p.sampleEffNote ? { sampleEffNote: p.sampleEffNote } : {}),
     // the links the redesign's opened poll shows, each named for its source (§6a)
     links: linksOf(p),
     /* a PROVISIONAL row: filed from Poll Bludger's poll-data feed by the
@@ -13360,6 +13364,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.sample != null) o.n = q.sample;
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;
+      if (q.sampleEffNote) o.historyNote = q.sampleEffNote;
       const et = effTag(q); if (et) o.eb = et;
       const b1 = baseOf(q, "primary"), b2 = baseOf(q, "twopp");
       if (b1) o.b = b1;

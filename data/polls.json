@@ -1739,8 +1739,10 @@
       },
       "url": "https://www.afr.com/politics/federal/youthquake-coalition-deserted-by-younger-voters-20250701-p5mbja",
       "releaseUrl": "https://www.accent-research.com/projects/australian-financial-review%2C-redbridge-group-and-accent-research%3A-shifts-in-vote-intention-since-june-2025",
-      "methodUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf",
-      "undecidedLeaner": 7
+      "methodUrl": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/09/RedBridge-report-Shifts-in-Federal-vote-intention-since-the-May-election-Sept-2025.pdf",
+      "undecidedLeaner": 7,
+      "sampleEff": 3323,
+      "sampleEffNote": "This wave has no methodology statement of its own that has been found. Its sample and effective sample are from RedBridge's September 2025 report (p. 2), which describes it as the earlier survey: “Fieldwork for the earlier survey was conducted between Thursday 19 June and Monday 30 June over online panel. This involved the collection of a sample of N = 4,036 voters using the same methodology. Its weights had an efficiency of 82 per cent, providing an effective sample size of 3,323.”"
     },
     {
       "date": "2025-07-01",
@@ -2000,8 +2002,9 @@
       },
       "url": "https://www.afr.com/politics/federal/liberal-party-risks-permanent-opposition-without-youth-vote-20250911-p5mueg",
       "releaseUrl": "https://www.accent-research.com/projects/australian-financial-review%2C-redbridge-group-and-accent-research%3A-shifts-in-vote-intention-since-june-2025",
-      "methodUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf",
-      "undecidedLeaner": 8
+      "methodUrl": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/09/RedBridge-report-Shifts-in-Federal-vote-intention-since-the-May-election-Sept-2025.pdf",
+      "undecidedLeaner": 8,
+      "sampleEff": 4607
     },
     {
       "date": "2025-09-11",
@@ -2626,7 +2629,8 @@
           52,
           19
         ]
-      }
+      },
+      "sampleEff": 4002
     },
     {
       "date": "2025-12-02",
@@ -3203,7 +3207,8 @@
       "oth": null,
       "tpp_alp": null,
       "tpp_lnp": null,
-      "url": "https://cdn.australiainstitute.org.au/2026/02/18022711/Polling-brief-One-Nation-voters-and-gas-exports-Web.pdf"
+      "url": "https://cdn.australiainstitute.org.au/2026/02/18022711/Polling-brief-One-Nation-voters-and-gas-exports-Web.pdf",
+      "methodUrl": "https://cdn.australiainstitute.org.au/2026/02/18022737/RedBridge-Survey-for-The-Australia-Institute-Long-Disclosure-Statement.pdf"
     },
     {
       "date": "2026-02-13",

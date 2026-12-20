@@ -331,12 +331,14 @@ export function validate(D) {
     //      ONE living disclosure-statement PDF shared by every covered wave
     //      – refreshed in place when the house re-uploads it, Fox &
     //      Hedgehog's per-wave APC statement off its news-den release
-    //      page, hand-entered – that house has no extractor) –
+    //      page, hand-entered – that house has no extractor; the
+    //      Australia Institute's Redbridge wave, its long disclosure
+    //      statement, hand-entered from Josh's RedBridge list) –
     //      an absolute https URL, stamped by extract-sampleeff.mjs for
     //      the automated houses. Only those houses have a source to link.
     if (p.methodUrl != null && (typeof p.methodUrl !== "string" || !/^https:\/\/.+\..+\//.test(p.methodUrl)))
       fail("method-url", `methodUrl = ${JSON.stringify(p.methodUrl)}`);
-    if (p.methodUrl != null && !["YouGov", "Newspoll", "RedBridge/Accent", "RedBridge/Accent (MRP)", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
+    if (p.methodUrl != null && !["YouGov", "Newspoll", "RedBridge/Accent", "RedBridge/Accent (MRP)", "Redbridge", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
       fail("method-url", `methodUrl on a row for ${p.pollster}`);
     // 2c3. tablesUrl is The Australian's demographic-tables supplement PDF
     //      for a pooled Newspoll wave, hosted on its origin CDN – only those

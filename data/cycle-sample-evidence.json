@@ -1462,5 +1462,167 @@
    "fieldwork_start": "2025-04-24",
    "fieldwork_end": "2025-04-27"
   }
+ },
+ "2025|RedBridge Group|2023-08-14": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2023-08-14",
+  "dateStart": "2023-08-10",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2023/08/National-Poll-August-2023.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 1010,
+  "sampleEff": 731,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 2)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency for these were weights was 80 per cent, providing an effective sample size of 731.” As printed: 731 is 72 per cent of the 1,010 sample, not 80.",
+  "csv": {
+   "fieldwork_start": "2023-08-10",
+   "fieldwork_end": "2023-08-14",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2023/08/National-Poll-August-2023.pdf"
+  }
+ },
+ "2025|RedBridge Group|2023-09-04": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2023-09-04",
+  "dateStart": "2023-08-30",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2023/09/Federal-Poll-Sept-2023.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 1001,
+  "sampleEff": 937,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 2)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency for these were weights was 94 per cent, providing an effective sample size of 937.”",
+  "csv": {
+   "fieldwork_start": "2023-08-30",
+   "fieldwork_end": "2023-09-04",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2023/09/Federal-Poll-Sept-2023.pdf"
+  }
+ },
+ "2025|RedBridge Group|2023-11-02": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2023-11-02",
+  "dateStart": "2023-10-27",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2023/11/Vote-intention-Nov-2023.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 1205,
+  "sampleEff": 1125,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 3)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency for these were weights was 93 per cent, providing an effective sample size of 1125.”",
+  "csv": {
+   "fieldwork_start": "2023-10-27",
+   "fieldwork_end": "2023-11-02",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2023/11/Vote-intention-Nov-2023.pdf"
+  }
+ },
+ "2025|RedBridge Group|2023-12-11": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2023-12-11",
+  "dateStart": "2023-12-06",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2023/12/Federal-vote-intention-and-public-opinion-Dec-2023.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 2010,
+  "sampleEff": 1847,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 4)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency for these were weights was 92 per cent, providing an effective sample size of 1847.”",
+  "csv": {
+   "fieldwork_start": "2023-12-06",
+   "fieldwork_end": "2023-12-11",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2023/12/Federal-vote-intention-and-public-opinion-Dec-2023.pdf"
+  }
+ },
+ "2025|RedBridge Group|2024-02-07": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2024-02-07",
+  "dateStart": "2024-01-30",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2024/02/RedBridge-Federal-vote-intention-and-public-opinion-Feb-2024.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 2040,
+  "sampleEff": 1672,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 3)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency for these were weights was 82 per cent, providing an effective sample size of 1672.”",
+  "csv": {
+   "fieldwork_start": "2024-01-30",
+   "fieldwork_end": "2024-02-07",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2024/02/RedBridge-Federal-vote-intention-and-public-opinion-Feb-2024.pdf"
+  }
+ },
+ "2025|RedBridge Group|2024-08-27": {
+  "cycle": "2025",
+  "firm": "RedBridge Group",
+  "date": "2024-08-27",
+  "dateStart": "2024-08-20",
+  "methodUrl": "https://redbridgegroup.com.au/wp-content/uploads/2024/09/RedBridge-Political-Report-Aug.pdf",
+  "methodSource": "wave report methodology section",
+  "sample": 2017,
+  "sampleEff": 1652,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (PDF p. 4)",
+  "sampleEffQuote": "RedBridge's report, methodology section: “The efficiency of these weights was 82 per cent, providing an effective sample size of 1652.”",
+  "csv": {
+   "fieldwork_start": "2024-08-20",
+   "fieldwork_end": "2024-08-27",
+   "poll_type": "Federal voting intention",
+   "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2024/09/RedBridge-Political-Report-Aug.pdf"
+  }
+ },
+ "2025|RedBridge/Accent|2025-03-11": {
+  "cycle": "2025",
+  "firm": "RedBridge/Accent",
+  "date": "2025-03-11",
+  "dateStart": "2025-03-03",
+  "methodUrl": "https://drive.google.com/file/d/1Ac8NJBTdHdhQMQIQGWicolmY_e9EB1kh/view",
+  "methodSource": "wave report methodology section",
+  "sample": 2007,
+  "sampleEff": 1590,
+  "sampleEffSource": "Josh's research CSV (report p. 2, Drive mirror); the Drive copy could not be read here",
+  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,590 from 2,007 respondents. The report credits RedBridge Group.",
+  "csv": {
+   "fieldwork_start": "2025-03-03",
+   "fieldwork_end": "2025-03-11",
+   "poll_type": "National voting intention",
+   "methodology_url": "https://drive.google.com/file/d/1Ac8NJBTdHdhQMQIQGWicolmY_e9EB1kh/view"
+  }
+ },
+ "2025|RedBridge/Accent|2025-03-24": {
+  "cycle": "2025",
+  "firm": "RedBridge/Accent",
+  "date": "2025-03-24",
+  "dateStart": "2025-03-13",
+  "methodUrl": "https://drive.google.com/file/d/1_Lal6hoMcwTDQANnYziwUCTGzwBA626o/view",
+  "methodSource": "wave report methodology section",
+  "sample": 2039,
+  "sampleEff": 1381,
+  "sampleEffSource": "Josh's research CSV (report p. 2, Drive mirror); the Drive copy could not be read here",
+  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,381 from 2,039 respondents. The report credits RedBridge Group.",
+  "csv": {
+   "fieldwork_start": "2025-03-13",
+   "fieldwork_end": "2025-03-24",
+   "poll_type": "National voting intention",
+   "methodology_url": "https://drive.google.com/file/d/1_Lal6hoMcwTDQANnYziwUCTGzwBA626o/view"
+  }
+ },
+ "2025|RedBridge/Accent|2025-04-01": {
+  "cycle": "2025",
+  "firm": "RedBridge/Accent",
+  "date": "2025-04-01",
+  "dateStart": "2025-03-28",
+  "methodUrl": "https://www.accent-research.com/projects/federal-election-campaign-week-1",
+  "methodSource": "wave report methodology section",
+  "sample": 1006,
+  "sampleEff": 774,
+  "sampleEffSource": "Read at source on 20 Dec 2026 (Accent project page)",
+  "sampleEffQuote": "Accent's national Campaign Snapshot, Week 1: “The efficiency of these weights was 77 per cent, providing an effective sample size of 774.”",
+  "csv": {
+   "fieldwork_start": "2025-03-28",
+   "fieldwork_end": "2025-04-01",
+   "poll_type": "National voting intention",
+   "methodology_url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cb719d0fe4174e8db63f388494e8ad97.pdf"
+  }
  }
 }
