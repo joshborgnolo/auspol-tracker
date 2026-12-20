@@ -382,7 +382,7 @@ try {
   assert.match(allHouses["Roy Morgan"], /^Roy Morgan \(1943–20\d\d\)$/);
   assert.match(allHouses["YouGov Galaxy"], /Galaxy to 2017/);
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
-  assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos"], "Fairfax's telephone Ipsos is its own entry");
+  assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
   await page.select("#house", "Nielsen");
   assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["ACNielsen", "Nielsen"], "the Nielsen entry takes in the ACNielsen rows, which keep the name they were published under");
   await page.select("#house", "");
