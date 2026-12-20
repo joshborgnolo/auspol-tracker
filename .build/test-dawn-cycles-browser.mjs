@@ -91,11 +91,14 @@ try {
       return [...r.getClientRects()].some((c) => c.width && c.bottom > b.top && c.top < b.bottom && c.right > b.left && c.left < b.right) ? `"Now" overlaps "${tip.textContent.slice(0, 60)}"` : null;
     });
     assert.equal(await nowClash(), null, `${width}px: the idle readout leaves the Now label clear`);
-    await page.focus("#primary-svg");
+    await page.$eval("#primary-svg", (el) => el.focus());
+    let stepped = 0;
     for (const k of ["ArrowDown", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
       await page.keyboard.press(k);
       assert.equal(await nowClash(), null, `${width}px: after ${k}, the term readout and the Now label don't overlap`);
+      if (await page.$eval("#primary-svg .cy-now", (el) => el.style.opacity === "0")) stepped++;
     }
+    console.log(`  ${width}px: Now label stepped aside for ${stepped} of 4 term readouts`);
     await page.keyboard.press("Escape");
     assert.equal(await nowClash(), null, `${width}px: clearing the readout leaves the Now label clear`);
     const geometry = await page.evaluate(() => ({ viewport: innerWidth, scroll: document.documentElement.scrollWidth }));
