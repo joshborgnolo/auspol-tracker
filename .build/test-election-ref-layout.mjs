@@ -33,6 +33,8 @@ try {
     assert.equal(ref.year, 2025, "the 2025 view's row is the 2025 election");
     assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, `${width}px: the row heads the list`);
     assert.equal(await page.$eval(".ref-ledger .month-title span", (e) => e.textContent), "2025 federal election, held 3 May", `${width}px: the title line gives the year once`);
+    assert.equal(await page.$eval(".ref-ledger .headings .measure-head:last-child > span", (e) => e.textContent), "Informal", `${width}px: the election-result column is renamed`);
+    assert.match(await page.$eval("#list table:not(.ref-ledger) .headings .measure-head:last-child", (e) => e.textContent), /Undecided/, `${width}px: ordinary polls keep their Undecided heading`);
     /* Primary: each figure in its party's column, as the first poll below it */
     const cols = await page.evaluate(() => {
       const centre = (el) => { const r = el.getBoundingClientRect(); return (r.left + r.right) / 2; };
@@ -46,14 +48,13 @@ try {
     const want = { "L/NP": ref.p.lnp, ALP: ref.p.alp, GRN: ref.p.grn, ON: ref.p.onp, OTH: ref.p.oth };
     cols.party.forEach((p, i) => assert.equal(Number(cols.text[i]), want[p], `${width}px Primary: ${p} reads the record`));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow`);
-    /* large screens show only "(x% informal from y% turnout)"; compact screens keep the longer explanation */
+    /* the note reads "x%, from a turnout of y%" at either width */
     const basis = await page.$eval(".ref-row > td.basis", (td) => {
       const shown = [...td.querySelectorAll(".basis-short,.basis-long")].find((e) => e.getClientRects().length), cast = shown.querySelector(".ref-cast");
       const r = td.getBoundingClientRect(), c = cast.getBoundingClientRect();
       return { text: shown.textContent, lines: cast.getClientRects().length, inside: c.right <= r.right + 0.5 };
     });
-    const expectedCast = `(${ref.informal.toFixed(1)}% informal from ${ref.turnout.toFixed(1)}% turnout)`;
-    assert.equal(width >= 1024 ? basis.text : basis.text.replace(/^Share of the formal primary vote /, ""), expectedCast, `${width}px: the basis line reads informal and turnout (${basis.text})`);
+    assert.equal(basis.text, `${ref.informal.toFixed(1)}%, from a turnout of ${ref.turnout.toFixed(1)}%`, `${width}px: the basis line reads informal and turnout (${basis.text})`);
     if (width < 1024) assert.ok(basis.lines === 1 && basis.inside, `${width}px: informal and turnout sit together inside the row`);
     /* opened: the House by state first in Primary, every line inside the screen; closed again on a second tap */
     await page.click(".ref-row > td.value");

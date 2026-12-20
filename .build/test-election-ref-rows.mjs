@@ -79,8 +79,9 @@ for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-re
 }
 assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
 assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
-assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?e\.turnout\.toFixed\(1\)\+'% turnout':''\]\.filter\(Boolean\)\.join\(' from '\)/, "the bracket reads (x% informal from y% turnout), either part left off where missing");
-assert.match(page, /<span class="basis-short">\$\{fold\.trimStart\(\)\}<\/span>/, "large screens show just the parenthetical");
+assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'%':'',e\.turnout!=null\?'from a turnout of '\+e\.turnout\.toFixed\(1\)\+'%':''\]\.filter\(Boolean\)\.join\(', '\)/, "the note reads x%, from a turnout of y%, either part left off where missing");
+assert.match(page, /<span class="basis-short">\$\{fold\.trimStart\(\)\}<\/span><span class="basis-long">\$\{fold\.trimStart\(\)\}<\/span>/, "both responsive notes use the bare wording");
+assert.match(page, /F==='primary'&&i===labels\.length-1\?'Informal':label/, "the election-result heading alone renames Undecided to Informal");
 assert.match(page, /esc\('\. Others include '\+folded\.join\(' and '\)\)/, "a later sentence follows a full stop and none ends the note, as the poll rows' notes end");
 for (const r of Object.values(refs)) assert.equal(String(r.year), r.date.slice(0, 4), `${r.year}: held in its labelled year, so the title line gives the day and month alone`);
 assert.match(page, /' federal election, held '\+\(String\(e\.year\)===e\.date\.slice\(0,4\)\?fday\(e\.date\):date\)/, "the title line's held date drops a year its label already gives");
