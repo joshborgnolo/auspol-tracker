@@ -80,4 +80,6 @@ for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-re
 assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
 assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
 assert.match(page, /% informal'\+\(e\.turnout!=null\?' \('\+e\.turnout\.toFixed\(1\)\+'% turnout\)'/, "the row reads x% informal (y% turnout)");
+assert.match(page, /Share of the formal first-preference vote\$\{fold\}/, "no full stop after the first sentence when it stands alone");
+assert.match(page, /fold=tail\.map\(t=>'\. '\+t\)\.join\(''\)/, "later sentences follow a full stop and none ends the note, as the poll rows' notes end");
 console.log("election reference rows: ok");

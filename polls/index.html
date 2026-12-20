@@ -1458,14 +1458,15 @@ function refTable(e,labels,colCount,colgroup){
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the owner's wording (20 Dec 2026): "… vote. x% informal (y% turnout)", each part left off where the record has none */
       castText=e.informal!=null?e.informal.toFixed(1)+'% informal'+(e.turnout!=null?' ('+e.turnout.toFixed(1)+'% turnout)':''):e.turnout!=null?e.turnout.toFixed(1)+'% turnout':'',
-      cast=castText?' <span class="ref-cast">'+esc(castText)+'</span>':'',
-      fold=cast+(folded.length?esc((cast?'. ':' ')+'Others include '+folded.join(' and ')+'.'):'');
+      /* sentences joined by full stops, none after the last, as the poll rows' notes end ("6.5% undecided excluded") */
+      tail=[castText?'<span class="ref-cast">'+esc(castText)+'</span>':'',folded.length?esc('Others include '+folded.join(' and ')):''].filter(Boolean),
+      fold=tail.map(t=>'. '+t).join('');
     cells=ORDER.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
-    }).join('')+`<td class="basis">${readout(`<span class="basis-short">Formal vote.${fold}</span><span class="basis-long">Share of the formal first-preference vote.${fold}</span>`)}</td>`;
+    }).join('')+`<td class="basis">${readout(`<span class="basis-short">Formal vote${fold}</span><span class="basis-long">Share of the formal first-preference vote${fold}</span>`)}</td>`;
   }else{
     const v=e.tpp,lnp=v==null?null:Math.round((100-v)*10)/10;
     const pair=v==null?'<b style="--c:var(--mute)">–</b>':compact.matches?`<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--lnp)">${num(lnp)}</b>`
