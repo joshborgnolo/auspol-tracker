@@ -936,8 +936,13 @@ function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
-  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase();
+  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
+/* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
+   a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
+   up, so "21-25 jun", "21–25 jun" and "21 - 25 jun" all find it (owner's report, 20 Dec 2026). A dash touching
+   only one word stays put, so a negative net ("-5") still searches as typed. */
+function searchTerms(v){return v.trim().toLowerCase().replace(/[–—]/g,'-').replace(/\s+-\s+/g,'-').split(/\s+/).filter(Boolean)}
 /* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
    sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
    sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
@@ -1152,7 +1157,7 @@ function refDetail(e){
   return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
 }
 function render(){
-  const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value);
   const rows=all.filter(p=>(!house||p.h===house)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
   rows.sort(comparePollRows);
   document.body.dataset.f=F;

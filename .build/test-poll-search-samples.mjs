@@ -2,7 +2,9 @@
 /* The /polls/ search box finds a poll by its sample or effective sample, typed
    bare ("1025") or grouped as the Sample column prints it ("1,025"); owner's
    call, 20 Dec 2026. A grouped number means a sample and nothing else; a bare
-   one also keeps reaching the rest of the haystack, so a year still works. */
+   one also keeps reaching the rest of the haystack, so a year still works.
+   A fieldwork range, printed with an en dash, finds its polls typed with a
+   hyphen, an en dash or spaces around either (owner's report, same day). */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -19,6 +21,17 @@ assert.ok(template.includes("terms.every(term=>termHit(term,p,()=>hayOf(p)))"), 
 const ctx = vm.createContext({});
 vm.runInContext(template.slice(start, end) + "\nthis.termHit = termHit;", ctx);
 const hit = (term, p, hay = "") => ctx.termHit(term, p, () => hay);
+const tStart = template.indexOf("function searchTerms("), tEnd = template.indexOf("\n", tStart);
+assert.ok(tStart >= 0, "the query splitter is findable");
+vm.runInContext(template.slice(tStart, tEnd) + "\nthis.searchTerms = searchTerms;", ctx);
+const terms = (v) => [...ctx.searchTerms(v)];
+assert.ok(/\.toLowerCase\(\)\.replace\(\/\[–—\]\/g,'-'\);\n\}/.test(template.slice(template.indexOf("function hayOf("), tStart)), "the haystack reads every dash as a hyphen");
+for (const typed of ["21-25 jun", "21–25 Jun", "21 - 25 jun", "21 – 25 jun", "21—25 jun"])
+  assert.deepEqual(terms(typed), ["21-25", "jun"], `"${typed}" searches as the range`);
+assert.deepEqual(terms("30 nov - 13 dec"), ["30", "nov-13", "dec"], "a range across months closes up too");
+assert.deepEqual(terms("albanese -5"), ["albanese", "-5"], "a dash touching one word stays a minus");
+assert.deepEqual(terms(" 1,025 "), ["1,025"], "a sample passes through untouched");
+assert.deepEqual(terms(""), []);
 
 const poll = { n: 1519, se: 1025 };
 assert.equal(hit("1025", poll), true, "a bare number finds the effective sample");
@@ -72,9 +85,19 @@ try {
   assert.ok(byGroup.every((k) => expected.includes(k)), `"${grouped}" finds only polls sampled at ${grouped}`);
   assert.deepEqual(await search(String(num)), byGroup, `"${num}" finds the same polls`);
   assert.ok((await search("2026")).length > expected.length, "a year still finds the term's polls");
+  // a fieldwork range, as printed and as typed
+  const ranged = D.polls.find((p) => hasPrimary(p) && /^\d+–\d+ [A-Z][a-z]{2}$/.test(p.f || ""));
+  assert.ok(ranged, "the archive holds a poll fielded over a range within a month");
+  const [days, mon] = ranged.f.split(" ");
+  const asPrinted = await search(ranged.f);
+  assert.ok(asPrinted.includes(ranged.k), `"${ranged.f}" finds its poll`);
+  for (const typed of [days.replace("–", "-") + " " + mon.toLowerCase(), days.replace("–", " - ") + " " + mon, days.replace("–", " – ") + " " + mon])
+    assert.deepEqual(await search(typed), asPrinted, `"${typed}" finds the same polls as "${ranged.f}"`);
+  const across = D.polls.find((p) => hasPrimary(p) && /^\d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}$/.test(p.f || ""));
+  if (across) assert.ok((await search(across.f.replace("–", " - ").toLowerCase())).includes(across.k), `a spaced hyphen finds "${across.f}"`);
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();
   server.close();
 }
-console.log(`poll search by sample: ${num} finds ${target.k}`);
+console.log(`poll search: ${num} finds ${target.k}; fieldwork ranges match with a hyphen or a dash`);
