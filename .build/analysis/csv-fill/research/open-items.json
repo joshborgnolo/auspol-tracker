@@ -40,6 +40,30 @@
    "value": 2066,
    "source": "https://trove.nla.gov.au/newspaper/article/126990297",
    "quote": "The Bulletin poll relied on 2066 face-to-face interviews"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1990-03-09",
+   "field": "client",
+   "value": "Daily Telegraph",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1990-03-16_page-6.pdf",
+   "note": "The Herald's table of 16 Mar 1990 (p6) gives the poll to the Daily Telegraph."
+  },
+  {
+   "house": "ANOP",
+   "end": "1983-02-13",
+   "field": "client",
+   "value": "The National Times",
+   "source": "https://trove.nla.gov.au/newspaper/article/116450755",
+   "note": "The Canberra Times names The National Times as the publisher."
+  },
+  {
+   "house": "McNair Anderson",
+   "end": "1987-07-01",
+   "field": "client",
+   "value": "Melbourne Sun",
+   "source": "data/polls.json cyclePollBases 1987|McNair Anderson",
+   "note": "SMH, 6 Jul 1987, p13, as noted with the poll."
   }
  ],
  "conflicts": [],

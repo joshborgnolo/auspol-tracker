@@ -633,14 +633,14 @@
    "houses": [
     "AGB McNair"
    ],
-   "from": "1995-02-01",
+   "from": "1995-01-01",
    "to": "1996-03-31",
    "outsideCampaigns": false,
    "value": "SMH/Age",
-   "source": "https://trove.nla.gov.au/newspaper/article/127283056",
+   "source": "https://trove.nla.gov.au/newspaper/article/127283056 ; https://www.nielsen.com/au/en/press-releases/2014/fairfax-and-nielsen-political-poll-to-cease/",
    "methodSource": false,
    "quote": "(22 Sep 1995) The AGB McNair poll in The Sydney Morning Herald and The Age had the Coalition 13 points ahead on primary vote (48 per cent to 35).",
-   "note": "Also 20 Feb 1995 (Trove 133336840: AGB McNair poll published 15 Feb in The Age and SMH) and 5 Jul 1995 (128285499)."
+   "note": "Also 20 Feb 1995 (Trove 133336840: AGB McNair poll published 15 Feb in The Age and SMH) and 5 Jul 1995 (128285499). Nielsen's 2014 statement dates the Fairfax poll from 1995, which takes in the 28 Jan 1995 poll."
   },
   {
    "field": "mode",

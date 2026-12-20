@@ -37,13 +37,13 @@
     "Roy Morgan"
    ],
    "from": "1973-01-01",
-   "to": "1973-06-30",
+   "to": "1973-06-14",
    "outsideCampaigns": false,
    "value": "Herald and Weekly Times group",
    "source": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
    "methodSource": false,
    "quote": "Findings and predictions were published in newspapers until June 1973.",
-   "note": "Extends the existing 1946-72 era (HWT-organised newspaper consortium, APOP). The source says \"newspapers\"; HWT naming rests on the same paper: that company \"organised the support of newspapers in all other State capitals\"."
+   "note": "Extends the existing 1946-72 era (HWT-organised newspaper consortium, APOP). The source says \"newspapers\"; HWT naming rests on the same paper: that company \"organised the support of newspapers in all other State capitals\". The row dated 1973-06-15 is a month placeholder for a Morgan Gallup Poll The Bulletin printed on 21 July 1973 (data/historical-polls/native-receipts/1973-06-15-morgan-134362108.psm3.txt), so the change falls before it."
   },
   {
    "field": "client",
@@ -51,14 +51,14 @@
     "Morgan",
     "Roy Morgan"
    ],
-   "from": "1973-07-01",
+   "from": "1973-06-15",
    "to": "1973-12-31",
    "outsideCampaigns": true,
    "value": "The Bulletin",
    "source": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
    "methodSource": false,
    "quote": "Since July 1973, however, findings and predictions (now the Morgan Gallup Poll) have been published in The Bulletin, a weekly business magazine.",
-   "note": ""
+   "note": "The row dated 1973-06-15 is a month placeholder for a Morgan Gallup Poll The Bulletin printed on 21 July 1973 (data/historical-polls/native-receipts/1973-06-15-morgan-134362108.psm3.txt), so the change falls before it."
   },
   {
    "field": "client",
@@ -66,14 +66,14 @@
     "Morgan",
     "Roy Morgan"
    ],
-   "from": "1993-01-01",
+   "from": "1992-01-01",
    "to": "1994-12-31",
    "outsideCampaigns": true,
    "value": "Time",
-   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/118161725",
    "methodSource": false,
    "quote": "In 1992, Morgan switched to Time magazine — he was replaced at the Bulletin by AGB McNair — before switching back to the Bulletin in 1995.",
-   "note": "Goot. Month of the 1992 and 1995 switches not given, so 1992 and 1995 are left blank. 1993 campaign polls were released on the Seven Network."
+   "note": "Goot dates the switch to 1992; the Canberra Times has the poll in Time by 2 Jan 1992 (Trove 118161725) and in The Bulletin still on 18 Dec 1991 (122398293). 1995 is left blank: the month of the switch back is not given. 1993 campaign polls were released on the Seven Network."
   },
   {
    "field": "client",

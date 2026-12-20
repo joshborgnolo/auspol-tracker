@@ -934,10 +934,10 @@
    "houses": [
     "AGB McNair"
    ],
-   "from": "1995-02-01",
+   "from": "1995-01-01",
    "to": "1996-03-31",
    "value": "SMH/Age",
-   "source": "https://trove.nla.gov.au/newspaper/article/127283056"
+   "source": "https://trove.nla.gov.au/newspaper/article/127283056 ; https://www.nielsen.com/au/en/press-releases/2014/fairfax-and-nielsen-political-poll-to-cease/"
   },
   {
    "field": "mode",
@@ -1098,7 +1098,7 @@
     "Roy Morgan"
    ],
    "from": "1973-01-01",
-   "to": "1973-06-30",
+   "to": "1973-06-14",
    "value": "Herald and Weekly Times group",
    "source": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf"
   },
@@ -1108,7 +1108,7 @@
     "Morgan",
     "Roy Morgan"
    ],
-   "from": "1973-07-01",
+   "from": "1973-06-15",
    "to": "1973-12-31",
    "value": "The Bulletin",
    "source": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
@@ -1120,10 +1120,10 @@
     "Morgan",
     "Roy Morgan"
    ],
-   "from": "1993-01-01",
+   "from": "1992-01-01",
    "to": "1994-12-31",
    "value": "Time",
-   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/118161725",
    "outsideCampaigns": true
   },
   {

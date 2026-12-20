@@ -513,6 +513,12 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1990-03-09",
+      "field": "client",
+      "value": "Daily Telegraph"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1990-03-22",
       "field": "client",
       "value": "Daily Mirror/Melbourne Herald"
@@ -760,6 +766,12 @@
     {
       "house": "ANOP",
       "end": "1977-12-02",
+      "field": "client",
+      "value": "The National Times"
+    },
+    {
+      "house": "ANOP",
+      "end": "1983-02-13",
       "field": "client",
       "value": "The National Times"
     },
@@ -9906,6 +9918,12 @@
       "end": "1983-02-27",
       "field": "sample",
       "value": 2183
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1987-07-01",
+      "field": "client",
+      "value": "Melbourne Sun"
     },
     {
       "house": "McNair Anderson",
