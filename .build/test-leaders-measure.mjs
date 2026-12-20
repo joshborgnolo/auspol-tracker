@@ -64,10 +64,11 @@ try {
     assert.ok(fav > 0 && fav < all, `${width}px: Favourability keeps some polls (${fav} of ${all})`);
     assert.ok((await figures()).every((r) => /\d/.test(r["PM fav."] || "") || /\d/.test(r["Opp. fav."] || "")), `${width}px: every kept poll has a PM or opposition favourability figure`);
 
-    /* with the search: Approval and "YouGov" keep YouGov's approval polls only */
+    /* with the search: Approval and "Essential" keep Essential's approval polls only (YouGov would also find
+       Newspoll, which YouGov runs) */
     await page.click('#measure-pick button[data-m="approval"]');
-    await page.type("#q", "YouGov");
-    await page.waitForFunction(() => [...document.querySelectorAll("#list tr.poll")].every((r) => r.dataset.poll.startsWith("yougov-")));
+    await page.type("#q", "Essential");
+    await page.waitForFunction(() => [...document.querySelectorAll("#list tr.poll")].every((r) => r.dataset.poll.startsWith("essential-")));
     assert.ok((await rowCount()) > 0, `${width}px: the search and the measure combine`);
     await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
     await page.waitForFunction((n) => document.querySelectorAll("#list tr.poll").length === n, {}, approval);
