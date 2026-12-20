@@ -22,7 +22,8 @@
      alp/grn/onp/oth (±0.5) and the same 2PP - a copy of that wave - or
      (b) the primaries sum outside 98-102.
    The 1998 waves that are distinct from the filed series and sum to 100
-   (57) and the two 1996 telephone waves stay. Insert-only on the data side:
+   (56; a 57th, added by hand from the Age, was held out on 21 Dec 2026 as a
+   repeat of the 19-20 Sep 1998 poll) and the two 1996 telephone waves stay. Insert-only on the data side:
    removed rows are written to the quarantine file first; re-runs are no-ops.
    assimilate-morgan-both-modes.mjs reads the same file and skips them. */
 import { readFileSync, existsSync } from "node:fs";

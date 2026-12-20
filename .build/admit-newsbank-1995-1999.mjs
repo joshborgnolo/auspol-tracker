@@ -250,7 +250,8 @@ function applyFinalPolls() {
     finalLink(D, 1998, "ARS", (r) => {
       corroborate(r, R.ars98, "Age, 1 Oct 1998, identifies ARS's Mark Textor as The Bulletin's new pollster and describes far closer late results. It supplies no new exact sample, interview mode, fieldwork or numeric undecided share; the existing reported final figures and method-tier are unchanged.");
     });
-    finalLink(D, 1998, "Roy Morgan (second series)", (r) => appendNote(r, "Conflict preserved: Courier-Mail, 29 Sep 1998, ties Labor 46.5 / Coalition 37.5 to a nationwide face-to-face sample of 1,197 taken 19–20 September. Those exact primaries are also filed on a 3 October second-series row. Do not transfer n=1,197 or the 19–20 Sep dates to the 3 Oct row, the separate 27 Sep second-series wave, or the 30 Sep–1 Oct telephone wave. A separate 5 Oct Australian retrospective describes a late Labor 50.5 two-party share; no unrounded official sample or fieldwork reconciliation is printed.", "evidence"));
+    /* Morgan's face-to-face final of 1998 is the poll of 26–27 September. The 3 October row that shared the
+       19–20 September poll's figures was that poll filed twice (21 Dec 2026, data/morgan-f2f-quarantine.json). */
   });
   mutateJson("data/final-poll-methods.json", (D) => {
     for (const { year, firm, sources } of [
@@ -259,7 +260,6 @@ function applyFinalPolls() {
       { year: 1998, firm: "ACNielsen", sources: [[R.nielsen98, "SMH, 3 Oct 1998 (VI corroboration; not a sample/mode source; NewsBank text PDF)"]] },
       { year: 1998, firm: "Newspoll", sources: [[R.newspoll98, "The Australian, 3 Oct 1998 (VI and leadership; TABLE AVAILABLE not extracted; NewsBank text PDF)"]] },
       { year: 1998, firm: "ARS", sources: [[R.ars98, "Age, 1 Oct 1998 (narrative only; no new n or method; NewsBank text PDF)"]] },
-      { year: 1998, firm: "Roy Morgan (second series)", sources: [[R.morgan98, "Courier-Mail, 29 Sep 1998 (same primaries as 19–20 Sep face-to-face n=1,197; duplicate/date conflict unresolved; NewsBank text PDF)"]] },
     ]) {
       const row = D.polls.find((r) => r.year === year && r.firm === firm);
       assert(row, `final-poll-methods: no ${year} ${firm}`);
@@ -341,9 +341,6 @@ export function applyNewsBank1995to1999({ apply = APPLY } = {}) {
     assert.deepEqual([q98.alp, q98.lnp, q98.tpp_alp, q98.tpp_lnp], [43, 41, 51, 49]);
     q98.url ||= hosted(R.q98);
     appendNote(q98, `Advertiser, 1 Oct 1998: nationwide sample 1,006, Monday–Tuesday 28–29 Sep, reported ALP 43 / Coalition 41 / One Nation 6 / Democrats 6 / Greens and Other 2 each and 51/49 two-party, independent corroboration of the same existing wave. Preferred PM Beazley 51 / Howard 46; ages 18–24 Beazley 61 / Howard 36. No mode or undecided-allocation basis is printed. The later 30 Sep–1 Oct 42/42, 50/50 row remains distinct. Existing Courier-Mail method link and client are retained alongside this Advertiser receipt.`);
-    const duplicate = D.cyclePolls["1998"].find((r) => r.firm === "Morgan (second series)" && r.date === "1998-10-03");
-    assert(duplicate, "Morgan conflict row missing");
-    appendNote(duplicate, `Conflict, not a new wave: ${receiptNote(R.morgan98)} prints the same Labor 46.5 / Coalition 37.5 primaries for the face-to-face n=1,197 poll taken 19–20 Sep. Those dates and sample belong to the existing plain Morgan 1998-09-20 row. Do not silently redate, refile or delete this second-series row without further adjudication; no independent final-wave sample is claimed. Reported 2PP values already on file are not supplied by this NewsBank body.`);
     const q1996 = D.cyclePolls["1996"].find((r) => r.firm === "Quadrant" && r.date === "1996-01-27");
     assert(q1996, "January 1996 Quadrant row missing");
     q1996.url ||= hosted(R.qJan);

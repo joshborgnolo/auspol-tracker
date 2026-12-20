@@ -1212,6 +1212,16 @@
    "outsideCampaigns": true
   },
   {
+   "field": "mode",
+   "houses": [
+    "Morgan (second series)"
+   ],
+   "from": "1996-06-01",
+   "to": "1998-09-27",
+   "value": "Face-to-face",
+   "source": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv ; https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html"
+  },
+  {
    "houses": [
     "Morgan"
    ],

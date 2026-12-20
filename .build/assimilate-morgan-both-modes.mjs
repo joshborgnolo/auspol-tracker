@@ -23,9 +23,10 @@
      filed row.
    - The OTHER series' waves are filed under "Morgan (second series)",
      matched one-to-one only against rows already under that label. The name
-     says nothing about interview mode: upstream's firm names ("F2F Morgan",
-     "Morgan Phone") are not a sourced wave-level mode, and the sourced Morgan
-     finals show the mode of the plain Morgan series varies by year.
+     says nothing about interview mode, which varies by year in the plain
+     Morgan series too. Upstream's own names ("F2F Morgan", "Morgan Phone")
+     do: they agree with Roy Morgan's 1996-2001 table in all 101 polls that can
+     be matched (checked 21 Dec 2026).
    Row shapes follow the generic import: the 1987 term as era rows (Democrats
    and DLP itemised, implied last-election-flows 2PP), later terms with the
    upstream 2PP where printed, else null. Insert-only; re-runs are no-ops.

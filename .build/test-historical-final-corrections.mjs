@@ -80,13 +80,19 @@ console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2
 {
   const { classify } = await import("./quarantine-morgan-f2f-copies.mjs");
   const quarantine = JSON.parse(readFileSync("data/morgan-f2f-quarantine.json", "utf8")).rows;
-  assert.ok(quarantine.length > 150 && quarantine.every((q) => q.row.firm === "Morgan (second series)" && q.upstreamFirm === "F2F Morgan" && (q.why === "copy" || q.why === "sum")), "quarantine file holds the removed F2F waves with their reason");
+  assert.ok(quarantine.length > 150 && quarantine.every((q) => q.row.firm === "Morgan (second series)" && (q.upstreamFirm === "F2F Morgan" || q.evidence?.length) && (q.why === "copy" || q.why === "sum")), "quarantine file holds the removed F2F waves with their reason");
   for (const y of ["2001", "2004"]) assert.equal(canonical.cyclePolls[y].filter((p) => p.firm === "Morgan (second series)").length, 0, `${y}: no second-series copy of a filed Morgan wave is left in cyclePolls`);
   for (const [y, rows] of Object.entries(canonical.cyclePolls)) {
     if (y < "1987" || y > "2004") continue;
     const main = rows.filter((p) => p.firm === "Morgan");
     for (const r of rows.filter((p) => p.firm === "Morgan (second series)")) assert.equal(classify(r, main), null, `${y} ${r.firm} ${r.date}: a kept second-series wave is neither a copy nor off 98-102`);
   }
+  /* 1998: Morgan's last face-to-face poll before the election was 26-27 September (Finding 3134). The "final" the Age printed
+     on 5 October is the 19-20 September poll again, so it is held out with its evidence and no row is dated after the 27th */
+  const last98 = canonical.cyclePolls["1998"].filter((p) => p.firm === "Morgan (second series)").at(-1);
+  assert.deepEqual([last98.date, last98.lnp, last98.alp, last98.tpp_alp], ["1998-09-27", 39, 42.5, 52]);
+  const q1998 = quarantine.find((q) => q.row.date === "1998-10-03");
+  assert.deepEqual([q1998.why, q1998.filedMorgan.date, q1998.row.alp - q1998.filedMorgan.alp, q1998.evidence.length], ["copy", "1998-09-20", 0, 4]);
   const q2001 = quarantine.find((q) => q.bucket === "2001" && q.row.date === "2001-11-04");
   assert.equal(q2001.filedMorgan.lnp, 38.5, "2001 final: the filed Morgan row is Finding 3467's L-NP 38.5; the upstream F2F 42.5 is the held-out one");
   assert.equal(q2001.row.lnp, 42.5);

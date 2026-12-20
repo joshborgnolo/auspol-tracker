@@ -1,5 +1,5 @@
 {
- "_note": "Morgan (second series) waves (filed as \"Morgan (F2F)\" before the relabel; the upstream firm name \"F2F Morgan\" is kept in each record as upstreamFirm) taken out of data/polls.json cyclePolls by .build/quarantine-morgan-f2f-copies.mjs. Each is either a copy of a filed Morgan wave (same Labor, Greens, One Nation, Other and 2PP, dates within 12 days) with a Coalition share 2.5-4 points above Morgan's own printed table, or has primaries outside 98-102. The Coalition column of the upstream F2F series could not be verified against any source, so the rows are held here, not repaired. Kept so nothing is lost; assimilate-morgan-both-modes.mjs skips them.",
+ "_note": "Morgan (second series) waves (filed as \"Morgan (F2F)\" before the relabel; the upstream firm name \"F2F Morgan\" is kept in each record as upstreamFirm) taken out of data/polls.json cyclePolls by .build/quarantine-morgan-f2f-copies.mjs. Each is either a copy of a filed Morgan wave (same Labor, Greens, One Nation, Other and 2PP, dates within 12 days) with a Coalition share 2.5-4 points above Morgan's own printed table, or has primaries outside 98-102. The Coalition column of the upstream F2F series could not be verified against any source, so the rows are held here, not repaired. Kept so nothing is lost; assimilate-morgan-both-modes.mjs skips them. One row has another source: the 3 October 1998 \"final\" the Age printed on 5 October 1998, added by hand and removed on 21 December 2026, because Roy Morgan's own releases show no such poll; its figures are those of the 19\u201320 September 1998 poll held as Morgan (evidence on the row).",
  "rows": [
   {
    "bucket": "1998",
@@ -442,6 +442,51 @@
     "tpp_alp": 55.5
    },
    "upstreamFirm": "F2F Morgan"
+  },
+  {
+   "bucket": "1998",
+   "why": "copy",
+   "sum": 100,
+   "row": {
+    "date": "1998-10-03",
+    "firm": "Morgan (second series)",
+    "lnp": 37.5,
+    "alp": 46.5,
+    "grn": null,
+    "onp": null,
+    "oth": 16,
+    "tpp_lnp": 44.5,
+    "tpp_alp": 55.5,
+    "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election. Conflict, not a new wave: On face value, Labor sits firmly in pole position; Courier Mail, The (Brisbane, Australia), September 29, 1998; https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf prints the same Labor 46.5 / Coalition 37.5 primaries for the face-to-face n=1,197 poll taken 19\u201320 Sep. Those dates and sample belong to the existing plain Morgan 1998-09-20 row. Do not silently redate, refile or delete this second-series row without further adjudication; no independent final-wave sample is claimed. Reported 2PP values already on file are not supplied by this NewsBank body."
+   },
+   "filedMorgan": {
+    "date": "1998-09-20",
+    "alp": 46.5,
+    "lnp": 37.5,
+    "grn": 2.5,
+    "onp": 7,
+    "oth": 6.5,
+    "tpp_alp": 55.5
+   },
+   "source": "The Age, 5 Oct 1998, p. 48",
+   "evidence": [
+    {
+     "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+     "says": "Finding 3134 (5 Oct 1998): \"the final face-to-face Morgan Poll taken the weekend before the election\", 26/27 September, L-NP 39, ALP 42.5, two-party 48\u201352. That poll is the second-series row of 27 September 1998."
+    },
+    {
+     "url": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+     "says": "Finding 3133 (3 Oct 1998) gives 37.5/46.5 and 44.5/55.5 as the poll of 19/20 September. Its only later polls are 26/27 September and two by telephone, 30 September/1 October and 3 October."
+    },
+    {
+     "url": "https://auspoltracker.com/data/Polls_Age_1998-10-05_page-48.pdf",
+     "says": "The Age prints \"Morgan (interview)\" 37.5, 46.5 and 44.5/55.5 with no dates: the 19/20 September figures."
+    },
+    {
+     "url": "https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf",
+     "says": "The Courier-Mail (29 Sep 1998) gives the same 46.5 and 37.5 as a face-to-face poll of 1,197 taken 19\u201320 September."
+    }
+   ]
   },
   {
    "bucket": "2001",

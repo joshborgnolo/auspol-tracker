@@ -572,11 +572,15 @@
     {
       "year": 1998,
       "firm": "Roy Morgan (second series)",
-      "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
-      "title": "Roy Morgan second series - Hirst's poll database (aeforecasts mirror)",
-      "publisher": "aeforecasts (Hirst's database; file hosted here)",
-      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The series name is neutral because the only mode hint is that upstream firm name, which no wave-level source confirms: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan.",
-      "sourceNote": "Conflict preserved: Courier-Mail, 29 Sep 1998, ties Labor 46.5 / Coalition 37.5 to a nationwide face-to-face sample of 1,197 taken 19–20 September. Those exact primaries are also filed on a 3 October second-series row. Do not transfer n=1,197 or the 19–20 Sep dates to the 3 Oct row, the separate 27 Sep second-series wave, or the 30 Sep–1 Oct telephone wave. A separate 5 Oct Australian retrospective describes a late Labor 50.5 two-party share; no unrounded official sample or fieldwork reconciliation is printed."
+      "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+      "title": "Face-to-Face Morgan Poll Most Accurate",
+      "publisher": "Roy Morgan Research",
+      "published": "1998-10-05",
+      "fieldStart": "1998-09-26",
+      "fieldEnd": "1998-09-27",
+      "corroboration": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+      "evidence": "Finding 3134's table gives the face-to-face Morgan Poll of 26/27 September as L-NP 39, ALP 42.5, Australian Democrats 5.5, One Nation 7, the Greens 3, others 3; the text gives two-party 48–52. Finding 3133 prints the same figures for 26/27 September. Neither gives its sample size or undecided share.",
+      "sourceNote": "The Age of 5 October 1998 (p. 48) prints “Morgan (interview)” as Coalition 37.5, Labor 46.5, two-party 44.5/55.5, with no dates. Those are the figures of Morgan's 19–20 September poll, so it is not a later final; the row once filed from it is in data/morgan-f2f-quarantine.json."
     },
     {
       "year": 1996,

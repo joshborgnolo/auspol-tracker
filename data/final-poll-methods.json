@@ -753,7 +753,7 @@
       "mode": "Telephone",
       "modeTier": "stated",
       "methodUrl": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
-      "evidence": "Finding 3133: election-day telephone interviews with 1,563 electors. This is distinct from the separate 30 September–1 October face-to-face wave; no selection design is supplied.",
+      "evidence": "Finding 3133: election-day telephone interviews with 1,563 electors. Morgan’s poll of 30 September–1 October, also by telephone, is a separate one; no selection design is supplied.",
       "sampling": null,
       "weighting": null,
       "weightingTier": null
@@ -761,21 +761,25 @@
     {
       "year": 1998,
       "firm": "Roy Morgan (second series)",
-      "mode": null,
-      "modeTier": null,
+      "mode": "Face-to-face",
+      "modeTier": "stated",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
-      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The series name is neutral because the only mode hint is that upstream firm name, which no wave-level source confirms: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan. Interview mode is therefore not stated here.",
+      "methodUrl": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+      "evidence": "Finding 3134 (5 October 1998) calls this “the final face-to-face Morgan Poll taken the weekend before the election”, 26–27 September: Coalition 39, Labor 42.5, two-party 48–52. No sample size or selection design is given. Morgan’s later polls, of 30 September–1 October and 3 October, were by telephone.",
       "sources": [
+        {
+          "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+          "label": "Morgan Finding 3134, 5 Oct 1998"
+        },
+        {
+          "url": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+          "label": "Morgan Finding 3133, 3 Oct 1998 (its run of polls from August)"
+        },
         {
           "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
           "label": "Hirst's database (aeforecasts mirror), file hosted here"
-        },
-        {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf",
-          "label": "Courier-Mail, 29 Sep 1998 (same primaries as 19–20 Sep face-to-face n=1,197; duplicate/date conflict unresolved; NewsBank text PDF)"
         }
       ]
     },

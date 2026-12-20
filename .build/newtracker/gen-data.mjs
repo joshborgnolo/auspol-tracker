@@ -10293,9 +10293,10 @@ const accCanon = (f) => ACC_CANON[f] || f;
    another house: the board keeps the one final poll per house it has always
    scored, so these rows never reach it. */
 const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (second series)", "Roy Morgan (second series)"]);
-/* The one exception, user call 2026-12-10: the second series' 1998 final poll is shown on the board as
-   "Roy Morgan (second series)" (renamed from "face-to-face" 2026-12-10: the name comes from the upstream database's firm name
-   "F2F Morgan", which no wave-level source confirms), so the other second-series finals stay off: the sourced 2001 final
+/* The one exception, user call 2026-12-10: the second series' 1998 final poll is on the board as
+   "Roy Morgan (second series)", which the results page prints as "Roy Morgan (face-to-face)". It is Morgan's poll of
+   26-27 September 1998, its last face-to-face one before that election (Finding 3134, 5 Oct 1998). The 3 October row once
+   scored here was the 19-20 September poll again and is held out (21 Dec 2026). The other second-series finals stay off: the sourced 2001 final
    (Finding 3467, face-to-face) matches the row held as plain Morgan; the 1996 row is an earlier wave of
    the same telephone series; and the 2001 and 2004 second-series rows were copies of telephone waves
    with an unverified Coalition column and are held out (data/morgan-f2f-quarantine.json). The leans and term lines still never read them. */
