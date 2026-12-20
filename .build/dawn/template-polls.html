@@ -559,7 +559,7 @@ function mapHistory(source,cycle){
       return start.slice(0,7)===end.slice(0,7)?Number(start.slice(8,10))+'–'+fday(end):fday(start)+'–'+fday(end);
     },
     sourceMeta=p=>{
-      const url=p.releaseUrl||p.url,links=[];
+      const url=p.url||p.releaseUrl,links=[];
       if(url)links.push({k:'release',t:'Source release',href:url});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
@@ -589,7 +589,8 @@ function mapHistory(source,cycle){
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'||p.undIn?'included':'excluded'},
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
-        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
+        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
+        ...(p.noAggWhy?{na:p.noAggWhy}:{})});
     }
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date);

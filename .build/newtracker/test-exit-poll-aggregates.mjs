@@ -10,15 +10,18 @@ const ROOT = path.join(HERE, "..", "..");
 const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
 const history = JSON.parse(fs.readFileSync(path.join(HERE, "assets", "cycle-source.json"), "utf8"));
 const expected = [
-  ["2019", "2016", "2019-05-18", "YouGov-Galaxy Exit"],
-  ["2022", "2019", "2022-05-25", "Dynata Exit"],
+  ["2019", "2016", "2019-05-18", "YouGov-Galaxy Exit", "YouGov-Galaxy (exit)"],
+  ["2022", "2019", "2022-05-25", "Dynata Exit", "Dynata (exit)"],
 ];
-for (const [src, year, date, firm] of expected) {
-  assert(raw.cyclePolls[src].some((p) => p.date === date && p.firm === firm), `${firm} remains in the canonical historical data`);
-  const row = history[year].polls.find((p) => p.date === date && p.firm === firm);
-  assert(row, `${firm} remains visible in the built cycle archive`);
-  assert.equal(row.yd, undefined, `${firm} has no aggregate yardstick`);
+for (const [src, year, date, sourceFirm, displayFirm] of expected) {
+  assert(raw.cyclePolls[src].some((p) => p.date === date && p.firm === sourceFirm), `${sourceFirm} remains in the canonical historical data`);
+  const row = history[year].polls.find((p) => p.date === date && p.firm === displayFirm);
+  assert(row, `${displayFirm} remains visible in the built cycle archive`);
+  assert.equal(row.yd, undefined, `${displayFirm} has no aggregate yardstick`);
+  assert.equal(row.noAgg, true, `${displayFirm} is marked outside the aggregates`);
+  assert.match(row.noAggWhy, /voters leaving a booth/, `${displayFirm} carries the exclusion reason`);
 }
+assert(history["2016"].notes["YouGov-Galaxy (exit)"], "the 2019 poll keeps its primary-sum note beside its display label");
 
 const generator = fs.readFileSync(path.join(HERE, "gen-data.mjs"), "utf8");
 const cycleDefs = generator.slice(generator.indexOf("const CYCLE_DEFS = "), generator.indexOf("/* The sitting term's latest point", generator.indexOf("const CYCLE_DEFS = ")));

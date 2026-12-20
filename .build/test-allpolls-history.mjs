@@ -49,6 +49,9 @@ assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null),
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
+const suppliedNewspoll = emitted.find((p) => p.date === "2023-05-13" && p.firm === "Newspoll");
+const suppliedCsv = helpers.rdApHistoryCsv([suppliedNewspoll]);
+assert(suppliedCsv[1][suppliedCsv[0].indexOf("Source URL")].includes("36fdc118056b6b0ca8f4ea0006501752"), "the historical CSV uses the supplied publisher article, not the Poll Bludger fallback");
 
 // Reviewed 2005–2010 source admissions: both published 2PP constructions,
 // partial sex splits and a selected-seat row that is preserved outside the
@@ -304,6 +307,47 @@ try {
   assert.notEqual(await page.$eval(".rd-ap-hist-basis button", (e) => e.textContent), basis0, "the historical 2PP basis switch works");
   await page.click(".rd-ap-hist-open");
   await page.waitForSelector(".rd-ap-hist-detail");
+
+  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Primary").click());
+  for (const [term, firm] of [["2016", "YouGov-Galaxy (exit)"], ["2019", "Dynata (exit)"]]) {
+    await page.select('select[aria-label="Election cycle"]', term);
+    await page.waitForFunction((name) => [...document.querySelectorAll(".rd-ap-hist-open")].some((b) => b.textContent === name), {}, firm);
+    await page.$$eval(".rd-ap-hist-open", (bs, name) => {
+      const b = bs.find((x) => x.textContent === name);
+      if (!b) throw new Error("missing historical exit poll: " + name);
+      b.click();
+    }, firm);
+    await page.waitForFunction((name) => {
+      const d = document.querySelector(".rd-ap-hist-detail");
+      return d && d.textContent.includes(name) && d.textContent.includes("Outside the aggregates.");
+    }, {}, firm);
+    const detail = await page.$eval(".rd-ap-hist-detail", (d) => d.textContent);
+    assert(detail.includes("exit polls measure voters leaving a booth"), `${firm} explains why it is excluded`);
+    assert.equal(await page.$(".rd-ap-hist-detail .rd-ldg-noagg") != null, true, `${firm} uses the existing no-aggregate notation`);
+    if (firm === "YouGov-Galaxy (exit)") assert(detail.includes("Printed primary shares total 97"), "the display label keeps its primary-sum source note");
+  }
+  await page.select('select[aria-label="Election cycle"]', "2022");
+  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("2022–25"));
+  await page.$eval('input[aria-label="Search historical polls"]', (el) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, "2023-05-13");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.waitForFunction(() => {
+    const rows = [...document.querySelectorAll(".rd-ap-hist-open")];
+    return rows.length === 1 && rows[0].textContent === "Newspoll";
+  }).catch(async (error) => {
+    const state = await page.evaluate(() => ({
+      cycle: document.querySelector('select[aria-label="Election cycle"]').value,
+      caption: document.querySelector(".rd-ap-hist-table caption").textContent,
+      q: document.querySelector('input[aria-label="Search historical polls"]').value,
+      count: document.querySelector(".rd-ap-count")?.textContent,
+      rows: [...document.querySelectorAll(".rd-ap-hist-open")].map((b) => b.textContent),
+    }));
+    throw new Error("Newspoll filter state: " + JSON.stringify(state), { cause: error });
+  });
+  await page.click(".rd-ap-hist-open");
+  await page.waitForSelector(".rd-ap-hist-detail");
+  assert.equal(await page.$eval(".rd-ap-hist-detail a", (a) => a.href), "https://www.theaustralian.com.au/nation/politics/deflated-voters-arent-buying-treasurers-spin-on-budget/news-story/36fdc118056b6b0ca8f4ea0006501752", "the 11–13 May 2023 Newspoll prefers its publisher's article over Poll Bludger");
 
   await page.select('select[aria-label="Election cycle"]', "all");
   await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("All past electoral cycles"));
@@ -637,6 +681,36 @@ try {
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
+  await page.select("#house", "");
+  for (const [term, firm] of [["2016", "YouGov-Galaxy (exit)"], ["2019", "Dynata (exit)"]]) {
+    const prefix = `${term}|${firm}|`;
+    await page.select("#cycle", term);
+    await page.waitForFunction((key) => [...document.querySelectorAll("tr.poll")].some((r) => r.dataset.poll?.startsWith(key)), {}, prefix);
+    const flag = await page.evaluate((key) => {
+      const r = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(key));
+      return r.querySelector(".flag")?.textContent || null;
+    }, prefix);
+    assert.equal(flag, "Outside aggregate", `${firm} carries Dawn's no-aggregate flag`);
+    await page.evaluate((key) => {
+      const r = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(key));
+      r.querySelector(".expand").click();
+    }, prefix);
+    await page.waitForFunction((key) => {
+      const r = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(key));
+      return r.nextElementSibling?.textContent.includes("Not counted.") && r.nextElementSibling.textContent.includes("exit polls measure voters leaving a booth");
+    }, {}, prefix);
+  }
+  await page.select("#cycle", "2022");
+  await page.waitForFunction(() => [...document.querySelectorAll("tr.poll")].some((r) => r.dataset.poll?.startsWith("2022|Newspoll|2023-05-13|")));
+  await page.evaluate(() => {
+    const r = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith("2022|Newspoll|2023-05-13|"));
+    r.querySelector(".expand").click();
+  });
+  const suppliedLink = await page.evaluate(() => {
+    const r = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith("2022|Newspoll|2023-05-13|"));
+    return r.nextElementSibling.querySelector('a[href="https://www.theaustralian.com.au/nation/politics/deflated-voters-arent-buying-treasurers-spin-on-budget/news-story/36fdc118056b6b0ca8f4ea0006501752"]')?.href || null;
+  });
+  assert.equal(suppliedLink, "https://www.theaustralian.com.au/nation/politics/deflated-voters-arent-buying-treasurers-spin-on-budget/news-story/36fdc118056b6b0ca8f4ea0006501752", "Dawn's historical source link prefers the supplied Australian article");
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => r.textContent.includes("Newspoll") && r.textContent.includes("eff. 980"))), true, "final 2025 Newspoll shows effective n=980");
   await page.$$eval(".poll .expand", (bs) => { const b = bs.find((x) => x.textContent.includes("Newspoll") && !x.closest(".extra")); if (b) b.click(); });
   await page.waitForFunction(() => [...document.querySelectorAll(".det")].some((d) => d.textContent.includes("Interview mode:")));

@@ -11632,6 +11632,8 @@ const CYC_HOUSE_ALIASES = {
   "Freshwater Strategy": "Freshwater", "Resolve Strategic": "Resolve",
   "RedBridge Group": "RedBridge", "RedBridge/Accent": "RedBridge",
 };
+const cycFirmLabel = (firm) => firm.replace(/ Exit$/, " (exit)");
+const CYC_EXIT_NOTE = "Because exit polls measure voters leaving a booth rather than the electorate still deciding, they do not count towards any aggregates.";
 const CYC_HISTORY_META = (() => {
   const out = new Map();
   if (JUR) return out;
@@ -11945,11 +11947,13 @@ for (const c of CYC_META) {
   const polls = (cyclePolls[c.src] || []).map((p) => {
     const base = cycRowBase(p, c);
     const b = CYC_BASES[c.src + "|" + p.firm];
-    if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[p.firm] = typeof b === "string" ? b : b.note;
+    const firm = cycFirmLabel(p.firm);
+    if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
     const clientFields = cycleClient(p, c);
     const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || [])].map((s) => [s.url, s])).values()];
     return {
-      date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
+      date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
+      ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
       client: p.client || clientFields.client || null,
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),

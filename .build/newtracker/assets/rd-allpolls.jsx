@@ -2919,7 +2919,7 @@ function rdApHistoryCsv(rows) {
     ["Primary OTH", (p) => p.oth ?? ""], ["Primary undecided", (p) => p.und ?? ""], ["Undecided basis", (p) => p.undBasis || ""],
     ["Published 2PP ALP", (p) => p.tpp_alp ?? ""], ["Published 2PP L/NP", (p) => p.tpp_lnp ?? ""],
     ["Implied 2PP ALP", (p) => p.imp_alp ?? ""],
-    ["Source note", (p) => p.sourceNote || p.termNote || ""], ["Source URL", (p) => p.releaseUrl || p.url || ""],
+    ["Source note", (p) => p.sourceNote || p.termNote || ""], ["Source URL", (p) => p.url || p.releaseUrl || ""],
   ];
   return [cols.map((c) => c[0]), ...rows.map((p) => cols.map((c) => c[1](p)))];
 }
@@ -3005,7 +3005,7 @@ function RdAllPollsHistory(P) {
   const shown = sorted.slice(0, limit);
   const sourceNote = <p className="rd-note">Implied two-party figures read each poll’s primaries through the preference flows counted at the election that opened its term. A dash marks a figure the historical record does not carry.</p>;
   const rowFor = (p) => {
-    const expanded = open === p.key, source = p.releaseUrl || p.url;
+    const expanded = open === p.key, source = p.url || p.releaseUrl;
     return <React.Fragment key={p.key}>
       <tr className={expanded ? "open" : ""}>
         <th scope="row"><button type="button" className="rd-ap-hist-open" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : p.key)}>{p.firm}</button>{cycle === "all" && <small>{cycleLabel(p.cycle)}</small>}</th>
@@ -3016,6 +3016,7 @@ function RdAllPollsHistory(P) {
       </tr>
       {expanded && <tr className="rd-ap-hist-detail"><td colSpan={colCount}>
         <div><b>{p.firm} · {fieldLabel(p)}</b>
+          {p.noAgg && <p className="rd-ldg-noagg"><b>Outside the aggregates.</b> {p.noAggWhy}</p>}
           {p.sampleEff != null && <span>Effective sample {p.sampleEff.toLocaleString("en-AU")}</span>}
           {p.undBasis && <span>Undecided basis: {p.undBasis}</span>}
           {p.sum != null && <span>Printed primary shares total {p.sum}</span>}
