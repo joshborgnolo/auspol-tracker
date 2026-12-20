@@ -941,18 +941,6 @@
       }
     },
     {
-      "id": "trove-The-Canberra-Times-1985-12-30-118182189",
-      "title": "By-election embarrassing: Howard",
-      "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.html",
-      "sha256": "35c0ed63eba05ff74561fed7c747e99b5dad925fc6266c1620ab91cb94f442c5",
-      "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
-        "sha256": "ac5280b542af6b7f40629fb64265fed7a4c20e2e5fbf9f8517424f234b5a842d"
-      }
-    },
-    {
       "id": "trove-The-Canberra-Times-1988-06-01-101985994",
       "title": "Near-tie in latest poll",
       "publisher": "The Canberra Times",
@@ -3083,40 +3071,6 @@
     },
     {
       "poll": {
-        "date": "1985-12-15",
-        "firm": "Gallup",
-        "dateStart": "1985-12-07",
-        "published": "1985-12-30",
-        "alp": 50,
-        "lnp": 40,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": null,
-        "primaryOnly": true,
-        "raw": {
-          "alp": 50,
-          "lnp": 40
-        },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
-        "sourceId": "historical:1987:1985-12-15:Gallup",
-        "sum": 90,
-        "sourceNote": "By-election embarrassing: Howard, The Canberra Times, 1985-12-30; the displayed national voting intention and the figures quoted by that report. The source says the first two weekends of December 1985, which are 7–8 and 14–15 December. The final Sunday is the endpoint key; the source does not name Morgan Gallup or McNair Anderson. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
-      },
-      "evidence": {
-        "primary": "trove-The-Canberra-Times-1985-12-30-118182189",
-        "supplementary": [
-          "trove-The-Canberra-Times-1985-12-30-118182189"
-        ],
-        "reportedPublication": [
-          "1985-12-30"
-        ],
-        "chronologyReview": "The source says the first two weekends of December 1985, which are 7–8 and 14–15 December. The final Sunday is the endpoint key; the source does not name Morgan Gallup or McNair Anderson."
-      }
-    },
-    {
-      "poll": {
         "date": "1987-03-22",
         "firm": "Spectrum",
         "dateStart": "1987-03-21",
@@ -4664,6 +4618,15 @@
       "reason": "an existing wave at 1985-12-01|Newspoll is present; no historical overwrite is allowed (candidate 1985-12-01|Newspoll)",
       "sources": [
         "newspoll-federal-archive"
+      ]
+    },
+    {
+      "cycle": "1987",
+      "date": "1985-12-15",
+      "firm": "Gallup",
+      "reason": "the same survey as McNair Anderson's December 1985 Gallup Poll (the Sydney Morning Herald of 27 December 1985, page 3, names McNair Anderson: first two weekends of December, Government 50, Opposition 40, down 4 from November's 44), already its own row, redated to 15 December; it is not an additional survey (owner's call, 20 Dec 2026)",
+      "sources": [
+        "trove-The-Canberra-Times-1985-12-30-118182189"
       ]
     },
     {

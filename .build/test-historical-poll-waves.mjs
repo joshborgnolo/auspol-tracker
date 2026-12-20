@@ -91,12 +91,11 @@ assert.equal(gallupChronology.dateStart, "1971-08-07");
 const auditDoc = JSON.parse(fs.readFileSync(".build/historical-poll-src/native-cell-quote-audit.json", "utf8"));
 const hashOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 assert.equal(actualManifest.schema, 1);
-assert.equal(actualManifest.waves.length, 74, "upstream's 71 verified waves plus the three NewsBank restorations");
+assert.equal(actualManifest.waves.length, 73, "upstream's 71 verified waves plus the three NewsBank restorations, less the December 1985 Gallup copy (20 Dec 2026)");
 assert(currentPolls.cyclePolls["1990"].some(row => row.sourceId === "historical:1990:1989-10-08:Morgan"), "recovered 1989 wave is actually present in the live cycle");
 assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-03-07:ANOP").length, 1);
 assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-08-08:ANOP").length, 0);
 const recoveredWaveIds = new Set([
-  "historical:1987:1985-12-15:Gallup",
   "historical:1990:1989-09-24:Morgan",
   "historical:1990:1989-10-22:Morgan",
   "historical:1993:1992-01-05:Morgan",
@@ -155,13 +154,13 @@ assert.equal(imageWave.evidence.primary, "trove-The-Canberra-Times-1992-01-15-11
 assert.deepEqual([imageWave.poll.date, imageWave.poll.dateStart, imageWave.poll.alp, imageWave.poll.lnp, imageWave.poll.dem, imageWave.poll.oth, imageWave.poll.sample ?? null], ["1992-01-05", "1992-01-03", 35, 49, 7, 9, null]);
 assert.equal(imageWave.raw?.und, undefined, "the illustrated table has no undecided value");
 assert.equal(hashOf("data/historical-polls/reports/trove-118164139-native.pdf"), "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3");
-const decemberGallup = waveAt("historical:1987:1985-12-15:Gallup").poll;
-assert.deepEqual(
-  { date: decemberGallup.date, start: decemberGallup.dateStart, firm: decemberGallup.firm, alp: decemberGallup.alp, lnp: decemberGallup.lnp, oth: decemberGallup.oth, sum: decemberGallup.sum, primaryOnly: decemberGallup.primaryOnly },
-  { date: "1985-12-15", start: "1985-12-07", firm: "Gallup", alp: 50, lnp: 40, oth: null, sum: 90, primaryOnly: true },
-);
-assert.equal(decemberGallup.sample, undefined, "unprinted December Gallup sample is not supplied");
-assert.match(decemberGallup.sourceNote, /first two weekends of December 1985.*does not name Morgan Gallup or McNair Anderson/);
+// The Canberra Times' December 1985 "Gallup" report is McNair Anderson's December poll (the SMH of 27 Dec 1985 names
+// it), already its own row: held, never re-admitted, and the McNair Anderson row carries the two-weekend fieldwork.
+assert(!actualManifest.waves.some(w => w.poll.sourceId === "historical:1987:1985-12-15:Gallup"), "the December 1985 Gallup copy is not a wave");
+assert(actualManifest.excluded.some(e => e.date === "1985-12-15" && e.firm === "Gallup" && /McNair Anderson/.test(e.reason)), "the December 1985 Gallup copy is held as McNair Anderson's poll");
+const decemberMcNair = currentPolls.cyclePolls["1987"].filter(p => p.firm === "McNair Anderson" && p.date.startsWith("1985-12"));
+assert.deepEqual(decemberMcNair.map(p => [p.date, p.dateStart, p.alp, p.lnp]), [["1985-12-15", "1985-12-07", 50, 40]], "McNair Anderson's December 1985 poll ends on the second weekend");
+assert(!currentPolls.cyclePolls["1987"].some(p => p.firm === "Gallup"), "no Gallup copy remains in the 1984–87 term");
 const septemberMorgan = waveAt("historical:1990:1989-09-24:Morgan").poll;
 assert.deepEqual(
   { date: septemberMorgan.date, start: septemberMorgan.dateStart, alp: septemberMorgan.alp, lnp: septemberMorgan.lnp, dem: septemberMorgan.dem, oth: septemberMorgan.oth, sample: septemberMorgan.sample, raw: septemberMorgan.raw },
@@ -248,8 +247,8 @@ for (const [year, rows] of Object.entries(beforeRecovery.cyclePolls))
   beforeRecovery.cyclePolls[year] = rows.filter(row => !recoveredWaveIds.has(row.sourceId));
 assert(beforeRecovery.cyclePolls["1993"].every(p => p.sourceId !== "historical:1993:1992-01-05:Morgan"), "image-backed wave is absent from the replay baseline");
 const replay = insertHistoricalManifest(beforeRecovery, actualManifest);
-assert.deepEqual(replay.changed, [...recoveredWaveIds].sort(), "only the four source-verified recovered waves join the otherwise historical baseline");
-assert.equal(replay.identical.length, actualManifest.waves.length - recoveredWaveIds.size, "all remaining historical rows are byte-identical before applying the four source-verified recoveries");
+assert.deepEqual(replay.changed, [...recoveredWaveIds].sort(), "only the three source-verified recovered waves join the otherwise historical baseline");
+assert.equal(replay.identical.length, actualManifest.waves.length - recoveredWaveIds.size, "all remaining historical rows are byte-identical before applying the three source-verified recoveries");
 assert.deepEqual(insertHistoricalManifest(currentPolls, actualManifest).changed, [], "live insertion is idempotent after the recovered waves land in memory");
 assert.equal(insertHistoricalManifest(currentPolls, actualManifest).identical.length, actualManifest.waves.length);
 assert(actualManifest.excluded.some(e => e.date === "2004-09-07" && /publication/.test(e.reason)), "publication-only Galaxy 7 September must remain excluded");

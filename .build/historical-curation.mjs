@@ -18,6 +18,7 @@ const POCKET_CORRECTIONS = new Map([
 const WITHHELD = new Map([
   ["trove-The-Canberra-Times-1973-06-16-110714790|1973-06-03|Saulwick", "printed allocation conflict: table Coalition 45.4 versus narrative 45.5; do not silently select one"],
   ["nla.obj-1617370667 (issue OCR nla.obj-1336596040)|1974-04-25|Morgan", "same date/firm already carries the source's Senate lane; this House lane must be adjudged separately without overwriting it"],
+  ["trove-The-Canberra-Times-1985-12-30-118182189|1985-12-15|Gallup", "the same survey as McNair Anderson's December 1985 Gallup Poll (the Sydney Morning Herald of 27 December 1985, page 3, names McNair Anderson: first two weekends of December, Government 50, Opposition 40, down 4 from November's 44), already its own row, redated to 15 December; it is not an additional survey (owner's call, 20 Dec 2026)"],
   ["trove-The-Canberra-Times-1989-11-15-120860034|1989-11-05|Morgan", "existing 1989-11-01 midpoint-keyed wave; it is not an additional survey"],
   ["trove-The-Canberra-Times-1990-02-21-131180529|1990-02-11|Morgan", "existing 1990-02-07 midpoint-keyed wave; it is not an additional survey"],
   ["trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403|1991-08-23|Saulwick", "publication date only; fieldwork timing unresolved"],

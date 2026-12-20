@@ -20,8 +20,14 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
     dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: () => "eff. undisclosed", effWord: () => "TBC",
   });
   vm.runInContext(renderRow, ctx);
+  // who ran a Newspoll rides the row (owner's call, 20 Dec 2026): the real helper, not a stub
+  const rb = template.indexOf("function runBy("), rbEnd = template.indexOf("\n}\n", rb) + 3;
+  assert.ok(rb >= 0 && rbEnd > rb, "the Newspoll firm helper is findable");
+  vm.runInContext(template.slice(rb, rbEnd), ctx);
   const html = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx);
   const short = (p) => html(p).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
+  assert.ok(html({ k: "np", h: "Newspoll", d: "2024-06-07", c: "The Australian", n: 1232 }).includes("<small>The Australian · run by Pyxis</small>"), "a Pyxis-era Newspoll names its firm beside its client");
+  assert.ok(html({ k: "np-old", h: "Newspoll", d: "2010-06-07", c: "The Australian", n: 1150 }).includes("<small>The Australian</small>"), "Newspoll's own era names no other firm");
   assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">,&ensp;n 4,962 D (eff. 4,174)</span>'), "an en space separates the comma from the sample without shifting the comma");
   assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
   assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ",&ensp;n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
