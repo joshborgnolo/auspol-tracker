@@ -71,7 +71,26 @@ try {
     for (const i of [1, 2]) {
       assert.ok(Math.abs(yg[i].top - yg[0].top) <= 1 && yg[i].height > 0, `${width}px: approval ${i} shares the preferred-PM row`);
     }
-    assert.equal(yg[0].sub, "PM v Opp. appr.", `${width}px: a two-way contest is labelled as the owner asked (20 Dec 2026)`);
+    assert.equal(yg[0].sub, "PM v Opp.", `${width}px: a two-way preferred-PM contest names the leaders, not an approval (owner, 20 Dec 2026)`);
+    /* an opened poll lists preferred PM by the leaders' names and each rating under its own measure */
+    const leadersText = (key) => page.evaluate((k) => {
+      const btn = document.querySelector(`tr.poll[data-poll="${k}"] .expand`);
+      if (btn.getAttribute("aria-expanded") !== "true") btn.click();
+      const det = document.getElementById(btn.getAttribute("aria-controls"));
+      const h = [...det.querySelectorAll("h3")].find((x) => x.textContent === "Leaders");
+      if (!h) return null; const out = []; for (let x = h.nextElementSibling; x && x.tagName === "P"; x = x.nextElementSibling) out.push(x.textContent); return out.join(" | ");
+    }, key);
+    const ygOpen = await leadersText("yougov-2026-12-15");
+    assert.ok(ygOpen.includes("Albanese: 32 approve, 63 disapprove (net −31); Taylor: 40 approve, 43 disapprove (net −3)."), `${width}px: approvals by name; got ${ygOpen}`);
+    assert.ok(ygOpen.includes("Preferred prime minister: Albanese 42, Taylor 38, uncommitted 20 (two-way); Albanese 49, Hanson 41, uncommitted 10 (two-way)."), `${width}px: YouGov's two contests by name; got ${ygOpen}`);
+    assert.doesNotMatch(ygOpen, /appr\.|Better prime minister/, `${width}px: no approval label on a preferred-PM figure`);
+    const npOpen = await leadersText("newspoll-2026-12-10");
+    assert.ok(npOpen.includes("Albanese 42, Taylor 30, Hanson 28 (three-way); Albanese 47, Taylor 53 (two-PM preferred)"), `${width}px: Newspoll's contests by name; got ${npOpen}`);
+    const rbOpen = await leadersText("redbridge-accent-2026-12-03");
+    assert.ok(rbOpen.startsWith("Albanese: net favourability −24; Taylor: net favourability 0; Hanson: net favourability −12."), `${width}px: a favourability poll is not called approval; got ${rbOpen}`);
+    const rbOpen2 = await leadersText("redbridge-accent-2026-11-06");
+    assert.ok(rbOpen2.includes("Albanese: 28 favourable, 51 unfavourable (net −23)"), `${width}px: favourable and unfavourable, not approve and disapprove; got ${rbOpen2}`);
+    console.log(`PASS: ${width}px — opened polls name preferred-PM contests and each rating's measure`);
     console.log(`PASS: yougov-2026-12-15 ${width}px — approvals labelled and in-row, two-way label`);
     const noPmp = await page.$$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell', (els) => els.map((el) => {
       const r = el.getBoundingClientRect();
@@ -119,6 +138,15 @@ try {
     assert.ok(Math.abs(past[3].left - past[0].left) <= 1, "PM favourability remains below preferred PM");
     assert.ok(past[4].left > past[3].left, "Opposition favourability follows PM favourability");
     console.log(`PASS: past-cycle ${width}px — both favourabilities share the second row`);
+    const pastOpen = await page.evaluate(() => {
+      const row = [...document.querySelectorAll("#list tr.poll")].find((r) => /\d/.test(r.querySelector("td.other-cell")?.textContent || ""));
+      const btn = row.querySelector(".expand"); btn.click();
+      const det = document.getElementById(btn.getAttribute("aria-controls"));
+      const h = [...det.querySelectorAll("h3")].find((x) => x.textContent === "Leaders");
+      if (!h) return ""; const out = []; for (let x = h.nextElementSibling; x && x.tagName === "P"; x = x.nextElementSibling) out.push(x.textContent); return out.join(" | ");
+    });
+    assert.match(pastOpen, /Preferred prime minister: PM \d+(\.\d)?, Opposition \d+/, `${width}px: a past term's preferred PM is listed, not left empty; got ${pastOpen}`);
+    assert.doesNotMatch(pastOpen, /appr\./, `${width}px: no approval label in a past term's opened poll`);
   }
   for (const width of [1280, 1440]) {
     await page.setViewport({ width, height: 900 });
