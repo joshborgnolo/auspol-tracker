@@ -1429,6 +1429,16 @@
       "unsure": 14.5
     },
     {
+      "date": "2026-08-26",
+      "dateStart": "2026-08-18",
+      "pollster": "Freshwater",
+      "right": 31,
+      "wrong": 55,
+      "unsure": 13,
+      "sample": 1050,
+      "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-GIIA-Freshwater-Strategy-260826.xlsx"
+    },
+    {
       "date": "2026-08-30",
       "dateStart": "2026-08-24",
       "pollster": "Roy Morgan",
