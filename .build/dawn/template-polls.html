@@ -597,9 +597,9 @@ function mapHistory(source,cycle){
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
         h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end):null,pub:p.published||meta?.pub||null,
-        n:p.n??null,se:p.sampleEff??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
+        n:p.n??null,se:p.sampleEff??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure,...(p.question?{q:p.question}:{})},
         methodUrl:p.methodUrl||null,methodMode:p.methodMode||meta?.methodMode||null,methodSampling:p.methodSampling||meta?.methodSampling||null,methodWeighting:p.methodWeighting||meta?.methodWeighting||null,
-        historyNote:[p.question,p.note].filter(Boolean).join('. '),cycle:cycleYear,
+        historyNote:p.note||'',cycle:cycleYear,
         ...(links.length?{links}:{})});
     });
     (src.confidence||[]).forEach((p,i)=>{
@@ -905,7 +905,7 @@ const FACETS={
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
-const HIST_FDEK={direction:'National direction readings and each source’s wording, which varies across the record.',demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
+const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
@@ -1205,6 +1205,19 @@ new ResizeObserver(fitPublishedLabels).observe($('#list'));
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
 /*{{POLLHEADING}}*/
+/* the question a direction reading answered: the reading's own wording where its record has one, else its
+   house's published question (the National mood guide), except across a span the guide calls unverified */
+function dirQuestion(p){
+  if(p.dir?.q)return p.dir.q;
+  const Q=DATA.dirQ||{},span=(Q.unverified||{})[p.h],d=p.d||'';
+  if(span&&d>=span[0]&&d<=span[1])return null;
+  return (Q.q||{})[p.h]||null;
+}
+function dirQuestionMarkup(p){
+  const q=dirQuestion(p);if(!q)return '';
+  const m=q.match(/^(.*?[?.…])\s+(\(.*\))$/),words=m?m[1]:q,aside=m?' '+m[2]:'';
+  return `<p class="dir-q">Question: “${esc(words)}”${esc(aside)}</p>`;
+}
 /* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
 function methodLine(p){
   const specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting,
@@ -1251,7 +1264,7 @@ function detail(p){
     sec.push(['twopp',s])}
   const pp=ppmOf(p),nets=LEAD.map(([k,nm])=>{const a=p.ap&&p.ap[k];return a&&a.app!=null?`${nm} ${num(a.app)} approve, ${num(a.dis)} disapprove (net ${sg(a.app-a.dis)})`:null}).filter(Boolean);
   if(pp||nets.length)sec.push(['leaders','<h3>Leaders</h3>'+(nets.length?`<p>${nets.join('; ')}.</p>`:'')+((p.ppms||[]).length?'<p>Better prime minister: '+p.ppms.map(st=>['alb','taylor','hanson'].filter(k=>st[k]!=null).map(k=>LEAD.find(l=>l[0]===k)[1]+' '+num(st[k])).join(', ')+(st.label?' ('+esc(st.label)+')':'')).join('; ')+'.</p>':pp?`<p>Better prime minister: ${pp.ks.map(k=>LEAD.find(l=>l[0]===k)[1]+' '+num(pp.s[k])).join(', ')}.</p>`:'')]);
-  if(p.dir&&p.dir.right!=null)sec.push(['direction',`<h3>Direction</h3><p>Right direction ${num(p.dir.right)}, wrong track ${num(p.dir.wrong)}${p.dir.unsure!=null?', unsure '+num(p.dir.unsure):''}${p.dir.chg&&p.dir.ref?' (net '+sg(p.dir.chg.net)+' on '+esc(fday(p.dir.ref))+')':''}.</p>`+(p.dir.bg||[]).map(g=>`<p>${esc(g.head)} ${g.cuts.map(c=>esc(c.label)+' '+num(c.right)+'–'+num(c.wrong)).join(', ')}</p>`).join('')]);
+  if(p.dir&&p.dir.right!=null)sec.push(['direction',`<h3>Direction</h3><p>Right direction ${num(p.dir.right)}, wrong track ${num(p.dir.wrong)}${p.dir.unsure!=null?', unsure '+num(p.dir.unsure):''}${p.dir.chg&&p.dir.ref?' (net '+sg(p.dir.chg.net)+' on '+esc(fday(p.dir.ref))+')':''}.</p>`+dirQuestionMarkup(p)+(p.dir.bg||[]).map(g=>`<p>${esc(g.head)} ${g.cuts.map(c=>esc(c.label)+' '+num(c.right)+'–'+num(c.wrong)).join(', ')}</p>`).join('')]);
   if(p.iss&&(p.iss.own||p.iss.bp)){const ids=Object.keys(p.iss.own||{});let s='<h3>Issues</h3>';
     if(ids.length)s+=`<div class="scroll"><table class="tb"><thead><tr><th>Best on${p.iss.q?' ('+esc(p.iss.q)+')':''}</th>${['alp','onp','lnp','grn'].map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${ids.map(id=>`<tr><td>${esc(ISSL[id]||(DATA.issL||{})[id]||id)}</td>${['alp','onp','lnp','grn'].map(k=>`<td>${num(p.iss.own[id][k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     if(p.iss.sal)s+='<p>What matters most: '+p.iss.sal.slice(0,6).map(([l,v])=>esc(l)+' '+num(v)).join(', ')+'.</p>';
