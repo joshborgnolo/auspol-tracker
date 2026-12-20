@@ -15,7 +15,7 @@ vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51
 const cycles = ctx.window.AUSPOL.cycles, source = read(path.join(assets, "cycle-source.json"));
 const elections = read(path.join(ROOT, "data", "polls.json")).elections, ph = read(path.join(ROOT, "data", "primary-history.json"));
 const turnout = read(path.join(ROOT, "data", "election-turnout.json"));
-const refs = electionRefs(source, cycles, ph, turnout);
+const refs = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")));
 const years = cycles.map((c) => c.year).sort((a, b) => a - b), current = cycles.find((c) => c.current).year;
 
 /* every past term gets the election that closed it, labelled as the cycle menu labels the term */
@@ -52,7 +52,7 @@ assert.ok(refs[1955].folded.includes("dlp"), "1958: the DLP has no national figu
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
 assert.match(page, /"electionRefs":\{/, "the polls page carries the reference rows");
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
-assert.match(page, /<tr class="ref-row">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
+assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 /* informal and turnout: every past term's election carries both, and each figure agrees with the committed copy
    of the source data/election-turnout.json names for it */
@@ -79,9 +79,18 @@ for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-re
 }
 assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
 assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
-assert.match(page, /% informal'\+\(e\.turnout!=null\?' \('\+e\.turnout\.toFixed\(1\)\+'% turnout\)'/, "the row reads x% informal (y% turnout)");
-assert.match(page, /Share of the formal first-preference vote\$\{fold\}/, "no full stop after the first sentence when it stands alone");
-assert.match(page, /fold=tail\.map\(t=>'\. '\+t\)\.join\(''\)/, "later sentences follow a full stop and none ends the note, as the poll rows' notes end");
+assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?e\.turnout\.toFixed\(1\)\+'% turnout':''\]\.filter\(Boolean\)\.join\(', '\)/, "the bracket reads (x% informal, y% turnout), either part left off where missing");
+assert.match(page, /Share of the formal primary vote\$\{fold\}/, "the note opens 'Share of the formal primary vote', with no full stop when it stands alone");
+assert.match(page, /esc\('\. Others include '\+folded\.join\(' and '\)\)/, "a later sentence follows a full stop and none ends the note, as the poll rows' notes end");
 for (const r of Object.values(refs)) assert.equal(String(r.year), r.date.slice(0, 4), `${r.year}: held in its labelled year, so the title line gives the day and month alone`);
 assert.match(page, /' federal election, held '\+\(String\(e\.year\)===e\.date\.slice\(0,4\)\?fday\(e\.date\):date\)/, "the title line's held date drops a year its label already gives");
+/* the opened row: state and Senate tables only where the histories hold the election */
+assert.deepEqual(Object.keys(refs[2022].ledger), ["house", "sen", "tpp"], "2025: House by state, Senate, 2PP by state");
+assert.deepEqual(refs[2022].ledger.house.map((r) => r.lab), ["Australia", "NSW", "Vic", "Qld", "WA", "SA", "Tas", "ACT", "NT"], "2025: the national line, then each state and territory");
+for (const r of refs[2022].ledger.house.concat(refs[2022].ledger.sen)) assert.ok(Math.abs(Object.values(r.p).reduce((a, v) => a + v, 0) + r.rest - 100) < 0.011, `2025 ${r.lab}: named shares and the rest make 100`);
+assert.equal(refs[2022].ledger.house[0].p.alp, ph.fed.alp[ph.fed.years.indexOf(2025)], "2025: the national House line is primary-history's");
+assert.deepEqual(Object.keys(refs[1993].ledger), ["sen", "tpp"], "1996: no state primaries before 2004, the Senate nationally, state 2PP from 1996");
+assert.equal(refs[1993].ledger.sen.length, 1, "1996: the Senate nationally only");
+assert.deepEqual(Object.keys(refs[1987].ledger), ["sen"], "1990: the Senate alone");
+assert.equal(refs[1969].ledger, undefined, "1972: no Senate election and no state figures, so the row stays closed");
 console.log("election reference rows: ok");

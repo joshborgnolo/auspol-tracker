@@ -52,10 +52,17 @@ try {
       const r = td.getBoundingClientRect(), c = cast.getBoundingClientRect();
       return { text: shown.textContent, lines: cast.getClientRects().length, inside: c.right <= r.right + 0.5 };
     });
-    assert.match(basis.text, new RegExp(`vote\\. ${ref.informal.toFixed(1).replace(".", "\\.")}% informal \\(${ref.turnout.toFixed(1).replace(".", "\\.")}% turnout\\)$`), `${width}px: the basis line reads informal and turnout (${basis.text})`);
+    assert.equal(basis.text.replace(/^Formal vote/, "Share of the formal primary vote"), `Share of the formal primary vote (${ref.informal.toFixed(1)}% informal, ${ref.turnout.toFixed(1)}% turnout)`, `${width}px: the basis line reads informal and turnout (${basis.text})`);
     if (width < 1024) assert.ok(basis.lines === 1 && basis.inside, `${width}px: informal and turnout sit together inside the row`);
+    /* opened: the House by state first in Primary, every line inside the screen; closed again on a second tap */
     await page.click(".ref-row > td.value");
-    assert.equal(await page.$$eval("#list tr.extra:not([hidden])", (e) => e.length), 0, `${width}px: the row opens nothing`);
+    const opened = await page.$eval("#d-ref", (x) => ({ hidden: x.hidden, head: x.querySelector("h3")?.textContent, rows: [...x.querySelectorAll("h3 + .scroll tbody tr")].map((r) => r.firstElementChild.textContent),
+      fits: x.getBoundingClientRect().right <= innerWidth + 0.5 }));
+    assert.deepEqual(opened, { hidden: false, head: "House primary vote by state (%)", rows: ["Australia", "NSW", "Vic", "Qld", "WA", "SA", "Tas", "ACT", "NT"], fits: true }, `${width}px: the row opens to the House by state`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow when opened`);
+    await page.click(".ref-row > td.value");
+    assert.equal(await page.$eval("#d-ref", (x) => x.hidden), true, `${width}px: a second tap closes it`);
+    assert.equal(await page.$$eval("#list tr.poll + tr.extra:not([hidden])", (e) => e.length), 0, `${width}px: no poll opens with it`);
     /* sorting and filtering leave it where it is */
     if (width > 1024) {
       await page.click("#list table:not(.ref-ledger) button[data-sort=m0]");

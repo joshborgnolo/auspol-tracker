@@ -12,7 +12,7 @@
    effect or trend reads it. */
 const round1 = (v) => Math.round(v * 10) / 10;
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -41,8 +41,47 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout) {
       tpp: e.tpp_alp ?? null,
       /* the House's informal share and turnout (data/election-turnout.json, the AEC's figures); absent, not guessed */
       ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
+      ...(() => { const l = ledger(primaryHistory?.fed, tppHistory?.fed, close); return l ? { ledger: l } : {}; })(),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     };
   }
   return out;
+}
+
+/* the result row, opened: the same election's House primaries by state, the Senate's primaries (nationally
+   and by state) and the two-party vote by state, each from the site's AEC-derived histories
+   (data/primary-history.json, data/2pp-history.json) and only where they hold that election (state
+   primaries from 2004, Senate nationally from 1974, state 2PP from 1996). A party a view folds into Others
+   (under 4% there) has no figure: the page shows it as "–" and leaves its share in Others. */
+const STATES = ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"];
+const PARTIES = ["alp", "lnp", "grn", "onp", "dem", "dlp"];
+function shareRow(blk, year, lab) {
+  const i = blk?.years?.indexOf(year);
+  if (i == null || i < 0) return null;
+  const p = {};
+  let named = 0;
+  for (const k of PARTIES) { const v = blk[k]?.[i]; if (typeof v === "number") { p[k] = v; named += v; } }
+  if (p.alp == null || p.lnp == null) return null;
+  return { lab, p, rest: Math.round((100 - named) * 100) / 100 };
+}
+function table(blk, year, pick) {
+  const nat = pick(blk, year, "Australia");
+  if (!nat) return null;
+  const rows = [nat];
+  for (const st of STATES) { const r = pick(blk.states?.[st], year, blk.states?.[st]?.short || st.toUpperCase()); if (r) rows.push(r); }
+  return rows;
+}
+function tppRow(blk, year, lab) {
+  const i = blk?.years?.indexOf(year);
+  const v = i >= 0 ? blk.alp?.[i] : null;
+  return typeof v === "number" ? { lab, alp: v } : null;
+}
+export function ledger(ph, tp, year) {
+  const house = ph ? table(ph, year, shareRow) : null, sen = ph?.sen ? table(ph.sen, year, shareRow) : null,
+    tpp = tp ? table(tp, year, tppRow) : null;
+  const out = {};
+  if (house && house.length > 1) out.house = house;   // the national line alone repeats the row itself
+  if (sen) out.sen = sen;
+  if (tpp && tpp.length > 1) out.tpp = tpp;
+  return Object.keys(out).length ? out : null;
 }

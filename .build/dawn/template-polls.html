@@ -248,6 +248,7 @@ body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(.poll,.ref-ro
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
 /* a past term's closing election, pinned above its polls: tinted, not a poll, nothing to open */
 .ref-ledger .ref-row,.ref-ledger .ref-row:hover{cursor:default;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.ref-ledger .ref-row.can-open,.ref-ledger .ref-row.can-open:hover{cursor:pointer}
 .ref-ledger .ref-row>th,.ref-ledger .ref-row>td{border-bottom:2px solid var(--rule2)}
 .ref-ledger .ref-row>th{padding-left:8px}
 .ref-name{font:600 15px/1.35 var(--sans);color:var(--ink)}
@@ -1091,21 +1092,23 @@ function rowMarkup(p,colCount,family){
 const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup){
-  const date=fdate(e.date),src=e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
+  const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
+    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+', state and Senate results')}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
+      :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
   if(F==='primary'){
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
-      /* the owner's wording (20 Dec 2026): "… vote. x% informal (y% turnout)", each part left off where the record has none */
-      castText=e.informal!=null?e.informal.toFixed(1)+'% informal'+(e.turnout!=null?' ('+e.turnout.toFixed(1)+'% turnout)':''):e.turnout!=null?e.turnout.toFixed(1)+'% turnout':'',
-      /* sentences joined by full stops, none after the last, as the poll rows' notes end ("6.5% undecided excluded") */
-      tail=[castText?'<span class="ref-cast">'+esc(castText)+'</span>':'',folded.length?esc('Others include '+folded.join(' and ')):''].filter(Boolean),
-      fold=tail.map(t=>'. '+t).join('');
+      /* the owner's wording (20 Dec 2026): "Share of the formal primary vote (x% informal, y% turnout)", each figure
+         left off where the record has none; a further sentence follows a full stop and none ends the note, as the
+         poll rows' notes end ("6.5% undecided excluded") */
+      castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?e.turnout.toFixed(1)+'% turnout':''].filter(Boolean).join(', '),
+      fold=(castText?' <span class="ref-cast">('+esc(castText)+')</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
     cells=ORDER.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
-    }).join('')+`<td class="basis">${readout(`<span class="basis-short">Formal vote${fold}</span><span class="basis-long">Share of the formal first-preference vote${fold}</span>`)}</td>`;
+    }).join('')+`<td class="basis">${readout(`<span class="basis-short">Formal vote${fold}</span><span class="basis-long">Share of the formal primary vote${fold}</span>`)}</td>`;
   }else{
     const v=e.tpp,lnp=v==null?null:Math.round((100-v)*10)/10;
     const pair=v==null?'<b style="--c:var(--mute)">–</b>':compact.matches?`<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--lnp)">${num(lnp)}</b>`
@@ -1113,7 +1116,31 @@ function refTable(e,labels,colCount,colgroup){
     cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
   }
   const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(label)}</span>${F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="ref-row"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr></tbody></table>`;
+  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+}
+/* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
+   the polls' party columns (a party under 4% of a view is "–" there and its share stays in Others); the open
+   facet's view first, the rest folded, as an opened poll reads */
+const DD_YEARS=[1974,1975,1983,1987,2016];
+function refShares(rows,note){
+  const cols=ORDER.filter(k=>k!=='oth').concat(ORDER.includes('oth')?['oth']:[]);let gap=false;
+  const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
+    let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
+    if(v==null){gap=true;return '<td>–</td>'}
+    return `<td>${f1(v)}</td>`}).join('')}</tr>`).join('');
+  return `<div class="scroll"><table class="tb"><thead><tr><th></th>${cols.map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
+    +[gap?'– a party under 4% of that vote, counted in Others':'',note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+}
+function refDetail(e){
+  const L=e.ledger,y=e.year,sec=[];
+  if(L.house)sec.push(['primary','House primary vote by state (%)',refShares(L.house,'')]);
+  if(L.sen)sec.push(['senate','Senate primary vote (%)',refShares(L.sen,[DD_YEARS.includes(y)?'A double dissolution: the whole Senate was elected':'A half-Senate election, with the territories’ senators',L.sen.length<2?'State figures start at 2004 in the site’s records':'',y===2013?'WA’s 2013 Senate election was voided and held again in April 2014; these are the September 2013 figures':''].filter(Boolean).join('. '))]);
+  if(L.tpp)sec.push(['twopp','Two-party preferred by state (%)',`<div class="scroll"><table class="tb"><thead><tr><th></th><th>ALP</th><th>L/NP</th></tr></thead><tbody>${L.tpp.map(r=>`<tr><td>${esc(r.lab)}</td><td>${f1(r.alp)}</td><td>${f1(100-Math.round(r.alp*10)/10)}</td></tr>`).join('')}</tbody></table></div>`]);
+  sec.sort((a,b)=>(a[0]===F?-1:b[0]===F?1:0));
+  const missing=[!L.house?'House primaries by state start at 2004':'',!L.tpp?'two-party figures by state start at 1996':''].filter(Boolean);
+  const src=`<p>${esc((missing.length?missing.join('; ').replace(/^./,c=>c.toUpperCase())+' in the site’s records. ':'')+'From the AEC’s counts, parties grouped as the polls table groups them')}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
+  const [first,...rest]=sec;
+  return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
 }
 function render(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -1274,6 +1301,10 @@ function toggle(li,open){
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};render();});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=electionRef();if(!row||!ref)return;
+  const btn=$('.expand',row),x=row.nextElementSibling,on=btn.getAttribute('aria-expanded')!=='true';
+  if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
+  row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});

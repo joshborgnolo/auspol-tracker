@@ -355,7 +355,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const phFile = path.join(root, "data", "primary-history.json");   // guarded as gen-data reads it: without it, no party is split out of Others
     PD.electionRefs = electionRefs(JSON.parse(fs.readFileSync(path.join(assets, "cycle-source.json"), "utf8")), mainData.cycles,
       fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null,
-      fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null);
+      fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
+      fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null);
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
     const asked = path.join(assets, "oneoffs-source.json");
