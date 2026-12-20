@@ -15,7 +15,8 @@ const out = stamp => {
 };
 
 export function houseName(house) {
-  return house === "EMRS (Tas)" ? "EMRS" : house;
+  // Newspoll-YouGov is the brand Newspoll in its YouGov years: one brand, the firm named on the row (20 Dec 2026)
+  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : house;
 }
 
 export function sampleBase(code) {

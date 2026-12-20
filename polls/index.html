@@ -1301,15 +1301,81 @@ function refillSplitOptions(){
   splitSel.value=SPLIT;
 }
 refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
-function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+/* The pollster filter lists series, not the name strings the rows carry (owner's call, 20 Dec 2026): a series
+   follows methodological continuity, not the name. The same firm under a new name is one entry, under its current
+   name, and its old names still find it in the search; the same brand run by a new firm (Newspoll) is one entry,
+   with the firm that ran it named on each row; a new firm for the same client is its own entry (Fairfax's Nielsen,
+   then Ipsos, then Nine's Resolve); the same firm with a new method is a new entry. On All, each entry carries the
+   years it polled and, where it renamed, the name it went by until when.
+   `of` is every name string the rows file the series under, spellings included; `was` says the former name and the
+   last year it was used. Lineage checked 20 Dec 2026 (task notes in the project's files):
+   - Galaxy Research was bought by YouGov in December 2017 and traded as YouGov Galaxy (Research Live, 12 Dec 2017).
+     YouGov's own online polls (Fifty Acres 2017, self-published from 2023) are another method: their own entry.
+   - ACNielsen and Nielsen are one company; the Fairfax poll was still titled ACNielsen in its August 2010 tables.
+   - AGB took 60% of McNair Anderson in 1980; the rows carry McNair Anderson to 1987 and AGB McNair from 1990.
+   - RedBridge's own polls and its polls with Accent Research are one house (the current term already merges
+     them). The Morgan Gallup Poll is Roy Morgan's. POLIS@ANU is the ANU's own poll.
+   - uComms is not ReachTEL renamed: a separate company that used ReachTEL's technology. Both stay their own.
+   - Ipsos: the Fairfax Ipsos poll was a telephone poll (2014–19); the 2022 AFR and 2025 Daily Mail polls mixed
+     online and telephone interviews; the poll Ipsos publishes itself since the 2025 election is online only. */
+const SERIES=[
+  {name:'Roy Morgan',of:['Morgan','Roy Morgan','Morgan Gallup']},
+  {name:'Roy Morgan (second series)',of:['Morgan (second series)']},
+  {name:'Newspoll',of:['Newspoll','Newspoll-YouGov']},
+  {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','2017']},
+  {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
+  {name:'YouGov Galaxy exit poll',of:['YouGov-Galaxy Exit']},
+  {name:'Dynata exit poll',of:['Dynata Exit']},
+  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','2010']},
+  {name:'AGB McNair',of:['McNair Anderson','AGB McNair'],was:['McNair Anderson','1987']},
+  {name:'RedBridge/Accent',of:['RedBridge Group','RedBridge','Redbridge','RedBridge/Accent'],was:['RedBridge Group','2025']},
+  {name:'Resolve',of:['Resolve Strategic','Resolve']},
+  {name:'Freshwater',of:['Freshwater Strategy','Freshwater']},
+  {name:'ANU',of:['ANU','POLIS@ANU']},
+  {name:'Ipsos (Fairfax)',of:['Ipsos'],to:'2019-12-31'},
+  {name:'Ipsos (online and phone)',of:['Ipsos'],from:'2020-01-01',to:'2025-05-03'},
+  {name:'Ipsos',of:['Ipsos'],from:'2025-05-04'},
+];
+const SERIES_BY=new Map();SERIES.forEach(s=>s.of.forEach(h=>(SERIES_BY.get(h)||SERIES_BY.set(h,[]).get(h)).push(s)));
+/* the series a row belongs to: its own name where no series takes it in */
+function seriesOf(p){
+  const day=String(p.d||'').slice(0,10),hit=(SERIES_BY.get(p.h)||[]).find(s=>(!s.from||day>=s.from)&&(!s.to||day<=s.to));
+  return hit||{name:p.h,of:[p.h]};
+}
+/* who ran a Newspoll: Newspoll's own company to June 2015, then Galaxy (first wave July 2015, The Poll Bludger,
+   20 Jul 2015), YouGov Galaxy once YouGov bought Galaxy (Dec 2017), YouGov from the post-2019 relaunch, and Pyxis
+   Polling & Insights from August 2023 (the last YouGov methodology statement covers fieldwork to 15 July 2023, the
+   first Pyxis one to 1 September 2023). The brand is one entry in the filter; the firm is named on each row. */
+function runBy(p){
+  if(!/^Newspoll($|-YouGov$| \()/.test(p.h||''))return null;
+  const d=String(p.d||'');
+  return d<'2015-07-01'?null:d<'2017-12-11'?'Galaxy':d<'2019-07-01'?'YouGov Galaxy':d<'2023-08-01'?'YouGov':'Pyxis';
+}
+/* "1973–96", "1996–2014", "2017, 2023–26": a gap of more than three years (a term without a poll) breaks the run */
+function yearSpans(years){
+  const ys=[...new Set(years)].sort((a,b)=>a-b),runs=[];
+  for(const y of ys){const r=runs[runs.length-1];if(r&&y-r[1]<=3)r[1]=y;else runs.push([y,y])}
+  return runs.map(([a,b])=>a===b?String(a):a+'–'+(Math.floor(a/100)===Math.floor(b/100)?String(b).slice(2):b)).join(', ');
+}
+function houses(rows){
+  const c=new Map();
+  rows.forEach(p=>{const s=seriesOf(p),e=c.get(s.name)||{s,n:0,years:[],names:new Set()};e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);c.set(s.name,e)});
+  return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
+    const was=e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
+    const note=[CYCLE==='all'?yearSpans(e.years):'',was].filter(Boolean).join('; ');
+    const name=houseName(e.s.name);
+    return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')'];
+  });
+}
 function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
   // A pending history fetch must not clear a still-valid choice; once loaded, no zero-row choices.
   if(cur&&!list.some(([h])=>h===cur)&&CYCLE!=='current'&&!HISTORY.length&&!historyError)list.push([cur,0]);
-  sel.innerHTML=`<option value="">all pollsters</option>`+list.map(([h])=>`<option value="${esc(h)}">${esc(houseName(h))}</option>`).join('');sel.value=cur}
+  sel.innerHTML=`<option value="">all pollsters</option>`+list.map(([h,,label])=>`<option value="${esc(h)}"${label&&label!==houseName(h)?` data-short="${esc(houseName(h))}"`:''}>${esc(label||houseName(h))}</option>`).join('');sel.value=cur}
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
-  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  const series=seriesOf(p);
+  return [p.h,series.name,...series.of,runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1467,11 +1533,13 @@ function seatChart(p){
 function rowMarkup(p,colCount,family){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
-  const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
+  /* the client, and for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row) */
+  const by=runBy(p),client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):''].filter(Boolean).join(' · '),
+    clientTag=client?'<small>'+client+'</small>':'';
   const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
   const shortEff=p.se != null?' (eff. '+Number(p.se).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=(p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff;
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample.trimStart():''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample.trimStart():''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 /* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
@@ -1532,7 +1600,7 @@ function refDetail(e){
 function render(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value);
   const measure0=F==='leaders'?MEASURE:'all';
-  const rows=all.filter(p=>(!house||p.h===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const rows=all.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
   rows.sort(comparePollRows);
   document.body.dataset.f=F;
   const lane=LANES();
@@ -1627,7 +1695,8 @@ const out = stamp => {
 };
 
 function houseName(house) {
-  return house === "EMRS (Tas)" ? "EMRS" : house;
+  // Newspoll-YouGov is the brand Newspoll in its YouGov years: one brand, the firm named on the row (20 Dec 2026)
+  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : house;
 }
 
 function sampleBase(code) {
