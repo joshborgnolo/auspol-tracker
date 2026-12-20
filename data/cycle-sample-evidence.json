@@ -460,13 +460,14 @@
   "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/05/Essential-Report-Disclosure-Statement-03_05_22-Full-Questionnaire.pdf",
   "methodSource": "standalone statement",
   "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
-  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-May-22 27-Apr-22 02-May-22 | National 1,630 | 93% | 1,508 | ±2.5%. The effective sample is not shown because it is larger than the 1,500 sample this row carries; the table's sample is 1,630.",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-May-22 27-Apr-22 02-May-22 | National 1,630 | 93% | 1,508 | ±2.5%.",
   "csv": {
    "wave_date": "2022-05-03",
    "coverage": "Wave-specific questionnaire heading",
    "fieldwork_start": "2022-04-27",
    "fieldwork_end": "2022-05-02"
-  }
+  },
+  "sampleEff": 1508
  },
  "2022|Essential|2022-05-17": {
   "cycle": "2022",

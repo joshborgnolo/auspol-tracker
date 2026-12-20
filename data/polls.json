@@ -55447,7 +55447,7 @@
         "tpp_alp": 47,
         "url": "https://essentialvision.com.au/federal-voting-intention-136",
         "dateStart": "2021-07-28",
-        "sample": 1057
+        "sample": 1098
       },
       {
         "date": "2021-08-07",
@@ -56337,7 +56337,7 @@
         "tpp_alp": 49,
         "url": "https://www.theguardian.com/australia-news/2022/may/03/guardian-essential-poll-labor-maintains-lead-as-major-parties-struggle-to-reach-disengaged-voters",
         "dateStart": "2022-04-27",
-        "sample": 1500,
+        "sample": 1630,
         "sampleBase": "A",
         "published": "2022-05-02"
       },
@@ -57243,7 +57243,8 @@
         "oth": 9,
         "tpp_lnp": 42,
         "tpp_alp": 53,
-        "url": "https://www.theguardian.com/australia-news/2023/may/16/guardian-essential-poll-labor-maintains-large-lead-over-coalition-despite-budget-failing-to-impress-voters"
+        "url": "https://www.theguardian.com/australia-news/2023/may/16/guardian-essential-poll-labor-maintains-large-lead-over-coalition-despite-budget-failing-to-impress-voters",
+        "sample": 1125
       },
       {
         "date": "2023-05-14",
@@ -60451,7 +60452,7 @@
         "tpp_alp": 48,
         "url": "https://www.theguardian.com/australia-news/2025/apr/01/guardian-essential-poll-albaneses-approval-rating-takes-a-hit-but-labor-inches-ahead-of-coalition",
         "dateStart": "2025-03-26",
-        "sample": 1100,
+        "sample": 1144,
         "sampleBase": "A",
         "published": "2025-04-01"
       },
@@ -60680,7 +60681,8 @@
         "oth": 11,
         "tpp_lnp": 47.9,
         "tpp_alp": 52.1,
-        "url": "https://www.theguardian.com/australia-news/2025/apr/29/guardian-essential-poll-labor-leads-coalition-in-final-pre-election-poll-as-duttons-approval-rating-slips-further"
+        "url": "https://www.theguardian.com/australia-news/2025/apr/29/guardian-essential-poll-labor-leads-coalition-in-final-pre-election-poll-as-duttons-approval-rating-slips-further",
+        "sample": 2241
       },
       {
         "date": "2025-04-27",
