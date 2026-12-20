@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP fails to profit from Lib ructions",
+  "date": "2011-05-31",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN",
+  "wordCount": 696,
+  "docref": "news/1378F07F5F259E18",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-31_page-1.pdf",
+  "pdfSha256": "283d659df2372a4d337c3b5d9e115a1be19895d92fb2de131f6957f79f8cf761",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0531%21May%2B31&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=7&docref=news%2F1378F07F5F259E18&hitDocref=news%2F1378F07F5F259E18",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2011-05-31",
+  "captureSha256": "283d659df2372a4d337c3b5d9e115a1be19895d92fb2de131f6957f79f8cf761",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-31_page-1.txt",
+  "bodyTextSha256": "7bcd0ab9371a933fde5f9d46a91ee84c58d01ce130669562e57836e702d74bbf"
+}

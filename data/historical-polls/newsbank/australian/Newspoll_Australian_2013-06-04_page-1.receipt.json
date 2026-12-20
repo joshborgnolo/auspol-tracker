@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/146B4CE81E3A3090",
+  "title": "Both sides buckled on party funding but voters punished Gillard - - EXCLUSIVE",
+  "published": "June 4, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 573,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-06-04_page-1.pdf",
+  "pdfSha256": "f1bf4f31475b17cc7863ca18746300ce0f06600396390eee13fe70e7dbd7a8c3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0604%21June%2B04&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F146B4CE81E3A3090&hitDocref=news%2F146B4CE81E3A3090",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "f1bf4f31475b17cc7863ca18746300ce0f06600396390eee13fe70e7dbd7a8c3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-06-04_page-1.txt",
+  "bodyTextSha256": "3817ace211c40b8f4dab2f98c8a35c6481236d18a42f6ff83afbf80aa97a9652"
+}

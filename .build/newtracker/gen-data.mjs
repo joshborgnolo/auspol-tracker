@@ -11755,6 +11755,12 @@ const CYC_REPORT_LINKS = (() => {
         }
       }
     } catch {}
+    try {
+      for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, "data", "newspoll-newsbank-receipts.json"), "utf8")).waves || []) {
+        add(r.cycle, r.firm, r.fieldworkEnd, `https://auspoltracker.com/${r.pdf}`, r.pdfLabel, r.publisher);
+        add(r.cycle, r.firm, r.fieldworkEnd, r.newsBankUrl, r.newsBankLabel, "NewsBank");
+      }
+    } catch {}
   }
   return out;
 })();

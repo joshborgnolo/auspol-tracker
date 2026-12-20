@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition hits an 11-year high - NEWSPOLL GILLARD CRASHES TO NEAR-RECORD LOW - - EXCLUSIVE",
+  "date": "2012-05-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 844,
+  "docref": "news/13E7A934023C9220",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-01_page-1.pdf",
+  "pdfSha256": "748c47982ed802652e42fb5f898de229b8bf7f83ffe42a4891b51966be218bba",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0501%21May%2B01&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13E7A934023C9220&hitDocref=news%2F13E7A934023C9220",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-05-01",
+  "captureSha256": "748c47982ed802652e42fb5f898de229b8bf7f83ffe42a4891b51966be218bba",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-01_page-1.txt",
+  "bodyTextSha256": "9cc54e8a0d5db3fd22a5c82001678cd34e5ce10cade25db6b33c30242a9921f9"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/141CB8A72837AB68",
+  "title": "Abbott bashing fails to lift ALP - - EXCLUSIVE",
+  "published": "October 9, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 706,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-09_page-1.pdf",
+  "pdfSha256": "7fdc497da01657d9c3efaf8d81117889b12f503e30de3e6663bfe605041e2226",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1009%21October%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F141CB8A72837AB68&hitDocref=news%2F141CB8A72837AB68",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "7fdc497da01657d9c3efaf8d81117889b12f503e30de3e6663bfe605041e2226",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-09_page-1.txt",
+  "bodyTextSha256": "8703fc8e2dca0945b1507f6fb98cfcbe9c1a8f7cbd0d6b58ac7a6cb6bcd15300"
+}

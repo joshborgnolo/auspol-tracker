@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor staring at landslide defeat - NEWSPOLL WEEK OF `SELF-INDULGENT' INFIGHTING SENDS GILLARD'S POPULARITY PLUNGING - - EXCLUSIVE",
+  "date": "2013-03-26",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 914,
+  "docref": "news/1454141C43C83360",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-26_page-1.pdf",
+  "pdfSha256": "af6fccad3e158073b9cee0b00dac42880ba7375e705ca8c9abdfc3e2a5470b33",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0326%21March%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1454141C43C83360&hitDocref=news%2F1454141C43C83360",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2013-03-26",
+  "captureSha256": "af6fccad3e158073b9cee0b00dac42880ba7375e705ca8c9abdfc3e2a5470b33",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-26_page-1.txt",
+  "bodyTextSha256": "b294003666d3211dde731d94f8d102ebf78d9512566c9a5ab0942a38049628d5"
+}

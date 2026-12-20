@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Giveaway fails to give ALP a bounce - NEWSPOLL",
+  "date": "2012-06-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 782,
+  "docref": "news/13F59C5D4C01FD68",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-12_page-1.pdf",
+  "pdfSha256": "cc5a85e0f1759388512223a756bb0b6a6e7879ede991c52ba51db50e59ba48bf",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0612%21June%2B12&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13F59C5D4C01FD68&hitDocref=news%2F13F59C5D4C01FD68",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-06-12",
+  "captureSha256": "cc5a85e0f1759388512223a756bb0b6a6e7879ede991c52ba51db50e59ba48bf",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-12_page-1.txt",
+  "bodyTextSha256": "306886eec31c6a5ed5bd6fca2b29e5289558dc95415b730aa15f1875f26da524"
+}

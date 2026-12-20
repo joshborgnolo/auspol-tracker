@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Globetrotting Gillard overtakes Abbott but no bounce for Labor - - EXCLUSIVE",
+  "date": "2011-11-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 585,
+  "docref": "news/13B29716433C8590",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-11-22_page-1.pdf",
+  "pdfSha256": "ebf35151921dcc3579e8688d5ca7cc5ae7e97f86066309a201bb9f34aed02d63",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A1122%21November%2B22&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13B29716433C8590&hitDocref=news%2F13B29716433C8590",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2011-11-22",
+  "captureSha256": "ebf35151921dcc3579e8688d5ca7cc5ae7e97f86066309a201bb9f34aed02d63",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-11-22_page-1.txt",
+  "bodyTextSha256": "5df6058d08e00b22f1b9730ddb3add3494718d3031d62d52f276f6b822ee24c2"
+}

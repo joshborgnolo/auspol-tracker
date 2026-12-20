@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard back to rock-bottom",
+  "date": "2011-08-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 659,
+  "docref": "news/13949D6DE0C96308",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-08-23_page-1.pdf",
+  "pdfSha256": "0c9ec08debba1001e6163fb241567d4753ddd505094c30ebfcdbce1a8cd6eea7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0823%21August%2B23&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13949D6DE0C96308&hitDocref=news%2F13949D6DE0C96308",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2011-08-23",
+  "captureSha256": "0c9ec08debba1001e6163fb241567d4753ddd505094c30ebfcdbce1a8cd6eea7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-08-23_page-1.txt",
+  "bodyTextSha256": "c0d6018302945c5f2f22df1043e887c0727affebda605ee4867719638387fb34"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14283ECF7B366E98",
+  "title": "Voters turn off Abbott as character attacks bite - - EXCLUSIVE",
+  "published": "November 13, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 499,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-11-13_page-1.pdf",
+  "pdfSha256": "0148c4a9f3388d52056d5c1b0f94f9977511a5ddb9aa67b22c59dcbe6c93fafd",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1113%21November%2B13&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F14283ECF7B366E98&hitDocref=news%2F14283ECF7B366E98",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "0148c4a9f3388d52056d5c1b0f94f9977511a5ddb9aa67b22c59dcbe6c93fafd",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-11-13_page-1.txt",
+  "bodyTextSha256": "477c9d9c1a87ded2c61cbdce013c297c6affd5845bdfaec591ae38294b60aa3d"
+}

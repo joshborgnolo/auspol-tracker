@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13C9AA8A41785F90",
+  "title": "PM, Labor flatlining with voters - NEWSPOLL NO LOVE FOR EITHER LEADER",
+  "published": "January 31, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN",
+  "wordCount": 747,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-01-31_page-1.pdf",
+  "pdfSha256": "8296d4a5385376ed11d638b5bcec1cd4022d9bc8a75727873563c30a95342187",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0131%21January%2B31&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13C9AA8A41785F90&hitDocref=news%2F13C9AA8A41785F90",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "8296d4a5385376ed11d638b5bcec1cd4022d9bc8a75727873563c30a95342187",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-01-31_page-1.txt",
+  "bodyTextSha256": "5a1c935373c23236b2614544fbdb86cabaf7c5cbc2eb28583d6bc22275f36141"
+}

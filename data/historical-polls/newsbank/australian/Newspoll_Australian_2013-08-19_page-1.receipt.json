@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/148457D7130F45C0",
+  "title": "Rudd support sinks to record low - NEWSPOLL COALITION EXTENDS LEAD AS LABOR PRIMARY VOTE FALLS TO 34PC - - EXCLUSIVE",
+  "published": "August 19, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 647,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-19_page-1.pdf",
+  "pdfSha256": "736a8d9d44e6fc53b1c3db3f84b6cbaa4310328abf5818d9e6de362482256207",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0819%21August%2B19&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F148457D7130F45C0&hitDocref=news%2F148457D7130F45C0",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "736a8d9d44e6fc53b1c3db3f84b6cbaa4310328abf5818d9e6de362482256207",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-19_page-1.txt",
+  "bodyTextSha256": "6e5b2ef2ae417b9a33cb85f213064beba2f56e0a27b615e4ef29ed2883d946f5"
+}

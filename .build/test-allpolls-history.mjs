@@ -216,7 +216,7 @@ const leader = mapped2010.find((p) => p.h === "Newspoll" && p.d === "2013-09-05"
 const leaderPoll = cycleSource["2010"].polls.find((p) => p.firm === "Newspoll" && p.date === "2013-09-05");
 assert(leader && leaderPoll, "the exact historical leadership/poll wave exists");
 assert.equal(leader.c, leaderPoll.client, "leadership inherits the matching wave's client");
-assert(leader.links.some((l) => l.href === (leaderPoll.releaseUrl || leaderPoll.url)), "leadership retains the primary wave's release evidence");
+assert(leader.links.some((l) => l.href === (leaderPoll.url || leaderPoll.releaseUrl)), "leadership retains the primary wave's release evidence");
 // One survey, one sample: the leadership questions were put to the same respondents
 // as the voting intention, so the row reads that wave's stated sample (and says so by
 // carrying the wave's key); a facet that states its own sample keeps it.
@@ -391,6 +391,10 @@ try {
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.deepEqual(await page.evaluate(() => ({ house: document.querySelector("#house").value, sort: document.querySelector("#sort").value, query: document.querySelector("#q").value })), { house: "YouGov", sort: "publication", query: "YouGov" }, "choosing an election keeps the pollster, date basis and search");
+  await page.waitForFunction(() => {
+    const rows = [...document.querySelectorAll("tr.poll .expand")];
+    return rows.length > 0 && rows.every((el) => el.textContent === "YouGov");
+  });
   assert(await page.$$eval("tr.poll .expand", (els) => els.length > 0 && els.every((el) => el.textContent === "YouGov")), "the 2022–25 rows are still filtered to YouGov");
   assert(await page.$eval("#list table:not(.ref-ledger) .headings", (el) => el.textContent.includes("Published")), "publication remains the column's date basis after the cycle change");
   await page.select("#sort", "fieldwork");

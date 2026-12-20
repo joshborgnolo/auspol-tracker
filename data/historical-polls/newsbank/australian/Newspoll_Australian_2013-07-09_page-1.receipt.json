@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1476B4D4E8168320",
+  "title": "Election race neck-and-neck as Rudd streaks away from Abbott - - EXCLUSIVE",
+  "published": "July 9, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 617,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-09_page-1.pdf",
+  "pdfSha256": "2b5b56a9bfe4d5eea9ceafaf4dd5edf0bf384e1c73f8180621af392ffce6d062",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0709%21July%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1476B4D4E8168320&hitDocref=news%2F1476B4D4E8168320",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "2b5b56a9bfe4d5eea9ceafaf4dd5edf0bf384e1c73f8180621af392ffce6d062",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-09_page-1.txt",
+  "bodyTextSha256": "17db01f2e693bd0de96d82d8a690fd65c901f39278785efc458c83a3422cab4a"
+}

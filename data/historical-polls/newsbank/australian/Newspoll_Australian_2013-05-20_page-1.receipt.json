@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14663ACACBA2DDD8",
+  "title": "Labor base rejects Swan budget - EXCLUSIVE ALP VOTE REFUSES TO BUDGE",
+  "published": "May 20, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 637,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-20_page-1.pdf",
+  "pdfSha256": "15a6a5b70e8b81767fc5262afea926cada79ba3a57e90fecfdb2e46cfadb00f8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0520%21May%2B20&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F14663ACACBA2DDD8&hitDocref=news%2F14663ACACBA2DDD8",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "15a6a5b70e8b81767fc5262afea926cada79ba3a57e90fecfdb2e46cfadb00f8",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-20_page-1.txt",
+  "bodyTextSha256": "3290664a1e4f06d75621f012eea0c2fe7890e7f86075ebf896a22227a07577dd"
+}

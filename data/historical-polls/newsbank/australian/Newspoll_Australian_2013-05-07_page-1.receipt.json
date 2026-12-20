@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor fails to convert widespread support for NDIS to ballot box - EXCLUSIVE",
+  "date": "2013-05-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 481,
+  "docref": "news/146213BCB3D10F78",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-07_page-1.pdf",
+  "pdfSha256": "c39178ecd1f45e06034514ef71a1a7d2599e3255560df56a730320aec83ab03d",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0507%21May%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F146213BCB3D10F78&hitDocref=news%2F146213BCB3D10F78",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2013-05-07",
+  "captureSha256": "c39178ecd1f45e06034514ef71a1a7d2599e3255560df56a730320aec83ab03d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-07_page-1.txt",
+  "bodyTextSha256": "048067dd891e7cd5cc479ebaa4fac911c209d886fe977f1fa020b26db3f94df7"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13D78153041209B8",
+  "title": "Swan's billionaire-bashing fails to stop Labor fall but PM wins reprieve - - EXCLUSIVE",
+  "published": "March 13, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 1017,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-13_page-1.pdf",
+  "pdfSha256": "db96ec525987f6ab90ea8397a8ef8086c95c1cdb97b2fbf846b4caa650970ed3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0313%21March%2B13&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13D78153041209B8&hitDocref=news%2F13D78153041209B8",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "db96ec525987f6ab90ea8397a8ef8086c95c1cdb97b2fbf846b4caa650970ed3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-13_page-1.txt",
+  "bodyTextSha256": "62de38db173d3aec886ed54fe43352133c34195103476e1628235a015ade7663"
+}

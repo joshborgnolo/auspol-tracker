@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/147F9B3933270FF0",
+  "title": "Underdog PM, ALP fade with the voters - - EXCLUSIVE",
+  "published": "August 5, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 544,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-05_page-1.pdf",
+  "pdfSha256": "7bdb187b74f149c4d64637685b34736d22eef4f552582c49014f7c26770a8ea3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0805%21August%2B05&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F147F9B3933270FF0&hitDocref=news%2F147F9B3933270FF0",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "7bdb187b74f149c4d64637685b34736d22eef4f552582c49014f7c26770a8ea3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-05_page-1.txt",
+  "bodyTextSha256": "cc1ae4f7feab965c89b0be215bcad72fd3489455ebc5fc6b6984590fc8a4dec3"
+}

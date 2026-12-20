@@ -1,0 +1,321 @@
+[
+  {
+    "end": "2012-01-29",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-01-31_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-01-31_page-1.receipt.json",
+    "published": "2012-01-31",
+    "docref": "news/13C9AA8A41785F90",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0131%21January%2B31&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13C9AA8A41785F90&hitDocref=news%2F13C9AA8A41785F90",
+    "evidence": "‘PM, Labor flatlining with voters - NEWSPOLL NO LOVE FOR EITHER LEADER’, January 31, 2012: ‘The first Newspoll survey of the year, conducted exclusively for The Australian last weekend’; the PDF table prints ‘2012 Jan 27-29’, Labor 46 and Coalition 54 on 2PP, with primary votes Labor 30 and Coalition 45 in the body.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-02-12",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-14_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-14_page-1.receipt.json",
+    "published": "2012-02-14",
+    "docref": "news/13CE443E56789810",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0214%21February%2B14&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13CE443E56789810&hitDocref=news%2F13CE443E56789810",
+    "evidence": "‘Abbott back in lead as Labor splits grow’, February 14, 2012: ‘According to the Newspoll survey, taken exclusively for The Australian last weekend, Labor's primary vote went from 30 per cent to 32 per cent and the Coalition's from 45 per cent to 46 per cent’; the same body reports a 55-45 Coalition lead and the PDF table names Feb 10-12.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-02-26",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0227%21February%2B27&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13D2905AF5A26090&hitDocref=news%2F13D2905AF5A26090",
+    "docref": "news/13D2905AF5A26090",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-27_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-27_page-1.receipt.json",
+    "published": "2012-02-27",
+    "evidence": "NewsBank PDF \"ALP up, PM down -- but the Coalition still heading for landslide - EXCLUSIVE\", Date: February 27, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-03-11",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-13_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-13_page-1.receipt.json",
+    "published": "2012-03-13",
+    "docref": "news/13D78153041209B8",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0313%21March%2B13&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13D78153041209B8&hitDocref=news%2F13D78153041209B8",
+    "evidence": "‘Swan's billionaire-bashing fails to stop Labor fall but PM wins reprieve’, March 13, 2012: ‘The Newspoll was conducted exclusively for The Australian between Friday and Sunday’; its table prints Mar 9-11, Labor 31, Coalition 43, Greens 12 and 2PP 47-53, and the methodology text says 1,153 interviews.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-03-25",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-27_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-27_page-1.receipt.json",
+    "published": "2012-03-27",
+    "docref": "news/13DC206301BFE040",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0327%21March%2B27&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13DC206301BFE040&hitDocref=news%2F13DC206301BFE040",
+    "evidence": "‘Federal Labor vote near Qld lows - EXCLUSIVE’, March 27, 2012: the Newspoll was ‘conducted exclusively for The Australian over the weekend’ among ‘925 respondents’; its table prints March 23-25, Labor 28, Coalition 47, Greens 11 and 2PP Labor 43, Coalition 57.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-04-15",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-04-17_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-04-17_page-1.receipt.json",
+    "published": "2012-04-17",
+    "docref": "news/13E32E448C7A7D10",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0417%21April%2B17&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13E32E448C7A7D10&hitDocref=news%2F13E32E448C7A7D10",
+    "evidence": "‘It's a matter of trust for Gillard as Labor support flatlines’, April 17, 2012: ‘According to the latest Newspoll survey, conducted exclusively for The Australian last weekend’; the body reports Labor 29, Coalition 48, Greens 12 and the Coalition's 56-44 2PP lead.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-04-22",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-04-22. The matching NewsBank Australian-source query for April 24 returned ‘0 Results’, so no wave, article date or PDF can be supported for this listed end date."
+  },
+  {
+    "end": "2012-04-29",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0501%21May%2B01&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13E7A934023C9220&hitDocref=news%2F13E7A934023C9220",
+    "docref": "news/13E7A934023C9220",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-01_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-01_page-1.receipt.json",
+    "published": "2012-05-01",
+    "evidence": "NewsBank PDF \"Coalition hits an 11-year high - NEWSPOLL GILLARD CRASHES TO NEAR-RECORD LOW - - EXCLUSIVE\", Date: May 1, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-05-06",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-05-06. NewsBank's May 8 results contain commentary only, explicitly saying ‘Newspoll a week ago put its primary vote at 27 per cent’, which refers to the April 27-29 wave and not a new wave ending May 6."
+  },
+  {
+    "end": "2012-05-13",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-15_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-15_page-1.receipt.json",
+    "published": "2012-05-15",
+    "docref": "news/13EC4609C588BF80",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0515%21May%2B15&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13EC4609C588BF80&hitDocref=news%2F13EC4609C588BF80",
+    "evidence": "‘Swan's class war lifts Labor base vote’, May 15, 2012: the latest Newspoll was taken ‘last weekend’ and was ‘the first major poll conducted entirely after last Tuesday's budget’, with Labor 30, Coalition 45 and 2PP 55-45 to the Coalition. Source anomaly: the PDF table's current-column heading reads ‘Mar 11-13’, despite this post-budget body, the previous-column April 27-29 label and the May 11-13 metadata; the stored fieldwork dates were not changed.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-05-27",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-29_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-29_page-1.receipt.json",
+    "published": "2012-05-29",
+    "docref": "news/13F0FF91EA566100",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0529%21May%2B29&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13F0FF91EA566100&hitDocref=news%2F13F0FF91EA566100",
+    "evidence": "‘Voters unhappy with Abbott as PM steadies ship’, May 29, 2012: the table prints May 25-27, Labor 32, Coalition 46, Greens 12 and 2PP Labor 46, Coalition 54, matching the latest Newspoll conducted at the weekend for The Australian.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-06-03",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-06-03. The two June 5 NewsBank hits are commentary on the preceding poll cycle, not a release or fieldwork window ending June 3."
+  },
+  {
+    "end": "2012-06-10",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0612%21June%2B12&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13F59C5D4C01FD68&hitDocref=news%2F13F59C5D4C01FD68",
+    "docref": "news/13F59C5D4C01FD68",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-12_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-12_page-1.receipt.json",
+    "published": "2012-06-12",
+    "evidence": "NewsBank PDF \"Giveaway fails to give ALP a bounce - NEWSPOLL\", Date: June 12, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-06-17",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-06-17. The matching NewsBank Australian-source query for June 19 returned ‘0 Results’, so there is no primary article or date evidence for this listed date."
+  },
+  {
+    "end": "2012-06-24",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0625%21June%2B25&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13F9CA6BCCEEA758&hitDocref=news%2F13F9CA6BCCEEA758",
+    "docref": "news/13F9CA6BCCEEA758",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-25_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-25_page-1.receipt.json",
+    "published": "2012-06-25",
+    "evidence": "NewsBank PDF \"ALP still down, two years after Rudd hit - NEWSPOLL\", Date: June 25, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-07-08",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0710%21July%2B10&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13FEBA676EA2A4F8&hitDocref=news%2F13FEBA676EA2A4F8",
+    "docref": "news/13FEBA676EA2A4F8",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-10_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-10_page-1.receipt.json",
+    "published": "2012-07-10",
+    "evidence": "NewsBank PDF \"Life under new levy fails to land a blow on Abbott's ratings - - EXCLUSIVE\", Date: July 10, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-07-15",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-07-15. NewsBank's lone July 17 hit is Strewth reprint/commentary (‘Could the real reason for the great Labor-Greens split be culinary rather than political?’), not a poll-release report for a July 15 wave."
+  },
+  {
+    "end": "2012-07-22",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0724%21July%2B24&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F140357EA61F3D948&hitDocref=news%2F140357EA61F3D948",
+    "docref": "news/140357EA61F3D948",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-24_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-24_page-1.receipt.json",
+    "published": "2012-07-24",
+    "evidence": "NewsBank PDF \"Cash handouts and attacks on Greens fail to stop Labor vote slump - - EXCLUSIVE\", Date: July 24, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-07-29",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-07-29. NewsBank's lone July 31 hit is Barry Cohen commentary citing a 28 per cent primary vote from the preceding July 20-22 wave, not evidence of a July 29 wave."
+  },
+  {
+    "end": "2012-08-05",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0807%21August%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1407F62BAB1524F0&hitDocref=news%2F1407F62BAB1524F0",
+    "docref": "news/1407F62BAB1524F0",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-07_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-07_page-1.receipt.json",
+    "published": "2012-08-07",
+    "evidence": "NewsBank PDF \"Labor hits six-month high but voters unconvinced by both leaders - - EXCLUSIVE\", Date: August 7, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-08-19",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0821%21August%2B21&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F140C93EAC6F16F70&hitDocref=news%2F140C93EAC6F16F70",
+    "docref": "news/140C93EAC6F16F70",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-21_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-21_page-1.receipt.json",
+    "published": "2012-08-21",
+    "evidence": "NewsBank PDF \"Bounce for Labor narrows the gap - NEWSPOLL: PM, ABBOTT TIED - - EXCLUSIVE\", Date: August 21, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-08-26",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a federal Newspoll row ending 2012-08-26. The August 28 NewsBank results concern NSW/Victorian state polling, the Black Dog Index or commentary referring to the most recent federal poll; none identifies a federal release covering August 26."
+  },
+  {
+    "end": "2012-09-02",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0904%21September%2B04&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F141152FFA54C4378&hitDocref=news%2F141152FFA54C4378",
+    "docref": "news/141152FFA54C4378",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-04_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-04_page-1.receipt.json",
+    "published": "2012-09-04",
+    "evidence": "NewsBank PDF \"Labor momentum stalls as support for Greens hits three-year low\", Date: September 4, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-09-09",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-09-09. NewsBank's September 11 hits are Greens/state-poll commentary referring to the earlier September poll cycle, with no reported new fieldwork or release for September 9."
+  },
+  {
+    "end": "2012-09-16",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0917%21September%2B17&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F14159C15146DFB00&hitDocref=news%2F14159C15146DFB00",
+    "docref": "news/14159C15146DFB00",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-17_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-17_page-1.receipt.json",
+    "published": "2012-09-17",
+    "evidence": "NewsBank PDF \"Gillard climbs back in the game - NEWSPOLL: PARTIES LEVEL AFTER PREFERENCES\", Date: September 17, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-10-07",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-09_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-09_page-1.receipt.json",
+    "published": "2012-10-09",
+    "docref": "news/141CB8A72837AB68",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1009%21October%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F141CB8A72837AB68&hitDocref=news%2F141CB8A72837AB68",
+    "evidence": "‘Abbott bashing fails to lift ALP - - EXCLUSIVE’, October 9, 2012: ‘According to the latest Newspoll survey, conducted exclusively for The Australian on the weekend’; Labor fell three points to 33, the Coalition rose four to 45 and its 2PP lead was 54-46.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-10-21",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-10-21. The matching NewsBank Australian-source query for October 23 returned ‘0 Results’, so no primary report or publication date is supported."
+  },
+  {
+    "end": "2012-10-28",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1029%21October%2B29&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F14234CB90974BEF0&hitDocref=news%2F14234CB90974BEF0",
+    "docref": "news/14234CB90974BEF0",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-29_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-29_page-1.receipt.json",
+    "published": "2012-10-29",
+    "evidence": "NewsBank PDF \"ALP vote rises after war on misogyny\", Date: October 29, 2012. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2012-11-04",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-11-04. The two November 6 NewsBank hits are duplicates of Dennis Glover's Maxine McKew book commentary, not poll-release evidence for November 4."
+  },
+  {
+    "end": "2012-11-11",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-11-13_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-11-13_page-1.receipt.json",
+    "published": "2012-11-13",
+    "docref": "news/14283ECF7B366E98",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1113%21November%2B13&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F14283ECF7B366E98&hitDocref=news%2F14283ECF7B366E98",
+    "evidence": "‘Voters turn off Abbott as character attacks bite - - EXCLUSIVE’, November 13, 2012: ‘According to the latest News-poll survey, conducted exclusively for The Australian at the weekend’; the Coalition rose to 43 from 41, Labor was steady at 36 and the Coalition led 51-49 on 2PP.",
+    "unresolved": null
+  },
+  {
+    "end": "2012-11-18",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-11-18. The matching NewsBank Australian-source query for November 20 returned ‘0 Results’, leaving no article, date or PDF evidence for this listed date."
+  },
+  {
+    "end": "2012-12-09",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-12-11_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-12-11_page-1.receipt.json",
+    "published": "2012-12-11",
+    "docref": "news/14319E97F8A4F230",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1211%21December%2B11&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F14319E97F8A4F230&hitDocref=news%2F14319E97F8A4F230",
+    "evidence": "‘Labor ends year behind as run stalls - NEWSPOLL VOTERS UNMOVED OVER 2012’, December 11, 2012: the last Newspoll of the year was ‘conducted exclusively for The Australian at the weekend’; Labor fell four points to 32, the Coalition rose three to 46 and led 54-46 on 2PP.",
+    "unresolved": "Article identity and displayed publication date are verified, but the fresh Download export has SHA-256 6338e665dfb5fa25cacd4cf272cc77a683be5cc29e4c11bacc1328b849972d53 while the pre-existing PDF is 18f53c68d8a7236f2c0c6909a8b0df9bb8e542a2a4542daf97390b2c96095708. The non-identical existing PDF and its original receipt were preserved; the fresh export was read but not substituted."
+  },
+  {
+    "end": "2012-12-16",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "",
+    "unresolved": "Neither cited source has a Newspoll row ending 2012-12-16. NewsBank's lone December 18 result is a Letters to the Editor item, not a new poll report or evidence of fieldwork ending December 16."
+  }
+]

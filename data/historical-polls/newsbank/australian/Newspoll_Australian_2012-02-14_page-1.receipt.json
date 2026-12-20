@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13CE443E56789810",
+  "title": "Abbott back in lead as Labor splits grow - - EXCLUSIVE",
+  "published": "February 14, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 678,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-14_page-1.pdf",
+  "pdfSha256": "e9847c6dd0da00d7c048fc4c79d3f278e258c49d6497f5c9cc3ab2be1b2e25bb",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0214%21February%2B14&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13CE443E56789810&hitDocref=news%2F13CE443E56789810",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "e9847c6dd0da00d7c048fc4c79d3f278e258c49d6497f5c9cc3ab2be1b2e25bb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-14_page-1.txt",
+  "bodyTextSha256": "49246cfce39e4e64388845b45687a755ff26d6d28aaf51c8d092532b5ceeed6f"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Call for broadband costs undermines Gillard support",
+  "date": "2010-11-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 559,
+  "docref": "news/133A9E0425BF1DD0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-23_page-1.pdf",
+  "pdfSha256": "03577b18bb77d7be92655a827493a12edec9ddcbdc96491f5c88081eca1024a5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2010%212010%2Fmody%3A1123%21November%2B23&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=6&docref=news%2F133A9E0425BF1DD0&hitDocref=news%2F133A9E0425BF1DD0",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2010-11-23",
+  "captureSha256": "03577b18bb77d7be92655a827493a12edec9ddcbdc96491f5c88081eca1024a5",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-23_page-1.txt",
+  "bodyTextSha256": "8904acdac54a82a259e976dca035d053dbd1ae0f4d87aa5b3de81de87957ee16"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor hits six-month high but voters unconvinced by both leaders - - EXCLUSIVE",
+  "date": "2012-08-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 652,
+  "docref": "news/1407F62BAB1524F0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-07_page-1.pdf",
+  "pdfSha256": "450aa7cc1afca91f8255bed3700dd30a7eaba23e5d3efa6e85f9c0e9e48f0c75",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0807%21August%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1407F62BAB1524F0&hitDocref=news%2F1407F62BAB1524F0",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-08-07",
+  "captureSha256": "450aa7cc1afca91f8255bed3700dd30a7eaba23e5d3efa6e85f9c0e9e48f0c75",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-07_page-1.txt",
+  "bodyTextSha256": "d9fae5db130f143b7567e9cd15af4b6ea5a9dfdc2b8e548346b0c4dbbe1672ec"
+}

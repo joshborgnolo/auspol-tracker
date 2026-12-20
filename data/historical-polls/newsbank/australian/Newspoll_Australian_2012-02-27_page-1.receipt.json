@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP up, PM down -- but the Coalition still heading for landslide - EXCLUSIVE",
+  "date": "2012-02-27",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 595,
+  "docref": "news/13D2905AF5A26090",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-27_page-1.pdf",
+  "pdfSha256": "173162d0ebc0da495b608fd20461cbc1ea31ec9d041aa0fcaa18a06e1fe7b582",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0227%21February%2B27&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13D2905AF5A26090&hitDocref=news%2F13D2905AF5A26090",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-02-27",
+  "captureSha256": "173162d0ebc0da495b608fd20461cbc1ea31ec9d041aa0fcaa18a06e1fe7b582",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-02-27_page-1.txt",
+  "bodyTextSha256": "34a2525db3e4aeb3c103c313b1de3386f3534b0378be51274e7110f352f76cad"
+}

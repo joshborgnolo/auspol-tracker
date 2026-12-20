@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13DC206301BFE040",
+  "title": "Federal Labor vote near Qld lows - EXCLUSIVE",
+  "published": "March 27, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 688,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-27_page-1.pdf",
+  "pdfSha256": "efa479becc76a0d43ddfa90b2324126210ce50b0a51d28de40b1dbd85913a4ba",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0327%21March%2B27&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13DC206301BFE040&hitDocref=news%2F13DC206301BFE040",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "efa479becc76a0d43ddfa90b2324126210ce50b0a51d28de40b1dbd85913a4ba",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-03-27_page-1.txt",
+  "bodyTextSha256": "6e4d9a6f82d1cd601de0f83fe075d78e6b1136a60dece1c10efaef116f38a315"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP still down, two years after Rudd hit - NEWSPOLL",
+  "date": "2012-06-25",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 1252,
+  "docref": "news/13F9CA6BCCEEA758",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-25_page-1.pdf",
+  "pdfSha256": "9c61b3b1b792aaf005a59134d232a1f670bb55bb034a6a0f0b5cff9863bf8194",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0625%21June%2B25&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13F9CA6BCCEEA758&hitDocref=news%2F13F9CA6BCCEEA758",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-06-25",
+  "captureSha256": "9c61b3b1b792aaf005a59134d232a1f670bb55bb034a6a0f0b5cff9863bf8194",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-06-25_page-1.txt",
+  "bodyTextSha256": "f8765f0ae74f34e08618a846932330dcbeaabc4c2a7bf53720440ad8b8a1ab4e"
+}

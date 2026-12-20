@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1488D64369F9A2D0",
+  "title": "Abbott overtakes Rudd as voters' favoured leader as Labor sinks to 33pc - EXCLUSIVE",
+  "published": "September 2, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 554,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-02_page-1.pdf",
+  "pdfSha256": "bdf5becfcf7c042a80037e4de0773fa9dd28f70173fd32e3c9b17ef061b592f8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0902%21September%2B02&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1488D64369F9A2D0&hitDocref=news%2F1488D64369F9A2D0",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "bdf5becfcf7c042a80037e4de0773fa9dd28f70173fd32e3c9b17ef061b592f8",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-02_page-1.txt",
+  "bodyTextSha256": "61d643ea378d952863a986f6b5e4b80529c07fe210479334dbd694be7eb37b6f"
+}

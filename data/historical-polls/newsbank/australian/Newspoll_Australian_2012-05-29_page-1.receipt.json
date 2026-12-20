@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13F0FF91EA566100",
+  "title": "Voters unhappy with Abbott as PM steadies ship",
+  "published": "May 29, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 720,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-29_page-1.pdf",
+  "pdfSha256": "97e7257e8cf1b43d5070ab5fd50b80ed483ccd632c1df849e3074e0a0057208b",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0529%21May%2B29&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13F0FF91EA566100&hitDocref=news%2F13F0FF91EA566100",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "97e7257e8cf1b43d5070ab5fd50b80ed483ccd632c1df849e3074e0a0057208b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-29_page-1.txt",
+  "bodyTextSha256": "99ba2bddde0f21d73ebf2e9a30178c11aa3c084b40e4eb118d70935bc012da1f"
+}

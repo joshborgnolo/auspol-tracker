@@ -36,7 +36,7 @@ on run argv
       set tabRef to active tab of w
     else
       set w to front window
-      set tabRef to make new tab at end of tabs of w with properties {URL:theUrl}
+      set tabRef to make new tab at end of tabs of window id (id of w) with properties {URL:theUrl}
     end if
     set waited to 0
     repeat while waited < 25

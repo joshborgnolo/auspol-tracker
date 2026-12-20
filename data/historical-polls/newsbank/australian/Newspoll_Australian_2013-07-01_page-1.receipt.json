@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/147411F3FB7BEBA8",
+  "title": "Labor out of the doldrums as Rudd picks up where he left off",
+  "published": "July 1, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 613,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-01_page-1.pdf",
+  "pdfSha256": "127b8524be63f42ad186e92ef9bc1bb5c011960c1e86aa4ac67db3726fc0e178",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0701%21July%2B01&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F147411F3FB7BEBA8&hitDocref=news%2F147411F3FB7BEBA8",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "127b8524be63f42ad186e92ef9bc1bb5c011960c1e86aa4ac67db3726fc0e178",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-01_page-1.txt",
+  "bodyTextSha256": "866afdc09e7592ef14ffa910662e728d7163a4470fe610afce6c1a1e27afd539"
+}

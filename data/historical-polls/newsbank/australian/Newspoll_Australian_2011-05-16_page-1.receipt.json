@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard's standing worse than Rudd's as voters give budget thumbs down",
+  "date": "2011-05-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "3 - All-round Metro",
+  "author": "Dennis Shanahan",
+  "wordCount": 841,
+  "docref": "news/137415B5A8703FC8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-16_page-1.pdf",
+  "pdfSha256": "0aa69fb69073b2943c2cd46a10025c46879ab99e2a4be5064bac34487cda341e",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0516%21May%2B16&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F137415B5A8703FC8&hitDocref=news%2F137415B5A8703FC8",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2011-05-16",
+  "captureSha256": "0aa69fb69073b2943c2cd46a10025c46879ab99e2a4be5064bac34487cda341e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-16_page-1.txt",
+  "bodyTextSha256": "3ea64752fce96245b115ecb69009b32e6c3247334c1886a2d79306a0ad1a2770"
+}

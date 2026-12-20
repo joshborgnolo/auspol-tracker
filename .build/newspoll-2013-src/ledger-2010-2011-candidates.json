@@ -1,0 +1,74 @@
+[
+  {
+    "end": "2010-10-24",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-26_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-26_page-1.receipt.json",
+    "published": "2010-10-26",
+    "docref": "news/13317EE820E6E9A0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2010%212010%2Fmody%3A1026%21October%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13317EE820E6E9A0&hitDocref=news%2F13317EE820E6E9A0",
+    "evidence": "NewsBank web text for 'Labor support in the bush dries up as Murray anger runs deep' says: 'The Newspoll was based on 1150 interviews'; its printed table is headed 'Oct 8-10 ... Oct 22-24' and reports Labor 48/Coalition 52. Metadata displayed October 26, 2010."
+  },
+  {
+    "end": "2010-11-07",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-09_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-09_page-1.receipt.json",
+    "published": "2010-11-09",
+    "docref": "news/1336011CF7EEB9C0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2010%212010%2Fmody%3A1109%21November%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1336011CF7EEB9C0&hitDocref=news%2F1336011CF7EEB9C0",
+    "evidence": "NewsBank web text for 'Gillard losing ground to Abbott NEWSPOLL' gives Coalition 43/Labor 34/Greens 13 and 52–48; its table is headed 'Oct 22-24 ... Nov 5-7'. Metadata displayed November 9, 2010. The article text does not state raw n."
+  },
+  {
+    "end": "2010-11-21",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-23_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-23_page-1.receipt.json",
+    "published": "2010-11-23",
+    "docref": "news/133A9E0425BF1DD0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2010%212010%2Fmody%3A1123%21November%2B23&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=6&docref=news%2F133A9E0425BF1DD0&hitDocref=news%2F133A9E0425BF1DD0",
+    "evidence": "NewsBank web text for 'Call for broadband costs undermines Gillard support' says the Coalition primary vote fell four points to 39, Labor rose from 34 to 36, the Greens were on 14 and Labor led 52–48. Metadata displayed November 23, 2010. It says only 'taken ... last weekend' and does not state raw n."
+  },
+  {
+    "end": "2011-03-06",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-03-08_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-03-08_page-1.receipt.json",
+    "published": "2011-03-08",
+    "docref": "news/135D39AC93D71A00",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0308%21March%2B08&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F135D39AC93D71A00&hitDocref=news%2F135D39AC93D71A00",
+    "evidence": "NewsBank web text for 'Record Labor low on carbon fury -- NEWSPOLL: GREEN TAX BACKLASH LEAVES GOVERNMENT SUPPORT REELING AT 30 PER CENT' has the table 'PRIMARY VOTE Feb 18-20 Mar 4-6', Labor 30/Coalition 45/Greens 15 and 46–54. Metadata displayed March 8, 2011. The article text does not state raw n."
+  },
+  {
+    "end": "2011-05-15",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-16_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-16_page-1.receipt.json",
+    "published": "2011-05-16",
+    "docref": "news/137415B5A8703FC8",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0516%21May%2B16&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F137415B5A8703FC8&hitDocref=news%2F137415B5A8703FC8",
+    "evidence": "NewsBank web text for \"Gillard's standing worse than Rudd's as voters give budget thumbs down\" gives Coalition 46/Labor 33/Greens 10 and 54–46; its table prints 'May 13-15'. Metadata displayed May 16, 2011. The article text does not state raw n."
+  },
+  {
+    "end": "2011-05-29",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-31_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-05-31_page-1.receipt.json",
+    "published": "2011-05-31",
+    "docref": "news/1378F07F5F259E18",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0531%21May%2B31&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=7&docref=news%2F1378F07F5F259E18&hitDocref=news%2F1378F07F5F259E18",
+    "evidence": "The NewsBank results page records the page-one Dennis Shanahan candidate 'ALP fails to profit from Lib ructions', dated May 31, 2011. Its preview begins: 'THE Coalition has kept its clear election-winning lead over Labor ...' and identifies the latest Newspoll. The full candidate document was not read."
+  },
+  {
+    "end": "2011-08-21",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-08-23_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-08-23_page-1.receipt.json",
+    "published": "2011-08-23",
+    "docref": "news/13949D6DE0C96308",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A0823%21August%2B23&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13949D6DE0C96308&hitDocref=news%2F13949D6DE0C96308",
+    "evidence": "NewsBank web text for 'Gillard back to rock-bottom' gives Labor 27/Coalition 47/Greens 14 and 43–57; its table is headed 'Aug 5-7 ... Aug 19-21'. Metadata displayed August 23, 2011. The article text does not state raw n."
+  },
+  {
+    "end": "2011-11-20",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-11-22_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2011-11-22_page-1.receipt.json",
+    "published": "2011-11-22",
+    "docref": "news/13B29716433C8590",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2011%212011%2Fmody%3A1122%21November%2B22&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13B29716433C8590&hitDocref=news%2F13B29716433C8590",
+    "evidence": "NewsBank web text for 'Globetrotting Gillard overtakes Abbott but no bounce for Labor - - EXCLUSIVE' gives Labor 30/Coalition 48/Greens 10 and 43–57; its table is headed 'Nov 3-6 ... Nov 18-20'. Metadata displayed November 22, 2011. The article text does not state raw n."
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13E32E448C7A7D10",
+  "title": "It's a matter of trust for Gillard as Labor support flatlines - - EXCLUSIVE",
+  "published": "April 17, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 812,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-04-17_page-1.pdf",
+  "pdfSha256": "13bc5c7dd6299dff79bcc8548fd7dc7b5ec8e3bdc7880e739942982833df3f8f",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0417%21April%2B17&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13E32E448C7A7D10&hitDocref=news%2F13E32E448C7A7D10",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "13bc5c7dd6299dff79bcc8548fd7dc7b5ec8e3bdc7880e739942982833df3f8f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-04-17_page-1.txt",
+  "bodyTextSha256": "6c6409f8f505941dbb8981900b45f6a2d2125296205d6fe7ccb1ca7f4f808b67"
+}

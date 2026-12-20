@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Bounce for Labor narrows the gap - NEWSPOLL: PM, ABBOTT TIED - - EXCLUSIVE",
+  "date": "2012-08-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 727,
+  "docref": "news/140C93EAC6F16F70",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-21_page-1.pdf",
+  "pdfSha256": "a4139a459c40a692d7ce335d4403852bbd5c98a95500e5609d4e12e07b8cd5bf",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0821%21August%2B21&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F140C93EAC6F16F70&hitDocref=news%2F140C93EAC6F16F70",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-08-21",
+  "captureSha256": "a4139a459c40a692d7ce335d4403852bbd5c98a95500e5609d4e12e07b8cd5bf",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-08-21_page-1.txt",
+  "bodyTextSha256": "401822d0ac029a9f9eb93fe1a5e0426be2569eb5a0552a3bf93abb639f50df04"
+}

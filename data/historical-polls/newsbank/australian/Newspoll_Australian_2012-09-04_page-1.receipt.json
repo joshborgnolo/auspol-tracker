@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor momentum stalls as support for Greens hits three-year low",
+  "date": "2012-09-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "EXCLUSIVE, DENNIS SHANAHAN",
+  "wordCount": 705,
+  "docref": "news/141152FFA54C4378",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-04_page-1.pdf",
+  "pdfSha256": "9cfbcfafa2273c66ddd78ed2fcde49d2a9866b8dc6ad6bf08994b9bef65b5b36",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0904%21September%2B04&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F141152FFA54C4378&hitDocref=news%2F141152FFA54C4378",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-09-04",
+  "captureSha256": "9cfbcfafa2273c66ddd78ed2fcde49d2a9866b8dc6ad6bf08994b9bef65b5b36",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-09-04_page-1.txt",
+  "bodyTextSha256": "fc2e889cb568118bb41433a36d277e942627a41039928c16a04ac30ab970b5e0"
+}

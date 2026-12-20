@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Life under new levy fails to land a blow on Abbott's ratings - - EXCLUSIVE",
+  "date": "2012-07-10",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 653,
+  "docref": "news/13FEBA676EA2A4F8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-10_page-1.pdf",
+  "pdfSha256": "d85bad92e2bb875ef2cd2cc5aef2067cb7bd824bcebc713e0cf1681b5b77d4ca",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0710%21July%2B10&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F13FEBA676EA2A4F8&hitDocref=news%2F13FEBA676EA2A4F8",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-07-10",
+  "captureSha256": "d85bad92e2bb875ef2cd2cc5aef2067cb7bd824bcebc713e0cf1681b5b77d4ca",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-07-10_page-1.txt",
+  "bodyTextSha256": "0300b9a9365f98c65f839b4d67805c21abb09328ac70fbb72e6b2743bd24357d"
+}

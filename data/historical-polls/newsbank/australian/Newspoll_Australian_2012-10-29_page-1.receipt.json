@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP vote rises after war on misogyny",
+  "date": "2012-10-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 702,
+  "docref": "news/14234CB90974BEF0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-29_page-1.pdf",
+  "pdfSha256": "7539e0d285a15b53bbc5a4e8e3200f8e74a9eb4600dc5708135893643986eac1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A1029%21October%2B29&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F14234CB90974BEF0&hitDocref=news%2F14234CB90974BEF0",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2012-10-29",
+  "captureSha256": "7539e0d285a15b53bbc5a4e8e3200f8e74a9eb4600dc5708135893643986eac1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-10-29_page-1.txt",
+  "bodyTextSha256": "e6a26a66a85f591df52fd1915071e53fd34baa25a853394d4f397f46857c1643"
+}

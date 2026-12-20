@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard losing ground to Abbott NEWSPOLL",
+  "date": "2010-11-09",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "Dennis Shanahan",
+  "wordCount": 707,
+  "docref": "news/1336011CF7EEB9C0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-09_page-1.pdf",
+  "pdfSha256": "a0cde00aaf2bcd2a6e196edc404e735d091fc5264f90abe29070f00d4c480ab1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2010%212010%2Fmody%3A1109%21November%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1336011CF7EEB9C0&hitDocref=news%2F1336011CF7EEB9C0",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2010-11-09",
+  "captureSha256": "a0cde00aaf2bcd2a6e196edc404e735d091fc5264f90abe29070f00d4c480ab1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-11-09_page-1.txt",
+  "bodyTextSha256": "e1e8a305d36482386992ee2b602fe241a0a1c1a0c3a919e32ff19bf939b812d1"
+}

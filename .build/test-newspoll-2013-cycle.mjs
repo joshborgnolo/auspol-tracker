@@ -98,7 +98,7 @@ test("2010–13 cycle retains raw samples, fieldwork and votes; only sourced pub
     if (!published) missingPublication.push(row.date);
     else assert.match(published, /^\d{4}-\d{2}-\d{2}$/) && assert(published >= row.date, `${row.date}: publication follows fieldwork`);
   }
-  assert.equal(missingPublication.length, 41, "each unsupported publication date remains explicitly unset");
+  assert.equal(missingPublication.length, 0, "every original publication gap has source-backed metadata");
 
   const idempotent = await backfillNewspoll2013({ apply: false, offline: true });
   assert.deepEqual(idempotent.changes, [], "accepted source evidence can be replayed without new metadata changes");
@@ -124,4 +124,16 @@ test("primary-link normalisation preserves this cycle and separate Poll Bludger 
   assert.equal(data.cyclePolls["2013"][0].url, url);
   assert.equal(data.cyclePolls["2013"][1].url, null);
   assert.equal(data.cyclePolls["2013"][1].releaseUrl, witness);
+});
+
+test("the built cycle pairs each hosted PDF with its original authenticated NewsBank document", () => {
+  const bundle = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8"));
+  const receipts = JSON.parse(fs.readFileSync(path.join(ROOT, "data/newspoll-newsbank-receipts.json"), "utf8"));
+  for (const receipt of receipts.waves) {
+    const row = bundle["2010"].polls.find((p) => p.firm === receipt.firm && p.date === receipt.fieldworkEnd);
+    assert(row, `${receipt.fieldworkEnd}: exact historical wave emits in the archive`);
+    assert.equal(row.published, receipt.published);
+    assert(row.sources.some((s) => s.url === `https://auspoltracker.com/${receipt.pdf}`), `${receipt.fieldworkEnd}: public self-hosted PDF is attached`);
+    assert(row.sources.some((s) => s.url === receipt.newsBankUrl && s.publisher === "NewsBank"), `${receipt.fieldworkEnd}: exact NewsBank docref link retained independently`);
+  }
 });

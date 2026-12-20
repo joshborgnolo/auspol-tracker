@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13EC4609C588BF80",
+  "title": "Swan's class war lifts Labor base vote - COALITION SLUMPS SIX POINTS IN WAKE OF CASH SPLASH - EXCLUSIVE",
+  "published": "May 15, 2012",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 728,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-15_page-1.pdf",
+  "pdfSha256": "cec7cab1c419fe300e00cc4a49d4f3489593c65174852a14d926a30ef7a467b7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2012%212012%2Fmody%3A0515%21May%2B15&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F13EC4609C588BF80&hitDocref=news%2F13EC4609C588BF80",
+  "provenance": "authenticated NewsBank export, textual rendition",
+  "captureSha256": "cec7cab1c419fe300e00cc4a49d4f3489593c65174852a14d926a30ef7a467b7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-05-15_page-1.txt",
+  "bodyTextSha256": "6034d2e3321ef4c6882a349de1e06cbf4c610ea30dc4ce10d363ce6b851ff08c"
+}

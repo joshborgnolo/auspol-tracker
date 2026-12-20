@@ -1,0 +1,199 @@
+[
+  {
+    "end": "2013-01-20",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "The 22 January NewsBank issue returned ‘Lib MPs ordered to back Baillieu’, whose text specifies ‘November-December Newspoll’, and one piece of retrospective economic commentary.",
+    "unresolved": "Neither canonical file contains a Newspoll wave ending 20 January, and the checked 22 January issue supplied no 18–20 January federal wave record."
+  },
+  {
+    "end": "2013-02-03",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-04_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-04_page-1.receipt.json",
+    "published": "2013-02-04",
+    "docref": "news/1443BAAC7233E5F0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0204%21February%2B04&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=4&docref=news%2F1443BAAC7233E5F0&hitDocref=news%2F1443BAAC7233E5F0",
+    "evidence": "Date: February 4, 2013; ‘The poll puts Labor's primary support at 32 per cent’ and ‘the Coalition's support rose four percentage points to 48 per cent in the past three weeks’.",
+    "unresolved": null
+  },
+  {
+    "end": "2013-02-17",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "The 19 February results describe ‘the latest Newspoll, released earlier this month’ and a ‘Newspoll conducted for The Australian at the start of the month’, not a new 15–17 February wave.",
+    "unresolved": "Neither canonical file contains a Newspoll wave ending 17 February, and all wave references found in the 19 February issue were retrospective."
+  },
+  {
+    "end": "2013-02-24",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-26_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-26_page-1.receipt.json",
+    "published": "2013-02-26",
+    "docref": "news/144ADBB27A9B8E28",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0226%21February%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F144ADBB27A9B8E28&hitDocref=news%2F144ADBB27A9B8E28",
+    "evidence": "Date: February 26, 2013; ‘According to the latest Newspoll survey, taken exclusively for The Australian over the weekend, Labor's primary vote is just 31 per cent and the Coalition's is 47 per cent’; the article reports 55–45 on two-party preferred.",
+    "unresolved": null
+  },
+  {
+    "end": "2013-03-03",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "The 5 March NewsBank issue had one result, ‘Carr urges Indonesian study’, mentioning an Indonesia-attitudes Newspoll finding rather than a 1–3 March federal voting-intention wave.",
+    "unresolved": "Neither canonical file contains a Newspoll wave ending 3 March, and the checked 5 March issue supplied no matching wave record."
+  },
+  {
+    "end": "2013-03-10",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0312%21March%2B12&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F144F767DE2566BA8&hitDocref=news%2F144F767DE2566BA8",
+    "docref": "news/144F767DE2566BA8",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-12_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-12_page-1.receipt.json",
+    "published": "2013-03-12",
+    "evidence": "NewsBank PDF \"Glimmer of hope for Labor MPs - * NEWSPOLL REVEALS RISE FOR ALP * GILLARD AHEAD AS PREFERRED PM * RUDD WOULD BEAT ABBOTT - - EXCLUSIVE\", Date: March 12, 2013. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2013-03-17",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "NewsBank's 19 March issue search returned: ‘Sorry, no results found for your search.’",
+    "unresolved": "Neither canonical file contains a Newspoll wave ending 17 March, and the requested publication/issue search returned no record."
+  },
+  {
+    "end": "2013-03-24",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0326%21March%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1454141C43C83360&hitDocref=news%2F1454141C43C83360",
+    "docref": "news/1454141C43C83360",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-26_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-26_page-1.receipt.json",
+    "published": "2013-03-26",
+    "evidence": "NewsBank PDF \"Labor staring at landslide defeat - NEWSPOLL WEEK OF `SELF-INDULGENT' INFIGHTING SENDS GILLARD'S POPULARITY PLUNGING - - EXCLUSIVE\", Date: March 26, 2013. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2013-03-31",
+    "pdf": null,
+    "receipt": null,
+    "published": null,
+    "docref": null,
+    "newsBankUrl": null,
+    "evidence": "The 2 April result ‘Everywhere you look, Abbott's on the rise’ explicitly discusses ‘The state breakdown of Newspoll surveys in the past three months’ and ‘the latest fortnightly Newspoll survey, released last week’.",
+    "unresolved": "This is a quarterly aggregate and a reference to the 24 March wave, not evidence of a distinct wave ending 31 March; neither canonical file contains one."
+  },
+  {
+    "end": "2013-04-14",
+    "pdf": null,
+    "receipt": null,
+    "published": "2013-04-16",
+    "docref": "news/145B056BB9CAEFE8",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0416%21April%2B16&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F145B056BB9CAEFE8&hitDocref=news%2F145B056BB9CAEFE8",
+    "evidence": "The 16 April article says the survey was conducted ‘on the weekend after Wayne Swan announced superannuation changes aimed at saving $1 billion over four years’.",
+    "unresolved": "Boundary candidate only: this is a superannuation-only report, gives no exact fieldwork dates or voting-intention figures, and does not establish that the weekend was 12–14 April rather than the 5–7 April wave. No PDF was attributed to this end date."
+  },
+  {
+    "end": "2013-05-05",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0507%21May%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F146213BCB3D10F78&hitDocref=news%2F146213BCB3D10F78",
+    "docref": "news/146213BCB3D10F78",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-07_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-07_page-1.receipt.json",
+    "published": "2013-05-07",
+    "evidence": "NewsBank PDF \"Labor fails to convert widespread support for NDIS to ballot box - EXCLUSIVE\", Date: May 7, 2013. Exact fieldwork span and raw sample retained; vote figures unchanged."
+  },
+  {
+    "end": "2013-05-19",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-20_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-05-20_page-1.receipt.json",
+    "published": "2013-05-20",
+    "docref": "news/14663ACACBA2DDD8",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0520%21May%2B20&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F14663ACACBA2DDD8&hitDocref=news%2F14663ACACBA2DDD8",
+    "evidence": "Date: May 20, 2013; ‘According to Newspoll, conducted on the weekend, Labor's primary vote was unmoved on 31 per cent and the Coalition's was virtually unchanged on 46 per cent.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-06-02",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-06-04_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-06-04_page-1.receipt.json",
+    "published": "2013-06-04",
+    "docref": "news/146B4CE81E3A3090",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0604%21June%2B04&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F146B4CE81E3A3090&hitDocref=news%2F146B4CE81E3A3090",
+    "evidence": "Date: June 4, 2013; ‘According to the latest Newspoll survey, conducted exclusively for The Australian last weekend, voters have pushed the Coalition's primary vote support to a three-month high of 49 per cent, with Labor one point lower at 30 per cent.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-06-30",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-01_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-01_page-1.receipt.json",
+    "published": "2013-07-01",
+    "docref": "news/147411F3FB7BEBA8",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0701%21July%2B01&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F147411F3FB7BEBA8&hitDocref=news%2F147411F3FB7BEBA8",
+    "evidence": "Date: July 1, 2013; ‘According to the latest Newspoll survey, conducted exclusively for The Australian at the weekend, the ALP primary vote jumped six percentage points from 29 to 35 per cent after Mr Rudd was made Prime Minister.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-07-07",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-09_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-09_page-1.receipt.json",
+    "published": "2013-07-09",
+    "docref": "news/1476B4D4E8168320",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0709%21July%2B09&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1476B4D4E8168320&hitDocref=news%2F1476B4D4E8168320",
+    "evidence": "Date: July 9, 2013; ‘Labor's primary vote has risen nine percentage points to 38 per cent to equal its level at the August 2010 election. In the same period, the Coalition's primary support has fallen six points to 42 per cent, below its election level.’ The latest weekend Newspoll is reported as 50–50.",
+    "unresolved": null
+  },
+  {
+    "end": "2013-07-21",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-23_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-07-23_page-1.receipt.json",
+    "published": "2013-07-23",
+    "docref": "news/147B5145C8FC3F48",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0723%21July%2B23&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=3&docref=news%2F147B5145C8FC3F48&hitDocref=news%2F147B5145C8FC3F48",
+    "evidence": "Date: July 23, 2013; ‘According to the latest Newspoll survey, taken exclusively for The Australian last weekend, Labor's rise in primary vote steadied, going from 38 to 37 per cent’; the article reports the Coalition at 45 per cent and leading 52–48 on two-party preferred.",
+    "unresolved": null
+  },
+  {
+    "end": "2013-08-04",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-05_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-05_page-1.receipt.json",
+    "published": "2013-08-05",
+    "docref": "news/147F9B3933270FF0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0805%21August%2B05&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F147F9B3933270FF0&hitDocref=news%2F147F9B3933270FF0",
+    "evidence": "Date: August 5, 2013; ‘The latest Newspoll survey reveals that Labor starts the campaign with its support virtually unchanged in the past fortnight at 37 per cent to the Coalition's 44 per cent, down one percentage point.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-08-18",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-19_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-19_page-1.receipt.json",
+    "published": "2013-08-19",
+    "docref": "news/148457D7130F45C0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0819%21August%2B19&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F148457D7130F45C0&hitDocref=news%2F148457D7130F45C0",
+    "evidence": "Date: August 19, 2013; ‘Labor's primary vote, at 34 per cent, is now at its lowest level since Mr Rudd removed Julia Gillard as prime minister and the Coalition's primary vote of 47 per cent is at its highest during the same time.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-08-25",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-26_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-26_page-1.receipt.json",
+    "published": "2013-08-26",
+    "docref": "news/148686FDEBE70768",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0826%21August%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=2&docref=news%2F148686FDEBE70768&hitDocref=news%2F148686FDEBE70768",
+    "evidence": "Date: August 26, 2013; ‘According to the latest Newspoll survey, conducted exclusively for The Australian on the weekend, Labor's primary vote support rose three percentage points to 37 per cent, the highest in three weeks, and the Coalition's primary support was unchanged on 47 per cent.’",
+    "unresolved": null
+  },
+  {
+    "end": "2013-09-01",
+    "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-02_page-1.pdf",
+    "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-02_page-1.receipt.json",
+    "published": "2013-09-02",
+    "docref": "news/1488D64369F9A2D0",
+    "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0902%21September%2B02&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F1488D64369F9A2D0&hitDocref=news%2F1488D64369F9A2D0",
+    "evidence": "Date: September 2, 2013; ‘On a two-party-preferred basis, Labor is facing a swing against it of four percentage points since the 2010 election and now trails the Coalition 46 per cent to 54 per cent’; the article reports Labor's primary vote at 33 per cent and the Coalition at 46 per cent.",
+    "unresolved": null
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Glimmer of hope for Labor MPs - * NEWSPOLL REVEALS RISE FOR ALP * GILLARD AHEAD AS PREFERRED PM * RUDD WOULD BEAT ABBOTT - - EXCLUSIVE",
+  "date": "2013-03-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 619,
+  "docref": "news/144F767DE2566BA8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-12_page-1.pdf",
+  "pdfSha256": "c0e92c931bfe74e7185c4715de1736b6050edd3f86ac584659ab3c3b77a66790",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0312%21March%2B12&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F144F767DE2566BA8&hitDocref=news%2F144F767DE2566BA8",
+  "provenance": "Original PDF exported through the user's authenticated NewsBank session on 2026-12-20; no credentials stored",
+  "published": "2013-03-12",
+  "captureSha256": "c0e92c931bfe74e7185c4715de1736b6050edd3f86ac584659ab3c3b77a66790",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-03-12_page-1.txt",
+  "bodyTextSha256": "dd1692cdfe63cd1f5f02f64cc6f21c14d703b965e8281925357fcb2e933197b5"
+}

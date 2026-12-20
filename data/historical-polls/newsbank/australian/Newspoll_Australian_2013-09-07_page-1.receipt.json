@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/148A79A56B5C8660",
+  "title": "Abbott on course for 40-seat win - NEWSPOLL: LABOR FACES WIPEOUT, TRAILING 54-46 ON 2PP - - EXCLUSIVE",
+  "published": "September 7, 2013",
+  "source": "Weekend Australian (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 772,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.pdf",
+  "pdfSha256": "669c705f1ccde7f0b676041a27755be6f1a78a2b11bf2352dbc63389d9499635",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0907%21September%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F148A79A56B5C8660&hitDocref=news%2F148A79A56B5C8660&intent=0",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "669c705f1ccde7f0b676041a27755be6f1a78a2b11bf2352dbc63389d9499635",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.txt",
+  "bodyTextSha256": "5310acfb708b46bb33f6d56f513e6f8ea0acfa47c18f48f5c2c466b30ab69ac3"
+}

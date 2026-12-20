@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/144ADBB27A9B8E28",
+  "title": "Abbott leads PM as Labor mired at 31 - NEWSPOLL: COALITION AHEAD 55-45 - - EXCLUSIVE",
+  "published": "February 26, 2013",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 661,
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-26_page-1.pdf",
+  "pdfSha256": "6d35c86647fbb32e8166cb6d1fc507bc2442a5851b306d7324ecf6c3b63f1ea5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0226%21February%2B26&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F144ADBB27A9B8E28&hitDocref=news%2F144ADBB27A9B8E28",
+  "provenance": "PDF generated through NewsBank's Download action in an authenticated Chrome session. Native NewsBank PDF, byte-identical to the downloaded article.",
+  "captureSha256": "6d35c86647fbb32e8166cb6d1fc507bc2442a5851b306d7324ecf6c3b63f1ea5",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-02-26_page-1.txt",
+  "bodyTextSha256": "3b8cc579715926a1231a6e05c67cd4682285c5e3515c3ae61ce0ae78cd3baa56"
+}
