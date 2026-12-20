@@ -82,4 +82,6 @@ assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 1640
 assert.match(page, /% informal'\+\(e\.turnout!=null\?' \('\+e\.turnout\.toFixed\(1\)\+'% turnout\)'/, "the row reads x% informal (y% turnout)");
 assert.match(page, /Share of the formal first-preference vote\$\{fold\}/, "no full stop after the first sentence when it stands alone");
 assert.match(page, /fold=tail\.map\(t=>'\. '\+t\)\.join\(''\)/, "later sentences follow a full stop and none ends the note, as the poll rows' notes end");
+for (const r of Object.values(refs)) assert.equal(String(r.year), r.date.slice(0, 4), `${r.year}: held in its labelled year, so the title line gives the day and month alone`);
+assert.match(page, /' federal election, held '\+\(String\(e\.year\)===e\.date\.slice\(0,4\)\?fday\(e\.date\):date\)/, "the title line's held date drops a year its label already gives");
 console.log("election reference rows: ok");

@@ -32,6 +32,7 @@ try {
     const ref = await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).electionRefs["2022"]);
     assert.equal(ref.year, 2025, "the 2025 view's row is the 2025 election");
     assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, `${width}px: the row heads the list`);
+    assert.equal(await page.$eval(".ref-ledger .month-title span", (e) => e.textContent), "2025 federal election, held 3 May", `${width}px: the title line gives the year once`);
     /* Primary: each figure in its party's column, as the first poll below it */
     const cols = await page.evaluate(() => {
       const centre = (el) => { const r = el.getBoundingClientRect(); return (r.left + r.right) / 2; };
