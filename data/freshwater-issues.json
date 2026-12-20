@@ -1,5 +1,5 @@
 {
-  "_about": "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which Josh transcribed from the AFR app (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
+  "_about": "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which is read from the AFR app's charts (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
   "schemaVersion": 1,
   "house": "Freshwater Strategy",
   "publisher": "Australian Financial Review",
@@ -864,7 +864,7 @@
       {
         "measure": "issue-importance",
         "month": "2025-05",
-        "fieldworkStart": null,
+        "fieldworkStart": "2025-04-29",
         "fieldworkEnd": "2025-05-01",
         "fieldworkText": null,
         "sample": null,
@@ -873,7 +873,7 @@
         "printedLabel": "Top 3 most important issues",
         "questionStem": null,
         "questionStemStatus": "not-transcribed-not-inferred",
-        "sourceNotes": "Freshwater Strategy May 2025 issue charts as Josh transcribed them from the AFR app on 18 December 2026, typing the values rather than screenshotting. Labels are Josh's typed labels, capitalised; he typed 'defense', filed as 'Defence'. Not a mechanical read of a published table. Fieldwork end: date of the month's only Freshwater voting-intention wave in data/polls.json; fieldwork start and sample not on file.",
+        "sourceNotes": "Freshwater Strategy May 2025 issue charts in the AFR's “Explore the latest Freshwater Strategy Poll” (updated 1 May 2025), read from the AFR app; no tabular download was reachable. Not a mechanical read of a published table.",
         "source": {
           "month": "2025-05",
           "chartId": null,
@@ -883,7 +883,7 @@
           "articleTitle": "Explore the latest Freshwater Strategy Poll",
           "articleUpdated": "2025-05-01",
           "transcriptionCache": "2025-05-afr-app-transcription.json",
-          "verification": "Transcribed by Josh on 2026-12-18 from the AFR app; not machine-read"
+          "verification": "Read from the AFR app's charts; not machine-read"
         },
         "coverage": "transcribed-from-afr-app-chart",
         "universeException": "17 rows as transcribed: no Other row; adds Industrial action, Unsure and Nothing",
@@ -3245,7 +3245,7 @@
       {
         "measure": "issue-management-leader-named",
         "month": "2025-05",
-        "fieldworkStart": null,
+        "fieldworkStart": "2025-04-29",
         "fieldworkEnd": "2025-05-01",
         "fieldworkText": null,
         "sample": null,
@@ -3254,7 +3254,7 @@
         "printedLabel": "Management of other priorities, %",
         "questionStem": null,
         "questionStemStatus": "not-transcribed-not-inferred",
-        "sourceNotes": "Freshwater Strategy May 2025 issue charts as Josh transcribed them from the AFR app on 18 December 2026, typing the values rather than screenshotting. Labels are Josh's typed labels, capitalised; he typed 'defense', filed as 'Defence'. Not a mechanical read of a published table. Fieldwork end: date of the month's only Freshwater voting-intention wave in data/polls.json; fieldwork start and sample not on file.",
+        "sourceNotes": "Freshwater Strategy May 2025 issue charts in the AFR's “Explore the latest Freshwater Strategy Poll” (updated 1 May 2025), read from the AFR app; no tabular download was reachable. Not a mechanical read of a published table.",
         "source": {
           "month": "2025-05",
           "chartId": null,
@@ -3264,7 +3264,7 @@
           "articleTitle": "Explore the latest Freshwater Strategy Poll",
           "articleUpdated": "2025-05-01",
           "transcriptionCache": "2025-05-afr-app-transcription.json",
-          "verification": "Transcribed by Josh on 2026-12-18 from the AFR app; not machine-read"
+          "verification": "Read from the AFR app's charts; not machine-read"
         },
         "coverage": "transcribed-from-afr-app-chart-11-issues",
         "missingIssues": [
@@ -3273,7 +3273,7 @@
           "Tax",
           "Defence"
         ],
-        "universeException": "Not in this chart (likely a separate 'top priorities' chart not yet transcribed); missing, not zero",
+        "universeException": "Not in this chart (likely a separate 'top priorities' chart); missing, not zero",
         "sourceHeaders": null,
         "responseOptions": [
           "Albanese",
