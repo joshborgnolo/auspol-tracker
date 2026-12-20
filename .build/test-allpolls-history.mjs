@@ -476,7 +476,7 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the wider current published subtitle remains generic");
@@ -813,7 +813,7 @@ try {
   await page.$eval("#tabs button[data-f=issues]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "issues");
   assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership (point lead)");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share of voters ranking parties as best on key issues, expressed as lead on runner-up");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share ranking each party as best on key issues, expressed in terms of the party’s lead on its runner-up");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");
