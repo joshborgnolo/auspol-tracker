@@ -10,6 +10,7 @@
    - a line moved only when the 95% interval of its change since the term's first month excludes zero;
    - a party or age group changed only when its two readings are apart. */
 import { engine } from "./disagree-data.mjs";
+import { pollsterLabel } from "./poll-heading.mjs";
 
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const ONE_IN = [3, 4, 5, 10, 20, 50, 100], BIG = { 50: "fifty", 100: "a hundred" };
@@ -98,7 +99,7 @@ export function decidedData(assets, source, { keys = new Set(), key = () => "" }
     m: t.series[b].months.map((q) => { const [y, m] = q[0].split("-").map(Number); return [Math.round((y + (m - 0.5) / 12) * 1e4) / 1e4, q[1], q[2], q[3], q[0]]; }) })));
   const softTerms = DH ? DH.soft.terms : [];
   const softPast = softTerms.map((t) => ({ id: t.id, name: LINE[t.id][0], color: LINE[t.id][1], year: t.year, m: t.monthly.map((q) => [q.x, q.v, q.lo, q.hi, q.ym]) }));
-  const pastPolls = (rows) => rows.map((q) => [q.x, q.v, q.pollster, q.dateLabel, q.basis]);
+  const pastPolls = (rows) => rows.map((q) => [q.x, q.v, pollsterLabel(q.pollster, q.released), q.dateLabel, q.basis]);
   /* the opening bar, month by month from the first month both its lines have polls behind them */
   const from = [by.first, by.soft].map((s) => (s.now.since && s.now.since.from) || s.monthly[0].ym).sort().pop();
   const softAt = Object.fromEntries(by.soft.monthly.map((q) => [q.ym, q.v]));

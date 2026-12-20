@@ -34,6 +34,7 @@ import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
 import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
 import { resultsData, resultsMarkup, headHtml, CAVEAT } from "./results-data.mjs";
+import { pollsterLabel } from "./poll-heading.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 import { themeHeadScript } from "./theme-toggle.mjs";
@@ -310,7 +311,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     for (const f of fs.readdirSync(out))
       if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(f)) fs.unlinkSync(path.join(out, f));
   }
-  const histName = side("dawn-hist.json", "hist");
+  /* the past polls' readouts name each pollster as the polls page does (poll-heading.mjs) */
+  const histName = side("dawn-hist.json", "hist", (h) => ({ ...h, polls: Object.fromEntries(Object.entries(h.polls).map(([y, rows]) => [y, rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r])])) }));
   /* each group's share of enrolled voters travels with the group figures, drawn faint on the group chart */
   const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { latest: p.latest, series: p.series, fixed: p.fixed, estimated: p.estimated, notes: p.notes }; };
   const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups", (g) => g && { ...g, pop: popShares() }) : "";
@@ -320,7 +322,10 @@ menuThemeSwitch(document.getElementById("menu"));})();
      (about ten times a month): the page's references stay inside dawn/,
      bar the favicon and the font */
   const ghPath = path.join(assets, "group-history.json");
-  const ghUrl = fs.existsSync(ghPath) && fs.readFileSync(ghPath, "utf8").trim() !== "null" ? side("group-history.json", "ghist") : "";
+  const ghUrl = fs.existsSync(ghPath) && fs.readFileSync(ghPath, "utf8").trim() !== "null" ? side("group-history.json", "ghist", (g) => {
+    for (const t of g.terms || []) for (const groups of Object.values(t.sets || {})) for (const s of Object.values(groups)) for (const dot of s.dots || []) dot[2] = pollsterLabel(dot[2], dot[0]);
+    return g;
+  }) : "";
   /* the browser copy of the primary model, for the pollster menu */
   const enginePath = path.join(assets, "pm-engine.js");
   const engine = fs.existsSync(enginePath) ? fs.readFileSync(enginePath, "utf8").replace(/<\/script/gi, "<\\/script") : "";
@@ -385,7 +390,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("{{POLLS}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
       .replace("/*{{SIGTRIANGLE}}*/", () => fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
-      .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replaceAll("export function", "function") + "return {pollHeading,houseName,sampleBase,effWord};})();")
+      .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replace(/^export /gm, "") + "return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE};})();")
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
       .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
@@ -435,6 +440,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("/*{{POLLSTERLABEL}}*/", () => pollsterLabel.toString())
       .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
       .replace("{{DATA}}", () => JSON.stringify(PG).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
@@ -475,7 +481,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
     markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
+  const named = (rows) => rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r]);
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
+    extra: (L) => ({ past: named(L.past), ppm: { ...L.ppm, past: named(L.ppm.past) } }),
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek },
     markup: { viewHeads: (L) => JSON.stringify({
       ratings: Object.fromEntries(["net", "approval", "disapproval"].map((m) => [m, leadersHead(L, m).head])),

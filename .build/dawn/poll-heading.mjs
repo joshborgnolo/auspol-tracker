@@ -14,9 +14,31 @@ const out = stamp => {
   return s;
 };
 
-export function houseName(house) {
+/* The name a past poll goes by (owner's call, 20 Dec 2026). The data files keep the names the models and sources
+   are keyed on; this is the name a reader sees.
+   - Gallup was the newspapers' own poll. Roy Morgan ran it to June 1973 and McNair Anderson from July, so the firm is
+     always named with it: from July 1973 Roy Morgan published a rival under the same name, the Morgan Gallup Poll.
+   - Roy Morgan takes in that poll and the second series Morgan ran beside its main one in 1996-98. The poll stored
+     as 15 June 1973 is a Morgan Gallup Poll (The Bulletin, 21 July 1973).
+   - Three McNair Anderson polls keep the firm's name, as no report on file calls them Gallup.
+   - ACNielsen and Nielsen are one company renamed. AGB McNair keeps the name its polls were printed under.
+   Self-contained, because the downloads page carries a copy of this function's text. */
+export function pollsterLabel(house, date) {
+  const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
+  if (gallup || /^(Roy )?Morgan( Gallup)?$/.test(house)) {
+    if (day && day < "1973-07-01" && day !== "1973-06-15") return "Gallup (Roy Morgan)";
+    return !gallup ? "Roy Morgan" : day ? "Gallup (McNair Anderson)" : house;
+  }
+  if (house === "Morgan (second series)") return "Roy Morgan";
+  if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
+  return house === "ACNielsen" ? "Nielsen" : house;
+}
+/* why McNair Anderson's poll, and not Roy Morgan's, is called Gallup after June 1973 */
+export const GALLUP_NOTE = "From July 1973 two polls used the Gallup name: McNair Anderson’s, for the newspapers that owned the original, and Roy Morgan’s, in The Bulletin. By convention, only McNair Anderson’s is called Gallup here.";
+
+export function houseName(house, date) {
   // Newspoll-YouGov is the brand Newspoll in its YouGov years: one brand, the firm named on the row (20 Dec 2026)
-  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : house;
+  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : pollsterLabel(house, date);
 }
 
 export function sampleBase(code) {
@@ -52,7 +74,7 @@ export function pollHeading(p) {
   }
   const self = p.conf || (p.c && /^self/i.test(p.c));
   const by = !p.c && !p.conf ? "publisher not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h) : client(p.c));
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d) : client(p.c));
   const when = out(p.pub);
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}${when ? " on " + when : ""}.`;

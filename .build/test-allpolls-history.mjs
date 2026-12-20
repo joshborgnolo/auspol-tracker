@@ -420,18 +420,49 @@ try {
   await page.select("#cycle", "all");
   await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical") && [...document.querySelectorAll("#house option")].some((o) => o.value === "Nielsen"));
   const allHouses = await page.$$eval("#house option", (os) => Object.fromEntries(os.map((o) => [o.value, o.textContent])));
-  for (const gone of ["Morgan", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
+  for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
   assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to 2010\)$/, "a renamed house shows its years and its former name");
-  assert.match(allHouses["Roy Morgan"], /^Roy Morgan \(1943–20\d\d\)$/);
+  assert.match(allHouses["Roy Morgan"], /^Roy Morgan \(1973–20\d\d\)$/);
+  assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both firms");
+  assert.match(allHouses["AGB McNair"], /^AGB McNair \(.*; McNair Anderson to 1987\)$/);
   assert.match(allHouses["YouGov Galaxy"], /Galaxy to 2017/);
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
   await page.select("#house", "Nielsen");
-  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["ACNielsen", "Nielsen"], "the Nielsen entry takes in the ACNielsen rows, which keep the name they were published under");
+  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["Nielsen"], "the Nielsen entry takes in the ACNielsen rows, and all are named Nielsen");
   await page.select("#house", "");
   await page.$eval("#q", (el) => { el.value = "ACNielsen"; el.dispatchEvent(new Event("input", { bubbles: true })); });
-  assert(await page.$$eval("tr.poll .expand", (els) => els.some((e) => e.textContent === "Nielsen")), "searching the former name finds the series");
+  /* the table redraws a moment after typing: wait for the names a search should leave, and say what was there if they never come */
+  const names = () => page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort());
+  const settles = async (want, why) => { await page.waitForFunction((w) => JSON.stringify([...new Set([...document.querySelectorAll("tr.poll .expand")].map((e) => e.textContent))].sort()) === w, { timeout: 5000 }, JSON.stringify(want)).catch(() => {}); assert.deepEqual(await names(), want, why); };
+  await settles(["Nielsen"], "searching the former name finds the series, and only it");
+  /* Gallup (owner's call, 20 Dec 2026): never named without the firm that ran it, and Roy Morgan's rival poll is Roy Morgan's */
+  const search = (q) => page.$eval("#q", (el, value) => { el.value = value; el.dispatchEvent(new Event("input", { bubbles: true })); }, q);
+  await search("");
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
+  await page.select("#house", "Gallup");
+  await settles(["Gallup (McNair Anderson)", "Gallup (Roy Morgan)"], "the Gallup entry holds both firms' rows, each naming its firm");
+  assert(await page.$$eval("tr.poll .expand", (els) => els.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().height < 24)), "a Gallup name fits its column on one line at 1280px");
+  assert.match(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), /^Gallup \(.*Morgan\b.*, then McNair/, "the closed control names both firms too, in its long form or its short one");
+  await page.select("#house", "Roy Morgan");
+  await settles(["Roy Morgan"], "no row reads Morgan (second series)");
+  assert(await page.$$eval("tr.poll th small", (els) => ["telephone", "face-to-face"].every((mode) => els.filter((e) => e.textContent.endsWith(mode)).length > 20)), "Roy Morgan's side-by-side polls of 1996-98 say how each was taken");
+  await page.select("#house", "");
+  await search("gallup");
+  await settles(["Gallup (McNair Anderson)", "Gallup (Roy Morgan)", "Roy Morgan"], "searching Gallup also finds the Morgan Gallup Poll");
+  assert(await page.$$eval("tr.poll", (rows) => rows.filter((r) => r.querySelector(".expand").textContent === "Roy Morgan").length < 500), "but not Roy Morgan's later polls");
+  await search("mcnair anderson");
+  await settles(["AGB McNair", "Gallup (McNair Anderson)", "McNair Anderson"], "searching McNair Anderson finds its Gallup polls, its own, and the firm it became");
+  await search("");
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
+  await page.setViewport({ width: 390, height: 850 });
+  await page.select("#cycle", "1996");
+  await page.waitForFunction(() => document.querySelector("#cycle").value === "1996" && [...document.querySelectorAll("tr.poll")].length > 100 && [...document.querySelectorAll("tr.poll")].length < 1000);
+  assert(await page.$$eval("tr.poll", (rows) => { const m = rows.filter((r) => r.querySelector(".expand").textContent === "Roy Morgan" && r.querySelector(".short-date").textContent.includes("Sep")); return m.length > 4 && m.every((r) => /(telephone|face-to-face)$/.test(r.querySelector(".short-sample").innerText.trim())); }), "a phone's rows say it too");
+  await page.setViewport({ width: 1280, height: 850 });
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
   await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.setViewport({ width: 390, height: 850 });
   await page.select("#house", "AGB McNair");

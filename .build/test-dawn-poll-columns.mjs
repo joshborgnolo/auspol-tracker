@@ -107,14 +107,14 @@ try {
   console.log("PASS: local phone grids align at 390px and 320px");
 
   await page.setViewport({ width: 1280, height: 900 });
-  await page.select("#house", "Roy Morgan");
+  await page.select("#house", "Gallup");
   await page.waitForFunction(() => {
     const rows = [...document.querySelectorAll("#list tr.poll")];
-    return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.includes("Morgan"));
+    return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.startsWith("Gallup ("));
   });
-  const morgan = await shapes(page);
-  checkColumns(morgan);
-  const zeroReadings = morgan.flatMap((table) => table.parties.flatMap((party, i) => table.rows
+  const gallup = await shapes(page);
+  checkColumns(gallup);
+  const zeroReadings = gallup.flatMap((table) => table.parties.flatMap((party, i) => table.rows
     .filter((row) => Number(row.values[i]) === 0)
     .map((row) => ({ month: table.month, party, key: row.key }))));
   assert.ok(zeroReadings.length, "a real zero reading appears in a retained party column");

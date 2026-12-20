@@ -2,6 +2,23 @@
    polls have done" (Past cycles, AccuracyPanel), from the same D.accuracy and by the same picks.
    Both readings are worked out here, as published and with every final poll's primaries put
    through the previous election's flows, so the page only draws them. */
+import { pollsterLabel, GALLUP_NOTE } from "./poll-heading.mjs";
+
+/* A final poll's row is named as the polls page names that poll (pollsterLabel), where that differs from the firm
+   it is filed under. Roy Morgan's 1998 finals were two polls, by telephone on election day and face to face the
+   weekend before, so each says which it was. */
+const SECOND = "Roy Morgan (second series)";
+export function finalLabel(h, houses) {
+  if (h.firm === SECOND) return "Roy Morgan (face-to-face)";
+  if (h.firm === "Roy Morgan" && houses.some((q) => q.firm === SECOND)) return "Roy Morgan (telephone)";
+  const label = pollsterLabel(h.firm, h.date);
+  return label === h.firm ? null : label;
+}
+/* the name a sentence or a record over several elections uses: the firm that ran the poll. ACNielsen and Nielsen
+   are one company */
+const sayFirm = (firm) => pollsterLabel(firm, null);
+const said = (r) => (/^Roy Morgan \(/.test(r.label || "") ? r.label : sayFirm(r.firm));
+
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const nw = (n) => WORDS[n] ?? String(n);
@@ -18,7 +35,7 @@ export function reading(A, basis) {
   const imp = basis === "imp";
   const cycles = [...A.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const houses = c.houses.filter((h) => h.alp2pp != null && (!imp || h.errImp != null))
-      .map((h) => ({ firm: h.firm, group: h.group || h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
+      .map((h) => ({ firm: h.firm, label: finalLabel(h, c.houses), group: h.group || h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
       .sort((a, b) => b.err - a.err);
     return { year: c.year, date: c.eDate, result: c.result, mean: imp ? c.meanImp ?? c.mean : c.mean,
       err: r2(imp ? c.errImp ?? c.err : c.err), oneWay: !!(imp ? c.sameSideImp : c.sameSide) && houses.length > 1, houses };
@@ -35,14 +52,14 @@ export function reading(A, basis) {
       return { year: c.year, n: g.size, miss: mean([...g.values()].map(mean)) };
     })
     .sort((a, b) => a.miss - b.miss);
-  const firms = (imp ? A.firmsImp || A.firms : A.firms).map((f) => {
-    const hs = all.filter(({ h }) => h.firm === f.firm), es = hs.map(({ h }) => h.err);
-    return { name: f.firm, n: es.length, miss: r2(mean(es.map(Math.abs))), lean: r2(mean(es)), wrong: hs.filter(wrongSide).length,
+  const firms = [...new Set((imp ? A.firmsImp || A.firms : A.firms).map((f) => sayFirm(f.firm)))].map((name) => {
+    const hs = all.filter(({ h }) => sayFirm(h.firm) === name), es = hs.map(({ h }) => h.err);
+    return { name, n: es.length, miss: r2(mean(es.map(Math.abs))), lean: r2(mean(es)), wrong: hs.filter(wrongSide).length,
       s: hs.map(({ c, h }) => [c.year, h.err]).reverse() };
   }).sort((a, b) => a.miss - b.miss || b.n - a.n);
   /* the last election's pollsters over their whole record: Ipsos has left the field, and YouGov
      comes in on its one election (the main site's call) */
-  const last = cycles[0], lastFirms = new Set(last.houses.map((h) => h.firm));
+  const last = cycles[0], lastFirms = new Set(last.houses.map((h) => sayFirm(h.firm)));
   const current = firms.filter((f) => f.name !== "Ipsos" && (f.n > 1 || f.name === "YouGov") && lastFirms.has(f.name));
   return {
     meanAbs: imp ? A.meanAbsImp ?? A.meanAbs : A.meanAbs,
@@ -131,8 +148,8 @@ export function primaryHead(year, rows) {
   const top = parties[0], n = rows.length;
   const way = (v) => (v > 0 ? "overstated" : "understated");
   if (n === 1) return +f1(top.avg) < 1
-    ? `In ${year} ${rows[0].firm}’s final poll was within a point on every primary vote`
-    : `In ${year} ${rows[0].firm}’s final poll missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
+    ? `In ${year} ${said(rows[0])}’s final poll was within a point on every primary vote`
+    : `In ${year} ${said(rows[0])}’s final poll missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
   if (+f1(top.avg) < 1) return `In ${year} the final polls’ average was within a point on every primary vote`;
   const allOne = top.m.every((m) => m > 0) || top.m.every((m) => m < 0);
   if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}’s vote, by ${pts(top.avg)} on average`;
@@ -222,8 +239,8 @@ export function errorGate(rows) {
   return best.err.mae - worst.err.mae > Z95 * Math.hypot(worst.err.maeSd, best.err.maeSd) ? "clear" : "within";
 }
 export function errorHead(year, rows) {
-  if (rows.length === 1) return `In ${year} ${rows[0].firm}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
-  const { top, lead, level } = errorLeaders(rows);
+  if (rows.length === 1) return `In ${year} ${said(rows[0])}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
+  const { top, lead: firms, level } = errorLeaders(rows), lead = firms.map((f) => said(rows.find((r) => r.firm === f)));
   if (top < 3 || lead.length > 2) return `In ${year} no one final poll came closest on most measures`;
   const on = top === 5 ? "all five measures" : `${nw(top)} of the five measures`, gate = errorGate(rows);
   if (gate === "clear") return `In ${year} ${list(lead)} ${lead.length > 1 ? "were each" : "was"} closest${level ? ", or joint closest," : ""} on ${on}`;
@@ -265,8 +282,6 @@ export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
 }
 /* what a poll's published shares are OF (data/final-poll-bases.json): codes stay in the data, with /polls/' phrases for display */
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
-/* the name a house went by in the paper that year: Roy Morgan's polls ran as the Gallup Poll up to 1972, as the Morgan–Gallup Poll from 1974 (first in print 1973) until the name fades after 1993 (Trove's papers; the Herald's 1987 tables), then under the house name */
-const houseLabel = (firm, year) => (firm !== "Roy Morgan" ? null : year <= 1972 ? "Gallup" : year <= 1993 ? "Morgan–Gallup" : null);
 
 function completePrimary(out) {
   const { rows, result } = out, errParties = errorParties(rows, result);
@@ -292,8 +307,8 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && (q.tpp_alp != null || q.primaryOnly === true)).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null;
-      const row = { firm: h.firm, label: houseLabel(h.firm, c.year), date: h.date, n,
+      const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null, label = finalLabel(h, c.houses);
+      const row = { firm: h.firm, label, ...(label === "Gallup (McNair Anderson)" ? { nameNote: GALLUP_NOTE } : {}), date: h.date, n,
         sampleEff: method?.sampleEff ?? p.sampleEff ?? link?.sampleEff ?? null, sampleEffQuote: method?.sampleEffQuote || null,
         base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
         mode: method?.mode || null, modeTier: method?.modeTier || null, sampling: method?.sampling || null, samplingTier: method?.samplingTier || null, weighting: method?.weighting || null, weightingTier: method?.weightingTier || null,

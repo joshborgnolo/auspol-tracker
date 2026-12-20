@@ -65,6 +65,8 @@
 .sec.grow{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible}
 .pv-tbl .poll-name{font:inherit;color:inherit;text-decoration:none}
 .pv-tbl .poll-name:hover{text-decoration:underline;text-underline-offset:3px}
+/* on a wide screen a name's bracket stays whole: "(face-to-face)" never splits at its hyphens */
+@media(min-width:600px){.pv-tbl .firm{white-space:nowrap}}
 .pv-tbl .poll-name i{margin-left:3px;font:inherit;font-size:11px;color:var(--mute)}
 .pv-tbl tbody tr{height:36px}
 .pv-tbl td b{display:block;font-weight:400;font-size:14px}
@@ -307,7 +309,7 @@ function electionChart(onPick){
     L.sg.innerHTML=`<line x1="${P1(L.x(i))}" x2="${P1(L.x(i))}" y1="${L.MT}" y2="${L.MT+L.PH}" stroke="var(--ink)" stroke-opacity=".2"/>`;
     const one=c.houses.length===1;
     /* a narrow screen has room for each pollster's miss, not its figure too */
-    const each=h=>`<span style="white-space:nowrap">${esc(h.firm)} ${L.narrow&&c.houses.length>5?SIGN(h.err):f1(h.alp)+' ('+SIGN(h.err)+')'}</span>`;
+    const each=h=>`<span style="white-space:nowrap">${esc(h.label||h.firm)} ${L.narrow&&c.houses.length>5?SIGN(h.err):f1(h.alp)+' ('+SIGN(h.err)+')'}</span>`;
     setTip(`<b>${c.year}</b> · result ${f1(c.result)}${one?'':` · average ${f1(c.mean)} (<b>${SIGN(c.err)}</b>)`}<br>${c.houses.map(each).join(' · ')}`);
   }
   const clear=()=>{hover=null;idle()};
@@ -322,8 +324,8 @@ function electionChart(onPick){
   new ResizeObserver(draw).observe(fig);
   function paint(){
     $('#elections-h').textContent=HEADS[basis].elections.head;$('#elections-dek').textContent=HEADS[basis].elections.dek;
-    $('#elections-src').innerHTML=(basis==='imp'?'Points: each final poll’s primary votes on the previous election’s preference flows, as Labor’s two-party figure, less the result.':'Points: each pollster’s last published Labor two-party figure, less the result.')+' Misses have run both ways, so their size says more about today’s figures than their direction.<span class="pv-more"> Exit polls and YouGov’s 2025 MRP, a model, are left out; a poll that kept the undecided in its figures has them shared out first. Before 1993 Roy Morgan was the only pollster, and its figure is read through the last election’s flows, so its miss includes any drift in those flows.</span>';
-    $('#elections-table').innerHTML='<caption>Final polls’ Labor two-party figure less the result, points</caption><tr><th>Election</th><th>Result</th><th>Average miss</th><th>Final polls</th></tr>'+R[basis].cycles.map(c=>`<tr><td>${c.year}</td><td>${f1(c.result)}</td><td>${SIGN(c.err)}</td><td>${c.houses.map(h=>`${esc(h.firm)} ${f1(h.alp)} (${SIGN(h.err)})`).join(', ')}</td></tr>`).join('');
+    $('#elections-src').innerHTML=(basis==='imp'?'Points: each final poll’s primary votes on the previous election’s preference flows, as Labor’s two-party figure, less the result.':'Points: each pollster’s last published Labor two-party figure, less the result.')+' Misses have run both ways, so their size says more about today’s figures than their direction.<span class="pv-more"> Exit polls and YouGov’s 2025 MRP, a model, are left out; a poll that kept the undecided in its figures has them shared out first. Up to 1987 each poll’s two-party figure is worked out from its primary votes on the last election’s flows, so its miss includes any drift in those flows.</span>';
+    $('#elections-table').innerHTML='<caption>Final polls’ Labor two-party figure less the result, points</caption><tr><th>Election</th><th>Result</th><th>Average miss</th><th>Final polls</th></tr>'+R[basis].cycles.map(c=>`<tr><td>${c.year}</td><td>${f1(c.result)}</td><td>${SIGN(c.err)}</td><td>${c.houses.map(h=>`${esc(h.label||h.firm)} ${f1(h.alp)} (${SIGN(h.err)})`).join(', ')}</td></tr>`).join('');
     draw();
   }
   paint();
@@ -342,7 +344,7 @@ function syncYears(sel){
 }
 const ag0=c=>!!c.agg;
 function pollsterName(r){
-  const name=esc(r.label||r.firm),u=typeof r.url==='string'&&/^https?:\/\/\S+$/.test(r.url.trim())?r.url.trim():null;
+  const name=esc(r.label||r.firm).replace(/\([^)]*\)$/,'<span class="firm">$&</span>'),u=typeof r.url==='string'&&/^https?:\/\/\S+$/.test(r.url.trim())?r.url.trim():null;
   return u?`<a class="poll-name" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${name}<i aria-hidden="true">↗︎</i></a>`:name;
 }
 const pvIndex={};
@@ -357,7 +359,7 @@ function methodPanel(r,year){
   const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat([['Sample',r.n?(r.nApprox?'n ≈ ':'n = ')+r.n.toLocaleString('en-AU'):r.nText?esc(r.nText):'not stated']],methodFacts(r),[undFact(r)]);
   const eff=r.sampleEff!=null?`<span title="${esc(r.sampleEffQuote||'Effective sample as published by the pollster in its methodology statement or release')}"><b>Effective sample:</b> n = ${r.sampleEff.toLocaleString('en-AU')}</span>`:'';
   const era=(r.modeTier==='era'||r.samplingTier==='era'||r.weightingTier==='era')?'<p class="pm-n">“Typical” means the period’s usual method, not stated for this poll.</p>':'';
-  const ev=r.methodEvidence?`<p class="pm-n">${esc(r.methodEvidence)}</p>`:'';
+  const ev=(r.methodEvidence?`<p class="pm-n">${esc(r.methodEvidence)}</p>`:'')+(r.nameNote?`<p class="pm-n">${esc(r.nameNote)}</p>`:'');
   return `<h4>${esc(r.label||r.firm)}, ${year}</h4>${rows.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}${eff}${era}${ev}${methodSource(r)}<p class="pm-x">Tap anywhere to close</p>`;
 }
 function basisText(r){
@@ -426,7 +428,7 @@ function errorTable(){
     $('#errors-h').innerHTML=c.errHeadHtml;$('#errors-dek').textContent=c.errDek;
     const shown=(r,m,d)=>r.err[m]==null?null:r.err[m].toFixed(d);
     const low=Object.fromEntries(ERRS.map(([m,,d])=>[m,Math.min(...c.rows.map(r=>shown(r,m,d)).filter(v=>v!=null).map(Number))]));
-    const rows=[...c.rows].sort((a,b)=>by==='firm'?a.firm.localeCompare(b.firm):(a.err[by]??1/0)-(b.err[by]??1/0)||a.firm.localeCompare(b.firm));
+    const rows=[...c.rows].sort((a,b)=>by==='firm'?(a.label||a.firm).localeCompare(b.label||b.firm):(a.err[by]??1/0)-(b.err[by]??1/0)||a.firm.localeCompare(b.firm));
     const th=(m,label)=>`<th scope="col"${by===m?' aria-sort="ascending"':''}>${one?label:`<button type="button" data-by="${m}">${label}</button>`}</th>`;
     table.innerHTML=`<caption class="sr">${c.year}: five measures of each final poll’s error on the primary vote. Smaller is closer.</caption><colgroup><col class="nm">${'<col>'.repeat(ERRS.length+1)}</colgroup><thead><tr>${th('firm','Pollster')}${ERRS.map(([m,l])=>th(m,l)).join('')}${th(OUT[0],OUT[1])}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${pollsterName(r)}${r.field?`<small class="poll-fw">Fieldwork ${r.field}</small>`:''}${detailsButton(r,c)}</th>${ERRS.map(([m,,d])=>{const v=shown(r,m,d);return `<td${!one&&v!=null&&+v===low[m]?' class="low"':''}><b>${v??'–'}</b>${m==='max'?`<small>${PFULL[r.err.maxAt]}</small>`:''}</td>`}).join('')}<td class="tp"><b>${r.err.out==null?'–':r.err.out+'/'+c.errParties.length}</b></td></tr>`).join('')}</tbody>`;
     $('#errors-src').innerHTML=`Misallocated: % of vote on the wrong party. MAE: average miss a party; RMSE: big misses count more. Largest: worst single miss. KL × 100: Kullback–Leibler divergence; weighs small parties more. Past margin: parties missed by more than the poll’s own sampling margin.${c.rows.some(r=>r.und&&(!r.base||r.base==='A'))?' An undecided share kept in a poll’s figures is shared out first.':''} Parties: ${c.errParties.map(k=>PFULL[k]).join(', ')}; each total scaled to 100.${one?'':'<span class="pv-more"> The lowest in each column is shaded. The margin is 95%, from the poll’s sample and the share it found, so one party in twenty would pass it by chance; weighting widens a real poll’s.</span>'}`+(c.resultUrl?` Result: <a href="${esc(c.resultUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.resultLabel)}</a>. ${esc(c.resultNote||'')} Primary votes only; no like-for-like official statewide 2PP is scored.`:'');

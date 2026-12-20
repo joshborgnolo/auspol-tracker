@@ -34,7 +34,7 @@ import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } 
 import { shiftsData } from "./dawn/demographics.mjs";
 import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
-import { pollHeading } from "./dawn/poll-heading.mjs";
+import { pollHeading, houseName, pollsterLabel } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
 import { dawnOptionLabel, grpName } from "./dawn/group-labels.mjs";
 import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
@@ -453,6 +453,13 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(pollHeading({ ...E, pub: "2026-11-25T13:00" }).endsWith("Wed 25 Nov, 1 pm."), "an hourly publication stamp where one is known");
   ok(!pollHeading({ ...E, pub: null }).includes("published by The Guardian on "), "no invented publication date");
   ok(pollHeading({ ...E, c: "Consumer Confidence", h: "Roy Morgan", conf: { v: 90 } }).includes("published by Roy Morgan"), "a confidence lane does not present its product line as a publisher");
+  /* past pollsters' names (owner's call, 20 Dec 2026): Gallup always with the firm that ran it, and only the papers' own poll */
+  for (const [stored, date, shown] of [["Morgan", "1943-08-15", "Gallup (Roy Morgan)"], ["Morgan", "1973-06-30", "Gallup (Roy Morgan)"], ["Morgan", "1973-06-15", "Roy Morgan"], ["Morgan", "1973-07-15", "Roy Morgan"],
+    ["APOP Gallup", "1946-09-15", "Gallup (Roy Morgan)"], ["Morgan Gallup", "1971-04-15", "Gallup (Roy Morgan)"], ["Morgan Gallup", "1980-01-12", "Roy Morgan"], ["Gallup", "1962-09-15", "Gallup (Roy Morgan)"], ["Gallup", "1980-09-14", "Gallup (McNair Anderson)"],
+    ["McNair Anderson", "1973-07-15", "Gallup (McNair Anderson)"], ["McNair Anderson", "1985-12-15", "Gallup (McNair Anderson)"], ["McNair Anderson", "1975-11-27", "McNair Anderson"], ["McNair Anderson", "1987-07-01", "McNair Anderson"], ["McNair Anderson", "1987-07-09", "McNair Anderson"],
+    ["AGB McNair", "1990-02-17", "AGB McNair"], ["ACNielsen", "1998-10-01", "Nielsen"], ["Nielsen", "2013-09-05", "Nielsen"], ["Morgan (second series)", "1998-09-27", "Roy Morgan"], ["ANOP", "1974-05-05", "ANOP"], ["Roy Morgan", "2026-12-13", "Roy Morgan"]])
+    eq(pollsterLabel(stored, date), shown, `names: ${stored}, ${date}`);
+  eq([houseName("Newspoll-YouGov"), houseName("EMRS (Tas)"), houseName("Roy Morgan"), houseName("Gallup")].join("|"), "Newspoll|EMRS|Roy Morgan|Gallup", "names: a name with no date is left whole, and the brand names still shorten");
 }
 
 /* The ledger prints percentile bounds. A change uses the uncertainty in both waves. */
@@ -2005,7 +2012,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(olderQ98.tpp_alp, 51, "1998: the older row already carries the original Labor 51 on two-party");
   eq(olderQ98.tpp_lnp, 49, "1998: the original Coalition 49 is retained on two-party rather than inventing an undecided split");
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
-  ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
+  ok(oldPanel.includes("<h4>Gallup (Roy Morgan), 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");
   eq(old54.n, 2000, "sample: Morgan 1954's nearly-2,000 count is represented as 2,000 for calculation");
   eq(old54.nApprox, true, "sample: the 2,000 value stays explicitly approximate, not a claim of an exact reported n");
@@ -2094,7 +2101,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").n, 1542, "fieldwork: Morgan 1987's last wave (the Herald's 13 July table) is 1,542 phone respondents");
   eq(fieldOf(1987, "Roy Morgan").field, "8–9 Jul", "fieldwork: Morgan 1987's last wave is Wednesday and Thursday night, 8–9 July");
   eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
-  eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
+  eq(fieldOf(1987, "Roy Morgan").label, null, "labels: Morgan's own Gallup poll goes by the firm's name");
   eq(["ANOP", "Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "27–28 Feb|1820|53.5;27 Feb|2000|49;3–4 Mar||51", "fieldwork: the Herald's 4 March 1983 table adds ANOP (1,820) and Spectrum (2,000); its 5 March front page gives McNair Anderson's final 3–4 March telephone wave, no sample printed");
   eq(["ANOP", "McNair Anderson", "Saulwick"].map((f) => { const r = fieldOf(1977, f); return [r.field, r.v.lnp, r.v.alp].join("|"); }).join(";"), "1–2 Dec|43|42.5;3–4 Dec|46|41;3–7 Dec|47|39.7", "fieldwork: the Age's 1977 round-up adds ANOP, the Gallup Poll (APOP) and the Age Poll");
   const agb96 = fieldOf(1996, "AGB McNair");
@@ -2103,8 +2110,20 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq([g61.field, g61.n, g61.v.alp, g61.v.lnp, g61.base, g61.und].join("|"), "2–3 Dec|1700|47|47|R|6", "fieldwork: the 1961 Gallup final (Herald, 8 Dec) is the 2–3 December wave, n 1,700, allocated 47/47/6 with 6% undecided");
   const m77 = fieldOf(1977, "Roy Morgan");
   eq([m77.field, m77.v.alp, m77.v.lnp, m77.url].join("|"), "3–4 Dec|43|46|https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf", "fieldwork: Morgan 1977's scored row is the final wave the Age (12 Dec) reports, sampled 3–4 December");
-  eq(fieldOf(1946, "Roy Morgan").label, "Gallup", "labels: Morgan's 1946 row was the Gallup Poll");
-  eq(fieldOf(1998, "Roy Morgan").label, null, "labels: later rows keep the house name");
+  eq(fieldOf(1946, "Roy Morgan").label, "Gallup (Roy Morgan)", "labels: Morgan's 1946 row was the papers' Gallup Poll");
+  eq(fieldOf(1996, "Roy Morgan").label, null, "labels: later rows keep the house name");
+  eq([fieldOf(1998, "Roy Morgan").label, fieldOf(1998, "Roy Morgan (second series)").label].join("|"), "Roy Morgan (telephone)|Roy Morgan (face-to-face)", "labels: Morgan's two 1998 finals are told apart by how they were taken");
+  eq([fieldOf(1998, "Roy Morgan").mode, fieldOf(1998, "Roy Morgan (second series)").mode].join("|"), "Telephone|Face-to-face", "labels: and each matches its own method record");
+  eq([1975, 1977, 1980, 1983, 1984, 1987].map((y) => fieldOf(y, "McNair Anderson").label || "McNair Anderson").join("|"), "Gallup (McNair Anderson)|Gallup (McNair Anderson)|Gallup (McNair Anderson)|Gallup (McNair Anderson)|Gallup (McNair Anderson)|McNair Anderson", "labels: McNair's finals are the papers' Gallup Poll, but for 1987, which no report calls Gallup");
+  for (const c of PR) for (const r of c.rows) ok(!!r.nameNote === (r.label === "Gallup (McNair Anderson)"), `labels: ${c.year} ${r.firm}: the note on the Gallup name sits with McNair's polls alone`);
+  ok(run("methodPanel", fieldOf(1980, "McNair Anderson"), 1980).includes("By convention, only McNair Anderson’s is called Gallup here."), "labels: the Details panel says the name is a convention");
+  for (const R2 of [P.readings.pub, P.readings.imp]) {
+    const names = R2.repeat.map((f) => f.name);
+    eq(R2.repeat.find((f) => f.name === "Nielsen").s.map(([y]) => y).join(","), "1998,2001,2004,2007,2010,2013", "records: ACNielsen and Nielsen are one company over six elections");
+    ok(!names.some((n) => /Gallup|ACNielsen|second series/.test(n)), "records: a record over many elections goes by the firm");
+    ok(R2.cycles.every((c) => c.houses.every((h) => h.label !== h.firm)), "readings: a label is set only where it differs");
+  }
+  for (const c of PR) ok(![c.head, c.errHead].some((h) => /Gallup|ACNielsen|second series/.test(h)), `heads: ${c.year} names firms, not stored names`);
   eq(["Newspoll", "McNair Anderson", "Saulwick"].map((f) => fieldOf(1987, f).n).join(","), "1884,1882,1586", "fieldwork: the Herald's 13 July table supplies every 1987 house's final wave and sample");
   eq(fieldOf(1996, "Roy Morgan").n, 1535, "fieldwork: Morgan 1996's actual final-wave sample");
   eq(fieldOf(1996, "Roy Morgan").field, "1 Mar", "fieldwork: Morgan 1996's later pre-election phone wave, with the selected year omitted");

@@ -758,6 +758,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
       <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
       <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
+      <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
+      <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
       <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
       <li>Essential reports a two-party preferred that includes undecided voters, so its two figures add to less than 100.</li>
       <li>The leadership file is long: one row per leader per poll per measure, with approve and disapprove shares where the pollster published them.</li>
@@ -999,6 +1001,18 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
   var FINAL_CANON = { Morgan: "Roy Morgan", Nielsen: "ACNielsen", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve",
     "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre", "Morgan (second series)": "Roy Morgan (second series)" };
   function finalHouse(firm) { return FINAL_CANON[firm] || firm; }
+  /* the pollster's name as the polls page gives it (poll-heading.mjs). Every lookup here runs on the stored name,
+     so a row takes this one last */
+  function pollsterLabel(house, date) {
+  const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
+  if (gallup || /^(Roy )?Morgan( Gallup)?$/.test(house)) {
+    if (day && day < "1973-07-01" && day !== "1973-06-15") return "Gallup (Roy Morgan)";
+    return !gallup ? "Roy Morgan" : day ? "Gallup (McNair Anderson)" : house;
+  }
+  if (house === "Morgan (second series)") return "Roy Morgan";
+  if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
+  return house === "ACNielsen" ? "Nielsen" : house;
+}
   function historyHouse(firm, date) {
     return firm === "Galaxy" && String(date).slice(0, 4) === "2019" ? "YouGov-Galaxy" : finalHouse(firm);
   }
@@ -1215,7 +1229,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
             rows.push(r);
           });
         });
-        rows.forEach(function (r) { if (!r.method) r.method = modeCode(r.survey_mode); });
+        rows.forEach(function (r) {
+          if (!r.method) r.method = modeCode(r.survey_mode);
+          r.house = pollsterLabel(r.house, r.end);
+        });
         rows.sort(byDate);
         return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "method", "survey_mode", "survey_mode_basis",
           "sampling_method", "sampling_method_basis", "weighting", "weighting_basis", "method_url", "sample", "sample_effective", "base", "base_basis",
@@ -1301,7 +1318,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
         var rows = [];
         function add(series, cycle, date, house, measure, leader, value, split) {
           if (value == null) return;
-          var r = { series: series, cycle: cycle, date: date, house: house, measure: measure, leader: leader, value: value };
+          var r = { series: series, cycle: cycle, date: date, house: pollsterLabel(house, date), measure: measure, leader: leader, value: value };
           if (split) { r.approve = split.app; r.disapprove = split.dis; }
           rows.push(r);
         }
