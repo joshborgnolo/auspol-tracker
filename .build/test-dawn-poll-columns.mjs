@@ -38,8 +38,8 @@ async function shapes(page) {
     };
   }));
 }
-function checkColumns(tables) {
-  assert.ok(tables.length > 10, "the filtered historical view has many month tables");
+function checkColumns(tables, { requireVarying = true, minTables = 10 } = {}) {
+  assert.ok(tables.length >= minTables, `the filtered view has at least ${minTables} month table(s)`);
   const signatures = new Set();
   let retainedMissingCell = false;
   for (const table of tables) {
@@ -58,8 +58,8 @@ function checkColumns(tables) {
       if (values.some((value) => value === "–")) retainedMissingCell = true;
     });
   }
-  assert.ok(signatures.size > 1, "different months carry different party sets");
-  assert.ok(retainedMissingCell, "a party retained for one poll still shows an em dash in another poll that did not measure it");
+  assert.ok(!requireVarying || signatures.size > 1, "different months carry different party sets");
+  assert.ok(!requireVarying || retainedMissingCell, "a party retained for one poll still shows an em dash in another poll that did not measure it");
 }
 
 try {
@@ -119,6 +119,23 @@ try {
     .map((row) => ({ month: table.month, party, key: row.key }))));
   assert.ok(zeroReadings.length, "a real zero reading appears in a retained party column");
   console.log(`PASS: zero is measured, not missing — ${zeroReadings[0].party}, ${zeroReadings[0].month}`);
+
+  for (const facet of ["demographics", "seats"]) {
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
+    await page.select("#cycle", "all");
+    await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 0);
+    if (facet !== "seats") {
+      await page.select("#house", "Essential");
+      await page.waitForFunction(() => {
+        const rows = [...document.querySelectorAll("#list tr.poll")];
+        return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.includes("Essential"));
+      });
+    }
+    const observed = await shapes(page);
+    checkColumns(observed, { requireVarying: false, minTables: 1 });
+    console.log(`PASS: ${facet} — All elections month table groups keep only the parties with readings`);
+  }
   assert.deepEqual(errors, [], "no page errors");
 } finally {
   await browser.close();

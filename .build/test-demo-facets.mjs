@@ -28,6 +28,13 @@ assert.ok(Array.isArray(cells), "the facet returns complete cells, not a joined 
 assert.equal(cells.length, 6, "five party figures and one basis cell");
 assert.equal(cells.filter((c) => c.startsWith("<td")).length, 6, "all six values are full table cells");
 assert.ok(cells.every((c) => !c.includes("<td class=\"value other-cell\"><td")), "no nested-cell markup");
+assert.deepEqual([...ctx.FACETS.demographics.cols(["alp"])], ["ALP", "Groups"], "the demographic header set follows the selected parties");
+const sparseCells = ctx.FACETS.demographics.fig({ lab: "18–34 v 50+", gap }, ["alp"]);
+assert.equal(sparseCells.length, 2, "a sparse demographic column list keeps one party figure and its basis");
+assert.ok(sparseCells[0].includes("<em>−10.0–0.0</em>") && !sparseCells[0].includes('data-party="L/NP"'), "a sparse demographic renderer respects its party list");
+const sparseSeats = ctx.FACETS.seats.fig({ seats: { p: { alp: { est: 83, lo: 70, hi: 94 } } } }, ["alp"]);
+assert.equal(sparseSeats.length, 2, "a sparse seat column list keeps one party estimate and its basis");
+assert.ok(sparseSeats[0].includes("83<span class=\"fraction\"></span>") && sparseSeats[0].includes("<em>70–94</em>") && !sparseSeats[0].includes('data-party="L/NP"'), "a sparse seat renderer respects its party list");
 assert.equal(cells.at(-1), '<td class="basis"><span class="basis-short">18–34 v 50+</span><span class="basis-long">18–34 v 50+, in points</span></td>',
   "the comparison label uses Primary's basis cell");
 for (const c of cells.slice(0, 5)) assert.ok(c.includes('<b class="number">'), "every figure uses Primary's bold numeric treatment");

@@ -888,8 +888,8 @@ const FACETS={
       const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
       return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`}),
     hay:p=>ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
-  demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:()=>[...ORDER.map(k=>ABBR[k]),'Groups'],
-    fig:p=>{const pr=pairOf(p,SPLIT);const cells=ORDER.map(k=>{
+  demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:(parties=ORDER)=>[...parties.map(k=>ABBR[k]),'Groups'],
+    fig:(p,parties=ORDER)=>{const pr=pairOf(p,SPLIT);const cells=parties.map(k=>{
       const g=pr.gap[k];
       if(g==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
       const [whole,fraction]=sg(Math.round(g*10)/10).split('.'),m=gapMoe(p,pr,k),ciFmt=v=>f1(v).replace(/^-/,'−');
@@ -899,10 +899,10 @@ const FACETS={
     cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);
     return cells},
     hay:p=>{const pr=pairOf(p,SPLIT);return pr?pr.lab:''}},
-  seats:{label:'Seats',rows:()=>archiveRows().filter(p=>p.seats&&p.seats.p),cols:()=>[...ORDER.map(k=>ABBR[k]),'Basis'],
-    fig:p=>{
+  seats:{label:'Seats',rows:()=>archiveRows().filter(p=>p.seats&&p.seats.p),cols:(parties=ORDER)=>[...parties.map(k=>ABBR[k]),'Basis'],
+    fig:(p,parties=ORDER)=>{
       const sp=p.seats.p,rangeOnly=p.seats.rangeOnly||Object.values(sp).some(s=>s.est==null);
-      const cells=ORDER.map(k=>{
+      const cells=parties.map(k=>{
         const s=sp[k]||{},v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null;
         if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
         const [whole,fraction]=String(v).split('.'),range=s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
@@ -1084,7 +1084,7 @@ function resultCells(p,parties=ORDER){
     }
     return cells.join('');
   }
-  return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
+  return FACETS[F].fig(p,parties).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
 const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
@@ -1314,10 +1314,11 @@ function render(){
       months.get(month).push(p);
     }
     for(const [ym,list] of months){
-      const month=monthLabel(ym),parties=F==='primary'?ORDER.filter(k=>list.some(p=>(consideration?(ranges(p)[0]?.[0]||p.p):p.p)?.[k]!=null)):ORDER,
+      const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
+        parties=partyColumns?ORDER.filter(k=>list.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)):ORDER,
         labels=fa.cols(parties),colCount=3+labels.length;
       const headers=labels.map((label,i)=>{
-        const abbr=F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:'',
+        const abbr=partyColumns&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:'',
           sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
