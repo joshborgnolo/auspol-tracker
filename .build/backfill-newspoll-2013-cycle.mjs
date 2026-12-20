@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { writeAtomic } from "./atomic-write.mjs";
 import { fetchWithCookies } from "./extract-common.mjs";
+import { PRIMARY_LINKS } from "./backfill-newspoll-2013-primary-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = path.join(ROOT, ".build", "newspoll-2013-src");
@@ -186,7 +187,10 @@ export async function backfillNewspoll2013({ apply = false, offline = false } = 
   if (rows.length !== 69) throw new Error(`2010–13: expected 69 Newspolls, found ${rows.length}`);
   const byEnd = new Map(history.polls.filter((p) => p.house === "Newspoll").map((p) => [p.end, p]));
   rows.forEach((r) => assertExistingRaw(r, byEnd.get(r.date)));
-  const ledgerEntries = LEDGER_PATHS.flatMap(read);
+  const ledgerEntries = LEDGER_PATHS.flatMap(read).map((entry) => {
+    const primaryUrl = PRIMARY_LINKS.get(entry.end);
+    return primaryUrl ? { ...entry, alternativePrimaryUrl: entry.primaryUrl, primaryUrl } : entry;
+  });
   const ledger = new Map(ledgerEntries.map((item) => [item.end, item]));
   if (ledger.size !== 69 || rows.some((r) => !ledger.has(r.date))) throw new Error("2010–13: invalid ledger coverage");
   for (const item of ledgerEntries) if (!TYPES.has(item.publicationEvidence)) throw new Error(`${item.end}: invalid evidence grade`);

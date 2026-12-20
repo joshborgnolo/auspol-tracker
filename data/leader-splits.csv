@@ -2347,6 +2347,7 @@ date,house,role,leader,approve,disapprove,uncommitted,source,others,agree
 2017-09-09,essential,pm,,41,46,,AEForecasts,0,0
 2017-09-11,essential,opp,Shorten,36,47,,Press and blogs,0,0
 2017-09-23,newspoll,pm,,35,52,,AEForecasts,0,0
+2017-09-25,newspoll,opp,Shorten,33,53,,Adjudicated,0,0
 2017-10-07,essential,pm,,42,43,,AEForecasts,0,0
 2017-10-09,essential,opp,Shorten,37,44,,Press and blogs,0,0
 2017-10-15,newspoll,opp,Shorten,33,55,,Press and blogs,1,1
@@ -2474,7 +2475,8 @@ date,house,role,leader,approve,disapprove,uncommitted,source,others,agree
 2019-05-03,ipsos,pm,,47,44,,AEForecasts,0,0
 2019-05-04,newspoll,opp,Shorten,35,53,,Press and blogs,0,0
 2019-05-04,newspoll,pm,,44,45,,AEForecasts,0,0
-2019-05-11,newspoll,pm,,44,44,,AEForecasts,0,0
+2019-05-11,newspoll,opp,Shorten,39,49,12,User-supplied Newspoll report,0,0
+2019-05-11,newspoll,pm,Morrison,44,44,12,User-supplied Newspoll report,1,1
 2019-05-15,ipsos,opp,Shorten,43,48,,Wikipedia,0,0
 2019-05-15,ipsos,pm,Morrison,48,43,,Wikipedia,1,1
 2019-05-16,newspoll,opp,Shorten,41,49,,Wikipedia,0,0

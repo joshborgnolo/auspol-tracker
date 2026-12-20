@@ -1,0 +1,66 @@
+{
+  "satisfaction": [
+    {
+      "date": "2017-09-25", "leader": "Shorten", "role": "opp", "satisfied": 33, "dissatisfied": 53,
+      "url": "https://www.pollbludger.net/2017/10/15/newspoll-54-46-labor-3/",
+      "provenance": "reconstructed-from-next-wave-deltas",
+      "quote": "Bill Shorten is respectively steady on 33%, and up two to 55%."
+    },
+    {
+      "date": "2025-08-14", "leader": "Ley", "role": "opp", "satisfied": 35, "dissatisfied": 44,
+      "url": "https://www.pollbludger.net/2025/08/17/newspoll-56-44-to-labor-resolve-strategic-59-41-open-thread/",
+      "provenance": "reported-split",
+      "quote": "Sussan Ley is steady at 35% approval and up two on disapproval to 44%."
+    },
+    {
+      "date": "2025-09-11", "leader": "Ley", "role": "opp", "satisfied": 32, "dissatisfied": 49,
+      "url": "https://www.pollbludger.net/2025/09/14/federal-polls-newspoll-resolve-strategic-and-redbridge-group-open-thread/",
+      "provenance": "reported-split",
+      "quote": "Sussan Ley is down three to 32% and up five to 49%."
+    },
+    {
+      "date": "2026-02-26", "leader": "Taylor", "role": "opp", "satisfied": 35, "dissatisfied": 38,
+      "url": "https://theconversation.com/labor-down-in-newspoll-and-redbridge-polls-with-one-nation-still-in-a-clear-second-position-277081",
+      "provenance": "reported-split",
+      "quote": "Angus Taylor’s initial net approval was -3 (38% dissatisfied, 35% satisfied), a huge improvement on Sussan Ley’s -39 in her final Newspoll as Liberal leader."
+    },
+    {
+      "date": "2026-09-17", "leader": "Taylor", "role": "opp", "satisfied": 35, "dissatisfied": 50,
+      "url": "https://www.pollbludger.net/2026/09/20/newspoll-labor-27-one-nation-30-coalition-19-open-thread/",
+      "provenance": "reported-split-update",
+      "quote": "UPDATE: Up two on approval to 35% and steady on disapproval at 50%"
+    },
+    {
+      "date": "2026-10-29", "leader": "Taylor", "role": "opp", "satisfied": 37, "dissatisfied": 47,
+      "url": "https://theconversation.com/labor-returns-to-equal-term-low-primary-vote-in-newspoll-295257",
+      "provenance": "reported-split",
+      "quote": "Angus Taylor’s was up one point to -10, his best since June (47% dissatisfied, 37% satisfied)."
+    }
+  ],
+  "preferredPm": [
+    { "date": "2015-12-06", "pm": "Turnbull", "opp": "Shorten", "sharePm": 60, "shareOpp": 14, "uncommitted": 26, "residual": "The Australian's March-quarter/rolling-chart date is misleading; contemporaneous report 2015-12-07", "url": "https://www.pollbludger.net/2015/12/07/newspoll-53-47-to-coalition-9/", "quote": "Turnbull’s lead over Shorten as preferred prime minister is down slightly, from 64-15 to 60-14." },
+    { "date": "2018-08-26", "pm": "Morrison", "opp": "Shorten", "sharePm": 33, "shareOpp": 39, "uncommitted": 28, "residual": "directly reported preferred-PM split; satisfaction was not asked", "url": "https://www.pollbludger.net/2018/08/26/newspoll-56-44-labor/", "quote": "Bill Shorten also holds a 39-33 lead over Scott Morrison on preferred prime minister, which compares with 44-32 in Turnbull’s last poll." },
+    { "date": "2019-05-11", "pm": "Morrison", "opp": "Shorten", "sharePm": 45, "shareOpp": 38, "uncommitted": 17, "residual": "directly reported preferred-PM split", "url": "https://www.pollbludger.net/2019/05/12/newspoll-51-49-labor-9/", "quote": "He now trails Scott Morrison as preferred prime minister by 45-38, down from 46-35." },
+    { "date": "2022-04-09", "pm": "Morrison", "opp": "Albanese", "sharePm": 44, "shareOpp": 39, "uncommitted": 17, "residual": "The two scores and uncommitted share were reported", "url": "https://northcoastvoices.blogspot.com/2022/04/last-newspoll-before-2022-federal.html" },
+    { "date": "2022-04-17", "publication": "2022-04-18", "pm": "Morrison", "opp": "Albanese", "sharePm": 44, "shareOpp": 37, "uncommitted": 19, "residual": "derived 100 minus the two published scores; no separate uncommitted figure verified", "url": "https://theconversation.com/view-from-the-hill-labor-holds-53-47-lead-but-albanese-takes-a-hit-in-newspoll-181443" },
+    { "date": "2022-04-23", "pm": "Morrison", "opp": "Albanese", "sharePm": 46, "shareOpp": 37, "uncommitted": 17, "residual": "derived 100 minus the two published scores; no separate uncommitted figure verified", "url": "https://theconversation.com/labor-maintains-election-winning-leads-in-newspoll-and-ipsos-as-opposition-to-unveil-pacific-initiatives-181867" },
+    { "date": "2022-04-30", "pm": "Morrison", "opp": "Albanese", "sharePm": 45, "shareOpp": 39, "uncommitted": 16, "residual": "derived 100 minus the two published scores; no separate uncommitted figure verified", "url": "https://theconversation.com/labors-lead-steady-in-newspoll-and-gains-in-resolve-how-the-polls-moved-during-past-campaigns-181953" },
+    { "date": "2022-05-07", "pm": "Morrison", "opp": "Albanese", "sharePm": 44, "shareOpp": 42, "uncommitted": 14, "residual": "printed uncommitted share", "url": "https://www.news.com.au/national/federal-election/newspoll-grim-news-for-prime-minister-scott-morrison-as-labor-surges-in-polls/news-story/08a42e732c34dca5ae8e056fc6edd518" },
+    { "date": "2022-05-13", "pm": "Morrison", "opp": "Albanese", "sharePm": 43, "shareOpp": 42, "uncommitted": 15, "residual": "The Australian chart reports the two scores and uncommitted share", "url": "https://thewest.com.au/politics/election/newspoll-albanese-takes-hit-but-labor-still-ahead--c-6790603", "quote": "Mr Albanese falls one point behind at 42 per cent of people who think he is a better PM and 15 per cent are undecided." },
+    { "date": "2022-05-19", "pm": "Morrison", "opp": "Albanese", "sharePm": 42, "shareOpp": 42, "uncommitted": 16, "residual": "derived 100 minus the two published scores; no separate uncommitted figure verified", "url": "https://www.pollbludger.net/2022/05/20/newspoll-53-47-to-labor-15/", "quote": "The two leaders are tied at 42% on preferred prime minister, after Scott Morrison led 43-42 a week ago." }
+  ],
+  "easter2015AggregateExcluded": { "date": "2015-04-05", "url": "https://www.pollbludger.net/2015/04/06/newspoll-quarterly-breakdowns-6/", "ruling": "The Easter 2015 release was a March-quarter aggregate, not a standalone preferred-PM wave; leave the ordinary key blank" },
+  "quarterly2017Aggregate": {
+    "id": "newspoll-2017-q3-pooled-preferred-pm",
+    "period": "2017 Q3 (July–September)",
+    "published": "2017-10-08",
+    "sample": 9889,
+    "pm": "Turnbull",
+    "opp": "Shorten",
+    "sharePm": 43,
+    "shareOpp": 32,
+    "uncommitted": 25,
+    "sourceUrl": "https://www.pollbludger.net/2017/10/09/newspoll-quarterly-aggregates-july-september-2017/",
+    "pool": "An aggregate of all July–September 2017 Newspolls, not an independent October 2017 wave; the 9,889 respondents are the pooled aggregate, not a single poll sample."
+  }
+}

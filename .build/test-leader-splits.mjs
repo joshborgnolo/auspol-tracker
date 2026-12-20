@@ -43,7 +43,9 @@ assert.equal(conflict[0].dis, 59, "conflicting figures are never changed to adop
 
 const user2019 = records(".build/leader-splits-src/newspoll-2019-user-splits.csv");
 const net2019 = records("data/newspoll-leader-net-satisfaction.csv");
-assert.equal(user2019.length, 12, "all six dual-leader Newspoll waves carry a split");
+assert.equal(user2019.length, 14, "all seven dual-leader Newspoll waves carry a split");
+assert.equal(user2019.filter((row) => row.role === "pm").length, 7, "one PM row per included wave");
+assert.equal(user2019.filter((row) => row.role === "opp").length, 7, "one opposition leader row per included wave");
 for (const row of user2019) {
   const total = Number(row.approve) + Number(row.disapprove) + Number(row.uncommitted);
   assert.equal(total, 100, `${row.date}/${row.leader}: stated uncommitted completes the triplet`);
@@ -59,4 +61,4 @@ for (const row of user2019) assert.ok(rendered.some((out) => out.house === row.h
   && Number(out.approve) === Number(row.approve) && Number(out.disapprove) === Number(row.disapprove) && Number(out.uncommitted) === Number(row.uncommitted)),
   `${row.date}/${row.role}: generated CSV preserves the stated uncommitted share`);
 
-console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded; 12 supplied 2019 uncommitted shares preserved`);
+console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded; 14 supplied 2019 uncommitted shares preserved`);

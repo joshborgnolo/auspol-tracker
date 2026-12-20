@@ -8331,6 +8331,10 @@
         "alb": {
           "app": 49,
           "dis": 46
+        },
+        "opp": {
+          "app": 35,
+          "dis": 44
         }
       }
     },
@@ -8397,7 +8401,12 @@
       "opp": -17,
       "oppName": "Ley",
       "han": null,
-      "detail": null
+      "detail": {
+        "opp": {
+          "app": 32,
+          "dis": 49
+        }
+      }
     },
     {
       "date": "2025-09-13",
@@ -8990,7 +8999,12 @@
       "opp": -3,
       "oppName": "Taylor",
       "han": null,
-      "detail": null
+      "detail": {
+        "opp": {
+          "app": 35,
+          "dis": 38
+        }
+      }
     },
     {
       "date": "2026-02-27",
@@ -10034,6 +10048,10 @@
         "han": {
           "app": 44,
           "dis": 51
+        },
+        "opp": {
+          "app": 35,
+          "dis": 50
         }
       }
     },
@@ -10232,6 +10250,10 @@
         "han": {
           "app": 47,
           "dis": 48
+        },
+        "opp": {
+          "app": 37,
+          "dis": 47
         }
       }
     },
@@ -42549,7 +42571,7 @@
         "oth": 10,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/coalition-takes-lead-newspoll/story-fn59niix-1225943446993",
         "releaseUrl": "https://www.pollbludger.net/2010/10/25/newspoll-52-48-to-coalition/",
         "published": null
       },
@@ -42661,7 +42683,7 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/julia-gillard-and-labor-improve-standing-newspoll/story-fn59niix-1225958834857",
         "releaseUrl": "https://www.pollbludger.net/2010/11/22/newspoll-52-48-to-labor-5/",
         "published": "2010-11-23"
       },
@@ -42977,7 +42999,7 @@
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/record-labor-low-on-carbon-fury-newspoll/story-fn59niix-1226017350966",
         "releaseUrl": "https://www.pollbludger.net/2011/03/07/newspoll-54-46-to-coalition/",
         "published": "2011-03-08"
       },
@@ -43344,7 +43366,7 @@
         "oth": 8,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/coalition-maintains-big-lead-newspoll/story-fn59niix-1226065992783",
         "releaseUrl": "https://www.pollbludger.net/2011/05/30/newspoll-52-48-to-coalition-essential-research-54-46/",
         "published": null
       },
@@ -43394,7 +43416,7 @@
         "oth": 12,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/julia-gillards-support-hits-record-low-newspoll/story-fn59niix-1226075299938",
         "releaseUrl": "https://www.pollbludger.net/2011/06/14/newspoll-55-45-to-coalition-2/",
         "published": "2011-06-15"
       },
@@ -43851,7 +43873,7 @@
         "oth": 13,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/record-newspoll-low-puts-alp-level-with-minor-parties-and-independents/story-fn59niix-1226141278793",
         "releaseUrl": "https://www.pollbludger.net/2011/09/19/newspoll-58-42-to-coalition-2/",
         "published": "2011-09-20"
       },
@@ -44011,7 +44033,7 @@
         "oth": 11,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/coalition-and-carbon-support-fall-newspoll/story-fn59niix-1226175717066",
         "releaseUrl": "https://www.pollbludger.net/2011/10/25/newspoll-54-46-to-coalition-3/",
         "published": "2011-10-25"
       },
@@ -44085,7 +44107,7 @@
         "oth": 12,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/julia-gillard-lifts-labor-off-floor-in-latest-newspoll/story-fn59niix-1226188213141",
         "releaseUrl": "https://www.pollbludger.net/2011/11/08/newspoll-53-47-to-coalition/",
         "published": "2011-11-08"
       },
@@ -44159,7 +44181,7 @@
         "oth": 12,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/globetrotting-julia-gillard-overtakes-tony-abbott-but-no-bounce-for-labor-newspoll/story-fn59niix-1226201888321",
         "releaseUrl": "https://www.pollbludger.net/2011/11/21/newspoll-57-43-to-coalition-3/",
         "published": null
       },
@@ -44208,7 +44230,7 @@
         "oth": 12,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/tony-abbotts-support-at-lowest-level-as-leader/story-fn59niix-1226213680136",
         "releaseUrl": "https://www.pollbludger.net/2011/12/05/newspoll-54-46-to-coalition-4/",
         "published": "2011-12-05"
       },
@@ -44366,7 +44388,7 @@
         "oth": 13,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/julia-gillard-and-labor-flatlining-with-voters-newspoll/story-fn59niix-1226257786926",
         "releaseUrl": "https://www.pollbludger.net/2012/01/29/galaxy-54-46-to-coalition/",
         "published": null
       },
@@ -45293,7 +45315,7 @@
         "oth": 9,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/labor-bounce-hits-2012-high-in-latest-newspoll/story-fn59niix-1226454483097",
         "releaseUrl": "https://www.pollbludger.net/2012/08/20/newspoll-53-47-to-coalition-4/",
         "published": null
       },
@@ -45491,7 +45513,7 @@
         "oth": 12,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/tony-abbott-bashing-fails-to-lift-alp-newspoll/story-fn59niix-1226491009474",
         "releaseUrl": "https://www.pollbludger.net/2012/10/08/newspoll-54-46-to-coalition-9/",
         "published": null
       },
@@ -45912,7 +45934,7 @@
         "oth": 11,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/labor-slumps-as-campaign-starts-newspoll/story-fn59niix-1226568212251",
         "releaseUrl": "https://www.pollbludger.net/2013/02/03/galaxy-54-46-to-coalition-3/",
         "published": null
       },
@@ -46010,7 +46032,7 @@
         "oth": 11,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/tony-abbott-leads-pm-as-labor-mired-at-31-newspoll/story-fn59niix-1226585484272",
         "releaseUrl": "https://www.pollbludger.net/2013/02/25/newspoll-55-45-to-coalition-6/",
         "published": null
       },
@@ -46083,7 +46105,7 @@
         "oth": 11,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/glimmer-of-hope-for-labor-mps-in-newspoll/story-fn59niix-1226595119502",
         "releaseUrl": "https://www.pollbludger.net/2013/03/11/newspoll-52-48-to-coalition-3/",
         "published": null
       },
@@ -46242,7 +46264,7 @@
         "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/crisis-averted-labor-steadies-but-stays-on-course-for-rout-in-latest-newspoll/story-fn59niix-1226615304190",
         "releaseUrl": "https://www.pollbludger.net/2013/04/08/newspoll-55-45-to-coalition-7/",
         "published": "2013-04-08"
       },
@@ -46316,7 +46338,7 @@
         "oth": 12,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/voters-unmoved-by-gonski-reforms-as-coalition-retains-big-lead-in-latest-newspoll/story-fn59niix-1226626667531",
         "releaseUrl": "https://www.pollbludger.net/2013/04/22/newspoll-55-45-to-coalition-8/",
         "published": "2013-04-22"
       },
@@ -46414,7 +46436,7 @@
         "oth": 12,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/labor-fails-to-convert-widespread-support-for-ndis-to-ballot-box/story-fn59niix-1226636380425",
         "releaseUrl": "https://www.pollbludger.net/2013/05/06/newspoll-56-44-to-coalition-4/",
         "published": null
       },
@@ -46500,7 +46522,7 @@
         "oth": 14,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/treasury/labor-base-rejects-wayne-swan-budget-as-alp-vote-refuses-to-budge/story-fnhi8df6-1226646351323",
         "releaseUrl": "https://www.pollbludger.net/2013/05/19/nielsen-54-46-to-coalition-4/",
         "published": null
       },
@@ -46562,7 +46584,7 @@
         "oth": 12,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/both-sides-buckled-on-party-funding-but-voters-punished-julia-gillard/story-fn59niix-1226656560806",
         "releaseUrl": "https://www.pollbludger.net/2013/06/03/newspoll-58-42-to-coalition-4/",
         "published": null
       },
@@ -46672,7 +46694,7 @@
         "oth": 14,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": null,
+        "url": "https://www.theaustralian.com.au/national-affairs/tony-abbott-widens-gap-as-preferred-pm-over-julia-gillard-in-latest-newspoll/story-fn59niix-1226668507117",
         "releaseUrl": "https://www.pollbludger.net/2013/06/23/newspoll-57-43-to-coalition-5/",
         "published": "2013-06-23"
       },
@@ -46734,7 +46756,7 @@
         "oth": 11,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/labor-out-of-the-doldrums-in-newspoll-as-kevin-rudd-picks-up-where-he-left-off/story-fn59niix-1226672261175",
         "releaseUrl": "https://www.pollbludger.net/2013/06/30/newspoll-51-49-to-coalition-5/",
         "published": null
       },
@@ -46772,7 +46794,7 @@
         "oth": 11,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/election-race-neck-and-neck-as-kevin-rudd-streaks-away-from-tony-abbott/story-fn59niix-1226676231604",
         "releaseUrl": "https://www.pollbludger.net/2013/07/09/newspoll-50-50-9/",
         "published": null
       },
@@ -46858,7 +46880,7 @@
         "oth": 8,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/after-the-coup-the-resurrection-comes-to-halt-newspoll/story-fn59niix-1226683443409",
         "releaseUrl": "https://www.pollbludger.net/2013/07/22/newspoll-52-48-to-coalition-4/",
         "published": null
       },
@@ -46944,7 +46966,7 @@
         "oth": 10,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/polling/underdog-pm-alp-fade-with-the-voters/story-fnc6vkbc-1226691098961",
         "releaseUrl": "https://www.pollbludger.net/2013/08/04/reachtel-52-48-to-coalition/",
         "published": null
       },
@@ -47117,7 +47139,7 @@
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/election-2013/kevin-rudd-support-sinks-to-record-low-in-latest-newspoll/story-fn9qr68y-1226699575981",
         "releaseUrl": "https://www.pollbludger.net/2013/08/18/newspoll-54-46-to-coalition-10/",
         "published": null
       },
@@ -47167,7 +47189,7 @@
         "oth": 7,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/election-2013/alp-vote-recovers-but-defeat-looming-newspoll-figures-show/story-fn9qr68y-1226703816948",
         "releaseUrl": "https://www.pollbludger.net/2013/08/25/newspoll-53-47-to-coalition-5/",
         "published": null
       },
@@ -47252,7 +47274,7 @@
         "oth": 11,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "https://www.theaustralian.com.au/national-affairs/polling/tony-abbott-overtakes-kevin-rudd-as-voters-favoured-leader-as-labor-sinks-to-33pc/story-fnc6vkbc-1226708661603",
         "releaseUrl": "https://www.pollbludger.net/2013/09/01/newspoll-54-46-to-coalition-12/",
         "published": null
       },
@@ -47326,7 +47348,7 @@
         "oth": 12,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": null,
+        "url": "http://www.theaustralian.com.au/national-affairs/election-2013/newspoll-predicts-tony-abbott-on-course-for-40-seat-win/story-fn9qr68y-1226713844693",
         "releaseUrl": "https://www.pollbludger.net/2013/09/07/newspoll-and-nielsen-54-46-morgan-53-5-46-5/",
         "published": "2013-09-07"
       },
@@ -73847,7 +73869,9 @@
         "date": "2015-12-06",
         "firm": "Newspoll",
         "pmNet": 22,
-        "oppNet": -38
+        "oppNet": -38,
+        "pmPpm": 60,
+        "oppPpm": 14
       },
       {
         "date": "2016-01-17",
@@ -74720,6 +74744,12 @@
         "oppPpm": 29
       },
       {
+        "date": "2018-08-26",
+        "firm": "Newspoll",
+        "pmPpm": 33,
+        "oppPpm": 39
+      },
+      {
         "date": "2018-09-09",
         "firm": "Newspoll",
         "pmNet": 2,
@@ -74968,6 +74998,14 @@
         "oppNet": null,
         "pmPpm": 39,
         "oppPpm": 32
+      },
+      {
+        "date": "2019-05-12",
+        "firm": "Newspoll",
+        "pmPpm": 45,
+        "oppPpm": 38,
+        "pmNet": 0,
+        "oppNet": -10
       },
       {
         "date": "2019-05-15",
@@ -76211,7 +76249,9 @@
         "date": "2022-04-09",
         "firm": "Newspoll",
         "pmNet": -12,
-        "oppNet": -3
+        "oppNet": -3,
+        "pmPpm": 44,
+        "oppPpm": 39
       },
       {
         "date": "2022-04-16",
@@ -76229,7 +76269,9 @@
         "date": "2022-04-18",
         "firm": "Newspoll",
         "pmNet": -9,
-        "oppNet": -14
+        "oppNet": -14,
+        "pmPpm": 44,
+        "oppPpm": 37
       },
       {
         "date": "2022-04-19",
@@ -76253,7 +76295,9 @@
         "date": "2022-04-23",
         "firm": "Newspoll",
         "pmNet": -12,
-        "oppNet": -12
+        "oppNet": -12,
+        "pmPpm": 46,
+        "oppPpm": 37
       },
       {
         "date": "2022-04-30",
@@ -76265,7 +76309,9 @@
         "date": "2022-04-30",
         "firm": "Newspoll",
         "pmNet": -7,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 45,
+        "oppPpm": 39
       },
       {
         "date": "2022-04-30",
@@ -76289,13 +76335,17 @@
         "date": "2022-05-07",
         "firm": "Newspoll",
         "pmNet": -14,
-        "oppNet": -6
+        "oppNet": -6,
+        "pmPpm": 44,
+        "oppPpm": 42
       },
       {
         "date": "2022-05-13",
         "firm": "Newspoll",
         "pmNet": -11,
-        "oppNet": -11
+        "oppNet": -11,
+        "pmPpm": 43,
+        "oppPpm": 42
       },
       {
         "date": "2022-05-14",
@@ -76319,7 +76369,9 @@
         "date": "2022-05-19",
         "firm": "Newspoll",
         "pmNet": -13,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 42,
+        "oppPpm": 42
       }
     ],
     "2022": [

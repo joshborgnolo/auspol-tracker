@@ -24,7 +24,8 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;globalThis.NEAR_WAVES=NEAR_WAVES;globalThis.PART_WAVES=PART_WAVES;", ctx);
 
-const csName = fs.readdirSync(path.join(ROOT, "assets")).find((f) => /^cycle-source\.[0-9a-f]+\.json$/.test(f));
+const csName = fs.readdirSync(path.join(ROOT, "assets")).filter((f) => /^cycle-source\.[0-9a-f]+\.json$/.test(f))
+  .sort((a, b) => fs.statSync(path.join(ROOT, "assets", b)).mtimeMs - fs.statSync(path.join(ROOT, "assets", a)).mtimeMs)[0];
 const cs = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", csName), "utf8"));
 let checks = 0;
 const ok = (v, m) => { assert.ok(v, m); checks++; };

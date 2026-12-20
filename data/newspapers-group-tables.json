@@ -30866,6 +30866,201 @@
  ],
  "pooledLeadershipTables": [
   {
+   "id": "newspoll-2016-q4-pooled-preferred-pm-cohorts",
+   "newsBankDocRef": "news/161CB28BD2D7F598",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "4",
+   "title": "PM, Shorten least liked in 20 years",
+   "sample": 8508,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2017-01-09",
+   "pool": "December-quarter 2016 preferred-PM analysis of ordinary Newspolls; no additional ordinary poll wave",
+   "dateStart": null,
+   "dateEnd": "2016-12-04",
+   "preferredPm": {
+    "bySex": {
+     "Women": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 28,
+      "turnbullLeadPoints": 8,
+      "quoteIds": [
+       "poolSex",
+       "sexLead"
+      ]
+     },
+     "Men": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 23,
+      "turnbullLeadPoints": 13,
+      "quoteIds": [
+       "poolSex",
+       "sexLead"
+      ]
+     }
+    },
+    "byAge": {
+     "18–34": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 26,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     },
+     "35–49": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 27,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     },
+     "50+": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 24,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     }
+    },
+    "byState": {
+     "South Australia": {
+      "Turnbull": 44,
+      "Shorten": 29,
+      "uncommitted": 27,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolSouthAustralia"
+      ]
+     },
+     "Victoria": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 23,
+      "turnbullLeadPoints": 9,
+      "quoteIds": [
+       "poolVictoria"
+      ]
+     },
+     "Other states": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 26,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolOtherStates"
+      ]
+     }
+    }
+   },
+   "quotes": {
+    "poolSex": "analysis of the 8508 voters surveyed by Newspoll in the December quarter showing 28 per cent of women are undecided on who they rate as the Better PM compared with 23 per cent of men",
+    "sexLead": "Mr Turnbull's lead over Mr Shorten with women is eight points compared with the 13-point lead he enjoys among men.",
+    "poolAge": "with 26 per cent of those aged 18-34 and 27 per cent of those aged 35 to 49 unable to choose between the two men, compared with 24 per cent of voters aged over 50.",
+    "poolSouthAustralia": "In South Australia, 27 per cent of voters are undecided about their preference for PM, although this is where Mr Turnbull rates 44 per cent and Mr Shorten has his worst support of 29 per cent.",
+    "poolVictoria": "In Victoria, 23 per cent are undecided and this is Mr Shorten's best state, although he still trails Mr Turnbull by nine points.",
+    "poolOtherStates": "In other states, 26 per cent of voters are undecided on the question of Better PM."
+   },
+   "gaps": [
+    "No sex or age-band preferred-PM pair is inferred from a lead",
+    "Victoria's nine-point lead is retained without turning it into a pair",
+    "The 8,508 sample is pooled only; cohort n and method remain null",
+    "No ordinary cycleApproval row is created by this quarterly analysis"
+   ]
+  },
+  {
+   "id": "newspoll-2017-q3-pooled-preferred-pm",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2017-10-08",
+   "period": "2017 Q3 (July–September)",
+   "sample": 9889,
+   "sourceUrl": "https://www.pollbludger.net/2017/10/09/newspoll-quarterly-aggregates-july-september-2017/",
+   "sourceRole": "Contemporaneous report of the supplied Australian quarterly archive figures; Poll Bludger retained separately, not recast as a single-wave poll",
+   "pool": "An aggregate of all July–September 2017 Newspolls, not an independent October 2017 wave; the 9,889 respondents are the pooled aggregate, not a single poll sample.",
+   "populationUse": "prohibited: ordinary waves, individual-wave sample assignment or weighting, and synthetic marginal/reweighting calculations",
+   "evidenceScope": "separate quarterly aggregate preferred-PM evidence only; excluded from ordinary VI and cycleApproval waves",
+   "preferredPm": {
+    "Turnbull": 43,
+    "Shorten": 32,
+    "uncommitted": 25
+   },
+   "subgroupSamples": null,
+   "method": null,
+   "dateStart": null,
+   "dateEnd": null
+  },
+  {
+   "id": "newspoll-2018-q4-pooled-regional-and-queensland-leadership",
+   "newsBankDocRef": "news/170902D747F4F108",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "1",
+   "title": "Regions fail to embrace Morrison",
+   "sample": 6896,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2018-12-26",
+   "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
+   "fieldwork": "25 October–9 December 2018",
+   "dateStart": "2018-10-25",
+   "dateEnd": "2018-12-09",
+   "sampleEff": null,
+   "satisfaction": {
+    "byLocation": {
+     "Regional": {
+      "Morrison": {
+       "approve": 39,
+       "disapprove": 47,
+       "net": null
+      },
+      "quoteIds": [
+       "regionLeadership"
+      ]
+     }
+    },
+    "byState": {
+     "Queensland": {
+      "Morrison": {
+       "approve": null,
+       "disapprove": 45,
+       "net": null
+      },
+      "Shorten": {
+       "approve": null,
+       "disapprove": 56,
+       "net": null
+      },
+      "quoteIds": [
+       "regionLeadership"
+      ]
+     }
+    }
+   },
+   "quotes": {
+    "regionLeadership": "In regional Australia, Mr Morrison's dissatisfaction rate has hit 47 per cent, compared with 39 per cent who say they are satisfied with the way he is doing his job as Prime Minister. In Queensland, a state that never embraced Malcolm Turnbull as leader, Mr Morrison saw his dissatisfaction levels hit 45 per cent, an increase of five points on the August-October Newspoll analysis. Bill Shorten, who has never been popular in Queensland, picked up a slight increase in personal ratings but 56 per cent of Queenslanders are still not happy with his performance as Opposition Leader."
+   },
+   "read": "Only directly printed pooled regional Morrison 39/47 and Queensland Morrison 45 dissatisfied, Shorten 56 dissatisfied. No net is inferred and no unprinted approve cell is completed. This is not an ordinary cycleApproval wave."
+  },
+  {
    "id": "newspoll-2020-aug26-nov28-pool-leadership",
    "pollster": "Newspoll",
    "paper": "The Weekend Australian",
@@ -31126,179 +31321,6 @@
     "poolMode": "The quarterly Newspoll analysis is based on the regular Newspoll survey series between October 7 and December 6 with 3775 voters throughout Australia interviewed online. Individual state sample bases range from 280 to 1193 voters."
    },
    "read": "Victorian Albanese 41 approve / 53 disapprove = -12; Dutton -12 has no printed components. These are pooled quarter leadership cuts, not ordinary cycleApproval. Preferred-PM margins/directions are not converted to pairs, and no group n is invented."
-  },
-  {
-   "id": "newspoll-2016-q4-pooled-preferred-pm-cohorts",
-   "newsBankDocRef": "news/161CB28BD2D7F598",
-   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.receipt.json",
-   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
-   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
-   "pollster": "Newspoll (pooled)",
-   "paper": "The Australian",
-   "page": "4",
-   "title": "PM, Shorten least liked in 20 years",
-   "sample": 8508,
-   "method": null,
-   "subgroupSamples": null,
-   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
-   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
-   "published": "2017-01-09",
-   "pool": "December-quarter 2016 preferred-PM analysis of ordinary Newspolls; no additional ordinary poll wave",
-   "dateStart": null,
-   "dateEnd": "2016-12-04",
-   "preferredPm": {
-    "bySex": {
-     "Women": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 28,
-      "turnbullLeadPoints": 8,
-      "quoteIds": [
-       "poolSex",
-       "sexLead"
-      ]
-     },
-     "Men": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 23,
-      "turnbullLeadPoints": 13,
-      "quoteIds": [
-       "poolSex",
-       "sexLead"
-      ]
-     }
-    },
-    "byAge": {
-     "18–34": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 26,
-      "turnbullLeadPoints": null,
-      "quoteIds": [
-       "poolAge"
-      ]
-     },
-     "35–49": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 27,
-      "turnbullLeadPoints": null,
-      "quoteIds": [
-       "poolAge"
-      ]
-     },
-     "50+": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 24,
-      "turnbullLeadPoints": null,
-      "quoteIds": [
-       "poolAge"
-      ]
-     }
-    },
-    "byState": {
-     "South Australia": {
-      "Turnbull": 44,
-      "Shorten": 29,
-      "uncommitted": 27,
-      "turnbullLeadPoints": null,
-      "quoteIds": [
-       "poolSouthAustralia"
-      ]
-     },
-     "Victoria": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 23,
-      "turnbullLeadPoints": 9,
-      "quoteIds": [
-       "poolVictoria"
-      ]
-     },
-     "Other states": {
-      "Turnbull": null,
-      "Shorten": null,
-      "uncommitted": 26,
-      "turnbullLeadPoints": null,
-      "quoteIds": [
-       "poolOtherStates"
-      ]
-     }
-    }
-   },
-   "quotes": {
-    "poolSex": "analysis of the 8508 voters surveyed by Newspoll in the December quarter showing 28 per cent of women are undecided on who they rate as the Better PM compared with 23 per cent of men",
-    "sexLead": "Mr Turnbull's lead over Mr Shorten with women is eight points compared with the 13-point lead he enjoys among men.",
-    "poolAge": "with 26 per cent of those aged 18-34 and 27 per cent of those aged 35 to 49 unable to choose between the two men, compared with 24 per cent of voters aged over 50.",
-    "poolSouthAustralia": "In South Australia, 27 per cent of voters are undecided about their preference for PM, although this is where Mr Turnbull rates 44 per cent and Mr Shorten has his worst support of 29 per cent.",
-    "poolVictoria": "In Victoria, 23 per cent are undecided and this is Mr Shorten's best state, although he still trails Mr Turnbull by nine points.",
-    "poolOtherStates": "In other states, 26 per cent of voters are undecided on the question of Better PM."
-   },
-   "gaps": [
-    "No sex or age-band preferred-PM pair is inferred from a lead",
-    "Victoria's nine-point lead is retained without turning it into a pair",
-    "The 8,508 sample is pooled only; cohort n and method remain null",
-    "No ordinary cycleApproval row is created by this quarterly analysis"
-   ]
-  },
-  {
-   "id": "newspoll-2018-q4-pooled-regional-and-queensland-leadership",
-   "newsBankDocRef": "news/170902D747F4F108",
-   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
-   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
-   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
-   "pollster": "Newspoll (pooled)",
-   "paper": "The Australian",
-   "page": "1",
-   "title": "Regions fail to embrace Morrison",
-   "sample": 6896,
-   "method": null,
-   "subgroupSamples": null,
-   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
-   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
-   "published": "2018-12-26",
-   "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
-   "fieldwork": "25 October–9 December 2018",
-   "dateStart": "2018-10-25",
-   "dateEnd": "2018-12-09",
-   "sampleEff": null,
-   "satisfaction": {
-    "byLocation": {
-     "Regional": {
-      "Morrison": {
-       "approve": 39,
-       "disapprove": 47,
-       "net": null
-      },
-      "quoteIds": [
-       "regionLeadership"
-      ]
-     }
-    },
-    "byState": {
-     "Queensland": {
-      "Morrison": {
-       "approve": null,
-       "disapprove": 45,
-       "net": null
-      },
-      "Shorten": {
-       "approve": null,
-       "disapprove": 56,
-       "net": null
-      },
-      "quoteIds": [
-       "regionLeadership"
-      ]
-     }
-    }
-   },
-   "quotes": {
-    "regionLeadership": "In regional Australia, Mr Morrison's dissatisfaction rate has hit 47 per cent, compared with 39 per cent who say they are satisfied with the way he is doing his job as Prime Minister. In Queensland, a state that never embraced Malcolm Turnbull as leader, Mr Morrison saw his dissatisfaction levels hit 45 per cent, an increase of five points on the August-October Newspoll analysis. Bill Shorten, who has never been popular in Queensland, picked up a slight increase in personal ratings but 56 per cent of Queenslanders are still not happy with his performance as Opposition Leader."
-   },
-   "read": "Only directly printed pooled regional Morrison 39/47 and Queensland Morrison 45 dissatisfied, Shorten 56 dissatisfied. No net is inferred and no unprinted approve cell is completed. This is not an ordinary cycleApproval wave."
   }
  ],
  "pooledEvidenceAdjudicationNotes": [

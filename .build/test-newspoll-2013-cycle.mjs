@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { extractPublicationDate, getSource, primaryFromEvidence, localDate, backfillNewspoll2013 } from "./backfill-newspoll-2013-cycle.mjs";
 import { normaliseNewspollPrimaryLinks } from "./normalise-newspoll-primary-links.mjs";
+import { PRIMARY_LINKS } from "./backfill-newspoll-2013-primary-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -87,6 +88,7 @@ test("2010–13 cycle retains raw samples, fieldwork and votes; only sourced pub
       assert.deepEqual(row[key], before[key], `${row.date}: unchanged ${key}`);
     }
     if (row.url) {
+      if (PRIMARY_LINKS.has(row.date)) assert.equal(row.url, PRIMARY_LINKS.get(row.date), `${row.date}: the exact supplied Australian article remains the primary URL, not an older PDF substitute`);
       assert(!row.url.includes("pollbludger.net"), `${row.date}: Poll Bludger is not the primary link`);
       assert(/theaustralian\.com\.au|news\.com\.au/.test(row.url), `${row.date}: Australian primary source retained`);
     } else {
