@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const cycleSource = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8"));
+
+const searchDateSource = [
+  template.slice(template.indexOf("function fieldDate("), template.indexOf("function sortDate(")),
+  template.slice(template.indexOf("function searchTerms("), template.indexOf("function undecided(")),
+].join("\n");
+const searchMatch = vm.runInNewContext(`${searchDateSource}\n(p, query) => termHit(searchTerms(query)[0], p, () => p.hay || "")`);
+assert.equal(searchMatch({ d: "2010-01-01" }, "2010-2013"), true, "the first day of the range is included");
+assert.equal(searchMatch({ d: "2013-12-31" }, "2010-2013"), true, "the last day of the range is included");
+assert.equal(searchMatch({ d: "2009-12-31" }, "2010-2013"), false, "fieldwork before the range stays out");
+assert.equal(searchMatch({ d: "2014-01-01" }, "2010-2013"), false, "fieldwork after the range stays out");
+assert.equal(searchMatch({ start: "2013-12-28", d: "2014-01-03" }, "2010-2013"), true, "a historical fieldwork start inside the range is enough");
+assert.equal(searchMatch({ fieldStart: "2013-12-28", d: "2014-01-03" }, "2010-2013"), true, "a current-row fieldwork start inside the range is enough");
+assert.equal(searchMatch({ start: "2009-12-01", d: "2011-01-03" }, "2010-2010"), true, "a fieldwork span crossing the whole requested year matches");
+assert.equal(searchMatch({ d: "2014-01-05", pub: "2013-12-30T20:00" }, "2010-2013"), true, "publication inside the range matches independently of fieldwork");
+assert.equal(searchMatch({ d: "2009-12-20", pub: "2014-01-02" }, "2010-2013"), false, "neither date inside the range means no match");
+assert.equal(searchMatch({ conf: {}, month: "2012-05" }, "2010-2013"), true, "a monthly confidence release uses its existing month semantics");
+assert.equal(searchMatch({ conf: {}, start: "2013-12-15", fieldEnd: "2014-01-07" }, "2010-2013"), true, "confidence fieldwork uses the same overlap rule");
+assert.equal(searchMatch({}, "2010-2013"), false, "missing dates never manufacture a range match");
+assert.equal(searchMatch({ d: "2012-01-01" }, "2013-2010"), false, "a reversed year range matches nothing");
+assert.equal(searchMatch({ hay: "roy morgan" }, "morgan"), true, "ordinary search still reads the haystack");
+
+const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => (source.polls || [])
+  .filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })));
+function expectedRange(lo, hi, cycle = null) {
+  return primary.filter((p) => {
+    if (cycle != null && p.cycle !== cycle) return false;
+    const end = p.date || "", start = p.dateStart || end;
+    const overlaps = (a, b) => a && b && a.slice(0, 4) <= hi && b.slice(0, 4) >= lo;
+    return overlaps(start, end) || overlaps(p.published, p.published);
+  }).length;
+}
+const expected2010 = expectedRange("2010", "2013", 2010);
+const expected2013 = expectedRange("2013", "2013", 2010);
+const expectedMultiTerm = expectedRange("1985", "1999");
+assert(expected2010 > 10 && expected2013 > 0 && expected2013 < expected2010, "the 2010–13 fixture has both full-range and single-year counts");
+assert(expectedMultiTerm > 100, "the arbitrary-range fixture covers a substantial multi-term archive");
+
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+assert(CHROME, "Set CHROME for the Dawn year-range browser regression");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (pathname.includes("..")) { res.writeHead(400); res.end(); return; }
+  if (pathname.endsWith("/")) pathname += "index.html";
+  const file = path.join(ROOT, pathname);
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-background-networking"] });
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.setDefaultTimeout(45000);
+  page.on("pageerror", (error) => errors.push(String(error)));
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
+  await page.waitForSelector("#cycle");
+
+  const searchCount = async (query, expected) => {
+    await page.$eval("#q", (input, value) => { input.value = value; input.dispatchEvent(new Event("input", { bubbles: true })); }, query);
+    if (!expected) {
+      await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 0 && document.querySelector("#list .empty"));
+      return;
+    }
+    await page.waitForFunction((n) => document.querySelectorAll("tr.poll").length === n && document.querySelector("#count").textContent.includes(" of "), {}, expected);
+    assert.equal(await page.$$eval("tr.poll", (rows) => rows.length), expected, `${query} returns its exact date-derived row count`);
+  };
+
+  await page.select("#cycle", "2010");
+  try {
+    await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2013 federal election" && !document.querySelector("#list").textContent.includes("Loading historical") && document.querySelectorAll("tr.poll").length > 0, { timeout: 5000 });
+  } catch (error) {
+    console.log("cycle-load state", await page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, wording: document.querySelector("#cycle-pick").textContent, count: document.querySelector("#count").textContent, list: document.querySelector("#list").textContent.slice(0, 300) })), errors);
+    throw error;
+  }
+  await searchCount("2010-2013", expected2010);
+  await searchCount("2013-2013", expected2013);
+  await page.$eval("#q", (input) => { input.value = "2010-2013 newspoll"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 0 && [...document.querySelectorAll("tr.poll .expand")].every((el) => el.textContent.includes("Newspoll")));
+  assert(await page.$$eval("tr.poll .expand", (rows) => rows.length > 0 && rows.every((el) => el.textContent.includes("Newspoll"))), "a year range combines with ordinary terms using AND semantics");
+  await searchCount("2009-2009", 0);
+
+  await page.$eval("#q", (input) => { input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForFunction((n) => !document.querySelector("#q").value && document.querySelectorAll("tr.poll").length === n, {}, expected2010);
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && !document.querySelector("#list").textContent.includes("Loading historical") && document.querySelector("#list").textContent.includes("December 2026"));
+  await searchCount("1985–1999", expectedMultiTerm);
+  const cycles = await page.$$eval("tr.poll", (rows) => [...new Set(rows.map((row) => row.dataset.poll.split("|")[0]))]);
+  assert(cycles.includes("1984") && cycles.includes("1996") && cycles.length >= 5, "1985–1999 spans multiple parliamentary terms rather than looking up one term");
+  assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
+  console.log(`PASS: Dawn year-range search – 2010–13 (${expected2010}), 2013 (${expected2013}), and multi-term 1985–99 (${expectedMultiTerm})`);
+} finally {
+  await browser.close();
+  server.close();
+}

@@ -1063,7 +1063,16 @@ function sampleHit(term,p){
   const v=Number(term.replace(/,/g,''));
   return [p.n,p.se].some(x=>x!=null&&x!==''&&Number(x)===v)||(term.includes(',')?false:null);
 }
-const termHit=(term,p,hay)=>sampleHit(term,p)??hay().includes(term);
+function yearRangeHit(term,p){
+  const match=/^(\d{4})-(\d{4})$/.exec(term);
+  if(!match)return null;
+  const [,lo,hi]=match;
+  if(lo>hi)return false;
+  const end=fieldDate(p),start=p.start||p.fieldStart||end;
+  const overlaps=(a,b)=>!!(a&&b&&a.slice(0,4)<=hi&&b.slice(0,4)>=lo);
+  return overlaps(start,end)||overlaps(p.pub,p.pub);
+}
+const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
