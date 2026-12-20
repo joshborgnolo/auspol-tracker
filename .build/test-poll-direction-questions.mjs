@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Polls page, Direction: an opened poll says the question its reading answered (owner, 20 Dec 2026), from
    the reading's own record or its house's published question, with none across a span the National mood
-   guide calls unverified; and no note sits under the facet selector on a past term. */
+   guide calls unverified; and no note sits under the facet selector on a past term. Also the Direction and voting intention headings. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -28,6 +28,8 @@ try {
   await page.setViewport({ width: 390, height: 714 });
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=direction`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.dataset.f === "direction" && document.querySelectorAll("#list tr.poll").length > 10);
+  const heading = () => page.evaluate(() => [document.querySelector("#measure").textContent.trim(), document.querySelector("#method-key").textContent.trim()]);
+  assert.deepEqual(await heading(), ["National direction (%)", "% share believing Australia is heading in the right or wrong direction, or unsure"], "the Direction title and subtitle (owner, 20 Dec 2026)");
   const opened = (prefix) => page.evaluate((key) => {
     const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll.startsWith(key));
     if (!row) return null;
@@ -62,6 +64,18 @@ try {
   assert.equal(essential?.q, "Question: “In general, would you say that Australia is heading in the right direction or is it off on the wrong track?”", "a reading's own recorded wording beats the house's current one");
   assert.equal((essential.text.match(/off on the wrong track/g) || []).length, 1, "the question is not repeated in the note");
   console.log("PASS: a reading's own wording (Essential, Feb 2022)");
+  /* voting intention's subtitle: the next-election and all-terms views, and a past term with its election result */
+  const PRIMARY = "Share of lower-house first preferences were an election held now";
+  for (const [cycle, wanted] of [["current", PRIMARY], ["all", PRIMARY], ["2022", PRIMARY + ", and the eventual election result"]]) {
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list tr.poll").length > 5);
+    if (cycle !== "current") {
+      await page.select("#cycle", cycle);
+      await page.waitForFunction((c) => document.querySelector("#cycle").value === c && document.querySelectorAll("#list tr.poll").length > 5, {}, cycle);
+    }
+    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), wanted, `${cycle}: the voting intention subtitle (owner, 20 Dec 2026)`);
+  }
+  console.log("PASS: voting intention subtitles by view");
   assert.deepEqual(errors, [], "no page errors");
 } finally {
   await browser.close();
