@@ -82,6 +82,22 @@ try {
     assert.ok(maxX(after, 2022) > maxX(after, D.terms.find((t) => t.current).year), `${width}px: the 2PP full-term line reaches beyond the current term`);
     assert.notEqual(maxX(before, 2022), maxX(after, 2022), "the full-term 2PP line extends to its closing election");
     assert.ok(await page.$eval("#tpp .src", (el) => el.textContent.includes("The dotted rule marks where this term has got to")), "the full-term explanation updates");
+    /* the Now label never shows through the readout's text: it steps aside while they overlap */
+    const nowClash = () => page.evaluate(() => {
+      const n = document.querySelector("#primary-svg .cy-now"), tip = document.querySelector("#primary-fig .tip");
+      if (!n) return "no Now label";
+      if (n.style.opacity === "0") return null;
+      const b = n.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(tip);
+      return [...r.getClientRects()].some((c) => c.width && c.bottom > b.top && c.top < b.bottom && c.right > b.left && c.left < b.right) ? `"Now" overlaps "${tip.textContent.slice(0, 60)}"` : null;
+    });
+    assert.equal(await nowClash(), null, `${width}px: the idle readout leaves the Now label clear`);
+    await page.focus("#primary-svg");
+    for (const k of ["ArrowDown", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
+      await page.keyboard.press(k);
+      assert.equal(await nowClash(), null, `${width}px: after ${k}, the term readout and the Now label don't overlap`);
+    }
+    await page.keyboard.press("Escape");
+    assert.equal(await nowClash(), null, `${width}px: clearing the readout leaves the Now label clear`);
     const geometry = await page.evaluate(() => ({ viewport: innerWidth, scroll: document.documentElement.scrollWidth }));
     assert.ok(geometry.scroll <= geometry.viewport, `${width}px: the 2PP panel causes no horizontal overflow`);
     console.log(`PASS: Dawn past-cycles 2PP — ${width}px, six panels, term selection and full terms`);

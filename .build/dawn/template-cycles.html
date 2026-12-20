@@ -26,6 +26,7 @@
 /* the term lines: grey, but for the ones brought out */
 .cyc .fig{margin-top:12px}
 .cy-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.cy-now{transition:opacity .15s}
 .cy-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;font:500 13px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;cursor:pointer}
 .cy-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .cy-chip span{color:var(--mute);font-size:14px;line-height:1}
@@ -285,7 +286,7 @@ function cycleChart(section){
     s+=`<text x="${ML}" y="${H-5}" class="dt">Election</text><text x="${P1(ML+PW)}" y="${H-5}" text-anchor="end" class="dt">${endWords}</text>`;
     for(let m=every;m<=endMonths;m+=every){const px=xd(m*MONTH);if(px+tw(String(m),'13px')/2>ML+PW-endW-10||px<ML+tw('Election','600 13px')+12)continue;s+=`<text x="${P1(px)}" y="${H-5}" text-anchor="middle">${m}</text>`}
     /* where this term has got to; right of it only the past terms run on */
-    if(full){const nx=P1(x(M)),nw=tw('Now','600 12px');s+=`<line x1="${nx}" x2="${nx}" y1="${MT-4}" y2="${MT+PH}" stroke="var(--mute)" stroke-dasharray="2 4"/><text x="${P1(Math.min(x(M)-nw/2,ML+PW-nw))}" y="${MT-10}" class="dt">Now</text>`}
+    if(full){const nx=P1(x(M)),nw=tw('Now','600 12px');s+=`<line x1="${nx}" x2="${nx}" y1="${MT-4}" y2="${MT+PH}" stroke="var(--mute)" stroke-dasharray="2 4"/><text x="${P1(Math.min(x(M)-nw/2,ML+PW-nw))}" y="${MT-10}" class="dt cy-now">Now</text>`}
     /* grey first, then those brought out, this term on top */
     for(const t of has)if(!lit.has(t.year))s+=`<path d="${path(t)}" fill="none" stroke="var(--mute)" stroke-opacity=".28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" data-y="${t.year}" class="cy-line"/>`;
     for(const t of [...shown].sort((a,b)=>(a.current?1:0)-(b.current?1:0)))s+=`<path d="${path(t)}" fill="none" style="stroke:${col(t.year)}" stroke-width="${t.current?3.4:2}" stroke-linejoin="round" stroke-linecap="round" data-y="${t.year}" class="cy-line lit"/>`;
@@ -305,7 +306,9 @@ function cycleChart(section){
     L={W,H,ML,PW,MT,PH,XS,x,y,narrow,sg:$('.scrub',svg),path};
     if(hover!=null)show(hover,hm);else idle();
   }
-  function setTip(html,cls){tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=(L.W-L.ML)+'px';tip.style.whiteSpace='normal';tip.innerHTML=html;tip.style.left=P1(L.ML)+'px'}
+  function setTip(html,cls){tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=(L.W-L.ML)+'px';tip.style.whiteSpace='normal';tip.innerHTML=html;tip.style.left=P1(L.ML)+'px';clearNow()}
+  /* the Now label steps aside while the readout's text runs over it, as it does on a phone where the readout wraps */
+  function clearNow(){const n=$('.cy-now',svg);if(!n)return;n.style.opacity='';const b=n.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(tip);n.style.opacity=[...r.getClientRects()].some(c=>c.width&&c.bottom>b.top&&c.top<b.bottom&&c.right+4>b.left&&c.left-4<b.right)?'0':''}
   function idle(){if(!L)return;L.sg.innerHTML='';setTip(`${has.length} terms · ${matchMedia('(pointer:coarse)').matches?'Tap':'Point at'} a line to read it${L.narrow?'':', click it to bring it out or send it back'}`,'idle')}
   function show(year,m){
     const t=BY[year];if(!t||!L)return;hover=year;hm=m;
