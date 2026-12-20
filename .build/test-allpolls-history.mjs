@@ -816,6 +816,9 @@ try {
   assert.deepEqual(mixedHistoryCells.map((c) => c.label), ["PM appr.", "Opp. appr.", "PM fav.", "Opp. fav."], "the all-elections view keeps approval and favourability in distinct office fields");
   assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "−28", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
   assert.equal(mixedHistoryCells.length, 4, "historical rows use the two office fields, without inventing Hanson entries");
+  assert.deepEqual((await leadershipCells("yougov-2026-12-15")).map((c) => c.value), ["−31", "−3", "–", "–"], "current approvals map their alb/taylor stores onto the mixed view's office columns");
+  assert.deepEqual((await leadershipCells("resolve-2026-10-10")).map((c) => c.value), ["−18", "+7", "−15", "+8"], "current alternate favourability follows the same office-column mapping");
+  assert.deepEqual((await leadershipCells("redbridge-accent-2026-11-06")).map((c) => c.value), ["–", "–", "−23", "−5"], "current primary favourability lands in the favourability columns");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   await page.select("#cycle", "current");

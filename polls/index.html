@@ -1154,7 +1154,7 @@ const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filte
 /* leaders: each net from its own approve and disapprove; preferred-PM contests stay distinct */
 const LEAD=[['alb','PM appr.','alp','Albanese'],['taylor','Opp. appr.','lnp','Taylor'],['hanson','Hanson appr.','on','Hanson']],HIST_LEAD=[['pm','PM appr.','alp','PM'],['opp','Opp. appr.','lnp','Opposition']];
 const netOf=(p,k,kind='approval')=>{
-  const ap=p.ap||{},slot=p.cycle&&CYCLE==='all'?({alb:'pm',taylor:'opp'}[k]||k):k,primary=ap.mb?.[slot]||p.apMetric||'approval';
+  const ap=p.ap||{},slot=p.cycle?k:({pm:'alb',opp:'taylor'}[k]||k),primary=ap.mb?.[slot]||p.apMetric||'approval';
   if(kind==='fav'&&primary!=='fav'){const alt=ap.alt?.[slot];return typeof alt?.net==='number'?{v:alt.net}:null}
   if(kind!==primary)return null;
   const a=ap[slot]||{};
