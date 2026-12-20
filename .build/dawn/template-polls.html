@@ -561,6 +561,7 @@ function mapHistory(source,cycle){
     sourceMeta=p=>{
       const url=p.url||p.releaseUrl,links=[];
       if(url)links.push({k:'release',t:'Source release',href:url});
+      if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',t:'Source release',href:p.releaseUrl});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
       return {c:p.client||null,pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
