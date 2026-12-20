@@ -105,6 +105,6 @@ note = ("Period rules for the voting-intention CSV, used only where a poll has n
 (ROOT / "data" / "poll-eras.json").write_text(json.dumps({"_note": note, "rules": rules}, indent=1, ensure_ascii=False) + "\n")
 wnote = ("Facts about single polls (by pollster and last day of fieldwork) for blank cells in the voting-intention CSV. "
          "Sources and their words are in .build/analysis/csv-fill/research/. Built by merge.py. Checked 2026-12-10.")
-body = ",\n".join(" " + json.dumps(w, ensure_ascii=False) for w in sorted(waves, key=lambda w: (w["house"], w["end"], w["field"])))
-(ROOT / "data" / "poll-wave-facts.json").write_text('{"_note": %s,\n"waves": [\n%s\n]}\n' % (json.dumps(wnote), body))
+waves = sorted(waves, key=lambda w: (w["house"].casefold(), w["end"], w["field"]))
+(ROOT / "data" / "poll-wave-facts.json").write_text(json.dumps({"_note": wnote, "waves": waves}, indent=2, ensure_ascii=False) + "\n")
 print(len(rules), "rules;", len(waves), "wave facts; dropped:", dict(dropped))

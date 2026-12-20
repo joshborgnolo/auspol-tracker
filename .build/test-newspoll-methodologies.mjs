@@ -6,6 +6,7 @@ import { backfillNewspollMethodologies } from "./backfill-newspoll-methodologies
 
 const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", "utf8"));
 const facts = JSON.parse(fs.readFileSync("data/poll-wave-facts.json", "utf8"));
+const research = JSON.parse(fs.readFileSync(".build/analysis/csv-fill/research/newspoll.json", "utf8"));
 assert.equal(NEWSPOLL_METHOD_SOURCES.length, 61);
 assert.equal(new Set(NEWSPOLL_METHOD_SOURCES.map((s) => s.end)).size, 61);
 
@@ -23,11 +24,15 @@ for (const source of NEWSPOLL_METHOD_SOURCES) {
   assert.equal(method.value, source.url, `${source.end}: source-fact link is the recovered statement PDF`);
   if (source.correctStart) assert.equal(h.start, source.correctStart, `${source.end}: single reviewed start correction`);
   const text = fs.readFileSync(`.build/newspoll-methodology-src/${source.end}.txt`, "utf8");
-  const period = fieldPeriodOf(text);
+  const period = fieldPeriodOf(text), evidence = sampleEvidenceOf(text);
+  const researchMethod = research.waves.find((w) => w.house === "Newspoll" && w.end === source.end && w.field === "method_url");
+  assert(researchMethod, `${source.end}: CSV research retains the recovered methodology link`);
+  assert.equal(researchMethod.value, source.url, `${source.end}: a research rebuild cannot restore the stale link`);
+  assert.equal(researchMethod.source, source.url, `${source.end}: research cites the primary methodology statement`);
+  assert(researchMethod.quote, `${source.end}: research keeps its statement quotation`);
   assert.equal(period.end, source.correctEnd || source.end);
   assert.equal(period.start, h.start, `${source.end}: fieldwork start reproduces from the cached statement text`);
   if (source.end === "2022-05-07") {
-    const evidence = sampleEvidenceOf(text);
     assert.equal(evidence.sample, 1523, "May 2022 raw sample is stated by the statement");
     assert.equal(evidence.sampleEff, 1092, "May 2022 effective sample is stated, not inferred from margin of error");
     assert.equal(h.published, "2022-05-08", "article publication stays independent of the statement's 9 May publication date");
