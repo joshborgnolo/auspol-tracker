@@ -46,13 +46,14 @@ try {
     const want = { "L/NP": ref.p.lnp, ALP: ref.p.alp, GRN: ref.p.grn, ON: ref.p.onp, OTH: ref.p.oth };
     cols.party.forEach((p, i) => assert.equal(Number(cols.text[i]), want[p], `${width}px Primary: ${p} reads the record`));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow`);
-    /* the basis line: "… vote. x% informal (y% turnout)", the two figures never split across lines on a phone */
+    /* large screens show only "(x% informal from y% turnout)"; compact screens keep the longer explanation */
     const basis = await page.$eval(".ref-row > td.basis", (td) => {
       const shown = [...td.querySelectorAll(".basis-short,.basis-long")].find((e) => e.getClientRects().length), cast = shown.querySelector(".ref-cast");
       const r = td.getBoundingClientRect(), c = cast.getBoundingClientRect();
       return { text: shown.textContent, lines: cast.getClientRects().length, inside: c.right <= r.right + 0.5 };
     });
-    assert.equal(basis.text.replace(/^Formal vote/, "Share of the formal primary vote"), `Share of the formal primary vote (${ref.informal.toFixed(1)}% informal, ${ref.turnout.toFixed(1)}% turnout)`, `${width}px: the basis line reads informal and turnout (${basis.text})`);
+    const expectedCast = `(${ref.informal.toFixed(1)}% informal from ${ref.turnout.toFixed(1)}% turnout)`;
+    assert.equal(width >= 1024 ? basis.text : basis.text.replace(/^Share of the formal primary vote /, ""), expectedCast, `${width}px: the basis line reads informal and turnout (${basis.text})`);
     if (width < 1024) assert.ok(basis.lines === 1 && basis.inside, `${width}px: informal and turnout sit together inside the row`);
     /* opened: the House by state first in Primary, every line inside the screen; closed again on a second tap */
     await page.click(".ref-row > td.value");
