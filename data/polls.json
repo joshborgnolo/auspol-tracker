@@ -55234,7 +55234,7 @@
         "url": "https://www.watoday.com.au/politics/federal/voters-warn-scott-morrison-not-to-rush-to-an-early-election-20210517-p57sqe.html"
       },
       {
-        "date": "2021-05-24",
+        "date": "2021-05-23",
         "firm": "Essential",
         "lnp": 37,
         "alp": 35,
@@ -55243,7 +55243,9 @@
         "oth": 6,
         "tpp_lnp": 44,
         "tpp_alp": 48,
-        "url": "https://essentialvision.com.au/federal-voting-intention-135"
+        "url": "https://essentialvision.com.au/federal-voting-intention-135",
+        "dateStart": "2021-05-19",
+        "sample": 1100
       },
       {
         "date": "2021-06-05",
@@ -55271,7 +55273,7 @@
         "url": "https://www.roymorgan.com/findings/8726-federal-voting-intention-june-2021-202106090557"
       },
       {
-        "date": "2021-06-07",
+        "date": "2021-06-06",
         "firm": "Essential",
         "lnp": 38,
         "alp": 35,
@@ -55280,7 +55282,8 @@
         "oth": 7,
         "tpp_lnp": 44,
         "tpp_alp": 48,
-        "url": "https://essentialvision.com.au/federal-voting-intention-135"
+        "url": "https://essentialvision.com.au/federal-voting-intention-135",
+        "dateStart": "2021-06-02"
       },
       {
         "date": "2021-06-13",
@@ -55313,7 +55316,7 @@
         "url": "https://www.roymorgan.com/findings/8736-federal-voting-intention-june-2021-202106230548"
       },
       {
-        "date": "2021-06-21",
+        "date": "2021-06-20",
         "firm": "Essential",
         "lnp": 38,
         "alp": 36,
@@ -55322,7 +55325,9 @@
         "oth": 5,
         "tpp_lnp": 45,
         "tpp_alp": 47,
-        "url": "https://essentialvision.com.au/federal-voting-intention-135"
+        "url": "https://essentialvision.com.au/federal-voting-intention-135",
+        "dateStart": "2021-06-16",
+        "sample": 1087
       },
       {
         "date": "2021-06-26",
@@ -55338,7 +55343,7 @@
         "published": "2021-06-27"
       },
       {
-        "date": "2021-07-05",
+        "date": "2021-07-04",
         "firm": "Essential",
         "lnp": 37,
         "alp": 36,
@@ -55347,7 +55352,9 @@
         "oth": 5,
         "tpp_lnp": 44,
         "tpp_alp": 48,
-        "url": "https://essentialvision.com.au/federal-voting-intention-135"
+        "url": "https://essentialvision.com.au/federal-voting-intention-135",
+        "dateStart": "2021-06-30",
+        "sample": 1099
       },
       {
         "date": "2021-07-17",
@@ -55393,7 +55400,7 @@
         "url": "https://www.roymorgan.com/findings/8756-federal-voting-intention-july-2021-202107230640"
       },
       {
-        "date": "2021-07-19",
+        "date": "2021-07-18",
         "firm": "Essential",
         "lnp": 37,
         "alp": 36,
@@ -55402,7 +55409,9 @@
         "oth": 6,
         "tpp_lnp": 45,
         "tpp_alp": 47,
-        "url": "https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-190721_V2.pdf"
+        "url": "https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-190721_V2.pdf",
+        "dateStart": "2021-07-14",
+        "sample": 1100
       },
       {
         "date": "2021-08-01",
@@ -55417,7 +55426,7 @@
         "url": "https://www.roymorgan.com/findings/8766-federal-voting-intention-august-2021-202108040631"
       },
       {
-        "date": "2021-08-02",
+        "date": "2021-08-01",
         "firm": "Essential",
         "lnp": 38,
         "alp": 35,
@@ -55426,7 +55435,9 @@
         "oth": 6,
         "tpp_lnp": 45,
         "tpp_alp": 47,
-        "url": "https://essentialvision.com.au/federal-voting-intention-136"
+        "url": "https://essentialvision.com.au/federal-voting-intention-136",
+        "dateStart": "2021-07-28",
+        "sample": 1057
       },
       {
         "date": "2021-08-07",
@@ -55454,7 +55465,7 @@
         "url": "https://www.roymorgan.com/findings/8778-federal-voting-intention-august-2021-202108180625"
       },
       {
-        "date": "2021-08-16",
+        "date": "2021-08-15",
         "firm": "Essential",
         "lnp": 37,
         "alp": 36,
@@ -55463,7 +55474,9 @@
         "oth": 6,
         "tpp_lnp": 45,
         "tpp_alp": 47,
-        "url": "https://essentialvision.com.au/federal-voting-intention-136"
+        "url": "https://essentialvision.com.au/federal-voting-intention-136",
+        "dateStart": "2021-08-11",
+        "sample": 1100
       },
       {
         "date": "2021-08-22",
@@ -55932,18 +55945,6 @@
       },
       {
         "date": "2022-02-20",
-        "firm": "Essential",
-        "lnp": 35,
-        "alp": 38,
-        "grn": 9,
-        "onp": 5,
-        "oth": 7,
-        "tpp_lnp": 45,
-        "tpp_alp": 49,
-        "url": "https://theconversation.com/morrisons-ratings-slump-in-resolve-and-essential-polls-liberals-set-to-retain-willoughby-177606"
-      },
-      {
-        "date": "2022-02-20",
         "firm": "Resolve Strategic",
         "lnp": 33,
         "alp": 35,
@@ -55959,6 +55960,19 @@
           "55+": 17
         },
         "url": "https://www.theage.com.au/politics/federal/voters-cut-support-for-scott-morrison-following-debate-about-national-security-leadership-20220221-p59yc8.html"
+      },
+      {
+        "date": "2022-02-21",
+        "firm": "Essential",
+        "lnp": 35,
+        "alp": 38,
+        "grn": 9,
+        "onp": 5,
+        "oth": 7,
+        "tpp_lnp": 45,
+        "tpp_alp": 49,
+        "url": "https://theconversation.com/morrisons-ratings-slump-in-resolve-and-essential-polls-liberals-set-to-retain-willoughby-177606",
+        "dateStart": "2022-02-16"
       },
       {
         "date": "2022-02-23",
@@ -56260,18 +56274,6 @@
       },
       {
         "date": "2022-04-30",
-        "firm": "Essential",
-        "lnp": 36,
-        "alp": 35,
-        "grn": 10,
-        "onp": 3,
-        "oth": 9,
-        "tpp_lnp": 45,
-        "tpp_alp": 49,
-        "url": "https://www.theguardian.com/australia-news/2022/may/03/guardian-essential-poll-labor-maintains-lead-as-major-parties-struggle-to-reach-disengaged-voters"
-      },
-      {
-        "date": "2022-04-30",
         "firm": "Newspoll-YouGov",
         "lnp": 36,
         "alp": 38,
@@ -56312,6 +56314,22 @@
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5,
         "url": "https://www.roymorgan.com/findings/8957-roy-morgan-poll-on-federal-voting-intention-may-2022-202205021115"
+      },
+      {
+        "date": "2022-05-02",
+        "firm": "Essential",
+        "lnp": 36,
+        "alp": 35,
+        "grn": 10,
+        "onp": 3,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 49,
+        "url": "https://www.theguardian.com/australia-news/2022/may/03/guardian-essential-poll-labor-maintains-lead-as-major-parties-struggle-to-reach-disengaged-voters",
+        "dateStart": "2022-04-27",
+        "sample": 1500,
+        "sampleBase": "A",
+        "published": "2022-05-02"
       },
       {
         "date": "2022-05-07",
@@ -59936,18 +59954,6 @@
         "url": "https://demosau.com/news/new-poll-labor-coalition-locked-in-50-50-contest/"
       },
       {
-        "date": "2025-02-01",
-        "firm": "Essential",
-        "lnp": 36,
-        "alp": 30,
-        "grn": 12,
-        "onp": 8,
-        "oth": 10,
-        "tpp_lnp": 49,
-        "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2025/02/06/federal-polls-essential-research-demosau-roy-morgan-open-thread/"
-      },
-      {
         "date": "2025-02-02",
         "firm": "Roy Morgan",
         "lnp": 38.5,
@@ -59958,6 +59964,19 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "url": "https://www.roymorgan.com/findings/9806-federal-voting-intention-february-3-2025"
+      },
+      {
+        "date": "2025-02-03",
+        "firm": "Essential",
+        "lnp": 36,
+        "alp": 30,
+        "grn": 12,
+        "onp": 8,
+        "oth": 10,
+        "tpp_lnp": 49,
+        "tpp_alp": 47,
+        "url": "https://www.pollbludger.net/2025/02/06/federal-polls-essential-research-demosau-roy-morgan-open-thread/",
+        "dateStart": "2025-01-29"
       },
       {
         "date": "2025-02-07",
@@ -60281,18 +60300,6 @@
       },
       {
         "date": "2025-03-16",
-        "firm": "Essential",
-        "lnp": 35,
-        "alp": 29,
-        "grn": 12,
-        "onp": 8,
-        "oth": 10,
-        "tpp_lnp": 47,
-        "tpp_alp": 47,
-        "url": "https://www.theguardian.com/australia-news/2025/mar/18/guardian-essential-poll-albanese-approval-rating-increases-dutton-slips-labor-coalition"
-      },
-      {
-        "date": "2025-03-16",
         "firm": "Roy Morgan",
         "lnp": 34,
         "alp": 32.5,
@@ -60302,6 +60309,22 @@
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5,
         "url": "https://www.roymorgan.com/findings/9841-federal-voting-intention-march-16-2025"
+      },
+      {
+        "date": "2025-03-17",
+        "firm": "Essential",
+        "lnp": 35,
+        "alp": 29,
+        "grn": 12,
+        "onp": 8,
+        "oth": 10,
+        "tpp_lnp": 47,
+        "tpp_alp": 47,
+        "url": "https://www.theguardian.com/australia-news/2025/mar/18/guardian-essential-poll-albanese-approval-rating-increases-dutton-slips-labor-coalition",
+        "dateStart": "2025-03-12",
+        "sample": 2256,
+        "sampleBase": "A",
+        "published": "2025-03-18"
       },
       {
         "date": "2025-03-19",
@@ -60366,18 +60389,6 @@
       },
       {
         "date": "2025-03-30",
-        "firm": "Essential",
-        "lnp": 34,
-        "alp": 30,
-        "grn": 12,
-        "onp": 9,
-        "oth": 10,
-        "tpp_lnp": 47,
-        "tpp_alp": 48,
-        "url": "https://www.theguardian.com/australia-news/2025/apr/01/guardian-essential-poll-albaneses-approval-rating-takes-a-hit-but-labor-inches-ahead-of-coalition"
-      },
-      {
-        "date": "2025-03-30",
         "firm": "Freshwater Strategy",
         "lnp": 39,
         "alp": 32,
@@ -60417,6 +60428,22 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.roymorgan.com/findings/9856-federal-voting-intention-march-30-2025"
+      },
+      {
+        "date": "2025-03-31",
+        "firm": "Essential",
+        "lnp": 34,
+        "alp": 30,
+        "grn": 12,
+        "onp": 9,
+        "oth": 10,
+        "tpp_lnp": 47,
+        "tpp_alp": 48,
+        "url": "https://www.theguardian.com/australia-news/2025/apr/01/guardian-essential-poll-albaneses-approval-rating-takes-a-hit-but-labor-inches-ahead-of-coalition",
+        "dateStart": "2025-03-26",
+        "sample": 1100,
+        "sampleBase": "A",
+        "published": "2025-04-01"
       },
       {
         "date": "2025-04-01",
@@ -76055,12 +76082,6 @@
       },
       {
         "date": "2022-02-20",
-        "firm": "Essential",
-        "pmNet": -5,
-        "oppNet": 3
-      },
-      {
-        "date": "2022-02-20",
         "firm": "Morning Consult",
         "pmNet": -15,
         "oppNet": null
@@ -76070,6 +76091,12 @@
         "firm": "Resolve",
         "pmNet": null,
         "oppNet": -5
+      },
+      {
+        "date": "2022-02-21",
+        "firm": "Essential",
+        "pmNet": -5,
+        "oppNet": 3
       },
       {
         "date": "2022-02-26",
@@ -77891,7 +77918,7 @@
         "oppPpm": 42
       },
       {
-        "date": "2025-03-16",
+        "date": "2025-03-17",
         "firm": "Essential",
         "pmNet": 1,
         "oppNet": -5
@@ -77930,12 +77957,6 @@
       },
       {
         "date": "2025-03-30",
-        "firm": "Essential",
-        "pmNet": -6,
-        "oppNet": -2
-      },
-      {
-        "date": "2025-03-30",
         "firm": "Resolve",
         "pmNet": -10,
         "oppNet": -10,
@@ -77949,6 +77970,12 @@
         "oppNet": -10,
         "pmPpm": 46,
         "oppPpm": 45
+      },
+      {
+        "date": "2025-03-31",
+        "firm": "Essential",
+        "pmNet": -6,
+        "oppNet": -2
       },
       {
         "date": "2025-04-03",

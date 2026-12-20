@@ -24,5 +24,1442 @@
   "methodUrl": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/7f35zond0m/50AcresResults_171211_Wave17_w.pdf",
   "sample": 1032,
   "sampleQuote": "YouGov / Fifty Acres Survey Results Sample Size: 1032 Australian Adults Fieldwork: 7th - 10th December 2017"
+ },
+ "2022|Essential|2021-05-10": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-05-10",
+  "dateStart": "2021-05-05",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/05/Essential-Report-100521.pdf",
+  "methodSource": "report methods appendix",
+  "sampleEffQuote": "No disclosure statement for this wave; the link is the report, whose methods appendix states no effective sample.",
+  "csv": {
+   "wave_date": "2021-05-10",
+   "coverage": "Report methodology appendix only",
+   "fieldwork_start": "2021-05-05",
+   "fieldwork_end": "2021-05-10",
+   "notes": "Precedes the shared disclosure table. The poll report includes a methodology appendix."
+  }
+ },
+ "2022|Essential|2021-05-23": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-05-23",
+  "dateStart": "2021-05-19",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 1006,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 24-May-21 19-May-21 23-May-21 | National 1,100 | 91% | 1,006 | ±3.1%.",
+  "csv": {
+   "wave_date": "2021-05-24",
+   "coverage": "Report methodology appendix and shared table; no standalone statement verified",
+   "fieldwork_start": "2021-05-19",
+   "fieldwork_end": "2021-05-23"
+  }
+ },
+ "2022|Essential|2021-06-06": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-06-06",
+  "dateStart": "2021-06-02",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 1019,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 07-Jun-21 02-Jun-21 06-Jun-21 | National 1,104 | 92% | 1,019 | ±3.1%.",
+  "csv": {
+   "wave_date": "2021-06-07",
+   "coverage": "Report methodology appendix and shared table; no standalone statement verified",
+   "fieldwork_start": "2021-06-02",
+   "fieldwork_end": "2021-06-06",
+   "notes": "The archived About this poll page links a June 2021 disclosure PDF, but its contents could not be verified. The report includes a methodology appendix."
+  }
+ },
+ "2022|Essential|2021-06-20": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-06-20",
+  "dateStart": "2021-06-16",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 1017,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 21-Jun-21 16-Jun-21 20-Jun-21 | National 1,087 | 94% | 1,017 | ±3.1%.",
+  "csv": {
+   "wave_date": "2021-06-21",
+   "coverage": "Report methodology appendix and shared table; no standalone statement verified",
+   "fieldwork_start": "2021-06-16",
+   "fieldwork_end": "2021-06-20"
+  }
+ },
+ "2022|Essential|2021-07-04": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-07-04",
+  "dateStart": "2021-06-30",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 987,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 06-Jul-21 30-Jun-21 04-Jul-21 | National 1,099 | 90% | 987 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-07-06",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-06-30",
+   "fieldwork_end": "2021-07-04"
+  }
+ },
+ "2022|Essential|2021-07-18": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-07-18",
+  "dateStart": "2021-07-14",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-Disclosure-Statement-1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1004,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 19-Jul-21 14-Jul-21 18-Jul-21 | National 1,100 | 91% | 1,004 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-07-19",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-07-14",
+   "fieldwork_end": "2021-07-18"
+  }
+ },
+ "2022|Essential|2021-08-01": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-08-01",
+  "dateStart": "2021-07-28",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/08/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1057,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-Aug-21 28-Jul-21 01-Aug-21 | National 1,098 | 96% | 1,057 | ±3.0%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-08-02",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-07-28",
+   "fieldwork_end": "2021-08-01",
+   "notes": "Poll report is dated 2 August; methodology table uses 3 August. Both match the fieldwork. A 9 August report uses the same sample and is not a separate wave."
+  }
+ },
+ "2022|Essential|2021-08-15": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-08-15",
+  "dateStart": "2021-08-11",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/08/Essential-Report-Disclosure-Statement-1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1049,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 16-Aug-21 11-Aug-21 15-Aug-21 | National 1,100 | 95% | 1,049 | ±3.0%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-08-16",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-08-11",
+   "fieldwork_end": "2021-08-15"
+  }
+ },
+ "2022|Essential|2021-08-29": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-08-29",
+  "dateStart": "2021-08-25",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/08/Essential-Report-Disclosure-Statement-2.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1026,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 30-Aug-21 25-Aug-21 29-Aug-21 | National 1,100 | 93% | 1,026 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-08-30",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-08-25",
+   "fieldwork_end": "2021-08-29"
+  }
+ },
+ "2022|Essential|2021-09-12": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-09-12",
+  "dateStart": "2021-09-08",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/09/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1023,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Sep-21 08-Sep-21 12-Sep-21 | National 1,100 | 93% | 1,023 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-09-13",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-09-08",
+   "fieldwork_end": "2021-09-12"
+  }
+ },
+ "2022|Essential|2021-09-26": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-09-26",
+  "dateStart": "2021-09-22",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/09/Essential-Report-Disclosure-Statement-1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1024,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 27-Sep-21 22-Sep-21 26-Sep-21 | National 1,094 | 94% | 1,024 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-09-27",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-09-22",
+   "fieldwork_end": "2021-09-26"
+  }
+ },
+ "2022|Essential|2021-10-10": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-10-10",
+  "dateStart": "2021-10-06",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/10/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 987,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 11-Oct-21 06-Oct-21 10-Oct-21 | National 1,097 | 90% | 987 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-10-11",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-10-06",
+   "fieldwork_end": "2021-10-10"
+  }
+ },
+ "2022|Essential|2021-10-24": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-10-24",
+  "dateStart": "2021-10-20",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 1120,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 25-Oct-21 20-Oct-21 24-Oct-21 | National 1,781 | 63% | 1,120 | ±2.9%.",
+  "csv": {
+   "wave_date": "2021-10-25",
+   "coverage": "Report methodology appendix and shared table; no standalone statement verified",
+   "fieldwork_start": "2021-10-20",
+   "fieldwork_end": "2021-10-24"
+  }
+ },
+ "2022|Essential|2021-11-07": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-11-07",
+  "dateStart": "2021-11-03",
+  "methodUrl": "https://essentialvision.com.au/wp-content/uploads/2021/11/Essential-Report-Disclosure-Statement-1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 991,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 08-Nov-21 03-Nov-21 07-Nov-21 | National 1,089 | 91% | 991 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-11-09",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-11-03",
+   "fieldwork_end": "2021-11-07",
+   "notes": "Archive or report date differs from the shared disclosure table, which lists 2021-11-08. Same wave."
+  }
+ },
+ "2022|Essential|2021-11-21": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-11-21",
+  "dateStart": "2021-11-17",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2021/11/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1002,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 22-Nov-21 17-Nov-21 21-Nov-21 | National 1,095 | 92% | 1,002 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-11-23",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-11-17",
+   "fieldwork_end": "2021-11-21",
+   "notes": "Archive or report date differs from the shared disclosure table, which lists 2021-11-22. Same wave."
+  }
+ },
+ "2022|Essential|2021-12-05": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-12-05",
+  "dateStart": "2021-12-01",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2021/12/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1010,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 06-Dec-21 01-Dec-21 05-Dec-21 | National 1,094 | 92% | 1,010 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2021-12-07",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2021-12-01",
+   "fieldwork_end": "2021-12-05",
+   "notes": "Archive or report date differs from the shared disclosure table, which lists 2021-12-06. Same wave."
+  }
+ },
+ "2022|Essential|2021-12-13": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2021-12-13",
+  "dateStart": "2021-12-08",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 988,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Dec-21 08-Dec-21 13-Dec-21 | National 1,095 | 90% | 988 | ±3.1%.",
+  "csv": {
+   "wave_date": "2021-12-21",
+   "coverage": "Shared table only; no standalone statement verified",
+   "fieldwork_start": "2021-12-08",
+   "fieldwork_end": "2021-12-13",
+   "notes": "The Essential Report page is dated 21 December; the shared table says 13 December. Both identify the final 2021 wave with n=1,095. The fieldwork shown here is from the shared table."
+  }
+ },
+ "2022|Essential|2022-01-23": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-01-23",
+  "dateStart": "2022-01-20",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/01/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1001,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 25-Jan-22 20-Jan-22 23-Jan-22 | National 1,062 | 94% | 1,001 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2022-01-25",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2022-01-20",
+   "fieldwork_end": "2022-01-23"
+  }
+ },
+ "2022|Essential|2022-02-06": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-02-06",
+  "dateStart": "2022-02-02",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/02/Essential-Report-Disclosure-Statement.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 985,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 08-Feb-22 02-Feb-22 06-Feb-22 | National 1,069 | 92% | 985 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2022-02-08",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2022-02-02",
+   "fieldwork_end": "2022-02-06"
+  }
+ },
+ "2022|Essential|2022-02-21": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-02-21",
+  "dateStart": "2022-02-16",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/02/Essential-Report-Disclosure-Statement-1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1013,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "shared June 2021 questionnaire",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 22-Feb-22 16-Feb-22 21-Feb-22 | National 1,089 | 93% | 1,013 | ±3.1%. This statement's questionnaire is headed June 2021, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2022-02-22",
+   "coverage": "Contemporary disclosure edition; shared June 2021 questionnaire",
+   "fieldwork_start": "2022-02-16",
+   "fieldwork_end": "2022-02-21"
+  }
+ },
+ "2022|Essential|2022-03-06": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-03-06",
+  "dateStart": "2022-03-02",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/03/Essential-Report-Disclosure-Statement-08-03-22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1020,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 08-Mar-22 02-Mar-22 06-Mar-22 | National 1,093 | 93% | 1,020 | ±3.1%.",
+  "csv": {
+   "wave_date": "2022-03-08",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-03-02",
+   "fieldwork_end": "2022-03-06"
+  }
+ },
+ "2022|Essential|2022-03-20": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-03-20",
+  "dateStart": "2022-03-17",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/03/Essential-Report-Disclosure-Statement-22_03_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1000,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 22-Mar-22 17-Mar-22 20-Mar-22 | National 1,091 | 92% | 1,000 | ±3.1%.",
+  "csv": {
+   "wave_date": "2022-03-22",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-03-17",
+   "fieldwork_end": "2022-03-20"
+  }
+ },
+ "2022|Essential|2022-04-02": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-04-02",
+  "dateStart": "2022-03-30",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/04/Essential-Report-Disclosure-Statement-05_04_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 984,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 05-Apr-22 30-Mar-22 02-Apr-22 | National 1,086 | 91% | 984 | ±3.1%.",
+  "csv": {
+   "wave_date": "2022-04-05",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-03-30",
+   "fieldwork_end": "2022-04-02"
+  }
+ },
+ "2022|Essential|2022-04-19": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-04-19",
+  "dateStart": "2022-04-14",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/04/Essential-Report-Disclosure-Statement-20_04_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 971,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 20-Apr-22 14-Apr-22 19-Apr-22 | National 1,052 | 92% | 971 | ±3.1%.",
+  "csv": {
+   "wave_date": "2022-04-20",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-04-14",
+   "fieldwork_end": "2022-04-19"
+  }
+ },
+ "2022|Essential|2022-05-02": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-05-02",
+  "dateStart": "2022-04-27",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/05/Essential-Report-Disclosure-Statement-03_05_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-May-22 27-Apr-22 02-May-22 | National 1,630 | 93% | 1,508 | ±2.5%. The effective sample is not shown because it is larger than the 1,500 sample this row carries; the table's sample is 1,630.",
+  "csv": {
+   "wave_date": "2022-05-03",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-04-27",
+   "fieldwork_end": "2022-05-02"
+  }
+ },
+ "2022|Essential|2022-05-17": {
+  "cycle": "2022",
+  "firm": "Essential",
+  "date": "2022-05-17",
+  "dateStart": "2022-05-11",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/05/Essential-Report-Disclosure-Statement-18_05_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1459,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 18-May-22 11-May-22 17-May-22 | National 1,599 | 91% | 1,459 | ±2.6%.",
+  "csv": {
+   "wave_date": "2022-05-18",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-05-11",
+   "fieldwork_end": "2022-05-17"
+  }
+ },
+ "2025|Essential|2022-11-27": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2022-11-27",
+  "dateStart": "2022-11-23",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/11/Essential-Report-Disclosure-Statement-29_11_22-Full-Questionnaire-F1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 934,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 29-Nov-22 23-Nov-22 27-Nov-22 | National 1,042 | 90% | 934 | ±3.2%.",
+  "csv": {
+   "wave_date": "2022-11-29",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-11-23",
+   "fieldwork_end": "2022-11-27"
+  }
+ },
+ "2025|Essential|2022-12-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2022-12-11",
+  "dateStart": "2022-12-07",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/12/Essential-Report-Disclosure-Statement-13_12_22-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "csv": {
+   "wave_date": "2022-12-13",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2022-12-07",
+   "fieldwork_end": "2022-12-11"
+  }
+ },
+ "2025|Essential|2023-01-22": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-01-22",
+  "dateStart": "2023-01-18",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/01/Essential-Report-Disclosure-Statement-24_01_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 911,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 24-Jan-23 18-Jan-23 22-Jan-23 | National 1,050 | 87% | 911 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-01-24",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-01-18",
+   "fieldwork_end": "2023-01-22"
+  }
+ },
+ "2025|Essential|2023-02-06": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-02-06",
+  "dateStart": "2023-02-01",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/02/Essential-Report-Disclosure-Statement-07_02_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 866,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 07-Feb-23 01-Feb-23 06-Feb-23 | National 1,000 | 87% | 866 | ±3.3%.",
+  "csv": {
+   "wave_date": "2023-02-07",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-02-01",
+   "fieldwork_end": "2023-02-06"
+  }
+ },
+ "2025|Essential|2023-02-19": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-02-19",
+  "dateStart": "2023-02-15",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/02/Essential-Report-Disclosure-Statement-21_02_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 877,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 21-Feb-23 15-Feb-23 19-Feb-23 | National 1,044 | 84% | 877 | ±3.3%.",
+  "csv": {
+   "wave_date": "2023-02-21",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-02-15",
+   "fieldwork_end": "2023-02-19"
+  }
+ },
+ "2025|Essential|2023-03-05": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-03-05",
+  "dateStart": "2023-03-01",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/03/Essential-Report-Disclosure-Statement-07_03_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1005,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 07-Mar-23 01-Mar-23 05-Mar-23 | National 1,141 | 88% | 1,005 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-03-07",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-03-01",
+   "fieldwork_end": "2023-03-05"
+  }
+ },
+ "2025|Essential|2023-03-20": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-03-20",
+  "dateStart": "2023-03-15",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/03/Essential-Report-Disclosure-Statement-21_03_23-Full-Questionnaire-F1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1004,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 21-Mar-23 15-Mar-23 20-Mar-23 | National 1,124 | 89% | 1,004 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-03-21",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-03-15",
+   "fieldwork_end": "2023-03-20"
+  }
+ },
+ "2025|Essential|2023-04-02": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-04-02",
+  "dateStart": "2023-03-29",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/04/Essential-Report-Disclosure-Statement-04_04_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 977,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 04-Apr-23 29-Mar-23 02-Apr-23 | National 1,133 | 86% | 977 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-04-04",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-03-29",
+   "fieldwork_end": "2023-04-02"
+  }
+ },
+ "2025|Essential|2023-04-16": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-04-16",
+  "dateStart": "2023-04-12",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/04/Essential-Report-Disclosure-Statement-18_04_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 983,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 18-Apr-23 12-Apr-23 16-Apr-23 | National 1,136 | 86% | 983 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-04-18",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-04-12",
+   "fieldwork_end": "2023-04-16"
+  }
+ },
+ "2025|Essential|2023-04-30": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-04-30",
+  "dateStart": "2023-04-26",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/05/Essential-Report-Disclosure-Statement-02_05_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 992,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 02-May-23 26-Apr-23 30-Apr-23 | National 1,130 | 88% | 992 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-05-02",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-04-26",
+   "fieldwork_end": "2023-04-30"
+  }
+ },
+ "2025|Essential|2023-05-14": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-05-14",
+  "dateStart": "2023-05-10",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/05/Essential-Report-Disclosure-Statement-16_05_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1011,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 16-May-23 10-May-23 14-May-23 | National 1,125 | 90% | 1,011 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-05-16",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-05-10",
+   "fieldwork_end": "2023-05-14"
+  }
+ },
+ "2025|Essential|2023-05-28": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-05-28",
+  "dateStart": "2023-05-24",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/05/Essential-Report-Disclosure-Statement-30_05_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 970,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 30-May-23 24-May-23 28-May-23 | National 1,138 | 85% | 970 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-05-30",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-05-24",
+   "fieldwork_end": "2023-05-28"
+  }
+ },
+ "2025|Essential|2023-06-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-06-11",
+  "dateStart": "2023-06-07",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/06/Essential-Report-Disclosure-Statement-13_06_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 961,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Jun-23 07-Jun-23 11-Jun-23 | National 1,123 | 86% | 961 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-06-13",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-06-07",
+   "fieldwork_end": "2023-06-11"
+  }
+ },
+ "2025|Essential|2023-06-25": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-06-25",
+  "dateStart": "2023-06-21",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/06/Essential-Report-Disclosure-Statement-27_06_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 972,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 27-Jun-23 21-Jun-23 25-Jun-23 | National 1,148 | 85% | 972 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-06-27",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-06-21",
+   "fieldwork_end": "2023-06-25"
+  }
+ },
+ "2025|Essential|2023-07-09": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-07-09",
+  "dateStart": "2023-07-05",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 1941,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 11-Jul-23 05-Jul-23 09-Jul-23 | National 2,248 | 86% | 1,941 | ±2.1%.",
+  "csv": {
+   "wave_date": "2023-07-10",
+   "coverage": "Shared table only; no standalone statement verified",
+   "fieldwork_start": "2023-07-05",
+   "fieldwork_end": "2023-07-09",
+   "notes": "Archive or report date differs from the shared disclosure table, which lists 2023-07-11. Same wave."
+  }
+ },
+ "2025|Essential|2023-07-23": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-07-23",
+  "dateStart": "2023-07-19",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "shared disclosure table",
+  "sampleEff": 995,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "No standalone statement for this wave; the link is Essential's shared disclosure table. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 25-Jul-23 19-Jul-23 23-Jul-23 | National 1,150 | 86% | 995 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-07-24",
+   "coverage": "Shared table only; no standalone statement verified",
+   "fieldwork_start": "2023-07-19",
+   "fieldwork_end": "2023-07-23",
+   "notes": "Archive or report date differs from the shared disclosure table, which lists 2023-07-25. Same wave."
+  }
+ },
+ "2025|Essential|2023-08-06": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-08-06",
+  "dateStart": "2023-08-02",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/08/Essential-Report-Disclosure-Statement-08_08_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1004,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 08-Aug-23 02-Aug-23 06-Aug-23 | National 1,150 | 87% | 1,004 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-08-08",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-08-02",
+   "fieldwork_end": "2023-08-06"
+  }
+ },
+ "2025|Essential|2023-08-20": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-08-20",
+  "dateStart": "2023-08-16",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/08/Essential-Report-Disclosure-Statement-22_08_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1027,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 22-Aug-23 16-Aug-23 20-Aug-23 | National 1,151 | 89% | 1,027 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-08-22",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-08-16",
+   "fieldwork_end": "2023-08-20"
+  }
+ },
+ "2025|Essential|2023-09-03": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-09-03",
+  "dateStart": "2023-08-30",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/09/Essential-Report-Disclosure-Statement-04_09_23-Full-Questionnaire-F1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 985,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 05-Sep-23 30-Aug-23 03-Sep-23 | National 1,151 | 86% | 985 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-09-05",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-08-30",
+   "fieldwork_end": "2023-09-03",
+   "notes": "Alternate questionnaire PDF: https://essentialreport.com.au/wp-content/uploads/2023/09/Essential-Report-Disclosure-Statement-04_09_23-Full-Questionnaire.pdf"
+  }
+ },
+ "2025|Essential|2023-09-17": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-09-17",
+  "dateStart": "2023-09-13",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/09/Essential-Report-Disclosure-Statement-19_09_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 944,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 19-Sep-23 13-Sep-23 17-Sep-23 | National 1,135 | 83% | 944 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-09-19",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-09-13",
+   "fieldwork_end": "2023-09-17"
+  }
+ },
+ "2025|Essential|2023-10-01": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-10-01",
+  "dateStart": "2023-09-27",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/10/Essential-Report-Disclosure-Statement-02_10_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 975,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-Oct-23 27-Sep-23 01-Oct-23 | National 1,125 | 87% | 975 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-10-03",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-09-27",
+   "fieldwork_end": "2023-10-01"
+  }
+ },
+ "2025|Essential|2023-10-29": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-10-29",
+  "dateStart": "2023-10-25",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/10/Essential-Report-Disclosure-Statement-31_10_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 979,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 31-Oct-23 25-Oct-23 29-Oct-23 | National 1,149 | 85% | 979 | ±3.1%.",
+  "csv": {
+   "wave_date": "2023-10-31",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-10-25",
+   "fieldwork_end": "2023-10-29"
+  }
+ },
+ "2025|Essential|2023-11-12": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-11-12",
+  "dateStart": "2023-11-08",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/11/Essential-Report-Disclosure-Statement-14_11_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 936,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 14-Nov-23 08-Nov-23 12-Nov-23 | National 1,150 | 81% | 936 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-11-14",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-11-08",
+   "fieldwork_end": "2023-11-12"
+  }
+ },
+ "2025|Essential|2023-11-26": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-11-26",
+  "dateStart": "2023-11-22",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/11/Essential-Report-Disclosure-Statement-28_11_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 937,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 28-Nov-23 22-Nov-23 26-Nov-23 | National 1,151 | 81% | 937 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-11-28",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-11-22",
+   "fieldwork_end": "2023-11-26"
+  }
+ },
+ "2025|Essential|2023-12-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2023-12-11",
+  "dateStart": "2023-12-06",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2023/12/Essential-Report-Disclosure-Statement-12_12_23-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 934,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 12-Dec-23 06-Dec-23 11-Dec-23 | National 1,102 | 85% | 934 | ±3.2%.",
+  "csv": {
+   "wave_date": "2023-12-12",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2023-12-06",
+   "fieldwork_end": "2023-12-11"
+  }
+ },
+ "2025|Essential|2024-01-28": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-01-28",
+  "dateStart": "2024-01-24",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/01/Essential-Report-Disclosure-Statement-30_01_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 942,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 30-Jan-24 24-Jan-24 28-Jan-24 | National 1,201 | 78% | 942 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-01-30",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-01-24",
+   "fieldwork_end": "2024-01-28"
+  }
+ },
+ "2025|Essential|2024-02-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-02-11",
+  "dateStart": "2024-02-07",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/02/Essential-Report-Disclosure-Statement-13_02_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 959,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Feb-24 07-Feb-24 11-Feb-24 | National 1,148 | 84% | 959 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-02-13",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-02-07",
+   "fieldwork_end": "2024-02-11"
+  }
+ },
+ "2025|Essential|2024-02-25": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-02-25",
+  "dateStart": "2024-02-21",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/02/Essential-Report-Disclosure-Statement-27_02_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 945,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 27-Feb-24 21-Feb-24 25-Feb-24 | National 1,145 | 82% | 945 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-02-27",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-02-21",
+   "fieldwork_end": "2024-02-25"
+  }
+ },
+ "2025|Essential|2024-03-09": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-03-09",
+  "dateStart": "2024-03-05",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/03/Essential-Report-Disclosure-Statement-12_03_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 935,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 12-Mar-24 05-Mar-24 09-Mar-24 | National 1,126 | 83% | 935 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-03-12",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-03-05",
+   "fieldwork_end": "2024-03-09"
+  }
+ },
+ "2025|Essential|2024-03-24": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-03-24",
+  "dateStart": "2024-03-20",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/03/Essential-Report-Disclosure-Statement-26_03_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 955,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 26-Mar-24 20-Mar-24 24-Mar-24 | National 1,150 | 83% | 955 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-03-26",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-03-20",
+   "fieldwork_end": "2024-03-24"
+  }
+ },
+ "2025|Essential|2024-04-07": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-04-07",
+  "dateStart": "2024-04-03",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/04/Essential-Report-Disclosure-Statement-09_04_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 948,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 09-Apr-24 03-Apr-24 07-Apr-24 | National 1,165 | 81% | 948 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-04-09",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-04-03",
+   "fieldwork_end": "2024-04-07"
+  }
+ },
+ "2025|Essential|2024-04-21": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-04-21",
+  "dateStart": "2024-04-17",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/04/Essential-Report-Disclosure-Statement-23_04_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 946,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 23-Apr-24 17-Apr-24 21-Apr-24 | National 1,145 | 83% | 946 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-04-23",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-04-17",
+   "fieldwork_end": "2024-04-21"
+  }
+ },
+ "2025|Essential|2024-05-05": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-05-05",
+  "dateStart": "2024-05-01",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/05/Essential-Report-Disclosure-Statement-07_05_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 972,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 07-May-24 01-May-24 05-May-24 | National 1,150 | 84% | 972 | ±3.1%.",
+  "csv": {
+   "wave_date": "2024-05-07",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-05-01",
+   "fieldwork_end": "2024-05-05"
+  }
+ },
+ "2025|Essential|2024-05-19": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-05-19",
+  "dateStart": "2024-05-16",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/05/Essential-Report-Disclosure-Statement-21_05_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 937,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 21-May-24 16-May-24 19-May-24 | National 1,149 | 82% | 937 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-05-21",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-05-16",
+   "fieldwork_end": "2024-05-19"
+  }
+ },
+ "2025|Essential|2024-06-02": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-06-02",
+  "dateStart": "2024-05-29",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/06/Essential-Report-Disclosure-Statement-04_06_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 987,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 04-Jun-24 29-May-24 02-Jun-24 | National 1,160 | 85% | 987 | ±3.1%.",
+  "csv": {
+   "wave_date": "2024-06-04",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-05-29",
+   "fieldwork_end": "2024-06-02"
+  }
+ },
+ "2025|Essential|2024-06-16": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-06-16",
+  "dateStart": "2024-06-12",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/06/Essential-Report-Disclosure-Statement-18_06_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 957,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 18-Jun-24 12-Jun-24 16-Jun-24 | National 1,181 | 81% | 957 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-06-18",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-06-12",
+   "fieldwork_end": "2024-06-16"
+  }
+ },
+ "2025|Essential|2024-06-30": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-06-30",
+  "dateStart": "2024-06-26",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/07/Essential-Report-Disclosure-Statement-02_07_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 948,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 02-Jul-24 26-Jun-24 30-Jun-24 | National 1,141 | 83% | 948 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-07-02",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-06-26",
+   "fieldwork_end": "2024-06-30"
+  }
+ },
+ "2025|Essential|2024-07-14": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-07-14",
+  "dateStart": "2024-07-10",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/07/Essential-Report-Disclosure-Statement-16_07_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 892,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 16-Jul-24 10-Jul-24 14-Jul-24 | National 1,122 | 80% | 892 | ±3.3%.",
+  "csv": {
+   "wave_date": "2024-07-16",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-07-10",
+   "fieldwork_end": "2024-07-14"
+  }
+ },
+ "2025|Essential|2024-07-28": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-07-28",
+  "dateStart": "2024-07-24",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/07/Essential-Report-Disclosure-Statement-30_07_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 943,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "Filename and last survey row identify the wave; the questionnaire heading says 2024-07-16. Do not treat the heading as proof of which questions were fielded.",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 30-Jul-24 24-Jul-24 28-Jul-24 | National 1,137 | 83% | 943 | ±3.2%. This statement's questionnaire heading carries another date, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2024-07-30",
+   "coverage": "Wave-dated disclosure; questionnaire heading differs",
+   "fieldwork_start": "2024-07-24",
+   "fieldwork_end": "2024-07-28",
+   "notes": "Filename and last survey row identify the wave; the questionnaire heading says 2024-07-16. Do not treat the heading as proof of which questions were fielded."
+  }
+ },
+ "2025|Essential|2024-08-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-08-11",
+  "dateStart": "2024-08-08",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/08/Essential-Report-Disclosure-Statement-13_08_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 940,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Aug-24 08-Aug-24 11-Aug-24 | National 1,132 | 83% | 940 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-08-13",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-08-08",
+   "fieldwork_end": "2024-08-11"
+  }
+ },
+ "2025|Essential|2024-08-24": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-08-24",
+  "dateStart": "2024-08-20",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/08/Essential-Report-Disclosure-Statement-27_08_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 898,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 27-Aug-24 20-Aug-24 24-Aug-24 | National 1,129 | 80% | 898 | ±3.3%.",
+  "csv": {
+   "wave_date": "2024-08-27",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-08-20",
+   "fieldwork_end": "2024-08-24"
+  }
+ },
+ "2025|Essential|2024-09-07": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-09-07",
+  "dateStart": "2024-09-03",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/09/Essential-Report-Disclosure-Statement-10_09_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 919,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 10-Sep-24 03-Sep-24 07-Sep-24 | National 1,132 | 81% | 919 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-09-10",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-09-03",
+   "fieldwork_end": "2024-09-07"
+  }
+ },
+ "2025|Essential|2024-09-22": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-09-22",
+  "dateStart": "2024-09-18",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/09/Essential-Report-Disclosure-Statement-24_09_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 927,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 24-Sep-24 18-Sep-24 22-Sep-24 | National 1,117 | 83% | 927 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-09-24",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-09-18",
+   "fieldwork_end": "2024-09-22"
+  }
+ },
+ "2025|Essential|2024-10-06": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-10-06",
+  "dateStart": "2024-10-02",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/10/Essential-Report-Disclosure-Statement-08_10_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 909,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 08-Oct-24 02-Oct-24 06-Oct-24 | National 1,139 | 80% | 909 | ±3.3%.",
+  "csv": {
+   "wave_date": "2024-10-08",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-10-02",
+   "fieldwork_end": "2024-10-06"
+  }
+ },
+ "2025|Essential|2024-10-20": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-10-20",
+  "dateStart": "2024-10-16",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/10/Essential-Report-Disclosure-Statement-22_10_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 972,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 22-Oct-24 16-Oct-24 20-Oct-24 | National 1,140 | 85% | 972 | ±3.1%.",
+  "csv": {
+   "wave_date": "2024-10-22",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-10-16",
+   "fieldwork_end": "2024-10-20"
+  }
+ },
+ "2025|Essential|2024-11-03": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-11-03",
+  "dateStart": "2024-10-30",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/11/Essential-Report-Disclosure-Statement-05_11_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 970,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "Filename and last survey row identify the wave; the questionnaire heading says 2024-10-05. Do not treat the heading as proof of which questions were fielded.",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 05-Nov-24 30-Oct-24 03-Nov-24 | National 1,131 | 86% | 970 | ±3.1%. This statement's questionnaire heading carries another date, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2024-11-05",
+   "coverage": "Wave-dated disclosure; questionnaire heading differs",
+   "fieldwork_start": "2024-10-30",
+   "fieldwork_end": "2024-11-03",
+   "notes": "Filename and last survey row identify the wave; the questionnaire heading says 2024-10-05. Do not treat the heading as proof of which questions were fielded."
+  }
+ },
+ "2025|Essential|2024-11-18": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-11-18",
+  "dateStart": "2024-11-13",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/11/Essential-Report-Disclosure-Statement-19_11_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 944,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "Filename and last survey row identify the wave; the questionnaire heading says 2024-10-19. Do not treat the heading as proof of which questions were fielded.",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 19-Nov-24 13-Nov-24 18-Nov-24 | National 1,206 | 78% | 944 | ±3.2%. This statement's questionnaire heading carries another date, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2024-11-19",
+   "coverage": "Wave-dated disclosure; questionnaire heading differs",
+   "fieldwork_start": "2024-11-13",
+   "fieldwork_end": "2024-11-18",
+   "notes": "Filename and last survey row identify the wave; the questionnaire heading says 2024-10-19. Do not treat the heading as proof of which questions were fielded."
+  }
+ },
+ "2025|Essential|2024-12-01": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-12-01",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/12/Essential-Report-Disclosure-Statement-03_12_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 895,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 03-Dec-24 27-Dec-24 01-Dec-24 | National 1,123 | 80% | 895 | ±3.3% (the table prints a fieldwork start after the end, so no start is taken from it).",
+  "csv": {
+   "wave_date": "2024-12-03",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "",
+   "fieldwork_end": "2024-12-01",
+   "notes": "The shared PDF prints 27-Dec-24 as the fieldwork start, after the listed 1-Dec-24 end. Start left blank rather than inferred."
+  }
+ },
+ "2025|Essential|2024-12-15": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2024-12-15",
+  "dateStart": "2024-12-12",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2024/12/Essential-Report-Disclosure-Statement-17_12_24-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 951,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 17-Dec-24 12-Dec-24 15-Dec-24 | National 1,151 | 83% | 951 | ±3.2%.",
+  "csv": {
+   "wave_date": "2024-12-17",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2024-12-12",
+   "fieldwork_end": "2024-12-15"
+  }
+ },
+ "2025|Essential|2025-01-19": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-01-19",
+  "dateStart": "2025-01-15",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/01/Essential-Report-Disclosure-Statement-21_01_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 914,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 21-Jan-25 15-Jan-25 19-Jan-25 | National 1,132 | 81% | 914 | ±3.2%.",
+  "csv": {
+   "wave_date": "2025-01-21",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-01-15",
+   "fieldwork_end": "2025-01-19"
+  }
+ },
+ "2025|Essential|2025-02-03": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-02-03",
+  "dateStart": "2025-01-29",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/02/Essential-Report-Disclosure-Statement-04_02_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 910,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 04-Feb-25 29-Jan-25 03-Feb-25 | National 1,150 | 79% | 910 | ±3.2%.",
+  "csv": {
+   "wave_date": "2025-02-04",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-01-29",
+   "fieldwork_end": "2025-02-03"
+  }
+ },
+ "2025|Essential|2025-02-16": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-02-16",
+  "dateStart": "2025-02-12",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/02/Essential-Report-Disclosure-Statement-18_02_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 898,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "questionnaireCaveat": "Filename and last survey row identify the wave; the questionnaire heading says 2025-02-17. Do not treat the heading as proof of which questions were fielded.",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 18-Feb-25 12-Feb-25 16-Feb-25 | National 1,146 | 78% | 898 | ±3.3%. This statement's questionnaire heading carries another date, so it does not show which questions this wave asked.",
+  "csv": {
+   "wave_date": "2025-02-18",
+   "coverage": "Wave-dated disclosure; questionnaire heading differs",
+   "fieldwork_start": "2025-02-12",
+   "fieldwork_end": "2025-02-16",
+   "notes": "Filename and last survey row identify the wave; the questionnaire heading says 2025-02-17. Do not treat the heading as proof of which questions were fielded."
+  }
+ },
+ "2025|Essential|2025-03-02": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-03-02",
+  "dateStart": "2025-02-26",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/03/Essential-Report-Disclosure-Statement-04_03_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 908,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 04-Mar-25 26-Feb-25 02-Mar-25 | National 1,150 | 79% | 908 | ±3.3%.",
+  "csv": {
+   "wave_date": "2025-03-04",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-02-26",
+   "fieldwork_end": "2025-03-02"
+  }
+ },
+ "2025|Essential|2025-03-17": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-03-17",
+  "dateStart": "2025-03-12",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/03/Essential-Report-Disclosure-Statement-18_03_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1813,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 18-Mar-25 12-Mar-25 17-Mar-25 | National 2,256 | 80% | 1,813 | ±2.3%.",
+  "csv": {
+   "wave_date": "2025-03-18",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-03-12",
+   "fieldwork_end": "2025-03-17"
+  }
+ },
+ "2025|Essential|2025-03-31": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-03-31",
+  "dateStart": "2025-03-26",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-01_04_25-Full-Questionnaire-F1.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 896,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 01-Apr-25 26-Mar-25 31-Mar-25 | National 1,144 | 78% | 896 | ±3.3%.",
+  "csv": {
+   "wave_date": "2025-04-01",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-03-26",
+   "fieldwork_end": "2025-03-31"
+  }
+ },
+ "2025|Essential|2025-04-13": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-04-13",
+  "dateStart": "2025-04-09",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-15_04_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1811,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 15-Apr-25 09-Apr-25 13-Apr-25 | National 2,254 | 80% | 1,811 | ±2.3%.",
+  "csv": {
+   "wave_date": "2025-04-15",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-04-09",
+   "fieldwork_end": "2025-04-13"
+  }
+ },
+ "2025|Essential|2025-04-27": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2025-04-27",
+  "dateStart": "2025-04-24",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+  "methodSource": "standalone statement",
+  "sampleEff": 1847,
+  "sampleEffSource": "Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf (essentialreport.com.au, uploads/2026/12), Individual Survey Details; the same row is printed in the wave's own statement where it has one",
+  "sampleEffQuote": "Essential's disclosure table row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 29-Apr-25 24-Apr-25 27-Apr-25 | National 2,241 | 82% | 1,847 | ±2.3%.",
+  "csv": {
+   "wave_date": "2025-04-29",
+   "coverage": "Wave-specific questionnaire heading",
+   "fieldwork_start": "2025-04-24",
+   "fieldwork_end": "2025-04-27"
+  }
  }
 }
