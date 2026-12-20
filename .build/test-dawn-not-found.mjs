@@ -47,7 +47,13 @@ try {
         title: h1.textContent,
         h1Font: style.fontFamily, h1Weight: style.fontWeight, h1Size: parseFloat(style.fontSize),
         h1Left: hero.left, h1Top: hero.top, textAlign: style.textAlign,
+        navBottom: document.querySelector("#nav").getBoundingClientRect().bottom,
         copyLeft: document.querySelector(".nf-copy").getBoundingClientRect().left,
+        creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
+        creditLeft: (() => {
+          const r = document.createRange(); r.selectNodeContents(document.querySelector(".nf-credit"));
+          return r.getBoundingClientRect().left;
+        })(),
         verse: [...document.querySelectorAll(".nf-line")].map((el) => {
           const r = document.createRange(); r.selectNodeContents(el);
           return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length };
@@ -73,7 +79,8 @@ try {
     assert.equal(actual.h1Weight, "400", `${width}px: Primaries' weight`);
     assert.ok(actual.h1Size >= 30 && actual.h1Size <= 52, `${width}px: the shared hero heading scale, not the browser's default h1 styling`);
     assert.equal(actual.h1Left, actual.copyLeft, `${width}px: heading starts at the page's left content edge`);
-    assert.ok(actual.h1Top > height * 0.12 && actual.h1Top < height * 0.48, `${width}px: upper-central heading, not pushed to an edge (${actual.h1Top})`);
+    assert.ok(actual.h1Top > actual.navBottom + 12, `${width}px: the raised heading clears the fixed navbar`);
+    assert.ok(actual.h1Top < height * 0.36, `${width}px: the heading is higher up the page (${actual.h1Top})`);
     assert.equal(actual.textAlign, "left", `${width}px: left-aligned copy`);
     assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
@@ -81,7 +88,9 @@ try {
       assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
       if (i) assert.ok(line.top > actual.verse[i - 1].top, `${width}px: verse ${i + 1} follows its predecessor`);
     });
-    assert.equal(actual.attribution.trim(), "Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), lines 429–432.", `${width}px: author, title and line citation`);
+    assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), lines 429–432."), `${width}px: the credit starts with an en dash before its complete attribution`);
+    assert.ok(actual.creditLeft > actual.h1Left, `${width}px: the attribution is indented past the verse lines`);
+    assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the credit begins at its 1em indent`);
     assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
     assert.equal(actual.pages, 1, `${width}px: exactly one sunrise pane`);
     assert.equal(actual.navPosition, "fixed", `${width}px: the standard fixed Dawn navbar`);
