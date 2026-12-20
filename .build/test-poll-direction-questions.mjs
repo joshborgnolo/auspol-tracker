@@ -29,7 +29,7 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=direction`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.dataset.f === "direction" && document.querySelectorAll("#list tr.poll").length > 10);
   const heading = () => page.evaluate(() => [document.querySelector("#measure").textContent.trim(), document.querySelector("#method-key").textContent.trim()]);
-  assert.deepEqual(await heading(), ["National direction (%)", "% share believing Australia is heading in the right or wrong direction, or unsure"], "the Direction title and subtitle (owner, 20 Dec 2026)");
+  assert.deepEqual(await heading(), ["National direction (%)", "Share believing Australia is heading in the right or wrong direction, or unsure"], "the Direction title and subtitle");
   const opened = (prefix) => page.evaluate((key) => {
     const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll.startsWith(key));
     if (!row) return null;

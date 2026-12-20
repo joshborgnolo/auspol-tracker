@@ -30,8 +30,8 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll("#list tr.poll").length > 10);
-    assert.equal(await page.$eval("#measure", (el) => el.textContent.trim()), "Leadership ratings", "the facet title is the owner's wording (20 Dec 2026)");
-    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), "% preferring leaders as PM, net % approving of the job they’re doing, and net % holding a favourable opinion of them.", "the facet subtitle is the owner's wording (20 Dec 2026)");
+    assert.equal(await page.$eval("#measure", (el) => el.textContent.trim()), "Leadership ratings (%)", "the facet title");
+    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), "Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them", "the facet subtitle");
     assert.ok(await page.$eval("#fdek", (el) => el.hidden && !el.textContent.trim()), "no note sits below the facet selector");
     for (const [id, three] of [["newspoll-2026-11-19", [44, 28, 28]], ["newspoll-2026-12-10", [42, 30, 28]]]) {
       const cells = await page.$$eval(`tr.poll[data-poll="${id}"] > td.other-cell`, (els) => els.map((el) => {

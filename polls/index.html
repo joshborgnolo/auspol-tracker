@@ -1431,7 +1431,7 @@ function resultCells(p,parties=ORDER){
   }
   return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings',direction:'National direction (%)',issues:'Issue ownership',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -1634,7 +1634,7 @@ function render(){
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'% preferring leaders as PM, net % approving of the job they’re doing, and net % holding a favourable opinion of them.',direction:'% share believing Australia is heading in the right or wrong direction, or unsure',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction, or unsure',issues:'Share of voters ranking parties as best on key issues, expressed as lead on runner-up',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');

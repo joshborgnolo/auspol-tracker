@@ -67,8 +67,8 @@ try {
       } else assert.ok(notes.every(note => note.align === (width > 1024 && ["leaders", "direction"].includes(facet) && note.grouped && /^±/.test(note.text) ? "center" : "left")), `${width}px ${facet}: annotations match the compact and desktop-readout layouts`);
     }
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
-    assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
-    assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Party rated as best on key issues (with lead on runner-up)");
+    assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership (point lead)");
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Share of voters ranking parties as best on key issues, expressed as lead on runner-up");
     assert.deepEqual(await page.$eval("#fdek", (el) => ({ hidden: el.hidden, text: el.textContent })), { hidden: true, text: "" }, "the duplicate dek beneath the facet selector is removed");
     assert.ok(!(await page.evaluate(() => document.body.innerText)).includes("The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level."), "the replaced caveat is absent");
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "networkidle0" });
