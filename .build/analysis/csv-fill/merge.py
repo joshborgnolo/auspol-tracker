@@ -1,7 +1,8 @@
 # Merges the research files in ./research into data/poll-eras.json (period rules) and
 # data/poll-wave-facts.json (single polls), both read by the downloads page.
 # Run: python3 -I .build/analysis/csv-fill/merge.py
-import json, re, datetime as dt, collections, pathlib
+# It stops if a fact now in data/poll-wave-facts.json is in no research file; --drop removes such facts.
+import json, re, sys, datetime as dt, collections, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -43,6 +44,11 @@ def mode_ok(v):
     return all(p[:1].upper() + p[1:] in MODES or p in ("telephone", "face-to-face", "online", "automated telephone") or p == "SMS" for p in parts)
 
 rules, waves, seen = [], [], {}
+# Facts other scripts recorded straight into the file: kept as they stand, ahead of the research below.
+for w in json.loads((HERE / "research" / "recorded.json").read_text())["waves"]:
+    seen[(w["house"], w["end"], w["field"])] = dict(w)
+    waves.append(seen[(w["house"], w["end"], w["field"])])
+recorded = set(seen)
 for name in SETS:
     path = HERE / "research" / (name + ".json")
     if not path.exists():
@@ -85,7 +91,7 @@ for name in SETS:
             continue
         key = (w["house"], w["end"], f)
         if key in seen:
-            if str(seen[key]["value"])[:10] != str(v)[:10]:
+            if key not in recorded and str(seen[key]["value"])[:10] != str(v)[:10]:
                 seen[key]["clash"] = True
             continue
         seen[key] = {"house": w["house"], "end": w["end"], "field": f, "value": v}
@@ -106,5 +112,10 @@ note = ("Period rules for the voting-intention CSV, used only where a poll has n
 wnote = ("Facts about single polls (by pollster and last day of fieldwork) for blank cells in the voting-intention CSV. "
          "Sources and their words are in .build/analysis/csv-fill/research/. Built by merge.py. Checked 2026-12-10.")
 waves = sorted(waves, key=lambda w: (w["house"].casefold(), w["end"], w["field"]))
-(ROOT / "data" / "poll-wave-facts.json").write_text(json.dumps({"_note": wnote, "waves": waves}, indent=2, ensure_ascii=False) + "\n")
+store, kept = ROOT / "data" / "poll-wave-facts.json", {(w["house"], w["end"], w["field"]) for w in waves}
+lost = [k for k in ((w["house"], w["end"], w["field"]) for w in json.loads(store.read_text())["waves"]) if k not in kept]
+if lost and "--drop" not in sys.argv:
+    sys.exit("%d facts in data/poll-wave-facts.json are in no research file. Add them to research/recorded.json, or pass --drop to remove them:\n%s"
+             % (len(lost), "\n".join(" | ".join(k) for k in lost)))
+store.write_text(json.dumps({"_note": wnote, "waves": waves}, indent=2, ensure_ascii=False) + "\n")
 print(len(rules), "rules;", len(waves), "wave facts; dropped:", dict(dropped))

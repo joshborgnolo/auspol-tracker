@@ -513,6 +513,30 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1990-02-17",
+      "field": "client",
+      "value": "The Herald, Melbourne"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1990-02-17",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1990-02-17",
+      "field": "published",
+      "value": "1990-02-20"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1990-02-17",
+      "field": "start",
+      "value": "1990-02-17"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1990-03-09",
       "field": "client",
       "value": "Daily Telegraph"
@@ -684,6 +708,252 @@
       "end": "1993-06-23",
       "field": "published",
       "value": "1993-06-23"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "published",
+      "value": "1995-03-16"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "sample",
+      "value": 2084
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-11",
+      "field": "start",
+      "value": "1995-03-10"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "published",
+      "value": "1995-08-01"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "sample",
+      "value": 2051
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-29",
+      "field": "start",
+      "value": "1995-07-28"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "published",
+      "value": "1995-08-16"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "sample",
+      "value": 2056
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-08-12",
+      "field": "start",
+      "value": "1995-08-11"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "published",
+      "value": "1995-09-12"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "sample",
+      "value": 2052
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-09",
+      "field": "start",
+      "value": "1995-09-08"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "published",
+      "value": "1995-09-27"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "sample",
+      "value": 2056
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-09-23",
+      "field": "start",
+      "value": "1995-09-22"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "client",
+      "value": "Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "published",
+      "value": "1995-11-21"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "sample",
+      "value": 2062
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-11-18",
+      "field": "start",
+      "value": "1995-11-17"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-01-26",
+      "field": "client",
+      "value": "Sydney Morning Herald / The Age"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-01-26",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-2.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-01-26",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-01-26",
+      "field": "published",
+      "value": "1996-01-29"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-01-26",
+      "field": "sample",
+      "value": 1276
     },
     {
       "house": "AGB McNair",
@@ -9694,6 +9964,18 @@
     {
       "house": "Galaxy",
       "end": "2014-05-16",
+      "field": "client",
+      "value": "News Corp"
+    },
+    {
+      "house": "Galaxy",
+      "end": "2014-05-16",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Galaxy_Guardian_2014-05-18_page-none.pdf"
+    },
+    {
+      "house": "Galaxy",
+      "end": "2014-05-16",
       "field": "published",
       "value": "2014-05-18"
     },
@@ -9714,6 +9996,24 @@
       "end": "2016-05-06",
       "field": "published",
       "value": "2016-05-08"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2014-11-01",
+      "field": "client",
+      "value": "Fairfax Media"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2014-11-01",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2014-11-03_page-1.pdf"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2014-11-01",
+      "field": "mobile_share_percent",
+      "value": 21
     },
     {
       "house": "Ipsos",
@@ -11889,6 +12189,42 @@
     },
     {
       "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.pdf"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "mode",
+      "value": "door-to-door nationwide"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "published",
+      "value": "1990-02-21"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "sample",
+      "value": 2293
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-02-11",
+      "field": "start",
+      "value": "1990-02-03"
+    },
+    {
+      "house": "Morgan",
       "end": "1990-02-18",
       "field": "start",
       "value": "1990-02-17"
@@ -12213,6 +12549,12 @@
     },
     {
       "house": "Morgan",
+      "end": "1992-01-05",
+      "field": "start",
+      "value": "1992-01-03"
+    },
+    {
+      "house": "Morgan",
       "end": "1992-01-18",
       "field": "start",
       "value": "1992-01-11"
@@ -12366,6 +12708,30 @@
       "end": "1992-12-13",
       "field": "start",
       "value": "1992-12-12"
+    },
+    {
+      "house": "Morgan",
+      "end": "1992-12-23",
+      "field": "client",
+      "value": "Time magazine/Channel 7"
+    },
+    {
+      "house": "Morgan",
+      "end": "1992-12-23",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.pdf"
+    },
+    {
+      "house": "Morgan",
+      "end": "1992-12-23",
+      "field": "published",
+      "value": "1992-12-28"
+    },
+    {
+      "house": "Morgan",
+      "end": "1992-12-23",
+      "field": "sample",
+      "value": 1000
     },
     {
       "house": "Morgan",
@@ -12640,6 +13006,36 @@
     {
       "house": "Morgan",
       "end": "1994-08-07",
+      "field": "client",
+      "value": "Time"
+    },
+    {
+      "house": "Morgan",
+      "end": "1994-08-07",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.pdf"
+    },
+    {
+      "house": "Morgan",
+      "end": "1994-08-07",
+      "field": "mode",
+      "value": "Face-to-face"
+    },
+    {
+      "house": "Morgan",
+      "end": "1994-08-07",
+      "field": "published",
+      "value": "1994-08-29"
+    },
+    {
+      "house": "Morgan",
+      "end": "1994-08-07",
+      "field": "sample",
+      "value": 994
+    },
+    {
+      "house": "Morgan",
+      "end": "1994-08-07",
       "field": "start",
       "value": "1994-08-06"
     },
@@ -12826,6 +13222,30 @@
     {
       "house": "Morgan",
       "end": "1995-09-16",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1995-09-16",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf"
+    },
+    {
+      "house": "Morgan",
+      "end": "1995-09-16",
+      "field": "published",
+      "value": "1995-09-24"
+    },
+    {
+      "house": "Morgan",
+      "end": "1995-09-16",
+      "field": "sample",
+      "value": 2816
+    },
+    {
+      "house": "Morgan",
+      "end": "1995-09-16",
       "field": "start",
       "value": "1995-09-09"
     },
@@ -12918,6 +13338,18 @@
       "end": "1996-02-25",
       "field": "mode",
       "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "1996-02-25",
+      "field": "published",
+      "value": "1996-02-27"
+    },
+    {
+      "house": "Morgan",
+      "end": "1996-02-25",
+      "field": "sample",
+      "value": 1530
     },
     {
       "house": "Morgan",
@@ -19174,8 +19606,26 @@
     {
       "house": "Morgan",
       "end": "2008-04-03",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "2008-04-03",
       "field": "published",
       "value": "2008-04-04"
+    },
+    {
+      "house": "Morgan",
+      "end": "2008-04-03",
+      "field": "sample",
+      "value": 2231
+    },
+    {
+      "house": "Morgan",
+      "end": "2008-04-03",
+      "field": "start",
+      "value": "2008-03-26"
     },
     {
       "house": "Morgan",
@@ -20020,8 +20470,26 @@
     {
       "house": "Morgan",
       "end": "2010-10-31",
+      "field": "mode",
+      "value": "Face-to-face"
+    },
+    {
+      "house": "Morgan",
+      "end": "2010-10-31",
       "field": "published",
       "value": "2010-11-05"
+    },
+    {
+      "house": "Morgan",
+      "end": "2010-10-31",
+      "field": "sample",
+      "value": 1804
+    },
+    {
+      "house": "Morgan",
+      "end": "2010-10-31",
+      "field": "start",
+      "value": "2010-10-23"
     },
     {
       "house": "Morgan",
@@ -20493,6 +20961,24 @@
     },
     {
       "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "sample",
+      "value": 569
+    },
+    {
+      "house": "Morgan",
+      "end": "2013-08-13",
+      "field": "start",
+      "value": "2013-08-12"
+    },
+    {
+      "house": "Morgan",
       "end": "2013-08-25",
       "field": "published",
       "value": "2013-08-25"
@@ -20766,6 +21252,48 @@
       "end": "1995-07-02",
       "field": "start",
       "value": "1995-06-30"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1996-02-25",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1996-02-25",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_1996-02-26_page-none.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1996-02-25",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1996-02-25",
+      "field": "published",
+      "value": "1996-02-27"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1996-02-25",
+      "field": "sample",
+      "value": 1716
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-09-23",
+      "field": "published",
+      "value": "2001-09-25"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-09-23",
+      "field": "start",
+      "value": "2001-09-21"
     },
     {
       "house": "Newspoll",
@@ -21147,9 +21675,57 @@
     },
     {
       "house": "Newspoll",
+      "end": "2021-04-24",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-04-24",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-04-24",
+      "field": "published",
+      "value": "2021-04-25"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-04-24",
+      "field": "sample",
+      "value": 1514
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-04-24",
+      "field": "start",
+      "value": "2021-04-21"
+    },
+    {
+      "house": "Newspoll",
       "end": "2021-05-16",
       "field": "method_url",
       "value": "https://docs.cdn.yougov.com/8sz0wdplk3/16052021_Newspoll_Public%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-05-16",
+      "field": "published",
+      "value": "2021-05-16"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-05-16",
+      "field": "sample",
+      "value": 1506
+    },
+    {
+      "house": "Newspoll",
+      "end": "2021-05-16",
+      "field": "start",
+      "value": "2021-05-13"
     },
     {
       "house": "Newspoll",
@@ -21292,8 +21868,32 @@
     {
       "house": "Newspoll",
       "end": "2022-07-30",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2022-07-30",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2022-07-30",
+      "field": "published",
+      "value": "2022-07-31"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2022-07-30",
+      "field": "sample",
+      "value": 1508
+    },
+    {
+      "house": "Newspoll",
+      "end": "2022-07-30",
+      "field": "start",
+      "value": "2022-07-27"
     },
     {
       "house": "Newspoll",
@@ -21334,8 +21934,32 @@
     {
       "house": "Newspoll",
       "end": "2023-04-22",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2023-04-22",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/AU-Public-Polling-Methodology-Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2023-04-22",
+      "field": "published",
+      "value": "2023-04-23"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2023-04-22",
+      "field": "sample",
+      "value": 1514
+    },
+    {
+      "house": "Newspoll",
+      "end": "2023-04-22",
+      "field": "start",
+      "value": "2023-04-19"
     },
     {
       "house": "Newspoll",
@@ -21568,14 +22192,44 @@
     {
       "house": "Newspoll",
       "end": "2024-06-28",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-06-28",
       "field": "method_url",
       "value": "https://pyxispolling.com/api.php/images/document/20561041/NewspollMethodologyStatement1July2024byPyxis-GpJnLW5A0WFqt7fOwa6ilg.pdf"
     },
     {
       "house": "Newspoll",
       "end": "2024-06-28",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-06-28",
+      "field": "published",
+      "value": "2024-06-30"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-06-28",
+      "field": "sample",
+      "value": 1260
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-06-28",
       "field": "sampling",
       "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2024-06-28",
+      "field": "start",
+      "value": "2024-06-24"
     },
     {
       "house": "Newspoll",
@@ -22137,6 +22791,24 @@
     },
     {
       "house": "Nielsen",
+      "end": "2012-08-25",
+      "field": "client",
+      "value": "Sydney Morning Herald / Fairfax"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-04-14",
+      "field": "client",
+      "value": "The Age / Fairfax"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-02-15",
+      "field": "client",
+      "value": "Australian Financial Review / Fairfax"
+    },
+    {
+      "house": "Nielsen",
       "end": "2014-03-15",
       "field": "published",
       "value": "2014-03-17"
@@ -22158,6 +22830,12 @@
       "end": "1996-01-27",
       "field": "method_url",
       "value": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1996-01-27",
+      "field": "published",
+      "value": "1996-01-29"
     },
     {
       "house": "Quadrant",
@@ -22188,6 +22866,12 @@
       "end": "1998-09-29",
       "field": "published",
       "value": "1998-10-01"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-09-29",
+      "field": "sample",
+      "value": 1006
     },
     {
       "house": "Quadrant",
@@ -23356,8 +24040,20 @@
     {
       "house": "RedBridge",
       "end": "2025-04-15",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "RedBridge",
+      "end": "2025-04-15",
       "field": "sampling",
       "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge",
+      "end": "2025-04-15",
+      "field": "start",
+      "value": "2025-04-09"
     },
     {
       "house": "RedBridge",
@@ -26529,15 +27225,111 @@
     },
     {
       "house": "Saulwick",
+      "end": "1988-03-09",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-03-09",
+      "field": "published",
+      "value": "1988-03-12"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-03-09",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-03-09",
+      "field": "start",
+      "value": "1988-03-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-07",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-07",
+      "field": "published",
+      "value": "1990-02-09"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-07",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-07",
+      "field": "start",
+      "value": "1990-02-05"
+    },
+    {
+      "house": "Saulwick",
       "end": "1990-02-10",
       "field": "sample",
       "value": 1000
     },
     {
       "house": "Saulwick",
+      "end": "1990-02-26",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-26",
+      "field": "published",
+      "value": "1990-02-27"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-26",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-02-26",
+      "field": "start",
+      "value": "1990-02-26"
+    },
+    {
+      "house": "Saulwick",
       "end": "1990-03-23",
       "field": "sample",
       "value": 2000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-12-21",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-12-21",
+      "field": "published",
+      "value": "1992-12-23"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-12-21",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-12-21",
+      "field": "start",
+      "value": "1992-12-21"
     },
     {
       "house": "Saulwick",
