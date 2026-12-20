@@ -470,6 +470,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <div class="measure-pick fopt" data-for="leaders" hidden><span class="pl" id="measure-pick-label">Measure</span><div class="chips" role="radiogroup" aria-labelledby="measure-pick-label" id="measure-pick"><button type="button" role="radio" aria-checked="true" data-m="all">All</button><button type="button" role="radio" aria-checked="false" data-m="ppm">Preferred PM</button><button type="button" role="radio" aria-checked="false" data-m="approval">Approval</button><button type="button" role="radio" aria-checked="false" data-m="fav">Favourability</button></div></div>
+      <div class="measure-pick fopt" data-for="confidence" hidden><span class="pl" id="conf-pick-label">Measure</span><div class="chips" role="radiogroup" aria-labelledby="conf-pick-label" id="conf-pick"><button type="button" role="radio" aria-checked="true" data-m="consumer">Consumer</button><button type="button" role="radio" aria-checked="false" data-m="business">Business</button></div></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
@@ -1175,7 +1176,9 @@ const ppm2Of=p=>ppmShape((p.ppms||[]).find(s=>s.label==='Two-PM preferred'));
 const hasPpm2=()=>archiveRows().some(ppm2Of);
 
 /* ---------- facets ---------- */
-let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age',MEASURE='all';
+let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age',MEASURE='all',CONF_MEASURE='consumer';
+/* Confidence: consumer and business series never share a list, as their scales differ (owner, 20 Dec 2026) */
+const confKind=p=>p.conf?.business===true||/business/i.test(p.conf?.k||'')?'business':'consumer';
 /* the Leaders measure control: a poll stays when it asked the chosen measure of the PM or the opposition leader */
 const measureAsked=(p,m)=>m==='all'||(m==='ppm'?!!(ppmOf(p)||ppm2Of(p)):leaderDefs(p).some(([k,,,kind])=>kind===m&&k!=='hanson'&&netOf(p,k,kind)));
 const tpKeyOf=c=>c==='lnp'?(BASIS==='imp'?'i':'t'):(BASIS==='imp'?'io':'to');
@@ -1274,8 +1277,8 @@ const FACETS={
       if(seen.has(key))return false;
       seen.add(key);return true;
     });
-  },cols:()=>['Figure','Change','Series'],noun:'release',
-    fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${esc(p.conf.lab)}${p.conf.vs?' · neutral at '+p.conf.vs:''}</span></span>`],
+  },cols:()=>['Figure','Change','Scale'],noun:'release',
+    fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${p.conf.vs!=null?num(p.conf.vs)+' is neutral':esc(p.conf.lab)}</span></span>`],
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
@@ -1601,8 +1604,8 @@ function refDetail(e){
 }
 function render(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value);
-  const measure0=F==='leaders'?MEASURE:'all';
-  const rows=all.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
+  const rows=confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
   rows.sort(comparePollRows);
   document.body.dataset.f=F;
   const lane=LANES();
@@ -1627,7 +1630,7 @@ function render(){
   $('#measure-plain').hidden=F==='primary';
   const methodSubtitle={leaders:'% preferring leaders as PM, net % approving of the job they’re doing, and net % holding a favourable opinion of them.',direction:'% share believing Australia is heading in the right or wrong direction, or unsure',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
-  const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
+  const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const headers=labels.map((label,i)=>{
@@ -1773,7 +1776,7 @@ function detail(p){
   b.push(methodLine(p));
   if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
-  if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs?'; '+p.conf.vs+' is neutral':''}.</p>`]);
+  if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs!=null?'; '+num(p.conf.vs)+' is neutral':''}.</p>`]);
   if(p.p&&Object.keys(p.p).length){
     let s='<h3>First preferences (%)</h3>';
     if(p.mw){const vals=ORDER.map(k=>p.p[k]).filter(v=>v!=null),mx=Math.max(45,...vals,...p.mw)+2,pc=v=>(v/mx*100).toFixed(2)+'%';
@@ -1853,6 +1856,10 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
 sel.addEventListener('change',render);
+$('#conf-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===CONF_MEASURE)return;CONF_MEASURE=b.dataset.m;
+  $$('#conf-pick button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));render()});
+$('#conf-pick').addEventListener('keydown',e=>{const bs=$$('#conf-pick button'),i=bs.findIndex(b=>b.dataset.m===CONF_MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+  if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
 $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;
   $$('#measure-pick button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));render()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
