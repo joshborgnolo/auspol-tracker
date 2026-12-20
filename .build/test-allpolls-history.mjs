@@ -567,7 +567,7 @@ try {
     };
   }, prefix);
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
-    const expected = { leaders: ["Preferred PM, net approval, and net favourability", "Preferred PM, net approval, and net favourability"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
+    const expected = { leaders: ["Leadership ratings", "% preferring leaders as PM, net % approving of the job they’re doing, and net % holding a favourable opinion of them."], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
     if (expected) {
