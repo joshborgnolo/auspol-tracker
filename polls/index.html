@@ -470,7 +470,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <div class="measure-pick fopt" data-for="leaders" hidden><span class="pl" id="measure-pick-label">Measure</span><div class="chips" role="radiogroup" aria-labelledby="measure-pick-label" id="measure-pick"><button type="button" role="radio" aria-checked="true" data-m="all">All</button><button type="button" role="radio" aria-checked="false" data-m="ppm">Preferred PM</button><button type="button" role="radio" aria-checked="false" data-m="approval">Approval</button><button type="button" role="radio" aria-checked="false" data-m="fav">Favourability</button></div></div>
-      <div class="measure-pick fopt" data-for="confidence" hidden><span class="pl" id="conf-pick-label">Measure</span><div class="chips" role="radiogroup" aria-labelledby="conf-pick-label" id="conf-pick"><button type="button" role="radio" aria-checked="true" data-m="consumer">Consumer</button><button type="button" role="radio" aria-checked="false" data-m="business">Business</button></div></div>
+      <div class="confidence-pick fopt" data-for="confidence" hidden><button type="button" class="vote-flip" id="conf-pick" role="switch" aria-checked="false" aria-label="Consumer confidence; switch to business confidence"><span class="vote-label" id="conf-kind">Consumer</span> <span aria-hidden="true">⇄</span></button></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
@@ -1869,10 +1869,14 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
 sel.addEventListener('change',render);
-$('#conf-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===CONF_MEASURE)return;CONF_MEASURE=b.dataset.m;
-  $$('#conf-pick button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));render()});
-$('#conf-pick').addEventListener('keydown',e=>{const bs=$$('#conf-pick button'),i=bs.findIndex(b=>b.dataset.m===CONF_MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
-  if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
+$('#conf-pick').addEventListener('click',e=>{
+  CONF_MEASURE=CONF_MEASURE==='consumer'?'business':'consumer';
+  const button=e.currentTarget,business=CONF_MEASURE==='business',kind=business?'Business':'Consumer';
+  button.setAttribute('aria-checked',String(business));
+  button.setAttribute('aria-label',kind+' confidence; switch to '+(business?'consumer':'business')+' confidence');
+  $('#conf-kind').textContent=kind;
+  render();
+});
 $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;
   $$('#measure-pick button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));render()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;

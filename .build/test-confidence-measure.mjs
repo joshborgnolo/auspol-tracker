@@ -29,21 +29,27 @@ try {
     house: r.querySelector(".expand").textContent.trim(),
     note: [...r.querySelectorAll("td.other-cell")].at(-1).textContent.replace(/\s+/g, " ").trim(),
   })));
-  for (const width of [390, 320]) {
+  for (const width of [1280, 390, 320]) {
     await page.setViewport({ width, height: 714 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=confidence`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "confidence" && document.querySelectorAll("#list tr.poll").length > 5);
     const layout = await page.evaluate(() => {
-      const box = document.querySelector("#conf-pick").closest(".measure-pick"), bs = [...document.querySelectorAll("#conf-pick button")];
-      return { shown: !box.hidden && getComputedStyle(box).display !== "none", labels: bs.map((b) => b.textContent), tops: bs.map((b) => Math.round(b.getBoundingClientRect().top)),
-        checked: bs.filter((b) => b.getAttribute("aria-checked") === "true").map((b) => b.dataset.m), leadersPick: !document.querySelector("#measure-pick").closest(".measure-pick").hidden,
-        doc: document.documentElement.scrollWidth <= innerWidth };
+      const control = document.querySelector("#conf-pick"), basis = document.querySelector("#basis-toggle"), c = getComputedStyle(control), b = getComputedStyle(basis);
+      return { shown: control.getClientRects().length > 0, tag: control.tagName, role: control.getAttribute("role"), className: control.className,
+        label: control.querySelector(".vote-label").textContent, checked: control.getAttribute("aria-checked"), glyph: control.querySelector("span[aria-hidden]").textContent,
+        styles: ["backgroundColor", "borderRadius", "color", "fontFamily", "fontSize", "gap", "minHeight"].map((k) => [c[k], b[k]]),
+        leadersPick: !document.querySelector("#measure-pick").closest(".measure-pick").hidden, doc: document.documentElement.scrollWidth <= innerWidth };
     });
-    assert.ok(layout.shown, `${width}px: the Measure row shows in Confidence`);
+    assert.ok(layout.shown, `${width}px: the Confidence switch shows`);
     assert.ok(!layout.leadersPick, `${width}px: the Leaders row does not`);
-    assert.deepEqual(layout.labels, ["Consumer", "Business"], `${width}px: two choices and no All`);
-    assert.deepEqual(layout.checked, ["consumer"], `${width}px: opens on Consumer`);
-    assert.ok(layout.tops[0] === layout.tops[1] && layout.doc, `${width}px: one line, no document overflow`);
+    assert.equal(layout.tag, "BUTTON", `${width}px: one measure switch, not a pill group`);
+    assert.equal(layout.role, "switch", `${width}px: a native button with switch semantics`);
+    assert.equal(layout.className, "vote-flip", `${width}px: shares the Implied/Published control class`);
+    assert.equal(layout.label, "Consumer", `${width}px: opens on Consumer`);
+    assert.equal(layout.checked, "false", `${width}px: Consumer is the switch's off state`);
+    assert.equal(layout.glyph, "⇄", `${width}px: carries the same switch glyph`);
+    assert.ok(layout.styles.every(([confidence, basis]) => confidence === basis), `${width}px: matches the Implied/Published visual style`);
+    assert.ok(layout.doc, `${width}px: no document overflow`);
     const check = async (kind, houses) => {
       const list = await rows();
       assert.ok(list.length > 5, `${width}px ${kind}: releases listed`);
@@ -55,15 +61,18 @@ try {
       return list;
     };
     await check("consumer", CONSUMER);
-    await page.click('#conf-pick button[data-m="business"]');
+    await page.click("#conf-pick");
+    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Business", "true"], `${width}px: the switch shows Business after activation`);
     const business = await check("business", BUSINESS);
     assert.ok(business.some((r) => r.house === "NAB"), `${width}px: NAB's 0-neutral net balance is listed under Business`);
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 5);
     await check("business, 2022–25", BUSINESS);
-    await page.click('#conf-pick button[data-m="consumer"]');
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business", `${width}px: term changes retain Business`);
+    await page.click("#conf-pick");
+    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Consumer", "false"], `${width}px: a second activation returns to Consumer`);
     await check("consumer, 2022–25", CONSUMER);
-    console.log(`PASS: ${width}px — Confidence: Consumer and Business, each row's own neutral point`);
+    console.log(`PASS: ${width}px — Confidence: vote-flip switch, each row's own neutral point`);
   }
   assert.deepEqual(errors, [], "no page errors");
 } finally {
