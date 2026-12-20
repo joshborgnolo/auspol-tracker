@@ -201,7 +201,7 @@
     },
     "e1998": {
       "date": "1998-10-03",
-      "lnp": 39.52,
+      "lnp": 39.51,
       "alp": 40.1,
       "grn": 1.7,
       "onp": 8.4,
@@ -212,7 +212,7 @@
     "e1996": {
       "date": "1996-03-02",
       "lnp": 47.25,
-      "alp": 38.69,
+      "alp": 38.75,
       "grn": 1.7,
       "onp": 0,
       "oth": 12.6,
@@ -242,7 +242,7 @@
     "e1987": {
       "date": "1987-07-11",
       "lnp": 45.9,
-      "alp": 45.76,
+      "alp": 45.9,
       "grn": 0,
       "onp": 0,
       "oth": 8.5,
@@ -281,7 +281,7 @@
     },
     "e1977": {
       "date": "1977-12-10",
-      "lnp": 48.2,
+      "lnp": 48.11,
       "alp": 39.65,
       "grn": 0,
       "onp": 0,
@@ -13918,7 +13918,7 @@
       {
         "date": "1974-05-18",
         "firm": "Election",
-        "lnp": 44.9,
+        "lnp": 45.73,
         "alp": 49.3,
         "grn": 0,
         "onp": 0,
@@ -15859,8 +15859,8 @@
       {
         "date": "1977-12-10",
         "firm": "Election",
-        "lnp": 48.1,
-        "alp": 39.7,
+        "lnp": 48.11,
+        "alp": 39.65,
         "grn": 0,
         "onp": 0,
         "oth": 12.2,
@@ -21253,8 +21253,8 @@
       {
         "date": "1987-07-11",
         "firm": "Election",
-        "lnp": 45.7,
-        "alp": 45.8,
+        "lnp": 45.9,
+        "alp": 45.9,
         "grn": 0,
         "onp": 0,
         "oth": 8.5,
@@ -28626,8 +28626,8 @@
       {
         "date": "1996-03-02",
         "firm": "Election",
-        "lnp": 46.9,
-        "alp": 38.8,
+        "lnp": 47.25,
+        "alp": 38.75,
         "grn": 1.7,
         "onp": 0,
         "oth": 12.6,
@@ -31338,7 +31338,7 @@
       {
         "date": "1998-10-03",
         "firm": "Election",
-        "lnp": 39.2,
+        "lnp": 39.51,
         "alp": 40.1,
         "grn": 1.7,
         "onp": 8.4,
@@ -35117,14 +35117,14 @@
       {
         "date": "2004-08-08",
         "firm": "Morgan",
-        "lnp": 41.5,
+        "lnp": 40,
         "alp": 43,
         "grn": 8,
         "onp": 1,
         "oth": 8,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5,
-        "sourceNote": "Coalition 41.5 (Liberal 40, National 1.5) as Roy Morgan's own primary-vote table prints the 31 Jul/1 Aug & 7/8 Aug 2004 wave; that table's shares sum to 101.5."
+        "sourceNote": "Coalition 40. Roy Morgan's long-term primary table prints this 31 Jul/1 Aug & 7/8 Aug 2004 wave as L-NP 41.5 (Liberal 40, National 1.5), but for 1998-2004 waves that table adds the Nationals on top of a Liberal column that already holds the whole Coalition: its shares sum to 101.5 here (102-105 across the period, and its own 1998 election row prints L-NP 44.8 against the AEC's 39.5). 40 is the Coalition share."
       },
       {
         "date": "2004-08-08",
