@@ -1571,9 +1571,9 @@
    "methodology_url": "https://redbridgegroup.com.au/wp-content/uploads/2024/09/RedBridge-Political-Report-Aug.pdf"
   }
  },
- "2025|RedBridge/Accent|2025-03-11": {
+ "2025|RedBridge Group|2025-03-11": {
   "cycle": "2025",
-  "firm": "RedBridge/Accent",
+  "firm": "RedBridge Group",
   "date": "2025-03-11",
   "dateStart": "2025-03-03",
   "methodUrl": "https://drive.google.com/file/d/1Ac8NJBTdHdhQMQIQGWicolmY_e9EB1kh/view",
@@ -1581,7 +1581,7 @@
   "sample": 2007,
   "sampleEff": 1590,
   "sampleEffSource": "Josh's research CSV (report p. 2, Drive mirror); the Drive copy could not be read here",
-  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,590 from 2,007 respondents. The report credits RedBridge Group.",
+  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,590 from 2,007 respondents.",
   "csv": {
    "fieldwork_start": "2025-03-03",
    "fieldwork_end": "2025-03-11",
@@ -1589,9 +1589,9 @@
    "methodology_url": "https://drive.google.com/file/d/1Ac8NJBTdHdhQMQIQGWicolmY_e9EB1kh/view"
   }
  },
- "2025|RedBridge/Accent|2025-03-24": {
+ "2025|RedBridge Group|2025-03-24": {
   "cycle": "2025",
-  "firm": "RedBridge/Accent",
+  "firm": "RedBridge Group",
   "date": "2025-03-24",
   "dateStart": "2025-03-13",
   "methodUrl": "https://drive.google.com/file/d/1_Lal6hoMcwTDQANnYziwUCTGzwBA626o/view",
@@ -1599,7 +1599,7 @@
   "sample": 2039,
   "sampleEff": 1381,
   "sampleEffSource": "Josh's research CSV (report p. 2, Drive mirror); the Drive copy could not be read here",
-  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,381 from 2,039 respondents. The report credits RedBridge Group.",
+  "sampleEffQuote": "RedBridge's report (p. 2, mirrored on Google Drive) gives an effective sample of 1,381 from 2,039 respondents.",
   "csv": {
    "fieldwork_start": "2025-03-13",
    "fieldwork_end": "2025-03-24",

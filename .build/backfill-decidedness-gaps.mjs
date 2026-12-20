@@ -19,13 +19,15 @@ const APPLY = process.argv.includes("--apply");
 
 const RB_NOV_PDF = "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf";
 const RB_NOV_PAGE = "https://www.accent-research.com/projects/australian-financial-review-redbridge-group-and-accent-research-large-sample-federal-poll";
+// the June and Sept 2025 waves' own methods are in RedBridge's September 2025 report (20 Dec 2026)
+const RB_SEPT_PDF = "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/09/RedBridge-report-Shifts-in-Federal-vote-intention-since-the-May-election-Sept-2025.pdf";
 const RB_SHIFTS_PDF = "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_93009c71944d4ab1b6ae52afef76e20f.pdf";
 
 const FILLS = [
-  { pollster: "RedBridge/Accent", date: "2025-06-30", set: { undecidedLeaner: 7, methodUrl: RB_NOV_PDF },
+  { pollster: "RedBridge/Accent", date: "2025-06-30", set: { undecidedLeaner: 7, methodUrl: RB_SEPT_PDF },
     src: RB_NOV_PDF, quote: "Those who refused to or were unable to provide a vote intention in both the initial question and leaner made up eight per cent of the September sample, and seven per cent of the June sample",
     note: "methodUrl was the March 2026 'shifts' PDF, which says only 'similar rates for the other surveys'" },
-  { pollster: "RedBridge/Accent", date: "2025-09-08", set: { undecidedLeaner: 8, methodUrl: RB_NOV_PDF },
+  { pollster: "RedBridge/Accent", date: "2025-09-08", set: { undecidedLeaner: 8, methodUrl: RB_SEPT_PDF },
     src: RB_NOV_PDF, quote: "… made up eight per cent of the September sample …" },
   { pollster: "RedBridge/Accent", date: "2025-11-26",
     set: { undecidedLeaner: 8, releaseUrl: RB_NOV_PAGE, methodUrl: RB_NOV_PDF,
