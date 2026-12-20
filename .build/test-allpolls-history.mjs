@@ -476,7 +476,7 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition as published by the pollster, after preferences are distributed according to respondent-allocated preference flows (either in part or in full)", "the current phone published Coalition subtitle names the pollster and both flow bases");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the wider current published subtitle remains generic");
@@ -591,7 +591,7 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list .ref-ledger"));
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", "the 2025-election implied subtitle names either major party and last-election flows");
   await page.click("#basis-toggle");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party as published the pollster, after preferences are distributed according to respondent-allocated preference flows", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
   await page.click("#basis-toggle");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
