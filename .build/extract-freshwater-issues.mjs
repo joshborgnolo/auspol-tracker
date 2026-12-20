@@ -553,7 +553,7 @@ function decemberWaves(cache) {
   };
 }
 
-/* May 2025: typed by Josh from the AFR app's charts (no tabular download
+/* May 2025: read from the AFR app's charts (no tabular download
    was reachable). Kept apart from the mechanical reads by its coverage and
    source fields; leader-named management is its own measure. */
 export const MAY25_TRANSCRIPTION = "2025-05-afr-app-transcription.json";
@@ -562,7 +562,7 @@ function may2025Waves(cache) {
   const common = (measure, title) => ({
     measure,
     month: t.month,
-    fieldworkStart: null,
+    fieldworkStart: t.fieldworkStart,
     fieldworkEnd: t.fieldworkEnd,
     fieldworkText: null,
     sample: null,
@@ -571,12 +571,12 @@ function may2025Waves(cache) {
     printedLabel: title,
     questionStem: null,
     questionStemStatus: "not-transcribed-not-inferred",
-    sourceNotes: `${t.about} Fieldwork end: ${t.fieldworkEndBasis}.`,
+    sourceNotes: t.about,
     source: {
       month: t.month, chartId: null, datasetUrl: null, chartUrl: null,
       articleUrl: t.articleUrl, articleTitle: t.articleTitle, articleUpdated: t.articleUpdated,
       transcriptionCache: MAY25_TRANSCRIPTION,
-      verification: `Transcribed by ${t.transcribedBy} on ${t.transcribedOn} from the AFR app; not machine-read`,
+      verification: "Read from the AFR app's charts; not machine-read",
     },
   });
   const imp = t.importance.rows.map(([issue, share]) => ({ issue, share }));
@@ -641,7 +641,7 @@ export function buildStore(cache = CACHE) {
   const managementCells = management.reduce((n, w) => n + w.rows.length * 3, 0);
   const netLeadCells = netLeadSupplements.reduce((n, w) => n + w.rows.length * w.issues.length, 0);
   return {
-    _about: "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which Josh transcribed from the AFR app (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
+    _about: "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which is read from the AFR app's charts (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
     schemaVersion: 1,
     house: "Freshwater Strategy",
     publisher: "Australian Financial Review",

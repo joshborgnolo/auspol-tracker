@@ -134,6 +134,18 @@ export function lifeGuide(main, history) {
   })];
 }
 
+/* each direction house's published question, from the National mood guide (rd-panels.jsx), for an opened
+   poll on the polls page; a span the guide calls unverified carries no wording there (owner, 20 Dec 2026:
+   leave it out rather than guess) */
+const DIRECTION_UNVERIFIED = { "Spectre Strategy": ["2025-01-01", "2025-12-31"], Freshwater: ["2023-01-01", "2024-12-31"] };
+function directionQuestions() {
+  const src = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
+  const start = src.indexOf("const DIRECTION_HOUSE_NOTES = {"), end = src.indexOf("\n};", start);
+  if (start < 0 || end < 0) throw new Error("Missing Mood question guide: DIRECTION_HOUSE_NOTES");
+  const notes = vm.runInNewContext("(" + src.slice(src.indexOf("{", start), end + 2) + ")");
+  return { q: Object.fromEntries(Object.entries(notes).map(([house, n]) => [house, n.question])), unverified: DIRECTION_UNVERIFIED };
+}
+
 function moodQuestionPanels() {
   const panelSource = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
   // These are the same literal question guides rendered by National mood.
@@ -357,6 +369,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null);
+    PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
     const asked = path.join(assets, "oneoffs-source.json");

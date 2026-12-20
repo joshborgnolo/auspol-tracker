@@ -30,8 +30,8 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll("#list tr.poll").length > 10);
-    assert.equal(await page.$eval("#measure", (el) => el.textContent.trim()), "Preferred PM, net approval, and net favourability", "the facet title is the supplied wording");
-    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), "Preferred PM, net approval, and net favourability", "the facet subtitle is the supplied wording");
+    assert.equal(await page.$eval("#measure", (el) => el.textContent.trim()), "Leadership ratings", "the facet title is the owner's wording (20 Dec 2026)");
+    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), "% preferring leaders as PM, net % approving of the job they’re doing, and net % holding a favourable opinion of them.", "the facet subtitle is the owner's wording (20 Dec 2026)");
     assert.ok(await page.$eval("#fdek", (el) => el.hidden && !el.textContent.trim()), "no note sits below the facet selector");
     for (const [id, three] of [["newspoll-2026-11-19", [44, 28, 28]], ["newspoll-2026-12-10", [42, 30, 28]]]) {
       const cells = await page.$$eval(`tr.poll[data-poll="${id}"] > td.other-cell`, (els) => els.map((el) => {
@@ -59,6 +59,20 @@ try {
       assert.ok(Math.abs(cells[7].top - cells[6].top) <= 1, `${id}: 2PMP is beneath Hanson favourability`);
       console.log(`PASS: ${id} ${width}px — PPM / approvals / favourabilities / 2PMP last`);
     }
+    /* the phone row names each approval figure as approval, beside preferred PM (20 Dec 2026: the cells
+       read "PM", "Opposition" and "Hanson" with no "appr.", so the approvals did not read as approvals in-row) */
+    const yg = await page.$$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell', (els) => els.filter((el) => getComputedStyle(el).display !== "none").map((el) => {
+      const r = el.getBoundingClientRect(), i = el.querySelector(".f > i");
+      return { label: i ? getComputedStyle(i).display !== "none" && i.textContent.trim() : null, figure: el.querySelector(".f > b")?.textContent.trim(), sub: el.querySelector(".lab")?.textContent.trim() || "", top: r.top, height: r.height };
+    }));
+    assert.deepEqual(yg.slice(0, 4).map((c) => c.label), ["preferred PM", "PM appr.", "Opp. appr.", "Hanson appr."], `${width}px: approval cells carry an appr. label on the phone`);
+    assert.equal(yg[1].figure, "−31", `${width}px: YouGov's PM approval figure shows in-row`);
+    assert.equal(yg[2].figure, "−3", `${width}px: YouGov's opposition approval figure shows in-row`);
+    for (const i of [1, 2]) {
+      assert.ok(Math.abs(yg[i].top - yg[0].top) <= 1 && yg[i].height > 0, `${width}px: approval ${i} shares the preferred-PM row`);
+    }
+    assert.equal(yg[0].sub, "PM v Opp. appr.", `${width}px: a two-way contest is labelled as the owner asked (20 Dec 2026)`);
+    console.log(`PASS: yougov-2026-12-15 ${width}px — approvals labelled and in-row, two-way label`);
     const noPmp = await page.$$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell', (els) => els.map((el) => {
       const r = el.getBoundingClientRect();
       return { text: el.textContent.replace(/\s+/g, " ").trim(), display: getComputedStyle(el).display, top: r.top, left: r.left };

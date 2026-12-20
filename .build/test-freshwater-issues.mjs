@@ -90,7 +90,7 @@ addressSources: {
   ok(!fs.existsSync(path.join(CACHE, "2022-12-png-verified.json")), "the unsupported model transcription no longer exists");
 }
 
-// May 2025: typed by Josh from the AFR app, labelled as such, never joined to the mechanical reads.
+// May 2025: read from the AFR app's charts, labelled as such, never joined to the mechanical reads.
 {
   const imp = wave("importance", "2025-05");
   equal(imp.coverage, "transcribed-from-afr-app-chart", "May 2025 importance marked as a transcription");
@@ -99,8 +99,9 @@ addressSources: {
   equal(imp.rows.length, 17, "May 2025 importance rows as transcribed");
   deep(imp.rows[0], { issue: "Cost of living", share: 74 }, "May 2025 cost of living");
   deep(imp.rows.at(-1), { issue: "Nothing", share: 0 }, "May 2025 Nothing row kept as transcribed");
-  equal(imp.fieldworkEnd, "2025-05-01", "May 2025 dated to the month's Freshwater wave");
-  equal(imp.fieldworkStart, null, "no invented fieldwork start");
+  equal(imp.fieldworkEnd, "2025-05-01", "May 2025 fieldwork ends 1 May");
+  equal(imp.fieldworkStart, "2025-04-29", "May 2025 fieldwork starts 29 April");
+  ok(!/Josh|transcribed by/i.test(imp.sourceNotes + imp.source.verification), "May 2025 notes cite the source only");
   ok(!store.management.waves.some((w) => w.month === "2025-05"), "leader-named management not merged into government management");
   const lm = store.leaderManagement.waves;
   equal(lm.length, 1, "one leader-management wave");
