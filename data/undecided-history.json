@@ -3154,6 +3154,20 @@
   },
   {
    "house": "Roy Morgan",
+   "era": "phone",
+   "start": "1998-09-09",
+   "end": "1998-09-10",
+   "n": 543,
+   "und": 6.5,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork",
+   "note": "The release prints the first-preference question with no follow-up. Morgan Poll Finding No. 3125; telephone poll run beside the face-to-face series. ",
+   "quote": "Of all electors surveyed, 6.5% were undecided on voting intention on September 9/10 and 5.5% were undecided on voting intention on September 16/17.",
+   "src": "the house's release, archived (https://web.archive.org/web/19990208210611/http://www.roymorgan.com:80/polls/1998/3125/index.html)"
+  },
+  {
+   "house": "Roy Morgan",
    "era": "face-to-face",
    "start": "1998-09-12",
    "end": "1998-09-13",
@@ -3165,6 +3179,20 @@
    "note": "The release prints the first-preference question with no follow-up. Bulletin-Morgan / Morgan Poll Finding No. 3125; mode face-to-face. ",
    "quote": "Of all electors surveyed, 4% (down 4% since September 5/6) were undecided on voting intention.",
    "src": "the house's release, archived (https://web.archive.org/web/20010516055109/http://roymorgan.com.au:80/polls/1998/3125/)"
+  },
+  {
+   "house": "Roy Morgan",
+   "era": "phone",
+   "start": "1998-09-16",
+   "end": "1998-09-17",
+   "n": 544,
+   "und": 5.5,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork",
+   "note": "The release prints the first-preference question with no follow-up. Morgan Poll Finding No. 3125; telephone poll run beside the face-to-face series. ",
+   "quote": "Of all electors surveyed, 6.5% were undecided on voting intention on September 9/10 and 5.5% were undecided on voting intention on September 16/17.",
+   "src": "the house's release, archived (https://web.archive.org/web/19990208210611/http://www.roymorgan.com:80/polls/1998/3125/index.html)"
   },
   {
    "house": "Roy Morgan",
@@ -3182,6 +3210,20 @@
   },
   {
    "house": "Roy Morgan",
+   "era": "phone",
+   "start": "1998-09-23",
+   "end": "1998-09-24",
+   "n": 589,
+   "und": 5.5,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork",
+   "note": "The release prints the first-preference question with no follow-up. Morgan Poll Finding No. 3127; telephone poll run beside the face-to-face series. ",
+   "quote": "This latest telephone poll on Federal Voting Intention was conducted on September 23/24, 1998 with an Australia-wide cross-section of 589 electors. … Of all electors surveyed, 5.5% were undecided on voting intention.",
+   "src": "the house's release, archived (https://web.archive.org/web/20000925132004/http://www.roymorgan.com.au:80/polls/1998/3127/)"
+  },
+  {
+   "house": "Roy Morgan",
    "era": "face-to-face",
    "start": "1998-09-26",
    "end": "1998-09-27",
@@ -3193,6 +3235,34 @@
    "note": "The release prints the first-preference question with no follow-up. Bulletin-Morgan / Morgan Poll Finding No. 3131; mode face-to-face. ",
    "quote": "Of all electors surveyed, 5% (down 0.5% since September 19/20) were undecided on voting intention.",
    "src": "the house's release, archived (https://web.archive.org/web/20000925131854/http://www.roymorgan.com.au:80/polls/1998/3131/)"
+  },
+  {
+   "house": "Roy Morgan",
+   "era": "phone",
+   "start": "1998-09-30",
+   "end": "1998-10-01",
+   "n": 1524,
+   "und": 4.5,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork",
+   "note": "The release prints the first-preference question with no follow-up. Morgan Poll Finding No. 3131; telephone poll run beside the face-to-face series. ",
+   "quote": "Of all electors surveyed, 4.5% (down 1%) were undecided on voting intention.",
+   "src": "the house's release, archived (https://web.archive.org/web/20000826221539/http://www.roymorgan.com:80/polls/1998/3131/index.html)"
+  },
+  {
+   "house": "Roy Morgan",
+   "era": "phone",
+   "start": "1998-10-03",
+   "end": "1998-10-03",
+   "n": 1563,
+   "und": 5,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork",
+   "note": "Election-day telephone poll: Morgan Poll Finding No. 3133, interviews with 1,563 electors on 3 October 1998, half of whom had already voted. ",
+   "quote": "5% wouldn’t say their voting intention",
+   "src": "the house's release, archived (https://web.archive.org/web/20020830124155/http://www.roymorgan.com:80/polls/1998/3133/index.html)"
   },
   {
    "house": "Roy Morgan",
@@ -16964,17 +17034,6 @@
    "src": "src/pyxis/pdf/newspoll-methodology-statement-14-april-2025.pdf"
   },
   {
-   "house": "Roy Morgan",
-   "era": "mixed:online+phone",
-   "start": "2025-04-07",
-   "end": "2025-04-13",
-   "n": 1708,
-   "und": 6,
-   "basis": "first",
-   "basisConf": "probable",
-   "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
-  },
-  {
    "house": "Essential",
    "start": "2025-04-09",
    "end": "2025-04-13",
@@ -16983,6 +17042,17 @@
    "basis": "leaner",
    "inbase": true,
    "basisConf": "documented",
+   "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
+  },
+  {
+   "house": "Roy Morgan",
+   "era": "mixed:online+phone",
+   "start": "2025-04-07",
+   "end": "2025-04-13",
+   "n": 1708,
+   "und": 6,
+   "basis": "first",
+   "basisConf": "probable",
    "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
   },
   {

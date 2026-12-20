@@ -589,7 +589,7 @@ function mapHistory(source,cycle){
         f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
-        u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'||p.undIn?'included':'excluded'},
+        u:p.undShown||null,
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
@@ -692,7 +692,7 @@ const stepOf=shares=>{const vs=Object.values(shares||{}).filter(v=>typeof v==='n
 function primaryPosterior(p,v,und=false){
   let n=nEff(p);
   if(v==null||!n)return null;
-  if(!und&&p.u?.label==='excluded'&&p.u.v>0)n*=1-p.u.v/100;
+  if(!und&&(p.u?.label==='excluded'||p.u?.label==='allocated')&&p.u.v>0)n*=1-p.u.v/100;
   if(n<=0)return null;
   return sharePosterior(v,n,und?1:DATA.kappa[p.h]??1,stepOf(p.p));
 }
@@ -748,7 +748,7 @@ const shareMoe=(p,v)=>{const n=nEff(p);if(v==null||!n)return null;const s=Math.m
 const diffMoe=(p,a,b)=>{const n=nEff(p);if(a==null||b==null||!n)return null;const x=+a/100,y=+b/100;return 196*Math.sqrt(Math.max(0,x+y-(x-y)*(x-y))/n)};
 /*{{SIGTRIANGLE}}*/
 const DEM_SHARE={Women:.51,Men:.49,'18–34':.30,'55+':.36,'65+':.22,'50+':.44,'Gen Z':.21,Boomers:.21,University:.26,School:.45,'Year 12 or less':.45,'High School':.45,'No tertiary':.74,'Inner metro':.30,Rural:.24,'Regional or rural':.40,'Capital cities':.67,'Regional/rural areas':.33,Renting:.31,'Renting and other':.33,'Own outright':.31};
-const gapMoe=(p,pr,k)=>{if(!pr.a||!pr.b)return null;const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(!sa||!sb||va==null||vb==null||!n)return null;if(p.u&&p.u.label==='excluded'&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
+const gapMoe=(p,pr,k)=>{if(!pr.a||!pr.b)return null;const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(!sa||!sb||va==null||vb==null||!n)return null;if(p.u&&(p.u.label==='excluded'||p.u.label==='allocated')&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
 
 /* ---------- the facets' readings: the site's rules ---------- */
 /* the vote by group: two of a poll's own groups, tried in order (d1a1d215 DEM_SPLITS / demPairOf) */
@@ -1085,7 +1085,7 @@ function undecidedPhrase(p){
   if(p.u?.label==='TBC')return 'Undecided TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
   if(!p.u)return 'Undecided share unreported';
-  const how=p.u.label+(p.u.label==='excluded'&&p.b==='D+L'?' after leaner':'');
+  const how=p.u.label==='allocated'?'allocated to the parties':p.u.label+(p.u.label==='excluded'&&(p.u.leaner||p.b==='D+L')?' after leaner':'');
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
   return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
 }

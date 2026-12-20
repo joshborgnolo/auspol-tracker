@@ -121,7 +121,9 @@ export function pollsterDek(set, R) {
    are in the count's. */
 export const PRIM = ["alp", "lnp", "grn", "onp", "oth"];
 const WHOM = { alp: "Labor", lnp: "the Coalition", grn: "the Greens", onp: "One Nation", oth: "other parties" };
-/* under this total a poll has left its undecided in; they are shared out before it is scored */
+/* under this total a poll has left its undecided in; they are shared out before it is scored, and
+   sharedOut says so. A share the record supplies (a link's und) leaves sharedOut as the figures set it:
+   a poll whose shares already total 100 had nothing left to share out (2026-12-21) */
 const SHORT = 98;
 
 export function primaryRow(p, result) {
@@ -134,7 +136,7 @@ export function primaryRow(p, result) {
     return [k, r2(k === "oth" ? (v.oth + lone(v, result)) * scale - (result.oth + lone(result, v)) : v[k] * scale - result[k])];
   }));
   const share = Object.fromEntries(PRIM.map((k) => [k, v[k] == null ? null : (k === "oth" ? v.oth + lone(v, result) : v[k]) * scale]));
-  return { v, miss, share, und, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
+  return { v, miss, share, und, sharedOut: scale !== 1, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
 }
 
 /* the count as the primaries panel reads it: a party with no vote recorded had none to poll */

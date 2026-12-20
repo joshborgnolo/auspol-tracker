@@ -9,7 +9,7 @@ export function sigTriangle(p, n) {
   const q = p && p.p;
   if (!q || / \(MRP\)$/.test(p.h || "") || !n || ID.some(k => q[k] == null || !(+q[k] > 0))) return null;
   const u = p.u;
-  if (u && u.label === "excluded" && u.v > 0) n *= 1 - u.v / 100;
+  if (u && (u.label === "excluded" || u.label === "allocated") && u.v > 0) n *= 1 - u.v / 100;
   const raw = ID.map(k => +q[k]), s = raw.reduce((a, v) => a + v, 0), pr = raw.map(v => v / s), n3 = n * s / 100;
   if (!(n3 > 0)) return null;
   const cov = ID.map((_, i) => ID.map((_, j) => ((i === j ? pr[i] : 0) - pr[i] * pr[j]) / n3));

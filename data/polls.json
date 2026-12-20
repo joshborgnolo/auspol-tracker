@@ -31285,6 +31285,18 @@
         "tpp_alp": 49
       },
       {
+        "date": "1998-09-10",
+        "firm": "Morgan",
+        "lnp": 43,
+        "alp": 39,
+        "grn": 2.5,
+        "onp": 9,
+        "oth": 6.5,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5,
+        "url": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html"
+      },
+      {
         "date": "1998-09-13",
         "firm": "Morgan",
         "lnp": 38.5,
@@ -31316,6 +31328,18 @@
         "oth": 6,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "1998-09-17",
+        "firm": "Morgan",
+        "lnp": 44,
+        "alp": 39,
+        "grn": 2,
+        "onp": 9.5,
+        "oth": 5.5,
+        "tpp_lnp": 52,
+        "tpp_alp": 48,
+        "url": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html"
       },
       {
         "date": "1998-09-20",
@@ -31359,7 +31383,8 @@
         "onp": 6,
         "oth": 9,
         "tpp_lnp": 49.5,
-        "tpp_alp": 50.5
+        "tpp_alp": 50.5,
+        "url": "https://web.archive.org/web/20000925132004id_/http://www.roymorgan.com.au:80/polls/1998/3127/"
       },
       {
         "date": "1998-09-24",

@@ -15015,6 +15015,36 @@
     },
     {
       "house": "Morgan",
+      "end": "1998-09-10",
+      "field": "method_url",
+      "value": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-10",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-10",
+      "field": "published",
+      "value": "1998-09-18"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-10",
+      "field": "sample",
+      "value": 543
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-10",
+      "field": "start",
+      "value": "1998-09-09"
+    },
+    {
+      "house": "Morgan",
       "end": "1998-09-13",
       "field": "method_url",
       "value": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html"
@@ -15042,6 +15072,36 @@
       "end": "1998-09-13",
       "field": "start",
       "value": "1998-09-12"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "method_url",
+      "value": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "published",
+      "value": "1998-09-18"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "sample",
+      "value": 544
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "start",
+      "value": "1998-09-16"
     },
     {
       "house": "Morgan",
@@ -15084,6 +15144,18 @@
       "end": "1998-09-24",
       "field": "mode",
       "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-24",
+      "field": "published",
+      "value": "1998-09-25"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-24",
+      "field": "sample",
+      "value": 589
     },
     {
       "house": "Morgan",

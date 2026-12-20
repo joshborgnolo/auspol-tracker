@@ -113,6 +113,26 @@ console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2
   assert.match(url98("1998-09-06"), /\/1998\/3122\//); assert.match(url98("1998-10-01"), /\/1998\/3131\//);
   assert.deepEqual(facts98("Morgan", "1998-10-01"), { start: "1998-09-30", mode: "Telephone", sample: 1524, published: "1998-10-02", method_url: url98("1998-10-01") });
   assert.deepEqual(facts98("Morgan (second series)", "1998-09-27"), { start: "1998-09-26", mode: "Face-to-face", sample: 1100, published: "1998-10-02", method_url: url98("1998-10-01") }, "the same release covers both polls");
+  /* Morgan's other telephone polls of the campaign, which 3133 leaves out: 9-10 and 16-17 September, first released in
+     Finding 3125 (18 September), and 23-24 September (Finding 3127, 25 September), each filed as its release prints it */
+  const phones98 = [   // L-NP, ALP, Greens, One Nation, Democrats + others, two-party L-NP, two-party ALP; start, sample, release, published
+    ["1998-09-10", 43, 39, 2.5, 9, 3.5 + 3, 50.5, 49.5, "1998-09-09", 543, "3125", "1998-09-18"],
+    ["1998-09-17", 44, 39, 2, 9.5, 3.5 + 2, 52, 48, "1998-09-16", 544, "3125", "1998-09-18"],
+    ["1998-09-24", 43, 39, 3, 6, 6 + 3, 49.5, 50.5, "1998-09-23", 589, "3127", "1998-09-25"]];
+  for (const [date, ...rest] of phones98) {
+    const want = rest.slice(0, 7), [start, sample, finding, published] = rest.slice(7);
+    const filed = canonical.cyclePolls["1998"].filter((p) => /^Morgan/.test(p.firm) && p.date === date);
+    assert.equal(filed.length, 1, `Morgan ${date}: filed once`);
+    assert.deepEqual(["lnp", "alp", "grn", "onp", "oth", "tpp_lnp", "tpp_alp"].map((k) => filed[0][k]), want, `Morgan ${date}: as Finding ${finding} prints it`);
+    assert.equal(want.slice(0, 5).reduce((s, v) => s + v, 0), 100, `Morgan ${date}: the release's shares add to 100`);
+    assert.match(url98(date), new RegExp(`/1998/${finding}/`), `Morgan ${date}: linked to its own release`);
+    const f = facts98("Morgan", date);
+    assert.deepEqual([f.start, f.mode, f.sample, f.published], [start, "Telephone", sample, published], `Morgan ${date}: its release's facts`);
+  }
+  const und98 = JSON.parse(readFileSync("data/undecided-history.json", "utf8")).waves
+    .filter((w) => w.house === "Roy Morgan" && w.era === "phone" && w.end >= "1998-09-10" && w.end <= "1998-10-03").map((w) => [w.end, w.und, w.n]);
+  assert.deepEqual(und98, [["1998-09-10", 6.5, 543], ["1998-09-17", 5.5, 544], ["1998-09-24", 5.5, 589], ["1998-10-01", 4.5, 1524], ["1998-10-03", 5, 1563]],
+    "the undecided share each campaign telephone poll's release printed");
   const q2001 = quarantine.find((q) => q.bucket === "2001" && q.row.date === "2001-11-04");
   assert.equal(q2001.filedMorgan.lnp, 38.5, "2001 final: the filed Morgan row is Finding 3467's L-NP 38.5; the upstream F2F 42.5 is the held-out one");
   assert.equal(q2001.row.lnp, 42.5);

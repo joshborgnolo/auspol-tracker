@@ -11978,6 +11978,89 @@ const cycRowBase = (p, c) => {
      base, so the poll detail reads them as included, the way the current term's rows do */
   return b && b.undecided && sum < 100 ? { und: r1(100 - sum), ...(UND_IN_FIRMS.has(p.firm) ? { undIn: true } : {}) } : { sum: r1(sum) };
 };
+/* Where a past row's undecided voters are (2026-12-21), for the dots drawn on
+   a decided basis and for the polls page's undecided column:
+     included   in the shares' base, so the shares fall short of 100 by them:
+                a declared base's residual (cycRowBase), or a printed share
+                beside the raw intentions it was printed with;
+     excluded   set aside: the shares already total 100 without them;
+     allocated  shared out among the parties by the pollster before it
+                printed, so its shares total 100 too.
+   A printed share (p.und) sits beside the row's raw intentions (p.raw). Where
+   the row shows those raw figures, the undecided are in its base; where it
+   shows others, those are the house's allocation (Gallup's estimates of the
+   1940s and '50s, the Age Poll's). The Herald's Saulwick poll of 9 February
+   1990 printed its figures with "3% who did not give a first preference
+   distributed according to intended party support", so the raw block it
+   carries is already the allocated table. Only "included" is rescaled: a
+   share set aside or allocated is already out of the figures. */
+const UND_SHARED_OUT = new Set(["historical:1990:1990-02-07:Saulwick"]);
+const cycUndPlace = (p, base) => {
+  if (base.und == null) return null;
+  if (p.und == null) return "included";
+  if (p.undBasis === "decided") return "excluded";
+  if (!p.undBasis) return Math.abs(CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0) - 100) > 2 ? "included" : "excluded";
+  return p.raw && p.raw.alp === p.alp && p.raw.lnp === p.lnp && !UND_SHARED_OUT.has(p.sourceId) ? "included" : "allocated";
+};
+/* The printed undecided shares on file for the past terms' polls
+   (data/undecided-history.json, the Decidedness panel's readings), each put on
+   the poll it was read from: the same house and the same last day of
+   fieldwork, or a day either side for a reading dated by its fieldwork when
+   the house has no other poll within a week. A sample the reading names picks
+   between two polls of one day. A reading that fits two different polls, or
+   two readings that disagree about one poll, are left out. */
+const UND_HOUSE_FIRMS = { "Roy Morgan": ["Morgan", "Morgan (second series)", "Roy Morgan"], "Morgan Gallup": ["Morgan"], "APOP Gallup": ["Morgan"],
+  Gallup: ["Morgan"], Nielsen: ["ACNielsen", "Nielsen"], Newspoll: ["Newspoll", "Newspoll-YouGov"], RedBridge: ["RedBridge Group", "RedBridge/Accent"] };
+const cycUndReadings = (source) => {
+  const out = new Map();
+  let W;
+  try { W = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "undecided-history.json"), "utf8")).waves; } catch { return out; }
+  const day = (s) => Math.round(Date.parse(s) / 864e5), byFirm = new Map();
+  for (const r of Object.values(source).flatMap((t) => t.polls || [])) {
+    if (r.firm === "Election") continue;
+    if (!byFirm.has(r.firm)) byFirm.set(r.firm, []);
+    byFirm.get(r.firm).push(r);
+  }
+  const same = (a, b) => a.firm === b.firm && a.date === b.date && (a.sample ?? null) === (b.sample ?? null) && CYC_LANES.every((k) => (a[k] ?? null) === (b[k] ?? null));
+  const claims = new Map();
+  for (const w of W) {
+    if (w.und == null || (w.basis !== "first" && w.basis !== "leaner")) continue;
+    const e = day(w.end);
+    const near = (UND_HOUSE_FIRMS[w.house] || [w.house]).flatMap((f) => byFirm.get(f) || []).filter((r) => Math.abs(day(r.date) - e) <= 7);
+    let cand = near.filter((r) => r.date === w.end), exact = true;
+    if (!cand.length && (w.dateBasis == null || w.dateBasis === "fieldwork")) {
+      const one = near.filter((r) => Math.abs(day(r.date) - e) === 1);
+      if (one.length && one.length === near.length) { cand = one; exact = false; }
+    }
+    if (cand.length > 1 && w.n && !cand.every((r) => same(r, cand[0]))) {
+      const byN = cand.filter((r) => r.sample === w.n);
+      if (byN.length) cand = byN;
+    }
+    if (!cand.length || !cand.every((r) => same(r, cand[0]))) continue;
+    for (const r of cand) { if (!claims.has(r)) claims.set(r, []); claims.get(r).push({ w, exact }); }
+  }
+  for (const [r, cl] of claims) {
+    const best = cl.some((x) => x.exact) ? cl.filter((x) => x.exact) : cl;
+    if (new Set(best.map((x) => x.w.und)).size === 1) out.set(r, best[0].w);
+  }
+  return out;
+};
+/* a reading's place, read as cycUndPlace reads a printed share: shares that
+   total 100 set it aside, or allocated it where the pollster redistributed its
+   undecided (base R) or printed Gallup's allocated estimates (1946–55); shares
+   short of 100 by exactly it kept it in. A reading taken before a leaner
+   question the poll then asked (base D+L) is not what the poll set aside, and
+   a base that keeps the undecided in (A) or forces a choice (F) contradicts a
+   total of 100: neither is shown. */
+const cycUndFromReading = (r, w) => {
+  const sum = CYC_LANES.reduce((s, k) => s + (r[k] ?? 0), 0), b = r.sampleBase || null;
+  if (Math.abs(sum - 100) <= 2) {
+    if ((w.basis === "first" && b === "D+L") || b === "A" || b === "F") return null;
+    if (b === "R" || w.house === "APOP Gallup" || w.house === "Gallup") return { v: w.und, label: "allocated" };
+    return { v: w.und, label: "excluded", ...(w.basis === "leaner" ? { leaner: true } : {}) };
+  }
+  return Math.abs(sum + w.und - 100) <= 2 ? { v: w.und, label: "included" } : null;
+};
 
 /* The historical facets keep each source's own reading, including its labels,
    sample information when it has some, and blanks when it has none. */
@@ -12071,6 +12154,7 @@ for (const c of CYC_META) {
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
       ...(p.sum != null ? { sum: p.sum } : {}), ...base,
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
+      ...(() => { const place = cycUndPlace(p, base); return place ? { undShown: { v: base.und, label: place } } : {}; })(),
       ...(p.sourceNote ? { sourceNote: p.sourceNote } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
       ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
@@ -12118,6 +12202,13 @@ for (const c of CYC_META) {
 if (!JUR) {
   const enriched = applyHistoricalPublicationDates(cycleSource);
   Object.assign(cycleSource, enriched.source);
+  let shown = 0;
+  for (const [r, w] of cycUndReadings(cycleSource)) {
+    if (r.undShown) continue;
+    const u = cycUndFromReading(r, w);
+    if (u) { r.undShown = u; shown++; }
+  }
+  console.log("past polls: printed undecided shares shown on", shown, "more rows");
 }
 
 /* ---- 8v. the vote charts' history: past terms drawn through the counts ----
@@ -12157,7 +12248,7 @@ if (!JUR) {
    least two of every five (the Greens' 1993–96 polls: 104 of 209); everyone else is "others", in the polls and the counts
    alike, so a term's Others always means what its closing count means
    (One Nation sits inside it 2001–16, the Greens before 1993). A row
-   whose base keeps undecided voters (cycRowBase's und) is put on a decided
+   whose base keeps undecided voters (cycUndPlace's "included") is put on a decided
    basis first, as poolPrim does the sitting term's. The 2PP is Labor's
    implied share at the opening election's flows (cycleTppImp, Past
    cycles' measure), scored on the counted 2PP. The sitting term is left
@@ -12188,7 +12279,7 @@ const voteHistory = JUR ? null : (() => {
     };
     // each poll's lane values, on a decided basis
     const read = src.map((p) => {
-      const und = cycRowBase(p, c).und;
+      const base = cycRowBase(p, c), und = cycUndPlace(p, base) === "included" ? base.und : null;
       const kk = und != null ? 100 / (100 - und) : 1;
       const v = {};
       for (const q of lanes) v[q] = p[q] != null ? p[q] * kk : null;
@@ -13412,7 +13503,7 @@ if (!JUR && PRIMM && TPM) {
         if (r.firm === "Election" || /exit/i.test(r.firm || "") || r.firm === "YouGov MRP") continue;
         const x = dx(r.date);
         if (x <= t.a || x > t.b) continue;
-        const kk = r.und != null ? 100 / (100 - r.und) : 1, v = {};
+        const u = r.undShown, kk = u && u.label === "included" && u.v > 0 ? 100 / (100 - u.v) : 1, v = {};
         for (const k of drawn) v[k] = r[k] != null ? r[k] * kk : null;
         v.oth = drawn.every((k) => v[k] != null) ? 100 - drawn.reduce((a, k) => a + v[k], 0) : null;
         rows.push([r.date, r.firm || "", r.dateApprox ? 1 : 0, ...PM_PARTIES.map((k) => (v[k] != null ? r1(v[k]) : null)), r.imp_alp != null ? r1(r.imp_alp) : null]);

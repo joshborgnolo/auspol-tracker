@@ -1010,6 +1010,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
   eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
   eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries sum to only ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
+  eq(phraseFor({ u: { v: 16, label: "allocated" } }), "16% undecided allocated to the parties", "phones: a share the pollster shared out before printing says so");
+  eq(phraseFor({ b: "D", u: { v: 4, label: "excluded", leaner: true } }), "4% undecided excluded after leaner", "phones: a share read after a leaner question names it, whatever the base letter");
   ok(ph.includes("(from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
   {
     // past terms: Essential's 2PP+ era (mid-2020 on) keeps its undecided in the base,
@@ -1018,10 +1020,35 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const ess = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => q.firm === "Essential" && q.und != null));
     ok(ess.length > 100 && ess.every((q) => q.undIn === true && q.date >= "2020-06-01"), "past Essential rows with an undecided share are marked as including it, and all date from its 2PP+ era");
     ok(ess.filter((q) => q.tpp_alp + q.tpp_lnp < 99.5).length > 100, "past Essential 2PP+ pairs keep their printed figures in the history source");
-    ok(ph.includes("t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10)") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
+    ok(ph.includes("t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10)") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("u:p.undShown||null")
+      && ess.every((q) => q.undShown && q.undShown.label === "included" && q.undShown.v === q.und), "history rows rebase an Essential 2PP+, carry the printed pair, and read its undecided as included");
+    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
     // the undecided in (2 Apr 2022, 51-42) is rebased like a 2PP+ but not called one
     const ipd = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => (q.firm === "Ipsos" || q.firm === "Dynata") && q.und != null));
-    ok(ipd.length >= 5 && ipd.every((q) => q.undIn === true), "past Ipsos and Dynata rows with an undecided share are marked as including it");
+    ok(ipd.length >= 5 && ipd.every((q) => q.undIn === true && q.undShown?.label === "included"), "past Ipsos and Dynata rows with an undecided share are marked as including it");
+    /* where each past poll's undecided went (gen-data cycUndPlace and the readings joined from
+       data/undecided-history.json, 2026-12-21): what the poll detail says, and the votes chart's
+       dots, which rescale only a base that kept them in */
+    const at = (y, firm, date) => cs[y].polls.find((q) => q.firm === firm && q.date === date);
+    const said = (y, firm, date) => { const u = at(y, firm, date)?.undShown; return u ? `${u.v} ${u.label}${u.leaner ? " after leaner" : ""}` : null; };
+    for (const [y, firm, date, want, why] of [
+      ["1943", "Morgan", "1946-05-15", "15 allocated", "a Gallup estimate, whose undecided Gallup shared out before printing"],
+      ["1946", "Morgan", "1947-11-15", "8 allocated", "a printed share beside figures other than its raw intentions"],
+      ["1949", "Morgan", "1951-03-15", "6 included", "a printed share beside the raw intentions it was printed with"],
+      ["1951", "Morgan", "1954-05-23", "5 included", "a reading whose poll's shares fall short of 100 by it"],
+      ["1987", "Saulwick", "1990-02-07", "3 allocated", "Saulwick's \"3% ... distributed according to intended party support\""],
+      ["1987", "AGB McNair", "1990-02-17", "11 included", "an incomplete raw table"],
+      ["1987", "Saulwick", "1990-02-26", "6 excluded", "decided shares that already total 100"],
+      ["1996", "Morgan", "1998-09-10", "6.5 excluded", "Morgan's telephone poll, as Finding 3125 prints it"],
+      ["2007", "ACNielsen", "2008-06-14", "4 allocated", "uncommitted voters redistributed (base R)"],
+      ["2010", "Newspoll", "2010-09-12", "4 excluded after leaner", "a reading taken after the leaner question"],
+      ["2022", "Resolve Strategic", "2022-12-04", "3 included", "a base that keeps the undecided in"]]) eq(said(y, firm, date), want, `past polls' undecided: ${firm} ${date}, ${why}`);
+    ok(Object.values(cs).every((c) => (c.polls || []).every((q) => q.und == null || (q.undShown && q.undShown.v === q.und))), "past polls' undecided: every printed or residual share is shown, at its own size");
+    const H = JSON.parse(fs.readFileSync(path.join(A, "dawn-hist.json"), "utf8")).polls, dot = (y, date) => H[y].find((r) => r[0] === date).slice(3, 5);
+    eq(dot("1946", "1947-11-15").join(), "46,50", "dots: shares that already total 100 are drawn as printed, not scaled up by the undecided");
+    eq(dot("1987", "1990-02-07").join(), "40,37", "dots: shares the pollster allocated are drawn as printed");
+    eq(dot("1951", "1954-05-23").join(), "50.5,48.4", "dots: shares short of 100 by the undecided are put on a decided basis");
+    eq(dot("1949", "1951-03-15").join(), "46.8,52.1", "dots: a raw table printed with its undecided is put on a decided basis");
     ok(ipd.some((q) => q.firm === "Ipsos" && q.tpp_alp + q.tpp_lnp < 99.5), "the Ipsos 2PP printed with the undecided in keeps its printed pair");
     // the AFR printed Ipsos's own rebased pair beside the undecided-in one in April and May 2022: shown as printed
     const rb = ipd.filter((q) => q.tppRb);
@@ -1864,6 +1891,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(M.primaryResult({ alp: 50, lnp: 45, grn: 0, onp: 0, oth: 5 }).grn, null, "primaries: no vote, no column");
   const short = M.primaryRow({ alp: 36, lnp: 36, grn: 9, onp: 3.6, oth: 5.4 }, count);
   ok(short.und === 10 && short.miss.alp === 0 && short.v.alp === 36, "primaries: undecided shared out to score, printed as published");
+  ok(short.sharedOut === true && M.primaryRow({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 }, count).sharedOut === false, "primaries: the row says whether scoring shared anything out");
   const row = (firm, alp, lnp) => ({ firm, miss: { alp, lnp, grn: null, onp: null, oth: 0 } });
   eq(M.primaryHead(2000, [row("A", .5, -.5), row("B", .2, -.2)]), "In 2000 the final polls’ average was within a point on every primary vote", "primaries: all close");
   eq(M.primaryHead(2000, [row("A", -3, 1), row("B", -2, -1)]), "In 2000 both final polls understated Labor’s vote, by 2.5 points on average", "primaries: one way");
@@ -2255,10 +2283,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
   const basisFor = vm.runInNewContext(built.slice(built.indexOf("function basisText(r){"), built.indexOf("function primaryTable(){")) + ";basisText", {});
   eq(basisFor({ basePhrase: "undecided excluded after leaner", und: 2.5 }), "2.5% undecided excluded after leaner", "bases: an explicit undecided share is named with that wave's method");
-  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated; shared out for scoring", "bases: a non-naming share without a method does not acquire one from scoring");
-  eq(basisFor({ base: "A", basePhrase: "undecided included", und: 5 }), "5% undecided included; shared out for scoring", "bases: included undecided and scoring normalisation are explained once, not twice");
+  eq(basisFor({ basePhrase: null, und: 5, sharedOut: true }), "5% treatment not stated; shared out for scoring", "bases: a non-naming share without a method does not acquire one from scoring");
+  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated", "bases: a share printed beside figures that already total 100 is not shared out again");
+  eq(basisFor({ base: "A", basePhrase: "undecided included", und: 5, sharedOut: true }), "5% undecided included; shared out for scoring", "bases: included undecided and scoring normalisation are explained once, not twice");
   eq(basisFor(fieldOf(2025, "Ipsos")), "5% undecided included; shared out for scoring", "Ipsos 2025: its published primary figures include the 5%; scoring shares them out");
-  eq(basisFor(fieldOf(1998, "Roy Morgan")), "5% treatment not stated; shared out for scoring", "Morgan 1998: treatment remains unknown; only the site's scoring step shares it out");
+  for (const [y, f, u] of [[1998, "Roy Morgan", 5], [1998, "Roy Morgan (second series)", 5], [2016, "Ipsos", 7]]) {
+    const r = fieldOf(y, f);
+    ok(r.sharedOut === false && Math.abs(PRIM_.reduce((s, k) => s + (r.v[k] || 0), 0) - 100) < 0.05, `${f} ${y}: its shares already total 100, so scoring shares nothing out`);
+    eq(basisFor(r), `${u}% treatment not stated`, `${f} ${y}: the printed share and its unknown treatment, with no scoring step claimed`);
+  }
   eq(basisFor({ basePhrase: "No undecided (choice forced)", und: null }), "No undecided (choice forced)", "bases: forced choice has no share to add");
   eq(basisFor({ basePhrase: "undecided excluded after leaner", undText: "3% uncommitted + 1% refused" }), "3% uncommitted + 1% refused undecided excluded after leaner", "bases: distinct non-response components are preserved");
   eq(basisFor({}), "", "bases: no basis and no share leaves no fragment");
@@ -2312,7 +2345,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(/A final poll’s estimate should be compared with the election result only with caution/.test(built) && /measurement and weighting error/.test(built) && /not strictly applicable to non-probability samples/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
     ok(/shared out for scoring/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row distinguishes the poll from scoring, and the note explains the latter");
-    ok(built.includes("basisText(r)") && built.includes("r.und&&(!r.base||r.base==='A')") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
+    ok(built.includes("basisText(r)") && built.includes("c.rows.some(r=>r.sharedOut)") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
     ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");

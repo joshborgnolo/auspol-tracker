@@ -5205,6 +5205,46 @@
   },
   {
    "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "start",
+   "value": "1998-09-09",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"+ Interviewed by telephone on September 9/10, 1998. Sample: 543 electors 6.5% undecided on voting intention\"; table: L-NP 43 (2.5), ALP 39, Aust. Dem. 3.5, The Greens 2.5, Ind./Others 3, One Nation 9; two-party 50.5 | 49.5"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "mode",
+   "value": "Telephone",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"+ Interviewed by telephone on September 9/10, 1998. Sample: 543 electors 6.5% undecided on voting intention\"; table: L-NP 43 (2.5), ALP 39, Aust. Dem. 3.5, The Greens 2.5, Ind./Others 3, One Nation 9; two-party 50.5 | 49.5"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"+ Interviewed by telephone on September 9/10, 1998. Sample: 543 electors 6.5% undecided on voting intention\"; table: L-NP 43 (2.5), ALP 39, Aust. Dem. 3.5, The Greens 2.5, Ind./Others 3, One Nation 9; two-party 50.5 | 49.5"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "sample",
+   "value": 543,
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"+ Interviewed by telephone on September 9/10, 1998. Sample: 543 electors 6.5% undecided on voting intention\"; table: L-NP 43 (2.5), ALP 39, Aust. Dem. 3.5, The Greens 2.5, Ind./Others 3, One Nation 9; two-party 50.5 | 49.5"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "published",
+   "value": "1998-09-18",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"Released To All Media And On THE BLOOMBERG Service, September 18, 1998\" (the first release of both telephone polls: Finding 3122 of 11 September has neither)"
+  },
+  {
+   "house": "Morgan",
    "end": "1998-09-13",
    "field": "start",
    "value": "1998-09-12",
@@ -5226,6 +5266,46 @@
    "value": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html",
    "source": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html",
    "quote": "*** From July 4/5 Federal Voting Intention interviews conducted face-to-face"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "start",
+   "value": "1998-09-16",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"This latest telephone poll on Federal Voting Intention was conducted on September 16/17, 1998 with an Australia-wide cross-section of 544 electors\"; table: L-NP 44 (2), ALP 39, Aust. Dem. 3.5, The Greens 2, Ind./Others 2, One Nation 9.5; two-party 52 | 48; 5.5% undecided"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "mode",
+   "value": "Telephone",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"This latest telephone poll on Federal Voting Intention was conducted on September 16/17, 1998 with an Australia-wide cross-section of 544 electors\"; table: L-NP 44 (2), ALP 39, Aust. Dem. 3.5, The Greens 2, Ind./Others 2, One Nation 9.5; two-party 52 | 48; 5.5% undecided"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"This latest telephone poll on Federal Voting Intention was conducted on September 16/17, 1998 with an Australia-wide cross-section of 544 electors\"; table: L-NP 44 (2), ALP 39, Aust. Dem. 3.5, The Greens 2, Ind./Others 2, One Nation 9.5; two-party 52 | 48; 5.5% undecided"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "sample",
+   "value": 544,
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"This latest telephone poll on Federal Voting Intention was conducted on September 16/17, 1998 with an Australia-wide cross-section of 544 electors\"; table: L-NP 44 (2), ALP 39, Aust. Dem. 3.5, The Greens 2, Ind./Others 2, One Nation 9.5; two-party 52 | 48; 5.5% undecided"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "published",
+   "value": "1998-09-18",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"Released To All Media And On THE BLOOMBERG Service, September 18, 1998\" (the first release of both telephone polls: Finding 3122 of 11 September has neither)"
   },
   {
    "house": "Morgan",
@@ -5274,6 +5354,22 @@
    "value": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html",
    "source": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html",
    "quote": "# Telephone Poll"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-24",
+   "field": "sample",
+   "value": 589,
+   "source": "https://web.archive.org/web/20000925132004id_/http://www.roymorgan.com.au:80/polls/1998/3127/",
+   "quote": "Finding 3127: \"This latest telephone poll on Federal Voting Intention was conducted on September 23/24, 1998 with an Australia-wide cross-section of 589 electors\"; table: L-NP 43 (4), ALP 39, Aust. Dem. 6, The Greens 3, Ind./Others 3, One Nation 6; two-party 49.5 | 50.5; 5.5% undecided"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-24",
+   "field": "published",
+   "value": "1998-09-25",
+   "source": "https://web.archive.org/web/20000925132004id_/http://www.roymorgan.com.au:80/polls/1998/3127/",
+   "quote": "Finding 3127: \"Released To All Media And On THE BLOOMBERG Service, September 25, 1998\" (includes telephone poll)"
   },
   {
    "house": "Morgan",

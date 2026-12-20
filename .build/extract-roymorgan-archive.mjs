@@ -48,6 +48,8 @@
    - 1998-10-01: the telephone poll of 30 September-1 October 1998 (Finding 3131) is in
      none of RM's tables; the tracker files it. The table rows of 1998-10-01 marked
      election=1 are an early election count, not this poll
+   - 1998-09-10 and 1998-09-17: the telephone polls of 9-10 and 16-17 September 1998
+     (Finding 3125) are in none of RM's tables either; the tracker files them
 
    Known source quirks kept verbatim (each also warned/noted at runtime):
    - TPP rows not summing to 100: 1996-06-22, 1996-10-10, 1998-09-06 (all 101,
