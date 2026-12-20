@@ -12,12 +12,12 @@
       },
       "alp_on": {
         "basis": "imp",
-        "alp": 49.1
+        "alp": 49.2
       }
     },
     "imp": 48.2,
-    "pub": 46.1,
-    "on": 49.1,
+    "pub": 46,
+    "on": 49.2,
     "momSig": true,
     "flows": {
       "grn": 88.2,
@@ -95,7 +95,7 @@
       "2026-01-27|YouGov",
       "2026-01-29|RedBridge/Accent",
       "2026-02-01|Roy Morgan",
-      "2026-02-08|Newspoll",
+      "2026-02-07|Newspoll",
       "2026-02-08|Roy Morgan",
       "2026-02-10|YouGov",
       "2026-02-12|RedBridge/Accent",
@@ -247,14 +247,11 @@
     "moves": {
       "lnp|education|University": 1,
       "lnp|housing|Renting": -1,
-      "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
-      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|location|Provincial": -1,
-      "onp|state|WA": -1,
       "oth|age|18–34": 1,
       "oth|generation|Gen Z": 1
     },
@@ -275,21 +272,13 @@
         "r0": 0.69,
         "r1": 0.59
       },
-      "lnp|state|Qld": {
-        "party": "lnp",
-        "group": "Qld",
-        "setLabel": "By state",
-        "model": true,
-        "r0": 1.1,
-        "r1": 0.94
-      },
       "lnp|state|Vic": {
         "party": "lnp",
         "group": "Vic",
         "setLabel": "By state",
         "model": true,
         "r0": 1.01,
-        "r1": 1.19
+        "r1": 1.18
       },
       "onp|education|TAFE or trade": {
         "party": "onp",
@@ -299,20 +288,12 @@
         "r0": 1.31,
         "r1": 1.12
       },
-      "onp|education|University": {
-        "party": "onp",
-        "group": "University",
-        "setLabel": "Education",
-        "model": true,
-        "r0": 0.54,
-        "r1": 0.64
-      },
       "onp|generation|Gen Z": {
         "party": "onp",
         "group": "Gen Z",
         "setLabel": "By generation",
         "model": true,
-        "r0": 0.28,
+        "r0": 0.29,
         "r1": 0.48
       },
       "onp|location|Inner metro": {
@@ -330,14 +311,6 @@
         "model": true,
         "r0": 1.25,
         "r1": 1.05
-      },
-      "onp|state|WA": {
-        "party": "onp",
-        "group": "WA",
-        "setLabel": "By state",
-        "model": true,
-        "r0": 1.19,
-        "r1": 1
       },
       "oth|age|18–34": {
         "party": "oth",
@@ -357,40 +330,40 @@
       }
     },
     "prim": {
-      "alp": 24.5,
+      "alp": 24.6,
       "grn": 13.6,
-      "lnp": 26.7,
+      "lnp": 26.6,
       "onp": 26.1,
-      "oth": 9.2
+      "oth": 9.1
     },
     "leaders": {
-      "alb_fav": -25.8,
-      "alb_net": -25.7,
+      "alb_fav": -25.4,
+      "alb_net": -25.8,
       "hanson_fav": -0.7,
       "hanson_net": 3.1,
-      "taylor_fav": 6.1,
-      "taylor_net": 0.4
+      "taylor_fav": 6,
+      "taylor_net": 0.3
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
-        "Essential": -0.2,
+        "Essential": -0.1,
         "Fox & Hedgehog": -1,
         "Freshwater": -0.6,
-        "Newspoll": 1.6,
-        "RedBridge/Accent": -0.2,
+        "Newspoll": 1.5,
+        "RedBridge/Accent": -0.3,
         "RedBridge/Accent (MRP)": -0.6,
         "Resolve": 0.3,
-        "Roy Morgan": 0.7,
+        "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
         "YouGov": 0.6
       }
     },
     "dir": {
-      "right": 22.3,
-      "wrong": 62.9,
-      "net": -40.6
+      "right": 22.5,
+      "wrong": 62.8,
+      "net": -40.3
     },
     "issLead": {
       "climate": "",
@@ -1620,6 +1593,24 @@
       "label": "17 Dec 2026",
       "kind": "finding",
       "text": "University voters (by education) now show a significant move toward One Nation relative to all voters since polling day (0.54× → 0.64× the national share)."
+    },
+    {
+      "date": "2026-12-21",
+      "label": "21 Dec 2026",
+      "kind": "finding",
+      "text": "Qld voters (by state) no longer show a significant move away from the Coalition relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-21",
+      "label": "21 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) no longer show a significant move toward One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-21",
+      "label": "21 Dec 2026",
+      "kind": "finding",
+      "text": "WA voters (by state) no longer show a significant move away from One Nation relative to all voters since polling day."
     }
   ]
 }

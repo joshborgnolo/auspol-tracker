@@ -29,7 +29,8 @@ import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { tppRead, tppNowOut, tppChgOut } from "./primary-model.mjs";
 import { fitSwitch, colOf as swCol, pOf as swP, mean as swMean, quant as swQuant } from "./switch-model.mjs";
 import { buildSeries as imBuildSeries, fitFamily as imFit, drawSeries as imDrawSeries, lineMoments as imMoments, salObs as imSalObs, ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN } from "./issue-model.mjs";
-import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS } from "./issue-readings.mjs";
+import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS, FRESHWATER_LABELS } from "./issue-readings.mjs";
+import { parseCsv } from "../build-trove-leadership.mjs";
 import { fitSpan, gapReading, countReading, nestCats, nestCoords, nestShares, drawMix, makeRng as gsRng } from "./group-span.mjs";
 import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "./primary-model.mjs";
 import { stateOf, flowsOf, initChangelog, diffChangelog } from "../changelog.mjs";
@@ -3051,6 +3052,94 @@ const MACRO_FILE = (() => {
 })();
 const ISSUE_SHARED = ["col", "housing", "health", "economy", "immigration", "climate", "crime", "security"];
 const ISS_ONLY = new Set(["Ipsos"]);   // issues houses with no poll/direction rows to join
+/* Freshwater's issue archive is one per-wave payload for both the current
+   term and cycleSource. Source rows stay whole; `own` is only the summary
+   shape shared by the facet, while `ownRows` retains every printed option. */
+const FRESHWATER_ISSUE_WAVES = JUR ? new Map() : (() => {
+  const file = path.join(ROOT, "data", "freshwater-issues.json");
+  if (!fs.existsSync(file)) return new Map();
+  const store = JSON.parse(fs.readFileSync(file, "utf8")), out = new Map();
+  const add = (w, measure) => {
+    if (!w.fieldworkEnd) return;
+    let wave = out.get(w.fieldworkEnd);
+    if (!wave) {
+      const links = [];
+      for (const [k, url, t] of [["release", w.source.releaseUrl, "Freshwater issue release"],
+                                  ["tables", w.source.workbookUrl, "Freshwater data tables"],
+                                  ["tables", w.source.datasetUrl, "Tabulated issue data"],
+                                  ["archive", w.source.chartUrl, "Issue chart"]])
+        if (url && !links.some((x) => x.href === url)) links.push({ k, href: url, t });
+      wave = { date: w.fieldworkEnd, firm: "Freshwater Strategy", dateStart: w.fieldworkStart || null,
+        sample: w.sample ?? null, iss: { links } };
+      out.set(w.fieldworkEnd, wave);
+    }
+    const iss = wave.iss;
+    const sourceRows = w.rows.map((r) => ({ ...r }));
+    if (measure === "importance") {
+      if (iss.sal) throw new Error(`Freshwater ${w.fieldworkEnd}: duplicate pick-three battery`);
+      iss.sal = sourceRows.map((r) => [r.issue, r.share]);
+      iss.salQ = w.questionStem || null;
+      iss.salMeasure = "Pick up to three";
+    } else if (measure === "firstPriority") {
+      if (iss.first) throw new Error(`Freshwater ${w.fieldworkEnd}: duplicate single-priority battery`);
+      iss.first = sourceRows.map((r) => [r.issue, r.share]);
+      iss.firstQ = w.questionStem || null;
+      iss.firstMeasure = "Single most important issue";
+    } else {
+      const leaderNamed = measure === "leaderManagement";
+      if (leaderNamed ? iss.leaderRows : iss.ownRows) throw new Error(`Freshwater ${w.fieldworkEnd}: duplicate ${leaderNamed ? "leader" : "government"} management battery`);
+      const options = [...(w.responseOptions || [])], indexes = {
+        alp: options.findIndex((x) => /Labor|Albanese/.test(x)),
+        lnp: options.findIndex((x) => /Coalition|Liberal|Dutton/.test(x)),
+        onp: options.findIndex((x) => /One Nation/.test(x)),
+        grn: options.findIndex((x) => /Greens/.test(x)),
+        unsure: options.findIndex((x) => /Neither|Unsure/i.test(x)),
+      };
+      if (leaderNamed) {
+        iss.leaderQ = w.questionStem || null;
+        iss.leaderOptions = options;
+        iss.leaderRows = sourceRows;
+      } else {
+        iss.ownQ = w.questionStem || null;
+        iss.ownOptions = options;
+        iss.ownRows = sourceRows;
+      }
+      iss.own ||= {};
+      for (const row of sourceRows) {
+        const id = FRESHWATER_LABELS[row.issue];
+        if (!id) continue;
+        const values = {};
+        for (const [party, at] of Object.entries(indexes)) if (at >= 0) values[party] = row.shares[at];
+        iss.own[id] = values;
+      }
+    }
+    iss.sourceQuestionPolicy = w.questionStem ? "printed in the source" : "not stated in Datawrapper download; not inferred";
+  };
+  for (const [kind, rows] of [["importance", store.importance?.waves], ["firstPriority", store.firstPriority?.waves], ["management", store.management?.waves], ["leaderManagement", store.leaderManagement?.waves]])
+    for (const w of rows || []) add(w, kind);
+  return [...out.values()].sort((a, b) => a.date.localeCompare(b.date));
+})();
+const FRESHWATER_SPLITS = JUR ? new Map() : (() => {
+  const file = path.join(ROOT, "data", "leader-splits.csv");
+  if (!fs.existsSync(file)) return new Map();
+  const rows = parseCsv(fs.readFileSync(file, "utf8")), head = rows[0], out = new Map();
+  for (const cells of rows.slice(1)) {
+    const r = Object.fromEntries(head.map((k, i) => [k, cells[i] ?? ""]));
+    if (r.house !== "freshwater") continue;
+    const key = `${r.date}|${r.role}`, value = { app: +r.approve, dis: +r.disapprove,
+      ...(r.uncommitted === "" ? {} : { unsure: +r.uncommitted }), source: r.source };
+    const prior = out.get(key);
+    if (prior && JSON.stringify(prior) !== JSON.stringify(value)) throw new Error(`Freshwater leader split conflict: ${key}`);
+    out.set(key, value);
+  }
+  return out;
+})();
+const historicalFreshwaterSplit = (row, role) => {
+  if (splitHouse(row.firm) !== "freshwater") return null;
+  const found = FRESHWATER_SPLITS.get(`${row.date}|${role}`), net = role === "pm" ? row.pmNet : row.oppNet;
+  if (!found || net == null || Math.abs(found.app - found.dis - net) > 1) return null;
+  return found;
+};
 const ISS_BY = new Map();              // "date|pollster" → the wave's issues payload
 {
   const labelOf = (k) => ((ISSUES_FILE && ISSUES_FILE.issues) || {})[k] || k;
@@ -3100,6 +3189,11 @@ const ISS_BY = new Map();              // "date|pollster" → the wave's issues 
         .map(([l, v]) => [l, v]), top: (ISS_BY.get(key) || {}).top || "col" });
       if (b) put(key, { bp: b, top: (ISS_BY.get(key) || {}).top || "col" });
     }
+  }
+  for (const w of FRESHWATER_ISSUE_WAVES) {
+    const key = `${w.date}|Freshwater`;
+    if (POLL_BY_KEY.has(key) || DIR_BY.has(key)) put(key, w.iss);
+    else if (w.date >= ELECTION.date) unhomed.push(key);
   }
   if (unhomed.length)
     throw new Error(`issues waves with no archive row to join: ${unhomed.join(", ")}`);
@@ -12000,19 +12094,25 @@ for (const c of CYC_META) {
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
     polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),
-    approval: (cycleAppr[c.appr] || []).map((r) => ({
-      date: r.date, firm: r.firm, m: mo(r.date),
-      pmNet: r.pmNet ?? null, oppNet: r.oppNet ?? null,
-      metric: r.metric || metricOf(r.firm, "alb"),
-      ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
-      ...(r.url ? { url: r.url } : {}),
-      // preferred PM travels with the wave that asked it. Nothing charts it
-      // for a past cycle yet; it rides out to the download so that when the
-      // history is thick enough to plot, the data is already here.
-      pmPpm: r.pmPpm ?? null, oppPpm: r.oppPpm ?? null,
-      ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
-      ...(r.dateApprox ? { dateApprox: r.dateApprox } : {}),
-    })),
+    issues: FRESHWATER_ISSUE_WAVES.filter((w) => cycBetween(w.date, cycFacetRange(c)))
+      .map((w) => ({ date: w.date, firm: w.firm, dateStart: w.dateStart, sample: w.sample, ...w.iss })),
+    approval: (cycleAppr[c.appr] || []).map((r) => {
+      const pmSplit = historicalFreshwaterSplit(r, "pm"), oppSplit = historicalFreshwaterSplit(r, "opp");
+      return {
+        date: r.date, firm: r.firm, m: mo(r.date),
+        pmNet: r.pmNet ?? null, oppNet: r.oppNet ?? null,
+        ...(pmSplit ? { pmSplit } : {}), ...(oppSplit ? { oppSplit } : {}),
+        metric: r.metric || metricOf(r.firm, "alb"),
+        ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
+        ...(r.url ? { url: r.url } : {}),
+        // preferred PM travels with the wave that asked it. Nothing charts it
+        // for a past cycle yet; it rides out to the download so that when the
+        // history is thick enough to plot, the data is already here.
+        pmPpm: r.pmPpm ?? null, oppPpm: r.oppPpm ?? null,
+        ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
+        ...(r.dateApprox ? { dateApprox: r.dateApprox } : {}),
+      };
+    }),
   };
 }
 if (!JUR) {
@@ -13399,17 +13499,26 @@ if (!JUR && PRIMM && TPM) {
       if (q.appr && (q.appr.alb || q.appr.taylor || q.appr.hanson || q.appr.albNet != null || q.appr.taylorNet != null || q.appr.hansonNet != null || q.appr.alt)) o.ap = {
         alb: q.appr.alb || null, taylor: q.appr.taylor || null, hanson: q.appr.hanson || null,
         nets: { alb: q.appr.albNet ?? null, taylor: q.appr.taylorNet ?? null, hanson: q.appr.hansonNet ?? null },
+        oppName: q.appr.oppName || null,
         ...(q.appr.alt ? { alt: q.appr.alt } : {}), mb: q.appr.metricBy || null };
       if (q.ppm) o.ppm = q.ppm;
       if (q.ppmSets) o.ppms = q.ppmSets;
       if (q.dir) o.dir = { right: q.dir.right, wrong: q.dir.wrong, unsure: q.dir.unsure, net: q.dir.net, ...(q.dir.chg ? { chg: q.dir.chg, ref: q.dir.ref } : {}), ...(q.dir.bg ? { bg: q.dir.bg } : {}) };
-      if (q.iss) o.iss = { ...(q.iss.own ? { own: q.iss.own } : {}), ...(q.iss.bp ? { bp: q.iss.bp } : {}), ...(q.iss.sal ? { sal: q.iss.sal } : {}), ...(q.iss.q ? { q: q.iss.q } : {}) };
+      if (q.iss) {
+        o.iss = {};
+        for (const key of ["own", "bp", "sal", "first", "ownRows", "ownOptions", "leaderRows", "leaderOptions", "q", "ownQ", "leaderQ", "salQ", "firstQ", "salMeasure", "firstMeasure", "sourceQuestionPolicy", "links"])
+          if (q.iss[key] != null) o.iss[key] = q.iss[key];
+      }
       for (const key of ["cons", "consBasis", "consLoose", "consNot", "consNever"]) {
         if (q[key]) o[key] = q[key];
       }
       if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}) };
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
+      if (q.iss?.links?.length) {
+        const merged = new Map([...(o.links || []), ...q.iss.links].map((l) => [l.href, l]));
+        o.links = [...merged.values()];
+      }
       if (q.noAgg) o.na = q.noAggWhy || "It does not count towards the aggregates.";
       if (q.fieldPending) o.tbc = 1;
       if (q.chg && q.chg.d) o.chg = q.chg;

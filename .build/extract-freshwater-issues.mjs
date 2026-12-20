@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 /**
- * Build the standalone Freshwater Strategy / AFR issue-battery archive from
- * cached, official Datawrapper payloads. No network is used and no polls.json
- * row is read or written. `dataset.csv` is a name, not a delimiter promise:
- * these downloads are TSV and are split on literal tabs, never on commas.
+ * Build the standalone Freshwater Strategy issue-battery archive from cached,
+ * official Datawrapper payloads and XLSX data tables. No network is used.
+ * Datawrapper's `dataset.csv` files are literal-tab TSV. The workbooks supply
+ * pick-three salience, single-most-important, best-to-manage and leadership
+ * blocks; their exact question forms stay separate.
  *
  * Run: node .build/extract-freshwater-issues.mjs [--check]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
@@ -607,6 +610,261 @@ function may2025Waves(cache) {
   };
 }
 
+export const MODERN_SPECS = Object.freeze([
+  {
+    month: "2025-10",
+    releaseUrl: "https://freshwaterstrategy.com/2025/11/10/daily-telegraph-freshwater-strategy-october-polling-data/",
+    workbookUrl: "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-Daily-Telegraph-Freshwater-Strategy-Aus-Polling-211025.xlsx",
+  },
+  {
+    month: "2026-01",
+    releaseUrl: "https://freshwaterstrategy.com/2026/02/02/news-australia-freshwater-strategy-january-polling-data/",
+    workbookUrl: "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-18012679.xlsx",
+  },
+  {
+    month: "2026-03",
+    releaseUrl: "https://freshwaterstrategy.com/2026/04/15/news-australia-freshwater-strategy-march-polling-data/",
+    workbookUrl: "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx",
+  },
+  {
+    month: "2026-04",
+    releaseUrl: "https://freshwaterstrategy.com/2026/05/07/news-australia-freshwater-strategy-april-polling-data/",
+    workbookUrl: "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-300426.xlsx",
+  },
+  {
+    month: "2026-05",
+    releaseUrl: "https://freshwaterstrategy.com/2026/05/22/news-australia-freshwater-strategy-may-polling-data/",
+    workbookUrl: "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-150526.xlsx",
+  },
+]);
+
+const LEADER_ROWS = Object.freeze({
+  Albanese: "Anthony Albanese",
+  Ley: "Sussan Ley",
+  Taylor: "Angus Taylor",
+  Hanson: "Pauline Hanson",
+});
+const PICK_THREE_RE = /^Which of the following do you think are the most important issues for the Federal government to focus on at this time\? Please pick up to three/i;
+const FIRST_PRIORITY_RE = /which is the SINGLE MOST important issue facing Australia\?/i;
+const BEST_MANAGE_RE = /^In your view, which of the following would be best to manage the following issues\?$/i;
+
+function xlsxRows(file, sheetName) {
+  const part = (name) => execFileSync("unzip", ["-p", file, name], { encoding: "utf8", maxBuffer: 32 << 20 });
+  const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const book = [...part("xl/workbook.xml").matchAll(/<sheet\b[^>]*>/g)].map((m) => attrs(m[0])).find((a) => a.name === sheetName);
+  const rel = [...part("xl/_rels/workbook.xml.rels").matchAll(/<Relationship\b[^>]*>/g)].map((m) => attrs(m[0])).find((a) => book && a.Id === book["r:id"]);
+  if (!book || !rel) throw new Error(`${file}: no sheet called ${sheetName}`);
+  const stringsDoc = part("xl/sharedStrings.xml");
+  const strings = [...stringsDoc.matchAll(/<si>([\s\S]*?)<\/si>/g)]
+    .map((m) => decodeHtml([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join("")));
+  const rows = [];
+  const sheet = part("xl/" + rel.Target.replace(/^\/?(xl\/)?/, ""));
+  for (const m of sheet.matchAll(/<c r="([A-Z]+)(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+    const body = m[4] || "", v = body.match(/<v>([\s\S]*?)<\/v>/);
+    const inline = [...body.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join("");
+    if (!v && !inline) continue;
+    let value;
+    if (/t="inlineStr"/.test(m[3])) value = decodeHtml(inline);
+    else if (!v) value = null;
+    else if (/t="s"/.test(m[3])) value = strings[+v[1]];
+    else if (/t="str"/.test(m[3])) value = decodeHtml(v[1]);
+    else value = +v[1];
+    if (value == null || (typeof value === "number" && !Number.isFinite(value))) throw new Error(`${file}: unreadable cell ${m[1]}${m[2]}`);
+    (rows[+m[2]] ||= {})[m[1]] = value;
+  }
+  return rows.map((r) => r || {});
+}
+
+function workbookQuestion(cell) {
+  return String(cell == null ? "" : cell).trim().replace(/\s+by CROSSBREAKS\s*$/i, "");
+}
+
+function workbookIssueTable(rows, start, {
+  kind, questionStem, expectedRows, responseOptions = null,
+}) {
+  const entries = [];
+  const sourceHeaders = [];
+  if (String(rows[start + 1]?.A || "") === "Row %" || String(rows[start + 1]?.A || "") === "Column %") {
+    const header = rows[start + 1];
+    for (const col of "BCDEFGHIJKLMNOPQRSTUVWXYZ") {
+      if (header[col] == null) break;
+      sourceHeaders.push(header[col]);
+    }
+  }
+  for (let at = start + 1; at < rows.length && entries.length < expectedRows; at++) {
+    const issue = rows[at]?.A;
+    if (typeof issue !== "string" || !ISSUE_ID.has(issue)) continue;
+    const values = [];
+    const columns = responseOptions ? responseOptions.length : 1;
+    for (let j = 0; j < columns; j++) {
+      const raw = rows[at][String.fromCharCode(66 + j)];
+      if (typeof raw !== "number" || raw < 0 || raw > 1.00000001) {
+        throw new Error(`${kind}: ${issue} column ${j + 1} is not a 0–1 share cell`);
+      }
+      values.push(raw);
+    }
+    entries.push({ issue, values });
+  }
+  if (entries.length !== expectedRows) throw new Error(`${kind}: ${entries.length} issue rows, expected ${expectedRows}`);
+  const ids = entries.map((r) => issueId(r.issue, kind));
+  if (new Set(ids).size !== ids.length) throw new Error(`${kind}: duplicate issue id`);
+  if (responseOptions) {
+    if (ids.some((id) => !STANDARD_ISSUES.has(id)) || STANDARD_ISSUES.size !== new Set(ids).size) throw new Error(`${kind}: not the full 15-issue management universe`);
+  } else {
+    if (ids.at(-1) !== "other") throw new Error(`${kind}: Other must remain the last printed row`);
+    if (ids.slice(0, -1).some((id) => !STANDARD_ISSUES.has(id))) throw new Error(`${kind}: unexpected issue universe`);
+  }
+  const output = entries.map((r) => ({
+    issue: r.issue,
+    ...(responseOptions ? { shares: r.values.map((v) => +(v * 100).toFixed(1)) } : { share: +(r.values[0] * 100).toFixed(1) }),
+  }));
+  checkRanked(responseOptions ? output : output.slice(0, -1), kind, responseOptions ? 0 : null);
+  if (kind === "issue-first-priority") {
+    const rawTotal = entries.flatMap((r) => r.values).reduce((a, b) => a + b, 0);
+    if (Math.abs(rawTotal - 1) > 0.00002) throw new Error(`${kind}: issue shares sum to ${rawTotal}, not one`);
+    const roundedTotal = output.reduce((n, r) => n + r.share, 0);
+    if (Math.abs(roundedTotal - 100) > expectedRows / 20 + 1e-6) throw new Error(`${kind}: rounded issue shares sum to ${roundedTotal}`);
+  }
+  if (responseOptions) {
+    for (const [i, row] of entries.entries()) {
+      const sum = row.values.reduce((a, b) => a + b, 0);
+      if (Math.abs(sum - 1) > 0.00002) throw new Error(`${kind}: ${row.issue} response columns sum to ${sum}`);
+      const rounded = output[i].shares.reduce((a, b) => a + b, 0);
+      if (Math.abs(rounded - 100) > responseOptions.length / 20 + 1e-6) throw new Error(`${kind}: ${row.issue} rounded shares sum to ${rounded}`);
+    }
+  }
+  return { questionStem, responseOptions, sourceHeaders, rows: output };
+}
+
+function modernWorkbook(spec, cache) {
+  const cacheFile = `${spec.month}-workbook.xlsx`;
+  const file = path.join(cache, cacheFile);
+  if (!fs.existsSync(file)) throw new Error(`Missing cached Freshwater source: ${file}`);
+  const buffer = fs.readFileSync(file);
+  const sha256 = createHash("sha256").update(buffer).digest("hex");
+  const tables = xlsxRows(file, "Tables");
+  const methodologyRows = xlsxRows(file, "Methodology");
+  const flat = methodologyRows.flatMap((r) => Object.values(r).filter((v) => typeof v === "string"));
+  const fieldworkText = flat.find((v) => v.startsWith("Fieldwork dates:"))?.replace(/^Fieldwork dates:\s*/, "").trim();
+  const sampleText = flat.find((v) => v.startsWith("Sample:"));
+  if (!fieldworkText || !sampleText) throw new Error(`${cacheFile}: missing methodology fieldwork or sample`);
+  const dates = parseFieldwork(fieldworkText);
+  if (dates.month !== spec.month) throw new Error(`${cacheFile}: expected ${spec.month}, printed ${dates.month}`);
+  const sample = Number(sampleText.match(/Sample:\s*([\d,]+)/)?.[1]?.replace(/,/g, ""));
+  if (!Number.isInteger(sample) || sample <= 0) throw new Error(`${cacheFile}: unreadable methodology sample`);
+  const moeText = flat.find((v) => v.startsWith("Margin of Error:")) || "";
+  const marginOfError = Number(moeText.match(/MoE of approximately\s*([\d.]+)%/)?.[1]);
+  if (!Number.isFinite(marginOfError) || marginOfError <= 0) throw new Error(`${cacheFile}: unreadable margin of error`);
+  const source = {
+    month: spec.month,
+    chartId: null,
+    datasetUrl: null,
+    chartUrl: null,
+    releaseUrl: spec.releaseUrl,
+    workbookUrl: spec.workbookUrl,
+    workbookCache: cacheFile,
+    workbookSha256: sha256,
+    verification: "Mechanical XLSX read from the release's own workbook. Question labels, universe, response columns, raw-share sums, fieldwork and sample are guarded; no model-supplied figure is used.",
+  };
+  const common = (measure, block) => ({
+    measure,
+    month: spec.month,
+    fieldworkStart: dates.fieldworkStart,
+    fieldworkEnd: dates.fieldworkEnd,
+    fieldworkText,
+    sample,
+    marginOfError,
+    title: block.questionStem,
+    printedLabel: block.questionStem,
+    questionStem: block.questionStem,
+    questionStemStatus: "printed-in-workbook-question-anchor",
+    sourceNotes: `${fieldworkText}; ${sampleText}`,
+    source,
+    sourceHeaders: block.sourceHeaders.length ? ["Row %", ...block.sourceHeaders] : null,
+    responseOptions: block.responseOptions,
+    rows: block.rows,
+    coverage: "complete-published-xlsx-question-block",
+  });
+  const blocks = {};
+  for (let i = 0; i < tables.length; i++) {
+    const text = String(tables[i]?.A || "");
+    const at = i;
+    if (PICK_THREE_RE.test(text)) {
+      if (blocks.importance) throw new Error(`${cacheFile}: duplicate pick-three block`);
+      const block = workbookIssueTable(tables, at, { kind: "issue-importance", questionStem: workbookQuestion(text), expectedRows: 16 });
+      blocks.importance = { ...common("issue-importance", block), questionStem: workbookQuestion(text) };
+    } else if (FIRST_PRIORITY_RE.test(text)) {
+      if (blocks.firstPriority) throw new Error(`${cacheFile}: duplicate single-most-important block`);
+      const block = workbookIssueTable(tables, at, { kind: "issue-first-priority", questionStem: workbookQuestion(text), expectedRows: 16 });
+      blocks.firstPriority = { ...common("issue-first-priority", block), questionStem: workbookQuestion(text) };
+    } else if (BEST_MANAGE_RE.test(text)) {
+      if (blocks.management) throw new Error(`${cacheFile}: duplicate best-to-manage block`);
+      const headers = Object.values(tables[at + 1] || {}).filter((v) => typeof v === "string");
+      const responseOptions = headers.slice(1);
+      if (responseOptions.length !== 5 || !responseOptions.every((v) => /Labor|Greens|Unsure|One Nation|Coalition/.test(v))) {
+        throw new Error(`${cacheFile}: unexpected best-to-manage response columns ${JSON.stringify(responseOptions)}`);
+      }
+      const block = workbookIssueTable(tables, at, { kind: "issue-management-best-party", questionStem: workbookQuestion(text), expectedRows: 15, responseOptions });
+      blocks.management = { ...common("issue-management-best-party-five-response", block), questionStem: workbookQuestion(text) };
+    }
+  }
+  const ratings = {};
+  const preferredPm = {};
+  for (let i = 0; i < tables.length; i++) {
+    const text = String(tables[i]?.A || "");
+    const start = i;
+    const isRatings = text.startsWith("Below are a list of figures in Australian politics and culture") && !text.startsWith("NET");
+    const isNet = text.startsWith("NET");
+    if (isRatings || isNet) {
+      const target = isRatings ? ratings : (ratings.nets ||= {});
+      for (const [key, name] of Object.entries(LEADER_ROWS)) {
+        const row = tables.find((r, j) => j > start && j < start + 45 && r?.A === name);
+        if (!row) continue;
+        target[key] = isRatings ? {
+          app: row.B * 100,
+          dis: row.E * 100,
+          neutral: row.D * 100,
+          neverHeard: row.C * 100,
+        } : { net: row.B };
+      }
+    }
+    if (/^Who would you prefer to be Prime Minister of Australia\?/i.test(text)) {
+      for (const key of ["Albanese", "Ley", "Taylor"]) {
+        const row = tables.find((r, j) => j > start && j < start + 8 && r?.A === LEADER_ROWS[key]);
+        if (row && typeof row.B === "number" && row.B >= 0 && row.B <= 1) preferredPm[key] = row.B * 100;
+      }
+    }
+  }
+  for (const [key, row] of Object.entries(ratings)) {
+    if (key === "nets") continue;
+    const printed = ratings.nets?.[key]?.net;
+    if (printed == null || Math.abs(row.app - row.dis - printed) > 0.0001) {
+      throw new Error(`${cacheFile}: ${key} favourable minus unfavourable does not match the printed NET row`);
+    }
+  }
+  const leadership = Object.fromEntries(Object.entries(ratings).filter(([key]) => key !== "nets")
+    .map(([key, row]) => [key, Object.fromEntries(Object.entries(row).map(([k, v]) => [k, +v.toFixed(1)]))]));
+  const leadershipNets = Object.fromEntries(Object.entries(ratings.nets || {}).map(([key, row]) => [key, row.net]));
+  if (!leadership.Albanese) throw new Error(`${cacheFile}: missing Albanese favourability`);
+  const out = { importance: [], firstPriority: [], management: [], leadership, leadershipNets, preferredPm,
+    metadata: { month: spec.month, fieldworkStart: dates.fieldworkStart, fieldworkEnd: dates.fieldworkEnd, sample, releaseUrl: spec.releaseUrl, workbookUrl: spec.workbookUrl, workbookCache: cacheFile, workbookSha256: sha256 } };
+  for (const [kind, block] of Object.entries(blocks)) if (block) out[kind].push({ ...block, questionStem: block.questionStem });
+  return out;
+}
+
+export function modernWorkbookData(cache = CACHE) {
+  const parts = MODERN_SPECS.map((spec) => modernWorkbook(spec, cache));
+  return {
+    importance: parts.flatMap((p) => p.importance).sort((a, b) => a.month.localeCompare(b.month)),
+    firstPriority: parts.flatMap((p) => p.firstPriority).sort((a, b) => a.month.localeCompare(b.month)),
+    management: parts.flatMap((p) => p.management).sort((a, b) => a.month.localeCompare(b.month)),
+    leadership: Object.fromEntries(parts.map((p) => [p.metadata.month, p.leadership])),
+    leadershipNets: Object.fromEntries(parts.map((p) => [p.metadata.month, p.leadershipNets])),
+    preferredPm: Object.fromEntries(parts.map((p) => [p.metadata.month, p.preferredPm])),
+    metadata: Object.fromEntries(parts.map((p) => [p.metadata.month, p.metadata])),
+  };
+}
+
 function coverageRows(waves, kind) {
   const rows = waves.map((w) => ({
     month: w.month,
@@ -632,24 +890,27 @@ function coverageRows(waves, kind) {
 export function buildStore(cache = CACHE) {
   const dec = decemberWaves(cache);
   const may25 = may2025Waves(cache);
-  const importance = [dec.importance, may25.importance, ...SPECS.importance.map(([month, id]) => parseImportance(month, id, cache))]
+  const modern = modernWorkbookData(cache);
+  const importance = [dec.importance, may25.importance, ...SPECS.importance.map(([month, id]) => parseImportance(month, id, cache)), ...modern.importance]
     .sort((a, b) => a.month.localeCompare(b.month));
-  const management = [dec.management, ...SPECS.management.map(([month, id]) => parseManagement(month, id, cache))]
+  const firstPriority = modern.firstPriority;
+  const management = [dec.management, ...SPECS.management.map(([month, id]) => parseManagement(month, id, cache)), ...modern.management]
     .sort((a, b) => a.month.localeCompare(b.month));
   const netLeadSupplements = SPECS.netLead.map(([month, id]) => parseNetLead(month, id, cache));
   const importanceCells = importance.reduce((n, w) => n + w.rows.length, 0);
-  const managementCells = management.reduce((n, w) => n + w.rows.length * 3, 0);
+  const managementCells = management.reduce((n, w) => n + w.rows.length * w.responseOptions.length, 0);
   const netLeadCells = netLeadSupplements.reduce((n, w) => n + w.rows.length * w.issues.length, 0);
   return {
-    _about: "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which is read from the AFR app's charts (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
+    _about: "Freshwater Strategy issue tables from official Datawrapper TSV payloads, the two official December 2022 PNGs, the AFR app's May 2025 charts, and the five official XLSX workbooks from October 2025 through May 2026. Pick-three salience, single-most-important, best-to-manage and net-lead supplements are separate measures; unasked batteries stay absent, never zero. Datawrapper labels and source row order are retained without an invented question stem. XLSX waves preserve their printed stems, full response columns and methodology. Every XLSX figure is read mechanically and reconciled before filing.",
     schemaVersion: 1,
     house: "Freshwater Strategy",
-    publisher: "Australian Financial Review",
+    publisher: "Per-wave source: AFR, Sunday Telegraph and News Australia",
     generatedBy: ".build/extract-freshwater-issues.mjs",
-    questionStemPolicy: "Do not invent question stems absent from the tabular downloads; questionStem:null means no exact stem was present in the downloaded table or chart shell",
+    questionStemPolicy: "Do not invent question stems absent from Datawrapper tabular downloads; questionStem:null means no exact stem was present there. Exact stems in workbook and PNG sources are retained.",
     universes: {
-      importance: "Usually 16 printed rows including Other; December 2022 has 15 because its PNG omits job security, and January 2024 has 17 because its TSV adds Indigenous affairs",
-      management: "Three response columns over 15 issues in the tabular waves; the December 2022 PNG has those three responses over 14 printed issues because it omits job security",
+      importance: "Usually 16 printed rows including Other; December 2022 has 15 because its PNG omits job security, and January 2024 has 17 because its TSV adds Indigenous affairs. October 2025, January 2026 and May 2026 are the only later pick-three waves.",
+      firstPriority: "Single most important issue, 16 printed rows including Other. A distinct measure from the up-to-three table, never substituted for it. Present in four later workbooks; not in October 2025.",
+      management: "Fifteen issues with three responses through May 2025 except source-native omissions; April and May 2026 print five responses including One Nation and the Greens. Unasked management waves stay absent.",
       netLeadSupplements: "Four issues only, printed Labor-minus-Coalition leads by month; supplement, not full three-response management",
       leaderManagement: "May 2025 only: Albanese / Dutton / neither or unsure over 11 issues; crime, immigration, tax and defence are missing, not zero",
     },
@@ -658,8 +919,13 @@ export function buildStore(cache = CACHE) {
       waves: importance,
       coverage: coverageRows(importance, "Importance"),
     },
+    firstPriority: {
+      measure: "share naming the issue as the single most important facing Australia",
+      waves: firstPriority,
+      coverage: coverageRows(firstPriority, "Single most important issue"),
+    },
     management: {
-      measure: "three-response government-best-to-manage shares by issue",
+      measure: "published best-to-manage shares by issue and printed response option",
       waves: management,
       coverage: coverageRows(management, "Management"),
     },
@@ -672,6 +938,8 @@ export function buildStore(cache = CACHE) {
       importanceWaves: importance.length,
       importanceRows: importanceCells,
       importanceCells,
+      firstPriorityWaves: firstPriority.length,
+      firstPriorityRows: firstPriority.reduce((n, w) => n + w.rows.length, 0),
       managementWaves: management.length,
       managementRows: management.reduce((n, w) => n + w.rows.length, 0),
       managementResponseCells: managementCells,
@@ -722,7 +990,7 @@ export function run({ check = false } = {}) {
   console.log(`freshwater issues: ${store.summary.importanceWaves} importance waves / ${store.summary.importanceRows} rows; ${store.summary.managementWaves} management waves / ${store.summary.managementRows} rows / ${store.summary.managementResponseCells} response cells; ${store.summary.netLeadSupplementCharts} net-lead supplement charts / ${store.summary.netLeadCells} cells`);
   for (const kind of ["importance", "management"]) {
     for (const w of store[kind].waves) {
-      const url = w.source.datasetUrl || w.source.imageUrl;
+      const url = w.source.datasetUrl || w.source.imageUrl || w.source.workbookUrl || w.source.releaseUrl;
       console.log(`${kind} ${w.month}: ${w.rows.length} rows — ${w.coverage} — ${url || w.source.articleUrl}`);
     }
   }

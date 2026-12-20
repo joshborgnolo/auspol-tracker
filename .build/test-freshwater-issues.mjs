@@ -8,7 +8,10 @@ import { spawnSync } from "node:child_process";
 import {
   ROOT, CACHE, OUTPUT, SPECS, DEC22_OCR_PROOF,
   buildStore, buildDecemberOcrProof, renderStore, parseDelimited, parsePrintedNumber, parseFieldwork,
+  modernWorkbookData,
 } from "./extract-freshwater-issues.mjs";
+import { backfillLeadership } from "./assimilate-freshwater-workbooks.mjs";
+import { buildReadings } from "./newtracker/issue-readings.mjs";
 
 let checks = 0;
 function ok(value, message) { assert.ok(value, message); checks++; }
@@ -22,14 +25,16 @@ const diskText = fs.readFileSync(OUTPUT, "utf8");
 equal(diskText, freshlyRendered, "committed output is exactly what an offline rebuild renders");
 deep(JSON.parse(diskText), store, "on-disk schema/data matches the in-memory store");
 
-// Counts include two source-native exceptions, never padding or dropped rows.
+// Counts include every printed cell, never padding for an unasked battery.
 deep(store.summary, {
-  importanceWaves: 10,
-  importanceRows: 161,
-  importanceCells: 161,
-  managementWaves: 12,
-  managementRows: 179,
-  managementResponseCells: 537,
+  importanceWaves: 13,
+  importanceRows: 209,
+  importanceCells: 209,
+  firstPriorityWaves: 4,
+  firstPriorityRows: 64,
+  managementWaves: 14,
+  managementRows: 209,
+  managementResponseCells: 687,
   netLeadSupplementCharts: 2,
   netLeadPeriodRows: 11,
   netLeadCells: 44,
@@ -72,11 +77,11 @@ addressSources: {
   }
 }
 
-// Only the December PNGs provide exact stems; all 21 tabular waves stay null.
+// Exact stems are limited to sources that actually print them.
 {
-  const all = [...store.importance.waves, ...store.management.waves, ...store.netLeadSupplements];
-  equal(all.filter((w) => w.questionStem !== null).length, 2, "exactly two PNG-backed question stems");
-  equal(all.filter((w) => w.questionStem === null).length, 22, "21 tabular waves and the May 2025 transcription have no inferred stem");
+  const all = [...store.importance.waves, ...store.management.waves, ...store.firstPriority.waves, ...store.netLeadSupplements];
+  equal(all.filter((w) => w.questionStem !== null).length, 11, "two PNG and nine workbook question stems, no inferred stems");
+  equal(all.filter((w) => w.questionStem === null).length, 22, "21 Datawrapper waves and the May 2025 transcription stay stemless");
   equal(wave("importance", "2022-12").sample, 1209, "December PNG n=1,209 corroborated by both accurate OCR footers");
   equal(wave("management", "2022-12").sample, 1209, "same December management sample");
   for (const f of [
@@ -203,7 +208,7 @@ addressSources: {
 
 // Later management headers/options and source spelling changes stay exact.
 {
-  for (const month of store.management.waves.map((w) => w.month).filter((m) => m !== "2022-12")) {
+  for (const month of store.management.waves.map((w) => w.month).filter((m) => m !== "2022-12" && m < "2025-02")) {
     const w = wave("management", month);
     equal(w.rows.length, 15, `${month} has 15 management issues`);
     deep(w.sourceHeaders, ["Row %", "Albanese-led Labor government", "Neither / Unsure", "Dutton-led Coalition government"], `${month} exact headers`);
@@ -227,8 +232,30 @@ addressSources: {
   ok(!jul.rows.some((r) => r.issue === "The environment & climate change"), "July wording is not silently normalised backwards");
 }
 
+// Five official modern workbooks: only actual printed batteries are filed.
+{
+  deep(store.importance.waves.slice(-3).map((w) => w.month), ["2025-10", "2026-01", "2026-05"], "the three pick-three workbook waves");
+  deep(store.firstPriority.waves.map((w) => w.month), ["2026-01", "2026-03", "2026-04", "2026-05"], "four single-most-important waves");
+  deep(store.management.waves.slice(-2).map((w) => w.month), ["2026-04", "2026-05"], "only April and May 2026 add management");
+  ok(!store.importance.waves.some((w) => ["2026-03", "2026-04"].includes(w.month)), "March and April's absent pick-three batteries stay absent");
+  ok(!store.firstPriority.waves.some((w) => w.month === "2025-10"), "October 2025's absent single-most-important question stays absent");
+  equal(wave("importance", "2025-10").rows[0].share, 67.7, "October 2025 pick-three cost of living");
+  equal(wave("firstPriority", "2026-01").rows[0].share, 42.5, "January 2026 single-most-important cost of living");
+  equal(wave("firstPriority", "2026-03").sample, 1050, "March methodology sample follows the workbook");
+  const april = wave("management", "2026-04");
+  deep(april.responseOptions, ["Anthony Albanese and the Labor Party", "Larissa Waters and the Greens", "Neither / Unsure", "Pauline Hanson and One Nation", "Angus Taylor and the Liberal-National Coalition"], "all five modern management options survive verbatim");
+  deep(april.rows[0], { issue: "Education & training", shares: [32.7, 8.2, 21.9, 17.2, 19.9] }, "April management first row");
+  ok(april.rows.every((r) => Math.abs(r.shares.reduce((a, b) => a + b, 0) - 100) <= 0.25), "modern management sums stay within five cells' rounding bounds");
+  for (const w of [...store.importance.waves, ...store.firstPriority.waves, ...store.management.waves].filter((w) => w.source.workbookCache)) {
+    ok(/^[0-9a-f]{64}$/.test(w.source.workbookSha256), `${w.month}: workbook SHA-256 retained`);
+    ok(fs.statSync(path.join(CACHE, w.source.workbookCache)).size > 60000, `${w.month}: official workbook cached`);
+    equal(w.questionStemStatus, "printed-in-workbook-question-anchor", `${w.month}: exact workbook stem`);
+    ok(w.source.releaseUrl.startsWith("https://freshwaterstrategy.com/"), `${w.month}: release page retained`);
+  }
+}
+
 // Missing batteries are coverage markers with null rows, never live all-zero waves.
-for (const kind of ["importance", "management"]) {
+for (const kind of ["importance", "management", "firstPriority"]) {
   const missing = store[kind].coverage.filter((r) => r.status === "missing-skipped-battery");
   deep(missing.map((r) => r.month), ["2023-05", "2023-09", "2025-02"], `${kind} missing batteries are May/Sep 2023 and Feb 2025`);
   for (const m of missing) {
@@ -254,7 +281,69 @@ for (const kind of ["importance", "management"]) {
   equal(mar.rows.length, 6, "March adds one period to its source-native reprint");
   deep(mar.rows[0].netLeads, [-10, -3, -11, -11], "March net leads");
   deep(mar.rows.slice(1).map((r) => r.printedPeriod), feb.rows.map((r) => r.printedPeriod), "March reprint keeps February chart's later periods/order");
-  ok(store.management.waves.every((w) => w.measure === "issue-management-three-response"), "management measure does not absorb supplements");
+  ok(store.management.waves.every((w) => w.measure.startsWith("issue-management")), "management measures never absorb supplements");
+}
+
+// Leadership assimilation replays from the workbook cells alone, then stops.
+{
+  const pristineResult = spawnSync("git", ["show", "HEAD:data/polls.json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 << 20 });
+  equal(pristineResult.status, 0, `HEAD polls.json reads: ${pristineResult.stderr || pristineResult.error}`);
+  const pristine = JSON.parse(pristineResult.stdout);
+  const current = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
+  const modern = modernWorkbookData();
+  deep(backfillLeadership(pristine, modern), current, "cached workbooks reproduce the canonical leadership diff exactly");
+  deep(backfillLeadership(current, modern), current, "a second assimilation is a no-op");
+  equal(current.approval.filter((r) => r.firm === "Freshwater" && r.detail).length, 5, "all five ratings grids filed in full");
+  const jan = current.approval.find((r) => r.firm === "Freshwater" && r.date === "2026-01-18");
+  deep(jan.detail.alb, { app: 36.8, dis: 46.2, neutral: 16, neverHeard: 1.1 }, "January Albanese favourability and neutral/heard-of cells");
+  deep(jan.detail.opp, { app: 26.3, dis: 31.2, neutral: 26.3, neverHeard: 16.2 }, "January Ley favourability");
+  deep(jan.detail.han, { app: 42.1, dis: 36.2, neutral: 18.6, neverHeard: 3 }, "January Hanson favourability");
+  const janPpm = current.ppm.find((r) => r.firm === "Freshwater" && r.date === "2026-01-18");
+  deep(janPpm, { date: "2026-01-18", firm: "Freshwater", alb: 45, opp: 32, han: null, oppName: "Ley", extra: null }, "January preferred PM restored without a duplicate contest");
+  const march = current.approval.find((r) => r.firm === "Freshwater" && r.date === "2026-03-29");
+  equal(march.han, 10, "March Hanson net uses the printed NET row, not the rounded cells' difference");
+  deep(march.detail.han, { app: 47, dis: 36.5, neutral: 14.5, neverHeard: 2 }, "March Hanson cells keep their printed one-decimal precision");
+  const may = current.approval.find((r) => r.firm === "Freshwater" && r.date === "2026-05-15");
+  equal(may.han, 7, "May Hanson's published rating is admitted, never left null");
+  const drift = structuredClone(modern);
+  drift.leadershipNets["2026-03"].Hanson = 11;
+  const expected = /han net 10 != workbook's rounded 11/;
+  throws(() => backfillLeadership(pristine, drift), expected, "rounded-cell arithmetic may never overwrite the printed NET reading");
+  const before = fs.statSync(path.join(ROOT, "data", "polls.json")).mtimeMs;
+  const exe = path.join(ROOT, ".build", "assimilate-freshwater-workbooks.mjs");
+  for (const args of [[], ["--check"]]) {
+    const result = spawnSync(process.execPath, [exe, ...args], { cwd: ROOT, encoding: "utf8" });
+    equal(result.status, 0, `assimilator ${args.join(" ") || "run"} is stable: ${result.stderr}`);
+    equal(fs.statSync(path.join(ROOT, "data", "polls.json")).mtimeMs, before, "assimilation rerun changes no mtime");
+  }
+}
+
+// The model reader sees actual wave counts, with no question-form blending.
+{
+  const rows = buildReadings({ root: ROOT, issuesFile: { salience: [], ownership: [] },
+    rowN: (p) => p.sample || p.sampleEff || 1000,
+    keys: ["col", "housing", "health", "economy", "immigration", "climate", "crime", "security"] });
+  const at = (list, date, issue, field) => list.filter((r) => r.house === "Freshwater Strategy" && r.date === date && r.issue === issue && (!field || r.fmt === field));
+  const jan25 = at(rows.sal, "2025-01-19", "col", "top3");
+  equal(jan25.length, 1, "one January 2025 pick-three reading");
+  equal(jan25[0].p, 73, "January 2025 salience reaches the model reader");
+  const jan25Own = at(rows.own, "2025-01-19", "col");
+  equal(jan25Own.length, 1, "one January 2025 ownership reading");
+  deep([jan25Own[0].alp, jan25Own[0].lnp, jan25Own[0].onp], [26, 37, null], "historical management keeps its exact three-party basis");
+  const jan26 = at(rows.sal, "2026-01-18", "col", "first");
+  equal(jan26.length, 1, "single-most-important has its own question form, not a pick-three duplicate");
+  equal(jan26[0].p, 42.5, "January 2026 single-priority figure");
+  const april26 = at(rows.own, "2026-04-30", "education");
+  equal(april26.length, 0, "education remains outside the model's shared issue keys, not dropped by a grammar error");
+  const aprilEconomy = at(rows.own, "2026-04-30", "economy");
+  equal(aprilEconomy.length, 1, "April 2026's five-party economy reading is admitted");
+  equal(aprilEconomy[0].onp, 17.9, "One Nation is read from its own management column");
+  equal(aprilEconomy[0].onOffered, true, "the model is told One Nation was actually offered");
+  const dec22 = at(rows.own, "2022-12-18", "crime");
+  equal(dec22.length, 1, "December 2022's Liberal-government wording joins as well as later Coalition wording");
+  const oct26 = at(rows.sal, "2025-10-20", "col", "top3");
+  equal(oct26.length, 1, "October 2025's printed pick-three battery is admitted");
+  equal(at(rows.sal, "2025-10-20", "col", "first").length, 0, "an unasked single-priority battery creates no reading");
 }
 
 // No voting-intention fields were spliced into this standalone issue store.
@@ -287,7 +376,7 @@ function expectBuildError(file, mutate, re, label) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "freshwater-issues-test-"));
   try {
     for (const name of fs.readdirSync(CACHE)) {
-      if (name.endsWith(".dataset.csv") || name.endsWith(".chart.html") || name.endsWith("-accurate.json") || name.endsWith("-transcription.json")) {
+      if (name.endsWith(".dataset.csv") || name.endsWith(".chart.html") || name.endsWith("-accurate.json") || name.endsWith("-transcription.json") || name.endsWith("-workbook.xlsx")) {
         fs.copyFileSync(path.join(CACHE, name), path.join(temp, name));
       }
     }

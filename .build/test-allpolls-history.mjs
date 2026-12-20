@@ -678,7 +678,7 @@ try {
   assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim().replace(/ Click| Tap/, " X")), "For the 2025 federal election. X a poll for details.");
   const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
   for (const f of ["primary", "twopp", "leaders", "direction", "demographics", "confidence"]) assert(pastFacets.includes(f), `2022–25 has its ${f} facet`);
-  assert(!pastFacets.includes("issues"), "current-vocabulary issues are not grafted onto older releases");
+  assert(pastFacets.includes("issues"), "2022–25 has its Issues facet for published Freshwater issue batteries");
   const noConsider = await page.$eval("#vote-mode", (e) => ({ disabled: e.disabled, hidden: e.hidden, text: e.textContent.trim() }));
   assert.equal(noConsider.disabled, true);
   assert.equal(noConsider.hidden, false);

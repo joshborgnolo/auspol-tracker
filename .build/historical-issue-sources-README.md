@@ -10,7 +10,7 @@ Separate source archives, not inputs to the live Now-page aggregates:
 | `data/roymorgan-issues.json` | `extract-roymorgan-issues.mjs` | Ten complete HTML tables: Australia/world problems, states, demographics and vote splits, plus separate June 2022/September 2024 pick-three waves. Longer 2005–2021 history is not manufactured from PNG charts. |
 | `data/gallup-issues.json` | `extract-gallup-issues.mjs` | **Metadata only at present:** 223 archive records inventoried, but no codebook-verified waves. ADA bot/authorisation blocks the codebooks required for coded distributions. This file is not a completed numerical series. |
 | `data/jws-issues.json` | `extract-jws-issues.mjs` | 17 surviving core waves, 27–43 (March 2022–November 2026), with five question families each. Older missing PDFs and live 404s remain explicit source gaps. |
-| `data/freshwater-issues.json` | `extract-freshwater-issues.mjs` | Freshwater/AFR importance and management through January 2025, including accurate-mode, independently corroborated OCR for December 2022's 57 image cells. Net-lead supplements stay separate from three-response management. |
+| `data/freshwater-issues.json` | `extract-freshwater-issues.mjs` | Freshwater/AFR importance and management through January 2025, plus the AFR app's May 2025 batteries and five official News Australia XLSX workbooks through May 2026. Pick-three, single-most-important, three-response and five-response management stay separate. December 2022 retains independently corroborated OCR for all 57 image cells; `assimilate-freshwater-workbooks.mjs` supplies canonical leadership details and preferred PM from the same cached workbooks. Exact-date records and source links join the polls page for both eras. |
 | `data/vote-compass-issues.json` | `extract-vote-compass-issues.mjs` | 932 published observations, 2013–2025; elected-wave subgroup coverage varies and nonprobability/self-selection sampling is retained. Preliminary 2013 aggregate chart, not a final coded matrix. |
 | `data/lowy-issues.json` | `extract-lowy-issues.mjs` | Four waves, 2013/2016/2019/2025: 14 issue labels, 50 split positions, seven response options; 1,496 populated category rows and 700 preserved blank cells. No row-order or availability assumptions. |
 
@@ -52,6 +52,8 @@ inputs so these checks do not network.
   `.build/freshwater-issues-src/2022-12-ocr-proof.json`. Two accurate-mode
   OCR reads must agree on both a printed cell's label and value. If one
   witness drops a cell, import fails closed—there is no prose/model fallback.
+  Modern workbook net ratings reconcile to the workbook's printed NET row,
+  never to a difference of two independently rounded favourable cells.
 - Roy Morgan's structured HTML table coverage is imported; long historical
   PNG-only long runs are retained as source/limit metadata, not transcription.
 - AES and Lowy supply published aggregate samples/trends without implying

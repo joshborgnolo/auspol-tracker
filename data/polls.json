@@ -7443,6 +7443,15 @@
       "extra": null
     },
     {
+      "date": "2026-01-18",
+      "firm": "Freshwater",
+      "alb": 45,
+      "opp": 32,
+      "han": null,
+      "oppName": "Ley",
+      "extra": null
+    },
+    {
       "date": "2026-01-21",
       "firm": "DemosAU",
       "alb": 39,
@@ -8518,7 +8527,20 @@
       "opp": -5,
       "oppName": "Ley",
       "han": null,
-      "detail": null
+      "detail": {
+        "alb": {
+          "app": 38.3,
+          "dis": 45.1,
+          "neutral": 15.5,
+          "neverHeard": 1.2
+        },
+        "opp": {
+          "app": 22.2,
+          "dis": 26.8,
+          "neutral": 32.5,
+          "neverHeard": 18.5
+        }
+      }
     },
     {
       "date": "2025-10-27",
@@ -8832,7 +8854,26 @@
       "opp": -5,
       "oppName": "Ley",
       "han": 6,
-      "detail": null
+      "detail": {
+        "alb": {
+          "app": 36.8,
+          "dis": 46.2,
+          "neutral": 16,
+          "neverHeard": 1.1
+        },
+        "opp": {
+          "app": 26.3,
+          "dis": 31.2,
+          "neutral": 26.3,
+          "neverHeard": 16.2
+        },
+        "han": {
+          "app": 42.1,
+          "dis": 36.2,
+          "neutral": 18.6,
+          "neverHeard": 3
+        }
+      }
     },
     {
       "date": "2026-01-21",
@@ -9133,7 +9174,26 @@
       "opp": 14,
       "oppName": "Taylor",
       "han": 10,
-      "detail": null
+      "detail": {
+        "alb": {
+          "app": 33.8,
+          "dis": 51.2,
+          "neutral": 14.2,
+          "neverHeard": 0.8
+        },
+        "opp": {
+          "app": 30.8,
+          "dis": 17.2,
+          "neutral": 32.7,
+          "neverHeard": 19.4
+        },
+        "han": {
+          "app": 47,
+          "dis": 36.5,
+          "neutral": 14.5,
+          "neverHeard": 2
+        }
+      }
     },
     {
       "date": "2026-04-04",
@@ -9301,7 +9361,26 @@
       "opp": 10,
       "oppName": "Taylor",
       "han": 5,
-      "detail": null
+      "detail": {
+        "alb": {
+          "app": 37,
+          "dis": 45.9,
+          "neutral": 15.8,
+          "neverHeard": 1.3
+        },
+        "opp": {
+          "app": 31.7,
+          "dis": 21.8,
+          "neutral": 28.8,
+          "neverHeard": 17.6
+        },
+        "han": {
+          "app": 45.2,
+          "dis": 39.8,
+          "neutral": 13.1,
+          "neverHeard": 2
+        }
+      }
     },
     {
       "date": "2026-05-05",
@@ -9327,8 +9406,27 @@
       "alb": -19,
       "opp": 9,
       "oppName": "Taylor",
-      "han": null,
-      "detail": null
+      "han": 7,
+      "detail": {
+        "alb": {
+          "app": 32,
+          "dis": 50.6,
+          "neutral": 16.3,
+          "neverHeard": 1.1
+        },
+        "opp": {
+          "app": 31.7,
+          "dis": 22.4,
+          "neutral": 29.2,
+          "neverHeard": 16.7
+        },
+        "han": {
+          "app": 43.7,
+          "dis": 36.6,
+          "neutral": 17.8,
+          "neverHeard": 2
+        }
+      }
     },
     {
       "date": "2026-05-16",

@@ -74,6 +74,7 @@ const SEC_B1 = { "Cost of living": "col", "Housing affordability": "housing", He
 const LOWY = { "Ensuring Australia’s national security is maintained": "security", "Managing Australia’s immigration policy": "immigration",
   "Managing Australia’s response to climate change": "climate", "Managing the Australian economy over time": "economy" };
 const AES_POLICY = { "3.3": "economy", "3.6": "health", "3.8": "climate", "3.9": "immigration" };
+export const FRESHWATER_LABELS = Object.freeze(FW_IMP);
 
 /* Ipsos Issues Monitor: one reading per month – the month's own report
    column, else the earliest reprint read within eleven months of the
@@ -214,20 +215,23 @@ export function buildReadings({ root, issuesFile, pollOf = () => null, rowN, key
       S({ day, date: w.date, house, fmt: "top5", issue: k, p: r.share, n, step: 1 });
     }
   }
-  /* ---- Freshwater Strategy (AFR): up to three; best to manage, Labor / neither / Coalition ---- */
+  /* ---- Freshwater Strategy: printed question forms stay distinct ---- */
   const FW = rd("freshwater-issues.json");
   if (FW) {
-    for (const w of FW.importance.waves) for (const r of w.rows || []) {
-      const k = FW_IMP[r.issue]; if (!k || r.share == null || !w.fieldworkEnd) continue;
-      S({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Freshwater Strategy", fmt: "top3", issue: k, p: r.share, n: w.sample || 1000, step: 1 });
+    for (const [kind, fmt] of [["importance", "top3"], ["firstPriority", "first"]]) {
+      for (const w of FW[kind]?.waves || []) for (const r of w.rows || []) {
+        const k = FW_IMP[r.issue]; if (!k || r.share == null || !w.fieldworkEnd) continue;
+        S({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Freshwater Strategy", fmt, issue: k, p: r.share, n: w.sample || 1000, step: step1(r.share) });
+      }
     }
     for (const w of FW.management.waves) {
       const opts = w.responseOptions || [];
-      const ia = opts.findIndex((o) => /Labor/.test(o)), il = opts.findIndex((o) => /Coalition/.test(o));
+      const ia = opts.findIndex((o) => /Labor/.test(o)), il = opts.findIndex((o) => /Coalition|Liberal/.test(o)), io = opts.findIndex((o) => /One Nation/.test(o));
       if (ia < 0 || il < 0 || !w.fieldworkEnd) continue;
       for (const r of w.rows || []) {
         const k = FW_IMP[r.issue]; if (!k || !r.shares) continue;
-        O({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Freshwater Strategy", issue: k, alp: r.shares[ia], lnp: r.shares[il], onp: null, n: w.sample || 1000, step: 1, onOffered: false });
+        O({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Freshwater Strategy", issue: k, alp: r.shares[ia], lnp: r.shares[il],
+          onp: io >= 0 ? r.shares[io] : null, n: w.sample || 1000, step: Math.min(...r.shares.map(step1)), onOffered: io >= 0 });
       }
     }
   }
