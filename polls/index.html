@@ -1299,6 +1299,16 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   return [p.h,p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase();
 }
+/* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
+   sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
+   sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
+   of the haystack, so "2025" keeps finding the year. A blank sample matches no number. */
+function sampleHit(term,p){
+  if(!/^(\d+|\d{1,3}(,\d{3})+)$/.test(term))return null;
+  const v=Number(term.replace(/,/g,''));
+  return [p.n,p.se].some(x=>x!=null&&x!==''&&Number(x)===v)||(term.includes(',')?false:null);
+}
+const termHit=(term,p,hay)=>sampleHit(term,p)??hay().includes(term);
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
@@ -1478,7 +1488,7 @@ function refTable(e,labels,colCount,colgroup){
 }
 function render(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const rows=all.filter(p=>(!house||p.h===house)&&terms.every(term=>hayOf(p).includes(term)));
+  const rows=all.filter(p=>(!house||p.h===house)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
   rows.sort(comparePollRows);
   document.body.dataset.f=F;
   const lane=LANES();

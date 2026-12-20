@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+/* The /polls/ search box finds a poll by its sample or effective sample, typed
+   bare ("1025") or grouped as the Sample column prints it ("1,025"); owner's
+   call, 20 Dec 2026. A grouped number means a sample and nothing else; a bare
+   one also keeps reaching the rest of the haystack, so a year still works. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import vm from "node:vm";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const start = template.indexOf("function sampleHit("), end = template.indexOf("\n", template.indexOf("const termHit=", start));
+assert.ok(start >= 0 && end > start, "the sample search helpers are findable");
+assert.ok(template.includes("terms.every(term=>termHit(term,p,()=>hayOf(p)))"), "the poll filter asks termHit of every term");
+const ctx = vm.createContext({});
+vm.runInContext(template.slice(start, end) + "\nthis.termHit = termHit;", ctx);
+const hit = (term, p, hay = "") => ctx.termHit(term, p, () => hay);
+
+const poll = { n: 1519, se: 1025 };
+assert.equal(hit("1025", poll), true, "a bare number finds the effective sample");
+assert.equal(hit("1,025", poll), true, "a grouped number finds the effective sample");
+assert.equal(hit("1519", poll), true, "a bare number finds the raw sample");
+assert.equal(hit("1,519", poll), true, "a grouped number finds the raw sample");
+assert.equal(hit("1,025", { n: 1519, se: 11025 }, "eff. 11,025"), false, "a grouped number is never a substring hit");
+assert.equal(hit("1025", { n: 10250 }, "10250"), true, "a bare number still reaches the haystack");
+assert.equal(hit("2025", { n: 1000 }, "2025-05-03 may 2025"), true, "a bare year still finds its polls");
+assert.equal(hit("2025", { n: 1000 }, "2026-05-03"), false);
+assert.equal(hit("1,025", {}), false, "a poll with no sample matches no grouped number");
+assert.equal(hit("1,025", { n: null, se: "" }), false, "blank samples never equal a number");
+assert.equal(hit("1025", { n: null, se: null }, "yougov"), false, "blank samples fall through to the haystack");
+assert.equal(hit("1,02", poll, "eff. 1,025"), true, "a half-typed grouping is not a sample yet, so it searches the haystack as before");
+assert.equal(hit("1,02", { n: 102 }, ""), false, "and never reads as the number its digits spell");
+assert.equal(hit("yougov", poll, "yougov 28 jul"), true, "words search as before");
+assert.equal(hit("1,000", { n: "1000" }), true, "a sample stored as text still compares as a number");
+
+// In the page, against the built data
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
+const hasPrimary = (p) => p.p && Object.keys(p.p).length;
+const target = D.polls.find((p) => hasPrimary(p) && p.se >= 1000) || D.polls.find((p) => hasPrimary(p) && p.n >= 1000);
+assert.ok(target, "the archive holds a poll with a four-figure sample");
+const num = target.se != null && target.se >= 1000 ? target.se : target.n;
+const expected = D.polls.filter((p) => Number(p.n) === num || Number(p.se) === num).map((p) => p.k).sort();
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the poll-search regression");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname), absolute = path.join(ROOT, pathname.endsWith("/") ? pathname + "index.html" : pathname);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+try {
+  const page = await browser.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list tr.poll").length > 5);
+  const search = async (text) => {
+    await page.$eval("#q", (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }, text);
+    await new Promise((r) => setTimeout(r, 400));
+    return page.$$eval("#list tr.poll", (els) => [...new Set(els.map((el) => el.dataset.poll))].sort());
+  };
+  const grouped = num.toLocaleString("en-AU");
+  const byGroup = await search(grouped);
+  assert.ok(byGroup.includes(target.k), `"${grouped}" finds the poll sampled at ${grouped}`);
+  assert.ok(byGroup.every((k) => expected.includes(k)), `"${grouped}" finds only polls sampled at ${grouped}`);
+  assert.deepEqual(await search(String(num)), byGroup, `"${num}" finds the same polls`);
+  assert.ok((await search("2026")).length > expected.length, "a year still finds the term's polls");
+  assert.deepEqual(errors, [], "searching throws nothing");
+} finally {
+  await browser.close();
+  server.close();
+}
+console.log(`poll search by sample: ${num} finds ${target.k}`);
