@@ -6975,7 +6975,7 @@
     },
     {
       "house": "Morgan",
-      "end": "1992-01-04",
+      "end": "1992-01-05",
       "field": "start",
       "value": "1992-01-03"
     },
@@ -13977,45 +13977,33 @@
     },
     {
       "house": "Morgan",
-      "end": "2008-03-30",
+      "end": "2008-04-03",
       "field": "method_url",
       "value": "https://web.archive.org/web/20080408100559id_/http://www.roymorgan.com:80/news/polls/2008/4282/"
     },
     {
       "house": "Morgan",
-      "end": "2008-03-30",
+      "end": "2008-04-03",
       "field": "mode",
       "value": "Telephone"
     },
     {
       "house": "Morgan",
-      "end": "2008-03-30",
+      "end": "2008-04-03",
       "field": "published",
       "value": "2008-04-04"
     },
     {
       "house": "Morgan",
-      "end": "2008-03-30",
+      "end": "2008-04-03",
       "field": "sample",
       "value": 2231
     },
     {
       "house": "Morgan",
-      "end": "2008-03-30",
+      "end": "2008-04-03",
       "field": "start",
       "value": "2008-03-26"
-    },
-    {
-      "house": "Morgan",
-      "end": "2008-04-03",
-      "field": "method_url",
-      "value": "https://web.archive.org/web/20080408100559id_/http://www.roymorgan.com:80/news/polls/2008/4282/"
-    },
-    {
-      "house": "Morgan",
-      "end": "2008-04-03",
-      "field": "published",
-      "value": "2008-04-04"
     },
     {
       "house": "Morgan",
@@ -14823,45 +14811,33 @@
     },
     {
       "house": "Morgan",
-      "end": "2010-10-27",
+      "end": "2010-10-31",
       "field": "method_url",
       "value": "https://web.archive.org/web/20101108092152id_/http://www.roymorgan.com:80/news/polls/2010/4599/"
     },
     {
       "house": "Morgan",
-      "end": "2010-10-27",
+      "end": "2010-10-31",
       "field": "mode",
       "value": "Face-to-face"
     },
     {
       "house": "Morgan",
-      "end": "2010-10-27",
+      "end": "2010-10-31",
       "field": "published",
       "value": "2010-11-05"
     },
     {
       "house": "Morgan",
-      "end": "2010-10-27",
+      "end": "2010-10-31",
       "field": "sample",
       "value": 1804
     },
     {
       "house": "Morgan",
-      "end": "2010-10-27",
+      "end": "2010-10-31",
       "field": "start",
       "value": "2010-10-23"
-    },
-    {
-      "house": "Morgan",
-      "end": "2010-10-31",
-      "field": "method_url",
-      "value": "https://web.archive.org/web/20101108092152id_/http://www.roymorgan.com:80/news/polls/2010/4599/"
-    },
-    {
-      "house": "Morgan",
-      "end": "2010-10-31",
-      "field": "published",
-      "value": "2010-11-05"
     },
     {
       "house": "Morgan",

@@ -24197,17 +24197,6 @@
         "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
-        "date": "1992-01-04",
-        "firm": "Morgan",
-        "lnp": 49,
-        "alp": 35,
-        "grn": null,
-        "onp": null,
-        "oth": 16,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
         "date": "1992-01-05",
         "firm": "Morgan",
         "dateStart": "1992-01-03",
@@ -35104,17 +35093,6 @@
         "tpp_alp": 50
       },
       {
-        "date": "2004-08-07",
-        "firm": "Galaxy",
-        "lnp": 47,
-        "alp": 36,
-        "grn": null,
-        "onp": null,
-        "oth": 17,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
-      },
-      {
         "date": "2004-08-08",
         "firm": "Morgan",
         "lnp": 40,
@@ -35168,17 +35146,6 @@
         "oth": 12,
         "tpp_lnp": 46,
         "tpp_alp": 54
-      },
-      {
-        "date": "2004-08-21",
-        "firm": "Galaxy",
-        "lnp": 43,
-        "alp": 39,
-        "grn": null,
-        "onp": null,
-        "oth": 18,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
       },
       {
         "date": "2004-08-22",
@@ -38288,17 +38255,6 @@
         "tpp_lnp": 36.5,
         "tpp_alp": 63.5,
         "url": "https://www.pollbludger.net/2008/03/28/morgan-635-366/"
-      },
-      {
-        "date": "2008-03-30",
-        "firm": "Morgan",
-        "lnp": 32,
-        "alp": 51,
-        "grn": 7.5,
-        "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 39.5,
-        "tpp_alp": 60.5
       },
       {
         "date": "2008-04-03",
@@ -42567,17 +42523,6 @@
         "url": null,
         "releaseUrl": "https://www.pollbludger.net/2010/10/25/newspoll-52-48-to-coalition/",
         "published": null
-      },
-      {
-        "date": "2010-10-27",
-        "firm": "Morgan",
-        "lnp": 40,
-        "alp": 41,
-        "grn": 12,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
       },
       {
         "date": "2010-10-31",
@@ -49117,27 +49062,18 @@
         "url": "https://essentialvision.com.au/federal-politics-voting-intention-62"
       },
       {
-        "date": "2014-11-26",
-        "firm": "Morgan",
-        "lnp": 39,
-        "alp": 37.5,
-        "grn": 12,
-        "onp": null,
-        "oth": 13.5,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2014/12/02/newspoll-54-46-to-labor-6/"
-      },
-      {
         "date": "2014-11-30",
         "firm": "Morgan",
-        "lnp": 37,
+        "dateStart": "2014-11-22",
+        "lnp": 39,
         "alp": 37.5,
         "grn": 12,
         "onp": null,
         "oth": 11.5,
         "tpp_lnp": 46.5,
-        "tpp_alp": 53.5
+        "tpp_alp": 53.5,
+        "url": "https://www.pollbludger.net/2014/12/02/newspoll-54-46-to-labor-6/",
+        "sourceNote": "Morgan multi-mode poll, 22-30 November 2014. Figures as Roy Morgan's own table prints them (ALP 37.5, L-NP 39, Greens 12, others 11.5; 2PP 53.5-46.5). Formerly two rows, dated 26 and 30 November."
       },
       {
         "date": "2014-11-30",

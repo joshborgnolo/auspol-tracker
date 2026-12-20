@@ -15532,16 +15532,6 @@
       "n": 1745
     },
     {
-      "house": "Roy Morgan",
-      "method": "mixed:face-to-face+SMS+online",
-      "end": "2014-11-26",
-      "base": "D",
-      "alp": 37.5,
-      "lnp": 39,
-      "grn": 12,
-      "oth": 13.5
-    },
-    {
       "house": "Newspoll",
       "method": "phone-live",
       "start": "2014-11-28",
