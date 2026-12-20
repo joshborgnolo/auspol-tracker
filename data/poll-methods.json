@@ -114,5 +114,49 @@
    "tier": "era",
    "url": "https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf"
   }
+ },
+ "waves": {
+  "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_22dddd0076194654a4d06ad4b283e3c8.pdf": {
+   "mode": "Online",
+   "sampling": "Quota sample from an online panel",
+   "weighting": "Multilevel regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://demosau.com/wp-content/uploads/2026/12/DemosAU_Q4_2026_MRP_Methodology.pdf": {
+   "mode": "Online",
+   "sampling": "Online panel",
+   "weighting": "Multilevel regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://demosau.com/wp-content/uploads/2026/10/DemosAU-Report-Aug-Sept-2026-MRP-Model-1.pdf": {
+   "mode": "Online and random device engagement",
+   "sampling": "Online panel (98%) and random device engagement (2%)",
+   "weighting": "Multilevel regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://demosau.com/wp-content/uploads/2026/07/DemosAU-Report-May-July-2026-MRP-Model-.pdf": {
+   "mode": "Online and random device engagement",
+   "sampling": "Online panel (98%) and random device engagement (2%)",
+   "weighting": "Multilevel regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf": {
+   "mode": "Online",
+   "sampling": "Quota sample from an online panel",
+   "weighting": "Multilevel regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://demosau.com/wp-content/uploads/2026/03/DemosAU-Federal-MRP-Model-FebMarch-2026-.pdf": {
+   "mode": "Online",
+   "sampling": "Online panel",
+   "weighting": "Multivariate regression and post-stratification",
+   "tier": "stated"
+  },
+  "https://demosau.com/wp-content/uploads/2025/12/DemosAU-OctNov-Federal-MRP-Report-FINAL-1.pdf": {
+   "mode": "Online",
+   "sampling": "Online panel",
+   "weighting": "Multivariate regression and post-stratification",
+   "tier": "stated"
+  }
  }
 }

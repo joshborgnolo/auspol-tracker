@@ -416,6 +416,28 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     }
     ok(methodFor({ h: "DemosAU" }).includes("ordinary.pdf"), "the ordinary house keeps its methodology fallback");
     ok(methodFor({ h: "Newspoll (pooled)" }).includes("newspoll.pdf"), "a pooled house still shares its base methodology");
+    const dawnData = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "dawn-polls.json"), "utf8"));
+    const builtMethodFor = (p) => vm.runInNewContext(methodSrc + "\nmethodLine(P)", { P: p, esc: String, DATA: dawnData });
+    for (const [h, d, mode, sampling, weighting] of [
+      ["RedBridge/Accent (MRP)", "2026-12-03", "Online", "Quota sample from an online panel", "Multilevel regression and post-stratification"],
+      ["DemosAU (MRP)", "2026-12-02", "Online", "Online panel", "Multilevel regression and post-stratification"],
+      ["DemosAU (MRP)", "2026-09-19", "Online and random device engagement", "Online panel (98%) and random device engagement (2%)", "Multilevel regression and post-stratification"],
+      ["DemosAU (MRP)", "2026-07-11", "Online and random device engagement", "Online panel (98%) and random device engagement (2%)", "Multilevel regression and post-stratification"],
+      ["RedBridge/Accent (MRP)", "2026-05-14", "Online", "Quota sample from an online panel", "Multilevel regression and post-stratification"],
+      ["DemosAU (MRP)", "2026-03-03", "Online", "Online panel", "Multivariate regression and post-stratification"],
+      ["DemosAU (MRP)", "2025-11-11", "Online", "Online panel", "Multivariate regression and post-stratification"],
+    ]) {
+      const wave = dawnData.polls.find((p) => p.h === h && p.d === d);
+      ok(wave, `${h} ${d} is in the emitted polls data`);
+      const url = wave.links.find((l) => l.k === "method" || (l.k === "release" && /with methodology/i.test(l.t))).href;
+      eq(builtMethodFor(wave), `<p>Interview mode: ${mode}. Sampling: ${sampling}. Weighting: ${weighting}. <a href="${url}" target="_blank" rel="noopener noreferrer">methodology ↗︎</a></p>`, `${h} ${d} prints its own stated interview mode, sampling, weighting and methodology link`);
+    }
+    const unresolved = [...dawnData.polls, ...dawnData.conf].filter((p) => {
+      if (!(p.links || []).some((l) => l.k === "method" || (l.k === "release" && /with methodology/i.test(l.t)))) return false;
+      const line = builtMethodFor(p);
+      return /(?:Interview mode|Sampling|Weighting): not stated\./.test(line);
+    }).map((p) => `${p.h} ${p.d}`);
+    eq(unresolved.join(", "), "", "no linked methodology statement is accompanied by an unstated method field");
   }
   ok(noTags(pollHeading({ ...E, se: null, eb: "TBC" })).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
