@@ -2795,7 +2795,9 @@ const directionOnlyPolls = [...auxiliaryWaves.values()].map((w) => {
     ...(meta.published ? { published: meta.published } : {}),
     ...(meta.methodUrl ? { methodUrl: meta.methodUrl } : {}),
     ...(d.sampleEff != null ? { sampleEff: d.sampleEff } : {}),
-    client: CLIENT_BY_HOUSE.get(w.pollster) || "Self-published",
+    // a one-off commissioned by someone other than the house's usual outlet
+    // names its own client on the direction row (Freshwater for GIIA, Aug 2026)
+    client: d.client || CLIENT_BY_HOUSE.get(w.pollster) || "Self-published",
     p: {}, appr: buildAppr(w.date, w.pollster), chg: null,
     ...(d.right != null ? { dir: DIR_BY.get(w.date + "|" + w.pollster) } : {}),
   };

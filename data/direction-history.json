@@ -213,22 +213,6 @@
   {
    "label": "Freshwater Strategy national direction, May 2025; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025)",
    "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
-  },
-  {
-   "label": "Freshwater Strategy national direction, January 2026",
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-18012679.xlsx"
-  },
-  {
-   "label": "Freshwater Strategy national direction, March 2026",
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx"
-  },
-  {
-   "label": "Freshwater Strategy national direction, April 2026",
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-300426.xlsx"
-  },
-  {
-   "label": "Freshwater Strategy national direction, May 2026",
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-150526.xlsx"
   }
  ],
  "waves": [
@@ -9658,58 +9642,6 @@
    "quote": "Figure 11: Satisfied 28.8%; Neutral 15.4%; Dissatisfied 54.8%; Don't know 1.0% by residual. Methodology: 'The survey was conducted online with a large sample of n=4,416 Australians aged 18+ From the 9th –31st July 2025.'",
    "pollster": "McKinnon",
    "source": "McKinnon Index, How satisfied are you with the way Australia is heading?"
-  },
-  {
-   "dateStart": "2026-01-16",
-   "end": "2026-01-18",
-   "pollster": "Freshwater",
-   "right": 33,
-   "wrong": 53,
-   "unsure": 15,
-   "sample": 1050,
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-18012679.xlsx",
-   "source": "Freshwater Strategy national direction, January 2026",
-   "start": "2026-01-16",
-   "label": "2026-01-16 to 2026-01-18"
-  },
-  {
-   "dateStart": "2026-03-27",
-   "end": "2026-03-29",
-   "pollster": "Freshwater",
-   "right": 28,
-   "wrong": 60,
-   "unsure": 12,
-   "sample": 1050,
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx",
-   "source": "Freshwater Strategy national direction, March 2026",
-   "start": "2026-03-27",
-   "label": "2026-03-27 to 2026-03-29"
-  },
-  {
-   "dateStart": "2026-04-28",
-   "end": "2026-04-30",
-   "pollster": "Freshwater",
-   "right": 29,
-   "wrong": 56,
-   "unsure": 15,
-   "sample": 1046,
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-300426.xlsx",
-   "source": "Freshwater Strategy national direction, April 2026",
-   "start": "2026-04-28",
-   "label": "2026-04-28 to 2026-04-30"
-  },
-  {
-   "dateStart": "2026-05-13",
-   "end": "2026-05-15",
-   "pollster": "Freshwater",
-   "right": 27,
-   "wrong": 60,
-   "unsure": 13,
-   "sample": 1384,
-   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-150526.xlsx",
-   "source": "Freshwater Strategy national direction, May 2026",
-   "start": "2026-05-13",
-   "label": "2026-05-13 to 2026-05-15"
   },
   {
    "month": "2026-07",

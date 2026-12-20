@@ -1036,6 +1036,15 @@
       "unsure": 12
     },
     {
+      "date": "2026-01-18",
+      "dateStart": "2026-01-16",
+      "pollster": "Freshwater",
+      "right": 33,
+      "wrong": 53,
+      "unsure": 15,
+      "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-18012679.xlsx"
+    },
+    {
       "date": "2026-01-23",
       "dateStart": "2026-01-20",
       "pollster": "Essential",
@@ -1173,6 +1182,15 @@
       "unsure": 16
     },
     {
+      "date": "2026-03-29",
+      "dateStart": "2026-03-27",
+      "pollster": "Freshwater",
+      "right": 28,
+      "wrong": 60,
+      "unsure": 12,
+      "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx"
+    },
+    {
       "date": "2026-04-05",
       "dateStart": "2026-03-30",
       "pollster": "Roy Morgan",
@@ -1223,6 +1241,15 @@
       "published": "2026-04-29T01:00"
     },
     {
+      "date": "2026-04-30",
+      "dateStart": "2026-04-28",
+      "pollster": "Freshwater",
+      "right": 29,
+      "wrong": 56,
+      "unsure": 15,
+      "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-300426.xlsx"
+    },
+    {
       "date": "2026-05-03",
       "dateStart": "2026-04-27",
       "pollster": "Roy Morgan",
@@ -1237,6 +1264,15 @@
       "right": 25,
       "wrong": 60,
       "unsure": 15
+    },
+    {
+      "date": "2026-05-15",
+      "dateStart": "2026-05-13",
+      "pollster": "Freshwater",
+      "right": 27,
+      "wrong": 60,
+      "unsure": 13,
+      "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-150526.xlsx"
     },
     {
       "date": "2026-05-17",
@@ -1436,6 +1472,7 @@
       "wrong": 55,
       "unsure": 13,
       "sample": 1050,
+      "client": "GIIA",
       "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-GIIA-Freshwater-Strategy-260826.xlsx"
     },
     {

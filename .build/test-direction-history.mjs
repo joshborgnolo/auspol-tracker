@@ -170,7 +170,12 @@ assert.equal(payload.houses["SEC Newgate"]?.length, 28, "all 28 SEC waves reach 
 const secFirst = waves.find((w) => w.pollster === "SEC Newgate" && w.month === "2022-03");
 assert.deepEqual([secFirst.start, secFirst.end, secFirst.sample], ["2022-03-07", "2022-03-11", 1204]);
 assert.equal(waves.find((w) => w.pollster === "Essential" && w.end === "2022-04-19").sampleEff, 971);
-assert.equal(waves.find((w) => w.pollster === "Freshwater" && w.end === "2026-05-15").sample, 1384);
+// Freshwater's 2026 waves are live direction[] rows (each joins its voting-
+// intention poll in the archive table), so none is filed twice in the history.
+assert.ok(!waves.some((w) => w.pollster === "Freshwater" && String(w.end) >= "2026"), "no 2026 Freshwater wave in the history file");
+assert.deepEqual(JSON.parse(fs.readFileSync("data/polls.json", "utf8")).direction
+  .filter((d) => d.pollster === "Freshwater" && d.date >= "2026").map((d) => [d.date, d.right, d.wrong, d.unsure]),
+  [["2026-01-18", 33, 53, 15], ["2026-03-29", 28, 60, 12], ["2026-04-30", 29, 56, 15], ["2026-05-15", 27, 60, 13], ["2026-08-26", 31, 55, 13]]);
 assert.equal(waves.find((w) => w.pollster === "Roy Morgan" && w.end === "2007-05-27").sample, 818);
 const mckinnonRows = payload.houses.McKinnon;
 assert.deepEqual(mckinnonRows.map((p) => [p.ym, p.right, p.wrong, p.samples]), [
