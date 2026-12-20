@@ -479,7 +479,7 @@ try {
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the wider current published subtitle remains generic");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the wide published subtitle names both rivals and respondent-allocated flows");
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   await page.click("#rival");
@@ -501,7 +501,8 @@ try {
   assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor v", "wide screens keep the short contest prefix");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "Coalition", "wide screens keep Coalition without the article");
   assert(await page.$eval(".rival-pick", (e) => e.hidden), "the wide two-contest layout has no rival switch");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated using preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see votes))", "the wide implied subtitle keeps each rival's own flow basis");
+  assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "the wide implied subtitle retains italic votes");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => {
     if (!/^published /.test(e.textContent)) return true;
@@ -660,7 +661,7 @@ try {
     };
   }, prefix);
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
-    const expected = { leaders: ["Leadership ratings (%)", "Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them"], direction: ["National direction (%)", "Share believing Australia is heading in the right or wrong direction, or unsure"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
+    const expected = { leaders: ["Leadership ratings (%)", "Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them"], direction: ["National direction (%)", "Share believing Australia is heading in the right or wrong direction (and the share unsure)"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
     if (expected) {

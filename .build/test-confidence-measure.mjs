@@ -37,7 +37,7 @@ try {
       const control = document.querySelector("#conf-pick"), basis = document.querySelector("#basis-toggle"), c = getComputedStyle(control), b = getComputedStyle(basis);
       return { shown: control.getClientRects().length > 0, tag: control.tagName, role: control.getAttribute("role"), className: control.className,
         label: control.querySelector(".vote-label").textContent, checked: control.getAttribute("aria-checked"), glyph: control.querySelector("span[aria-hidden]").textContent,
-        styles: ["backgroundColor", "borderRadius", "color", "fontFamily", "fontSize", "gap", "minHeight"].map((k) => [c[k], b[k]]),
+        subtitle: document.querySelector("#method-key").textContent, styles: ["backgroundColor", "borderRadius", "color", "fontFamily", "fontSize", "gap", "minHeight"].map((k) => [c[k], b[k]]),
         leadersPick: !document.querySelector("#measure-pick").closest(".measure-pick").hidden, doc: document.documentElement.scrollWidth <= innerWidth };
     });
     assert.ok(layout.shown, `${width}px: the Confidence switch shows`);
@@ -48,6 +48,7 @@ try {
     assert.equal(layout.label, "Consumer confidence", `${width}px: opens on Consumer confidence`);
     assert.equal(layout.checked, "false", `${width}px: Consumer is the switch's off state`);
     assert.equal(layout.glyph, "⇄", `${width}px: carries the same switch glyph`);
+    assert.equal(layout.subtitle, "Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire", `${width}px: uses the requested Confidence subtitle`);
     assert.ok(layout.styles.every(([confidence, basis]) => confidence === basis), `${width}px: matches the Implied/Published visual style`);
     assert.ok(layout.doc, `${width}px: no document overflow`);
     const check = async (kind, houses) => {
