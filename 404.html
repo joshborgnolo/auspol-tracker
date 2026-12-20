@@ -493,8 +493,56 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 @media (max-width:359px){.nf-line{font-size:13px}}
 @media (min-width:900px){.nf-copy{top:44%}}
 </style>
+<style>
+/* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
+   (apt-theme) and set on <html data-theme> by the head script before the first paint */
+.menu-theme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0}
+.menu-theme-l{font:500 14px/1 var(--sans);color:#a9b1d3}
+.menu-theme-g{display:inline-flex;gap:2px;padding:3px;border:1px solid #39416d;border-radius:99px}
+.menu-theme button{font:500 14px/1 var(--sans);letter-spacing:0;color:#c3c8e4;background:none;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-theme button:hover{color:#fff}
+.menu-theme button[aria-pressed=true]{background:#f3f0ff;color:#0b1433}
+.menu-theme button:focus-visible{outline:2px solid #ffb24e;outline-offset:2px}
+/* the links are sized by the screen's height on a phone: leave room for this row */
+@media(max-width:899px){.menu a,.menu .soon{font-size:clamp(18px,min(8.6vw,calc((100vh - 200px)/23.6)),44px)}}
+</style>
+
 </head>
 <body>
+<header class="nav over" id="nav">
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lz)"/><stop offset=".5" style="stop-color:var(--lm)"/><stop offset=".82" style="stop-color:var(--ll)"/><stop offset="1" style="stop-color:var(--lh)"/></linearGradient><radialGradient id="lgH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".8"/><stop offset=".55" stop-color="#ff7a45" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient><radialGradient id="lgC" cx=".5" cy=".46" r=".5"><stop offset="0" stop-color="#ec4426"/><stop offset=".62" stop-color="#d42a22"/><stop offset=".9" stop-color="#b9181c"/><stop offset="1" stop-color="#ff7a2e"/></radialGradient><radialGradient id="lgL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6c22"/><stop offset=".7" stop-color="#ff7a28"/><stop offset=".8" stop-color="#ffa040"/><stop offset=".9" stop-color="#ffb24e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb24e" stop-opacity="0"/></radialGradient><clipPath id="lgK"><circle cx="16" cy="16" r="16"/></clipPath></defs><g clip-path="url(#lgK)"><rect width="32" height="32" fill="url(#lgS)"/><circle cx="9" cy="7" r=".75" fill="#fff" opacity=".85"/><circle cx="21.5" cy="5" r=".55" fill="#fff" opacity=".7"/><circle cx="26" cy="11" r=".45" fill="#fff" opacity=".6"/><circle cx="16" cy="16" r="14" fill="url(#lgH)"/><circle cx="16" cy="16" r="9.8" fill="url(#lgL)"/><circle cx="16" cy="16" r="7" fill="url(#lgC)" stroke="#ff9a3a" stroke-width="1.5"/></g></svg><span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="/#votes">votes</a>
+    <a href="/polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="/#votes">votes</a></li>
+    <li><a href="/polls/">polls</a></li>
+    <li><a href="/vote-switching/">vote switching</a></li>
+    <li><a href="/preference-flows/">preference flows</a></li>
+    <li><a href="/leadership-ratings/">leadership ratings</a></li>
+    <li><a href="/mood/">mood</a></li>
+    <li><a href="/economy/">economy</a></li>
+    <li><a href="/public-opinion/">public opinion</a></li>
+    <li><a href="/aes-trends/">AES trends</a></li>
+    <li><a href="/issues/">issues</a></li>
+    <li><a href="/demographics/">demographics</a></li>
+    <li><a href="/past-cycles/">past cycles</a></li>
+    <li><a href="/poll-disagreement/">poll disagreement</a></li>
+    <li><a href="/polls-vs-results/">polls vs results</a></li>
+    <li><a href="/decidedness/">decidedness</a></li>
+    <li><a href="/electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="/changelog/">changelog</a></li>
+    <li><a href="/downloads/">downloads</a></li>
+    <li><a href="/feedback/">feedback</a></li>
+  </ul>
+</div>
+
 <main>
 <section class="hero" id="top" aria-label="Page not found">
   <i class="snap" aria-hidden="true"></i>
@@ -521,6 +569,103 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 </section>
 </main>
 
+<script>const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
+   plain inline script, just as it does the filter controls. */
+function menuPageShortcuts(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView;
+  const pages = Array.from(menu.querySelectorAll('a[href]'));
+  pages.forEach((a, i) => {
+    const number = String(i + 1);
+    a.setAttribute('aria-keyshortcuts', number);
+    const badge = doc.createElement('span');
+    badge.className = 'menu-page-number';
+    badge.textContent = number;
+    badge.setAttribute('aria-hidden', 'true');
+    a.prepend(badge);
+  });
+  const hint = doc.createElement('p');
+  hint.className = 'menu-shortcut-hint';
+  hint.textContent = "Type a page's number to go there";
+  menu.append(hint);
+
+  let pending = '', timer = null;
+  function clear() {
+    pending = '';
+    win.clearTimeout(timer);
+    timer = null;
+  }
+  function navigate() {
+    const index = Number(pending);
+    clear();
+    if (index > 0 && index <= pages.length) pages[index - 1].click();
+  }
+  win.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { clear(); return; }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat || event.isComposing) return;
+    if (event.target?.isContentEditable || event.target?.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (!/^[0-9]$/.test(event.key) || !pages.length) return;
+    const next = pending + event.key;
+    if (!Number(next) || Number(next) > pages.length) { clear(); return; }
+    event.preventDefault();
+    pending = next;
+    win.clearTimeout(timer);
+    /* Let the first digit become a two-digit page number before navigating. */
+    if (next.length >= String(pages.length).length) navigate();
+    else timer = win.setTimeout(navigate, 600);
+  }, true);
+  win.addEventListener('blur', clear);
+  return clear;
+}
+
+return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+<script>
+(()=>{/* The Dawn menu's colour theme switch. The build turns this into a plain
+   inline script, as it does the page-number shortcuts. "auto" follows the
+   device (the pages' prefers-color-scheme rules); "light" and "dark" set
+   <html data-theme>, which those rules defer to. */
+function menuThemeSwitch(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView, root = doc.documentElement;
+  const read = () => { try { const t = win.localStorage.getItem('apt-theme'); return t === 'light' || t === 'dark' ? t : 'auto'; } catch (e) { return 'auto'; } };
+  const box = doc.createElement('div');
+  box.className = 'menu-theme';
+  const label = doc.createElement('span');
+  label.className = 'menu-theme-l';
+  label.id = 'menu-theme-l';
+  label.textContent = 'Theme';
+  const group = doc.createElement('div');
+  group.className = 'menu-theme-g';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-labelledby', 'menu-theme-l');
+  const buttons = [['auto', 'Auto', "Follow your device's setting"], ['light', 'Light'], ['dark', 'Dark']].map(([value, text, title]) => {
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.dataset.theme = value;
+    b.textContent = text;
+    if (title) b.title = title;
+    b.addEventListener('click', () => set(value, true));
+    group.append(b);
+    return b;
+  });
+  box.append(label, group);
+  const list = menu.querySelector('ul');
+  if (list) list.after(box); else menu.append(box);
+
+  function set(value, keep) {
+    if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;
+    if (keep) { try { if (value === 'auto') win.localStorage.removeItem('apt-theme'); else win.localStorage.setItem('apt-theme', value); } catch (e) {} }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === value)));
+    /* the browser's bar takes the page colour, unless the hero has tinted it */
+    const meta = keep && doc.querySelector('meta[name=theme-color]');
+    if (meta && !root.style.backgroundColor) meta.content = win.getComputedStyle(root).getPropertyValue('--bg').trim() || meta.content;
+  }
+  set(read(), false);
+  /* another tab changed it */
+  win.addEventListener('storage', (e) => { if (e.key === 'apt-theme' || e.key === null) set(read(), false); });
+}
+
+menuThemeSwitch(document.getElementById("menu"));})();
+</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -624,6 +769,95 @@ if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{co
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
+/* ---------- nav, menu, sky setting ---------- */
+const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
+let menuOpen=false,ticking=false;
+addEventListener('pageshow',()=>onScroll());
+function onScroll(){
+  ticking=false;
+  /* at the top the sky's copy is put away: Safari has shown the bar pale over the sunrise, which is the
+     copy out of place and the page's ground showing */
+  root.classList.toggle('attop',scrollY<1);
+  /* past the sunrise the sky's copy goes clear, whatever its slide says: a page that jumps down while it is
+     still building (a poll's link into public opinion) can leave Safari's copy stuck at the top of the sky */
+  root.classList.toggle('sunk',hero.getBoundingClientRect().bottom<=.5);
+  // light lettering while the sky is behind the bar's middle
+  const over=menuOpen||hero.getBoundingClientRect().bottom>nav.offsetHeight-26;
+  /* the status-bar strip turns with the bar, on the same frame: the logo rides the scroll timeline, so the
+     repaint can't cut into a timed entrance, and a delayed tint left a band of sky over a light bar (and
+     repainted the page after the logo had landed, which on iPhone dropped it) */
+  if(over!==nav.classList.contains('over')){nav.classList.toggle('over',over);tintTop(over)}
+  const mid=innerHeight/2;let cur=null;
+  for(const s of secs){const b=s.getBoundingClientRect();if(b.top<=mid&&b.bottom>mid)cur=s.dataset.sec||null}
+  links.forEach(a=>{if(a.dataset.sec===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();tintTop(nav.classList.contains('over'));
+/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then.
+   Only growth counts: the last panel follows the live screen (its height and foot padding move with Safari's
+   toolbar), and restarting the slide on each toolbar move flickered the bar between panels. Its foot padding
+   takes up exactly that movement, so leaving it out of the measure leaves only the content's height. */
+{let tall=0;const lastSec=$('main>section.sec:last-child');
+ const contentTall=()=>{const h=document.body.offsetHeight;if(!lastSec)return h;
+   return h-(lastSec.offsetHeight-lastSec.clientHeight)-(parseFloat(getComputedStyle(lastSec).paddingBottom)||0)};
+ new ResizeObserver(()=>{const h=Math.round(contentTall());if(Math.abs(h-tall)<1)return;tall=h;
+  $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
+/* ?debug=scroll: a live readout of the page's size and the screen's, and a log of each change, for chasing a
+   stutter on a phone. Nothing runs without the flag. */
+if(/[?&]debug=scroll\b/.test(location.search)){
+  const box=document.createElement('div'),pre=document.createElement('pre'),btn=document.createElement('button');
+  box.style.cssText='position:fixed;left:4px;right:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:2147483647;max-height:46vh;overflow:hidden;background:rgba(0,0,0,.78);color:#9f9;font:10px/1.3 ui-monospace,Menlo,monospace;border-radius:6px;padding:4px 6px;pointer-events:none';
+  pre.style.cssText='margin:0;white-space:pre-wrap';
+  btn.textContent='Copy log';btn.style.cssText='position:absolute;top:4px;right:4px;pointer-events:auto;font:11px system-ui;padding:3px 8px;border-radius:4px;border:0;background:#fff;color:#000';
+  box.append(btn,pre);document.body.append(box);
+  const t0=performance.now(),log=[],all=[],last=()=>$('main>section.sec:last-child');
+  const vv=window.visualViewport;
+  const snap=()=>{const l=last(),de=document.documentElement;return{ih:innerHeight,vh:vv?Math.round(vv.height*10)/10:null,vt:vv?Math.round(vv.offsetTop*10)/10:null,
+    sy:Math.round(scrollY*10)/10,sh:de.scrollHeight,max:de.scrollHeight-innerHeight,lt:l?l.offsetTop:null,lh:l?l.offsetHeight:null,
+    pb:l?Math.round(parseFloat(getComputedStyle(l).paddingBottom)*10)/10:null}};
+  const note=m=>{const line=`${((performance.now()-t0)/1000).toFixed(2)} ${m}`;log.push(line);all.push(line);if(log.length>28)log.shift()};
+  let prev=snap(),touching=0,lastY=scrollY,dir=0,still=0,moved=false;
+  note('start '+JSON.stringify(prev));
+  addEventListener('resize',()=>note(`resize ih=${innerHeight}`));
+  if(vv){vv.addEventListener('resize',()=>note(`vv.resize h=${vv.height.toFixed(1)}`))}
+  addEventListener('touchstart',()=>{touching++;note(`touchstart sy=${scrollY.toFixed(1)}`)},{passive:true});
+  addEventListener('touchend',()=>{touching=Math.max(0,touching-1);note(`touchend sy=${scrollY.toFixed(1)}`)},{passive:true});
+  addEventListener('scrollend',()=>note(`scrollend sy=${scrollY.toFixed(1)}`));
+  {const l=last();if(l)new ResizeObserver(()=>note(`RO last h=${l.offsetHeight}`)).observe(l)}
+  new ResizeObserver(()=>note(`RO body h=${document.body.offsetHeight}`)).observe(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==='class'&&m.target===document.documentElement)note(`html.class=${document.documentElement.className}`)}}).observe(document.documentElement,{attributes:true});
+  btn.addEventListener('click',()=>{const txt=all.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Copy failed'})});
+  const tick=()=>{const n=snap(),ch=[];
+    for(const k of ['ih','vh','vt','sh','max','lt','lh','pb'])if(n[k]!==prev[k])ch.push(`${k} ${prev[k]}→${n[k]}`);
+    if(ch.length)note(ch.join(' ')+` sy=${n.sy}`);
+    const dy=scrollY-lastY;
+    if(dy){moved=true;still=0;const d=Math.sign(dy);if(!touching&&dir&&d!==dir)note(`flip ${dir>0?'down→up':'up→down'} sy=${n.sy} max=${n.max}`);dir=d}
+    else if(moved&&++still===10){moved=false;dir=0;const l=last();note(`rest sy=${n.sy} max=${n.max}`+(l?` lastTop=${l.offsetTop} off=${(scrollY-l.offsetTop).toFixed(1)}`:''))}
+    lastY=scrollY;prev=n;
+    pre.textContent=`ih ${n.ih}  vv ${n.vh} (top ${n.vt})  sy ${n.sy}\nscrollH ${n.sh}  max ${n.max}  last top ${n.lt} h ${n.lh} pb ${n.pb}  max−top ${n.lt==null?'':n.max-n.lt}\n`+log.join('\n');
+    requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
+function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
+burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
+addEventListener('keydown',e=>{if(e.key==='Escape'){clearPageNumber();if(menuOpen){closeMenu();burger.focus()}}});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+  e.preventDefault();closeMenu();t.scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+/* a reload reopens the panel it left, by panel rather than pixel, so the snap can't carry it to the next one */
+const panels=[hero,...$$('.sec')],panelAt=()=>{let k=0,b=1/0;panels.forEach((el,i)=>{const d=Math.abs(el.offsetTop-scrollY);if(d<b){b=d;k=i}});return k};
+const PKEY='dawn-panel:'+location.pathname;
+{let k=0;try{k=+sessionStorage.getItem(PKEY)||0}catch(e){}
+ if(!location.hash)scrollTo(0,k>0&&panels[k]?panels[k].offsetTop:0);}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt()))}catch(e){}});
+/* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
+paintNow();
+{const show=()=>root.classList.remove('wait');if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 }
 </script>
 </body>

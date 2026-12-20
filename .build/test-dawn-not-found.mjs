@@ -58,7 +58,13 @@ try {
         skyGradient: getComputedStyle(document.querySelector("#sky")).backgroundImage,
         stars: document.querySelector("#stars canvas").width,
         pages: document.querySelectorAll("main section.hero").length,
-        chrome: !!document.querySelector(".nav, .menu, footer"),
+        navPosition: getComputedStyle(document.querySelector("#nav")).position,
+        navTop: document.querySelector("#nav").getBoundingClientRect().top,
+        mark: document.querySelector("#nav .mk-l").textContent,
+        navLinks: [...document.querySelectorAll("#nav .links a")].map((a) => a.getAttribute("href")),
+        menuHidden: document.querySelector("#menu").hidden,
+        expanded: document.querySelector("#burger").getAttribute("aria-expanded"),
+        footer: !!document.querySelector("footer"),
         themeHead: document.documentElement.dataset.theme || null,
       };
     });
@@ -78,10 +84,39 @@ try {
     assert.equal(actual.attribution.trim(), "Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), lines 429–432.", `${width}px: author, title and line citation`);
     assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
     assert.equal(actual.pages, 1, `${width}px: exactly one sunrise pane`);
-    assert.equal(actual.chrome, false, `${width}px: no legacy menu, footer or navigation leaks in`);
+    assert.equal(actual.navPosition, "fixed", `${width}px: the standard fixed Dawn navbar`);
+    assert.equal(actual.navTop, 0, `${width}px: the navbar is at the top of the sunset pane`);
+    assert.equal(actual.mark, "auspol tracker", `${width}px: the shared wordmark is present`);
+    assert.deepEqual(actual.navLinks, ["/#votes", "/polls/"], `${width}px: the standard votes and polls links`);
+    assert.equal(actual.menuHidden, true, `${width}px: the menu is hidden at rest`);
+    assert.equal(actual.expanded, "false", `${width}px: the burger starts closed`);
+    assert.equal(actual.footer, false, `${width}px: no extra footer pane`);
     assert.match(actual.skyGradient, /gradient/, `${width}px: the Dawn sky is painted behind the text`);
     assert.ok(actual.stars > 0, `${width}px: the Hipparcos star canvas draws`);
     assert.ok(actual.overflow <= 0, `${width}px: no horizontal overflow (${actual.overflow})`);
+    await page.click("#burger");
+    await page.waitForFunction(() => !document.querySelector("#menu").hidden);
+    const opened = await page.evaluate(() => ({
+      expanded: document.querySelector("#burger").getAttribute("aria-expanded"),
+      numbered: document.querySelectorAll("#menu .menu-page-number").length,
+      links: document.querySelectorAll("#menu li a").length,
+      themeButtons: document.querySelectorAll("#menu .menu-theme-g button").length,
+    }));
+    assert.equal(opened.expanded, "true", `${width}px: the burger opens its menu with the correct aria state`);
+    assert.ok(opened.numbered === opened.links && opened.links > 10, `${width}px: every page link gets its keyboard number`);
+    assert.ok(opened.themeButtons >= 2, `${width}px: the shared theme selector is constructed`);
+    await page.click('#menu .menu-theme-g button[data-theme="dark"]');
+    const theme = await page.evaluate(() => ({
+      selected: document.documentElement.dataset.theme,
+      chosen: document.querySelector('#menu .menu-theme-g button[data-theme="dark"]').getAttribute("aria-pressed"),
+      stored: localStorage.getItem("apt-theme"),
+    }));
+    assert.equal(theme.selected, "dark", `${width}px: the shared theme control changes the page theme`);
+    assert.equal(theme.chosen, "true", `${width}px: the menu's Dark button is selected`);
+    assert.equal(theme.stored, "dark", `${width}px: the default theme preference is stored by the existing control`);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.$eval("#menu", (el) => el.hidden), true, `${width}px: Escape closes the menu`);
+    assert.equal(await page.$eval("#burger", (el) => el.getAttribute("aria-expanded")), "false", `${width}px: Escape restores the burger's contracted state`);
     const nf = await page.$eval("meta[name=robots]", (el) => el.content);
     assert.equal(nf, "noindex", `${width}px: the error page must not be indexed`);
     assert.equal(await page.$("link[rel=canonical]"), null, `${width}px: no stand-in content-page canonical`);

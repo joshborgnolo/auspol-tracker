@@ -2324,9 +2324,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(indexed(built), "results: indexed under its own address");
   ok(built.includes(PR[0].errHead) && built.includes('id="errors-table"'), "errors: the screen");
   ok(built.includes(PR[0].head) && PR.every((c) => built.includes(`<option value="${c.year}">`)) && built.includes("function filterSelect"), "primaries: the screen, every election in its menu");
-  /* menus belong on content pages, not the one-pane not-found page */
-  for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t) && t !== "template-404.html"))
-    ok(/href="(\.\.\/|#top)?(polls-vs-results\/)?"[^>]*>polls vs results</.test(fs.readFileSync(path.join(HERE, "dawn", t), "utf8")), `${t}'s menu lists polls vs results`);
+  /* the shared More menu, including the 404's, carries the polls-v-results link */
+  for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t)))
+    ok(/(?:href="#top"|href="(?:\.\.\/|\/)?polls-vs-results\/")[^>]*>polls vs results</.test(fs.readFileSync(path.join(HERE, "dawn", t), "utf8")), `${t}'s menu lists polls vs results`);
 }
 /* decidedness */
 {

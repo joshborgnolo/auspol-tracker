@@ -24,8 +24,43 @@
 @media (max-width:359px){.nf-line{font-size:13px}}
 @media (min-width:900px){.nf-copy{top:44%}}
 </style>
+/*{{THEME_STYLE}}*/
 </head>
 <body>
+<header class="nav over" id="nav">
+  <a class="mark" href="/">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="/#votes">votes</a>
+    <a href="/polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="/#votes">votes</a></li>
+    <li><a href="/polls/">polls</a></li>
+    <li><a href="/vote-switching/">vote switching</a></li>
+    <li><a href="/preference-flows/">preference flows</a></li>
+    <li><a href="/leadership-ratings/">leadership ratings</a></li>
+    <li><a href="/mood/">mood</a></li>
+    <li><a href="/economy/">economy</a></li>
+    <li><a href="/public-opinion/">public opinion</a></li>
+    <li><a href="/aes-trends/">AES trends</a></li>
+    <li><a href="/issues/">issues</a></li>
+    <li><a href="/demographics/">demographics</a></li>
+    <li><a href="/past-cycles/">past cycles</a></li>
+    <li><a href="/poll-disagreement/">poll disagreement</a></li>
+    <li><a href="/polls-vs-results/">polls vs results</a></li>
+    <li><a href="/decidedness/">decidedness</a></li>
+    <li><a href="/electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="/changelog/">changelog</a></li>
+    <li><a href="/downloads/">downloads</a></li>
+    <li><a href="/feedback/">feedback</a></li>
+  </ul>
+</div>
+
 <main>
 <section class="hero" id="top" aria-label="Page not found">
   <i class="snap" aria-hidden="true"></i>
@@ -52,6 +87,7 @@
 </section>
 </main>
 
+/*{{MENU_SCRIPTS}}*/
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -59,6 +95,7 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{SHARED:sky}}*/
+/*{{SHARED:nav}}*/
 }
 </script>
 </body>

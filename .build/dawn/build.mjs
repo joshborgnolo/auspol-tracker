@@ -651,8 +651,18 @@ menuThemeSwitch(document.getElementById("menu"));})();
   let notFound = fs.readFileSync(path.join(HERE, "template-404.html"), "utf8")
     .replace("<!-- THEME_SCRIPT -->", () => themeHeadScript)
     .replace("/*{{SHARED:css}}*/", () => sharedBlock(base, "css"))
+    .replace("/*{{SHARED:logo}}*/", () => sharedBlock(base, "logo"))
     .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
+    .replace("/*{{THEME_STYLE}}*/", () => themeStyle)
+    .replace("/*{{MENU_SCRIPTS}}*/", () => `<script>const clearPageNumber=(()=>{${menuShortcuts}
+return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+<script>
+(()=>{${themeSwitch}
+menuThemeSwitch(document.getElementById("menu"));})();
+</script>`)
     .replace("/*{{SHARED:sky}}*/", () => sharedBlock(base, "sky"))
+    .replace("/*{{SHARED:nav}}*/", () => sharedBlock(base, "nav"))
     .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
     .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font);
   const left404 = notFound.match(/\{\{[A-Za-z]+\}\}/);
