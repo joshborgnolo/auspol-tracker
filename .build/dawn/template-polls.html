@@ -947,7 +947,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
    then Ipsos, then Nine's Resolve); the same firm with a new method is a new entry. On All, each entry carries the
    years it polled and, where it renamed, the name it went by until when.
    `of` is every name string the rows file the series under, spellings included; `was` says the former name and the
-   last year it was used. Lineage checked 20 Dec 2026 (task notes in the project's files):
+   last year it was used. `brand` marks a brand run by several firms in turn: its name strings are not searched as
+   aliases, since "Newspoll-YouGov" on a Pyxis wave would make a search for YouGov find it. Lineage checked 20 Dec 2026 (task notes in the project's files):
    - Galaxy Research was bought by YouGov in December 2017 and traded as YouGov Galaxy (Research Live, 12 Dec 2017).
      YouGov's own online polls (Fifty Acres 2017, self-published from 2023) are another method: their own entry.
    - ACNielsen and Nielsen are one company; the Fairfax poll was still titled ACNielsen in its August 2010 tables.
@@ -960,7 +961,7 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
 const SERIES=[
   {name:'Roy Morgan',of:['Morgan','Roy Morgan','Morgan Gallup']},
   {name:'Roy Morgan (second series)',of:['Morgan (second series)']},
-  {name:'Newspoll',of:['Newspoll','Newspoll-YouGov']},
+  {name:'Newspoll',of:['Newspoll','Newspoll-YouGov'],brand:true},
   {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','2017']},
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
   {name:'YouGov Galaxy exit poll',of:['YouGov-Galaxy Exit']},
@@ -1014,7 +1015,8 @@ function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
-  return [p.h,series.name,...series.of,runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
+  return [p.h,series.name,...(series.brand?[]:series.of),runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
