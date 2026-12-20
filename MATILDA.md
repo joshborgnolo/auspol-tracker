@@ -2,14 +2,15 @@
 
 Australian federal polling tracker PLUS its Victorian-jurisdiction sibling
 `/vic/`. Dawn (`.build/dawn/`) is the canonical root site; the React tracker
-under `/old/` is the legacy view. `index.html`, Dawn's generated page
-directories, `old/index.html` and its tab pages are GENERATED build
+under `/old/` is the legacy view. `index.html`, `404.html`, Dawn's generated
+page directories, `old/index.html` and its tab pages are GENERATED build
 artifacts — never hand-edit any of them.
 
 ## Layout
 
 - `.build/dawn/` — the required root-site renderer. `build.mjs` writes the
-  root `index.html` and its `PAGE_DESC` page family; `copy.mjs` writes the
+  root `index.html`, its `PAGE_DESC` page family, and the `noindex` 404 page
+  (not in the sitemap or the old shell's `SHELL_PAGES`); `copy.mjs` writes the
   data-derived heads; `gen-data.mjs` §13 supplies its required assets. The
   shared `site-card.json` supplies share-card metadata, so Dawn never scrapes
   `/old/` to build its own head. A Dawn data or render failure stops the

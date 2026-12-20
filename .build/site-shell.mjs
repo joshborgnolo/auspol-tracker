@@ -88,9 +88,9 @@ export const ROOT = path.resolve(HERE, "..");
    archives/index.html left that set on 2026-10-24 when it became the
    archives' own hub page (archivesTab's first entry), not a redirect –
    and rejoined it the same day when the hub moved to /provenance/ as the
-   renamed "Provenance" page and archives/ reverted to a stub. */
+   renamed "Provenance" page and archives/ reverted to a stub. The root 404
+   is Dawn's own page, not one of these shell satellites. */
 export const SHELL_PAGES = [
-  { file: "404.html" },                                     // GitHub Pages' not-found page
   { file: "prediction/index.html" },                        // written by .build/refresh-prediction.mjs
   { file: "atlas/index.html" },
   { file: "lef-success/index.html" },                       // hand-maintained: bonham-lef-track-record.mjs written up (renamed from /LEF-performance/ 2026-10-23; a redirect stub sits at the old path)

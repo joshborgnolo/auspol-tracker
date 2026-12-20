@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import os from "node:os";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".ico": "image/x-icon" };
+const VERSE = [
+  "How small, of all that human hearts endure,",
+  "That part which laws or kings can cause or cure!",
+  "Still to ourselves in every place consign’d,",
+  "Our own felicity we make or find",
+];
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const file = path.join(ROOT, pathname === "/a-link-that-does-not-exist/" ? "404.html" : pathname);
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    res.writeHead(404, { "content-type": "text/plain" }); res.end("missing"); return;
+  }
+  res.writeHead(pathname === "/a-link-that-does-not-exist/" ? 404 : 200, { "content-type": MIME[path.extname(file)] || "application/octet-stream" });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+const origin = `http://127.0.0.1:${port}`;
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+const errors = [];
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", (e) => errors.push(String(e)));
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+    await page.setViewport({ width, height, deviceScaleFactor: 1 });
+    const response = await page.goto(`${origin}/a-link-that-does-not-exist/`, { waitUntil: "domcontentloaded" });
+    assert.equal(response.status(), 404, `${width}px: a faulty link really is a 404, not a redirect or a 200`);
+    await page.waitForSelector(".nf-copy h1");
+    await page.waitForFunction(() => getComputedStyle(document.body).visibility === "visible");
+    await page.waitForFunction(() => document.querySelector("#sky").style.getPropertyValue("--ty") && document.querySelector("#stars canvas")?.width > 0);
+    const actual = await page.evaluate(() => {
+      const text = (sel) => document.querySelector(sel).textContent;
+      const h1 = document.querySelector("h1"), hero = h1.getBoundingClientRect(), style = getComputedStyle(h1);
+      return {
+        title: h1.textContent,
+        h1Font: style.fontFamily, h1Weight: style.fontWeight, h1Size: parseFloat(style.fontSize),
+        h1Left: hero.left, h1Top: hero.top, textAlign: style.textAlign,
+        copyLeft: document.querySelector(".nf-copy").getBoundingClientRect().left,
+        verse: [...document.querySelectorAll(".nf-line")].map((el) => {
+          const r = document.createRange(); r.selectNodeContents(el);
+          return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length };
+        }),
+        attribution: text(".nf-credit"),
+        citationStyle: getComputedStyle(document.querySelector(".nf-credit cite")).fontStyle,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        skyGradient: getComputedStyle(document.querySelector("#sky")).backgroundImage,
+        stars: document.querySelector("#stars canvas").width,
+        pages: document.querySelectorAll("main section.hero").length,
+        chrome: !!document.querySelector(".nav, .menu, footer"),
+        themeHead: document.documentElement.dataset.theme || null,
+      };
+    });
+    assert.equal(actual.title, "Nothing’s here…", `${width}px: heading text`);
+    assert.ok(actual.h1Font.includes("Georgia"), `${width}px: the same Georgia hero-face as Primaries, not a fallback sans`);
+    assert.equal(actual.h1Weight, "400", `${width}px: Primaries' weight`);
+    assert.ok(actual.h1Size >= 30 && actual.h1Size <= 52, `${width}px: the shared hero heading scale, not the browser's default h1 styling`);
+    assert.equal(actual.h1Left, actual.copyLeft, `${width}px: heading starts at the page's left content edge`);
+    assert.ok(actual.h1Top > height * 0.12 && actual.h1Top < height * 0.48, `${width}px: upper-central heading, not pushed to an edge (${actual.h1Top})`);
+    assert.equal(actual.textAlign, "left", `${width}px: left-aligned copy`);
+    assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
+    assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
+    actual.verse.forEach((line, i) => {
+      assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
+      if (i) assert.ok(line.top > actual.verse[i - 1].top, `${width}px: verse ${i + 1} follows its predecessor`);
+    });
+    assert.equal(actual.attribution.trim(), "Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), lines 429–432.", `${width}px: author, title and line citation`);
+    assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
+    assert.equal(actual.pages, 1, `${width}px: exactly one sunrise pane`);
+    assert.equal(actual.chrome, false, `${width}px: no legacy menu, footer or navigation leaks in`);
+    assert.match(actual.skyGradient, /gradient/, `${width}px: the Dawn sky is painted behind the text`);
+    assert.ok(actual.stars > 0, `${width}px: the Hipparcos star canvas draws`);
+    assert.ok(actual.overflow <= 0, `${width}px: no horizontal overflow (${actual.overflow})`);
+    const nf = await page.$eval("meta[name=robots]", (el) => el.content);
+    assert.equal(nf, "noindex", `${width}px: the error page must not be indexed`);
+    assert.equal(await page.$("link[rel=canonical]"), null, `${width}px: no stand-in content-page canonical`);
+    assert.equal(await page.$$eval('script[src*="gtm.js?id="]', (els) => els.length), 1, `${width}px: exactly one Google container script`);
+    assert.equal(await page.evaluate(() => typeof window.gtag), "function", `${width}px: exactly one Google-tag initialiser`);
+  }
+  await page.evaluate(() => localStorage.setItem("apt-theme", "dark"));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark", "the established Dawn theme preference is respected without adding a menu");
+  assert.deepEqual(errors, [], "no browser errors while painting the 404's sky");
+  console.log("PASS: Dawn 404 — real 404 status, shared sunrise, Georgia hero and four intact verses at 320, 390, 768 and 1440px");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

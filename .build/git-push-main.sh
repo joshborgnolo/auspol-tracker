@@ -347,7 +347,8 @@ freshness_sync() {
 # Since 1 Dec 2026 the root index.html is the new site's front page (its other
 # pages are staged by stage_dataset), and the tracker as it was lives in old/.
 # The stubs at the addresses it left (allpolls/ and the rest) never move.
-SITE_FILES=(index.html feed.xml sitemap.xml robots.txt vic/index.html
+# 404.html joined the generated root-site files with Dawn's not-found page.
+SITE_FILES=(index.html 404.html feed.xml sitemap.xml robots.txt vic/index.html
   old/index.html old/cycles/index.html old/allpolls/index.html old/allpolls/retro/index.html old/info/index.html
   old/retro/index.html old/cycles/retro/index.html old/info/retro/index.html
   old/disagreement/index.html old/leans/index.html old/flows/index.html
@@ -448,7 +449,7 @@ refresh_site() {
 # build from the one-off stores, and the essential updater's one-offs sidecar
 # (same day) is the first wrapper lane that can move it on a quiet slot — a
 # commit that missed it left the tree dirty for the next launchd slot.
-SITE_PAGE_DIRS="index.html polls/ next/ leadership-ratings/ mood/ public-opinion/ issues/ demographics/ past-cycles/ poll-disagreement/ polls-vs-results/ decidedness/ electoral-map/ feedback/ downloads/ aes-trends/ vote-switching/ preference-flows/ economy/ changelog/"
+SITE_PAGE_DIRS="index.html 404.html polls/ next/ leadership-ratings/ mood/ public-opinion/ issues/ demographics/ past-cycles/ poll-disagreement/ polls-vs-results/ decidedness/ electoral-map/ feedback/ downloads/ aes-trends/ vote-switching/ preference-flows/ economy/ changelog/"
 GEN_DATASET=".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js .build/newtracker/assets/cycle-source.json .build/newtracker/assets/oneoffs-source.json"
 stage_dataset() {
   # shellcheck disable=SC2086 # three fixed paths, split on purpose

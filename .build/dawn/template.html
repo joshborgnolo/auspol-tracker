@@ -125,7 +125,7 @@ main>section.sec:last-child{--ext:0px}
 @supports (animation-timeline:scroll()){.tsky{animation-name:twin;animation-duration:1ms;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root block);animation-range:0px 8192px}}
 .grain{position:absolute;inset:0;z-index:1;pointer-events:none;background-repeat:repeat;background-size:128px 128px;opacity:.22}
 .now{position:absolute;z-index:2;left:var(--col);right:max(18px,env(safe-area-inset-right));top:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px));max-width:none;width:calc(100% - var(--col) - max(18px,env(safe-area-inset-right)));color:#f6f4ff;cursor:auto;text-shadow:0 1px 12px rgb(4 10 40/.38)}
-.now h2{font:400 clamp(30px,min(8.8vw,5.2vh),52px)/1.04 var(--serif);letter-spacing:-.018em;margin:0}
+.now :is(h1,h2){font:400 clamp(30px,min(8.8vw,5.2vh),52px)/1.04 var(--serif);letter-spacing:-.018em;margin:0}
 .now-d{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgb(238 238 255/.82);max-width:44ch}
 .now-mode{margin-top:6px}
 /* the whiskers' flip: it names what they show now, and ⇄ says a press swaps to the other reading (the main site's .rd-pl-flip) */

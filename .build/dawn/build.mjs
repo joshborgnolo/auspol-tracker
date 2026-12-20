@@ -646,6 +646,18 @@ menuThemeSwitch(document.getElementById("menu"));})();
       lastYear: (P) => P.readings.pub.cycles[0].year },
     markup: { stats: (P) => resultsMarkup(P).stats, primaryHead: (P) => P.primaries[0].headHtml, errorHead: (P) => P.primaries[0].errHeadHtml,
       caveat: () => CAVEAT.map((t) => "<p>" + esc(t) + "</p>").join(""), yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
+  /* the host's 404: one sunrise, with no content-page URL, index entry or legacy chrome */
+  const notFoundFile = path.join(out, "404.html");
+  let notFound = fs.readFileSync(path.join(HERE, "template-404.html"), "utf8")
+    .replace("<!-- THEME_SCRIPT -->", () => themeHeadScript)
+    .replace("/*{{SHARED:css}}*/", () => sharedBlock(base, "css"))
+    .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
+    .replace("/*{{SHARED:sky}}*/", () => sharedBlock(base, "sky"))
+    .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
+    .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font);
+  const left404 = notFound.match(/\{\{[A-Za-z]+\}\}/);
+  if (left404) throw new Error("dawn: template-404.html placeholder left unfilled: " + left404[0]);
+  write(notFoundFile, notFound, ensureGoogleTag(notFound));
   /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under
      a sunrise of its findings. Its script and data are sidecars of this page's own, hashed */
   let opinionFile = null;
@@ -682,7 +694,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, notFound: notFoundFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

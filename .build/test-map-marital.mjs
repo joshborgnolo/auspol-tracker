@@ -20,7 +20,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
 
-const ROOT = process.cwd(), PORT = 8982, checks = [];
+const ROOT = process.cwd(), checks = [];
 const check = (name, cond) => { assert.ok(cond, name); checks.push(name); console.log("PASS", name); };
 
 const server = http.createServer((req, res) => {
@@ -31,7 +31,8 @@ const server = http.createServer((req, res) => {
     fs.createReadStream(file).pipe(res);
   } catch { res.statusCode = 404; res.end(); }
 });
-await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
 
 let browser;
 try {
