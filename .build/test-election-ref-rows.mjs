@@ -14,7 +14,8 @@ const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
 const cycles = ctx.window.AUSPOL.cycles, source = read(path.join(assets, "cycle-source.json"));
 const elections = read(path.join(ROOT, "data", "polls.json")).elections, ph = read(path.join(ROOT, "data", "primary-history.json"));
-const refs = electionRefs(source, cycles, ph);
+const turnout = read(path.join(ROOT, "data", "election-turnout.json"));
+const refs = electionRefs(source, cycles, ph, turnout);
 const years = cycles.map((c) => c.year).sort((a, b) => a - b), current = cycles.find((c) => c.current).year;
 
 /* every past term gets the election that closed it, labelled as the cycle menu labels the term */
@@ -53,4 +54,30 @@ assert.match(page, /"electionRefs":\{/, "the polls page carries the reference ro
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
 assert.match(page, /<tr class="ref-row">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
+/* informal and turnout: every past term's election carries both, and each figure agrees with the committed copy
+   of the source data/election-turnout.json names for it */
+for (const [open, r] of Object.entries(refs)) {
+  assert.ok(typeof r.informal === "number" && typeof r.turnout === "number", `${r.year}: informal and turnout`);
+  assert.ok(r.informal > 0 && r.informal < 10 && r.turnout > 85 && r.turnout < 100, `${r.year}: plausible shares`);
+}
+const summary = fs.readFileSync(path.join(ROOT, ".build", "aec-informal-src", "aec-informality-summary.html"), "utf8");
+const house = summary.match(/<table[\s\S]*?<\/table>/g)[1], aecInf = {};
+for (const row of house.match(/<tr[\s\S]*?<\/tr>/g)) {
+  const cells = [...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  const y = /^(\d{4})/.exec(cells[0] || "");
+  if (y && cells.at(-1)) aecInf[y[1]] = Number(cells.at(-1));
+}
+const ih = read(path.join(ROOT, "data", "informal-history.json")).fed, ihm = Object.fromEntries(ih.years.map((y, i) => [y, ih.inf[i]]));
+for (const [y, t] of Object.entries(turnout.elections)) {
+  if (t.informalSource === "aec-summary") assert.equal(t.informal, aecInf[y], `${y}: informal is the AEC page's`);
+  if (t.informalSource === "aph-handbook") assert.equal(t.informal, ihm[y], `${y}: informal is the APH handbook's`);
+  assert.ok(turnout._sources[t.informalSource] && turnout._sources[t.turnoutSource], `${y}: both sources named`);
+}
+for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-results.json")).elections)) {
+  const v = Object.values(divs), cast = v.reduce((a, d) => a + d.totalVote, 0), enrol = v.reduce((a, d) => a + d.enrolment, 0);
+  assert.equal(Math.round(10000 * cast / enrol) / 100, turnout.elections[y].turnout, `${y}: turnout recomposes from the AEC statistics pack`);
+}
+assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
+assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
+assert.match(page, /% informal'\+\(e\.turnout!=null\?' \('\+e\.turnout\.toFixed\(1\)\+'% turnout\)'/, "the row reads x% informal (y% turnout)");
 console.log("election reference rows: ok");

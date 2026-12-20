@@ -12,7 +12,7 @@
    effect or trend reads it. */
 const round1 = (v) => Math.round(v * 10) / 10;
 
-export function electionRefs(cycleSource, cycles, primaryHistory) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -39,6 +39,8 @@ export function electionRefs(cycleSource, cycles, primaryHistory) {
     out[open] = {
       date: e.date, year: close, p, folded,
       tpp: e.tpp_alp ?? null,
+      /* the House's informal share and turnout (data/election-turnout.json, the AEC's figures); absent, not guessed */
+      ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     };
   }

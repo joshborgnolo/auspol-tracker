@@ -1,0 +1,209 @@
+{
+ "_comment": "House of Representatives informal vote (informal / (formal + informal), %) and turnout ((formal + informal) / enrolment, %) at each federal election from 1940, national. Read by the polls page's election result row (.build/dawn/election-refs.mjs). Checked by .build/test-election-ref-rows.mjs against the committed copies named below.",
+ "_sources": {
+  "aec-turnout": "AEC, 'Voter turnout' (https://www.aec.gov.au/elections/federal_elections/voter-turnout.htm, updated 7 Nov 2023, read 20 Dec 2026): House of Representatives column, 1940-2022. 1993/1996/1998 recompose from data/division-results.json (AEC statistics pack) to 2dp.",
+  "tally-2025": "AEC Tally Room, 2025 federal election: HouseTurnoutByState-31496 (National: enrolment 18,091,591, votes 16,409,748, 90.70%) and HouseInformalByState-31496 (National: informal 919,512 of 16,409,748, 5.60%), both updated 10 Jun 2025, read 20 Dec 2026.",
+  "aec-summary": "AEC, 'Informality (%) House of Representatives and Senate' (https://www.aec.gov.au/Voting/Informal_Voting/summary.htm, updated 24 Aug 2022), House table Total column, 1977-2022; committed copy .build/aec-informal-src/aec-informality-summary.html. 1983 includes missing and discarded ballots (the page's note).",
+  "aph-handbook": "Parliamentary Library election handbook appendix 'Informal votes: House of Representatives', 1940-1975, via data/informal-history.json (committed copy .build/aec-informal-src/aph-informal-house.htm). The AEC prints no national House informal share before 1977."
+ },
+ "elections": {
+  "1940": {
+   "informal": 2.6,
+   "turnout": 94.8,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1943": {
+   "informal": 2.9,
+   "turnout": 96.29,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1946": {
+   "informal": 2.5,
+   "turnout": 93.95,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1949": {
+   "informal": 2.0,
+   "turnout": 95.94,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1951": {
+   "informal": 1.9,
+   "turnout": 95.97,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1954": {
+   "informal": 1.3,
+   "turnout": 96.05,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1955": {
+   "informal": 2.9,
+   "turnout": 95.0,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1958": {
+   "informal": 2.9,
+   "turnout": 95.44,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1961": {
+   "informal": 2.6,
+   "turnout": 95.22,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1963": {
+   "informal": 1.8,
+   "turnout": 95.71,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1966": {
+   "informal": 3.1,
+   "turnout": 95.13,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1969": {
+   "informal": 2.5,
+   "turnout": 94.97,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1972": {
+   "informal": 2.2,
+   "turnout": 95.38,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1974": {
+   "informal": 1.9,
+   "turnout": 95.4,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1975": {
+   "informal": 1.9,
+   "turnout": 95.39,
+   "informalSource": "aph-handbook",
+   "turnoutSource": "aec-turnout"
+  },
+  "1977": {
+   "informal": 2.5,
+   "turnout": 95.08,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1980": {
+   "informal": 2.5,
+   "turnout": 94.35,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1983": {
+   "informal": 2.1,
+   "turnout": 94.64,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1984": {
+   "informal": 6.3,
+   "turnout": 94.19,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1987": {
+   "informal": 4.9,
+   "turnout": 93.84,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1990": {
+   "informal": 3.2,
+   "turnout": 95.31,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1993": {
+   "informal": 3.0,
+   "turnout": 95.75,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1996": {
+   "informal": 3.2,
+   "turnout": 95.77,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "1998": {
+   "informal": 3.8,
+   "turnout": 94.99,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2001": {
+   "informal": 4.8,
+   "turnout": 94.85,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2004": {
+   "informal": 5.2,
+   "turnout": 94.32,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2007": {
+   "informal": 4.0,
+   "turnout": 94.76,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2010": {
+   "informal": 5.6,
+   "turnout": 93.22,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2013": {
+   "informal": 5.9,
+   "turnout": 93.23,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2016": {
+   "informal": 5.0,
+   "turnout": 91.01,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2019": {
+   "informal": 5.5,
+   "turnout": 91.89,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2022": {
+   "informal": 5.1,
+   "turnout": 89.82,
+   "informalSource": "aec-summary",
+   "turnoutSource": "aec-turnout"
+  },
+  "2025": {
+   "informal": 5.6,
+   "turnout": 90.7,
+   "informalSource": "tally-2025",
+   "turnoutSource": "tally-2025"
+  }
+ }
+}
