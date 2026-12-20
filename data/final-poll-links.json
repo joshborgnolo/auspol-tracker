@@ -572,14 +572,16 @@
     {
       "year": 1998,
       "firm": "Roy Morgan (second series)",
-      "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
-      "title": "Face-to-Face Morgan Poll Most Accurate",
+      "url": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html",
+      "title": "ALP In Front For Seventh Consecutive Week But Support Falls",
       "publisher": "Roy Morgan Research",
-      "published": "1998-10-05",
+      "published": "1998-10-02",
       "fieldStart": "1998-09-26",
       "fieldEnd": "1998-09-27",
-      "corroboration": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
-      "evidence": "Finding 3134's table gives the face-to-face Morgan Poll of 26/27 September as L-NP 39, ALP 42.5, Australian Democrats 5.5, One Nation 7, the Greens 3, others 3; the text gives two-party 48–52. Finding 3133 prints the same figures for 26/27 September. Neither gives its sample size or undecided share.",
+      "und": 5,
+      "n": 1100,
+      "corroboration": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+      "evidence": "Finding 3131, the poll's own release, has 1,100 electors interviewed face to face on 26/27 September: L-NP 39, ALP 42.5, Australian Democrats 5.5, One Nation 7, the Greens 3, others 3, and two-party 48–52. It says 5% were undecided on voting intention, but not whether they were left out or shared out. Finding 3134 calls it the final face-to-face Morgan Poll and prints the same figures.",
       "sourceNote": "The Age of 5 October 1998 (p. 48) prints “Morgan (interview)” as Coalition 37.5, Labor 46.5, two-party 44.5/55.5, with no dates. Those are the figures of Morgan's 19–20 September poll, so it is not a later final; the row once filed from it is in data/morgan-f2f-quarantine.json."
     },
     {

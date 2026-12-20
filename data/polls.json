@@ -31160,7 +31160,9 @@
         "onp": 9.5,
         "oth": 7,
         "tpp_lnp": 46.5,
-        "tpp_alp": 54.5
+        "tpp_alp": 53.5,
+        "sourceNote": "Roy Morgan's later tables print Labor's two-party share as 54.5, which would add to 101 with the Coalition's 46.5. Its release of 11 September 1998 gives 53.5.",
+        "url": "https://web.archive.org/web/20000826222248id_/http://www.roymorgan.com:80/polls/1998/3122/index.html"
       },
       {
         "date": "1998-09-06",
@@ -31329,6 +31331,18 @@
         "tpp_lnp": 49.5,
         "tpp_alp": 50.5,
         "sourceNote": "Figures from the Age's 5 Oct 1998 'Tipping the outcome' table of final polls (ARS Bulletin: Coalition 40, Labor 39, two-party 49.5/50.5); Others set so the row sums to 100."
+      },
+      {
+        "date": "1998-10-01",
+        "firm": "Morgan",
+        "lnp": 40.5,
+        "alp": 40.5,
+        "grn": 2.5,
+        "onp": 7,
+        "oth": 9.5,
+        "tpp_lnp": 49.5,
+        "tpp_alp": 50.5,
+        "url": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html"
       },
       {
         "date": "1998-10-01",

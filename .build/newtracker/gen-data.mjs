@@ -11750,6 +11750,9 @@ const CYC_REPORT_LINKS = (() => {
         if (p.firm === "Quadrant" && p.date === "1998-10-01") {
           add(c.src, p.firm, p.date, "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf", "The Courier-Mail, 1 October 1998 — Quadrant Research poll", "The Courier-Mail");
         }
+        if (p.firm === "Morgan" && p.date === "1998-10-01") {
+          add(c.src, p.firm, p.date, "https://auspoltracker.com/data/historical-polls/newsbank/australian/Morgan_Australian_1998-10-05_page-11.pdf", "The Australian, 5 October 1998 — Pollsters close to the mark", "The Australian");
+        }
       }
     } catch {}
   }

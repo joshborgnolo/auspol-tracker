@@ -43,6 +43,11 @@
      identifiably too: RM's printed row (Ind 8.5, OtherParties 14.5) does not
      sum to RM's own "Total Others" 32.0; the tracker's split (onp 6 / ind
      14.5, undec 6) comes from the release text and sums to 100.
+   - 1998-09-06 TPP: RM's tables print ALP 54.5 beside L-NP 46.5 (101); the poll's own
+     release (Finding 3122) prints 53.5/46.5 -> tracker 53.5
+   - 1998-10-01: the telephone poll of 30 September-1 October 1998 (Finding 3131) is in
+     none of RM's tables; the tracker files it. The table rows of 1998-10-01 marked
+     election=1 are an early election count, not this poll
 
    Known source quirks kept verbatim (each also warned/noted at runtime):
    - TPP rows not summing to 100: 1996-06-22, 1996-10-10, 1998-09-06 (all 101,

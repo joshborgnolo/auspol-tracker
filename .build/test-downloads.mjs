@@ -223,10 +223,13 @@ assert.ok(!parallel.some((r) => r.end === "1998-10-03" && r.alp === "46.5"), "th
 
 const methods = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-methods.json"), "utf8")).polls;
 const canon = { "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre" };
+const finalEnds = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-links.json"), "utf8")).polls.map((l) => [l.year + "|" + l.firm, l.fieldEnd]));
 const finalRow = ({ year, firm }) => {
   const method = methods.find((m) => m.year === year && m.firm === firm), stored = firm === "Roy Morgan (second series)" ? "Morgan (second series)" : firm;
-  // the final poll is the last of the house's rows citing it: era rules can cite the same page earlier
-  return rows.findLast((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] === firm || r.house === pollsterLabel(stored, r.end)) && r.method_url === method?.methodUrl);
+  const cites = rows.filter((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] === firm || r.house === pollsterLabel(stored, r.end)) && r.method_url === method?.methodUrl);
+  // one release can cover two of a house's polls (Morgan, 2 October 1998): its own last day picks the final out;
+  // else it is the last row citing the page, since era rules can cite the same page earlier
+  return cites.find((r) => r.end === finalEnds.get(year + "|" + firm)) || cites.at(-1);
 };
 for (const method of methods) {
   const row = finalRow(method);

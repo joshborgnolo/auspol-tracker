@@ -15093,6 +15093,36 @@
     },
     {
       "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "method_url",
+      "value": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "published",
+      "value": "1998-10-02"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "sample",
+      "value": 1524
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "start",
+      "value": "1998-09-30"
+    },
+    {
+      "house": "Morgan",
       "end": "1998-10-18",
       "field": "method_url",
       "value": "https://web.archive.org/web/20010212055222id_/http://www.roymorgan.com.au:80/polls/trend/vote96__.html"
@@ -21221,13 +21251,25 @@
       "house": "Morgan (second series)",
       "end": "1998-09-27",
       "field": "method_url",
-      "value": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html"
+      "value": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html"
     },
     {
       "house": "Morgan (second series)",
       "end": "1998-09-27",
       "field": "mode",
       "value": "Face-to-face"
+    },
+    {
+      "house": "Morgan (second series)",
+      "end": "1998-09-27",
+      "field": "published",
+      "value": "1998-10-02"
+    },
+    {
+      "house": "Morgan (second series)",
+      "end": "1998-09-27",
+      "field": "sample",
+      "value": 1100
     },
     {
       "house": "Morgan (second series)",

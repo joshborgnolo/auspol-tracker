@@ -766,9 +766,13 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
-      "evidence": "Finding 3134 (5 October 1998) calls this “the final face-to-face Morgan Poll taken the weekend before the election”, 26–27 September: Coalition 39, Labor 42.5, two-party 48–52. No sample size or selection design is given. Morgan’s later polls, of 30 September–1 October and 3 October, were by telephone.",
+      "methodUrl": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html",
+      "evidence": "Finding 3131 (2 October 1998): interviewed “face-to-face on September 26/27, 1998 with an Australia-wide cross-section of 1,100 electors”. Finding 3134 (5 October) calls it “the final face-to-face Morgan Poll taken the weekend before the election”. No selection design is given. Morgan’s later polls, of 30 September–1 October and 3 October, were by telephone.",
       "sources": [
+        {
+          "url": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html",
+          "label": "Morgan Finding 3131, 2 Oct 1998 (the poll’s own release)"
+        },
         {
           "url": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
           "label": "Morgan Finding 3134, 5 Oct 1998"

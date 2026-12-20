@@ -93,6 +93,26 @@ console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2
   assert.deepEqual([last98.date, last98.lnp, last98.alp, last98.tpp_alp], ["1998-09-27", 39, 42.5, 52]);
   const q1998 = quarantine.find((q) => q.row.date === "1998-10-03");
   assert.deepEqual([q1998.why, q1998.filedMorgan.date, q1998.row.alp - q1998.filedMorgan.alp, q1998.evidence.length], ["copy", "1998-09-20", 0, 4]);
+  /* Finding 3133 (3 October 1998) tables Morgan's polls of the campaign: every one is filed as it prints them. Two had gone wrong.
+     The telephone poll of 30 September-1 October was missing, because none of Morgan's later tables list it, and Labor's
+     two-party share for 5-6 September was 54.5, the later tables' misprint: it adds to 101 with the Coalition's 46.5.
+     The polls' own releases, Findings 3131 and 3122, print the same figures as 3133 */
+  const finding3133 = [   // L-NP, ALP, Greens, One Nation, Democrats + others, two-party L-NP, two-party ALP
+    ["1998-08-16", 37, 43.5, 2, 10, 4 + 3.5, 45.5, 54.5], ["1998-08-23", 35.5, 43, 2.5, 11, 4.5 + 3.5, 45.5, 54.5], ["1998-08-30", 37, 42, 3, 9, 4.5 + 4.5, 44.5, 55.5],
+    ["1998-09-06", 37.5, 43, 3, 9.5, 3.5 + 3.5, 46.5, 53.5], ["1998-09-13", 38.5, 44.5, 1.5, 8.5, 4 + 3, 45, 55], ["1998-09-20", 37.5, 46.5, 2.5, 7, 4.5 + 2, 44.5, 55.5],
+    ["1998-09-27", 39, 42.5, 3, 7, 5.5 + 3, 48, 52], ["1998-10-01", 40.5, 40.5, 2.5, 7, 7.5 + 2, 49.5, 50.5], ["1998-10-03", 41, 40.5, 3, 6.5, 6.5 + 2.5, 50, 50]];
+  for (const [date, ...want] of finding3133) {
+    const filed = canonical.cyclePolls["1998"].filter((p) => /^Morgan/.test(p.firm) && p.date === date);
+    assert.equal(filed.length, 1, `Morgan ${date}: filed once`);
+    assert.deepEqual(["lnp", "alp", "grn", "onp", "oth", "tpp_lnp", "tpp_alp"].map((k) => filed[0][k]), want, `Morgan ${date}: as Finding 3133 prints it`);
+    assert.equal(want.slice(0, 5).reduce((s, v) => s + v, 0), 100, `Morgan ${date}: the release's shares add to 100`);
+    assert.equal(want[5] + want[6], 100, `Morgan ${date}: and so does its two-party pair`);
+  }
+  const facts98 = (house, end) => Object.fromEntries(JSON.parse(readFileSync("data/poll-wave-facts.json", "utf8")).waves.filter((w) => w.house === house && w.end === end).map((w) => [w.field, w.value]));
+  const url98 = (date) => canonical.cyclePolls["1998"].find((p) => p.firm === "Morgan" && p.date === date).url;
+  assert.match(url98("1998-09-06"), /\/1998\/3122\//); assert.match(url98("1998-10-01"), /\/1998\/3131\//);
+  assert.deepEqual(facts98("Morgan", "1998-10-01"), { start: "1998-09-30", mode: "Telephone", sample: 1524, published: "1998-10-02", method_url: url98("1998-10-01") });
+  assert.deepEqual(facts98("Morgan (second series)", "1998-09-27"), { start: "1998-09-26", mode: "Face-to-face", sample: 1100, published: "1998-10-02", method_url: url98("1998-10-01") }, "the same release covers both polls");
   const q2001 = quarantine.find((q) => q.bucket === "2001" && q.row.date === "2001-11-04");
   assert.equal(q2001.filedMorgan.lnp, 38.5, "2001 final: the filed Morgan row is Finding 3467's L-NP 38.5; the upstream F2F 42.5 is the held-out one");
   assert.equal(q2001.row.lnp, 42.5);
