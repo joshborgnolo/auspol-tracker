@@ -13100,19 +13100,19 @@ if (!JUR) writeAtomic(GROUP_HIST_ASSET, JSON.stringify(GROUP_HIST));
 /* the issues' long view (§7hm ISSUES_HIST): the lazily fetched issues-history sidecar */
 if (!JUR) writeAtomic(ISSUES_HIST_ASSET, JSON.stringify(ISSUES_HIST));
 
-/* ---- 13. the /dawn/ trial design's data (federal) ----------------------
-   A trial design for the site (.build/dawn/, built by build.mjs into
-   /dawn/, linked from nowhere) reads the models week by week: the five
-   primaries with their 95% bands and each week's ranking, Labor's
+/* ---- 13. Dawn's canonical front-page data (federal) --------------------
+   The root site's renderer (.build/dawn/) reads the models week by week:
+   the five primaries with their 95% bands and each week's ranking, Labor's
    two-party vote against each rival (implied, and the published pair),
    each poll that counts, the marked events, and the past terms for its
    time window. The weekly points are drawn apart from every figure above
    (primary-model.mjs drawsAt: the same settings and the same number of
    draws per component, their own seed), so nothing the site prints moves;
    the last week is the site's figure for today, from the fit's own draws.
-   A failure here is reported and leaves the page on its last good data. */
+   Every Dawn asset is required: a failure stops the build, never retaining
+   the previous primary site's data as if the refresh had succeeded. */
 const DAWN_ASSET = path.join(OUT_DIR, "dawn-data.json"), DAWN_HIST_ASSET = path.join(OUT_DIR, "dawn-hist.json"), DAWN_GROUPS_ASSET = path.join(OUT_DIR, "dawn-groups.json"), DAWN_POLLS_ASSET = path.join(OUT_DIR, "dawn-polls.json"); const DAWN_NEXT_ASSET = path.join(OUT_DIR, "dawn-next.json");
-/* a poll's address on the /dawn/polls/ page: its house and its fieldwork's last day (unique, as validate.mjs keeps them) */
+/* a poll's address on the site's polls page: its house and its fieldwork's last day (unique, as validate.mjs keeps them) */
 const dawnKey = (q) => q.pollster.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + q.released;
 if (!JUR && PRIMM && TPM) {
   try {
@@ -13423,7 +13423,7 @@ if (!JUR && PRIMM && TPM) {
     writeAtomic(DAWN_POLLS_ASSET, JSON.stringify(pollsPage));
     console.log(`dawn: ${weeks.length} weeks, ${polls.length} polls in ${((Date.now() - tW) / 1000).toFixed(1)}s`);
   } catch (e) {
-    console.error("dawn data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn front-page and poll data failed: " + (e && e.message ? e.message : e));
   }
 }
 /* The leadership ratings page (/dawn/leadership-ratings/): the leader model's
@@ -13621,7 +13621,7 @@ if (!JUR && LDM && leaderModel) {
     }));
     console.log(`dawn leaders: ${series.length} leaders this term over ${W} weeks, ${history.length} past runs, ${polls.length} + ${past.length} readings; favourability ${favSeries.length} lines from ${Math.floor(favFirstX)}, ${favPolls.length} + ${favPast.length}; preferred PM ${pairs.length} pairings, ${ppmPolls.length} + ${ppmPast.length}`);
   } catch (e) {
-    console.error("dawn leaders data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn leadership data failed: " + (e && e.message ? e.message : e));
   }
 }
 /* The mood page (/dawn/mood/): the national-direction model (§5m) week by
@@ -13703,7 +13703,7 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
     }));
     console.log(`dawn mood: ${weeks.length} weeks, ${polls.length} + ${pastPolls.length} direction readings, ${tDots.length} trust readings`);
   } catch (e) {
-    console.error("dawn mood data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn mood data failed: " + (e && e.message ? e.message : e));
   }
 }
 /* The past cycles page (/dawn/past-cycles/): every term week by week up to
@@ -13841,7 +13841,7 @@ if (!JUR && LDM && PRIMM && TPM) {
     writeAtomic(DAWN_CYCLES_ASSET, JSON.stringify({ v: 2, asOf: LATEST_ISO, election: { date: ELECTION.date }, months: monthsIn, days: at, tppRival: rivalNow === "alp_on" ? "onp" : "lnp", terms, tail }));
     console.log(`dawn cycles: ${terms.length} terms, ${NOWD} days in (${monthsIn} months), ${at.length} weekly points${WK ? "" : ", past votes read from monthly figures"}`);
   } catch (e) {
-    console.error("dawn cycles data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn past-cycles data failed: " + (e && e.message ? e.message : e));
   }
 }
 /* The next-polls page: the cadence table the site's projection walks (np-project.js runs in the
@@ -13867,7 +13867,7 @@ if (!JUR) {
     writeAtomic(DAWN_NEXT_ASSET, JSON.stringify(nextPage));
     console.log(`dawn next: ${nextPage.pollCadence.length} houses on a pattern, ${subCadence.length} sub-series`);
   } catch (e) {
-    console.error("dawn next data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn next-poll data failed: " + (e && e.message ? e.message : e));
   }
 }
 
@@ -13974,6 +13974,6 @@ if (!JUR && SWM && onSources) {
     }));
     console.log(`dawn switching: ${months.length} months, ${polls.length} tables (${polls.filter((p) => p.k).length} on the polls page)`);
   } catch (e) {
-    console.error("dawn switching data: skipped –", e && e.stack ? e.stack : e);
+    throw new Error("Dawn vote-switching data failed: " + (e && e.message ? e.message : e));
   }
 }

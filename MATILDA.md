@@ -1,31 +1,41 @@
 # auspol-tracker — repo orientation for Matilda
 
-Single-file Australian federal polling tracker PLUS its Victorian-jurisdiction
-sibling `/vic/` (same build — see the THE SECOND JURISDICTION bullet below).
-`index.html` (~14.7k lines) is a GENERATED build artifact — never hand-edit it.
+Australian federal polling tracker PLUS its Victorian-jurisdiction sibling
+`/vic/`. Dawn (`.build/dawn/`) is the canonical root site; the React tracker
+under `/old/` is the legacy view. `index.html`, Dawn's generated page
+directories, `old/index.html` and its tab pages are GENERATED build
+artifacts — never hand-edit any of them.
 
 ## Layout
 
-- `.build/newtracker/` — the build system:
-  - `template.html` — page shell (CSS, copy, `<!--STATIC_SUMMARY-->` /
+- `.build/dawn/` — the required root-site renderer. `build.mjs` writes the
+  root `index.html` and its `PAGE_DESC` page family; `copy.mjs` writes the
+  data-derived heads; `gen-data.mjs` §13 supplies its required assets. The
+  shared `site-card.json` supplies share-card metadata, so Dawn never scrapes
+  `/old/` to build its own head. A Dawn data or render failure stops the
+  normal federal build rather than retaining a stale primary site.
+- `.build/newtracker/` — the shared data pipeline and legacy `/old/` renderer:
+  - `template.html` — legacy page shell (CSS, copy, `<!--STATIC_SUMMARY-->` /
     `<!--SCRIPTS-->` markers)
-  - `gen-data.mjs` — data pipeline: aggregation estimator lives inline
-    (~lines 100–300)
+  - `gen-data.mjs` — data pipeline shared by both federal renderers:
+    aggregation estimator lives inline (~lines 100–300)
   - `build.mjs` — builder; rebuild with `node .build/newtracker/build.mjs`.
-    Its `.transpile-cache/` (babel transform cache, gitignored) is pruned at
-    init by age (14d) AND by a 64 MiB byte cap (LRU) — added 2026-10-15 after
-    ~60MB/day churn took it to 307MB in five days; steady state is the cap
-    plus a single build's fresh writes (test-transpile-cache-cap.mjs)
+    It generates the shared data, writes `/old/` and shared site outputs, then
+    requires the Dawn root build. Its `.transpile-cache/` (babel transform
+    cache, gitignored) is pruned at init by age (14d) AND by a 64 MiB byte cap
+    (LRU) — added 2026-10-15 after ~60MB/day churn took it to 307MB in five
+    days; steady state is the cap plus a single build's fresh writes
+    (test-transpile-cache-cap.mjs)
   - `validate.mjs` — validation: `node .build/newtracker/validate.mjs`
     (errors are repeated after the documented-exceptions block — CI keeps
     log tails, where ~270 exception lines had pushed ERRORS out of view)
   - `render-card.mjs` — og:share card redraw (needs `puppeteer-core` +
     `CHROME` env)
-- THE FOUR TAB PAGES — the main page's tabs are real documents, not just
-  views: build.mjs "5a tab pages" block (~:1271) emits `cycles/index.html`,
-  `allpolls/index.html`, `info/index.html` beside root `index.html` (Now
-  stays the root), each with its own title, meta description, og:url,
-  canonical and static `buildTabSummary` article plus
+- THE FOUR TAB PAGES — the legacy `/old/` view's tabs are real documents, not
+  just views: build.mjs "5a tab pages" block emits `old/cycles/index.html`,
+  `old/allpolls/index.html`, `old/info/index.html` beside `old/index.html`
+  (Now stays that view's root), each with its own title, meta description,
+  og:url, canonical and static `buildTabSummary` article plus
   `window.AP_INITIAL_TAB` so the client opens straight into the named tab;
   tab clicks are instant client-side swaps (no fetch). Client routing
   lives in the 73de0c58 asset (TAB_BASE / tabToPath / pathToTab /
@@ -572,7 +582,8 @@ relevant one before touching an area. Most load-bearing:
 
 ## Rules
 
-1. Never hand-edit `index.html` — edit sources, rebuild, review the diff.
+1. Never hand-edit the canonical Dawn root, the `/old/` view, or their
+   generated page directories — edit sources, rebuild, review the diff.
 2. Run `node .build/newtracker/validate.mjs` before committing data changes.
 3. Never weaken extractor guard checks.
 4. Pollster copy/methodology text often lives in 2–4 places that must move

@@ -1,16 +1,17 @@
 import { issuesMarkup, issueHeads } from "./issues.mjs";
 import { demographicsMarkup, movingMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
 import { GRP_HEADS, grpName } from "./group-labels.mjs";
-/* The site's front pages, written at the root (the owner's "auspol.html"
-   mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
-   the design before it moved to /old/), wired to the site's own data.
+/* The canonical site's front pages, written at the root (the owner's
+   "auspol.html" mock-up, Nov 2026: trialled as /dawn/, the main site since
+   1 Dec 2026, when the design before it moved to /old/).
 
    Four screens: the primaries (the mock-up's sunrise, as drawn), the primary
    vote week by week, Labor's two-party vote week by week, and where
    preferences flow. Its data is gen-data §13 (assets/dawn-data.json, and the
    past terms in dawn-hist.json, fetched when a window first reaches behind
-   this term). newtracker/build.mjs calls buildDawn after the federal page;
-   `node .build/dawn/build.mjs` rebuilds the page alone from the last data.
+   this term). newtracker/build.mjs generates the shared data and metadata,
+   then requires this renderer to succeed. `node .build/dawn/build.mjs` uses
+   the last generated assets directly; it never needs /old/'s HTML.
 
    The template keeps the mock-up's markup, styles and scripts; its words
    come from copy.mjs, which writes every head by rule. */
@@ -224,17 +225,14 @@ export const PAGE_DESC = {
   economy: "Australia's economy in charts: confidence, prices, wages, housing, tax, spending, debt and population.",
   changelog: "What has moved auspol tracker's estimates, entry by entry.",
 };
-/* the head every page shares: its own address and words, with the share card the build drew
-   (read off /old/'s head, which stamps it) and the feed */
-export function headMeta(html, dir, root) {
+/* the head every page shares: its own address and words, the share card the
+   shared build stamps, and the feed */
+export function headMeta(html, dir, card = null) {
   const site = "https://auspoltracker.com/", url = site + (dir ? dir + "/" : "");
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "auspol tracker";
   const desc = PAGE_DESC[dir];
   if (!desc) throw new Error("dawn: no description for the page at /" + dir);
-  let built = "";
-  try { built = fs.readFileSync(path.join(root, "old", "index.html"), "utf8"); } catch { /* a scratch root: no card */ }
-  const card = (built.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
-  const alt = (built.match(/<meta property="og:image:alt" content="([^"]*)">/) || [])[1];
+  const image = card?.url, alt = card?.alt;
   return [
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${url}">`,
@@ -244,8 +242,8 @@ export function headMeta(html, dir, root) {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${url}">`,
-    ...(card ? [`<meta property="og:image" content="${card}">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
-      `<meta property="og:image:alt" content="${alt || ""}">`, `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${card}">`] : []),
+    ...(image ? [`<meta property="og:image" content="${image}">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:alt" content="${alt || ""}">`, `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${image}">`] : []),
     ...(dir ? [] : [`<meta name="google-site-verification" content="sUMvJK3smMtuRAQNZiu9yW3FPS5rD4XI_eod7Dc6k5g">`]),
     `<link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="${site}feed.xml">`,
     `<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">`,
@@ -255,14 +253,16 @@ export function headMeta(html, dir, root) {
 }
 
 export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
-                            keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
+                            card, keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
+  const cardPath = path.join(assets, "site-card.json");
+  const sharedCard = card ?? (fs.existsSync(cardPath) ? JSON.parse(fs.readFileSync(cardPath, "utf8")) : null);
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
   const themeSwitch = fs.readFileSync(path.join(HERE, "theme-toggle.mjs"), "utf8").replace(/^export const .*\n/gm, "").replaceAll("export function", "function");
   const themeStyle = `<style>\n${fs.readFileSync(path.join(HERE, "theme-toggle.css"), "utf8")}</style>\n`;
   let ticker = "";   // dawn/ticker.<hash>.js, once it is written
   const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
   const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
-    ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), root)) : content);
+    ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), sharedCard)) : content);
   const write = (file, raw, content = withHead(file, raw)) => {
     const output = typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
       ? content.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => (ticker ? tickerStyle : "") + themeStyle + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>

@@ -1,5 +1,6 @@
-/* build.mjs – build index.html from source.
-   One command, reproducible from the repo alone:
+/* build.mjs – shared data generation, the legacy /old/ renderer, then the
+   required Dawn renderer for the canonical root site. One command,
+   reproducible from the repo alone:
        node .build/newtracker/build.mjs
 
    What changed vs the old pack.mjs: that script read the OUTPUT file, swapped a
@@ -114,10 +115,12 @@ if (!VIC && !process.env.BUILD_OUT && generated.DEMOGRAPHIC_LOSS_RANKINGS) {
   writeAtomic(path.join(ROOT, "data", "demographic-loss-rankings.md"), demographicLossRankingsMarkdown(rankings));
 }
 /* gen-data's whole job is these files. Everything downstream of this
-   line reads them by name, so if either is missing or empty the diagnosis
+   line reads them by name, so if one is missing or empty the diagnosis
    belongs here, not in a readFileSync ENOENT two hundred lines later. */
 for (const rel of ["9f09dca2-bd46-49a8-8ae1-51847608cf92.js", "cycle-source.json",
-                   ...(VIC ? [] : ["oneoffs-source.json", "group-history.json", "issues-history.json"])]) {
+                   ...(VIC ? [] : ["oneoffs-source.json", "group-history.json", "issues-history.json",
+                                   "dawn-data.json", "dawn-hist.json", "dawn-groups.json", "dawn-polls.json",
+                                   "dawn-leaders.json", "dawn-mood.json", "dawn-cycles.json", "dawn-next.json", "dawn-switching.json"])]) {
   const exists = fs.existsSync(DA(rel));
   if (!exists || fs.statSync(DA(rel)).size === 0) {
     console.error(`\n.build/newtracker/${"assets/" + rel} is ${exists ? "empty" : "missing"} after gen-data – build stopped`);
@@ -1689,6 +1692,7 @@ const cardUrl = `${SITE_URL}assets/auspol-card.png?v=${(cardStamp || dataStamp) 
 const cl = cardContest();
 const cardAlt = cardStamp && cardStamp !== dataStamp && cardFigsDrawn
   ? cardAltOf(cardFigsDrawn, cardStamp) : cardAltOf(cardFigs(cl));
+if (!VIC) writeAtomic(DA("site-card.json"), JSON.stringify({ url: cardUrl, alt: cardAlt }) + "\n");
 /* SERP + social description. It opens with the site's name because Google
    rewrites a snippet that doesn't match the query: on a search for "auspol
    tracker" it skipped the old tagline-first description and quoted the
@@ -2573,19 +2577,15 @@ writeAtomic(path.join(ROOT, "sitemap.xml"), sitemapXml);
 writeAtomic(path.join(ROOT, "robots.txt"),
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
 
-/* ---- 5d. /dawn/ – the trial design, on this build's data ---------------
-   .build/dawn/build.mjs: a page linked from nowhere. A failure there is
-   reported and never stops the site's own build. Federal only: the vic
-   build's GEN_OUT carries no dawn-*.json. git-push-main.sh's stage_dataset
-   stages what this writes, so every refresh commit carries it. */
+/* ---- 5d. Dawn – the required federal front pages -----------------------
+   The root index and its page family are the deploy contract, not an optional
+   view: a failure here stops the build and the data writer's commit. The
+   legacy page above lives at /old/. Vic carries only its own generated data;
+   BUILD_OUT is the old page's isolated build path, used by its tests. */
 if (!process.env.BUILD_OUT && !VIC) {
-  try {
-    const { buildDawn } = await import("../dawn/build.mjs");
-    const r = buildDawn({ root: ROOT, assets: GEN_OUT, keep: sweepKeep, write: (f, s) => writeAtomic(f, s) });
-    console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks`);
-  } catch (e) {
-    console.error("dawn: not built –", e && e.message ? e.message : e);
-  }
+  const { buildDawn } = await import("../dawn/build.mjs");
+  const r = buildDawn({ root: ROOT, assets: GEN_OUT, card: { url: cardUrl, alt: cardAlt }, keep: sweepKeep, write: (f, s) => writeAtomic(f, s) });
+  console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks`);
 }
 
 /* ---- 6. report --------------------------------------------------------- */

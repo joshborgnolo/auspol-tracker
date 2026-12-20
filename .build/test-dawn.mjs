@@ -1,4 +1,4 @@
-/* test-dawn.mjs – the front pages, trialled as /dawn/ (.build/dawn/, gen-data §13).
+/* test-dawn.mjs – the canonical root site's pages (.build/dawn/, gen-data §13).
    1. its data ends on the site's own figures: the last week's primaries are
       latest.primary, and the two-party lines end on the site's implied lines;
    2. every branch of the copy rules (copy.mjs) on mutated data, so a head
@@ -55,6 +55,19 @@ const ok = (c, m) => { assert.ok(c, m); n++; };
 const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
 const near = (a, b, tol, m) => { assert.ok(Math.abs(a - b) <= tol, `${m}: ${a} v ${b}`); n++; };
 const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
+
+/* Dawn is the required root build, not an optional alternate view */
+{
+  const coordinator = fs.readFileSync(path.join(HERE, "newtracker", "build.mjs"), "utf8");
+  const generator = fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8");
+  const required = [["dawn-data", "front-page and poll"], ["dawn-hist", "front-page and poll"], ["dawn-groups", "front-page and poll"], ["dawn-polls", "front-page and poll"],
+                    ["dawn-leaders", "leadership"], ["dawn-mood", "mood"], ["dawn-cycles", "past-cycles"], ["dawn-next", "next-poll"], ["dawn-switching", "vote-switching"]];
+  for (const [name, section] of required) {
+    ok(coordinator.includes(`"${name}.json"`), `${name} is checked after data generation`);
+    ok(generator.includes(`throw new Error("Dawn ${section} data failed: `), `${section} data fails the build instead of staying stale`);
+  }
+  ok(coordinator.includes("card: { url: cardUrl, alt: cardAlt }"), "the shared card reaches Dawn directly, not through the legacy document");
+}
 
 /* demographics' comparison sentences name every party in its Dawn colour */
 {
@@ -572,8 +585,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "assets", "fonts", font), path.join(tmp, "assets", "fonts", font));
   fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
   if (fs.existsSync(path.join(ROOT, "data", "np-report.md"))) fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
-  const r = buildDawn({ root: tmp, assets: A });
+  const generated = path.join(tmp, "generated");
+  fs.mkdirSync(generated);
+  for (const f of fs.readdirSync(A)) if (f !== "site-card.json" && fs.statSync(path.join(A, f)).isFile()) fs.symlinkSync(path.join(A, f), path.join(generated, f));
+  const sourceCard = path.join(A, "site-card.json"), beforeCard = fs.existsSync(sourceCard) ? fs.readFileSync(sourceCard, "utf8") : null;
+  const card = { url: "https://auspoltracker.com/assets/auspol-card.png?v=dawn-primary-test", alt: "Dawn shared-card fixture" };
+  fs.writeFileSync(path.join(generated, "site-card.json"), JSON.stringify(card));
+  const r = buildDawn({ root: tmp, assets: generated });
+  eq(beforeCard === null || fs.readFileSync(sourceCard, "utf8"), beforeCard, "the scratch card fixture never writes through to the shared assets");
   const html = fs.readFileSync(r.file, "utf8");
+  eq(r.file, path.join(tmp, "index.html"), "Dawn is the scratch root's own front page");
+  ok(!fs.existsSync(path.join(tmp, "old")), "the complete root build needs no /old/ document or directory");
+  eq((html.match(/<meta property="og:image" content="([^"]+)">/) || [])[1], card.url, "the root head reads the shared card URL");
+  eq((html.match(/<meta property="og:image:alt" content="([^"]*)">/) || [])[1], card.alt, "and the same card's alt text");
   ok(!/\{\{[A-Za-z]+\}\}|\/\*\{\{STARS\}\}\*\//.test(html), "every placeholder filled");
   ok(fs.existsSync(path.join(tmp, r.hist)), "the past terms' sidecar is beside the page");
   ok(html.includes(`href="${r.hist}"`), "and the page names it");

@@ -1,19 +1,21 @@
 ---
 name: auspol-build-pipeline
-description: auspol-tracker repo — index.html is a generated artifact; all site changes go through .build/newtracker (template.html, build.mjs, gen-data.mjs, hashed asset JS) and a rebuild, never hand-edits to index.html.
+description: auspol-tracker repo — Dawn renders the canonical root site through .build/dawn; .build/newtracker supplies shared data and the /old/ legacy view. All generated HTML comes from a source rebuild, never hand-edits.
 source: auto-skill
 extracted_at: '2026-08-29T05:47:29.402Z'
 ---
 
 # auspol-tracker build pipeline (repo: "4. auspol")
 
-`index.html` (~14.7k lines, self-contained single-file site) is a **build artifact — NEVER hand-edit it**. Change sources, rebuild, review the diff.
+`index.html` is Dawn's canonical root page; `/old/` is the legacy React view. Both are **build artifacts — NEVER hand-edit them**, nor Dawn's generated page directories or the legacy tab pages. Change sources, rebuild, review the diff.
 
-## Layout (all under `.build/newtracker/`)
+## Layout
 
-- `template.html` — page shell: CSS, inline copy, and markers the build replaces. Key markers: `<!--STATIC_SUMMARY-->` (reader-mode/no-JS article), `<!--SCRIPTS-->`.
-- `build.mjs` — builder. `buildStaticSummary()` generates the editorial article; `grab(name)` parses `const NAME = <json>;` lines out of the generated dataset. Rebuild: `node .build/newtracker/build.mjs`. Extra `<head>` tags (og:, twitter:card, `google-site-verification`, theme-color, canonical, RSS alternate) are **injected by build.mjs itself** — a `html.replace` on the template's `<meta property="og:type" content="website">` line; new head metas go in that replacement string, not template.html. `feed.xml` is also written by build.mjs (the §5b wave-merge block) — see the **auspol-rss-feed** skill before touching it.
-- `gen-data.mjs` — data pipeline. Dataset objects used by template/build code:
+- `.build/dawn/` — the required canonical renderer for `/` and its `PAGE_DESC` page family. `build.mjs` reads the shared generated assets and `site-card.json`; it does not read `/old/` HTML. `copy.mjs` supplies the data-derived heads. `node .build/dawn/build.mjs` re-renders from the latest generated assets without independently regenerating their data.
+- `.build/newtracker/` — the shared data pipeline plus the legacy renderer:
+- `template.html` — `/old/` page shell: CSS, inline copy, and markers the build replaces. Key markers: `<!--STATIC_SUMMARY-->` (reader-mode/no-JS article), `<!--SCRIPTS-->`.
+- `build.mjs` — shared build coordinator and `/old/` builder. `buildStaticSummary()` generates the legacy editorial article; `grab(name)` parses `const NAME = <json>;` lines out of the generated dataset. Rebuild everything federal with `node .build/newtracker/build.mjs`: it generates data, builds `/old/` and shared outputs, then requires Dawn's root build. Extra legacy `<head>` tags (og:, twitter:card, `google-site-verification`, theme-color, canonical, RSS alternate) are **injected by build.mjs itself** — a `html.replace` on the template's `<meta property="og:type" content="website">` line; new legacy head metas go in that replacement string, not template.html. Dawn's heads live in `.build/dawn/build.mjs` and use its shared card metadata instead. `feed.xml` is also written by build.mjs (the §5b wave-merge block) — see the **auspol-rss-feed** skill before touching it.
+- `gen-data.mjs` — data pipeline shared by both renderers; its §13 Dawn assets are required, never stale-after-error fallbacks. Dataset objects used by template/build code:
   - `latest` (~line 963–981): `updatedISO, updated, nextElectionDue, pollsTracked, housesTracked, alp2pp, lnp2pp, alp2ppCi95, alp2ppNEff, changeSe/Ci95/Sig, method:{windowDays, halfLifeDays, shrinkK, nPolls}`.
     `nextElectionDue` (~line 980) is a **hardcoded string, not data-derived** (edit by hand). **Casing is split by consumer** (lesson 2026-08-29, after commits f0e6b29 → 4ca753b → c44eb38 flip-flopped): the datum is capitalised ("By 20 May 2028") because the masthead meta-v renders it standalone after the "Next election" label, while `build.mjs` `buildStaticSummary()` lowercases the first character at its mid-sentence use site (`L.nextElectionDue[0].toLowerCase() + L.nextElectionDue.slice(1)` — "Next election due by 20 May 2028."). Don't "fix" the case by editing the datum alone — check both consumers. Copy changes here need a rebuild to land in the `9f09dca2` data bundle + index.html.
   - `accuracy` (~1109–1128): `windowDays, cycles:[{year, err, absErr}], firms, meanAbs, worstCycle`

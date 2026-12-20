@@ -1,4 +1,4 @@
-/* The /dawn/ trial design's words, written by rule from its data (gen-data
+/* The canonical root site's words, written by rule from its data (gen-data
    §13, assets/dawn-data.json). Every claim of a move, a lead or an order
    clears its own margin first, as the site's heads do; anything that does
    not is said to be level or much the same. build.mjs (this folder) fills
