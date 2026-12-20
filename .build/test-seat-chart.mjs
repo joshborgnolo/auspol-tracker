@@ -17,7 +17,7 @@ assert.ok(q4MRP, "Q4 DemosAU's full projection and ranges are available as fixtu
 const rangeOnly = data.polls.find((p) => p.h === "DemosAU" && p.d === "2026-10-26");
 assert.ok(rangeOnly?.seats?.rangeOnly, "the reported range-only DemosAU report is present");
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
-const block = template.split("function seatSummary(p){")[1].split("function rowMarkup(p,colCount,family)")[0];
+const block = template.split("function seatSummary(p){")[1].split("function rowMarkup(p,colCount,family")[0];
 const ctx = vm.createContext({ ORDER: ["lnp", "onp", "alp", "grn", "oth"], ABBR: { lnp: "L/NP", onp: "ON", alp: "ALP", grn: "GRN", oth: "OTH" }, CV: { lnp: "lnp", onp: "on", alp: "alp", grn: "grn", oth: "oth" }, esc: (s) => String(s) });
 vm.runInContext("function seatSummary(p){" + block + ";globalThis.seatChart=seatChart;", ctx);
 const ranges = ctx.seatChart(rangeOnly);

@@ -946,12 +946,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(pollScript[1]);
   ok(ph.includes("primary:'Voting intention (%)'") && ph.includes("const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F]"), "the primary facet names voting intention and voting consideration");
   ok(ph.includes("$('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):"), "the primary subtitles distinguish first preferences with an italic would-consider phrase; a past term adds its election result (owner, 20 Dec 2026)");
-  const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecided(p){"), ph.indexOf("function resultCells(p){")) + ";undecided", { num: String });
+  const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecided(p){"), ph.indexOf("function resultCells(p")) + ";undecided", { num: String });
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
-  const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p){")) + ";undecidedPhrase", { num: String });
+  const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");

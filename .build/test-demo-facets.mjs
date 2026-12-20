@@ -32,7 +32,7 @@ assert.equal(cells.at(-1), '<td class="basis"><span class="basis-short">18–34 
   "the comparison label uses Primary's basis cell");
 for (const c of cells.slice(0, 5)) assert.ok(c.includes('<b class="number">'), "every figure uses Primary's bold numeric treatment");
 assert.ok(cells[0].includes("<em>−10.0–0.0</em>"), "the demographic interval is a full low–high endpoint range, shown to one decimal and with a proper minus sign");
-vm.runInContext(template.match(/function resultCells\(p\)\{[\s\S]*?\n\}/)[0], ctx);
+vm.runInContext(template.match(/function resultCells\(p[^)]*\)\{[\s\S]*?\n\}/)[0], ctx);
 assert.ok(!ctx.resultCells({ gap }).includes('<td class="value other-cell"><td'), "the shared cell wrapper never nests cells");
 const dataFile = fs.readdirSync(path.join(ROOT, ".build/newtracker/assets")).find((f) => /^9f09dca2-.*\.js$/.test(f));
 const w = {};

@@ -65,7 +65,7 @@ try {
     assert.equal(await page.$$eval("#list tr.poll + tr.extra:not([hidden])", (e) => e.length), 0, `${width}px: no poll opens with it`);
     /* sorting and filtering leave it where it is */
     if (width > 1024) {
-      await page.click("#list table:not(.ref-ledger) button[data-sort=m0]");
+      await page.click("#list table:not(.ref-ledger) button[data-sort^='party:']");
       assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, "a column sort keeps the row on top");
     }
     /* 2PP: the result's pair, no lean */

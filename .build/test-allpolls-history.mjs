@@ -565,13 +565,14 @@ try {
   assert.deepEqual(netOnlyCells.map((c) => c.value), ["−15", "−3", "–", "–", "–", "–"], "stored nets survive when the wave has no approve/disapprove splits");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
-  await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
+  await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort.startsWith("party:") && b.dataset.sort !== "party:tail").click());
   await page.waitForSelector("#list th[aria-sort=descending]");
   const sortedPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(sortedPrimaries.length > 10 && sortedPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "Dawn’s first primary column sorts descending");
   const sortedDates = await page.$$eval("tr.poll td.date", (cells) => cells.map((c) => c.textContent.trim()).filter(Boolean));
   assert(sortedDates.length > 10 && sortedDates.every((d) => /(?:19|20)\d\d/.test(d)), "a figure-based sort drops month headings but not the year inside row dates");
-  for (const key of ["date", "sample", "m0", "m1", "m2", "m3", "m4", "m5"]) {
+  const primarySortKeys = await page.$$eval("#list button[data-sort]", (bs) => bs.map((b) => b.dataset.sort).filter((key) => key.startsWith("party:")));
+  for (const key of ["date", "sample", ...primarySortKeys]) {
     await page.$$eval("#list button[data-sort]", (bs, wanted) => { const b = bs.find((x) => x.dataset.sort === wanted); if (b) b.click(); return; }, key);
   }
   await page.select("#cycle", "2022");
@@ -640,7 +641,7 @@ try {
   await page.$$eval(".poll .expand", (bs) => { const b = bs.find((x) => x.textContent.includes("Newspoll") && !x.closest(".extra")); if (b) b.click(); });
   await page.waitForFunction(() => [...document.querySelectorAll(".det")].some((d) => d.textContent.includes("Interview mode:")));
   assert.equal(await page.$$eval("#list a[href]", (as) => as.some((a) => a.href.includes("newspoll-methodology-statement-2-may-2025-by-pyxis.pdf"))), true, "the primary methodology statement is linked");
-  await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
+  await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "party:lnp").click());
   const pastPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(pastPrimaries.length > 10 && pastPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "historical Coalition figures sort on their heading too");
   await page.select("#cycle", "1996");
@@ -678,7 +679,7 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("run by YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
   await page.select("#cycle", "all");
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && document.querySelector("#cycle-for").textContent === "For" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && document.querySelector("#cycle-for").textContent === "For" && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("Democrats")) && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("DLP")) && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#cycle option[value=all]", (o) => o.textContent), "all", "the all-elections menu keeps its short label");
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
   assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");

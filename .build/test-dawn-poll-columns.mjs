@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+/* A month ledger gets only the party columns its own polls measured. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the month-column regression");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname), absolute = path.join(ROOT, pathname.endsWith("/") ? pathname + "index.html" : pathname);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+
+async function shapes(page) {
+  return page.$$eval("#list table.ledger", (tables) => tables.map((table) => {
+    const parties = [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.textContent.trim());
+    const totalCols = 3 + table.querySelectorAll(".headings .measure-head").length;
+    return {
+      month: table.querySelector(".month-title h2")?.textContent || "sorted", parties, totalCols,
+      colgroup: table.querySelectorAll("colgroup col").length,
+      partyN: Number(getComputedStyle(table).getPropertyValue("--partyN")),
+      rows: [...table.querySelectorAll("tr.poll")].map((row) => ({
+        key: row.dataset.poll,
+        parties: [...row.querySelectorAll(":scope > td.value[data-party]")].map((el) => el.dataset.party),
+        values: [...row.querySelectorAll(":scope > td.value[data-party] .number")].map((el) => el.textContent.trim()),
+        cells: row.children.length,
+      })),
+      spans: [...table.querySelectorAll("tr.extra > td")].map((el) => el.colSpan),
+    };
+  }));
+}
+function checkColumns(tables) {
+  assert.ok(tables.length > 10, "the filtered historical view has many month tables");
+  const signatures = new Set();
+  let retainedMissingCell = false;
+  for (const table of tables) {
+    signatures.add(table.parties.join(","));
+    assert.equal(table.colgroup, table.totalCols, `${table.month}: the colgroup follows the local columns`);
+    assert.equal(table.partyN, table.parties.length, `${table.month}: the phone grid follows the local party count`);
+    assert.ok(table.rows.length, `${table.month}: the month has a poll`);
+    for (const row of table.rows) {
+      assert.deepEqual(row.parties, table.parties, `${table.month} ${row.key}: cells and headers stay in party order`);
+      assert.equal(row.cells, table.totalCols, `${table.month} ${row.key}: the row has no empty trailing cells`);
+    }
+    assert.ok(table.spans.every((span) => span === table.totalCols), `${table.month}: expanded details span exactly the local table`);
+    table.parties.forEach((party, i) => {
+      const values = table.rows.map((row) => row.values[i]);
+      assert.ok(values.some((value) => value !== "–"), `${table.month}: ${party} has a measured reading somewhere in its month`);
+      if (values.some((value) => value === "–")) retainedMissingCell = true;
+    });
+  }
+  assert.ok(signatures.size > 1, "different months carry different party sets");
+  assert.ok(retainedMissingCell, "a party retained for one poll still shows an em dash in another poll that did not measure it");
+}
+
+try {
+  const page = await browser.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 10);
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => [...document.querySelectorAll(".month-title h2")].some((el) => Number(el.textContent.slice(-4)) < 2000));
+  await page.select("#house", "Essential");
+  await page.waitForFunction(() => {
+    const rows = [...document.querySelectorAll("#list tr.poll")];
+    return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.includes("Essential"));
+  });
+
+  const essential = await shapes(page);
+  checkColumns(essential);
+  assert.ok(essential.every((table) => !table.parties.includes("DLP")), "Essential never gets an unmeasured DLP column");
+  console.log(`PASS: Essential all terms — ${essential.length} month tables, each party measured within its own month`);
+
+  await page.waitForSelector('#list button[data-sort="party:grn"]');
+  await page.click('#list button[data-sort="party:grn"]');
+  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length === 1 && document.querySelector('th[aria-sort="descending"] button[data-sort="party:grn"]'));
+  const greenValues = await page.$$eval("#list tr.poll", (rows) => rows.map((row) => row.querySelector('td[data-party="GRN"] .number')?.textContent.trim() || null));
+  const descending = greenValues.filter((value) => value && value !== "–").map(Number);
+  assert.ok(descending.length > 10, "the sorted all-terms table has many Greens readings");
+  assert.ok(descending.every((value, i) => i === 0 || descending[i - 1] >= value), "Greens sorting follows the Greens figures, not the column's former numeric position");
+  assert.ok(greenValues.slice(descending.length).every((value) => value === "–"), "missing Greens readings sort after measured readings");
+  console.log("PASS: Primary sorting retains party identity after the month columns collapse");
+
+  await page.select("#sort", "publication");
+  await page.select("#sort", "fieldwork");
+  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 10);
+  for (const width of [390, 320]) {
+    await page.setViewport({ width, height: 900 });
+    const gaps = await page.$$eval("#list table.ledger", (tables) => tables.slice(0, 20).flatMap((table) => {
+      const heads = [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.closest("th").getBoundingClientRect().left);
+      const cells = [...table.querySelector("tr.poll").querySelectorAll(":scope > td.value[data-party]")].map((el) => el.getBoundingClientRect().left);
+      return heads.map((left, i) => Math.abs(left - cells[i]));
+    }));
+    assert.ok(gaps.length > 20 && gaps.every((gap) => gap <= 1), `${width}px: party figures stay beneath their own month headings`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: local party columns cause no document overflow`);
+  }
+  console.log("PASS: local phone grids align at 390px and 320px");
+
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.select("#house", "Roy Morgan");
+  await page.waitForFunction(() => {
+    const rows = [...document.querySelectorAll("#list tr.poll")];
+    return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.includes("Morgan"));
+  });
+  const morgan = await shapes(page);
+  checkColumns(morgan);
+  const zeroReadings = morgan.flatMap((table) => table.parties.flatMap((party, i) => table.rows
+    .filter((row) => Number(row.values[i]) === 0)
+    .map((row) => ({ month: table.month, party, key: row.key }))));
+  assert.ok(zeroReadings.length, "a real zero reading appears in a retained party column");
+  console.log(`PASS: zero is measured, not missing — ${zeroReadings[0].party}, ${zeroReadings[0].month}`);
+  assert.deepEqual(errors, [], "no page errors");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
+console.log("PASS: Dawn Primary month columns follow their own polls");

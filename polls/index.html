@@ -1214,7 +1214,7 @@ function ranges(p){
   ].filter(([shares])=>shares);
 }
 const FACETS={
-  primary:{label:'Primary',rows:()=>archiveRows().filter(p=>consideration?p.cons:p.p&&Object.keys(p.p).length),cols:()=>[...ORDER.map(k=>NAME[k]),consideration?'Response':'Undecided'],
+  primary:{label:'Primary',rows:()=>archiveRows().filter(p=>consideration?p.cons:p.p&&Object.keys(p.p).length),cols:(parties=ORDER)=>[...parties.map(k=>NAME[k]),consideration?'Response':'Undecided'],
     hay:p=>consideration&&p.cons?ranges(p).map(([shares,label])=>label+' '+Object.values(shares).join(' ')).join(' '):ORDER.map(k=>num(p.p[k])).join(' ')},
   twopp:{label:'2PP',rows:()=>archiveRows().filter(p=>LANES()?p[tpKeyOf('lnp')]!=null||p[tpKeyOf('on')]!=null:p[tpKey()]!=null),
     cols:()=>LANES()?['2PP','Lean','House lean','2PP','Lean','House lean']:['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],
@@ -1413,10 +1413,10 @@ function undecidedPhrase(p){
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
   return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
 }
-function resultCells(p){
+function resultCells(p,parties=ORDER){
   if(F==='primary'){
     const tier=consideration&&ranges(p)[0],shares=tier?tier[0]:p.p;
-    const cells=ORDER.map(k=>{
+    const cells=parties.map(k=>{
       const v=shares[k],[whole,fraction]=num(v).split('.');
       const ci=tier?considerationInterval(p,v,shares):intervalText(p,v);
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci?'<em>'+ci+'</em>':''}`)}</td>`;
@@ -1491,6 +1491,11 @@ function sortValue(p,key){
   if(key==='pollster')return p.h;
   if(key==='date')return sortDate(p);
   if(key==='sample')return p.n;
+  if(key.startsWith('party:')){
+    const k=key.slice(6);
+    if(k==='tail')return consideration?null:p.u?.v;
+    return (consideration?(ranges(p)[0]?.[0]||p.p):p.p)[k];
+  }
   if(key.startsWith('m'))return measureSortValue(p,Number(key.slice(1)));
   return null;
 }
@@ -1535,7 +1540,7 @@ function seatChart(p){
     ${midpoints?'<p class="seat-method">Bar shares use interval midpoints; the published range is shown below each midpoint.</p>':''}
   </section>`;
 }
-function rowMarkup(p,colCount,family){
+function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   /* the client, and for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row) */
@@ -1544,7 +1549,7 @@ function rowMarkup(p,colCount,family){
   const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
   const shortEff=p.se != null?' (eff. '+Number(p.se).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=(p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff;
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample.trimStart():''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample.trimStart():''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 /* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
@@ -1632,13 +1637,9 @@ function render(){
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
-  const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
-  const headers=labels.map((label,i)=>{
-    const abbr=F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:'';
-    return sortHeader('m'+i,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
-  }).join('');
+  const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
-  const refHtml=ref?refTable(ref,labels,colCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
+  const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
@@ -1651,8 +1652,14 @@ function render(){
       months.get(month).push(p);
     }
     for(const [ym,list] of months){
-      const month=monthLabel(ym);
-      tables.push(`<table class="ledger${lane?' lanes':''}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family)).join('')}</tbody></table>`);
+      const month=monthLabel(ym),parties=F==='primary'?ORDER.filter(k=>list.some(p=>(consideration?(ranges(p)[0]?.[0]||p.p):p.p)?.[k]!=null)):ORDER,
+        labels=fa.cols(parties),colCount=3+labels.length;
+      const headers=labels.map((label,i)=>{
+        const abbr=F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:'',
+          sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
+        return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
+      }).join('');
+      tables.push(`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
     }
     if(family)tables.push('</section>');
   }
