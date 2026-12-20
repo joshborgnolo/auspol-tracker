@@ -470,7 +470,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <div class="measure-pick fopt" data-for="leaders" hidden><span class="pl" id="measure-pick-label">Measure</span><div class="chips" role="radiogroup" aria-labelledby="measure-pick-label" id="measure-pick"><button type="button" role="radio" aria-checked="true" data-m="all">All</button><button type="button" role="radio" aria-checked="false" data-m="ppm">Preferred PM</button><button type="button" role="radio" aria-checked="false" data-m="approval">Approval</button><button type="button" role="radio" aria-checked="false" data-m="fav">Favourability</button></div></div>
-      <div class="confidence-pick fopt" data-for="confidence" hidden><button type="button" class="vote-flip" id="conf-pick" role="switch" aria-checked="false" aria-label="Consumer confidence; switch to business confidence"><span class="vote-label" id="conf-kind">Consumer</span> <span aria-hidden="true">⇄</span></button></div>
+      <div class="confidence-pick fopt" data-for="confidence" hidden><button type="button" class="vote-flip" id="conf-pick" role="switch" aria-checked="false" aria-label="Consumer confidence; switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence</span> <span aria-hidden="true">⇄</span></button></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
@@ -1637,7 +1637,7 @@ function render(){
   const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction, or unsure',issues:'Share of voters ranking parties as best on key issues, expressed as lead on runner-up',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   const twoppSubtitle=()=>{
     if(CYCLE!=='current')return BASIS==='imp'?'Share preferring either major party, after preferences are distributed according to the preference flows at the last election':'Share preferring either major party as published the pollster, after preferences are distributed according to respondent-allocated preference flows';
-    if(BASIS==='pub')return 'As published by each pollster';
+    if(BASIS==='pub')return compact.matches?(CONTEST==='on'?'Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows':'Share preferring Labor versus the Coalition as published by the pollster, after preferences are distributed according to respondent-allocated preference flows (either in part or in full)'):'As published by each pollster';
     return LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see <em>votes</em>)':'Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election';
   };
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
@@ -1871,9 +1871,9 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.da
 sel.addEventListener('change',render);
 $('#conf-pick').addEventListener('click',e=>{
   CONF_MEASURE=CONF_MEASURE==='consumer'?'business':'consumer';
-  const button=e.currentTarget,business=CONF_MEASURE==='business',kind=business?'Business':'Consumer';
+  const button=e.currentTarget,business=CONF_MEASURE==='business',kind=business?'Business confidence':'Consumer confidence';
   button.setAttribute('aria-checked',String(business));
-  button.setAttribute('aria-label',kind+' confidence; switch to '+(business?'consumer':'business')+' confidence');
+  button.setAttribute('aria-label',kind+'; switch to '+(business?'consumer':'business')+' confidence');
   $('#conf-kind').textContent=kind;
   render();
 });

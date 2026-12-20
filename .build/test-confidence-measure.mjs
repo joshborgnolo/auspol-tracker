@@ -45,7 +45,7 @@ try {
     assert.equal(layout.tag, "BUTTON", `${width}px: one measure switch, not a pill group`);
     assert.equal(layout.role, "switch", `${width}px: a native button with switch semantics`);
     assert.equal(layout.className, "vote-flip", `${width}px: shares the Implied/Published control class`);
-    assert.equal(layout.label, "Consumer", `${width}px: opens on Consumer`);
+    assert.equal(layout.label, "Consumer confidence", `${width}px: opens on Consumer confidence`);
     assert.equal(layout.checked, "false", `${width}px: Consumer is the switch's off state`);
     assert.equal(layout.glyph, "⇄", `${width}px: carries the same switch glyph`);
     assert.ok(layout.styles.every(([confidence, basis]) => confidence === basis), `${width}px: matches the Implied/Published visual style`);
@@ -62,15 +62,15 @@ try {
     };
     await check("consumer", CONSUMER);
     await page.click("#conf-pick");
-    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Business", "true"], `${width}px: the switch shows Business after activation`);
+    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Business confidence", "true"], `${width}px: the switch shows Business confidence after activation`);
     const business = await check("business", BUSINESS);
     assert.ok(business.some((r) => r.house === "NAB"), `${width}px: NAB's 0-neutral net balance is listed under Business`);
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 5);
     await check("business, 2022–25", BUSINESS);
-    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business", `${width}px: term changes retain Business`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: term changes retain Business confidence`);
     await page.click("#conf-pick");
-    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Consumer", "false"], `${width}px: a second activation returns to Consumer`);
+    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Consumer confidence", "false"], `${width}px: a second activation returns to Consumer confidence`);
     await check("consumer, 2022–25", CONSUMER);
     console.log(`PASS: ${width}px — Confidence: vote-flip switch, each row's own neutral point`);
   }
