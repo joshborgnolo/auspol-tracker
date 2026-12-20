@@ -447,7 +447,7 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference flows at last election", "the implied Coalition subtitle names the election's flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election", "the current phone Coalition subtitle names the matchup and last election's flows");
   assert(await page.$$eval("#list td.value .f > i", (els) => els.every((e) => e.textContent === "lean" || e.textContent === "house")), "no v L/NP or v ON label remains in the figure rows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "the Coalition");
@@ -476,13 +476,13 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the basis flip updates the measure itself");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "As published by each pollster", "the current published subtitle is unchanged by the basis flip");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.click("#basis-toggle");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   await page.click("#rival");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "One Nation");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Calculated using preference-flow estimates (see votes)", "the implied One Nation subtitle uses the calculated wording");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see votes)", "the current phone One Nation subtitle names the matchup and estimated flows");
   assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "votes is italicised in the One Nation subtitle");
   assert.equal(await page.$eval("#rival", (b) => getComputedStyle(b).color), "rgb(220, 106, 22)", "the phone rival name follows One Nation's colour");
   assert(await page.$eval("#rival", (b) => b.textContent.includes("Coalition") === false && b.textContent.includes("⇄")), "a contest flip changes only the name, not the switch glyph");
@@ -581,6 +581,18 @@ try {
   await page.$eval(".pub-prefix", (el) => { el.style.marginRight = ""; fitPublishedLabels(); });
   await page.click("#rival");
   await page.click("#basis-toggle");
+  await page.setViewport({ width: 390, height: 850 });
+  await page.select("#cycle", "2022");
+  await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list .ref-ledger"));
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", "the 2025-election implied subtitle names either major party and last-election flows");
+  await page.click("#basis-toggle");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party as published the pollster, after preferences are distributed according to respondent-allocated preference flows", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
+  await page.click("#basis-toggle");
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", "All uses the historical implied subtitle too");
+  await page.select("#cycle", "current");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "twopp");
   await page.setViewport({ width: 1280, height: 850 });
   await page.waitForFunction(() => document.querySelector(".rival-pick").hidden);
   for (const facet of ["direction", "leaders"]) {
