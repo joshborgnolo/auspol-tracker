@@ -6,8 +6,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { titleMonthOf, pickReports, methodologyOf, directionPageOf, directionChartOf, stateTableOf, reconcileStateTables, concernTableOf, g4BestPartyOf, gridPageOf, heatGridOf, gridTileCount, motnStatementsOf, motnStatementYm, socialCohesionOf }
+import { titleMonthOf, pickReports, methodologyOf, directionPageOf, directionChartOf, stateTableOf, reconcileStateTables, concernTableOf, g4BestPartyOf, gridPageOf, heatGridOf, gridTileCount, motnStatementsOf, motnStatementYm, socialCohesionOf, JSON_WAITS, PROBE_JSON_WAITS }
   from "./extract-secnewgate.mjs";
+
+assert.deepEqual(PROBE_JSON_WAITS, [20, 20, 20],
+  "a dispatched probe tries briefly, then hands an upstream wall to this run's full retry ladder");
+assert.equal(JSON_WAITS.reduce((sum, seconds) => sum + seconds, 0), 12 * 60,
+  "the full updater keeps its 12-minute upstream-wall retry ladder");
 
 const SRC = ".build/secnewgate-src";
 const cached = fs.readdirSync(SRC).filter((f) => f.endsWith(".json"))

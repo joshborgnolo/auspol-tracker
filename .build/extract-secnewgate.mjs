@@ -141,20 +141,25 @@ async function get(url) {
    window of ≥25 minutes, ~03:20–03:45 UTC, that outlasted the whole
    ladder below in both the probe and the updater run of secnewgate-update).
    Neither the fetch layer nor a status check can see a healthy-looking 200
-   with the wrong body, so the parse itself is what a retry waits for:
-   three quick tries for the blip class, then a widening ramp that keeps
-   the ladder standing ~12 minutes. An HTML body is named the interstitial
+   with the wrong body, so the parse itself is what a retry waits for.
+   The full updater stands a ~12-minute ladder, but the preliminary probe
+   takes only the three quick tries: its warning already leads straight to
+   the updater in the same job, so repeating the full ladder there would
+   pass poll-agent's 25-minute timeout before classify-failure could record
+   an extended wall as transient. An HTML body is named the interstitial
    it is, so the run's FAIL line says what happened, not "Unexpected token
    '<'"; and the message names it an HTTP 503-class wall so
    classify-failure.mjs files the window as the upstream wall it is (a
    200-masked outage answers "not now" exactly like a 503) — without the
    vocabulary, a window longer than the ladder escalates to a repair
    session that finds nothing wrong. */
-const JSON_WAITS = [20, 20, 20, 60, 120, 180, 300];   // seven retries ≈ 12 min
+export const JSON_WAITS = [20, 20, 20, 60, 120, 180, 300]; // seven retries ≈ 12 min
+export const PROBE_JSON_WAITS = [20, 20, 20];
 async function getJson(url) {
+  const waits = PROBE ? PROBE_JSON_WAITS : JSON_WAITS;
   let last;
-  for (let i = 0; i <= JSON_WAITS.length; i++) {
-    if (i) await new Promise((r) => setTimeout(r, JSON_WAITS[i - 1] * 1000));
+  for (let i = 0; i <= waits.length; i++) {
+    if (i) await new Promise((r) => setTimeout(r, waits[i - 1] * 1000));
     try {
       const body = (await get(url)).toString("utf8");
       if (/^\s*</.test(body)) throw new Error("the host answered an HTML page, not JSON (maintenance/WAF interstitial — a 200-masked service wall; treat as HTTP 503)");
