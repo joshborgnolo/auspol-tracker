@@ -46,8 +46,9 @@ try {
       return {
         title: h1.textContent,
         h1Font: style.fontFamily, h1Weight: style.fontWeight, h1Size: parseFloat(style.fontSize),
-        h1Left: hero.left, h1Top: hero.top, textAlign: style.textAlign,
+        h1Left: hero.left, h1Top: hero.top, h1Bottom: hero.bottom, h1Transform: style.transform, textAlign: style.textAlign,
         navBottom: document.querySelector("#nav").getBoundingClientRect().bottom,
+        verseGap: parseFloat(getComputedStyle(document.querySelector(".nf-verse")).marginTop),
         copyLeft: document.querySelector(".nf-copy").getBoundingClientRect().left,
         creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
         creditLeft: (() => {
@@ -80,7 +81,9 @@ try {
     assert.ok(actual.h1Size >= 30 && actual.h1Size <= 52, `${width}px: the shared hero heading scale, not the browser's default h1 styling`);
     assert.equal(actual.h1Left, actual.copyLeft, `${width}px: heading starts at the page's left content edge`);
     assert.ok(actual.h1Top > actual.navBottom + 12, `${width}px: the raised heading clears the fixed navbar`);
-    assert.ok(actual.h1Top < height * 0.36, `${width}px: the heading is higher up the page (${actual.h1Top})`);
+    assert.ok(actual.h1Top < height * 0.30, `${width}px: the heading is higher still (${actual.h1Top})`);
+    assert.equal(actual.h1Transform, "matrix(1, 0, 0, 1, 0, -56)", `${width}px: only the heading receives the extra lift`);
+    assert.ok(Math.abs(actual.verse[0].top - actual.h1Bottom - actual.verseGap - 56) < 0.75, `${width}px: the verse and credit boxes do not move with the heading`);
     assert.equal(actual.textAlign, "left", `${width}px: left-aligned copy`);
     assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
