@@ -197,29 +197,34 @@ try {
     assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
     if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
     else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
-    /* below the screen lies the rest of the sun, over the fade and not under it, with room for the pull to lift it clear at any hour */
+    /* the page runs on behind Safari's toolbar as the votes hero does, plain sky to 70px past the screen; below that lies
+       the rest of the sun, over the fade and not under it, with room for the pull to lift it clear at any hour */
     const foot = await page.evaluate(() => {
       const hero = document.getElementById("top"), sunEl = document.getElementById("sun"), haze = document.querySelector("#paint > .haze"), sky = document.getElementById("sky").style;
       const P = Date.prototype, { getHours, getMinutes } = P, hours = [], px = (v) => parseFloat(v) || 0;
       P.getMinutes = () => 0;
       for (const h of [0, 6, 12, 18, 22]) {
         P.getHours = () => h; dispatchEvent(new Event("resize"));
-        const end = document.querySelector("main").offsetHeight;
-        hours.push({ h, end, deep: px(getComputedStyle(hero).getPropertyValue("--deep")), hazeH: haze.offsetHeight, rim: hero.offsetHeight - px(sky.getPropertyValue("--hz")) + px(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66 - end });
+        hours.push({ h, deep: px(getComputedStyle(hero).getPropertyValue("--deep")), hazeTop: haze.getBoundingClientRect().top, hazeEnd: haze.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom, rim: px(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66 });
       }
       Object.assign(P, { getHours, getMinutes }); dispatchEvent(new Event("resize"));
-      return { hours, range: document.documentElement.scrollHeight - innerHeight, behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING) };
+      return { hours, h: innerHeight, range: document.documentElement.scrollHeight - innerHeight, reads: document.documentElement.classList.contains("reads"), behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING), snap: getComputedStyle(document.documentElement).scrollSnapType };
     });
     assert.ok(foot.behind, `${width}px: the fade lies behind the sun`);
     if (bounce.coarse) {
-      assert.ok(foot.range <= 0, `${width}px: the page ends at the screen's foot, with nothing for Safari to scroll (${foot.range}px)`);
+      assert.ok(Math.abs(foot.range - 120) < 1, `${width}px: the page runs 120px past the screen, behind Safari's toolbar (${foot.range}px)`);
       for (const at of foot.hours) {
-        assert.ok(at.deep >= at.rim + 32 && at.hazeH >= at.deep - 1, `${width}px at ${at.h}:00: the pull lifts the sun's rim clear of the screen's foot, with sky under it (${JSON.stringify(at)})`);
-        assert.ok(at.deep <= Math.max(at.rim + 42, 81), `${width}px at ${at.h}:00: and goes no further (${JSON.stringify(at)})`);
+        assert.ok(at.hazeTop >= foot.h + 69, `${width}px at ${at.h}:00: what shows behind the toolbar is the sky itself, not the fade (${at.hazeTop} versus ${foot.h})`);
+        assert.ok(at.deep >= at.rim + 39 && at.hazeEnd >= at.deep - 1, `${width}px at ${at.h}:00: the pull lifts the sun's rim clear of the toolbar, with sky under it (${JSON.stringify(at)})`);
+        assert.ok(at.deep <= Math.max(at.rim + 41, 81), `${width}px at ${at.h}:00: and goes no further (${JSON.stringify(at)})`);
       }
+      /* a drag that does reach Safari's own scroll still ends at the top */
+      assert.equal(foot.reads, false, `${width}px: the copy fits the screen`);
+      assert.match(foot.snap, /^y( mandatory)?$/, `${width}px: the top is the page's one resting place (${foot.snap})`);
+      await page.evaluate(() => scrollTo({ top: 100, behavior: "instant" }));
+      await page.waitForFunction(() => scrollY === 0, { timeout: 4000 }).catch(() => {});
+      assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: a page scrolled part-way comes back to its top`);
     }
-    /* a snap point at the top turned every swipe back and stuck */
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", `${width}px: the page does not snap`);
     if (width < 900) {
       const small = await pullPage(page, 60), big = await pullPage(page, height * 0.6), flick = await pullPage(page, 40, { steps: 2, gap: 4 }), down = await pullPage(page, -120);
       assert.ok(small.held > 45 && small.held <= 60, `${width}px: the page follows a finger (${JSON.stringify(small)})`);

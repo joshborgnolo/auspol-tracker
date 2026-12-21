@@ -15,19 +15,19 @@ tintTo=(top)=>{
   const foot=rgb(skyFoot());sky.style.setProperty('--foot',foot);
   if(top&&touchScreen.matches)root.style.backgroundColor=document.body.style.backgroundColor=foot;
 };
-/* what lies below the screen's foot on a touch screen (bounce.css). The strip runs to 8px under the sun's rim, or
-   48px, the least the fade needs. From the sun's centre its rim is .66 of its width and its halo's edge 1.6 (.limb's
-   and .halo's insets). pullMax lifts the rim 32px clear of Safari's toolbar, and is as far as the pull goes */
+/* what lies below on a touch screen (bounce.css). From the sun's centre its rim is .66 of its width and its halo's
+   edge 1.6 (.limb's and .halo's insets); `low` is the centre below the horizon, which is the toolbar's height (bar)
+   above 100lvh. The pull goes no further than lifts the rim 40px clear of the toolbar (pullMax) */
 let pullMax=0;
+const copyEnd=()=>Math.max(...$$('.now',hero).map(e=>e.offsetTop+e.offsetHeight));
 const pageFoot=()=>{
   if(!touchScreen.matches)return;
   const ext=parseFloat(getComputedStyle(hero).getPropertyValue('--ext'))||0,low=parseFloat(sky.style.getPropertyValue('--ty'))||0,d=sun.offsetWidth,off=horizon();
-  const copy=Math.max(...$$('.now',hero).map(e=>e.offsetTop+e.offsetHeight));
-  const more=Math.max(-ext,Math.ceil(copy-hero.offsetHeight)),strip=Math.max(48,Math.ceil(.66*d+low+8-off-more)),bar=Math.max(0,off-ext);
-  pullMax=strip+bar+32;
-  root.style.setProperty('--more',more+'px');
-  for(const [k,v] of [['--strip',strip],['--solid',Math.min(strip,Math.max(48,-more))],['--cut',1.6*d+low-off-more-strip]])sky.style.setProperty(k,v.toFixed(1)+'px');
+  const bar=Math.max(0,off-ext),rim=.66*d+low,fall=Math.max(50,rim+8-off+50);
+  pullMax=Math.max(bar+80,rim+40);
   hero.style.setProperty('--deep',pullMax.toFixed(1)+'px');
+  sky.style.setProperty('--fall',fall.toFixed(1)+'px');sky.style.setProperty('--cut',(1.6*d+low-off+50-fall).toFixed(1)+'px');
+  root.classList.toggle('reads',copyEnd()>hero.offsetHeight-off);
 };
 const paintSun=paintCycle;
 paintCycle=(f)=>{paintSun(f);pageFoot()};
@@ -37,7 +37,7 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
    with the finger's own speed, so a quick flick still travels before it comes back. The spring is worked out ahead
    and handed over as one animation, which Safari runs apart from the page's script */
 {
-  const main=$('main'),lifted=()=>[$('#paint'),...$$(':scope>.grain,:scope>.now',hero),...$$('.tsky')];
+  const lifted=()=>[$('#paint'),...$$(':scope>.grain,:scope>.now',hero),...$$('.tsky')];
   const shown=raw=>pullMax*Math.tanh(raw/pullMax),SPRING=9,TOP_SPEED=3200;
   let raw=0,back=null,from=null,moves=[];
   const place=()=>hero.style.setProperty('--lift',shown(raw).toFixed(2)+'px');
@@ -61,7 +61,6 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
     const mine=back;hero.style.removeProperty('--lift');
     back.runs[0].finished.then(()=>{if(back===mine)rest()},()=>{});
   };
-  const room=()=>document.documentElement.scrollHeight-innerHeight-scrollY;
   addEventListener('touchstart',e=>{
     if(e.touches.length>1){release();return}
     hold();
@@ -70,15 +69,15 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
        to read, and a page whose copy runs past the screen's foot, until its end */
     const own=touchScreen.matches&&pullMax>0&&!menuOpen&&!(window.visualViewport&&visualViewport.scale>1.01)
       &&!(document.activeElement&&document.activeElement.matches('input,textarea'))&&!(box&&box.scrollHeight>box.clientHeight+3)
-      &&room()<=Math.max(0,horizon()-(parseFloat(getComputedStyle(hero).getPropertyValue('--ext'))||0))+1;
+      &&(!root.classList.contains('reads')||copyEnd()-scrollY<=innerHeight+4);
     from=own||raw>0?{x:t.clientX,y:t.clientY,raw,on:raw>0}:null;moves=[{y:t.clientY,t:performance.now()}];
   },{passive:true});
   addEventListener('touchmove',e=>{
     if(!from||e.touches.length>1)return;
     const t=e.touches[0],up=from.y-t.clientY;
     if(!from.on){
-      /* the first move decides: down the page is the pull; anything else (sideways, pull to refresh) is Safari's */
-      if(!e.cancelable||up<0||up<Math.abs(from.x-t.clientX)){from=null;return}
+      /* the first move decides: one that goes down more than sideways is Safari's, for pull to refresh */
+      if(!e.cancelable||(up<0&&-up>=Math.abs(from.x-t.clientX))){from=null;return}
       from.on=true;
     }
     if(e.cancelable)e.preventDefault();
@@ -92,6 +91,6 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
   if(touchScreen.matches)try{sessionStorage.removeItem('dawn-scroll:'+location.pathname)}catch(e){}
   addEventListener('focusout',()=>setTimeout(()=>{
     const field=document.activeElement&&document.activeElement.matches('input,textarea');
-    if(touchScreen.matches&&!field&&!from&&scrollY>0&&main.offsetHeight<=innerHeight+horizon())scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    if(touchScreen.matches&&!field&&!from&&scrollY>0&&!root.classList.contains('reads'))scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   },300));
 }

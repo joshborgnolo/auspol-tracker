@@ -72,7 +72,7 @@ try {
     assert.deepEqual(a.fields, ["message", "email", "_gotcha"], `${width}px: one message box, the optional email and the trap`);
     assert.equal(a.notes, false, `${width}px: no notes under the form`);
     assert.ok(a.send.h <= 34 && a.send.size === 13.5 && a.send.bg === "rgba(0, 0, 0, 0)", `${width}px: Send is a small framed control like the votes hero's, not a big filled button (${JSON.stringify(a.send)})`);
-    assert.equal(a.said, "Goes to my inbox.", `${width}px: the line under the form names no service`);
+    assert.equal(a.said, "", `${width}px: nothing beside Send until there is something to say`);
     assert.equal(a.boxBg, "rgba(0, 0, 0, 0)", `${width}px: the box shows the sky through it`);
     assert.match(a.boxFrame, /rgba\(255, 255, 255, 0\.2\)/, `${width}px: a thin white frame, as the subpopulation menu has`);
     assert.equal(a.boxColour, "rgb(246, 244, 255)", `${width}px: white type on the sky`);
@@ -116,29 +116,34 @@ try {
     assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
     if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
     else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
-    /* below the screen lies the rest of the sun, over the fade and not under it, with room for the pull to lift it clear at any hour */
+    /* the page runs on behind Safari's toolbar as the votes hero does, plain sky to 70px past the screen; below that lies
+       the rest of the sun, over the fade and not under it, with room for the pull to lift it clear at any hour */
     const foot = await page.evaluate(() => {
       const hero = document.getElementById("top"), sunEl = document.getElementById("sun"), haze = document.querySelector("#paint > .haze"), sky = document.getElementById("sky").style;
       const P = Date.prototype, { getHours, getMinutes } = P, hours = [], px = (v) => parseFloat(v) || 0;
       P.getMinutes = () => 0;
       for (const h of [0, 6, 12, 18, 22]) {
         P.getHours = () => h; dispatchEvent(new Event("resize"));
-        const end = document.querySelector("main").offsetHeight;
-        hours.push({ h, end, deep: px(getComputedStyle(hero).getPropertyValue("--deep")), hazeH: haze.offsetHeight, rim: hero.offsetHeight - px(sky.getPropertyValue("--hz")) + px(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66 - end });
+        hours.push({ h, deep: px(getComputedStyle(hero).getPropertyValue("--deep")), hazeTop: haze.getBoundingClientRect().top, hazeEnd: haze.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom, rim: px(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66 });
       }
       Object.assign(P, { getHours, getMinutes }); dispatchEvent(new Event("resize"));
-      return { hours, range: document.documentElement.scrollHeight - innerHeight, behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING) };
+      return { hours, h: innerHeight, range: document.documentElement.scrollHeight - innerHeight, reads: document.documentElement.classList.contains("reads"), behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING), snap: getComputedStyle(document.documentElement).scrollSnapType };
     });
     assert.ok(foot.behind, `${width}px: the fade lies behind the sun`);
     if (bounce.coarse) {
-      assert.ok(foot.range <= 0, `${width}px: the page ends at the screen's foot, with nothing for Safari to scroll (${foot.range}px)`);
+      assert.ok(Math.abs(foot.range - 120) < 1, `${width}px: the page runs 120px past the screen, behind Safari's toolbar (${foot.range}px)`);
       for (const at of foot.hours) {
-        assert.ok(at.deep >= at.rim + 32 && at.hazeH >= at.deep - 1, `${width}px at ${at.h}:00: the pull lifts the sun's rim clear of the screen's foot, with sky under it (${JSON.stringify(at)})`);
-        assert.ok(at.deep <= Math.max(at.rim + 42, 81), `${width}px at ${at.h}:00: and goes no further (${JSON.stringify(at)})`);
+        assert.ok(at.hazeTop >= foot.h + 69, `${width}px at ${at.h}:00: what shows behind the toolbar is the sky itself, not the fade (${at.hazeTop} versus ${foot.h})`);
+        assert.ok(at.deep >= at.rim + 39 && at.hazeEnd >= at.deep - 1, `${width}px at ${at.h}:00: the pull lifts the sun's rim clear of the toolbar, with sky under it (${JSON.stringify(at)})`);
+        assert.ok(at.deep <= Math.max(at.rim + 41, 81), `${width}px at ${at.h}:00: and goes no further (${JSON.stringify(at)})`);
       }
+      /* a drag that does reach Safari's own scroll still ends at the top */
+      assert.equal(foot.reads, false, `${width}px: the copy fits the screen`);
+      assert.match(foot.snap, /^y( mandatory)?$/, `${width}px: the top is the page's one resting place (${foot.snap})`);
+      await page.evaluate(() => scrollTo({ top: 100, behavior: "instant" }));
+      await page.waitForFunction(() => scrollY === 0, { timeout: 4000 }).catch(() => {});
+      assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: a page scrolled part-way comes back to its top`);
     }
-    /* a snap point at the top turned every swipe back and stuck */
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", `${width}px: the page does not snap`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
       const small = await pullPage(page, 60), big = await pullPage(page, height * 0.6), flick = await pullPage(page, 40, { steps: 2, gap: 4 }), down = await pullPage(page, -120);
@@ -148,8 +153,10 @@ try {
       for (const [name, at] of Object.entries({ small, big, flick, down }))
         assert.ok(Math.abs(at.rest) < 0.05 && !at.wrongWay && at.scrollY === 0 && !at.pulled, `${width}px: it springs back to the top and stays (${name}: ${JSON.stringify(at)})`);
       assert.ok(Math.abs(down.held) < 0.05, `${width}px: a drag the other way is left to the browser, for pull to refresh (${JSON.stringify(down)})`);
-      await page.focus("#fb-msg"); const typing = await pullPage(page, 60);
-      assert.ok(Math.abs(typing.held) < 0.05, `${width}px: with a field in use the page is left to the browser and its keyboard (${JSON.stringify(typing)})`);
+      await page.focus("#fb-msg");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", `${width}px: no snapping while a field is in use`);
+      const typing = await pullPage(page, 60);
+      assert.ok(!typing.pulled && Math.abs(typing.lift) < 0.05, `${width}px: with a field in use the page is left to the browser and its keyboard (${JSON.stringify(typing)})`);
       await page.evaluate(() => document.activeElement.blur());
     }
   }

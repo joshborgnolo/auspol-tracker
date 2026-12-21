@@ -507,30 +507,35 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
    to a content box with no height. Safari ignores one of 10px or less. */
 .edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
 .menu-on .edge{background-color:#0b1433}
-/* the pull (touch screens). A one-panel page ends at the screen's foot, so there is nothing to scroll, and a swipe
-   down is the page's own: bounce.js lifts the sky, the sun and the copy with the finger (--lift) and springs them
-   back when it lets go. Safari's snap turned swipes back and stuck, a script over Safari's scroll shuddered, and
-   Safari's own bounce shows a flat colour where the rest of the sun should be. */
-html{scroll-snap-type:none}
-/* --more takes the strip (--ext) back off the hero's foot, so main ends at the screen's foot unless the copy runs
-   further. main clips what lies below, which the pull brings up: .haze, --deep tall and behind the sun, where the
-   sky's foot fades over --solid into the bounce's colour. The halo fades out over --strip, which ends just under
-   the sun's rim; --cut is the part of the halo below that */
-:root{--more:calc(-1*var(--ext))}
-main{display:flow-root;overflow:clip}
-.hero{overflow:visible;margin-bottom:var(--more);background:none}
+/* the pull (touch screens). A swipe down on a one-panel page is the page's own: bounce.js lifts the sky, the sun
+   and the copy with the finger (--lift) and springs them back when it lets go. Left to Safari it was worse each way:
+   its snap turned swipes back and stuck, a script over its scroll shuddered, and its own bounce shows a flat colour
+   where the rest of the sun should be.
+   The page still runs --ext past 100lvh, as the votes hero does: iOS 26 counts 100lvh to some 58px above the screen's
+   foot, half-way down its glass toolbar, and what shows through the rest is the page. That leaves Safari a little to
+   scroll, should a drag ever reach it; the snap then brings the top back. It is off while a field has focus, so the
+   keyboard's scroll holds, and where the copy needs the scroll (.reads) */
+html,html.reads,html:has(.fb :focus){scroll-snap-type:none}
+@media (pointer:coarse){html:not(.reads,:has(.fb :focus)){scroll-snap-type:y mandatory}}
+/* main clips what lies below the page, which the pull brings up: .haze, behind the sun, in which the sky's foot fades
+   into the bounce's colour over the hero's last 50px, below what shows through the toolbar, and which then runs on
+   for the pull's length (--deep). The halo fades out from the same line to just under the sun's rim (--fall); --cut is
+   the part of the halo below that */
+main{overflow:clip}
+.hero{overflow:visible;background:none}
 .sky{background:none}
 .paint{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
-.hero>.grain{bottom:calc(-1*(var(--more) + var(--deep,0px)))}
-.haze{position:absolute;left:0;right:0;top:calc(100% + var(--more));height:var(--deep,0px);pointer-events:none;background:var(--foot,transparent);
-  --s:var(--solid,48px);--fade:linear-gradient(to bottom,transparent,rgb(0 0 0/.14) calc(var(--s)*.28),rgb(0 0 0/.42) calc(var(--s)*.55),rgb(0 0 0/.78) calc(var(--s)*.8),#000 var(--s));
+.hero>.grain{bottom:calc(-1*var(--deep,0px))}
+.haze{display:none;position:absolute;left:0;right:0;top:calc(100% - 50px);bottom:calc(-1*var(--deep,0px));pointer-events:none;background:var(--foot,transparent);
+  --fade:linear-gradient(to bottom,transparent,rgb(0 0 0/.14) 14px,rgb(0 0 0/.42) 27px,rgb(0 0 0/.78) 40px,#000 50px);
   -webkit-mask-image:var(--fade);mask-image:var(--fade)}
 @media (pointer:coarse){
   /* the copy of the sky behind the bar moves too, so the bar stays the sky and the copy passes under it */
   .paint,.hero>.grain,.hero>.now,.tsky{translate:0 calc(-1*var(--lift,0px))}
   .paint,.hero>.grain,.hero>.now{will-change:translate}
   .pulled .twin{opacity:1}
-  #sun>.halo{--c:var(--cut,0px);--s:var(--strip,48px);
+  .haze{display:block}
+  #sun>.halo{--c:var(--cut,0px);--s:var(--fall,50px);
     --fade:linear-gradient(to top,transparent var(--c),rgb(0 0 0/.22) calc(var(--c) + var(--s)*.2),rgb(0 0 0/.58) calc(var(--c) + var(--s)*.45),rgb(0 0 0/.86) calc(var(--c) + var(--s)*.72),#000 calc(var(--c) + var(--s)));
     -webkit-mask-image:var(--fade);mask-image:var(--fade)}
 }
@@ -590,6 +595,7 @@ main{display:flow-root;overflow:clip}
 
 <main>
 <section class="hero" id="top" aria-label="Page not found">
+  <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
     <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="paint" id="paint">
@@ -835,19 +841,19 @@ tintTo=(top)=>{
   const foot=rgb(skyFoot());sky.style.setProperty('--foot',foot);
   if(top&&touchScreen.matches)root.style.backgroundColor=document.body.style.backgroundColor=foot;
 };
-/* what lies below the screen's foot on a touch screen (bounce.css). The strip runs to 8px under the sun's rim, or
-   48px, the least the fade needs. From the sun's centre its rim is .66 of its width and its halo's edge 1.6 (.limb's
-   and .halo's insets). pullMax lifts the rim 32px clear of Safari's toolbar, and is as far as the pull goes */
+/* what lies below on a touch screen (bounce.css). From the sun's centre its rim is .66 of its width and its halo's
+   edge 1.6 (.limb's and .halo's insets); `low` is the centre below the horizon, which is the toolbar's height (bar)
+   above 100lvh. The pull goes no further than lifts the rim 40px clear of the toolbar (pullMax) */
 let pullMax=0;
+const copyEnd=()=>Math.max(...$$('.now',hero).map(e=>e.offsetTop+e.offsetHeight));
 const pageFoot=()=>{
   if(!touchScreen.matches)return;
   const ext=parseFloat(getComputedStyle(hero).getPropertyValue('--ext'))||0,low=parseFloat(sky.style.getPropertyValue('--ty'))||0,d=sun.offsetWidth,off=horizon();
-  const copy=Math.max(...$$('.now',hero).map(e=>e.offsetTop+e.offsetHeight));
-  const more=Math.max(-ext,Math.ceil(copy-hero.offsetHeight)),strip=Math.max(48,Math.ceil(.66*d+low+8-off-more)),bar=Math.max(0,off-ext);
-  pullMax=strip+bar+32;
-  root.style.setProperty('--more',more+'px');
-  for(const [k,v] of [['--strip',strip],['--solid',Math.min(strip,Math.max(48,-more))],['--cut',1.6*d+low-off-more-strip]])sky.style.setProperty(k,v.toFixed(1)+'px');
+  const bar=Math.max(0,off-ext),rim=.66*d+low,fall=Math.max(50,rim+8-off+50);
+  pullMax=Math.max(bar+80,rim+40);
   hero.style.setProperty('--deep',pullMax.toFixed(1)+'px');
+  sky.style.setProperty('--fall',fall.toFixed(1)+'px');sky.style.setProperty('--cut',(1.6*d+low-off+50-fall).toFixed(1)+'px');
+  root.classList.toggle('reads',copyEnd()>hero.offsetHeight-off);
 };
 const paintSun=paintCycle;
 paintCycle=(f)=>{paintSun(f);pageFoot()};
@@ -857,7 +863,7 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
    with the finger's own speed, so a quick flick still travels before it comes back. The spring is worked out ahead
    and handed over as one animation, which Safari runs apart from the page's script */
 {
-  const main=$('main'),lifted=()=>[$('#paint'),...$$(':scope>.grain,:scope>.now',hero),...$$('.tsky')];
+  const lifted=()=>[$('#paint'),...$$(':scope>.grain,:scope>.now',hero),...$$('.tsky')];
   const shown=raw=>pullMax*Math.tanh(raw/pullMax),SPRING=9,TOP_SPEED=3200;
   let raw=0,back=null,from=null,moves=[];
   const place=()=>hero.style.setProperty('--lift',shown(raw).toFixed(2)+'px');
@@ -881,7 +887,6 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
     const mine=back;hero.style.removeProperty('--lift');
     back.runs[0].finished.then(()=>{if(back===mine)rest()},()=>{});
   };
-  const room=()=>document.documentElement.scrollHeight-innerHeight-scrollY;
   addEventListener('touchstart',e=>{
     if(e.touches.length>1){release();return}
     hold();
@@ -890,15 +895,15 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
        to read, and a page whose copy runs past the screen's foot, until its end */
     const own=touchScreen.matches&&pullMax>0&&!menuOpen&&!(window.visualViewport&&visualViewport.scale>1.01)
       &&!(document.activeElement&&document.activeElement.matches('input,textarea'))&&!(box&&box.scrollHeight>box.clientHeight+3)
-      &&room()<=Math.max(0,horizon()-(parseFloat(getComputedStyle(hero).getPropertyValue('--ext'))||0))+1;
+      &&(!root.classList.contains('reads')||copyEnd()-scrollY<=innerHeight+4);
     from=own||raw>0?{x:t.clientX,y:t.clientY,raw,on:raw>0}:null;moves=[{y:t.clientY,t:performance.now()}];
   },{passive:true});
   addEventListener('touchmove',e=>{
     if(!from||e.touches.length>1)return;
     const t=e.touches[0],up=from.y-t.clientY;
     if(!from.on){
-      /* the first move decides: down the page is the pull; anything else (sideways, pull to refresh) is Safari's */
-      if(!e.cancelable||up<0||up<Math.abs(from.x-t.clientX)){from=null;return}
+      /* the first move decides: one that goes down more than sideways is Safari's, for pull to refresh */
+      if(!e.cancelable||(up<0&&-up>=Math.abs(from.x-t.clientX))){from=null;return}
       from.on=true;
     }
     if(e.cancelable)e.preventDefault();
@@ -912,7 +917,7 @@ new ResizeObserver(()=>requestAnimationFrame(pageFoot)).observe(nowEl);
   if(touchScreen.matches)try{sessionStorage.removeItem('dawn-scroll:'+location.pathname)}catch(e){}
   addEventListener('focusout',()=>setTimeout(()=>{
     const field=document.activeElement&&document.activeElement.matches('input,textarea');
-    if(touchScreen.matches&&!field&&!from&&scrollY>0&&main.offsetHeight<=innerHeight+horizon())scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    if(touchScreen.matches&&!field&&!from&&scrollY>0&&!root.classList.contains('reads'))scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   },300));
 }
 const position404Verse=()=>{
