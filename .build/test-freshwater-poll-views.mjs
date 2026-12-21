@@ -69,7 +69,16 @@ try {
     const rows = [...document.querySelectorAll("tr.poll")];
     return rows.filter((row) => row.dataset.poll.startsWith("2022|issues|freshwater|")).map((row) => row.dataset.poll);
   });
-  ok(historical.length === 18, `all 18 published historical issue waves join their era (${historical.length})`);
+  ok(historical.length === 17, `17 Freshwater waves carry ownership measurements`);
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
+  const priorityHistorical = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll("tr.poll")];
+    return rows.filter((row) => row.dataset.poll.startsWith("2022|issues|freshwater|")).map((row) => row.dataset.poll);
+  });
+  ok(priorityHistorical.length === 10, `10 Freshwater waves asked issue priorities; ownership-only waves correctly stay out`);
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
   await facet("primary");
   const jan = await open("2022|Freshwater Strategy|2025-01-19");
   ok(!jan.text.includes("Best to manage"), "the primary poll does not duplicate the source-wave issue batteries");
@@ -93,9 +102,11 @@ try {
   includes(may25.text, "Pick up to three", "May 2025's separate importance table remains alongside leader management");
 
   await cycle("current");
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
   const modernCounts = await page.evaluate(() => [...document.querySelectorAll("tr.poll")]
     .filter((row) => row.dataset.poll.startsWith("freshwater-")).map((row) => row.dataset.poll));
-  ok(modernCounts.length === 5, "all five current Freshwater workbook waves have issue-bearing rows");
+  ok(modernCounts.length === 5, "all five current Freshwater workbook waves have priority rows");
   const jan26 = await open("freshwater-2026-01-18");
   includes(jan26.text, "Albanese: 36.8 favourable, 46.2 unfavourable", "January 2026 favourability uses workbook precision");
   includes(jan26.text, "Albanese 45, Ley 32", "January 2026 preferred PM is visible");

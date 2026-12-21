@@ -71,6 +71,16 @@ try {
     assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
     assert.deepEqual(await page.$eval("#fdek", (el) => ({ hidden: el.hidden, text: el.textContent })), { hidden: true, text: "" }, "the duplicate dek beneath the facet selector is removed");
     assert.ok(!(await page.evaluate(() => document.body.innerText)).includes("The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level."), "the replaced caveat is absent");
+    const ownershipRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
+    await page.$eval("#issue-mode", button => button.click());
+    await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
+    assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share naming each issue as a priority, on the question and response basis the source published");
+    const priorityRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
+    assert(priorityRows.length > 0 && priorityRows.some(key => !ownershipRows.includes(key)), "issue priorities admits salience-only waves rather than only renaming ownership rows");
+    assert(await page.$eval("#measure-plain", el => el.hidden), "the measure heading is the issue-mode toggle itself, not a duplicate plain heading");
+    await page.$eval("#issue-mode", button => button.click());
+    await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
+    assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=seats`, { waitUntil: "networkidle0" });
     assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Seats");
     assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat");

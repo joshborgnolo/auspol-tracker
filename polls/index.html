@@ -502,7 +502,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <div class="confidence-pick fopt" data-for="confidence" hidden><button type="button" class="vote-flip" id="conf-pick" role="switch" aria-checked="false" aria-label="Consumer confidence; switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence</span> <span aria-hidden="true">⇄</span></button></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
-    <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
+    <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="issues"><button type="button" class="vote-flip" id="issue-mode" title="Switch to issue priorities"><span class="vote-label" id="issue-measure">Issue ownership (point lead)</span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
   </div>
@@ -1210,8 +1210,13 @@ const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id==
   return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
 const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
+const issueBatteryIsPriority=battery=>['salience','ranks','vote-decision-importance'].includes(battery.kind);
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null},
-  hasIssueData=p=>!!(p.iss?.bp||p.iss?.batteries?.length||p.iss?.sal?.length||p.iss?.first?.length||Object.keys(p.iss?.own||{}).length||p.iss?.ownRows?.length||p.iss?.leaderRows?.length);
+  hasIssueData=(p,mode=ISSUE_MODE)=>{
+    const i=p.iss;if(!i)return false;
+    if(mode==='priorities')return !!(i.sal?.length||i.first?.length||i.conc?.length||(i.batteries||[]).some(issueBatteryIsPriority));
+    return !!(i.bp||Object.keys(i.own||{}).length||i.ownRows?.length||i.leaderRows?.length||(i.batteries||[]).some(b=>!issueBatteryIsPriority(b)));
+  };
 const ISSUE_KEY_RULES=[
   [/cost of living|standards? of living|household (?:bills|expenses)|inflation|petrol/i,'col'],
   [/housing|house prices|accommodation|homelessness/i,'housing'],
@@ -1229,9 +1234,10 @@ const sourceResponseKey=(label)=>{
   if(/greens/i.test(text))return 'grn';
   return 'oth';
 };
-function historicalIssueCells(p){
+function historicalIssueCells(p,mode='ownership'){
   const variants=[];
   for(const battery of p.iss?.batteries||[]){
+    if((mode==='priorities')!==issueBatteryIsPriority(battery))continue;
     const cells=ISS.map(()=>null);
     for(const row of battery.rows||[]){
       const id=sourceIssueKey(row.issue),at=id?ISS.indexOf(id):-1;
@@ -1285,7 +1291,7 @@ const ppm2Of=p=>ppmShape((p.ppms||[]).find(s=>s.label==='Two-PM preferred'));
 const hasPpm2=()=>archiveRows().some(ppm2Of);
 
 /* ---------- facets ---------- */
-let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age',MEASURE='all',CONF_MEASURE='consumer';
+let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age',MEASURE='all',CONF_MEASURE='consumer',ISSUE_MODE='ownership';
 /* Confidence: consumer and business series never share a list, as their scales differ (owner, 20 Dec 2026) */
 const confKind=p=>p.conf?.business===true||/business/i.test(p.conf?.k||'')?'business':'consumer';
 /* the Leaders measure control: a poll stays when it asked the chosen measure of the PM or the opposition leader */
@@ -1312,6 +1318,11 @@ const tpCells=(p,c)=>{const v=p[tpKeyOf(c)];
   return [`<span class="f">${compact.matches?pair:`<span class="readout tp-pair">${pair}</span>`}</span>`
     ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
+function legacyPriorityValue(p,id){
+  const rows=[...(p.iss?.sal||[]),...(p.iss?.first||[]),...(p.iss?.conc||[])].filter(Array.isArray);
+  const found=rows.find(([label])=>sourceIssueKey(label)===id||String(label).toLowerCase()===ISSL[id].toLowerCase());
+  return found?.[1]??null;
+}
 function readout(markup){return `<span class="readout">${markup}</span>`}
 function ranges(p){
   if(!p.cons)return [];
@@ -1349,13 +1360,14 @@ const FACETS={
       return [`<span class="f"><i>right</i>${compact.matches?`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`:readout(`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`)}</span>`,`<span class="f"><i>wrong</i>${compact.matches?`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`:readout(`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`)}</span>`,`<span class="f"><i>unsure</i>${compact.matches?`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`:readout(`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`)}</span>`
         ,`<span class="f"><i>net</i>${compact.matches?`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`:readout(`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`)}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
-  issues:{label:'Issues',rows:()=>archiveRows().filter(hasIssueData),cols:()=>ISS.map(id=>ISSL[id]),
+  issues:{label:'Issues',rows:()=>archiveRows().filter(p=>hasIssueData(p,ISSUE_MODE)),cols:()=>ISS.map(id=>ISSL[id]),
     fig:p=>{
-      if(p.iss?.batteries?.length)return historicalIssueCells(p).map(cell=>`<span class="f">${cell.html||`<i>${ISSL[cell.id]}</i><b style="--c:var(--mute)">–</b>`}</span>`);
+      if(p.iss?.batteries?.length)return historicalIssueCells(p,ISSUE_MODE).map(cell=>`<span class="f">${cell.html||`<i>${ISSL[cell.id]}</i><b style="--c:var(--mute)">–</b>`}</span>`);
+      if(ISSUE_MODE==='priorities')return ISS.map(id=>{const v=legacyPriorityValue(p,id);return `<span class="f"><i>${ISSL[id]}</i><b${v==null?' style="--c:var(--mute)"':''}>${num(v)}</b></span>`});
       return ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
         const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
         return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`})},
-    hay:p=>p.iss?.batteries?.length?historicalIssueSearch(p):ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
+    hay:p=>p.iss?.batteries?.length?historicalIssueSearch(p):[...ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}),...(p.iss?.sal||[]).flat(),...(p.iss?.first||[]).flat(),...(p.iss?.conc||[]).flat()].filter(v=>v!=null).join(' ')},
   demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:(parties=ORDER)=>[...parties.map(k=>ABBR[k]),'Groups'],
     fig:(p,parties=ORDER)=>{const pr=pairOf(p,SPLIT);const cells=parties.map(k=>{
       const g=pr.gap[k];
@@ -1632,7 +1644,11 @@ function measureSortValue(p,index){
     const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
-  if(F==='issues')return p.iss?.batteries?.length?historicalIssueCells(p)[index]?.value:null??issLead(issOwn(p,ISS[index]))?.lead;
+  if(F==='issues'){
+    if(p.iss?.batteries?.length)return historicalIssueCells(p,ISSUE_MODE)[index]?.value??null;
+    if(ISSUE_MODE==='priorities')return legacyPriorityValue(p,ISS[index]);
+    return issLead(issOwn(p,ISS[index]))?.lead??null;
+  }
   if(F==='demographics')return pairOf(p,SPLIT)?.gap[ORDER[index]];
   if(F==='seats'){
     const s=p.seats.p[ORDER[index]];
@@ -1782,15 +1798,20 @@ function render(){
   $('#vote-mode').disabled=F!=='primary'||!hasConsideration;
   $('#vote-mode').title=F==='primary'&&!hasConsideration?'No voting consideration data for this cycle':(consideration?'Switch to voting intention':'Switch to voting consideration');
   $('#vote-mode [aria-hidden="true"]').hidden=F!=='primary'||!hasConsideration;
+  const issueSwitch=archiveRows().some(p=>hasIssueData(p,'ownership'))&&archiveRows().some(p=>hasIssueData(p,'priorities'));
+  $('#issue-mode').disabled=F!=='issues'||!issueSwitch;
+  $('#issue-mode').title=!issueSwitch?'This cycle has only one issue measure':(ISSUE_MODE==='priorities'?'Switch to issue ownership':'Switch to issue priorities');
+  $('#issue-mode [aria-hidden="true"]').hidden=!issueSwitch;
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
-  const showingConsideration=consideration&&F==='primary';
+  const showingConsideration=consideration&&F==='primary',issueTitle=ISSUE_MODE==='priorities'?'Issue priorities':'Issue ownership (point lead)';
   $('.interval-toggle').hidden=!['primary','demographics','seats'].includes(F);
-  const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':F==='issues'&&CYCLE!=='current'?'Issue priorities and ownership':facetTitle[F];
+  const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':F==='issues'?issueTitle:facetTitle[F];
   $('#measure').textContent=measure;
+  $('#issue-measure').textContent=issueTitle;
   $('#measure-plain').textContent=measure;
-  $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction (and the share unsure)',issues:CYCLE==='current'?'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up':'Published issue shares, performance indices and ownership leads, each on its own printed question basis',seats:'Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat',confidence:'Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  $('#measure-plain').hidden=F==='primary'||F==='issues';
+  const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction (and the share unsure)',issues:ISSUE_MODE==='priorities'?'Share naming each issue as a priority, on the question and response basis the source published':'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up',seats:'Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat',confidence:'Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   const twoppSubtitle=()=>{
     if(CYCLE!=='current')return BASIS==='imp'?'Share preferring either major party, after preferences are distributed according to the preference flows at the last election':'Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows';
     if(BASIS==='pub')return LANES()?'Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows':(CONTEST==='on'?'Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows':'Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows');
@@ -2119,6 +2140,10 @@ $('#vote-mode').addEventListener('click',e=>{
   e.currentTarget.title=consideration?'Switch to voting intention':'Switch to voting consideration';
   fillHouses();render();
 });
+$('#issue-mode').addEventListener('click',()=>{
+  ISSUE_MODE=ISSUE_MODE==='ownership'?'priorities':'ownership';
+  fillHouses();render();
+});
 $('#rival').addEventListener('click',e=>{
   const button=e.currentTarget;
   CONTEST=CONTEST==='lnp'?'on':'lnp';
@@ -2140,7 +2165,7 @@ $('#basis-toggle').addEventListener('click',e=>{
 });
 async function chooseCycle(id){
   const token=++historyToken;
-  CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
+  CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;ISSUE_MODE='ownership';
   ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
