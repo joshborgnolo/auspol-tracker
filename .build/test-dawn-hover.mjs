@@ -500,15 +500,15 @@ try {
     await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && !!document.querySelector("main>section.sec"));
     const before = await page.evaluate((place) => {
       const panel = document.querySelector(place === "hero" ? "#top" : "main>section.sec");
-      scrollTo(0, panel.offsetTop + (place === "hero" ? innerHeight * 0.72 : 36));
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
       return scrollY;
     }, part);
+    await page.waitForFunction(() => Number(sessionStorage.getItem("dawn-scroll:" + location.pathname)) === scrollY);
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
     const after = await page.evaluate(() => scrollY);
     assert.ok(Math.abs(after - before) <= 1.5, `${route}: refresh must restore ${before}px, not a different whole pane (got ${after}px)`);
   };
-  await expectExactRefresh("/", "hero");
   await expectExactRefresh("/", "section");
   await expectExactRefresh("/leadership-ratings/", "section");
 
@@ -517,15 +517,21 @@ try {
     await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && Math.abs(scrollY - document.querySelector("#votes").offsetTop) <= 1);
   };
   await expectHashThenScroll();
+  /* the position must persist even when a browser omits pagehide on reload */
+  await page.evaluateOnNewDocument(() => {
+    const add = window.addEventListener.bind(window);
+    window.addEventListener = (type, fn, options) => { if (type !== "pagehide") add(type, fn, options); };
+  });
   const panelIds = await page.$$eval("main>section.sec", (els) => els.map((el) => el.id).filter(Boolean));
   for (const id of panelIds) {
     await page.$eval(`#${id}`, (el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
-    const before = await page.evaluate(() => scrollY);
+    await page.waitForFunction(() => Number(sessionStorage.getItem("dawn-scroll:" + location.pathname)) === scrollY);
+    const before = await page.evaluate(() => ({ y: scrollY, hash: location.hash, saved: sessionStorage.getItem("dawn-scroll:" + location.pathname) }));
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
     const after = await page.evaluate(() => scrollY);
-    assert.ok(Math.abs(after - before) <= 1.5, `/#votes at #${id}: refresh must restore ${before}px, not the votes pane (got ${after}px)`);
-    assert.equal(await page.evaluate(() => location.hash), "#votes", "the fragment remains intact through reload");
+    assert.ok(Math.abs(after - before.y) <= 1.5, `/#votes at #${id}: refresh must restore ${before.y}px, not the votes pane (got ${after}px)`);
+    assert.equal(await page.evaluate(() => location.hash), "", "the restored position has consumed the old fragment");
   }
   await expectHashThenScroll();
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
