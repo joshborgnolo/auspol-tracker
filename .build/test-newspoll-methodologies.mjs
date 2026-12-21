@@ -7,8 +7,8 @@ import { backfillNewspollMethodologies } from "./backfill-newspoll-methodologies
 const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", "utf8"));
 const facts = JSON.parse(fs.readFileSync("data/poll-wave-facts.json", "utf8"));
 const research = JSON.parse(fs.readFileSync(".build/analysis/csv-fill/research/newspoll.json", "utf8"));
-assert.equal(NEWSPOLL_METHOD_SOURCES.length, 61);
-assert.equal(new Set(NEWSPOLL_METHOD_SOURCES.map((s) => s.end)).size, 61);
+assert.equal(NEWSPOLL_METHOD_SOURCES.length, 62);
+assert.equal(new Set(NEWSPOLL_METHOD_SOURCES.map((s) => s.end)).size, 62);
 
 for (const source of NEWSPOLL_METHOD_SOURCES) {
   const h = history.polls.find((r) => r.house === "Newspoll" && r.end === (source.correctEnd || source.end));
@@ -50,4 +50,4 @@ assert.equal(fs.readFileSync("data/poll-wave-facts.json", "utf8"), JSON.stringif
 
 const idle = await backfillNewspollMethodologies();
 assert.equal(idle.changes.length, 0, "fully applied source metadata is idempotent offline");
-console.log("PASS: 61 primary method statements, exact fieldwork and both sample measures, complete URL joins and offline idempotency");
+console.log("PASS: 62 primary method statements, exact fieldwork and both sample measures, complete URL joins and offline idempotency");

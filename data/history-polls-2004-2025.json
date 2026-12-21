@@ -25149,7 +25149,9 @@
       "lnp": 34,
       "grn": 11,
       "onp": 7,
-      "oth": 10
+      "oth": 10,
+      "nEff": 927,
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/230501_Public_Polling_Methodology_Statement.pdf"
     },
     {
       "house": "Resolve",

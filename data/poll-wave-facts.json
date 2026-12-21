@@ -22095,6 +22095,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2023-05-13",
+      "field": "method_url",
+      "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/230501_Public_Polling_Methodology_Statement.pdf"
+    },
+    {
+      "house": "Newspoll",
       "end": "2023-06-03",
       "field": "method_url",
       "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230506-Public-Polling-Methodology-Statement-au.pdf"

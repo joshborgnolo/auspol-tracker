@@ -27,6 +27,7 @@ export const NEWSPOLL_METHOD_SOURCES = [
   { end: "2023-03-04", n: 1530, eff: 1036, published: "2023-03-05", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230304-Public-Polling-Methodology-Statement.pdf" },
   { end: "2023-04-01", n: 1500, eff: 846, published: "2023-04-02", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230402-Public-Polling-Methodology-Statement.pdf" },
   { end: "2023-04-22", n: 1514, eff: 986, published: "2023-04-23", url: "https://commercial.yougov.com/rs/464-VHH-988/images/AU-Public-Polling-Methodology-Statement.pdf" },
+  { end: "2023-05-13", n: 1516, eff: 927, published: "2023-05-14", url: "https://d3nnbamw3dez3b.cloudfront.net/documents/230501_Public_Polling_Methodology_Statement.pdf" },
   { end: "2023-06-03", n: 1549, eff: 965, published: "2023-06-04", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230506-Public-Polling-Methodology-Statement-au.pdf" },
   { end: "2023-06-24", n: 2303, eff: 1162, published: "2023-06-25", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230605-Public-Polling-Methodology-Statement.pdf" },
   { end: "2023-07-15", n: 1570, eff: 995, published: "2023-07-16", url: "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230715-Public-Polling-Methodology-Statement.pdf" },

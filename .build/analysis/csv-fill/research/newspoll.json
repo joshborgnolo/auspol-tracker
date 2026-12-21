@@ -3076,6 +3076,14 @@
    "value": "https://pyxispolling.com/api.php/images/document/20561113/NewspollMethodologyStatement2May2025byPyxis-qddKWfWQBHsUBn2F15hKRg.pdf",
    "source": "https://pyxispolling.com/api.php/images/document/20561113/NewspollMethodologyStatement2May2025byPyxis-qddKWfWQBHsUBn2F15hKRg.pdf",
    "quote": "Mode of data collection: Online recruited from research panel Target population: Eligible Australian Voters Sample size: 1270 Long Methodology Statement Effective sample size after weighting applied: 980"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-05-13",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/230501_Public_Polling_Methodology_Statement.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/230501_Public_Polling_Methodology_Statement.pdf",
+   "quote": "Target population Australians who are eligible to vote Sample size 1516 Long Methodology Statement Effective sample size after weighting 927"
   }
  ],
  "conflicts": [

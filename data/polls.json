@@ -6946,6 +6946,7 @@
       "pollster": "YouGov",
       "client": "News24",
       "sample": 1520,
+      "sampleEff": 1101,
       "alp": 24,
       "lnp": 23,
       "grn": 14,
@@ -6955,7 +6956,8 @@
       "tpp_alp": 50,
       "tpp_lnp": 50,
       "published": "2026-12-02T05:00",
-      "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8"
+      "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_26_APC_Methodology_Statement_03_12_26.pdf"
     },
     {
       "date": "2026-12-02",
