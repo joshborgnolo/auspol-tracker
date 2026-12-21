@@ -1057,10 +1057,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");
   eq(phraseFor({}), "Undecided share unreported", "phones: an unreported share");
+  eq(phraseFor({ b: "D" }), "Undecided excluded, share unreported", "phones: a decided-only base establishes exclusion without an undecided record");
   eq(phraseFor({ u: { v: null, label: "excluded" } }), "Undecided excluded, share unreported", "phones: excluded, size unreported");
   eq(phraseFor({ u: { label: "TBC" } }), "Undecided TBC", "phones: pending");
   ok(!ph.includes("Undecided · "), "no 'Undecided ·' label is left on the polls page");
   const PL = JSON.parse(ph.match(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).polls;
+  eq(phraseFor(PL.find((q) => q.k === "yougov-2026-12-15")), "Undecided excluded, share unreported", "the reported YouGov row names its decided-only basis");
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");
   ok(D0.polls.every((q) => keys.has(q.k)), "every chart poll's dot has a row to open");

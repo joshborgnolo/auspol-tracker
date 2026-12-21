@@ -1452,7 +1452,7 @@ function undecided(p){
 function undecidedPhrase(p){
   if(p.u?.label==='TBC')return 'Undecided TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
-  if(!p.u)return 'Undecided share unreported';
+  if(!p.u)return p.b==='D'?'Undecided excluded, share unreported':'Undecided share unreported';
   const how=p.u.label==='allocated'?'allocated to the parties':p.u.label+(p.u.label==='excluded'&&(p.u.leaner||p.b==='D+L')?' after leaner':'');
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
   return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
