@@ -135,7 +135,7 @@ try {
       assert.ok(actual.heroHeight >= actual.visibleHeight + 120 - 0.75, `${width}px: the panel runs past the foot of the screen, as the votes hero does (${actual.heroHeight}px versus ${actual.visibleHeight}px)`);
       assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
-      const phoneGap = Math.min(128, Math.max(88, height * 0.15));
+      const phoneGap = Math.min(156, Math.max(112, height * 0.18));
       /* the smallest screen has no room for the whole gap at noon: the verse then stops 8px under the subtitle */
       const clearance = actual.visibleSunTop - actual.creditBottom, noRoom = actual.verseBlock.top - actual.subtitle.bottom < 8.75;
       assert.ok(Math.abs(clearance - phoneGap) < 0.75 || (noRoom && clearance >= 40), `${width}px: the lifted phone verse keeps its larger sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
