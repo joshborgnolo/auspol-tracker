@@ -12,8 +12,8 @@
 <style>
 /*{{SHARED:css}}*/
 /* one sunrise panel, as the votes page opens and as the 404 is: 100lvh and, on touch screens, the strip below
-   (--ext), so the sky runs on behind Safari's toolbar and a swipe down shows the rest of the sun. The form sits
-   on the sky, under the title */
+   (--ext), so the sky runs on behind Safari's toolbar and a pull shows the rest of the sun (bounce.js). The form
+   sits on the sky, under the title */
 /* the form flows in the panel, so a short screen grows the panel rather than clipping the form */
 .hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 /* right:auto: a relative box with right set and left auto is pulled left by it, which put the copy on the screen edge */
@@ -89,11 +89,13 @@
 <section class="hero" id="top" aria-label="Contact">
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
     <i class="edge"></i><div class="backing" aria-hidden="true"></div>
-    <div class="stars" id="stars"></div>
-    <div class="wash rise"></div>
-    <div class="wash set"></div>
-    <i class="haze"></i>
-    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="paint" id="paint">
+      <div class="stars" id="stars"></div>
+      <div class="wash rise"></div>
+      <div class="wash set"></div>
+      <i class="haze"></i>
+      <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    </div>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>

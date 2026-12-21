@@ -7,26 +7,33 @@
    to a content box with no height. Safari ignores one of 10px or less. */
 .edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
 .menu-on .edge{background-color:#0b1433}
-/* a one-panel page does not snap: its one snap point would be the top, and Safari aims every release at a snap
-   point, so each swipe down was turned back as the finger lifted */
+/* the pull (touch screens). A one-panel page ends at the screen's foot, so there is nothing to scroll, and a swipe
+   down is the page's own: bounce.js lifts the sky, the sun and the copy with the finger (--lift) and springs them
+   back when it lets go. Safari's snap turned swipes back and stuck, a script over Safari's scroll shuddered, and
+   Safari's own bounce shows a flat colour where the rest of the sun should be. */
 html{scroll-snap-type:none}
-/* the page ends just under the sun's rim, so a swipe shows the whole sun and is no longer than the hour needs.
-   bounce.js sets --more: what that adds to the hero's foot or, below zero, takes off it. .haze lies behind the
-   sun, from the foot of the screen to the page's end (--strip): there the sky's foot fades into the bounce's
-   colour. The halo fades out over the same strip, or the page's end would cut across it; --cut is the part of the
-   halo below that end. All of this is off the screen while the page rests */
-:root{--more:0px}
-/* main, not the hero, does the clipping, or the halo's faint outer box would lengthen the page */
+/* --more takes the strip (--ext) back off the hero's foot, so main ends at the screen's foot unless the copy runs
+   further. main clips what lies below, which the pull brings up: .haze, --deep tall and behind the sun, where the
+   sky's foot fades over --solid into the bounce's colour. The halo fades out over --strip, which ends just under
+   the sun's rim; --cut is the part of the halo below that */
+:root{--more:calc(-1*var(--ext))}
 main{display:flow-root;overflow:clip}
-.hero{overflow:visible;margin-bottom:var(--more)}
-.hero>.grain{bottom:calc(-1*var(--more))}
-.sky{--strip:calc(var(--ext) + var(--more))}
-.haze{position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:var(--strip);pointer-events:none;background:var(--foot,transparent);
-  --fade:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent);
+.hero{overflow:visible;margin-bottom:var(--more);background:none}
+.sky{background:none}
+.paint{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
+.hero>.grain{bottom:calc(-1*(var(--more) + var(--deep,0px)))}
+.haze{position:absolute;left:0;right:0;top:calc(100% + var(--more));height:var(--deep,0px);pointer-events:none;background:var(--foot,transparent);
+  --s:var(--solid,48px);--fade:linear-gradient(to bottom,transparent,rgb(0 0 0/.14) calc(var(--s)*.28),rgb(0 0 0/.42) calc(var(--s)*.55),rgb(0 0 0/.78) calc(var(--s)*.8),#000 var(--s));
   -webkit-mask-image:var(--fade);mask-image:var(--fade)}
-@media (pointer:coarse){#sun>.halo{
-  --fade:linear-gradient(to top,transparent var(--cut,0px),rgb(0 0 0/.22) calc(var(--cut,0px) + var(--strip)*.2),rgb(0 0 0/.58) calc(var(--cut,0px) + var(--strip)*.45),rgb(0 0 0/.86) calc(var(--cut,0px) + var(--strip)*.72),#000 calc(var(--cut,0px) + var(--strip)));
-  -webkit-mask-image:var(--fade);mask-image:var(--fade)}}
+@media (pointer:coarse){
+  /* the copy of the sky behind the bar moves too, so the bar stays the sky and the copy passes under it */
+  .paint,.hero>.grain,.hero>.now,.tsky{translate:0 calc(-1*var(--lift,0px))}
+  .paint,.hero>.grain,.hero>.now{will-change:translate}
+  .pulled .twin{opacity:1}
+  #sun>.halo{--c:var(--cut,0px);--s:var(--strip,48px);
+    --fade:linear-gradient(to top,transparent var(--c),rgb(0 0 0/.22) calc(var(--c) + var(--s)*.2),rgb(0 0 0/.58) calc(var(--c) + var(--s)*.45),rgb(0 0 0/.86) calc(var(--c) + var(--s)*.72),#000 calc(var(--c) + var(--s)));
+    -webkit-mask-image:var(--fade);mask-image:var(--fade)}
+}
 /* browsers that do draw fixed layers in the bounce get the sky's top colour above the screen and its foot below */
 .backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
   background:linear-gradient(var(--foot,#2c2c68),var(--foot,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}

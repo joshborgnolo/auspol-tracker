@@ -22,7 +22,7 @@
 .nf-credit{max-width:60ch;margin:clamp(16px,2.4vh,25px) 0 0;font:400 clamp(12px,1.45vh,14px)/1.65 var(--sans);color:rgb(238 238 255/.76);text-wrap:pretty;padding-left:1em}
 .nf-credit cite{font-family:var(--serif);font-size:1.08em;font-weight:400}
 /* the one panel keeps the votes hero's size (100lvh plus the touch-screen strip, --ext): its sky runs on behind
-   Safari's toolbar and past the screen's foot, so a swipe down shows the rest of the sun */
+   Safari's toolbar and past the screen's foot, so a pull shows the rest of the sun (bounce.js) */
 @media (max-width:359px){.nf-line{font-size:13px}}
 @media (min-width:900px){
   .nf-verse-anchor{top:auto;bottom:0;left:50%;right:auto;width:fit-content;max-width:calc(100vw - 36px);margin:0;padding:0;text-align:left;transform:translateX(-50%)}
@@ -72,11 +72,13 @@
 <section class="hero" id="top" aria-label="Page not found">
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
     <i class="edge"></i><div class="backing" aria-hidden="true"></div>
-    <div class="stars" id="stars"></div>
-    <div class="wash rise"></div>
-    <div class="wash set"></div>
-    <i class="haze"></i>
-    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="paint" id="paint">
+      <div class="stars" id="stars"></div>
+      <div class="wash rise"></div>
+      <div class="wash set"></div>
+      <i class="haze"></i>
+      <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    </div>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
@@ -108,7 +110,7 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
 const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){
-    const heroTop=hero.getBoundingClientRect().top;
+    const heroTop=$('#paint').getBoundingClientRect().top;
     const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(100,Math.max(64,innerHeight*.12)),innerHeight-16);
     poem.style.bottom="auto";
     poem.style.top=Math.max(nowEl.offsetTop+nowEl.offsetHeight+8,bottom-poem.offsetHeight)+'px';

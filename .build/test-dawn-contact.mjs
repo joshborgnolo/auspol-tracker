@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
 import puppeteer from "puppeteer-core";
-import { dragPage } from "./touch-drag.mjs";
+import { pullPage } from "./touch-drag.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
@@ -98,7 +98,7 @@ try {
     assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
     const bounce = await page.evaluate(() => {
       const sky = document.getElementById("sky").style, edge = document.querySelector("#sky > .edge"), e = edge.getBoundingClientRect(), es = getComputedStyle(edge);
-      const haze = document.querySelector("#sky > .haze").getBoundingClientRect(), over = document.elementsFromPoint(innerWidth / 2, 4);
+      const haze = document.querySelector("#paint > .haze").getBoundingClientRect(), over = document.elementsFromPoint(innerWidth / 2, 4);
       const flat = (c) => c.replace(/\s/g, "");
       return { body: flat(getComputedStyle(document.body).backgroundColor), root: flat(getComputedStyle(document.documentElement).backgroundColor),
         foot: flat(sky.getPropertyValue("--foot")), top: flat(sky.getPropertyValue("--z")), theme: flat(document.querySelector("meta[name=theme-color]").content),
@@ -116,36 +116,41 @@ try {
     assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
     if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
     else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
-    /* a swipe down shows the whole sun, over the fade and not under it, at any hour, and goes no further than that */
-    const swipe = await page.evaluate(() => {
-      const hero = document.getElementById("top"), sunEl = document.getElementById("sun"), haze = document.querySelector("#sky > .haze"), sky = document.getElementById("sky").style;
-      const P = Date.prototype, { getHours, getMinutes } = P, hours = [];
-      const now = () => ({ end: document.documentElement.scrollHeight, more: parseFloat(getComputedStyle(hero).marginBottom),
-        rim: hero.offsetHeight - (parseFloat(sky.getPropertyValue("--hz")) || 0) + parseFloat(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66,
-        copy: Math.max(...[...hero.querySelectorAll(".now")].map((el) => el.offsetTop + el.offsetHeight)) });
-      const rest = now();
+    /* below the screen lies the rest of the sun, over the fade and not under it, with room for the pull to lift it clear at any hour */
+    const foot = await page.evaluate(() => {
+      const hero = document.getElementById("top"), sunEl = document.getElementById("sun"), haze = document.querySelector("#paint > .haze"), sky = document.getElementById("sky").style;
+      const P = Date.prototype, { getHours, getMinutes } = P, hours = [], px = (v) => parseFloat(v) || 0;
       P.getMinutes = () => 0;
-      for (const h of [0, 6, 12, 18, 22]) { P.getHours = () => h; dispatchEvent(new Event("resize")); hours.push({ h, ...now() }); }
+      for (const h of [0, 6, 12, 18, 22]) {
+        P.getHours = () => h; dispatchEvent(new Event("resize"));
+        const end = document.querySelector("main").offsetHeight;
+        hours.push({ h, end, deep: px(getComputedStyle(hero).getPropertyValue("--deep")), hazeH: haze.offsetHeight, rim: hero.offsetHeight - px(sky.getPropertyValue("--hz")) + px(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66 - end });
+      }
       Object.assign(P, { getHours, getMinutes }); dispatchEvent(new Event("resize"));
-      return { rest, hours, heroH: hero.offsetHeight, h: innerHeight, behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING) };
+      return { hours, range: document.documentElement.scrollHeight - innerHeight, behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING) };
     });
-    assert.ok(swipe.behind, `${width}px: the fade lies behind the sun`);
-    assert.ok(Math.abs(swipe.rest.end - swipe.heroH - swipe.rest.more) < 1.5, `${width}px: the page ends where the sky does (${JSON.stringify(swipe.rest)})`);
-    if (bounce.coarse) for (const at of swipe.hours) {
-      assert.ok(at.end >= at.rim + 3, `${width}px at ${at.h}:00: the sun's rim is on the page (${at.rim} versus ${at.end})`);
-      assert.ok(at.end <= Math.max(at.rim + 9, swipe.h + 49, at.copy + 2), `${width}px at ${at.h}:00: the page stops just under the sun (${at.rim} versus ${at.end})`);
+    assert.ok(foot.behind, `${width}px: the fade lies behind the sun`);
+    if (bounce.coarse) {
+      assert.ok(foot.range <= 0, `${width}px: the page ends at the screen's foot, with nothing for Safari to scroll (${foot.range}px)`);
+      for (const at of foot.hours) {
+        assert.ok(at.deep >= at.rim + 32 && at.hazeH >= at.deep - 1, `${width}px at ${at.h}:00: the pull lifts the sun's rim clear of the screen's foot, with sky under it (${JSON.stringify(at)})`);
+        assert.ok(at.deep <= Math.max(at.rim + 42, 81), `${width}px at ${at.h}:00: and goes no further (${JSON.stringify(at)})`);
+      }
     }
-    else assert.equal(swipe.rest.more, 0, `${width}px: nothing is added below with a mouse`);
-    /* a snap point at the top turned every swipe back, and a page caught on the way there would not scroll */
+    /* a snap point at the top turned every swipe back and stuck */
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", `${width}px: the page does not snap`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
-      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-      const short = await dragPage(page, 60), far = await dragPage(page, height * 0.6), last = await dragPage(page, height * 0.6), back = await dragPage(page, -height * 0.6);
-      assert.ok(short.held >= 30, `${width}px: the page follows a finger down (${JSON.stringify(short)})`);
-      assert.ok(short.rest >= short.held - 1, `${width}px: it stays where it is let go (${JSON.stringify(short)})`);
-      assert.ok(last.rest >= last.end - 1, `${width}px: more of the same reaches the page's end and stays (${JSON.stringify([far, last])})`);
-      assert.ok(back.rest < 1, `${width}px: a swipe up brings the top back (${JSON.stringify(back)})`);
+      const small = await pullPage(page, 60), big = await pullPage(page, height * 0.6), flick = await pullPage(page, 40, { steps: 2, gap: 4 }), down = await pullPage(page, -120);
+      assert.ok(small.held > 45 && small.held <= 60, `${width}px: the page follows a finger (${JSON.stringify(small)})`);
+      assert.ok(big.held > big.furthest * 0.8 && big.peak <= big.furthest + 0.5, `${width}px: a long pull eases off at the whole sun (${JSON.stringify(big)})`);
+      assert.ok(flick.peak > 25, `${width}px: a quick flick moves the page too (${JSON.stringify(flick)})`);
+      for (const [name, at] of Object.entries({ small, big, flick, down }))
+        assert.ok(Math.abs(at.rest) < 0.05 && !at.wrongWay && at.scrollY === 0 && !at.pulled, `${width}px: it springs back to the top and stays (${name}: ${JSON.stringify(at)})`);
+      assert.ok(Math.abs(down.held) < 0.05, `${width}px: a drag the other way is left to the browser, for pull to refresh (${JSON.stringify(down)})`);
+      await page.focus("#fb-msg"); const typing = await pullPage(page, 60);
+      assert.ok(Math.abs(typing.held) < 0.05, `${width}px: with a field in use the page is left to the browser and its keyboard (${JSON.stringify(typing)})`);
+      await page.evaluate(() => document.activeElement.blur());
     }
   }
   /* the old address sends readers on, ?msg= and all, and the message box takes it */

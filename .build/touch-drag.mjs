@@ -1,20 +1,27 @@
-/* A finger's drag on a touch page, one step at a time, for the tests of the one-panel pages (404, contact).
-   Returns where the page was under the finger (held) and where it came to rest after the finger lifted (rest).
-   Each stage waits for the page rather than for a set time: one quick synthetic flick, read soon after, came back
-   as 0px on GitHub's runner. */
+/* A finger's pull on a one-panel touch page (404, contact), for their tests. bounce.js lifts #paint with the finger
+   and springs it back; this drags a step at a time, notes how far the page was under the finger (held), then follows
+   every frame after the finger lifts: the furthest it went (peak), frames that turned back down the page after that
+   (wrongWay), and where everything came to rest. It waits for the page rather than for a set time. */
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-export async function dragPage(page, distance) {
+export async function pullPage(page, distance, { steps = 10, gap = 20 } = {}) {
   const { width, height } = page.viewport(), x = Math.round(width / 2), from = Math.round(height * (distance > 0 ? 0.85 : 0.25));
-  const touch = await page.createCDPSession(), y = () => page.evaluate(() => scrollY);
-  const still = async (quiet) => { let at = await y(), since = Date.now(); while (Date.now() - since < quiet) { await wait(50); const now = await y(); if (now !== at) { at = now; since = Date.now(); } } return at; };
-  const send = (type, at) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y: at }] });
-  const start = await y(), STEPS = 10;
+  const touch = await page.createCDPSession();
+  const send = (type, y) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+  await page.evaluate(() => {
+    const paint = document.getElementById("paint"), log = (window.pullLog = { frames: [], on: true });
+    const tick = () => { log.frames.push(-paint.getBoundingClientRect().top - scrollY); if (log.on) requestAnimationFrame(tick); }; tick();
+  });
   await send("touchStart", from);
-  for (let i = 1; i <= STEPS; i++) { await send("touchMove", Math.round(from - distance * i / STEPS)); await wait(20); }
-  await page.waitForFunction((was) => scrollY !== was, { timeout: 5000 }, start).catch(() => {});
-  const held = await still(200);
+  for (let i = 1; i <= steps; i++) { await send("touchMove", Math.round(from - distance * i / steps)); await wait(gap); }
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const held = await page.evaluate(() => { const f = pullLog.frames, at = f[f.length - 1]; pullLog.frames = [at]; return at; });
   await send("touchEnd");
-  const rest = await still(700);
+  await page.waitForFunction(() => pullLog.frames.length > 5 && pullLog.frames.slice(-4).every((y) => Math.abs(y) < 0.05), { timeout: 6000 }).catch(() => {});
   await touch.detach();
-  return { start, held, rest, end: await page.evaluate(() => document.documentElement.scrollHeight - innerHeight) };
+  return page.evaluate((held) => {
+    pullLog.on = false;
+    const f = pullLog.frames, peak = Math.max(...f), back = f.slice(f.indexOf(peak));
+    return { held, peak, rest: f[f.length - 1], wrongWay: back.filter((y, i) => i && y > back[i - 1] + 0.1).length, scrollY, range: document.documentElement.scrollHeight - innerHeight,
+      furthest: parseFloat(getComputedStyle(document.getElementById("top")).getPropertyValue("--deep")), pulled: document.documentElement.classList.contains("pulled") };
+  }, held);
 }
