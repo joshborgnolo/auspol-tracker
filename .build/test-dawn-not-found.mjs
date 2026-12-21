@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
 import puppeteer from "puppeteer-core";
+import { dragPage } from "./touch-drag.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
@@ -232,15 +233,12 @@ try {
       assert.ok(Math.abs((afterScroll.sunTop - afterScroll.verseTop) - initialGap) < 0.75, `${width}px: downscroll does not move the verse independently of the sun`);
       assert.ok(Math.abs(afterScroll.verseTop - actual.verseBlock.top) < 0.75, `${width}px: downscroll does not jolt the verse to a new hero-relative position`);
       assert.ok(afterScroll.scrollY <= afterScroll.scrollRange + 0.5, `${width}px: down scroll rests within the panel's own range`);
-      const touch = await page.createCDPSession(), settled = async () => { let y = -1, was; do { was = y; await new Promise((r) => setTimeout(r, 150)); y = await page.evaluate(() => scrollY); } while (y !== was); return y; };
-      const pull = (yDistance) => touch.send("Input.synthesizeScrollGesture", { x: Math.round(width / 2), y: Math.round(height * 0.8), yDistance, speed: 1200, gestureSourceType: "touch" });
       await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-      await pull(-60); const first = await settled();
-      assert.ok(first >= 30, `${width}px: a short swipe down stays where it is let go (${first}px)`);
-      await pull(-400); const second = await settled(), end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-      assert.ok(second >= end - 1, `${width}px: another swipe reaches the page's end and stays (${second} of ${end}px)`);
-      await pull(400); assert.equal(await settled(), 0, `${width}px: a swipe up brings the top back`);
-      await touch.detach();
+      const short = await dragPage(page, 60), far = await dragPage(page, height * 0.6), last = await dragPage(page, height * 0.6), back = await dragPage(page, -height * 0.6);
+      assert.ok(short.held >= 30, `${width}px: the page follows a finger down (${JSON.stringify(short)})`);
+      assert.ok(short.rest >= short.held - 1, `${width}px: it stays where it is let go (${JSON.stringify(short)})`);
+      assert.ok(last.rest >= last.end - 1, `${width}px: more of the same reaches the page's end and stays (${JSON.stringify([far, last])})`);
+      assert.ok(back.rest < 1, `${width}px: a swipe up brings the top back (${JSON.stringify(back)})`);
       await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     }
     await page.click("#burger");
