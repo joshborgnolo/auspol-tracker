@@ -17394,6 +17394,11 @@
    "pollster": "YouGov",
    "date": "2026-06-16",
    "reason": "the wave's article carries no crosstab"
+  },
+  {
+   "pollster": "RedBridge/Accent",
+   "date": "2026-12-03",
+   "reason": "filed from the AFR article – no Accent December monthly report or demographic breakdown was published"
   }
  ]
 }

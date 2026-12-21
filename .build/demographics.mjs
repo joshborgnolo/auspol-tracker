@@ -253,6 +253,7 @@ const RESOLVE_MATCH_DAYS = 4;          // the interactive can date a month a day
 const KNOWN_SKIP = {
   "YouGov|2026-06-16": "the wave's article carries no crosstab",
   "RedBridge/Accent|2026-03-27": "filed from the AFR article – Accent's March report was never cached",
+  "RedBridge/Accent|2026-12-03": "filed from the AFR article – no Accent December monthly report or demographic breakdown was published",
 };
 
 /* Groups a house really stopped printing, checked by hand: "house|dim|group|
