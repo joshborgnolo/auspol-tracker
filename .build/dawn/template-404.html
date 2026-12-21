@@ -16,14 +16,14 @@
 <style>
 /*{{SHARED:css}}*/
 .nf-verse{margin:clamp(21px,3vh,32px) 0 0}
-.nf-verse-anchor{top:auto;bottom:0;margin:0;padding:0}
+.nf-verse-anchor{top:auto;bottom:auto;margin:0;padding:0}
 .nf-subtitle{font-style:italic}
 .nf-verse blockquote{margin:0}
 .nf-line{display:block;white-space:nowrap;font:400 clamp(13px,min(4.3vw,2.2vh),23px)/1.65 var(--serif)}
 .nf-credit{max-width:60ch;margin:clamp(16px,2.4vh,25px) 0 0;font:400 clamp(12px,1.45vh,14px)/1.65 var(--sans);color:rgb(238 238 255/.76);text-wrap:pretty;padding-left:1em}
 .nf-credit cite{font-family:var(--serif);font-size:1.08em;font-weight:400}
 @media (max-width:359px){.nf-line{font-size:13px}}
-@media (min-width:900px){.nf-verse-anchor{left:50%;right:auto;width:fit-content;max-width:calc(100vw - 36px);text-align:center;transform:translateX(-50%)}}
+@media (min-width:900px){.nf-verse-anchor{top:auto;bottom:0;left:50%;right:auto;width:fit-content;max-width:calc(100vw - 36px);margin:0;padding:0;text-align:center;transform:translateX(-50%)}}
 </style>
 /*{{THEME_STYLE}}*/
 </head>
@@ -98,10 +98,20 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{SHARED:sky}}*/
 const position404Verse=()=>{
+  const poem=$('.nf-verse-anchor');
+  if(innerWidth<900){
+    const bottom=Math.min(sun.getBoundingClientRect().top-Math.min(28,Math.max(12,innerHeight*.03)),innerHeight-16);
+    poem.style.bottom="auto";
+    poem.style.top=Math.max(nowEl.offsetTop+nowEl.offsetHeight+8,bottom-poem.offsetHeight)+'px';
+    return;
+  }
+  poem.style.top="auto";
   const d=sun.offsetWidth||1,off=horizon();
   const noonSunTop=hero.clientHeight-d*.5+off+sunRise(hero.clientHeight,d,off);
-  $('.nf-verse-anchor').style.bottom=`calc(${hero.clientHeight-noonSunTop}px + clamp(12px,3vh,28px))`;
+  poem.style.bottom=`calc(${hero.clientHeight-noonSunTop}px + clamp(12px,3vh,28px))`;
 };
+const paint404Cycle=paintCycle;
+paintCycle=(f)=>{paint404Cycle(f);position404Verse();};
 position404Verse();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(position404Verse);
 addEventListener('resize',position404Verse);

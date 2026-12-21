@@ -34,7 +34,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));
   for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
-    await page.setViewport({ width, height, deviceScaleFactor: 1 });
+    await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: width < 900, hasTouch: width < 900 });
     const response = await page.goto(`${origin}/a-link-that-does-not-exist/`, { waitUntil: "domcontentloaded" });
     assert.equal(response.status(), 404, `${width}px: a faulty link really is a 404, not a redirect or a 200`);
     await page.waitForSelector("#now h1");
@@ -50,6 +50,10 @@ try {
         h1Font: style.fontFamily, h1Weight: style.fontWeight, h1Size: parseFloat(style.fontSize),
         h1Left: hero.left, h1Top: hero.top, h1Bottom: hero.bottom, h1Transform: style.transform, textAlign: style.textAlign,
         navBottom: document.querySelector("#nav").getBoundingClientRect().bottom,
+        coarse: matchMedia("(pointer:coarse)").matches,
+        visibleHeight: innerHeight,
+        heroHeight: document.getElementById("top").clientHeight,
+        visibleSunTop: document.getElementById("sun").getBoundingClientRect().top,
         verseBlock: (() => {
           const el = document.querySelector(".nf-verse-anchor"), r = el.getBoundingClientRect();
           return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, centre: r.left + r.width / 2, textAlign: getComputedStyle(el).textAlign };
@@ -110,13 +114,18 @@ try {
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
     const wantGap = Math.min(28, Math.max(12, height * 0.03));
-    assert.ok(Math.abs(actual.noonSunTop - actual.creditBottom - wantGap) < 0.75, `${width}px: the credit ends right above the noon sun (${actual.noonSunTop - actual.creditBottom}px versus ${wantGap}px)`);
-    assert.ok(actual.noonSunTop > actual.creditBottom, `${width}px: the verse and credit stay above, not on, the highest sun`);
     assert.ok(actual.verse[0].top > actual.subtitle.bottom + 8, `${width}px: the independent verse does not collide with the title or subtitle`);
     if (width >= 900) {
+      assert.ok(Math.abs(actual.noonSunTop - actual.creditBottom - wantGap) < 0.75, `${width}px: the credit ends right above the noon sun (${actual.noonSunTop - actual.creditBottom}px versus ${wantGap}px)`);
+      assert.ok(actual.noonSunTop > actual.creditBottom, `${width}px: the verse and credit stay above, not on, the highest sun`);
       assert.ok(Math.abs(actual.verseBlock.centre - actual.sunCentre) < 0.75, `${width}px: the whole verse block is centred over the sun`);
       assert.equal(actual.verseBlock.textAlign, "center", `${width}px: wide-screen verse is centred, never justified`);
     } else {
+      assert.equal(actual.coarse, true, `${width}px: narrow tests reproduce real phone pointer/media behaviour`);
+      assert.ok(actual.heroHeight > actual.visibleHeight, `${width}px: the phone's outer layout retains the measured viewport extension`);
+      assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
+      assert.ok(actual.creditBottom < actual.visibleSunTop, `${width}px: the verse and credit sit above the visible sun instead of beneath it`);
+      assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
       assert.ok(Math.abs(actual.verseBlock.left - actual.h1Left) < 0.5, `${width}px: the phone verse keeps its existing left edge`);
     }
     assert.ok(["left", "start"].includes(actual.textAlign), `${width}px: the shared Dawn text alignment keeps copy on the left`);
