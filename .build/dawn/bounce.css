@@ -1,0 +1,17 @@
+/* iPhone Safari's bounce past the foot of a one-panel page (404, contact).
+   WebKit clips the page, fixed layers included, to the document and the screen above its toolbar, so nothing
+   drawn here can reach the strip behind the toolbar during a bounce. Safari fills that strip, and anything else
+   past the page's end, with body's colour. bounce.js therefore gives body the colour at the sky's foot (--foot).
+   Safari also takes the status bar's colour from body, unless a fixed element along the top edge has a colour of
+   its own. .edge is that element: it holds the sky's top colour and paints nothing, as its background is clipped
+   to a content box with no height. Safari ignores one of 10px or less. */
+.edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
+.menu-on .edge{background-color:#0b1433}
+/* the strip below the screen (--ext) fades to the bounce's colour, so the sun has no cut edge there. It is off
+   the screen while the page rests, and has no height with a mouse, where there is no strip */
+.haze{position:absolute;left:0;right:0;bottom:0;height:var(--ext);pointer-events:none;background:var(--foot,transparent);
+  -webkit-mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent);
+  mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent)}
+/* browsers that do draw fixed layers in the bounce get the sky's top colour above the screen and its foot below */
+.backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--foot,#2c2c68),var(--foot,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}

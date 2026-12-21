@@ -29,14 +29,7 @@
   .nf-line{font-size:clamp(24px,3.4vh,34px)}
   .nf-credit{font-size:clamp(14px,1.7vh,17px)}
 }
-/* Safari's bounce past either end of this one panel shows what lies outside the page. A fixed layer behind the
-   panel, a screen taller than it at each end, holds the sky's top colour above the screen's middle and its foot
-   (the bottom colour under the dawn and dusk washes) below, so the bounce shows sky at both ends, with no script
-   to keep up with the scroll; the root keeps the top colour for the status bar */
-.backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
-  background:linear-gradient(rgba(255,110,70,var(--ba2,0)),rgba(255,110,70,var(--ba2,0))) 0 100%/100% 50% no-repeat,
-    linear-gradient(rgba(255,150,110,calc(var(--ba1,0)*.8)),rgba(255,150,110,calc(var(--ba1,0)*.8))) 0 100%/100% 50% no-repeat,
-    linear-gradient(var(--h,#2c2c68),var(--h,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
+/*{{BOUNCECSS}}*/
 </style>
 /*{{THEME_STYLE}}*/
 </head>
@@ -79,11 +72,12 @@
 <section class="hero" id="top" aria-label="Page not found">
   <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
-    <div class="backing" aria-hidden="true"></div>
+    <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
     <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <i class="haze"></i>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
@@ -111,6 +105,7 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{SHARED:sky}}*/
+/*{{BOUNCEJS}}*/
 const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){
