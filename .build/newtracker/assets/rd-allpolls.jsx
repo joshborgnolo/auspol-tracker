@@ -1319,8 +1319,14 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
   const demTable = (() => {
     if (!isDem || !p.grp || !p.grp.d) return null;
     const K = ["alp", "lnp", "grn", "onp", "oth"];
-    const cols = rdApPrimList((D.latest && D.latest.primaryOrder) || RD_AP_PRIM_FALLBACK);
     const tot = p.grp.t || null;
+    const vals = Object.values(p.grp.d).flatMap((rows) => rows.map((r) => r[1])).concat(tot ? [tot] : []);
+    /* The cycle-wide ladder can name parties this poll didn't print.
+       Non-null, never truthy: a printed zero still earns its column. */
+    const cols = rdApPrimList((D.latest && D.latest.primaryOrder) || RD_AP_PRIM_FALLBACK).filter((k) => {
+      const i = K.indexOf(k.id);
+      return i >= 0 && vals.some((v) => v[i] != null);
+    });
     const pr = window.demPairOf(p, demSplit);
     const DN = { gender: "Gender", age: "Age", generation: "Generation", education: "Education", income: "Income", working: "Working status", state: "State", location: "Location", housing: "Housing", language: "Language at home", country: "Birth country", religion: "Religion", children: "Children at home", class: "Self-assessed class" };
     const cell = (v, k) => {
