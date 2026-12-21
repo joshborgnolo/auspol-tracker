@@ -247,10 +247,12 @@ const mappedWorld = uncoupledIssues.find((w) => w.iss?.id === royWorld.id);
 assert.equal(mappedWorld.iss.batteries[0].id, "open-nomination-world", "Roy Morgan's World row renders its own battery, not Australia's");
 const mappedQuarter = uncoupledIssues.find((w) => w.iss?.id === ipQuarter.id);
 assert.equal(mappedQuarter.iss.period.basis, "quarter", "an Ipsos pooled quarter never renders its month-ending neighbour");
-const issueSummarySource = dawnPolls.slice(dawnPolls.indexOf("function historicalIssueCells("), dawnPolls.indexOf("const historicalIssueSearch="));
-const historicalCells = (wave) => vm.runInNewContext(`const esc = s => String(s), num = v => String(v);${issueSummarySource} historicalIssueCells({iss:${JSON.stringify(wave)}})`, {});
-assert(historicalCells(jwsHistory).length > 3, "the Dawn historical summary does not truncate non-top-three batteries");
+const issueSummarySource = dawnPolls.slice(dawnPolls.indexOf("const ISSUE_KEY_RULES="), dawnPolls.indexOf("const historicalIssueSearch="));
+const historicalCells = (wave) => vm.runInNewContext(`const ISS = ["col", "housing", "health", "immigration", "crime", "economy"], ISSL = { col: "Cost of living", housing: "Housing", health: "Health", immigration: "Immigration", crime: "Crime", economy: "Economy" }, ABBR = { alp: "ALP", lnp: "L/NP", onp: "ON", grn: "GRN" }, CV = { alp: "alp", lnp: "lnp", onp: "on", grn: "grn" }, esc = s => String(s), num = v => String(v), pm = () => "", diffMoe = () => null;${issueSummarySource} historicalIssueCells({iss:${JSON.stringify(wave)}})`, {});
+assert.equal(historicalCells(jwsHistory).map((c) => c.id).join(","), "col,housing,health,immigration,crime,economy", "historical rows keep the established six named issue columns, not generic reading numbers");
+assert(historicalCells(jwsHistory).filter((c) => c.html).length >= 4, "JWS maps its real issues into those columns rather than discarding non-top-three batteries");
 assert(historicalCells(freshwaterHistory).every((c) => Number.isFinite(c.value) && !c.html.includes("NaN") && !c.html.includes("undefined")), "raw historical shares and leads produce finite summary cells");
+assert(historicalCells(freshwaterHistory).every((c) => c.html.includes(`<i>${{ col: "Cost of living", housing: "Housing", health: "Health", immigration: "Immigration", crime: "Crime", economy: "Economy" }[c.id]}</i>`)), "every historical figure cell names its issue like the existing rows");
 const dawnPollPayload = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 assert(dawnPollPayload.polls.every((p) => !p.period && !p.batteries), "the current-term presentation payload never adopts historical period or source-battery records");
 const pairSource = dawnPolls.slice(dawnPolls.indexOf("const SPLITS="), dawnPolls.indexOf("/* issues: who voters rate best"));
@@ -791,6 +793,30 @@ try {
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
   for (const title of ["Best to manage", "Pick up to three"]) assert.equal(freshwaterRow.tables.filter((t) => t.title === title).length, 1, `${title} renders once, without its retired duplicate`);
+  await openIssueRow("2022", "lowy|2025|2025-03-16");
+  const historyDesktopWidth = page.viewport().width;
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewport({ width, height: 850 });
+    const fit = await page.evaluate(() => {
+      const extra = [...document.querySelectorAll("tr.extra")].find((row) => !row.hidden), detail = extra.querySelector(".det");
+      const visible = (el) => el.getClientRects().length && getComputedStyle(el).display !== "none";
+      return {
+        innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        matrices: detail.querySelectorAll(".issue-matrix-mobile").length,
+        desktopHidden: [...detail.querySelectorAll(".issue-matrix-desktop")].every((el) => getComputedStyle(el).display === "none"),
+        mobileVisible: [...detail.querySelectorAll(".issue-matrix-mobile")].every((el) => getComputedStyle(el).display === "grid"),
+        scrolling: [...detail.querySelectorAll(".scroll")].filter(visible).filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => ({ width: el.clientWidth, content: el.scrollWidth })),
+        wide: [...detail.querySelectorAll("*")].filter(visible).filter((el) => el.getBoundingClientRect().width > innerWidth + 1).map((el) => ({ tag: el.tagName, cls: el.className, width: el.getBoundingClientRect().width })),
+      };
+    });
+    assert.equal(fit.innerWidth, width, `${width}px: the expanded issue view never widens the phone viewport`);
+    assert(fit.scrollWidth <= width, `${width}px: no document-level horizontal overflow`);
+    assert(fit.matrices > 0 && fit.desktopHidden && fit.mobileVisible, `${width}px: responsive issue readings replace the horizontally scrolling matrix`);
+    assert.deepEqual(fit.scrolling, [], `${width}px: no issue-detail wrapper scrolls sideways`);
+    assert.deepEqual(fit.wide, [], `${width}px: no expanded element exceeds the phone width`);
+  }
+  await page.setViewport({ width: historyDesktopWidth, height: 850 });
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   const noConsider = await page.$eval("#vote-mode", (e) => ({ disabled: e.disabled, hidden: e.hidden, text: e.textContent.trim() }));
   assert.equal(noConsider.disabled, true);

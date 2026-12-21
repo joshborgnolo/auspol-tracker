@@ -203,6 +203,17 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 @media (min-width:700px){.demo-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-cols[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.demo-cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
+.issue-matrix-mobile{display:none}
+@media(max-width:64em){
+  .issue-matrix-desktop{display:none}
+  .issue-matrix-mobile{display:grid;gap:7px}
+  .issue-mrow{padding:5px 0;border-bottom:1px solid var(--rule)}
+  .issue-mname{color:var(--ink2);font-weight:500;margin-bottom:4px}
+  .issue-mnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:4px 12px}
+  .issue-mnums>span{min-width:0}
+  .issue-mnums i{display:block;color:var(--mute);font-size:11px;font-style:normal;white-space:normal;overflow-wrap:anywhere}
+  .issue-mnums b{font-weight:600}
+}
 .tb.sg caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--mute);padding:0 0 4px}
 .tb.sg .sgg th{text-align:left;font-weight:600;color:var(--ink);padding-top:8px}
 .tb.sg tbody td:first-child{padding-left:12px}
@@ -1198,23 +1209,49 @@ const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id==
   if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
   return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
-const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'},HIST_ISSUE_COLS=['First reading','Second reading','Third reading','Fourth reading','Fifth reading','Sixth reading'];
+const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null},
   hasIssueData=p=>!!(p.iss?.bp||p.iss?.batteries?.length||p.iss?.sal?.length||p.iss?.first?.length||Object.keys(p.iss?.own||{}).length||p.iss?.ownRows?.length||p.iss?.leaderRows?.length);
+const ISSUE_KEY_RULES=[
+  [/cost of living|standards? of living|household (?:bills|expenses)|inflation|petrol/i,'col'],
+  [/housing|house prices|accommodation|homelessness/i,'housing'],
+  [/health|medicare|hospitals|healthcare/i,'health'],
+  [/immigration|asylum|refugee|boat turnbacks|population growth/i,'immigration'],
+  [/crime|law and order|public safety|safe community/i,'crime'],
+  [/econom|jobs|employment|unemployment|workplace|wages|deficit|government debt|taxation|interest rates/i,'economy'],
+];
+const sourceIssueKey=(label)=>{const text=String(label||'');return ISSUE_KEY_RULES.find(([pattern])=>pattern.test(text))?.[1]||null};
+const sourceResponseKey=(label)=>{
+  const text=String(label||'');
+  if(/\b(?:ALP|Labor)\b/i.test(text))return 'alp';
+  if(/coalition|liberal|national(?:s|$)/i.test(text))return 'lnp';
+  if(/one nation|hanson/i.test(text))return 'onp';
+  if(/greens/i.test(text))return 'grn';
+  return 'oth';
+};
 function historicalIssueCells(p){
-  const cells=[];
-  for(const battery of p.iss?.batteries||[])for(const row of battery.rows||[]){
-    if(Array.isArray(row.shares)){
-      if(battery.kind!=='ownership')continue;
-      const options=battery.responseOptions||[],readings=options.map((label,i)=>({label,value:row.shares[i]})).filter(r=>r.value!=null&&Number.isFinite(r.value)).sort((a,b)=>b.value-a.value);
-      if(!readings.length)continue;
-      const leader=readings[0],runner=readings[1],lead=runner?leader.value-runner.value:null;
-      cells.push({issue:row.issue,value:lead??leader.value,html:`<i>${esc(row.issue)}</i><b>${esc(leader.label)}${lead==null?' '+num(leader.value):lead<.5?' level':' +'+num(lead)}</b>`});
-    }else if(row.share!=null&&Number.isFinite(row.share)){
-      cells.push({issue:row.issue,value:row.share,html:`<i>${esc(row.issue)}</i><b>${num(row.share)}</b>`});
+  const variants=[];
+  for(const battery of p.iss?.batteries||[]){
+    const cells=ISS.map(()=>null);
+    for(const row of battery.rows||[]){
+      const id=sourceIssueKey(row.issue),at=id?ISS.indexOf(id):-1;
+      if(at<0||cells[at])continue;
+      if(Array.isArray(row.shares)){
+        if(battery.kind!=='ownership')continue;
+        const own={},options=battery.responseOptions||[];
+        options.forEach((label,i)=>{const value=row.shares[i];if(value==null||!Number.isFinite(value))return;const key=sourceResponseKey(label);own[key]=(own[key]||0)+value});
+        const readings=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>({key:k,value:own[k]})).sort((a,b)=>b.value-a.value);
+        if(!readings.length)continue;
+        const leader=readings[0],runner=readings[1],lead=runner?leader.value-runner.value:null,c=CV[leader.key];
+        const bars=Object.keys(own).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]||'oth'})"></i>`).join('');
+        cells[at]={id,value:lead??leader.value,html:`<i>${ISSL[id]}</i>${lead!=null&&lead<.5?'<b>Level</b>':`<b style="--c:var(--${c})">${ABBR[leader.key]}${lead==null?' '+num(leader.value):' +'+num(lead)}</b>`}${pm(diffMoe(p,leader.value,runner?.value))}<span class="bar" aria-hidden="true">${bars}</span>`};
+      }else if(row.share!=null&&Number.isFinite(row.share))cells[at]={id,value:row.share,html:`<i>${ISSL[id]}</i><b>${num(row.share)}</b>`};
     }
+    const coverage=cells.filter(Boolean).length;
+    if(coverage)variants.push({cells,coverage,ownership:battery.kind==='ownership'?1:0});
   }
-  return cells;
+  variants.sort((a,b)=>b.ownership-a.ownership||b.coverage-a.coverage);
+  return ISS.map((id,i)=>variants[0]?.cells[i]||{id,value:null,html:null});
 }
 const historicalIssueSearch=p=>(p.iss?.batteries||[]).flatMap(b=>[b.title,b.question,b.measure,b.derived,...(b.rows||[]).flatMap(r=>[r.issue,r.share,...(r.shares||[])])]).filter(v=>v!=null).join(' ');
 const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>[k,+own[k]]).sort((a,b)=>b[1]-a[1]);if(!ps.length)return null;const lead=ps.length>1?ps[0][1]-ps[1][1]:null;return {who:ps[0][0],v:ps[0][1],b:ps[1]?ps[1][1]:null,lead,level:lead!=null&&lead<.5}};
@@ -1312,9 +1349,9 @@ const FACETS={
       return [`<span class="f"><i>right</i>${compact.matches?`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`:readout(`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`)}</span>`,`<span class="f"><i>wrong</i>${compact.matches?`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`:readout(`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`)}</span>`,`<span class="f"><i>unsure</i>${compact.matches?`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`:readout(`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`)}</span>`
         ,`<span class="f"><i>net</i>${compact.matches?`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`:readout(`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`)}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
-  issues:{label:'Issues',rows:()=>archiveRows().filter(hasIssueData),cols:()=>CYCLE==='current'?ISS.map(id=>ISSL[id]):HIST_ISSUE_COLS,
+  issues:{label:'Issues',rows:()=>archiveRows().filter(hasIssueData),cols:()=>ISS.map(id=>ISSL[id]),
     fig:p=>{
-      if(p.iss?.batteries?.length){const cells=historicalIssueCells(p).slice(0,6);return Array.from({length:6},(_,i)=>cells[i]?`<span class="f">${cells[i].html}</span>`:'<span class="f"><b style="--c:var(--mute)">–</b></span>')}
+      if(p.iss?.batteries?.length)return historicalIssueCells(p).map(cell=>`<span class="f">${cell.html||`<i>${ISSL[cell.id]}</i><b style="--c:var(--mute)">–</b>`}</span>`);
       return ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
         const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
         return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`})},
@@ -1939,6 +1976,12 @@ function historyIssueHeading(p){
   const sample=p.n!=null?'Published sample '+Number(p.n).toLocaleString('en-AU')+(p.se!=null?'; effective sample '+Number(p.se).toLocaleString('en-AU'):''):'Sample not stated in this source wave';
   return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
 }
+function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue'){
+  const headings=options.length?options:[singleLabel],values=r=>options.length?(r.shares||[]):[r.share];
+  const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb"><thead><tr><th>${esc(firstHeading)}</th>${headings.map(o=>`<th>${esc(o)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.issue)}</td>${values(r).map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const mobile=`<div class="issue-matrix-mobile">${rows.map(r=>`<div class="issue-mrow"><div class="issue-mname">${esc(r.issue)}</div><div class="issue-mnums">${headings.map((label,i)=>`<span><i>${esc(label)}</i><b>${num(values(r)[i])}</b></span>`).join('')}</div></div>`).join('')}</div>`;
+  return desktop+mobile;
+}
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+(p.iss?.batteries?.length?historyIssueHeading(p):pollHeading(p))+'</p>');
@@ -1997,26 +2040,26 @@ function detail(p){
     if(iss.ownRows?.length){
       s+='<h4>Best to manage</h4>';
       if(iss.ownQ)s+='<p>'+esc(iss.ownQ)+'</p>';
-      s+=`<div class="scroll"><table class="tb"><thead><tr><th></th>${iss.ownOptions.map(o=>`<th>${esc(o)}</th>`).join('')}</tr></thead><tbody>${iss.ownRows.map(r=>`<tr><td>${esc(r.issue)}</td>${r.shares.map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    }else if(ids.length)s+=`<div class="scroll"><table class="tb"><thead><tr><th>Best on${iss.q||iss.ownQ?' ('+esc(iss.q||iss.ownQ)+')':''}</th>${['alp','onp','lnp','grn'].map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${ids.map(id=>`<tr><td>${esc(ISSL[id]||(DATA.issL||{})[id]||id)}</td>${['alp','onp','lnp','grn'].map(k=>`<td>${num(iss.own[id][k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      s+=issueDetailTable(iss.ownRows,iss.ownOptions,'','');
+    }else if(ids.length){
+      const parties=['alp','onp','lnp','grn'];
+      s+=issueDetailTable(ids.map(id=>({issue:ISSL[id]||(DATA.issL||{})[id]||id,shares:parties.map(k=>iss.own[id][k])})),parties.map(k=>ABBR[k]),'','Best on'+(iss.q||iss.ownQ?' ('+(iss.q||iss.ownQ)+')':''));
+    }
     if(iss.leaderRows?.length){
       s+='<h4>Best leader to manage</h4>';
       if(iss.leaderQ)s+='<p>'+esc(iss.leaderQ)+'</p>';
-      s+=`<div class="scroll"><table class="tb"><thead><tr><th></th>${iss.leaderOptions.map(o=>`<th>${esc(o)}</th>`).join('')}</tr></thead><tbody>${iss.leaderRows.map(r=>`<tr><td>${esc(r.issue)}</td>${r.shares.map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      s+=issueDetailTable(iss.leaderRows,iss.leaderOptions,'','');
     }
     for(const [rows,q,label] of [[iss.sal,iss.salQ,iss.salMeasure],[iss.first,iss.firstQ,iss.firstMeasure]])if(rows?.length){
       s+='<h4>'+esc(label||'Voter priorities')+'</h4>'+(q?'<p>'+esc(q)+'</p>':'');
-      s+=`<div class="scroll"><table class="tb"><thead><tr><th>Issue</th><th>% of respondents</th></tr></thead><tbody>${rows.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${num(v)}</td></tr>`).join('')}</tbody></table></div>`;
+      s+=issueDetailTable(rows.map(([issue,share])=>({issue,share})));
     }
     for(const battery of iss.batteries||[]){
       s+='<h4>'+esc(battery.title)+'</h4>';
       for(const text of [battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))
         s+='<p>'+esc(text)+'</p>';
       if(battery.question)s+='<p>Question: '+esc(battery.question)+'</p>';
-      const options=battery.responseOptions||[];
-      s+='<div class="scroll"><table class="tb"><thead><tr><th>Issue</th>'+(options.length?options.map(o=>`<th>${esc(o)}</th>`).join(''):`<th>${battery.kind==='index'?'Index':'% of respondents'}</th>`)+'</tr></thead><tbody>';
-      s+=battery.rows.map(row=>`<tr><td>${esc(row.issue)}</td>`+(options.length?(row.shares||[]).map(v=>`<td>${num(v)}</td>`).join(''):`<td>${num(row.share)}</td>`)+'</tr>').join('');
-      s+='</tbody></table></div>';
+      s+=issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents');
     }
     sec.push(['issues',s])}
   if(p.grp&&p.grp.d&&Object.keys(p.grp.d).length){
