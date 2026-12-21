@@ -223,19 +223,16 @@ const NO_AGG_ROW_NOTE = {
   shifts: "Because this super-poll release (n=5,563) published state and demographic breakdowns only - no national headline figures - it does not count towards any aggregates.",
   combined: "Because this release combines YouGov's federal polls over the last 30 days (n=4,578) into a single reading rather than a single fieldwork wave, it does not count towards any aggregates.",
 };
-/* An MRP whose fieldwork CONTAINS the house's own regular waves is taken to
-   reuse their respondents (ruling 2026-10-11, "assume overlap"): DemosAU's
-   reports say only "DemosAU surveyed N respondents" over the dates, and its
-   Jan–Mar 2026 model's 8,484 is its two regular waves inside (1,933 +
-   1,551) plus exactly 5,000. Those waves already count, so the model joins
-   no aggregate and no vote-by-group pool (§7g) – its extra respondents are
-   unreported and can't be split out. A wave merely straddling an edge
-   (RedBridge's AFR MRP shares two days with its 24–30 Apr wave) isn't
-   contained and doesn't trip it; an MRP with no regular wave inside
-   (DemosAU Oct–Nov 2025) is its own survey and counts. */
+/* DemosAU confirmed on 21 Dec 2026 that all its regular national-poll
+   responses are included in its MRPs. Respondents are de-duplicated within
+   each MRP, but the regular waves already count, so the model joins no
+   aggregate and no vote-by-group pool (§7g). This holds even when no regular
+   wave falls inside the MRP's fieldwork window (Oct–Nov 2025). Other houses'
+   MRPs use the dated proxy: containing one of their regular waves implies
+   respondent reuse; merely straddling an edge does not. */
 const reusesWaves = (p) => {
   const house = /\(MRP\)$/.test(p.pollster || "") && p.dateStart ? p.pollster.replace(/ \(MRP\)$/, "") : null;
-  return !!house && POLLS.some((q) => q.pollster === house && (q.dateStart || q.date) >= p.dateStart && q.date <= p.date);
+  return !!house && (house === "DemosAU" || POLLS.some((q) => q.pollster === house && (q.dateStart || q.date) >= p.dateStart && q.date <= p.date));
 };
 /* includeAgg is a deliberate per-wave override of the overlap default.
    The December 2026 RedBridge MRP joins the aggregates (user call
@@ -254,7 +251,9 @@ const NO_AGG_NOTE = {
   "EMRS (Tas)": "Because this poll surveyed Tasmanian voters only, its state-level figures sit outside the national aggregates.",
 };
 const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ? NO_AGG_ROW_NOTE[p.noAgg] : undefined)
-  || (reusesWaves(p) ? "This model\u2019s fieldwork dates span those of " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s regular polls, which already count. " + p.pollster.replace(/ \(MRP\)$/, "") + " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting." : undefined);
+  || (reusesWaves(p) ? (p.pollster === "DemosAU (MRP)"
+    ? "This model\u2019s fieldwork dates span those of DemosAU\u2019s regular polls, which already count. DemosAU has said its regular polls\u2019 respondents are included in its MRPs, so it stays out of all aggregates to avoid double-counting them."
+    : "This model\u2019s fieldwork dates span those of " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s regular polls, which already count. " + p.pollster.replace(/ \(MRP\)$/, "") + " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting.") : undefined);
 const ppm = D.ppm;
 /* Leader satisfaction the fallback filed (D.fallbackApproval) joins the
    approval rows on the same terms as fallbackPolls above, but on its own:

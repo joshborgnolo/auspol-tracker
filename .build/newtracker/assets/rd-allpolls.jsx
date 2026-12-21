@@ -1394,7 +1394,9 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       {/* a model taken to reuse its house's own polls (gen-data reusesWaves)
           joins nothing for that reason, not for how it cuts its groups */}
       {p.grp.x === "reuse"
-        ? <span>None of its groups joins the pooled figures: its fieldwork dates span those of {p.pollster.replace(/ \(MRP\)$/, "")}’s regular polls, whose groups already count. {p.pollster.replace(/ \(MRP\)$/, "")} does not say whether its regular polls’ respondents are included in this MRP sample, so overlap is assumed.</span>
+        ? (p.pollster === "DemosAU (MRP)"
+          ? <span>None of its groups joins the pooled figures: DemosAU has said its regular polls’ respondents are included in its MRPs, so their responses already count through those polls. Counting its groups too would double-count them.</span>
+          : <span>None of its groups joins the pooled figures: its fieldwork dates span those of {p.pollster.replace(/ \(MRP\)$/, "")}’s regular polls, whose groups already count. {p.pollster.replace(/ \(MRP\)$/, "")} does not say whether its regular polls’ respondents are included in this MRP sample, so overlap is assumed.</span>)
         : <span>{pooled.length ? <>{pooled.length} of its groups join</> : "None of its groups joins"} the pooled figures{ar.length ? <>{pooled.length ? ", and" : ", but"} its age bands give estimates for {rdApLdJoin(ar)}, the groups other pollsters print</> : ""}{alone.length ? <>; {rdApLdJoin(alone)} {alone.length === 1 ? "stays" : "stay"} here alone, since no other pollster draws {alone.length === 1 ? "that group" : "those groups"} the same way</> : ""}.</span>}
       {T.window && <>
         <span className="rd-apd-k">In today’s figures</span>
