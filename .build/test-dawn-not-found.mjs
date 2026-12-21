@@ -115,7 +115,7 @@ try {
     const expectedH1Top = actual.navBottom + Math.min(40, Math.max(8, height * 0.024));
     assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
     assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
-    assert.equal(actual.subtitle.text, "Kick back. This page doesn’t exist, except to the extent that it does.", `${width}px: the requested smaller subtitle`);
+    assert.equal(actual.subtitle.text, "This page doesn’t exist, except to the extent that it does.", `${width}px: the subtitle drops the Kick back prefix`);
     assert.equal(actual.subtitle.fontStyle, "normal", `${width}px: the subtitle is roman rather than italic`);
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
@@ -135,7 +135,8 @@ try {
       assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
       assert.ok(actual.scrollRange >= 120 - 0.75, `${width}px: the page scrolls down into the sky (${actual.scrollRange}px)`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
-      assert.ok(actual.creditBottom < actual.visibleSunTop, `${width}px: the verse and credit sit above the visible sun instead of beneath it`);
+      const phoneGap = Math.min(72, Math.max(44, height * 0.08));
+      assert.ok(Math.abs(actual.visibleSunTop - actual.creditBottom - phoneGap) < 0.75, `${width}px: the lifted phone verse keeps its larger sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
       assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
       assert.ok(Math.abs(actual.verseBlock.left - actual.h1Left) < 0.5, `${width}px: the phone verse keeps its existing left edge`);
     }

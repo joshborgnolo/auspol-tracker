@@ -592,7 +592,7 @@ main{padding-bottom:var(--more);overflow:clip}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <div class="now-title-row"><h1>Nothing’s here</h1></div>
-    <p class="now-d">Kick back. This page doesn’t exist, except to the extent that it does.</p>
+    <p class="now-d">This page doesn’t exist, except to the extent that it does.</p>
   </div>
   <figure class="now nf-verse nf-verse-anchor">
     <blockquote>
@@ -827,7 +827,7 @@ const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){
     const heroTop=hero.getBoundingClientRect().top;
-    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(28,Math.max(12,innerHeight*.03)),innerHeight-16);
+    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(72,Math.max(44,innerHeight*.08)),innerHeight-16);
     poem.style.bottom="auto";
     poem.style.top=Math.max(nowEl.offsetTop+nowEl.offsetHeight+8,bottom-poem.offsetHeight)+'px';
     return;
