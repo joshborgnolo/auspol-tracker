@@ -495,6 +495,24 @@ try {
   await page.waitForFunction(() => document.querySelector("#flow-margin-head [data-rival-name]").textContent.includes("One Nation"));
   await refreshSankeySteady();
 
+  const expectExactRefresh = async (route, part) => {
+    await page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && !!document.querySelector("main>section.sec"));
+    const before = await page.evaluate((place) => {
+      const panel = document.querySelector(place === "hero" ? "#top" : "main>section.sec");
+      scrollTo(0, panel.offsetTop + (place === "hero" ? innerHeight * 0.72 : 36));
+      return scrollY;
+    }, part);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
+    const after = await page.evaluate(() => scrollY);
+    assert.ok(Math.abs(after - before) <= 1.5, `${route}: refresh must restore ${before}px, not a different whole pane (got ${after}px)`);
+  };
+  await expectExactRefresh("/", "hero");
+  await expectExactRefresh("/", "section");
+  await expectExactRefresh("/leadership-ratings/", "section");
+  await page.goto(`http://127.0.0.1:${port}/#votes`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && Math.abs(scrollY - document.querySelector("#votes").offsetTop) <= 1);
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
   assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
   assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");

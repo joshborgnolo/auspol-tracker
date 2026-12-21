@@ -2383,15 +2383,15 @@ document.addEventListener('click',e=>{
   const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
   e.preventDefault();closeMenu();t.scrollIntoView({behavior:reduce?'auto':'smooth'});
 });
-/* a reload reopens the panel it left, by panel rather than pixel, so the snap can't carry it to the next one */
-const panels=[hero,...$$('.sec')],panelAt=()=>{let k=0,b=1/0;panels.forEach((el,i)=>{const d=Math.abs(el.offsetTop-scrollY);if(d<b){b=d;k=i}});return k};
-const PKEY='dawn-panel:'+location.pathname;
-{let k=0;try{k=+sessionStorage.getItem(PKEY)||0}catch(e){}
- if(!location.hash)scrollTo(0,k>0&&panels[k]?panels[k].offsetTop:0);}
-addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt()))}catch(e){}});
+/* restore the reader's own scroll offset: never choose a different whole panel */
+const REFRESH_Y='dawn-scroll:'+location.pathname;
+let refreshY=0;try{refreshY=Number(sessionStorage.getItem(REFRESH_Y))}catch(e){}
+const restoreY=()=>{if(!location.hash&&refreshY>0)scrollTo(0,refreshY)};
+restoreY();
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(REFRESH_Y,String(scrollY))}catch(e){}});
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
 paintNow();
-{const show=()=>root.classList.remove('wait');if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
+{const show=()=>{restoreY();root.classList.remove('wait')};if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 /*@end nav*/
 }
