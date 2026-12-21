@@ -33,7 +33,7 @@ const errors = [];
 try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));
-  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800], [1440, 900]]) {
     await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: width < 900, hasTouch: width < 900 });
     const response = await page.goto(`${origin}/a-link-that-does-not-exist/`, { waitUntil: "domcontentloaded" });
     assert.equal(response.status(), 404, `${width}px: a faulty link really is a 404, not a redirect or a 200`);
@@ -53,6 +53,10 @@ try {
         coarse: matchMedia("(pointer:coarse)").matches,
         visibleHeight: innerHeight,
         heroHeight: document.getElementById("top").clientHeight,
+        isLastPanel: document.getElementById("top") === document.querySelector("main > section:last-child"),
+        panelExtension: getComputedStyle(document.getElementById("top")).getPropertyValue("--ext"),
+        panelPaddingBottom: parseFloat(getComputedStyle(document.getElementById("top")).paddingBottom),
+        scrollRange: document.documentElement.scrollHeight - innerHeight,
         visibleSunTop: document.getElementById("sun").getBoundingClientRect().top,
         verseBlock: (() => {
           const el = document.querySelector(".nf-verse-anchor"), r = el.getBoundingClientRect();
@@ -65,7 +69,7 @@ try {
           const off = parseFloat(document.getElementById("sky").style.getPropertyValue("--hz")) || 0;
           const now = document.getElementById("now");
           const rise = Math.min(H * 0.13, Math.max(0, H - off - (now.offsetTop + now.offsetHeight) - 16 - d * 0.66));
-          return H - d * 0.5 + off + rise;
+          return H - d * 0.5 + off - rise;
         })(),
         sunCentre: (() => { const r = document.getElementById("sun").getBoundingClientRect(); return r.left + r.width / 2; })(),
         copyLeft: document.querySelector("#now").getBoundingClientRect().left,
@@ -83,7 +87,7 @@ try {
         })(),
         verse: [...document.querySelectorAll(".nf-line")].map((el) => {
           const r = document.createRange(); r.selectNodeContents(el);
-          return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length, align: getComputedStyle(el).textAlign };
+          return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length, fontSize: parseFloat(getComputedStyle(el).fontSize), align: getComputedStyle(el).textAlign };
         }),
         attribution: text(".nf-credit"),
         citationStyle: getComputedStyle(document.querySelector(".nf-credit cite")).fontStyle,
@@ -110,7 +114,7 @@ try {
     assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
     assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
     assert.equal(actual.subtitle.text, "This page doesn't exist", `${width}px: the requested smaller subtitle`);
-    assert.equal(actual.subtitle.fontStyle, "italic", `${width}px: the subtitle is italicised`);
+    assert.equal(actual.subtitle.fontStyle, "normal", `${width}px: the subtitle is roman rather than italic`);
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
     const wantGap = Math.min(28, Math.max(12, height * 0.03));
@@ -118,11 +122,15 @@ try {
     if (width >= 900) {
       assert.ok(Math.abs(actual.noonSunTop - actual.creditBottom - wantGap) < 0.75, `${width}px: the credit ends right above the noon sun (${actual.noonSunTop - actual.creditBottom}px versus ${wantGap}px)`);
       assert.ok(actual.noonSunTop > actual.creditBottom, `${width}px: the verse and credit stay above, not on, the highest sun`);
+      assert.ok(actual.verse.every((line) => line.fontSize >= 24 && line.fontSize <= 34), `${width}px: the verse is large enough to read on a laptop`);
+      assert.ok(actual.creditFontSize >= 14 && actual.creditFontSize <= 17, `${width}px: the laptop credit is legible without rivalling the verse`);
       assert.ok(Math.abs(actual.verseBlock.centre - actual.sunCentre) < 0.75, `${width}px: the whole verse block is centred over the sun`);
-      assert.equal(actual.verseBlock.textAlign, "center", `${width}px: wide-screen verse is centred, never justified`);
+      assert.equal(actual.verseBlock.textAlign, "left", `${width}px: within the centred block, the laptop verse is left-aligned`);
     } else {
       assert.equal(actual.coarse, true, `${width}px: narrow tests reproduce real phone pointer/media behaviour`);
-      assert.ok(actual.heroHeight > actual.visibleHeight, `${width}px: the phone's outer layout retains the measured viewport extension`);
+      assert.equal(actual.isLastPanel, true, `${width}px: the phone error page uses the last-panel sizing rule`);
+      assert.equal(actual.panelExtension, "0px", `${width}px: no extra strip sits beneath the final phone panel`);
+      if (height > 600) assert.ok(actual.scrollRange <= actual.panelPaddingBottom + 0.75, `${width}px: the last panel keeps the canonical footer scroll range (${actual.scrollRange}px versus ${actual.panelPaddingBottom}px padding)`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
       assert.ok(actual.creditBottom < actual.visibleSunTop, `${width}px: the verse and credit sit above the visible sun instead of beneath it`);
       assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
@@ -133,7 +141,7 @@ try {
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
     actual.verse.forEach((line, i) => {
       if (width < 900) assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
-      else assert.equal(line.align, "center", `${width}px: verse ${i + 1} is centred, not justified`);
+      else assert.equal(line.align, "left", `${width}px: verse ${i + 1} is left-aligned within the centred block`);
       if (i) assert.ok(line.top > actual.verse[i - 1].top, `${width}px: verse ${i + 1} follows its predecessor`);
     });
     assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), 429–32."), `${width}px: the en-dash credit now cites lines 429–32`);
@@ -152,6 +160,23 @@ try {
     assert.match(actual.skyGradient, /gradient/, `${width}px: the Dawn sky is painted behind the text`);
     assert.ok(actual.stars > 0, `${width}px: the Hipparcos star canvas draws`);
     assert.ok(actual.overflow <= 0, `${width}px: no horizontal overflow (${actual.overflow})`);
+    if (width < 900) {
+      const afterScroll = await page.evaluate(async () => {
+        const hero = document.getElementById("top");
+        const localTop = (el) => el.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+        const verseBefore = localTop(document.querySelector(".nf-verse-anchor"));
+        const sunBefore = localTop(document.getElementById("sun"));
+        const scrollRange = document.documentElement.scrollHeight - innerHeight;
+        scrollTo({ top: scrollRange, behavior: "instant" });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return { verseBefore, sunBefore, scrollRange, verseTop: localTop(document.querySelector(".nf-verse-anchor")), sunTop: localTop(document.getElementById("sun")), scrollY };
+      });
+      const initialGap = actual.visibleSunTop - actual.verseBlock.top;
+      assert.ok(Math.abs((afterScroll.sunTop - afterScroll.verseTop) - initialGap) < 0.75, `${width}px: downscroll does not move the verse independently of the sun`);
+      assert.ok(Math.abs(afterScroll.verseTop - actual.verseBlock.top) < 0.75, `${width}px: downscroll does not jolt the verse to a new hero-relative position`);
+      assert.ok(afterScroll.scrollY <= afterScroll.scrollRange + 0.5, `${width}px: down scroll rests within the final panel's own range`);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    }
     await page.click("#burger");
     await page.waitForFunction(() => !document.querySelector("#menu").hidden);
     const opened = await page.evaluate(() => ({
