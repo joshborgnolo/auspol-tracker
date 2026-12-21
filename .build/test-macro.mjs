@@ -91,19 +91,34 @@ assert.deepEqual(printedRows([
   { TIME_PERIOD: "2026-Q1", OBS_VALUE: "1.7" },
   { TIME_PERIOD: "bad", OBS_VALUE: "x" },
 ]), [{ date: "2026-03-31", v: 1.7 }, { date: "2026-06-30", v: 1.9 }]);
-/* the RBA read requires the exact F1.1 monthly Cash Rate Target, units
-   included, and keeps the mirror's indexing vintage as provenance */
+/* the RBA workbook read requires the exact F1.1 monthly Cash Rate Target,
+   units included, and keeps the workbook's publication date as provenance */
 {
-  const doc = { series: { docs: [{ provider_code: "RBA", series_code: "FIRMMCRT", series_name: "Cash Rate Target",
-    dimensions: { FREQ: "M", units: "per-cent" }, indexed_at: "2026-12-01T01:52:05.123Z",
-    period_start_day: ["1990-08-31", "1990-09-30", "1990-10-31"], value: [14, "NA", 12.5] }] } };
-  assert.deepEqual(rbaCashSource(JSON.stringify(doc)), {
-    rows: [{ date: "1990-08-31", v: 14 }, { date: "1990-10-31", v: 12.5 }], indexedAt: "2026-12-01T01:52:05.123Z" });
-  doc.series.docs[0].dimensions.units = "basis-points";
-  assert.throws(() => rbaCashSource(JSON.stringify(doc)), /identity\/units/);
-  doc.series.docs[0].dimensions.units = "per-cent";
-  doc.series.docs[0].indexed_at = null;
-  assert.throws(() => rbaCashSource(JSON.stringify(doc)), /retrieval vintage/, "a missing retrieval vintage is refused");
+  const words = ["F1.1 INTEREST RATES AND YIELDS – MONEY MARKET", "Cash Rate Target", "Cash Rate Target; monthly average",
+    "Monthly", "Per cent", "RBA", "01-Dec-2026", "FIRMMCRT"];
+  const cell = (ref, i) => `<c r="${ref}" t="s"><v>${i}</v></c>`;
+  const parts = (ss = words) => ({
+    workbook: '<workbook><sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    rels: '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
+    sharedStrings: `<sst>${ss.map((s) => `<si><t>${s}</t></si>`).join("")}</sst>`,
+    sheets: { "worksheets/sheet1.xml": `<worksheet><sheetData>
+      <row r="1">${cell("A1", 0)}</row><row r="2">${cell("B2", 1)}</row><row r="3">${cell("B3", 2)}</row>
+      <row r="4">${cell("B4", 3)}</row><row r="6">${cell("B6", 4)}</row><row r="9">${cell("B9", 5)}</row>
+      <row r="10">${cell("B10", 6)}</row><row r="11">${cell("B11", 7)}</row>
+      <row r="12"><c r="A12"><v>33116</v></c><c r="B12"><v>14</v></c></row>
+      <row r="13"><c r="A13"><v>33146</v></c><c r="B13"><v>13.99</v></c></row>
+      <row r="14"><c r="A14"><v>33177</v></c><c r="B14"><v>13.4347826086957</v></c></row>
+      <row r="15"><c r="A15"><v>33207</v></c></row>
+    </sheetData></worksheet>` },
+  });
+  assert.deepEqual(rbaCashSource(parts()), {
+    rows: [{ date: "1990-08-31", v: 14 }, { date: "1990-09-30", v: 13.99 }, { date: "1990-10-31", v: 13.4347826086957 }],
+    publishedAt: "2026-12-01",
+  }, "raw workbook precision survives and a blank observation does not file");
+  const badUnits = [...words]; badUnits[4] = "Basis points";
+  assert.throws(() => rbaCashSource(parts(badUnits)), /identity\/units/);
+  const badDate = [...words]; badDate[6] = "December 2026";
+  assert.throws(() => rbaCashSource(parts(badDate)), /publication date/, "a missing parseable publication date is refused");
   const flat = Array.from({ length: 4 }, (_, i) => ({ date: `2026-0${i + 2}-28`, v: 4.5 }));
   assert.ok(smoothRateRows(flat).every((r) => r.v === 4.5), "renormalising edge weights holds a flat rate flat");
   const rows = [{ date: "2026-01-31", v: 0 }, { date: "2026-02-28", v: 10 }, { date: "2026-03-31", v: 20 }];
@@ -424,10 +439,10 @@ const absUnempCsv = (() => {
 })();
 const absYouthUnempCsv = absUnempCsv.replaceAll("ABS:LF(", "ABS:LF_AGES(").replaceAll(",1599,", ",1524,").replaceAll("4.44567890", "12.34567890");
 const absEmploymentCsv = absUnempCsv.replaceAll("M13,3,1599", "M3,3,1599").replaceAll("4.44567890,PCT,0", "12345.67890,NUM,3");
-const rbaCashJson = JSON.stringify({ series: { docs: [{ provider_code: "RBA", series_code: "FIRMMCRT", series_name: "Cash Rate Target",
-  dimensions: { FREQ: "M", units: "per-cent" }, indexed_at: "2026-12-01T01:52:05.123Z",
-  period_start_day: Array.from({ length: 436 }, (_, i) => { const y = 1990 + Math.floor((i + 7) / 12), m = (i + 7) % 12 + 1; return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }),
-  value: Array(436).fill(4.5) }] } });
+const rbaCashJson = JSON.stringify({ publishedAt: "2026-12-01", rows: Array.from({ length: 436 }, (_, i) => {
+  const y = 1990 + Math.floor((i + 7) / 12), m = (i + 7) % 12 + 1;
+  return { date: new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10), v: 4.5 };
+}) });
 /* the merged all-areas CPI feed (ONE file: the OECD aggregate rides the
    same pull as every member country's series; the deviation lane rides
    the same month grid through CB_TARGETS).
@@ -719,7 +734,7 @@ assert.equal(doc.realGdpFy.rows.at(-1).date, "2026-06-30");
 assert.equal(doc.nominalGdpFy.rows.at(-1).date, "2026-06-30");
 assert.deepEqual(doc.wpiNominal.rows[0], { date: "1998-09-30", v: 5.1 }, "nominal WPI is 1.0125⁴ annualised");
 assert.equal(doc.wpiNominalLevel.rows.at(-1).date, doc.wpiRealLevel.rows.at(-1).date);
-assert.ok(doc.cashRate.basis.includes("DBnomics indexed 2026-12-01T01:52:05.123Z"));
+assert.ok(doc.cashRate.basis.includes("RBA publication date 2026-12-01"));
 assert.ok(smoothRateRows(doc.cashRate.rows).every((r) => r.v === 4.5), "the fixture's right-edge smoothing stays on the target");
 assert.deepEqual(doc.tsyCpi.rows, [
   { date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 2.5 },
