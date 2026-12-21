@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/* the contact page in a browser: one sunrise panel as the votes page opens, the form on its sky inside it,
+   framed boxes that show the sky through them, and the old /feedback/ address carrying ?msg= across */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import os from "node:os";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".ico": "image/x-icon" };
+const server = http.createServer((req, res) => {
+  let pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (pathname.endsWith("/")) pathname += "index.html";
+  const file = path.join(ROOT, pathname);
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    res.writeHead(404, { "content-type": "text/plain" }); res.end("missing"); return;
+  }
+  res.writeHead(200, { "content-type": MIME[path.extname(file)] || "application/octet-stream" });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+const errors = [];
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", (e) => errors.push(String(e)));
+  // the formspree post never leaves the test
+  await page.setRequestInterception(true);
+  page.on("request", (r) => (r.url().startsWith(origin) ? r.continue() : r.abort()));
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800], [1440, 900]]) {
+    const phone = width < 900;
+    await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone });
+    await page.goto(`${origin}/contact/`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => getComputedStyle(document.body).visibility === "visible");
+    await page.waitForFunction(() => document.querySelector("#sky").style.getPropertyValue("--ty"));
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => dispatchEvent(new Event("resize")));
+    await new Promise((r) => setTimeout(r, 100));
+    const a = await page.evaluate(() => {
+      const rect = (s) => document.querySelector(s).getBoundingClientRect();
+      const box = getComputedStyle(document.querySelector("#fb-msg"));
+      return {
+        ext: getComputedStyle(document.getElementById("top")).getPropertyValue("--ext").trim(),
+        heroH: document.getElementById("top").clientHeight, visible: innerHeight,
+        heroBottom: rect("#top").bottom, skyBottom: rect("#sky").bottom,
+        formBottom: rect("#fb").bottom, sendBottom: rect("#fb-send").bottom, sunTop: rect("#sun").top,
+        h2: document.querySelector("#now h2").textContent, title: document.title,
+        kinds: document.querySelectorAll('[name="kind"]').length, fields: [...document.querySelectorAll("#fb [name]")].map((el) => el.name),
+        boxBg: box.backgroundColor, boxFrame: box.boxShadow, boxColour: box.color,
+        sections: document.querySelectorAll("main > section").length, paper: !!document.querySelector(".fbk"),
+        current: document.querySelector('#menu a[aria-current="page"]').textContent,
+        notes: document.body.textContent.includes("Nothing is published") || document.body.textContent.includes("checked against the pollster"),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.equal(a.h2, "Contact", `${width}px: the page is called Contact`);
+    assert.equal(a.title, "auspol tracker – contact", `${width}px: the document title`);
+    assert.equal(a.current, "contact", `${width}px: the menu marks contact as this page`);
+    assert.equal(a.sections, 1, `${width}px: one panel`);
+    assert.equal(a.paper, false, `${width}px: no paper section under the sky`);
+    assert.equal(a.kinds, 0, `${width}px: no topic chooser`);
+    assert.deepEqual(a.fields, ["message", "email", "_gotcha"], `${width}px: one message box, the optional email and the trap`);
+    assert.equal(a.notes, false, `${width}px: no notes under the form`);
+    assert.equal(a.boxBg, "rgba(0, 0, 0, 0)", `${width}px: the box shows the sky through it`);
+    assert.match(a.boxFrame, /rgba\(255, 255, 255, 0\.2\)/, `${width}px: a thin white frame, as the subpopulation menu has`);
+    assert.equal(a.boxColour, "rgb(246, 244, 255)", `${width}px: white type on the sky`);
+    assert.ok(Math.abs(a.skyBottom - a.heroBottom) < 0.75, `${width}px: the sky fills the whole panel`);
+    assert.ok(a.formBottom <= a.heroBottom, `${width}px: the panel holds the whole form`);
+    assert.ok(a.overflow <= 0, `${width}px: no horizontal overflow`);
+    if (phone) {
+      assert.equal(a.ext, "120px", `${width}px: the votes hero's strip below the screen`);
+      assert.ok(a.heroH >= a.visible + 120 - 0.75, `${width}px: the panel runs past the screen's foot (${a.heroH} versus ${a.visible})`);
+    } else assert.ok(a.heroH >= a.visible - 0.75, `${width}px: the panel fills the screen`);
+    if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
+    if (phone) {
+      const range = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      assert.ok(range >= 120 - 0.75, `${width}px: a swipe down shows more sky (${range}px)`);
+      await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), range);
+      await page.waitForFunction(() => scrollY === 0, { timeout: 3000 }).catch(() => {});
+      assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: the page snaps back to the panel's top`);
+    }
+  }
+  /* the old address sends readers on, ?msg= and all, and the message box takes it */
+  await page.goto(`${origin}/feedback/?msg=${encodeURIComponent("Resolve, 12 Aug – ")}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => location.pathname === "/contact/" && document.querySelector("#fb-msg"));
+  assert.equal(await page.$eval("#fb-msg", (el) => el.value), "Resolve, 12 Aug – ", "/feedback/?msg= arrives in the contact page's box");
+  /* a send goes with one subject and no topic */
+  const sent = await page.evaluate(async () => {
+    let body = null;
+    window.fetch = async (url, init) => { body = init.body; return new Response("{}", { status: 200 }); };
+    document.querySelector("#fb-send").click();
+    await new Promise((r) => setTimeout(r, 50));
+    return { subject: body && body.get("_subject"), kind: body && body.get("kind"), message: body && body.get("message"), done: !document.querySelector("#fb-done").hidden };
+  });
+  assert.deepEqual(sent, { subject: "auspol tracker – contact", kind: null, message: "Resolve, 12 Aug – ", done: true }, "a send carries the message under one subject, and thanks the reader");
+  assert.deepEqual(errors, [], "no browser errors");
+  console.log("PASS: Dawn contact – one sunrise panel with the form on its sky, framed boxes, /feedback/ carried across, at 320 to 1440px");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

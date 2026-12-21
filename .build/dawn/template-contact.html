@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<title>auspol tracker – contact</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* one sunrise panel, as the votes page opens and as the 404 is: 100lvh and, on touch screens, the strip below
+   (--ext), so the sky runs on behind Safari's toolbar and a swipe down shows more of it before the snap brings
+   the top back. The form sits on the sky, under the title. While a field has focus the page stops snapping, so
+   the keyboard's scroll to a field is never pulled back to the top */
+html:has(.fb :focus){scroll-snap-type:none}
+/* the form flows in the panel, so a short screen grows the panel rather than clipping the form */
+.hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+.hero .now{position:relative;top:auto;left:auto;margin-left:var(--col);padding-top:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px));padding-bottom:16px}
+@media (min-width:900px){.now-d{max-width:46ch}}
+.fb{max-width:34rem;margin-top:clamp(18px,3vh,30px);display:grid;gap:clamp(12px,1.8vh,18px);text-shadow:none}
+.fb[hidden],.done[hidden]{display:none}
+.fl{display:block}
+.fl>span{display:block;margin:0 0 7px;font:500 13.5px/1.3 var(--sans);color:rgb(238 238 255/.82)}
+.fl>span small{font:400 13px/1.3 var(--sans);color:rgb(238 238 255/.6);margin-left:7px}
+/* the boxes are the sky itself behind a thin white frame, as the votes page's subpopulation menu is.
+   16px type: under it, iPhone Safari zooms into a focused field and stays there */
+.fb textarea,.fb input[type=email]{display:block;width:100%;font:400 16px/1.5 var(--sans);color:#f6f4ff;caret-color:#f6f4ff;background:transparent;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);padding:11px 14px;-webkit-appearance:none;appearance:none}
+.fb textarea{min-height:clamp(96px,15vh,140px);max-height:min(320px,34vh);resize:none;overflow-y:hidden}
+.fb ::placeholder{color:rgb(238 238 255/.5);opacity:1}
+.fb :is(textarea,input[type=email]):hover{box-shadow:inset 0 0 0 1px rgb(255 255 255/.34)}
+.fb :is(textarea,input[type=email]):focus{outline:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.62)}
+/* autofill would paint its own pale box over the sky */
+.fb input:-webkit-autofill{-webkit-text-fill-color:#f6f4ff;transition:background-color 99999s}
+/* Formspree drops anything that arrives with _gotcha filled. Off screen rather than display:none, which bots skip */
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.go{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.send{font:600 15px/1 var(--sans);min-height:44px;padding:0 26px;border:0;border-radius:999px;background:#f6f4ff;color:#0b1433;cursor:pointer}
+.send:focus-visible,.again:focus-visible{outline:2px solid #f6f4ff;outline-offset:3px}
+.send:disabled{opacity:.55;cursor:default}
+.said{margin:0;flex:1 1 13rem;font-size:13px;line-height:1.4;color:rgb(238 238 255/.66)}
+.said.err{color:#ffc2b8;font-weight:500}
+.done{max-width:34rem;margin-top:clamp(18px,3vh,30px)}
+.done h3{font:400 clamp(22px,5.6vw,29px)/1.15 var(--serif);margin:0 0 18px}
+.done h3:focus{outline:none}
+.again{font:500 14px/1 var(--sans);min-height:36px;padding:0 16px;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);background:none;color:#f6f4ff;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../aes-trends/">AES trends</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../polls-vs-results/">polls vs results</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../downloads/">downloads</a></li>
+    <li><a href="#top" aria-current="page">contact</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero" id="top" aria-label="Contact">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1 class="sr">auspol tracker: contact</h1>
+    <h2>Contact</h2>
+    <p class="now-d">A wrong figure, a missing poll, a bug, or anything else: write to me here.</p>
+    <form class="fb" id="fb" method="post" action="https://formspree.io/f/myzkjdnp">
+      <label class="fl"><span>Message</span>
+        <textarea id="fb-msg" name="message" required rows="4" placeholder="What’s on your mind?"></textarea>
+      </label>
+      <label class="fl"><span>Email <small>Optional, only used to reply to you</small></span>
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <div class="trap" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave this field empty"></div>
+      <div class="go">
+        <button type="submit" class="send" id="fb-send">Send</button>
+        <p class="said" id="fb-said" role="status">Goes to my inbox via Formspree.</p>
+      </div>
+    </form>
+    <div class="done" id="fb-done" hidden>
+      <h3 id="fb-thanks" tabindex="-1">Thank you, that’s arrived</h3>
+      <button type="button" class="again" id="fb-again">Send another</button>
+    </div>
+  </div>
+  <noscript><style>.hero .sky{background:linear-gradient(#0a1640,#23498f)}</style></noscript>
+</section>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/*{{SHARED:sky}}*/
+
+/*{{SHARED:nav}}*/
+
+/* ---------- the form ---------- */
+const form=$('#fb'),msg=$('#fb-msg'),send=$('#fb-send'),said=$('#fb-said'),done=$('#fb-done');
+const SAID=said.textContent,SEND=send.textContent;
+/* one box that grows with what's in it, then scrolls */
+const grow=()=>{msg.style.height='auto';const h=msg.scrollHeight+2,max=parseFloat(getComputedStyle(msg).maxHeight);msg.style.height=Math.min(h,max)+'px';msg.style.overflowY=h>max?'auto':'hidden'};
+msg.addEventListener('input',grow);addEventListener('resize',grow);
+/* ?msg= fills the box: a link about one poll can name it */
+{const m=new URLSearchParams(location.search).get('msg');if(m)msg.value=m}
+grow();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(grow);
+const say=(text,err)=>{said.textContent=text;said.classList.toggle('err',!!err)};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(send.disabled)return;
+  const body=new FormData(form);
+  body.set('_subject','auspol tracker – contact');
+  /* which page the reader came from, where it was one of the site's */
+  body.set('page',document.referrer.startsWith(location.origin+'/')?document.referrer:location.pathname);
+  send.disabled=true;send.textContent='Sending…';say(SAID);
+  try{
+    const res=await fetch(form.action,{method:'POST',body,headers:{Accept:'application/json'}});
+    if(res.ok){form.reset();grow();form.hidden=true;done.hidden=false;$('#fb-thanks').focus({preventScroll:true});scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+    /* Formspree answers a refused report with {errors:[{message}]} */
+    let why='';try{why=((await res.json()).errors||[]).map(x=>x.message).join(', ')}catch(_){}
+    say(why||'The form service returned an error ('+res.status+'). Please try again shortly.',true);
+  }catch(_){say('Could not reach the form service. Check your connection and try again.',true)}
+  finally{send.disabled=false;send.textContent=SEND}
+});
+$('#fb-again').addEventListener('click',()=>{done.hidden=true;form.hidden=false;say(SAID);grow();msg.focus()});
+}
+</script>
+</body>
+</html>

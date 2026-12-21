@@ -54,7 +54,7 @@ try {
         await page.evaluate(() => [...document.querySelectorAll("button")].find((button) => button.textContent.startsWith("New polls")).click());
         const after = await page.$$eval("#lg-days .lg-e", (nodes) => nodes.filter((node) => !node.hidden).length);
         assert.ok(after > 0 && after < before, `${target}: news-poll filtering changes the log entries`);
-      } else if (target === "feedback/index.html") {
+      } else if (target === "contact/index.html") {
         await page.$eval("#fb-msg", (element) => {
           element.value = "Feedback validation test text ".repeat(30);
           element.dispatchEvent(new Event("input", { bubbles: true }));

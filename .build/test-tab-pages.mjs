@@ -64,7 +64,7 @@ assert.ok(!read("vic/index.html").includes("window.AP_INITIAL_TAB="), "Vic's Now
 
 // ---- the sitemap and the push list -------------------------------------------------------
 const sm = read("sitemap.xml");
-for (const u of ["", "polls/", "next/", "public-opinion/", "changelog/", "preference-flows/", "feedback/",
+for (const u of ["", "polls/", "next/", "public-opinion/", "changelog/", "preference-flows/", "contact/",
                  "vic/allpolls/", "vic/disagreement/", "vic/leans/", "vic/flows/", "vic/info/"])
   assert.ok(sm.includes(`<loc>https://auspoltracker.com/${u}</loc>`), `the sitemap carries /${u}`);
 assert.ok(!sm.includes("auspoltracker.com/old/"), "the old site stays out of the sitemap (noindex)");

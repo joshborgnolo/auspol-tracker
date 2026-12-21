@@ -848,34 +848,38 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     mood: "auspol tracker – Mood", "public-opinion": "auspol tracker – Public opinion", issues: "auspol tracker – Issues",
     demographics: "auspol tracker – Demographics", "past-cycles": "auspol tracker – Past cycles", "poll-disagreement": "auspol tracker – Poll disagreement",
     "polls-vs-results": "auspol tracker – Polls vs results", decidedness: "auspol tracker – Decidedness", "electoral-map": "auspol tracker – Electoral map",
-    feedback: "auspol tracker – feedback", downloads: "auspol tracker – downloads", "aes-trends": "auspol tracker – AES trends",
+    contact: "auspol tracker – contact", downloads: "auspol tracker – downloads", "aes-trends": "auspol tracker – AES trends",
     "vote-switching": "auspol tracker – Vote switching", "preference-flows": "auspol tracker – Preference flows",
     economy: "auspol tracker – Economy", changelog: "auspol tracker – Changelog",
   };
-  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "downloads", "aes-trends", "vote-switching", "preference-flows", "economy", "changelog"]) {
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "contact", "downloads", "aes-trends", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     const title = page.match(/<title>([^<]*)<\/title>/)[1];
     eq(title, titles[dir], `${dir || "votes"}: the brand leads the document title`);
     eq(page.match(/<meta property="og:title" content="([^"]*)">/)[1], title, `${dir || "votes"}: the Open Graph title matches the document title`);
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
-    /* two menus once linked a feedback page that was never built: every menu lists it, and every
-       menu link lands on a page this build wrote */
+    /* two menus once linked a feedback page that was never built: every menu lists the contact page, and
+       every menu link lands on a page this build wrote */
     const menu = (page.match(/<div class="menu" id="menu"[\s\S]*?<\/ul>/) || [""])[0];
-    ok(/>feedback<\/a>/.test(menu), `the ${dir || "votes"} menu lists feedback`);
+    ok(/>contact<\/a>/.test(menu) && !/>feedback<\/a>/.test(menu), `the ${dir || "votes"} menu lists contact`);
     ok(/>downloads<\/a>/.test(menu), `the ${dir || "votes"} menu lists downloads`);
     ok(/>AES trends<\/a>/.test(menu), `the ${dir || "votes"} menu lists AES trends`);
     ok(/white-space:nowrap;min-width:max-content/.test(fs.readFileSync(path.join(tmp, dir, "index.html"), "utf8")), `the ${dir || "votes"} menu keeps each title on one line`);
     for (const [, href] of menu.matchAll(/href="([^"#]+)/g))
       ok(fs.existsSync(path.join(path.dirname(r.file), dir, href, "index.html")), `the ${dir || "votes"} menu's link ${href} is a page`);
   }
-  /* the feedback page sends to the same inbox as the site's own, and never snaps a reader off the form */
+  /* the contact page sends to the same inbox as the site's own, as one sunrise panel with the form on its sky */
   {
-    const page = fs.readFileSync(r.feedback, "utf8");
+    const page = fs.readFileSync(r.contact, "utf8");
     const inbox = /https:\/\/formspree\.io\/f\/\w+/;
-    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "old", "feedback", "index.html"), "utf8").match(inbox)[0], "feedback: the same inbox as /old/feedback/");
-    ok(indexed(page), "feedback: indexed under its own address");
-    ok(page.includes(":root{scroll-snap-type:none;") && /\.fbk\{position:relative;background:var\(--bg\)/.test(page), "feedback: no scroll snap, and the form stands on paper while the sky tints the page");
-    ok(page.includes("get('msg')") && ['name="kind"', 'name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)), "feedback: the form's fields, and ?msg= fills the box");
+    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "old", "feedback", "index.html"), "utf8").match(inbox)[0], "contact: the same inbox as /old/feedback/");
+    ok(indexed(page), "contact: indexed under its own address");
+    ok(!page.includes(":root{scroll-snap-type:none;") && !page.includes('class="fbk"') && /<section class="hero" id="top"[^>]*>\s*<i class="snap"/.test(page) && /<div class="now" id="now">[\s\S]*<form class="fb"[\s\S]*<\/form>[\s\S]*<\/section>/.test(page),
+      "contact: one snapping sunrise panel, the form inside it");
+    ok(page.includes("get('msg')") && ['name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)) && !page.includes('name="kind"'), "contact: one message box, no topic chooser, and ?msg= fills the box");
+    ok(!page.includes("Nothing is published") && !page.includes("checked against the pollster"), "contact: no notes under the form");
+    const stub = fs.readFileSync(path.join(path.dirname(r.contact), "..", "feedback", "index.html"), "utf8");
+    ok(stub.includes('location.replace("/contact/" + location.search + location.hash)') && stub.includes('url=/contact/') && stub.includes('name="robots" content="noindex"'), "contact: the old /feedback/ address sends readers on, ?msg= and all");
   }
   ok(/\.menu-shortcut-hint\{display:none/.test(html) && /@media\(min-width:960px\)\{\.menu-shortcut-hint\{display:block\}\}/.test(html), "the shortcut hint appears only on big screens");
   ok(/if\(i0===0&&iS<=1\)\{const c=NATIONAL_EST\[k\]\[0\]\.m;pts\.push\(\{x:ELX,y:c\}\)/.test(html) && /const open=\(c,a,band\)=>c==='lnp'&&cnt0!=null/.test(html), "this term's primary and Labor v Coalition lines open on the independent national 2025 count, even with a hero subgroup selected");
@@ -1087,7 +1091,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* the bar's countdown: one sidecar, on every page with the menu, running the site's own roll
      behind a private window so a page's own window.AP is left alone */
   const pages = [path.join(tmp, "index.html"), ...fs.readdirSync(tmp, { withFileTypes: true })
-    .filter((d) => d.isDirectory()).map((d) => path.join(tmp, d.name, "index.html")).filter((f) => fs.existsSync(f))];
+    .filter((d) => d.isDirectory()).map((d) => path.join(tmp, d.name, "index.html")).filter((f) => fs.existsSync(f) && fs.readFileSync(f, "utf8").includes('id="menu"'))];
   const tickers = pages.map((f) => {
     const m = fs.readFileSync(f, "utf8").match(/<script defer src="([^"]*ticker\.[0-9a-f]{8}\.js)"(?: data-ticker="economy")?><\/script>/);
     return m ? path.resolve(path.dirname(f), m[1]) : "";

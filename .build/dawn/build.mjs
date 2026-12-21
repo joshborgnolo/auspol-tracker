@@ -217,7 +217,7 @@ export const PAGE_DESC = {
   "polls-vs-results": "How the final polls compared with Australian federal election results.",
   decidedness: "How many Australian voters say they are undecided or might change their vote.",
   "electoral-map": "Every federal electorate's results, election by election, on a map.",
-  feedback: "Report an error or send feedback about auspol tracker.",
+  contact: "Get in touch with auspol tracker: a wrong figure, a missing poll, a bug or anything else.",
   "aes-trends": "Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.",
   downloads: "Every poll and series on auspol tracker, and the poll archives' files, as CSV downloads.",
   "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
@@ -467,8 +467,29 @@ menuThemeSwitch(document.getElementById("menu"));})();
       ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "", moveSince: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
-  /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */
-  const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
+  /* the contact page (template-contact.html): one sunrise panel with the form on its sky; it prints no data */
+  const contact = sunPage({ asset: "dawn-data.json", dir: "contact", template: "template-contact.html", fill: {} });
+  /* /feedback/ was the contact page's address until 21 Dec 2026: a stub there sends links on, ?msg= and all */
+  if (contact) {
+    fs.mkdirSync(path.join(out, "feedback"), { recursive: true });
+    fs.writeFileSync(path.join(out, "feedback", "index.html"), ensureGoogleTag(`<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auspol tracker – contact</title>
+<!-- Written by .build/dawn/build.mjs: the contact page was /feedback/ until 21 Dec 2026 -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://auspoltracker.com/contact/">
+<meta http-equiv="refresh" content="0; url=/contact/">
+<script>location.replace("/contact/" + location.search + location.hash)</script>
+<meta name="theme-color" content="#0a1230">
+<style>html{background:#0a1230;color:#f6f4ff;font:16px/1.5 Georgia,serif}body{margin:0;padding:24px}a{color:inherit}</style>
+</head>
+<body><p>This page is now <a href="/contact/">auspol tracker’s contact page</a>.</p></body>
+</html>
+`));
+  }
   /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
   const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
   /* the AES trends page (template-aes-trends.html): a chart for each topic, its question index and opening figures written here from data/aes-all/;
@@ -705,7 +726,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, notFound: notFoundFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, contact, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, notFound: notFoundFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
