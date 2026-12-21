@@ -162,7 +162,7 @@ try {
     };
   }));
   assert.ok(tables.length > 0, "the RedBridge demographic detail renders its split tables");
-  /* the same wave prints two crossed cuts: The vote by subgroup follows the vote by group */
+  /* the same wave prints three crossed cuts: The vote by subgroup follows the vote by group */
   const sub = await page.$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra`, (el) => {
     const h3 = [...el.querySelectorAll("h3")].find((h) => h.textContent === "The vote by group");
     const h4 = [...el.querySelectorAll("h4")].find((h) => h.textContent === "The vote by subgroup");
@@ -170,13 +170,14 @@ try {
       captions: [...el.querySelectorAll("table.tb.sg caption")].map((c) => c.textContent) };
   });
   assert.ok(sub.after, "The vote by subgroup sits under the vote by group");
-  assert.deepEqual(sub.captions, ["Generation by gender", "Generation by home ownership"]);
+  assert.deepEqual(sub.captions, ["Generation by gender", "Generation by home ownership", "Generation by financial stress"]);
   // …and fits a phone: each subgroup table within its column, no sideways scroll
   await page.setViewport({ width: 390, height: 900 });
   const phone = await page.$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra`, (el) => ({
     fits: [...el.querySelectorAll("table.tb.sg")].map((t) => t.parentElement.scrollWidth <= t.parentElement.clientWidth + 1),
+    widths: [...el.querySelectorAll("table.tb.sg")].map((t) => ({ caption: t.caption.textContent, table: t.parentElement.scrollWidth, available: t.parentElement.clientWidth, label: t.querySelector("tbody td")?.getBoundingClientRect().width })),
   }));
-  assert.ok(phone.fits.length === 2 && phone.fits.every(Boolean), "the subgroup tables fit at 390px");
+  assert.ok(phone.fits.length === 3 && phone.fits.every(Boolean), JSON.stringify(phone.widths));
   await page.setViewport({ width: 1280, height: 900 });
   for (const table of tables) {
     assert.ok(!table.heads.includes("DEM") && !table.heads.includes("DLP"), "DEM and DLP disappear when never printed");

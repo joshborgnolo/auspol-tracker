@@ -11,7 +11,7 @@ import { ROOT, crosstabOfHtml, decodeUx } from "./crosstab-sources.mjs";
 import {
   switchingOf, ygGroup, youGovDims, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves,
   essentialWaves, essentialMatch,
-  sharesProblem, dimsProblem, totalProblem,
+  sharesProblem, dimsProblem, subgroupsProblem, totalProblem,
 } from "./crosstab-parse.mjs";
 import { harmonize, ageStandardise, DEMO_SETS, DEMO_SHARE } from "./newtracker/demo-groups.mjs";
 
@@ -343,6 +343,50 @@ assert.deepEqual(nov26.dims.state, {
   Qld: { alp: 32, lnp: 30, grn: 9, onp: 22, oth: 7 },
   WA: { alp: 39, lnp: 24, grn: 12, onp: 17, oth: 8 } });
 assert.equal(sharesProblem(nov26.dims.generation), null);
+
+assert.deepEqual(nov26.subgroups.map((sg) => sg.by[1]), ["gender", "housing", "stress"], "all three printed joint cuts are filed");
+assert.equal(Object.values(nov26.subgroups).reduce((n, sg) => n + Object.values(sg.cells).reduce((m, rows) => m + Object.keys(rows).length, 0), 0), 36,
+  "8 generation-by-gender, 12 generation-by-tenure and 16 generation-by-stress rows");
+assert.deepEqual(nov26.subgroups[0].cells["Gen Z"].Women,
+  { alp: 31, lnp: 16, onp: 6, grn: 37, oth: 10 });
+assert.deepEqual(nov26.subgroups[1].cells.Millennials["Renting and other"],
+  { alp: 34, lnp: 18, onp: 15, grn: 19, oth: 14 });
+assert.deepEqual(nov26.subgroups[2].cells.Boomers["No stress at all"],
+  { alp: 36, lnp: 37, onp: 17, grn: 1, oth: 9 });
+assert.equal(subgroupsProblem(nov26.subgroups), null, "all 36 joint-cut rows sum to 100");
+assert.match(subgroupsProblem([{ by: ["generation", "housing"], cells: { Boomers: { Renting: { alp: 70, lnp: 70 } } } }]), /shares sum to 140/,
+  "the joint-cut gate rejects a misread row rather than filing it");
+
+const jointReport = readFileSync(path.join(ROOT, ".build/cycle-sample-src/8b6902ba345d4e6497c0f1b39bcde025d7f4ee5b.txt"), "utf8");
+const jointRows = (start, end, labels) => {
+  const from = jointReport.indexOf(start), to = jointReport.indexOf(end, from);
+  assert.ok(from >= 0 && to > from, `joint table is found: ${start}`);
+  const out = {};
+  let cohort = null;
+  for (const raw of jointReport.slice(from, to).split("\n")) {
+    const line = raw.trim();
+    if (["Baby Boomers", "Gen-X", "Millennials", "Gen-Z"].includes(line)) {
+      cohort = { "Baby Boomers": "Boomers", "Gen-X": "Gen X", "Gen-Z": "Gen Z", Millennials: "Millennials" }[line];
+      out[cohort] = {};
+      continue;
+    }
+    const label = labels.find((l) => line.startsWith(l + " "));
+    if (!cohort || !label) continue;
+    const cells = line.slice(label.length).trim().split(/\s+/).map(Number);
+    assert.equal(cells.length, 6, `${cohort}, ${label}: five primaries plus Labor 2PP`);
+    const canonical = { "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage" }[label] || label;
+    out[cohort][canonical] = Object.fromEntries(["alp", "lnp", "onp", "grn", "oth"].map((k, i) => [k, cells[i]]));
+  }
+  return out;
+};
+assert.deepEqual(nov26.subgroups, [
+  { by: ["generation", "gender"], table: "Table 2",
+    cells: jointRows("Table 2: Federal vote intention for the House of Representatives, by generation and gender.", "Figure 11:", ["Men", "Women"]) },
+  { by: ["generation", "housing"], table: "Table 3",
+    cells: jointRows("Table 3: Federal vote intention for the House of Representatives, by generation and home ownership.", "Figure 12:", ["Owned outright", "Owned with a mortgage", "Renting and other"]) },
+  { by: ["generation", "stress"], table: "Table 4",
+    cells: jointRows("Table 4: Federal vote intention for the House of Representatives, by generation and financial stress.", "Detailed breakout, 7-26 November", ["A great deal of stress", "Some stress", "Not much stress", "No stress at all"]) },
+], "every joint-cut cell matches the committed native report text");
 
 const shifts = wave("RedBridge/Accent", "2026-03-19");
 assert.ok(shifts, "the March 2026 super-poll wave is filed no-aggregate under its parent house");

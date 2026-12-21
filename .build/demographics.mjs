@@ -1569,12 +1569,13 @@ const REDBRIDGE_SEP_DEMO = {
    Figures 2–5 and Table 1 are the first breakdowns on file for it.
    `subgroups` are this wave's own crossed cuts, from Accent's 1 Dec 2025
    report for it (subgroupSource, the poll row's methodUrl): Table 2,
-   generation by gender (p. 15), and Table 3, generation by home ownership
-   (p. 17), each "Data are from 7-26 November, 2025". Every row is the
-   share within that one cell (sums to 100), Boomers include earlier
-   generations, and the tables' Labor 2PP column isn't filed – the site's
-   demographics are first preference. Measured cells, not modelled: this
-   is the poll's own sample, cut two ways at once. */
+   generation by gender (p. 15), Table 3, generation by home ownership
+   (p. 17), and Table 4, generation by financial stress (p. 19), each
+   "Data are from 7-26 November, 2025". Every row is the share within that
+   one cell (sums to 100), Boomers include earlier generations, and the
+   tables' Labor 2PP column isn't filed – the site's demographics are first
+   preference. Measured cells, not modelled: this is the poll's own sample,
+   cut two ways at once. */
 const REDBRIDGE_NOV26_DEMO = {
   "2025-11-26": {
     source: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_93009c71944d4ab1b6ae52afef76e20f.pdf",
@@ -1606,6 +1607,32 @@ const REDBRIDGE_NOV26_DEMO = {
           "Own outright": { alp: 35, lnp: 26, grn: 23, onp: 6, oth: 10 },
           Mortgage: { alp: 39, lnp: 26, grn: 24, onp: 5, oth: 6 },
           "Renting and other": { alp: 38, lnp: 13, grn: 29, onp: 9, oth: 11 },
+        },
+      } },
+      { by: ["generation", "stress"], table: "Table 4", cells: {
+        Boomers: {
+          "A great deal of stress": { alp: 29, lnp: 21, grn: 2, onp: 31, oth: 17 },
+          "Some stress": { alp: 31, lnp: 33, grn: 3, onp: 23, oth: 10 },
+          "Not much stress": { alp: 37, lnp: 31, grn: 2, onp: 20, oth: 10 },
+          "No stress at all": { alp: 36, lnp: 37, grn: 1, onp: 17, oth: 9 },
+        },
+        "Gen X": {
+          "A great deal of stress": { alp: 27, lnp: 17, grn: 10, onp: 30, oth: 16 },
+          "Some stress": { alp: 34, lnp: 27, grn: 8, onp: 21, oth: 10 },
+          "Not much stress": { alp: 32, lnp: 33, grn: 7, onp: 19, oth: 9 },
+          "No stress at all": { alp: 47, lnp: 34, grn: 3, onp: 8, oth: 8 },
+        },
+        Millennials: {
+          "A great deal of stress": { alp: 29, lnp: 24, grn: 16, onp: 18, oth: 13 },
+          "Some stress": { alp: 38, lnp: 20, grn: 14, onp: 16, oth: 12 },
+          "Not much stress": { alp: 42, lnp: 26, grn: 14, onp: 9, oth: 9 },
+          "No stress at all": { alp: 38, lnp: 29, grn: 5, onp: 17, oth: 11 },
+        },
+        "Gen Z": {
+          "A great deal of stress": { alp: 32, lnp: 17, grn: 28, onp: 13, oth: 10 },
+          "Some stress": { alp: 39, lnp: 18, grn: 28, onp: 5, oth: 10 },
+          "Not much stress": { alp: 41, lnp: 18, grn: 25, onp: 8, oth: 8 },
+          "No stress at all": { alp: 49, lnp: 6, grn: 26, onp: 13, oth: 6 },
         },
       } },
     ],
@@ -2088,7 +2115,7 @@ const reminders = watchReminders({
 });
 
 const doc = {
-  _about: "First-preference vote by group, per poll wave, as each pollster groups it: dims[gender|age|generation|education|income|state|location|housing|language|…][group][party] (% of that group). Party keys alp, lnp, onp, grn, oth (independents and all smaller parties). income is per-house only (YouGov household, DemosAU personal, RedBridge weekly-household; no common brackets) – read for the All-polls demographics facet, never pooled. The working columns (YouGov from Jun 2026, Newspoll pooled's quarterly rows, RedBridge's Oct 2025 aliases) join the common Full time / Part time / Retired groups on the chart views; YouGov's self-assessed class (Feb 2026 on) and children-at-home (Mar on), the Newspoll pooled waves' religion and Other-work-status dims, and EMRS's Feb 2026 Tasmanian-electorate cut, ride dims[class|children|working|religion|electorate] to the same facet-only end, joined by the one-off religion, financial-stress and occupation tables RedBridge/Accent's Oct 2025 report prints (dims[religion|stress|occupation]). DemosAU (MRP)'s Oct–Nov 2025 summary also prints One Nation switch rates by recalled 2025 vote, location, age and education: onp2025[lnp|alp][location][age][education], each a percentage of that recalled-cohort cell rather than a distribution, so kept outside dims. A wave may also carry `subgroups`: crossed cuts the house printed from its own sample, each {by:[dimA, dimB], table, cells[groupA][groupB][party]} (% of that cell; RedBridge/Accent's 26 Nov 2025 generation-by-gender and generation-by-home-ownership tables), with subgroupSource the report that prints them – facet-only, never pooled. Built by .build/demographics.mjs – see its header for sources. `skipped` lists waves checked by hand and found to carry no breakdowns.",
+  _about: "First-preference vote by group, per poll wave, as each pollster groups it: dims[gender|age|generation|education|income|state|location|housing|language|…][group][party] (% of that group). Party keys alp, lnp, onp, grn, oth (independents and all smaller parties). income is per-house only (YouGov household, DemosAU personal, RedBridge weekly-household; no common brackets) – read for the All-polls demographics facet, never pooled. The working columns (YouGov from Jun 2026, Newspoll pooled's quarterly rows, RedBridge's Oct 2025 aliases) join the common Full time / Part time / Retired groups on the chart views; YouGov's self-assessed class (Feb 2026 on) and children-at-home (Mar on), the Newspoll pooled waves' religion and Other-work-status dims, and EMRS's Feb 2026 Tasmanian-electorate cut, ride dims[class|children|working|religion|electorate] to the same facet-only end, joined by the one-off religion, financial-stress and occupation tables RedBridge/Accent's Oct 2025 report prints (dims[religion|stress|occupation]). DemosAU (MRP)'s Oct–Nov 2025 summary also prints One Nation switch rates by recalled 2025 vote, location, age and education: onp2025[lnp|alp][location][age][education], each a percentage of that recalled-cohort cell rather than a distribution, so kept outside dims. A wave may also carry `subgroups`: crossed cuts the house printed from its own sample, each {by:[dimA, dimB], table, cells[groupA][groupB][party]} (% of that cell; RedBridge/Accent's 26 Nov 2025 generation-by-gender, home-ownership and financial-stress tables), with subgroupSource the report that prints them – facet-only, never pooled. Built by .build/demographics.mjs – see its header for sources. `skipped` lists waves checked by hand and found to carry no breakdowns.",
   waves,
   skipped,
 };

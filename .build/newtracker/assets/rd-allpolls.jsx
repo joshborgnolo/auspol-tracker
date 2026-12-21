@@ -1190,7 +1190,7 @@ function RdApOnp2025({ data }) {
    first-dim group a header row over its second-dim rows, in the order
    printed, the parties as the table above orders them. Mirrors Dawn's
    subgroupMarkup (template-polls.html). */
-const RD_AP_SG_DIM = { generation: "Generation", gender: "Gender", housing: "Home ownership", age: "Age", education: "Education", location: "Location", state: "State", income: "Income" };
+const RD_AP_SG_DIM = { generation: "Generation", gender: "Gender", housing: "Home ownership", stress: "Financial stress", age: "Age", education: "Education", location: "Location", state: "State", income: "Income" };
 function RdApSubgroups({ sg, cols, pollster }) {
   if (!sg || !sg.c || !sg.c.length) return null;
   const K = ["alp", "lnp", "grn", "onp", "oth"];

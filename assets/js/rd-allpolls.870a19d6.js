@@ -1687,6 +1687,7 @@ const RD_AP_SG_DIM = {
   generation: "Generation",
   gender: "Gender",
   housing: "Home ownership",
+  stress: "Financial stress",
   age: "Age",
   education: "Education",
   location: "Location",
