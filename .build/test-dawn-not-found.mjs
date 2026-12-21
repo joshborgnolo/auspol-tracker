@@ -194,6 +194,17 @@ try {
     assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
     if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
     else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
+    /* a swipe down shows the whole sun, over the fade and not under it, and the page is no longer by day than by night */
+    const swipe = await page.evaluate(() => {
+      const hero = document.getElementById("top").getBoundingClientRect(), sunEl = document.getElementById("sun"), d = sunEl.offsetWidth, haze = document.querySelector("#sky > .haze");
+      const hz = parseFloat(document.getElementById("sky").style.getPropertyValue("--hz")) || 0, end = document.documentElement.scrollHeight;
+      return { end, heroH: hero.height, lowestRim: hero.height - hz + d * (0.15 + 0.5 + 0.16), behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING),
+        more: parseFloat(getComputedStyle(document.querySelector("main")).paddingBottom) };
+    });
+    assert.ok(swipe.behind, `${width}px: the fade lies behind the sun`);
+    assert.ok(Math.abs(swipe.end - swipe.heroH - swipe.more) < 1.5, `${width}px: the page ends where the sky does (${JSON.stringify(swipe)})`);
+    if (bounce.coarse) assert.ok(swipe.end >= swipe.lowestRim, `${width}px: the sun's rim is on the page even at midnight (${swipe.lowestRim} versus ${swipe.end})`);
+    else assert.equal(swipe.more, 0, `${width}px: nothing is added below with a mouse`);
     if (width < 900) {
       const afterScroll = await page.evaluate(async () => {
         const hero = document.getElementById("top");

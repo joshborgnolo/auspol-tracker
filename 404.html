@@ -507,11 +507,22 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
    to a content box with no height. Safari ignores one of 10px or less. */
 .edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
 .menu-on .edge{background-color:#0b1433}
-/* the strip below the screen (--ext) fades to the bounce's colour, so the sun has no cut edge there. It is off
-   the screen while the page rests, and has no height with a mouse, where there is no strip */
-.haze{position:absolute;left:0;right:0;bottom:0;height:var(--ext);pointer-events:none;background:var(--foot,transparent);
-  -webkit-mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent);
-  mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent)}
+/* the whole sun is on the page: only the page itself is drawn in a swipe down, so where the strip below the
+   screen (--ext) stops short of the sun's foot, --more carries the sky on under it. 1.15 of the sun's width
+   (.sun's --d) from the horizon clears its rim at its lowest, midnight. --tbs, not --tbd: the page must not
+   change height as Safari's toolbar moves. .haze lies behind the sun: the sky's foot fades into the bounce's
+   colour, which then runs to the page's end. All of it is off the screen while the page rests */
+:root{--more:0px}
+@media (pointer:coarse){:root{--more:max(0px,calc(1.15*min(72vw,38vh) - var(--ext) - var(--tbs)))}}
+/* main, not the hero, does the clipping, or the halo's faint outer box would lengthen the page with the sun's height */
+main{padding-bottom:var(--more);overflow:clip}
+.hero{overflow:visible}
+.hero>.grain{bottom:calc(-1*var(--more))}
+.haze{position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:calc(var(--ext) + var(--more));pointer-events:none;background:var(--foot,transparent);
+  --fade:linear-gradient(to top,#000 var(--more),rgb(0 0 0/.78) calc(var(--more) + var(--ext)*.2),rgb(0 0 0/.42) calc(var(--more) + var(--ext)*.45),rgb(0 0 0/.14) calc(var(--more) + var(--ext)*.72),transparent);
+  -webkit-mask-image:var(--fade);mask-image:var(--fade)}
+/* the last of the glow, below the sun's rim, goes out before the page ends */
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:min(var(--more),70px);pointer-events:none;background:linear-gradient(to top,var(--foot,transparent),transparent)}
 /* browsers that do draw fixed layers in the bounce get the sky's top colour above the screen and its foot below */
 .backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
   background:linear-gradient(var(--foot,#2c2c68),var(--foot,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
@@ -574,8 +585,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
-    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
     <i class="haze"></i>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
