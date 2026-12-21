@@ -50,6 +50,7 @@ export function readPoliwaveProjection(payload) {
   }
   for (const field of ["version", "modelBuild", "baselineElection", "source"]) {
     const value = version[field];
+    if (field === "modelBuild" && value == null) continue;
     if ((typeof value === "string" && value.trim()) || (typeof value === "number" && Number.isFinite(value))) continue;
     throw new Error(`Poliwave: version.${field} missing`);
   }
@@ -101,7 +102,7 @@ export function readPoliwaveProjection(payload) {
       attribution,
       builtAt: version.builtAt,
       version: version.version,
-      modelBuild: version.modelBuild,
+      ...(version.modelBuild == null ? {} : { modelBuild: version.modelBuild }),
       baselineElection: version.baselineElection,
       source: version.source,
       rangeBasis: "95% interval from simulation draws (2.5th–97.5th percentiles)",

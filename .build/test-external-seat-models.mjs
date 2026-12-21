@@ -237,6 +237,19 @@ assert.equal(poliwaveProjection.summary.hasMajority, false);
 assert.equal(poliwaveProjection.summary.shortOfMajority, 9);
 assert.equal(poliwaveProjection.summary.anyMajorityPct, 62.25);
 
+const noModelBuildFixture = structuredClone(apiFixture);
+delete noModelBuildFixture.projection.version.modelBuild;
+const noModelBuildProjection = readPoliwaveProjection(noModelBuildFixture);
+assert.equal(noModelBuildProjection.publishedAt, apiFixture.projection.version.builtAt);
+assert.equal(noModelBuildProjection.statistics[0].sum, 150);
+assert.equal(Object.hasOwn(noModelBuildProjection.proof, "modelBuild"), false);
+const emptyModelBuildFixture = structuredClone(apiFixture);
+emptyModelBuildFixture.projection.version.modelBuild = "";
+assert.throws(() => readPoliwaveProjection(emptyModelBuildFixture), /version\.modelBuild missing/);
+const missingVersionNumberFixture = structuredClone(apiFixture);
+delete missingVersionNumberFixture.projection.version.version;
+assert.throws(() => readPoliwaveProjection(missingVersionNumberFixture), /version\.version missing/);
+
 const rootLevelFixture = structuredClone(apiFixture);
 rootLevelFixture.page = rootLevelFixture.projection.page;
 rootLevelFixture.attribution = rootLevelFixture.projection.attribution;
