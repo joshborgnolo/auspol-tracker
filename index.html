@@ -3367,9 +3367,16 @@ document.addEventListener('click',e=>{
 const REFRESH_Y='dawn-scroll:'+location.pathname;
 const NAV=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||performance.navigation,RELOAD=NAV&&(NAV.type==='reload'||NAV.type===1);
 let refreshY=0;try{refreshY=Number(sessionStorage.getItem(REFRESH_Y))}catch(e){}
-const restoreY=()=>{if(refreshY>0&&(!location.hash||RELOAD))scrollTo(0,refreshY)};
+const restoreY=()=>{
+  if(refreshY<=0||(!RELOAD&&location.hash))return;
+  // a restored fragment must not be applied again after our own offset is restored
+  if(location.hash)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  scrollTo(0,refreshY)
+};
+const saveY=()=>{try{sessionStorage.setItem(REFRESH_Y,String(refreshY))}catch(e){}};
 restoreY();
-addEventListener('pagehide',()=>{try{sessionStorage.setItem(REFRESH_Y,String(scrollY))}catch(e){}});
+addEventListener('scroll',()=>{if(scrollY!==refreshY){refreshY=scrollY;saveY()}},{passive:true});
+addEventListener('pagehide',saveY);
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
 paintNow();
 {const show=()=>{restoreY();root.classList.remove('wait')};if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
