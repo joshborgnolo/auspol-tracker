@@ -13473,6 +13473,9 @@ if (!JUR && PRIMM && TPM) {
     };
     const undPending = (q) => {
       if (q.conf || baseOf(q, "primary") === "F" || !q.published) return false;
+      // YouGov's APC statement is the pending share's source: once it has
+      // landed, no printed share means unreported, not still to come.
+      if (q.pollster === "YouGov" && q.methodUrl) return false;
       if (nowMs - Date.parse(q.published.slice(0, 10)) >= 21 * 86400000) return false;
       return effPool.some((o) => o.pollster === q.pollster && o.released < q.released && Date.parse(o.released) >= Date.parse(q.released) - 90 * 86400000
         && (typeof o.undIn === "number" || typeof o.undecidedLeaner === "number" || typeof o.undecided === "number"));

@@ -104,4 +104,12 @@ for (const r of READINGS) {
   assert.equal(h.basis, w.basis);
 }
 
+/* 4. Dawn stops waiting once the wave's statement has landed: a printed
+   share renders, while a statement without one resolves TBC to unreported. */
+const dawn = JSON.parse(readFileSync(".build/newtracker/assets/dawn-polls.json", "utf8")).polls;
+const dawnYg = (date) => dawn.find((p) => p.h === "YouGov" && p.d === date);
+assert.equal(dawnYg("2026-12-01").u, undefined, "a landed statement with no share leaves the cell unreported, not TBC");
+assert.deepEqual(dawnYg("2026-11-03").u, { v: 8, label: "excluded" });
+assert.deepEqual(dawnYg("2026-12-15").u, { v: 9, label: "excluded" });
+
 console.log(`PASS: YouGov undecided shares parse from ${readdirSync(SRC).filter((f) => f.startsWith("yougov-")).length} cached statements (Newspoll cross-check ${npChecked}), file once on the right row, and never overwrite`);
