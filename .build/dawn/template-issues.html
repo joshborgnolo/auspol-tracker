@@ -46,32 +46,54 @@
 .pickend:focus-visible rect{stroke:var(--ink);stroke-width:1.5}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}
-/* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each the leader's colour
-   at a depth set by its lead (tri-colour.mjs); the panel takes what the heading, key and note leave */
-.own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:clamp(14px,2.4vh,26px) 0 12px;border-radius:4px;overflow:hidden}
-.own-tile{--h:clamp(84px,calc((100svh - 372px)/4),132px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0;min-height:var(--h);padding:9px 11px;background:var(--tl);color:var(--tli);text-decoration:none;outline:none;transition:box-shadow .15s}
+/* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each coloured by where
+   its three shares sit in a triangle (tri-colour.mjs); the panel takes what the heading, key and note leave */
+.own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:clamp(12px,2.2vh,24px) 0 12px;border-radius:4px;overflow:hidden}
+.own-tile{--h:clamp(82px,calc((100svh - 470px)/4),132px);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:4px;min-width:0;min-height:var(--h);margin:0;padding:9px 11px;border:0;border-radius:0;background:var(--tl);color:var(--tli);font:inherit;text-align:left;cursor:pointer;outline:none;transition:box-shadow .15s;-webkit-tap-highlight-color:transparent}
 .own-name{display:flex;align-items:baseline;gap:6px;font:400 clamp(15.5px,4.2vw,19px)/1.12 var(--serif);overflow-wrap:anywhere}
 .own-verdict{font:600 clamp(16.5px,4.6vw,21px)/1.08 var(--sans);letter-spacing:-.012em;font-variant-numeric:tabular-nums}
 .own-tile:not(.own-clear) .own-verdict{font-weight:400;font-style:italic;font-family:var(--serif);letter-spacing:0}
 .own-shares{display:flex;flex-wrap:wrap;gap:0 9px;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .own-grn{flex:none;width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 1.5px var(--bg);align-self:center}
-.own-tile:hover,.own-tile:focus-visible{box-shadow:inset 0 0 0 2px currentColor}
-.own-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 14px;max-width:560px}
-.own-key-p b{display:block;font-weight:500;font-size:12.5px;color:var(--ink2);margin:0 0 3px}
-.own-ramp{display:flex;height:9px;border-radius:2px;overflow:hidden}.own-ramp i{flex:1}
-.own-ramp-d{display:none}
-.own-key-t{grid-column:1/-1;margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.own-tile:hover,.own-tile:focus-visible,.own-tile[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+.own-gap{grid-column:1/-1;background:var(--bg);border-top:4px solid var(--gap-c,var(--rule2));padding:12px 2px 6px}
+.own-gap .sigw h3{font:400 clamp(19px,2.4vw,24px)/1.15 var(--serif);margin:0 0 6px}
+.own-gap .sig-say{margin:0 0 10px;font-size:15px;line-height:1.4}
+.own-gap .sig-row{display:grid;gap:10px}
+.own-gap .sig-tri{display:block;width:280px;max-width:100%;height:auto;overflow:visible}
+.own-gap .sig-text{font-size:13px;line-height:1.5;color:var(--ink2)}
+.own-gap .sig-text p{margin:0}.own-gap .sig-text p+p{margin-top:8px}
+.tri-kite{fill-opacity:.14;stroke:none}
+.tri-grid{stroke:var(--mute);stroke-opacity:.18;stroke-width:.75}
+.tri-edge{fill:none;stroke:var(--ink2);stroke-width:1}
+.tri-med{stroke:var(--ink);stroke-width:1.25}
+.tri-med.dash{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.tri-blob{fill-opacity:.62;stroke:none}
+.tri-blobline{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1}
+.tri-dot{fill:#fff;stroke:var(--ink);stroke-width:1.25}
+.tri-v{font:600 13px var(--sans);fill:var(--ink)}
+.own-gap-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:12px 0 0;font-size:14px}
+.own-hist{color:var(--ink);text-underline-offset:3px}
+.own-close{font:inherit;font-size:14px;color:var(--ink2);background:none;border:1px solid var(--rule2);border-radius:99px;padding:5px 14px;cursor:pointer}
+.own-close:hover,.own-close:focus-visible{color:var(--ink);border-color:var(--ink2)}
+.own-key{display:grid;grid-template-columns:clamp(118px,34vw,150px) minmax(0,1fr);gap:12px;align-items:center;max-width:620px}
+.own-key-tri{display:block;width:100%;height:auto;overflow:visible}
+.own-key-v{font:500 11px var(--sans);fill:var(--ink2)}
+.own-key-dot{fill:#fff;stroke:#000;stroke-width:1;transition:r .15s}
+.own-key-dot.on{r:5;stroke-width:1.6}
+.own-key-t{margin:0;font-size:12.5px;line-height:1.38;color:var(--mute);text-wrap:pretty}
 #ownership .src .own-grn{display:inline-block;vertical-align:1px;margin-right:1px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .own-tile{background:var(--td);color:var(--tdi)}:root:not([data-theme=light]) .own-ramp-l{display:none}:root:not([data-theme=light]) .own-ramp-d{display:flex}}
-:root[data-theme=dark] .own-tile{background:var(--td);color:var(--tdi)}:root[data-theme=dark] .own-ramp-l{display:none}:root[data-theme=dark] .own-ramp-d{display:flex}
 @media(min-width:680px){
   .own-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .own-tile{--h:clamp(118px,calc((100svh - 330px)/2),230px);padding:12px 14px}
+  .own-tile{--h:clamp(118px,calc((100svh - 400px)/2),230px);padding:12px 14px}
   .own-name{font-size:clamp(17px,1.9vw,26px)}
   .own-verdict{font-size:clamp(19px,2.4vw,34px)}
   .own-shares{font-size:clamp(12px,1.15vw,14.5px)}
+  .own-gap{padding:16px 4px 8px}
+  .own-gap .sig-row{grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+  .own-key{grid-template-columns:150px minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.own-tile{transition:none}}
+@media (prefers-reduced-motion:reduce){.own-tile,.own-key-dot{transition:none}}
 </style>
 </head>
 <body>
@@ -135,9 +157,9 @@
 </section>
 <section class="sec issue-section" id="ownership" aria-labelledby="ownership-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">Each issue in the colour of the party voters rate best on it, deeper the wider its lead</p></header>
+    <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">Each issue coloured by where voters’ picks of the best party sit between Labor, the Coalition and One Nation</p></header>
     {{trust}}
-    <p class="src">Shares are % of voters naming Labor, the Coalition or One Nation as best on the issue. A party leads when it beats the runner-up in at least 97.5% of model draws; tap an issue for its history.{{trustNote}}</p>
+    <p class="src">Shares are % of voters naming Labor, the Coalition or One Nation as best on the issue. A party leads when it beats the runner-up in at least 97.5% of model draws; tap an issue to see which gaps are real.{{trustNote}}</p>
   </div>
 </section>
 <section class="sec" id="ownership-history" data-sec="issues" aria-labelledby="ownership-history-heading">
@@ -180,12 +202,43 @@ const POLLS_HREF="../polls/";
 /*{{SHARED:chart}}*/
 /*{{SHARED:events}}*/
 /*{{ISSUECHARTJS}}*/
-/* a tile opens its issue in the chart of best party over time */
-for(const tileLink of $$('.own-tile')) tileLink.addEventListener('click',()=>{
-  const select=$('#ownership-history-issue');
-  if(!select||![...select.options].some(o=>o.value===tileLink.dataset.issue)) return;
-  if(select.value!==tileLink.dataset.issue){select.value=tileLink.dataset.issue;select.dispatchEvent(new Event('change'));}
-});
+/* a tile opens its issue's "Which gaps are real" triangle beneath its row; again, Close or Escape shuts it */
+{
+  const grid=$('.own-grid'),gap=$('#own-gap');
+  if(grid&&gap){
+    const tiles=$$('.own-tile',grid),panes=$$('.own-gap-i',gap),dots=$$('.own-key-dot');
+    let open=null;
+    const cols=()=>getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length||1;
+    const place=()=>{if(!open)return;const i=tiles.indexOf(open),n=cols(),end=Math.min(tiles.length-1,(Math.floor(i/n)+1)*n-1);gap.style.order=2*end+1;};
+    const close=back=>{
+      if(!open)return;const was=open;open=null;
+      was.setAttribute('aria-expanded','false');gap.hidden=true;
+      for(const p of panes)p.hidden=true;for(const d of dots)d.classList.remove('on');
+      if(back)was.focus({preventScroll:true});
+    };
+    const show=tile=>{
+      if(open===tile){close(false);return;}
+      if(open)open.setAttribute('aria-expanded','false');
+      open=tile;tile.setAttribute('aria-expanded','true');
+      for(const p of panes)p.hidden=p.dataset.issue!==tile.dataset.issue;
+      for(const d of dots)d.classList.toggle('on',d.dataset.issue===tile.dataset.issue);
+      gap.style.setProperty('--gap-c',getComputedStyle(tile).backgroundColor);
+      gap.hidden=false;place();
+      gap.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+    };
+    for(const t of tiles)t.addEventListener('click',()=>show(t));
+    for(const b of $$('.own-close',gap))b.addEventListener('click',()=>close(true));
+    gap.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true);}});
+    for(const t of tiles)t.addEventListener('keydown',e=>{if(e.key==='Escape'&&open===t){e.preventDefault();close(true);}});
+    addEventListener('resize',place);
+    /* "How it has moved" opens the issue in the chart of best party over time */
+    for(const a of $$('.own-hist',gap))a.addEventListener('click',()=>{
+      const select=$('#ownership-history-issue');
+      if(!select||![...select.options].some(o=>o.value===a.dataset.issue))return;
+      if(select.value!==a.dataset.issue){select.value=a.dataset.issue;select.dispatchEvent(new Event('change'));}
+    });
+  }
+}
 /*{{SHARED:nav}}*/
 }
 </script>
