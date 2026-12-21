@@ -87,6 +87,33 @@ assert.equal(direction.se, 1013, "the exact disclosure effective sample survives
 assert(direction.links.some((l) => l.href.includes("Essential-Report-Disclosure-Statement-1.pdf")), "direction retains its exact methodology evidence");
 assert.equal(direction.f, "16–21 Feb", "direction keeps its real fieldwork period");
 
+const essentialSamples = readJson("data/cycle-sample-evidence.json");
+const contemporaneous = {
+  "2022|Essential|2021-05-23": [1006, "20210608050412/https://essentialvision.com.au/wp-content/uploads/2021/06/Essential-Report-Disclosure-Statement-1.pdf"],
+  "2022|Essential|2021-06-06": [1019, "20210608050412/https://essentialvision.com.au/wp-content/uploads/2021/06/Essential-Report-Disclosure-Statement-1.pdf"],
+  "2022|Essential|2021-06-20": [1017, "20210720100650/https://essentialvision.com.au/wp-content/uploads/2021/07/Essential-Report-Disclosure-Statement-1.pdf"],
+  "2022|Essential|2021-10-24": [1120, "20211110162455/https://essentialvision.com.au/wp-content/uploads/2021/11/Essential-Report-Disclosure-Statement-1.pdf"],
+  "2025|Essential|2023-07-09": [1941, "20230725215935/https://essentialreport.com.au/wp-content/uploads/2023/07/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf"],
+  "2025|Essential|2023-07-23": [995, "20230725215935/https://essentialreport.com.au/wp-content/uploads/2023/07/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf"],
+};
+for (const [key, [nEff, sourcePath]] of Object.entries(contemporaneous)) {
+  const evidence = essentialSamples[key], url = "https://web.archive.org/web/" + sourcePath;
+  assert.equal(evidence.sampleEff, nEff, `${key}: the printed effective sample is unchanged`);
+  assert.equal(evidence.methodUrl, url, `${key}: links a contemporaneous archived statement`);
+  assert.match(evidence.sampleEffQuote, /contemporaneous shared disclosure table/, `${key}: explains the archived table's provenance`);
+  const rendered = primaries.find((p) => p.h === "Essential" && p.d === evidence.date);
+  assert.equal(rendered.methodUrl, url, `${key}: the contemporaneous link reaches Dawn`);
+  assert.match(rendered.historyNote, /contemporaneous shared disclosure table/, `${key}: the reader gets its dated provenance`);
+}
+const december2021 = essentialSamples["2022|Essential|2021-12-13"];
+assert.equal(december2021.sampleEff, 988, "the final 2021 effective sample is retained");
+assert.equal(december2021.methodUrl, undefined, "no anachronistic method link stands in for an unavailable contemporaneous statement");
+assert.match(december2021.sampleEffQuote, /No verified 2021 statement contains this wave/, "the December fallback is explicit rather than implying contemporary proof");
+assert.equal(primaries.find((p) => p.h === "Essential" && p.d === "2021-12-13").methodUrl, null, "Dawn also leaves that unavailable source unlinked");
+for (const [key, evidence] of Object.entries(essentialSamples)) {
+  assert(!evidence.methodUrl?.includes("/uploads/2026/12/"), `${key}: a historical wave never links the living 2026 disclosure PDF`);
+}
+
 const confidenceRows = history.filter((p) => p.conf);
 assert.equal(confidenceRows.filter((p) => p.n != null).length, 5, "every exact historical confidence sample is retained");
 assert(confidenceRows.every((p) => p.se == null), "confidence keeps raw sample and effective-sample bases distinct");
