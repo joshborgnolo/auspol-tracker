@@ -109,7 +109,7 @@ const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){
     const heroTop=hero.getBoundingClientRect().top;
-    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(72,Math.max(44,innerHeight*.08)),innerHeight-16);
+    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(100,Math.max(64,innerHeight*.12)),innerHeight-16);
     poem.style.bottom="auto";
     poem.style.top=Math.max(nowEl.offsetTop+nowEl.offsetHeight+8,bottom-poem.offsetHeight)+'px';
     return;

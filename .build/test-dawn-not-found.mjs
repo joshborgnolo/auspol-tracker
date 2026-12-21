@@ -136,7 +136,7 @@ try {
       assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
       assert.ok(actual.scrollRange >= 48 - 0.75, `${width}px: the page scrolls down into the sky (${actual.scrollRange}px)`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
-      const phoneGap = Math.min(72, Math.max(44, height * 0.08));
+      const phoneGap = Math.min(100, Math.max(64, height * 0.12));
       assert.ok(Math.abs(actual.visibleSunTop - actual.creditBottom - phoneGap) < 0.75, `${width}px: the lifted phone verse keeps its larger sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
       assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
       assert.ok(Math.abs(actual.verseBlock.left - actual.h1Left) < 0.5, `${width}px: the phone verse keeps its existing left edge`);
