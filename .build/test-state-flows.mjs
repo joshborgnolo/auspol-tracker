@@ -107,8 +107,8 @@ assert.ok(FH.qld.grnExh.slice(0, 5).every((x) => x > 0) && FH.qld.grnExh.slice(5
   "Queensland's Greens exhausted share: the OPV years only");
 assert.deepEqual([...FH.nsw.years], [2007, 2015, 2019, 2023],
   "NSW counts 2007 (the Paper's printed tally-sheet count) plus 2015-2023, every election with ballot-level data (2011 published none)");
-assert.deepEqual([...FH.vic.years], [2006, 2010, 2014, 2018, 2022],
-  "Victoria shows all five: 2006-18 ship under their own floor with the vicstop band's measured error (user call 2026-10-23)");
+assert.deepEqual([...FH.vic.years], [2006, 2010, 2014, 2018, 2022, 2026],
+  "Victoria shows all six: 2006-18 ship under their own floor with the vicstop band's measured error (user call 2026-10-23); 2026 completes 30 classic finals");
 const VS = bt.vicstop;
 assert.ok(VS && VS.grn && VS.oth, "the vicstop band rides the back-test json");
 assert.ok(VS.oth.p90 < 8, `the vicstop others error ships under the user's 8-point gate (${VS.oth.p90})`);

@@ -714,10 +714,10 @@ const FP_DEEP = {
   light: { alp: [0.32, 0.12, 25], lnp: [0.25, 0.13, 265], grn: [0.31, 0.09, 155], onp: [0.44, 0.155, 42], ind: [0.29, 0.12, 310], oth: [0.26, 0, 0] },
   dark: { alp: [0.91, 0.06, 30], lnp: [0.90, 0.05, 255], grn: [0.93, 0.11, 150], onp: [0.93, 0.11, 85], ind: [0.91, 0.06, 310], oth: [0.93, 0, 0] },
 };
-const YEARS = [1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, "tas14", "vic14", "nsw15", 2016, "nt16", "act16", "wa17", "qld17", "sa18", "tas18", "vic18", 2019, "nsw19", "nt20", "qld20", "act20", "wa21", "tas21", "nsw23", "sa22", 2022, "vic22", "tas24", "nt24", "qld24", "act24", "wa25", 2025, "tas25", "sa26", "nswnow", "qldnow", "wanow", "now"];
+const YEARS = [1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, "tas14", "vic14", "nsw15", 2016, "nt16", "act16", "wa17", "qld17", "sa18", "tas18", "vic18", 2019, "nsw19", "nt20", "qld20", "act20", "wa21", "tas21", "nsw23", "sa22", 2022, "vic22", "tas24", "nt24", "qld24", "act24", "wa25", 2025, "tas25", "sa26", "vic26", "nswnow", "qldnow", "wanow", "now"];
 // qld17/qld20/qld24: the 2017 (25 November), 2020 (31 October) and 2024
 // (26 October) Queensland state elections alongside nsw15/nsw19/nsw23/
-// sa22/sa26/vic14/vic18/vic22 — non-federal stops, drawn on their own
+// sa22/sa26/vic14/vic18/vic22/vic26 — non-federal stops, drawn on their own
 // timeline row at their date rather than a whole year in, named "Qld" +
 // the year. (The 2013-redistribution era New South Wales and Victorian
 // stops ran their own rows in from 2026-11-04.) wa17/wa21/wa25 (11 March
@@ -740,7 +740,7 @@ const YEARS = [1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, "tas14", "vic14",
 const TAS_YEARS = new Set(["tas14", "tas18", "tas21", "tas24", "tas25"]);
 const SA_YEARS = new Set(["sa18", "sa22", "sa26"]);
 const NSW_YEARS = new Set(["nsw15", "nsw19", "nsw23", "nswnow"]);
-const VIC_YEARS = new Set(["vic14", "vic18", "vic22"]);
+const VIC_YEARS = new Set(["vic14", "vic18", "vic22", "vic26"]);
 const QLD_YEARS = new Set(["qld17", "qld20", "qld24", "qldnow"]);
 const WA_YEARS = new Set(["wa17", "wa21", "wa25", "wanow"]);
 const NT_YEARS = new Set(["nt16", "nt20", "nt24"]);
@@ -753,7 +753,7 @@ const NT_YEARS = new Set(["nt16", "nt20", "nt24"]);
 // name-carrying pair (adjudicated at
 // .build/map/src/act/past-adjudication.md).
 const ACT_YEARS = new Set(["act16", "act20", "act24"]);
-const YEAR_JUR = { sa18: "sa", sa22: "sa", sa26: "sa", nsw15: "nsw", nsw19: "nsw", nsw23: "nsw", nswnow: "nsw", vic14: "vic", vic18: "vic", vic22: "vic", qld17: "qld", qld20: "qld", qld24: "qld", qldnow: "qld", wa17: "wa", wa21: "wa", wa25: "wa", wanow: "wa", nt16: "nt", nt20: "nt", nt24: "nt", tas14: "tas", tas18: "tas", tas21: "tas", tas24: "tas", tas25: "tas", act16: "act", act20: "act", act24: "act" };
+const YEAR_JUR = { sa18: "sa", sa22: "sa", sa26: "sa", nsw15: "nsw", nsw19: "nsw", nsw23: "nsw", nswnow: "nsw", vic14: "vic", vic18: "vic", vic22: "vic", vic26: "vic", qld17: "qld", qld20: "qld", qld24: "qld", qldnow: "qld", wa17: "wa", wa21: "wa", wa25: "wa", wanow: "wa", nt16: "nt", nt20: "nt", nt24: "nt", tas14: "tas", tas18: "tas", tas21: "tas", tas24: "tas", tas25: "tas", act16: "act", act20: "act", act24: "act" };
 const STATE_YEARS = new Set(Object.keys(YEAR_JUR));
 // the "as it stands" overlays: a now-key rides one election frame (nswnow is
 // the 2023 Assembly plus its four by-elections, qldnow the 2024 parliament
@@ -785,9 +785,9 @@ const YEARS_NT = YEARS.filter((y) => NT_YEARS.has(y));
 const YEARS_TAS = YEARS.filter((y) => TAS_YEARS.has(y));
 const YEARS_ACT = YEARS.filter((y) => ACT_YEARS.has(y));
 // each stop's spot on the timeline's date line (year + day-of-year/365)
-const YEAR_X = { 1993: 1993.195, 1998: 1998.753, 1996: 1996.169, 2001: 2001.861, 2004: 2004.772, 2007: 2007.896, 2010: 2010.638, 2013: 2013.68, 2016: 2016.499, 2019: 2019.377, 2022: 2022.386, 2025: 2025.378, sa22: 2022.213, sa26: 2026.216, sa18: 2018.208, nsw15: 2015.238, nsw19: 2019.225, nsw23: 2023.23, nswnow: 2026.78, qldnow: 2026.79, vic14: 2014.912, vic18: 2018.899, vic22: 2022.901, qld17: 2017.901, qld20: 2020.833, qld24: 2024.82, wa17: 2017.192, wa21: 2021.194, wa25: 2025.183, wanow: 2026.84, now: 2026.8, nt16: 2016.655, nt20: 2020.641, nt24: 2024.647, tas14: 2014.203, tas18: 2018.172, tas21: 2021.332, tas24: 2024.227, tas25: 2025.548, act16: 2016.787, act20: 2020.795, act24: 2024.801 };
+const YEAR_X = { 1993: 1993.195, 1998: 1998.753, 1996: 1996.169, 2001: 2001.861, 2004: 2004.772, 2007: 2007.896, 2010: 2010.638, 2013: 2013.68, 2016: 2016.499, 2019: 2019.377, 2022: 2022.386, 2025: 2025.378, sa22: 2022.213, sa26: 2026.216, sa18: 2018.208, nsw15: 2015.238, nsw19: 2019.225, nsw23: 2023.23, nswnow: 2026.78, qldnow: 2026.79, vic14: 2014.912, vic18: 2018.899, vic22: 2022.901, vic26: 2026.91, qld17: 2017.901, qld20: 2020.833, qld24: 2024.82, wa17: 2017.192, wa21: 2021.194, wa25: 2025.183, wanow: 2026.84, now: 2026.8, nt16: 2016.655, nt20: 2020.641, nt24: 2024.647, tas14: 2014.203, tas18: 2018.172, tas21: 2021.332, tas24: 2024.227, tas25: 2025.548, act16: 2016.787, act20: 2020.795, act24: 2024.801 };
 // the calendar year a non-year word's results belong to ("sa22" elects in 2022)
-const FRAME_YEAR = { now: 2026, nswnow: 2026, qldnow: 2026, sa22: 2022, sa26: 2026, sa18: 2018, nsw15: 2015, nsw19: 2019, nsw23: 2023, vic14: 2014, vic18: 2018, vic22: 2022, qld17: 2017, qld20: 2020, qld24: 2024, wa17: 2017, wa21: 2021, wa25: 2025, wanow: 2026, nt16: 2016, nt20: 2020, nt24: 2024, tas14: 2014, tas18: 2018, tas21: 2021, tas24: 2024, tas25: 2025, act16: 2016, act20: 2020, act24: 2024 };
+const FRAME_YEAR = { now: 2026, nswnow: 2026, qldnow: 2026, sa22: 2022, sa26: 2026, sa18: 2018, nsw15: 2015, nsw19: 2019, nsw23: 2023, vic14: 2014, vic18: 2018, vic22: 2022, vic26: 2026, qld17: 2017, qld20: 2020, qld24: 2024, wa17: 2017, wa21: 2021, wa25: 2025, wanow: 2026, nt16: 2016, nt20: 2020, nt24: 2024, tas14: 2014, tas18: 2018, tas21: 2021, tas24: 2024, tas25: 2025, act16: 2016, act20: 2020, act24: 2024 };
 // a state frame's history spot: the previous election's date on its line;
 // Queensland's 2015 (31 January) precedes the row's three stops
 const STATE_PREV_X = { sa: 2018.205, nsw: 2019.222, vic: 2018.901, qld: 2015.086, wa: 2013.185, nt: 2012.649, tas: 2010.213, act: 2012.814 };
@@ -810,7 +810,7 @@ const NT_PREV_X = { 2012: STATE_PREV_X.nt };
 // the official 2012 statistical report beside the psephos mirror); South
 // Australia's sa18 stands on 2014 through the 2016 determination's adjudicated
 // renames/abolished/created sets
-const PREV_YEAR = { sa18: 2014, sa22: 2018, sa26: 2022, nsw15: 2011, nsw19: 2015, nsw23: 2019, nswnow: 2019, vic14: 2010, vic18: 2014, vic22: 2018, qld24: 2020, qldnow: 2020, qld20: 2017, qld17: 2015, wa17: 2013, wa21: 2017, wa25: 2021, wanow: 2021, nt16: 2012, nt20: 2016, nt24: 2020, tas14: 2010, tas18: 2014, tas21: 2018, tas24: 2021, tas25: 2024, act16: 2012, act20: 2016, act24: 2020 };
+const PREV_YEAR = { sa18: 2014, sa22: 2018, sa26: 2022, nsw15: 2011, nsw19: 2015, nsw23: 2019, nswnow: 2019, vic14: 2010, vic18: 2014, vic22: 2018, vic26: 2022, qld24: 2020, qldnow: 2020, qld20: 2017, qld17: 2015, wa17: 2013, wa21: 2017, wa25: 2021, wanow: 2021, nt16: 2012, nt20: 2016, nt24: 2020, tas14: 2010, tas18: 2014, tas21: 2018, tas24: 2021, tas25: 2024, act16: 2012, act20: 2016, act24: 2020 };
 const Y2_ST_CAP = { SA: "South Australia", NSW: "New South Wales", VIC: "Victoria", QLD: "Queensland", WA: "Western Australia", NT: "Northern Territory", TAS: "Tasmania", ACT: "the ACT" };
 const stOfYear = (y) => (YEAR_JUR[y] || "").toUpperCase();
 // a state frame's state in sentence words ("New South Wales" wherever "SA" would do)
@@ -818,14 +818,14 @@ const stNameCap = (y) => Y2_ST_CAP[stOfYear(y)] || "";
 const prevXOf = (y) => STATE_PREV_X[YEAR_JUR[y]] ?? y - 1;
 const prevNameOf = (y) => { const p = PREV_YEAR[y]; return p == null ? stOfYear(y).toUpperCase() : `${stOfYear(y).toUpperCase()} ${String(p).slice(2)}`; };
 const prevXLabOf = (y) => { const p = PREV_YEAR[y]; return p == null ? stOfYear(y).toUpperCase() : `${stOfYear(y).toUpperCase()}’${String(p).slice(2)}`; };
-const GOV = { 1993: "alp", 1996: "lnp", 1998: "lnp", 2001: "lnp", 2004: "lnp", 2007: "alp", 2010: "alp", 2013: "lnp", 2016: "lnp", 2019: "lnp", 2022: "alp", 2025: "alp", 2018: "lnp", sa22: "alp", sa26: "alp", nsw15: "lnp", nsw19: "lnp", nsw23: "alp", nswnow: "alp", vic14: "alp", vic18: "alp", vic22: "alp", qld17: "alp", qld20: "alp", qld24: "lnp", qldnow: "lnp", wa17: "alp", wa21: "alp", wa25: "alp", wanow: "alp", now: "alp", nt16: "alp", nt20: "alp", nt24: "lnp", sa18: "lnp", tas14: "lnp", tas18: "lnp", tas21: "lnp", tas24: "lnp", tas25: "lnp", act16: "alp", act20: "alp", act24: "alp" }; // 2018 is SA's (Marshall's Liberals), the sa22 frame's prev
+const GOV = { 1993: "alp", 1996: "lnp", 1998: "lnp", 2001: "lnp", 2004: "lnp", 2007: "alp", 2010: "alp", 2013: "lnp", 2016: "lnp", 2019: "lnp", 2022: "alp", 2025: "alp", 2018: "lnp", sa22: "alp", sa26: "alp", nsw15: "lnp", nsw19: "lnp", nsw23: "alp", nswnow: "alp", vic14: "alp", vic18: "alp", vic22: "alp", vic26: "lnp", qld17: "alp", qld20: "alp", qld24: "lnp", qldnow: "lnp", wa17: "alp", wa21: "alp", wa25: "alp", wanow: "alp", now: "alp", nt16: "alp", nt20: "alp", nt24: "lnp", sa18: "lnp", tas14: "lnp", tas18: "lnp", tas21: "lnp", tas24: "lnp", tas25: "lnp", act16: "alp", act20: "alp", act24: "alp" }; // 2018 is SA's (Marshall's Liberals), the sa22 frame's prev
 // another state's 2018 prev-government collides with SA's key above: Victoria
 // 2018 was Labor (Andrews won it), so the winner a vic22 frame is gauged
 // against comes from this corridor, not GOV[2018]. Queensland's stop years
 // collide with nothing, but its PREV consecutive-year keys (2015/2017/2020)
 // are likewise carried here, not in GOV's federal-year corridor
-const PREV_GOV_BY_JUR = { vic: { 2010: "lnp", 2014: "alp", 2018: "alp" }, qld: { 2015: "alp", 2017: "alp", 2020: "alp" }, nsw: { 2011: "lnp", 2015: "lnp", 2019: "lnp" }, wa: { 2008: "alp", 2013: "lnp", 2017: "alp", 2021: "alp" }, nt: { 2012: "lnp", 2016: "alp", 2020: "alp" }, sa: { 2014: "alp" }, tas: { 2010: "alp" }, act: { 2012: "alp" } };
-const PM = { 1993: "Paul Keating", 1998: "John Howard", 2001: "John Howard", 1996: "John Howard", 2004: "John Howard", 2007: "Kevin Rudd", 2010: "Julia Gillard", 2013: "Tony Abbott", 2016: "Malcolm Turnbull", 2019: "Scott Morrison", 2022: "Anthony Albanese", 2025: "Anthony Albanese", sa22: "Peter Malinauskas", sa26: "Peter Malinauskas", nsw15: "Mike Baird", nsw19: "Gladys Berejiklian", nsw23: "Chris Minns", nswnow: "Chris Minns", vic14: "Daniel Andrews", vic18: "Daniel Andrews", vic22: "Daniel Andrews", qld17: "Annastacia Palaszczuk", qld20: "Annastacia Palaszczuk", qld24: "David Crisafulli", qldnow: "David Crisafulli", wa17: "Mark McGowan", wa21: "Mark McGowan", wa25: "Roger Cook", wanow: "Roger Cook", now: "Anthony Albanese", nt16: "Michael Gunner", nt20: "Michael Gunner", nt24: "Lia Finocchiaro", sa18: "Steven Marshall", tas14: "Will Hodgman", tas18: "Will Hodgman", tas21: "Peter Gutwein", tas24: "Jeremy Rockliff", tas25: "Jeremy Rockliff", act16: "Andrew Barr", act20: "Andrew Barr", act24: "Andrew Barr" };
+const PREV_GOV_BY_JUR = { vic: { 2010: "lnp", 2014: "alp", 2018: "alp", 2022: "alp" }, qld: { 2015: "alp", 2017: "alp", 2020: "alp" }, nsw: { 2011: "lnp", 2015: "lnp", 2019: "lnp" }, wa: { 2008: "alp", 2013: "lnp", 2017: "alp", 2021: "alp" }, nt: { 2012: "lnp", 2016: "alp", 2020: "alp" }, sa: { 2014: "alp" }, tas: { 2010: "alp" }, act: { 2012: "alp" } };
+const PM = { 1993: "Paul Keating", 1998: "John Howard", 2001: "John Howard", 1996: "John Howard", 2004: "John Howard", 2007: "Kevin Rudd", 2010: "Julia Gillard", 2013: "Tony Abbott", 2016: "Malcolm Turnbull", 2019: "Scott Morrison", 2022: "Anthony Albanese", 2025: "Anthony Albanese", sa22: "Peter Malinauskas", sa26: "Peter Malinauskas", nsw15: "Mike Baird", nsw19: "Gladys Berejiklian", nsw23: "Chris Minns", nswnow: "Chris Minns", vic14: "Daniel Andrews", vic18: "Daniel Andrews", vic22: "Daniel Andrews", vic26: "Jess Wilson", qld17: "Annastacia Palaszczuk", qld20: "Annastacia Palaszczuk", qld24: "David Crisafulli", qldnow: "David Crisafulli", wa17: "Mark McGowan", wa21: "Mark McGowan", wa25: "Roger Cook", wanow: "Roger Cook", now: "Anthony Albanese", nt16: "Michael Gunner", nt20: "Michael Gunner", nt24: "Lia Finocchiaro", sa18: "Steven Marshall", tas14: "Will Hodgman", tas18: "Will Hodgman", tas21: "Peter Gutwein", tas24: "Jeremy Rockliff", tas25: "Jeremy Rockliff", act16: "Andrew Barr", act20: "Andrew Barr", act24: "Andrew Barr" };
 const SANS = '"IBM Plex Sans", system-ui, sans-serif';
 const K_HI = 2.6, K_ALL = 26, K_BLAB = 90;
 const CITIES = [["Sydney", "NSW", [[150.62, -34.12], [151.34, -33.56]]], ["Melbourne", "VIC", [[144.6, -38.12], [145.42, -37.58]]], ["Brisbane", "QLD", [[152.78, -27.72], [153.22, -27.25]]], ["Perth", "WA", [[115.68, -32.32], [116.08, -31.7]]], ["Adelaide", "SA", [[138.46, -35.14], [138.76, -34.72]]], ["Hobart", "TAS", [[147.18, -42.98], [147.48, -42.74]]], ["Canberra", "ACT", [[148.98, -35.48], [149.24, -35.16]]], ["Darwin", "NT", [[130.82, -12.5], [131.08, -12.32]]]];

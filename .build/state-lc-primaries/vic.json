@@ -149,6 +149,38 @@
     "Victorian Socialists": 52245
    },
    "formal": 3752406
+  },
+  "2026": {
+   "byFamily": {
+    "ALP": 708749,
+    "COAL": 1427332,
+    "GRN": 626718,
+    "ONP": 878367,
+    "OTHER": 539111
+   },
+   "byParty": {
+    "Affordable Housing Now \u2013 Sustainable Australia Party": 40902,
+    "Animal Justice Party": 23435,
+    "Australian Democrats": 16730,
+    "Australian Labor Party": 708749,
+    "Christian Alliance Party - Reform AU": 4820,
+    "Citizens Party": 5871,
+    "Family First": 52330,
+    "Labour DLP": 48871,
+    "Legalise Cannabis Victoria": 111129,
+    "Liberal": 906090,
+    "Liberal / The Nationals": 521242,
+    "Libertarian (formerly Liberal Democrats)": 12567,
+    "One Nation Victoria": 878367,
+    "Shooters, Fishers and Farmers Party Victoria": 23408,
+    "Socialist Alliance": 5767,
+    "The Greens": 626718,
+    "The Republican": 1798,
+    "The West Party": 11252,
+    "Ungrouped": 28211,
+    "Victorian Socialists": 152020
+   },
+   "formal": 4180277
   }
  }
 }

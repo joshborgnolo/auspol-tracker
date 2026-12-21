@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Victorian Legislative Council first-preference counts, 2006-2022.
+"""Victorian Legislative Council first-preference counts, 2006-2026.
 
 Sources (all official VEC, mirrored in .build/state-flow-src/vic/lc/<year>/;
 see README.md in this folder for the URLs):
@@ -8,6 +8,7 @@ see README.md in this folder for the URLs):
   2014/2018: the same tables on the <region>region.html pages
   2022:      "Region Votes Received (Details)" workbooks — the REGION TOTAL
              row's per-Group TOTAL columns (party = the header's middle line)
+  2026:      the final public region-summary page's all-formal group table
 
 Of each region page/workbook the parser takes every candidate row's printed
 1st-preference votes, sums them per party per region, then across the eight
@@ -169,6 +170,30 @@ def html_year_events(year, prefix, regions):
     return formal_by_region, votes
 
 
+def events_2026():
+    """The final public region-summary's all-formal party shares."""
+    import importlib.util
+    path = os.path.join(HERE, "..", "map", "src", "vic26", "council-summary.html")
+    spec = importlib.util.spec_from_file_location("vec2026_readers", os.path.join(HERE, "..", "parse-vic-state-flows.py"))
+    readers = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(readers)
+    summary = next((t for t in readers.table_rows(path)
+                    if t and t[0][:2] == ["Group", "First pref. votes counted"]), None)
+    if summary is None:
+        raise SystemExit("vic26 council summary: no all-formal group table")
+    formal = None
+    votes = {}
+    for label, count in ((r[0], int(r[1].replace(",", ""))) for r in summary[1:]):
+        if label == "Total":
+            formal = count
+        else:
+            key = "Ungrouped" if label == "Other groups and ungrouped candidates" else label
+            votes[key] = votes.get(key, 0) + count
+    if formal is None or sum(votes.values()) != formal:
+        raise SystemExit("vic26 council summary: group primaries do not reconcile to formal")
+    return formal, votes
+
+
 def main():
     events = {}
     for year, prefix, regions in [
@@ -189,6 +214,9 @@ def main():
             votes[p] = votes.get(p, 0) + v
     events["2022"] = {"formal": formal, "byParty": votes}
     print(f"2022: formal {formal:,}, {len(votes)} parties/groups")
+    formal26, votes26 = events_2026()
+    events["2026"] = {"formal": formal26, "byParty": votes26}
+    print(f"2026: formal {formal26:,}, {len(votes26)} parties/groups")
 
     for year, e in events.items():
         by_family = {}

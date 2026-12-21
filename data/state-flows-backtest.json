@@ -25,6 +25,7 @@
    "vic-2014",
    "vic-2018",
    "vic-2022",
+   "vic-2026",
    "wa-2001",
    "wa-2005",
    "wa-2008",
@@ -69,13 +70,13 @@
   "1996": {
    "grn": {
     "counted": 67.1,
-    "model": 70.22,
+    "model": 70.11,
     "replay": 60.69,
     "ballots": 290812
    },
    "oth": {
     "counted": 50.88,
-    "model": 49.92,
+    "model": 49.95,
     "replay": 52.33,
     "ballots": 1030813
    }
@@ -83,19 +84,19 @@
   "1998": {
    "grn": {
     "counted": 73.28,
-    "model": 74.3,
+    "model": 74.33,
     "replay": 65.48,
     "ballots": 282760
    },
    "onp": {
     "counted": 46.34,
-    "model": 45.73,
+    "model": 45.53,
     "replay": 46.91,
     "ballots": 886869
    },
    "oth": {
     "counted": 55.23,
-    "model": 55.19,
+    "model": 55.35,
     "replay": 56.52,
     "ballots": 950625
    }
@@ -103,19 +104,19 @@
   "2001": {
    "grn": {
     "counted": 74.83,
-    "model": 77.93,
+    "model": 77.89,
     "replay": 68.67,
     "ballots": 559007
    },
    "onp": {
     "counted": 44.13,
-    "model": 44.45,
+    "model": 44.22,
     "replay": 46.44,
     "ballots": 478979
    },
    "oth": {
     "counted": 56.99,
-    "model": 55.24,
+    "model": 55.37,
     "replay": 59.14,
     "ballots": 962234
    }
@@ -123,19 +124,19 @@
   "2007": {
    "grn": {
     "counted": 79.49,
-    "model": 81.53,
+    "model": 81.49,
     "replay": 76.31,
     "ballots": 942281
    },
    "onp": {
     "counted": 48.11,
-    "model": 44.76,
+    "model": 44.72,
     "replay": 48.73,
     "ballots": 30138
    },
    "oth": {
     "counted": 45.98,
-    "model": 43.49,
+    "model": 43.56,
     "replay": 49.6,
     "ballots": 710895
    }
@@ -143,19 +144,19 @@
   "2010": {
    "grn": {
     "counted": 78.45,
-    "model": 79.57,
+    "model": 79.54,
     "replay": 76.02,
     "ballots": 1356836
    },
    "onp": {
     "counted": 45.62,
-    "model": 42.43,
+    "model": 42.39,
     "replay": 49.13,
     "ballots": 26390
    },
    "oth": {
     "counted": 42.17,
-    "model": 39.95,
+    "model": 40.02,
     "replay": 46.85,
     "ballots": 628153
    }
@@ -163,19 +164,19 @@
   "2013": {
    "grn": {
     "counted": 82.52,
-    "model": 82.74,
+    "model": 82.7,
     "replay": 77.28,
     "ballots": 1001582
    },
    "onp": {
     "counted": 46.24,
-    "model": 51.41,
+    "model": 51.33,
     "replay": 50.09,
     "ballots": 19771
    },
    "oth": {
     "counted": 46.35,
-    "model": 46.14,
+    "model": 46.18,
     "replay": 49.94,
     "ballots": 1378532
    }
@@ -183,19 +184,19 @@
   "2016": {
    "grn": {
     "counted": 81.41,
-    "model": 82.45,
+    "model": 82.42,
     "replay": 77.49,
     "ballots": 1178464
    },
    "onp": {
     "counted": 50.29,
-    "model": 46.61,
+    "model": 46.17,
     "replay": 50.92,
     "ballots": 158973
    },
    "oth": {
     "counted": 46.34,
-    "model": 45.91,
+    "model": 46.0,
     "replay": 49.76,
     "ballots": 1203582
    }
@@ -203,19 +204,19 @@
   "2019": {
    "grn": {
     "counted": 81.62,
-    "model": 82.37,
+    "model": 82.35,
     "replay": 76.82,
     "ballots": 1291638
    },
    "onp": {
     "counted": 35.02,
-    "model": 31.67,
+    "model": 31.14,
     "replay": 37.52,
     "ballots": 425023
    },
    "oth": {
     "counted": 42.5,
-    "model": 42.92,
+    "model": 43.11,
     "replay": 46.03,
     "ballots": 1281720
    }
@@ -223,19 +224,19 @@
   "2022": {
    "grn": {
     "counted": 84.8,
-    "model": 84.32,
+    "model": 84.29,
     "replay": 78.63,
     "ballots": 1407297
    },
    "onp": {
     "counted": 36.38,
-    "model": 35.94,
+    "model": 35.42,
     "replay": 41.92,
     "ballots": 644939
    },
    "oth": {
     "counted": 45.03,
-    "model": 45.7,
+    "model": 45.96,
     "replay": 48.52,
     "ballots": 1416900
    }
@@ -243,19 +244,19 @@
   "2025": {
    "grn": {
     "counted": 87.46,
-    "model": 85.94,
+    "model": 85.92,
     "replay": 80.45,
     "ballots": 1409652
    },
    "onp": {
     "counted": 25.86,
-    "model": 26.28,
+    "model": 25.79,
     "replay": 33.02,
     "ballots": 823821
    },
    "oth": {
     "counted": 48.33,
-    "model": 49.78,
+    "model": 50.1,
     "replay": 51.04,
     "ballots": 1349526
    }
@@ -4128,7 +4129,7 @@
     "ballots": 54242
    },
    "grn": {
-    "model": 44.79,
+    "model": 44.87,
     "replay": 41.0,
     "counted": 50.98,
     "ballots": 5720
@@ -4137,19 +4138,19 @@
   "1998": {
    "seats": 2,
    "coal": {
-    "model": 7.58,
+    "model": 7.59,
     "replay": 8.0,
     "counted": 6.4,
     "ballots": 16196
    },
    "grn": {
-    "model": 33.52,
+    "model": 33.6,
     "replay": 31.55,
     "counted": 34.32,
     "ballots": 676
    },
    "oth": {
-    "model": 37.86,
+    "model": 37.85,
     "replay": 38.2,
     "counted": 33.44,
     "ballots": 17351
@@ -4164,7 +4165,7 @@
     "ballots": 10718
    },
    "grn": {
-    "model": 60.81,
+    "model": 60.95,
     "replay": 54.71,
     "counted": 65.08,
     "ballots": 1601
@@ -4179,7 +4180,7 @@
     "ballots": 40869
    },
    "grn": {
-    "model": 62.41,
+    "model": 62.49,
     "replay": 58.31,
     "counted": 64.63,
     "ballots": 2649
@@ -4206,7 +4207,7 @@
     "ballots": 10662
    },
    "grn": {
-    "model": 41.97,
+    "model": 41.98,
     "replay": 40.62,
     "counted": 43.29,
     "ballots": 12312
@@ -4221,7 +4222,7 @@
     "ballots": 75086
    },
    "grn": {
-    "model": 42.22,
+    "model": 42.29,
     "replay": 41.31,
     "counted": 42.78,
     "ballots": 5133
@@ -4248,7 +4249,7 @@
     "ballots": 24144
    },
    "grn": {
-    "model": 47.78,
+    "model": 47.87,
     "replay": 47.21,
     "counted": 49.47,
     "ballots": 13751
@@ -4269,7 +4270,7 @@
     "ballots": 27815
    },
    "grn": {
-    "model": 36.57,
+    "model": 36.59,
     "replay": 35.33,
     "counted": 36.54,
     "ballots": 6458
@@ -4284,13 +4285,13 @@
     "ballots": 126430
    },
    "oth": {
-    "model": 44.46,
+    "model": 44.44,
     "replay": 42.55,
     "counted": 41.06,
     "ballots": 49435
    },
    "grn": {
-    "model": 42.8,
+    "model": 42.84,
     "replay": 41.13,
     "counted": 43.43,
     "ballots": 13052
@@ -4305,13 +4306,13 @@
     "ballots": 323777
    },
    "grn": {
-    "model": 53.08,
+    "model": 53.15,
     "replay": 51.73,
     "counted": 54.35,
     "ballots": 84943
    },
    "oth": {
-    "model": 43.39,
+    "model": 43.35,
     "replay": 42.69,
     "counted": 40.79,
     "ballots": 95070
@@ -4347,7 +4348,7 @@
    "oth": {
     "model": 55.19,
     "replay": 54.38,
-    "ballots": 690789,
+    "ballots": 690790,
     "err90": 2.42
    }
   },
@@ -4364,15 +4365,15 @@
     "Kalgoorlie"
    ],
    "grn": {
-    "model": 74.26,
+    "model": 74.16,
     "replay": 66.02,
-    "ballots": 120318,
+    "ballots": 120315,
     "err90": 3.55
    },
    "oth": {
-    "model": 59.12,
+    "model": 59.13,
     "replay": 59.6,
-    "ballots": 1399209,
+    "ballots": 1399212,
     "err90": 2.42
    }
   },
@@ -4387,15 +4388,15 @@
     "Wannon"
    ],
    "grn": {
-    "model": 75.29,
+    "model": 75.2,
     "replay": 65.35,
     "ballots": 173176,
     "err90": 3.55
    },
    "oth": {
-    "model": 53.62,
+    "model": 53.64,
     "replay": 54.81,
-    "ballots": 865427,
+    "ballots": 865428,
     "err90": 2.42
    }
   },
@@ -4404,21 +4405,21 @@
    "classic": 146,
    "dropped": [],
    "grn": {
-    "model": 82.82,
+    "model": 82.78,
     "replay": 77.19,
     "ballots": 828004,
     "err90": 3.55,
     "counted": 80.86
    },
    "onp": {
-    "model": 43.46,
+    "model": 43.29,
     "replay": 47.27,
     "ballots": 134338,
     "err90": 3.57,
     "counted": 43.83
    },
    "oth": {
-    "model": 41.88,
+    "model": 41.96,
     "replay": 47.33,
     "ballots": 709866,
     "err90": 2.42,
@@ -4430,24 +4431,24 @@
   "2020": {
    "grn": {
     "counted": 80.1,
-    "model": 80.06,
+    "model": 80.09,
     "replay": 75.01
    },
    "onp": {
     "counted": 33.8,
-    "model": 33.1,
+    "model": 32.76,
     "replay": 37.32
    }
   },
   "2024": {
    "grn": {
     "counted": 80.7,
-    "model": 81.01,
+    "model": 81.04,
     "replay": 75.82
    },
    "onp": {
     "counted": 26.2,
-    "model": 26.87,
+    "model": 26.55,
     "replay": 31.58
    }
   }
@@ -4456,14 +4457,14 @@
   "2015": {
    "grn": {
     "counted": 84.6,
-    "model": 84.34,
+    "model": 84.32,
     "replay": 82.92,
     "exh_counted": 45.91,
     "exh_model": 43.58
    },
    "oth": {
     "counted": 43.93,
-    "model": 41.9,
+    "model": 41.93,
     "replay": 44.97,
     "exh_counted": 58.95,
     "exh_model": 61.24
@@ -4472,47 +4473,47 @@
   "2019": {
    "grn": {
     "counted": 86.65,
-    "model": 87.07,
+    "model": 87.04,
     "replay": 84.75,
     "exh_counted": 40.5,
-    "exh_model": 37.08
+    "exh_model": 37.09
    },
    "onp": {
     "counted": 37.88,
-    "model": 38.45,
+    "model": 38.17,
     "replay": 40.09,
     "exh_counted": 69.97,
-    "exh_model": 67.08
+    "exh_model": 67.18
    },
    "oth": {
     "counted": 54.19,
-    "model": 51.24,
+    "model": 51.3,
     "replay": 55.34,
     "exh_counted": 58.46,
-    "exh_model": 61.67
+    "exh_model": 61.65
    }
   },
   "2023": {
    "grn": {
     "counted": 88.12,
-    "model": 87.97,
+    "model": 87.95,
     "replay": 85.77,
     "exh_counted": 34.51,
     "exh_model": 31.94
    },
    "onp": {
     "counted": 32.09,
-    "model": 34.17,
+    "model": 33.87,
     "replay": 36.79,
     "exh_counted": 61.32,
-    "exh_model": 58.37
+    "exh_model": 58.47
    },
    "oth": {
     "counted": 53.32,
-    "model": 51.74,
+    "model": 51.81,
     "replay": 55.29,
     "exh_counted": 55.27,
-    "exh_model": 57.83
+    "exh_model": 57.81
    }
   }
  },
@@ -4520,11 +4521,11 @@
   "sa-2026-alp-onp": {
    "seats": 25,
    "model": {
-    "lib": 33.84,
-    "grn": 85.8,
-    "ind": 56.06,
-    "minor": 51.09,
-    "oth": 52.48
+    "lib": 33.86,
+    "grn": 85.81,
+    "ind": 55.84,
+    "minor": 51.12,
+    "oth": 52.44
    },
    "replay": {
     "lib": 37.27,
@@ -4548,25 +4549,25 @@
  },
  "seaterr": {
   "grn": {
-   "mae": 2.56,
-   "p90": 5.62,
+   "mae": 2.55,
+   "p90": 5.61,
    "pairs": 1303
   },
   "oth": {
-   "mae": 2.56,
-   "p90": 5.75,
+   "mae": 2.6,
+   "p90": 5.88,
    "pairs": 1356
   },
   "onp": {
-   "mae": 4.43,
-   "p90": 9.37,
+   "mae": 4.6,
+   "p90": 9.33,
    "pairs": 630
   }
  },
  "sapile": {
   "events": 175,
-  "mae": 5.62,
-  "p90": 10.53
+  "mae": 5.61,
+  "p90": 10.54
  },
  "onp_min_ballots": 39264,
  "qld_source": "https://antonygreen.com.au/qld2024-preference-flows-and-vote-by-type-compared-to-2020/"

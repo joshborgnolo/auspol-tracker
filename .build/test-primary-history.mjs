@@ -660,7 +660,7 @@ assert.deepEqual(Object.keys(PH_STE), ["vic", "wa", "sa", "qld", "nt", "nsw"],
   "the six assemblies, in the flow bank's menu order");
 const STE_YEARS = {
   nsw: [2015, 2019, 2023],
-  vic: [2006, 2010, 2014, 2018, 2022],
+  vic: [2006, 2010, 2014, 2018, 2022, 2026],
   wa: [2001, 2005, 2008, 2013, 2017, 2021, 2025],
   sa: [2022, 2026],
   qld: [2004, 2006, 2009, 2012, 2015, 2017, 2020, 2024],
@@ -709,6 +709,7 @@ assert.equal(cellSt("nt", "oth", 2016), 26, "nt 2016 oth absorbs the fold");
 assert.equal(cellSt("nsw", "lnp", 2015), 45.63, "nsw 2015 lnp: Liberal + Nationals");
 assert.equal(cellSt("sa", "onp", 2026), 22.88, "sa 2026 onp: the big debut");
 assert.equal(cellSt("vic", "alp", 2006), 43.06, "vic 2006 alp: Bracks's last");
+assert.equal(cellSt("vic", "onp", 2026), 20.47, "vic 2026 onp: One Nation Victoria");
 
 // the NSW Legislative Council: banked beside the Assembly's exactly as the
 // flow side banks FH.nsw.sen; the same committed NSWEC counts, ATL papers

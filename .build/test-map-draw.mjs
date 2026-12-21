@@ -127,7 +127,13 @@ const NOW_OF = { now: "2025", qldnow: "qld24" };
 for (const f of Object.keys(frames)) assert.ok(stood(NOW_OF[f] || f) >= 0.75, `${f}: One Nation stood in three seats in four`);
 for (const f of fs.readdirSync(path.join(ROOT, "map/data")).filter((n) => /^core-\w+\.json$/.test(n)).map((n) => n.slice(5, -5))) {
   // (1998 and 2001 qualify on candidates but have no Senate ballots to read)
-  if (frames[f] == null && f !== "1998" && f !== "2001") assert.ok(stood(f) < 0.75, `${f}: One Nation stood widely, so it should offer the contests`);
+  // Vic26 has no senate-prefs product yet: the VEC publishes final district
+  // and regional DOP counts, not the detailed ballot orders this lens needs.
+  // It must not gain a synthetic contest figure merely by standing in 88 seats.
+  if (f === "vic26") {
+    assert.equal(frames[f], undefined, "no invented Vic26 One Nation contest without ballot-order evidence");
+    assert.ok(!fs.existsSync(path.join(ROOT, "map/data/senate-prefs-vic26.json")), "the missing VIC ballot-order product stays explicit");
+  } else if (frames[f] == null && f !== "1998" && f !== "2001") assert.ok(stood(f) < 0.75, `${f}: One Nation stood widely, so it should offer the contests`);
 }
 for (const y of new Set(Object.entries(frames).filter(([f]) => !/^(qld|sa)/.test(f)).map(([, v]) => v))) assert.ok(fs.existsSync(path.join(ROOT, `map/data/senate-prefs-${y}.json`)), `${y}'s Senate orders are on file`);
 

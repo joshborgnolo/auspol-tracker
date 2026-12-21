@@ -55,7 +55,7 @@ import polylabel from "polylabel";
 import { WATER_SRC } from "./water_fetch.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const MS = path.join(ROOT, "node_modules", ".bin", "mapshaper-xl");
+const MS = process.env.MAPSHAPER || path.join(ROOT, "node_modules", ".bin", "mapshaper-xl");
 export const WIDTH_MIN = 80, PIECE_MIN = 0.1, HOLE_MIN = 0.01, COVER_MIN = 0.3, WET_MIN = 0.25, DRY_MIN = 8, DRY_HOLE = 1;
 export const LO_MIN = 5, LO_DRY_MIN = 100, LO_TOL = 500, LO_DRY_TOL = 600, HI_TOL = 25, DRY_TOL = 100;
 // (WATER_RESUME=<a kept work folder>: steps 1-3 skipped, their files read from it)

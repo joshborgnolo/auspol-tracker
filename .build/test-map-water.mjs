@@ -64,7 +64,7 @@ const WATERS = [
   ["Port Jackson by Shark Island", [151.258, -33.853], "syd", true, ["2025", "2016", "2004", "nsw23"], ["qld24"]],
   ["Botany Bay", [151.19, -33.98], "syd", true, ["2025", "2010", "nsw19"], []],
   ["the Parramatta River under Gladesville Bridge", [151.147, -33.842], "syd", false, ["2025", "2001"], []],
-  ["Perth Water on the Swan", [115.86, -31.97], "per", true, ["2025", "2010"], ["wa25"]],
+  ["Perth Water on the Swan", [115.86, -31.97], "per", true, ["2025", "2010", "wa25"], []],
   ["Western Port", [145.25, -38.35], "mel", true, ["2025", "2019"], ["2016"]],
   ["Lake Argyle", [128.75, -16.3], "drw", true, ["2025", "wa21"], []],
   ["Lake Alexandrina", [139.15, -35.45], "adl", true, ["2025", "sa26"], []],

@@ -82,10 +82,18 @@ assert.deepEqual(vic22.frame, { districts: 88, formal: 3665035, seats: { ALP: 56
 
 const production = python(`import json,sys;sys.path.insert(0,${JSON.stringify(PREP)});import vic26_prep;print(json.dumps(vic26_prep.audit_package(${JSON.stringify(path.join(HERE, "map", "src", "vic26", "manifest.json"))})))`);
 assert.equal(production.ready, false);
-for (const phrase of ["Assembly preference distributions", "Council preference distributions", "boundary/census review", "final counting review"]) assert.ok(production.errors.some((e) => e.includes(phrase)), `${phrase} remains a release gate`);
+for (const phrase of ["Assembly preference distributions", "Council preference distributions", "boundary/census review", "final counting review"]) assert.ok(production.errors.some((e) => e.includes(phrase)), `${phrase} stays an EML-input gate, rather than being hidden in the map release`);
+// The shipped frame uses the public result/distribution mirror, not the
+// credentialed feed's provisional snapshots. Those final files are audited
+// independently by test-vic26-frame.mjs.
 const app = fs.readFileSync(path.join(HERE, "map", "app", "app-1-base.js"), "utf8");
-assert.ok(!/"vic26"/.test(app), "Vic26 is not wired into the app's frames");
-assert.ok(!fs.existsSync(path.join(ROOT, "map", "data", "res-vic26.json")), "no provisional Vic26 frame was generated");
+assert.ok(/"vic26"/.test(app), "the completed public-results Vic26 frame is registered");
+for (const file of ["res-vic26.json", "core-vic26.json", "senate-vic26.json", "geo-vic26-lo.json", "geo-vic26-hi.json"])
+  assert.ok(fs.existsSync(path.join(ROOT, "map", "data", file)), `${file} is generated`);
+const frame = JSON.parse(fs.readFileSync(path.join(ROOT, "map", "data", "res-vic26.json"), "utf8"));
+assert.equal(frame.divs.length, 88);
+assert.equal(frame.prev, 2022);
+assert.deepEqual(frame.agg.VIC.seats, { ALP: 3, GRN: 9, LIB: 63, NAT: 11, ONP: 2 });
 
 const material = Buffer.from("VEC sample evidence\n");
 let hits = 0;
@@ -108,4 +116,4 @@ try {
   fs.rmSync(mirrorScratch, { recursive: true, force: true });
 }
 
-console.log("PASS: Vic26 source prep — EML houses, totals, coordinates, masked 2CP, finality gates, hash receipts and Vic22 authority fixtures; no frame exposed");
+console.log("PASS: Vic26 source prep — EML houses, totals, coordinates, masked 2CP, finality gates, hash receipts, Vic22 fixtures and the completed public-results frame");

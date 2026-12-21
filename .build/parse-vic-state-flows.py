@@ -65,7 +65,7 @@ import re
 import sys
 
 ROOT = os.path.join(".build", "state-flow-src", "vic")
-YEARS = (2006, 2010, 2014, 2018, 2022)
+YEARS = (2006, 2010, 2014, 2018, 2022, 2026)
 
 
 def bucket_for(party):
@@ -254,6 +254,10 @@ def docs_for(year, seat):
 
 
 def seats_of(year):
+    if year == 2026:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "map"))
+        from vic26_results import SRC as VIC26_SRC
+        return sorted(f[:-5] for f in os.listdir(os.path.join(VIC26_SRC, "results")) if f.endswith(".html"))
     if year in (2006, 2010):
         pre = f"state{year}result"
         return sorted(os.path.basename(p)[len(pre):][: -len("district.html")]
@@ -271,6 +275,10 @@ def seats_of(year):
 def parse_seat(year, seat):
     """One district: {norm_name: (bucket, fpv)} from the result doc, and (if
     a chain doc exists) the DOP chain with parties aligned."""
+    if year == 2026:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "map"))
+        from vic26_results import state_flow_2026
+        return state_flow_2026(seat)
     canddoc, chaindoc = docs_for(year, seat)
     if not os.path.exists(canddoc):
         return None

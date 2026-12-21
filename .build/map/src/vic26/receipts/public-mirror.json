@@ -1,0 +1,2561 @@
+{
+  "retrievedAt": "2026-12-20T23:43:49.901016+00:00",
+  "files": [
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/albert-park-district-results/Albert-Park-2cp-results-by-voting-centre",
+      "path": "2cp/albert-park-2cp.html",
+      "bytes": 176040,
+      "sha256": "e52db74ec326854ab0a1c638158adccd25dd24e605925f7757a54db4a70a2719",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ashwood-district-results/Ashwood-2cp-results-by-voting-centre",
+      "path": "2cp/ashwood-2cp.html",
+      "bytes": 176899,
+      "sha256": "65aec8ece04707ece46a26b4183f060567b687c3e3c82bd759fd7ce0db2f5c49",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bass-district-results/Bass-2cp-results-by-voting-centre",
+      "path": "2cp/bass-2cp.html",
+      "bytes": 179538,
+      "sha256": "b07eef3658b29736fe0a036d1621bd900d29d95697459342f0d57ef61f0c66f2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bayswater-district-results/Bayswater-2cp-results-by-voting-centre",
+      "path": "2cp/bayswater-2cp.html",
+      "bytes": 174280,
+      "sha256": "62f2f8d53b0004c988f7da11f60325ad3a915823733f6481058a559a8bc7de7f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bellarine-district-results/Bellarine-2cp-results-by-voting-centre",
+      "path": "2cp/bellarine-2cp.html",
+      "bytes": 172534,
+      "sha256": "b6d2973f20da7b3d7fdb5e70c8c63c120b0fb9725949236adb509d6d8af7beab",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/benambra-district-results/Benambra-2cp-results-by-voting-centre",
+      "path": "2cp/benambra-2cp.html",
+      "bytes": 178560,
+      "sha256": "bf9def57af939b17c0b489f8054b93b5a2ab6eda36547a5228c7cb0c5ad7354d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-east-district-results/Bendigo-East-2cp-results-by-voting-centre",
+      "path": "2cp/bendigo-east-2cp.html",
+      "bytes": 183517,
+      "sha256": "693334eaf1d4691c26d8214272197bca9f3a5d42739189df9a96fae6422c25b2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-west-district-results/Bendigo-West-2cp-results-by-voting-centre",
+      "path": "2cp/bendigo-west-2cp.html",
+      "bytes": 179121,
+      "sha256": "997ca9c8cbc9c0297f785c2d40b8980189ae057c1d470fb63d33ad4f4f9b4d64",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bentleigh-district-results/Bentleigh-2cp-results-by-voting-centre",
+      "path": "2cp/bentleigh-2cp.html",
+      "bytes": 177208,
+      "sha256": "0a1332f48fde025be4171f3a4907b8b536900c3a75426182371d40f77ab1c901",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/berwick-district-results/Berwick-2cp-results-by-voting-centre",
+      "path": "2cp/berwick-2cp.html",
+      "bytes": 175358,
+      "sha256": "b847e439fc0292ab9702eae62489bd045748ec09bf4613c31085656e3dc9e331",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/box-hill-district-results/Box-Hill-2cp-results-by-voting-centre",
+      "path": "2cp/box-hill-2cp.html",
+      "bytes": 178073,
+      "sha256": "99eb22f25029c1050c4baecf14ba053d30487268e056db9b22f793478558adb8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brighton-district-results/Brighton-2cp-results-by-voting-centre",
+      "path": "2cp/brighton-2cp.html",
+      "bytes": 173261,
+      "sha256": "a9dd438ccc2620ae367680bf6dcc8d77439eb2dec208d241a521553df29e8e79",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/broadmeadows-district-results/Broadmeadows-2cp-results-by-voting-centre",
+      "path": "2cp/broadmeadows-2cp.html",
+      "bytes": 172779,
+      "sha256": "a2c7a148b36d8b5e331f21da6d23ffd2429ec36df7958fcdef124c3a8b145db8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brunswick-district-results/Brunswick-2cp-results-by-voting-centre",
+      "path": "2cp/brunswick-2cp.html",
+      "bytes": 176304,
+      "sha256": "074faef96910eaea18115205452bb9c7c0adaf9be454040a9188da0f89d5d436",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bulleen-district-results/Bulleen-2cp-results-by-voting-centre",
+      "path": "2cp/bulleen-2cp.html",
+      "bytes": 176274,
+      "sha256": "c4e3d8ec0d34f983cd1daaba031ac88c21163e32cd86942ff738e01e117df162",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bundoora-district-results/Bundoora-2cp-results-by-voting-centre",
+      "path": "2cp/bundoora-2cp.html",
+      "bytes": 175409,
+      "sha256": "0182ad46f18fbb6409865013e41cd0eac1a5ea2bc3cc6b5e10e3bd8b787f7d3a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/carrum-district-results/Carrum-2cp-results-by-voting-centre",
+      "path": "2cp/carrum-2cp.html",
+      "bytes": 174424,
+      "sha256": "89f28cd3247061d388d4e5d4b7f7a6380a1c43101bee3ed02c012fcd85db3356",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/caulfield-district-results/Caulfield-2cp-results-by-voting-centre",
+      "path": "2cp/caulfield-2cp.html",
+      "bytes": 175963,
+      "sha256": "30d61c21e8686ed5a6e14400853b7aad7871211759c1851b5a3b29a65c35523a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/clarinda-district-results/Clarinda-2cp-results-by-voting-centre",
+      "path": "2cp/clarinda-2cp.html",
+      "bytes": 180764,
+      "sha256": "eb67d3dcc3ba67eeefd92efcf67cf7afcde9e92d4a8f816aece4ae642cbceb20",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/cranbourne-district-results/Cranbourne-2cp-results-by-voting-centre",
+      "path": "2cp/cranbourne-2cp.html",
+      "bytes": 173363,
+      "sha256": "c264905bf4c959b85b659019581ef4c4cbb74d3ab12304461d02ea638c942352",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/croydon-district-results/Croydon-2cp-results-by-voting-centre",
+      "path": "2cp/croydon-2cp.html",
+      "bytes": 178022,
+      "sha256": "ab9f8af1ef775ef35a9ebbd82069d84630d75cf495be653c2745bb735527080f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/dandenong-district-results/Dandenong-2cp-results-by-voting-centre",
+      "path": "2cp/dandenong-2cp.html",
+      "bytes": 179618,
+      "sha256": "0cf1feb63cfbaf5c5e843f7bcaabec25f97d36ccf74428cc0e4e98271869a495",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eildon-district-results/Eildon-2cp-results-by-voting-centre",
+      "path": "2cp/eildon-2cp.html",
+      "bytes": 193158,
+      "sha256": "f74a17cb9fe65e463e73f83e829295c83fca0bb14378a2240acffa5fae6f4ee3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eltham-district-results/Eltham-2cp-results-by-voting-centre",
+      "path": "2cp/eltham-2cp.html",
+      "bytes": 175894,
+      "sha256": "078c4a90b9882ff52c07ec1971364ba58ae505baac45c02f89556c20843a4c47",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/essendon-district-results/Essendon-2cp-results-by-voting-centre",
+      "path": "2cp/essendon-2cp.html",
+      "bytes": 171809,
+      "sha256": "333596f7559e7b575411ec6d4870db013402d803e7d32dc9ef272051b171e66c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/euroa-district-results/Euroa-2cp-results-by-voting-centre",
+      "path": "2cp/euroa-2cp.html",
+      "bytes": 187782,
+      "sha256": "084ec47765a23448c18c50212a571e01f7f3c45c99be19f270795d0fb062e572",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/evelyn-district-results/Evelyn-2cp-results-by-voting-centre",
+      "path": "2cp/evelyn-2cp.html",
+      "bytes": 179515,
+      "sha256": "9fd0dd373b2188e88eb31ac069e341f3743c1dec8d40ec6a7cd64c2ac5863ba7",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/footscray-district-results/Footscray-2cp-results-by-voting-centre",
+      "path": "2cp/footscray-2cp.html",
+      "bytes": 173632,
+      "sha256": "68c1a234ce33d0dde9a6b9dffb0538bd460895025b8417b497562c948f0e9720",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/frankston-district-results/Frankston-2cp-results-by-voting-centre",
+      "path": "2cp/frankston-2cp.html",
+      "bytes": 171889,
+      "sha256": "c258a369173d79c41f1f54ca1531a7f739606c73c7ceb97fc02a879f9852f1b3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/geelong-district-results/Geelong-2cp-results-by-voting-centre",
+      "path": "2cp/geelong-2cp.html",
+      "bytes": 181578,
+      "sha256": "c6258469534e29e1c356a676d2553319c7448e72ccaeaa1f029c3a37b49035f4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-east-district-results/Gippsland-East-2cp-results-by-voting-centre",
+      "path": "2cp/gippsland-east-2cp.html",
+      "bytes": 189756,
+      "sha256": "d06adb514e5f09f6e7bfdd56acc60ed75f52561ba502375929bca79e8410cbaa",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-south-district-results/Gippsland-South-2cp-results-by-voting-centre",
+      "path": "2cp/gippsland-south-2cp.html",
+      "bytes": 194260,
+      "sha256": "d686590331668f8adc025a5d1a6aceb3124a227aa25673c0b300d097a7ed339e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/glen-waverley-district-results/Glen-Waverley-2cp-results-by-voting-centre",
+      "path": "2cp/glen-waverley-2cp.html",
+      "bytes": 178180,
+      "sha256": "46e33abb15fd69ba4f7cae840f436b2a10946c5b2f744a3bb958c712e9d3e21d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hastings-district-results/Hastings-2cp-results-by-voting-centre",
+      "path": "2cp/hastings-2cp.html",
+      "bytes": 173037,
+      "sha256": "4744f98df398baac59253fa247a0761ffb5027d7eb23095462ad1cafff482be1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hawthorn-district-results/Hawthorn-2cp-results-by-voting-centre",
+      "path": "2cp/hawthorn-2cp.html",
+      "bytes": 174793,
+      "sha256": "d5a9ffa3b49853cec191aac317351b6e5706b75d130606551d596416e87b8fcc",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kalkallo-district-results/Kalkallo-2cp-results-by-voting-centre",
+      "path": "2cp/kalkallo-2cp.html",
+      "bytes": 176891,
+      "sha256": "5f7815a8b02641ac0f2d5c1d03e8db65886fb3778d7877bbeee6ff55c2e6c8bd",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kew-district-results/Kew-2cp-results-by-voting-centre",
+      "path": "2cp/kew-2cp.html",
+      "bytes": 175771,
+      "sha256": "e194093fc71599caf846ec6f2e780eb0289afc8f7024aca40fdad013360a85e5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kororoit-district-results/Kororoit-2cp-results-by-voting-centre",
+      "path": "2cp/kororoit-2cp.html",
+      "bytes": 174493,
+      "sha256": "0244a14075ce30802b27156ed081080063b698726da66064dad2d8f753ceb1cf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lara-district-results/Lara-2cp-results-by-voting-centre",
+      "path": "2cp/lara-2cp.html",
+      "bytes": 177058,
+      "sha256": "89d87dc0b8ea58d7fca41fac24a75ba6fc5bd0b335e78f58d57fb240fe8be9dc",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/laverton-district-results/Laverton-2cp-results-by-voting-centre",
+      "path": "2cp/laverton-2cp.html",
+      "bytes": 174460,
+      "sha256": "135030ec7a6e19343a8146713907a94ad598435930960beeb6f90af20edc42c0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lowan-district-results/Lowan-2cp-results-by-voting-centre",
+      "path": "2cp/lowan-2cp.html",
+      "bytes": 203784,
+      "sha256": "08b1e92720c30627e34fb1165389b17931dd18e4d37f1f532bb9c827c948cca9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/macedon-district-results/Macedon-2cp-results-by-voting-centre",
+      "path": "2cp/macedon-2cp.html",
+      "bytes": 179752,
+      "sha256": "6d46e0a671222d2fdcb51ab8473fecf379e030fb5ee0cb9afe2c6f916e658801",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/malvern-district-results/Malvern-2cp-results-by-voting-centre",
+      "path": "2cp/malvern-2cp.html",
+      "bytes": 172291,
+      "sha256": "ec2fb6a9fc412105a1814b7b2093908217c394b221a78e4210ae59bbbfcd5001",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melbourne-district-results/Melbourne-2cp-results-by-voting-centre",
+      "path": "2cp/melbourne-2cp.html",
+      "bytes": 175159,
+      "sha256": "d4657ad7e9135d20cbc8b59841ce6498578291b15d213ccf54822fd01f6fd177",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mildura-district-results/Mildura-2cp-results-by-voting-centre",
+      "path": "2cp/mildura-2cp.html",
+      "bytes": 187760,
+      "sha256": "10a80dd4b60d0db79e1e5f3d91ed3bc1c2d37b5feb43b344af6995917f90f99c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mill-park-district-results/Mill-Park-2cp-results-by-voting-centre",
+      "path": "2cp/mill-park-2cp.html",
+      "bytes": 171511,
+      "sha256": "0bfeee2af74f746529d72aac1face8f8c5dfbde55337b0c5d2c4c067df0e59ab",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/monbulk-district-results/Monbulk-2cp-results-by-voting-centre",
+      "path": "2cp/monbulk-2cp.html",
+      "bytes": 178942,
+      "sha256": "9659a6f2675ad86e588bad81e5994d1b6df394269eb272e3dd757c7ca613a993",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mordialloc-district-results/Mordialloc-2cp-results-by-voting-centre",
+      "path": "2cp/mordialloc-2cp.html",
+      "bytes": 175177,
+      "sha256": "15bcbabd9cdcb05e52f13b5b0080289f44ff368e139089e62bdfbbf252042290",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mornington-district-results/Mornington-2cp-results-by-voting-centre",
+      "path": "2cp/mornington-2cp.html",
+      "bytes": 168797,
+      "sha256": "5cb31bcdd7913b8eda75ab2b594e79f0d18804c861211dc1eb3c019772b96c9d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/morwell-district-results/Morwell-2cp-results-by-voting-centre",
+      "path": "2cp/morwell-2cp.html",
+      "bytes": 176254,
+      "sha256": "5f8ed092f4fd6161c94067f4133118f141c29edef8cb617f7598cfe1ff821e46",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mulgrave-district-results/Mulgrave-2cp-results-by-voting-centre",
+      "path": "2cp/mulgrave-2cp.html",
+      "bytes": 176883,
+      "sha256": "90225048df1da4eb4a346d31e1f28d497ae5e1b358c8aec0c743f0e337c969fe",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/murray-plains-district-results/Murray-Plains-2cp-results-by-voting-centre",
+      "path": "2cp/murray-plains-2cp.html",
+      "bytes": 189714,
+      "sha256": "79aeca57039c0e26ab312661fbae253a11de7628ab2993a0f508e017d48b80d1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narracan-district-results/Narracan-2cp-results-by-voting-centre",
+      "path": "2cp/narracan-2cp.html",
+      "bytes": 186936,
+      "sha256": "8e662ae7edcecf711d2db329d6fc3f742a60a740740411d71572499de444670b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-north-district-results/Narre-Warren-North-2cp-results-by-voting-centre",
+      "path": "2cp/narre-warren-north-2cp.html",
+      "bytes": 174490,
+      "sha256": "92f5cd553aec006fcb700bad53e55a576c977b85196f73ba41b330be26387f68",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-south-district-results/Narre-Warren-South-2cp-results-by-voting-centre",
+      "path": "2cp/narre-warren-south-2cp.html",
+      "bytes": 176380,
+      "sha256": "3148ce7a48136bc0d21dc3082e5b07efbadc85f6d1da96a5d5995527e304c4c1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/nepean-district-results/Nepean-2cp-results-by-voting-centre",
+      "path": "2cp/nepean-2cp.html",
+      "bytes": 169624,
+      "sha256": "9642ee1dadc8eec55b8fdba29d32a1ead1c1623c167fe2955a34cc21b3e60279",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/niddrie-district-results/Niddrie-2cp-results-by-voting-centre",
+      "path": "2cp/niddrie-2cp.html",
+      "bytes": 174491,
+      "sha256": "6e55f2adcb4da38084042a9455561a354d2f916e2956a5f163ea686eaabdb7d0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/northcote-district-results/Northcote-2cp-results-by-voting-centre",
+      "path": "2cp/northcote-2cp.html",
+      "bytes": 176358,
+      "sha256": "939d285547f6243476294a4cec92db7cf5125e0bbaedad39d550c994c911409f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/oakleigh-district-results/Oakleigh-2cp-results-by-voting-centre",
+      "path": "2cp/oakleigh-2cp.html",
+      "bytes": 181675,
+      "sha256": "267f14490fda02cae35f6d556f97644b15928e6422715cd10b8462d99d6ea2d2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ovens-valley-district-results/Ovens-Valley-2cp-results-by-voting-centre",
+      "path": "2cp/ovens-valley-2cp.html",
+      "bytes": 187059,
+      "sha256": "e06d334be48fe742ac994ec9e232d1437833a93e445c77962b4c31c9cd8c3261",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pakenham-district-results/Pakenham-2cp-results-by-voting-centre",
+      "path": "2cp/pakenham-2cp.html",
+      "bytes": 172716,
+      "sha256": "12b9ace65564c4e0108474a0da05d041f66b9a71335dbb9e2bd83b026e213cb1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pascoe-vale-district-results/Pascoe-Vale-2cp-results-by-voting-centre",
+      "path": "2cp/pascoe-vale-2cp.html",
+      "bytes": 178169,
+      "sha256": "0ba560a4d9d5547d1545cff0b9cad41dd60421e64caf06483fa4ed1df569f965",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/point-cook-district-results/Point-Cook-2cp-results-by-voting-centre",
+      "path": "2cp/point-cook-2cp.html",
+      "bytes": 170074,
+      "sha256": "9d67e734a2307c7582541291747489ffde556af9d5efabd938c26236668ab42e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/polwarth-district-results/Polwarth-2cp-results-by-voting-centre",
+      "path": "2cp/polwarth-2cp.html",
+      "bytes": 186671,
+      "sha256": "3c61974455ad8534f8dd29ac06f6769a5e1b328d2881b8aa8a65e90ed3b062c4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/prahran-district-results/Prahran-2cp-results-by-voting-centre",
+      "path": "2cp/prahran-2cp.html",
+      "bytes": 176253,
+      "sha256": "80c39c47252b53cd7f15298163cc03c68a6d3380ce3c25b825543c81abea5af0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/preston-district-results/Preston-2cp-results-by-voting-centre",
+      "path": "2cp/preston-2cp.html",
+      "bytes": 175397,
+      "sha256": "2795b68b8cb4adfeecf65fff379fb5db66530a586895377c88bf596cc15e9b4a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/richmond-district-results/Richmond-2cp-results-by-voting-centre",
+      "path": "2cp/richmond-2cp.html",
+      "bytes": 173647,
+      "sha256": "f3bc07b9b84dc0ed36fab5c3ecff778a10eb8a77f9fe0583220b6dd4aa7dfc84",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ringwood-district-results/Ringwood-2cp-results-by-voting-centre",
+      "path": "2cp/ringwood-2cp.html",
+      "bytes": 181695,
+      "sha256": "76ed5bf7a705a318e97b7b1f6c1140df7f632f5311b73282c8642c01447b769e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/rowville-district-results/Rowville-2cp-results-by-voting-centre",
+      "path": "2cp/rowville-2cp.html",
+      "bytes": 172693,
+      "sha256": "29775aef5517d580dded9de6e9382b1269b1a0d57464ab71566229b67d725e72",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sandringham-district-results/Sandringham-2cp-results-by-voting-centre",
+      "path": "2cp/sandringham-2cp.html",
+      "bytes": 174600,
+      "sha256": "188239cd7d1f393ef0f3e9684afcbd2928708220243b672947504c0484b28ade",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/shepparton-district-results/Shepparton-2cp-results-by-voting-centre",
+      "path": "2cp/shepparton-2cp.html",
+      "bytes": 185262,
+      "sha256": "d4bc130b1b01c09cfa7acc9d0909b049589a3088decc4d34115a6eb49391084e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-barwon-district-results/South-Barwon-2cp-results-by-voting-centre",
+      "path": "2cp/south-barwon-2cp.html",
+      "bytes": 179105,
+      "sha256": "b88bf7c2a59d01e93982b0bccabdc465f34675bac699e6ae0567f9d91a984859",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-west-coast-district-results/South-West-Coast-2cp-results-by-voting-centre",
+      "path": "2cp/south-west-coast-2cp.html",
+      "bytes": 188082,
+      "sha256": "627764a3c949564a8eb8bac0a681beed05b7be6d765834c7438e319056f7f437",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/st-albans-district-results/St-Albans-2cp-results-by-voting-centre",
+      "path": "2cp/st-albans-2cp.html",
+      "bytes": 170060,
+      "sha256": "1066728c446329c5949308ab45ea5785164a5b51cd3b3f2e5df6ace72788d35f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sydenham-district-results/Sydenham-2cp-results-by-voting-centre",
+      "path": "2cp/sydenham-2cp.html",
+      "bytes": 173650,
+      "sha256": "7d292d079f8b8fd45c81c09c68056fff465f776315e60c95a81fc9cc21026f18",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/tarneit-district-results/Tarneit-2cp-results-by-voting-centre",
+      "path": "2cp/tarneit-2cp.html",
+      "bytes": 173431,
+      "sha256": "2066069e1073f1b13b3ee3bb5101fe2e54de7d341a11bf368f1656fcd5158776",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/thomastown-district-results/Thomastown-2cp-results-by-voting-centre",
+      "path": "2cp/thomastown-2cp.html",
+      "bytes": 173200,
+      "sha256": "ee433bfec73619dd8c1cb14feb544b217a50ad4382df533aed5d76a5a75b31cd",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/warrandyte-district-results/Warrandyte-2cp-results-by-voting-centre",
+      "path": "2cp/warrandyte-2cp.html",
+      "bytes": 180821,
+      "sha256": "ce023361d61123d096fda038f5e4afc0f080446ba802b3ddf0ec84ccf83e5eed",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/wendouree-district-results/Wendouree-2cp-results-by-voting-centre",
+      "path": "2cp/wendouree-2cp.html",
+      "bytes": 174555,
+      "sha256": "d57e28da6fa727549caa4e31e75ed9aad6e5a0129d2c312b7d0682abaf719f2b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/werribee-district-results/Werribee-2cp-results-by-voting-centre",
+      "path": "2cp/werribee-2cp.html",
+      "bytes": 173608,
+      "sha256": "35657371804eba8e6b5264e4265c21ba627b07f79fdbbf1b7cfdcc2df44079cf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/yan-yean-district-results/Yan-Yean-2cp-results-by-voting-centre",
+      "path": "2cp/yan-yean-2cp.html",
+      "bytes": 176888,
+      "sha256": "2629438c87fe3c8798794569e2d1648afb65c472d87f62ec5e4b275f8036e18f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page",
+      "path": "assembly-summary.html",
+      "bytes": 527845,
+      "sha256": "1f154c24057bec6777a63bc300facac51f42a7990dcf60e25981f7bc2abd6c55",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/region-election-page",
+      "path": "council-summary.html",
+      "bytes": 238769,
+      "sha256": "878c46a9d1024dc71b600976446eda15a5c5e2e3a0403b60b959a3e64d9f28c6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/albert-park-district-results/Albert-Park-results-distribution",
+      "path": "distributions/albert-park-results-distribution.html",
+      "bytes": 154129,
+      "sha256": "cd8c38bfa9f6adaa2635979565e1c89971b7f580f74f16a853363b0c2bf325ae",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ashwood-district-results/Ashwood-results-distribution",
+      "path": "distributions/ashwood-results-distribution.html",
+      "bytes": 154483,
+      "sha256": "c10062476509cd042861e066259f5b2b377decef702ee0ec8c19e356c1a4b964",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bass-district-results/Bass-results-distribution",
+      "path": "distributions/bass-results-distribution.html",
+      "bytes": 151772,
+      "sha256": "aa5015a90cf2d933b8a46778e2e5e5b62b3f7cec14f6b36bce1152520c54f290",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bayswater-district-results/Bayswater-results-distribution",
+      "path": "distributions/bayswater-results-distribution.html",
+      "bytes": 157901,
+      "sha256": "d985a8ce07635d4b553aae60f4af3f353f692257d21d745741333e2d322f949b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bellarine-district-results/Bellarine-results-distribution",
+      "path": "distributions/bellarine-results-distribution.html",
+      "bytes": 157896,
+      "sha256": "2125f10ac5ae480ba5ee5d8bd8d5703954e9115aac07768bb81d4b2b6a5cf015",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/benambra-district-results/Benambra-results-distribution",
+      "path": "distributions/benambra-results-distribution.html",
+      "bytes": 161634,
+      "sha256": "d49a58d8bb8f531234121fab7a915d704e99c642b096dc90eccdae607d3065ea",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-east-district-results/Bendigo-East-results-distribution",
+      "path": "distributions/bendigo-east-results-distribution.html",
+      "bytes": 161302,
+      "sha256": "b787ae3609e76442a9d3875fcaf742898b3eccdba76eca7e63b8f29bf948fb24",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-west-district-results/Bendigo-West-results-distribution",
+      "path": "distributions/bendigo-west-results-distribution.html",
+      "bytes": 155035,
+      "sha256": "68d5ec2c368a8cf0f7bb0e25f4c7a85b097fdc7716de557e9dc1dccecd4ac435",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bentleigh-district-results/Bentleigh-results-distribution",
+      "path": "distributions/bentleigh-results-distribution.html",
+      "bytes": 151834,
+      "sha256": "e8eef1991c962f0e598d104c1bac5044c0c5be829c502ab15a06e9faaaf92d9e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/berwick-district-results/Berwick-results-distribution",
+      "path": "distributions/berwick-results-distribution.html",
+      "bytes": 161651,
+      "sha256": "cbc3e90ecd6049b747202f027d58098dddac81ba5fbe1fb6a46784bc702a2eb4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/box-hill-district-results/Box-Hill-results-distribution",
+      "path": "distributions/box-hill-results-distribution.html",
+      "bytes": 157432,
+      "sha256": "bd3222c79fbd60d6fbe580f6e5a0ec4f61e3cd7c925ea10c9bd81e9e0554224c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brighton-district-results/Brighton-results-distribution",
+      "path": "distributions/brighton-results-distribution.html",
+      "bytes": 157888,
+      "sha256": "87b75a3a6aba130ff7a726452627694e20ab197182e36e6fe60c4f7fed9007c2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/broadmeadows-district-results/Broadmeadows-results-distribution",
+      "path": "distributions/broadmeadows-results-distribution.html",
+      "bytes": 165391,
+      "sha256": "3d55c78528e38292f0180ea9fd84948eb77b50a0b9a7b412766fe7c45253bc74",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brunswick-district-results/Brunswick-results-distribution",
+      "path": "distributions/brunswick-results-distribution.html",
+      "bytes": 157466,
+      "sha256": "7837edac8714a01b233223c1559a2d6d2ba05983d48a1f40c71ca69adece4404",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bulleen-district-results/Bulleen-results-distribution",
+      "path": "distributions/bulleen-results-distribution.html",
+      "bytes": 157431,
+      "sha256": "dd788a3e8448e66eb4f1e0733f884ce7d24a854ecfa63c7cb61a2aae6464bb98",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bundoora-district-results/Bundoora-results-distribution",
+      "path": "distributions/bundoora-results-distribution.html",
+      "bytes": 157899,
+      "sha256": "70a0796978d56b94e1891741f919702010b7a5ad9955e5ff7f213c815751f677",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/carrum-district-results/Carrum-results-distribution",
+      "path": "distributions/carrum-results-distribution.html",
+      "bytes": 158327,
+      "sha256": "fe56a45fd602b74c58f5f67de2713f7b48ad6d51d46bf0f3e465c21745c4623d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/caulfield-district-results/Caulfield-results-distribution",
+      "path": "distributions/caulfield-results-distribution.html",
+      "bytes": 154538,
+      "sha256": "6b2d5b074c40a37fca6a28a9ecc6eb9f3b833c9704c167ab023acaa69ac364c4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/clarinda-district-results/Clarinda-results-distribution",
+      "path": "distributions/clarinda-results-distribution.html",
+      "bytes": 154502,
+      "sha256": "4d08eea3a0e4e14a1fe494c1b85d8c687da08055dd55113da6e2539a2f411fca",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/cranbourne-district-results/Cranbourne-results-distribution",
+      "path": "distributions/cranbourne-results-distribution.html",
+      "bytes": 158398,
+      "sha256": "353457d3ed60bc15ec6593dab054b10a5d498f0db64ad26f6eed249258de2695",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/croydon-district-results/Croydon-results-distribution",
+      "path": "distributions/croydon-results-distribution.html",
+      "bytes": 157916,
+      "sha256": "1b34ab263dcfa52170961402fd6925a26fcd8dc47806e65aebde739d615e70a8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/dandenong-district-results/Dandenong-results-distribution",
+      "path": "distributions/dandenong-results-distribution.html",
+      "bytes": 157990,
+      "sha256": "efcd1184dad74870d96041805773aad1fdb9440b4989a26d3e624e886df05ca9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eildon-district-results/Eildon-results-distribution",
+      "path": "distributions/eildon-results-distribution.html",
+      "bytes": 157840,
+      "sha256": "79d081e368d9e0475a923e966c0c3e867e4e431d794e0a553af5937d56bf3835",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eltham-district-results/Eltham-results-distribution",
+      "path": "distributions/eltham-results-distribution.html",
+      "bytes": 154898,
+      "sha256": "7609ef2b31dce93d3ffd64cefe8a21af0e8dcda65cf402d894255c282ec470c0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/essendon-district-results/Essendon-results-distribution",
+      "path": "distributions/essendon-results-distribution.html",
+      "bytes": 157040,
+      "sha256": "8a17748e09c1cc40a6f5269af2f05dde36df977906a179095768461498d713b3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eureka-district-results/Eureka-results-distribution",
+      "path": "distributions/eureka-results-distribution.html",
+      "bytes": 161231,
+      "sha256": "5eaed9ca947b326bea991e811a03cfb2a35896e91ce1ad244ec00c083b707d4c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/euroa-district-results/Euroa-results-distribution",
+      "path": "distributions/euroa-results-distribution.html",
+      "bytes": 154859,
+      "sha256": "1f0a3438b6d3955b140582d6f6dad0700861e6a409593310b746824272ddfc44",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/evelyn-district-results/Evelyn-results-distribution",
+      "path": "distributions/evelyn-results-distribution.html",
+      "bytes": 154914,
+      "sha256": "7bb41c21c3273007abb7fdfee5ecc01cc24b51e94405d7f41bfcb4f88af07683",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/footscray-district-results/Footscray-results-distribution",
+      "path": "distributions/footscray-results-distribution.html",
+      "bytes": 189521,
+      "sha256": "498f0ebb34c266aba56dd901269e40010935bbf4d97f87446e49e126f75b0f6f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/frankston-district-results/Frankston-results-distribution",
+      "path": "distributions/frankston-results-distribution.html",
+      "bytes": 169232,
+      "sha256": "06f1632c9e52653d3eee81d3b64fea66c5573b013abd9046011abb474f29e862",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/geelong-district-results/Geelong-results-distribution",
+      "path": "distributions/geelong-results-distribution.html",
+      "bytes": 158321,
+      "sha256": "e3ca914c06fb5d9e171504903b4954e5411078ae5cd77de35a496b9da7f5f2b2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-east-district-results/Gippsland-East-results-distribution",
+      "path": "distributions/gippsland-east-results-distribution.html",
+      "bytes": 155047,
+      "sha256": "2ada27a4998165cad33dd3972a5f341f761ed071d7b66913b081295a669d290b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-south-district-results/Gippsland-South-results-distribution",
+      "path": "distributions/gippsland-south-results-distribution.html",
+      "bytes": 154667,
+      "sha256": "aace9ff805e7dd519615d158ab23e87d09fc8381ed5dd6b5c9b4de88eff72a0a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/glen-waverley-district-results/Glen-Waverley-results-distribution",
+      "path": "distributions/glen-waverley-results-distribution.html",
+      "bytes": 154958,
+      "sha256": "a132a3f328320619897501d8867237f0ce6780ed74d8c5ff0a8eec691b9564fb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/greenvale-district-results/Greenvale-results-distribution",
+      "path": "distributions/greenvale-results-distribution.html",
+      "bytes": 165311,
+      "sha256": "2361434584bda0ef7958eaa95f2799ce4cb87ffc1214a4664d2028af71261ba8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hastings-district-results/Hastings-results-distribution",
+      "path": "distributions/hastings-results-distribution.html",
+      "bytes": 154505,
+      "sha256": "7bfbe86d1513687af10529245d36281f490aebb105c2e550626ab56f706ed1bd",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hawthorn-district-results/Hawthorn-results-distribution",
+      "path": "distributions/hawthorn-results-distribution.html",
+      "bytes": 154479,
+      "sha256": "84829f3d7ffb92743ef6d5a17af2d776891b500b1e7b9045f0756739e187af7c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ivanhoe-district-results/Ivanhoe-results-distribution",
+      "path": "distributions/ivanhoe-results-distribution.html",
+      "bytes": 157458,
+      "sha256": "aaf8c857491c43213c10e6a7b030b3f28eb0def6701dcb248e11e237fdd3aa78",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kalkallo-district-results/Kalkallo-results-distribution",
+      "path": "distributions/kalkallo-results-distribution.html",
+      "bytes": 157918,
+      "sha256": "606d332d4809dd81034bc3ba0ea7abd5acbf9f7cab45b3b90162c95ba6fc9a7c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kew-district-results/Kew-results-distribution",
+      "path": "distributions/kew-results-distribution.html",
+      "bytes": 164675,
+      "sha256": "41ff8c77a9d8336ede28c72d508ccdc59a0f2116d2b4b3b0042a1f46401eb684",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kororoit-district-results/Kororoit-results-distribution",
+      "path": "distributions/kororoit-results-distribution.html",
+      "bytes": 162090,
+      "sha256": "d127f3cc50a81abfdc028f0b54f8daa821080098684a7a580e8431fe5806fe3a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lara-district-results/Lara-results-distribution",
+      "path": "distributions/lara-results-distribution.html",
+      "bytes": 158274,
+      "sha256": "6ecebfd65e5626ae50669d53251ba29945826fffcfad4a330716541d225a31c7",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/laverton-district-results/Laverton-results-distribution",
+      "path": "distributions/laverton-results-distribution.html",
+      "bytes": 162091,
+      "sha256": "4159f3c947d51899f2a60b8416fc043a0e4de9f09d07748fca622e257e86780b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lowan-district-results/Lowan-results-distribution",
+      "path": "distributions/lowan-results-distribution.html",
+      "bytes": 157820,
+      "sha256": "1462419133d3de5c9c8577b1a2dcd71f6602ea8a628a6d7e2d7530a1885e8a0e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/macedon-district-results/Macedon-results-distribution",
+      "path": "distributions/macedon-results-distribution.html",
+      "bytes": 161224,
+      "sha256": "d0b9a04c4bf77090c20650a7e6870f168a693f3fe4f195550164f608d95f71ac",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/malvern-district-results/Malvern-results-distribution",
+      "path": "distributions/malvern-results-distribution.html",
+      "bytes": 154484,
+      "sha256": "8d0498575463a01e82f4abce7f97d6967fae8611b8811809a11b22c7c6d8cc4a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melbourne-district-results/Melbourne-results-distribution",
+      "path": "distributions/melbourne-results-distribution.html",
+      "bytes": 161176,
+      "sha256": "338cc8167055e5142c48a1649c01a8ecea10d990b631be443ed7639b87945ab6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melton-district-results/Melton-results-distribution",
+      "path": "distributions/melton-results-distribution.html",
+      "bytes": 169215,
+      "sha256": "04660908f2ea80db0d045a104cd3384ad2c71ee85888ab611481f88db2d36f90",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mildura-district-results/Mildura-results-distribution",
+      "path": "distributions/mildura-results-distribution.html",
+      "bytes": 154889,
+      "sha256": "df47d6c0b32e07ad61ba7a21bc69daf0883cc0a7857f362ba8b56d925914f37e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mill-park-district-results/Mill-Park-results-distribution",
+      "path": "distributions/mill-park-results-distribution.html",
+      "bytes": 157937,
+      "sha256": "d3ba151ba58196c28fe1fc59d127e31578c8c97a03645525f0994ed6da36a203",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/monbulk-district-results/Monbulk-results-distribution",
+      "path": "distributions/monbulk-results-distribution.html",
+      "bytes": 154916,
+      "sha256": "06fad0d671fc86db45a6d1ec50358a9eac1349aa849ee98515167a99b3ce4924",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mordialloc-district-results/Mordialloc-results-distribution",
+      "path": "distributions/mordialloc-results-distribution.html",
+      "bytes": 158412,
+      "sha256": "ac9f0cbbf16c315f28b8b8547892ce264bca3181b1c6c34b7a45d54d1616646b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mornington-district-results/Mornington-results-distribution",
+      "path": "distributions/mornington-results-distribution.html",
+      "bytes": 154090,
+      "sha256": "84a3d4e872b65fec0d9c9e3bd4205f4f470214175d837a41e05da87abdb58043",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/morwell-district-results/Morwell-results-distribution",
+      "path": "distributions/morwell-results-distribution.html",
+      "bytes": 154895,
+      "sha256": "a4789703e4e248dde82357a6d48bf8832992da35f234d923a86405fd0f0cd9da",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mulgrave-district-results/Mulgrave-results-distribution",
+      "path": "distributions/mulgrave-results-distribution.html",
+      "bytes": 157930,
+      "sha256": "0d3058f7456751a2b5f97be7f8be062e53167ff0383e054771e35b1db0b5e33f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/murray-plains-district-results/Murray-Plains-results-distribution",
+      "path": "distributions/murray-plains-results-distribution.html",
+      "bytes": 154996,
+      "sha256": "b5c5b4f3c74358d8e8607647b8bed3c8419e16270ba1d226de61eeccb34464d1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narracan-district-results/Narracan-results-distribution",
+      "path": "distributions/narracan-results-distribution.html",
+      "bytes": 151822,
+      "sha256": "f16350461bd6954a01ef38e78a1211a9465db681772ddf2530ec29a9ce12d6d0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-north-district-results/Narre-Warren-North-results-distribution",
+      "path": "distributions/narre-warren-north-results-distribution.html",
+      "bytes": 158601,
+      "sha256": "afc147b74979c5913f3f07e63dcca251c88aaad605140145cb2a2471bf304865",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-south-district-results/Narre-Warren-South-results-distribution",
+      "path": "distributions/narre-warren-south-results-distribution.html",
+      "bytes": 158126,
+      "sha256": "ff0ea216397fa7bc4d8ee1a2ad874c67f8147a683cf469e16adc7e3ba16a99ae",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/nepean-district-results/Nepean-results-distribution",
+      "path": "distributions/nepean-results-distribution.html",
+      "bytes": 161133,
+      "sha256": "d604cd56b6f0a974cbe421d244f293006eb7475aaf9732675eb3947d3834312d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/niddrie-district-results/Niddrie-results-distribution",
+      "path": "distributions/niddrie-results-distribution.html",
+      "bytes": 170020,
+      "sha256": "39677fd10622e7bb0d0008e561b19aecacda0dd8eee97eb55bc362d431f60a2c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/northcote-district-results/Northcote-results-distribution",
+      "path": "distributions/northcote-results-distribution.html",
+      "bytes": 165717,
+      "sha256": "40c0d5d3ab3fb5684c52f683eecff59e07297b2801e524a76b4c8d2e1556cd6e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/oakleigh-district-results/Oakleigh-results-distribution",
+      "path": "distributions/oakleigh-results-distribution.html",
+      "bytes": 151837,
+      "sha256": "5e55bc22d874b2cc66bff317bc8ae5033b7c2bc9a1553a30e89af8f694b7ce0f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ovens-valley-district-results/Ovens-Valley-results-distribution",
+      "path": "distributions/ovens-valley-results-distribution.html",
+      "bytes": 161742,
+      "sha256": "0511fc6ecfb41b0b57fd5855070c2f16e9e66497e99c46189f849235c534c2f4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pakenham-district-results/Pakenham-results-distribution",
+      "path": "distributions/pakenham-results-distribution.html",
+      "bytes": 164870,
+      "sha256": "9c4656f6c80e2e8bc5016f40ae5989598a1014dc3a0788da91d7a3cfd27bf29d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pascoe-vale-district-results/Pascoe-Vale-results-distribution",
+      "path": "distributions/pascoe-vale-results-distribution.html",
+      "bytes": 166224,
+      "sha256": "d036b2613a8cd5fcc36de36417b64fb046c17087bf28ad9bebb19f33d992a495",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/point-cook-district-results/Point-Cook-results-distribution",
+      "path": "distributions/point-cook-results-distribution.html",
+      "bytes": 162060,
+      "sha256": "7a928f7640eccfd7a4dde747b3434683769e22ca0f826a261a2b8606ce6fecaa",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/polwarth-district-results/Polwarth-results-distribution",
+      "path": "distributions/polwarth-results-distribution.html",
+      "bytes": 154902,
+      "sha256": "e0f194f495aac7a76262c19c650907e0cab50ff87124ac6049e3e0c78ee7dd5a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/prahran-district-results/Prahran-results-distribution",
+      "path": "distributions/prahran-results-distribution.html",
+      "bytes": 178513,
+      "sha256": "63a031c60dac4011b11433a100fab8ef312a50f39a32d9c4f34838af5a2ec26c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/preston-district-results/Preston-results-distribution",
+      "path": "distributions/preston-results-distribution.html",
+      "bytes": 169608,
+      "sha256": "42017eb560a3332601bcfc403d2728e3df314e22e15efffe66258b093a76bc88",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/richmond-district-results/Richmond-results-distribution",
+      "path": "distributions/richmond-results-distribution.html",
+      "bytes": 161257,
+      "sha256": "034ad2985fef8f6127118c77569d0e21332b23bbf59f0051c19a847daf7ad863",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ringwood-district-results/Ringwood-results-distribution",
+      "path": "distributions/ringwood-results-distribution.html",
+      "bytes": 161634,
+      "sha256": "32140dc9380ce694f73bdc3763bf4ace0f0888dfe253ba0031251833a0ccf14d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ripon-district-results/Ripon-results-distribution",
+      "path": "distributions/ripon-results-distribution.html",
+      "bytes": 174333,
+      "sha256": "f5e9d4f0b7e5f5dce5328a9660a7c03e60d9265ce519f404c5278b8c5039e403",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/rowville-district-results/Rowville-results-distribution",
+      "path": "distributions/rowville-results-distribution.html",
+      "bytes": 154922,
+      "sha256": "8d67bfd10d346d0707725c684fae5ffba05dcb6dab180a8346ff322166cabd9b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sandringham-district-results/Sandringham-results-distribution",
+      "path": "distributions/sandringham-results-distribution.html",
+      "bytes": 149152,
+      "sha256": "6f2e4904da81fa2efa07ceea6aafc5551d1a0f3540abf5e5cdf8aeb6eeeadfe7",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/shepparton-district-results/Shepparton-results-distribution",
+      "path": "distributions/shepparton-results-distribution.html",
+      "bytes": 161216,
+      "sha256": "f4e0edbf69465efccce3773b53f48542b04292c425bd60d282b082ab992b57fe",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-barwon-district-results/South-Barwon-results-distribution",
+      "path": "distributions/south-barwon-results-distribution.html",
+      "bytes": 157981,
+      "sha256": "d15e65ccf9669a9c3d3fa674e5c29b8ed0ab342c9820f03144da97df231e9947",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-west-coast-district-results/South-West-Coast-results-distribution",
+      "path": "distributions/south-west-coast-results-distribution.html",
+      "bytes": 151995,
+      "sha256": "2413c2b032fd15d8c2904279a1e5aaeef97818b62ac46fd5f6db0da161458a9c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/st-albans-district-results/St-Albans-results-distribution",
+      "path": "distributions/st-albans-results-distribution.html",
+      "bytes": 161657,
+      "sha256": "525cdfeb4b878c3b0f84919c48e35156d412174847e8678723f072c34b5e94be",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sunbury-district-results/Sunbury-results-distribution",
+      "path": "distributions/sunbury-results-distribution.html",
+      "bytes": 170034,
+      "sha256": "15ac28d3910573ff8fe171dbfd6c4aa4b0f1d0acabd7dacd451a87e07619e4bb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sydenham-district-results/Sydenham-results-distribution",
+      "path": "distributions/sydenham-results-distribution.html",
+      "bytes": 174392,
+      "sha256": "f919be381c94d9bbcfda742b5e06ce5695f0e59f7ac42da68bb5204cfdb4ed6c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/tarneit-district-results/Tarneit-results-distribution",
+      "path": "distributions/tarneit-results-distribution.html",
+      "bytes": 173995,
+      "sha256": "45efe1132ddb29d73d9f411534762b19afd3e52a587da9973112e770b56b4866",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/thomastown-district-results/Thomastown-results-distribution",
+      "path": "distributions/thomastown-results-distribution.html",
+      "bytes": 151885,
+      "sha256": "352d922b47972a204302ea8768cafaa21205d9b34d2b517579c61857888b09bb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/warrandyte-district-results/Warrandyte-results-distribution",
+      "path": "distributions/warrandyte-results-distribution.html",
+      "bytes": 151886,
+      "sha256": "dd709d2b4daca0d5090575c8f3a851f434673c5fb1ba7985de3a0afad624dc30",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/wendouree-district-results/Wendouree-results-distribution",
+      "path": "distributions/wendouree-results-distribution.html",
+      "bytes": 154936,
+      "sha256": "0da581631bd9478f244ddcab622cbddf911c7fc057ba66236c8d1525df2cd36d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/werribee-district-results/Werribee-results-distribution",
+      "path": "distributions/werribee-results-distribution.html",
+      "bytes": 165695,
+      "sha256": "67199a2fa475ca49daf96a8ecef137010d89e12fad225427f88dffb409bcd357",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/williamstown-district-results/Williamstown-results-distribution",
+      "path": "distributions/williamstown-results-distribution.html",
+      "bytes": 161707,
+      "sha256": "9664e61b87a68437191c61ab8ca6d88d26dc3fbc3f34409b3d9a560f7e95efaf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/yan-yean-district-results/Yan-Yean-results-distribution",
+      "path": "distributions/yan-yean-results-distribution.html",
+      "bytes": 158333,
+      "sha256": "08440a6b23fe38756fb896f59458a68af52c8f3940a69c4c080cdaedf43a3fd5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Eastern+Victoria+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/eastern-victoria-dop.xls",
+      "bytes": 180736,
+      "sha256": "a9a539d469498cf47d497ee01864ede754a194e024cb881e90eb4568138e950e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=North-Eastern+Metropolitan+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/north-eastern-metropolitan-dop.xls",
+      "bytes": 212480,
+      "sha256": "4fdfaf710de2dcf984aa1f54bb7a0c0307dceb08e3a4cdd578159a003d340cf3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Metropolitan+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/northern-metropolitan-dop.xls",
+      "bytes": 264704,
+      "sha256": "a5bb18d2a28ce599f0fab1220df741030eede3ce73321680873df99ae254e368",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Victoria+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/northern-victoria-dop.xls",
+      "bytes": 190464,
+      "sha256": "0bbe24166afa2d320de45328736705f95d36022bee9769ee7ff6f13c0f2bfc4c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=South-Eastern+Metropolitan+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/south-eastern-metropolitan-dop.xls",
+      "bytes": 208896,
+      "sha256": "a18b1134bc5c48ae61a0578727842048cae6ba0bc533fe69ea567c7475b7f14d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Southern+Metropolitan+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/southern-metropolitan-dop.xls",
+      "bytes": 171520,
+      "sha256": "e7f6157315ed3d9de2a2bc174aedda4ac0624f706d4f02fe744c89f28c97681b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Metropolitan+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/western-metropolitan-dop.xls",
+      "bytes": 266752,
+      "sha256": "2aeb10a6e30182b07e20d92c0ec934cf670711631b6f3b1317b97c591d5a3977",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Victoria+Region-Distribution+of+Preferences.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "path": "lc/western-victoria-dop.xls",
+      "bytes": 233984,
+      "sha256": "459c9231f1ea1867f4efe1107ce345b2cd31d27b0e34627259a91a05203419ca",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/albert-park-district-results/",
+      "path": "results/albert-park.html",
+      "bytes": 149682,
+      "sha256": "85142eb92b1cbf58d026a7e2be2eab9f0466a3b380acb8b590f6c4075bcd2a2a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ashwood-district-results/",
+      "path": "results/ashwood.html",
+      "bytes": 148162,
+      "sha256": "7a1041240dc15722236f9f32948132928765a3d4da838fd512e107e1d3aae928",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bass-district-results/",
+      "path": "results/bass.html",
+      "bytes": 149451,
+      "sha256": "8d1d682cea42e87ab1fbeb22b6f204c608ddeb1c8fdca56171e9110ee90024f3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bayswater-district-results/",
+      "path": "results/bayswater.html",
+      "bytes": 148498,
+      "sha256": "3a888f1eb0bb7b277c17cd50b66ee170159eed57078097c6424aae3618b8c665",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bellarine-district-results/",
+      "path": "results/bellarine.html",
+      "bytes": 148511,
+      "sha256": "baf7616c49f5cbbc21ae54247df26c9fba4700819885b4db1cfde8f256efe38a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/benambra-district-results/",
+      "path": "results/benambra.html",
+      "bytes": 150330,
+      "sha256": "4cc029b7ce9c23614064054fd7e001bfb08c556951fccb7abbc8d194417c2ca7",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-east-district-results/",
+      "path": "results/bendigo-east.html",
+      "bytes": 148710,
+      "sha256": "e884bac627b250c0d835a983bbdda090cefc90315eecfbbd32bbc1f08281b2eb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-west-district-results/",
+      "path": "results/bendigo-west.html",
+      "bytes": 148042,
+      "sha256": "826a934916014c91f7bbf91d55b2778ebda603507a7775d63dc328e21ea4913b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bentleigh-district-results/",
+      "path": "results/bentleigh.html",
+      "bytes": 147593,
+      "sha256": "82e7296dc970607510eb5ca1e4f4b4fc920c44c56755ab203c97e067415dc07c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/berwick-district-results/",
+      "path": "results/berwick.html",
+      "bytes": 148609,
+      "sha256": "a5323e54bad5af92f0afa2b7fc2a97f2c68df2767d56dd726643916c70fbe80d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/box-hill-district-results/",
+      "path": "results/box-hill.html",
+      "bytes": 148224,
+      "sha256": "51b5df613d86d1047163fcee2c310a19cb94c31d75d1c1848166f716f49d7dba",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brighton-district-results/",
+      "path": "results/brighton.html",
+      "bytes": 149989,
+      "sha256": "6c2479cdf4bd1025d8da3826d0ebbf04be9abc4338aca21da50701c1b71b1ec6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/broadmeadows-district-results/",
+      "path": "results/broadmeadows.html",
+      "bytes": 149049,
+      "sha256": "5686407a8857c87787dc0910b3e963673a640240ed5ceebb18f4e68e6c7a9064",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brunswick-district-results/",
+      "path": "results/brunswick.html",
+      "bytes": 149988,
+      "sha256": "187a3e27c7df7f37b97e402726cf5239a4fd12219285790e3085a028d9fac629",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bulleen-district-results/",
+      "path": "results/bulleen.html",
+      "bytes": 148199,
+      "sha256": "bba546ac40a702a8c0798629f88f8ac4bdfd77e4fd285b5a8d0fce515444e990",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bundoora-district-results/",
+      "path": "results/bundoora.html",
+      "bytes": 148255,
+      "sha256": "ebd8958463466f3e32141b6a2d371f5319bd9a575e9d28c96120293bceb7904a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/carrum-district-results/",
+      "path": "results/carrum.html",
+      "bytes": 148266,
+      "sha256": "e360b7656a26037c00e53261a88176aa32b031a1fe4da0cf2231d3d4af46bbd4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/caulfield-district-results/",
+      "path": "results/caulfield.html",
+      "bytes": 149685,
+      "sha256": "ffe894784ae39b60772c183c120e607a7316914738e5d10f145e0a72f2dee4e9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/clarinda-district-results/",
+      "path": "results/clarinda.html",
+      "bytes": 148161,
+      "sha256": "21f2bfe9b7c4bddc1725870b3a952ac11be56d6cc548efaaf9246dcdc0358923",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/cranbourne-district-results/",
+      "path": "results/cranbourne.html",
+      "bytes": 148358,
+      "sha256": "6ec5466dec24fb8692654997b19630c8b44bc4f58f42a1cf5f56df4edb163dba",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/croydon-district-results/",
+      "path": "results/croydon.html",
+      "bytes": 148256,
+      "sha256": "d96399be54c5c83ae8a3330f9c9e08ba2c0ead9dcfa29935a524bc8f7a787d75",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/dandenong-district-results/",
+      "path": "results/dandenong.html",
+      "bytes": 148350,
+      "sha256": "2aca3ab3bf14e798a35a2f0ca673b73146617c7ef7e577cf235fff4f362c0a6c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eildon-district-results/",
+      "path": "results/eildon.html",
+      "bytes": 149916,
+      "sha256": "15b2ee6092ef9e2ef83e25dd626ac4d12cbd1d98e3049dfe451f4337444a337f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eltham-district-results/",
+      "path": "results/eltham.html",
+      "bytes": 149617,
+      "sha256": "0a62a226308cb30d0f27e37f452dc69c4f4343801fd12fcc8d06893a7971caef",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/essendon-district-results/",
+      "path": "results/essendon.html",
+      "bytes": 148186,
+      "sha256": "5129262517beb27ce229e1010e64f5ac7aaa4ea0c85965369f71461f06d70834",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eureka-district-results/",
+      "path": "results/eureka.html",
+      "bytes": 148176,
+      "sha256": "6e8b282376db5cc61c734fbda7bbd70bf742a38ae2b084e4dc4295c2a4895da1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/euroa-district-results/",
+      "path": "results/euroa.html",
+      "bytes": 149610,
+      "sha256": "122ab21dafb0942c9bff4b9989ace182964fbdfcc98bd662b34657cdb99e57b1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/evelyn-district-results/",
+      "path": "results/evelyn.html",
+      "bytes": 149630,
+      "sha256": "d23113d2f4138258b678b9cb6b8da7c44a1af418a07c4aaff2db4f4a7760b2d2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/footscray-district-results/",
+      "path": "results/footscray.html",
+      "bytes": 152367,
+      "sha256": "cbef8f657bfa9a4aa1db0c29c33f9f9594332c8ef95899541e2a397e738dcc4f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/frankston-district-results/",
+      "path": "results/frankston.html",
+      "bytes": 149278,
+      "sha256": "c226bc47ce661f980ef53a92b94da603ab803c0196c8aeb1c647686efa2ea167",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/geelong-district-results/",
+      "path": "results/geelong.html",
+      "bytes": 148239,
+      "sha256": "08841fa7487281eb50c356c444a0fb620110a137b599e8ed4deb6b709e451117",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-east-district-results/",
+      "path": "results/gippsland-east.html",
+      "bytes": 149836,
+      "sha256": "2dbfbd912b677583cd5ac3a7482627244032943919d77fff718247421e97a01a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-south-district-results/",
+      "path": "results/gippsland-south.html",
+      "bytes": 149866,
+      "sha256": "0184b469ab3b213afcf273a10f6939dce01a821d3ad934a45a192266a711cfe9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/glen-waverley-district-results/",
+      "path": "results/glen-waverley.html",
+      "bytes": 148015,
+      "sha256": "950e29b613e5f8050523ec67d7532cd4ba27263b3ec3f6a72e38cd2d82a7390b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/greenvale-district-results/",
+      "path": "results/greenvale.html",
+      "bytes": 148565,
+      "sha256": "4de3deb4f69d7c59dbaecead40d66353814b872a5271c9f3237e365d03f681a3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hastings-district-results/",
+      "path": "results/hastings.html",
+      "bytes": 149902,
+      "sha256": "b408a2480e997ed523f5e4c381d7ad299bfaf73f88c324938e229ac63d8f01c2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hawthorn-district-results/",
+      "path": "results/hawthorn.html",
+      "bytes": 149631,
+      "sha256": "812a0815f14982a7ef085d3e85a2c1907f6e4d39422f640100e8ac9939b0eb71",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ivanhoe-district-results/",
+      "path": "results/ivanhoe.html",
+      "bytes": 151434,
+      "sha256": "da714032f1d038b8fb38fe86491387d847b84c28832165892e84deabff5dc6a0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kalkallo-district-results/",
+      "path": "results/kalkallo.html",
+      "bytes": 148263,
+      "sha256": "08af50ffa0657efcae7cd863b899f74c8abd6e5298a24031205756f095a0454f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kew-district-results/",
+      "path": "results/kew.html",
+      "bytes": 150479,
+      "sha256": "5d0018c1b320e625e52a0e09a5f29da5e9e04a4be00329925695bb1314db55f6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kororoit-district-results/",
+      "path": "results/kororoit.html",
+      "bytes": 148631,
+      "sha256": "8bcbd5a20dd534228921a14c2ecf5375a6ca3b1bdc7abef5d8f4b94f90fc4adc",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lara-district-results/",
+      "path": "results/lara.html",
+      "bytes": 149928,
+      "sha256": "faa8107d733b14ec007100951fce50bcbf441a3a96e0f77a26df4483d177b7f3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/laverton-district-results/",
+      "path": "results/laverton.html",
+      "bytes": 148646,
+      "sha256": "a7607e22a3622cb6ab3066a2dbf6cf7524639b9db3aeb9376c8608142b63697c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lowan-district-results/",
+      "path": "results/lowan.html",
+      "bytes": 149923,
+      "sha256": "ab7c35691cd0a07154e46a0657e077769f98bffa1b7d3a3b29208f655b3ab780",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/macedon-district-results/",
+      "path": "results/macedon.html",
+      "bytes": 148576,
+      "sha256": "a8b62f788a8235b6bbaf81e3fffc3d6cf33ec869aec17bd2463d0b8ecbbf3e6b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/malvern-district-results/",
+      "path": "results/malvern.html",
+      "bytes": 149627,
+      "sha256": "7fd7bcc773b813903034455bd2ba0d5290f78c0dad5dedfceb3c6f9ec022bd0a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melbourne-district-results/",
+      "path": "results/melbourne.html",
+      "bytes": 150377,
+      "sha256": "ad7a8fce3e49b1398aa6d2b8eb57ae72ee7631622f59665f58a818ba2ac331d4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melton-district-results/",
+      "path": "results/melton.html",
+      "bytes": 150573,
+      "sha256": "2a2ff87cdb9a67cc171ccc5d50c605129ae88e132b968dcb6008c034d257ae9d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mildura-district-results/",
+      "path": "results/mildura.html",
+      "bytes": 149645,
+      "sha256": "7691e801e3750a326ffe45521a79aad957d9374542780de8d77a5cedd15fc2f4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mill-park-district-results/",
+      "path": "results/mill-park.html",
+      "bytes": 148301,
+      "sha256": "31aecd9c48a3896c6e3b62aa87a430eea6c77e277dcb33915444fa01d870cf63",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/monbulk-district-results/",
+      "path": "results/monbulk.html",
+      "bytes": 147907,
+      "sha256": "b78a38ef5a000f794936e1b8f290ea8ab74acc19ee85378d194bd678b60d4cb6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mordialloc-district-results/",
+      "path": "results/mordialloc.html",
+      "bytes": 148398,
+      "sha256": "9cc8fe3887060c3d9bbe1e2a63eaff3f807a3c001615c1d946bf80c3e98e9409",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mornington-district-results/",
+      "path": "results/mornington.html",
+      "bytes": 149662,
+      "sha256": "66e14ef337d6175300f98b61e514cd372efd32ce7c853ec381494c5d3782ac19",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/morwell-district-results/",
+      "path": "results/morwell.html",
+      "bytes": 149643,
+      "sha256": "527b05d842850e9a66873e3e038f121f03312c8f91aaf5f6bf0598237ccfef4b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mulgrave-district-results/",
+      "path": "results/mulgrave.html",
+      "bytes": 148286,
+      "sha256": "174364a6e41675b81cd7c8665c6a5a23a8a2d0c985c4719562981494746f02a5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/murray-plains-district-results/",
+      "path": "results/murray-plains.html",
+      "bytes": 149904,
+      "sha256": "457f560a4235b8f84a6ee2c217566dc406d904c417fc05786adf548b17e93860",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narracan-district-results/",
+      "path": "results/narracan.html",
+      "bytes": 149298,
+      "sha256": "061f93ceecccc6ef97e632989cab555c2804cd0e3c461e760290249caa1806ee",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-north-district-results/",
+      "path": "results/narre-warren-north.html",
+      "bytes": 148615,
+      "sha256": "c8439049e9069b691d5183f89d0cc8b5f14cc3d6d27156365537a0f849971081",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-south-district-results/",
+      "path": "results/narre-warren-south.html",
+      "bytes": 148558,
+      "sha256": "85273654d94ff149d061c64654e422cb9360fe742d4633fa1b34af19fd29a1f6",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/nepean-district-results/",
+      "path": "results/nepean.html",
+      "bytes": 150412,
+      "sha256": "69c5b737d2cb592b664ade4193cda77607aa9c55be30548e69b56c0772a7c869",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/niddrie-district-results/",
+      "path": "results/niddrie.html",
+      "bytes": 149297,
+      "sha256": "81c07f188aa67c5c1829db9369d4213c9c7b20a016a547f3aa064cd9f01325f1",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/northcote-district-results/",
+      "path": "results/northcote.html",
+      "bytes": 150770,
+      "sha256": "f02af7803a4912cea46ed05fd353b30d95dceef885fe42c3e0832b6327f1cf24",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/oakleigh-district-results/",
+      "path": "results/oakleigh.html",
+      "bytes": 147599,
+      "sha256": "aff63e8f7e784e7722f74d2f4739090385cea9de1f3b9fe7d2a099fd968e7071",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ovens-valley-district-results/",
+      "path": "results/ovens-valley.html",
+      "bytes": 150493,
+      "sha256": "9bc4b105ab6a1ab45c9fc6534ee31b8b9220bb542548ec704d64e3c34cee770a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pakenham-district-results/",
+      "path": "results/pakenham.html",
+      "bytes": 150702,
+      "sha256": "752d512a0b32cc4c325ca9ccbb6f5c09c75b0380192af437a7ed3d7164c7d284",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pascoe-vale-district-results/",
+      "path": "results/pascoe-vale.html",
+      "bytes": 150843,
+      "sha256": "929ca4acf0d19af75e2aaf0e81e298ce503fbdbe28aa7d76b44910493e914452",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/point-cook-district-results/",
+      "path": "results/point-cook.html",
+      "bytes": 148670,
+      "sha256": "ce1332efe266102cd361a7655ba62b6ee93485f990cd8eda473b69a2b5531f13",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/polwarth-district-results/",
+      "path": "results/polwarth.html",
+      "bytes": 149664,
+      "sha256": "9d97aa9368d8a2e86d3dc7562c4960bb8fcfc13d05cda6ab1985ce9a1f10827e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/prahran-district-results/",
+      "path": "results/prahran.html",
+      "bytes": 151717,
+      "sha256": "fc54bc9bbe715bb55ddf2703b7debaaccab6ba871503cf98af0c406f86250439",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/preston-district-results/",
+      "path": "results/preston.html",
+      "bytes": 151017,
+      "sha256": "9a02bebcb519cc0b5d9900a27947b0e687c5ac23b9d5c7e5990ad786aaf07742",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/richmond-district-results/",
+      "path": "results/richmond.html",
+      "bytes": 150631,
+      "sha256": "f59441a9246fa300b6c1a90ccc000d2c011e9c2830c0a6c89489e8852f5c8752",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ringwood-district-results/",
+      "path": "results/ringwood.html",
+      "bytes": 148848,
+      "sha256": "45880c9804f8f2a4cc8e6bae4c9949849baebf2685870e498981842eb5c66e06",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ripon-district-results/",
+      "path": "results/ripon.html",
+      "bytes": 150946,
+      "sha256": "6986d641bc916eefcc39e9906ee3d23faea1a59bf139c54463556b0af77ae5c4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/rowville-district-results/",
+      "path": "results/rowville.html",
+      "bytes": 147964,
+      "sha256": "a88d9b30475d13c1edbf3d42aee9eff69ce004ddc37f0f5b41463958480df19e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sandringham-district-results/",
+      "path": "results/sandringham.html",
+      "bytes": 147312,
+      "sha256": "278e176bd0c4e65111245d8f543d05ae9c60ef332875d3a333c2f2ed7b846602",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/shepparton-district-results/",
+      "path": "results/shepparton.html",
+      "bytes": 150380,
+      "sha256": "81e6f80856c641b2e9ed66b6be23a65447f64cf063d33666b3c1fb42363b51a5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-barwon-district-results/",
+      "path": "results/south-barwon.html",
+      "bytes": 148350,
+      "sha256": "d8feb034d13aeffb9d331f14d0c33349630bdac0c1ddae809fdf3791d45cc86f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-west-coast-district-results/",
+      "path": "results/south-west-coast.html",
+      "bytes": 149475,
+      "sha256": "39baff0c8b95d553f03ac69762cc70ae3342ead586528cc22bc87322def3a26e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/st-albans-district-results/",
+      "path": "results/st-albans.html",
+      "bytes": 148657,
+      "sha256": "d464cc7ba3bc7df932f0c17ff06dfcc0518f07a85c8af4af0c135bf1cca04409",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sunbury-district-results/",
+      "path": "results/sunbury.html",
+      "bytes": 150611,
+      "sha256": "c4eee99991db86cce91cf3e26bcb8f944d0e84878fb15925066feb8e9627dad8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sydenham-district-results/",
+      "path": "results/sydenham.html",
+      "bytes": 149650,
+      "sha256": "e796232b017f75b14beb396510275933862ae1967dc76720d2917bdc695d903c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/tarneit-district-results/",
+      "path": "results/tarneit.html",
+      "bytes": 149656,
+      "sha256": "ad20b305e884534874243ec0183a2ba09795b1bda5a3327f2dd8d0bf2c16a3c5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/thomastown-district-results/",
+      "path": "results/thomastown.html",
+      "bytes": 147659,
+      "sha256": "80d077b84e8a265a26561740970ac132ed41c91231a07f2e72c6a617f20400ac",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/warrandyte-district-results/",
+      "path": "results/warrandyte.html",
+      "bytes": 147658,
+      "sha256": "0504657a3058d465cff3c3dd7bfad4b12ad02ecb211681e6e2de31670cdf2d3e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/wendouree-district-results/",
+      "path": "results/wendouree.html",
+      "bytes": 147961,
+      "sha256": "d54fa08161a3afa8813ff2c7eadb3bb97d254151e2bc620689d6b4f44dddf07b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/werribee-district-results/",
+      "path": "results/werribee.html",
+      "bytes": 148944,
+      "sha256": "242f0c01dc4a01bab08336b0b93b63a397d997aac2b8f9c7da40da4dbfe5543e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/williamstown-district-results/",
+      "path": "results/williamstown.html",
+      "bytes": 151866,
+      "sha256": "831b8d6ccd6504e9103da81900148f4214133f451b699f0f4a79cdd76a918639",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/yan-yean-district-results/",
+      "path": "results/yan-yean.html",
+      "bytes": 148301,
+      "sha256": "9f71c0c7a1b2ce230779414c337268316d78bdfd0eeae123a0241ac44fd609eb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Eastern+Victoria+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Eastern+Victoria+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=North-Eastern+Metropolitan+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=North-Eastern+Metropolitan+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Metropolitan+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Metropolitan+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Victoria+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Northern+Victoria+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=South-Eastern+Metropolitan+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=South-Eastern+Metropolitan+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Southern+Metropolitan+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Southern+Metropolitan+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Metropolitan+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Metropolitan+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Victoria+Region-Results+by+Voting+Centre.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/api/sitecore/Downloads/DownloadXls?fileName=Western+Victoria+Region-Votes+Received.xls&contextItemId=%7B5A3B3705-8EE1-42FB-8C8C-AF3D6479EF60%7D",
+      "unavailable": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/albert-park-district-results/Albert-Park-District-results-by-voting-centre",
+      "path": "voting-centre/albert-park.html",
+      "bytes": 204552,
+      "sha256": "fef3fa89e33ea76196b3a0ac73ada0163bae355625a3dc41239fccad67e45c22",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ashwood-district-results/Ashwood-District-results-by-voting-centre",
+      "path": "voting-centre/ashwood.html",
+      "bytes": 206940,
+      "sha256": "4321b9aada224570ad8d94610e050f7fd4524f6f63075434e6787a564a9a1d7b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bass-district-results/Bass-District-results-by-voting-centre",
+      "path": "voting-centre/bass.html",
+      "bytes": 205650,
+      "sha256": "bd8f21519a516a611ff8503bf9223e899f3793b53f81aeed4b15b4ecf3a94ee0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bayswater-district-results/Bayswater-District-results-by-voting-centre",
+      "path": "voting-centre/bayswater.html",
+      "bytes": 208411,
+      "sha256": "9e47f4374fb0d219d6e48b15e938c02c84b98ecdc1140923733ae6adf1a086c3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bellarine-district-results/Bellarine-District-results-by-voting-centre",
+      "path": "voting-centre/bellarine.html",
+      "bytes": 204794,
+      "sha256": "cf175b4bfd62d5f4d458e8b9b6c99c05881c06da7811af19cee2b98c33438e58",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/benambra-district-results/Benambra-District-results-by-voting-centre",
+      "path": "voting-centre/benambra.html",
+      "bytes": 224140,
+      "sha256": "a50ef8035b799ab3b09498f032045beac2818a7bfc1fe467fa320c3a88a94ba9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-east-district-results/Bendigo-East-District-results-by-voting-centre",
+      "path": "voting-centre/bendigo-east.html",
+      "bytes": 234034,
+      "sha256": "6ed9d78ed0142bbb4125c915a5c752a5741cdba54087cd876647e558a6b28b40",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bendigo-west-district-results/Bendigo-West-District-results-by-voting-centre",
+      "path": "voting-centre/bendigo-west.html",
+      "bytes": 211253,
+      "sha256": "1e6f1db8af592a032eb824e7166038a1b2c559f7c1fb0ba0e7e8dde436926bc3",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bentleigh-district-results/Bentleigh-District-results-by-voting-centre",
+      "path": "voting-centre/bentleigh.html",
+      "bytes": 201549,
+      "sha256": "a7802c37a91b81a1cd1c8a7f1334f8bb9d5cbbd93ed1f8474c51d40ed330e9b2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/berwick-district-results/Berwick-District-results-by-voting-centre",
+      "path": "voting-centre/berwick.html",
+      "bytes": 216376,
+      "sha256": "1c5a3e19241b8febf43025b383fdadb6fdbba6ab2f28c878651e41f3a662045a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/box-hill-district-results/Box-Hill-District-results-by-voting-centre",
+      "path": "voting-centre/box-hill.html",
+      "bytes": 215824,
+      "sha256": "13a81f8feea5d1819d57aa6592a5c58215f500d5208434e12748d69ad096c54c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brighton-district-results/Brighton-District-results-by-voting-centre",
+      "path": "voting-centre/brighton.html",
+      "bytes": 204966,
+      "sha256": "2398436bcfdc491cce5224df33b48ff1784c60f4ca4c2b5ad5e7e1cee28e79a9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/broadmeadows-district-results/Broadmeadows-District-results-by-voting-centre",
+      "path": "voting-centre/broadmeadows.html",
+      "bytes": 216093,
+      "sha256": "dce3e48133b7bf0b60380f111c7ac8805d87c0c768480b60f9b3e91610618250",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/brunswick-district-results/Brunswick-District-results-by-voting-centre",
+      "path": "voting-centre/brunswick.html",
+      "bytes": 212222,
+      "sha256": "df349755e4d014277ede7bf25ba67fc646a8f0653c18e56fe3a64204c321fff8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bulleen-district-results/Bulleen-District-results-by-voting-centre",
+      "path": "voting-centre/bulleen.html",
+      "bytes": 211412,
+      "sha256": "e2bd76c8aed36412b8303839fac3d508f02597dd5851f6f6513e1ca58b363761",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/bundoora-district-results/Bundoora-District-results-by-voting-centre",
+      "path": "voting-centre/bundoora.html",
+      "bytes": 209642,
+      "sha256": "5e506ca98c077c967db58589e59f2317765a832a02e0b7fa285879ea64537b8c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/carrum-district-results/Carrum-District-results-by-voting-centre",
+      "path": "voting-centre/carrum.html",
+      "bytes": 208621,
+      "sha256": "9777ea2b73291d12dd858e384352b222521f588ec47040510fa5866b37344b6d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/caulfield-district-results/Caulfield-District-results-by-voting-centre",
+      "path": "voting-centre/caulfield.html",
+      "bytes": 204451,
+      "sha256": "0c50aa10fa78d8ed7b6135a0531dcbea154993694fe09ac4476b3d0208cb9141",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/clarinda-district-results/Clarinda-District-results-by-voting-centre",
+      "path": "voting-centre/clarinda.html",
+      "bytes": 214390,
+      "sha256": "12fe22f8509c10bbc593b091ce7c34953faf604bae991221671a99acfa9f32bd",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/cranbourne-district-results/Cranbourne-District-results-by-voting-centre",
+      "path": "voting-centre/cranbourne.html",
+      "bytes": 205139,
+      "sha256": "6803aa18b9a116d386fcb6c579f3bfc80c3ecd599ddc2d7d1dd1f9f76af20485",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/croydon-district-results/Croydon-District-results-by-voting-centre",
+      "path": "voting-centre/croydon.html",
+      "bytes": 215861,
+      "sha256": "5276ebf9ef9e493ec4f7921d25de0656cebf4960f163829ca1b8398b4f1f0f09",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/dandenong-district-results/Dandenong-District-results-by-voting-centre",
+      "path": "voting-centre/dandenong.html",
+      "bytes": 217732,
+      "sha256": "5112f9c39ad85fa9741d4e8e37631fa81a2efbe6111ec28acf2941dc09386ab2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eildon-district-results/Eildon-District-results-by-voting-centre",
+      "path": "voting-centre/eildon.html",
+      "bytes": 246404,
+      "sha256": "bf31b4843452fd2925a86147a38c261269a074f3b217ef86fed26126d7727993",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eltham-district-results/Eltham-District-results-by-voting-centre",
+      "path": "voting-centre/eltham.html",
+      "bytes": 204464,
+      "sha256": "30079a0ba4466d6e7f5f352cdd4e64e8fd525071b204730442989ff745439ac7",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/essendon-district-results/Essendon-District-results-by-voting-centre",
+      "path": "voting-centre/essendon.html",
+      "bytes": 203193,
+      "sha256": "8b11bc292b5f79857195d5e27e117bab3b2227eb02cd5a0a029d0d93096caf79",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/eureka-district-results/Eureka-District-results-by-voting-centre",
+      "path": "voting-centre/eureka.html",
+      "bytes": 235887,
+      "sha256": "52e699601005091d2033136a14712c507747bf104855c87827ebc25871c40625",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/euroa-district-results/Euroa-District-results-by-voting-centre",
+      "path": "voting-centre/euroa.html",
+      "bytes": 227409,
+      "sha256": "f24ea144e55ade54f4ba94add2795b86422b019448ee087413f34bcc61887cca",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/evelyn-district-results/Evelyn-District-results-by-voting-centre",
+      "path": "voting-centre/evelyn.html",
+      "bytes": 211093,
+      "sha256": "d9d975cc002914ed431e3470308f38baa25f5200ac490dd0664a380b2c069264",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/footscray-district-results/Footscray-District-results-by-voting-centre",
+      "path": "voting-centre/footscray.html",
+      "bytes": 246335,
+      "sha256": "3b8335222bff9c840c573d6fb85d5528d072ba0d991ad677555fb72845abd324",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/frankston-district-results/Frankston-District-results-by-voting-centre",
+      "path": "voting-centre/frankston.html",
+      "bytes": 222224,
+      "sha256": "a654a503c047aa27f6d54b68b06b849d78d25410de7292f08eb822297baee74b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/geelong-district-results/Geelong-District-results-by-voting-centre",
+      "path": "voting-centre/geelong.html",
+      "bytes": 223006,
+      "sha256": "aca78958be01924649c348aaa62223d1a26e11bf60f92d96e9c5a767ecaa5327",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-east-district-results/Gippsland-East-District-results-by-voting-centre",
+      "path": "voting-centre/gippsland-east.html",
+      "bytes": 230973,
+      "sha256": "fefc94c16089f53d7102371cad4ea5f92af80f11ef3f8a18c1e1101b5cbaa1d8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/gippsland-south-district-results/Gippsland-South-District-results-by-voting-centre",
+      "path": "voting-centre/gippsland-south.html",
+      "bytes": 239210,
+      "sha256": "de0073d89a09810f592880005c0280fe1d82f74b7f8b3ac49f5a17794d9d14b5",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/glen-waverley-district-results/Glen-Waverley-District-results-by-voting-centre",
+      "path": "voting-centre/glen-waverley.html",
+      "bytes": 209514,
+      "sha256": "68516a4976a95175aa322fd4c53d409565ce727e4c182139bad588ec73ac312c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/greenvale-district-results/Greenvale-District-results-by-voting-centre",
+      "path": "voting-centre/greenvale.html",
+      "bytes": 213897,
+      "sha256": "932e5f422deea484a14f343cf12fa892b9c665f128c6cb5e55c902167d9a77f2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hastings-district-results/Hastings-District-results-by-voting-centre",
+      "path": "voting-centre/hastings.html",
+      "bytes": 199259,
+      "sha256": "354242b27ec15e2a7f2c18ea05aad84c860e352134460908abeca148d13c0ce0",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/hawthorn-district-results/Hawthorn-District-results-by-voting-centre",
+      "path": "voting-centre/hawthorn.html",
+      "bytes": 204178,
+      "sha256": "61004d9f76b88f40cd71385862e588ede2e855c2e42c09057d7a56f4289ea05c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ivanhoe-district-results/Ivanhoe-District-results-by-voting-centre",
+      "path": "voting-centre/ivanhoe.html",
+      "bytes": 203112,
+      "sha256": "3e4c1e267c3e56af8a79fb6a1f5697239a744618ddbe47d722e6503df1f0b6bf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kalkallo-district-results/Kalkallo-District-results-by-voting-centre",
+      "path": "voting-centre/kalkallo.html",
+      "bytes": 212299,
+      "sha256": "43477f8f38ee04a0041d513ad5ff950c0a0b162cc508c21388d99cf91ab556cf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kew-district-results/Kew-District-results-by-voting-centre",
+      "path": "voting-centre/kew.html",
+      "bytes": 224190,
+      "sha256": "3f25b9f61da3500766d13e025fcf0f41e511f45c51601f28cc4504d1009c8e79",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/kororoit-district-results/Kororoit-District-results-by-voting-centre",
+      "path": "voting-centre/kororoit.html",
+      "bytes": 214472,
+      "sha256": "e693ca962be46603813aee042e51f35f2bdb0aac9b67480cc6f9daa540e2841f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lara-district-results/Lara-District-results-by-voting-centre",
+      "path": "voting-centre/lara.html",
+      "bytes": 213936,
+      "sha256": "2cd2c5821b2a2051a60c9f0af7bb82169c141aaea8c05846353d19bc377bf791",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/laverton-district-results/Laverton-District-results-by-voting-centre",
+      "path": "voting-centre/laverton.html",
+      "bytes": 214443,
+      "sha256": "5515731ecc8aa3032a0d587f3f64045e52f69e54e431451bcb866b977d112e5c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/lowan-district-results/Lowan-District-results-by-voting-centre",
+      "path": "voting-centre/lowan.html",
+      "bytes": 267844,
+      "sha256": "a5e696a3f27d4ebea00cc04fd9d59168a280087622f23db00232c0d468fa8b74",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/macedon-district-results/Macedon-District-results-by-voting-centre",
+      "path": "voting-centre/macedon.html",
+      "bytes": 226096,
+      "sha256": "6287184953c4f371ee676e7cbf95f1ac0bfe40566059840571c062ba35022a0d",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/malvern-district-results/Malvern-District-results-by-voting-centre",
+      "path": "voting-centre/malvern.html",
+      "bytes": 197746,
+      "sha256": "5fb93353a3e1b4fa6f28ace827b319f5d11689687d9cd4dcb01874ee48e56e61",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melbourne-district-results/Melbourne-District-results-by-voting-centre",
+      "path": "voting-centre/melbourne.html",
+      "bytes": 214509,
+      "sha256": "5e314173671240eef93bfc41bc4575780d4c2e4364f1cde97082d189a6ae5f26",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/melton-district-results/Melton-District-results-by-voting-centre",
+      "path": "voting-centre/melton.html",
+      "bytes": 214617,
+      "sha256": "f533a3c36e3d4337c39abab2a9f8966d979e65bd2931dd97dfd750f08e647e94",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mildura-district-results/Mildura-District-results-by-voting-centre",
+      "path": "voting-centre/mildura.html",
+      "bytes": 227412,
+      "sha256": "898883657f5008b5d63a3827a953c6118f65994c5ba9b6278c68f6a11858a88a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mill-park-district-results/Mill-Park-District-results-by-voting-centre",
+      "path": "voting-centre/mill-park.html",
+      "bytes": 201400,
+      "sha256": "4c3bab3a747d75624beface1040fd4cc36f826e6b5ad6e29b0fe424b68e090de",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/monbulk-district-results/Monbulk-District-results-by-voting-centre",
+      "path": "voting-centre/monbulk.html",
+      "bytes": 211099,
+      "sha256": "83569da2114548dbe8d82106372272487cde73506161c07c01062c8a8c287c24",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mordialloc-district-results/Mordialloc-District-results-by-voting-centre",
+      "path": "voting-centre/mordialloc.html",
+      "bytes": 209349,
+      "sha256": "97f15a76d618737853b2b4f2e29f5e27b51d02be576c210c58919e52b2ad617e",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mornington-district-results/Mornington-District-results-by-voting-centre",
+      "path": "voting-centre/mornington.html",
+      "bytes": 192883,
+      "sha256": "1c7e5bf4c5fbab7c2b571c53c3d956c72e67ec7baf10764a9753ae5e0008eb02",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/morwell-district-results/Morwell-District-results-by-voting-centre",
+      "path": "voting-centre/morwell.html",
+      "bytes": 206062,
+      "sha256": "386f8f24a12f6a45d75e623d4e5653c9c2fd41e431ca6a1a29140f343f3d5166",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/mulgrave-district-results/Mulgrave-District-results-by-voting-centre",
+      "path": "voting-centre/mulgrave.html",
+      "bytes": 212217,
+      "sha256": "6bd8caa26cb5b6db2355c7f2f88fd9c2182360971b7697e943b988f9641dc426",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/murray-plains-district-results/Murray-Plains-District-results-by-voting-centre",
+      "path": "voting-centre/murray-plains.html",
+      "bytes": 230848,
+      "sha256": "1dcc67bb4563401262f3ec044cb6cbd552f33badf56145b8efa4bf84672a41f8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narracan-district-results/Narracan-District-results-by-voting-centre",
+      "path": "voting-centre/narracan.html",
+      "bytes": 217907,
+      "sha256": "c66c87afa6dd94efb79be174e5b4c9a60c8f61842969c5bcd0b5de8e54396da9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-north-district-results/Narre-Warren-North-District-results-by-voting-centre",
+      "path": "voting-centre/narre-warren-north.html",
+      "bytes": 207170,
+      "sha256": "2643577fdb9d17eadd9dac70497ad7c3d4bc7a97362d992d1d86b43c0f0a6064",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/narre-warren-south-district-results/Narre-Warren-South-District-results-by-voting-centre",
+      "path": "voting-centre/narre-warren-south.html",
+      "bytes": 210750,
+      "sha256": "2109776677a12df4fe6f748335f241cfb0efbfee03ae9739c0b223f9e9912098",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/nepean-district-results/Nepean-District-results-by-voting-centre",
+      "path": "voting-centre/nepean.html",
+      "bytes": 202526,
+      "sha256": "883092d7ec99f7f1cbf82abd9ffa2858c5f51addf8808a5122cfb87c4825f76a",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/niddrie-district-results/Niddrie-District-results-by-voting-centre",
+      "path": "voting-centre/niddrie.html",
+      "bytes": 225979,
+      "sha256": "6c40ff25c2c054a6488adf98e039d9fa45a3b45aed1f296e9637b89908bd42b9",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/northcote-district-results/Northcote-District-results-by-voting-centre",
+      "path": "voting-centre/northcote.html",
+      "bytes": 224519,
+      "sha256": "d5df6371ea76eb9e96d4ef09ca15c63475339d7863e9980363dea80ee0751bef",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/oakleigh-district-results/Oakleigh-District-results-by-voting-centre",
+      "path": "voting-centre/oakleigh.html",
+      "bytes": 209028,
+      "sha256": "2ae728a70c531c0cac03a12a6f896061668c44e57f364b557a154827903c2fbd",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ovens-valley-district-results/Ovens-Valley-District-results-by-voting-centre",
+      "path": "voting-centre/ovens-valley.html",
+      "bytes": 241825,
+      "sha256": "46dd008d9873e7de5b920c6e66417acb6c7661339e5607f810f5d01235707fe2",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pakenham-district-results/Pakenham-District-results-by-voting-centre",
+      "path": "voting-centre/pakenham.html",
+      "bytes": 215899,
+      "sha256": "3d952193d28c6dc242a6431d9a9d1bc549601cd1600b21e345dd1d36e91fb95b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/pascoe-vale-district-results/Pascoe-Vale-District-results-by-voting-centre",
+      "path": "voting-centre/pascoe-vale.html",
+      "bytes": 228771,
+      "sha256": "3d498680dcb84e5c2995cf4900efe3dc2bcdc2f6294af253d95a7a15982b0064",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/point-cook-district-results/Point-Cook-District-results-by-voting-centre",
+      "path": "voting-centre/point-cook.html",
+      "bytes": 204687,
+      "sha256": "e87be8207637243ff2f84db1fa483c5a3c0028226529c171bffd6f10ca293215",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/polwarth-district-results/Polwarth-District-results-by-voting-centre",
+      "path": "voting-centre/polwarth.html",
+      "bytes": 224240,
+      "sha256": "0c0921541dac7c4e59d30c1575c5ce3d79492c06a9d4568265d7b10b42b9584f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/prahran-district-results/Prahran-District-results-by-voting-centre",
+      "path": "voting-centre/prahran.html",
+      "bytes": 242671,
+      "sha256": "5adc237d482ff0b74b0ecf8e5daf6cebf3eacff77d1ce9f4e7bba3579590e57b",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/preston-district-results/Preston-District-results-by-voting-centre",
+      "path": "voting-centre/preston.html",
+      "bytes": 228305,
+      "sha256": "c5a67d0e8d902321ab43d7af174dc9283be7656c243e912c3e807c4ff9005d3f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/richmond-district-results/Richmond-District-results-by-voting-centre",
+      "path": "voting-centre/richmond.html",
+      "bytes": 212460,
+      "sha256": "86c08ba82b05a787f3d2dd8b01ca592061359f18855f009ccd73c7ab2b512b90",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ringwood-district-results/Ringwood-District-results-by-voting-centre",
+      "path": "voting-centre/ringwood.html",
+      "bytes": 230113,
+      "sha256": "935dde31d2b2a3882c023deead5fe6249e4b33eee016ffc10a707fef7d1b7c4c",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/ripon-district-results/Ripon-District-results-by-voting-centre",
+      "path": "voting-centre/ripon.html",
+      "bytes": 282319,
+      "sha256": "4f21a822ec67f543e29adac945ee30dd2cf6cd58bbf1a33aaea26edf44826fed",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/rowville-district-results/Rowville-District-results-by-voting-centre",
+      "path": "voting-centre/rowville.html",
+      "bytes": 199494,
+      "sha256": "00bd7c3d38598a67d08abd3fd71fbb8893f240a3ff682bb24f1db9b53d241ed4",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sandringham-district-results/Sandringham-District-results-by-voting-centre",
+      "path": "voting-centre/sandringham.html",
+      "bytes": 191250,
+      "sha256": "1daa55f321d3b920f83196ab048db5646f9cceb2160597a142b8d1ce53b7bea8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/shepparton-district-results/Shepparton-District-results-by-voting-centre",
+      "path": "voting-centre/shepparton.html",
+      "bytes": 237821,
+      "sha256": "e954a9d50ece6a7942c91a92c7cd5ad3e9af717cce40a7b2953a6009b70ec140",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-barwon-district-results/South-Barwon-District-results-by-voting-centre",
+      "path": "voting-centre/south-barwon.html",
+      "bytes": 217777,
+      "sha256": "83100758053dcf89d2b1b3eb521440cbcfcaca4983b520602492370488b1d8ec",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/south-west-coast-district-results/South-West-Coast-District-results-by-voting-centre",
+      "path": "voting-centre/south-west-coast.html",
+      "bytes": 219636,
+      "sha256": "d7bb478118e76b2fb5d23988120eef726e7472a741b82c43e0810a60a83ce4d8",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/st-albans-district-results/St-Albans-District-results-by-voting-centre",
+      "path": "voting-centre/st-albans.html",
+      "bytes": 204615,
+      "sha256": "33d8597fdab34a40f3b763a175193ec95fdd73127d6d32101c12ae1e01053000",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sunbury-district-results/Sunbury-District-results-by-voting-centre",
+      "path": "voting-centre/sunbury.html",
+      "bytes": 219199,
+      "sha256": "a0893b2ac1ff54744ff1afd9ab9cda63db37595452491228e603932327cd3d6f",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/sydenham-district-results/Sydenham-District-results-by-voting-centre",
+      "path": "voting-centre/sydenham.html",
+      "bytes": 229471,
+      "sha256": "28f6d05fe1fccacea4f3939b848d885280a2d3cb1937102c60e00d7793fe0c23",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/tarneit-district-results/Tarneit-District-results-by-voting-centre",
+      "path": "voting-centre/tarneit.html",
+      "bytes": 229139,
+      "sha256": "12ae63203497a470c6c010b8a641dcd9634bfbac7a3a4aff25bb6664195b8883",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/thomastown-district-results/Thomastown-District-results-by-voting-centre",
+      "path": "voting-centre/thomastown.html",
+      "bytes": 194093,
+      "sha256": "a6559be52a1de460776969ced63009ab5e41905ef1fbf929c02e44ea9e56d1ba",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/warrandyte-district-results/Warrandyte-District-results-by-voting-centre",
+      "path": "voting-centre/warrandyte.html",
+      "bytes": 207556,
+      "sha256": "57c878f7295a94bb0fca6622c6d8c1d8fbfb7b265ab49e65d939f686c12cffaf",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/wendouree-district-results/Wendouree-District-results-by-voting-centre",
+      "path": "voting-centre/wendouree.html",
+      "bytes": 202115,
+      "sha256": "2a157ea2c1a2c64f4d701a24029dfc966dde154dd85d291045d8e92918ae7c79",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/werribee-district-results/Werribee-District-results-by-voting-centre",
+      "path": "voting-centre/werribee.html",
+      "bytes": 218101,
+      "sha256": "2e2a45a86907165c45f13dd5257e75633ba8303d141dbabfab5125bffc5492eb",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/williamstown-district-results/Williamstown-District-results-by-voting-centre",
+      "path": "voting-centre/williamstown.html",
+      "bytes": 218463,
+      "sha256": "bbd882e22df291363535d49152588330685e2a3816e6bec3beb56fb2d3816148",
+      "cached": true
+    },
+    {
+      "url": "https://www.vec.vic.gov.au/results/2026-results/district-election-page/results-by-district/yan-yean-district-results/Yan-Yean-District-results-by-voting-centre",
+      "path": "voting-centre/yan-yean.html",
+      "bytes": 211471,
+      "sha256": "244635874085fbe51204ef4764b8675d8c1621072e3b21945ad6ed472ef61625",
+      "cached": true
+    },
+    {
+      "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=open-data-platform%3Astate_assembly_2022&outputFormat=application%2Fjson",
+      "path": "n-vic26.geojson",
+      "bytes": 26563777,
+      "sha256": "df2a64adb0546b6a72b7f66de6c5e0879cf99c686efa9ed674db904b221dd979",
+      "cached": true
+    }
+  ]
+}
