@@ -115,7 +115,7 @@ try {
     const expectedH1Top = actual.navBottom + Math.min(40, Math.max(8, height * 0.024));
     assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
     assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
-    assert.equal(actual.subtitle.text, "This page doesn't exist", `${width}px: the requested smaller subtitle`);
+    assert.equal(actual.subtitle.text, "Kick back. This page doesn’t exist, except to the extent that it does.", `${width}px: the requested smaller subtitle`);
     assert.equal(actual.subtitle.fontStyle, "normal", `${width}px: the subtitle is roman rather than italic`);
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);

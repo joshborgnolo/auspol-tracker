@@ -4196,7 +4196,7 @@
    "quote": "Nov 2024 report and Apr 2025 campaign snapshot both: online panel with quotas; rim weighting on age, gender, education, religion and location (spanning inference, no report for this wave)"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "start",
    "value": "2024-10-29",
@@ -4204,7 +4204,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "sample",
    "value": "4909",
@@ -4212,7 +4212,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "mode",
    "value": "Online",
@@ -4220,7 +4220,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "sampling",
    "value": "Quota sample from an online panel",
@@ -4228,7 +4228,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "method_url",
    "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/12/Accent-RedBridge-MRP-Australias-political-landscape-Spring-2024.pdf",
@@ -4236,7 +4236,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "base",
    "value": "D+L",
@@ -4244,7 +4244,7 @@
    "quote": "MRP: nationally representative sample of 4,909 Australian voters, fieldwork Tuesday 29 October to Wednesday 20 November, recruited over online panel using quotas; undecided asked a leaner, 'do not know' not in published results"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "published",
    "value": "2024-12-07",

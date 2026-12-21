@@ -47,8 +47,14 @@ assert.deepEqual(at("2024-11-13").firmness, {
 });
 assert.equal(at("2024-11-13").sample, 2011);
 assert.equal(at("2024-11-13").sampleEff, 1538);
-assert.equal(D.cyclePolls["2025"].find((p) => p.date === "2024-11-20").firmness, undefined,
-  "the unmatched later restatement is not attached to the MRP-era row");
+const mrp2024 = D.cyclePolls["2025"].find((p) => p.date === "2024-11-20");
+assert.equal(mrp2024.firm, "RedBridge/Accent (MRP)", "the Accent MRP is not a regular RedBridge Group wave");
+assert.equal(mrp2024.firmness, undefined, "the unmatched later restatement is not attached to the MRP-era row");
+const mrpOut = JSON.parse(readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"))["2022"].polls.find((p) => p.date === "2024-11-20");
+assert.equal(mrpOut.firm, "RedBridge/Accent (MRP)");
+assert.equal(mrpOut.dateStart, "2024-10-29");
+assert.equal(mrpOut.sample, 4909);
+assert.equal(mrpOut.sampleBase, "D+L");
 for (const [date, first, other, dateStart, sample] of [
   ["2025-02-07", 7, 11, "2025-02-03", 1013],
   ["2025-03-11", 7, 12, "2025-03-03", 2007],

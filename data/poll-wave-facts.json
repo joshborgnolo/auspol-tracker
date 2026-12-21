@@ -24411,48 +24411,6 @@
     },
     {
       "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "base",
-      "value": "D+L"
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "method_url",
-      "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/12/Accent-RedBridge-MRP-Australias-political-landscape-Spring-2024.pdf"
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "mode",
-      "value": "Online"
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "published",
-      "value": "2024-12-07"
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "sample",
-      "value": 4909
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "sampling",
-      "value": "Quota sample from an online panel"
-    },
-    {
-      "house": "RedBridge Group",
-      "end": "2024-11-20",
-      "field": "start",
-      "value": "2024-10-29"
-    },
-    {
-      "house": "RedBridge Group",
       "end": "2025-02-07",
       "field": "sampling",
       "value": "Quota sample from an online panel"
@@ -24594,6 +24552,48 @@
       "end": "2025-04-29",
       "field": "published",
       "value": "2025-04-30"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "base",
+      "value": "D+L"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "method_url",
+      "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/12/Accent-RedBridge-MRP-Australias-political-landscape-Spring-2024.pdf"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "published",
+      "value": "2024-12-07"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "sample",
+      "value": 4909
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "sampling",
+      "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "start",
+      "value": "2024-10-29"
     },
     {
       "house": "Resolve",
