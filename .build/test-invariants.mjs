@@ -361,7 +361,7 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   // DemosAU confirmed that every MRP includes its regular-poll responses.
   // November 2025 pins the former date-containment loophole: no regular
   // DemosAU wave sits inside its fieldwork window, but respondents still recur.
-  const why = "This model’s fieldwork dates span those of DemosAU’s regular polls, which already count. DemosAU has said its regular polls’ respondents are included in its MRPs, so it stays out of all aggregates to avoid double-counting them.";
+  const why = "DemosAU has confirmed that its regular polls’ respondents are included in its MRPs, so its MRPs stay out of all aggregates to avoid double-counting the same people.";
   const excluded = A.individualPolls.filter((p) => p.pollster === "DemosAU (MRP)");
   assert.ok(excluded.some((p) => p.released === "2025-11-11"), "November 2025 is present as the no-contained-wave fixture");
   for (const dm of excluded) {

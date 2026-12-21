@@ -529,10 +529,10 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed – wholly or partly – according to respondent-allocated preference flows", "the wide published subtitle names both rivals and respondent-allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows", "the wide published subtitle names both rivals and respondent-allocated flows");
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   await page.click("#rival");

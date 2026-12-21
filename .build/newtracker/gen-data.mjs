@@ -252,7 +252,7 @@ const NO_AGG_NOTE = {
 };
 const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ? NO_AGG_ROW_NOTE[p.noAgg] : undefined)
   || (reusesWaves(p) ? (p.pollster === "DemosAU (MRP)"
-    ? "This model\u2019s fieldwork dates span those of DemosAU\u2019s regular polls, which already count. DemosAU has said its regular polls\u2019 respondents are included in its MRPs, so it stays out of all aggregates to avoid double-counting them."
+    ? "DemosAU has confirmed that its regular polls\u2019 respondents are included in its MRPs, so its MRPs stay out of all aggregates to avoid double-counting the same people."
     : "This model\u2019s fieldwork dates span those of " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s regular polls, which already count. " + p.pollster.replace(/ \(MRP\)$/, "") + " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting.") : undefined);
 const ppm = D.ppm;
 /* Leader satisfaction the fallback filed (D.fallbackApproval) joins the
