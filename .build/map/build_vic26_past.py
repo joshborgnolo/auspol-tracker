@@ -24,10 +24,12 @@ def main():
         primary_formal = sum(previous_votes.values())
         current_formal = sum(c[4] for c in district["c"])
         names = set(c[0] for c in old["c"])
-        district["h"] = []
-        # History rows record the final pair's Labor share and declared winner.
+        # History rows are [year, Labor 2PP share, winner's party, winner's name].
+        winner = next(c for c in old["c"] if c[6])
+        labor_tpp = None
         if old.get("tpp"):
-            district["h"] = [[2022, old["tpp"][0], old["tpp"][1], next(c for c in old["c"] if c[6])]]
+            labor_tpp = round(1000 * old["tpp"][0] / sum(old["tpp"][:2])) / 10
+        district["h"] = [[2022, labor_tpp, winner[1], winner[0]]]
         for candidate in district["c"]:
             if candidate[0] in names and primary_formal and current_formal:
                 # c[5] is a primary-share change in points, comparing each

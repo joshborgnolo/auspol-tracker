@@ -8,7 +8,7 @@ import puppeteer from "puppeteer-core";
 
 const root = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
-const res = read("map/data/res-vic26.json"), sen = read("map/data/senate-vic26.json");
+const res = read("map/data/res-vic26.json"), sen = read("map/data/senate-vic26.json"), prior = read("map/data/res-vic22.json");
 assert.equal(res.divs.length, 88);
 assert.equal(res.prev, 2022);
 assert.deepEqual(res.agg.VIC.seats, { ALP: 3, GRN: 9, LIB: 63, NAT: 11, ONP: 2 });
@@ -19,10 +19,18 @@ assert.equal(res.agg.VIC.pformal, 3665035);
 assert.equal(res.booths.id.length, 1852);
 assert.ok(res.divs.every((d) => d.c.every((r) => r.length === 8 && r.every((v) => v !== null))));
 assert.ok(res.divs.every((d) => Array.isArray(d.h)), "every district carries a history array");
+const priorByName = new Map(prior.divs.map((d) => [d.n, d]));
 for (const district of res.divs) {
   assert.equal(district.demo && district.seifa != null, true, `${district.n}: census stores joined`);
   assert.equal(district.lp?.length ?? null, 2, `${district.n}: a WFS boundary label anchor`);
+  const old = priorByName.get(district.n), winner = old.c.find((c) => c[6]);
+  assert.equal(district.h.length, 1, `${district.n}: one previous-election history row`);
+  assert.equal(district.h[0].length, 4, `${district.n}: history row has year, Labor 2PP, party and member`);
+  assert.deepEqual([district.h[0][0], district.h[0][2], district.h[0][3]], [2022, winner[1], winner[0]], `${district.n}: the declared 2022 winner joins the history schema`);
+  if (old.tpp) assert.ok(Math.abs(district.h[0][1] - 100 * old.tpp[0] / (old.tpp[0] + old.tpp[1])) <= 0.050001, `${district.n}: Labor's 2022 2PP is a rounded share, not a vote total`);
+  else assert.equal(district.h[0][1], null, `${district.n}: no invented Labor 2PP where 2022 had no such count`);
 }
+assert.deepEqual(res.divs.find((d) => d.n === "Ripon").h, [[2022, 53, "ALP", "Martha Haylett"]]);
 const tally = {};
 for (const senator of sen.senators) {
   assert.equal(senator.st, "VIC");
@@ -96,6 +104,16 @@ try {
   assert.equal(assembly.count, 88);
   assert.deepEqual(assembly.seats, res.agg.VIC.seats);
   assert.match(assembly.story, /Jess Wilson|Liberal/);
+  await page.evaluate(() => {
+    __map.setLens("winner");
+    __map.goDiv(__map.Y.vic26.divs.findIndex((d) => d.n === "Ripon"), { fly: false });
+  });
+  await page.waitForFunction(() => document.querySelector("#story").textContent.includes("Megan Read"), { timeout: 15000 });
+  const riponStory = await page.$eval("#story", (e) => e.textContent);
+  assert.match(riponStory, /Megan Read won Ripon from Labor\./);
+  assert.ok(!riponStory.includes("19949"), "Ripon's previous member and party replace the stray 2022 vote total");
+  await page.evaluate(() => __map.goAus({ fly: false }));
+  await page.waitForFunction(() => document.querySelectorAll("#story .st-seats > b").length === 3, { timeout: 15000 });
   const composition = await page.evaluate(() => ({
     scopedCounts: window.__map.Y.vic26.divs.reduce((counts, division) => { counts.n++; counts[division.hold.fam] = (counts[division.hold.fam] || 0) + 1; return counts; }, { n: 0 }),
     figureDetails: [...document.querySelectorAll("#story .st-seats > b")].map((e) => e.outerHTML),
@@ -125,6 +143,16 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "map does not overflow the viewport at desktop");
   await page.setViewport({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "map does not overflow a phone viewport");
+  await page.goto(`http://127.0.0.1:${port}/electoral-map/#y=vic26`, { waitUntil: "domcontentloaded", timeout: 90000 });
+  await page.waitForFunction(() => window.__map?.S.year === "vic26" && window.__map.Y.vic26?.divs?.length === 88, { timeout: 60000 });
+  await page.evaluate(() => {
+    __map.setLens("winner");
+    __map.goDiv(__map.Y.vic26.divs.findIndex((d) => d.n === "Ripon"), { fly: false });
+  });
+  await page.waitForFunction(() => document.querySelector("#story").textContent.includes("Megan Read"), { timeout: 15000 });
+  const dawnRiponStory = await page.$eval("#story", (e) => e.textContent);
+  assert.match(dawnRiponStory, /Megan Read won Ripon from Labor\./);
+  assert.ok(!dawnRiponStory.includes("19949"), "Dawn's Ripon card never renders the stray vote total as a party");
 } catch (error) {
   console.error(errors);
   throw error;
@@ -133,4 +161,4 @@ try {
   await new Promise((resolve) => server.close(resolve));
 }
 assert.deepEqual(errors, []);
-console.log("PASS: Vic26 — all 88 Assembly and 40 Council results, boundaries, 2022 joins, VEC re-reads, preference history, and both map chambers");
+console.log("PASS: Vic26 — all 88 Assembly and 40 Council results, boundaries, 2022 joins, VEC re-reads, preference history, both map chambers, and Dawn's Ripon card");
