@@ -2330,7 +2330,8 @@ for (const y of ["sa22", "sa26"]) {
   assert.equal(nswLA.filter((c) => c.x < 0).length, nswLA.filter((c) => c.x > 0).length, "nswLA: the sides mirror each other");
   assert.ok(js.includes('const saFloorOf = (m) => (NSW_YEARS.has(m.year) ? "nswLC" : m.house === "senate" ? "lc" : "ha");'), "saFloorOf routes the SA frames and NSW's Councils (never its Assembly) — the whole NSW family since 2026-11");
   assert.ok(js.includes('m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom()'), "chamberGeom routes every NSW Assembly (nsw15/nsw19/nsw23) to its Macquarie Street floor");
-  assert.ok(js.includes('const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) :'), "chamberGeom routes every Victorian frame's two chambers: the Legislative Council on its own floor, the Assembly on the federal-style floor");
+  assert.ok(js.includes('const VIC_YEARS = new Set(["vic14", "vic18", "vic22", "vic26"]);'), "the served frame registry includes Victoria 2026, so it is actually offered in the election menu");
+  assert.ok(js.includes('const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) :'), "chamberGeom routes every Victorian frame's two chambers: the Legislative Council on the federal-style floor and its own Council floor");
   assert.ok(js.includes('nsw23: "Greg Piper"'), "nsw23's Speaker (Greg Piper, first sat 2 May 2023) in the chair");
   assert.ok(js.includes('nsw23: "Lake Macquarie"'), "nsw23's Speaker division is Lake Macquarie");
 }
@@ -3148,7 +3149,7 @@ for (const y of ["sa22", "sa26"]) {
   assert.ok(st.includes('let figs = "", after = "";') && st.includes('hed === ds(b.name[j]) ? "" : hed, dek, figs);'), "a polling place's figures lead its card; a place with no count has no finding");
   assert.ok(css.includes(".st-find {") && css.includes(".st-find > b {"), "the finding line carries its style");
   // the seat key: the crossbench alone, bracketed under its stretch of the bar
-  assert.ok(st.includes("const xb = rows.filter((r) => r.f !== \"alp\" && r.f !== \"lnp\" && !blocNames.includes(r.name));") && st.includes('xbWord = blocNames.length ? "Others" : "Crossbench"') && !st.includes('class="st-xb-brace"') && st.includes('<span class="st-xb-lab">${xbWord}</span><span class="st-xb-cells"') && st.includes('class="st-makeup-xb"') && st.includes("const keyed = xb.slice().sort((a, b) => b.n - a.n);"), "the seat key names the crossbench alone — Labor's and the Coalition's counts are the big figures above it; the bar gives it one grey stretch, opened out beneath as a cell a member and a key largest first (2026-11-13)");
+  assert.ok(st.includes('const opposition = m.year === "vic26" ? "grn" : "alp";') && st.includes("const xb = rows.filter((r) => !majorGroup(r.f) && !blocNames.includes(r.name));") && st.includes('xbWord = blocNames.length ? "Others" : "Crossbench"') && !st.includes('class="st-xb-brace"') && st.includes('<span class="st-xb-lab">${xbWord}</span><span class="st-xb-cells"') && st.includes('class="st-makeup-xb"') && st.includes("const keyed = xb.slice().sort((a, b) => b.n - a.n);"), "the seat key names the crossbench alone — Victoria 2026 has Greens as opposition and Labor + One Nation on the crossbench; other frames keep Labor and Coalition as the major groups; one grey stretch still opens into per-member cells");
   assert.ok(!css.includes(".st-xb-brace {") && css.includes(".st-xb-lab {") && css.includes(".st-xb-cells {") && css.includes(".st-seat-legend { display: grid; grid-auto-flow: column;") && css.includes(".st-seat-majlab {"), "the crossbench's cells, its two-column key and the majority line's label carry styles");
 }
 

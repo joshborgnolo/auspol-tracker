@@ -220,6 +220,11 @@
      "note": "finding 6831 FULL release (May 30 2016): national primaries, SA primaries, state/gender/age 2PP prose, n=3099, und 2.5%, method face-to-face+SMS — re-fetched when IA recovered"
     },
     {
+     "url": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+     "archived": "src/goot/2016-ch05.pdf (+ .txt)",
+     "note": "Goot's post-election review: roughly half SMS and half face-to-face; Morgan polls went behind a paywall at the end of May — supplementary review evidence, not part of the 6831 release text"
+    },
+    {
      "url": "https://www.pollbludger.net/2016/05/30/newspoll-bludgertrack-broken-down/",
      "archived": "src/morgan/pb-2016-05-30-newspoll-bludgertrack-broken-down.html",
      "note": "PB UPDATE block relaying finding 6831 (independent corroboration)"

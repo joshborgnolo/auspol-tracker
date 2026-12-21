@@ -51807,6 +51807,33 @@
         "url": "https://www.pollbludger.net/2016/06/03/reachtel-2/"
       },
       {
+        "dateStart": "2016-05-23",
+        "date": "2016-06-03",
+        "published": "2016-06-10",
+        "firm": "Research Now",
+        "client": "The Australia Institute",
+        "lnp": 38,
+        "alp": 35,
+        "grn": 11,
+        "onp": null,
+        "oth": 16,
+        "und": 22,
+        "undBasis": "decided",
+        "sample": 1437,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "raw": {
+          "alp": 35,
+          "lnp": 38,
+          "grn": 11,
+          "oth": 16,
+          "und": 22
+        },
+        "url": "https://cdn.australiainstitute.org.au/2020/12/17060637/Polling-Brief-Senate-Voting.pdf",
+        "releaseUrl": "https://australiainstitute.org.au/report/polling-and-senate-voting-analysis/",
+        "sourceNote": "The Australia Institute's attached polling brief names Research Now, online fieldwork 23 May–3 June and n=1,437. Its House table prints Coalition 38, Labor 35, Greens 11 and Independent/Other 16; those published party shares already total 100. The separately reported 22% Don't Know / Not Sure were required to name a leaning; the published primaries combine initial choices and leaners (D+L). No 2PP was asked or calculated, so none is inferred. Goot, Double Disillusion ch. 5 Table 5.1 independently tabulates the same figures. Captured in .build/analysis/election-demographics/src/research-now/."
+      },
+      {
         "date": "2016-06-05",
         "firm": "Essential",
         "lnp": 41,

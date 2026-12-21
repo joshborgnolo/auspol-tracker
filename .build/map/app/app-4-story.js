@@ -776,14 +776,18 @@ function statBreakdownClick(button) {
 // Keep every represented crossbench group, including single-seat parties.
 function statSeatMakeup(m, idx, blocNames = []) {
   if (!idx.length) return "";
+  // Victoria 2026 is read Coalition / Greens / crossbench, rather than the
+  // default Labor / Coalition grouping: its crossbench is Labor + One Nation.
+  const opposition = m.year === "vic26" ? "grn" : "alp";
+  const majorGroup = (f) => f === "lnp" || f === opposition;
   const groups = new Map();
   for (const i of idx) {
     const h = m.divs[i].hold, f = holdFam(h);
-    const name = f === "alp" || f === "lnp" ? famLeg(f) : crossLabel(h);
+    const name = majorGroup(f) ? famLeg(f) : crossLabel(h);
     if (!groups.has(name)) groups.set(name, { name, f, n: 0 });
     groups.get(name).n++;
   }
-  const order = ["alp", "lnp", "grn", "ind", "csa", "onp", "oth"];
+  const order = m.year === "vic26" ? ["lnp", "grn", "alp", "ind", "csa", "onp", "oth"] : ["alp", "lnp", "grn", "ind", "csa", "onp", "oth"];
   const rows = [...groups.values()].sort((a, b) => order.indexOf(a.f) - order.indexOf(b.f) || b.n - a.n || a.name.localeCompare(b.name));
   const colour = (r) => css(TH.party[FP_TONE[r.name] || r.f]);
   /* the bar is the big figures' own: Labor's stretch, the Coalition's, any
@@ -793,7 +797,7 @@ function statSeatMakeup(m, idx, blocNames = []) {
      and a key in two columns, the counts in line (2026-11-13; the slivers
      of a 15-seat crossbench could not be read on the bar itself, and the
      key that wrapped under a bracket could not be scanned). */
-  const xb = rows.filter((r) => r.f !== "alp" && r.f !== "lnp" && !blocNames.includes(r.name));
+  const xb = rows.filter((r) => !majorGroup(r.f) && !blocNames.includes(r.name));
   const xbN = xb.reduce((a, r) => a + r.n, 0), xbWord = blocNames.length ? "Others" : "Crossbench";
   // the share basis of a Hare-Clark chamber bar is its members (35/25), not
   // the electorates' count — meaningful everywhere a frame lists member sums
@@ -871,8 +875,9 @@ function seatStat(m, st, label, noteDef = null) {
   }
   const blocE = [...parties.entries()].filter(([, r]) => r[1] > 14).sort(([, p], [, q]) => q[1] - p[1]);
   const bloc = blocE.map(([, r]) => r);
-  const rest = seatN - a - l - bloc.reduce((x, r) => x + r[1], 0);
-  const seats = [["alp", a], ["lnp", l], ...bloc, ...(bloc.length && !rest ? [] : [["oth", rest]])];
+  const greenOpposition = m.year === "vic26";
+  const rest = seatN - l - (greenOpposition ? sCnt.grn || 0 : a) - bloc.reduce((x, r) => x + r[1], 0);
+  const seats = greenOpposition ? [["lnp", l], ["grn", sCnt.grn || 0], ...bloc, ...(rest ? [["oth", rest]] : [])] : [["alp", a], ["lnp", l], ...bloc, ...(bloc.length && !rest ? [] : [["oth", rest]])];
   // the base counts seats by family, and "oth" there is several parties, so it can't split one out
   const unsplit = bloc.some((r) => r[0] === "oth");
   // the govt tag rides the figures' names row, flush with the whole head's
@@ -905,7 +910,7 @@ function seatStat(m, st, label, noteDef = null) {
   };
   // a row of figures with a line of changes under them, its size set by how many columns it has
   // each figure stands over its party's name, a rule between the columns (the names and rules: 2026-11-13)
-  const seatName = (f, i) => (f === "alp" ? "Labor" : f === "lnp" ? coalW(1).replace(/^The /, "") : blocE[i - 2] ? blocE[i - 2][0] : blocE.length ? "Others" : "Crossbench");
+  const seatName = (f, i) => (f === "alp" ? "Labor" : f === "lnp" ? coalW(1).replace(/^The /, "") : greenOpposition && f === "grn" ? "Greens" : blocE[i - 2] ? blocE[i - 2][0] : blocE.length ? "Others" : "Crossbench");
   const row = (cls, cols, under) => `<span class="st-grid ${cls} st-n${cols.length}" style="grid-template-columns:repeat(${cols.length - 1},minmax(0,1fr) 1px) minmax(0,1fr)">${cols.map(([f, t], i) => `${i ? VR : ""}<b ${tone(f)}>${t}</b>`).join("")}${cols.map(([f], i) => `<span class="st-cn" style="grid-column:${2 * i + 1}${f === "oth" ? "" : `;color:${css(TH.party[f])}`}">${esc(seatName(f, i))}</span>`).join("")}${under ? cols.map((c, i) => `<small style="grid-column:${2 * i + 1}">${under(c)}</small>`).join("") : ""}</span>`;
   // the primary vote: a party on 10% or more stands apart from "others". Greens and One Nation are
   // their own family; the rest share "oth", so a party there (Xenophon's in SA, 2016) is read from the candidates.

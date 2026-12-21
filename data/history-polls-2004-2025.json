@@ -18192,6 +18192,20 @@
       "oth": 13.5
     },
     {
+      "house": "Research Now",
+      "method": "online",
+      "start": "2016-05-23",
+      "end": "2016-06-03",
+      "published": "2016-06-10",
+      "n": 1437,
+      "base": "D+L",
+      "und": 22,
+      "alp": 35,
+      "lnp": 38,
+      "grn": 11,
+      "oth": 16
+    },
+    {
       "house": "Essential",
       "method": "online",
       "start": "2016-06-02",
@@ -29024,6 +29038,17 @@
   "respondentAllocatedTwoParty": {
     "_about": "Published respondent-allocated ALP-v-Coalition 2PP on matching history-polls houses/end dates; separate from ordinary VI and election-flow calculations. History-only evidence: does not enter polls.json's altTpp matchup schema, ordinary cycle waves or the aggregate. Supplementary source samples never replace history n.",
     "waves": [
+      {
+        "house": "Ipsos",
+        "end": "2016-06-29",
+        "alp": 51,
+        "lnp": 49,
+        "basis": "Respondents explicitly asked which party would receive their second preference; separate from the published 2013-election-flow 50/50 pair",
+        "articleSample": 1377,
+        "sourceReceipt": ".build/analysis/election-demographics/src/ipsos/smh-2016-06-30-fairfax-ipsos-dead-heat-gpvmom-body.txt",
+        "url": "https://www.smh.com.au/politics/federal/fairfaxipsos-poll-dead-heat-on-election-eve-20160630-gpvmom.html",
+        "sourceNote": "Respondent-allocated 51/49 only. The SMH final article separately prints the 2013-preference-flow 50/50 headline and, when respondents were asked which party would receive their second preference, Labor 51/49. History n=1,377 matches the article; no cyclePolls or altTpp mutation. Goot's Double Disillusion ch. 5 independently tabulates both bases."
+      },
       {
         "house": "Ipsos",
         "end": "2017-09-09",
