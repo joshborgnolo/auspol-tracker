@@ -37,7 +37,7 @@ try {
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
     const response = await page.goto(`${origin}/a-link-that-does-not-exist/`, { waitUntil: "domcontentloaded" });
     assert.equal(response.status(), 404, `${width}px: a faulty link really is a 404, not a redirect or a 200`);
-    await page.waitForSelector(".nf-copy h1");
+    await page.waitForSelector("#now h1");
     await page.waitForFunction(() => getComputedStyle(document.body).visibility === "visible");
     await page.waitForFunction(() => document.querySelector("#sky").style.getPropertyValue("--ty") && document.querySelector("#stars canvas")?.width > 0);
     const actual = await page.evaluate(() => {
@@ -49,7 +49,12 @@ try {
         h1Left: hero.left, h1Top: hero.top, h1Bottom: hero.bottom, h1Transform: style.transform, textAlign: style.textAlign,
         navBottom: document.querySelector("#nav").getBoundingClientRect().bottom,
         verseGap: parseFloat(getComputedStyle(document.querySelector(".nf-verse")).marginTop),
-        copyLeft: document.querySelector(".nf-copy").getBoundingClientRect().left,
+        copyLeft: document.querySelector("#now").getBoundingClientRect().left,
+        subtitle: (() => {
+          const r = document.querySelector(".now-d").getBoundingClientRect();
+          const style = getComputedStyle(document.querySelector(".now-d"));
+          return { text: document.querySelector(".now-d").textContent, top: r.top, bottom: r.bottom, fontSize: parseFloat(style.fontSize) };
+        })(),
         creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
         creditLeft: (() => {
           const r = document.createRange(); r.selectNodeContents(document.querySelector(".nf-credit"));
@@ -75,16 +80,19 @@ try {
         themeHead: document.documentElement.dataset.theme || null,
       };
     });
-    assert.equal(actual.title, "Nothing’s here…", `${width}px: heading text`);
+    assert.equal(actual.title, "Nothing’s here", `${width}px: heading text, with no ellipsis`);
     assert.ok(actual.h1Font.includes("Georgia"), `${width}px: the same Georgia hero-face as Primaries, not a fallback sans`);
     assert.equal(actual.h1Weight, "400", `${width}px: Primaries' weight`);
     assert.ok(actual.h1Size >= 30 && actual.h1Size <= 52, `${width}px: the shared hero heading scale, not the browser's default h1 styling`);
     assert.equal(actual.h1Left, actual.copyLeft, `${width}px: heading starts at the page's left content edge`);
-    assert.ok(actual.h1Top > actual.navBottom + 12, `${width}px: the raised heading clears the fixed navbar`);
-    assert.ok(actual.h1Top < height * 0.30, `${width}px: the heading is higher still (${actual.h1Top})`);
-    assert.equal(actual.h1Transform, "matrix(1, 0, 0, 1, 0, -56)", `${width}px: only the heading receives the extra lift`);
-    assert.ok(Math.abs(actual.verse[0].top - actual.h1Bottom - actual.verseGap - 56) < 0.75, `${width}px: the verse and credit boxes do not move with the heading`);
-    assert.equal(actual.textAlign, "left", `${width}px: left-aligned copy`);
+    const expectedH1Top = actual.navBottom + Math.min(40, Math.max(8, height * 0.024));
+    assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
+    assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
+    assert.equal(actual.subtitle.text, "404: Page not found", `${width}px: the 404 subtitle sits under the title`);
+    assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle uses Dawn's smaller now-d type`);
+    assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
+    assert.ok(Math.abs(actual.verse[0].top - actual.subtitle.bottom - actual.verseGap) < 0.75, `${width}px: the verse follows the subtitle naturally`);
+    assert.ok(["left", "start"].includes(actual.textAlign), `${width}px: the shared Dawn text alignment keeps copy on the left`);
     assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
     actual.verse.forEach((line, i) => {

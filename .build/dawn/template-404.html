@@ -15,15 +15,12 @@
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
 <style>
 /*{{SHARED:css}}*/
-.nf-copy{top:42%;transform:translateY(-40%);text-align:left}
-.nf-copy h1{transform:translateY(-56px)}
 .nf-verse{margin:clamp(21px,3vh,32px) 0 0}
 .nf-verse blockquote{margin:0}
 .nf-line{display:block;white-space:nowrap;font:400 clamp(13px,min(4.3vw,2.2vh),23px)/1.65 var(--serif)}
 .nf-credit{max-width:60ch;margin:clamp(16px,2.4vh,25px) 0 0;font:400 clamp(12px,1.45vh,14px)/1.65 var(--sans);color:rgb(238 238 255/.76);text-wrap:pretty;padding-left:1em}
 .nf-credit cite{font-family:var(--serif);font-size:1.08em;font-weight:400}
 @media (max-width:359px){.nf-line{font-size:13px}}
-@media (min-width:900px){.nf-copy{top:44%}}
 </style>
 /*{{THEME_STYLE}}*/
 </head>
@@ -73,8 +70,9 @@
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
-  <div class="now nf-copy" id="now">
-    <div class="now-title-row"><h1>Nothing’s here…</h1></div>
+  <div class="now" id="now">
+    <div class="now-title-row"><h1>Nothing’s here</h1></div>
+    <p class="now-d">404: Page not found</p>
     <figure class="nf-verse">
       <blockquote>
         <span class="nf-line">How small, of all that human hearts endure,</span>
