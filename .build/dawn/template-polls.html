@@ -443,15 +443,15 @@ function subgroupMarkup(p){
   const vals=sg.c.flatMap(c=>c.rows.map(r=>r[2]));
   const parties=ORDER.filter(k=>{const i=PK.indexOf(k);return i>=0&&vals.some(v=>v[i]!=null);});
   const dn=k=>SG_DIM[k]||k;
-  const tabs=sg.c.map(c=>{
+  const sgTabs=sg.c.map(c=>{
     const groups=[...new Set(c.rows.map(r=>r[0]))];
     return '<div class="scroll"><table class="tb sg"><caption>'+esc(dn(c.by[0])+' by '+dn(c.by[1]).toLowerCase())+'</caption><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'
       +groups.map(g=>`<tr class="sgg"><th colspan="${parties.length+1}">${esc(g)}</th></tr>`+c.rows.filter(r=>r[0]===g).map(([,lab,v])=>`<tr><td>${esc(lab)}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join('')
       +'</tbody></table></div>';
   });
-  const tables=sg.c.map(c=>c.t).filter(Boolean);
-  const from=tables.length?' ('+tables.join(' and ')+(sg.src?` of <a href="${esc(sg.src)}" target="_blank" rel="noopener">its report ↗︎</a>`:'')+')':'';
-  return '<h4>The vote by subgroup</h4><div class="demo-cols" data-cols="'+Math.min(2,tabs.length)+'">'+tabs.join('')+'</div>'
+  const sgTables=sg.c.map(c=>c.t).filter(Boolean);
+  const from=sgTables.length?' ('+sgTables.join(' and ')+(sg.src?` of <a href="${esc(sg.src)}" target="_blank" rel="noopener">its report ↗︎</a>`:'')+')':'';
+  return '<h4>The vote by subgroup</h4><div class="demo-cols" data-cols="'+Math.min(2,sgTabs.length)+'">'+sgTabs.join('')+'</div>'
     +'<p class="sgn">Primary vote within each subgroup, %, as '+esc(houseName(p.h,p.d))+' printed it'+from+'. Each row is one group within another, measured from the poll’s own sample.</p>';
 }
 const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)<10&&!Number.isInteger(Math.round(v*10)/10)?f1(Math.abs(v)):num(Math.abs(Math.round(v*10)/10)));
