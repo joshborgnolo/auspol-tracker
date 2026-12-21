@@ -905,7 +905,46 @@ try {
   assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim()), "For the next federal election. Click a poll for details.");
   await pointerMode("coarse");
   assert.equal(await page.$eval(".dek", (e) => e.innerText.replace(/\s+\./g, ".").replace(/\s+/g, " ").trim()), "For the next federal election. Tap a poll for details.");
-  assert.deepEqual(errors, [], "no page errors during cycle switches, sorting and details");
+
+  await page.setViewport({ width: 390, height: 850 });
+  await page.evaluateOnNewDocument(() => {
+    const frames = window.__refreshFrames = [];
+    const sample = () => {
+      const title = document.querySelector("h1"), r = title && title.getBoundingClientRect();
+      frames.push({ y: scrollY, hidden: !document.body || getComputedStyle(document.body).visibility === "hidden", titleVisible: !!r && r.bottom > 0 && r.top < innerHeight });
+      if (frames.length < 120) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  const beforeRefresh = await page.evaluate(() => {
+    const row = document.querySelectorAll("tr.poll")[30];
+    row.scrollIntoView({ block: "center", behavior: "instant" });
+    return { id: row.id, y: scrollY, top: row.getBoundingClientRect().top };
+  });
+  await page.reload({ waitUntil: "networkidle0" });
+  await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
+  const afterRefresh = await page.evaluate((id) => {
+    const row = document.getElementById(id);
+    return { y: scrollY, top: row.getBoundingClientRect().top, frames: window.__refreshFrames };
+  }, beforeRefresh.id);
+  assert(Math.abs(afterRefresh.y - beforeRefresh.y) < 2, `refresh restores the saved scroll position: ${beforeRefresh.y} → ${afterRefresh.y}`);
+  assert(Math.abs(afterRefresh.top - beforeRefresh.top) < 2, "the same poll row returns to its former viewport position");
+  assert(afterRefresh.frames.some((f) => !f.hidden), "the boot cover is lifted after the restore");
+  assert(afterRefresh.frames.every((f) => f.hidden || !f.titleVisible), `the page heading never flashes during the boot restore: ${JSON.stringify(afterRefresh.frames.filter((f) => !f.hidden && f.titleVisible))}`);
+
+  const hashId = await page.evaluate(() => {
+    sessionStorage.setItem("dawn-polls-scroll:" + location.pathname, String(scrollY + 1200));
+    return document.querySelectorAll("tr.poll")[45].id;
+  });
+  await page.goto(`http://127.0.0.1:${port}/polls/#${hashId}`, { waitUntil: "networkidle0" });
+  await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
+  const hashLanding = await page.$eval(`#${hashId} .expand`, (el) => {
+    const r = el.closest("tr.poll").getBoundingClientRect();
+    return { expanded: el.getAttribute("aria-expanded"), visible: r.bottom > 0 && r.top < innerHeight, centreGap: Math.abs(r.top + r.height / 2 - innerHeight / 2) };
+  });
+  assert.equal(hashLanding.expanded, "true", "a direct poll link still opens the requested row");
+  assert(hashLanding.visible && hashLanding.centreGap < 140, "a direct poll link overrides the saved refresh position");
+  assert.deepEqual(errors, [], "no page errors during cycle switches, sorting, details or the refresh restore");
   console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, inline term phrase on both layouts, and sortable figures on both sites`);
 } finally {
   await browser.close();
