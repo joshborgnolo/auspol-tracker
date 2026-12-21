@@ -392,6 +392,7 @@ try {
   assert.equal(await page.$eval("#sort", (s) => s.value), "fieldwork", "fieldwork is the initial sort, before any user choice");
   assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
+  assert.equal(await page.$eval("#house option[value=YouGov]", (o) => o.textContent), "YouGov", "YouGov's own polls are labelled simply YouGov");
   await page.select("#house", "YouGov");
   await page.select("#sort", "publication");
   await page.$eval("#q", (el) => { el.value = "YouGov"; el.dispatchEvent(new Event("input", { bubbles: true })); });
@@ -441,7 +442,7 @@ try {
   assert.match(allHouses["AGB McNair"], /^AGB McNair \(.*; McNair Anderson to July 1987\)$/);
   assert.match(allHouses["YouGov Galaxy"], /^YouGov Galaxy \(2004–19; Galaxy to December 2017, then owned by YouGov\)$/, "Galaxy's own polls name the firm's later owner");
   assert.match(allHouses["RedBridge/Accent"], /; RedBridge Group to February–March 2025\)$/, "a former name says when it was last used");
-  assert.match(allHouses["YouGov"], /^YouGov \(2017, 2023–\d*; its own polls\)$/, "YouGov's own polls say so");
+  assert.match(allHouses["YouGov"], /^YouGov \(2017, 2023–\d*\)$/, "YouGov's All-elections entry keeps only its active years");
   assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; Newspoll Market Research to June 2015, Galaxy and YouGov to July 2023, then Pyxis\)$/, "the Newspoll entry names the firms that ran it, as Gallup's does");
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
