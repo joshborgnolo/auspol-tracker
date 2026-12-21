@@ -4300,6 +4300,8 @@ body.rd .rd-apd-on25-t th:first-child { width: 54px; }
 body.rd .rd-apd-on25-t .rd-apd-on25-loc th { padding-top: 12px; border-bottom: 1px solid var(--line-2); font-weight: 600; color: var(--ink); }
 body.rd .rd-apd-on25-t :is(th, td) { padding-right: 5px; }
 body.rd .rd-apd-on25 > .rd-apd-note { display: block; margin-top: 10px; }
+body.rd .rd-apd-sg-t th:first-child { width: 9.5em; }
+body.rd .rd-apd-sg-t tbody th[scope=row] { padding-left: 10px; font-weight: 400; }
 @media (max-width: 900px) {
   body.rd .rd-apd-on25-cols { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }

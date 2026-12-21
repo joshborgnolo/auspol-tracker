@@ -207,7 +207,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { ROOT, youGovSource, youGovCrosstab, demosauReport, resolveData } from "./crosstab-sources.mjs";
-import { youGovDims, DEMOS_DIM, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves, essentialWaves, essentialMatch, dimsProblem, totalProblem } from "./crosstab-parse.mjs";
+import { youGovDims, DEMOS_DIM, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves, essentialWaves, essentialMatch, dimsProblem, totalProblem, subgroupsProblem } from "./crosstab-parse.mjs";
 import { measureCharts, FIT_LIMIT, layoutText } from "./demosau-charts.mjs";
 import { watchReminders } from "./demo-watch.mjs";
 import { loadTrends, pollOf as trendsPollOf, trendDims, TRENDS_URL, loadInteractive, interactiveDims, interactiveFacts, loadMrpInteractive } from "./demosau-trends.mjs";
@@ -1566,10 +1566,49 @@ const REDBRIDGE_SEP_DEMO = {
 
 /* The 26 Nov 2025 wave (fieldwork 7–26 Nov, AFR 1 Dec) from the same
    super-poll report – its own monthly release printed topline only, so
-   Figures 2–5 and Table 1 are the first breakdowns on file for it. */
+   Figures 2–5 and Table 1 are the first breakdowns on file for it.
+   `subgroups` are this wave's own crossed cuts, from Accent's 1 Dec 2025
+   report for it (subgroupSource, the poll row's methodUrl): Table 2,
+   generation by gender (p. 15), and Table 3, generation by home ownership
+   (p. 17), each "Data are from 7-26 November, 2025". Every row is the
+   share within that one cell (sums to 100), Boomers include earlier
+   generations, and the tables' Labor 2PP column isn't filed – the site's
+   demographics are first preference. Measured cells, not modelled: this
+   is the poll's own sample, cut two ways at once. */
 const REDBRIDGE_NOV26_DEMO = {
   "2025-11-26": {
     source: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_93009c71944d4ab1b6ae52afef76e20f.pdf",
+    subgroupSource: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf",
+    subgroups: [
+      { by: ["generation", "gender"], table: "Table 2", cells: {
+        Boomers: { Men: { alp: 33, lnp: 34, grn: 2, onp: 22, oth: 9 }, Women: { alp: 34, lnp: 30, grn: 2, onp: 22, oth: 12 } },
+        "Gen X": { Men: { alp: 35, lnp: 24, grn: 6, onp: 26, oth: 9 }, Women: { alp: 31, lnp: 30, grn: 9, onp: 17, oth: 13 } },
+        Millennials: { Men: { alp: 38, lnp: 23, grn: 11, onp: 16, oth: 12 }, Women: { alp: 36, lnp: 22, grn: 16, onp: 15, oth: 11 } },
+        "Gen Z": { Men: { alp: 44, lnp: 20, grn: 18, onp: 9, oth: 9 }, Women: { alp: 31, lnp: 16, grn: 37, onp: 6, oth: 10 } },
+      } },
+      { by: ["generation", "housing"], table: "Table 3", cells: {
+        Boomers: {
+          "Own outright": { alp: 32, lnp: 34, grn: 2, onp: 22, oth: 10 },
+          Mortgage: { alp: 35, lnp: 33, grn: 3, onp: 18, oth: 11 },
+          "Renting and other": { alp: 40, lnp: 17, grn: 2, onp: 26, oth: 15 },
+        },
+        "Gen X": {
+          "Own outright": { alp: 32, lnp: 35, grn: 6, onp: 19, oth: 8 },
+          Mortgage: { alp: 35, lnp: 26, grn: 7, onp: 20, oth: 12 },
+          "Renting and other": { alp: 31, lnp: 20, grn: 10, onp: 27, oth: 12 },
+        },
+        Millennials: {
+          "Own outright": { alp: 34, lnp: 24, grn: 10, onp: 19, oth: 13 },
+          Mortgage: { alp: 39, lnp: 25, grn: 11, onp: 15, oth: 10 },
+          "Renting and other": { alp: 34, lnp: 18, grn: 19, onp: 15, oth: 14 },
+        },
+        "Gen Z": {
+          "Own outright": { alp: 35, lnp: 26, grn: 23, onp: 6, oth: 10 },
+          Mortgage: { alp: 39, lnp: 26, grn: 24, onp: 5, oth: 6 },
+          "Renting and other": { alp: 38, lnp: 13, grn: 29, onp: 9, oth: 11 },
+        },
+      } },
+    ],
     total: { alp: 35, lnp: 26, grn: 10, onp: 18, oth: 11 },
     dims: {
       gender: {
@@ -1976,11 +2015,12 @@ try {
       if (!refresh && have.has(k)) { waves.push(have.get(k)); continue; }
       const p = polls.find((x) => x.pollster === house && x.date === date);
       if (!p) { pend(k, `no ${house} poll row for this wave's date yet`); continue; }
-      const bad = dimsProblem(h.dims) || totalProblem(h.total, p);
+      const bad = dimsProblem(h.dims) || totalProblem(h.total, p) || subgroupsProblem(h.subgroups);
       if (bad) { pend(k, `the hand-entered table failed the gate – ${bad}`); continue; }
       push({ pollster: house, date, dateStart: p.dateStart ?? null, dateEnd: p.dateEnd ?? p.date ?? null,
              sample: p.sample ?? null, article: p.url ?? null, source: h.source, read: h.read || "published table", dims: h.dims,
-             ...(h.total ? { total: h.total } : {}), ...(h.onp2025 ? { onp2025: h.onp2025 } : {}) });
+             ...(h.total ? { total: h.total } : {}), ...(h.onp2025 ? { onp2025: h.onp2025 } : {}),
+             ...(h.subgroups ? { subgroups: h.subgroups, subgroupSource: h.subgroupSource } : {}) });
       console.log(`${k}: ${Object.entries(h.dims).map(([dm, g]) => `${dm}(${Object.keys(g).join("/")})`).join(" ")}`);
     }
   }
@@ -2048,7 +2088,7 @@ const reminders = watchReminders({
 });
 
 const doc = {
-  _about: "First-preference vote by group, per poll wave, as each pollster groups it: dims[gender|age|generation|education|income|state|location|housing|language|…][group][party] (% of that group). Party keys alp, lnp, onp, grn, oth (independents and all smaller parties). income is per-house only (YouGov household, DemosAU personal, RedBridge weekly-household; no common brackets) – read for the All-polls demographics facet, never pooled. The working columns (YouGov from Jun 2026, Newspoll pooled's quarterly rows, RedBridge's Oct 2025 aliases) join the common Full time / Part time / Retired groups on the chart views; YouGov's self-assessed class (Feb 2026 on) and children-at-home (Mar on), the Newspoll pooled waves' religion and Other-work-status dims, and EMRS's Feb 2026 Tasmanian-electorate cut, ride dims[class|children|working|religion|electorate] to the same facet-only end, joined by the one-off religion, financial-stress and occupation tables RedBridge/Accent's Oct 2025 report prints (dims[religion|stress|occupation]). DemosAU (MRP)'s Oct–Nov 2025 summary also prints One Nation switch rates by recalled 2025 vote, location, age and education: onp2025[lnp|alp][location][age][education], each a percentage of that recalled-cohort cell rather than a distribution, so kept outside dims. Built by .build/demographics.mjs – see its header for sources. `skipped` lists waves checked by hand and found to carry no breakdowns.",
+  _about: "First-preference vote by group, per poll wave, as each pollster groups it: dims[gender|age|generation|education|income|state|location|housing|language|…][group][party] (% of that group). Party keys alp, lnp, onp, grn, oth (independents and all smaller parties). income is per-house only (YouGov household, DemosAU personal, RedBridge weekly-household; no common brackets) – read for the All-polls demographics facet, never pooled. The working columns (YouGov from Jun 2026, Newspoll pooled's quarterly rows, RedBridge's Oct 2025 aliases) join the common Full time / Part time / Retired groups on the chart views; YouGov's self-assessed class (Feb 2026 on) and children-at-home (Mar on), the Newspoll pooled waves' religion and Other-work-status dims, and EMRS's Feb 2026 Tasmanian-electorate cut, ride dims[class|children|working|religion|electorate] to the same facet-only end, joined by the one-off religion, financial-stress and occupation tables RedBridge/Accent's Oct 2025 report prints (dims[religion|stress|occupation]). DemosAU (MRP)'s Oct–Nov 2025 summary also prints One Nation switch rates by recalled 2025 vote, location, age and education: onp2025[lnp|alp][location][age][education], each a percentage of that recalled-cohort cell rather than a distribution, so kept outside dims. A wave may also carry `subgroups`: crossed cuts the house printed from its own sample, each {by:[dimA, dimB], table, cells[groupA][groupB][party]} (% of that cell; RedBridge/Accent's 26 Nov 2025 generation-by-gender and generation-by-home-ownership tables), with subgroupSource the report that prints them – facet-only, never pooled. Built by .build/demographics.mjs – see its header for sources. `skipped` lists waves checked by hand and found to carry no breakdowns.",
   waves,
   skipped,
 };

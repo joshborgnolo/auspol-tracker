@@ -1185,6 +1185,51 @@ function RdApOnp2025({ data }) {
   );
 }
 
+/* The vote by subgroup (gen-data p.grp.sg): the house's own crossed cuts,
+   measured off the poll's own sample - one table per crossing, each
+   first-dim group a header row over its second-dim rows, in the order
+   printed, the parties as the table above orders them. Mirrors Dawn's
+   subgroupMarkup (template-polls.html). */
+const RD_AP_SG_DIM = { generation: "Generation", gender: "Gender", housing: "Home ownership", age: "Age", education: "Education", location: "Location", state: "State", income: "Income" };
+function RdApSubgroups({ sg, cols, pollster }) {
+  if (!sg || !sg.c || !sg.c.length) return null;
+  const K = ["alp", "lnp", "grn", "onp", "oth"];
+  const vals = sg.c.flatMap((c) => c.rows.map((r) => r[2]));
+  const pc = cols.filter((k) => vals.some((v) => v[K.indexOf(k.id)] != null));
+  const dn = (k) => RD_AP_SG_DIM[k] || k;
+  const tabs = sg.c.map((c) => c.t).filter(Boolean);
+  return (
+    <div className="rd-apd-on25 rd-apd-sg">
+      <span className="rd-apd-h">The vote by subgroup</span>
+      <div className="rd-apd-on25-cols">
+        {sg.c.map((c, ci) => {
+          const groups = [...new Set(c.rows.map((r) => r[0]))];
+          return (
+            <div key={ci} className="rd-apd-on25-set">
+              <table className="rd-ldg-t rd-apd-on25-t rd-apd-sg-t">
+                <caption>{dn(c.by[0]) + " by " + dn(c.by[1]).toLowerCase()}</caption>
+                <thead><tr><th scope="col"></th>{pc.map((k) => <th key={k.id} scope="col" className="num" style={{ color: k.ink }}>{k.lab}</th>)}</tr></thead>
+                {groups.map((g) => (
+                  <tbody key={g}>
+                    <tr className="rd-apd-on25-loc"><th scope="rowgroup" colSpan={pc.length + 1}>{g}</th></tr>
+                    {c.rows.filter((r) => r[0] === g).map(([, lab, v]) => (
+                      <tr key={lab}>
+                        <th scope="row">{lab}</th>
+                        {pc.map((k) => <td key={k.id} className="num">{v[K.indexOf(k.id)] == null ? "—" : rdApNum(v[K.indexOf(k.id)])}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
+          );
+        })}
+      </div>
+      <span className="rd-apd-sub rd-apd-note">Primary vote within each subgroup, %, as {pollster} printed it{tabs.length ? <> ({tabs.join(" and ")}{sg.src ? <> of <a href={sg.src} target="_blank" rel="noopener">its report</a></> : null})</> : null}. Each row is one group within another, measured from the poll’s own sample.</span>
+    </div>
+  );
+}
+
 function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSplit, setDemSplit, onFacet }) {
   const D = window.AUSPOL;
   const d = p.dir;
@@ -1368,6 +1413,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
         </div>
         <span className="rd-apd-sub rd-apd-note">Primary vote within each group, %. Shaded: five points or more above the poll’s all-voters figure; faded: five or more below.{pr ? " Marked: " + pr.a + " and " + pr.b + ", the two groups the row compares." : ""}</span>
       </div>
+      <RdApSubgroups sg={p.grp.sg} cols={cols} pollster={p.pollster} />
       <RdApOnp2025 data={p.grp.onp2025} />
     </>);
   })();

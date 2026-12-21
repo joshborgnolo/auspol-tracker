@@ -462,6 +462,20 @@ export function dimsProblem(dims) {
   }
   return null;
 }
+/* A wave's crossed cuts (demographics.json `subgroups`): each a pair of
+   dims, every cell gated like any group (shares 0–100 summing to 100). */
+export function subgroupsProblem(subgroups) {
+  if (subgroups == null) return null;
+  if (!Array.isArray(subgroups) || !subgroups.length) return "subgroups: not a list of crossings";
+  for (const sg of subgroups) {
+    if (!Array.isArray(sg.by) || sg.by.length !== 2 || !sg.cells || !Object.keys(sg.cells).length) return "subgroups: a crossing without two dims and its cells";
+    for (const [outer, inner] of Object.entries(sg.cells)) {
+      const e = sharesProblem(inner);
+      if (e) return `subgroups ${sg.by.join("×")} ${outer} ${e}`;
+    }
+  }
+  return null;
+}
 /* A table's all-voters column against the wave's published primaries: the
    same respondents, so anything past a point of rounding is a misread. Every
    table read so far matches exactly. */

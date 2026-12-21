@@ -5270,6 +5270,13 @@ for (const w of (Array.isArray(DEMOGRAPHICS?.waves) ? DEMOGRAPHICS.waves : [])) 
   if (v.some(Boolean) || Object.keys(d).length) DEMO_BY_POLL.set(p.date + "|" + p.pollster,
     { r: w.read, v, d, n, ...(reuse ? { x: "reuse" } : {}), ...(ar.length ? { ar } : {}), ...(tot ? { t: ["alp", "lnp", "grn", "onp", "oth"].map((k) => (tot[k] == null ? null : r1(tot[k]))) } : {}),
       ...(w.onp2025 ? { onp2025: w.onp2025 } : {}),
+      /* the house's own crossed cuts (demographics.json `subgroups`), for
+         the opened poll's "The vote by subgroup" tables only – never pooled:
+         sg.c is one crossing per table, rows [groupA, groupB, shares] in
+         the order printed, shares in alp/lnp/grn/onp/oth order */
+      ...(Array.isArray(w.subgroups) && w.subgroups.length ? { sg: { src: w.subgroupSource || w.source || null,
+        c: w.subgroups.map((x) => ({ by: x.by, t: x.table || null, rows: Object.entries(x.cells).flatMap(([a, inner]) =>
+          Object.entries(inner).map(([b, sh]) => [a, b, ["alp", "lnp", "grn", "onp", "oth"].map((q) => (sh[q] != null ? r1(+sh[q]) : null))])) })) } } : {}),
       ...(pp ? { sp: pp.map((q) => ({ x: mx(ymOf(q.date)) + (dayOf(q.date) - 15) / 365, ym: ymOf(q.date), k: rowN(q) / rowN(p), l: fwLabel(q.dateStart, q.date) })) } : {}) });
 }
 /* Solo single-territory readings for the ACT/NT/Tas group. Displayed on the
@@ -13525,7 +13532,7 @@ if (!JUR && PRIMM && TPM) {
       for (const key of ["cons", "consBasis", "consLoose", "consNot", "consNever"]) {
         if (q[key]) o[key] = q[key];
       }
-      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}) };
+      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
       if (q.iss?.links?.length) {
