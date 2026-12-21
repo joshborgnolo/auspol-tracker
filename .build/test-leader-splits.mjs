@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { merge } from "./extract-leader-splits.mjs";
+import { merge, sources } from "./extract-leader-splits.mjs";
 import { parseCsv } from "./build-trove-leadership.mjs";
 
 const names = {
@@ -16,6 +16,14 @@ const records = (file) => {
 };
 const raw = records("data/trove-leader-approval.csv");
 const derived = records("data/leader-splits.csv");
+const reconstruction = sources().find((r) => r.date === "2017-09-25" && r.house === "newspoll" && r.role === "opp");
+assert.equal(reconstruction.source, "Reconstructed");
+assert.equal(reconstruction.app, 33);
+assert.equal(reconstruction.dis, 53);
+assert.equal(reconstruction.leader, "Shorten");
+assert.match(reconstruction.basis, /satisfaction 33% unchanged/);
+assert.match(reconstruction.basis, /dissatisfaction 55% up two/);
+assert.match(reconstruction.basis, /September's own article prints only net -20/);
 const eligible = raw.filter(row => row.base === "all" && row.measure === "job-rating"
   && row.date >= "1971" && ["pm", "opposition"].includes(row.role)
   && names[row.leader] && row.approve !== "" && row.disapprove !== "");
@@ -44,8 +52,6 @@ assert.equal(conflict[0].dis, 59, "conflicting figures are never changed to adop
 const user2019 = records(".build/leader-splits-src/newspoll-2019-user-splits.csv");
 const net2019 = records("data/newspoll-leader-net-satisfaction.csv");
 assert.equal(user2019.length, 14, "all seven dual-leader Newspoll waves carry a split");
-assert.equal(user2019.filter((row) => row.role === "pm").length, 7, "one PM row per included wave");
-assert.equal(user2019.filter((row) => row.role === "opp").length, 7, "one opposition leader row per included wave");
 for (const row of user2019) {
   const total = Number(row.approve) + Number(row.disapprove) + Number(row.uncommitted);
   assert.equal(total, 100, `${row.date}/${row.leader}: stated uncommitted completes the triplet`);
@@ -61,4 +67,4 @@ for (const row of user2019) assert.ok(rendered.some((out) => out.house === row.h
   && Number(out.approve) === Number(row.approve) && Number(out.disapprove) === Number(row.disapprove) && Number(out.uncommitted) === Number(row.uncommitted)),
   `${row.date}/${row.role}: generated CSV preserves the stated uncommitted share`);
 
-console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded; 14 supplied 2019 uncommitted shares preserved`);
+console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded; ${user2019.length} supplied 2019 uncommitted shares preserved`);

@@ -8414,6 +8414,10 @@
         "opp": {
           "app": 32,
           "dis": 49
+        },
+        "alb": {
+          "app": 45,
+          "dis": 50
         }
       }
     },
@@ -8954,6 +8958,10 @@
         "opp": {
           "app": 23,
           "dis": 62
+        },
+        "alb": {
+          "app": 43,
+          "dis": 53
         }
       }
     },
@@ -9044,6 +9052,10 @@
         "opp": {
           "app": 35,
           "dis": 38
+        },
+        "alb": {
+          "app": 40,
+          "dis": 55
         }
       }
     },
@@ -9913,6 +9925,10 @@
         "han": {
           "app": 46,
           "dis": 49
+        },
+        "alb": {
+          "app": 37,
+          "dis": 59
         }
       }
     },
@@ -10352,6 +10368,10 @@
         "opp": {
           "app": 37,
           "dis": 47
+        },
+        "alb": {
+          "app": 36,
+          "dis": 59
         }
       }
     },
@@ -73812,7 +73832,9 @@
         "date": "2014-06-01",
         "firm": "Newspoll",
         "pmNet": -26,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 35,
+        "oppPpm": 45
       },
       {
         "date": "2014-06-04",
@@ -74742,7 +74764,9 @@
         "date": "2016-12-04",
         "firm": "Newspoll",
         "pmNet": -23,
-        "oppNet": -17
+        "oppNet": -17,
+        "pmPpm": 41,
+        "oppPpm": 32
       },
       {
         "date": "2016-12-11",
@@ -74962,7 +74986,9 @@
         "pmNet": -17,
         "oppNet": -20,
         "pmPpm": 42,
-        "oppPpm": 31
+        "oppPpm": 31,
+        "url": "https://www.pollbludger.net/2017/10/15/newspoll-54-46-to-labor-3/",
+        "sourceNote": "Reconstructed from the 2017-10-15 Newspoll: satisfaction 33% unchanged and dissatisfaction 55% after a two-point rise, so September dissatisfied = 55 − 2 = 53; net -20. September wave fielded 21–24 Sep and published 25 Sep 2017. This is not a directly printed September gross split."
       },
       {
         "date": "2017-10-08",
@@ -74971,6 +74997,14 @@
         "oppNet": -7,
         "pmPpm": 42,
         "oppPpm": 28
+      },
+      {
+        "date": "2017-10-08",
+        "firm": "Newspoll",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 32
       },
       {
         "date": "2017-10-16",

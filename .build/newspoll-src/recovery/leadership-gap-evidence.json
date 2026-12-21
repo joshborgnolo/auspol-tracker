@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "about": "Source-anchored Newspoll leadership recovery, opened through the logged-in Chrome session. Each HTML entry is verified verbatim against its cached release before any value can be written. CSV entries re-read the already-committed archive rather than restating its figures. Unresolved observations stay null.",
+  "recoveries": [
+    {
+      "kind": "csvCurrentSplit",
+      "date": "2026-02-07", "sourceDate": "2026-02-07",
+      "slot": "alb", "app": 43, "dis": 53
+    },
+    {
+      "kind": "csvCurrentSplit",
+      "date": "2026-08-07", "sourceDate": "2026-08-05",
+      "slot": "alb", "app": 37, "dis": 59
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2025-08-14",
+      "file": ".build/newspoll-src/recovery/2025-08-14.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-voters-more-afraid-of-donald-trump-tariffs-than-xi-jinping-military-threat/news-story/05307ed9415181683badf6257ca144ef",
+      "slot": "opp", "app": 35, "dis": 44,
+      "quote": "As Australians get to know the Opposition Leader, more voters (21 per cent) are uncommitted on her performance compared with Mr Albanese, with 35 per cent satisfied and 44 per cent dissatisfied."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2025-09-11",
+      "file": ".build/newspoll-src/recovery/2025-09-11.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-records-its-worst-ever-primary-vote/news-story/ff6fc647bd2b283d45d28a9b62106b7a",
+      "slot": "alb", "app": 45, "dis": 50,
+      "quote": "the Prime Minister's performance ranking fell from plus-3 to minus 5, with 45 per cent satisfied and 50 per cent dissatisfied."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2025-09-11",
+      "file": ".build/newspoll-src/recovery/2025-09-11.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-records-its-worst-ever-primary-vote/news-story/ff6fc647bd2b283d45d28a9b62106b7a",
+      "slot": "opp", "app": 32, "dis": 49,
+      "quote": "the Opposition Leader's net approval rating plunged to minus-17, with 32 per cent of voters satisfied with her performance and 49 per cent dissatisfied."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2026-02-26",
+      "file": ".build/newspoll-src/recovery/2026-02-26.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-angus-taylor-closes-the-gap-anthony-albaneses-popularity-plunges-to-new-low-amid-costofliving-crisis/news-story/e9f4b168c545ceb19ac22c74d4808c3b",
+      "slot": "alb", "app": 40, "dis": 55,
+      "quote": "Mr Albanese's net approval rating has plunged to minus 15, with 40 per cent of voters satisfied with his performance compared with 55 per cent who are dissatisfied."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2026-02-26",
+      "file": ".build/newspoll-src/recovery/2026-02-26.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-angus-taylor-closes-the-gap-anthony-albaneses-popularity-plunges-to-new-low-amid-costofliving-crisis/news-story/e9f4b168c545ceb19ac22c74d4808c3b",
+      "slot": "opp", "app": 35, "dis": 38,
+      "quote": "Mr Taylor, who on Monday will square off against Mr Albanese for the first time in question time, secured a minus-three net approval rating, with 35 per cent of voters satisfied with his performance, 38 per cent dissatisfied and 27 per cent uncommitted."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2026-09-17",
+      "file": ".build/newspoll-src/recovery/2026-09-17-pollbludger.html",
+      "url": "https://www.pollbludger.net/2026/09/20/newspoll-labor-27-one-nation-30-coalition-19-open-thread/",
+      "slot": "opp", "app": 35, "dis": 50,
+      "quote": "Of Angus Taylor we are told only that his net rating has improved from minus 17 to minus 15 (UPDATE: Up two on approval to 35% and steady on disapproval at 50%)"
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2026-10-29",
+      "file": ".build/newspoll-src/recovery/2026-10-29.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-labor-slumps-as-voters-mark-down-jim-chalmers/news-story/7b4064ac2f0cb1bb1944e6409216eae9",
+      "slot": "alb", "app": 36, "dis": 59,
+      "quote": "The Prime Minister's net approval rating was minus 23, with 36 per cent of voters satisfied with his performance and 59 per cent dissatisfied."
+    },
+    {
+      "kind": "currentSplit",
+      "date": "2026-10-29",
+      "file": ".build/newspoll-src/recovery/2026-10-29-pollbludger.html",
+      "url": "https://www.pollbludger.net/2026/11/01/newspoll-labor-27-one-nation-28-coalition-21-open-thread/",
+      "slot": "opp", "app": 37, "dis": 47,
+      "quote": "Angus Taylor (up one to 37% and steady on 47%)"
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-04-09",
+      "file": ".build/newspoll-src/recovery/2022-04-09.html",
+      "url": "https://www.theaustralian.com.au/nation/newspoll-alp-in-poll-position-as-scott-morrison-narrows-gap/news-story/219a6029c750e56cab5d02719f2385bf",
+      "pmPpm": 44, "oppPpm": 39,
+      "quote": "Mr Albanese fell three points to 39 per cent while Mr Morrison rose a point to 44 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-04-18",
+      "file": ".build/newspoll-src/recovery/2022-04-18.html",
+      "url": "https://www.theaustralian.com.au/nation/newspoll-primary-pains-strike-scott-morrison-anthony-albanese/news-story/0aeb0730144c02caa71b5700f9eb3f90",
+      "pmPpm": 44, "oppPpm": 37,
+      "quote": "While his own ranking of 44 per cent remained unchanged, Mr Albanese fell two points to 37 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-04-23",
+      "file": ".build/newspoll-src/recovery/2022-04-23.html",
+      "url": "https://www.theaustralian.com.au/nation/newspoll-scott-morrison-builds-his-lead-over-anthony-albanese-as-preferred-pm/news-story/6cab41ad2fa7003e62a10e55b737dc99",
+      "pmPpm": 46, "oppPpm": 37,
+      "quote": "This puts Mr Morrison in the strongest position this year on this measure, with a two-point rise to 46 per cent compared with Mr Albanese unchanged on 37 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-04-30",
+      "file": ".build/newspoll-src/recovery/2022-04-30.html",
+      "url": "https://www.theaustralian.com.au/nation/newspoll-labor-holds-big-lead-as-scott-morrison-rises/news-story/cd5b41ea2689f7fc5b2662a1218aec1a",
+      "pmPpm": 45, "oppPpm": 39,
+      "quote": "Mr Morrison lost a point on this measure to 45 per cent, while Mr Albanese gained two points to 39 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-05-07",
+      "file": ".build/newspoll-src/recovery/2022-05-07.html",
+      "url": "https://www.theaustralian.com.au/nation/labor-pulls-ahead-in-newspoll-but-scott-morrison-holds-his-ground/news-story/ba1882f2cc410e9b1d3a37d8587cb690",
+      "pmPpm": 44, "oppPpm": 42,
+      "quote": "The Opposition Leader's rating has increased three points to 42 per cent. Mr Morrison remains narrowly in front after falling a point to 44 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-05-13",
+      "file": ".build/newspoll-src/recovery/2022-05-13.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-fumbling-albanese-takes-a-knock-but-labor-still-ahead/news-story/d73e7f273507f17b30a4c3206739d12f",
+      "pmPpm": 43, "oppPpm": 42,
+      "quote": "In the head-to-head contest, Mr Morrison leads his rival as the better prime minister 43 per cent to 42 per cent, after dropping a point on the previous survey."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2019", "date": "2022-05-19",
+      "file": ".build/newspoll-src/recovery/2022-05-19.html",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-labor-lead-over-coalition-narrows/news-story/937dbfe8479e9380d93da4121f63c09d",
+      "pmPpm": 42, "oppPpm": 42,
+      "quote": "Mr Morrison fell a point from 43 per cent to 42 per cent while Mr Albanese remained stable on 42 per cent."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2013", "date": "2015-12-06",
+      "file": ".build/newspoll-src/recovery/2015-12-06.html",
+      "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-has-bill-shorten-at-14pc-in-preferred-pm-stakes/news-story/008fe21277214d337f55c9dba0961d43",
+      "pmPpm": 60, "oppPpm": 14,
+      "quote": "It took a slice off the massive lead Mr Turnbull has enjoyed as voters' preferred prime minister, with his standing down four points to 60 per cent, but it remains higher than any other leader in six years. There was no advantage for Mr Shorten, who fell one point to 14 per cent, equalling the record low for a Labor leader in Newspoll history."
+    },
+    {
+      "kind": "htmlPpm",
+      "cycle": "2016", "date": "2016-12-04",
+      "file": ".build/newspoll-src/recovery/2016-12-04.html",
+      "url": "https://www.theaustralian.com.au/national-affairs/newspoll-fix-economy-say-voters-as-pm-support-falls-to-lowest-level/news-story/12f2659c283aff92940fff5525b8f04d",
+      "pmPpm": 41, "oppPpm": 32,
+      "quote": [
+        "Mr Turnbull's standing has fallen again with his rating as better prime minister dropping two points to 41 per cent, the lowest level since he toppled Tony Abbott as leader 15 months ago. It has tumbled 18 points over the course of this year.",
+        "Mr Turnbull's margin over Bill Shorten, who currently is favoured by 32 per cent as the preferred prime minister, has plunged from a 39-point lead in January to just nine points."
+      ]
+    },
+    {
+      "kind": "csvPpm",
+      "cycle": "2013", "date": "2014-06-01",
+      "pmColumn": "tony_abbott", "oppColumn": "bill_shorten"
+    },
+    {
+      "kind": "csvPpm",
+      "cycle": "2016", "date": "2017-10-08", "insert": true,
+      "pmColumn": "malcolm_turnbull", "oppColumn": "bill_shorten"
+    },
+    {
+      "kind": "csvPpm",
+      "cycle": "2016", "date": "2018-08-26", "insert": true,
+      "pmColumn": "scott_morrison", "oppColumn": "bill_shorten"
+    },
+    {
+      "kind": "csvPpm",
+      "cycle": "2016", "date": "2019-05-12", "insert": true,
+      "pmColumn": "scott_morrison", "oppColumn": "bill_shorten",
+      "includeNets": true,
+      "splitChecks": [
+        { "date": "2019-05-11", "role": "pm", "app": 44, "dis": 44 },
+        { "date": "2019-05-12", "role": "opp", "app": 39, "dis": 49 }
+      ],
+      "splitProof": {
+        "file": ".build/newspoll-src/recovery/2019-05-12-theconversation.html",
+        "url": "https://theconversation.com/shortens-ratings-rise-as-labor-holds-its-lead-in-newspoll-116976",
+        "app": 39, "dis": 49,
+        "quote": "Shorten had the best result in terms of net satisfaction since March 2015, the Australian reports. His satisfaction rating rose 3 points to 39%; his dissatisfaction number fell 4 points to 49%, for a net approval of minus 10."
+      }
+    },
+    {
+      "kind": "reconstructedSplit",
+      "cycle": "2016", "date": "2017-09-25", "sourceDate": "2017-10-15",
+      "file": ".build/newspoll-src/recovery/2017-10-15-pollbludger.html",
+      "url": "https://www.pollbludger.net/2017/10/15/newspoll-54-46-to-labor-3/",
+      "app": 33, "dis": 53, "nextDis": 55,
+      "quote": "The first Newspoll result from The Australian in three weeks has Labor's two-party lead unchanged at 54-46, from primary votes of Coalition 36% (steady), Labor 37% (down one), Greens 10% (up one) and One Nation 9% (up one). Malcolm Turnbull's lead as preferred prime minister has narrowed slightly, from 42-31 to 41-33, and he has taken a knock on his personal ratings, with approval down three to 32% and disapproval up four to 56%. Bill Shorten is respectively steady on 33%, and up two to 55%. The poll was conducted Thursday to Sunday from a sample of 1583.",
+      "derivation": "Reconstructed from the 2017-10-15 Newspoll: satisfaction 33% unchanged and dissatisfaction 55% after a two-point rise, so September dissatisfied = 55 − 2 = 53; net -20. September wave fielded 21–24 Sep and published 25 Sep 2017. This is not a directly printed September gross split."
+    }
+  ],
+  "unrecovered": [
+    {
+      "cycle": "2013", "date": "2015-04-05", "measure": "preferred PM",
+      "note": "Intentional blank: the 6 April release was a March-quarter aggregate, not a standalone Easter poll. The 38/38 preferred-PM pair belongs to May, not April."
+    }
+  ]
+}

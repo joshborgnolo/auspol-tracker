@@ -258,14 +258,15 @@ export function newsBankApprovalSources() {
   return out;
 }
 
-function sources() {
+export function sources() {
   const out = [], add = (rank, source, r) => {
     const und = r.uncommitted == null || r.uncommitted === "" ? null : Number(r.uncommitted);
     if (und != null && und >= 0 && r.app + r.dis + und <= 101) { out.push({ rank, source, ...r, und }); return; }
     if (und != null) throw new Error(`${r.date}|${r.house || "newspoll"}|${r.role}: invalid uncommitted ${r.uncommitted}`);
     if (r.date && Number.isFinite(r.app) && Number.isFinite(r.dis) && r.app >= 0 && r.dis >= 0 && r.app + r.dis <= 101) out.push({ rank, source, ...r });
   };
-  for (const r of csv(path.join(SRC, "adjudicated.csv"))) add(-1, "Adjudicated", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
+  for (const r of csv(path.join(SRC, "adjudicated.csv"))) add(-1, r.basis ? "Reconstructed" : "Adjudicated",
+    { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove, basis: r.basis || null });
   for (const r of csv(NP_CSV)) add(0, "Newspoll release", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied, uncommitted: r.uncommitted });
   for (const r of csv(path.join(SRC, "newspoll-2007-2012.csv"))) add(1, "emma-chisit", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "newspoll-pm-1985-2015.csv"))) add(1, "emma-chisit PM", { house: "newspoll", date: r.end, role: "pm", leader: "", app: +r.satisfied, dis: +r.dissatisfied });
