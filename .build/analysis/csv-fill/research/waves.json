@@ -5378,7 +5378,7 @@
    "quote": "data/undecided-gap-readings.json: Newspoll fieldwork 2004-05-28..2004-05-30, n=1142, published=None. * 5 percent \"uncommitted\" and 2 percent \"refused\" excluded. / Uncommitted plus refused, as in the house's later figures."
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "sample",
    "value": "4909",
@@ -5386,7 +5386,7 @@
    "quote": "29 Oct – 20 Nov 2024 | RedBridge Group | Online | 4,909 | 39% | 31% | 11%"
   },
   {
-   "house": "RedBridge Group",
+   "house": "RedBridge/Accent (MRP)",
    "end": "2024-11-20",
    "field": "start",
    "value": "2024-10-29",
