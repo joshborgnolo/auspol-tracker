@@ -816,7 +816,7 @@ export function validate(D) {
          on each row short of 100 beyond this check's rounding, and the
          source-polls download carries it.
        – 1996 Morgan (May 1993 – mid-1994), 1990 Quadrant (one 1988 poll),
-         2019 YouGov-Galaxy exit poll: shortfalls that are in the source,
+         2019 YouGov Galaxy exit poll: shortfalls that are in the source,
          cause unstated – never read as undecided.
      A basis is a note string, or {undecided: true, note} for the bases above.
      An undeclared firm×era off 100±2 is a transcription bug, so it fails.

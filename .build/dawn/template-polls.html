@@ -991,7 +991,7 @@ const SERIES=[
   {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','December 2017, then owned by YouGov']},
   {name:'YouGov',of:['YouGov'],note:'its own polls'},
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
-  {name:'YouGov Galaxy exit poll',of:['YouGov-Galaxy Exit']},
+  {name:'YouGov Galaxy exit poll',of:['YouGov Galaxy Exit']},
   {name:'Dynata exit poll',of:['Dynata Exit']},
   {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','2010']},
   {name:'AGB McNair',of:['McNair Anderson','AGB McNair'],was:['McNair Anderson','1987']},
@@ -1606,7 +1606,11 @@ fillCycles();
 const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$('#cycle-pick'),summary:cyclePhrase});
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
-filterSelect({select:sel,label:"Pollster"});
+function pollsterPhrase(shown){
+  const o=shown.find(o=>o.value===sel.value)||shown[0]||{};
+  return (o.label||'').replace(/; [^)]*(?=\))/g,'');
+}
+filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
 /* where the "Sort by" label is hidden (phones), the closed menu reads "sorted by …"; the open menu keeps the bare choices */
 const sortCompact=matchMedia('(max-width:40em)');
 const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','sorted by '+t);return sortCompact.matches?'sorted by '+t:t};
