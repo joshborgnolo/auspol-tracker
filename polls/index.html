@@ -1345,7 +1345,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
 const SERIES=[
   {name:'Roy Morgan',of:['Morgan','Roy Morgan','Morgan Gallup','Morgan (second series)']},
   {name:'Newspoll',of:['Newspoll','Newspoll-YouGov'],brand:true},
-  {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','2017']},
+  {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','December 2017, then owned by YouGov']},
+  {name:'YouGov',of:['YouGov'],note:'its own polls'},
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
   {name:'YouGov Galaxy exit poll',of:['YouGov-Galaxy Exit']},
   {name:'Dynata exit poll',of:['Dynata Exit']},
@@ -1376,6 +1377,13 @@ function runBy(p){
   const d=String(p.d||'');
   return d<'2015-07-01'?null:d<'2017-12-11'?'Galaxy':d<'2019-07-01'?'YouGov Galaxy':d<'2023-08-01'?'YouGov':'Pyxis';
 }
+/* the firms behind the Newspolls listed, as the Gallup entry names its two: Newspoll's own company to June 2015, Galaxy
+   (YouGov's from December 2017, one firm with YouGov) to July 2023, then Pyxis. Nothing where one firm ran them all. */
+function newspollFirms(by){
+  const ygs=['Galaxy','YouGov Galaxy','YouGov'].filter(f=>by.has(f)),yg=!ygs.length?'':by.has('Galaxy')&&ygs.length>1?'Galaxy and YouGov':ygs[0]==='YouGov Galaxy'?'YouGov':ygs[0];
+  const runs=[by.has('')&&['Newspoll Market Research','June 2015'],yg&&[yg,'July 2023'],by.has('Pyxis')&&['Pyxis']].filter(Boolean);
+  return runs.length<2?'':runs.map((r,i)=>i===runs.length-1?'then '+r[0]:r[0]+' to '+r[1]).join(', ');
+}
 /* "1973–96", "1996–2014", "2017, 2023–26": a gap of more than three years (a term without a poll) breaks the run.
    The last span stays open while the latest release (fieldwork date if publication is unknown) is inside four months. */
 function yearSpans(years,latest='',now=Date.now()){
@@ -1389,14 +1397,14 @@ function houses(rows){
   const c=new Map();
   rows.forEach(p=>{
     const s=seriesOf(p),e=c.get(s.name)||{s,n:0,years:[],names:new Set(),shown:new Set(),latest:''};
-    e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);e.shown.add(houseName(p.h,p.d));
+    e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);e.shown.add(houseName(p.h,p.d));(e.by||(e.by=new Set())).add(runBy(p)||'');
     const release=String(p.pub||p.d||'').slice(0,10);if(release>e.latest)e.latest=release;c.set(s.name,e)
   });
   return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
-    const was=both?'Roy Morgan to June 1973, then McNair Anderson':e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
-    const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was].filter(Boolean).join('; ');
+    const was=both?'Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
+    const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was,e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
   });
