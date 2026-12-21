@@ -647,12 +647,14 @@ function mapHistory(source,cycle){
         historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear});
     });
     (src.issues||[]).forEach((p,i)=>{
-      const meta=metaFor(p.firm,p.date),start=p.dateStart||meta?.fieldStart||null,
+      const meta=p.date?metaFor(p.firm,p.date):null,start=p.dateStart||meta?.fieldStart||null,
         links=[...(p.links||[]),...(meta?.links||[])].filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
-      rows.push({...meta,k:year+'|issues|'+p.firm+'|'+p.date+'|'+i,
-        h:p.firm,d:p.date,start,f:start?fieldSpan(start,p.date):null,pub:meta?.pub??null,n:p.sample??meta?.n??null,
+      rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
+        h:p.firm,d:p.date||p.period?.sort||'',start,period:p.period||null,
+        f:start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null,
+        pub:p.published||meta?.pub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
         ...(links.length?{links}:{}),iss:p,
-        historyNote:'Published issue tables from this wave. Question wording is shown only where the source states it.',cycle:cycleYear});
+        historyNote:['Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[])].join(' '),cycle:cycleYear});
     });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
@@ -834,9 +836,25 @@ const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id==
   if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
   return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
-const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
+const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'},HIST_ISSUE_COLS=['First reading','Second reading','Third reading','Fourth reading','Fifth reading','Sixth reading'];
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null},
-  hasIssueData=p=>!!(p.iss?.bp||p.iss?.sal?.length||p.iss?.first?.length||Object.keys(p.iss?.own||{}).length||p.iss?.ownRows?.length||p.iss?.leaderRows?.length);
+  hasIssueData=p=>!!(p.iss?.bp||p.iss?.batteries?.length||p.iss?.sal?.length||p.iss?.first?.length||Object.keys(p.iss?.own||{}).length||p.iss?.ownRows?.length||p.iss?.leaderRows?.length);
+function historicalIssueCells(p){
+  const cells=[];
+  for(const battery of p.iss?.batteries||[])for(const row of battery.rows||[]){
+    if(Array.isArray(row.shares)){
+      if(battery.kind!=='ownership')continue;
+      const options=battery.responseOptions||[],readings=options.map((label,i)=>({label,value:row.shares[i]})).filter(r=>r.value!=null&&Number.isFinite(r.value)).sort((a,b)=>b.value-a.value);
+      if(!readings.length)continue;
+      const leader=readings[0],runner=readings[1],lead=runner?leader.value-runner.value:null;
+      cells.push({issue:row.issue,value:lead??leader.value,html:`<i>${esc(row.issue)}</i><b>${esc(leader.label)}${lead==null?' '+num(leader.value):lead<.5?' level':' +'+num(lead)}</b>`});
+    }else if(row.share!=null&&Number.isFinite(row.share)){
+      cells.push({issue:row.issue,value:row.share,html:`<i>${esc(row.issue)}</i><b>${num(row.share)}</b>`});
+    }
+  }
+  return cells;
+}
+const historicalIssueSearch=p=>(p.iss?.batteries||[]).flatMap(b=>[b.title,b.question,b.measure,b.derived,...(b.rows||[]).flatMap(r=>[r.issue,r.share,...(r.shares||[])])]).filter(v=>v!=null).join(' ');
 const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>[k,+own[k]]).sort((a,b)=>b[1]-a[1]);if(!ps.length)return null;const lead=ps.length>1?ps[0][1]-ps[1][1]:null;return {who:ps[0][0],v:ps[0][1],b:ps[1]?ps[1][1]:null,lead,level:lead!=null&&lead<.5}};
 /* leaders: each net from its own approve and disapprove; preferred-PM contests stay distinct */
 const LEAD=[['alb','PM appr.','alp','Albanese'],['taylor','Opp. appr.','lnp','Taylor'],['hanson','Hanson appr.','on','Hanson']],HIST_LEAD=[['pm','PM appr.','alp','PM'],['opp','Opp. appr.','lnp','Opposition']],
@@ -932,11 +950,13 @@ const FACETS={
       return [`<span class="f"><i>right</i>${compact.matches?`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`:readout(`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`)}</span>`,`<span class="f"><i>wrong</i>${compact.matches?`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`:readout(`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`)}</span>`,`<span class="f"><i>unsure</i>${compact.matches?`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`:readout(`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`)}</span>`
         ,`<span class="f"><i>net</i>${compact.matches?`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`:readout(`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`)}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
-  issues:{label:'Issues',rows:()=>archiveRows().filter(hasIssueData),cols:()=>ISS.map(id=>ISSL[id]),
-    fig:p=>ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
-      const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
-      return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`}),
-    hay:p=>ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
+  issues:{label:'Issues',rows:()=>archiveRows().filter(hasIssueData),cols:()=>CYCLE==='current'?ISS.map(id=>ISSL[id]):HIST_ISSUE_COLS,
+    fig:p=>{
+      if(p.iss?.batteries?.length){const cells=historicalIssueCells(p).slice(0,6);return Array.from({length:6},(_,i)=>cells[i]?`<span class="f">${cells[i].html}</span>`:'<span class="f"><b style="--c:var(--mute)">–</b></span>')}
+      return ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
+        const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
+        return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`})},
+    hay:p=>p.iss?.batteries?.length?historicalIssueSearch(p):ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
   demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:(parties=ORDER)=>[...parties.map(k=>ABBR[k]),'Groups'],
     fig:(p,parties=ORDER)=>{const pr=pairOf(p,SPLIT);const cells=parties.map(k=>{
       const g=pr.gap[k];
@@ -1174,10 +1194,15 @@ function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
 function sortDate(p){return sortSelect.value==='publication'&&p.pub?p.pub:fieldDate(p)}
 function monthLabel(ym){
   if(!ym)return sortSelect.value==='publication'?'Publication date unknown':'Fieldwork date unknown';
+  if(/^\d{4}$/.test(ym))return ym;
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
 function dateCells(p){
   if(p.month)return {main:monthLabel(p.month),sub:'Monthly release',mobile:monthLabel(p.month)};
+  if(p.period&&!p.iss?.date){
+    const label=p.period.label||p.period.sort,description=p.period.basis==='annual average'?'Annual average; exact fieldwork dates not stated':'Source period; exact fieldwork dates not stated';
+    return {main:label,sub:p.pub?'Proof or reprint supplied; '+description.toLowerCase():description,mobile:label};
+  }
   const published=sortSelect.value==='publication',ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
@@ -1208,7 +1233,7 @@ function measureSortValue(p,index){
     const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
-  if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;
+  if(F==='issues')return p.iss?.batteries?.length?historicalIssueCells(p)[index]?.value:null??issLead(issOwn(p,ISS[index]))?.lead;
   if(F==='demographics')return pairOf(p,SPLIT)?.gap[ORDER[index]];
   if(F==='seats'){
     const s=p.seats.p[ORDER[index]];
@@ -1362,11 +1387,11 @@ function render(){
   const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
   $('.interval-toggle').hidden=!['primary','demographics','seats'].includes(F);
-  const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F];
+  const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':F==='issues'&&CYCLE!=='current'?'Issue priorities and ownership':facetTitle[F];
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction (and the share unsure)',issues:'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up',seats:'Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat',confidence:'Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction (and the share unsure)',issues:CYCLE==='current'?'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up':'Published issue shares, performance indices and ownership leads, each on its own printed question basis',seats:'Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat',confidence:'Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   const twoppSubtitle=()=>{
     if(CYCLE!=='current')return BASIS==='imp'?'Share preferring either major party, after preferences are distributed according to the preference flows at the last election':'Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows';
     if(BASIS==='pub')return LANES()?'Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows':(CONTEST==='on'?'Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows':'Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows');
@@ -1456,9 +1481,14 @@ function methodLine(p){
   const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
   return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
 }
+function historyIssueHeading(p){
+  const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(p.period?.label||p.period?.sort||'Source period')+'; exact fieldwork dates not stated';
+  const sample=p.n!=null?'Published sample '+Number(p.n).toLocaleString('en-AU')+(p.se!=null?'; effective sample '+Number(p.se).toLocaleString('en-AU'):''):'Sample not stated in this source wave';
+  return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
+}
 function detail(p){
   const b=[],sec=[];
-  b.push('<p>'+pollHeading(p)+'</p>');
+  b.push('<p>'+(p.iss?.batteries?.length?historyIssueHeading(p):pollHeading(p))+'</p>');
   if(p.conf&&p.start&&p.fieldEnd)b.push('<p>Fieldwork: '+fdate(p.start)+'–'+fdate(p.fieldEnd)+'.</p>');
   else if(p.conf&&p.start)b.push('<p>Fieldwork start: '+fdate(p.start)+'; end not stated.</p>');
   else if(p.conf&&p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
@@ -1509,7 +1539,7 @@ function detail(p){
   const contests=waveRows.flatMap(r=>r.ppms?.length?r.ppms:r.ppm?[r.ppm]:[]).map(contest).filter(Boolean);
   if(contests.length||nets.length)sec.push(['leaders','<h3>Leaders</h3>'+(nets.length?`<p>${nets.join('; ')}.</p>`:'')+(contests.length?`<p>Preferred prime minister: ${contests.join('; ')}.</p>`:'')]);
   if(p.dir&&p.dir.right!=null)sec.push(['direction',`<h3>Direction</h3><p>Right direction ${num(p.dir.right)}, wrong track ${num(p.dir.wrong)}${p.dir.unsure!=null?', unsure '+num(p.dir.unsure):''}${p.dir.chg&&p.dir.ref?' (net '+sg(p.dir.chg.net)+' on '+esc(fday(p.dir.ref))+')':''}.</p>`+dirQuestionMarkup(p)+(p.dir.bg||[]).map(g=>`<p>${esc(g.head)} ${g.cuts.map(c=>esc(c.label)+' '+num(c.right)+'–'+num(c.wrong)).join(', ')}</p>`).join('')]);
-  const issueData=waveRows.find(r=>r.iss?.bp||r.iss?.ownRows?.length||r.iss?.leaderRows?.length||Object.keys(r.iss?.own||{}).length||r.iss?.sal?.length||r.iss?.first?.length)?.iss;
+  const issueData=waveRows.find(r=>r.iss?.bp||r.iss?.batteries?.length||r.iss?.ownRows?.length||r.iss?.leaderRows?.length||Object.keys(r.iss?.own||{}).length||r.iss?.sal?.length||r.iss?.first?.length)?.iss;
   if(issueData){const iss=issueData,ids=Object.keys(iss.own||{});let s='<h3>Issues</h3>';
     if(iss.ownRows?.length){
       s+='<h4>Best to manage</h4>';
@@ -1524,6 +1554,16 @@ function detail(p){
     for(const [rows,q,label] of [[iss.sal,iss.salQ,iss.salMeasure],[iss.first,iss.firstQ,iss.firstMeasure]])if(rows?.length){
       s+='<h4>'+esc(label||'Voter priorities')+'</h4>'+(q?'<p>'+esc(q)+'</p>':'');
       s+=`<div class="scroll"><table class="tb"><thead><tr><th>Issue</th><th>% of respondents</th></tr></thead><tbody>${rows.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${num(v)}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    for(const battery of iss.batteries||[]){
+      s+='<h4>'+esc(battery.title)+'</h4>';
+      for(const text of [battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))
+        s+='<p>'+esc(text)+'</p>';
+      if(battery.question)s+='<p>Question: '+esc(battery.question)+'</p>';
+      const options=battery.responseOptions||[];
+      s+='<div class="scroll"><table class="tb"><thead><tr><th>Issue</th>'+(options.length?options.map(o=>`<th>${esc(o)}</th>`).join(''):`<th>${battery.kind==='index'?'Index':'% of respondents'}</th>`)+'</tr></thead><tbody>';
+      s+=battery.rows.map(row=>`<tr><td>${esc(row.issue)}</td>`+(options.length?(row.shares||[]).map(v=>`<td>${num(v)}</td>`).join(''):`<td>${num(row.share)}</td>`)+'</tr>').join('');
+      s+='</tbody></table></div>';
     }
     sec.push(['issues',s])}
   if(p.grp&&p.grp.d&&Object.keys(p.grp.d).length){

@@ -31,6 +31,7 @@ import { tppRead, tppNowOut, tppChgOut } from "./primary-model.mjs";
 import { fitSwitch, colOf as swCol, pOf as swP, mean as swMean, quant as swQuant } from "./switch-model.mjs";
 import { buildSeries as imBuildSeries, fitFamily as imFit, drawSeries as imDrawSeries, lineMoments as imMoments, salObs as imSalObs, ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN } from "./issue-model.mjs";
 import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS, FRESHWATER_LABELS } from "./issue-readings.mjs";
+import { buildIssueSourceWaves, issueCycleFor } from "./issue-source-waves.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 import { fitSpan, gapReading, countReading, nestCats, nestCoords, nestShares, drawMix, makeRng as gsRng } from "./group-span.mjs";
 import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "./primary-model.mjs";
@@ -12002,6 +12003,14 @@ const CYC_DIRECTION_HISTORY = JUR ? [] : (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "direction-history.json"), "utf8")).waves || []; }
   catch { return []; }
 })();
+const ISSUE_SOURCE_HISTORY = JUR ? { waves: [], conflicts: [], counts: {} } : buildIssueSourceWaves({
+  root: ROOT,
+  historicalPolls: Object.values(cyclePolls).flat(),
+  directionHistory: CYC_DIRECTION_HISTORY,
+});
+console.log("historical issue waves:", ISSUE_SOURCE_HISTORY.waves.length,
+  "across", Object.keys(ISSUE_SOURCE_HISTORY.counts).length, "source families;",
+  ISSUE_SOURCE_HISTORY.conflicts.length, "recorded reprint adjudications");
 const CYC_DEM_HISTORY = JUR ? {} : (() => {
   try { return JSON.parse(fs.readFileSync(path.join(OUT_DIR, "group-history.json"), "utf8")).terms || {}; }
   catch { return {}; }
@@ -12107,8 +12116,11 @@ for (const c of CYC_META) {
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
     polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),
-    issues: FRESHWATER_ISSUE_WAVES.filter((w) => cycBetween(w.date, cycFacetRange(c)))
-      .map((w) => ({ date: w.date, firm: w.firm, dateStart: w.dateStart, sample: w.sample, ...w.iss })),
+    issues: ISSUE_SOURCE_HISTORY.waves.filter((w) => issueCycleFor(w, CYC_META) === c.year).map((w) => {
+      if (w.family !== "freshwater") return w;
+      const legacy = FRESHWATER_ISSUE_WAVES.find((x) => x.date === w.date && x.firm === w.firm);
+      return legacy ? { ...w, ...legacy.iss } : w;
+    }),
     approval: (cycleAppr[c.appr] || []).map((r) => {
       const pmSplit = historicalFreshwaterSplit(r, "pm"), oppSplit = historicalFreshwaterSplit(r, "opp");
       return {
