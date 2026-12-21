@@ -110,6 +110,15 @@ main>section.sec:last-child{--ext:0px}
   main>#tpp:last-child:has(#cmp-ext[aria-checked="true"]),main>#tpp:last-child:has(#ext-key:not([hidden])){--more:25.5px;height:100dvh}
   main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){--more:57px;height:100dvh}
 }}
+/* iPhone Safari drops that bounce the first time after each arrival, as its toolbar comes back at the page's end
+   (Josh's iPhone, Dec 2026). So there the page runs on past the last panel, which keeps the toolbar away, and the
+   pull is the page's own (the last panel's pull, in the nav script, sets .pulls while the panel fits the screen) */
+@media (pointer:coarse) and (min-height:601px){
+  .pulls main>section.sec:last-child{--ext:120px;height:calc(100lvh + var(--ext));min-height:calc(100lvh + var(--ext));padding-bottom:calc(max(0px,12px + env(safe-area-inset-bottom) - var(--more,0px)) + var(--tbs) + var(--ext))}
+  .pulls main>#tpp:last-child:has(#cmp-ext),.pulls main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){height:calc(100lvh + var(--ext))}
+  .pulls main>section.sec:last-child>.wrap{will-change:translate}
+  .pulls main::after{content:"";display:block;height:100lvh}
+}
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 .wash{position:absolute;inset:0}
@@ -1792,6 +1801,89 @@ onScroll();tintTop(nav.classList.contains('over'));
    return h-(lastSec.offsetHeight-lastSec.clientHeight)-(parseFloat(getComputedStyle(lastSec).paddingBottom)||0)};
  new ResizeObserver(()=>{const h=Math.round(contentTall());if(Math.abs(h-tall)<1)return;tall=h;
   $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
+/* the last panel's pull: a swipe down lifts it and it springs back, copying Safari's bounce (the CSS by
+   main>section.sec:last-child says why). STRETCH and SPRING are fitted to bounces filmed on Josh's iPhone. Safari
+   hides from the page a finger that lands while a panel still glides in, so the last LANDING pixels are a smooth
+   scroll of the page's own asking, during which it hears the finger (land) */
+{
+  const last=$('main>section.sec:last-child'),body=last&&$(':scope>.wrap',last),touch=matchMedia('(pointer:coarse) and (min-height:601px)');
+  /* -webkit-touch-callout: Safari on a phone or tablet, the one browser with the fault */
+  if(body&&body.animate&&window.CSS&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('height','100lvh')&&CSS.supports('translate','0 1px')){
+    const STRETCH=.55,SPRING=13.4,TOP_SPEED=4000,LANDING=12;
+    /* how far the panel stands above its place: below nothing while still short of it */
+    const lifted=raw=>{const h=innerHeight;return raw<0?raw:h*(1-1/(raw*STRETCH/h+1))},drag=x=>{const h=innerHeight;return x<0?x:x/(STRETCH*(1-x/h))};
+    const now=()=>-parseFloat(getComputedStyle(body).translate.split(' ')[1])||0;
+    let from=null,back=null,moves=[],top=last.offsetTop,was=scrollY,fingers=0,landed=-1e4,settle=0,fetched=-1e4;
+    /* a panel taller than the screen is read by scrolling, so Safari keeps it */
+    const fit=()=>root.classList.toggle('pulls',touch.matches&&body.scrollHeight-body.clientHeight<=2&&last.offsetHeight-parseFloat(getComputedStyle(last).minHeight)<=2);
+    const watch=new ResizeObserver(fit);watch.observe(body);for(const el of body.children)watch.observe(el);
+    touch.addEventListener('change',fit);last.addEventListener('toggle',fit,true);fit();
+    const scrolls=el=>{for(;el&&el!==last;el=el.parentElement)if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return true;return false};
+    const go=()=>{if(back)back.play()};
+    const run=(ys,ms)=>{
+      const mine=back=body.animate(ys.map(y=>({translate:`0px ${y.toFixed(2)}px`})),{duration:ms,easing:'linear'});
+      mine.finished.then(()=>{if(back===mine)back=null},()=>{});
+    };
+    /* Safari's smooth scroll is slow at both ends; the panel is moved by its difference from Safari's own glide (GLIDE,
+       pixels left by frame, filmed), so the glide is what is seen. .88: what is left when Safari starts. Snapping is off
+       until the page arrives, or Safari jumps it there; anything else a finger does turns it back on */
+    const GLIDE=i=>15.7*Math.exp(-i/5.5)+7.8*Math.exp(-i/25);
+    const snaps=on=>{clearTimeout(settle);const v=on?'':'none';if(root.style.scrollSnapType!==v)root.style.scrollSnapType=v};
+    const land=()=>{
+      const left=(top-scrollY)*.88;let x=0;while(GLIDE(x)>left)x+=.1;
+      const end=GLIDE(x+40),page=i=>i<18?(1+Math.cos(Math.PI*i/18))/2:0;
+      landed=performance.now();snaps(false);scrollTo({top,behavior:'smooth'});settle=setTimeout(()=>{if(!fingers)snaps(true)},450);
+      run(Array.from({length:41},(_,i)=>left*((GLIDE(x+i)-end)/(GLIDE(x)-end)-page(i))),40/60*1000);
+    };
+    const release=t=>{
+      if(!from||!from.on){from=null;go();return}
+      from=null;
+      const b=moves[moves.length-1],a=moves.find(m=>b.t-m.t<=50),x0=now();
+      const speed=t-b.t>80||b.t-a.t<4?0:Math.max(-TOP_SPEED,Math.min(TOP_SPEED,(a.y-b.y)/(b.t-a.t)*1000));
+      const at=s=>{const x=(x0+(speed+SPRING*x0)*s)*Math.exp(-SPRING*s);return x0<0?x:Math.max(0,x)};
+      let n=1;while(n<120&&(Math.abs(at(n/60))>.3||Math.abs(at((n+1)/60))>.3))n++;
+      run(Array.from({length:n+1},(_,i)=>i<n?-at(i/60):0),n/60*1000);
+      body.style.translate='';
+    };
+    for(const k of ['touchstart','touchend','touchcancel'])addEventListener(k,e=>{fingers=e.touches.length;if(k==='touchstart')top=last.offsetTop;if(k==='touchstart'?!last.contains(e.target):!fingers)snaps(true)},{passive:true,capture:true});
+    addEventListener('scroll',()=>{
+      const left=top-scrollY,down=scrollY>was;was=scrollY;
+      if(Math.abs(left)<.5&&!fingers)snaps(true);
+      /* carried past its place by a finger Safari kept from the page: brought back, or it could coast to the end */
+      if(left<-2&&down&&!fingers&&!(from&&from.on)&&performance.now()-fetched>90&&root.classList.contains('pulls')){fetched=performance.now();snaps(true);scrollTo({top,behavior:'smooth'})}
+      if(down&&left>=1&&left<=LANDING&&!fingers&&!back&&performance.now()-landed>600&&root.classList.contains('pulls'))land();
+    },{passive:true});
+    last.addEventListener('touchstart',e=>{
+      if(e.touches.length>1){release(e.timeStamp);return}
+      const t=e.touches[0];
+      if(back)back.pause();
+      from=root.classList.contains('pulls')&&!menuOpen&&!(window.visualViewport&&visualViewport.scale>1.01)&&Math.abs(scrollY-top)<=LANDING&&!scrolls(e.target)?{x:t.clientX,y:t.clientY,raw:0,on:false}:null;
+      moves=[{y:t.clientY,t:e.timeStamp}];
+      if(!from){go();snaps(true)}
+    },{passive:true});
+    last.addEventListener('touchmove',e=>{
+      if(!from||e.touches.length>1)return;
+      const t=e.touches[0],up=from.y-t.clientY,side=Math.abs(from.x-t.clientX);
+      if(!from.on){
+        /* the first move decides: only one up the screen is a pull; one too short to tell waits for the next */
+        if(!e.cancelable||up<=0||(up<side&&side>=12)){from=null;go();snaps(true);return}
+        if(up<side){e.preventDefault();return}
+        /* a finger stops Safari's scroll a pixel or so out: the page is put right, the panel takes the difference */
+        const off=top-scrollY;
+        from.on=true;from.raw=drag(now()-off);from.low=Math.min(0,from.raw);if(back){back.cancel();back=null}
+        if(off)scrollTo({top,behavior:'instant'});
+        snaps(true);
+        /* as when Safari takes a scroll, a chart under the finger is told */
+        e.target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerType:'touch'}));
+      }
+      if(e.cancelable)e.preventDefault();
+      moves.push({y:t.clientY,t:e.timeStamp});if(moves.length>12)moves.shift();
+      body.style.translate=`0px ${(-lifted(Math.max(from.low,from.raw+up))).toFixed(2)}px`;
+    },{passive:false});
+    for(const k of ['touchend','touchcancel'])last.addEventListener(k,e=>{if(!e.touches.length)release(e.timeStamp)},{passive:true});
+    for(const k of ['pointermove','pointerup'])last.addEventListener(k,e=>{if(from&&from.on&&e.pointerType==='touch')e.stopImmediatePropagation()},true);
+  }
+}
 /* ?debug=scroll: a live readout of the page's size and the screen's, and a log of each change, for chasing a
    stutter on a phone. Nothing runs without the flag. */
 if(/[?&]debug=scroll\b/.test(location.search)){
