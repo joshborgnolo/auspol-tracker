@@ -611,4 +611,7 @@ relevant one before touching an area. Most load-bearing:
    rerun the affected verification, then push again; verify `origin/main`
    contains the commit before reporting success. Full `npm test` remains a
    CI check and a local check for cross-cutting or high-risk changes, not a
-   mandatory pre-push gate for every localised change.
+   mandatory pre-push gate for every localised change. This rule does not
+   bypass `validate.mjs` for data changes or other risk-based safeguards.
+   For routine localised work, it supersedes older repo-skill instructions
+   requiring full `npm test` on every land or another push confirmation.
