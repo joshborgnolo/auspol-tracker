@@ -34,7 +34,7 @@ on:
 
 # Read-only: races no writer and needs no write perms.
 concurrency:
-  group: tests
+  group: tests-branch-check
   cancel-in-progress: true
 
 permissions:
