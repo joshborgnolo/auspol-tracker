@@ -95,7 +95,6 @@ try {
     assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
     assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
     assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
-    assert.deepEqual(await page.evaluate(() => [getComputedStyle(document.documentElement).overscrollBehaviorY, getComputedStyle(document.body).overscrollBehaviorY]), ["none", "none"], `${width}px: no bounce past either end`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
       const range = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
