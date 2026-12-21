@@ -153,7 +153,8 @@ try {
   await page.waitForSelector(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra .demo-cols table.tb`);
   const tables = await page.$$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra .demo-cols table.tb`, (nodes) => nodes.map((table) => {
     const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
-    const rows = [...table.querySelectorAll("tbody tr")].filter((tr) => !tr.querySelector("td[colspan]"));
+    // spacer rows and the vote by subgroup's generation headers span the table: not group rows
+    const rows = [...table.querySelectorAll("tbody tr")].filter((tr) => !tr.querySelector("[colspan]"));
     return {
       heads,
       rowWidths: rows.map((tr) => tr.children.length),
@@ -161,6 +162,22 @@ try {
     };
   }));
   assert.ok(tables.length > 0, "the RedBridge demographic detail renders its split tables");
+  /* the same wave prints two crossed cuts: The vote by subgroup follows the vote by group */
+  const sub = await page.$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra`, (el) => {
+    const h3 = [...el.querySelectorAll("h3")].find((h) => h.textContent === "The vote by group");
+    const h4 = [...el.querySelectorAll("h4")].find((h) => h.textContent === "The vote by subgroup");
+    return { after: !!(h3 && h4 && (h3.compareDocumentPosition(h4) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      captions: [...el.querySelectorAll("table.tb.sg caption")].map((c) => c.textContent) };
+  });
+  assert.ok(sub.after, "The vote by subgroup sits under the vote by group");
+  assert.deepEqual(sub.captions, ["Generation by gender", "Generation by home ownership"]);
+  // …and fits a phone: each subgroup table within its column, no sideways scroll
+  await page.setViewport({ width: 390, height: 900 });
+  const phone = await page.$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra`, (el) => ({
+    fits: [...el.querySelectorAll("table.tb.sg")].map((t) => t.parentElement.scrollWidth <= t.parentElement.clientWidth + 1),
+  }));
+  assert.ok(phone.fits.length === 2 && phone.fits.every(Boolean), "the subgroup tables fit at 390px");
+  await page.setViewport({ width: 1280, height: 900 });
   for (const table of tables) {
     assert.ok(!table.heads.includes("DEM") && !table.heads.includes("DLP"), "DEM and DLP disappear when never printed");
     assert.ok(table.observed.every(Boolean), "every surviving party column has an observation in its own table");
