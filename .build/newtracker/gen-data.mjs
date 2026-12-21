@@ -8899,7 +8899,8 @@ const issues = (() => {
         // the runner-up party on the same raw ballot: raw shares sit beside
         // the row's three-way renormalised ones, so "first (26)" only reads
         // right against the 18 the next party held on the same ballot
-        const nx = [...OWN3, "oth"].filter((q) => sh[q] != null).sort((a, b) => sh[b] - sh[a])[0];
+        // parties only: "oth" pools other, none and unsure, so it is no runner-up
+        const nx = OWN3.filter((q) => sh[q] != null).sort((a, b) => sh[b] - sh[a])[0];
         grnTop[k] = { house: firm === "RedBridge/Accent" ? "RedBridge" : firm, grn: sh.grn, date: w.date, next: nx, nextV: sh[nx] };
       }
     }

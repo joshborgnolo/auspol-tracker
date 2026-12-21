@@ -25,7 +25,6 @@
 .issue-track i{height:100%;display:block;opacity:.66}
 .issue-track b{position:absolute;top:18%;height:64%;border-inline:1.5px solid var(--ink)}
 .issue-track b::before{content:"";position:absolute;inset:50% 0 auto;border-top:1.5px solid var(--ink)}
-.issue-choice{display:flex;align-items:center;margin-top:16px}
 .issue-result h3{font:400 clamp(24px,4vw,38px) var(--serif);margin:0 0 8px}
 .issue-party-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:14px}
 .issue-party-key span{display:flex;align-items:center;gap:6px}
@@ -35,11 +34,6 @@
 .issue-result summary{cursor:pointer;color:var(--ink2);font-size:14px;margin:12px 0}
 .issue-result table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .issue-result td,.issue-result th{border-bottom:1px solid var(--rule);padding:5px 10px;text-align:right}
-.ownership-verdict{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);margin:0 0 8px}
-.ownership-dots{display:inline-flex;align-items:center;gap:3px;flex:none}
-.ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}
-.ownership-grn{display:flex;gap:7px;font-size:13px;line-height:1.4;color:var(--ink2);margin:10px 0 0}
-.ownership-grn .ownership-dot{margin-top:4px}
 /* one colour an issue where all share a chart: none a party's red, blue or orange, near-black for cost of living */
 :root{--iss-col:#1d1b33;--iss-housing:#0196b0;--iss-health:#e74390;--iss-crime:#2d6101;--iss-economy:#6222b6;--iss-immigration:#931055;--iss-climate:#9f8d0e;--iss-security:#996df0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--iss-col:#f3eee8;--iss-housing:#27b0b2;--iss-health:#d864e3;--iss-crime:#26730e;--iss-economy:#8140d0;--iss-immigration:#a8465d;--iss-climate:#a5a100;--iss-security:#006e9c}}
@@ -52,20 +46,32 @@
 .pickend:focus-visible rect{stroke:var(--ink);stroke-width:1.5}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}
+/* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each the leader's colour
+   at a depth set by its lead (tri-colour.mjs); the panel takes what the heading, key and note leave */
+.own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:clamp(14px,2.4vh,26px) 0 12px;border-radius:4px;overflow:hidden}
+.own-tile{--h:clamp(84px,calc((100svh - 372px)/4),132px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0;min-height:var(--h);padding:9px 11px;background:var(--tl);color:var(--tli);text-decoration:none;outline:none;transition:box-shadow .15s}
+.own-name{display:flex;align-items:baseline;gap:6px;font:400 clamp(15.5px,4.2vw,19px)/1.12 var(--serif);overflow-wrap:anywhere}
+.own-verdict{font:600 clamp(16.5px,4.6vw,21px)/1.08 var(--sans);letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.own-tile:not(.own-clear) .own-verdict{font-weight:400;font-style:italic;font-family:var(--serif);letter-spacing:0}
+.own-shares{display:flex;flex-wrap:wrap;gap:0 9px;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.own-grn{flex:none;width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 1.5px var(--bg);align-self:center}
+.own-tile:hover,.own-tile:focus-visible{box-shadow:inset 0 0 0 2px currentColor}
+.own-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 14px;max-width:560px}
+.own-key-p b{display:block;font-weight:500;font-size:12.5px;color:var(--ink2);margin:0 0 3px}
+.own-ramp{display:flex;height:9px;border-radius:2px;overflow:hidden}.own-ramp i{flex:1}
+.own-ramp-d{display:none}
+.own-key-t{grid-column:1/-1;margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+#ownership .src .own-grn{display:inline-block;vertical-align:1px;margin-right:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .own-tile{background:var(--td);color:var(--tdi)}:root:not([data-theme=light]) .own-ramp-l{display:none}:root:not([data-theme=light]) .own-ramp-d{display:flex}}
+:root[data-theme=dark] .own-tile{background:var(--td);color:var(--tdi)}:root[data-theme=dark] .own-ramp-l{display:none}:root[data-theme=dark] .own-ramp-d{display:flex}
 @media(min-width:680px){
-  #ownership .issue-choice{display:none}
-  .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
-  .ownership-grid .issue-result{margin:0;min-width:0}
-  .ownership-grid h3{font-size:clamp(20px,1.7vw,25px);margin:0 0 4px}
-  .ownership-grid .issue-row{grid-template-columns:5.25em minmax(0,1fr) 3.4em;gap:6px;min-height:32px;font-size:14px}
+  .own-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .own-tile{--h:clamp(118px,calc((100svh - 330px)/2),230px);padding:12px 14px}
+  .own-name{font-size:clamp(17px,1.9vw,26px)}
+  .own-verdict{font-size:clamp(19px,2.4vw,34px)}
+  .own-shares{font-size:clamp(12px,1.15vw,14.5px)}
 }
-@media(min-width:1024px){
-.ownership-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ownership-grid h3{font-size:clamp(24px,2vw,32px)}
-.ownership-grid .issue-row{grid-template-columns:5.75em minmax(0,1fr) 3.4em;gap:6px;min-height:clamp(48px,8vh,76px);font-size:16px}
-.ownership-grid .issue-track{height:22px}
-.ownership-verdict{font-size:16px}
-}
+@media (prefers-reduced-motion:reduce){.own-tile{transition:none}}
 </style>
 </head>
 <body>
@@ -129,9 +135,9 @@
 </section>
 <section class="sec issue-section" id="ownership" aria-labelledby="ownership-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">% naming each party best on it, of those naming one of the three</p></header>
+    <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">Each issue in the colour of the party voters rate best on it, deeper the wider its lead</p></header>
     {{trust}}
-    <p class="src">Whiskers show 95% credible intervals. A party leads when it beats the runner-up in at least 97.5% of model draws.</p>
+    <p class="src">Shares are % of voters naming Labor, the Coalition or One Nation as best on the issue. A party leads when it beats the runner-up in at least 97.5% of model draws; tap an issue for its history.{{trustNote}}</p>
   </div>
 </section>
 <section class="sec" id="ownership-history" data-sec="issues" aria-labelledby="ownership-history-heading">
@@ -173,18 +179,13 @@ const NOWX=isoX(DATA.asOf),ELX=isoX(DATA.election.date);
 const POLLS_HREF="../polls/";
 /*{{SHARED:chart}}*/
 /*{{SHARED:events}}*/
-for(const select of $$('[data-issue-picker]')){
-  const ownership=select.closest("#ownership");
-  const overview=matchMedia("(min-width:680px)");
-  function choose(){
-    for(const panel of $$('.issue-result', select.closest('section'))) panel.hidden=!(ownership && overview.matches) && panel.id!==select.value;
-  }
-  if(ownership) overview.addEventListener('change',choose);
-  select.addEventListener('change',choose);
-  filterSelect({select,label:'Issue'});
-  choose();
-}
 /*{{ISSUECHARTJS}}*/
+/* a tile opens its issue in the chart of best party over time */
+for(const tileLink of $$('.own-tile')) tileLink.addEventListener('click',()=>{
+  const select=$('#ownership-history-issue');
+  if(!select||![...select.options].some(o=>o.value===tileLink.dataset.issue)) return;
+  if(select.value!==tileLink.dataset.issue){select.value=tileLink.dataset.issue;select.dispatchEvent(new Event('change'));}
+});
 /*{{SHARED:nav}}*/
 }
 </script>

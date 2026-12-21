@@ -1,7 +1,7 @@
 // All shares and intervals are the main site's fitted estimates.
 import { combinedHead, endToday, issueHistoryMonths } from "./issue-charts.mjs";
+import { TRIAD, FULL, tile, ramp } from "./tri-colour.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation" };
-const partyColour = k => k === "onp" ? "on" : k;
 // one decimal throughout, as the votes charts print their figures
 const pct = n => n.toFixed(1) + "%";
 
@@ -14,27 +14,39 @@ function bar(label, value, low, high, colour, scale = 100) {
     ${interval ? `<span class="sr">95% credible interval ${pct(low)} to ${pct(high)}</span>` : ""}</div>`;
 }
 
-function picker(items, id, render, grid = false) {
-  if (!items.length) return "<p>No estimates are available.</p>";
-  const options = items.map(i => `<option value="${id}-${i.id}">${i.label}</option>`).join("");
-  return `<div class="issue-choice pick"><span class="pl">Issue&nbsp;</span><select data-issue-picker aria-label="Issue">${options}</select></div>
-    <div${grid ? ' class="ownership-grid"' : ""}>${items.map((item, i) => `<div class="issue-result" id="${id}-${item.id}"${i && !grid ? " hidden" : ""}>${render(item)}</div>`).join("")}</div>`;
+/* ---------- who is best on each issue: one tile an issue ----------
+   Hue is the leader's, depth its lead over the runner-up (full at FULL points), the lead printed on the
+   tile. A lead the model can't separate from the runner-up's says so in words, though its faint tint
+   still leans the leader's way. Each tile carries its fill and text for both themes; a tap opens the
+   issue in the chart of best party over time below. */
+const SHORT = { alp: "Lab", lnp: "Coal", onp: "ON" };
+const tidy = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+function ownershipTile({ id, label, own, grnTop }) {
+  const order = Object.keys(parties).sort((a, b) => own.v[b] - own.v[a]);
+  const gap = own.v[order[0]] - own.v[order[1]], c = tile(order[0], gap);
+  const verdict = own.leadSig ? `${parties[order[0]]} +${gap.toFixed(1)}` : "No clear leader";
+  const shares = order.map(k => `<span>${SHORT[k]} ${Math.round(own.v[k])}</span>`).join("");
+  const interval = k => Number.isFinite(own.lo?.[k]) && Number.isFinite(own.hi?.[k]) ? ` (95% credible interval ${pct(own.lo[k])}–${pct(own.hi[k])})` : "";
+  const said = own.leadSig ? `${parties[order[0]]} leads by ${gap.toFixed(1)} points`
+    : own.pairSig ? `${parties[own.lead]} and ${parties[own.runner]} lead ${parties[own.third]}, with no clear leader between them`
+    : `No clear leader; ${parties[order[0]]} is ${gap.toFixed(1)} points ahead`;
+  const greens = grnTop ? `${grnTop.house} also offers the Greens, the first party named on it, by ${Math.round(grnTop.grn)}% of all voters.` : "";
+  const full = `${label}${grnTop ? ", among Labor, the Coalition and One Nation" : ""}: ${said}. ${order.map(k => `${parties[k]} ${pct(own.v[k])}${interval(k)}`).join(", ")}.${greens ? " " + greens : ""}`;
+  return `<a class="own-tile${own.leadSig ? " own-clear" : ""}" id="trust-${id}" href="#ownership-history" data-issue="${id}" data-lead="${order[0]}" data-gap="${gap.toFixed(1)}"
+    style="--tl:${c.light};--tli:${c.lightText};--td:${c.dark};--tdi:${c.darkText}" title="${tidy(full)}" aria-label="${tidy(full)}">
+    <span class="own-name">${label}${grnTop ? '<i class="own-grn" aria-hidden="true"></i>' : ""}</span>
+    <strong class="own-verdict">${verdict}</strong><span class="own-shares" aria-hidden="true">${shares}</span></a>`;
 }
-
-/* grnTop: a pollster that offers the Greens has them first on this issue, which the three-party
-   shares leave out, so no claim about the three goes without saying so */
-function greensNote({ grnTop: g }) {
-  return g ? `<p class="ownership-grn"><i class="ownership-dot" style="--party:var(--grn)" aria-hidden="true"></i>${g.house} also offers the Greens, who come first: ${Math.round(g.grn)}% of all voters to ${parties[g.next]}’s ${Math.round(g.nextV)}%.</p>` : "";
+/* the key: each party's ramp from a tie to a lead of FULL points or more */
+function ownershipKey() {
+  const stops = (k, theme) => ramp(k, theme).map(c => `<i style="background:${c}"></i>`).join("");
+  return `<div class="own-key" aria-hidden="true">${Object.keys(TRIAD).map(k =>
+    `<span class="own-key-p"><b>${parties[k]}</b><span class="own-ramp own-ramp-l">${stops(k, "light")}</span><span class="own-ramp own-ramp-d">${stops(k, "dark")}</span></span>`).join("")}
+    <p class="own-key-t">Shade: lead over the runner-up, from a tie to ${FULL} points or more</p></div>`;
 }
-
-function ownershipVerdict(own, grnTop) {
-  const dots = qs => `<span class="ownership-dots" aria-hidden="true">${qs.map(q => `<i class="ownership-dot" style="--party:var(--${partyColour(q)})"></i>`).join("")}</span>`;
-  if (own.leadSig) return `<p class="ownership-verdict">${dots([own.lead])}${parties[own.lead]} leads${grnTop ? " these three" : ""}</p>`;
-  if (own.pairSig) {
-    const label = `${parties[own.lead]} and ${parties[own.runner]} lead ${parties[own.third]}, with no clear leader between them`;
-    return `<p class="ownership-verdict" aria-label="${label}" title="${label}">${dots([own.lead,own.runner])}No clear leader</p>`;
-  }
-  return `<p class="ownership-verdict">No clear leader</p>`;
+function ownershipGreens(items) {
+  const g = items.find(i => i.grnTop);
+  return g ? ` <i class="own-grn" aria-hidden="true"></i> ${g.grnTop.house} also offers the Greens, the first party named on ${lower(g.label)}, by ${Math.round(g.grnTop.grn)}% of all voters.` : "";
 }
 
 /* ---------- the heads, each a finding the model's own tests carry ----------
@@ -90,8 +102,6 @@ export function issuesMarkup(data) {
   const ranked = items.filter(i => Number.isFinite(i.imp?.v)).sort((a,b) => b.imp.v-a.imp.v);
   const top = ranked[0], next = ranked[1];
   const owned = items.filter(i => i.own).map(i => ({...i, label: i.label === "Economic management" ? "Economic mgmt" : i.label}));
-  const ownershipValues = owned.flatMap(({own: o}) => [...Object.values(o.v), ...Object.values(o.hi || {})]).filter(Number.isFinite);
-  const ownershipScale = ownershipValues.length ? Math.max(10,Math.ceil(Math.max(...ownershipValues)/10)*10) : 100;
   const first = key => items.find(i => (key === "own" ? i.monthly : i.salMonthly)?.length > 1);
   /* the importance chart opens on every issue, over this term: its head before the script runs */
   const together = items.filter(i => i.salMonthly?.length > 1).map(i => {
@@ -107,8 +117,7 @@ export function issuesMarkup(data) {
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
-    trust: () => picker(owned, "trust", ({own,label,grnTop}) =>
-      `<h3>${label}</h3>${ownershipVerdict(own,grnTop)}` +
-      Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${partyColour(k)})`,ownershipScale)).join("") + greensNote({grnTop}), true),
+    trust: () => owned.length ? `<div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}` : "<p>No estimates are available.</p>",
+    trustNote: () => ownershipGreens(owned),
   };
 }

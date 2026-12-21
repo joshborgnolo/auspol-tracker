@@ -31,6 +31,7 @@ import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, 
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } from "./dawn/issues.mjs";
+import { TRIAD, NEUTRAL, FULL, tile, deltaE, contrast } from "./dawn/tri-colour.mjs";
 import { shiftsData } from "./dawn/demographics.mjs";
 import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
@@ -649,28 +650,41 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     press("2", { ctrlKey: true }); press("3", { isComposing: true });
     eq([timers.size, links[1].clicks, links[2].clicks].join(), "0,0,1", "menu: modifier-key and IME input are left alone");
     eq(typeof clear, "function", "menu: the page exposes its shortcut cancellation to menu controls");
-    /* the Issues ownership grid fills its laptop viewport by enlarging the charts */
+    /* the Issues best-party panel: one tile an issue, 2×4 on a phone and 4×2 wider */
     const issueCss = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
     ok(issueCss.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
-    ok(issueCss.includes("min-height:clamp(48px,8vh,76px)") && !issueCss.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
-    ok(issueCss.includes(".ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}") && !issueCss.includes("[data-leader]"), "issues: verdict dots, not header text, carry party colours");
+    ok(issueCss.includes(".own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))"), "issues: the tiles sit two across on a phone");
+    ok(/@media\(min-width:680px\)\{\s*\.own-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/.test(issueCss), "issues: and four across from 680px");
+    ok(issueCss.includes(":root[data-theme=dark] .own-tile{background:var(--td);color:var(--tdi)}"), "issues: a dark theme takes each tile's dark fill and text");
+    ok(!issueCss.includes("data-issue-picker") && !issueCss.includes(".ownership-dot{"), "issues: the old one-issue picker and verdict dots are gone");
     const ownership = { v: { alp: 25, lnp: 40, onp: 48 }, lo: { alp: 22, lnp: 36, onp: 44 }, hi: { alp: 28, lnp: 44, onp: 52.4 } };
     const trustFor = own => issuesMarkup({ list: [{ id: "economic-management", label: "Economic management", own: { ...ownership, ...own } }] }).trust();
     const trust = trustFor({ leadSig: true, lead: "onp" });
-    const oneNation = trust.match(/<div class="issue-row" title="One Nation:[\s\S]*?<\/div>/)[0];
-    eq((trust.match(/<i class="ownership-dot"/g) || []).length, 1, "issues: a clear single leader gets one solid circle");
-    ok(trust.includes("<h3>Economic mgmt</h3>") && trust.includes('id="trust-economic-management"'), "issues: the shorter ownership heading keeps the issue's anchor");
-    for (const [lead, colour, party] of [["alp", "alp", "Labor"], ["lnp", "lnp", "Coalition"], ["onp", "on", "One Nation"]])
-      ok(trustFor({ leadSig: true, lead }).includes(`<span class="ownership-dots" aria-hidden="true"><i class="ownership-dot" style="--party:var(--${colour})"></i></span>${party} leads`), `issues: a clear ${lead} lead puts its circle before the verdict`);
+    const shade = tile("onp", 8);
+    ok(trust.includes('class="own-tile own-clear" id="trust-economic-management" href="#ownership-history" data-issue="economic-management" data-lead="onp" data-gap="8.0"'), "issues: a clear lead's tile keeps the issue's anchor and opens its history");
+    ok(trust.includes(`style="--tl:${shade.light};--tli:${shade.lightText};--td:${shade.dark};--tdi:${shade.darkText}"`), "issues: the tile carries its fill and text for both themes");
+    ok(trust.includes('<span class="own-name">Economic mgmt</span>') && trust.includes('<strong class="own-verdict">One Nation +8.0</strong>'), "issues: the shorter name, and the leader with its lead to one decimal");
+    ok(trust.includes('<span>ON 48</span><span>Coal 40</span><span>Lab 25</span>'), "issues: the three shares follow, largest first");
+    ok(trust.includes("One Nation 48.0% (95% credible interval 44.0%–52.4%)"), "issues: the tile's label keeps the figures and their intervals");
+    ok(trust.includes('class="own-key"') && trust.includes(`from a tie to ${FULL} points or more`), "issues: the key names what the shade measures");
     const noLeader = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership, leadSig: false, lead: "onp" } }] }).trust();
-    ok(noLeader.includes('<h3>Immigration</h3><p class="ownership-verdict">No clear leader</p>') && !noLeader.includes("ownership-dot") && !noLeader.includes("--leader:"), "issues: no clear lead leaves the heading neutral with no dots");
+    ok(noLeader.includes('<strong class="own-verdict">No clear leader</strong>') && !noLeader.includes("own-clear"), "issues: no clear lead says so in words");
+    ok(noLeader.includes("No clear leader; One Nation is 8.0 points ahead"), "issues: and its label still says who is ahead, and by how much");
     const paired = trustFor({ leadSig: false, pairSig: true, lead: "lnp", runner: "alp", third: "onp" });
-    eq((paired.match(/<i class="ownership-dot"/g) || []).length, 2, "issues: two parties clearly ahead of the third get two circles");
-    ok(paired.includes('--party:var(--lnp)"></i><i class="ownership-dot" style="--party:var(--alp)'), "issues: the paired circles follow the model's ranking");
-    ok(paired.includes('aria-label="Coalition and Labor lead One Nation, with no clear leader between them"'), "issues: the paired verdict names both parties for assistive readers");
-    ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
-    eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
-    ok(oneNation.includes("axis 0–60%") && oneNation.includes("48.0%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
+    ok(paired.includes("Coalition and Labor lead One Nation, with no clear leader between them"), "issues: the paired verdict names both parties for assistive readers");
+    /* the triad: three colours equally far apart in OKLab, as far as their names allow */
+    {
+      const d = [["alp", "lnp"], ["alp", "onp"], ["lnp", "onp"]].map(([a, b]) => deltaE(TRIAD[a], TRIAD[b]));
+      ok(Math.max(...d) - Math.min(...d) < 0.002 && Math.min(...d) > 0.38, `issues: the three party colours sit equally far apart (${d.map(x => x.toFixed(3)).join(", ")})`);
+      ok(deltaE("#cf3a2f", "#dc6a16") < 0.11, "issues: where the site's own red and orange nearly touch");
+      eq(tile("alp", 0).light, NEUTRAL.light, "issues: a tie is the neutral");
+      eq(tile("lnp", FULL + 5).dark, TRIAD.lnp, "issues: a lead of FULL points or more is the party's full colour");
+      let worst = 99;
+      for (const k of Object.keys(TRIAD)) for (let i = 0; i <= 100; i++) for (const th of ["light", "dark"]) {
+        const c = tile(k, FULL * i / 100); worst = Math.min(worst, contrast(c[th], c[th + "Text"]));
+      }
+      ok(worst >= 4.5, `issues: tile text reads at 4.5:1 or better at every depth (${worst.toFixed(2)})`);
+    }
     const item = { monthly: [["2026-11",30,40,30,2,3,4]], salMonthly: [["2026-11",38,4,34,42]] };
     const longHistory = { own: { months: [["2019-01",42,38.5,45.5]] }, sal: { months: [["2019-01",31,26,36]] } };
     const currentOwn = issueHistoryMonths(item, null, "own", false)[0];
@@ -717,7 +731,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(ownerHead(climate), "Labor leads the three on climate change, but the Greens come first when offered", "issues: its own head says both");
       eq(ownerHead({ ...climate, own: { ...own, leadSig: false } }), "No party has a clear lead on climate change; the Greens come first when offered", "issues: with no clear leader among the three too");
       const card = issuesMarkup({ list: [climate] }).trust();
-      ok(card.includes("Labor leads these three") && card.includes("RedBridge also offers the Greens, who come first: 29% of all voters to Labor’s 14%."), "issues: the card carries the Greens figures");
+      ok(card.includes('Climate change<i class="own-grn" aria-hidden="true"></i>') && card.includes("Climate change, among Labor, the Coalition and One Nation: Labor leads"), "issues: the tile marks the Greens and limits its lead to the three");
+      ok(issuesMarkup({ list: [climate] }).trustNote().includes("RedBridge also offers the Greens, the first party named on climate change, by 29% of all voters."), "issues: the note carries the Greens figure");
     }
     /* a month stands solid only within four months of a poll */
     {
