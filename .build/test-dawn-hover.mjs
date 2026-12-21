@@ -511,8 +511,23 @@ try {
   await expectExactRefresh("/", "hero");
   await expectExactRefresh("/", "section");
   await expectExactRefresh("/leadership-ratings/", "section");
-  await page.goto(`http://127.0.0.1:${port}/#votes`, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && Math.abs(scrollY - document.querySelector("#votes").offsetTop) <= 1);
+
+  const expectHashThenScroll = async () => {
+    await page.goto(`http://127.0.0.1:${port}/#votes`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.documentElement.classList.contains("wait") && Math.abs(scrollY - document.querySelector("#votes").offsetTop) <= 1);
+  };
+  await expectHashThenScroll();
+  const panelIds = await page.$$eval("main>section.sec", (els) => els.map((el) => el.id).filter(Boolean));
+  for (const id of panelIds) {
+    await page.$eval(`#${id}`, (el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    const before = await page.evaluate(() => scrollY);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.documentElement.classList.contains("wait"));
+    const after = await page.evaluate(() => scrollY);
+    assert.ok(Math.abs(after - before) <= 1.5, `/#votes at #${id}: refresh must restore ${before}px, not the votes pane (got ${after}px)`);
+    assert.equal(await page.evaluate(() => location.hash), "#votes", "the fragment remains intact through reload");
+  }
+  await expectHashThenScroll();
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
   assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
   assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");

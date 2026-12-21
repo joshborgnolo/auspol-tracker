@@ -841,10 +841,11 @@ document.addEventListener('click',e=>{
   const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
   e.preventDefault();closeMenu();t.scrollIntoView({behavior:reduce?'auto':'smooth'});
 });
-/* restore the reader's own scroll offset: never choose a different whole panel */
+/* a reload keeps the reader's own scroll offset, even at a panel's fragment; fresh fragment navigation still wins */
 const REFRESH_Y='dawn-scroll:'+location.pathname;
+const NAV=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||performance.navigation,RELOAD=NAV&&(NAV.type==='reload'||NAV.type===1);
 let refreshY=0;try{refreshY=Number(sessionStorage.getItem(REFRESH_Y))}catch(e){}
-const restoreY=()=>{if(!location.hash&&refreshY>0)scrollTo(0,refreshY)};
+const restoreY=()=>{if(refreshY>0&&(!location.hash||RELOAD))scrollTo(0,refreshY)};
 restoreY();
 addEventListener('pagehide',()=>{try{sessionStorage.setItem(REFRESH_Y,String(scrollY))}catch(e){}});
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
