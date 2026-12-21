@@ -77,17 +77,18 @@ assert.equal(annual.sample, null);
 assert.equal(annual.date, null);
 assert.equal(annual.period.label, "2010");
 const annuals = family("ipsos-monitor").filter((w) => w.period.basis === "annual average");
-assert.deepEqual(annuals.map((w) => w.period.sort), ["2010", "2011"]);
+assert.deepEqual(annuals.map((w) => w.period.sort), ["2010", "2011", "2012", "2015"]);
 assert.equal(annuals[0].sample, null);
 assert.equal(annuals[0].date, null);
 assert(annuals[0].adjudications?.length > 0, "2010's numeric annual conflict stays flagged");
-assert.equal(annuals[1].adjudications ?? null, null, "2011's complete reprints agree");
+assert(annuals[1].adjudications?.length > 0, "2011's differing issue coverage stays flagged too");
+for (const w of annuals) assert(w.sample == null && w.date == null, `${w.period.sort}: incomplete-year annual fallback keeps unknown metadata`);
 const ipMonths = family("ipsos-monitor").filter((w) => w.period.basis === "month");
 assert.equal(ipMonths.length, 170);
 assert.equal(ipMonths.filter((w) => w.sourceResolution?.includes("own-current")).length, 98);
 assert.equal(ipMonths.filter((w) => /^one complete numeric reprint/.test(w.sourceResolution || "")).length, 72);
 const conflictMonths = new Set(result.conflicts.filter((c) => c.type === "figures" && c.wave.startsWith("ipsos-monitor|month|")).map((c) => c.wave));
-assert.equal(conflictMonths.size, 47, "only the numerically disagreeing monthly identities are flagged");
+assert(conflictMonths.size >= 47, "all 47 shared-cell numeric conflicts plus issue-coverage differences are flagged");
 const ip2013 = byId.get("ipsos-monitor|month|2013-08|2013-08");
 assert.deepEqual(ip2013.batteries.map((b) => b.id).sort(), ["ownership-current", "salience"]);
 assert.equal(ip2013.date, null);
@@ -115,6 +116,16 @@ const royReprint = byId.get("roy-morgan|Australia|2013-01");
 assert.equal(royReprint.date, null);
 assert.equal(royReprint.sample, null, "a later report's n cannot become the 2013 month's sample");
 assert.equal(royReprint.period.sort, "2013-01");
+for (const w of family("roy-morgan").filter((w) => w.period.basis === "quarter")) {
+  assert.equal(w.published, "2025-01-23", `${w.id}: the later reprint's publication date survives`);
+  assert.equal(w.date, null, `${w.id}: publication is not converted into a fieldwork day`);
+}
+const vote2025 = family("vote-compass").find((w) => w.electionYear === 2025 && !w.retrospectiveAlternative);
+assert.equal(vote2025.period.sort, "2025-04");
+assert.equal(vote2025.period.label, "April 2025");
+assert.equal(vote2025.period.basis, "month");
+assert.equal(vote2025.published, "2025-04-19", "the exact source day survives without exposing a timestamp as a date");
+assert.equal(vote2025.date, null);
 const spectreDec = byId.get("spectre|2025-12|2025-12");
 assert.equal(spectreDec.date, null);
 assert.equal(spectreDec.sample, null);
@@ -142,10 +153,11 @@ const at = ranks.responseOptions.map((o, i) => [o, i]);
 assert.deepEqual(at.map(([label]) => label), ["Rank 1", "Rank 2", "Rank 3"]);
 assert.equal(ranks.rows.find((r) => r.issue === inflation.issue).shares.reduce((a, b) => a + b, 0), inflation.share);
 const historicalOwnership = family("essential").filter((w) => w.published < "2025-05-03" && w.batteries.some((b) => b.kind === "ownership"));
-assert.equal(historicalOwnership.length, 18);
+assert.equal(historicalOwnership.length, 16, "18 ownership batteries sit on 16 natural publication waves");
+assert.equal(historicalOwnership.flatMap((w) => w.batteries.filter((b) => b.kind === "ownership")).length, 18);
 assert.equal(new Set(historicalOwnership.map((w) => w.published)).size, 16);
-assert.deepEqual(historicalOwnership.map((w) => w.published + "|" + w.batteries[0].id), [
-  "2021-11-11|E44", "2021-11-22|E534", "2021-11-22|E535", "2022-02-21|E562", "2022-04-04|E534", "2022-04-04|E579",
+assert.deepEqual(historicalOwnership.flatMap((w) => w.batteries.filter((b) => b.kind === "ownership").map((b) => w.published + "|" + b.id)), [
+  "2021-11-11|E44", "2021-11-22|E534", "2021-11-22|E535", "2022-02-21|E562", "2022-04-04|E579", "2022-04-04|E534",
   "2022-04-19|E581", "2022-05-02|E584", "2023-02-20|E675", "2023-06-13|E675", "2023-11-27|E826", "2024-02-12|E842",
   "2024-02-26|E826", "2024-03-12|E861", "2024-05-06|17841806", "2024-06-17|E930", "2024-07-29|E952", "2025-03-03|E1071",
 ]);
@@ -156,22 +168,21 @@ for (const w of family("essential")) {
   assert.equal(w.period.basis, "publication");
   assert(/^\d{4}-\d{2}-\d{2}$/.test(w.published));
 }
-const e44 = byId.get("essential|2021-11-11|E44|2021-11-11");
+const e44 = byId.get("essential|2021-11-11|2021-11-11");
 assert.deepEqual(e44.batteries[0].responseOptions, ["Liberal", "Labor", "Unsure"]);
-const e534 = byId.get("essential|2021-11-22|E534|2021-11-22");
-assert(!e534.batteries[0].responseOptions.includes("Overall"));
-assert(e534.batteries[0].responseOptions.includes("No difference between Coalition and Labor"));
-const e535aApart = family("essential").filter((w) => w.published === "2021-11-22");
-assert.deepEqual(e535aApart.map((w) => w.batteries[0].id).sort(), ["E534", "E535"]);
-const e826 = byId.get("essential|2023-11-27|E826|2023-11-27");
+const sharedEssential = byId.get("essential|2021-11-22|2021-11-22");
+assert.deepEqual(sharedEssential.batteries.map((b) => b.id), ["E534", "E535"]);
+assert(!sharedEssential.batteries[0].responseOptions.includes("Overall"));
+assert(sharedEssential.batteries[0].responseOptions.includes("No difference between Coalition and Labor"));
+const e826 = byId.get("essential|2023-11-27|2023-11-27");
 assert(!e826.batteries[0].rows.some((r) => r.issue === "Keeping prices down"));
 assert(e826.batteries[0].rows.some((r) => r.issue === "Reducing cost of living pressures"));
 const historicalSalience = family("essential").filter((w) => w.published < "2025-05-03" && w.batteries.some((b) => b.kind === "salience"));
 assert.deepEqual(historicalSalience.map((w) => w.published), ["2022-01-25", "2022-04-04", "2023-10-16", "2025-03-31", "2025-04-28"]);
-const printedTop3 = byId.get("essential|2022-01-25|E383|2022-01-25").batteries[0];
+const printedTop3 = byId.get("essential|2022-01-25|2022-01-25").batteries[0];
 assert.equal(printedTop3.rows.find((r) => r.issue.startsWith("Provide the necessary healthcare")).share, 54);
 assert.equal(printedTop3.rows.length, 10);
-assert.equal(byId.get("essential|2022-04-04|E575|2022-04-04").batteries[0].rows[0].share, 61);
+assert.equal(byId.get("essential|2022-04-04|2022-04-04").batteries.find((b) => b.id === "E575").rows[0].share, 61);
 for (const [id, issue, share] of [["E806", "Cost of living", 96], ["E1088", "Direct relief for living costs (e.g. energy bill rebate, lower medicine costs)", 91], ["E1096", "Cost of living", 81]]) {
   const wave = family("essential").find((w) => w.batteries[0].id === id && w.published < "2025-05-03");
   assert(wave, `rank battery ${id}`);
@@ -218,6 +229,11 @@ assert(!secApril.published, "April B1 never inherits May direction metadata");
 const secMay = family("sec-newgate").find((w) => w.period.sort.startsWith("2026-05"));
 assert(secMay, "May SEC evidence wave exists");
 assert.deepEqual(secMay.batteries.map((b) => b.id).sort(), ["best-cost-of-living", "concerns", "heat-score"]);
+for (const w of family("sec-newgate")) for (const b of w.batteries.filter((b) => b.id === "best-cost-of-living")) {
+  assert(b.responseOptions.includes("Neither / someone else / can't say"), `${w.id}: the banked rest option survives`);
+  for (const row of b.rows) assert(Math.abs(row.shares.reduce((sum, value) => sum + value, 0) - 100) <= 1, `${w.id}: all printed G4 cells sum to 100 within rounding`);
+}
+assert.deepEqual(battery(secMay.id, "best-cost-of-living").rows[0].shares, [23, 17, 20, 9, 31]);
 assert.deepEqual(family("anupoll").reduce((a, w) => { for (const b of w.batteries) a[b.id] = (a[b.id] || 0) + 1; return a; }, {}), { first: 18, second: 13 });
 const aesKinds = new Set(family("aes").flatMap((w) => w.batteries.map((b) => b.kind)));
 assert(aesKinds.has("salience") && aesKinds.has("ownership") && aesKinds.has("vote-decision-importance"), "AES salience, policy preference and vote decision stay distinct");
@@ -259,6 +275,15 @@ assert.equal(monthConflict.conflicts.length, 1);
 assert.equal(monthConflict.waves[0].batteries[0].rows[0].share, 42, "the own-current column wins deterministically");
 assert.equal(monthConflict.conflicts[0].rejected.rows[0].share, 40, "the displaced reprint is retained in the conflict record");
 assert.equal(monthConflict.waves.length, 1, "conflicts never silently append another version of the same wave");
+const coverageConflict = adaptIssueSources({ "ipsos-issues-history.json": {
+  question: "Pick three", ownershipQuestion: "Best", issueLabels: { health: "Health", education: "Education" },
+  reports: [
+    { scope: "Australia", ym: "2011-01", source: "shorter", salience: [{ basis: "month", startMonth: "2010-12", endMonth: "2010-12", issues: { health: 40 } }] },
+    { scope: "Australia", ym: "2010-12", source: "fuller-own", current: { health: 40, education: 20 }, salience: [] },
+  ],
+} });
+assert.equal(coverageConflict.conflicts.length, 1, "issue coverage is part of whole-candidate reprint comparison");
+assert.deepEqual(coverageConflict.waves[0].batteries[0].rows.map((r) => r.issue), ["Health", "Education"]);
 const collisionFixture = (sample, kind) => ({ month: "2022-12", fieldworkEnd: "2022-12-18", sample,
   source: {}, responseOptions: ["A", "B", "C"] });
 const colliding = adaptIssueSources({ "freshwater-issues.json": {

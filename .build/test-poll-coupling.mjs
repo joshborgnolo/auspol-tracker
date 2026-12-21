@@ -47,6 +47,10 @@ function checkRows(rows, label) {
     const vi = rs.filter(isVi);
     for (const r of rs) {
       if (isVi(r)) continue;
+      if (r.iss?.batteries?.length) {
+        ok(!r.wave, `${label}: ${r.k} keeps its source-wave identity instead of inheriting a voting poll's metadata`);
+        continue;
+      }
       if ((ctx.PART_WAVES[house(r.h)]?.[r.ap ? "lead" : r.dir ? "dir" : "dem"] || "").split(" ").includes(r.d)) continue;
       const m = vi.filter((v) => v.d === r.d);
       if (m.length !== 1) continue;

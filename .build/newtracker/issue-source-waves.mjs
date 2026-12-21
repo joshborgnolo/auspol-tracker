@@ -29,6 +29,7 @@ const matrixBattery = (id, title, question, responseOptions, rows, extra = {}) =
 const OWN_OPTIONS = [
   ["alp", "Labor"], ["lnp", "Coalition"], ["onp", "One Nation"], ["grn", "Greens"],
   ["oth", "Other"], ["equal", "No difference / about equal"], ["none", "None"], ["unsure", "Unsure / don't know"],
+  ["rest", "Neither / someone else / can't say"],
 ];
 const ownRowsOf = (issues, labels = {}) => Object.entries(issues || {}).map(([issue, shares]) => ({
   issue: labels[issue] || issue,
@@ -105,8 +106,10 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     const prior = w.batteries[at], rowFigure = (b, r) => r.shares
       ? Object.fromEntries((b.responseOptions || []).map((label, i) => [label, r.shares[i]]))
       : { share: r.share ?? null };
-    const disagrees = battery.rows.some((row) => prior.rows.some((previous) => previous.issue === row.issue
-      && JSON.stringify(rowFigure(battery, row)) !== JSON.stringify(rowFigure(prior, previous))));
+    const figureMap = (b) => Object.fromEntries(b.rows.map((r) => [r.issue, rowFigure(b, r)]));
+    const before = figureMap(prior), after = figureMap(battery), issues = new Set([...Object.keys(before), ...Object.keys(after)]);
+    const disagrees = JSON.stringify(prior.responseOptions || []) !== JSON.stringify(battery.responseOptions || [])
+      || [...issues].some((issue) => JSON.stringify(before[issue] ?? null) !== JSON.stringify(after[issue] ?? null));
     if (!disagrees) return;
     const incumbentRank = prior.sourceRank ?? 0, candidateRank = battery.sourceRank ?? 0;
     const keep = candidateRank > incumbentRank ? prior : battery, accepted = candidateRank > incumbentRank ? battery : prior;
@@ -163,10 +166,21 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     const prior = ipMethods.get(w.id);
     if (!prior || rank > prior.rank) ipMethods.set(w.id, { rank, ...method });
   };
+  const ipMonthlyCoverage = new Map(), recordIpMonth = (ym) => {
+    if (!ym) return;
+    const year = ym.slice(0, 4);
+    if (!ipMonthlyCoverage.has(year)) ipMonthlyCoverage.set(year, new Set());
+    ipMonthlyCoverage.get(year).add(ym);
+  };
+  if (H) for (const r of H.reports.filter((x) => x.scope === "Australia")) {
+    for (const s of r.salience || []) if (s.basis === "month" && s.endMonth && s.startMonth === s.endMonth) recordIpMonth(s.endMonth);
+    if (r.current) recordIpMonth(r.ym);
+  }
+  const ipAnnualNeeded = (year) => (ipMonthlyCoverage.get(String(year))?.size || 0) < 12;
   if (H) for (const r of H.reports.filter((x) => x.scope === "Australia")) {
     const refs = [{ id: r.source, store: "ipsos-issues-history.json", url: r.sourceUrl || null }], links = oneLink(r.sourceUrl, "Ipsos Issues Monitor report");
     for (const s of r.salience || []) {
-      if (s.basis === "annual average" && Number(s.year) > 2011) continue;
+      if (s.basis === "annual average" && !ipAnnualNeeded(s.year)) continue;
       const year = s.year || s.endMonth?.slice(0, 4), rawLabel = s.label || s.year || s.endMonth;
       const label = year && !String(rawLabel).includes(String(year)) ? `${rawLabel} ${year}` : rawLabel;
       const per = period(label, s.basis, s);
@@ -397,8 +411,9 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     for (const sw of P.families?.pickThree?.waves || []) {
       const sp = sw.period, per = period(sp.label, sp.basis, sp), source = (P.sources || []).find((s) => s.finding === 9797);
       const w = addWave("roy-morgan", "Roy Morgan", per, sp.id, {
-        sample: sw.sample ?? sp.sample ?? null,
+        sample: sw.sample ?? sp.sample ?? null, published: source?.releaseDate || null,
         sourceRefs: [{ id: `pick-three-${sp.id}`, store: "roymorgan-issues.json" }], links: oneLink(source?.url, "Roy Morgan issue release"),
+        notes: ["The later release's publication date documents this reprinted quarter; it is not a fieldwork date."],
       });
       addBattery(w, tableFromRows("pick-three", "Most important issues", P.families.pickThree.question, sw.issues, {
         measure: P.families.pickThree.responseMode,
@@ -429,11 +444,13 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     if (!overall) continue;
     const pubs = (ds.publicationIds || []).map((id) => V.publications?.find((p) => p.id === id)).filter(Boolean);
     const end = ds.fieldwork?.end || null, year = ds.electionYear;
-    const per = end ? exactPeriod(end) : period(String(year), "election-year", { year });
+    const sourceMonth = ds.fieldwork?.precision === "month" && /^\d{4}-\d{2}$/.test(ds.fieldwork?.period || "") ? ds.fieldwork.period : null;
+    const monthLabel = sourceMonth ? new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(sourceMonth + "-01T00:00:00Z")) : null;
+    const per = end ? exactPeriod(end) : sourceMonth ? period(monthLabel, "month", { endMonth: sourceMonth }) : period(String(year), "election-year", { year });
     const w = addWave("vote-compass", "Vote Compass", per, ds.id, {
       date: end, dateStart: ds.fieldwork?.start || null, sample: ds.sample?.responses ?? null,
       sampleEff: ds.sample?.weightedEffectiveResponses ?? null,
-      published: pubs.map((p) => p.publishedAt).filter(Boolean).sort()[0] || null,
+      published: pubs.map((p) => p.publishedAt).filter(Boolean).sort()[0]?.slice(0, 10) || null,
       sourceRefs: [{ id: ds.id, store: "vote-compass-issues.json", timing: ds.timing }],
       links: [...pubs.flatMap((p) => oneLink(p.url, p.title || "Vote Compass release")), ...(ds.sources || []).flatMap((s) => oneLink(s.archivedUrl || s.url, "Published chart data", "tables"))],
       notes: [ds.sample?.statement, ds.question?.note, V.methodology?.design, V.methodology?.populationCaveat, ...(ds.notes || [])],
@@ -492,7 +509,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     }
     for (const sw of byWave.values()) {
       const meta = mergePoll(historicalPolls, ["Essential"], sw.date, 0);
-      const w = addWave("essential", "Essential", period("Published " + sw.date, "publication", { sort: sw.date }), `${sw.date}|${sw.questionId}`, {
+      const w = addWave("essential", "Essential", period("Published " + sw.date, "publication", { sort: sw.date }), sw.date, {
         date: null, dateStart: null, sample: null, published: sw.date,
         sourceRefs: [{ id: `${sw.date}-${sw.questionId}`, store: "essential-report.csv", dataset: sw.dataset }],
         links: meta.links,

@@ -12116,11 +12116,7 @@ for (const c of CYC_META) {
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
     polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),
-    issues: ISSUE_SOURCE_HISTORY.waves.filter((w) => issueCycleFor(w, CYC_META) === c.year).map((w) => {
-      if (w.family !== "freshwater") return w;
-      const legacy = FRESHWATER_ISSUE_WAVES.find((x) => x.date === w.date && x.firm === w.firm);
-      return legacy ? { ...w, ...legacy.iss } : w;
-    }),
+    issues: ISSUE_SOURCE_HISTORY.waves.filter((w) => issueCycleFor(w, CYC_META) === c.year),
     approval: (cycleAppr[c.appr] || []).map((r) => {
       const pmSplit = historicalFreshwaterSplit(r, "pm"), oppSplit = historicalFreshwaterSplit(r, "opp");
       return {

@@ -518,7 +518,7 @@ function coupleWaves(rows,alias={},span=null){
   const isVi=r=>!!(r.p&&Object.values(r.p).some(v=>v!=null)),startOf=r=>r.start||r.fieldStart||null,
     houseOf=h=>alias[h]||h,byHouse=new Map(),coupled=new Map(),apart=[],differ=[],nearMode=new Map(),
     facetOf=r=>r.dir?'dir':r.ap||r.ppms?.length?'lead':r.dem?'dem':null;
-  for(const r of rows){if(r.conf||!r.h)continue;const h=houseOf(r.h);if(!byHouse.has(h))byHouse.set(h,[]);byHouse.get(h).push(r)}
+  for(const r of rows){if(r.conf||!r.h||r.iss?.batteries?.length)continue;const h=houseOf(r.h);if(!byHouse.has(h))byHouse.set(h,[]);byHouse.get(h).push(r)}
   const join=(r,a)=>{if(!coupled.has(a))coupled.set(a,[a]);if(r!==a&&!coupled.get(a).includes(r))coupled.get(a).push(r)};
   for(const rs of byHouse.values()){
     const vi=rs.filter(isVi),lone=new Map();
@@ -647,7 +647,8 @@ function mapHistory(source,cycle){
         historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear});
     });
     (src.issues||[]).forEach((p,i)=>{
-      const meta=p.date?metaFor(p.firm,p.date):null,start=p.dateStart||meta?.fieldStart||null,
+      const generic=!!p.batteries?.length,meta=!generic&&p.date?metaFor(p.firm,p.date):null,
+        start=p.dateStart||meta?.fieldStart||null,
         links=[...(p.links||[]),...(meta?.links||[])].filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
         h:p.firm,d:p.date||p.period?.sort||'',start,period:p.period||null,
@@ -1539,7 +1540,7 @@ function detail(p){
   const contests=waveRows.flatMap(r=>r.ppms?.length?r.ppms:r.ppm?[r.ppm]:[]).map(contest).filter(Boolean);
   if(contests.length||nets.length)sec.push(['leaders','<h3>Leaders</h3>'+(nets.length?`<p>${nets.join('; ')}.</p>`:'')+(contests.length?`<p>Preferred prime minister: ${contests.join('; ')}.</p>`:'')]);
   if(p.dir&&p.dir.right!=null)sec.push(['direction',`<h3>Direction</h3><p>Right direction ${num(p.dir.right)}, wrong track ${num(p.dir.wrong)}${p.dir.unsure!=null?', unsure '+num(p.dir.unsure):''}${p.dir.chg&&p.dir.ref?' (net '+sg(p.dir.chg.net)+' on '+esc(fday(p.dir.ref))+')':''}.</p>`+dirQuestionMarkup(p)+(p.dir.bg||[]).map(g=>`<p>${esc(g.head)} ${g.cuts.map(c=>esc(c.label)+' '+num(c.right)+'–'+num(c.wrong)).join(', ')}</p>`).join('')]);
-  const issueData=waveRows.find(r=>r.iss?.bp||r.iss?.batteries?.length||r.iss?.ownRows?.length||r.iss?.leaderRows?.length||Object.keys(r.iss?.own||{}).length||r.iss?.sal?.length||r.iss?.first?.length)?.iss;
+  const issueData=(p.iss?.batteries?.length?p:waveRows.find(r=>r.iss?.bp||r.iss?.batteries?.length||r.iss?.ownRows?.length||r.iss?.leaderRows?.length||Object.keys(r.iss?.own||{}).length||r.iss?.sal?.length||r.iss?.first?.length))?.iss;
   if(issueData){const iss=issueData,ids=Object.keys(iss.own||{});let s='<h3>Issues</h3>';
     if(iss.ownRows?.length){
       s+='<h4>Best to manage</h4>';

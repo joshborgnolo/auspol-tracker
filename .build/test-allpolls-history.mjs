@@ -214,8 +214,8 @@ assert.equal(reprintOnly.sample, null);
 assert.equal(reprintOnly.date, null);
 assert.match(reprintOnly.sourceResolution, /one complete numeric reprint/);
 const annualHistory = historicalIssueWaves.filter((w) => w.family === "ipsos-monitor" && w.period.basis === "annual average");
-assert.deepEqual(annualHistory.map((w) => w.period.sort), ["2010", "2011"]);
-assert(annualHistory.every((w) => w.sample == null && w.date == null), "annual averages have period labels, no synthetic day or model n");
+assert.deepEqual(annualHistory.map((w) => w.period.sort), ["2010", "2011", "2012", "2015"]);
+assert(annualHistory.every((w) => w.sample == null && w.date == null), "incomplete-year annual averages have period labels, no synthetic day or model n");
 const jwsHistory = historicalIssueWaves.find((w) => w.family === "jws" && w.period.sort === "2022-03-08");
 assert(jwsHistory, "JWS has a complete historical wave in the archive");
 assert.equal(jwsHistory.batteries.find((b) => b.id === "promptedTopFive").rows.length, 20);
@@ -231,6 +231,22 @@ const mappedAnnualIssue = adaptHistory({ 2007: { issues: [annualHistory[0]] } },
 assert.equal(mappedAnnualIssue.period.sort, "2010");
 assert.equal(mappedAnnualIssue.n, null);
 assert(mappedAnnualIssue.iss.batteries[0].rows.length > 3);
+assert(freshwaterHistory.ownRows == null && freshwaterHistory.sal == null, "generic Freshwater batteries are not duplicated through the retired legacy payload");
+const royWorld = historicalIssueWaves.find((w) => w.id === "roy-morgan|World|2013-01"), royAustralia = historicalIssueWaves.find((w) => w.id === "roy-morgan|Australia|2013-01");
+const ipQuarter = historicalIssueWaves.find((w) => w.family === "ipsos-monitor" && w.period.basis === "quarter" && w.period.sort === "2012-09");
+const ipSameMonth = historicalIssueWaves.find((w) => w.family === "ipsos-monitor" && w.period.basis === "month" && w.period.sort === "2012-09");
+const essentialPublication = historicalIssueWaves.find((w) => w.family === "essential" && w.published === "2022-02-21");
+const uncoupledIssues = adaptHistory({ 2019: {
+  polls: [{ firm: "Essential", date: "2022-02-21", dateStart: "2022-02-16", sample: 1089, sampleEff: 991, published: "2022-02-22", alp: 50 }],
+  issues: [essentialPublication, royWorld, royAustralia, ipQuarter, ipSameMonth],
+} }, "2019");
+assert(uncoupledIssues.every((w) => !w.wave && !w.methodUrl), "source-wave rows never couple to voting polls or one another by a display/period date");
+const mappedEssential = uncoupledIssues.find((w) => w.iss?.id === essentialPublication.id);
+assert(mappedEssential.n == null && mappedEssential.se == null && mappedEssential.start == null, "Essential's null fieldwork/sample metadata survives Dawn mapping");
+const mappedWorld = uncoupledIssues.find((w) => w.iss?.id === royWorld.id);
+assert.equal(mappedWorld.iss.batteries[0].id, "open-nomination-world", "Roy Morgan's World row renders its own battery, not Australia's");
+const mappedQuarter = uncoupledIssues.find((w) => w.iss?.id === ipQuarter.id);
+assert.equal(mappedQuarter.iss.period.basis, "quarter", "an Ipsos pooled quarter never renders its month-ending neighbour");
 const issueSummarySource = dawnPolls.slice(dawnPolls.indexOf("function historicalIssueCells("), dawnPolls.indexOf("const historicalIssueSearch="));
 const historicalCells = (wave) => vm.runInNewContext(`const esc = s => String(s), num = v => String(v);${issueSummarySource} historicalIssueCells({iss:${JSON.stringify(wave)}})`, {});
 assert(historicalCells(jwsHistory).length > 3, "the Dawn historical summary does not truncate non-top-three batteries");
@@ -769,8 +785,12 @@ try {
   assert(annualRow.detail.includes("Annual average") && annualRow.detail.includes("exact fieldwork dates not stated"), "the annual label and unknown fieldwork survive expansion");
   assert(!annualRow.sample.includes("12,000") && !annualRow.sample.includes("12000"), "annual rows never display a synthetic n=12000");
   assert(!annualRow.detail.includes("NaN") && !annualRow.detail.includes("undefined"));
+  const royWorldRow = await openIssueRow("2010", "roy-morgan|World|2013-01");
+  assert(royWorldRow.detail.includes(royWorld.batteries[0].title), "the World expansion renders the World table");
+  assert(!royWorldRow.detail.includes(royAustralia.batteries[0].title), "the World expansion never borrows Australia's table");
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
+  for (const title of ["Best to manage", "Pick up to three"]) assert.equal(freshwaterRow.tables.filter((t) => t.title === title).length, 1, `${title} renders once, without its retired duplicate`);
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   const noConsider = await page.$eval("#vote-mode", (e) => ({ disabled: e.disabled, hidden: e.hidden, text: e.textContent.trim() }));
   assert.equal(noConsider.disabled, true);
