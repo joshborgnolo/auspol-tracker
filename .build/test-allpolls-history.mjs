@@ -143,6 +143,14 @@ const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sample
 const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).replace(/\\s+/g, " ").trim(); ${sampleReader}; effectiveOf("Effective sample size after weighting\\n 1505\\n applied")`);
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
 const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const yearSpanSource = dawnPolls.slice(dawnPolls.indexOf("function yearSpans("), dawnPolls.indexOf("function houses("));
+const yearSpans = vm.runInNewContext(`${yearSpanSource}\nyearSpans`);
+const spanNow = Date.UTC(2026, 11, 21), morganYears = Array.from({ length: 54 }, (_, i) => 1973 + i), saulwickYears = Array.from({ length: 22 }, (_, i) => 1973 + i);
+assert.equal(yearSpans(morganYears, "2026-08-21", spanNow), "1973–", "a release exactly four calendar months ago keeps the range open");
+assert.equal(yearSpans(morganYears, "2026-08-20", spanNow), "1973–2026", "a release older than four months closes the range");
+assert.equal(yearSpans(saulwickYears, "1994-06-30", spanNow), "1973–94", "an inactive historical house keeps its abbreviated end year");
+assert.equal(yearSpans([2010, 2012, 2017, 2019, 2023, 2026], "2026-12-20", spanNow), "2010–12, 2017–19, 2023–", "only the newest span opens");
+assert.equal(yearSpans([2026], "2026-12-20", spanNow), "2026–", "a newly active house gets an open first-year span");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("const WAVE_META="), dawnPolls.indexOf("const archiveRows="));
 const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
 ${rawMapper}
@@ -427,7 +435,8 @@ try {
   for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
   assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to 2010\)$/, "a renamed house shows its years and its former name");
-  assert.match(allHouses["Roy Morgan"], /^Roy Morgan \(1973–20\d\d\)$/);
+  assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–)", "a currently releasing house has no end year");
+  assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
   assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both firms");
   assert.match(allHouses["AGB McNair"], /^AGB McNair \(.*; McNair Anderson to 1987\)$/);
   assert.match(allHouses["YouGov Galaxy"], /Galaxy to 2017/);
