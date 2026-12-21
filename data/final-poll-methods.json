@@ -276,11 +276,21 @@
       "modeTier": "stated",
       "samplingTier": "stated",
       "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
-      "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim. This is random invitation within a panel, not probability selection from the electorate.",
+      "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim and offers participants points as incentives. This is random invitation within a panel, not probability selection from the electorate. Goot separately describes a quota-sampled online panel weighted to correct its known political bias; the exact report does not name quota or political-bias weighting, so those particulars are not promoted into sampling or weighting.",
       "weighting": "Weighted (method not stated)",
       "weightingTier": "stated",
       "weightingSource": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
-      "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
+      "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data.",
+      "sources": [
+        {
+          "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+          "label": "Essential report, 1 Jul 2016"
+        },
+        {
+          "url": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+          "label": "Goot, Double Disillusion, ch. 5"
+        }
+      ]
     },
     {
       "year": 2016,
@@ -317,6 +327,10 @@
         {
           "url": "https://www.ipsos.com/en-au/statement-ipsos",
           "label": "Ipsos statement, 2016 election"
+        },
+        {
+          "url": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+          "label": "Goot, Double Disillusion, ch. 5"
         }
       ]
     },

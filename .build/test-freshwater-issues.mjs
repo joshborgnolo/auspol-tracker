@@ -291,7 +291,9 @@ for (const kind of ["importance", "management", "firstPriority"]) {
   const pristine = JSON.parse(pristineResult.stdout);
   const current = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
   const modern = modernWorkbookData();
-  deep(backfillLeadership(pristine, modern), current, "cached workbooks reproduce the canonical leadership diff exactly");
+  const replayed = backfillLeadership(pristine, modern);
+  for (const key of ["approval", "ppm"])
+    deep(replayed[key], current[key], `cached workbooks reproduce the canonical Freshwater ${key} diff exactly`);
   deep(backfillLeadership(current, modern), current, "a second assimilation is a no-op");
   equal(current.approval.filter((r) => r.firm === "Freshwater" && r.detail).length, 5, "all five ratings grids filed in full");
   const jan = current.approval.find((r) => r.firm === "Freshwater" && r.date === "2026-01-18");

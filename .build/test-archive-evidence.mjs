@@ -184,4 +184,42 @@ ${mapper}
 mapHistory({2010:{polls:[],demographics:{sets:{age:{"18–34":{dots:${JSON.stringify([collisionDot(1), collisionDot(2)])}}}}}}}, "2010")`, { console: { warn: (message) => warnings.push(message) } });
 assert.equal(rejectedConflict.length, 0, "a conflict within one source wave is withheld, never resolved by first-value-wins");
 assert.equal(warnings.length, 1, "an actual demographic collision is visible for source repair");
+
+const goot2016 = "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf";
+const methodSources = (row) => (row.sources || [{ url: row.methodUrl }]).map((s) => s.url);
+for (const firm of ["Essential", "Galaxy", "Ipsos", "Newspoll"]) {
+  const row = finalMethods.find((r) => r.year === 2016 && r.firm === firm);
+  assert(row && methodSources(row).includes(goot2016), `2016 ${firm}: Goot's mixed-method review remains directly linked`);
+}
+const essential2016 = finalMethods.find((r) => r.year === 2016 && r.firm === "Essential");
+assert.match(essential2016.evidence, /points as incentives/, "Essential's exact 2016 report supplies its incentive detail");
+assert.match(essential2016.evidence, /does not name quota or political-bias weighting/, "Goot's secondary wording cannot overwrite the exact-wave fields");
+assert.equal(essential2016.sampling, "Random invitations from an online panel");
+
+const historyPolls = readJson("data/history-polls-2004-2025.json");
+const ipsosRespondent = historyPolls.respondentAllocatedTwoParty.waves.find((r) => r.house === "Ipsos" && r.end === "2016-06-29");
+assert(ipsosRespondent, "Ipsos's 2016 respondent-allocated pair joins the canonical history-only store");
+assert.deepEqual([ipsosRespondent.alp, ipsosRespondent.lnp, ipsosRespondent.articleSample], [51, 49, 1377]);
+assert.match(ipsosRespondent.basis, /2013-election-flow 50\/50 pair/);
+assert(!Object.hasOwn(ipsosRespondent, "sample"), "the respondent-allocated row cannot replace the ordinary history sample");
+assert(fs.existsSync(path.join(ROOT, ipsosRespondent.sourceReceipt)), "the respondent pair points at retained source text");
+
+const researchCycle = readJson("data/polls.json").cyclePolls["2016"].filter((r) => r.firm === "Research Now");
+assert.equal(researchCycle.length, 1, "Research Now has one 2016 House wave");
+const research = researchCycle[0];
+assert.deepEqual([research.dateStart, research.date, research.sample, research.alp, research.lnp, research.grn, research.oth], ["2016-05-23", "2016-06-03", 1437, 35, 38, 11, 16]);
+assert.equal(research.und, 22);
+assert.equal(research.undBasis, "decided");
+assert.match(research.sourceNote, /D\+L/, "the cycle source note preserves the leaner-asked primary base");
+assert(research.tpp_alp == null && research.tpp_lnp == null, "Research Now never gains an inferred 2PP");
+assert(!Object.hasOwn(research, "primaryOnly"), "the complete modern primary set does not use the legacy pre-Greens primaryOnly schema");
+const researchHistory = historyPolls.polls.find((r) => r.house === "Research Now" && r.end === "2016-06-03");
+assert(researchHistory, "Research Now joins the national history series");
+assert.deepEqual([researchHistory.base, researchHistory.und, researchHistory.n], ["D+L", 22, 1437], "the Australia Institute's leaner-asked primary base is preserved");
+const emittedResearch = source["2013"].polls.find((r) => r.firm === "Research Now" && r.date === "2016-06-03");
+assert(emittedResearch, "the rebuilt cycle sidecar includes Research Now in the 2013–16 collection");
+assert.deepEqual([emittedResearch.sample, emittedResearch.sampleBase, emittedResearch.und], [1437, "D+L", 22]);
+assert(emittedResearch.tpp_alp == null && emittedResearch.tpp_lnp == null, "the sidecar never reintroduces a Research Now 2PP");
+assert(fs.existsSync(path.join(ROOT, ".build/analysis/election-demographics/src/research-now/tai-polling-brief.txt")), "the primary Australia Institute table is archived");
+assert(fs.readFileSync(path.join(ROOT, ".build/analysis/election-demographics/src/research-now/tai-polling-brief.txt"), "utf8").includes("Results above combine the two response sets"), "the archived table proves the leaner-asked base");
 console.log(`PASS: historical evidence audit — ${primaries.length} primary rows, ${exactFields} exact metadata fields, source identity, samples and age comparisons`);
