@@ -9,7 +9,13 @@
 import assert from "node:assert/strict";
 
 process.env.N24_LIB = "1";
-const { parseWikiYouGov, wikiOthersSplit, waveFromCells, n24ConflictPlan, n24KeepHand, n24Prefer, n24PrevWave, news24Sat, parseSatisfaction } = await import("./extract-news24.mjs");
+const { parseWikiYouGov, wikiOthersSplit, waveFromCells, n24ConflictPlan, n24KeepHand, n24Prefer, n24PrevWave, news24Sat, parseSatisfaction, canonWaveStart } = await import("./extract-news24.mjs");
+
+// The 15 Dec News24 wave's start is 7 Dec on YouGov's own APC statement;
+// News24's unrevised article and embed captions still say 8 Dec.
+assert.equal(canonWaveStart("2026-12-08"), "2026-12-07");
+assert.equal(canonWaveStart("2026-12-07"), "2026-12-07");
+assert.equal(canonWaveStart("2026-09-01"), "2026-09-01", "unlisted witness starts are untouched");
 
 const head = `==Voting intention==
 ===2026===

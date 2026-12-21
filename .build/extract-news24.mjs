@@ -137,9 +137,13 @@ export const MAX_WIKI_ADDS = 4; // fortnightly series: >4 new fallback waves in 
    2026-09-21 -> 2026-09-22: News24's article and Wikipedia's table say the
    wave's fieldwork ended 21 Sep; News24_Pulse_22_09_26_APC_Methodology_
    Statement.pdf states "Fieldwork dates 15th September – 22nd September
-   2026" — user call 2026-11-12 trusts the statement for fieldwork dates. */
+   2026" — user call 2026-11-12 trusts the statement for fieldwork dates.
+   2026-12-08 -> 2026-12-07: the 15 Dec statement opens fieldwork on 7 Dec,
+   while News24's article and embeds say 8 Dec. */
 export const WITNESS_DATE_FIX = { "2026-09-21": "2026-09-22" };
+export const WITNESS_START_FIX = { "2026-12-08": "2026-12-07" };
 const canonWaveDate = (d) => WITNESS_DATE_FIX[d] ?? d;
+export const canonWaveStart = (d) => WITNESS_START_FIX[d] ?? d;
 const NEWS24_FILE = process.env.N24_NEWS24_FILE ?? null;
 // News24's own Pulse topic page lists each release the morning it lands —
 // usually before Wikipedia does — so it is a second discovery source beside
@@ -1313,13 +1317,18 @@ try {
   }
 
   // Witness dates the APC statement overruled are canonicalised before any
-  // match or write (WITNESS_DATE_FIX) — otherwise News24's unrevised page
-  // would re-file the wave under its own stated window next run.
+  // match or write (WITNESS_DATE_FIX / WITNESS_START_FIX) — otherwise News24's
+  // unrevised page would re-file the wave under its own stated window next run.
   for (const rec of recs) {
     const c = canonWaveDate(rec.date);
     if (c !== rec.date) {
       console.error(`N24_NOTE witness fieldwork end ${rec.date} filed as ${c} (APC statement is the fieldwork authority)`);
       rec.date = c;
+    }
+    const start = canonWaveStart(rec.dateStart);
+    if (start !== rec.dateStart) {
+      console.error(`N24_NOTE witness fieldwork start ${rec.dateStart} filed as ${start} (APC statement is the fieldwork authority)`);
+      rec.dateStart = start;
     }
   }
 
@@ -1430,6 +1439,11 @@ try {
       if (c !== w.date) {
         console.error(`N24_NOTE witness fieldwork end ${w.date} filed as ${c} (APC statement is the fieldwork authority)`);
         w.date = c;
+      }
+      const start = canonWaveStart(w.dateStart);
+      if (start !== w.dateStart) {
+        console.error(`N24_NOTE witness fieldwork start ${w.dateStart} filed as ${start} (APC statement is the fieldwork authority)`);
+        w.dateStart = start;
       }
     }
     if (WIKI_DEBUG) console.error("N24_WIKI " + JSON.stringify(waves));
