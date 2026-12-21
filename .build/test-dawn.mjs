@@ -1003,6 +1003,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
+  eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
   const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");

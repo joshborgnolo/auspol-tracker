@@ -1096,7 +1096,7 @@ function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
   if(!p.u)return 'Unreported';
-  const share=p.u.v==null?'Share unreported · ':num(p.u.v)+'% ';
+  const share=p.u.v==null?'Share unreported, ':num(p.u.v)+'% ';
   return share+p.u.label;
 }
 /* the same, read on its own (phones, where no column heading names it, and the opened poll) */
