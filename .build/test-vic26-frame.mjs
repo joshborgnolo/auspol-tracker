@@ -96,6 +96,26 @@ try {
   assert.equal(assembly.count, 88);
   assert.deepEqual(assembly.seats, res.agg.VIC.seats);
   assert.match(assembly.story, /Jess Wilson|Liberal/);
+  const composition = await page.evaluate(() => ({
+    scopedCounts: window.__map.Y.vic26.divs.reduce((counts, division) => { counts.n++; counts[division.hold.fam] = (counts[division.hold.fam] || 0) + 1; return counts; }, { n: 0 }),
+    figureDetails: [...document.querySelectorAll("#story .st-seats > b")].map((e) => e.outerHTML),
+    figures: [...document.querySelectorAll("#story .st-seats > b")].map((e) => e.textContent),
+    labels: [...document.querySelectorAll("#story .st-seats .st-cn")].map((e) => e.textContent),
+    colours: [...document.querySelectorAll("#story .st-seats .st-cn")].map((e) => getComputedStyle(e).color),
+    barTitles: [...document.querySelectorAll("#story .st-makeup > span")].map((e) => e.getAttribute("title")),
+    crossbench: document.querySelector("#story .st-xb")?.getAttribute("aria-label"),
+    cells: [...document.querySelectorAll("#story .st-xb-cells i")].map((e) => e.getAttribute("title")),
+    majority: document.querySelector("#story .st-seat-majlab")?.textContent,
+  }));
+  assert.deepEqual(composition.scopedCounts, { n: 88, lnp: 74, grn: 9, onp: 2, alp: 3 });
+  assert.equal(composition.figures.join(), "74,9,5", "the 2026 order is Coalition 74, Greens 9, crossbench 5");
+  assert.equal(composition.labels.join(), "Liberals,Greens,Crossbench", "Greens sit as opposition above the crossbench label");
+  assert.notEqual(composition.colours[1], composition.colours[2], "Greens and the rest remain distinct families");
+  assert.match(composition.barTitles[0], /^Liberals: 74 seats \(84.1%\)$/);
+  assert.match(composition.barTitles[1], /^Greens: 9 seats \(10.2%\)$/);
+  assert.equal(composition.crossbench, "Crossbench: 5 seats");
+  assert.deepEqual(composition.cells, ["Labor: 3", "Labor: 3", "Labor: 3", "One Nation: 2", "One Nation: 2"]);
+  assert.equal(composition.majority, "45 for a majority");
   await page.evaluate(() => __map.setView("chamber"));
   await page.waitForSelector('[data-house="senate"]');
   await page.evaluate(() => { const button = document.querySelector('[data-house="senate"]'); button.click(); });
