@@ -53,7 +53,7 @@ try {
         kinds: document.querySelectorAll('[name="kind"]').length, fields: [...document.querySelectorAll("#fb [name]")].map((el) => el.name),
         boxBg: box.backgroundColor, boxFrame: box.boxShadow, boxColour: box.color,
         sections: document.querySelectorAll("main > section").length, paper: !!document.querySelector(".fbk"),
-        current: document.querySelector('#menu a[aria-current="page"]').textContent,
+        current: document.querySelector('#menu a[aria-current="page"]').textContent.replace(/^\d+/, ""),
         notes: document.body.textContent.includes("Nothing is published") || document.body.textContent.includes("checked against the pollster"),
         overflow: document.documentElement.scrollWidth - innerWidth,
       };
