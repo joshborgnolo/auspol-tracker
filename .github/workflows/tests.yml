@@ -33,9 +33,13 @@ on:
   workflow_dispatch:
 
 # Read-only: races no writer and needs no write perms.
+# A new run waits for the one in progress rather than cancelling it: main takes
+# commits minutes apart, a run takes ~15, and cancelling meant no run finished
+# for hours (21 Dec 2026). GitHub keeps only the newest waiting run, so commits
+# in between are skipped but the latest is always tested.
 concurrency:
   group: tests
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
