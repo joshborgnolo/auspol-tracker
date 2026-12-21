@@ -97,6 +97,10 @@ try {
       await page.keyboard.press(k);
       assert.equal(await nowClash(), null, `${width}px: after ${k}, the term readout and the Now label don't overlap`);
       if (await page.$eval("#primary-svg .cy-now", (el) => el.style.opacity === "0")) stepped++;
+      const said = await page.$eval("#primary-fig .tip", (el) => el.textContent);
+      assert.match(said, /· (?:election day|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \(\d+ (?:months?|weeks?) in\)):/, `${width}px: the readout names the point by month and year, then how far in: "${said}"`);
+      console.log(`    ${width}px ${k}: ${said}`);
+      assert.doesNotMatch(said, /\bweek \d/, `${width}px: no bare week number in the readout: "${said}"`);
     }
     console.log(`  ${width}px: Now label stepped aside for ${stepped} of 4 term readouts`);
     await page.keyboard.press("Escape");
