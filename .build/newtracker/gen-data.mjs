@@ -9,6 +9,7 @@
    published readings, with the opposition slot spliced Ley → Taylor
    (handover 13 Feb 2026).
    Run: node .build/newtracker/gen-data.mjs */
+import { undPlace, undReadings, undFromReading, undecidedWaves, voteHistoryStamp } from "../past-undecided.mjs";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -64,7 +65,7 @@ const JUR = D.jurisdiction || null;
    dataset (GEN_DATA_POLLS points tests elsewhere). */
 if (!JUR && !process.env.GEN_DATA_POLLS) {
   const vhmFile = path.join(ROOT, "data", "vote-history-model.json");
-  const want = createHash("sha1").update(JSON.stringify({ e: D.elections, c: D.cyclePolls, b: D.cyclePollBases })).digest("hex").slice(0, 12);
+  const want = voteHistoryStamp(D, ROOT);
   let have = null;
   try { have = JSON.parse(fs.readFileSync(vhmFile, "utf8")).input; } catch {}
   if (have !== want) {
@@ -7405,7 +7406,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
   const rdJ = (f) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")); } catch { return null; } };
   const GHW = rdJ("group-history-waves.json"), AESH = rdJ("aes-groups-history.json"), AES25 = rdJ("aes-2025-groups.json"), CNT = rdJ("group-counts.json");
   const VHM = rdJ("vote-history-model.json");
-  const vhmInput = (() => { try { return createHash("sha1").update(JSON.stringify({ e: D.elections, c: D.cyclePolls, b: D.cyclePollBases })).digest("hex").slice(0, 12); } catch { return null; } })();
+  const vhmInput = (() => { try { return voteHistoryStamp(D, ROOT); } catch { return null; } })();
   const vhmOK = !!(VHM && VHM.input === vhmInput && VHM.terms.some((t) => t.nest));
   if (!vhmOK) console.warn("group model: data/vote-history-model.json is stale or lacks the nested moments (run node .build/build-vote-history.mjs) – no past terms by group");
   const t0E = pmDay(ELECTION.date);
@@ -11978,89 +11979,11 @@ const cycRowBase = (p, c) => {
      base, so the poll detail reads them as included, the way the current term's rows do */
   return b && b.undecided && sum < 100 ? { und: r1(100 - sum), ...(UND_IN_FIRMS.has(p.firm) ? { undIn: true } : {}) } : { sum: r1(sum) };
 };
-/* Where a past row's undecided voters are (2026-12-21), for the dots drawn on
-   a decided basis and for the polls page's undecided column:
-     included   in the shares' base, so the shares fall short of 100 by them:
-                a declared base's residual (cycRowBase), or a printed share
-                beside the raw intentions it was printed with;
-     excluded   set aside: the shares already total 100 without them;
-     allocated  shared out among the parties by the pollster before it
-                printed, so its shares total 100 too.
-   A printed share (p.und) sits beside the row's raw intentions (p.raw). Where
-   the row shows those raw figures, the undecided are in its base; where it
-   shows others, those are the house's allocation (Gallup's estimates of the
-   1940s and '50s, the Age Poll's). The Herald's Saulwick poll of 9 February
-   1990 printed its figures with "3% who did not give a first preference
-   distributed according to intended party support", so the raw block it
-   carries is already the allocated table. Only "included" is rescaled: a
-   share set aside or allocated is already out of the figures. */
-const UND_SHARED_OUT = new Set(["historical:1990:1990-02-07:Saulwick"]);
-const cycUndPlace = (p, base) => {
-  if (base.und == null) return null;
-  if (p.und == null) return "included";
-  if (p.undBasis === "decided") return "excluded";
-  if (!p.undBasis) return Math.abs(CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0) - 100) > 2 ? "included" : "excluded";
-  return p.raw && p.raw.alp === p.alp && p.raw.lnp === p.lnp && !UND_SHARED_OUT.has(p.sourceId) ? "included" : "allocated";
-};
-/* The printed undecided shares on file for the past terms' polls
-   (data/undecided-history.json, the Decidedness panel's readings), each put on
-   the poll it was read from: the same house and the same last day of
-   fieldwork, or a day either side for a reading dated by its fieldwork when
-   the house has no other poll within a week. A sample the reading names picks
-   between two polls of one day. A reading that fits two different polls, or
-   two readings that disagree about one poll, are left out. */
-const UND_HOUSE_FIRMS = { "Roy Morgan": ["Morgan", "Morgan (second series)", "Roy Morgan"], "Morgan Gallup": ["Morgan"], "APOP Gallup": ["Morgan"],
-  Gallup: ["Morgan"], Nielsen: ["ACNielsen", "Nielsen"], Newspoll: ["Newspoll", "Newspoll-YouGov"], RedBridge: ["RedBridge Group", "RedBridge/Accent"] };
-const cycUndReadings = (source) => {
-  const out = new Map();
-  let W;
-  try { W = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "undecided-history.json"), "utf8")).waves; } catch { return out; }
-  const day = (s) => Math.round(Date.parse(s) / 864e5), byFirm = new Map();
-  for (const r of Object.values(source).flatMap((t) => t.polls || [])) {
-    if (r.firm === "Election") continue;
-    if (!byFirm.has(r.firm)) byFirm.set(r.firm, []);
-    byFirm.get(r.firm).push(r);
-  }
-  const same = (a, b) => a.firm === b.firm && a.date === b.date && (a.sample ?? null) === (b.sample ?? null) && CYC_LANES.every((k) => (a[k] ?? null) === (b[k] ?? null));
-  const claims = new Map();
-  for (const w of W) {
-    if (w.und == null || (w.basis !== "first" && w.basis !== "leaner")) continue;
-    const e = day(w.end);
-    const near = (UND_HOUSE_FIRMS[w.house] || [w.house]).flatMap((f) => byFirm.get(f) || []).filter((r) => Math.abs(day(r.date) - e) <= 7);
-    let cand = near.filter((r) => r.date === w.end), exact = true;
-    if (!cand.length && (w.dateBasis == null || w.dateBasis === "fieldwork")) {
-      const one = near.filter((r) => Math.abs(day(r.date) - e) === 1);
-      if (one.length && one.length === near.length) { cand = one; exact = false; }
-    }
-    if (cand.length > 1 && w.n && !cand.every((r) => same(r, cand[0]))) {
-      const byN = cand.filter((r) => r.sample === w.n);
-      if (byN.length) cand = byN;
-    }
-    if (!cand.length || !cand.every((r) => same(r, cand[0]))) continue;
-    for (const r of cand) { if (!claims.has(r)) claims.set(r, []); claims.get(r).push({ w, exact }); }
-  }
-  for (const [r, cl] of claims) {
-    const best = cl.some((x) => x.exact) ? cl.filter((x) => x.exact) : cl;
-    if (new Set(best.map((x) => x.w.und)).size === 1) out.set(r, best[0].w);
-  }
-  return out;
-};
-/* a reading's place, read as cycUndPlace reads a printed share: shares that
-   total 100 set it aside, or allocated it where the pollster redistributed its
-   undecided (base R) or printed Gallup's allocated estimates (1946–55); shares
-   short of 100 by exactly it kept it in. A reading taken before a leaner
-   question the poll then asked (base D+L) is not what the poll set aside, and
-   a base that keeps the undecided in (A) or forces a choice (F) contradicts a
-   total of 100: neither is shown. */
-const cycUndFromReading = (r, w) => {
-  const sum = CYC_LANES.reduce((s, k) => s + (r[k] ?? 0), 0), b = r.sampleBase || null;
-  if (Math.abs(sum - 100) <= 2) {
-    if ((w.basis === "first" && b === "D+L") || b === "A" || b === "F") return null;
-    if (b === "R" || w.house === "APOP Gallup" || w.house === "Gallup") return { v: w.und, label: "allocated" };
-    return { v: w.und, label: "excluded", ...(w.basis === "leaner" ? { leaner: true } : {}) };
-  }
-  return Math.abs(sum + w.und - 100) <= 2 ? { v: w.und, label: "included" } : null;
-};
+/* Where a past row's undecided voters are, the readings joined to the rows
+   and the share a row kept in its figures: .build/past-undecided.mjs, one
+   copy for this file and build-vote-history.mjs (2026-12-21). */
+const cycUndPlace = undPlace, cycUndFromReading = undFromReading;
+const cycUndReadings = (source) => undReadings(Object.values(source).flatMap((t) => t.polls || []), undecidedWaves(ROOT));
 
 /* The historical facets keep each source's own reading, including its labels,
    sample information when it has some, and blanks when it has none. */
@@ -12358,7 +12281,7 @@ const voteHistory = JUR ? null : (() => {
   const VHM = (() => {
     try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vote-history-model.json"), "utf8")); } catch { return null; }
   })();
-  const vhmInput = (() => { try { return createHash("sha1").update(JSON.stringify({ e: D.elections, c: D.cyclePolls, b: D.cyclePollBases })).digest("hex").slice(0, 12); } catch { return null; } })();
+  const vhmInput = (() => { try { return voteHistoryStamp(D, ROOT); } catch { return null; } })();
   let vhmUsed = false;
   if (VHM && VHM.input === vhmInput) {
     for (const t of terms) {
@@ -13948,7 +13871,7 @@ if (!JUR && LDM && PRIMM && TPM) {
     const monthsIn = (() => { const a = new Date(cur.eDate), b = new Date(LATEST_ISO.slice(0, 10)); let m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth(); if (b.getUTCDate() < a.getUTCDate()) m--; return m; })();
     let WK = null;
     try { WK = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vote-history-weekly.json"), "utf8")); } catch { /* monthly figures stand in */ }
-    const vhmInput = createHash("sha1").update(JSON.stringify({ e: D.elections, c: D.cyclePolls, b: D.cyclePollBases })).digest("hex").slice(0, 12);
+    const vhmInput = voteHistoryStamp(D, ROOT);
     if (WK && WK.input !== vhmInput) { console.warn("dawn cycles: data/vote-history-weekly.json is stale (run node .build/build-vote-history.mjs) – monthly figures stand in"); WK = null; }
     const termEnd = new Map(CYCLE_DEFS.map((c, i) => [c.year, CYCLE_DEFS[i + 1] ? dayN(CYCLE_DEFS[i + 1].eDate) - dayN(c.eDate) : NOWD]));
     /* Past cycles' monthly grid read between its months */
