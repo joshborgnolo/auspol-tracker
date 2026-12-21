@@ -6634,7 +6634,9 @@
       "tpp_lnp": 50,
       "url": "https://www.news24.com.au/politics/australian-politics/albaneses-poll-nightmare-deepens-as-voters-turn-on-labor-and-angus-taylor-takes-over-as-preferred-pm/news-story/756ce5bbfcc617e4c05a17856655861b",
       "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_03_11_26_APC_Methodology_Statement_1.pdf",
-      "published": "2026-11-04T05:00"
+      "published": "2026-11-04T05:00",
+      "undecided": 8,
+      "undecidedQuote": "Voters were given an option to select “Don’t know”, 8% selected this option, and were excluded from final figures"
     },
     {
       "date": "2026-11-03",
@@ -7209,7 +7211,9 @@
       "tpp_lnp": 51,
       "published": "2026-12-16T05:00",
       "url": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e",
-      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_27_APC_Methodology_Statement_15_12_26.pdf"
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_27_APC_Methodology_Statement_15_12_26.pdf",
+      "undecided": 9,
+      "undecidedQuote": "Voters were given an option to select “Don’t know”, the 9% who selected this option were excluded from final figures"
     },
     {
       "date": "2026-12-15",

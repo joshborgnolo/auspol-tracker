@@ -12,6 +12,9 @@
 //   YouGov Pulse and Freshwater undecided shares (never printed: YouGov's
 //   APC statements say "Don't know" answers "were excluded from final
 //   figures"; Freshwater's tables are "Squeezed & Valid" with no undecided row).
+//   [Since Nov 2026 some YouGov statements do print the share (8% for
+//   27 Oct–3 Nov, 9% for 7–15 Dec); extract-sampleeff.mjs files it whenever
+//   one does.]
 import { readFileSync } from "node:fs";
 import { writeAtomic } from "./atomic-write.mjs";
 
