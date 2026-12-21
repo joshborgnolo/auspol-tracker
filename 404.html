@@ -498,18 +498,23 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   .nf-line{font-size:clamp(24px,3.4vh,34px)}
   .nf-credit{font-size:clamp(14px,1.7vh,17px)}
 }
-/* Safari's bounce past either end of this one panel shows what lies outside the page. A fixed layer behind the
-   panel, a screen taller than it at each end, holds the sky's top colour above the screen's middle and its foot
-   (the bottom colour under the dawn and dusk washes) below, so the bounce shows sky at both ends, with no script
-   to keep up with the scroll; the root keeps the top colour for the status bar */
-/* and no bounce past either end, where Safari allows it to be turned off (iOS 16 and later): the bounce showed
-   the page's own navy for a moment even over the layer above. The swipe down into the strip still works, and the
-   snap still brings the top back */
-html,body{overscroll-behavior-y:none}
+/* iPhone Safari's bounce past the foot of a one-panel page (404, contact).
+   WebKit clips the page, fixed layers included, to the document and the screen above its toolbar, so nothing
+   drawn here can reach the strip behind the toolbar during a bounce. Safari fills that strip, and anything else
+   past the page's end, with body's colour. bounce.js therefore gives body the colour at the sky's foot (--foot).
+   Safari also takes the status bar's colour from body, unless a fixed element along the top edge has a colour of
+   its own. .edge is that element: it holds the sky's top colour and paints nothing, as its background is clipped
+   to a content box with no height. Safari ignores one of 10px or less. */
+.edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
+.menu-on .edge{background-color:#0b1433}
+/* the strip below the screen (--ext) fades to the bounce's colour, so the sun has no cut edge there. It is off
+   the screen while the page rests, and has no height with a mouse, where there is no strip */
+.haze{position:absolute;left:0;right:0;bottom:0;height:var(--ext);pointer-events:none;background:var(--foot,transparent);
+  -webkit-mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent);
+  mask-image:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent)}
+/* browsers that do draw fixed layers in the bounce get the sky's top colour above the screen and its foot below */
 .backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
-  background:linear-gradient(rgba(255,110,70,var(--ba2,0)),rgba(255,110,70,var(--ba2,0))) 0 100%/100% 50% no-repeat,
-    linear-gradient(rgba(255,150,110,calc(var(--ba1,0)*.8)),rgba(255,150,110,calc(var(--ba1,0)*.8))) 0 100%/100% 50% no-repeat,
-    linear-gradient(var(--h,#2c2c68),var(--h,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
+  background:linear-gradient(var(--foot,#2c2c68),var(--foot,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
 </style>
 <style>
 /* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
@@ -565,11 +570,12 @@ html,body{overscroll-behavior-y:none}
 <section class="hero" id="top" aria-label="Page not found">
   <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
-    <div class="backing" aria-hidden="true"></div>
+    <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
     <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <i class="haze"></i>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
@@ -789,6 +795,23 @@ if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{co
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
+/* the colour at the sky's foot: its bottom colour under the dawn and dusk washes, read by the screen's side, away
+   from the sun. The glow's stops are .wash's own. On touch screens body takes this colour, so Safari's bounce
+   matches the horizon (bounce.css); theme-color keeps the top colour */
+const skyFoot=()=>{
+  const v=k=>sky.style.getPropertyValue(k),n=k=>parseFloat(v(k))||0;
+  const far=Math.hypot(.45/1.2,(100-n('--sy'))/55);
+  const glow=stops=>{for(let i=1;i<stops.length;i++){const [b,q]=stops[i],[a,p]=stops[i-1];if(far<b)return p+(q-p)*(far-a)/(b-a)}return 0};
+  return [[[255,150,110],n('--ba1')*.8],[[205,110,125],n('--wa1')*glow([[0,.8],[.32,.36],[.55,.15],[.75,0]])],
+      [[255,110,70],n('--ba2')],[[210,80,130],n('--wa2')*glow([[0,1],[.3,.5],[.55,.25],[.8,0]])]]
+    .reduce((c,[over,a])=>mixc(c,over,a),v('--h').match(/\d+/g).map(Number));
+};
+const tintAll=tintTo,touchScreen=matchMedia('(pointer:coarse)');
+tintTo=(top)=>{
+  tintAll(top);
+  const foot=rgb(skyFoot());sky.style.setProperty('--foot',foot);
+  if(top&&touchScreen.matches)root.style.backgroundColor=document.body.style.backgroundColor=foot;
+};
 const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){

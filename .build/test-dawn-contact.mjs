@@ -88,14 +88,33 @@ try {
       const el = document.querySelector("#sky > .backing"), r = el.getBoundingClientRect(), s = getComputedStyle(el), sky = document.getElementById("sky").style;
       const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
       return { position: s.position, z: s.zIndex, top: r.top, bottom: r.bottom, h: innerHeight, bg: s.backgroundImage + " " + s.backgroundColor,
-        foot: sky.getPropertyValue("--h").trim(), hidden: !el.contains(hit) && hit !== el };
+        hidden: !el.contains(hit) && hit !== el };
     });
     assert.equal(backing.position, "fixed", `${width}px: the bounce's sky layer is fixed`);
     assert.equal(backing.z, "-1", `${width}px: the bounce's sky layer sits behind the panel`);
     assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
     assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
     assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
-    assert.deepEqual(await page.evaluate(() => [getComputedStyle(document.documentElement).overscrollBehaviorY, getComputedStyle(document.body).overscrollBehaviorY]), ["none", "none"], `${width}px: no bounce past either end`);
+    const bounce = await page.evaluate(() => {
+      const sky = document.getElementById("sky").style, edge = document.querySelector("#sky > .edge"), e = edge.getBoundingClientRect(), es = getComputedStyle(edge);
+      const haze = document.querySelector("#sky > .haze").getBoundingClientRect(), over = document.elementsFromPoint(innerWidth / 2, 4);
+      const flat = (c) => c.replace(/\s/g, "");
+      return { body: flat(getComputedStyle(document.body).backgroundColor), root: flat(getComputedStyle(document.documentElement).backgroundColor),
+        foot: flat(sky.getPropertyValue("--foot")), top: flat(sky.getPropertyValue("--z")), theme: flat(document.querySelector("meta[name=theme-color]").content),
+        edge: { position: es.position, colour: flat(es.backgroundColor), clip: es.backgroundClip, top: e.top, width: e.width, height: e.height, z: +es.zIndex, navZ: +getComputedStyle(document.getElementById("nav")).zIndex },
+        coarse: matchMedia("(pointer:coarse)").matches, w: document.documentElement.clientWidth, h: innerHeight, hazeTop: haze.top, hazeH: haze.height, taps: !over.includes(edge) };
+    });
+    assert.match(bounce.foot, /^rgb\(\d+,\d+,\d+\)$/, `${width}px: the sky's foot has a colour (${bounce.foot})`);
+    assert.notEqual(bounce.foot, bounce.top, `${width}px: the foot's colour is not the top's`);
+    for (const at of ["body", "root"]) assert.equal(bounce[at], bounce.coarse ? bounce.foot : bounce.top, `${width}px: ${at} has the colour Safari's bounce should show`);
+    assert.equal(bounce.theme, bounce.top, `${width}px: theme-color keeps the sky's top colour`);
+    /* what WebKit asks of a fixed element before the status bar takes its colour: the top edge, 90% of the width, over 10px tall, uppermost */
+    assert.ok(bounce.edge.position === "fixed" && bounce.edge.top === 0 && bounce.edge.width >= bounce.w * 0.9 && bounce.edge.height > 10 && bounce.edge.z > bounce.edge.navZ, `${width}px: the top edge has its own fixed strip (${JSON.stringify(bounce.edge)})`);
+    assert.equal(bounce.edge.colour, bounce.top, `${width}px: the strip gives the status bar the sky's top colour`);
+    assert.equal(bounce.edge.clip, "content-box", `${width}px: the strip paints nothing itself`);
+    assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
+    if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
+    else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
       const range = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
@@ -103,8 +122,6 @@ try {
       await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), range);
       await page.waitForFunction(() => scrollY === 0, { timeout: 3000 }).catch(() => {});
       assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: the page snaps back to the panel's top`);
-      const tint = await page.evaluate(() => ({ root: document.documentElement.style.backgroundColor, top: document.getElementById("sky").style.getPropertyValue("--z").trim() }));
-      assert.equal(tint.root.replace(/\s/g, ""), tint.top.replace(/\s/g, ""), `${width}px: the root keeps the sky's top colour for the status bar`);
     }
   }
   /* the old address sends readers on, ?msg= and all, and the message box takes it */

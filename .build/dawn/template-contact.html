@@ -49,18 +49,7 @@ html:has(.fb :focus){scroll-snap-type:none}
 .done h3{font:400 clamp(22px,5.6vw,29px)/1.15 var(--serif);margin:0 0 18px}
 .done h3:focus{outline:none}
 .again{font:500 13.5px/1 var(--sans);min-height:32px;padding:0 16px;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.34);background:none;color:#f6f4ff;cursor:pointer}
-/* Safari's bounce past either end of this one panel shows what lies outside the page. A fixed layer behind the
-   panel, a screen taller than it at each end, holds the sky's top colour above the screen's middle and its foot
-   (the bottom colour under the dawn and dusk washes) below, so the bounce shows sky at both ends, with no script
-   to keep up with the scroll; the root keeps the top colour for the status bar */
-/* and no bounce past either end, where Safari allows it to be turned off (iOS 16 and later): the bounce showed
-   the page's own navy for a moment even over the layer above. The swipe down into the strip still works, and the
-   snap still brings the top back */
-html,body{overscroll-behavior-y:none}
-.backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
-  background:linear-gradient(rgba(255,110,70,var(--ba2,0)),rgba(255,110,70,var(--ba2,0))) 0 100%/100% 50% no-repeat,
-    linear-gradient(rgba(255,150,110,calc(var(--ba1,0)*.8)),rgba(255,150,110,calc(var(--ba1,0)*.8))) 0 100%/100% 50% no-repeat,
-    linear-gradient(var(--h,#2c2c68),var(--h,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
+/*{{BOUNCECSS}}*/
 </style>
 </head>
 <body>
@@ -102,11 +91,12 @@ html,body{overscroll-behavior-y:none}
 <section class="hero" id="top" aria-label="Contact">
   <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
-    <div class="backing" aria-hidden="true"></div>
+    <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
     <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <i class="haze"></i>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
@@ -143,6 +133,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /*{{SHARED:sky}}*/
+/*{{BOUNCEJS}}*/
 
 /*{{SHARED:nav}}*/
 
