@@ -54,6 +54,8 @@ try {
         boxBg: box.backgroundColor, boxFrame: box.boxShadow, boxColour: box.color,
         sections: document.querySelectorAll("main > section").length, paper: !!document.querySelector(".fbk"),
         current: document.querySelector('#menu a[aria-current="page"]').textContent.replace(/^\d+/, ""),
+        send: (() => { const b = document.querySelector("#fb-send"), cs = getComputedStyle(b); return { h: b.getBoundingClientRect().height, size: parseFloat(cs.fontSize), bg: cs.backgroundColor }; })(),
+        said: document.querySelector("#fb-said").textContent,
         notes: document.body.textContent.includes("Nothing is published") || document.body.textContent.includes("checked against the pollster"),
         overflow: document.documentElement.scrollWidth - innerWidth,
         copyLeft: rect("#now h2").left, boxLeft: rect("#fb-msg").left, boxRight: rect("#fb-msg").right, width: innerWidth,
@@ -68,6 +70,8 @@ try {
     assert.equal(a.kinds, 0, `${width}px: no topic chooser`);
     assert.deepEqual(a.fields, ["message", "email", "_gotcha"], `${width}px: one message box, the optional email and the trap`);
     assert.equal(a.notes, false, `${width}px: no notes under the form`);
+    assert.ok(a.send.h <= 34 && a.send.size === 13.5 && a.send.bg === "rgba(0, 0, 0, 0)", `${width}px: Send is a small framed control like the votes hero's, not a big filled button (${JSON.stringify(a.send)})`);
+    assert.equal(a.said, "Goes to my inbox.", `${width}px: the line under the form names no service`);
     assert.equal(a.boxBg, "rgba(0, 0, 0, 0)", `${width}px: the box shows the sky through it`);
     assert.match(a.boxFrame, /rgba\(255, 255, 255, 0\.2\)/, `${width}px: a thin white frame, as the subpopulation menu has`);
     assert.equal(a.boxColour, "rgb(246, 244, 255)", `${width}px: white type on the sky`);
@@ -91,6 +95,7 @@ try {
     assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
     assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
     assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
+    assert.deepEqual(await page.evaluate(() => [getComputedStyle(document.documentElement).overscrollBehaviorY, getComputedStyle(document.body).overscrollBehaviorY]), ["none", "none"], `${width}px: no bounce past either end`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
       const range = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
