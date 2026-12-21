@@ -53,10 +53,6 @@ html:has(.fb :focus){scroll-snap-type:none}
    panel, a screen taller than it at each end, holds the sky's top colour above the screen's middle and its foot
    (the bottom colour under the dawn and dusk washes) below, so the bounce shows sky at both ends, with no script
    to keep up with the scroll; the root keeps the top colour for the status bar */
-/* and no bounce past either end, where Safari allows it to be turned off (iOS 16 and later): the bounce showed
-   the page's own navy for a moment even over the layer above. The swipe down into the strip still works, and the
-   snap still brings the top back */
-html,body{overscroll-behavior-y:none}
 .backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
   background:linear-gradient(rgba(255,110,70,var(--ba2,0)),rgba(255,110,70,var(--ba2,0))) 0 100%/100% 50% no-repeat,
     linear-gradient(rgba(255,150,110,calc(var(--ba1,0)*.8)),rgba(255,150,110,calc(var(--ba1,0)*.8))) 0 100%/100% 50% no-repeat,
