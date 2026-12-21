@@ -40,6 +40,8 @@ try {
     await page.waitForSelector("#now h1");
     await page.waitForFunction(() => getComputedStyle(document.body).visibility === "visible");
     await page.waitForFunction(() => document.querySelector("#sky").style.getPropertyValue("--ty") && document.querySelector("#stars canvas")?.width > 0);
+    await page.waitForFunction(() => document.querySelector(".nf-verse-anchor").style.bottom !== "");
+    await page.evaluate(() => document.fonts.ready);
     const actual = await page.evaluate(() => {
       const text = (sel) => document.querySelector(sel).textContent;
       const h1 = document.querySelector("h1"), hero = h1.getBoundingClientRect(), style = getComputedStyle(h1);
@@ -48,7 +50,20 @@ try {
         h1Font: style.fontFamily, h1Weight: style.fontWeight, h1Size: parseFloat(style.fontSize),
         h1Left: hero.left, h1Top: hero.top, h1Bottom: hero.bottom, h1Transform: style.transform, textAlign: style.textAlign,
         navBottom: document.querySelector("#nav").getBoundingClientRect().bottom,
-        verseGap: parseFloat(getComputedStyle(document.querySelector(".nf-verse")).marginTop),
+        verseBlock: (() => {
+          const el = document.querySelector(".nf-verse-anchor"), r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, centre: r.left + r.width / 2, textAlign: getComputedStyle(el).textAlign };
+        })(),
+        creditBottom: document.querySelector(".nf-credit").getBoundingClientRect().bottom,
+        noonSunTop: (() => {
+          const d = document.getElementById("sun").offsetWidth;
+          const H = document.getElementById("top").clientHeight;
+          const off = parseFloat(document.getElementById("sky").style.getPropertyValue("--hz")) || 0;
+          const now = document.getElementById("now");
+          const rise = Math.min(H * 0.13, Math.max(0, H - off - (now.offsetTop + now.offsetHeight) - 16 - d * 0.66));
+          return H - d * 0.5 + off + rise;
+        })(),
+        sunCentre: (() => { const r = document.getElementById("sun").getBoundingClientRect(); return r.left + r.width / 2; })(),
         copyLeft: document.querySelector("#now").getBoundingClientRect().left,
         subtitle: (() => {
           const r = document.querySelector(".now-d").getBoundingClientRect();
@@ -57,13 +72,14 @@ try {
         })(),
         creditTop: document.querySelector(".nf-credit").getBoundingClientRect().top,
         creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
+        creditFontSize: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).fontSize),
         creditLeft: (() => {
           const r = document.createRange(); r.selectNodeContents(document.querySelector(".nf-credit"));
           return r.getBoundingClientRect().left;
         })(),
         verse: [...document.querySelectorAll(".nf-line")].map((el) => {
           const r = document.createRange(); r.selectNodeContents(el);
-          return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length };
+          return { text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top, lines: r.getClientRects().length, align: getComputedStyle(el).textAlign };
         }),
         attribution: text(".nf-credit"),
         citationStyle: getComputedStyle(document.querySelector(".nf-credit cite")).fontStyle,
@@ -93,18 +109,28 @@ try {
     assert.equal(actual.subtitle.fontStyle, "italic", `${width}px: the subtitle is italicised`);
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
-    assert.ok(Math.abs(actual.verseGap - actual.h1Size * 0.6 * 1.04) < 0.75, `${width}px: the independent verse anchor restores the old coordinate basis rather than following the moved title`);
+    const wantGap = Math.min(28, Math.max(12, height * 0.03));
+    assert.ok(Math.abs(actual.noonSunTop - actual.creditBottom - wantGap) < 0.75, `${width}px: the credit ends right above the noon sun (${actual.noonSunTop - actual.creditBottom}px versus ${wantGap}px)`);
+    assert.ok(actual.noonSunTop > actual.creditBottom, `${width}px: the verse and credit stay above, not on, the highest sun`);
     assert.ok(actual.verse[0].top > actual.subtitle.bottom + 8, `${width}px: the independent verse does not collide with the title or subtitle`);
+    if (width >= 900) {
+      assert.ok(Math.abs(actual.verseBlock.centre - actual.sunCentre) < 0.75, `${width}px: the whole verse block is centred over the sun`);
+      assert.equal(actual.verseBlock.textAlign, "center", `${width}px: wide-screen verse is centred, never justified`);
+    } else {
+      assert.ok(Math.abs(actual.verseBlock.left - actual.h1Left) < 0.5, `${width}px: the phone verse keeps its existing left edge`);
+    }
     assert.ok(["left", "start"].includes(actual.textAlign), `${width}px: the shared Dawn text alignment keeps copy on the left`);
     assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
     actual.verse.forEach((line, i) => {
-      assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
+      if (width < 900) assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
+      else assert.equal(line.align, "center", `${width}px: verse ${i + 1} is centred, not justified`);
       if (i) assert.ok(line.top > actual.verse[i - 1].top, `${width}px: verse ${i + 1} follows its predecessor`);
     });
     assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), 429–32."), `${width}px: the en-dash credit now cites lines 429–32`);
     assert.ok(actual.creditLeft > actual.h1Left, `${width}px: the attribution is indented past the verse lines`);
-    assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the credit begins at its 1em indent`);
+    assert.ok(Math.abs(actual.creditPadding - actual.creditFontSize) < 0.01, `${width}px: the credit keeps its 1em indent`);
+    if (width < 900) assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the phone credit begins at its 1em indent`);
     assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
     assert.equal(actual.pages, 1, `${width}px: exactly one sunrise pane`);
     assert.equal(actual.navPosition, "fixed", `${width}px: the standard fixed Dawn navbar`);
