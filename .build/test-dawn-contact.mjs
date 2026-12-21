@@ -80,6 +80,17 @@ try {
       assert.equal(a.ext, "120px", `${width}px: the votes hero's strip below the screen`);
       assert.ok(a.heroH >= a.visible + 120 - 0.75, `${width}px: the panel runs past the screen's foot (${a.heroH} versus ${a.visible})`);
     } else assert.ok(a.heroH >= a.visible - 0.75, `${width}px: the panel fills the screen`);
+    const backing = await page.evaluate(() => {
+      const el = document.querySelector("#sky > .backing"), r = el.getBoundingClientRect(), s = getComputedStyle(el), sky = document.getElementById("sky").style;
+      const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      return { position: s.position, z: s.zIndex, top: r.top, bottom: r.bottom, h: innerHeight, bg: s.backgroundImage + " " + s.backgroundColor,
+        foot: sky.getPropertyValue("--h").trim(), hidden: !el.contains(hit) && hit !== el };
+    });
+    assert.equal(backing.position, "fixed", `${width}px: the bounce's sky layer is fixed`);
+    assert.equal(backing.z, "-1", `${width}px: the bounce's sky layer sits behind the panel`);
+    assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
+    assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
+    assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
     if (height >= 800) assert.ok(a.sendBottom < a.sunTop, `${width}px: Send sits above the sun (${a.sendBottom} versus ${a.sunTop})`);
     if (phone) {
       const range = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
@@ -87,6 +98,8 @@ try {
       await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), range);
       await page.waitForFunction(() => scrollY === 0, { timeout: 3000 }).catch(() => {});
       assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: the page snaps back to the panel's top`);
+      const tint = await page.evaluate(() => ({ root: document.documentElement.style.backgroundColor, top: document.getElementById("sky").style.getPropertyValue("--z").trim() }));
+      assert.equal(tint.root.replace(/\s/g, ""), tint.top.replace(/\s/g, ""), `${width}px: the root keeps the sky's top colour for the status bar`);
     }
   }
   /* the old address sends readers on, ?msg= and all, and the message box takes it */

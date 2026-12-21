@@ -535,6 +535,14 @@ html:has(.fb :focus){scroll-snap-type:none}
 .done h3{font:400 clamp(22px,5.6vw,29px)/1.15 var(--serif);margin:0 0 18px}
 .done h3:focus{outline:none}
 .again{font:500 14px/1 var(--sans);min-height:36px;padding:0 16px;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);background:none;color:#f6f4ff;cursor:pointer}
+/* Safari's bounce past either end of this one panel shows what lies outside the page. A fixed layer behind the
+   panel, a screen taller than it at each end, holds the sky's top colour above the screen's middle and its foot
+   (the bottom colour under the dawn and dusk washes) below, so the bounce shows sky at both ends, with no script
+   to keep up with the scroll; the root keeps the top colour for the status bar */
+.backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(255,110,70,var(--ba2,0)),rgba(255,110,70,var(--ba2,0))) 0 100%/100% 50% no-repeat,
+    linear-gradient(rgba(255,150,110,calc(var(--ba1,0)*.8)),rgba(255,150,110,calc(var(--ba1,0)*.8))) 0 100%/100% 50% no-repeat,
+    linear-gradient(var(--h,#2c2c68),var(--h,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}
 </style>
 <style>
 /* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
@@ -611,6 +619,7 @@ html:has(.fb :focus){scroll-snap-type:none}
 <section class="hero" id="top" aria-label="Contact">
   <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
@@ -845,21 +854,6 @@ addEventListener('pagehide',saveY);
 paintNow();
 {const show=()=>{restoreY();root.classList.remove('wait')};if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
-/* one panel and nothing below it, so a swipe past its foot ends in Safari's bounce, which shows the root's colour.
-   The shared tint holds the root at the sky's top colour (for the status bar), so the bounce showed navy under
-   the horizon. Past half the scroll the root takes the colour at the sky's foot instead (its bottom colour under
-   the dawn and dusk washes), and the top colour again on the way back up */
-{
-const footColour=()=>{const st=sky.style,n=(k)=>parseFloat(st.getPropertyValue(k))||0;
-  let c=(st.getPropertyValue('--h').match(/[\d.]+/g)||[]).slice(0,3).map(Number);if(c.length<3)return '';
-  const over=(w,a)=>{a=Math.max(0,Math.min(1,a));c=c.map((v,i)=>v+(w[i]-v)*a)};
-  over([255,150,110],n('--ba1')*.8);over([255,110,70],n('--ba2'));
-  return 'rgb('+c.map(Math.round).join(',')+')'};
-let foot=false;
-const footTint=()=>{const r=document.documentElement.scrollHeight-innerHeight,low=r>0&&scrollY>r/2;
-  if(low)tintTo(footColour());else if(foot)tintTo(tintOn?(sky.style.getPropertyValue('--z')||'#0a1230'):'');foot=low};
-addEventListener('scroll',footTint,{passive:true});
-}
 
 
 /* ---------- the form ---------- */

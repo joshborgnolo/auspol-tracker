@@ -163,6 +163,17 @@ try {
     assert.match(actual.skyGradient, /gradient/, `${width}px: the Dawn sky is painted behind the text`);
     assert.ok(actual.stars > 0, `${width}px: the Hipparcos star canvas draws`);
     assert.ok(actual.overflow <= 0, `${width}px: no horizontal overflow (${actual.overflow})`);
+    const backing = await page.evaluate(() => {
+      const el = document.querySelector("#sky > .backing"), r = el.getBoundingClientRect(), s = getComputedStyle(el), sky = document.getElementById("sky").style;
+      const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      return { position: s.position, z: s.zIndex, top: r.top, bottom: r.bottom, h: innerHeight, bg: s.backgroundImage + " " + s.backgroundColor,
+        foot: sky.getPropertyValue("--h").trim(), hidden: !el.contains(hit) && hit !== el };
+    });
+    assert.equal(backing.position, "fixed", `${width}px: the bounce's sky layer is fixed`);
+    assert.equal(backing.z, "-1", `${width}px: the bounce's sky layer sits behind the panel`);
+    assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
+    assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
+    assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
     if (width < 900) {
       const afterScroll = await page.evaluate(async () => {
         const hero = document.getElementById("top");
