@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { hidePreApcEffective, pollHeading } from "./dawn/poll-heading.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
@@ -17,7 +18,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
 {
   const ctx = vm.createContext({
     F: "primary", esc: String, houseName: (h) => h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
-    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: () => "eff. undisclosed", effWord: () => "TBC",
+    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. undisclosed", effWord: () => "TBC", hidePreApcEffective,
   });
   vm.runInContext(renderRow, ctx);
   // who ran a Newspoll rides the row (owner's call, 20 Dec 2026): the real helper, not a stub
@@ -35,6 +36,18 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ",&ensp;(eff. missing)", "missing appears even when no raw n is stated");
   assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ",&ensp;n 1,504 D", "a plain undisclosed effective sample stays out");
   assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ",&ensp;n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+  const preCode = { k: "pre-code", h: "Essential", d: "2021-05-10", n: 1100, se: 1000 };
+  assert.ok(hidePreApcEffective(preCode), "the pre-code cutoff suppresses even a stored effective n unless explicitly excepted");
+  assert.doesNotMatch(html(preCode), /eff\./, "pre-code desktop and compact sample cells carry no effective-sample label");
+  assert.equal(short(preCode), ",&ensp;n 1,100 D", "the pre-code compact row keeps only its raw sample");
+  assert.doesNotMatch(pollHeading(preCode), /eff\./, "the expanded pre-code poll carries no effective-sample label");
+  assert.equal(short({ k: "np-exception", h: "Newspoll-YouGov", d: "2021-05-16", n: 1506, se: 1163 }), ",&ensp;n 1,506 D (eff. 1,163)", "the Newspoll exception remains visible");
+  assert.equal(short({ k: "essential-exception", h: "Essential", d: "2021-05-23", n: 1100, se: 1006 }), ",&ensp;n 1,100 D (eff. 1,006)", "the Essential exception remains visible");
+  assert.match(pollHeading({ h: "Newspoll-YouGov", d: "2021-05-16", n: 1506, se: 1163 }), /eff\. 1,163/, "the Newspoll exception remains in the expanded heading");
+  assert.ok(!hidePreApcEffective({ h: "Essential", d: "2021-06-01" }), "1 June itself is inside the code era");
+  const effRule = template.match(/^const effTxt=.*$/m)[0];
+  const searchEff = (p) => vm.runInNewContext(`${effRule};effTxt(${JSON.stringify(p)})`, { hidePreApcEffective });
+  assert.equal(searchEff(preCode), "", "pre-code rows do not retain effective-sample wording in their searchable text");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));

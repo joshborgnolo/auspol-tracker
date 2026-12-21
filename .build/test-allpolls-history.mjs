@@ -824,6 +824,53 @@ try {
   await page.select("#cycle", "2019");
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("run by YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
+  const apcSamples = await page.evaluate(() => {
+    const keys = [...document.querySelectorAll("tr.poll")].map((row) => row.dataset.poll);
+    const beforeCode = keys.filter((key) => {
+      const end = key.match(/\|(\d{4}-\d{2}-\d{2})\|/)?.[1];
+      return end && end < "2021-06-01" && !key.includes("Newspoll-YouGov|2021-05-16") && !key.includes("Essential|2021-05-23");
+    });
+    return {
+      beforeCode: beforeCode.map((key) => ({ key, text: document.querySelector(`tr.poll[data-poll="${CSS.escape(key)}"] td.sample`).textContent })),
+      newspoll: document.querySelector('tr.poll[data-poll*="Newspoll-YouGov|2021-05-16"] td.sample').textContent,
+      essential: document.querySelector('tr.poll[data-poll*="Essential|2021-05-23"] td.sample').textContent,
+      firstBeforeCode: beforeCode[0],
+    };
+  });
+  assert(apcSamples.beforeCode.length > 50, "the pre-code assertion covers the historical rows, not just one hand-picked wave");
+  for (const { key, text } of apcSamples.beforeCode) assert.doesNotMatch(text, /eff\./, `${key}: no pre-code effective-sample label`);
+  assert.match(apcSamples.newspoll, /eff\. 1,163/, "the 16 May Newspoll keeps its published effective sample");
+  assert.match(apcSamples.essential, /eff\. 1,006/, "the 23 May Essential poll keeps its published effective sample and fieldwork end");
+  const expandedPreCode = await page.evaluate((key) => {
+    const row = document.querySelector(`tr.poll[data-poll="${CSS.escape(key)}"]`);
+    row.querySelector(".expand").click();
+    return row.nextElementSibling.querySelector(".det").textContent;
+  }, apcSamples.firstBeforeCode);
+  assert.doesNotMatch(expandedPreCode, /eff\.|effective sample/i, "expanded pre-code sources omit effective-sample wording too");
+  const originalWidth = page.viewport().width;
+  for (const width of [1280, 390]) {
+    await page.setViewport({ width, height: 900 });
+    const era = await page.$eval(".apc-era", (el) => ({
+      label: el.querySelector(".apc-era-label span").textContent,
+      date: el.querySelector("time").textContent,
+      previous: el.previousElementSibling?.querySelector(".month-title h2")?.textContent,
+      next: el.nextElementSibling?.querySelector(".month-title h2")?.textContent,
+      stripes: [...el.querySelectorAll(".apc-era-stripe i")].map((part) => ({ colour: getComputedStyle(part).backgroundColor, width: part.getBoundingClientRect().width })),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    }));
+    assert.equal(era.label, "Australian Polling Council Code of Conduct takes effect");
+    assert.equal(era.date, "1 June 2021");
+    assert.equal(era.previous, "June 2021", `${width}px: the APC line follows June`);
+    assert.equal(era.next, "May 2021", `${width}px: the APC line precedes May`);
+    assert.equal(era.stripes.length, 10, "the APC line has ten segments");
+    era.stripes.forEach((part, i) => {
+      assert.equal(part.colour, i % 2 ? "rgb(255, 205, 0)" : "rgb(0, 161, 75)", `${width}px: segment ${i + 1} alternates green then yellow`);
+      assert(part.width > 0, `${width}px: segment ${i + 1} is visible`);
+    });
+    assert(Math.max(...era.stripes.map((part) => part.width)) - Math.min(...era.stripes.map((part) => part.width)) <= 1, `${width}px: all segments share the line evenly`);
+    assert.equal(era.overflow, false, `${width}px: the APC divider does not widen the document`);
+  }
+  await page.setViewport({ width: originalWidth, height: 900 });
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && document.querySelector("#cycle-for").textContent === "For" && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("Democrats")) && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("DLP")) && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#cycle option[value=all]", (o) => o.textContent), "all", "the all-elections menu keeps its short label");

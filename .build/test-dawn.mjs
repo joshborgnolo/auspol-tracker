@@ -34,7 +34,7 @@ import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } 
 import { shiftsData } from "./dawn/demographics.mjs";
 import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
-import { pollHeading, houseName, pollsterLabel } from "./dawn/poll-heading.mjs";
+import { pollHeading, houseName, pollsterLabel, hidePreApcEffective } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
 import { dawnOptionLabel, grpName } from "./dawn/group-labels.mjs";
 import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
@@ -994,11 +994,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("<h1>Federal opinion polls</h1>"), "the polls-page heading survives regeneration");
   ok(ph.includes('<p class="dek"><span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.</p>'), "the polls-page dek, with its inline term filter, survives regeneration");
   ok(ph.includes("@media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}"), "phone search is full-width above the compact pollster and date filters");
-  const effFor = vm.runInNewContext(ph.slice(ph.indexOf("const effTxt="), ph.indexOf("const tabs=")) + ";effTxt", {});
+  const effFor = vm.runInNewContext(ph.slice(ph.indexOf("const effTxt="), ph.indexOf("const tabs=")) + ";effTxt", { hidePreApcEffective });
   eq(effFor({ se: null, eb: "TBC" }), "eff. TBC", "the row marks a pending effective sample TBC");
   eq(effFor({ se: null, eb: "missing" }), "eff. missing", "a sample beyond pending grace reads missing");
   eq(effFor({ se: null, eb: null }), "eff. undisclosed", "a house that files none reads undisclosed");
   eq(effFor({ se: 802, eb: "missing" }), "eff. 802", "a house-filed effective sample takes precedence");
+  eq(effFor({ h: "Essential", d: "2021-05-10", se: 1000 }), "", "a pre-code wave hides effective-sample text, even if a value is stored");
+  eq(effFor({ h: "Essential", d: "2021-05-23", se: 1006 }), "eff. 1,006", "the Essential pre-code exception stays visible");
   ok(ph.includes('<div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode"'), "the primary measure heading carries the voting-mode toggle");
   const filterMarkup = ph.slice(ph.indexOf('<div class="ctl">'), ph.indexOf('<div class="measure-line">'));
   ok(!filterMarkup.includes('id="vote-mode"'), "the filters do not duplicate the primary heading's toggle");

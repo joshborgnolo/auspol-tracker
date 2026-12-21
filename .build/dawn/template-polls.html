@@ -198,6 +198,13 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
 .ledger+.ledger{margin-top:18px}
+.apc-era{margin:10px 0 18px;display:grid;gap:8px}
+.apc-era-label{display:flex;flex-wrap:wrap;gap:2px 10px;font:500 12.5px/1.4 var(--sans);color:var(--ink2)}
+.apc-era-label time{color:var(--mute);font-weight:400}
+.apc-era-stripe{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;height:8px}
+.apc-era-stripe i:nth-child(odd){background:#00a14b}
+.apc-era-stripe i:nth-child(even){background:#ffcd00}
+@media(max-width:40em){.apc-era-label{display:grid;gap:2px}.apc-era-stripe{gap:1px;height:7px}}
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
 .rival-pick{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--ink2)}
 .poll-col{width:17%}.date-col{width:15%}.sample-col{width:10%}
@@ -968,12 +975,12 @@ const FACETS={
 };
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
 const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
-/* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
+/* the sample: the count and what the shares are of, with an effective sample only where the era permits one */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
   return p.n?(p.ns||p.sampleApprox?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
-const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
+const effTxt=p=>hidePreApcEffective(p)?'':p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
@@ -1270,11 +1277,14 @@ function rowMarkup(p,colCount,family,parties){
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
     client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):'',esc(mode)].filter(Boolean).join(' · '),
     clientTag=client?'<small>'+client+'</small>':'';
-  const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
-  const shortEff=p.se != null?' (eff. '+Number(p.se).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
+  const effText=effTxt(p),eff=(F==='confidence'&&p.se==null)||!effText?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
+  const shortEff=hidePreApcEffective(p)?'':p.se != null?' (eff. '+Number(p.se).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=[(p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
   return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
+}
+function apcEraDivider(){
+  return `<div class="apc-era" role="note"><div class="apc-era-label"><time datetime="2021-06-01">1 June 2021</time><span>Australian Polling Council Code of Conduct takes effect</span></div><div class="apc-era-stripe" aria-hidden="true">${'<i></i>'.repeat(10)}</div></div>`;
 }
 /* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
    election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
@@ -1389,6 +1399,7 @@ function render(){
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
       tables.push(`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      if(ym==='2021-06'&&months.has('2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
   }

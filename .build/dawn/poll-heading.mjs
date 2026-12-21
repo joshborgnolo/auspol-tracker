@@ -45,6 +45,16 @@ export function sampleBase(code) {
   return `<span class="sample-base">${esc(code)}</span>`;
 }
 
+const APC_EFFECTIVE_FROM = "2021-06-01";
+const PRE_APC_EFFECTIVE = new Set([
+  "Newspoll|2021-05-16",
+  "Newspoll-YouGov|2021-05-16",
+  "Essential|2021-05-23",
+]);
+export function hidePreApcEffective(p) {
+  return Boolean(p.d && p.d < APC_EFFECTIVE_FROM && !PRE_APC_EFFECTIVE.has(`${p.h}|${p.d}`));
+}
+
 /* Where each house files its APC methodology statements: a pending ("TBC") or
    missing effective sample links there, so the reader can see whether the
    statement has been posted. Houses with no such page stay unlinked. */
@@ -69,8 +79,8 @@ export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" || p.eb === "missing" ? "(eff. " + effWord(p) + ")" : "(eff. undisclosed)";
-    sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
+    const efficiency = p.ns ? "(sample undisclosed)" : hidePreApcEffective(p) ? "" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" || p.eb === "missing" ? "(eff. " + effWord(p) + ")" : "(eff. undisclosed)";
+    sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""}${efficiency ? ` ${efficiency}` : ""}</span>`;
   }
   const self = p.conf || (p.c && /^self/i.test(p.c));
   const by = !p.c && !p.conf ? "publisher not stated"
