@@ -342,6 +342,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
   html = html.replace(/\{\{(HIST|GROUPS|GHIST|FONT|asOf|latestPoll|votesHead|votesDek|tppHead|tppDek|flowsHead)\}\}/g, (m, k) => fill[k]);
   const filterStyle = fs.readFileSync(path.join(HERE, "filter-select.css"), "utf8");
   const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
+  /* the one-panel pages' colour in iPhone Safari's bounce (404, contact) */
+  const withBounce = (h) => h.replace("/*{{BOUNCECSS}}*/", () => fs.readFileSync(path.join(HERE, "bounce.css"), "utf8").trim())
+    .replace("/*{{BOUNCEJS}}*/", () => fs.readFileSync(path.join(HERE, "bounce.js"), "utf8").trim());
   const captionFit = fs.readFileSync(path.join(HERE, "caption-fit.js"), "utf8").replace(/<\/script/gi, "<\\/script");
   html = html.replace("/*{{CAPTIONFIT}}*/", () => captionFit);
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
@@ -431,7 +434,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(PG.asOf)), latestPoll: esc(latestPollLine(PG)),
                     ...Object.fromEntries(Object.entries(fill).map(([k, f]) => [k, esc(f(PG))])),
                     ...Object.fromEntries(Object.entries(markup).map(([k, f]) => [k, f(PG)])) };
-    let h = fs.readFileSync(path.join(HERE, template), "utf8")
+    let h = withBounce(fs.readFileSync(path.join(HERE, template), "utf8"))
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
       .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
@@ -670,7 +673,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       caveat: () => CAVEAT.map((t) => "<p>" + esc(t) + "</p>").join(""), yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
   /* the host's 404: one sunrise, with no content-page URL, index entry or legacy chrome */
   const notFoundFile = path.join(out, "404.html");
-  let notFound = fs.readFileSync(path.join(HERE, "template-404.html"), "utf8")
+  let notFound = withBounce(fs.readFileSync(path.join(HERE, "template-404.html"), "utf8"))
     .replace("<!-- THEME_SCRIPT -->", () => themeHeadScript)
     .replace("/*{{SHARED:css}}*/", () => sharedBlock(base, "css"))
     .replace("/*{{SHARED:logo}}*/", () => sharedBlock(base, "logo"))

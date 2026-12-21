@@ -66,7 +66,7 @@ const splitRows = csv("data/leader-splits.csv");
 const reconstructed = splitRows.find((row) => row[0] === "2017-09-25" && row[1] === "newspoll" && row[2] === "opp");
 assert(reconstructed, "Shorten's reconstructed opposition split is emitted");
 assert.deepEqual(reconstructed.slice(3, 6), ["Shorten", "33", "53"]);
-assert.equal(reconstructed[7], "Adjudicated");
+assert.equal(reconstructed[7], "Reconstructed", "a next-wave derivation is labelled as a reconstruction, not a printed split");
 const userSplits = csv(".build/leader-splits-src/newspoll-2019-user-splits.csv").slice(1);
 assert.equal(userSplits.filter((r) => r[0] === "2019-05-11").length, 2, "one PM and one opposition leader row are added, not an extra wave");
 for (const [date, house, role, approve, disapprove, source] of [

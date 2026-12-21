@@ -158,11 +158,6 @@
     },
     {
       "kind": "csvPpm",
-      "cycle": "2016", "date": "2017-10-08", "insert": true,
-      "pmColumn": "malcolm_turnbull", "oppColumn": "bill_shorten"
-    },
-    {
-      "kind": "csvPpm",
       "cycle": "2016", "date": "2018-08-26", "insert": true,
       "pmColumn": "scott_morrison", "oppColumn": "bill_shorten"
     },
@@ -196,6 +191,10 @@
     {
       "cycle": "2013", "date": "2015-04-05", "measure": "preferred PM",
       "note": "Intentional blank: the 6 April release was a March-quarter aggregate, not a standalone Easter poll. The 38/38 preferred-PM pair belongs to May, not April."
+    },
+    {
+      "cycle": "2016", "date": "2017-10-08", "measure": "preferred PM",
+      "note": "Intentional absence: the 8 October 2017 figures (Turnbull 43, Shorten 32, uncommitted 25) are the July-September quarterly aggregate, kept in data/newspapers-group-tables.json as newspoll-2017-q3-pooled-preferred-pm. The 15 October wave was the first Newspoll in three weeks and moved preferred PM from 42-31 (25 September) to 41-33, so no regular wave was published on 8 October."
     }
   ]
 }

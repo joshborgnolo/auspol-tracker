@@ -29,9 +29,9 @@ const before = structuredClone(original);
 const data = structuredClone(original);
 const report = applyRecoveries({ data });
 
-assert.equal(report.insertedCycleRows, 3, "the three source-backed omitted waves are restored exactly once");
+assert.equal(report.insertedCycleRows, 2, "the two source-backed omitted waves are restored exactly once");
 assert(report.changes.length > 0, "the expected backlog produces changes");
-for (const [cycle, expected] of [["2013", 57], ["2016", 59], ["2019", 52], ["2022", 42]]) {
+for (const [cycle, expected] of [["2013", 57], ["2016", 58], ["2019", 52], ["2022", 42]]) {
   const rows = data.cycleApproval[cycle].filter((r) => r.firm === "Newspoll");
   const pairs = rows.filter((r) => r.pmPpm != null && r.oppPpm != null);
   assert.equal(pairs.length, expected, `${cycle}: completed preferred-PM coverage after recovery`);
@@ -40,7 +40,8 @@ for (const [cycle, expected] of [["2013", 57], ["2016", 59], ["2019", 52], ["202
 }
 assert.ok(data.cycleApproval["2013"].find((r) => r.firm === "Newspoll" && r.date === "2015-04-05").pmPpm == null,
   "unrecovered 2015-04-05 stays null and is never guessed");
-assert.equal(data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2017-10-08").pmPpm, 43);
+assert(!data.cycleApproval["2016"].some((r) => r.firm === "Newspoll" && r.date === "2017-10-08"),
+  "the July-September 2017 quarterly aggregate is not recast as an ordinary October wave");
 assert.equal(data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2018-08-26").oppPpm, 39);
 assert.equal(data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2019-05-12").oppNet, -10);
 const reconstruction = data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2017-09-25");
@@ -85,5 +86,17 @@ badEvidence.recoveries.find((r) => r.kind === "currentSplit").app = 36;
 assert.throws(() => applyRecoveries({ data: structuredClone(original), manifest: badEvidence }),
  /36 is not printed in its cited quote/,
  "a value changed only in the manifest cannot bypass its source quote");
+
+const pooledInsert = structuredClone(manifest);
+pooledInsert.recoveries.push({ kind: "csvPpm", cycle: "2016", date: "2017-10-08", insert: true,
+  pmColumn: "malcolm_turnbull", oppColumn: "bill_shorten" });
+assert.throws(() => applyRecoveries({ data: structuredClone(original), manifest: pooledInsert }),
+  /listed as intentionally unrecovered|quarterly aggregate is not an ordinary wave/,
+  "the 2017 Q3 pooled figures cannot be inserted as a wave");
+const pooledOnly = structuredClone(pooledInsert);
+pooledOnly.unrecovered = pooledOnly.unrecovered.filter((u) => u.date !== "2017-10-08");
+assert.throws(() => applyRecoveries({ data: structuredClone(original), manifest: pooledOnly }),
+  /quarterly aggregate is not an ordinary wave/,
+  "the group store's pooled publication date alone blocks the insert");
 
 console.log(`newspoll-leadership-gaps: ${report.changes.length} first-run changes; replay clean; all source guards pass`);

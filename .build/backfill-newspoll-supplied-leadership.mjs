@@ -10,12 +10,34 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EVIDENCE = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newspoll-leadership-evidence.json"), "utf8"));
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 const valueOf = (text) => text === "" ? null : Number(text);
+// Quoted fields (adjudicated.csv's free-text basis column) may hold commas.
+const splitLine = (line) => {
+  const out = [];
+  let cell = "", quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"' && cell === "") quoted = true;
+    else if (ch === ",") { out.push(cell); cell = ""; }
+    else cell += ch;
+  }
+  out.push(cell);
+  return out;
+};
 const csv = (file, body = null) => {
   const lines = (body ?? fs.readFileSync(path.join(ROOT, file), "utf8")).trimEnd().split("\n");
-  const names = lines.shift().split(",");
-  return { names, rows: lines.map((line) => Object.fromEntries(line.split(",").map((value, i) => [names[i], value]))) };
+  const names = splitLine(lines.shift());
+  return { names, rows: lines.map((line) => {
+    const cells = splitLine(line);
+    assert(cells.length <= names.length, `${file}: row has more cells than the header: ${line}`);
+    return Object.fromEntries(cells.map((value, i) => [names[i], value]));
+  }) };
 };
-const csvText = ({ names, rows }) => [names.join(","), ...rows.map((r) => names.map((n) => r[n] ?? "").join(","))].join("\n") + "\n";
+const quote = (value) => /[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+const csvText = ({ names, rows }) => [names.join(","), ...rows.map((r) => names.map((n) => quote(String(r[n] ?? ""))).join(","))].join("\n") + "\n";
 function preserveSourceOrder(file, table) {
   const baseline = csv(file, execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 })).rows;
   const key = (row) => [row.date, row.house, row.role, row.leader].join("|");
@@ -109,7 +131,12 @@ export function applyNewspollLeadership({ apply = false, inputData = null } = {}
   const prior = adjudicated.rows.filter((r) => r.date === rating.date && r.house === rating.house && r.role === rating.role);
   assert(prior.length <= 1, "2017: one reconstructed opposition split");
   if (!prior.length) adjudicated.rows.push(rating);
-  else assert.deepEqual(prior[0], rating, "2017: reconstructed gross split is preserved verbatim when re-run");
+  else {
+    const pinned = Object.fromEntries(Object.keys(rating).map((key) => [key, prior[0][key]]));
+    assert.deepEqual(pinned, rating, "2017: reconstructed gross split is preserved verbatim when re-run");
+    if (adjudicated.names.includes("basis"))
+      assert.match(prior[0].basis, /^Reconstructed\b/, "2017: the split keeps its stated reconstruction basis");
+  }
   adjudicated.rows = preserveSourceOrder(".build/leader-splits-src/adjudicated.csv", adjudicated);
 
   const better = csv("data/newspoll-better-pm.csv");

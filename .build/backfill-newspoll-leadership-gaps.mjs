@@ -42,6 +42,14 @@ export function applyRecoveries({ data, root = ROOT, manifest = readJson(MANIFES
   const ppmCsv = csvObjects(path.join(root, "data/newspoll-better-pm.csv"));
   const netCsv = csvObjects(path.join(root, "data/newspoll-leader-net-satisfaction.csv"));
   const splitCsv = csvObjects(path.join(root, "data/leader-splits.csv"));
+  const groupsFile = path.join(root, "data/newspapers-group-tables.json");
+  // Newspoll's quarterly pools are published on their own dates; they are kept
+  // in the group store and must never be recast as an ordinary wave.
+  const pooledDates = new Set(fs.existsSync(groupsFile)
+    ? (readJson(groupsFile).pooledLeadershipTables || [])
+      .filter((r) => /^newspoll-/.test(r.id) && r.published).map((r) => r.published)
+    : []);
+  const unrecoveredKeys = new Set((manifest.unrecovered || []).map((u) => `${u.cycle}|${u.date}`));
   const changes = [];
   const record = (spec, detail) => changes.push({ kind: spec.kind, cycle: spec.cycle ?? null, date: spec.date, ...detail });
 
@@ -65,6 +73,7 @@ export function applyRecoveries({ data, root = ROOT, manifest = readJson(MANIFES
     assert(matches.length <= 1, `${spec.cycle}/${spec.date}: duplicate Newspoll leadership rows`);
     if (matches.length) return matches[0];
     assert(spec.insert, `${spec.cycle}/${spec.date}: target wave is missing and is not a permitted new row`);
+    assert(!pooledDates.has(spec.date), `${spec.cycle}/${spec.date}: a quarterly aggregate is not an ordinary wave`);
     const row = { date: spec.date, firm: "Newspoll", pmNet: null, oppNet: null, pmPpm: null, oppPpm: null };
     table.push(row);
     table.sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));
@@ -73,6 +82,7 @@ export function applyRecoveries({ data, root = ROOT, manifest = readJson(MANIFES
   }
 
   for (const spec of manifest.recoveries) {
+    assert(!unrecoveredKeys.has(`${spec.cycle}|${spec.date}`), `${spec.cycle}/${spec.date}: listed as intentionally unrecovered`);
     if (spec.kind === "currentSplit" || spec.kind === "csvCurrentSplit") {
       if (spec.kind === "currentSplit") proveHtml(spec, root);
       else {
