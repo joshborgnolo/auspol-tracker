@@ -2444,6 +2444,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(Math.floor(E.senate.today.total / 2) + 1, 39, "Senate majority is 39 of 76");
   ok(E.senate.history.length === E.history.length && E.senate.history.every((row, i) => row.y === E.history[i].y), "Senate and House histories share one year order");
+  const victoria = E.frames.vic26;
+  eq(victoria.assembly.total, 88, "Victoria's Assembly has its own total, not the federal 150");
+  const vicSeats = JSON.parse(JSON.stringify(victoria.assembly.seats));
+  eq(JSON.stringify(vicSeats), JSON.stringify({ alp: 3, lnp: 74, grn: 9, onp: 2, ind: 0, oth: 0 }), "Victoria's seat families join the Coalition correctly");
+  for (const [party, count] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, "map", "data", "res-vic26.json"), "utf8")).agg.VIC.seats)) {
+    const family = groupOf(party), expected = { alp: 3, lnp: 74, grn: 9, onp: 2, ind: 0, oth: 0 };
+    eq(vicSeats[family], expected[family], `Victoria 2026 ${party}: the joined family still reads the VEC aggregate`);
+  }
+  eq(victoria.upperHouse.total, 40, "all eight regions return five Council members");
+  eq(JSON.stringify(victoria.upperHouse.seats), JSON.stringify({ alp: 6, lnp: 16, grn: 9, onp: 9, ind: 0, oth: 0 }), "Victoria's Council is the complete VEC result");
+  eq(emapHead({ history: [victoria.assembly] }), "The Coalition won a majority: 74 seats to the Greens’ 9", "Victoria's headline follows its own final count");
   /* heads on their rules */
   const H = (seats) => ({ history: [{ seats }] });
   eq(emapHead(H({ alp: 94, lnp: 43, ind: 10 })), "Labor won a majority: 94 seats to the Coalition’s 43");
@@ -2474,7 +2485,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.includes(">" + emapSenateChapeau(E) + "</p>") && /^[A-Z].* held \d+ of 76 Senate seats( each)?:$/.test(emapSenateChapeau(E)), "electoral map: the Senate's line is a whole sentence, painted at build");
   ok(built.includes("' of '+total+' '+house+' seats'") || built.includes("' '+a[2]+' of '+total+' '+house+' seats'"), "electoral map: both chambers' lines name their house");
   ok(built.indexOf('id="replay"') < built.indexOf('class="em-chambers"'), "electoral map: the replay sits over both houses, so the bars start level");
-  ok(built.includes("const tick=()=>{yi=i;paintChambers()") && built.includes("function finish(){") && built.includes("paintChambers();paintNow()"), "electoral map: replay and reset update both chambers");
+  ok(built.includes("const tick=()=>{yi=i;selectedYear=H[yi].y;paintChambers();paintMode()") && built.includes("function finish(){") && built.includes("paintChambers();paintNow()"), "electoral map: replay and reset update both chambers and their selected year");
   ok(built.includes(".em-hero{height:auto;min-height:") && built.includes(".em-hero>.now{position:relative") && built.includes("width:100%;max-width:none"), "electoral map: the two stacked chambers use the available width and stay inside a hero with a full viewport minimum");
   ok(built.includes('.em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}'), "electoral map: the chambers sit beside one another on wide screens");
   ok(built.includes('id="dm-hint">Tap a seat on the map, or a seat type or state or territory above, to read it here.'), "electoral map: the hint covers seats, seat types and states or territories");
@@ -2487,6 +2498,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(engine.includes('new CustomEvent("dawn-map"') && engine.includes("if (dawnOn()) dawnTheme(T);"), "electoral map: the engine carries its Dawn half");
   const data = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
   for (const y of [...YEARS, "now"]) ok(typeof data.heads[y] === "string" && data.heads[y].length > 20, `electoral map: a heading for ${y}`);
+  eq(data.heads.vic26, emapHead({ history: [victoria.assembly] }), "the selected Victorian election reaches the built heading table");
+  eq(data.frames.vic26.assembly.total, 88, "the browser receives Victoria’s complete Assembly payload");
+  eq(data.frames.vic26.upperHouse.total, 40, "the browser receives Victoria’s complete Council payload");
   ok(!/ won /.test(data.heads.now), "electoral map: today's House holds, it didn't win");
   ok([emapHead(E), closestHead(E), emapChapeau(E)].every((w) => built.includes(w)), "electoral map: its heads are today's rules");
   ok(built.includes('href="/map/"') && indexed(built), "electoral map: links the full map, indexed");

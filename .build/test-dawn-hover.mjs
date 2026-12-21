@@ -315,6 +315,15 @@ try {
   assert.deepEqual(await page.$$eval('#record-view-pop .fd-group', (els) => els.map((el) => el.textContent)), ["Federal Senate", "Federal Senate by state or territory", "State upper houses"], "the open menu uses the Federal Senate optgroup names");
   await page.click('#record-view-pop [data-value="fedS:vic"]'); await expectRecord("fedS:vic");
   await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:vic");
+  await page.select("#record-view", "vic"); const vicFlows = await expectRecord("vic");
+  assert.equal(vicFlows.expected.last, 2026, "Victoria's preference-flow series reaches the 2026 election");
+  assert.ok(vicFlows.expected.years.every((year) => year <= 2026) && vicFlows.expected.years.includes(2026), "Victoria’s chart contains its last complete election");
+  for (const group of vicFlows.expected.groups) {
+    const point = group.pts.find((point) => point.y === 2026);
+    assert.ok(point && point.v > 0 && point.v < 100, `${group.id} has a real 2026 flow share`);
+    assert.ok(point.err > 0, `${group.id} carries the 90% miss for 2026`);
+  }
+  assert.match(vicFlows.table, /2026 · Labor-v-Coalition seats only/, "the 2026 basis is explicit in the accessible table");
   await page.select("#record-view", "fedcl:inner"); const cls = await expectRecord("fedcl:inner");
   assert.match(cls.src, /AEC’s per-seat results.*own classification/, "a seat-type view names its classification basis");
   assert.match(cls.key, /Estimated seat-type split/, "a class view exposes its estimated-cell legend");
@@ -356,7 +365,7 @@ try {
     await page.waitForFunction((id, value, label) => {
       const select = document.querySelector("#" + id), trigger = document.querySelector(`[aria-controls="${id}-pop"]`), S = window.__map.S;
       const engineValue = id === "dm-year" ? S.year : id === "dm-basis" ? S.lens : S.view;
-      return select.value === value && engineValue === (id === "dm-year" ? Number(value) : value) && trigger.querySelector(".fd-text").textContent === label && trigger.getAttribute("aria-expanded") === "false";
+      return select.value === value && String(engineValue) === value && trigger.querySelector(".fd-text").textContent === label && trigger.getAttribute("aria-expanded") === "false";
     }, {}, id, value, label);
   }
   async function mapPick(id, value, label) {
@@ -381,6 +390,21 @@ try {
   await page.evaluate(async () => { await window.__map.setYear(2025); });
   await expectMapSelect("dm-year", "2025", "2025 election");
   assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 94 seats to the Coalition’s 43", "returning to 2025 restores its own headline");
+  await mapPick("dm-year", "vic26", "Victoria 2026 election");
+  assert.equal(await page.evaluate(() => window.__map.S.year), "vic26", "the Victorian 2026 frame is active in the shared engine");
+  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "The Coalition won a majority: 74 seats to the Greens’ 9", "Victoria 2026 has its own heading, not the last federal headline");
+  assert.equal(await page.$eval("#em-chapeau", (el) => el.textContent), "The Coalition won 74 of 88 Legislative Assembly seats:", "the Assembly count is Victoria’s own 88-seat total");
+  assert.equal(await page.$eval("#em-senate-chapeau", (el) => el.textContent), "The Coalition held 16 of 40 Legislative Council seats:", "the Council count is its own 40-seat total and Coalition family");
+  assert.equal(await page.$eval("#em-maj span", (el) => el.textContent), "45 for a majority", "the Assembly majority line is not hardcoded at 76");
+  assert.equal(await page.$eval("#em-senate-maj span", (el) => el.textContent), "21 for a majority", "the Council majority line is its own 21 seats");
+  assert.match(await page.$eval("#pv-whisker-label", (el) => el.textContent), /Victoria 2026 election/, "the timeline control describes the selected state election");
+  await mapPick("dm-year", "2022", "2022 election");
+  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 77 seats to the Coalition’s 58", "returning to return to 2022 restores its actual headline");
+  assert.equal(await page.$eval("#em-chapeau", (el) => el.textContent), "Labor won 77 of 151 House seats:", "returning to federal 2022 restores the lower-house totals too");
+  assert.equal(await page.$eval("#em-senate-chapeau", (el) => el.textContent), "The Coalition held 32 of 76 Senate seats:", "returning to federal 2022 restores the Senate totals too");
+  assert.equal(await page.$eval("#em-maj span", (el) => el.textContent), "76 for a majority", "the federal lower-house majority resets to 76");
+  await page.evaluate(async () => { await window.__map.setYear(2025); });
+  await expectMapSelect("dm-year", "2025", "2025 election");
 
   await page.focus('[aria-controls="dm-basis-pop"]');
   await page.keyboard.press("ArrowDown");

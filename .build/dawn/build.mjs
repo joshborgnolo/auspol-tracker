@@ -567,6 +567,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     EM.closest = closestSeats(EM).map((s) => s.n);
     /* the map panel's heading for each election in its menu */
     const heads = Object.fromEntries(EM.history.map((h) => [h.y, emapHead({ history: [h] })]));
+    for (const [key, frame] of Object.entries(EM.frames || {})) heads[key] = emapHead({ history: [frame.assembly] });
     heads.now = emapHead({ history: [EM.today] }).replace(/ won a majority/, " holds a majority").replace(/^No party won a majority in the House$/, "No party holds a majority in the House");
     EM.heads = heads;
     EM.lastYear = EM.history.at(-1).y;

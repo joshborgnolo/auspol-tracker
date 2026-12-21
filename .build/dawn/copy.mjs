@@ -564,7 +564,7 @@ export function emapSenateChapeau(E) {
 export function emapHead(E) {
   const seats = E.history[E.history.length - 1].seats, l = seatLeader(seats), need = Math.floor(l.total / 2) + 1;
   const [, second] = Object.entries(seats).sort((a, b) => b[1] - a[1]);
-  return l.n >= need ? cap(SEAT_NAMES[l.k]) + " won a majority: " + l.n + " seats to " + SEAT_NAMES[second[0]] + "’s " + second[1] : "No party won a majority in the House";
+  return l.n >= need ? cap(SEAT_NAMES[l.k]) + " won a majority: " + l.n + " seats to " + (second[0] === "grn" ? "the Greens’" : SEAT_NAMES[second[0]] + "’s") + " " + second[1] : "No party won a majority in the House";
 }
 export const closestSeats = (E, n = 10) => [...E.seats].sort((a, b) => a.m - b.m).slice(0, n);
 export function closestHead(E) {

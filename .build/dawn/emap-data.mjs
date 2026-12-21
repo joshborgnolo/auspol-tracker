@@ -8,8 +8,8 @@ import path from "node:path";
 export const YEARS = [1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025];
 /* the seat bar's groups, in the order it draws them */
 export const GROUPS = [["alp", "Labor"], ["lnp", "Coalition"], ["grn", "Greens"], ["onp", "One Nation"], ["ind", "Independents"], ["oth", "Others"]];
-export const groupOf = (ab) => (ab === "ALP" ? "alp" : ["LP", "NP", "LNP", "CLP", "LNQ"].includes(ab) ? "lnp" : ab === "GRN" ? "grn" : ab === "ON" ? "onp" : ab === "IND" ? "ind" : "oth");
-const PARTY = { ALP: "Labor", LP: "Liberal", NP: "Nationals", LNP: "Liberal National", CLP: "Country Liberal", GRN: "Greens", ON: "One Nation", IND: "Independent", KAP: "Katter’s Australian", XEN: "Centre Alliance", CSA: "Community Strong Australia" };
+export const groupOf = (ab) => (ab === "ALP" ? "alp" : ["LP", "NP", "LNP", "CLP", "LNQ", "LIB", "NAT", "NATS"].includes(ab) ? "lnp" : ab === "GRN" ? "grn" : ["ON", "ONP"].includes(ab) ? "onp" : ab === "IND" ? "ind" : "oth");
+const PARTY = { ALP: "Labor", LP: "Liberal", NP: "Nationals", LNP: "Liberal National", CLP: "Country Liberal", GRN: "Greens", ON: "One Nation", ONP: "One Nation", IND: "Independent", KAP: "Katter’s Australian", XEN: "Centre Alliance", CSA: "Community Strong Australia" };
 export const partyName = (ab) => PARTY[ab] || ab;
 export function emapData(root) {
   const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "map", "data", f), "utf8"));
@@ -38,6 +38,16 @@ export function emapData(root) {
     ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" :
     ["ON", "HAN", "ONP"].includes(ab) ? "onp" : ["IND", "", "NAFD", "CSA"].includes(ab) ? "ind" : "oth";
   const senateFor = (raw) => ({ asOf: raw.asOf, source: raw.source, seats: count(raw.senators.filter((s) => s.ab != null), (s) => s.ab, senateGroupOf), total: raw.seatsN || raw.senators.length });
-  return { v: 2, asOf: now.asOf, election: { date: core.date }, seats, history, today,
+  const frames = {};
+  if (fs.existsSync(path.join(root, "map", "data", "res-vic26.json"))) {
+    const row = read("res-vic26.json"), agg = row.agg.VIC;
+    if (!agg) throw new Error("electoral map: Victoria 2026 has no Assembly aggregate");
+    const by = Object.fromEntries(GROUPS.map(([k]) => [k, 0]));
+    for (const [ab, n] of Object.entries(agg.seats)) by[groupOf(ab)] += n;
+    frames.vic26 = { y: 2026, label: "Victoria 2026 election", house: "Legislative Assembly", upper: "Legislative Council",
+      assembly: { date: row.date, seats: by, total: Object.values(by).reduce((t, v) => t + v, 0) },
+      upperHouse: senateFor(read("senate-vic26.json")) };
+  }
+  return { v: 2, asOf: now.asOf, election: { date: core.date }, seats, history, today, frames,
     senate: { history: YEARS.map((y) => ({ y, ...senateFor(read("senate-" + y + ".json")) })), today: senateFor(read("senate-now.json")) } };
 }

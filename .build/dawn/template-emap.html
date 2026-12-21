@@ -359,18 +359,40 @@ function paintSenate(){
   $('#em-senate-chapeau').textContent=chamberLine('em-senate',leaders,total,level=>now?(level?'hold':'holds'):'held','Senate')+':';
   $('#em-senate').title='Senate composition as at '+SEN_DATE.format(new Date(row.asOf+'T00:00:00Z'))+(row.source?'. '+row.source:'');
 }
-function paintChambers(){paintHouse();paintSenate()}
+function paintState(key){
+  const f=E.frames[key];if(!f)return false;
+  const a=paintComposition('em',f.assembly.seats,null);
+  $('#em-chapeau').textContent=chamberLine('em',a.leaders,f.assembly.total,()=>'won',f.house)+':';
+  const b=paintComposition('em-senate',f.upperHouse.seats,null);
+  $('#em-senate-chapeau').textContent=chamberLine('em-senate',b.leaders,f.upperHouse.total,()=>'held',f.upper)+':';
+  $('#em-date').textContent=f.label+' · final Electoral Commission counts';
+  $('#em-senate').title=f.upper+' composition as at '+SEN_DATE.format(new Date(f.upperHouse.asOf+'T00:00:00Z'))+'. '+f.upperHouse.source;
+  return true;
+}
+let selectedYear=H[LASTY].y;
+function paintChambers(){
+  if(paintState(selectedYear))return true;
+  const i=selectedYear==='now'?LASTY:H.findIndex(r=>String(r.y)===String(selectedYear));
+  if(i<0)return false;
+  yi=i;paintHouse();paintSenate();return true;
+}
 const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
-function paintMode(){modeLabel.textContent=today?'Parliament today':'At the 2025 election';modeBtn.setAttribute('aria-label','Showing '+(today?'Parliament as it sits today':'the 2025 result')+'; switch to '+(today?'the 2025 result':'today'));modeBtn.title='Switch to '+(today?'the 2025 result':'Parliament today')}
-modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn)return;today=!today;paintMode();paintChambers()});
+function paintMode(){
+  const f=E.frames[selectedYear];
+  modeLabel.textContent=f?f.label:today?'Parliament today':'At the '+H[yi].y+' election';
+  modeBtn.disabled=!!f||(!today&&yi!==LASTY);
+  modeBtn.setAttribute('aria-label',f?'Showing '+f.label:today?'Showing Parliament as it sits today; switch to the 2025 result':'Showing the '+H[yi].y+' result; switch to Parliament today');
+  modeBtn.title=modeBtn.disabled?'The selected election':'Switch between today and the latest election';
+}
+modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn||modeBtn.disabled)return;today=!today;paintMode();paintChambers()});
 paintMode();paintChambers();
 const rpBtn=$('#replay');let rpTimer=0;
-function finish(){clearTimeout(rpTimer);yi=LASTY;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintChambers();paintNow()}
+function finish(){clearTimeout(rpTimer);yi=LASTY;selectedYear=H[LASTY].y;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintChambers();paintNow()}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){finish();return}
   rpOn=true;today=false;paintMode();rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
   const f0=dayFrac();let i=0;
-  const tick=()=>{yi=i;paintChambers();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
+  const tick=()=>{yi=i;selectedYear=H[yi].y;paintChambers();paintMode();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
 });
 
 /* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress.
@@ -401,7 +423,9 @@ document.addEventListener('dawn-map',e=>{
   if(basisSel.dataset.k!==bh){basisSel.dataset.k=bh;basisSel.innerHTML=d.lenses.filter(l=>l.id!=='senpref').map(l=>`<option value="${l.id}">${BASIS[l.id]||l.label}</option>`).join('')}
   basisSel.value=d.lens;viewSel.value=d.view;
   yearMenu.refresh();basisMenu.refresh();viewMenu.refresh();
-  if(E.heads[d.year])$('#map-h').textContent=E.heads[d.year];
+  today=false;selectedYear=d.year;
+  $('#map-h').textContent=E.heads[d.year]||((yearSel.selectedOptions[0]||{}).textContent||'Selected election');
+  paintChambers();paintMode();
   $('#dm-more-t').innerHTML=d.seat?`<b>${esc(d.seat)}</b>: details below`:d.level==='state'?'The state’s figures are below':'Tap a seat; its figures are below';
   $('#dm-hint').hidden=d.level!=='aus';
   $('#dm-full').href='/map/'+location.hash;
