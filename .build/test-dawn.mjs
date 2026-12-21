@@ -878,6 +878,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       "contact: one snapping sunrise panel, the form inside it");
     ok(page.includes("get('msg')") && ['name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)) && !page.includes('name="kind"'), "contact: one message box, no topic chooser, and ?msg= fills the box");
     ok(!page.includes("Nothing is published") && !page.includes("checked against the pollster"), "contact: no notes under the form");
+    for (const [name, html] of [["contact", page], ["404", fs.readFileSync(path.join(path.dirname(r.contact), "..", "404.html"), "utf8")]])
+      ok(html.includes("const footTint=") && html.includes("addEventListener('scroll',footTint"), `${name}: past half the scroll the root takes the sky's foot colour, so Safari's bounce shows the horizon, not navy`);
     const stub = fs.readFileSync(path.join(path.dirname(r.contact), "..", "feedback", "index.html"), "utf8");
     ok(stub.includes('location.replace("/contact/" + location.search + location.hash)') && stub.includes('url=/contact/') && stub.includes('name="robots" content="noindex"'), "contact: the old /feedback/ address sends readers on, ?msg= and all");
   }

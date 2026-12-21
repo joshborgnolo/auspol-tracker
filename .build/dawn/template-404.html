@@ -122,6 +122,22 @@ position404Verse();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(position404Verse);
 addEventListener('resize',position404Verse);
 /*{{SHARED:nav}}*/
+/* one panel and nothing below it, so a swipe past its foot ends in Safari's bounce, which shows the root's colour.
+   The shared tint holds the root at the sky's top colour (for the status bar), so the bounce showed navy under
+   the horizon. Past half the scroll the root takes the colour at the sky's foot instead (its bottom colour under
+   the dawn and dusk washes), and the top colour again on the way back up */
+{
+const footColour=()=>{const st=sky.style,n=(k)=>parseFloat(st.getPropertyValue(k))||0;
+  let c=(st.getPropertyValue('--h').match(/[\d.]+/g)||[]).slice(0,3).map(Number);if(c.length<3)return '';
+  const over=(w,a)=>{a=Math.max(0,Math.min(1,a));c=c.map((v,i)=>v+(w[i]-v)*a)};
+  over([255,150,110],n('--ba1')*.8);over([255,110,70],n('--ba2'));
+  return 'rgb('+c.map(Math.round).join(',')+')'};
+let foot=false;
+const footTint=()=>{const r=document.documentElement.scrollHeight-innerHeight,low=r>0&&scrollY>r/2;
+  if(low)tintTo(footColour());else if(foot)tintTo(tintOn?(sky.style.getPropertyValue('--z')||'#0a1230'):'');foot=low};
+addEventListener('scroll',footTint,{passive:true});
+}
+
 }
 </script>
 </body>

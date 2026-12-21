@@ -56,6 +56,8 @@ try {
         current: document.querySelector('#menu a[aria-current="page"]').textContent.replace(/^\d+/, ""),
         notes: document.body.textContent.includes("Nothing is published") || document.body.textContent.includes("checked against the pollster"),
         overflow: document.documentElement.scrollWidth - innerWidth,
+        copyLeft: rect("#now h2").left, boxLeft: rect("#fb-msg").left, boxRight: rect("#fb-msg").right, width: innerWidth,
+        col: (() => { const el = document.createElement("div"); el.style.cssText = "position:absolute;width:var(--col)"; document.body.append(el); const w = el.getBoundingClientRect().width; el.remove(); return w; })(),
       };
     });
     assert.equal(a.h2, "Contact", `${width}px: the page is called Contact`);
@@ -72,6 +74,8 @@ try {
     assert.ok(Math.abs(a.skyBottom - a.heroBottom) < 0.75, `${width}px: the sky fills the whole panel`);
     assert.ok(a.formBottom <= a.heroBottom, `${width}px: the panel holds the whole form`);
     assert.ok(a.overflow <= 0, `${width}px: no horizontal overflow`);
+    assert.ok(Math.abs(a.copyLeft - a.col) < 0.75 && Math.abs(a.boxLeft - a.col) < 0.75, `${width}px: the title and the boxes start at the site's left margin, as the 404's copy does (${a.copyLeft}, ${a.boxLeft} versus ${a.col})`);
+    assert.ok(a.boxRight <= a.width - 18 + 0.75, `${width}px: the boxes keep the right margin (${a.boxRight} of ${a.width})`);
     if (phone) {
       assert.equal(a.ext, "120px", `${width}px: the votes hero's strip below the screen`);
       assert.ok(a.heroH >= a.visible + 120 - 0.75, `${width}px: the panel runs past the screen's foot (${a.heroH} versus ${a.visible})`);
