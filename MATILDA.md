@@ -600,3 +600,13 @@ relevant one before touching an area. Most load-bearing:
    path: every number it touches is re-read from the cited text and
    verified deterministically before it can land (see LLM READERS);
    weakening that verification IS weakening a guard check (rule 3).
+7. For work you implement and own in this repo, once the relevant verification
+   and full `npm test` pass, commit only the reviewed, owned paths and push
+   directly to `origin/main` without asking for further confirmation
+   (standing user authorisation, 2026-12-21; an explicit no-push request
+   overrides it). Before staging, inspect git state and never sweep up
+   sibling WIP or pre-staged work. Stop and report failed tests or ambiguous
+   ownership. Never force-push. If origin has advanced, integrate or re-apply
+   your commit onto the latest `origin/main`, regenerate affected outputs,
+   rerun verification and `npm test`, then push again; verify `origin/main`
+   contains the commit before reporting success.
