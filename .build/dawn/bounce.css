@@ -7,22 +7,26 @@
    to a content box with no height. Safari ignores one of 10px or less. */
 .edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
 .menu-on .edge{background-color:#0b1433}
-/* the whole sun is on the page: only the page itself is drawn in a swipe down, so where the strip below the
-   screen (--ext) stops short of the sun's foot, --more carries the sky on under it. 1.15 of the sun's width
-   (.sun's --d) from the horizon clears its rim at its lowest, midnight. --tbs, not --tbd: the page must not
-   change height as Safari's toolbar moves. .haze lies behind the sun: the sky's foot fades into the bounce's
-   colour, which then runs to the page's end. All of it is off the screen while the page rests */
+/* a one-panel page does not snap: its one snap point would be the top, and Safari aims every release at a snap
+   point, so each swipe down was turned back as the finger lifted */
+html{scroll-snap-type:none}
+/* the page ends just under the sun's rim, so a swipe shows the whole sun and is no longer than the hour needs.
+   bounce.js sets --more: what that adds to the hero's foot or, below zero, takes off it. .haze lies behind the
+   sun, from the foot of the screen to the page's end (--strip): there the sky's foot fades into the bounce's
+   colour. The halo fades out over the same strip, or the page's end would cut across it; --cut is the part of the
+   halo below that end. All of this is off the screen while the page rests */
 :root{--more:0px}
-@media (pointer:coarse){:root{--more:max(0px,calc(1.15*min(72vw,38vh) - var(--ext) - var(--tbs)))}}
-/* main, not the hero, does the clipping, or the halo's faint outer box would lengthen the page with the sun's height */
-main{padding-bottom:var(--more);overflow:clip}
-.hero{overflow:visible}
+/* main, not the hero, does the clipping, or the halo's faint outer box would lengthen the page */
+main{display:flow-root;overflow:clip}
+.hero{overflow:visible;margin-bottom:var(--more)}
 .hero>.grain{bottom:calc(-1*var(--more))}
-.haze{position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:calc(var(--ext) + var(--more));pointer-events:none;background:var(--foot,transparent);
-  --fade:linear-gradient(to top,#000 var(--more),rgb(0 0 0/.78) calc(var(--more) + var(--ext)*.2),rgb(0 0 0/.42) calc(var(--more) + var(--ext)*.45),rgb(0 0 0/.14) calc(var(--more) + var(--ext)*.72),transparent);
+.sky{--strip:calc(var(--ext) + var(--more))}
+.haze{position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:var(--strip);pointer-events:none;background:var(--foot,transparent);
+  --fade:linear-gradient(to top,#000,rgb(0 0 0/.78) 20%,rgb(0 0 0/.42) 45%,rgb(0 0 0/.14) 72%,transparent);
   -webkit-mask-image:var(--fade);mask-image:var(--fade)}
-/* the last of the glow, below the sun's rim, goes out before the page ends */
-.sky::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1*var(--more));height:min(var(--more),70px);pointer-events:none;background:linear-gradient(to top,var(--foot,transparent),transparent)}
+@media (pointer:coarse){#sun>.halo{
+  --fade:linear-gradient(to top,transparent var(--cut,0px),rgb(0 0 0/.22) calc(var(--cut,0px) + var(--strip)*.2),rgb(0 0 0/.58) calc(var(--cut,0px) + var(--strip)*.45),rgb(0 0 0/.86) calc(var(--cut,0px) + var(--strip)*.72),#000 calc(var(--cut,0px) + var(--strip)));
+  -webkit-mask-image:var(--fade);mask-image:var(--fade)}}
 /* browsers that do draw fixed layers in the bounce get the sky's top colour above the screen and its foot below */
 .backing{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1;pointer-events:none;
   background:linear-gradient(var(--foot,#2c2c68),var(--foot,#2c2c68)) 0 100%/100% 50% no-repeat,var(--z,#0a1230)}

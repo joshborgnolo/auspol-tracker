@@ -874,8 +874,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const inbox = /https:\/\/formspree\.io\/f\/\w+/;
     eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "old", "feedback", "index.html"), "utf8").match(inbox)[0], "contact: the same inbox as /old/feedback/");
     ok(indexed(page), "contact: indexed under its own address");
-    ok(!page.includes(":root{scroll-snap-type:none;") && !page.includes('class="fbk"') && /<section class="hero" id="top"[^>]*>\s*<i class="snap"/.test(page) && /<div class="now" id="now">[\s\S]*<form class="fb"[\s\S]*<\/form>[\s\S]*<\/section>/.test(page),
-      "contact: one snapping sunrise panel, the form inside it");
+    ok(!page.includes(":root{scroll-snap-type:none;") && !page.includes('class="fbk"') && /<section class="hero" id="top"/.test(page) && !page.includes('<i class="snap"') && /<div class="now" id="now">[\s\S]*<form class="fb"[\s\S]*<\/form>[\s\S]*<\/section>/.test(page),
+      "contact: one sunrise panel that does not snap, the form inside it");
     ok(page.includes("get('msg')") && ['name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)) && !page.includes('name="kind"'), "contact: one message box, no topic chooser, and ?msg= fills the box");
     ok(!page.includes("Nothing is published") && !page.includes("checked against the pollster"), "contact: no notes under the form");
     for (const [name, html] of [["contact", page], ["404", fs.readFileSync(path.join(path.dirname(r.contact), "..", "404.html"), "utf8")]])

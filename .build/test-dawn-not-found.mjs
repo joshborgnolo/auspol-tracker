@@ -133,7 +133,7 @@ try {
       assert.equal(actual.panelExtension, "120px", `${width}px: the one panel keeps the votes hero's strip below the screen, so a swipe down shows sky`);
       assert.ok(actual.heroHeight >= actual.visibleHeight + 120 - 0.75, `${width}px: the panel runs past the foot of the screen, as the votes hero does (${actual.heroHeight}px versus ${actual.visibleHeight}px)`);
       assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
-      assert.ok(actual.scrollRange >= 120 - 0.75, `${width}px: the page scrolls down into the sky (${actual.scrollRange}px)`);
+      assert.ok(actual.scrollRange >= 48 - 0.75, `${width}px: the page scrolls down into the sky (${actual.scrollRange}px)`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
       const phoneGap = Math.min(72, Math.max(44, height * 0.08));
       assert.ok(Math.abs(actual.visibleSunTop - actual.creditBottom - phoneGap) < 0.75, `${width}px: the lifted phone verse keeps its larger sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
@@ -195,17 +195,28 @@ try {
     assert.ok(bounce.taps, `${width}px: the strip takes no taps`);
     if (bounce.coarse) assert.ok(bounce.hazeH > 0 && bounce.hazeTop >= bounce.h, `${width}px: the fade at the foot is off the screen at rest (${bounce.hazeTop} versus ${bounce.h})`);
     else assert.equal(bounce.hazeH, 0, `${width}px: no fade where there is no strip`);
-    /* a swipe down shows the whole sun, over the fade and not under it, and the page is no longer by day than by night */
+    /* a swipe down shows the whole sun, over the fade and not under it, at any hour, and goes no further than that */
     const swipe = await page.evaluate(() => {
-      const hero = document.getElementById("top").getBoundingClientRect(), sunEl = document.getElementById("sun"), d = sunEl.offsetWidth, haze = document.querySelector("#sky > .haze");
-      const hz = parseFloat(document.getElementById("sky").style.getPropertyValue("--hz")) || 0, end = document.documentElement.scrollHeight;
-      return { end, heroH: hero.height, lowestRim: hero.height - hz + d * (0.15 + 0.5 + 0.16), behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING),
-        more: parseFloat(getComputedStyle(document.querySelector("main")).paddingBottom) };
+      const hero = document.getElementById("top"), sunEl = document.getElementById("sun"), haze = document.querySelector("#sky > .haze"), sky = document.getElementById("sky").style;
+      const P = Date.prototype, { getHours, getMinutes } = P, hours = [];
+      const now = () => ({ end: document.documentElement.scrollHeight, more: parseFloat(getComputedStyle(hero).marginBottom),
+        rim: hero.offsetHeight - (parseFloat(sky.getPropertyValue("--hz")) || 0) + parseFloat(sky.getPropertyValue("--ty")) + sunEl.offsetWidth * 0.66,
+        copy: Math.max(...[...hero.querySelectorAll(".now")].map((el) => el.offsetTop + el.offsetHeight)) });
+      const rest = now();
+      P.getMinutes = () => 0;
+      for (const h of [0, 6, 12, 18, 22]) { P.getHours = () => h; dispatchEvent(new Event("resize")); hours.push({ h, ...now() }); }
+      Object.assign(P, { getHours, getMinutes }); dispatchEvent(new Event("resize"));
+      return { rest, hours, heroH: hero.offsetHeight, h: innerHeight, behind: !!(haze.compareDocumentPosition(sunEl) & Node.DOCUMENT_POSITION_FOLLOWING) };
     });
     assert.ok(swipe.behind, `${width}px: the fade lies behind the sun`);
-    assert.ok(Math.abs(swipe.end - swipe.heroH - swipe.more) < 1.5, `${width}px: the page ends where the sky does (${JSON.stringify(swipe)})`);
-    if (bounce.coarse) assert.ok(swipe.end >= swipe.lowestRim, `${width}px: the sun's rim is on the page even at midnight (${swipe.lowestRim} versus ${swipe.end})`);
-    else assert.equal(swipe.more, 0, `${width}px: nothing is added below with a mouse`);
+    assert.ok(Math.abs(swipe.rest.end - swipe.heroH - swipe.rest.more) < 1.5, `${width}px: the page ends where the sky does (${JSON.stringify(swipe.rest)})`);
+    if (bounce.coarse) for (const at of swipe.hours) {
+      assert.ok(at.end >= at.rim + 3, `${width}px at ${at.h}:00: the sun's rim is on the page (${at.rim} versus ${at.end})`);
+      assert.ok(at.end <= Math.max(at.rim + 9, swipe.h + 49, at.copy + 2), `${width}px at ${at.h}:00: the page stops just under the sun (${at.rim} versus ${at.end})`);
+    }
+    else assert.equal(swipe.rest.more, 0, `${width}px: nothing is added below with a mouse`);
+    /* a snap point at the top turned every swipe back, and a page caught on the way there would not scroll */
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", `${width}px: the page does not snap`);
     if (width < 900) {
       const afterScroll = await page.evaluate(async () => {
         const hero = document.getElementById("top");
@@ -221,8 +232,15 @@ try {
       assert.ok(Math.abs((afterScroll.sunTop - afterScroll.verseTop) - initialGap) < 0.75, `${width}px: downscroll does not move the verse independently of the sun`);
       assert.ok(Math.abs(afterScroll.verseTop - actual.verseBlock.top) < 0.75, `${width}px: downscroll does not jolt the verse to a new hero-relative position`);
       assert.ok(afterScroll.scrollY <= afterScroll.scrollRange + 0.5, `${width}px: down scroll rests within the panel's own range`);
-      await page.waitForFunction(() => scrollY === 0, { timeout: 3000 }).catch(() => {});
-      assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: after a swipe into the sky below, the page snaps back to the panel's top`);
+      const touch = await page.createCDPSession(), settled = async () => { let y = -1, was; do { was = y; await new Promise((r) => setTimeout(r, 150)); y = await page.evaluate(() => scrollY); } while (y !== was); return y; };
+      const pull = (yDistance) => touch.send("Input.synthesizeScrollGesture", { x: Math.round(width / 2), y: Math.round(height * 0.8), yDistance, speed: 1200, gestureSourceType: "touch" });
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await pull(-60); const first = await settled();
+      assert.ok(first >= 30, `${width}px: a short swipe down stays where it is let go (${first}px)`);
+      await pull(-400); const second = await settled(), end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      assert.ok(second >= end - 1, `${width}px: another swipe reaches the page's end and stays (${second} of ${end}px)`);
+      await pull(400); assert.equal(await settled(), 0, `${width}px: a swipe up brings the top back`);
+      await touch.detach();
       await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     }
     await page.click("#burger");

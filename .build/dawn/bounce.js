@@ -15,3 +15,16 @@ tintTo=(top)=>{
   const foot=rgb(skyFoot());sky.style.setProperty('--foot',foot);
   if(top&&touchScreen.matches)root.style.backgroundColor=document.body.style.backgroundColor=foot;
 };
+/* where the page ends on a touch screen (--more, bounce.css): 4 to 8px under the sun's rim, but at least 48px past
+   the screen, the room the fade needs, and never above the end of the copy. From the sun's centre its rim is .66
+   of its width and its halo's edge 1.6 (.limb's and .halo's insets) */
+const pageEnd=()=>{
+  if(!touchScreen.matches)return;
+  const ext=parseFloat(getComputedStyle(hero).getPropertyValue('--ext'))||0,low=parseFloat(sky.style.getPropertyValue('--ty'))||0,d=sun.offsetWidth,off=horizon();
+  const copy=Math.max(...$$('.now',hero).map(e=>e.offsetTop+e.offsetHeight));
+  const more=Math.max(48-ext,Math.ceil(copy-hero.offsetHeight),Math.ceil((.66*d+low+4-off)/4)*4);
+  root.style.setProperty('--more',more+'px');sky.style.setProperty('--cut',(1.6*d+low-off-more).toFixed(1)+'px');
+};
+const paintSun=paintCycle;
+paintCycle=(f)=>{paintSun(f);pageEnd()};
+new ResizeObserver(pageEnd).observe(nowEl);

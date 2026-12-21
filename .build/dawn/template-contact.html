@@ -12,10 +12,8 @@
 <style>
 /*{{SHARED:css}}*/
 /* one sunrise panel, as the votes page opens and as the 404 is: 100lvh and, on touch screens, the strip below
-   (--ext), so the sky runs on behind Safari's toolbar and a swipe down shows more of it before the snap brings
-   the top back. The form sits on the sky, under the title. While a field has focus the page stops snapping, so
-   the keyboard's scroll to a field is never pulled back to the top */
-html:has(.fb :focus){scroll-snap-type:none}
+   (--ext), so the sky runs on behind Safari's toolbar and a swipe down shows the rest of the sun. The form sits
+   on the sky, under the title */
 /* the form flows in the panel, so a short screen grows the panel rather than clipping the form */
 .hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 /* right:auto: a relative box with right set and left auto is pulled left by it, which put the copy on the screen edge */
@@ -89,7 +87,6 @@ html:has(.fb :focus){scroll-snap-type:none}
 
 <main>
 <section class="hero" id="top" aria-label="Contact">
-  <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
     <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>

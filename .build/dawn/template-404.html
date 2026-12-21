@@ -22,7 +22,7 @@
 .nf-credit{max-width:60ch;margin:clamp(16px,2.4vh,25px) 0 0;font:400 clamp(12px,1.45vh,14px)/1.65 var(--sans);color:rgb(238 238 255/.76);text-wrap:pretty;padding-left:1em}
 .nf-credit cite{font-family:var(--serif);font-size:1.08em;font-weight:400}
 /* the one panel keeps the votes hero's size (100lvh plus the touch-screen strip, --ext): its sky runs on behind
-   Safari's toolbar and past the screen's foot, so a swipe down shows more sky, and the snap brings the top back */
+   Safari's toolbar and past the screen's foot, so a swipe down shows the rest of the sun */
 @media (max-width:359px){.nf-line{font-size:13px}}
 @media (min-width:900px){
   .nf-verse-anchor{top:auto;bottom:0;left:50%;right:auto;width:fit-content;max-width:calc(100vw - 36px);margin:0;padding:0;text-align:left;transform:translateX(-50%)}
@@ -70,7 +70,6 @@
 
 <main>
 <section class="hero" id="top" aria-label="Page not found">
-  <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
     <i class="edge"></i><div class="backing" aria-hidden="true"></div>
     <div class="stars" id="stars"></div>
