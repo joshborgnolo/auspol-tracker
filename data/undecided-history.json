@@ -16957,6 +16957,17 @@
    "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
   },
   {
+   "house": "YouGov",
+   "start": "2025-03-14",
+   "end": "2025-03-19",
+   "n": 1500,
+   "und": 8,
+   "basis": "first",
+   "basisConf": "documented",
+   "quote": "How were undecided voters handled? 8% - excluded from the voting intention figures",
+   "src": "YouGov's APC methodology statement (fieldwork March 14th – 19th March 2025), cached at .build/sampleeff-src/yougov-YouGov_Polling_Methodolology_Statement_210325_5l8xWe9_pdf.txt"
+  },
+  {
    "house": "Roy Morgan",
    "era": "mixed:online+phone",
    "start": "2025-03-17",
@@ -16999,6 +17010,17 @@
    "basis": "first",
    "basisConf": "probable",
    "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
+  },
+  {
+   "house": "YouGov",
+   "start": "2025-03-28",
+   "end": "2025-04-03",
+   "n": 1622,
+   "und": 10,
+   "basis": "first",
+   "basisConf": "documented",
+   "quote": "How were undecided voters handled? 10% - excluded from the voting intention figures",
+   "src": "YouGov's APC methodology statement (fieldwork March 28th – April 3rd 2025), cached at .build/sampleeff-src/yougov-YouGov_Polling_Methodolology_Statement_040425_lu1SUgb_pdf.txt"
   },
   {
    "house": "Newspoll",
@@ -17054,6 +17076,17 @@
    "basis": "first",
    "basisConf": "probable",
    "src": "poll list (primary-polls-2004-2025.json: https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election (wi)"
+  },
+  {
+   "house": "YouGov",
+   "start": "2025-04-11",
+   "end": "2025-04-15",
+   "n": 1506,
+   "und": null,
+   "basis": "none",
+   "basisConf": "documented",
+   "quote": "How were undecided voters handled? Forced choice. Undecided not an option",
+   "src": "YouGov's APC methodology statement (fieldwork April 11th – April 15th 2025), cached at .build/sampleeff-src/yougov-YouGov_Polling_Methodolology_Statement_180425_ekPXPCO_pdf.txt"
   },
   {
    "house": "Newspoll",

@@ -110,6 +110,16 @@ export function validate(D) {
     //     share has never left the 17–39 lane.
     if (p.undecided != null && !(p.undecided >= 0 && p.undecided <= 30))
       fail("undecided-range", `undecided = ${p.undecided} (bounds 0–30)`);
+    // 0cb. a share read off a methodology statement carries the statement's
+    //      own words (extract-sampleeff.mjs, apc-undecided.mjs), and those
+    //      words print the figure filed
+    if (p.undecidedQuote != null) {
+      const v = p.undecided ?? p.undecidedLeaner;
+      if (typeof p.undecidedQuote !== "string" || v == null)
+        fail("undecided-quote", `undecidedQuote with no undecided share filed`);
+      else if (!new RegExp(`(^|[^\\d.])${String(v).replace(".", "\\.")}\\s?%`).test(p.undecidedQuote))
+        fail("undecided-quote", `undecidedQuote does not print the filed ${v}%`);
+    }
     if (p.soft != null && !(p.soft >= 0 && p.soft <= 60))
       fail("soft-range", `soft = ${p.soft} (bounds 0–60)`);
     if (p.tpp_undecided != null) {
@@ -128,7 +138,7 @@ export function validate(D) {
     // 0ca. after-leaner undecided shares live beside firmness, never inside
     //      the first-preference undecided aggregate
     if (p.undecidedLeaner != null) {
-      if (!["DemosAU", "Fox & Hedgehog", "Newspoll", "RedBridge/Accent", "EMRS (Tas)"].includes(p.pollster))
+      if (!["DemosAU", "Fox & Hedgehog", "Newspoll", "RedBridge/Accent", "EMRS (Tas)", "YouGov"].includes(p.pollster))
         fail("undleaner-pollster", `undecidedLeaner on ${p.pollster}`);
       if (!(p.undecidedLeaner >= 0 && p.undecidedLeaner <= 50))
         fail("undleaner-range", `undecidedLeaner = ${p.undecidedLeaner}`);

@@ -118,7 +118,12 @@
 //
 // Exit codes: 0 ok (SAMPLEEFF_STATUS line, changed:true/false), 1 fetch/parse
 // failure, 2 guard breach. Status line shape:
-//   SAMPLEEFF_STATUS {"changed":bool,"stamped":n,"pooled":n,"methods":n,"samples":n,"failed":n,"skipped":n,"errors":[…]}
+//   SAMPLEEFF_STATUS {"changed":bool,"stamped":n,"pooled":n,"methods":n,"samples":n,"leaner":n,"undecided":n,"failed":n,"skipped":n,"errors":[…]}
+//
+// Undecided shares ride the same caches: Newspoll's after-leaner exclusion
+// (`undecidedLeaner`) and, where a YouGov statement prints one, YouGov's
+// "Don't know" share (`undecided`, with the statement's words as
+// `undecidedQuote`; parser in apc-undecided.mjs).
 //
 // Usage: `node extract-sampleeff.mjs [leg]` – an optional positional leg
 // name (accent/yougov/newspoll/essential/demosau/secnewgate/pooled) runs JUST
@@ -134,6 +139,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchBuffer as fetchDauBuffer, passSgCaptcha } from "./demosau-fetch.mjs";
+import { parseUndecidedHandling } from "./apc-undecided.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -904,6 +910,42 @@ for (const p of D.polls) {
   Object.assign(p, Object.fromEntries(es));
   leanerFilled.push(p.date);
 }
+/* ---- YouGov undecided share (offline, from the committed caches) -------
+   Most YouGov statements say only that "Don't know" answers "were excluded
+   from final figures"; some print the share ("… “Don’t know”, 8% selected
+   this option, and were excluded from final figures", 3 Nov 2026). Where a
+   row's own statement (url-exact through methodUrl, as the samples pass
+   below) prints one, it is filed on the row with the statement's wording as
+   `undecidedQuote`: "first" (asked once, no leaner) as `undecided`, beside
+   Roy Morgan's can't-say share; a leaner basis as `undecidedLeaner`. A
+   statement with no figure files nothing (absent, not zero), and a row's
+   differing figure is a guard, never overwritten. A new wave is covered the
+   run its statement is first cached (the hourly sweep that stamps its
+   sampleEff and methodUrl); every run re-reads all caches, so it is also
+   the backfill. */
+const undecidedFilled = [];
+for (const p of tailOff ? [] : D.polls) {
+  if (p.pollster !== "YouGov" || typeof p.methodUrl !== "string") continue;
+  const f = "yougov-" + p.methodUrl.split("/").pop().replace(/[^A-Za-z0-9]+/g, "_").slice(0, 60) + ".txt";
+  if (!cacheTxts.includes(f)) continue;
+  const txt = readFileSync(join(SRC_DIR, f), "utf8");
+  const rec = parseApcStatement(txt);
+  /* the cache must be this wave's statement: its fieldwork end within a day */
+  if (!rec || !rec.end || Math.abs(ddays(rec.end, p.date)) > 1) continue;
+  const u = parseUndecidedHandling(txt);
+  if (u && u.error) { errors.push(`undecided: ${p.date} YouGov ${u.error} (${f})`); continue; }
+  if (!u || u.value == null) continue;
+  const key = u.basis === "leaner" ? "undecidedLeaner" : "undecided";
+  const other = key === "undecided" ? "undecidedLeaner" : "undecided";
+  if (p[other] != null) { errors.push(`undecided: ${p.date} YouGov statement gives ${key}=${u.value} but the row files ${other}=${p[other]}`); continue; }
+  if (p[key] != null) {
+    if (p[key] !== u.value) errors.push(`undecided: ${p.date} YouGov statement=${u.value} vs file=${p[key]} (${f})`);
+    continue;
+  }
+  p[key] = u.value;
+  p.undecidedQuote = u.quote;
+  undecidedFilled.push(`${p.date} YouGov: ${key} := ${u.value} (${f})`);
+}
 const essSamplePool = records
   .filter((r) => r.pollster === "Essential" && Number.isInteger(r.sample) && r.end)
   .map((r) => ({ end: r.end, sample: r.sample, src: r.src }));
@@ -971,18 +1013,19 @@ for (const p of tailOff ? [] : D.polls) {
   delete p.sampleNotStated;
 }
 
-const out = { changed: stamped.length > 0 || pooled.length > 0 || methods.length > 0 || samples.length > 0 || leanerFilled.length > 0, stamped: stamped.length, pooled: pooled.length, methods: methods.length, samples: samples.length, leaner: leanerFilled.length, failed, skipped: unstamped.length - stamped.length - failed, candidates: records.length, errors: errors.concat(ambiguous.map((a) => "ambiguity: " + a)) };
+const out = { changed: stamped.length > 0 || pooled.length > 0 || methods.length > 0 || samples.length > 0 || leanerFilled.length > 0 || undecidedFilled.length > 0, stamped: stamped.length, pooled: pooled.length, methods: methods.length, samples: samples.length, leaner: leanerFilled.length, undecided: undecidedFilled.length, failed, skipped: unstamped.length - stamped.length - failed, candidates: records.length, errors: errors.concat(ambiguous.map((a) => "ambiguity: " + a)) };
 for (const s of stamped) console.log("  stamp " + s);
 for (const s of pooled) console.log("  pooled " + s);
 for (const s of methods) console.log("  method " + s);
 for (const s of samples) console.log("  sample " + s);
 for (const date of leanerFilled) console.log("  leaner " + date);
+for (const s of undecidedFilled) console.log("  undecided " + s);
 for (const a of ambiguous) console.log("  AMBIGUOUS " + a);
 if (errors.length) {
   for (const e of errors) console.log("  ERROR " + e);
   statusAndExit(out, 2);
 }
-if (stamped.length || pooled.length || methods.length || samples.length || leanerFilled.length) {
+if (stamped.length || pooled.length || methods.length || samples.length || leanerFilled.length || undecidedFilled.length) {
   const txt = readFileSync(OUT, "utf8");
   const trailingNl = txt.endsWith("\n") ? "\n" : "";
   const next = JSON.stringify(D, null, 2) + trailingNl;

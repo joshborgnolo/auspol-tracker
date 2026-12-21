@@ -51,7 +51,7 @@ esac
 # Relay the extractor's per-item lines into the job log: stdout is captured
 # in EXTRACT_OUT, so in CI these are otherwise invisible and a samples-pass
 # write that fails to land leaves no trace.
-echo "$EXTRACT_OUT" | grep -E '^  (stamp|method|sample|ERROR|AMBIGUOUS)' | while IFS= read -r l; do
+echo "$EXTRACT_OUT" | grep -E '^  (stamp|method|sample|leaner|undecided|ERROR|AMBIGUOUS)' | while IFS= read -r l; do
   log "extract:$l"
 done
 
