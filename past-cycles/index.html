@@ -1098,6 +1098,8 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 /* a point is named by its calendar month (the election's date plus its days), with how far into the term it sat */
 const dateAt=(t,i)=>{const d=new Date(Date.parse(t.eDate+'T00:00:00Z')+DAYS[i]*864e5);return MON[d.getUTCMonth()]+' '+d.getUTCFullYear()};
 const sinceAt=i=>monthsAt(i)?plural(monthsAt(i),'month')+' in':plural(weeksAt(i),'week')+' in';
+/* whether a term had closed by point i: the next election came sooner than that many days in */
+const endedBy=(t,i)=>{const n=TERMS[TERMS.indexOf(t)+1];return !!n&&(Date.parse(n.eDate)-Date.parse(t.eDate))/864e5<DAYS[i]};
 const whenAt=(t,i)=>i===0?'election day':dateAt(t,i)+' ('+sinceAt(i)+')';
 /* a term's figure and the month it was last read, up to month M */
 const lastRead=line=>{for(let m=END;m>=0;m--)if(line[m]!=null)return {m,v:line[m]};return null};
@@ -1193,7 +1195,7 @@ function cycleChart(section){
     const at=m!=null&&t[key][m]!=null?m:lastRead(ser(t)).m,v=ser(t)[at],c=lit.has(year)?col(year):'var(--ink)';
     L.sg.innerHTML=`<path d="${L.path(t)}" fill="none" style="stroke:${c}" stroke-width="${lit.has(year)?4:2.4}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P1(L.x(at))}" cy="${P1(L.y(v))}" r="4.5" fill="var(--bg)" style="stroke:${c}" stroke-width="2"/>`;
     const end=ser(t)[M];
-    setTip(`<b>${esc(label(t,key))}</b>${t.current?' · this term':''} · ${whenAt(t,at)}: <b>${fig1(v)}</b>${behind(t,at)}${at!==M?(end!=null?` · at ${sinceAt(M)}: ${fig1(end)}`:' · the term ended or went unread before '+sinceAt(M)):''}`);
+    setTip(`<b>${esc(label(t,key))}</b>${t.current?' · this term':''} · ${whenAt(t,at)}: <b>${fig1(v)}</b>${behind(t,at)}${at!==M?(end!=null?` · at ${sinceAt(M)}: ${fig1(end)}`:(endedBy(t,M)?' · the term ended before '+sinceAt(M):' · limited data at '+sinceAt(M))):''}`);
   }
   const clear=()=>{hover=null;hm=null;idle()};
   /* the line nearest the pointer at that month, a brought-out one winning a near tie */
