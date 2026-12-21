@@ -174,6 +174,7 @@ try {
     assert.ok(backing.top <= -backing.h + 0.75 && backing.bottom >= 2 * backing.h - 0.75, `${width}px: the layer runs a screen past each end (${backing.top} to ${backing.bottom})`);
     assert.ok(backing.hidden, `${width}px: the panel covers the layer while it rests`);
     assert.match(backing.bg, /linear-gradient/, `${width}px: the layer paints the sky's foot colour below the middle`);
+    assert.deepEqual(await page.evaluate(() => [getComputedStyle(document.documentElement).overscrollBehaviorY, getComputedStyle(document.body).overscrollBehaviorY]), ["none", "none"], `${width}px: no bounce past either end`);
     if (width < 900) {
       const afterScroll = await page.evaluate(async () => {
         const hero = document.getElementById("top");

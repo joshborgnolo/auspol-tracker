@@ -136,6 +136,38 @@ try {
     checkColumns(observed, { requireVarying: false, minTables: 1 });
     console.log(`PASS: ${facet} — All elections month table groups keep only the parties with readings`);
   }
+
+  /* November 2025 RedBridge, in the all-terms view: the whole-cycle roster
+     names DEM and DLP, but this poll's printed demographic table does not. */
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
+  await page.select("#cycle", "all");
+  await page.select("#house", "RedBridge/Accent");
+  const redbridgeKey = await page.evaluate(() => {
+    const row = [...document.querySelectorAll("#list tr.poll")].find((tr) => tr.querySelector(".expand")?.textContent.includes("RedBridge") && tr.textContent.includes("26 Nov") && tr.closest("table.ledger")?.querySelector(".month-title h2")?.textContent.includes("November 2025"));
+    return row && row.dataset.poll;
+  });
+  assert.ok(redbridgeKey, "the November 2025 RedBridge wave is present in All terms");
+  await page.waitForSelector(`tr.poll[data-poll="${redbridgeKey}"]`);
+  await page.click(`tr.poll[data-poll="${redbridgeKey}"] .expand`);
+  await page.waitForSelector(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra .demo-cols table.tb`);
+  const tables = await page.$$eval(`tr.poll[data-poll="${redbridgeKey}"] + tr.extra .demo-cols table.tb`, (nodes) => nodes.map((table) => {
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    const rows = [...table.querySelectorAll("tbody tr")].filter((tr) => !tr.querySelector("td[colspan]"));
+    return {
+      heads,
+      rowWidths: rows.map((tr) => tr.children.length),
+      observed: heads.slice(1).map((_, i) => rows.some((tr) => (tr.children[i + 1]?.textContent.trim() || "–") !== "–")),
+    };
+  }));
+  assert.ok(tables.length > 0, "the RedBridge demographic detail renders its split tables");
+  for (const table of tables) {
+    assert.ok(!table.heads.includes("DEM") && !table.heads.includes("DLP"), "DEM and DLP disappear when never printed");
+    assert.ok(table.observed.every(Boolean), "every surviving party column has an observation in its own table");
+    assert.equal(table.heads.length, 6, "one label plus the five parties this wave printed; the historical lanes are gone");
+    assert.ok(table.rowWidths.length > 0 && table.rowWidths.every((width) => width === table.heads.length), "every group row stays aligned with the filtered header");
+  }
+  console.log("PASS: November 2025 RedBridge detail drops empty DEM/DLP columns in All terms");
   assert.deepEqual(errors, [], "no page errors");
 } finally {
   await browser.close();

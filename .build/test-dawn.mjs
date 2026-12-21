@@ -879,7 +879,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(page.includes("get('msg')") && ['name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)) && !page.includes('name="kind"'), "contact: one message box, no topic chooser, and ?msg= fills the box");
     ok(!page.includes("Nothing is published") && !page.includes("checked against the pollster"), "contact: no notes under the form");
     for (const [name, html] of [["contact", page], ["404", fs.readFileSync(path.join(path.dirname(r.contact), "..", "404.html"), "utf8")]])
-      ok(/<div class="sky" id="sky"[^>]*>\s*<div class="backing" aria-hidden="true"><\/div>/.test(html) && /\.backing\{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1/.test(html) && !html.includes("footTint"), `${name}: a fixed sky layer behind the panel colours Safari's bounce at both ends, with no scroll-timed switch`);
+      ok(/<div class="sky" id="sky"[^>]*>\s*<div class="backing" aria-hidden="true"><\/div>/.test(html) && /\.backing\{position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:-1/.test(html) && !html.includes("footTint") && html.includes("html,body{overscroll-behavior-y:none}"), `${name}: no bounce past either end, and a fixed sky layer behind the panel colours Safari's bounce at both ends, with no scroll-timed switch`);
     const stub = fs.readFileSync(path.join(path.dirname(r.contact), "..", "feedback", "index.html"), "utf8");
     ok(stub.includes('location.replace("/contact/" + location.search + location.hash)') && stub.includes('url=/contact/') && stub.includes('name="robots" content="noindex"'), "contact: the old /feedback/ address sends readers on, ?msg= and all");
   }

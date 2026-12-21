@@ -1490,8 +1490,11 @@ function detail(p){
     sec.push(['issues',s])}
   if(p.grp&&p.grp.d&&Object.keys(p.grp.d).length){
     const parts=Object.values(p.grp.d),per=Math.ceil(parts.length/Math.min(3,parts.length));
+    const vals=parts.flatMap(rows=>rows.map(r=>r[1]));
+    /* only parties printed in this table: non-null, so a real zero stays */
+    const parties=ORDER.filter(k=>{const i=PK.indexOf(k);return i>=0&&vals.some(v=>v[i]!=null);});
     const columns=Array.from({length:Math.min(3,parts.length)},(_,i)=>parts.slice(i*per,(i+1)*per));
-    const s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+ORDER.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)}</td>${ORDER.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join('<tr><td colspan="6" style="height:6px"></td></tr>')+'</tbody></table></div>').join('')+'</div>';
+    const s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
     sec.push(['demographics',s]);
   }
   sec.sort((x,y)=>(x[0]===F?-1:y[0]===F?1:0));
