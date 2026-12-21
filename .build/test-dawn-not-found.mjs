@@ -57,6 +57,8 @@ try {
         panelExtension: getComputedStyle(document.getElementById("top")).getPropertyValue("--ext"),
         panelPaddingBottom: parseFloat(getComputedStyle(document.getElementById("top")).paddingBottom),
         scrollRange: document.documentElement.scrollHeight - innerHeight,
+        heroBottom: document.getElementById("top").getBoundingClientRect().bottom,
+        skyBottom: document.getElementById("sky").getBoundingClientRect().bottom,
         visibleSunTop: document.getElementById("sun").getBoundingClientRect().top,
         verseBlock: (() => {
           const el = document.querySelector(".nf-verse-anchor"), r = el.getBoundingClientRect();
@@ -128,9 +130,10 @@ try {
       assert.equal(actual.verseBlock.textAlign, "left", `${width}px: within the centred block, the laptop verse is left-aligned`);
     } else {
       assert.equal(actual.coarse, true, `${width}px: narrow tests reproduce real phone pointer/media behaviour`);
-      assert.equal(actual.isLastPanel, true, `${width}px: the phone error page uses the last-panel sizing rule`);
-      assert.equal(actual.panelExtension, "0px", `${width}px: no extra strip sits beneath the final phone panel`);
-      if (height > 600) assert.ok(actual.scrollRange <= actual.panelPaddingBottom + 0.75, `${width}px: the last panel keeps the canonical footer scroll range (${actual.scrollRange}px versus ${actual.panelPaddingBottom}px padding)`);
+      assert.equal(actual.panelExtension, "120px", `${width}px: the one panel keeps the votes hero's strip below the screen, so a swipe down shows sky`);
+      assert.ok(actual.heroHeight >= actual.visibleHeight + 120 - 0.75, `${width}px: the panel runs past the foot of the screen, as the votes hero does (${actual.heroHeight}px versus ${actual.visibleHeight}px)`);
+      assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
+      assert.ok(actual.scrollRange >= 120 - 0.75, `${width}px: the page scrolls down into the sky (${actual.scrollRange}px)`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
       assert.ok(actual.creditBottom < actual.visibleSunTop, `${width}px: the verse and credit sit above the visible sun instead of beneath it`);
       assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
@@ -174,7 +177,9 @@ try {
       const initialGap = actual.visibleSunTop - actual.verseBlock.top;
       assert.ok(Math.abs((afterScroll.sunTop - afterScroll.verseTop) - initialGap) < 0.75, `${width}px: downscroll does not move the verse independently of the sun`);
       assert.ok(Math.abs(afterScroll.verseTop - actual.verseBlock.top) < 0.75, `${width}px: downscroll does not jolt the verse to a new hero-relative position`);
-      assert.ok(afterScroll.scrollY <= afterScroll.scrollRange + 0.5, `${width}px: down scroll rests within the final panel's own range`);
+      assert.ok(afterScroll.scrollY <= afterScroll.scrollRange + 0.5, `${width}px: down scroll rests within the panel's own range`);
+      await page.waitForFunction(() => scrollY === 0, { timeout: 3000 }).catch(() => {});
+      assert.equal(await page.evaluate(() => scrollY), 0, `${width}px: after a swipe into the sky below, the page snaps back to the panel's top`);
       await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     }
     await page.click("#burger");
