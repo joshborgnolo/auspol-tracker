@@ -105,14 +105,13 @@ for (const [key, [nEff, sourcePath]] of Object.entries(contemporaneous)) {
   assert.equal(rendered.methodUrl, url, `${key}: the contemporaneous link reaches Dawn`);
   assert.match(rendered.historyNote, /contemporaneous shared disclosure table/, `${key}: the reader gets its dated provenance`);
 }
-const december2021 = essentialSamples["2022|Essential|2021-12-13"];
+const december2021 = essentialSamples["2022|Essential|2021-12-13"], retrospectiveUrl = "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf";
 assert.equal(december2021.sampleEff, 988, "the final 2021 effective sample is retained");
-assert.equal(december2021.methodUrl, undefined, "no anachronistic method link stands in for an unavailable contemporaneous statement");
-assert.match(december2021.sampleEffQuote, /No verified 2021 statement contains this wave/, "the December fallback is explicit rather than implying contemporary proof");
-assert.equal(primaries.find((p) => p.h === "Essential" && p.d === "2021-12-13").methodUrl, null, "Dawn also leaves that unavailable source unlinked");
-for (const [key, evidence] of Object.entries(essentialSamples)) {
-  assert(!evidence.methodUrl?.includes("/uploads/2026/12/"), `${key}: a historical wave never links the living 2026 disclosure PDF`);
-}
+assert.equal(december2021.methodUrl, retrospectiveUrl, "the retrospective disclosure link is retained as the best available source");
+assert.match(december2021.sampleEffQuote, /contains this wave and later waves/, "the retrospective source explains its later entries instead of posing as contemporaneous");
+assert.equal(primaries.find((p) => p.h === "Essential" && p.d === "2021-12-13").methodUrl, retrospectiveUrl, "Dawn also retains the relevant retrospective source");
+const livingHistoricalLinks = Object.entries(essentialSamples).filter(([, evidence]) => evidence.methodUrl?.includes("/uploads/2026/12/")).map(([key]) => key);
+assert.deepEqual(livingHistoricalLinks, ["2022|Essential|2021-12-13"], "only December's documented retrospective fallback may use the living disclosure PDF");
 
 const confidenceRows = history.filter((p) => p.conf);
 assert.equal(confidenceRows.filter((p) => p.n != null).length, 5, "every exact historical confidence sample is retained");

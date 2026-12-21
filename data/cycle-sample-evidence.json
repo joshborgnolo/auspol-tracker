@@ -316,12 +316,14 @@
   "firm": "Essential",
   "date": "2021-12-13",
   "dateStart": "2021-12-08",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+  "methodSource": "retrospective shared disclosure table (contains later waves)",
   "sampleEff": 988,
   "sampleEffSource": "Essential's retrospective shared disclosure table, Individual Survey Details; no verified contemporaneous statement containing this wave",
-  "sampleEffQuote": "No verified 2021 statement contains this wave, so no methodology link is shown. Essential's retrospective shared disclosure table gives its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Dec-21 08-Dec-21 13-Dec-21 | National 1,095 | 90% | 988 | ±3.1%.",
+  "sampleEffQuote": "No contemporaneous statement has been verified. The linked retrospective shared disclosure table contains this wave and later waves. Its row (publication, fieldwork start, end | sample | weighting efficiency | effective sample | margin of error): 13-Dec-21 08-Dec-21 13-Dec-21 | National 1,095 | 90% | 988 | ±3.1%.",
   "csv": {
    "wave_date": "2021-12-21",
-   "coverage": "Retrospective shared table only; no contemporaneous statement containing this wave verified",
+   "coverage": "Retrospective shared table with the wave's data; later waves are also present",
    "fieldwork_start": "2021-12-08",
    "fieldwork_end": "2021-12-13",
    "notes": "The Essential Report page is dated 21 December; the shared table says 13 December. Both identify the final 2021 wave with n=1,095. The fieldwork shown here is from the shared table."
