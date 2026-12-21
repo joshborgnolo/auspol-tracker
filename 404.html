@@ -485,11 +485,15 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
 .nf-verse{margin:clamp(21px,3vh,32px) 0 0}
+/* preserve the poem's prior -40% offset independently of the title */
+.nf-verse-anchor{top:42%;transform:translateY(-40%);padding-top:clamp(21px,3vh,32px);margin-top:calc(.6 * 1.04 * clamp(30px,min(8.8vw,5.2vh),52px))}
+.nf-subtitle{font-style:italic}
 .nf-verse blockquote{margin:0}
 .nf-line{display:block;white-space:nowrap;font:400 clamp(13px,min(4.3vw,2.2vh),23px)/1.65 var(--serif)}
 .nf-credit{max-width:60ch;margin:clamp(16px,2.4vh,25px) 0 0;font:400 clamp(12px,1.45vh,14px)/1.65 var(--sans);color:rgb(238 238 255/.76);text-wrap:pretty;padding-left:1em}
 .nf-credit cite{font-family:var(--serif);font-size:1.08em;font-weight:400}
 @media (max-width:359px){.nf-line{font-size:13px}}
+@media (min-width:900px){.nf-verse-anchor{top:44%}}
 </style>
 <style>
 /* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
@@ -554,17 +558,17 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <div class="now-title-row"><h1>Nothing’s here</h1></div>
-    <p class="now-d">404: Page not found</p>
-    <figure class="nf-verse">
-      <blockquote>
-        <span class="nf-line">How small, of all that human hearts endure,</span>
-        <span class="nf-line">That part which laws or kings can cause or cure!</span>
-        <span class="nf-line">Still to ourselves in every place consign’d,</span>
-        <span class="nf-line">Our own felicity we make or find</span>
-      </blockquote>
-      <figcaption class="nf-credit">– Samuel Johnson, for Oliver Goldsmith’s <cite>The Traveler; or, a Prospect of Society</cite> (1764), lines 429–432.</figcaption>
-    </figure>
+    <p class="now-d nf-subtitle">This page doesn't exist</p>
   </div>
+  <figure class="now nf-verse nf-verse-anchor">
+    <blockquote>
+      <span class="nf-line">How small, of all that human hearts endure,</span>
+      <span class="nf-line">That part which laws or kings can cause or cure!</span>
+      <span class="nf-line">Still to ourselves in every place consign’d,</span>
+      <span class="nf-line">Our own felicity we make or find</span>
+    </blockquote>
+    <figcaption class="nf-credit">– Samuel Johnson, for Oliver Goldsmith’s <cite>The Traveler; or, a Prospect of Society</cite> (1764), 429–32.</figcaption>
+  </figure>
 </section>
 </main>
 

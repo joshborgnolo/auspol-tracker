@@ -53,8 +53,9 @@ try {
         subtitle: (() => {
           const r = document.querySelector(".now-d").getBoundingClientRect();
           const style = getComputedStyle(document.querySelector(".now-d"));
-          return { text: document.querySelector(".now-d").textContent, top: r.top, bottom: r.bottom, fontSize: parseFloat(style.fontSize) };
+          return { text: document.querySelector(".now-d").textContent, top: r.top, bottom: r.bottom, fontSize: parseFloat(style.fontSize), fontStyle: style.fontStyle };
         })(),
+        creditTop: document.querySelector(".nf-credit").getBoundingClientRect().top,
         creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
         creditLeft: (() => {
           const r = document.createRange(); r.selectNodeContents(document.querySelector(".nf-credit"));
@@ -88,10 +89,12 @@ try {
     const expectedH1Top = actual.navBottom + Math.min(40, Math.max(8, height * 0.024));
     assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
     assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
-    assert.equal(actual.subtitle.text, "404: Page not found", `${width}px: the 404 subtitle sits under the title`);
-    assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle uses Dawn's smaller now-d type`);
+    assert.equal(actual.subtitle.text, "This page doesn't exist", `${width}px: the requested smaller subtitle`);
+    assert.equal(actual.subtitle.fontStyle, "italic", `${width}px: the subtitle is italicised`);
+    assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
-    assert.ok(Math.abs(actual.verse[0].top - actual.subtitle.bottom - actual.verseGap) < 0.75, `${width}px: the verse follows the subtitle naturally`);
+    assert.ok(Math.abs(actual.verseGap - actual.h1Size * 0.6 * 1.04) < 0.75, `${width}px: the independent verse anchor restores the old coordinate basis rather than following the moved title`);
+    assert.ok(actual.verse[0].top > actual.subtitle.bottom + 8, `${width}px: the independent verse does not collide with the title or subtitle`);
     assert.ok(["left", "start"].includes(actual.textAlign), `${width}px: the shared Dawn text alignment keeps copy on the left`);
     assert.deepEqual(actual.verse.map((line) => line.text), VERSE, `${width}px: all four requested verse lines`);
     assert.ok(actual.verse.every((line) => line.lines === 1), `${width}px: each verse line remains one line`);
@@ -99,7 +102,7 @@ try {
       assert.ok(Math.abs(line.left - actual.h1Left) < 0.5, `${width}px: verse ${i + 1} shares the heading's left edge`);
       if (i) assert.ok(line.top > actual.verse[i - 1].top, `${width}px: verse ${i + 1} follows its predecessor`);
     });
-    assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), lines 429–432."), `${width}px: the credit starts with an en dash before its complete attribution`);
+    assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), 429–32."), `${width}px: the en-dash credit now cites lines 429–32`);
     assert.ok(actual.creditLeft > actual.h1Left, `${width}px: the attribution is indented past the verse lines`);
     assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the credit begins at its 1em indent`);
     assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
