@@ -52,6 +52,9 @@ const PRE_APC_EFFECTIVE = new Set([
   "Essential|2021-05-23",
 ]);
 export function hidePreApcEffective(p) {
+  // AES studies keep their own unweighted or Kish bases; the APC-era poll rule
+  // does not erase a source-supported recalled-vote effective sample.
+  if (p.sampleBases) return false;
   return Boolean(p.d && p.d < APC_EFFECTIVE_FROM && !PRE_APC_EFFECTIVE.has(`${p.h}|${p.d}`));
 }
 

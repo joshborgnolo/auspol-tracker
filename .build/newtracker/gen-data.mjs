@@ -3219,6 +3219,20 @@ const ISS_BY = new Map();              // "date|pollster" → the wave's issues 
    latest wave, from the issuesmonitor page's own dateModified. The rows
    used to carry no stamp and show fieldwork only; the publish DATE was
    knowable all along, only the hour never was. */
+const AES_ARCHIVE_ROWS = JUR ? new Map() : (() => {
+  const issues = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-issues.json"), "utf8"));
+  const history = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-groups-history.json"), "utf8"));
+  const current = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-2025-groups.json"), "utf8"));
+  const cells = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "analysis", "seat-model", "aes-group-swings", "aes-cells.json"), "utf8")).waves;
+  const cuts = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "analysis", "group-poll-error-2025", "aes-cuts.json"), "utf8"));
+  return new Map(Object.entries(history.elections).map(([key, record]) => {
+    const year = Number(key), groups = year === 2025 ? current : record;
+    return [year, buildAesArchiveRow({ issues, groups, electionDay: record.date, year,
+      demographicCells: cells[key], demographicCuts: year === 2025 ? cuts : null,
+      sourceUrl: year === 2025 ? current.source : history.source })];
+  }));
+})();
+
 const issuesOnlyPolls = (() => {
   if (!ISSUES_FILE) return [];
   const MON3_IX = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
@@ -3263,15 +3277,11 @@ const issuesOnlyPolls = (() => {
       iss: ISS_BY.get(w.date + "|" + w.pollster),
     };
   });
-  /* The 2025 AES shares one supplemental record across Issues and
-     Demographics. It stays out of individualPolls and every aggregate;
-     its recalled first preferences never enter §7g's pools or trend fits. */
+  /* The current-election AES shares one supplemental record across Issues
+     and Demographics. Earlier elections ride cycleSource instead, so All
+     contains this study once. No recalled votes enter a pool or trend fit. */
   if (!JUR) {
-    const aes = buildAesArchiveRow({
-      issues: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-issues.json"), "utf8")),
-      groups: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-2025-groups.json"), "utf8")),
-      electionDay: IM_ELECTION_DAYS[2025],
-    });
+    const aes = AES_ARCHIVE_ROWS.get(2025);
     if (aes) {
       const ym = ymOf(aes.released);
       rows.push({ ...aes, ym, x: mx(ym) + (dayOf(aes.released) - 15) / 365, day: dayOf(aes.released) });
@@ -12180,7 +12190,19 @@ for (const c of CYC_META) {
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
     polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),
-    issues: ISSUE_SOURCE_HISTORY.waves.filter((w) => issueCycleFor(w, CYC_META) === c.year),
+    issues: (() => {
+      const rows = [];
+      for (const w of ISSUE_SOURCE_HISTORY.waves.filter((wave) => issueCycleFor(wave, CYC_META) === c.year)) {
+        if (w.family !== "aes") { rows.push(w); continue; }
+        /* The current supplemental row already owns the 2025 study. Every
+           earlier AES native issue wave carries its own recalled-vote data. */
+        const aes = AES_ARCHIVE_ROWS.get(w.period.year);
+        if (aes && w.period.year !== 2025) rows.push({ ...w, ...aes });
+      }
+      const aes1987 = AES_ARCHIVE_ROWS.get(1987);
+      if (aes1987 && issueCycleFor(aes1987, CYC_META) === c.year) rows.push(aes1987);
+      return rows;
+    })(),
     approval: (cycleAppr[c.appr] || []).map((r) => {
       const pmSplit = historicalFreshwaterSplit(r, "pm"), oppSplit = historicalFreshwaterSplit(r, "opp");
       return {
@@ -13578,6 +13600,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.sampleEffNote) o.historyNote = q.sampleEffNote;
       if (q.historyNote) o.historyNote = q.historyNote;
       if (q.period) o.period = q.period;
+      if (q.sampleBases) o.sampleBases = q.sampleBases;
       const et = effTag(q); if (et) o.eb = et;
       const b1 = baseOf(q, "primary"), b2 = baseOf(q, "twopp");
       if (b1) o.b = b1;
@@ -13610,7 +13633,7 @@ if (!JUR && PRIMM && TPM) {
       for (const key of ["cons", "consBasis", "consLoose", "consNot", "consNever"]) {
         if (q[key]) o[key] = q[key];
       }
-      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.t ? { t: q.grp.t } : {}), ...(q.grp.gn ? { gn: q.grp.gn } : {}), ...(q.grp.r ? { r: q.grp.r } : {}), ...(q.grp.note ? { note: q.grp.note } : {}), ...(q.grp.src ? { src: q.grp.src } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
+      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.t ? { t: q.grp.t } : {}), ...(q.grp.gn ? { gn: q.grp.gn } : {}), ...(q.grp.ge ? { ge: q.grp.ge } : {}), ...(q.grp.sample != null ? { sample: q.grp.sample } : {}), ...(q.grp.sampleEff != null ? { sampleEff: q.grp.sampleEff } : {}), ...(q.grp.r ? { r: q.grp.r } : {}), ...(q.grp.note ? { note: q.grp.note } : {}), ...(q.grp.src ? { src: q.grp.src } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
       if (q.iss?.links?.length) {

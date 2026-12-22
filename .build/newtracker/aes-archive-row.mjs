@@ -1,22 +1,43 @@
 import { adaptIssueSources } from "./issue-source-waves.mjs";
 
-const SERIES = new Set(["3.1", "3.2", "3.3", "3.6", "3.8", "3.9"]);
 const OWN_ISSUE = { "3.3": "economy", "3.6": "health", "3.8": "climate", "3.9": "immigration" };
 const PARTY_ORDER = ["alp", "lnp", "grn", "onp", "oth"];
+const CUT_GROUP = {
+  Men: "Male", Women: "Female", "18–34": "Age 18-34", University: "University",
+  "Year 12 or less": "No tertiary", "TAFE or trade": "TAFE/Tech",
+  "Own outright": "Own outright", Mortgage: "Mortgage", Renting: "Rent",
+  "Full time": "Full time", "Part time": "Part time",
+};
+const CELL_GROUP = {
+  gender: { Men: "sex.m", Women: "sex.f" },
+  age: { "18–34": "age.y", "35–54": "age.m", "55+": "age.o" },
+  education: { University: "deg.1" },
+  housing: { "Own outright": "ten.own", Mortgage: "ten.mort", Renting: "ten.rent" },
+};
 const isoDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10);
+const atPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
 
-/* One display-only row: the established +60-day AES marker, not fieldwork.
-   Shares stay as filed; the summary own map is a view of the printed policy
-   batteries, not a renormalisation or an aggregate input. */
-export function buildAesArchiveRow({ issues, groups, electionDay, year = 2025 }) {
-  if (!issues || !groups || !electionDay) return null;
-  const native = adaptIssueSources({ "aes-issues.json": issues }).waves
-    .find((w) => w.family === "aes" && w.period?.year === year);
-  if (!native) return null;
-  native.batteries = native.batteries.filter((b) => SERIES.has(b.id));
-  for (const b of native.batteries) if (OWN_ISSUE[b.id]) b.measure = "Preferred party policy response shares, including No difference";
+function matchingCell(record, values, scale = 100) {
+  if (!record || record.n !== values.n) return false;
+  return PARTY_ORDER.every((party) => values[party] == null || record[party] == null
+    || Math.abs(record[party] * scale - values[party]) <= 0.06);
+}
+
+/* One display-only record per election study, shared by Issues and
+   Demographics. The marker is the established election+60 convention, not
+   fieldwork. Recalled-vote and report-table samples retain separate bases. */
+export function buildAesArchiveRow({ issues = null, groups, electionDay = null, year = null,
+  demographicCells = null, demographicCuts = null, sourceUrl = null }) {
+  year = Number(year ?? groups?.date?.slice(0, 4));
+  electionDay ||= groups?.date || null;
+  if (!groups || !electionDay || !Number.isFinite(year)) return null;
+  const native = issues ? adaptIssueSources({ "aes-issues.json": issues }).waves
+    .find((w) => w.family === "aes" && w.period?.year === year) : null;
+  if (issues && !native && year !== 1987) return null;
+  const batteries = native?.batteries || [];
+  for (const b of batteries) if (OWN_ISSUE[b.id]) b.measure = "Preferred party policy response shares, including No difference";
   const own = {};
-  for (const b of native.batteries) {
+  for (const b of batteries) {
     const id = OWN_ISSUE[b.id];
     if (!id) continue;
     const values = { alp: b.rows[0].shares[b.responseOptions.indexOf("ALP")],
@@ -25,35 +46,76 @@ export function buildAesArchiveRow({ issues, groups, electionDay, year = 2025 })
     if (noDifference >= 0) values.equal = b.rows[0].shares[noDifference];
     own[id] = values;
   }
-  const sourceLinks = [...native.links];
-  if (groups.source && !sourceLinks.some((l) => l.href === groups.source))
-    sourceLinks.push({ k: "tables", t: "AES 2025 respondent data", href: groups.source });
-  const d = {}, gn = {};
+  const weighted = groups.weighted ?? (year === 1993 || year >= 2010);
+  const period = native?.period || { label: String(year), basis: "year", year, sort: String(year) };
+  const sourceLinks = [...(native?.links || [])];
+  const source = sourceUrl || (/^https:\/\//.test(groups.source || "") ? groups.source : null);
+  if (source && !sourceLinks.some((l) => l.href === source))
+    sourceLinks.push({ k: "tables", t: `AES ${year} respondent data`, href: source });
+
+  const d = {}, gn = {}, ge = {};
+  const demographicN = groups.all?.n ?? null;
+  const allCell = year === 2025 ? demographicCuts?.all : demographicCells?.all;
+  const supportedAll = allCell?.n === demographicN ? allCell.neff ?? null : null;
+  const demographicEff = weighted ? supportedAll : demographicN;
   for (const [dim, rows] of Object.entries(groups.sets || {})) {
     d[dim] = [];
     for (const [label, values] of Object.entries(rows)) {
       d[dim].push([label, PARTY_ORDER.map((k) => values[k] ?? null)]);
-      gn[label] = values.n;
+      gn[label] = values.n ?? null;
+      let effective = null;
+      if (!weighted) effective = values.n ?? null;
+      else if (year === 2025) {
+        const cell = demographicCuts?.groups?.[CUT_GROUP[label]];
+        if (matchingCell(cell, values, 1)) effective = cell.neff ?? null;
+      } else {
+        const path = CELL_GROUP[dim]?.[label];
+        const cell = path ? atPath(demographicCells, path) : null;
+        if (matchingCell(cell, values, 100)) effective = cell.neff ?? null;
+      }
+      if (effective != null) ge[label] = effective;
     }
   }
+  const weighting = weighted
+    ? year === 2025 ? "weighted by the AES’s GREG weight" : "weighted by the AES release weight"
+    : "unweighted in the AES release";
+  const issueSampleNote = native
+    ? `The study interviewed ${Number(groups.respondents).toLocaleString("en-AU")} respondents, but the published aggregate issue tables do not state each battery’s response-base n or effective sample.`
+    : null;
+  const demographicSampleNote = demographicEff != null
+    ? `The recalled-vote base is ${Number(demographicN).toLocaleString("en-AU")} formal first-preference respondents${weighted ? `; its Kish effective sample is ${Number(demographicEff).toLocaleString("en-AU")}` : "; unweighted, so its effective sample equals that n"}.`
+    : "The recalled-vote base has no supported overall effective sample in the committed stores.";
+  const historyNote = `Australian Election Study ${year} post-election study.`
+    + (native ? " Its economic and non-economic issue batteries each ask for the single most important issue, not a top-three selection." : "")
+    + ` Demographic figures are recalled formal House first preferences at the ${year} election, ${weighting}; group n is unweighted respondents.`
+    + (issueSampleNote ? ` ${issueSampleNote}` : "") + ` ${demographicSampleNote}`;
+  const top = ["health", "economy", "immigration", "climate"].find((id) => own[id]) || null;
   return {
     pollster: "AES",
+    family: "aes", firm: native?.firm || "Australian Election Study",
     released: isoDay(electionDay),
     field: `${year} post-election study`, dateLabel: `${year} post-election study`,
-    client: "Post-election study · recalled 2025 vote",
+    client: `Post-election study · recalled ${year} vote`,
     sample: groups.respondents ?? null,
+    sampleBases: {
+      ...(native ? { issues: { sample: groups.respondents ?? null, sampleEff: null, note: issueSampleNote } } : {}),
+      demographics: { sample: demographicN, sampleEff: demographicEff, note: demographicSampleNote },
+    },
     p: {}, appr: {}, chg: null,
     noAgg: true,
     noAggWhy: "The AES is a post-election study, not a contemporaneous voting-intention poll; this row joins no aggregate or demographic trend model.",
-    historyNote: "Australian Election Study 2025 post-election study. Its economic and non-economic issue batteries each ask for the single most important issue, not a top-three selection. Demographic figures are recalled formal House first preferences, weighted by the AES’s GREG weight; group n is unweighted respondents.",
-    period: native.period,
+    historyNote,
+    period,
+    batteries,
+    notes: native?.notes || [],
     links: sourceLinks,
-    iss: { ...native, own, top: "health" },
+    ...(native ? { iss: { ...native, own, top } } : {}),
     grp: {
-      r: "recalled 2025 formal House first preferences",
-      note: "Recalled formal House first preferences at the 2025 election. Weighted by the AES’s GREG weight; each group’s n is its unweighted respondents. Informal votes, non-voters and missing responses are outside the base.",
-      src: groups.source || null,
-      d, gn, v: [], n: [],
+      r: `recalled ${year} formal House first preferences`,
+      note: `Recalled formal House first preferences at the ${year} election, ${weighting}. Each group’s n is its unweighted respondents. Informal votes, non-voters and missing responses are outside the base. ${demographicSampleNote}`,
+      src: source,
+      d, gn, ge, v: [], n: [],
+      sample: demographicN, sampleEff: demographicEff,
       t: PARTY_ORDER.map((k) => groups.all?.[k] ?? null),
     },
   };

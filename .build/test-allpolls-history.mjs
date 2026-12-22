@@ -17,7 +17,7 @@ const between = (name, next) => {
   assert(a >= 0 && b > a, `${name} remains extractable`);
   return jsx.slice(a, b);
 };
-const helpers = vm.runInNewContext(`${between("rdApCycleOptions", "RdApCycleSelect")}\n${between("rdApHistoryRows", "rdApHistoryCsv")}\n${between("rdApHistoryCsv", "RdAllPollsHistory")}\n({ rdApCycleOptions, rdApHistoryRows, rdApHistoryCsv })`, {});
+const helpers = vm.runInNewContext(`${between("rdApCycleOptions", "RdApCycleSelect")}\n${between("rdApHistoryRows", "rdApHistoryCsv")}\n${between("rdApHistoryCsv", "RdAllPollsHistory")}\n({ rdApCycleOptions, rdApHistoryRows, rdAesHistoryRows, rdApHistoryCsv })`, {});
 
 const options = helpers.rdApCycleOptions({ cycles: [
   { year: 1940 }, { year: 1943 }, { year: 2022 }, { year: 2025, current: true },
@@ -47,6 +47,11 @@ assert(emitted.filter((p) => p.sample != null).length > 1000, "metadata joins su
 assert(emitted.filter((p) => p.dateStart != null).length > 1000, "metadata joins supply fieldwork starts");
 assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null), "historic minor-party lanes survive");
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
+const legacyAesRows = helpers.rdAesHistoryRows(cycleSource, "all");
+assert.equal(legacyAesRows.length, 13, "the legacy historical adapter shares all 1987–2022 AES records without duplicating current 2025");
+assert.equal(legacyAesRows.filter((p) => p.iss?.batteries?.length).length, 12, "1990–2022 supplies legacy Issues rows");
+assert.equal(legacyAesRows.filter((p) => Object.keys(p.grp?.d || {}).length).length, 13, "1987–2022 supplies legacy Demographics rows");
+assert.equal(new Set(legacyAesRows.map((p) => p.key)).size, 13, "one legacy key per study, never a second facet row");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
 const suppliedNewspoll = emitted.find((p) => p.date === "2023-05-13" && p.firm === "Newspoll");
@@ -202,8 +207,17 @@ const historicalIssueWaves = Object.entries(cycleSource).flatMap(([term, src]) =
 assert(historicalIssueWaves.length > 400, "the numeric historical issue archive reaches every term's source bundle");
 const issueFamilies = new Set(historicalIssueWaves.map((w) => w.family));
 assert.deepEqual([...issueFamilies].sort(), ["aes", "anupoll", "essential", "freshwater", "ipsos-monitor", "ipsos-worries", "jws", "lowy", "resolve", "roy-morgan", "scanlon", "sec-newgate", "spectre", "vote-compass"].sort());
-assert(historicalIssueWaves.every((w) => Array.isArray(w.batteries) && w.batteries.length && w.period?.sort), "each historical source preserves a natural period and at least one printed battery");
+assert(historicalIssueWaves.every((w) => Array.isArray(w.batteries) && (w.batteries.length || (w.family === "aes" && w.period.year === 1987 && w.grp)) && w.period?.sort), "each historical source preserves a natural period and printed batteries, except AES 1987's demographic-only record");
 assert(historicalIssueWaves.every((w) => w.sample !== 12000 && !JSON.stringify(w).includes("NaN")), "no annual/model sample or non-finite figure enters the archive");
+const aesHistory = historicalIssueWaves.filter((w) => w.family === "aes");
+assert.deepEqual(aesHistory.map((w) => w.period.year), [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022], "AES history joins demographics onto its 1990–2022 native waves and creates 1987 demographic-only, with current 2025 left to the shared current row");
+assert.equal(new Set(aesHistory.map((w) => w.term)).size, 13, "each AES study belongs to exactly the cycle whose election opened that term");
+assert.equal(aesHistory.find((w) => w.period.year === 1987).iss, undefined, "1987 has no Issues source row");
+assert.equal(aesHistory.find((w) => w.period.year === 1990).grp.sampleEff, 1979, "unweighted 1990 recalled-vote eff=n");
+assert.equal(aesHistory.find((w) => w.period.year === 1993).grp.sampleEff, 2304.6, "weighted 1993 uses its source Kish effective n");
+assert.equal(aesHistory.find((w) => w.period.year === 2010).grp.sampleEff, 1463.8);
+assert.equal(aesHistory.find((w) => w.period.year === 2013).iss.batteries.length, 18, "a mid-series wave retains every native battery");
+assert(aesHistory.every((w) => w.grp?.v?.length === 0 && w.noAgg), "historical AES demographics never joins a pool or trend model");
 const resOwnOnly = historicalIssueWaves.find((w) => w.family === "resolve" && w.period.sort === "2021-04-16");
 assert(resOwnOnly && resOwnOnly.batteries.every((b) => b.kind === "ownership") && resOwnOnly.links.length, "ownership-only Resolve history appears with its matched release evidence");
 const salOnly = historicalIssueWaves.find((w) => w.family === "spectre" && w.period.sort === "2025-04-28");
@@ -258,7 +272,11 @@ assert(dawnPollPayload.polls.filter((p) => p.h !== "AES").every((p) => !p.period
 const currentAes = dawnPollPayload.polls.filter((p) => p.h === "AES");
 assert.equal(currentAes.length, 1, "the one AES supplemental wave is explicit in the current payload");
 assert.equal(currentAes[0].period.year, 2025);
-assert.equal(currentAes[0].iss.batteries.length, 6, "its six native issue batteries survive the Dawn trim");
+assert.equal(currentAes[0].iss.batteries.length, 16, "all 16 native 2025 batteries survive the Dawn trim");
+assert.equal(currentAes[0].sampleBases.issues.sampleEff, null, "the aggregate issue report supplies no battery-specific effective n");
+assert.equal(currentAes[0].sampleBases.demographics.sampleEff, 1143.2, "the standalone recalled-vote file supplies its own exact effective n");
+assert.equal(currentAes[0].grp.ge.Men, 539.7, "per-group effective n uses the same recalled-vote source base");
+assert.notEqual(currentAes[0].grp.sampleEff, 1034.5, "2025 political-interest's separate question base never leaks into recalled votes");
 const pairSource = dawnPolls.slice(dawnPolls.indexOf("const SPLITS="), dawnPolls.indexOf("/* issues: who voters rate best"));
 const choosePair = vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], DATA = {groups: ${JSON.stringify(dawnPollPayload.groups)}}, OFFCUTS = [], offcutSel = {value: ""};
 ${pairSource}
@@ -842,7 +860,7 @@ try {
       };
     });
     assert.equal(fit.innerWidth, width, `${width}px: the expanded issue view never widens the phone viewport`);
-    assert(fit.scrollWidth <= width, `${width}px: no document-level horizontal overflow`);
+    assert(fit.scrollWidth <= width, `${width}px: no document-level horizontal overflow: ${JSON.stringify(fit)}`);
     assert(fit.valueSets.length > 0 && fit.valueSets.every((set) => set.count > 2 && set.right <= fit.innerWidth && Math.max(...set.bottoms) - Math.min(...set.bottoms) < 0.75), `${width}px: each issue's full set of values stays aligned on one line`);
     assert(fit.matrices > 0 && fit.desktopHidden && fit.mobileVisible, `${width}px: responsive issue readings replace the horizontally scrolling matrix`);
     assert.deepEqual(fit.scrolling, [], `${width}px: no issue-detail wrapper scrolls sideways`);

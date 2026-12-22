@@ -1233,9 +1233,11 @@ function RdApSubgroups({ sg, cols, pollster }) {
 /* Native source batteries retain their own question basis: AES's economic
    and non-economic priorities are separate single-choice tables, never a
    synthetic top-three ranking. */
-function RdApNativeIssues({ batteries }) {
+function RdApNativeIssues({ p }) {
+  const batteries = p.iss?.batteries || [];
   return <div className="rd-apd-demwrap rd-apd-aes">
     <span className="rd-apd-h">The published issue batteries</span>
+    {p.historyNote && <p className="rd-apd-sub rd-apd-note">{p.historyNote}</p>}
     {batteries.map((b) => {
       const options = b.responseOptions || [];
       const notes = [...new Set([b.measure, b.responseMode, b.coverage, b.question].filter((x) => x && x !== b.title))];
@@ -1417,7 +1419,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
     const all = tot && <div className="rd-apd-demr rd-apd-demall" role="row"><span role="rowheader">All voters</span>{cols.map((k) => { const tv = tot[K.indexOf(k.id)]; return <span key={k.id} role="cell">{tv == null ? "—" : rdApNum(tv)}</span>; })}</div>;
     return (<>
       <div className="rd-apd-demwrap">
-        <span className="rd-apd-h">The vote by group, {p.grp.r === "measured from the charts" ? "measured off " + p.pollster + "’s charts" : p.grp.r === "recalled 2025 formal House first preferences" ? "recalled formal House first preferences at the 2025 election" : "as " + p.pollster + " printed it"}</span>
+        <span className="rd-apd-h">The vote by group, {p.grp.r === "measured from the charts" ? "measured off " + p.pollster + "’s charts" : /^recalled \d{4} formal House first preferences$/.test(p.grp.r || "") ? p.grp.r : "as " + p.pollster + " printed it"}</span>
         <div className="rd-apd-demcols">
           {split.filter((c) => c.length).map((c, i) => (
             <div key={i} className="rd-apd-dem" role="table" aria-label={"The vote by group" + (i ? ", continued" : "")}>
@@ -1427,7 +1429,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
                   <div className="rd-apd-demsub" role="row"><span role="rowheader">{DN[dim] || dim}</span></div>
                   {rows.map(([lab, v]) => (
                     <div key={lab} className={"rd-apd-demr" + (pr && (lab === pr.a || lab === pr.b) ? " on" : "")} role="row">
-                      <span role="rowheader">{lab}{p.grp.gn?.[lab] != null && <small> (n = {p.grp.gn[lab].toLocaleString()})</small>}</span>
+                      <span role="rowheader">{lab}{p.grp.gn?.[lab] != null && <small> (n = {p.grp.gn[lab].toLocaleString()}{p.grp.ge?.[lab] != null ? "; eff. n = " + p.grp.ge[lab].toLocaleString() : ""})</small>}</span>
                       {cols.map((k) => <React.Fragment key={k.id}>{cell(v[K.indexOf(k.id)], k.id)}</React.Fragment>)}
                     </div>
                   ))}
@@ -1581,7 +1583,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       </div>
     );
   })();
-  const nativeIssues = isIss && p.iss?.batteries?.length ? <RdApNativeIssues batteries={p.iss.batteries} /> : null;
+  const nativeIssues = isIss && p.iss?.batteries?.length ? <RdApNativeIssues p={p} /> : null;
   /* the gauge leads its own facet: the figure as printed, its move on the
      publisher's previous release, and what neutral is on its scale */
   const confLead = conf && (
@@ -1680,7 +1682,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
     railBody = demFacts && <div className="rd-apd-facts">{demFacts}</div>;
   } else if (isIss) {
     railBody = iss && <>
-      {D.issues && iss.own && iss.own[iss.top] && (() => {
+      {D.issues && !p.noAgg && iss.own && iss.own[iss.top] && (() => {
         const cLab = (D.issues.labels && D.issues.labels[iss.top]) || iss.top;
         // sentence case mid-sentence, user call 2026-10-03 (the "Rated best on"
         // key case): the labels bank ships leading-capped, drop only the first letter
@@ -1693,7 +1695,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       <div className="rd-apd-facts">
         <span className="rd-apd-k">Asked</span>
         <span>{iss.batteries?.length
-          ? <>After the 2025 election, the AES asked for a single most important issue in separate economic and non-economic batteries, and which party’s policy respondents preferred. These are its printed issue shares, not a contemporaneous voting-intention reading or a current-pool estimate.</>
+          ? <>After the {p.period?.year || iss.period?.year || 2025} election, the AES asked for a single most important issue in separate economic and non-economic batteries, and which party’s policy respondents preferred. These are its printed issue shares, not a contemporaneous voting-intention reading or a current-pool estimate.</>
           : issPrompted
             ? <>Voters picked the three issues that matter most{iss.q ? <> – {p.pollster}’s wording: “{iss.q}”</> : p.pollster === "Ipsos" ? " – Ipsos asks its standing list of 19 issues, best party on the month’s five leaders" : ""}.</>
             : iss.conc
@@ -2573,7 +2575,7 @@ function RdLedger({ p, facet, onM, side, lead, wide, onLine, sources, foot, demS
   return (
     <div className={"rd-ldg poll-detail" + (wide ? " wide" : "") + (side ? "" : " noside")} data-pollster={p.pollster}>
       <div className="rd-ldg-head">
-        <span className="rd-apd-h rd-ldg-sent">{rdPollHead(p)}</span>
+        <span className="rd-apd-h rd-ldg-sent">{rdPollHead({ ...p, ...(p.sampleBases?.[facet] || {}) })}</span>
         {/* the actions sit apart from the sources: the copied card keeps
             where the figures came from and drops what a reader can do here */}
         {(sources || foot) && <div className="rd-ldg-srcs">{sources}{foot && <span className="rd-ldg-acts">{foot}</span>}</div>}
@@ -2990,6 +2992,14 @@ function rdApHistoryRows(source, cycle) {
       .filter((p) => p.firm !== "Election"));
 }
 
+function rdAesHistoryRows(source, cycle) {
+  return Object.entries(source || {}).filter(([year]) => cycle === "all" || String(year) === String(cycle))
+    .flatMap(([year, src]) => (src.issues || []).filter((p) => p.family === "aes" && p.released)
+      .map((p) => ({ ...p, pollster: "AES", firm: "AES", cycle: Number(year),
+        key: year + "|AES|" + p.released, date: p.released, ym: p.released.slice(0, 7),
+        p: {}, appr: {}, chg: null })));
+}
+
 function rdApHistoryCsv(rows) {
   const cols = [
     ["Cycle", (p) => p.cycle], ["Pollster", (p) => p.firm],
@@ -3015,20 +3025,24 @@ function RdAllPollsHistory(P) {
     setFacet("primary"); setQ(""); setHouse("all"); setSort({ key: "date", dir: -1 }); setLimit(40); setOpen(null);
   }, [cycle]);
   const allRows = React.useMemo(() => rdApHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
+  const aesRows = React.useMemo(() => rdAesHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
+  const facetRows = facet === "issues" ? aesRows.filter((p) => p.iss?.batteries?.length)
+    : facet === "demographics" ? aesRows.filter((p) => Object.keys(p.grp?.d || {}).length) : allRows;
   const cycleLabel = (year) => (options.find((o) => o.year === Number(year)) || { label: String(year) }).label;
-  const houses = React.useMemo(() => [...new Set(allRows.map((p) => p.firm))].sort(), [allRows]);
+  const houses = React.useMemo(() => [...new Set(allRows.concat(aesRows).map((p) => p.firm))].sort(), [allRows, aesRows]);
   const prims = RD_AP_HISTORY_PRIMS.filter((k) => allRows.some((p) => p[k.id] != null));
   const visible = React.useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return allRows.filter((p) => {
+    return facetRows.filter((p) => {
       if (house !== "all" && p.firm !== house) return false;
       if (facet === "twopp" && p[published ? "tpp_alp" : "imp_alp"] == null) return false;
       if (!needle) return true;
-      const hay = [p.firm, p.dateStart, p.date, p.published, p.sample, p.sampleBase, p.sourceNote, p.termNote,
-        cycleLabel(p.cycle), ...RD_AP_HISTORY_PRIMS.map((k) => p[k.id]), p.und, p.tpp_alp, p.tpp_lnp, p.imp_alp].filter((v) => v != null).join(" ").toLowerCase();
+      const hay = [p.firm, p.dateStart, p.date, p.field, p.published, p.sample, p.sampleBase, p.sourceNote, p.termNote, p.historyNote,
+        cycleLabel(p.cycle), ...RD_AP_HISTORY_PRIMS.map((k) => p[k.id]), p.und, p.tpp_alp, p.tpp_lnp, p.imp_alp,
+        JSON.stringify(p.iss || null), JSON.stringify(p.grp?.d || null)].filter((v) => v != null).join(" ").toLowerCase();
       return hay.includes(needle);
     });
-  }, [allRows, q, house, facet, published]);
+  }, [facetRows, q, house, facet, published]);
   const sorted = React.useMemo(() => {
     const val = (p) => {
       if (sort.key === "pollster") return p.firm;
@@ -3067,6 +3081,7 @@ function RdAllPollsHistory(P) {
     } catch { return false; }
   };
   const fieldLabel = (p) => {
+    if (p.family === "aes") return p.field;
     if (p.dateApprox === "month") return D.monthNameFull(Number(p.date.slice(5, 7))) + " " + p.date.slice(0, 4);
     if (!p.dateStart || p.dateStart === p.date) return fmtDay(p.date);
     if (p.dateStart.slice(0, 7) === p.date.slice(0, 7)) return Number(p.dateStart.slice(8, 10)) + "–" + fmtDay(p.date);
@@ -3079,7 +3094,15 @@ function RdAllPollsHistory(P) {
     </th>;
   };
   const columns = facet === "primary" ? prims.map((k) => ({ ...k, sort: k.id })).concat({ id: "und", label: "Undecided", sort: "und", ink: "var(--ink-2)" })
-    : [{ id: "tpp", label: "ALP 2PP", sort: "tpp", ink: "var(--alp-text)" },
+    : facet === "issues" ? [
+      { id: "priorities", label: "Priority batteries", text: (p) => p.iss.batteries.filter((b) => ["salience", "ranks", "vote-decision-importance"].includes(b.kind)).length },
+      { id: "policy", label: "Policy batteries", text: (p) => p.iss.batteries.filter((b) => b.kind === "ownership").length },
+      { id: "total", label: "All batteries", text: (p) => p.iss.batteries.length },
+    ] : facet === "demographics" ? [
+      { id: "breakdowns", label: "Breakdowns", text: (p) => Object.keys(p.grp.d).length },
+      { id: "groups", label: "Groups", text: (p) => Object.values(p.grp.d).reduce((n, rows) => n + rows.length, 0) },
+      { id: "weighting", label: "Weighting", text: (p) => /unweighted in the AES release/.test(p.grp.note) ? "Unweighted" : "Weighted" },
+    ] : [{ id: "tpp", label: "ALP 2PP", sort: "tpp", ink: "var(--alp-text)" },
        { id: "tpp_lnp", label: "Coalition 2PP", sort: "tpp_lnp", ink: "var(--lnp-text)" }];
   const colCount = 4 + columns.length;
   const tppValue = (p, id) => id === "tpp" ? p[published ? "tpp_alp" : "imp_alp"]
@@ -3088,16 +3111,18 @@ function RdAllPollsHistory(P) {
   const sourceNote = <p className="rd-note">Implied two-party figures read each poll’s primaries through the preference flows counted at the election that opened its term. A dash marks a figure the historical record does not carry.</p>;
   const rowFor = (p) => {
     const expanded = open === p.key, source = p.url || p.releaseUrl;
+    const basis = { ...p, ...(p.sampleBases?.[facet] || {}) };
+    const supplemental = p.family === "aes" && (facet === "issues" || facet === "demographics");
     return <React.Fragment key={p.key}>
       <tr className={expanded ? "open" : ""}>
         <th scope="row"><button type="button" className="rd-ap-hist-open" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : p.key)}>{p.firm}</button>{cycle === "all" && <small>{cycleLabel(p.cycle)}</small>}</th>
         <td>{fieldLabel(p)}{p.dateApprox && <small>Exact day not published</small>}</td>
         <td>{p.published ? fmtDay(p.published) : "—"}</td>
-        <td className="num">{p.sample == null ? "—" : p.sample.toLocaleString("en-AU")}{p.sampleBase && <small>{p.sampleBase}</small>}</td>
-        {columns.map((c) => <td key={c.id} className="num" style={{ color: c.ink }}>{fmtNum(c.id === "und" ? p.und : facet === "twopp" ? tppValue(p, c.id) : p[c.id])}</td>)}
+        <td className="num">{basis.sample == null ? "—" : basis.sample.toLocaleString("en-AU")}{p.sampleBase && <small>{p.sampleBase}</small>}{basis.sampleEff != null && <small>eff. {basis.sampleEff.toLocaleString("en-AU")}</small>}</td>
+        {columns.map((c) => <td key={c.id} className="num" style={{ color: c.ink }}>{c.text ? c.text(p) : fmtNum(c.id === "und" ? p.und : facet === "twopp" ? tppValue(p, c.id) : p[c.id])}</td>)}
       </tr>
       {expanded && <tr className="rd-ap-hist-detail"><td colSpan={colCount}>
-        <div><b>{p.firm} · {fieldLabel(p)}</b>
+        {supplemental ? <RdApDetail p={basis} facet={facet} onM={false} pub={false} today={null} winN={0} demSplit="age" setDemSplit={() => {}} /> : <div><b>{p.firm} · {fieldLabel(p)}</b>
           {p.noAgg && <p className="rd-ldg-noagg"><b>Outside the aggregates.</b> {p.noAggWhy}</p>}
           {p.sampleEff != null && <span>Effective sample {p.sampleEff.toLocaleString("en-AU")}</span>}
           {p.undBasis && <span>Undecided basis: {p.undBasis}</span>}
@@ -3106,7 +3131,7 @@ function RdAllPollsHistory(P) {
           {facet === "primary" && p.imp_alp != null && <span>Implied ALP 2PP at the opening election’s flows: {fmtNum(p.imp_alp)}</span>}
           {(p.sourceNote || p.termNote) && <span>{p.sourceNote || p.termNote}</span>}
           {source && <a href={source} target="_blank" rel="noopener noreferrer">{ownRelease(source) ? "Source release" : "Source"} ↗</a>}
-        </div>
+        </div>}
       </td></tr>}
     </React.Fragment>;
   };
@@ -3126,16 +3151,18 @@ function RdAllPollsHistory(P) {
       </table>
     </div>
     {sorted.length > shown.length && <div className="rd-ap-more"><button type="button" className="rd-chip" onClick={() => setLimit((n) => n + 40)}>Show {Math.min(40, sorted.length - shown.length)} more</button><button type="button" className="rd-link" onClick={() => setLimit(sorted.length)}>Show all {sorted.length}</button><span className="rd-grow"></span><span className="rd-ap-shown">{shown.length} of {sorted.length} polls shown</span></div>}
-    {sourceNote}
+    {(facet === "primary" || facet === "twopp") && sourceNote}
   </>;
   return <section className="rd-sec rd-first rd-ap rd-ap-history" aria-labelledby="rd-ap-hist-t">
     <h2 className="sr-only" id="rd-ap-hist-t">All polls, historical electoral cycles</h2>
-    <window.RdTabs value={facet} onChange={onFacet} options={[{ id: "primary", label: "Primary" }, { id: "twopp", label: "2PP" }]} ariaLabel="Figures" className="rd-ap-tabs" />
+    <window.RdTabs value={facet} onChange={onFacet} options={[{ id: "primary", label: "Primary" }, { id: "twopp", label: "2PP" },
+      ...(aesRows.some((p) => p.iss?.batteries?.length) ? [{ id: "issues", label: "Issues" }] : []),
+      ...(aesRows.some((p) => Object.keys(p.grp?.d || {}).length) ? [{ id: "demographics", label: "Demographics" }] : [])]} ariaLabel="Figures" className="rd-ap-tabs" />
     <div className="rd-ap-bar">
       <RdApCycleSelect cycle={cycle} onCycle={onCycle} options={options} />
       <label className="rd-ap-search"><input type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(40); }} placeholder="Search a pollster, a date, or a figure" aria-label="Search historical polls" />{q && <button type="button" className="rd-ap-x" onClick={() => setQ("")} aria-label="Clear search">×</button>}</label>
       <label className="rd-ap-hist-housefilter"><span className="sr-only">Pollster</span><select className="rd-pv-sel" aria-label="Pollster" value={house} onChange={(e) => { setHouse(e.target.value); setLimit(40); }}><option value="all">All pollsters</option>{houses.map((h) => <option key={h} value={h}>{h}</option>)}</select></label>
-      <span className="rd-grow"></span><span className="rd-ap-count"><b>{visible.length}</b>{visible.length !== allRows.length ? " of " + allRows.length : ""} polls</span>
+      <span className="rd-grow"></span><span className="rd-ap-count"><b>{visible.length}</b>{visible.length !== facetRows.length ? " of " + facetRows.length : ""} polls</span>
       <button type="button" className="rd-chip rd-ap-csv" onClick={() => downloadCsv("auspol-tracker-" + cycle + "-polls-" + D.latest.updatedISO + ".csv", rdApHistoryCsv(sorted))} disabled={!visible.length}>Download CSV</button>
     </div>
     {sourceStatus === "ready" ? table() : <div className="rd-ap-hist-status">{sourceStatus === "failed" ? <>The historical polls did not load. <button type="button" className="rd-link" onClick={onRetry}>Try again</button></> : "Loading the historical polls…"}</div>}
@@ -3780,10 +3807,10 @@ function RdAllPolls(P) {
     <span role="cell" className="rd-ap-when"><b>{p.fieldPending ? rdFieldTbc(p) : fieldTxt(p)}</b>{p.published && <span className="rd-ap-sub">released {rdDate(p.published.slice(0, 10))}</span>}</span>
   );
   const sampleCell = (p) => {
-    const effEst = rdEffEstimate(p);
+    const shown = { ...p, ...(p.sampleBases?.[facet] || {}) }, effEst = rdEffEstimate(shown);
     return (
-      <span role="cell" className="rd-ap-n"><span>{p.sample != null ? window.AUSPOL.sampleEl(p, facet === "twopp" && pub ? "twoppPub" : facet, true) : "—"}</span>{p.sample != null && window.AUSPOL.notStated(p) ? <span className="rd-ap-sub" title={"The release discloses no sample: " + p.pollster + "’s usual count"}>sample undisclosed</span>
-        : p.sampleEff != null ? <span className="rd-ap-sub">eff. {p.sampleEff.toLocaleString()}</span>
+      <span role="cell" className="rd-ap-n"><span>{shown.sample != null ? window.AUSPOL.sampleEl(shown, facet === "twopp" && pub ? "twoppPub" : facet, true) : "—"}</span>{shown.sample != null && window.AUSPOL.notStated(shown) ? <span className="rd-ap-sub" title={"The release discloses no sample: " + shown.pollster + "’s usual count"}>sample undisclosed</span>
+        : shown.sampleEff != null ? <span className="rd-ap-sub">eff. {shown.sampleEff.toLocaleString()}</span>
         : rdEffTbc(p) || rdEffMissing(p) ? <span className="rd-ap-sub">{rdEffNote(p)}</span>
         /* an MRP files no effective sample (its APC statement prints "n/a for
            MRP"), so say so rather than leave the sub-line empty */
@@ -7994,4 +8021,4 @@ const RdHouseLeanM = React.memo(RdHouseLean);
 const RdFlowsM = React.memo(RdFlows);
 const RdExplainedM = React.memo(RdExplained);
 
-Object.assign(window, { RdLedger, RdAllPolls, RdAllPollsHistory, RdApCycleSelect, rdApCycleOptions, rdApHistoryRows, rdApHistoryCsv, RdApDetail, RdApSheet, rdPollMargin, RdDisagree: RdDisagreeM, RdHouseLean: RdHouseLeanM, RdFlows: RdFlowsM, RdExplained: RdExplainedM });
+Object.assign(window, { RdLedger, RdAllPolls, RdAllPollsHistory, RdApCycleSelect, rdApCycleOptions, rdApHistoryRows, rdAesHistoryRows, rdApHistoryCsv, RdApDetail, RdApSheet, rdPollMargin, RdDisagree: RdDisagreeM, RdHouseLean: RdHouseLeanM, RdFlows: RdFlowsM, RdExplained: RdExplainedM });

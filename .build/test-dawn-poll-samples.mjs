@@ -18,6 +18,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
 {
   const ctx = vm.createContext({
     F: "primary", esc: String, houseName: (h) => h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
+    facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
     dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. undisclosed", effWord: () => "TBC", hidePreApcEffective,
   });
   vm.runInContext(renderRow, ctx);
@@ -46,7 +47,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.match(pollHeading({ h: "Newspoll-YouGov", d: "2021-05-16", n: 1506, se: 1163 }), /eff\. 1,163/, "the Newspoll exception remains in the expanded heading");
   assert.ok(!hidePreApcEffective({ h: "Essential", d: "2021-06-01" }), "1 June itself is inside the code era");
   const effRule = template.match(/^const effTxt=.*$/m)[0];
-  const searchEff = (p) => vm.runInNewContext(`${effRule};effTxt(${JSON.stringify(p)})`, { hidePreApcEffective });
+  const searchEff = (p) => vm.runInNewContext(`${effRule};effTxt(${JSON.stringify(p)})`, { hidePreApcEffective, facetSample: (row) => ({ sample: row.n, sampleEff: row.se }) });
   assert.equal(searchEff(preCode), "", "pre-code rows do not retain effective-sample wording in their searchable text");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));

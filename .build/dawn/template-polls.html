@@ -683,11 +683,13 @@ function mapHistory(source,cycle){
         start=p.dateStart||meta?.fieldStart||null,
         links=[...(p.links||[]),...(meta?.links||[])].filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
-        h:p.firm,d:p.date||p.period?.sort||'',start,period:p.period||null,
-        f:start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null,
+        h:p.pollster||p.firm,d:p.released||p.date||p.period?.sort||'',start,period:p.period||null,
+        f:p.field||(start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null),
         pub:p.published||meta?.pub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
+        ...(p.sampleBases?{sampleBases:p.sampleBases}:{}),...(p.grp?{grp:p.grp}:{}),
+        ...(p.noAggWhy?{na:p.noAggWhy}:{}),
         ...(links.length?{links}:{}),iss:p,
-        historyNote:['Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[])].join(' '),cycle:cycleYear});
+        historyNote:[p.historyNote||'Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[])].join(' '),cycle:cycleYear});
     });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
@@ -759,7 +761,7 @@ const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY
    noise in the model; a share of everyone: p(1−p)/n; a difference of two shares from one sample (a net rating,
    right minus wrong, an issue lead): (a + b − (a−b)²)/n; a group gap: each group's estimated sample (the poll's
    effective sample times the group's share of adults) */
-const nEff=p=>/ \(MRP\)$/.test(p.h)?0:(p.se||(p.n?p.n/DATA.deff:0));
+const nEff=p=>{if(p.sampleBases)return facetSample(p).sampleEff||0;return / \(MRP\)$/.test(p.h)?0:(p.se||(p.n?p.n/DATA.deff:0))};
 /*{{POLLINTERVALS}}*/
 const stepOf=shares=>{const vs=Object.values(shares||{}).filter(v=>typeof v==='number');if(!vs.length||vs.every(v=>Math.abs(v-Math.round(v))<1e-6))return 1;return vs.every(v=>Math.abs(v*2-Math.round(v*2))<1e-6)?.5:.1};
 function primaryPosterior(p,v,und=false){
@@ -821,7 +823,7 @@ const shareMoe=(p,v)=>{const n=nEff(p);if(v==null||!n)return null;const s=Math.m
 const diffMoe=(p,a,b)=>{const n=nEff(p);if(a==null||b==null||!n)return null;const x=+a/100,y=+b/100;return 196*Math.sqrt(Math.max(0,x+y-(x-y)*(x-y))/n)};
 /*{{SIGTRIANGLE}}*/
 const DEM_SHARE={Women:.51,Men:.49,'18–34':.30,'55+':.36,'65+':.22,'50+':.44,'Gen Z':.21,Boomers:.21,University:.26,School:.45,'Year 12 or less':.45,'High School':.45,'No tertiary':.74,'Inner metro':.30,Rural:.24,'Regional or rural':.40,'Capital cities':.67,'Regional/rural areas':.33,Renting:.31,'Renting and other':.33,'Own outright':.31};
-const gapMoe=(p,pr,k)=>{if(!pr.a||!pr.b)return null;const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(!sa||!sb||va==null||vb==null||!n)return null;if(p.u&&(p.u.label==='excluded'||p.u.label==='allocated')&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
+const gapMoe=(p,pr,k)=>{if(!pr.a||!pr.b)return null;const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(va==null||vb==null)return null;if(p.sampleBases){const na=p.grp?.ge?.[pr.a],nb=p.grp?.ge?.[pr.b];if(!na||!nb)return null;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/na+y*(1-y)/nb)}if(!sa||!sb||!n)return null;if(p.u&&(p.u.label==='excluded'||p.u.label==='allocated')&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
 
 /* ---------- the facets' readings: the site's rules ---------- */
 /* the vote by group: two of a poll's own groups, tried in order (d1a1d215 DEM_SPLITS / demPairOf) */
@@ -1093,11 +1095,12 @@ const FACETS={
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
 const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
 /* the sample: the count and what the shares are of, with an effective sample only where the era permits one */
+const facetSample=p=>p.sampleBases?.[F]||{sample:p.n,sampleEff:p.se};
 function sampleMarkup(p){
-  const basis=(F==='twopp'&&p.b2)||p.b;
-  return p.n?(p.ns||p.sampleApprox?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
+  const basis=(F==='twopp'&&p.b2)||p.b,s=facetSample(p);
+  return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
-const effTxt=p=>hidePreApcEffective(p)?'':p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
+const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'sample undisclosed':s.sampleEff != null?'eff. '+Number(s.sampleEff).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed'};
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
@@ -1296,7 +1299,7 @@ function monthLabel(ym){
 }
 function dateCells(p){
   if(p.month)return {main:monthLabel(p.month),sub:'Monthly release',mobile:monthLabel(p.month)};
-  if(p.period&&!p.iss?.date){
+  if(p.period&&!p.iss?.date&&p.iss?.family!=='aes'){
     const label=p.period.label||p.period.sort,description=p.period.basis==='annual average'?'Annual average; exact fieldwork dates not stated':'Source period; exact fieldwork dates not stated';
     return {main:label,sub:p.pub?'Proof or reprint supplied; '+description.toLowerCase():description,mobile:label};
   }
@@ -1396,16 +1399,16 @@ function seatChart(p){
   </section>`;
 }
 function rowMarkup(p,colCount,family,parties){
-  const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h,p.d)),dates=dateCells(p),sample=sampleMarkup(p);
+  const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h,p.d)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row); and how
      the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
     client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):'',esc(mode)].filter(Boolean).join(' · '),
     clientTag=client?'<small>'+client+'</small>':'';
-  const effText=effTxt(p),eff=(F==='confidence'&&p.se==null)||!effText?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
-  const shortEff=hidePreApcEffective(p)?'':p.se != null?' (eff. '+Number(p.se).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
-  const shortSample=[(p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
+  const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
+  const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
+  const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
   return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
@@ -1592,7 +1595,7 @@ function methodLine(p){
 }
 function historyIssueHeading(p){
   const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(p.period?.label||p.period?.sort||'Source period')+'; exact fieldwork dates not stated';
-  const sample=p.n!=null?'Published sample '+Number(p.n).toLocaleString('en-AU')+(p.se!=null?'; effective sample '+Number(p.se).toLocaleString('en-AU'):''):'Sample not stated in this source wave';
+  const basis=facetSample(p),sample=basis.sample!=null?'Published sample '+Number(basis.sample).toLocaleString('en-AU')+(basis.sampleEff!=null?'; effective sample '+Number(basis.sampleEff).toLocaleString('en-AU'):p.sampleBases?'; question-specific effective sample undisclosed':''):'Sample not stated in this source wave';
   return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
 }
 function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue',verdict=true,p=null){
@@ -1736,7 +1739,7 @@ function detail(p){
     /* only parties printed in this table: non-null, so a real zero stays */
     const parties=ORDER.filter(k=>{const i=PK.indexOf(k);return i>=0&&vals.some(v=>v[i]!=null);});
     const columns=Array.from({length:Math.min(3,parts.length)},(_,i)=>parts.slice(i*per,(i+1)*per));
-    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')})`:'')}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
+    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')}${p.grp.ge?.[lab]!=null?`; eff. n = ${Number(p.grp.ge[lab]).toLocaleString('en-AU')}`:''})`:'')}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
     if(p.grp.note)s+='<p>'+esc(p.grp.note)+'</p>';
     s+=subgroupMarkup(p);
     sec.push(['demographics',s]);
