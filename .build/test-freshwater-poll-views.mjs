@@ -92,17 +92,19 @@ try {
   await facet("issues");
   const janIssue = await open("2022|issues|freshwater|2025-01|2025-01-19");
   ok(janIssue.links.includes("https://datawrapper.dwcdn.net/4VjBV/1/dataset.csv"), "the issue-source wave links its own tabulated evidence");
-  includes(janIssue.text, "The cost & standard of living73", "January 2025 salience is the source's 73%");
   const management = janIssue.tables.find((table) => table.head.includes("Albanese-led Labor government"));
   ok(management && management.rows === 15, "the full 15-row management battery renders, not only the six summary issues");
-  const priorities = janIssue.tables.filter((table) => table.head.includes("Issue% of respondents"));
-  ok(priorities.length === 1 && priorities[0].rows === 16, "all 16 voter-priority rows render");
-  assert.deepEqual(janIssue.headings, ["Ownership (point lead)", "Priorities (top three)"], "ownership details lead in ownership mode, each measure under one heading");
+  ok(!janIssue.tables.some((table) => table.head.includes("Issue% of respondents")), "the ownership view leaves the priority list to the priorities view");
+  assert.deepEqual(janIssue.headings, ["Ownership (point lead)"], "the ownership view shows the ownership measure under one heading");
   ok(!janIssue.text.includes("Preferred prime minister:"), "the generic source-wave issue row does not borrow poll leadership");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities"));
   const janPriorities = await open("2022|issues|freshwater|2025-01|2025-01-19");
-  assert.deepEqual(janPriorities.headings, ["Priorities (top three)", "Ownership (point lead)"], "priority details lead in priority mode");
+  assert.deepEqual(janPriorities.headings, ["Priorities (top three)"], "the priorities view shows the priorities measure under one heading");
+  includes(janPriorities.text, "The cost & standard of living73", "January 2025 salience is the source's 73%");
+  const priorities = janPriorities.tables.filter((table) => table.head.includes("Issue% of respondents"));
+  ok(priorities.length === 1 && priorities[0].rows === 16, "all 16 voter-priority rows render");
+  ok(!janPriorities.tables.some((table) => table.head.includes("Albanese-led Labor government")), "the priorities view leaves the management battery to the ownership view");
   assert.deepEqual(janPriorities.sections, [], "a measure with one table carries its heading alone");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
@@ -121,12 +123,18 @@ try {
   ok(!jan26.tables.some((table) => table.head.includes("Albanese-led Labor government")), "January 2026 does not borrow an unasked management battery");
 
   const april26 = await open("freshwater-2026-04-30");
-  const fiveParty = april26.tables.find((table) => table.head.includes("Larissa Waters and the Greens") && table.head.includes("Pauline Hanson and One Nation"));
-  ok(fiveParty && fiveParty.rows === 15, "April 2026's full five-party management table renders");
-  includes(april26.text, "Education & training32.78.221.917.219.9", "April 2026 management cells stay verbatim");
-  includes(april26.text, "Neither / Unsure", "the printed neither/unsure option is retained");
   includes(april26.text, "Priorities (most important)", "April 2026's single-priority table is retained under its own heading");
   ok(!april26.text.includes("Please pick up to three"), "April 2026 does not invent the pick-three question it omitted");
+  ok(!april26.tables.some((table) => table.head.includes("Larissa Waters and the Greens")), "the priorities view leaves the management table to the ownership view");
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
+  const april26Own = await open("freshwater-2026-04-30");
+  const fiveParty = april26Own.tables.find((table) => table.head.includes("Larissa Waters and the Greens") && table.head.includes("Pauline Hanson and One Nation"));
+  ok(fiveParty && fiveParty.rows === 15, "April 2026's full five-party management table renders");
+  includes(april26Own.text, "Education & training32.78.221.917.219.9", "April 2026 management cells stay verbatim");
+  includes(april26Own.text, "Neither / Unsure", "the printed neither/unsure option is retained");
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
 
   await facet("issues");
   const modernIssues = await page.evaluate(() => [...document.querySelectorAll("tr.poll")]

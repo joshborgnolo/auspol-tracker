@@ -810,13 +810,15 @@ try {
   assert.equal(freshwaterRow.tables.filter((t) => t.title === "Best to manage").length, 1, "Best to manage renders once, without its retired duplicate");
   assert.equal(freshwaterRow.tables.filter((t) => t.title === "Pick up to three").length, 0, "a measure with one table carries its heading alone: no second heading over the table");
   assert.deepEqual(freshwaterRow.tables.map((t) => t.title), ["Best to manage", "Labor net lead on issue management"], "the ownership tables keep their labels, as there are two");
-  assert.deepEqual(freshwaterRow.headings, ["Ownership (point lead)", "Priorities (top three)"], "ownership leads priority material in ownership mode, each measure under a heading of the same style");
+  assert.deepEqual(freshwaterRow.headings, ["Ownership (point lead)"], "the ownership view shows ownership material only, under one heading");
+  assert(!freshwaterRow.detail.includes("Pick up to three"), "the priority list stays out of the ownership view");
   assert.equal(freshwaterRow.issueTitle, "Ownership (point lead)");
   assert.equal(freshwaterRow.issueSubtitle, undefined, "no subtitle repeats what the heading and columns say");
   const freshwaterPriorities = await openIssueRow("2022", "freshwater|2022-12|2022-12-18", "priorities");
   assert.equal(freshwaterPriorities.issueTitle, "Priorities (top three)", "the expanded ledger names this wave's actual response basis without a redundant 'issue'");
   assert.equal(freshwaterPriorities.issueSubtitle, undefined);
-  assert.deepEqual(freshwaterPriorities.headings, ["Priorities (top three)", "Ownership (point lead)"], "priority material leads ownership in priority mode");
+  assert.deepEqual(freshwaterPriorities.headings, ["Priorities (top three)"], "the priorities view shows priority material only, under one heading");
+  assert(!freshwaterPriorities.detail.includes("Best to manage"), "ownership tables stay out of the priorities view");
   await openIssueRow("2022", "lowy|2025|2025-03-16");
   const historyDesktopWidth = page.viewport().width;
   for (const width of [320, 360, 390, 430]) {

@@ -2213,7 +2213,9 @@ function detail(p){
     const chunksHtml=chunks=>chunks.map(c=>(chunks.length>1&&c.label?'<h4>'+esc(c.label)+'</h4>':c.keep&&c.label?'<p class="il-q">'+esc(c.label)+'</p>':'')+c.notes.filter(Boolean).map(t=>'<p class="il-q">'+esc(t)+'</p>').join('')+c.table).join('');
     const section=(heading,chunks)=>chunks.length?'<h3>'+heading+'</h3>'+chunksHtml(chunks):'';
     const prioritiesHtml=section(issuePriorityHeading(p,'priorities'),priorities),ownershipHtml=section('Ownership (point lead)',ownership);
-    sec.push(['issues',ISSUE_MODE==='priorities'?prioritiesHtml+ownershipHtml:ownershipHtml+prioritiesHtml])}
+    /* the measure the facet is showing; the other is one tap away on the switch. A poll with nothing for it (opened from another facet) shows what it has */
+    const [shown,other]=ISSUE_MODE==='priorities'?[prioritiesHtml,ownershipHtml]:[ownershipHtml,prioritiesHtml];
+    sec.push(['issues',shown||other])}
   if(p.grp&&p.grp.d&&Object.keys(p.grp.d).length){
     const parts=Object.values(p.grp.d),per=Math.ceil(parts.length/Math.min(3,parts.length));
     const vals=parts.flatMap(rows=>rows.map(r=>r[1]));
