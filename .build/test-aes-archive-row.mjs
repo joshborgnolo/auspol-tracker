@@ -154,18 +154,22 @@ const openAndRead = async (selector) => {
 try {
   await page.setViewport({ width: 1280, height: 900 });
   await go("/polls/?facet=issues&q=AES", "tr.poll");
+  /* an opened Issues poll shows only the measure the facet is on (0782ec0): ownership here, priorities after the switch */
   const dawnIssue = await openAndRead("tr.poll");
-  assert.match(dawnIssue, /Most important economic election issues/);
-  assert.match(dawnIssue, /Most important non-economic election issues/);
+  assert.match(dawnIssue, /Issue ownership/);
   assert.match(dawnIssue, /Preferred party policy on health/);
-  assert.match(dawnIssue, /35.7/);
   assert.match(dawnIssue, /49.5/);
   assert.match(dawnIssue, /No difference/);
   assert.match(dawnIssue, /Published sample 2,070/);
+  assert.doesNotMatch(dawnIssue, /Most important (non-)?economic election issues/, "the priority batteries stay out of the ownership view");
   await page.$eval("#issue-mode", (button) => button.click());
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("#issue-measure").textContent.startsWith("Issue priorities"));
   const priorities = await openAndRead("tr.poll");
   assert.match(priorities, /Most important economic election issues/);
+  assert.match(priorities, /Most important non-economic election issues/);
+  assert.match(priorities, /Cost of living\D{0,40}35\.7/);
+  assert.match(priorities, /Published sample 2,070/);
+  assert.doesNotMatch(priorities, /Preferred party policy on health/, "the ownership tables stay out of the priorities view");
 
   await go("/polls/?facet=demographics&q=AES", "tr.poll");
   const dawnDem = await openAndRead("tr.poll");
