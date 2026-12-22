@@ -759,10 +759,7 @@ try {
   assert.equal(await page.$eval("#issue-measure", (e) => e.textContent), "Issue ownership (point lead)", "issue ownership restores its established title");
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
   await page.$eval("#issue-mode", (b) => b.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
-  const historicalPriorityTitle = await page.$eval("#issue-measure", (e) => e.textContent);
-  assert.notEqual(historicalPriorityTitle, "Issue priorities (%)", "the priority heading describes the response basis, not a bare percent sign");
-  assert.match(historicalPriorityTitle, /Most important|Top three|Unprompted mentions|Importance ratings/);
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("undefined") && !(await page.$eval("#list", (e) => e.textContent)).includes("NaN"), "historical summaries never emit undefined or NaN");
   const openIssueRow = async (term, needle, mode = "ownership") => {
@@ -781,6 +778,8 @@ try {
       const detail = row.nextElementSibling.querySelector(".det").textContent;
       return { text: row.textContent, date: row.querySelector(".date").textContent,
         sample: row.querySelector(".sample").textContent, detail,
+        issueTitle: row.nextElementSibling.querySelector(".det h3")?.textContent,
+        issueSubtitle: row.nextElementSibling.querySelector(".det h3+p")?.textContent,
         tables: [...row.nextElementSibling.querySelectorAll("h4")].map((h) => ({ title: h.textContent, rows: h.nextElementSibling?.querySelectorAll("tbody tr").length })) };
     }, needle);
   };
@@ -805,7 +804,11 @@ try {
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
   for (const title of ["Best to manage", "Pick up to three"]) assert.equal(freshwaterRow.tables.filter((t) => t.title === title).length, 1, `${title} renders once, without its retired duplicate`);
   assert.deepEqual(freshwaterRow.tables.slice(0, 3).map((t) => t.title), ["Best to manage", "Labor net lead on issue management", "Pick up to three"], "ownership leads priority material in ownership mode");
+  assert.equal(freshwaterRow.issueTitle, "Ownership (point lead)");
+  assert.equal(freshwaterRow.issueSubtitle, "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up", "ownership has an expanded-ledger subtitle too");
   const freshwaterPriorities = await openIssueRow("2022", "freshwater|2022-12|2022-12-18", "priorities");
+  assert.equal(freshwaterPriorities.issueTitle, "Priorities (Top three)", "the expanded ledger names this wave's actual response basis without a redundant 'issue'");
+  assert.equal(freshwaterPriorities.issueSubtitle, "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
   assert.deepEqual(freshwaterPriorities.tables.slice(0, 3).map((t) => t.title), ["Pick up to three", "Best to manage", "Labor net lead on issue management"], "priority material leads ownership in priority mode");
   await openIssueRow("2022", "lowy|2025|2025-03-16");
   const historyDesktopWidth = page.viewport().width;

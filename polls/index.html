@@ -1376,18 +1376,15 @@ function issuePriorityBasis(battery){
   if(/first choice|first response|single most important|most important problem|first nomination|most important election issue/.test(text))return 'most';
   return 'priority';
 }
-function issuePriorityHeading(){
-  if(ISSUE_MODE!=='priorities')return 'Issue ownership (point lead)';
-  const bases=new Set();
-  for(const p of archiveRows()){
-    const i=p.iss;if(!i)continue;
-    if(i.sal?.length)bases.add('top3');
-    if(i.first?.length)bases.add('most');
-    if(i.conc?.length)bases.add('open');
-    for(const battery of i.batteries||[])if(issueBatteryIsPriority(battery))bases.add(issuePriorityBasis(battery));
-  }
+function issuePriorityHeading(p){
+  if(ISSUE_MODE!=='priorities')return 'Ownership (point lead)';
+  const bases=new Set(),i=p.iss||{};
+  if(i.sal?.length)bases.add('top3');
+  if(i.first?.length)bases.add('most');
+  if(i.conc?.length)bases.add('open');
+  for(const battery of i.batteries||[])if(issueBatteryIsPriority(battery))bases.add(issuePriorityBasis(battery));
   const order=[['most','Most important'],['top3','Top three'],['top5','Top five'],['open','Unprompted mentions'],['rating','Importance ratings'],['priority','Named shares']];
-  return `Issue priorities (${order.filter(([id])=>bases.has(id)).map(([,label])=>label).join(' · ')||'Named shares'})`;
+  return `Priorities (${order.filter(([id])=>bases.has(id)).map(([,label])=>label).join(' · ')||'Named shares'})`;
 }
 
 const FACETS={
@@ -1864,7 +1861,7 @@ function render(){
   $('#conf-pick').title='Switch to '+(CONF_MEASURE==='business'?'consumer':'business')+' confidence';
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
-  const showingConsideration=consideration&&F==='primary',issueTitle=ISSUE_MODE==='priorities'?issuePriorityHeading():'Issue ownership (point lead)';
+  const showingConsideration=consideration&&F==='primary',issueTitle=ISSUE_MODE==='priorities'?'Issue priorities (%)':'Issue ownership (point lead)';
   $('.interval-toggle').hidden=!['primary','demographics','seats'].includes(F);
   const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':F==='issues'?issueTitle:facetTitle[F];
   $('#measure').textContent=measure;
@@ -2143,7 +2140,8 @@ function detail(p){
       chunk+=issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents');
       (issueBatteryIsPriority(battery)?priorities:ownership).push(chunk);
     }
-    sec.push(['issues','<h3>Issues</h3>'+(ISSUE_MODE==='priorities'?priorities.concat(ownership):ownership.concat(priorities)).join('')])}
+    const subtitle=ISSUE_MODE==='priorities'?'Share naming each issue as a priority, on the question-and-response basis published by the pollster':'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up';
+    sec.push(['issues','<h3>'+issuePriorityHeading(p)+'</h3><p>'+subtitle+'</p>'+(ISSUE_MODE==='priorities'?priorities.concat(ownership):ownership.concat(priorities)).join('')])}
   if(p.grp&&p.grp.d&&Object.keys(p.grp.d).length){
     const parts=Object.values(p.grp.d),per=Math.ceil(parts.length/Math.min(3,parts.length));
     const vals=parts.flatMap(rows=>rows.map(r=>r[1]));
