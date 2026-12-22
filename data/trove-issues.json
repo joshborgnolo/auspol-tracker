@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": ".build/extract-trove-issues.mjs",
+  "_about": "Source-published issue batteries found in three 1972 Canberra Times reports in data/trove-text.jsonl. Every number is read deterministically from its printed report. Dates are publication dates and are not converted to fieldwork; partial coverage and tied-choice bases are preserved.",
+  "waves": [
+    {
+      "id": "gallup-1972-pre-election",
+      "firm": "Gallup Poll",
+      "published": "1972-11-07",
+      "sample": 1000,
+      "notes": [
+        "The article describes a Gallup poll published about a week earlier. This report's publication date is not turned into a fieldwork date.",
+        "The twelve printed responses total 292. The unprinted balance is not inferred or renormalised; respondents could consider up to three issues significant."
+      ],
+      "battery": {
+        "id": "three-significant-issues",
+        "kind": "salience",
+        "title": "Three most significant election issues",
+        "question": null,
+        "measure": "Choose up to three; printed response shares, including other and could-not-say",
+        "rows": [
+          {
+            "issue": "Unemployment",
+            "share": 46
+          },
+          {
+            "issue": "Free hospital and medical services",
+            "share": 46
+          },
+          {
+            "issue": "Education",
+            "sourceIssue": "' Education",
+            "share": 43
+          },
+          {
+            "issue": "Pensions",
+            "share": 43
+          },
+          {
+            "issue": "Inflation",
+            "share": 33
+          },
+          {
+            "issue": "Overseas ownership of Australian industries",
+            "sourceIssue": "Overseas ownership of Aus tralian industries",
+            "share": 25
+          },
+          {
+            "issue": "Industrial unrest",
+            "share": 23
+          },
+          {
+            "issue": "Defence",
+            "share": 14
+          },
+          {
+            "issue": "Revaluation of our dollar",
+            "share": 9
+          },
+          {
+            "issue": "Recognition of China",
+            "share": 6
+          },
+          {
+            "issue": "Some other issue",
+            "share": 2
+          },
+          {
+            "issue": "Could not say",
+            "share": 2
+          }
+        ]
+      },
+      "source": {
+        "id": "110619148",
+        "url": "https://trove.nla.gov.au/newspaper/article/110619148",
+        "title": "The major election issue is Mr McMahon",
+        "publisher": "The Canberra Times",
+        "published": "1972-11-07",
+        "ocrTextSha256": "4a22a49dd570752394eccd705773c309be9ea5ade9fa8d4efe7934294db2d693"
+      }
+    },
+    {
+      "id": "asrb-1972-november",
+      "firm": "ASRB",
+      "published": "1972-11-15",
+      "sample": null,
+      "notes": [
+        "Only the three issues printed in this report are included; no full response list or sample is inferred.",
+        "The article compares parts of this table with June and with four months earlier, using inconsistent relative descriptions. Those comparisons do not create another dated wave."
+      ],
+      "battery": {
+        "id": "first-priority",
+        "kind": "salience",
+        "title": "Most important election issue",
+        "question": null,
+        "measure": "First-ranked issue; partial three-issue excerpt",
+        "rows": [
+          {
+            "issue": "Education",
+            "share": 25
+          },
+          {
+            "issue": "Unemployment",
+            "share": 15
+          },
+          {
+            "issue": "Economic growth",
+            "share": 12
+          }
+        ]
+      },
+      "source": {
+        "id": "110620473",
+        "url": "https://trove.nla.gov.au/newspaper/article/110620473",
+        "title": "The main poll issue education",
+        "publisher": "The Canberra Times",
+        "published": "1972-11-15",
+        "ocrTextSha256": "29848be6f0208492d3caf16fff318d001f3c51424a2ca8dedbf267af56de14c5"
+      }
+    },
+    {
+      "id": "asrb-1972-pre-election",
+      "firm": "ASRB",
+      "published": "1972-12-01",
+      "sample": 2500,
+      "notes": [
+        "The sample is 2,500 people in 25 marginal electorates in six States, not an unqualified national cross-section. Interviewing was described as last weekend; the publication date is not converted into exact fieldwork dates.",
+        "Equal first choices were allowed, so the eight printed first-priority shares total 112%. The source reports and preserves this; no renormalisation is applied."
+      ],
+      "battery": {
+        "id": "first-priority",
+        "kind": "salience",
+        "title": "Most important election issue",
+        "question": null,
+        "measure": "First-ranked of eight election issues; tied first choices allowed",
+        "rows": [
+          {
+            "issue": "Education",
+            "share": 31
+          },
+          {
+            "issue": "Unemployment",
+            "share": 16
+          },
+          {
+            "issue": "Economic growth",
+            "share": 14
+          },
+          {
+            "issue": "Inflation",
+            "share": 12
+          },
+          {
+            "issue": "Law and order",
+            "share": 11
+          },
+          {
+            "issue": "Health",
+            "share": 11
+          },
+          {
+            "issue": "Social welfare",
+            "share": 10
+          },
+          {
+            "issue": "Defence and foreign affairs",
+            "share": 7
+          }
+        ]
+      },
+      "source": {
+        "id": "110623349",
+        "url": "https://trove.nla.gov.au/newspaper/article/110623349",
+        "title": "FEDERAL ELECTION",
+        "publisher": "The Canberra Times",
+        "published": "1972-12-01",
+        "ocrTextSha256": "421b311cdc3068f44ab0e1815ed400d77ee3977149db01b8424d2da27bcf75f5"
+      }
+    }
+  ]
+}

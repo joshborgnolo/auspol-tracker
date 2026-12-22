@@ -206,7 +206,7 @@ mapHistory(${JSON.stringify(src)}, ${JSON.stringify(cycle)})`, {});
 const historicalIssueWaves = Object.entries(cycleSource).flatMap(([term, src]) => (src.issues || []).map((w) => ({ term, ...w })));
 assert(historicalIssueWaves.length > 400, "the numeric historical issue archive reaches every term's source bundle");
 const issueFamilies = new Set(historicalIssueWaves.map((w) => w.family));
-assert.deepEqual([...issueFamilies].sort(), ["aes", "anupoll", "essential", "freshwater", "ipsos-monitor", "ipsos-worries", "jws", "lowy", "resolve", "roy-morgan", "scanlon", "sec-newgate", "spectre", "vote-compass"].sort());
+assert.deepEqual([...issueFamilies].sort(), ["aes", "anupoll", "essential", "freshwater", "ipsos-monitor", "ipsos-worries", "jws", "lowy", "resolve", "roy-morgan", "scanlon", "sec-newgate", "spectre", "trove", "vote-compass"].sort());
 assert(historicalIssueWaves.every((w) => Array.isArray(w.batteries) && (w.batteries.length || (w.family === "aes" && w.period.year === 1987 && w.grp)) && w.period?.sort), "each historical source preserves a natural period and printed batteries, except AES 1987's demographic-only record");
 assert(historicalIssueWaves.every((w) => w.sample !== 12000 && !JSON.stringify(w).includes("NaN")), "no annual/model sample or non-finite figure enters the archive");
 const aesHistory = historicalIssueWaves.filter((w) => w.family === "aes");
@@ -218,6 +218,15 @@ assert.equal(aesHistory.find((w) => w.period.year === 1993).grp.sampleEff, 2304.
 assert.equal(aesHistory.find((w) => w.period.year === 2010).grp.sampleEff, 1463.8);
 assert.equal(aesHistory.find((w) => w.period.year === 2013).iss.batteries.length, 18, "a mid-series wave retains every native battery");
 assert(aesHistory.every((w) => w.grp?.v?.length === 0 && w.noAgg), "historical AES demographics never joins a pool or trend model");
+const troveHistory = historicalIssueWaves.filter((w) => w.family === "trove");
+assert.deepEqual(troveHistory.map((w) => [w.period.sort, w.term, w.firm]), [
+  ["1972-11-07", "1969", "Gallup Poll"], ["1972-11-15", "1969", "ASRB"], ["1972-12-01", "1969", "ASRB"],
+], "all three published 1972 waves reach the 1969–72 term in printed chronological order");
+assert(troveHistory.every((w) => w.period.basis === "publication" && w.date == null && w.links[0].href.includes("trove.nla.gov.au")), "Trove publication-period dates, no synthetic fieldwork, and article links survive");
+assert.equal(troveHistory[0].batteries[0].rows.length, 12);
+assert.equal(troveHistory[1].sample, null);
+assert.equal(troveHistory[2].sample, 2500);
+assert(troveHistory[2].notes.some((n) => /25 marginal electorates/.test(n) && /Equal first choices were allowed/.test(troveHistory[2].notes.join(" "))));
 const resOwnOnly = historicalIssueWaves.find((w) => w.family === "resolve" && w.period.sort === "2021-04-16");
 assert(resOwnOnly && resOwnOnly.batteries.every((b) => b.kind === "ownership") && resOwnOnly.links.length, "ownership-only Resolve history appears with its matched release evidence");
 const salOnly = historicalIssueWaves.find((w) => w.family === "spectre" && w.period.sort === "2025-04-28");
@@ -803,7 +812,8 @@ try {
         issueTitle: row.nextElementSibling.querySelector(".det h3")?.textContent,
         issueSubtitle: row.nextElementSibling.querySelector(".det h3+p:not(.il-q):not(.il-note)")?.textContent,
         headings: [...row.nextElementSibling.querySelectorAll(".det h3")].map((h) => h.textContent),
-        tables: [...row.nextElementSibling.querySelectorAll("h4")].map((h) => ({ title: h.textContent, rows: h.nextElementSibling?.querySelectorAll("tbody tr").length })) };
+        tables: [...row.nextElementSibling.querySelectorAll("h4")].map((h) => ({ title: h.textContent, rows: h.nextElementSibling?.querySelectorAll("tbody tr").length })),
+        printedRows: [...row.nextElementSibling.querySelectorAll(".det .issue-matrix-desktop tbody tr")].map((r) => r.textContent) };
     }, needle);
   };
   const jwsRow = await openIssueRow("2019", "jws|27|2022-03-08", "priorities");
@@ -823,6 +833,17 @@ try {
   const royWorldRow = await openIssueRow("2010", "roy-morgan|World|2013-01", "priorities");
   assert(royWorldRow.detail.includes(royWorld.batteries[0].title), "the World expansion renders the World table");
   assert(!royWorldRow.detail.includes(royAustralia.batteries[0].title), "the World expansion never borrows Australia's table");
+  const troveGallup = await openIssueRow("1969", "gallup-1972-pre-election|1972-11-07", "priorities");
+  assert.equal(troveGallup.printedRows.length, 12, "all twelve printed Gallup responses reach the table");
+  assert(troveGallup.detail.includes("Three most significant election issues"), "the native battery keeps its source title even when its table needs no h4");
+  assert(troveGallup.sample.includes("1,000") && troveGallup.detail.includes("Published 1972-11-07"));
+  const troveNovember = await openIssueRow("1969", "asrb-1972-november|1972-11-15", "priorities");
+  assert.equal(troveNovember.printedRows.length, 3, "ASRB's partial November excerpt stays three rows, not a completed list");
+  assert(troveNovember.detail.includes("partial three-issue excerpt"));
+  const troveDecember = await openIssueRow("1969", "asrb-1972-pre-election|1972-12-01", "priorities");
+  assert.equal(troveDecember.printedRows.length, 8, "all eight ASRB issues reach the December table");
+  assert(troveDecember.sample.includes("2,500") && troveDecember.detail.includes("25 marginal electorates"));
+  assert(troveDecember.detail.includes("Equal first choices were allowed") && !troveDecember.detail.includes("NaN"));
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
   assert.equal(freshwaterRow.tables.filter((t) => t.title === "Best to manage").length, 1, "Best to manage renders once, without its retired duplicate");

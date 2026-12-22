@@ -9,13 +9,14 @@ Separate source archives, not inputs to the live Now-page aggregates:
 | `data/scanlon-issues.json` | `extract-scanlon-issues.mjs` | 19 annual/split Scanlon waves covering 2011–2026, 325 source-read category rows. Telephone, Life in Australia, hybrid and ORU frames stay distinct. Full distributions through 2021; verifiable selected categories thereafter. |
 | `data/roymorgan-issues.json` | `extract-roymorgan-issues.mjs` | Ten complete HTML tables: Australia/world problems, states, demographics and vote splits, plus separate June 2022/September 2024 pick-three waves. Longer 2005–2021 history is not manufactured from PNG charts. |
 | `data/gallup-issues.json` | `extract-gallup-issues.mjs` | **Metadata only at present:** 223 archive records inventoried, but no codebook-verified waves. ADA bot/authorisation blocks the codebooks required for coded distributions. This file is not a completed numerical series. |
+| `data/trove-issues.json` | `extract-trove-issues.mjs` → `test-trove-issues.mjs` | Three public Canberra Times reports from November–December 1972: Gallup's 12-cell choose-three table and ASRB's three- and eight-cell first-priority tables (23 cells). Publication dates never become fieldwork dates. Unknown samples stay unknown; ASRB's 2,500-person sample is explicitly 25 marginal electorates and tied first choices are retained. |
 | `data/jws-issues.json` | `extract-jws-issues.mjs` | 17 surviving core waves, 27–43 (March 2022–November 2026), with five question families each. Older missing PDFs and live 404s remain explicit source gaps. |
 | `data/freshwater-issues.json` | `extract-freshwater-issues.mjs` | Freshwater/AFR importance and management through January 2025, plus the AFR app's May 2025 batteries and five official News Australia XLSX workbooks through May 2026. Pick-three, single-most-important, three-response and five-response management stay separate. December 2022 retains independently corroborated OCR for all 57 image cells; `assimilate-freshwater-workbooks.mjs` supplies canonical leadership details and preferred PM from the same cached workbooks. Exact-date records and source links join the polls page for both eras. |
 | `data/vote-compass-issues.json` | `extract-vote-compass-issues.mjs` | 932 published observations, 2013–2025; elected-wave subgroup coverage varies and nonprobability/self-selection sampling is retained. Preliminary 2013 aggregate chart, not a final coded matrix. |
 | `data/lowy-issues.json` | `extract-lowy-issues.mjs` | Four waves, 2013/2016/2019/2025: 14 issue labels, 50 split positions, seven response options; 1,496 populated category rows and 700 preserved blank cells. No row-order or availability assumptions. |
 
 Run a single source's tests with `node .build/test-<source>-issues.mjs`.
-The `package.json` test chain runs all nine. Generation defaults to cached
+The `package.json` test chain runs all ten. Generation defaults to cached
 inputs so these checks do not network.
 
 ## Non-negotiable contracts

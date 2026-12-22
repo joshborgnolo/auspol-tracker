@@ -466,6 +466,22 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       }));
   }
 
+  const T = stores["trove-issues.json"];
+  if (T) for (const sw of T.waves || []) {
+    const per = period("Published " + sw.published, "publication", { sort: sw.published });
+    const w = addWave("trove", sw.firm, per, sw.id, {
+      date: null, dateStart: null, sample: sw.sample ?? null, published: sw.published,
+      sourceRefs: [{ id: sw.source.id, store: "trove-issues.json", url: sw.source.url,
+        ocrTextSha256: sw.source.ocrTextSha256 }],
+      links: oneLink(sw.source.url, `${sw.source.publisher} report`),
+      notes: sw.notes,
+    });
+    const b = sw.battery;
+    addBattery(w, questionBattery(b.id, b.title, b.question, b.rows, {
+      kind: b.kind, measure: b.measure,
+    }));
+  }
+
   const live = stores["issues.json"];
   if (live) for (const sw of live.ownership || []) if (sw.pollster === "Resolve") {
     const seriesDate = sw.seriesDate || sw.date, at = Date.parse(seriesDate);
@@ -561,7 +577,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
 export function buildIssueSourceWaves({ root = DEFAULT_ROOT, historicalPolls = [], directionHistory = [], stores = null } = {}) {
   const names = ["freshwater-issues.json", "ipsos-issues-history.json", "ipsos-worries.json", "aes-issues.json", "jws-issues.json",
     "spectre-issues.json", "sec-issues.json", "lowy-issues.json", "anupoll-issues.json", "roymorgan-issues.json", "scanlon-issues.json",
-    "vote-compass-issues.json", "issues.json", "essential-report.csv"];
+    "vote-compass-issues.json", "trove-issues.json", "issues.json", "essential-report.csv"];
   const loaded = stores || Object.fromEntries(names.flatMap((name) => {
     const file = path.join(root, "data", name);
     if (!fs.existsSync(file)) return [];

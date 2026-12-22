@@ -21,8 +21,10 @@ const battery = (waveId, batteryId) => {
   return found;
 };
 
-assert.deepEqual(Object.keys(result.counts).sort(), ["aes", "anupoll", "essential", "freshwater", "ipsos-monitor", "ipsos-worries", "jws", "lowy", "resolve", "roy-morgan", "scanlon", "sec-newgate", "spectre", "vote-compass"].sort());
+assert.deepEqual(Object.keys(result.counts).sort(), ["aes", "anupoll", "essential", "freshwater", "ipsos-monitor", "ipsos-worries", "jws", "lowy", "resolve", "roy-morgan", "scanlon", "sec-newgate", "spectre", "trove", "vote-compass"].sort());
 assert.equal(result.counts.aes, new Set(stores["aes-issues.json"].series.flatMap((s) => s.rows.map((r) => r.year))).size);
+assert.equal(result.counts.trove, read("trove-issues.json").waves.length);
+assert.equal(result.counts.trove, 3);
 assert.equal(result.counts.jws, stores["jws-issues.json"].waves.filter((w) => w.date).length);
 assert.equal(result.counts.lowy, stores["lowy-issues.json"].waves.filter((w) => w.dateEnd).length);
 assert.equal(result.counts.scanlon, stores["scanlon-issues.json"].waves.length);

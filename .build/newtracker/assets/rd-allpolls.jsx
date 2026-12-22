@@ -1695,7 +1695,9 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       <div className="rd-apd-facts">
         <span className="rd-apd-k">Asked</span>
         <span>{iss.batteries?.length
-          ? <>After the {p.period?.year || iss.period?.year || 2025} election, the AES asked for a single most important issue in separate economic and non-economic batteries, and which party’s policy respondents preferred. These are its printed issue shares, not a contemporaneous voting-intention reading or a current-pool estimate.</>
+          ? iss.family === "aes"
+            ? <>After the {p.period?.year || iss.period?.year || 2025} election, the AES asked for a single most important issue in separate economic and non-economic batteries, and which party’s policy respondents preferred. These are its printed issue shares, not a contemporaneous voting-intention reading or a current-pool estimate.</>
+            : <>These are {p.pollster}’s published issue readings, with the source’s question and response basis kept separate. This battery does not enter today’s pooled estimate.</>
           : issPrompted
             ? <>Voters picked the three issues that matter most{iss.q ? <> – {p.pollster}’s wording: “{iss.q}”</> : p.pollster === "Ipsos" ? " – Ipsos asks its standing list of 19 issues, best party on the month’s five leaders" : ""}.</>
             : iss.conc

@@ -1105,6 +1105,8 @@ const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
   if(CYCLE!=='current'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
+  const hasOwnership=archiveRows().some(p=>hasIssueData(p,'ownership')),hasPriorities=archiveRows().some(p=>hasIssueData(p,'priorities'));
+  if(hasOwnership!==hasPriorities)ISSUE_MODE=hasOwnership?'ownership':'priorities';
   tabs.innerHTML=Object.entries(FACETS).filter(([,f])=>f.rows().length).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
   if(!FACETS[F]?.rows().length)F=Object.entries(FACETS).find(([,f])=>f.rows().length)[0];
   $$('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===F)));
