@@ -783,7 +783,8 @@ try {
       return { text: row.textContent, date: row.querySelector(".date").textContent,
         sample: row.querySelector(".sample").textContent, detail,
         issueTitle: row.nextElementSibling.querySelector(".det h3")?.textContent,
-        issueSubtitle: row.nextElementSibling.querySelector(".det h3+p")?.textContent,
+        issueSubtitle: row.nextElementSibling.querySelector(".det h3+p:not(.il-q):not(.il-note)")?.textContent,
+        headings: [...row.nextElementSibling.querySelectorAll(".det h3")].map((h) => h.textContent),
         tables: [...row.nextElementSibling.querySelectorAll("h4")].map((h) => ({ title: h.textContent, rows: h.nextElementSibling?.querySelectorAll("tbody tr").length })) };
     }, needle);
   };
@@ -806,14 +807,16 @@ try {
   assert(!royWorldRow.detail.includes(royAustralia.batteries[0].title), "the World expansion never borrows Australia's table");
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
-  for (const title of ["Best to manage", "Pick up to three"]) assert.equal(freshwaterRow.tables.filter((t) => t.title === title).length, 1, `${title} renders once, without its retired duplicate`);
-  assert.deepEqual(freshwaterRow.tables.slice(0, 3).map((t) => t.title), ["Best to manage", "Labor net lead on issue management", "Pick up to three"], "ownership leads priority material in ownership mode");
+  assert.equal(freshwaterRow.tables.filter((t) => t.title === "Best to manage").length, 1, "Best to manage renders once, without its retired duplicate");
+  assert.equal(freshwaterRow.tables.filter((t) => t.title === "Pick up to three").length, 0, "a measure with one table carries its heading alone: no second heading over the table");
+  assert.deepEqual(freshwaterRow.tables.map((t) => t.title), ["Best to manage", "Labor net lead on issue management"], "the ownership tables keep their labels, as there are two");
+  assert.deepEqual(freshwaterRow.headings, ["Ownership (point lead)", "Priorities (top three)"], "ownership leads priority material in ownership mode, each measure under a heading of the same style");
   assert.equal(freshwaterRow.issueTitle, "Ownership (point lead)");
-  assert.equal(freshwaterRow.issueSubtitle, "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up", "ownership has an expanded-ledger subtitle too");
+  assert.equal(freshwaterRow.issueSubtitle, undefined, "no subtitle repeats what the heading and columns say");
   const freshwaterPriorities = await openIssueRow("2022", "freshwater|2022-12|2022-12-18", "priorities");
-  assert.equal(freshwaterPriorities.issueTitle, "Priorities (Top three)", "the expanded ledger names this wave's actual response basis without a redundant 'issue'");
-  assert.equal(freshwaterPriorities.issueSubtitle, "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
-  assert.deepEqual(freshwaterPriorities.tables.slice(0, 3).map((t) => t.title), ["Pick up to three", "Best to manage", "Labor net lead on issue management"], "priority material leads ownership in priority mode");
+  assert.equal(freshwaterPriorities.issueTitle, "Priorities (top three)", "the expanded ledger names this wave's actual response basis without a redundant 'issue'");
+  assert.equal(freshwaterPriorities.issueSubtitle, undefined);
+  assert.deepEqual(freshwaterPriorities.headings, ["Priorities (top three)", "Ownership (point lead)"], "priority material leads ownership in priority mode");
   await openIssueRow("2022", "lowy|2025|2025-03-16");
   const historyDesktopWidth = page.viewport().width;
   for (const width of [320, 360, 390, 430]) {
@@ -827,7 +830,7 @@ try {
         matrices: detail.querySelectorAll(".issue-matrix-mobile").length,
         desktopHidden: [...detail.querySelectorAll(".issue-matrix-desktop")].every((el) => getComputedStyle(el).display === "none"),
         mobileVisible: [...detail.querySelectorAll(".issue-matrix-mobile")].every((el) => getComputedStyle(el).display === "grid"),
-        valueSets: [...detail.querySelectorAll(".issue-mrow")].map((row) => ({
+        valueSets: [...detail.querySelectorAll(".issue-mrow:not(.il-sr)")].map((row) => ({
           count: row.querySelectorAll(".issue-mnums>span").length,
           bottoms: [...row.querySelectorAll(".issue-mnums>span>b")].map((b) => b.getBoundingClientRect().bottom),
           right: row.getBoundingClientRect().right,

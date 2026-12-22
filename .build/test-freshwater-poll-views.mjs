@@ -58,6 +58,7 @@ try {
       return {
         text: detail.textContent,
         sections: [...detail.querySelectorAll("h4")].map((h) => h.textContent),
+        headings: [...detail.querySelectorAll(".det h3")].map((h) => h.textContent),
         links: [...detail.querySelectorAll("a")].map((a) => a.href),
         tables: [...detail.querySelectorAll("table")].map((table) => ({ head: table.querySelector("thead")?.textContent || "", rows: table.tBodies[0]?.rows.length || 0 })),
       };
@@ -70,7 +71,8 @@ try {
     const rows = [...document.querySelectorAll("tr.poll")];
     return rows.filter((row) => row.dataset.poll.startsWith("2022|issues|freshwater|")).map((row) => row.dataset.poll);
   });
-  ok(historical.length === 17, `17 Freshwater waves carry ownership measurements`);
+  ok(historical.length === 16, `16 Freshwater waves carry ownership figures for the ledger`);
+  ok(!historical.some((key) => key.includes("|2025-05|")), "the May 2025 wave printed only a best-leader table, with no figure for any ledger column, so the facet leaves it out");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
   const priorityHistorical = await page.evaluate(() => {
@@ -95,20 +97,15 @@ try {
   ok(management && management.rows === 15, "the full 15-row management battery renders, not only the six summary issues");
   const priorities = janIssue.tables.filter((table) => table.head.includes("Issue% of respondents"));
   ok(priorities.length === 1 && priorities[0].rows === 16, "all 16 voter-priority rows render");
-  ok(janIssue.sections[0] === "Best to manage", "ownership details lead in ownership mode");
+  assert.deepEqual(janIssue.headings, ["Ownership (point lead)", "Priorities (top three)"], "ownership details lead in ownership mode, each measure under one heading");
   ok(!janIssue.text.includes("Preferred prime minister:"), "the generic source-wave issue row does not borrow poll leadership");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities"));
   const janPriorities = await open("2022|issues|freshwater|2025-01|2025-01-19");
-  assert.deepEqual(janPriorities.sections, ["Pick up to three", "Best to manage"], "priority details lead in priority mode");
+  assert.deepEqual(janPriorities.headings, ["Priorities (top three)", "Ownership (point lead)"], "priority details lead in priority mode");
+  assert.deepEqual(janPriorities.sections, [], "a measure with one table carries its heading alone");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
-  const may25 = await open("2022|issues|freshwater|2025-05|2025-05-01");
-  const leaderManagement = may25.tables.find((table) => table.head.includes("AlbaneseDuttonNeither / unsure"));
-  ok(leaderManagement && leaderManagement.rows === 11, "May 2025 retains its distinct 11-row Albanese/Dutton issue battery");
-  includes(may25.text, "Healthcare462627", "May 2025's leader-management cells stay verbatim");
-  includes(may25.text, "Pick up to three", "May 2025's separate importance table remains alongside leader management");
-
   await cycle("current");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
@@ -128,7 +125,7 @@ try {
   ok(fiveParty && fiveParty.rows === 15, "April 2026's full five-party management table renders");
   includes(april26.text, "Education & training32.78.221.917.219.9", "April 2026 management cells stay verbatim");
   includes(april26.text, "Neither / Unsure", "the printed neither/unsure option is retained");
-  includes(april26.text, "Single most important issue", "April 2026's single-priority table is retained");
+  includes(april26.text, "Priorities (most important)", "April 2026's single-priority table is retained under its own heading");
   ok(!april26.text.includes("Please pick up to three"), "April 2026 does not invent the pick-three question it omitted");
 
   await facet("issues");
