@@ -12194,10 +12194,10 @@ for (const c of CYC_META) {
       const rows = [];
       for (const w of ISSUE_SOURCE_HISTORY.waves.filter((wave) => issueCycleFor(wave, CYC_META) === c.year)) {
         if (w.family !== "aes") { rows.push(w); continue; }
-        /* The current supplemental row already owns the 2025 study. Every
-           earlier AES native issue wave carries its own recalled-vote data. */
+        /* Each AES native wave joins the cycle of the election it studies.
+           Dawn and legacy All dedupe the same shared studyKey, not transport keys. */
         const aes = AES_ARCHIVE_ROWS.get(w.period.year);
-        if (aes && w.period.year !== 2025) rows.push({ ...w, ...aes });
+        if (aes) rows.push({ ...w, ...aes });
       }
       const aes1987 = AES_ARCHIVE_ROWS.get(1987);
       if (aes1987 && issueCycleFor(aes1987, CYC_META) === c.year) rows.push(aes1987);
@@ -13600,6 +13600,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.sampleEffNote) o.historyNote = q.sampleEffNote;
       if (q.historyNote) o.historyNote = q.historyNote;
       if (q.period) o.period = q.period;
+      if (q.studyKey) o.studyKey = q.studyKey;
       if (q.sampleBases) o.sampleBases = q.sampleBases;
       const et = effTag(q); if (et) o.eb = et;
       const b1 = baseOf(q, "primary"), b2 = baseOf(q, "twopp");

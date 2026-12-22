@@ -4194,18 +4194,27 @@ function rdApHistoryRows(source, cycle) {
   })).filter(p => p.firm !== "Election"));
 }
 function rdAesHistoryRows(source, cycle) {
+  const seen = new Set();
   return Object.entries(source || {}).filter(([year]) => cycle === "all" || String(year) === String(cycle)).flatMap(([year, src]) => (src.issues || []).filter(p => p.family === "aes" && p.released).map(p => ({
     ...p,
+    alp: p.p?.alp ?? null,
+    lnp: p.p?.lnp ?? null,
+    grn: p.p?.grn ?? null,
+    onp: p.p?.onp ?? null,
+    oth: p.p?.oth ?? null,
+    imp_alp: p.alpImp,
     pollster: "AES",
     firm: "AES",
     cycle: Number(year),
+    flowYear: p.tppFlowYear,
     key: year + "|AES|" + p.released,
     date: p.released,
     ym: p.released.slice(0, 7),
     p: {},
     appr: {},
-    chg: null
-  })));
+    chg: null,
+    studyKey: p.studyKey || `aes|${p.period?.year}`
+  }))).filter(p => !seen.has(p.studyKey) && (seen.add(p.studyKey), true));
 }
 function rdApHistoryCsv(rows) {
   const cols = [["Cycle", p => p.cycle], ["Pollster", p => p.firm], ["Fieldwork start", p => p.dateStart || ""], ["Fieldwork end", p => p.date], ["Date precision", p => p.dateApprox || "day"], ["Published", p => p.published || ""], ["Sample", p => p.sample ?? ""], ["Effective sample", p => p.sampleEff ?? ""], ["Sample base", p => p.sampleBase || ""], ["Primary ALP", p => p.alp ?? ""], ["Primary L/NP", p => p.lnp ?? ""], ["Primary GRN", p => p.grn ?? ""], ["Primary ON", p => p.onp ?? ""], ["Primary Democrats", p => p.dem ?? ""], ["Primary DLP", p => p.dlp ?? ""], ["Primary OTH", p => p.oth ?? ""], ["Primary undecided", p => p.und ?? ""], ["Undecided basis", p => p.undBasis || ""], ["Published 2PP ALP", p => p.tpp_alp ?? ""], ["Published 2PP L/NP", p => p.tpp_lnp ?? ""], ["Implied 2PP ALP", p => p.imp_alp ?? ""], ["Source note", p => p.sourceNote || p.termNote || ""], ["Source URL", p => p.url || p.releaseUrl || ""]];
@@ -4246,7 +4255,7 @@ function RdAllPollsHistory(P) {
   }, [cycle]);
   const allRows = React.useMemo(() => rdApHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
   const aesRows = React.useMemo(() => rdAesHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
-  const facetRows = facet === "issues" ? aesRows.filter(p => p.iss?.batteries?.length) : facet === "demographics" ? aesRows.filter(p => Object.keys(p.grp?.d || {}).length) : allRows;
+  const facetRows = facet === "issues" ? aesRows.filter(p => p.iss?.batteries?.length) : facet === "demographics" ? aesRows.filter(p => Object.keys(p.grp?.d || {}).length) : facet === "twopp" ? allRows.concat(aesRows.filter(p => p.imp_alp != null)) : allRows.concat(aesRows);
   const cycleLabel = year => (options.find(o => o.year === Number(year)) || {
     label: String(year)
   }).label;

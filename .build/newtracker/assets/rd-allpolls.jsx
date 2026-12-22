@@ -2998,12 +2998,14 @@ function rdApHistoryRows(source, cycle) {
 }
 
 function rdAesHistoryRows(source, cycle) {
+  const seen = new Set();
   return Object.entries(source || {}).filter(([year]) => cycle === "all" || String(year) === String(cycle))
     .flatMap(([year, src]) => (src.issues || []).filter((p) => p.family === "aes" && p.released)
       .map((p) => ({ ...p, alp: p.p?.alp ?? null, lnp: p.p?.lnp ?? null, grn: p.p?.grn ?? null, onp: p.p?.onp ?? null, oth: p.p?.oth ?? null,
         imp_alp: p.alpImp, pollster: "AES", firm: "AES", cycle: Number(year), flowYear: p.tppFlowYear,
         key: year + "|AES|" + p.released, date: p.released, ym: p.released.slice(0, 7),
-        p: {}, appr: {}, chg: null })));
+        p: {}, appr: {}, chg: null, studyKey: p.studyKey || `aes|${p.period?.year}` })))
+    .filter((p) => !seen.has(p.studyKey) && (seen.add(p.studyKey), true));
 }
 
 function rdApHistoryCsv(rows) {

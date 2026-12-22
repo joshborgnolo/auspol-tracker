@@ -689,6 +689,7 @@ function mapHistory(source,cycle){
         pub:p.published||meta?.pub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
         ...(Object.values(recalled).some((value) => value != null) ? { p: { alp: recalled.alp ?? null, lnp: recalled.lnp ?? null, grn: recalled.grn ?? null, onp: recalled.onp ?? null, oth: recalled.oth ?? null } } : {}),
         i:p.alpImp ?? p.imp_alp ?? null, ...(p.tppFlowYear ? { flowYear: p.tppFlowYear } : {}),
+        ...(p.studyKey?{studyKey:p.studyKey}:{}),
         ...(p.sampleBases?{sampleBases:p.sampleBases}:{}),...(p.grp?{grp:p.grp}:{}),
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),
         ...(links.length?{links}:{}),iss:p,
@@ -756,7 +757,18 @@ function mapHistory(source,cycle){
   for(const r of rows)if(r.h==='YouGov MRP')r.h='YouGov (MRP)';
   return coupleWaves(rows,houseAlias,fieldSpan);
 }
-const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY):HISTORY;
+const archiveRows=()=>{
+  if(CYCLE==='current')return POLLS;
+  if(CYCLE!=='all')return HISTORY;
+  const seenStudies=new Set(POLLS.map(p=>p.studyKey).filter(Boolean));
+  /* Current and cycle transports differ; the study/year identity is canonical. */
+  return POLLS.concat(HISTORY.filter(p=>{
+    if(!p.studyKey)return true;
+    if(seenStudies.has(p.studyKey))return false;
+    seenStudies.add(p.studyKey);
+    return true;
+  }));
+};
 
 /* ---------- each figure's ± at 95%: the site's rules (rd-allpolls.jsx) ----------
    a primary share: a Beta credible interval on a Jeffreys prior, var = κ·s(1−s)/n + step²/12, n the effective

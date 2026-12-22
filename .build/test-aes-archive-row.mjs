@@ -176,13 +176,16 @@ assert.ok(A.issuesOnlyPolls.filter((p) => p.pollster !== "AES").every((p) => !ru
 assert.deepEqual(rules.issOwnOf(shared[0], "economy"), row.iss.own.economy);
 const cycleSource = readJson(".build/newtracker/assets/cycle-source.json");
 const historyRows = Object.entries(cycleSource).flatMap(([term, src]) => (src.issues || []).filter((p) => p.family === "aes").map((p) => ({ term: Number(term), ...p })));
-assert.equal(historyRows.length, 13, "1987–2022 supplies 12 native shared waves plus 1987 demographic-only");
-assert.deepEqual(historyRows.map((p) => p.period.year), [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022]);
-assert(!historyRows.some((p) => p.period.year === 2025), "the historical term never duplicates current 2025");
+assert.equal(historyRows.length, 14, "every AES native wave appears in its studied election cycle, 1987–2022 plus demographic-only 1987");
+assert.deepEqual(historyRows.map((p) => p.period.year), [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]);
+assert(historyRows.some((p) => p.period.year === 2025 && p.term === 2022), "the selected 2025 federal election view has its AES study");
+assert.equal(cycleSource["2022"].issues.filter((p) => p.family === "aes").length, 1, "one shared 2025 AES record in the selector's 2022 source");
+assert.equal(new Set(historyRows.map((p) => p.studyKey)).size, 14, "each AES election has a canonical family/year identity");
 assert.equal(new Set(historyRows.map((p) => p.released).concat(row.released)).size, 14, "all 14 study records have unique display markers");
 for (const p of historyRows) {
   const expected = rows.get(p.period.year);
-  assert.equal(p.term, { 1987: 1984, 1990: 1987, 1993: 1990, 1996: 1993, 1998: 1996, 2001: 1998, 2004: 2001, 2007: 2004, 2010: 2007, 2013: 2010, 2016: 2013, 2019: 2016, 2022: 2019 }[p.period.year]);
+  assert.equal(p.term, { 1987: 1984, 1990: 1987, 1993: 1990, 1996: 1993, 1998: 1996, 2001: 1998, 2004: 2001, 2007: 2004, 2010: 2007, 2013: 2010, 2016: 2013, 2019: 2016, 2022: 2019, 2025: 2022 }[p.period.year]);
+  assert.equal(p.studyKey, shared[0].studyKey === p.studyKey ? "aes|2025" : `aes|${p.period.year}`, "canonical study identity survives transport");
   assert.deepEqual(p.p, expected.p, `${p.period.year}: recalled primary`);
   assert.equal(p.alpImp, expected.alpImp, `${p.period.year}: year-specific implied 2PP`);
   assert.equal(p.tppFlowYear, p.period.year);
@@ -207,6 +210,7 @@ assert.equal(dp.flowYear, 2025);
 assert.equal(dp.t, undefined);
 assert.equal(dp.to, undefined);
 assert.equal(dp.period.year, 2025);
+assert(dp.studyKey === "aes|2025" && row.studyKey === "aes|2025");
 assert.equal(dp.iss.batteries.length, 16);
 assert.deepEqual(dp.grp.gn, row.grp.gn);
 assert.deepEqual(dp.grp.ge, row.grp.ge);
@@ -414,6 +418,28 @@ try {
   assert.match(midTpp, /post-election recalled-vote study/);
   assert.doesNotMatch(midTpp, /Published against One Nation/);
 
+  await go("/polls/?q=AES", "tr.poll");
+  await page.select("#cycle", "2022");
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
+  assert.equal(await page.$eval("#cycle", (s) => s.value), "2022", "selected cycle 2022 is labelled by its closing 2025 election");
+  assert.match(await page.$eval("#cycle", (s) => s.selectedOptions[0].textContent), /^2025(?:\b| federal election)/);
+  for (const facet of ["primary", "twopp", "issues", "demographics"]) {
+    await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
+    await page.$eval("#q", (input) => { input.value = "AES"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+    await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
+    assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), facet === "issues" ? /2,070eff\. undisclosed/ : /1,957eff\. 1,143\.2/);
+    assert.match(await openAndRead("tr.poll"), /Australian Election Study 2025 post-election study/);
+  }
+  await go("/polls/?category=past&cycle=2022&facet=primary&q=AES", "tr.poll");
+  const selectedPrimary = await openAndRead("tr.poll");
+  assert.match(selectedPrimary, /Coalition 32.1, One Nation 6.5, Labor 33.5, Greens 12.4, Others 15.5/);
+  await go("/polls/?category=past&cycle=2022&facet=twopp&q=AES", "tr.poll");
+  assert.match(await openAndRead("tr.poll"), /Implied by the 2025 election flows: Labor 54.6 against the Coalition/);
+  await go("/polls/?category=past&cycle=2022&facet=issues&q=AES", "tr.poll");
+  assert.match(await openAndRead("tr.poll"), /Preferred party policy on health/);
+  await go("/polls/?category=past&cycle=2022&facet=demographics&q=AES", "tr.poll");
+  assert.match(await openAndRead("tr.poll"), /Recalled formal House first preferences at the 2025 election/);
+
   await dawnCycle("all", "issues");
   assert.equal(await page.$$eval("tr.poll", (rs) => rs.length), 13, "All has 1990–2025 issue rows once each; 1987 is issue-free");
   assert.equal(await page.$$eval("tr.poll", (rs) => rs.filter((r) => /2025 post-election study/.test(r.textContent)).length), 1);
@@ -533,15 +559,37 @@ try {
   assert.match(legacyMidTpp, /2,501/);
   assert.doesNotMatch(legacyMidTpp, /Published against One Nation/);
 
+  await legacyCycle("2022", "Primary");
+  assert.match(await page.$eval("select[aria-label='Election cycle']", (s) => s.selectedOptions[0].textContent), /^2022/);
+  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length !== 0);
+  assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, "legacy selected-2022 Primary has the 2025 AES study");
+  const selectedLegacyPrimary = await openAndRead(".rd-ap-hist-open");
+  assert.match(selectedLegacyPrimary, /Implied ALP 2PP at the opening election’s flows: 54.6/);
+  assert.match(await page.$eval(".rd-ap-hist-open", (b) => b.closest("tr").textContent), /1,957/);
+  await legacyCycle("2022", "2PP");
+  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length !== 0);
+  const selectedLegacyTpp = await page.$eval(".rd-ap-hist-open", (button) => button.closest("tr").textContent);
+  assert.match(selectedLegacyTpp, /54.6/);
+  assert.match(selectedLegacyTpp, /1,957/);
+  await legacyCycle("2022", "Issues");
+  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length > 0);
+  assert.match(await openAndRead(".rd-ap-hist-open"), /Preferred party policy on health/);
+  assert.match(await page.$eval(".rd-ap-hist-open", (b) => b.closest("tr").textContent), /2,070/);
+  await legacyCycle("2022", "Demographics");
+  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length > 0);
+  const selectedLegacyDem = await openAndRead(".rd-ap-hist-open");
+  assert.match(selectedLegacyDem, /Recalled formal House first preferences at the 2025 election/);
+  assert.match(selectedLegacyDem, /eff. 1,143.2/);
+
   await legacyCycle("all", "Issues");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 12);
-  assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 0, "All past terms does not duplicate the current 2025 study");
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Demographics").click());
   await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 13);
+  assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, "All has exactly one 2025 issue study");
+  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Demographics").click());
+  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 14);
   for (const facet of ["Primary", "2PP"]) {
     await legacyCycle("all", facet);
-    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.length), 13, `${facet}: legacy history has every 1987–2022 AES primary once`);
-    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 0, `${facet}: current 2025 stays off historical history`);
+    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.length), 14, `${facet}: legacy history has all 14 AES primary records once`);
+    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, `${facet}: historical 2025 appears once, not duplicated with the current row`);
   }
   assert.deepEqual(errors, [], `no page errors: ${errors.join("; ")}`);
   console.log("AES old/mid/2025 Dawn and legacy facet rows and expanded details: OK");

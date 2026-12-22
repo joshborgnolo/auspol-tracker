@@ -48,14 +48,16 @@ assert(emitted.filter((p) => p.dateStart != null).length > 1000, "metadata joins
 assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null), "historic minor-party lanes survive");
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
 const legacyAesRows = helpers.rdAesHistoryRows(cycleSource, "all");
-assert.equal(legacyAesRows.length, 13, "the legacy historical adapter shares all 1987–2022 AES records without duplicating current 2025");
-assert.equal(legacyAesRows.filter((p) => p.iss?.batteries?.length).length, 12, "1990–2022 supplies legacy Issues rows");
-assert.equal(legacyAesRows.filter((p) => Object.keys(p.grp?.d || {}).length).length, 13, "1987–2022 supplies legacy Demographics rows");
-assert.equal(legacyAesRows.filter((p) => p.alp != null && p.imp_alp != null).length, 13, "every historical AES record also joins Primary and implied 2PP once");
+assert.equal(legacyAesRows.length, 14, "the legacy historical adapter shares every 1987–2025 AES record once");
+assert.equal(legacyAesRows.filter((p) => p.iss?.batteries?.length).length, 13, "1990–2025 supplies legacy Issues rows, including selected 2025 election cycle");
+assert.equal(legacyAesRows.filter((p) => Object.keys(p.grp?.d || {}).length).length, 14, "1987–2025 supplies legacy Demographics rows");
+assert.equal(legacyAesRows.filter((p) => p.alp != null && p.imp_alp != null).length, 14, "every historical AES record also joins Primary and implied 2PP once");
 assert.equal(legacyAesRows.filter((p) => p.tppAlt || p.alpOnImp).length, 0, "no published or ALP–One Nation contest enters the legacy history");
 assert.equal(legacyAesRows.find((p) => p.period.year === 1987).grn, null, "1987 missing Greens stay null");
 assert.equal(legacyAesRows.find((p) => p.period.year === 1990).flowYear, 1990);
-assert.equal(new Set(legacyAesRows.map((p) => p.key)).size, 13, "one legacy key per study, never a second facet row");
+assert.equal(legacyAesRows.find((p) => p.period.year === 2025).cycle, 2022, "2025 AES belongs in the selected 2025 federal election view, not only the next-election row");
+assert.equal(legacyAesRows.find((p) => p.period.year === 2025).studyKey, "aes|2025", "shared 2025 identity matches current and historical records");
+assert.equal(new Set(legacyAesRows.map((p) => p.key)).size, 14, "one legacy key per study, never a second facet row");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
 const suppliedNewspoll = emitted.find((p) => p.date === "2023-05-13" && p.firm === "Newspoll");
@@ -207,6 +209,13 @@ assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.s
 const adaptHistory = (src, cycle = "2010") => vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], MONF = [], cycleSourceYear = id => id, fday = iso => Number(iso.slice(8,10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
 ${rawMapper}
 mapHistory(${JSON.stringify(src)}, ${JSON.stringify(cycle)})`, {});
+const aesDawn2025 = adaptHistory({ 2022: cycleSource["2022"] }, "2022").find((p) => p.studyKey === "aes|2025");
+assert(aesDawn2025, "Dawn selected-2022 carries the shared 2025 AES record");
+const nativeDawn2016 = adaptHistory({ 2013: cycleSource["2013"] }, "2013").find((p) => p.studyKey === "aes|2016");
+assert(nativeDawn2016 && aesDawn2025.studyKey !== nativeDawn2016.studyKey, "different AES studies keep different canonical identities");
+assert.equal(aesDawn2025.i, 54.6, "2025 implied 2PP survives selected-cycle mapping");
+assert.equal(aesDawn2025.sampleBases.primary.sampleEff, 1143.2, "selected-cycle primary keeps recalled-vote eff");
+assert.equal(new Set(adaptHistory(cycleSource, "all").filter((p) => p.studyKey?.startsWith("aes|")).map((p) => p.studyKey)).size, 14, "all 14 historical study identities remain distinct; Dawn All separately dedupes its shared 2025");
 const historicalIssueWaves = Object.entries(cycleSource).flatMap(([term, src]) => (src.issues || []).map((w) => ({ term, ...w })));
 assert(historicalIssueWaves.length > 400, "the numeric historical issue archive reaches every term's source bundle");
 const issueFamilies = new Set(historicalIssueWaves.map((w) => w.family));
@@ -214,8 +223,10 @@ assert.deepEqual([...issueFamilies].sort(), ["aes", "anupoll", "essential", "fre
 assert(historicalIssueWaves.every((w) => Array.isArray(w.batteries) && (w.batteries.length || (w.family === "aes" && w.period.year === 1987 && w.grp)) && w.period?.sort), "each historical source preserves a natural period and printed batteries, except AES 1987's demographic-only record");
 assert(historicalIssueWaves.every((w) => w.sample !== 12000 && !JSON.stringify(w).includes("NaN")), "no annual/model sample or non-finite figure enters the archive");
 const aesHistory = historicalIssueWaves.filter((w) => w.family === "aes");
-assert.deepEqual(aesHistory.map((w) => w.period.year), [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022], "AES history joins demographics onto its 1990–2022 native waves and creates 1987 demographic-only, with current 2025 left to the shared current row");
-assert.equal(new Set(aesHistory.map((w) => w.term)).size, 13, "each AES study belongs to exactly the cycle whose election opened that term");
+assert.deepEqual(aesHistory.map((w) => w.period.year), [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025], "AES history joins demographics onto every native wave, with 2025 in its studied election's cycle");
+assert.equal(new Set(aesHistory.map((w) => w.term)).size, 14, "each AES study belongs to its studied election's term, including 2025 in 2022–25");
+assert.equal(aesHistory.find((w) => w.period.year === 2025).term, "2022", "2025 AES is in cycleSource[2022], the selected 2025 election view");
+assert.equal(new Set(aesHistory.map((w) => w.studyKey)).size, 14, "historical family/year study identities are unique");
 assert.equal(aesHistory.find((w) => w.period.year === 1987).iss, undefined, "1987 has no Issues source row");
 assert.equal(aesHistory.find((w) => w.period.year === 1990).grp.sampleEff, 1979, "unweighted 1990 recalled-vote eff=n");
 assert.equal(aesHistory.find((w) => w.period.year === 1993).grp.sampleEff, 2304.6, "weighted 1993 uses its source Kish effective n");
