@@ -82,11 +82,25 @@ try {
           return { text: document.querySelector(".now-d").textContent, top: r.top, bottom: r.bottom, fontSize: parseFloat(style.fontSize), fontStyle: style.fontStyle };
         })(),
         creditTop: document.querySelector(".nf-credit").getBoundingClientRect().top,
+        creditBoxLeft: document.querySelector(".nf-credit").getBoundingClientRect().left,
         creditPadding: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).paddingLeft),
         creditFontSize: parseFloat(getComputedStyle(document.querySelector(".nf-credit")).fontSize),
         creditLeft: (() => {
           const r = document.createRange(); r.selectNodeContents(document.querySelector(".nf-credit"));
           return r.getBoundingClientRect().left;
+        })(),
+        creditLines: (() => {
+          const walker = document.createTreeWalker(document.querySelector(".nf-credit"), NodeFilter.SHOW_TEXT), lines = [];
+          while (walker.nextNode()) {
+            const range = document.createRange(); range.selectNodeContents(walker.currentNode);
+            for (const r of range.getClientRects()) {
+              if (!r.width) continue;
+              const line = lines.find((x) => Math.abs(x.top - r.top) < 2);
+              if (line) line.left = Math.min(line.left, r.left);
+              else lines.push({ top: r.top, left: r.left });
+            }
+          }
+          return lines.sort((a, b) => a.top - b.top);
         })(),
         verse: [...document.querySelectorAll(".nf-line")].map((el) => {
           const r = document.createRange(); r.selectNodeContents(el);
@@ -116,7 +130,7 @@ try {
     const expectedH1Top = actual.navBottom + Math.min(40, Math.max(8, height * 0.024));
     assert.ok(Math.abs(actual.h1Top - expectedH1Top) < 0.75, `${width}px: the title uses the standard Dawn hero-title position, not a custom lift (${actual.h1Top} versus ${expectedH1Top})`);
     assert.equal(actual.h1Transform, "none", `${width}px: no extra heading offset remains`);
-    assert.equal(actual.subtitle.text, "This page doesn’t exist, except to the extent that it does.", `${width}px: the subtitle drops the Kick back prefix`);
+    assert.equal(actual.subtitle.text, "This page doesn’t exist, except to the extent that it does. So enjoy this poem passage.", `${width}px: the subtitle invites the reader to the poem`);
     assert.equal(actual.subtitle.fontStyle, "normal", `${width}px: the subtitle is roman rather than italic`);
     assert.equal(actual.subtitle.fontSize, width >= 900 ? 15 : 14, `${width}px: the subtitle keeps Dawn's smaller now-d type`);
     assert.ok(Math.abs(actual.subtitle.top - actual.h1Bottom - 6) < 0.75, `${width}px: the subtitle is directly below the hero title`);
@@ -152,8 +166,10 @@ try {
     });
     assert.ok(actual.attribution.trim().startsWith("– Samuel Johnson, for Oliver Goldsmith’s The Traveler; or, a Prospect of Society (1764), 429–32."), `${width}px: the en-dash credit now cites lines 429–32`);
     assert.ok(actual.creditLeft > actual.h1Left, `${width}px: the attribution is indented past the verse lines`);
-    assert.ok(Math.abs(actual.creditPadding - actual.creditFontSize) < 0.01, `${width}px: the credit keeps its 1em indent`);
-    if (width < 900) assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the phone credit begins at its 1em indent`);
+    assert.ok(Math.abs(actual.creditPadding - 2 * actual.creditFontSize) < 0.01, `${width}px: the credit keeps its 2em indent`);
+    if (width < 900) assert.ok(Math.abs(actual.creditLeft - actual.h1Left - actual.creditPadding) < 0.5, `${width}px: the phone credit begins at its 2em indent`);
+    for (const line of actual.creditLines) assert.ok(Math.abs(line.left - actual.creditBoxLeft - actual.creditPadding) < 0.5, `${width}px: every attribution line starts at the same indented margin (${JSON.stringify(actual.creditLines)})`);
+    if (width === 320) assert.ok(actual.creditLines.length > 1, `${width}px: the alignment check really sees a wrapped attribution`);
     assert.equal(actual.citationStyle, "italic", `${width}px: the book title carries real typographic emphasis`);
     assert.equal(actual.pages, 1, `${width}px: exactly one sunrise pane`);
     assert.equal(actual.navPosition, "fixed", `${width}px: the standard fixed Dawn navbar`);
