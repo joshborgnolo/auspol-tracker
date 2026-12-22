@@ -77,6 +77,9 @@ try {
     assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share naming each issue as a priority, on the question and response basis the source published");
     const priorityRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
     assert(priorityRows.length > 0 && priorityRows.some(key => !ownershipRows.includes(key)), "issue priorities admits salience-only waves rather than only renaming ownership rows");
+    const secPriorities = await page.$$eval('tr.poll[data-poll="sec-newgate-2026-11-23"]', rows => rows.map(row => row.textContent));
+    assert.equal(secPriorities.length, 1, "SEC Newgate's own priority wave reaches the current-term ledger");
+    assert.match(secPriorities[0], /Cost of living71/, "SEC's latest unprompted cost-of-living share survives Dawn's issue payload");
     assert(await page.$eval("#measure-plain", el => el.hidden), "the measure heading is the issue-mode toggle itself, not a duplicate plain heading");
     await page.$eval("#issue-mode", button => button.click());
     await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");

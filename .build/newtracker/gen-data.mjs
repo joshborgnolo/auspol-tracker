@@ -13538,7 +13538,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.dir) o.dir = { right: q.dir.right, wrong: q.dir.wrong, unsure: q.dir.unsure, net: q.dir.net, ...(q.dir.chg ? { chg: q.dir.chg, ref: q.dir.ref } : {}), ...(q.dir.bg ? { bg: q.dir.bg } : {}) };
       if (q.iss) {
         o.iss = {};
-        for (const key of ["own", "bp", "sal", "first", "ownRows", "ownOptions", "leaderRows", "leaderOptions", "q", "ownQ", "leaderQ", "salQ", "firstQ", "salMeasure", "firstMeasure", "sourceQuestionPolicy", "links"])
+        for (const key of ["own", "bp", "sal", "first", "conc", "ownRows", "ownOptions", "leaderRows", "leaderOptions", "q", "ownQ", "leaderQ", "salQ", "firstQ", "salMeasure", "firstMeasure", "sourceQuestionPolicy", "links"])
           if (q.iss[key] != null) o.iss[key] = q.iss[key];
       }
       for (const key of ["cons", "consBasis", "consLoose", "consNot", "consNever"]) {
