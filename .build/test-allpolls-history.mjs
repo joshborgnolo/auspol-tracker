@@ -833,6 +833,10 @@ try {
   const reportedEconomy = reportedResolve.printedRows.find((row) => row.includes("Economy"));
   assert(reportedEconomy.includes("L/NP +12") && reportedEconomy.includes("25.0") && reportedEconomy.includes("37.0"), "the reported economy lead and shares survive the canonical renderer", reportedEconomy);
   assert(reportedResolve.detail.includes("No margin of error can be given"), "an unmatched sample leaves no margin rather than inventing one");
+  const ipsosNative = await openIssueRow("2022", "ipsos-monitor|month|2024-12");
+  assert(ipsosNative.detail.includes("Asked as:") && !ipsosNative.detail.includes("Question:") && !ipsosNative.detail.includes("Party most capable of managing each issue"), "Ipsos uses the current Asked-as caption, not a second battery heading and Question line");
+  const essentialNative = await openIssueRow("2019", "essential|2022-04-04");
+  assert(essentialNative.detail.includes("Party most trusted to improve economic issues") && !essentialNative.detail.includes("Question:"), "a source with no distinct question keeps its title without duplicating it as a Question line");
   const annualRow = await openIssueRow("2007", "ipsos-monitor|annual average|2010", "priorities");
   assert(annualRow.date.includes("2010"), "annual history displays its year rather than a synthetic day");
   assert(annualRow.detail.includes("Annual average") && annualRow.detail.includes("exact fieldwork dates not stated"), "the annual label and unknown fieldwork survive expansion");

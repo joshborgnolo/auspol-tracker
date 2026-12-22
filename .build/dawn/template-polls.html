@@ -1728,9 +1728,10 @@ function detail(p){
       /* Resolve's native battery is another encoding of the own map above;
          show its canonical table once, not both forms. */
       if(iss.family==='resolve'&&battery.id==='best-party'&&ids.length)continue;
+      const isPriority=issueBatteryIsPriority(battery),question=!isPriority&&battery.question&&battery.question!==battery.title?battery.question:null;
       const notes=[...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))].filter(t=>t!==battery.title&&t!==battery.question);
-      if(battery.question)notes.push('Question: '+battery.question);
-      (issueBatteryIsPriority(battery)?priorities:ownership).push({label:battery.title,keep:true,notes,table:issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});
+      if(isPriority?battery.question:question)notes.push(isPriority?'Question: '+battery.question:asked(question));
+      (isPriority?priorities:ownership).push({label:battery.title,keep:isPriority||!question,notes,table:issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});
     }
     const chunksHtml=chunks=>chunks.map(c=>(chunks.length>1&&c.label?'<h4>'+esc(c.label)+'</h4>':c.keep&&c.label?'<p class="il-q">'+esc(c.label)+'</p>':'')+c.notes.filter(Boolean).map(t=>'<p class="il-q">'+esc(t)+'</p>').join('')+c.table).join('');
     const section=(heading,chunks)=>chunks.length?'<h3>'+heading+'</h3>'+chunksHtml(chunks):'';
