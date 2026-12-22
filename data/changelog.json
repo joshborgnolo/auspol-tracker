@@ -12,12 +12,12 @@
       },
       "alp_on": {
         "basis": "imp",
-        "alp": 49.2
+        "alp": 49.1
       }
     },
     "imp": 48.2,
     "pub": 46,
-    "on": 49.2,
+    "on": 49.1,
     "momSig": true,
     "flows": {
       "grn": 88.2,
@@ -285,8 +285,8 @@
         "group": "TAFE or trade",
         "setLabel": "Education",
         "model": true,
-        "r0": 1.31,
-        "r1": 1.12
+        "r0": 1.33,
+        "r1": 1.13
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -331,18 +331,18 @@
     },
     "prim": {
       "alp": 24.6,
-      "grn": 13.6,
+      "grn": 13.5,
       "lnp": 26.6,
       "onp": 26.1,
       "oth": 9.1
     },
     "leaders": {
-      "alb_fav": -25.4,
-      "alb_net": -25.8,
+      "alb_fav": -25.5,
+      "alb_net": -25.9,
       "hanson_fav": -0.7,
       "hanson_net": 3.1,
-      "taylor_fav": 6,
-      "taylor_net": 0.3
+      "taylor_fav": 5.9,
+      "taylor_net": 0.2
     },
     "lean": {
       "key": "alp_lnp|imp",
@@ -352,7 +352,7 @@
         "Fox & Hedgehog": -1,
         "Freshwater": -0.6,
         "Newspoll": 1.5,
-        "RedBridge/Accent": -0.3,
+        "RedBridge/Accent": -0.2,
         "RedBridge/Accent (MRP)": -0.6,
         "Resolve": 0.3,
         "Roy Morgan": 0.6,
@@ -397,10 +397,10 @@
     },
     "conf": {
       "business": 72.1,
-      "consumer": 68.8,
+      "consumer": 69.6,
       "demosauConsumer": 38.7,
       "nabBusiness": -19,
-      "westpacConsumer": 78.2
+      "westpacConsumer": 83.5
     }
   },
   "entries": [
@@ -1611,6 +1611,18 @@
       "label": "21 Dec 2026",
       "kind": "finding",
       "text": "WA voters (by state) no longer show a significant move away from One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-22",
+      "label": "22 Dec 2026",
+      "kind": "conf",
+      "text": "Economic sentiment: ANZ–Roy Morgan consumer confidence 68.8 → 69.6."
+    },
+    {
+      "date": "2026-12-22",
+      "label": "22 Dec 2026",
+      "kind": "conf",
+      "text": "Economic sentiment: Westpac–MI consumer sentiment 78.2 → 83.5."
     }
   ]
 }
