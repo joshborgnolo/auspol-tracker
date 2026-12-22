@@ -196,6 +196,10 @@ assert(resolve.batteries[0].question.includes("Which party"));
 assert(resolve.links.some((l) => l.href.includes("20210419-p57kh2")), "Resolve keeps its unique historical article evidence");
 assert.equal(resolve.sample, null, "an unmatched historical sample is never supplied");
 assert(resolve.iss === undefined, "adapter output is source-wave data, not a live-model row");
+const reportedResolve = family("resolve").find((w) => w.period.sort === "2022-02-20");
+assert(reportedResolve, "the reported 20 February 2022 wave is present");
+assert.equal(reportedResolve.q, "perform best in each of these areas", "the historical wave keeps the current question label");
+assert.deepEqual(reportedResolve.own.economy, { lnp: 37, alp: 25, oth: 12, unsure: 26 }, "the canonical historical map carries the reported figures unchanged");
 console.log("5. Essential printed ranks, derived sums, full battery coverage and Resolve joins: OK");
 
 const historicResolve = family("resolve").filter((w) => w.period.sort < "2025-05-03");

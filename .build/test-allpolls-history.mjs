@@ -823,8 +823,16 @@ try {
   await page.$eval("#issue-mode", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
   const resolveRow = await openIssueRow("2022", "resolve|2023-02-19");
-  assert(resolveRow.detail.includes("Best party in each area"), "ownership-only historical rows retain a full ownership table");
+  assert(resolveRow.detail.includes("Asked as: “perform best in each of these areas”") && !resolveRow.detail.includes("Best party in each area"), "ownership-only historical rows use the canonical ownership table, not the retired battery presentation");
   assert(!resolveRow.detail.includes("Voter priorities") && !resolveRow.detail.includes("NaN") && !resolveRow.detail.includes("undefined"));
+  const reportedResolve = await openIssueRow("2019", "resolve|2022-02-20");
+  assert(reportedResolve.detail.includes("Asked as: “perform best in each of these areas”"), "historical Resolve uses the current question-and-lead grammar");
+  assert(!reportedResolve.detail.includes("Best party in each area") && !reportedResolve.detail.includes("Question: Which party you think would perform best"), "the duplicate native battery presentation stays out");
+  assert(!reportedResolve.detail.includes("Other") && !reportedResolve.detail.includes("Unsure / don't know"), "the current ownership table keeps the same party-only columns");
+  assert.equal(reportedResolve.printedRows.length, 14, "the canonical map renders every issue once");
+  const reportedEconomy = reportedResolve.printedRows.find((row) => row.includes("Economy"));
+  assert(reportedEconomy.includes("L/NP +12") && reportedEconomy.includes("25.0") && reportedEconomy.includes("37.0"), "the reported economy lead and shares survive the canonical renderer", reportedEconomy);
+  assert(reportedResolve.detail.includes("No margin of error can be given"), "an unmatched sample leaves no margin rather than inventing one");
   const annualRow = await openIssueRow("2007", "ipsos-monitor|annual average|2010", "priorities");
   assert(annualRow.date.includes("2010"), "annual history displays its year rather than a synthetic day");
   assert(annualRow.detail.includes("Annual average") && annualRow.detail.includes("exact fieldwork dates not stated"), "the annual label and unknown fieldwork survive expansion");

@@ -1725,6 +1725,9 @@ function detail(p){
       priorities.push({label:label||'Voter priorities',notes:[asked(q)],table:issueDetailTable(rows.map(([issue,share])=>({issue,share})),[],'% of respondents','Issue',true,p)});
     if(iss.conc?.length)priorities.push({label:'Unprompted mentions',notes:[],table:issueDetailTable(iss.conc.map(([issue,share])=>({issue,share})),[],'% of respondents','Issue',true,p)});
     for(const battery of iss.batteries||[]){
+      /* Resolve's native battery is another encoding of the own map above;
+         show its canonical table once, not both forms. */
+      if(iss.family==='resolve'&&battery.id==='best-party'&&ids.length)continue;
       const notes=[...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))].filter(t=>t!==battery.title&&t!==battery.question);
       if(battery.question)notes.push('Question: '+battery.question);
       (issueBatteryIsPriority(battery)?priorities:ownership).push({label:battery.title,keep:true,notes,table:issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});

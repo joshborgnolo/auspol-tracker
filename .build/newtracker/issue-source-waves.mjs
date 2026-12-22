@@ -496,6 +496,11 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       links: matched ? oneLink(matched.releaseUrl || matched.url, "Resolve release") : [],
       notes: [sw.note, "Read from the generated Resolve ownership series; only one exact or one-day historical poll row may supply wave metadata."],
     });
+    /* Keep the canonical ownership map too: both historical viewers render
+       that with the same table as a current Resolve wave. The native battery
+       remains the source record, not a second, older presentation. */
+    w.own = sw.issues;
+    w.q = sw.question;
     addBattery(w, matrixFromOwn("best-party", "Best party in each area", "Which party you think would perform best in each of these areas.", sw.issues, live.issues));
   }
 

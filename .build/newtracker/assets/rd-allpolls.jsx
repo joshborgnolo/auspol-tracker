@@ -1586,7 +1586,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       </div>
     );
   })();
-  const nativeIssues = isIss && p.iss?.batteries?.length ? <RdApNativeIssues p={p} /> : null;
+  const nativeIssues = isIss && p.iss?.batteries?.length && !(p.iss.family === "resolve" && Object.keys(p.iss.own || {}).length) ? <RdApNativeIssues p={p} /> : null;
   /* the gauge leads its own facet: the figure as printed, its move on the
      publisher's previous release, and what neutral is on its scale */
   const confLead = conf && (
