@@ -69,6 +69,11 @@ try {
       return list;
     };
     await check("consumer", CONSUMER);
+    const westpacDecember = await page.evaluate(() => {
+      const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll.includes("2026-12-15") && r.querySelector(".expand").textContent.trim() === "Westpac–MI");
+      return row?.textContent.replace(/\s+/g, " ").trim();
+    });
+    assert.ok(westpacDecember && ["7–11 Dec", "1,200", "83.5", "5.3"].every((s) => westpacDecember.includes(s)), `${width}px: Westpac’s December release renders with its fieldwork, sample and figures`);
     const ledger = await page.evaluate(() => {
       const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll.includes("2026-12-08") && r.querySelector(".expand").textContent.trim() === "ANZ–Roy Morgan");
       if (!row) return null;

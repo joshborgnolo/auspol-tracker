@@ -2755,6 +2755,16 @@
     "n": 1001,
     "fwStart": "2026-12-07",
     "fwEnd": "2026-12-13"
+   },
+   {
+    "date": "2026-12-22",
+    "v": 69.6,
+    "chg": 0.8,
+    "url": "https://www.roymorgan.com/findings/10135-anz-roy-morgan-consumer-confidence-december-22",
+    "slug": "10135-anz-roy-morgan-consumer-confidence-december-22",
+    "n": 988,
+    "fwStart": "2026-12-14",
+    "fwEnd": "2026-12-20"
    }
   ]
  },
@@ -3918,6 +3928,16 @@
     "n": 1200,
     "fwStart": "2026-11-02",
     "fwEnd": "2026-11-06"
+   },
+   {
+    "date": "2026-12-15",
+    "v": 83.5,
+    "chg": 5.3,
+    "url": "https://www.westpaciq.com.au/economics/2026/12/consumer-sentiment-december-2026/",
+    "slug": "consumer-sentiment-december-2026",
+    "n": 1200,
+    "fwStart": "2026-12-07",
+    "fwEnd": "2026-12-11"
    }
   ]
  },

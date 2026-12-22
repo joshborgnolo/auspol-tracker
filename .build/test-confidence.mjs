@@ -97,6 +97,8 @@ W("Consumer sentiment fell to 82.2 in June from 83.6 in May, a decline of 1.7%."
 W("Consumer sentiment lifted to 83.6 in June from 82.2.", [83.6, 1.4, 5]);
 // month inherited from before the to-level
 W("Consumer sentiment rose 5.1% in April, to 90.1 from 85.7 in March.", [90.1, 4.4, 3]);
+// the December 2026 desk form qualifies, rather than directly states, the from-level
+W("The Westpac–Melbourne Institute Consumer Sentiment Index rose 6.7% to 83.5 in December from an extremely weak 78.2 in November.", [83.5, 5.3, 11]);
 // unchanged-at variant: level alone, no change (a rounding verdict)
 W("Consumer sentiment was unchanged at 78.5 in March.", [78.5, null, 2]);
 // percentage that contradicts the levels rejects the wave (levels rule)
@@ -441,6 +443,7 @@ fs.writeFileSync(path.join(WP_DIR, "sitemap.xml"), `<?xml version="1.0"?>
 <url><loc>https://www.westpaciq.com.au/economics/2026/09/consumer-sentiment-september-2026/</loc></url>
 <url><loc>https://www.westpaciq.com.au/economics/2026/10/consumer-sentiment-october-2026/</loc></url>
 <url><loc>https://www.westpaciq.com.au/economics/2026/11/consumer-sentiment-november-2026/</loc></url>
+<url><loc>https://www.westpaciq.com.au/economics/2026/12/consumer-sentiment-december-2026/</loc></url>
 <url><loc>https://www.westpaciq.com.au/economics/2026/09/video-consumer-sentiment/</loc></url>
 </urlset>`);
 // enrichment: the September bulletin rides a library PDF on the page; the
@@ -454,6 +457,8 @@ fix(WP_DIR, "https://www.westpaciq.com.au/economics/2026/10/consumer-sentiment-o
 // a percentage that contradicts the levels: the wave never files
 fix(WP_DIR, "https://www.westpaciq.com.au/economics/2026/11/consumer-sentiment-november-2026/", ".html",
   wpPage("Consumer sentiment rose 22% to 90.1 in November from 88.1 in October.", "November 10 2026"));
+fix(WP_DIR, "https://www.westpaciq.com.au/economics/2026/12/consumer-sentiment-december-2026/", ".html",
+  wpPage("The Westpac–Melbourne Institute Consumer Sentiment Index rose 6.7% to 83.5 in December from an extremely weak 78.2 in November.", "December 15 2026"));
 // NAB: a 2026-era banner wave, a 2025-era embargo+Table-1 wave, and a
 // PDF/article disagreement that must DROP the wave. The video URL above
 // and any waveless page are never fetched (video) or rejected (geometry).
@@ -550,7 +555,7 @@ assert.equal(busRows["2026-09-08"].v, 76.6, "title wins over the stale summary's
 assert.equal(busRows["2026-09-08"].chg, null, "printed -2.5 doesn't reconcile with implied 78.0->76.6 (-1.4): dropped");
 
 // westpac + NAB lanes off the hermetic fixture trees
-assert.equal(st.rows.westpacConsumer, 2, "two parseable westpac waves");
+assert.equal(st.rows.westpacConsumer, 3, "three parseable westpac waves");
 assert.equal(st.rows.nabBusiness, 2, "two verifiable NAB waves (the disagreement wave is dropped)");
 assert.ok(first.out.includes("video-consumer-sentiment") === false, "video URL filtered before fetch");
 assert.ok(/consumer-sentiment-november-2026\/.*skipped/s.test(first.out), "contradictory-percentage westpac wave skipped");
@@ -563,6 +568,7 @@ assert.equal(wRows["2026-09-09"].url, "https://www.westpaciq.com.au/economics/20
 assert.equal(wRows["2026-10-06"].v, 96.6);
 assert.equal(wRows["2026-10-06"].chg, -3.4);
 assert.ok(!wRows["2026-11-10"], "contradictory % never files");
+assert.deepEqual([wRows["2026-12-15"].v, wRows["2026-12-15"].chg], [83.5, 5.3], "December's qualified from-level files with its measured points change");
 const nRows = Object.fromEntries(doc.nabBusiness.rows.map((r) => [r.date, r]));
 assert.deepEqual(doc.nabBusiness.rows.map((r) => r.ym), ["2026-08", "2026-09"], "banner wave + embargo wave, in date order");
 assert.equal(nRows["2026-08-11"].v, 6, "banner-era confidence (Summary, banner as second witness)");
@@ -626,10 +632,10 @@ fs.writeFileSync(path.join(tmp, "data", "confidence.json"), JSON.stringify(seede
 const cohort = run(FEED, ["--enrich-all", "2026-09-20"]);
 assert.equal(cohort.status, 0, cohort.out);
 const cst = JSON.parse(cohort.out.match(/CONFIDENCE_STATUS (\{.*\})/)[1]);
-assert.deepEqual(cst.rows, { consumer: 4, business: 4, westpacConsumer: 2, nabBusiness: 2, demosauConsumer: 0 }, "a bound never costs a wave row");
+assert.deepEqual(cst.rows, { consumer: 4, business: 4, westpacConsumer: 3, nabBusiness: 2, demosauConsumer: 0 }, "a bound never costs a wave row");
 assert.deepEqual(cst.enrich.consumer, { n: 2, fw: 2 }, "bound 09-20 re-reads the 09-22 and 09-29 waves only");
 assert.deepEqual(cst.enrich.business, { n: 0, fw: 4 }, "every business wave is pre-bound: no n fetched, but fwm still derives off the slug");
-assert.deepEqual(cst.enrich.westpacConsumer, { n: 0, fw: 0 }, "September's bulletin is pre-bound; October's has none");
+assert.deepEqual(cst.enrich.westpacConsumer, { n: 0, fw: 0 }, "September's bulletin is pre-bound; October's and December's have none");
 assert.deepEqual(cst.enrich.nabBusiness, { n: 0, fw: 0 }, "both NAB waves pre-date the bound");
 const cdoc = JSON.parse(fs.readFileSync(path.join(tmp, "data", "confidence.json"), "utf8"));
 const cRows = Object.fromEntries(cdoc.consumer.rows.map((r) => [r.date, r]));

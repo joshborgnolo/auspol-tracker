@@ -596,7 +596,7 @@ function parseWMDesc(desc) {
     return { v, from: null, toMon: un[2] ? monIdx(un[2]) : null, fromMon: null, chg: null };
   }
   const toM = new RegExp(`\\bto\\s+${WM_NUM}(?:\\s+in\\s+${MON_FULL})?`, "i").exec(desc);
-  const fromM = new RegExp(`\\bfrom\\s+${WM_NUM}(?:\\s+in\\s+${MON_FULL})?`, "i").exec(desc);
+  const fromM = new RegExp(`\\bfrom\\s+(?:an?\\s+(?:extremely\\s+)?weak\\s+)?${WM_NUM}(?:\\s+in\\s+${MON_FULL})?`, "i").exec(desc);
   if (!toM || !fromM) return null;
   const v = +toM[1], from = +fromM[1];
   if (!inBand(v) || !inBand(from)) return null;
