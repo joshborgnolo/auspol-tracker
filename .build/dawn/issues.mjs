@@ -23,10 +23,12 @@ function bar(label, value, low, high, colour, scale = 100) {
 const SHORT = { alp: "ALP", lnp: "L/NP", onp: "ON", grn: "GRN" };
 /* the model's own test of each pair, as { a, b, gap, m, sig } (gen-data's [a, b, gap, ±, sig]) */
 const testsOf = o => (o.tests || []).map(([a, b, gap, m, sig]) => ({ a, b, gap, m, sig }));
-/* the clear loser: the last party, when the model's test finds every other ahead of it */
+/* the clear loser: the last eligible party, when the model's test finds every other eligible party
+   ahead of it; the supplementary Greens estimate never determines this verdict */
 function loserOf(o, order) {
-  const last = order.at(-1), t = testsOf(o).filter(x => x.a === last || x.b === last);
-  if (t.length === order.length - 1) return t.every(x => x.sig) ? last : null;
+  const candidates = order.filter(k => k !== "grn"), last = candidates.at(-1);
+  const t = testsOf(o).filter(x => candidates.includes(x.a) && candidates.includes(x.b) && (x.a === last || x.b === last));
+  if (t.length === candidates.length - 1) return t.every(x => x.sig) ? last : null;
   return o.pairSig === true && o.third === last ? last : null;
 }
 const tidy = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -41,7 +43,10 @@ function ownershipTile({ id, label, own, own4, grnTop }) {
   const second = cur.leadSig ? "" : loser
     ? `<span class="own-loser"><span class="own-full">${parties[loser]}</span><span class="own-abbr">${SHORT[loser]}</span> is the clear loser</span>`
     : `<span class="own-loser">No clear loser either</span>`;
-  const shares = order.map(k => `<span>${SHORT[k]} ${Math.round(cur.v[k])}</span>`).join("");
+  const shares = order.map(k => {
+    const figure = `${SHORT[k]} ${Math.round(cur.v[k])}`;
+    return `<span>${k === "grn" && order.at(-1) === k ? `(${figure})` : figure}</span>`;
+  }).join("");
   const interval = k => Number.isFinite(cur.lo?.[k]) && Number.isFinite(cur.hi?.[k]) ? ` (95% credible interval ${pct(cur.lo[k])}–${pct(cur.hi[k])})` : "";
   const said = cur.leadSig ? `${parties[order[0]]} leads by ${gap.toFixed(1)} points`
     : cur.pairSig ? `${parties[cur.lead]} and ${parties[cur.runner]} lead ${parties[cur.third]}, with no clear leader between them`

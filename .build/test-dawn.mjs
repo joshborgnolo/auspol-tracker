@@ -772,15 +772,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(ownerHead(fourClimate), "The Greens lead on climate change", "issues: a four-party estimate takes its own, fully sourced head");
       eq(ownershipHead([health, fourClimate]), "Labor leads on health, the Greens on climate change", "issues: the overview names a four-party Greens lead without duplicating the verb");
       const fourCard = issuesMarkup({ list: [fourClimate] }).trust();
-      ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("GRN 41"), "issues: the climate tile carries the fourth party");
+      ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("<span>GRN 41</span>") && !fourCard.includes("(GRN 41)"), "issues: the climate tile carries the fourth party without parenthesising its leading share");
       ok(issuesMarkup({ list: [fourClimate] }).trustNote().includes("The Greens use only polls that named them separately"), "issues: the Greens note explains the separate source pool");
-      /* the Greens clearly behind all three: the tile keeps them, the panel is the three-party triangle */
+      /* the Greens clearly behind all three: the tile keeps them parenthesised and cannot call them the clear loser */
       const last4 = { v: { alp: 29, lnp: 31, onp: 27, grn: 13 }, lo: own4.lo, hi: own4.hi, lead: "lnp", runner: "alp", third: "onp", gap: 2, leadSig: false, pairSig: false,
         tests: [["lnp", "alp", 2, 4, false], ["lnp", "onp", 4, 5, false], ["lnp", "grn", 18, 3, true], ["alp", "onp", 2, 5, false], ["alp", "grn", 16, 3, true], ["onp", "grn", 14, 4, true]] };
       const col4 = { ...fourClimate, id: "col", label: "Cost of living", own: ownership, own4: last4 };
       const colCard = issuesMarkup({ list: [col4] }).trust();
-      ok(colCard.includes('id="trust-col"') && colCard.includes("GRN 13") && colCard.includes('id="tri-col-h">Cost of living: which gaps are real</h3>') && !colCard.includes('id="sq-col-h"') && colCard.includes("The Greens, clearly behind all three, are left out."),
-        "issues: where the Greens are clearly last the tile keeps them and the panel is the triangle, saying they are left out");
+      ok(colCard.includes('id="trust-col"') && colCard.includes("<span>(GRN 13)</span>") && colCard.includes('<span class="own-loser">No clear loser either</span>') && colCard.includes('id="tri-col-h">Cost of living: which gaps are real</h3>') && !colCard.includes('id="sq-col-h"') && colCard.includes("The Greens, clearly behind all three, are left out."),
+        "issues: a last-place Greens share is parenthesised and excluded from the clear-loser verdict, while the panel says it is left out");
+      const majorLast4 = { ...last4, tests: last4.tests.map(t => t[1] === "onp" ? [...t.slice(0, 4), true] : t) };
+      const majorLastCard = issuesMarkup({ list: [{ ...col4, own4: majorLast4 }] }).trust();
+      ok(majorLastCard.includes("One Nation</span><span class=\"own-abbr\">ON</span> is the clear loser") && majorLastCard.includes("; One Nation is the clear loser."), "issues: One Nation can still be the clear loser among the three, with the Greens' tests set aside");
       const near4 = { ...last4, tests: last4.tests.map(t => t[0] === "onp" && t[1] === "grn" ? ["onp", "grn", 3, 4, false] : t) };
       ok(issuesMarkup({ list: [{ ...col4, own4: near4 }] }).trust().includes('id="sq-col-h"'), "issues: Greens level with any of the three bring the square back, on any issue");
       /* four parties: a square of the six gaps, each from the model's own test */
