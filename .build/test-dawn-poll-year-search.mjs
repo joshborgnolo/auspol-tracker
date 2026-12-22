@@ -31,6 +31,24 @@ assert.equal(searchMatch({}, "2010-2013"), false, "missing dates never manufactu
 assert.equal(searchMatch({ d: "2012-01-01" }, "2013-2010"), false, "a reversed year range matches nothing");
 assert.equal(searchMatch({ hay: "roy morgan" }, "morgan"), true, "ordinary search still reads the haystack");
 
+const periodSource = [
+  template.slice(template.indexOf("const MON="), template.indexOf(";", template.indexOf("const MON=")) + 1),
+  template.slice(template.indexOf("function periodText("), template.indexOf("function dateCells(")),
+  template.slice(template.indexOf("function historyIssueHeading("), template.indexOf("function issueDetailTable(")),
+].join("\n");
+const periodHeading = vm.runInNewContext(`${periodSource}\np => historyIssueHeading(p)`, {
+  esc: String, fdate: String, fday: String, facetSample: () => ({ sample: null }),
+});
+const issuePeriods = Object.values(cycleSource).flatMap((source) => (source.issues || []).map((p) => p.period?.label).filter(Boolean));
+const uppercasePeriods = issuePeriods.filter((label) => /\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/.test(label));
+assert(issuePeriods.includes("DEC 2018"), "the reported Ipsos December 2018 source is in the fixture");
+assert(uppercasePeriods.length > 20, "the regression covers the other uppercase source months too");
+for (const label of uppercasePeriods) {
+  assert(!/\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/.test(periodHeading({ period: { label } })), `${label}: the source drawer uses sentence-case months`);
+}
+assert.match(periodHeading({ period: { label: "DEC 2018" } }), /^Dec 2018;/, "DEC 2018 displays as Dec 2018 in the Sources and fieldwork drawer");
+console.log(`PASS: Sources and fieldwork sentence-case months – ${uppercasePeriods.length} uppercase source periods`);
+
 const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => [
   ...(source.polls || []).filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })),
   ...(source.issues || []).filter((p) => p.family === "aes" && p.released).map((p) => ({ ...p, cycle: Number(cycle), date: p.released, dateStart: null, published: null })),

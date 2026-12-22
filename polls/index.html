@@ -2169,7 +2169,7 @@ function methodLine(p){
   return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
 }
 function historyIssueHeading(p){
-  const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(p.period?.label||p.period?.sort||'Source period')+'; exact fieldwork dates not stated';
+  const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(periodText(p.period?.label||p.period?.sort||'Source period'))+'; exact fieldwork dates not stated';
   const basis=facetSample(p),sample=basis.sample!=null?'Published sample '+Number(basis.sample).toLocaleString('en-AU')+(basis.sampleEff!=null?'; effective sample '+Number(basis.sampleEff).toLocaleString('en-AU'):p.sampleBases?'; question-specific effective sample undisclosed':''):'Sample not stated in this source wave';
   return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
 }
