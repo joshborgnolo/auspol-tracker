@@ -11,6 +11,8 @@ const apply = process.argv.includes("--apply");
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 const raw = read(".build/historical-poll-src/newspoll-native-audit.json");
 const imported = new Map(raw.imported.map(row => [row.end, row.receipt]));
+const auditedNotes = new Map(raw.waves.map(row => [row.end, row.report?.sourceNote || null]));
+const nativeSourceNote = article => auditedNotes.get(article.end) || null;
 const articles = collectSources();
 const encodedCsvRow = value => value == null ? "" : /[",\r\n]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value);
 
@@ -148,11 +150,14 @@ function fillRow(row, article, where) {
     return;
   }
   const n = preferredSample(article);
-  const quote = article.weekendStart?.quote || article.ranges.find(r => r.end === article.end)?.quote || null;
+  const note = nativeSourceNote(article);
+  assert(note, `${where}: retained native source note required`);
   setOnlyMissing(row, "published", article.published, where);
   setOnlyMissing(row, "dateStart", article.fields.dateStart, where);
   setOnlyMissing(row, "sample", n, where);
-  if (quote && !row.sourceNote) row.sourceNote = `${article.title}, ${article.sourcePublication}, ${article.published}. Printed fieldwork: ${quote}`;
+  if (!row.sourceNote || row.sourceNote.includes(". Printed fieldwork: ") || row.sourceNote.includes(" Native NewsBank PDF and record linked below.")) row.sourceNote = note;
+  if (n == null && note.includes("No whole-sample size stated in this document.")) row.sampleUnreported = true;
+  else delete row.sampleUnreported;
 }
 function applyCandidateMetadata() {
   for (const article of articles.collected.values()) {

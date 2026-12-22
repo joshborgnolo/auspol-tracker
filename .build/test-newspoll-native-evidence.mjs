@@ -98,6 +98,7 @@ assert.equal(audit.sourceCounts.fieldworkStarts, 265);
 assert.equal([...collected.values()].filter(article => article.weekendStart).length, 75, "only previously unknown starts can receive the two-day weekend inference");
 assert.equal(audit.sampleDiscrepancies.length, 3);
 assert.equal(audit.conflicts.length, 0);
+for (const row of audit.waves) assert.doesNotMatch(row.report?.sourceNote || "", /\bnull\b/, `${row.end}: missing metadata never leaks into prose`);
 const got = file => JSON.parse(execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
 for (const file of ["data/polls.json"]) {
   const before = got(file).cyclePolls, after = json(file).cyclePolls;
@@ -119,6 +120,13 @@ const cycleSourceRef = content("polls/index.html").match(/"cycleSource":"\/(cycl
 assert(cycleSourceRef, "Dawn's polls page names its actual cycle payload");
 const cycleSourceFile = cycleSourceRef[1];
 const emitted = Object.values(json(cycleSourceFile)).flatMap(cycle => cycle.polls).filter(row => row.firm === "Newspoll" && row.date <= "2010-10-20");
+for (const row of emitted) assert.doesNotMatch(row.sourceNote || "", /–null\b/, `${row.date}: a partial fieldwork window never prints a null end`);
+const october2004 = emitted.find(row => row.date === "2004-10-03");
+assert.match(october2004.sourceNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./, "the ledger carries the audited window, not an OCR clipping");
+assert.doesNotMatch(october2004.sourceNote, /just as much chance|TWO-PARTY PREFERRED PERCENTAGE SUPPORT/, "the article's OCR body no longer masquerades as the fieldwork note");
+assert.match(october2004.sourceNote, /No whole-sample size stated in this document\./);
+assert.equal(october2004.sampleUnreported, true, "the source's affirmative no-sample state survives into the table payload");
+assert.equal(october2004.sample, undefined, "the unreported marker never invents a sample");
 const emittedWithPdfs = emitted.filter(row => row.sources?.some(source => source.label === "Self-hosted article PDF"));
 assert.equal(emittedWithPdfs.length, 313, "all 313 public NewsBank PDFs reach the actual history payload");
 for (const row of emittedWithPdfs) {

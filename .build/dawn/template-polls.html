@@ -660,6 +660,7 @@ function mapHistory(source,cycle){
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
         f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
+        ...(p.sampleUnreported?{sampleUnreported:true}:{}),
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.undShown||null,
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
@@ -1120,7 +1121,7 @@ const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup
 const facetSample=p=>p.sampleBases?.[F]||{sample:p.n,sampleEff:p.se};
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b,s=facetSample(p);
-  return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
+  return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):p.sampleUnreported?'not reported':'–';
 }
 const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'sample undisclosed':s.sampleEff != null?'eff. '+Number(s.sampleEff).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed'};
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
@@ -1468,7 +1469,7 @@ function rowMarkup(p,colCount,family,parties){
     clientTag=client?'<small>'+client+'</small>':'';
   const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
-  const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
+  const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):p.sampleUnreported?'n not reported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
   return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }

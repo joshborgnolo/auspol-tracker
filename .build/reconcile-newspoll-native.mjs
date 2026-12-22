@@ -92,7 +92,8 @@ function sourceNote(row) {
   if (!row.existingReceipt) parts.push(row.title);
   parts.push(row.kind === "proquest" ? "ProQuest record, not publicly self-hosted." : "Native NewsBank PDF and record linked below.");
   if (row.fields.sample?.n) parts.push(`Printed sample: ${row.fields.sample.n.toLocaleString("en-AU")} respondents.`);
-  if (row.fields.dateStart) parts.push(`Printed fieldwork window: ${row.fields.dateStart}–${row.fields.date}.`);
+  if (row.fields.dateStart && row.fields.date) parts.push(`Printed fieldwork window: ${row.fields.dateStart}–${row.fields.date}.`);
+  if (row.fields.dateStart && !row.fields.date) parts.push(`Recorded fieldwork start: ${row.fields.dateStart}. No fieldwork end printed in this document.`);
   if (!row.fields.dateStart) parts.push("No exact fieldwork start printed in this document.");
   if (!row.fields.sample) parts.push("No whole-sample size stated in this document.");
   return parts.join(" ");

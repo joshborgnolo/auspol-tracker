@@ -37,6 +37,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ",&ensp;(eff. missing)", "missing appears even when no raw n is stated");
   assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ",&ensp;n 1,504 D", "a plain undisclosed effective sample stays out");
   assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ",&ensp;n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+  assert.equal(short({ k: "unreported", h: "Newspoll", n: null, sampleUnreported: true }), ",&ensp;n not reported", "the compact row distinguishes an affirmatively unreported sample from an em dash");
   const preCode = { k: "pre-code", h: "Essential", d: "2021-05-10", n: 1100, se: 1000 };
   assert.ok(hidePreApcEffective(preCode), "the pre-code cutoff suppresses even a stored effective n unless explicitly excepted");
   assert.doesNotMatch(html(preCode), /eff\./, "pre-code desktop and compact sample cells carry no effective-sample label");
@@ -49,6 +50,13 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   const effRule = template.match(/^const effTxt=.*$/m)[0];
   const searchEff = (p) => vm.runInNewContext(`${effRule};effTxt(${JSON.stringify(p)})`, { hidePreApcEffective, facetSample: (row) => ({ sample: row.n, sampleEff: row.se }) });
   assert.equal(searchEff(preCode), "", "pre-code rows do not retain effective-sample wording in their searchable text");
+  const sampleStart = template.indexOf("function sampleMarkup("), sampleEnd = template.indexOf("const effTxt", sampleStart);
+  const sampleCtx = vm.createContext({ F: "primary", sampleBase: String, facetSample: (row) => ({ sample: row.n, sampleEff: row.se }) });
+  vm.runInContext(template.slice(sampleStart, sampleEnd), sampleCtx);
+  const desktopSample = (p) => vm.runInContext(`sampleMarkup(${JSON.stringify(p)})`, sampleCtx);
+  assert.equal(desktopSample({ n: null, sampleUnreported: true }), "not reported", "the desktop sample column names the affirmative no-sample state");
+  assert.equal(desktopSample({ n: null }), "–", "an unresearched sample still gets the ordinary em dash");
+  assert.equal(desktopSample({ n: 1150 }), "1,150", "a reported sample is unchanged");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
@@ -111,6 +119,19 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: added effective samples cause no document overflow`);
     console.log(`PASS: Dawn phone poll rows — ${width}px, effective figures, TBC/missing and undisclosed states`);
   }
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.select("#cycle", "2001");
+  const october2004 = 'tr.poll[data-poll^="2001|Newspoll|2004-10-03|"]';
+  await page.waitForSelector(october2004);
+  assert.equal(await page.$eval(october2004, (row) => row.querySelector("td.sample").textContent.trim()), "not reported", "the real 2004 row labels its source-backed no-sample state");
+  await page.$eval(october2004, (row) => row.querySelector(".expand").click());
+  await page.waitForFunction((selector) => !document.querySelector(selector).nextElementSibling.hidden, {}, october2004);
+  const historyNote = await page.$eval(october2004, (row) => row.nextElementSibling.textContent);
+  assert.match(historyNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./);
+  assert.doesNotMatch(historyNote, /just as much chance|\bnull\b/, "the opened ledger carries the clean source note");
+  await page.setViewport({ width: 320, height: 900 });
+  assert.equal(await page.$eval(october2004, (row) => row.querySelector(".short-sample").textContent), ",\u2002n not reported", "the real phone row also names the unreported sample");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the unreported sample label causes no phone overflow");
   assert.deepEqual(errors, [], "no page errors");
 } finally {
   await browser.close();
