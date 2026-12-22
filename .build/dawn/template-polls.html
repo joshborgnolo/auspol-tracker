@@ -339,6 +339,12 @@ body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
 body[data-f=demographics] :is(.poll,.ref-row),body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
 body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
+body[data-f=issues] :is(.poll,.ref-row)>td.other-cell{grid-column:1/-1;text-align:left}
+body[data-f=issues] .other-cell .f{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+body[data-f=issues] .other-cell .f>i{flex:none;margin:0;white-space:nowrap}
+body[data-f=issues] .other-cell .f b{white-space:nowrap}
+body[data-f=issues] .other-cell .f:not(:has(.bar)) b{margin-left:auto}
+body[data-f=issues] .other-cell .f .bar{flex:0 0 64px;width:64px;min-width:0;max-width:64px;margin:0 0 0 auto}
 }
 /* phones: the row's grid keeps the polls' columns (no side padding on the row, so the figures stay under
    the party heads); only the label, the basis line and a 2PP cell step in off the tint's edge */
