@@ -1647,7 +1647,7 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
       return {r,L,c,lab}});
     const six=sorted.filter(r=>rank(r)<ISS.length).length,split=partyTable&&six>0&&six<sorted.length?six:-1;
     const known=body.filter(x=>x.L&&x.L.moe!=null).length,clear=body.filter(x=>x.L&&x.L.clear).length;
-    const note=`<p class="il-note">${known?`Shaded where the lead beats its 95% margin of error (±, from the poll’s effective sample); an unshaded lead could be sampling noise. ${body.length===1?(clear?'This lead clears it.':'This lead does not clear it.'):clear===body.length?`All ${clear} leads clear it.`:`${clear} of ${body.length} leads clear it.`} Each issue is tested separately.`:'No margin of error can be given, because this poll doesn’t state its sample size, so no lead is marked as clear.'}</p>`;
+    const note=`<p class="il-note">${known?`Shaded where the lead beats its 95% margin of error (±, from the poll’s effective sample); an unshaded lead could be sampling noise. ${body.length===1?(clear?'This lead clears it.':'This lead does not clear it.'):clear===body.length?`All ${clear} leads clear it.`:`${clear} of ${body.length} leads clear it.`} Each issue is tested separately.`:'No margin of error can be given, because this poll doesn’t state its effective sample size, so no lead is marked as clear.'}</p>`;
     const topAt=(x,i)=>x.L&&x.L.clear&&x.L.i===i;
     const tint=(x,i)=>` class="il-top" style="--c:var(--${keys[i]?CV[keys[i]]:'ink2'})"`;
     const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb il"><thead><tr><th>Issue</th>${live.map(i=>`<th>${esc(options[i])}</th>`).join('')}<th class="il-h">Lead (± margin)</th></tr></thead><tbody>${body.map((x,n)=>`<tr${n===split?' class="il-gap"':''}><td>${esc(x.r.issue)}</td>${live.map(i=>`<td${topAt(x,i)?tint(x,i):''}>${fmt(x.r.shares[i])}</td>`).join('')}<td class="il-h">${x.lab}</td></tr>`).join('')}</tbody></table></div>`;
@@ -1662,7 +1662,7 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
     const rules=brk.filter(Boolean).length;
     const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb il"><thead><tr><th>${esc(firstHeading)}</th><th>${esc(singleLabel)}</th>${have?'<th>Margin</th>':''}</tr></thead><tbody>${rows.map((r,n)=>`<tr${brk[n]?' class="il-brk"':''}><td>${esc(r.issue)}</td><td>${num(r.share)}</td>${have?`<td class="il-sm">${moes[n]==null?'':'±'+moes[n].toFixed(1)}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
     const mobile=`<div class="issue-matrix-mobile il-m">${rows.map((r,n)=>`<div class="issue-mrow il-sr${brk[n]?' il-brk':''}"><span class="issue-mname">${esc(r.issue)}</span><span class="il-sv"><b>${num(r.share)}</b>${margin(moes[n])}</span></div>`).join('')}</div>`;
-    const note=!have?'<p class="il-note">No margin of error can be given, because this poll doesn’t state its sample size, so the order of the issues is not tested.</p>'
+    const note=!have?'<p class="il-note">No margin of error can be given, because this poll doesn’t state its effective sample size, so the order of the issues is not tested.</p>'
       :!ranked?'<p class="il-note">Margin is the 95% margin of error on each share.</p>'
       :`<p class="il-note">Margin is the 95% margin of error on each share. A rule marks where an issue is clearly ahead of the next one down, by more than the margin on their gap (at its widest, as the poll doesn’t say how many chose both); issues with no rule between them can’t be separated. ${rules?'':'None of these gaps clears it.'}</p>`;
     return desktop+mobile+note;
@@ -1671,6 +1671,22 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
   const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb"><thead><tr><th>${esc(firstHeading)}</th>${headings.map(o=>`<th>${esc(o)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.issue)}</td>${values(r).map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const mobile=`<div class="issue-matrix-mobile">${rows.map(r=>`<div class="issue-mrow"><div class="issue-mname">${esc(r.issue)}</div><div class="issue-mnums">${headings.map((label,i)=>`<span><i>${esc(label)}</i><b>${num(values(r)[i])}</b></span>`).join('')}</div></div>`).join('')}</div>`;
   return desktop+mobile;
+}
+/* one-row tables that share their columns (the AES prints a battery for each issue) read as one table of issues */
+function mergeSingleRows(batteries){
+  const key=b=>b.kind==='ownership'&&b.rows?.length===1&&Array.isArray(b.rows[0].shares)?JSON.stringify(b.responseOptions||[]):null;
+  const groups=new Map();for(const b of batteries){const k=key(b);if(k)groups.set(k,[...(groups.get(k)||[]),b])}
+  const out=[],done=new Set();
+  for(const b of batteries){
+    const k=key(b);if(!k||groups.get(k).length<2){out.push(b);continue}
+    if(done.has(k))continue;done.add(k);
+    const g=groups.get(k),words=g.map(x=>x.rows[0].issue.split(' '));
+    let n=0;while(words.every(w=>w[n]&&w[n]===words[0][n]))n++;
+    const on=words[0].indexOf('on'),cut=n>=2&&on>0&&on<n?on+1:0;
+    out.push({...g[0],question:undefined,title:cut?words[0].slice(0,on).join(' '):'',measure:(g.map(x=>x.measure).find(m=>m&&!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(m)))||g[0].measure,
+      rows:g.map((x,i)=>cut?{...x.rows[0],issue:words[i].slice(cut).join(' ').replace(/^./,c=>c.toUpperCase())}:x.rows[0])});
+  }
+  return out;
 }
 function detail(p){
   const b=[],sec=[];
@@ -1741,12 +1757,13 @@ function detail(p){
     for(const [rows,q,label] of [[iss.sal,iss.salQ,iss.salMeasure],[iss.first,iss.firstQ,iss.firstMeasure]])if(rows?.length)
       priorities.push({label:label||'Voter priorities',notes:[asked(q)],table:issueDetailTable(rows.map(([issue,share])=>({issue,share})),[],'% of respondents','Issue',true,p)});
     if(iss.conc?.length)priorities.push({label:'Unprompted mentions',notes:[],table:issueDetailTable(iss.conc.map(([issue,share])=>({issue,share})),[],'% of respondents','Issue',true,p)});
-    for(const battery of iss.batteries||[]){
+    for(const battery of mergeSingleRows(iss.batteries||[])){
       /* Resolve's native battery is another encoding of the own map above;
          show its canonical table once, not both forms. */
       if(iss.family==='resolve'&&battery.id==='best-party'&&ids.length)continue;
       const isPriority=issueBatteryIsPriority(battery),question=!isPriority&&battery.question&&battery.question!==battery.title?battery.question:null;
-      const notes=[...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))].filter(t=>t!==battery.title&&t!==battery.question);
+      const notes=[...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))]
+        .filter(t=>t!==battery.title&&t!==battery.question&&!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(t));
       if(isPriority?battery.question:question)notes.push(isPriority?'Question: '+battery.question:asked(question));
       (isPriority?priorities:ownership).push({label:battery.title,keep:isPriority||!question,notes,table:issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});
     }
