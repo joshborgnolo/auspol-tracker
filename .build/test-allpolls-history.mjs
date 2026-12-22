@@ -759,16 +759,19 @@ try {
   assert.equal(await page.$eval("#issue-measure", (e) => e.textContent), "Issue ownership (point lead)", "issue ownership restores its established title");
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
   await page.$eval("#issue-mode", (b) => b.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
+  const historicalPriorityTitle = await page.$eval("#issue-measure", (e) => e.textContent);
+  assert.notEqual(historicalPriorityTitle, "Issue priorities (%)", "the priority heading describes the response basis, not a bare percent sign");
+  assert.match(historicalPriorityTitle, /Most important|Top three|Unprompted mentions|Importance ratings/);
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("undefined") && !(await page.$eval("#list", (e) => e.textContent)).includes("NaN"), "historical summaries never emit undefined or NaN");
   const openIssueRow = async (term, needle, mode = "ownership") => {
     await page.select("#cycle", term);
     await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
     await page.$eval("#tabs button[data-f=issues]", (b) => b.click());
-    const label = mode === "priorities" ? "Issue priorities (%)" : "Issue ownership (point lead)";
-    if (await page.$eval("#issue-measure", (e) => e.textContent) !== label) await page.$eval("#issue-mode", (b) => b.click());
-    await page.waitForFunction((wanted) => document.querySelector("#issue-measure").textContent === wanted, {}, label);
+    const priority = await page.$eval("#issue-measure", (e) => e.textContent.startsWith("Issue priorities"));
+    if (priority !== (mode === "priorities")) await page.$eval("#issue-mode", (b) => b.click());
+    await page.waitForFunction((wanted) => document.querySelector("#issue-measure").textContent.startsWith(wanted ? "Issue priorities" : "Issue ownership"), {}, mode === "priorities");
     if (process.env.AP_HISTORY_DEBUG) console.log("Historical issue selector", term, needle, await page.$$eval("tr.poll", (rows) => rows.map((r) => r.dataset.poll)));
     await page.waitForFunction((key) => document.body.dataset.f === "issues" && [...document.querySelectorAll("tr.poll")].some((r) => r.dataset.poll?.includes(key)), {}, needle);
     return page.evaluate((key) => {
@@ -801,6 +804,9 @@ try {
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
   for (const title of ["Best to manage", "Pick up to three"]) assert.equal(freshwaterRow.tables.filter((t) => t.title === title).length, 1, `${title} renders once, without its retired duplicate`);
+  assert.deepEqual(freshwaterRow.tables.slice(0, 3).map((t) => t.title), ["Best to manage", "Labor net lead on issue management", "Pick up to three"], "ownership leads priority material in ownership mode");
+  const freshwaterPriorities = await openIssueRow("2022", "freshwater|2022-12|2022-12-18", "priorities");
+  assert.deepEqual(freshwaterPriorities.tables.slice(0, 3).map((t) => t.title), ["Pick up to three", "Best to manage", "Labor net lead on issue management"], "priority material leads ownership in priority mode");
   await openIssueRow("2022", "lowy|2025|2025-03-16");
   const historyDesktopWidth = page.viewport().width;
   for (const width of [320, 360, 390, 430]) {

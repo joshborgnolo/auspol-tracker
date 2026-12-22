@@ -57,6 +57,7 @@ try {
       const detail = row.nextElementSibling;
       return {
         text: detail.textContent,
+        sections: [...detail.querySelectorAll("h4")].map((h) => h.textContent),
         links: [...detail.querySelectorAll("a")].map((a) => a.href),
         tables: [...detail.querySelectorAll("table")].map((table) => ({ head: table.querySelector("thead")?.textContent || "", rows: table.tBodies[0]?.rows.length || 0 })),
       };
@@ -71,7 +72,7 @@ try {
   });
   ok(historical.length === 17, `17 Freshwater waves carry ownership measurements`);
   await page.$eval("#issue-mode", button => button.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
   const priorityHistorical = await page.evaluate(() => {
     const rows = [...document.querySelectorAll("tr.poll")];
     return rows.filter((row) => row.dataset.poll.startsWith("2022|issues|freshwater|")).map((row) => row.dataset.poll);
@@ -94,7 +95,14 @@ try {
   ok(management && management.rows === 15, "the full 15-row management battery renders, not only the six summary issues");
   const priorities = janIssue.tables.filter((table) => table.head.includes("Issue% of respondents"));
   ok(priorities.length === 1 && priorities[0].rows === 16, "all 16 voter-priority rows render");
+  ok(janIssue.sections[0] === "Best to manage", "ownership details lead in ownership mode");
   ok(!janIssue.text.includes("Preferred prime minister:"), "the generic source-wave issue row does not borrow poll leadership");
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities"));
+  const janPriorities = await open("2022|issues|freshwater|2025-01|2025-01-19");
+  assert.deepEqual(janPriorities.sections, ["Pick up to three", "Best to manage"], "priority details lead in priority mode");
+  await page.$eval("#issue-mode", button => button.click());
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue ownership (point lead)");
   const may25 = await open("2022|issues|freshwater|2025-05|2025-05-01");
   const leaderManagement = may25.tables.find((table) => table.head.includes("AlbaneseDuttonNeither / unsure"));
   ok(leaderManagement && leaderManagement.rows === 11, "May 2025 retains its distinct 11-row Albanese/Dutton issue battery");
@@ -103,7 +111,7 @@ try {
 
   await cycle("current");
   await page.$eval("#issue-mode", button => button.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities ("));
   const modernCounts = await page.evaluate(() => [...document.querySelectorAll("tr.poll")]
     .filter((row) => row.dataset.poll.startsWith("freshwater-")).map((row) => row.dataset.poll));
   ok(modernCounts.length === 5, "all five current Freshwater workbook waves have priority rows");
