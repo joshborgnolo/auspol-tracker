@@ -102,9 +102,17 @@ try {
     for (let attempt = 0; attempt < 3; attempt++) {
       try { await page.click(selector); return; }
       catch (e) {
-        // Redraws replace SVG nodes; reacquire after settle only for that lifetime race.
-        if (attempt === 2 || !isSvgLifetimeError(e)) throw e;
-        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        if (!isSvgLifetimeError(e)) throw e;
+        if (attempt < 2) {
+          // Redraws replace SVG nodes; reacquire after settling.
+          await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          continue;
+        }
+        // The scroll check can cause the redraw itself. Exercise the delegated
+        // control on a fresh node rather than chase another detached handle.
+        await page.waitForSelector(selector);
+        await page.$eval(selector, (el) => el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+        return;
       }
     }
   };
@@ -559,6 +567,21 @@ try {
     assert.equal(await page.evaluate(() => location.hash), "", "the restored position has consumed the old fragment");
   }
   await expectHashThenScroll();
+  const currentPick = await page.$eval('#tpp-svg .pickend[aria-pressed="true"]', (el) => el.dataset.pick);
+  const forcedSelector = `#tpp-svg [data-pick="${currentPick === "on" ? "lnp" : "on"}"]`;
+  const realClick = page.click;
+  let forcedFailures = 0;
+  try {
+    page.click = async () => {
+      forcedFailures++;
+      throw new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'");
+    };
+    await clickSvgControl(forcedSelector);
+    await page.waitForFunction((selector) => document.querySelector(selector).getAttribute("aria-pressed") === "true", {}, forcedSelector);
+  } finally {
+    page.click = realClick;
+  }
+  assert.equal(forcedFailures, 3, "three Puppeteer failures are enough: the delegated click takes over instead of failing the suite");
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
   assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
   assert.equal(isSvgLifetimeError(new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'")), true, "Puppeteer's IntersectionObserver stale SVG handle retries too");
