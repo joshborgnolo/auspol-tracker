@@ -69,6 +69,17 @@ try {
       return list;
     };
     await check("consumer", CONSUMER);
+    const ledger = await page.evaluate(() => {
+      const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll.includes("2026-12-08") && r.querySelector(".expand").textContent.trim() === "ANZ–Roy Morgan");
+      if (!row) return null;
+      const button = row.querySelector(".expand");
+      button.click();
+      const detail = document.getElementById(button.getAttribute("aria-controls"));
+      return { expanded: button.getAttribute("aria-expanded"), paragraphs: [...detail.querySelectorAll("p")].map((p) => p.textContent.replace(/\s+/g, " ").trim()) };
+    });
+    assert.ok(ledger && ledger.expanded === "true", `${width}px: the 8 Dec 2026 ANZ–Roy Morgan release opens`);
+    assert.equal(ledger.paragraphs.find((p) => p.startsWith("Conducted on")), "Conducted on 30 Nov–6 Dec from a sample of 1,019 (eff. undisclosed), published by ANZ–Roy Morgan on Tue 8 Dec.", `${width}px: the ledger's one conduct sentence carries the known window`);
+    assert.ok(!ledger.paragraphs.some((p) => /^Fieldwork(?::| start:| end:)/.test(p) || p.includes("start not stated")), `${width}px: no redundant or contradictory fieldwork sentence follows it`);
     await page.click("#conf-pick");
     assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: the switch shows Business confidence after activation`);
     assert.equal(await page.$eval("#conf-pick", (e) => e.title), "Switch to consumer confidence", `${width}px: the next activation returns to Consumer confidence`);

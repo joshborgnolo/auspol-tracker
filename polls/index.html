@@ -2008,9 +2008,11 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+(p.iss?.batteries?.length?historyIssueHeading(p):pollHeading(p))+'</p>');
-  if(p.conf&&p.start&&p.fieldEnd)b.push('<p>Fieldwork: '+fdate(p.start)+'–'+fdate(p.fieldEnd)+'.</p>');
-  else if(p.conf&&p.start)b.push('<p>Fieldwork start: '+fdate(p.start)+'; end not stated.</p>');
-  else if(p.conf&&p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
+  if(p.conf&&!p.f){
+    if(p.start&&p.fieldEnd)b.push('<p>Fieldwork: '+fdate(p.start)+'–'+fdate(p.fieldEnd)+'.</p>');
+    else if(p.start)b.push('<p>Fieldwork start: '+fdate(p.start)+'; end not stated.</p>');
+    else if(p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
+  }
   b.push(methodLine(p));
   if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
