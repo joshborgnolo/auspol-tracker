@@ -1881,16 +1881,18 @@ function refTable(e,labels,colCount,colgroup){
   let cells;
   if(F==='primary'){
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
-      /* at either width the election note is "x%, from a turnout of y%". Each figure is left off where the record has
-         none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
+      /* the short election note names the figure because its column heading is hidden. Each figure is left off where
+         the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
       castText=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
-      fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
+      castShort=[e.informal!=null?e.informal.toFixed(1)+'% undecided':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
+      shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
     cells=ORDER.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
-    }).join('')+`<td class="basis">${readout(`<span class="basis-short">${fold.trimStart()}</span><span class="basis-long">${fold.trimStart()}</span>`)}</td>`;
+    }).join('')+`<td class="basis">${readout(`<span class="basis-short">${shortFold.trimStart()}</span><span class="basis-long">${fold.trimStart()}</span>`)}</td>`;
   }else{
     const v=e.tpp,lnp=v==null?null:Math.round((100-v)*10)/10;
     const pair=v==null?'<b style="--c:var(--mute)">–</b>':compact.matches?`<b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--lnp)">${num(lnp)}</b>`
