@@ -74,7 +74,7 @@ function ownershipKey(items) {
   const top = Math.round((1 - 2 * LO) * 100), low = Math.round(LO * 100);
   return `<div class="own-key"><svg class="own-key-tri" viewBox="0 0 ${W} ${(H0 + h + 18).toFixed(0)}" role="img" aria-label="Colour key: a triangle with Labor crimson at the top, the Coalition blue at bottom left and One Nation amber at bottom right, grey in the middle, with each issue placed in it">${cells}${dots}
     <text x="${V[0][0]}" y="${V[0][1] - 4}" text-anchor="middle" class="own-key-v">Labor</text><text x="${V[1][0] + 2}" y="${V[1][1] + 14}" text-anchor="start" class="own-key-v">Coalition</text><text x="${V[2][0] - 2}" y="${V[2][1] + 14}" text-anchor="end" class="own-key-v">One Nation</text></svg>
-    <p class="own-key-t">The colour is where an issue’s three shares sit in this triangle, its dots the eight issues. Grey is a three-way tie; a corner is one party on ${top}% and the others on ${low}%. Two parties level and ahead of the third give purple (Labor and the Coalition), green (the Coalition and One Nation) or vermilion (Labor and One Nation).</p></div>`;
+    <p class="own-key-t">Each tile’s colour is where its issue sits in this triangle. Grey is a three-way tie; a corner, one party on ${top}% and the others on ${low}%; purple, green and vermilion, two parties level and ahead of the third.</p></div>`;
 }
 function ownershipGreens(items) {
   const g = items.find(i => i.grnTop);

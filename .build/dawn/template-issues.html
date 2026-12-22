@@ -49,7 +49,7 @@
 /* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each coloured by where
    its three shares sit in a triangle (tri-colour.mjs); the panel takes what the heading, key and note leave */
 .own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:clamp(12px,2.2vh,24px) 0 12px;border-radius:4px;overflow:hidden}
-.own-tile{--h:clamp(82px,calc((100svh - 470px)/4),132px);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:4px;min-width:0;min-height:var(--h);margin:0;padding:9px 11px;border:0;border-radius:0;background:var(--tl);color:var(--tli);font:inherit;text-align:left;cursor:pointer;outline:none;transition:box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.own-tile{--h:clamp(76px,calc((100svh - 470px)/4),132px);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:4px;min-width:0;min-height:var(--h);margin:0;padding:9px 11px;border:0;border-radius:0;background:var(--tl);color:var(--tli);font:inherit;text-align:left;cursor:pointer;outline:none;transition:box-shadow .15s;-webkit-tap-highlight-color:transparent}
 .own-name{display:flex;align-items:baseline;gap:6px;font:400 clamp(15.5px,4.2vw,19px)/1.12 var(--serif);overflow-wrap:anywhere}
 .own-verdict{font:600 clamp(16.5px,4.6vw,21px)/1.08 var(--sans);letter-spacing:-.012em;font-variant-numeric:tabular-nums}
 .own-tile:not(.own-clear) .own-verdict{font-weight:400;font-style:italic;font-family:var(--serif);letter-spacing:0}
@@ -76,12 +76,12 @@
 .own-hist{color:var(--ink);text-underline-offset:3px}
 .own-close{font:inherit;font-size:14px;color:var(--ink2);background:none;border:1px solid var(--rule2);border-radius:99px;padding:5px 14px;cursor:pointer}
 .own-close:hover,.own-close:focus-visible{color:var(--ink);border-color:var(--ink2)}
-.own-key{display:grid;grid-template-columns:clamp(118px,34vw,150px) minmax(0,1fr);gap:12px;align-items:center;max-width:620px}
+.own-key{display:grid;grid-template-columns:clamp(110px,31vw,150px) minmax(0,1fr);gap:12px;align-items:center;max-width:620px}
 .own-key-tri{display:block;width:100%;height:auto;overflow:visible}
 .own-key-v{font:500 11px var(--sans);fill:var(--ink2)}
 .own-key-dot{fill:#fff;stroke:#000;stroke-width:1;transition:r .15s}
 .own-key-dot.on{r:5;stroke-width:1.6}
-.own-key-t{margin:0;font-size:12.5px;line-height:1.38;color:var(--mute);text-wrap:pretty}
+.own-key-t{margin:0;font-size:12px;line-height:1.36;color:var(--mute);text-wrap:pretty}
 #ownership .src .own-grn{display:inline-block;vertical-align:1px;margin-right:1px}
 @media(min-width:680px){
   .own-grid{grid-template-columns:repeat(4,minmax(0,1fr))}

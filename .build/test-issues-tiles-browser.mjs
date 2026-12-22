@@ -60,7 +60,8 @@ try {
           const spill = [...t.children].filter((c) => c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().bottom > r.bottom + 0.5).map((c) => c.className);
           return { id: t.dataset.issue, x: Math.round(r.left), y: Math.round(r.top - top), h: r.height, spill, contrast: ratio(cs.backgroundColor, cs.color), bg: cs.backgroundColor };
         });
-        const bottom = (sel) => sec.querySelector(sel).getBoundingClientRect().bottom - top;
+        /* a note over three lines shows its short form instead (caption-fit.js): measure whichever shows */
+        const bottom = (sel) => Math.max(...[...sec.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().bottom)) - top;
         return { tiles, grid: bottom(".own-grid"), key: bottom(".own-key"), src: bottom(".src"), vh: innerHeight, docW: document.documentElement.scrollWidth };
       });
       ok(m.tiles.length === 8, `${at}: eight issue tiles`);
