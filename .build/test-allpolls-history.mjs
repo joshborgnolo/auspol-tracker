@@ -759,14 +759,14 @@ try {
   assert.equal(await page.$eval("#issue-measure", (e) => e.textContent), "Issue ownership (point lead)", "issue ownership restores its established title");
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
   await page.$eval("#issue-mode", (b) => b.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share naming each issue as a priority, on the question and response basis the source published");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("undefined") && !(await page.$eval("#list", (e) => e.textContent)).includes("NaN"), "historical summaries never emit undefined or NaN");
   const openIssueRow = async (term, needle, mode = "ownership") => {
     await page.select("#cycle", term);
     await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
     await page.$eval("#tabs button[data-f=issues]", (b) => b.click());
-    const label = mode === "priorities" ? "Issue priorities" : "Issue ownership (point lead)";
+    const label = mode === "priorities" ? "Issue priorities (%)" : "Issue ownership (point lead)";
     if (await page.$eval("#issue-measure", (e) => e.textContent) !== label) await page.$eval("#issue-mode", (b) => b.click());
     await page.waitForFunction((wanted) => document.querySelector("#issue-measure").textContent === wanted, {}, label);
     if (process.env.AP_HISTORY_DEBUG) console.log("Historical issue selector", term, needle, await page.$$eval("tr.poll", (rows) => rows.map((r) => r.dataset.poll)));

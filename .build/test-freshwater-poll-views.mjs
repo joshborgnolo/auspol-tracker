@@ -71,7 +71,7 @@ try {
   });
   ok(historical.length === 17, `17 Freshwater waves carry ownership measurements`);
   await page.$eval("#issue-mode", button => button.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
   const priorityHistorical = await page.evaluate(() => {
     const rows = [...document.querySelectorAll("tr.poll")];
     return rows.filter((row) => row.dataset.poll.startsWith("2022|issues|freshwater|")).map((row) => row.dataset.poll);
@@ -103,7 +103,7 @@ try {
 
   await cycle("current");
   await page.$eval("#issue-mode", button => button.click());
-  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
+  await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
   const modernCounts = await page.evaluate(() => [...document.querySelectorAll("tr.poll")]
     .filter((row) => row.dataset.poll.startsWith("freshwater-")).map((row) => row.dataset.poll));
   ok(modernCounts.length === 5, "all five current Freshwater workbook waves have priority rows");

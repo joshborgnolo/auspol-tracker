@@ -73,8 +73,8 @@ try {
     assert.ok(!(await page.evaluate(() => document.body.innerText)).includes("The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level."), "the replaced caveat is absent");
     const ownershipRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
     await page.$eval("#issue-mode", button => button.click());
-    await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities");
-    assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share naming each issue as a priority, on the question and response basis the source published");
+    await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
+    assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
     const priorityRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
     assert(priorityRows.length > 0 && priorityRows.some(key => !ownershipRows.includes(key)), "issue priorities admits salience-only waves rather than only renaming ownership rows");
     const secPriorities = await page.$$eval('tr.poll[data-poll="sec-newgate-2026-11-23"]', rows => rows.map(row => row.textContent));
