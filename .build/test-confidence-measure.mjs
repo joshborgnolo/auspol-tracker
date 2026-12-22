@@ -23,8 +23,8 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new"
 const CONSUMER = ["ANZ–Roy Morgan", "Westpac–MI", "DemosAU"], BUSINESS = ["NAB", "Roy Morgan"];
 const NEUTRAL = { "ANZ–Roy Morgan": "100", "Westpac–MI": "100", DemosAU: "50", NAB: "0", "Roy Morgan": "100" };
 const SUBTITLE = {
-  consumer: "Households’ assessments of their current and expected financial circumstances and broader economic conditions, and their consequent willingness to spend (index)",
-  business: "Businesses’ assessments of their current and expected economic and trading conditions, particularly sales, profitability, and employment, and their consequent willingness to invest, hire, and expand (index)",
+  consumer: "Households’ assessments of their current and expected financial circumstances and broader economic conditions, and their consequent willingness to spend",
+  business: "Businesses’ assessments of their current and expected economic and trading conditions, particularly sales, profitability, and employment, and their consequent willingness to invest, hire, and expand",
 };
 try {
   const page = await browser.newPage(), errors = [];
@@ -50,7 +50,7 @@ try {
     assert.equal(layout.tag, "BUTTON", `${width}px: one measure switch, not a pill group`);
     assert.equal(layout.role, null, `${width}px: uses the voting-mode button semantics`);
     assert.equal(layout.className, "vote-flip", `${width}px: shares the voting-mode control class`);
-    assert.equal(layout.label, "Consumer confidence", `${width}px: opens on Consumer confidence`);
+    assert.equal(layout.label, "Consumer confidence (index)", `${width}px: opens on Consumer confidence`);
     assert.equal(layout.title, "Switch to business confidence", `${width}px: names where activation goes`);
     assert.equal(layout.glyph, "⇄", `${width}px: carries the same switch glyph`);
     assert.equal(layout.heading, "H2", `${width}px: sits in the measure heading`);
@@ -81,7 +81,7 @@ try {
     assert.equal(ledger.paragraphs.find((p) => p.startsWith("Conducted on")), "Conducted on 30 Nov–6 Dec from a sample of 1,019 (eff. undisclosed), published by ANZ–Roy Morgan on Tue 8 Dec.", `${width}px: the ledger's one conduct sentence carries the known window`);
     assert.ok(!ledger.paragraphs.some((p) => /^Fieldwork(?::| start:| end:)/.test(p) || p.includes("start not stated")), `${width}px: no redundant or contradictory fieldwork sentence follows it`);
     await page.click("#conf-pick");
-    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: the switch shows Business confidence after activation`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence (index)", `${width}px: the switch shows Business confidence after activation`);
     assert.equal(await page.$eval("#conf-pick", (e) => e.title), "Switch to consumer confidence", `${width}px: the next activation returns to Consumer confidence`);
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.business, `${width}px: uses the Business confidence subtitle`);
     const business = await check("business", BUSINESS);
@@ -89,10 +89,10 @@ try {
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 5);
     await check("business, 2022–25", BUSINESS);
-    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: term changes retain Business confidence`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence (index)", `${width}px: term changes retain Business confidence`);
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.business, `${width}px: term changes retain the Business confidence subtitle`);
     await page.click("#conf-pick");
-    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Consumer confidence", `${width}px: a second activation returns to Consumer confidence`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Consumer confidence (index)", `${width}px: a second activation returns to Consumer confidence`);
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.consumer, `${width}px: the Consumer confidence subtitle returns too`);
     await check("consumer, 2022–25", CONSUMER);
     console.log(`PASS: ${width}px — Confidence: voting-mode heading and active-measure subtitle`);
