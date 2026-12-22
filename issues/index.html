@@ -2119,17 +2119,17 @@ function initIssueCharts() {
 
 if (typeof document !== "undefined") initIssueCharts();
 
-/* a tile opens its issue's "Which gaps are real" triangle over the tiles; All issues or Escape goes back */
+/* a tile opens its issue's "Which gaps are real" triangle over the tiles; All issues, Escape or a tap outside goes back */
 {
   const stage=$('.own-stage'),gap=$('#own-gap');
   if(stage&&gap){
     const tiles=$$('.own-tile',stage),panes=$$('.own-gap-i',gap),under=[$('.own-grid',stage),$('.own-key',stage)].filter(Boolean);
     let open=null;
-    const close=()=>{
+    const close=(back=true)=>{
       if(!open)return;const was=open;open=null;
       was.setAttribute('aria-expanded','false');gap.hidden=true;
       for(const p of panes)p.hidden=true;for(const u of under)u.inert=false;
-      was.focus({preventScroll:true});
+      if(back)was.focus({preventScroll:true});
     };
     const show=tile=>{
       open=tile;tile.setAttribute('aria-expanded','true');
@@ -2139,8 +2139,14 @@ if (typeof document !== "undefined") initIssueCharts();
       gap.querySelector('.own-gap-i:not([hidden]) .own-close')?.focus({preventScroll:true});
     };
     for(const t of tiles)t.addEventListener('click',()=>show(t));
-    for(const b of $$('.own-close',gap))b.addEventListener('click',close);
+    for(const b of $$('.own-close',gap))b.addEventListener('click',()=>close());
     gap.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
+    /* a tap anywhere outside the open pane goes back too, without moving focus; the tap that opened it
+       lands on a tile, which the pane then covers, so it is never taken for one */
+    document.addEventListener('click',e=>{
+      if(!open||!e.target.isConnected||gap.contains(e.target)||e.target.closest('.own-tile'))return;
+      close(false);
+    });
     /* "How it has moved" opens the issue in the chart of best party over time */
     for(const a of $$('.own-hist',gap))a.addEventListener('click',()=>{
       const select=$('#ownership-history-issue');

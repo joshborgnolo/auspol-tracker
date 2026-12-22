@@ -82,7 +82,8 @@ try {
       }
     }
   }
-  const tap = (sel) => page.$eval(sel, (el) => el.click());
+  /* SVG elements have no click(): they get a bubbling click event instead */
+  const tap = (sel) => page.$eval(sel, (el) => typeof el.click === "function" ? el.click() : el.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   /* a tap opens the issue's triangle over the tiles and key, in their room: the section is no taller
      open than shut, and on a phone it still fits one screen. All issues or Escape goes back. */
   for (const theme of ["light", "dark"]) {
@@ -126,9 +127,24 @@ try {
   await tap('.own-tile[data-issue="health"]');
   await page.keyboard.press("Escape");
   ok(await page.$eval("#own-gap", (e) => e.hidden), "Escape goes back to the tiles");
+  /* a tap outside the open pane goes back; taps inside it, and the tap that opened it, don't */
+  await tap('.own-tile[data-issue="crime"]');
+  ok(!(await page.$eval("#own-gap", (e) => e.hidden)), "the tap that opens the pane leaves it open");
+  for (const sel of ['.own-gap-i[data-issue="crime"] .sig-tri', '.own-gap-i[data-issue="crime"] .sig-say', '.own-gap-i[data-issue="crime"] h3'])
+    { await tap(sel); ok(!(await page.$eval("#own-gap", (e) => e.hidden)), `a tap inside the pane (${sel.split(" ").pop()}) leaves it open`); }
+  for (const sel of ["#ownership-heading", "#ownership .src", "#ownership-history-heading"]) {
+    await tap('.own-tile[data-issue="crime"]');
+    await tap(sel);
+    ok(await page.$eval("#own-gap", (e) => e.hidden), `a tap outside the pane (${sel}) goes back to the tiles`);
+  }
+  await tap('.own-tile[data-issue="health"]');
+  const box = await page.$eval("#ownership-heading", (e) => { e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return { x: r.left + 10, y: r.top + r.height / 2 }; });
+  await page.mouse.click(box.x, box.y);
+  ok(await page.$eval("#own-gap", (e) => e.hidden), "a real click on the heading, outside the pane, goes back too");
   await tap('.own-tile[data-issue="immigration"]');
   await tap('.own-gap-i[data-issue="immigration"] .own-hist');
   ok(await page.$eval("#ownership-history-issue", (s) => s.value) === "immigration", "How it has moved opens Immigration in the best-party history");
+  ok(!(await page.$eval("#own-gap", (e) => e.hidden)), "and following that link, inside the pane, leaves it open");
   ok(!errors.length, `no page errors (${errors.join(" | ")})`);
 } finally {
   await browser.close();

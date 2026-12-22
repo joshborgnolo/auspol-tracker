@@ -34,7 +34,7 @@ on:
 
 # Read-only: races no writer and needs no write perms.
 # A new run waits for the one in progress rather than cancelling it: main takes
-# commits minutes apart, a run takes ~15, and cancelling meant no run finished
+# commits minutes apart, a run takes ~20, and cancelling meant no run finished
 # for hours (21 Dec 2026). GitHub keeps only the newest waiting run, so commits
 # in between are skipped but the latest is always tested.
 concurrency:
@@ -47,7 +47,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # A full run took 19m57s on 22 Dec 2026; 30 leaves room for the next suites.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
