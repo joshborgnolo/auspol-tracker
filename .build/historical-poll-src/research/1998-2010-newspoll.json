@@ -434,6 +434,24 @@
     },
     {
       "cycle": "2001",
+      "date": "1998-11-15",
+      "firm": "Newspoll",
+      "published": "1998-11-21",
+      "dateStart": null,
+      "sample": null,
+      "sourceNote": "The Canberra Times, 1998-11-21; native ProQuest source, with primary and explicitly published two-party values checked against the retained source before linking.",
+      "source": {
+        "articleId": "1012309911",
+        "title": "Monica And Clinton . . . Enough Already!",
+        "pdfLabel": "Self-hosted article PDF",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json",
+        "publication": "The Canberra Times",
+        "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "1999-01-17",
       "firm": "Newspoll",
       "published": "1999-01-19",
@@ -5632,23 +5650,6 @@
         "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-12_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F132CC43B16CDFF58"
-      }
-    },
-    {
-      "cycle": "2001",
-      "alternativeGroup": null,
-      "date": "1998-11-15",
-      "firm": "Newspoll",
-      "published": "1998-11-21",
-      "dateStart": null,
-      "sample": null,
-      "source": {
-        "url": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
-        "title": "ProQuest record",
-        "publisher": "The Canberra Times",
-        "kind": "proquest-licensed-record",
-        "privateOnly": true,
-        "note": "Publisher permission and non-redistribution text retained locally, no public PDF"
       }
     }
   ]

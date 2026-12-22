@@ -64,17 +64,49 @@ function monthNumber(name) {
   return index < 0 ? null : index + 1;
 }
 function finalizeExisting(row) {
+  if (row.proquestUrl && !row.receipt) {
+    const docId = new URL(row.proquestUrl).pathname.match(/^\/docview\/(\d+)\//)?.[1];
+    assert(docId, "ProQuest citation must identify its document");
+    const base = `data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_${row.published.value}_doc-${docId}`;
+    row = { ...row, pdf: `${base}.pdf`, text: `${base}.txt`, receipt: `${base}.receipt.json` };
+  }
   const receipt = readJson(row.receipt);
   const text = fs.readFileSync(path.join(ROOT, row.text), "utf8");
-  return {
-    kind: "newsbank",
+  const common = {
     end: row.fieldworkEnd.value,
-    docref: receipt.docref,
     receiptPath: row.receipt,
     pdfPath: row.pdf,
     textPath: row.text,
     file: path.join(ROOT, row.pdf),
     extracted: text,
+    existingReceipt: receipt,
+    sha: fileHash(path.join(ROOT, row.pdf)),
+  };
+  if (row.proquestUrl) {
+    assert.equal(receipt.kind, "proquest-original-pdf");
+    assert.equal(row.proquestUrl, receipt.proquestUrl);
+    assert.equal(common.sha, receipt.captureSha256, "ProQuest PDF is unchanged from the supplied capture");
+    assert.equal(hash(text), receipt.bodyTextSha256, "ProQuest text is unchanged from the supplied extraction");
+    assert.match(text, new RegExp(`^[ \\t]*Publication date:\\s+${MONTHS[Number(receipt.published.slice(5, 7)) - 1]} ${Number(receipt.published.slice(8, 10))}, ${receipt.published.slice(0, 4)}$`, "m"));
+    assert(text.includes(receipt.docId), "ProQuest document identity is printed in the export");
+    return {
+      ...common,
+      kind: "proquest",
+      docId: receipt.docId,
+      title: receipt.title,
+      published: receipt.published,
+      publishedSource: "printed-ProQuest",
+      sourcePublication: receipt.publication,
+      newsBankUrl: null,
+      proquestUrl: receipt.proquestUrl,
+      page: metaOf(text, "First page"),
+      author: receipt.author,
+    };
+  }
+  return {
+    ...common,
+    kind: "newsbank",
+    docref: receipt.docref,
     title: articleTitle(text) || receipt.title,
     publication: receipt.published,
     sourcePublication: publication(text),
@@ -83,8 +115,6 @@ function finalizeExisting(row) {
     section: metaOf(text, "Section"),
     edition: metaOf(text, "Edition"),
     author: metaOf(text, "Author"),
-    existingReceipt: receipt,
-    sha: fileHash(path.join(ROOT, row.pdf)),
   };
 }
 function finalizeSupplied(candidate) {
@@ -190,7 +220,7 @@ function numberWord(number) {
   if (number < 20) return UNIT_WORDS[number];
   if (number === 100) return "one hundred";
   const rest = number % 10;
-  return TENS_WORDS[number / 10 - 2] + (rest ? `-${UNIT_WORDS[rest]}` : "");
+  return TENS_WORDS[Math.floor(number / 10) - 2] + (rest ? `-${UNIT_WORDS[rest]}` : "");
 }
 export function printedFigure(text, field, expected) {
   const value = typeof expected === "number" ? String(expected) : expected;
@@ -298,8 +328,8 @@ export function reconcileArticle(article, wave) {
     ranges,
   };
 }
-export function collectSources({ privateRecord: privateRecordOverride } = {}) {
-  return integrateSources(readJson("data/polls.json"), privateRecordOverride);
+export function collectSources() {
+  return integrateSources(readJson("data/polls.json"));
 }
 
 export const FIELDWORK_CUTOFF = "2010-10-24";
@@ -320,25 +350,28 @@ function collectWaves(polls) {
   return map;
 }
 
-function integrateSources(polls, privateRecordOverride) {
+function integrateSources(polls) {
   const waves = collectWaves(polls);
   const allWaves = [...waves.values()];
   assert.equal(allWaves.length, 319);
   const collected = new Map();
   const originals = [];
   const manifest = readJson("data/newspoll-newsbank-1998-2010.json");
-  for (const row of manifest.waves) if (row.pdf) {
+  for (const row of manifest.waves) if (row.pdf || row.proquestUrl) {
     const item = finalizeExisting(row);
-    item.published = publicationDate(item.extracted);
-    item.publishedSource = "printed-NewsBank";
+    if (item.kind === "newsbank") {
+      item.published = publicationDate(item.extracted);
+      item.publishedSource = "printed-NewsBank";
+    }
     originals.push(item);
   }
+  const newsbankOriginals = originals.filter(row => row.kind === "newsbank");
   const supplied = csvObjects(path.join(DOWNLOADS, "newsbank-links.csv"));
   assert.equal(supplied.length, 33);
   const additions = supplied.map(row => ({ kind: "newsbank", end: row.fieldwork_end, csvPublished: row.published, docref: new URL(row.newsbank_link).searchParams.get("docref"), file: row.file }));
   additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
-  const previous = new Set(originals.map(row => row.docref));
-  assert.equal(originals.length + additions.filter(candidate => !previous.has(candidate.docref)).length, 313, "first import and reruns retain each document exactly once");
+  const previous = new Set(newsbankOriginals.map(row => row.docref));
+  assert.equal(newsbankOriginals.length + additions.filter(candidate => !previous.has(candidate.docref)).length, 313, "first import and reruns retain each document exactly once");
   for (const candidate of additions) {
     if (candidate.docref === "news/1196BE54E4365AF0") continue;
     const alreadyRetained = originals.find(row => row.docref === candidate.docref);
@@ -350,59 +383,8 @@ function integrateSources(polls, privateRecordOverride) {
     assert(!collected.has(item.end), `multiple candidates mapped onto ${item.end}`);
     collected.set(item.end, { ...item, ...reconcileArticle(item, wave) });
   }
-  const privateFile = path.resolve(ROOT, "../../../.matilda/proquest-recovery/work/records.json");
-  const privateRecord = privateRecordOverride === undefined
-    ? fs.existsSync(privateFile) ? JSON.parse(fs.readFileSync(privateFile, "utf8")).records["1998-11-15"] : null
-    : privateRecordOverride;
-  if (privateRecord) {
-    const wave = waves.get("1998-11-15");
-    collected.set("1998-11-15", {
-      kind: "proquest",
-      end: "1998-11-15",
-      docId: privateRecord.docId,
-      title: privateRecord.title,
-      sourcePublication: privateRecord.sourcePublication,
-      published: privateRecord.published.value,
-      newsBankUrl: null,
-      proquestUrl: "https://www.proquest.com/docview/" + privateRecord.docId + "/se-2?accountid=13902",
-      privatePdf: privateRecord.pdf,
-      noPublicPdf: true,
-      ...reconcileArticle({ extracted: proquestBodyText(privateRecord), published: "1998-11-21" }, wave),
-    });
-  } else {
-    const citation = manifest.waves.find(row => row.fieldworkEnd.value === "1998-11-15");
-    assert(citation?.noPublicPdf && citation.proquestUrl, "public ProQuest citation is required when private evidence is unavailable");
-    const published = citation.published.value;
-    assert(published && citation.title && citation.sourcePublication, "public ProQuest citation metadata is incomplete");
-    const docId = new URL(citation.proquestUrl).pathname.match(/^\/docview\/(\d+)\//)?.[1];
-    assert(docId, "public ProQuest citation URL has no document id");
-    collected.set("1998-11-15", {
-      kind: "proquest",
-      end: "1998-11-15",
-      docId,
-      title: citation.title,
-      sourcePublication: citation.sourcePublication,
-      published,
-      newsBankUrl: null,
-      proquestUrl: citation.proquestUrl,
-      noPublicPdf: true,
-      fields: { published, dateStart: null, date: null, sample: null },
-      sampleVariance: [],
-      primaries: {},
-      publishedTwoParty: {},
-      mismatches: [],
-      otherDates: [],
-      unresolvedDate: false,
-      allSampleCandidates: [],
-      ranges: [],
-    });
-  }
+  assert.deepEqual(collected.get("1998-11-15")?.fields.published, "1998-11-21", "the retained ProQuest export supplies its printed publication day");
+  assert.equal(collected.get("1998-11-15")?.kind, "proquest", "the ProQuest wave remains distinct from NewsBank");
   return { polls, collected, waves };
 }
-const proquestBodyText = record => {
-  const receipt = readJson(record.receipt);
-  const text = fs.existsSync(record.text) ? fs.readFileSync(record.text, "utf8") : textOf(record.pdf);
-  assert.equal(hash(text), receipt.bodyTextSha256, "private ProQuest text must match its retained digest");
-  return text;
-};
 export const finalIso = value => { assert(isoCheck(value), `invalid date ${value}`); return value; };

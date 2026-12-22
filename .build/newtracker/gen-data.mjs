@@ -11915,6 +11915,8 @@ const CYC_REPORT_LINKS = (() => {
           add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, retainer ? `https://auspoltracker.com/${retainer.pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
           const newsbank = p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
           if (newsbank) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, newsbank, "NewsBank record", p.source?.publisher);
+          const proquest = p.source?.proquestUrl || retainer?.proquestUrl;
+          if (proquest) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, proquest, "ProQuest record", p.source?.publisher);
         }
       }
     } catch {}

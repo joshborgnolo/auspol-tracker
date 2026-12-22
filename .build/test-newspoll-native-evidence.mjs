@@ -8,8 +8,8 @@ import {
 
 const content = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 const json = file => JSON.parse(content(file));
-const { collected, waves } = collectSources({ privateRecord: null });
-assert.equal(collected.size, 314, "all retained native sources and the one ProQuest citation");
+const { collected, waves } = collectSources();
+assert.equal(collected.size, 314, "all retained native sources, including the ProQuest article");
 assert.equal([...collected.values()].filter(article => article.kind === "newsbank").length, 313);
 assert.equal([...collected.values()].filter(article => article.kind === "proquest").length, 1);
 const unsupported = [...["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"].filter(end => !collected.has(end))];
@@ -47,20 +47,25 @@ assert.equal(retainedRange.fields.dateStart, "2001-10-05", "an exact retained Fr
 assert.equal(retainedRange.weekendStart, null, "a known longer fieldwork range is not rewritten to the two-day assumption");
 
 const proquestCitation = collected.get("1998-11-15");
-assert(proquestCitation, "the ProQuest-record wave retains its public citation without private evidence");
+assert(proquestCitation, "the ProQuest wave reads its retained article");
 assert.equal(proquestCitation.kind, "proquest");
 assert.equal(proquestCitation.title, "Monica And Clinton . . . Enough Already!");
 assert.equal(proquestCitation.sourcePublication, "The Canberra Times");
 assert.equal(proquestCitation.docId, "1012309911");
 assert.equal(proquestCitation.published, "1998-11-21");
 assert.equal(proquestCitation.fields.published, "1998-11-21");
-assert(proquestCitation.noPublicPdf, "the restricted ProQuest PDF is never made public");
+assert.equal(proquestCitation.pdfPath, "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
+assert.equal(proquestCitation.sha, "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3");
+assert.equal(proquestCitation.existingReceipt.kind, "proquest-original-pdf");
+assert(proquestCitation.extracted.includes("Publication date:               Nov 21, 1998"));
 assert.equal(proquestCitation.newsBankUrl, null, "a ProQuest record is not labelled NewsBank");
-assert(proquestCitation.proquestUrl.includes("1012309911"), "only the source record URL is public");
-assert.equal(proquestCitation.fields.dateStart, null, "no fieldwork start is invented from citation metadata");
-assert.equal(proquestCitation.fields.sample, null, "no sample is invented from citation metadata");
-assert.equal(Object.hasOwn(proquestCitation, "privatePdf"), false, "no local private PDF path enters the metadata fallback");
-assert.equal(Object.hasOwn(proquestCitation, "extracted"), false, "unexamined private text is not represented as extracted evidence");
+assert(proquestCitation.proquestUrl.includes("1012309911"), "the original ProQuest record remains linked");
+assert.equal(proquestCitation.fields.dateStart, null, "no fieldwork start is invented from publication metadata");
+assert.equal(proquestCitation.fields.sample, null, "no sample is invented from unrelated poll articles");
+assert.equal(proquestCitation.primaries.alp.printed, 40);
+assert.equal(proquestCitation.primaries.lnp.printed, 45);
+assert.equal(proquestCitation.primaries.onp.printed, 5);
+assert.equal(Object.hasOwn(proquestCitation, "privatePdf"), false, "only the retained public PDF path enters the source ledger");
 
 const approximate = collected.get("2007-10-21");
 assert.equal(approximate.fields.sample, null, "a rounded more-than count does not replace exact n");
@@ -86,13 +91,15 @@ const lineText = "Coalition primary support rose to 46 per cent, while Labor man
 assert.equal(printedFigure(lineText, "lnp", 46).printed, 46);
 assert.equal(printedFigure(lineText, "alp", 35).printed, 35);
 assert.equal(printedFigure(lineText, "alp", 42), null, "nearby counts never masquerade as the requested party figure");
+assert.equal(printedFigure("Forty-five per cent said they would vote for the Coalition.", "lnp", 45).printed, 45);
+assert.equal(printedFigure("Thirty-seven per cent chose Labor.", "alp", 37).printed, 37);
 const explicitPair = "Labor's two-party preferred support was 55 per cent, to the Coalition's 45 per cent.";
 assert.equal(printedTwoParty(explicitPair, { tpp_alp: 55, tpp_lnp: 45 }).alp.printed, 55);
 assert.equal(printedTwoParty(explicitPair, { tpp_lnp: 45 }).lnp.printed, 45);
 
 const audit = json(".build/historical-poll-src/newspoll-native-audit.json");
 assert.equal(audit.sourceCounts.newsbank, 313);
-assert.equal(audit.sourceCounts.proquestMetadataOnly, 1);
+assert.equal(audit.sourceCounts.proquest, 1);
 assert.equal(audit.sourceCounts.allDocuments, 314);
 assert.equal(audit.sourceCounts.fieldworkStarts, 265);
 assert.equal([...collected.values()].filter(article => article.weekendStart).length, 75, "only previously unknown starts can receive the two-day weekend inference");
@@ -114,7 +121,7 @@ assert.equal(ledger.candidates.length, 314);
 for (const candidate of ledger.candidates) {
   assert.equal(candidate.firm, "Newspoll");
   assert.equal(candidate.cycle, waves.get(candidate.date).cycle, `${candidate.date}: the ledger carries the exact cycle needed by the renderer`);
-  if (!candidate.source.receipt) assert.equal(candidate.source.kind, "proquest-licensed-record");
+  assert(candidate.source.receipt, `${candidate.date}: each evidence candidate has its retained receipt`);
 }
 const cycleSourceRef = content("polls/index.html").match(/"cycleSource":"\/(cycle-source\.[0-9a-f]+\.json)"/);
 assert(cycleSourceRef, "Dawn's polls page names its actual cycle payload");
@@ -128,23 +135,32 @@ assert.match(october2004.sourceNote, /No whole-sample size stated in this docume
 assert.equal(october2004.sampleUnreported, true, "the source's affirmative no-sample state survives into the table payload");
 assert.equal(october2004.sample, undefined, "the unreported marker never invents a sample");
 const emittedWithPdfs = emitted.filter(row => row.sources?.some(source => source.label === "Self-hosted article PDF"));
-assert.equal(emittedWithPdfs.length, 313, "all 313 public NewsBank PDFs reach the actual history payload");
+assert.equal(emittedWithPdfs.length, 314, "all 314 retained PDFs reach the actual history payload");
 for (const row of emittedWithPdfs) {
+  if (row.date === "1998-11-15") continue;
   const labels = row.sources.map(source => source.label);
   assert(labels.includes("NewsBank record"), `${row.date}: the matching NewsBank link reaches the payload`);
   assert.equal(new Set(row.sources.map(source => source.url)).size, row.sources.length, `${row.date}: source links are not duplicated`);
 }
-const emittedPrivate = emitted.find(row => row.date === "1998-11-15");
-assert(emittedPrivate.sources.some(source => source.label === "ProQuest record" && source.url.includes("1012309911")), "the licensed record is linked without its fulltext");
-assert(!emittedPrivate.sources.some(source => source.label === "Self-hosted article PDF"), "no ProQuest PDF is hosted");
+const emittedProquest = emitted.find(row => row.date === "1998-11-15");
+assert(emittedProquest.sources.some(source => source.label === "ProQuest record" && source.url.includes("1012309911")), "the original ProQuest record remains linked");
+const hostedProquest = emittedProquest.sources.find(source => source.label === "Self-hosted article PDF");
+assert.equal(hostedProquest?.url, "https://auspoltracker.com/data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
+assert.equal(new Set(emittedProquest.sources.map(source => source.url)).size, emittedProquest.sources.length);
 for (const date of unsupported) assert(!emitted.find(row => row.date === date)?.sources?.some(source => source.label === "Self-hosted article PDF"), `${date}: missing evidence is never given a placeholder PDF`);
 const manifest = json("data/newspoll-newsbank-1998-2010.json");
 assert.equal(manifest.waves.length, 318);
 assert.equal(manifest.counts.unresolved, 4);
-const privateManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1998-11-15");
-assert.equal(privateManifest.published.value, "1998-11-21");
-assert.equal(privateManifest.fieldworkStart.value, null);
-assert.equal(privateManifest.sample.value, null);
+const proquestManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1998-11-15");
+assert.equal(proquestManifest.published.value, "1998-11-21");
+assert.equal(proquestManifest.fieldworkStart.value, null);
+assert.equal(proquestManifest.sample.value, null);
+assert.equal(proquestManifest.pdf, proquestCitation.pdfPath);
+assert.equal(proquestManifest.text, proquestCitation.textPath);
+assert.equal(proquestManifest.receipt, proquestCitation.receiptPath);
+assert.equal(proquestManifest.pdfSha256, proquestCitation.sha);
+assert.equal(proquestManifest.proquestUrl, proquestCitation.proquestUrl);
+assert(!proquestManifest.noPublicPdf);
 for (const row of manifest.waves) {
   const sourced = !!(row.pdf || row.proquestUrl);
   assert.equal(!!row.published.value, sourced, `${row.fieldworkEnd.value}: every sourced article carries its own publication date`);
@@ -167,4 +183,4 @@ assert.equal(sampleManifest.published.value, "2010-08-21");
 assert.equal(sampleManifest.sample.value, 2507);
 const csv = content("data/newspoll-newsbank-1998-2010.csv").trimEnd().split("\n");
 assert.equal(csv.length, 319, "the manifest CSV has one header and all 318 waves");
-console.log("PASS: 318-wave identity, 314 source records, fieldwork and publication dates, primary and two-party figures, restricted-source privacy, and sample discrepancies preserved without false exact values");
+console.log("PASS: 318-wave identity, 314 retained sources with verified PDFs, publication dates and primary/two-party figures, with discrepancies preserved without false exact values");

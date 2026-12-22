@@ -4486,8 +4486,8 @@
   "firm": "Newspoll",
   "date": "1998-11-15",
   "published": "1998-11-21",
-  "noPublicPdf": true,
   "sourceArticle": "Monica And Clinton . . . Enough Already!, The Canberra Times, 1998-11-21",
-  "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902"
+  "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
+  "sourceReceipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json"
  }
 }

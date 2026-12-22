@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "proquest-original-pdf",
+  "title": "Monica And Clinton . . . Enough Already!",
+  "published": "1998-11-21",
+  "publication": "The Canberra Times",
+  "author": null,
+  "docId": "1012309911",
+  "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
+  "retrievedAt": "2026-12-22T04:41:16.942Z",
+  "captureSha256": "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3",
+  "pdf": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf",
+  "pdfSha256": "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3",
+  "bodyTextFile": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.txt",
+  "bodyTextSha256": "00d073168c2b5ffefd0660d482828aceccc8942a3f8fe5f32f6085cdcfe7107b",
+  "provenance": "User-supplied native ProQuest PDF, retained by user direction for self-hosting. Figure and publication metadata checked before import."
+}

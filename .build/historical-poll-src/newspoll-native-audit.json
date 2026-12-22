@@ -7,7 +7,7 @@
   },
   "sourceCounts": {
     "newsbank": 313,
-    "proquestMetadataOnly": 1,
+    "proquest": 1,
     "allDocuments": 314,
     "fieldworkStarts": 265,
     "printedSampleCounts": 12,
@@ -1418,6 +1418,64 @@
             "expected": 40,
             "printed": 40,
             "quote": "point lead over Kim Beazley in the choice of which leader would make the better prime minister, with 48 per cent to the Labor leader's 34 per cent. But in the past two weeks the Coalition's support, according to a Newspoll survey last weekend, had dropped back to the election level of 40 per cent. The ALP has climbed four percentage points, from 39 per c"
+          }
+        },
+        "publishedTwoParty": {}
+      },
+      "mismatches": []
+    },
+    {
+      "kind": "proquest",
+      "end": "1998-11-15",
+      "title": "Monica And Clinton . . . Enough Already!",
+      "sourcePublication": "The Canberra Times",
+      "publication": "1998-11-21",
+      "fields": {
+        "published": "1998-11-21",
+        "dateStart": null,
+        "dateStartSource": null,
+        "dateStartQuote": null,
+        "date": null,
+        "sample": null
+      },
+      "docId": "1012309911",
+      "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
+      "source": {
+        "receipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json",
+        "pdf": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf",
+        "sha256": "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3",
+        "publisher": "The Canberra Times",
+        "title": "Monica And Clinton . . . Enough Already!",
+        "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902"
+      },
+      "report": {
+        "sourceMetadata": {
+          "title": "Monica And Clinton . . . Enough Already!",
+          "published": "1998-11-21",
+          "publisher": "The Canberra Times"
+        },
+        "dates": {
+          "printed": false
+        },
+        "sample": null,
+        "quote": null,
+        "sourceNote": "The Canberra Times, 1998-11-21 Native ProQuest PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+        "verified": {
+          "lnp": {
+            "expected": 45,
+            "printed": 45,
+            "quote": "not be another federal election for ages, Newspoll asked people who they would vote for in a federal election for the House of Representatives if that election was held that day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One N"
+          },
+          "alp": {
+            "expected": 40,
+            "printed": 40,
+            "quote": "they would vote for in a federal election for the House of Representatives if that election was held that day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One Nation at the last election but only 5 per cent told Newspoll that th"
+          },
+          "onp": {
+            "expected": 5,
+            "printed": 5,
+            "quote": "day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One Nation at the last election but only 5 per cent told Newspoll that they could imagine voting for her in that day's imaginary election. This poll showed Mr Howard maintaining hi"
           }
         },
         "publishedTwoParty": {}
@@ -4138,6 +4196,11 @@
             "expected": 35,
             "printed": 35,
             "quote": "from office if an election had been held last weekend. Forty-eight per cent of voters said they would support the ALP, up from 43 per cent figure a fortnight earlier, while only 35 per cent said they supported the Liberal and National parties, down from 37 per cent. The 13-percentage-point gap represents the largest lead achieved by the Beazley-led Oppos"
+          },
+          "alp": {
+            "expected": 48,
+            "printed": 48,
+            "quote": "eral election.'' But Newspoll, conducted exclusively for The Australian, showed that the Coalition would have been swept from office if an election had been held last weekend. Forty-eight per cent of voters said they would support the ALP, up from 43 per cent figure a fortnight earlier, while only 35 per cent said they supported the Liberal and National"
           }
         },
         "publishedTwoParty": {}
@@ -5801,6 +5864,11 @@
         "sourceNote": "The Australian, 2002-03-27 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
         "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
         "verified": {
+          "lnp": {
+            "expected": 44,
+            "printed": 44,
+            "quote": "- a rating more than twice as strong as the ALP leader's 24 per cent. On the crucial voting intention issue, the latest survey says the Coalition is seven points ahead of Labor. Forty-four per cent of voters said they backed the Liberals and Nationals while just 37 per cent supported the ALP. In March, the figures were 43 per cent and 37 per cent respect"
+          },
           "alp": {
             "expected": 37,
             "printed": 37,
@@ -9701,6 +9769,11 @@
         "sourceNote": "The Australian, 2004-11-23 Native NewsBank PDF and record linked below. Recorded fieldwork start: 2004-11-19. No fieldwork end printed in this document. No whole-sample size stated in this document.",
         "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
         "verified": {
+          "lnp": {
+            "expected": 46,
+            "printed": 46,
+            "quote": "voters backing the incumbent -- compared with the ALP leader's rating of just 27per cent. Support for the Coalition remains at a level similar to its October 9 election result. Forty-six per cent of voters would give the Coalition their primary vote, compared with 38per cent for Labor, according to Newspoll. On a two-party preferred basis, the Governmen"
+          },
           "alp": {
             "expected": 38,
             "printed": 38,
@@ -18620,44 +18693,6 @@
             "quote": "allegiances have barely moved since the August 21 election delivered a hung parliament. A Newspoll conducted exclusively for The Australian over the weekend found Labor and the Coalition at 50 per cent each in two-party-preferred terms. The only big shift was a nine-percentage-point plunge in voter satisfaction with Tony Abbott -- from 48 per cent to 39"
           }
         }
-      },
-      "mismatches": []
-    },
-    {
-      "kind": "proquest",
-      "end": "1998-11-15",
-      "title": "Monica And Clinton . . . Enough Already!",
-      "sourcePublication": "The Canberra Times",
-      "publication": "1998-11-21",
-      "fields": {
-        "published": "1998-11-21",
-        "dateStart": null,
-        "dateStartSource": null,
-        "dateStartQuote": null,
-        "date": null,
-        "sample": null
-      },
-      "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
-      "noPublicPdf": true,
-      "source": {
-        "publisher": "The Canberra Times",
-        "title": "Monica And Clinton . . . Enough Already!"
-      },
-      "report": {
-        "sourceMetadata": {
-          "title": "Monica And Clinton . . . Enough Already!",
-          "published": "1998-11-21",
-          "publisher": "The Canberra Times"
-        },
-        "dates": {
-          "printed": false
-        },
-        "sample": null,
-        "quote": null,
-        "sourceNote": "The Canberra Times, 1998-11-21 Monica And Clinton . . . Enough Already! ProQuest record, not publicly self-hosted. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
-        "directFigures": "Metadata-only private source; figure check is performed locally, not into a public article-text store.",
-        "verified": null,
-        "publishedTwoParty": {}
       },
       "mismatches": []
     }

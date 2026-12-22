@@ -21,10 +21,11 @@ function receiptPath(article) {
   assert(pathValue, `${article.end}: source PDF has no registered receipt`);
   const relative = path.isAbsolute(pathValue) ? path.relative(ROOT, pathValue) : pathValue;
   const receipt = read(relative);
-  assert.equal(receipt.kind, "newsbank-original-pdf", `${article.end}: receipt must be a retained original PDF`);
-  assert.equal(receipt.docref, article.docref, `${article.end}: document identity mismatch`);
+  assert.equal(receipt.kind, `${article.kind}-original-pdf`, `${article.end}: receipt must be a retained original PDF`);
+  if (article.kind === "newsbank") assert.equal(receipt.docref, article.docref, `${article.end}: document identity mismatch`);
+  else assert.equal(receipt.docId, article.docId, `${article.end}: ProQuest document identity mismatch`);
   assert.equal(fileHash(path.join(ROOT, receipt.pdf)), receipt.pdfSha256, `${receipt.pdf}: source hash changed`);
-  assert(fs.existsSync(path.join(ROOT, receipt.bodyTextFile)), `${receipt.bodyTextFile}: extracted text missing`);
+  assert.equal(fileHash(path.join(ROOT, receipt.bodyTextFile)), receipt.bodyTextSha256, `${receipt.bodyTextFile}: extracted text hash changed`);
   return { data: receipt, path: relative };
 }
 function fileHash(file) {
@@ -45,30 +46,29 @@ function evidenceFor(row) {
   const n = preferredSample(article);
   return {
     cycle: row.cycle, firm: "Newspoll",
-    published: { value: published, source: article.kind === "proquest" ? "proquest" : "newsbank", quote: `Date: ${published}` },
+    published: { value: published, source: article.kind, quote: `Date: ${published}` },
     fieldworkStart: {
       value: article.fields.dateStart || previousStart,
       source: article.fields.dateStart ? article.fields.dateStartSource : previousStartSource,
       quote: article.fields.dateStart ? article.fields.dateStartQuote || null : null,
       ...(article.weekendStart ? { basis: article.weekendStart.basis } : {}),
     },
-    fieldworkEnd: { value: article.fields.date || row.fieldworkEnd.value, source: article.fields.date ? "newsbank" : "data/polls.json", quote: article.fields.date ? article.ranges.find(r => r.end === article.end)?.quote || article.weekendStart?.quote || null : null },
+    fieldworkEnd: { value: article.fields.date || row.fieldworkEnd.value, source: article.fields.date ? article.kind : "data/polls.json", quote: article.fields.date ? article.ranges.find(r => r.end === article.end)?.quote || article.weekendStart?.quote || null : null },
     sample: {
       value: n ?? previousSample,
-      source: n == null ? previousSampleSource : nativeSample === n ? (article.kind === "proquest" ? "proquest" : "newsbank") : historicalSample(article) === n ? "data/history-polls-2004-2025.json" : previousSampleSource,
-      quote: article.kind === "proquest" || n !== nativeSample ? null : article.fields.sample?.quote || null,
+      source: n == null ? previousSampleSource : nativeSample === n ? article.kind : historicalSample(article) === n ? "data/history-polls-2004-2025.json" : previousSampleSource,
+      quote: n !== nativeSample ? null : article.fields.sample?.quote || null,
     },
     status: "retrieved",
     title: article.title,
     sourcePublication: article.sourcePublication,
     docref: article.kind === "newsbank" ? article.docref : null,
     newsBankUrl: article.kind === "newsbank" ? docrefUrl(article.docref) : null,
-    ...(article.kind === "newsbank" ? {
-      pdf: receiptPath(article).data.pdf,
-      text: receiptPath(article).data.bodyTextFile,
-      receipt: receiptPath(article).path,
-      pdfSha256: receiptPath(article).data.pdfSha256,
-    } : { proquestUrl: article.proquestUrl, noPublicPdf: true, pdf: null, text: null, receipt: null, pdfSha256: null }),
+    ...(article.proquestUrl ? { proquestUrl: article.proquestUrl } : {}),
+    pdf: receiptPath(article).data.pdf,
+    text: receiptPath(article).data.bodyTextFile,
+    receipt: receiptPath(article).path,
+    pdfSha256: receiptPath(article).data.pdfSha256,
     conflicts: [],
     unresolvedReason: null,
   };
@@ -82,29 +82,20 @@ function complete(row) {
 function nativeCandidate(article) {
   const cycle = articles.waves.get(article.end)?.cycle;
   assert(cycle, `${article.end}: source-ledger entry requires its exact cycle`);
-  if (article.kind === "proquest") {
-    const quote = "Publisher permission and non-redistribution text retained locally, no public PDF";
-    return {
-      cycle, alternativeGroup: null,
-      date: article.end, firm: "Newspoll", published: article.published,
-      dateStart: null, sample: null,
-      source: { url: article.proquestUrl, title: "ProQuest record", publisher: article.sourcePublication, kind: "proquest-licensed-record", privateOnly: true, note: quote },
-    };
-  }
   const receipt = receiptPath(article);
   return {
     cycle, date: article.end, firm: "Newspoll",
     published: article.published, dateStart: article.fields.dateStart,
     sample: preferredSample(article),
-    sourceNote: `${article.sourcePublication}, ${article.published}; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.`,
+    sourceNote: `${article.sourcePublication}, ${article.published}; native ${article.kind === "proquest" ? "ProQuest" : "NewsBank"} source, with primary and explicitly published two-party values checked against the retained source before linking.`,
     source: {
-      articleId: article.docref,
+      articleId: article.kind === "newsbank" ? article.docref : article.docId,
       title: article.title,
       pdfLabel: "Self-hosted article PDF",
       publisher: article.sourcePublication,
       receipt: receipt.path,
       publication: article.sourcePublication,
-      newsBankUrl: docrefUrl(article.docref),
+      ...(article.kind === "newsbank" ? { newsBankUrl: docrefUrl(article.docref) } : { proquestUrl: article.proquestUrl }),
     },
   };
 }
@@ -145,17 +136,13 @@ function preferredSample(article) {
 }
 
 function fillRow(row, article, where) {
-  if (article.kind === "proquest") {
-    setOnlyMissing(row, "published", article.published, where);
-    return;
-  }
   const n = preferredSample(article);
   const note = nativeSourceNote(article);
   assert(note, `${where}: retained native source note required`);
   setOnlyMissing(row, "published", article.published, where);
   setOnlyMissing(row, "dateStart", article.fields.dateStart, where);
   setOnlyMissing(row, "sample", n, where);
-  if (!row.sourceNote || row.sourceNote.includes(". Printed fieldwork: ") || row.sourceNote.includes(" Native NewsBank PDF and record linked below.")) row.sourceNote = note;
+  if (article.kind === "proquest" || !row.sourceNote || row.sourceNote.includes(". Printed fieldwork: ") || row.sourceNote.includes(" Native NewsBank PDF and record linked below.")) row.sourceNote = note;
   if (n == null && note.includes("No whole-sample size stated in this document.")) row.sampleUnreported = true;
   else delete row.sampleUnreported;
 }
@@ -175,16 +162,17 @@ function applyCandidateMetadata() {
       ...(prior.dateStart || !article.fields.dateStart ? {} : { dateStart: article.fields.dateStart }),
       ...(prior.published || !article.published ? {} : { published: article.published }),
       ...(prior.sample || !preferredSample(article) ? {} : { sample: preferredSample(article) }),
-      ...(article.kind === "proquest" ? { noPublicPdf: true, sourceArticle: `${article.title}, ${article.sourcePublication}, ${article.published}`, proquestUrl: article.proquestUrl } : { sourceReceipt: receiptPath(article).path }),
+      sourceReceipt: receiptPath(article).path,
+      ...(article.proquestUrl ? { sourceArticle: `${article.title}, ${article.sourcePublication}, ${article.published}`, proquestUrl: article.proquestUrl } : {}),
       ...(article.fields.dateStart && !prior.fieldworkQuote ? { fieldworkQuote: article.ranges.find(r => r.end === article.end)?.quote || article.weekendStart?.quote || null } : {}),
     };
-    if (article.kind === "proquest") continue;
+    delete timings[timingKey].noPublicPdf;
     const record = history.polls.find(r => r.house === "Newspoll" && r.end === article.end);
     if (record) {
       setOnlyMissing(record, "start", article.fields.dateStart, `${record.house}|${record.end}`);
       setOnlyMissing(record, "published", article.published, `${record.house}|${record.end}`);
       setOnlyMissing(record, "n", preferredSample(article), `${record.house}|${record.end}`);
-      if (!record.sourceNote) record.sourceNote = `${article.title}, ${article.sourcePublication}, ${article.published}; native NewsBank evidence.`;
+      if (!record.sourceNote) record.sourceNote = `${article.title}, ${article.sourcePublication}, ${article.published}; native ${article.kind === "proquest" ? "ProQuest" : "NewsBank"} evidence.`;
     }
     for (const [field, value] of [["start", article.fields.dateStart], ["published", article.published], ["sample", preferredSample(article)]]) {
       if (value == null) continue;
@@ -204,7 +192,7 @@ const manifestInput = read("data/newspoll-newsbank-1998-2010.json");
 const manifest = {
   ...manifestInput,
   cutoff: CUTOFF,
-  scope: "National federal Newspoll waves with direct primary-source publication dates through 20 October 2010; a publication licence holds the ProQuest record private while its URL and verified metadata remain.",
+  scope: "National federal Newspoll waves with direct primary-source publication dates through 20 October 2010; the retained ProQuest PDF, extracted text and original record are all linked.",
   totalWaves: 318,
   waves: manifestInput.waves.map(row => {
     const candidate = evidenceFor(row);

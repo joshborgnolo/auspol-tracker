@@ -90,7 +90,7 @@ for (const row of records.filter(row => !row.existingReceipt && row.kind === "ne
 function sourceNote(row) {
   const parts = [`${row.sourcePublication}, ${row.published}`];
   if (!row.existingReceipt) parts.push(row.title);
-  parts.push(row.kind === "proquest" ? "ProQuest record, not publicly self-hosted." : "Native NewsBank PDF and record linked below.");
+  parts.push(`Native ${row.kind === "proquest" ? "ProQuest" : "NewsBank"} PDF and record linked below.`);
   if (row.fields.sample?.n) parts.push(`Printed sample: ${row.fields.sample.n.toLocaleString("en-AU")} respondents.`);
   if (row.fields.dateStart && row.fields.date) parts.push(`Printed fieldwork window: ${row.fields.dateStart}–${row.fields.date}.`);
   if (row.fields.dateStart && !row.fields.date) parts.push(`Recorded fieldwork start: ${row.fields.dateStart}. No fieldwork end printed in this document.`);
@@ -102,13 +102,14 @@ function report() {
   const privateOnly = row => ({ kind: row.kind, end: row.end, cycle: row.cycle, title: row.title, sourcePublication: row.sourcePublication, publication: row.published, fields: row.fields });
   return records.map(row => ({
     ...privateOnly(row),
-    ...(row.kind === "newsbank" ? { docref: row.docref, newsBankUrl: row.newsBankUrl } : { proquestUrl: row.proquestUrl, noPublicPdf: true }),
+    ...(row.kind === "newsbank" ? { docref: row.docref, newsBankUrl: row.newsBankUrl } : { docId: row.docId, proquestUrl: row.proquestUrl }),
     source: {
       ...(row.existingReceipt ? { receipt: row.receiptPath, pdf: row.pdfPath, sha256: row.sha } : {}),
       receipt: row.relativeReceipt || row.receiptPath,
       publisher: row.sourcePublication,
       title: row.title,
       ...(row.newsBankUrl ? { newsBankUrl: row.newsBankUrl } : {}),
+      ...(row.proquestUrl ? { proquestUrl: row.proquestUrl } : {}),
     },
     report: {
       sourceMetadata: {
@@ -121,10 +122,10 @@ function report() {
         printed: row.fields.date ? true : false,
       },
       sample: row.fields.sample?.n ?? null,
-      quote: row.kind === "proquest" ? null : row.fields.sample?.quote || null,
+      quote: row.fields.sample?.quote || null,
       sourceNote: sourceNote(row),
-      directFigures: row.kind === "proquest" ? "Metadata-only private source; figure check is performed locally, not into a public article-text store." : "Canonical primary figures and explicitly published two-party values checked exactly where present.",
-      verified: row.kind === "proquest" ? null : row.primaries,
+      directFigures: "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+      verified: row.primaries,
       publishedTwoParty: row.publishedTwoParty,
     },
     mismatches: row.mismatches,
@@ -136,7 +137,7 @@ const out = {
   scope: { from: "1998-01-01", publicationThrough: CUTOFF, excludedPublicationDate: "2010-10-26" },
   sourceCounts: {
     newsbank: records.filter(row => row.kind === "newsbank").length,
-    proquestMetadataOnly: records.filter(row => row.kind === "proquest").length,
+    proquest: records.filter(row => row.kind === "proquest").length,
     allDocuments: records.length,
     fieldworkStarts: records.filter(row => row.fields.dateStart).length,
     printedSampleCounts: records.filter(row => row.fields.sample).length,
