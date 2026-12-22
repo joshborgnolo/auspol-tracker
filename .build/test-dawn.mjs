@@ -1214,20 +1214,33 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     summer: /^Polls return after the summer break$/,
     none: /^No polls are scheduled$/,
   };
-  /* sweep the coming eleven weeks at four times of day, the clock as the page reads it (Sydney) */
-  const today = Date.UTC(...new Date().toISOString().slice(0, 10).split("-").map((v, i) => +v - (i === 1 ? 1 : 0)));
-  const seen = {};
-  for (let d = 0; d < 77; d++) for (const mins of [6 * 60, 12 * 60 + 30, 19 * 60, 22 * 60 + 30]) {
-    const proj = ctx.AP.nextPolls({ day: today + d * DAY, mins }, { horizonDays: 49, includeTracked: true });
-    const c = W.copy(proj, score);
-    assert.ok(RULE[c.kind] && RULE[c.kind].test(c.head), `head off its rule (${c.kind}): ${c.head}`);
-    assert.ok(!/next four weeks|own rhythm|slipping a week/.test(c.dek), "the dek omits the removed projection and accuracy summaries: " + c.dek);
-    assert.ok(!proj.rows.filter((r) => r.tracked).some((r) => c.lead.includes(r.pollster)), "no direction or issues survey is ever the next poll");
-    (seen[c.kind] ||= c.head);
-  }
+  /* sweep eleven weeks at four times of day, the clock as the page reads it (Sydney). Which heads a
+     sweep meets turns on the schedule and the day it starts: from 22 Dec 2026 the summer break left no
+     "due today" in reach, and the live schedule changes daily. So the reach is pinned: a snapshot of the
+     schedule (.build/fixtures/next-polls-2026-12-21.json) swept from 21 Dec 2026, when every head was
+     in reach. The live schedule is still swept from today, held to the same rules but not to any reach. */
+  const sweep = (D, start) => {
+    ctx.AP.D = { pollCadence: D.pollCadence, subCadence: D.subCadence };
+    const seen = {};
+    for (let d = 0; d < 77; d++) for (const mins of [6 * 60, 12 * 60 + 30, 19 * 60, 22 * 60 + 30]) {
+      const proj = ctx.AP.nextPolls({ day: start + d * DAY, mins }, { horizonDays: 49, includeTracked: true });
+      const c = W.copy(proj, score);
+      assert.ok(RULE[c.kind] && RULE[c.kind].test(c.head), `head off its rule (${c.kind}): ${c.head}`);
+      assert.ok(!/next four weeks|own rhythm|slipping a week/.test(c.dek), "the dek omits the removed projection and accuracy summaries: " + c.dek);
+      assert.ok(!proj.rows.filter((r) => r.tracked).some((r) => c.lead.includes(r.pollster)), "no direction or issues survey is ever the next poll");
+      (seen[c.kind] ||= c.head);
+    }
+    ctx.AP.D = { pollCadence: ND.pollCadence, subCadence: ND.subCadence };
+    return seen;
+  };
+  const PINNED = JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", "next-polls-2026-12-21.json"), "utf8"));
+  const today = Date.UTC(2026, 11, 21);
+  const seen = sweep(PINNED, today);
   n++;
-  for (const k of ["today", "next", "summer"]) ok(!!seen[k], `the sweep reaches the ${k} head (${Object.keys(seen).join(", ")})`);
-  ok(!!(seen.late || seen.notout), "the sweep reaches a slot passed with no poll on record");
+  for (const k of ["today", "next", "summer"]) ok(!!seen[k], `the pinned sweep reaches the ${k} head (${Object.keys(seen).join(", ")})`);
+  ok(!!(seen.late || seen.notout), "the pinned sweep reaches a slot passed with no poll on record");
+  const live = sweep(ND, Date.UTC(...new Date().toISOString().slice(0, 10).split("-").map((v, i) => +v - (i === 1 ? 1 : 0))));
+  ok(Object.keys(live).length > 0, `the live schedule's heads keep to their rules from today (${Object.keys(live).join(", ")})`);
   /* the branches no schedule this year need reach, on hand-built rows */
   const T = today, row = (o) => ({ ahead: 0, loose: false, overdue: false, missed: false, inDays: 0, release: T, spread: 0, winHalf: 0, opensIn: 0, closesIn: 0, cadence: 14, ...o });
   const C = (rows) => W.copy({ rows, t0: T, nowMs: T + 9 * 3600000 }, null);
