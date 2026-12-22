@@ -1262,12 +1262,12 @@ function sampleHit(term,p){
   return [p.n,p.se].some(x=>x!=null&&x!==''&&Number(x)===v)||(term.includes(',')?false:null);
 }
 function yearRangeOf(term){
-  const match=/^(\d{4})-(\d{2}|\d{4})$/.exec(term);
+  const match=/^(\d{4})-(\d{1,2}|\d{4})$/.exec(term);
   if(!match)return null;
   const lo=Number(match[1]);
   let hi=Number(match[2]);
-  /* a two-digit end rolls forward at a century boundary: 1998–04 = 1998–2004 */
-  if(match[2].length===2){hi=Number(match[1].slice(0,2)+match[2]);if(hi<lo)hi+=100}
+  /* one digit rolls forward within a decade, two within a century: 1998–4 = 1998–2004 */
+  if(match[2].length<=2){const digits=match[2].length;hi=Number(String(lo).slice(0,4-digits)+match[2]);if(hi<lo)hi+=10**digits}
   return {lo:String(lo),hi:String(hi)};
 }
 function yearRangeHit(term,p){

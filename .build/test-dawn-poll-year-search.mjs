@@ -20,6 +20,10 @@ assert.equal(searchMatch({ d: "2010-01-01" }, "2010-2013"), true, "the first day
 assert.equal(searchMatch({ d: "2013-12-31" }, "2010-2013"), true, "the last day of the range is included");
 assert.equal(searchMatch({ d: "2012-06-01" }, "2010-13"), true, "a two-digit end year expands within the century");
 assert.equal(searchMatch({ d: "2014-01-01" }, "2010-13"), false, "the shortened range keeps its end boundary");
+assert.equal(searchMatch({ d: "2004-12-31" }, "2004-5"), true, "a one-digit end year includes its starting year");
+assert.equal(searchMatch({ d: "2005-01-01" }, "2004-5"), true, "a one-digit end year expands to the following year");
+assert.equal(searchMatch({ d: "2006-01-01" }, "2004-5"), false, "a one-digit end year keeps its end boundary");
+assert.equal(searchMatch({ d: "2025-06-01" }, "2020-5"), true, "2020-5 expands to 2020-2025");
 assert.equal(searchMatch({ d: "2001-06-01" }, "1998-04"), true, "a shortened range can cross a century boundary");
 assert.equal(searchMatch({ d: "2005-01-01" }, "1998-04"), false, "a century-crossing shortened range still excludes later fieldwork");
 assert.equal(searchMatch({ d: "2009-12-31" }, "2010-2013"), false, "fieldwork before the range stays out");
@@ -57,19 +61,25 @@ const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => [
   ...(source.polls || []).filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })),
   ...(source.issues || []).filter((p) => p.family === "aes" && p.released).map((p) => ({ ...p, cycle: Number(cycle), date: p.released, dateStart: null, published: null })),
 ]);
+/* AES is already added from every issue store above, including the current one. */
+const livePrimary = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8")).polls.filter((p) => p.p && p.h !== "AES");
 function expectedRange(lo, hi, cycle = null) {
-  return primary.filter((p) => {
-    if (cycle != null && p.cycle !== cycle) return false;
-    const end = p.date || "", start = p.dateStart || end;
+  const rows = primary.filter((p) => cycle == null || p.cycle === cycle);
+  if (cycle == null) rows.push(...livePrimary);
+  return rows.filter((p) => {
+    const end = p.date || p.d || "", start = p.dateStart || p.start || p.fieldStart || end;
     const overlaps = (a, b) => a && b && a.slice(0, 4) <= hi && b.slice(0, 4) >= lo;
-    return overlaps(start, end) || overlaps(p.published, p.published);
+    return overlaps(start, end) || overlaps(p.published || p.pub, p.published || p.pub);
   }).length;
 }
 const expected2010 = expectedRange("2010", "2013", 2010);
 const expected2013 = expectedRange("2013", "2013", 2010);
 const expectedMultiTerm = expectedRange("1985", "1999");
+const expectedRecentMultiTerm = expectedRange("2020", "2025");
+const expectedOneDigit = expectedRange("2004", "2005", 2004);
 assert(expected2010 > 10 && expected2013 > 0 && expected2013 < expected2010, "the 2010–13 fixture has both full-range and single-year counts");
-assert(expectedMultiTerm > 100, "the arbitrary-range fixture covers a substantial multi-term archive");
+assert(expectedMultiTerm > 100 && expectedRecentMultiTerm > 100, "the arbitrary-range fixtures cover substantial multi-term archives");
+assert(expectedOneDigit > 10, "2004-5 has a single-term browser fixture");
 
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 assert(CHROME, "Set CHROME for the Dawn year-range browser regression");
@@ -100,7 +110,12 @@ try {
       await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 0 && document.querySelector("#list .empty"));
       return;
     }
-    await page.waitForFunction((n) => document.querySelectorAll("tr.poll").length === n && document.querySelector("#count").textContent.includes(" of "), {}, expected);
+    try {
+      await page.waitForFunction((n) => document.querySelectorAll("tr.poll").length === n && document.querySelector("#count").textContent.includes(" of "), {}, expected);
+    } catch (error) {
+      const state = await page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, count: document.querySelector("#count").textContent, rows: document.querySelectorAll("tr.poll").length }));
+      throw new Error(`${query}: expected ${expected} rows; got ${JSON.stringify(state)}`, { cause: error });
+    }
     assert.equal(await page.$$eval("tr.poll", (rows) => rows.length), expected, `${query} returns its exact date-derived row count`);
   };
 
@@ -126,8 +141,10 @@ try {
   const cycles = await page.$$eval("tr.poll", (rows) => [...new Set(rows.map((row) => row.dataset.poll.split("|")[0]))]);
   assert(cycles.includes("1984") && cycles.includes("1996") && cycles.length >= 5, "1985–1999 spans multiple parliamentary terms rather than looking up one term");
   await searchCount("2010-13", expected2010, "2010");
+  await searchCount("2020-5", expectedRecentMultiTerm, "all");
+  await searchCount("2004-5", expectedOneDigit, "2004");
   assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
-  console.log(`PASS: Dawn year-range search – 2010–13 (${expected2010}), 2013 (${expected2013}), and multi-term 1985–99 (${expectedMultiTerm})`);
+  console.log(`PASS: Dawn year-range search – 2010–13 (${expected2010}), 2013 (${expected2013}), multi-term 1985–99 (${expectedMultiTerm}), 2020-5 (${expectedRecentMultiTerm}), and 2004-5 (${expectedOneDigit})`);
 } finally {
   await browser.close();
   server.close();
