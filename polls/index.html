@@ -199,6 +199,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .tb th,.tb td{padding:3px 12px 3px 0;text-align:right;white-space:nowrap}
 .tb th:first-child,.tb td:first-child{text-align:left;font-weight:500;color:var(--ink2)}
 .tb thead th{font-weight:500;color:var(--mute);font-size:12.5px}
+.demo-cols .tb td:first-child{white-space:normal;min-width:7.5em}
 .demo-cols{display:grid;grid-template-columns:1fr;align-items:start;gap:20px}
 @media (min-width:700px){.demo-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-cols[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.demo-cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -897,7 +898,7 @@ function mapHistory(source,cycle){
         ...(p.sampleBases?{sampleBases:p.sampleBases}:{}),...(p.grp?{grp:p.grp}:{}),
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),
         ...(links.length?{links}:{}),iss:p,
-        historyNote:[p.historyNote||'Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[])].join(' '),cycle:cycleYear});
+        historyNote:[p.historyNote||'Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[]).filter(t=>!(p.batteries||[]).some(b=>b.responseOptions===t))].map(t=>String(t).trim()).filter(Boolean).map(t=>/[.!?”"]$/.test(t)?t:t+'.').join(' '),cycle:cycleYear});
     });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
@@ -2157,7 +2158,7 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
      as clearly ahead of the next only when the gap beats the widest margin the data allow (nobody picking both). */
   const byName={};for(const k of Object.keys(ABBR)){byName[ABBR[k].toLowerCase()]=k;if(NAME[k])byName[NAME[k].toLowerCase()]=k}
   const keys=options.map(o=>byName[String(o).toLowerCase().trim()]||(sourceResponseKey(o)!=='oth'?sourceResponseKey(o):undefined));
-  const NOT_A_CHOICE=/neither|unsure|none|don.?t know|refused|nothing|no one|undecided|not sure|no view|both|equal|other/i;
+  const NOT_A_CHOICE=/neither|unsure|none|don.?t know|refused|nothing|no one|undecided|not sure|no view|no difference|both|equal|other/i;
   /* who can be rated best: the named parties or people, not the unsure and none-of-these columns */
   const runs=options.map((o,i)=>keys[i]?keys[i]!=='oth':!NOT_A_CHOICE.test(o));
   const moeOf=(a,b)=>p?diffMoe(p,a,b):null;
@@ -2205,18 +2206,23 @@ function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHe
   return desktop+mobile;
 }
 /* one-row tables that share their columns (the AES prints a battery for each issue) read as one table of issues */
+const SLUG=/^[a-z0-9]+([-_][a-z0-9]+)+$/;
 function mergeSingleRows(batteries){
-  const key=b=>b.kind==='ownership'&&b.rows?.length===1&&Array.isArray(b.rows[0].shares)?JSON.stringify(b.responseOptions||[]):null;
+  const opts=b=>Array.isArray(b.responseOptions)?b.responseOptions:[];
+  const key=b=>b.rows?.length===1&&Array.isArray(b.rows[0].shares)&&opts(b).length?b.kind+'|'+JSON.stringify(opts(b)):null;
   const groups=new Map();for(const b of batteries){const k=key(b);if(k)groups.set(k,[...(groups.get(k)||[]),b])}
-  const out=[],done=new Set();
+  const out=[],done=new Set(),LINK=/^(on|of|in|for|to)$/i;
   for(const b of batteries){
     const k=key(b);if(!k||groups.get(k).length<2){out.push(b);continue}
     if(done.has(k))continue;done.add(k);
     const g=groups.get(k),words=g.map(x=>x.rows[0].issue.split(' '));
-    let n=0;while(words.every(w=>w[n]&&w[n]===words[0][n]))n++;
-    const on=words[0].indexOf('on'),cut=n>=2&&on>0&&on<n?on+1:0;
-    out.push({...g[0],question:undefined,title:cut?words[0].slice(0,on).join(' '):'',measure:(g.map(x=>x.measure).find(m=>m&&!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(m)))||g[0].measure,
-      rows:g.map((x,i)=>cut?{...x.rows[0],issue:words[i].slice(cut).join(' ').replace(/^./,c=>c.toUpperCase())}:x.rows[0])});
+    let pre=0;while(words.every(w=>w.length>pre+1&&w[pre]===words[0][pre]))pre++;
+    let suf=0;while(words.every(w=>w.length>pre+suf+1&&w[w.length-1-suf]===words[0][words[0].length-1-suf]))suf++;
+    const head=words[0].slice(0,pre),tail=suf?words[0].slice(words[0].length-suf):[];
+    const lead=[...head];while(lead.length&&LINK.test(lead[lead.length-1]))lead.pop();
+    const title=[...lead,...tail].join(' ');
+    out.push({...g[0],question:undefined,title,measure:(g.map(x=>x.measure).find(m=>m&&!SLUG.test(m)))||undefined,
+      rows:g.map((x,i)=>(pre||suf)?{...x.rows[0],issue:words[i].slice(pre,words[i].length-suf).join(' ').replace(/^./,c=>c.toUpperCase())}:x.rows[0])});
   }
   return out;
 }
@@ -2294,13 +2300,13 @@ function detail(p){
          show its canonical table once, not both forms. */
       if(iss.family==='resolve'&&battery.id==='best-party'&&ids.length)continue;
       const isPriority=issueBatteryIsPriority(battery),question=!isPriority&&battery.question&&battery.question!==battery.title?battery.question:null;
-      const notes=[...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))]
-        .filter(t=>t!==battery.title&&t!==battery.question&&!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(t));
-      if(isPriority?battery.question:question)notes.push(isPriority?'Question: '+battery.question:asked(question));
-      (isPriority?priorities:ownership).push({label:battery.title,keep:isPriority||!question,notes,table:issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});
+      const notes=[...new Set([battery.measure,typeof battery.responseOptions==='string'?battery.responseOptions:null,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))]
+        .filter(t=>t!==battery.title&&t!==battery.question&&!SLUG.test(t));
+      if(isPriority?battery.question&&battery.question!==battery.title:question)notes.push(isPriority?'Question: '+battery.question:asked(question));
+      (isPriority?priorities:ownership).push({label:battery.title,keep:isPriority||!question,notes,table:issueDetailTable(battery.rows,Array.isArray(battery.responseOptions)?battery.responseOptions:[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership'||['salience','ranks'].includes(battery.kind),p)});
     }
     const chunksHtml=chunks=>chunks.map(c=>(chunks.length>1&&c.label?'<h4>'+esc(c.label)+'</h4>':c.keep&&c.label?'<p class="il-q">'+esc(c.label)+'</p>':'')+c.notes.filter(Boolean).map(t=>'<p class="il-q">'+esc(t)+'</p>').join('')+c.table).join('');
-    const section=(heading,chunks)=>chunks.length?'<h3>'+heading+'</h3>'+chunksHtml(chunks):'';
+    const section=(heading,chunks)=>{if(!chunks.length)return '';const seen=new Set();return '<h3>'+heading+'</h3>'+chunksHtml(chunks).replace(/<p class="il-note">[^]*?<\/p>/g,m=>seen.has(m)?'':(seen.add(m),m))};
     const prioritiesHtml=section(issuePriorityHeading(p,'priorities'),priorities),ownershipHtml=section('Issue ownership (point lead)',ownership);
     /* the measure the facet is showing; the other is one tap away on the switch. A poll with nothing for it (opened from another facet) shows what it has */
     const [shown,other]=ISSUE_MODE==='priorities'?[prioritiesHtml,ownershipHtml]:[ownershipHtml,prioritiesHtml];
