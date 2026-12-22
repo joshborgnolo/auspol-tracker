@@ -30591,7 +30591,8 @@
         "onp": 3,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-01-20"
       },
       {
         "date": "1998-01-28",
@@ -30635,7 +30636,8 @@
         "onp": 4,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-02-03"
       },
       {
         "date": "1998-02-11",
@@ -30679,7 +30681,8 @@
         "onp": 3,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-02-17"
       },
       {
         "date": "1998-02-25",
@@ -30723,7 +30726,8 @@
         "onp": 3,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-03-05"
       },
       {
         "date": "1998-03-12",
@@ -30756,7 +30760,10 @@
         "onp": 2,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-03-17",
+        "dateStart": "1998-03-13",
+        "sourceNote": "War of words takes toll on leaders, The Australian, 1998-03-17. Printed fieldwork: ints, and the preferred prime minister poll also showed scarcely any movement in the relative ratings of the Prime Minister and Opposition Leader since late February. Newspoll's March 13-15 survey conducted exclusively for The Australian, shows the ALP has slipped 1 per cent to 44 per cent of voters, while the Liberal-National parties were steady on 40 per"
       },
       {
         "date": "1998-03-25",
@@ -30800,7 +30807,8 @@
         "onp": 4,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-03-31"
       },
       {
         "date": "1998-04-08",
@@ -30877,7 +30885,8 @@
         "onp": 4,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-04-21"
       },
       {
         "date": "1998-04-23",
@@ -30932,7 +30941,8 @@
         "onp": 4,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-05-05"
       },
       {
         "date": "1998-05-13",
@@ -30965,7 +30975,8 @@
         "onp": 4,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-05-19"
       },
       {
         "date": "1998-05-24",
@@ -31009,7 +31020,8 @@
         "onp": 7,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-06-02"
       },
       {
         "date": "1998-06-10",
@@ -31042,7 +31054,8 @@
         "onp": 11,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-06-16"
       },
       {
         "date": "1998-06-18",
@@ -31086,7 +31099,8 @@
         "onp": 13,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-06-30"
       },
       {
         "date": "1998-07-02",
@@ -31119,7 +31133,8 @@
         "onp": 11,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-07-14"
       },
       {
         "date": "1998-07-19",
@@ -31152,7 +31167,8 @@
         "onp": 12,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-07-28"
       },
       {
         "date": "1998-08-09",
@@ -31174,7 +31190,8 @@
         "onp": 11,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-08-11"
       },
       {
         "date": "1998-08-14",
@@ -31218,7 +31235,8 @@
         "onp": 7,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-08-18"
       },
       {
         "date": "1998-08-23",
@@ -31262,7 +31280,8 @@
         "onp": 10,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-09-01"
       },
       {
         "date": "1998-09-01",
@@ -31297,7 +31316,8 @@
         "onp": 7.5,
         "oth": 7.5,
         "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
+        "tpp_alp": 51.5,
+        "published": "1998-09-08"
       },
       {
         "date": "1998-09-09",
@@ -31342,7 +31362,8 @@
         "onp": 7,
         "oth": 5,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "1998-09-15"
       },
       {
         "date": "1998-09-16",
@@ -31387,7 +31408,8 @@
         "onp": 6,
         "oth": 7,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "1998-09-22"
       },
       {
         "date": "1998-09-23",
@@ -31443,7 +31465,8 @@
         "onp": 7,
         "oth": 6,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "1998-09-29"
       },
       {
         "date": "1998-09-29",
@@ -31502,7 +31525,8 @@
         "onp": 7,
         "oth": 7,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "1998-10-03"
       },
       {
         "date": "1998-10-01",
@@ -31559,7 +31583,8 @@
         "onp": 4,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-10-21"
       },
       {
         "date": "1998-11-01",
@@ -31581,7 +31606,8 @@
         "onp": 4,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-11-03"
       },
       {
         "date": "1998-11-15",
@@ -31680,7 +31706,8 @@
         "onp": 4,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-01-19"
       },
       {
         "date": "1999-01-31",
@@ -31702,7 +31729,8 @@
         "onp": 5,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-02-02"
       },
       {
         "date": "1999-02-14",
@@ -31724,7 +31752,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-02-16"
       },
       {
         "date": "1999-02-27",
@@ -31757,7 +31786,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-03-03"
       },
       {
         "date": "1999-03-14",
@@ -31779,7 +31809,8 @@
         "onp": 3,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-03-16"
       },
       {
         "date": "1999-03-28",
@@ -31801,7 +31832,8 @@
         "onp": 4,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-03-30"
       },
       {
         "date": "1999-04-11",
@@ -31834,7 +31866,9 @@
         "onp": 3,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-04-13",
+        "sample": 1155
       },
       {
         "date": "1999-04-25",
@@ -31856,7 +31890,8 @@
         "onp": 3,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-05-04"
       },
       {
         "date": "1999-05-09",
@@ -31889,7 +31924,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-05-18"
       },
       {
         "date": "1999-05-23",
@@ -31911,7 +31947,8 @@
         "onp": 3,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-06-01"
       },
       {
         "date": "1999-06-05",
@@ -31955,7 +31992,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-06-22"
       },
       {
         "date": "1999-07-04",
@@ -31977,7 +32015,8 @@
         "onp": 3,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-07-06"
       },
       {
         "date": "1999-07-18",
@@ -32010,7 +32049,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-07-20"
       },
       {
         "date": "1999-08-01",
@@ -32032,7 +32072,8 @@
         "onp": 3,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-08-04"
       },
       {
         "date": "1999-08-15",
@@ -32065,7 +32106,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-08-17"
       },
       {
         "date": "1999-08-22",
@@ -32098,7 +32140,8 @@
         "onp": 2,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-08-31"
       },
       {
         "date": "1999-09-12",
@@ -32120,7 +32163,10 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-09-14",
+        "dateStart": "1999-09-10",
+        "sourceNote": "Support for peacekeepers / East Timor: hope dawns, The Australian, 1999-09-14. Printed fieldwork: lmost independent of party allegiance, with virtually the same level of support coming from ALP voters as from those in the Coalition camp, according to a Newspoll survey taken on 10-12 September. And, while the issues now are different from those facing the former Hawke government in late 1990 and early 1991, the public's backing for Australian military i"
       },
       {
         "date": "1999-09-26",
@@ -32142,7 +32188,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-09-28"
       },
       {
         "date": "1999-10-10",
@@ -32175,7 +32222,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-10-12"
       },
       {
         "date": "1999-10-24",
@@ -32197,7 +32245,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-10-26"
       },
       {
         "date": "1999-11-07",
@@ -32219,7 +32268,8 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-11-09"
       },
       {
         "date": "1999-11-21",
@@ -32241,7 +32291,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-11-23"
       },
       {
         "date": "1999-12-05",
@@ -32274,7 +32325,8 @@
         "onp": 1,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-12-07"
       },
       {
         "date": "1999-12-19",
@@ -32296,7 +32348,8 @@
         "onp": 2,
         "oth": 6,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1999-12-21"
       },
       {
         "date": "2000-01-16",
@@ -32318,7 +32371,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-01-25"
       },
       {
         "date": "2000-01-30",
@@ -32340,7 +32394,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-02-08"
       },
       {
         "date": "2000-02-13",
@@ -32384,7 +32439,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-02-22"
       },
       {
         "date": "2000-02-27",
@@ -32406,7 +32462,8 @@
         "onp": 1,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-03-07"
       },
       {
         "date": "2000-03-12",
@@ -32428,7 +32485,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-03-21"
       },
       {
         "date": "2000-03-26",
@@ -32461,7 +32519,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-04-04"
       },
       {
         "date": "2000-04-09",
@@ -32483,7 +32542,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-04-18"
       },
       {
         "date": "2000-04-23",
@@ -32505,7 +32565,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-05-02"
       },
       {
         "date": "2000-05-07",
@@ -32527,7 +32588,10 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-05-16",
+        "dateStart": "2000-05-12",
+        "sourceNote": "Budget gives little cheer to voters: Newspoll, The Australian, 2000-05-16. Printed fieldwork: Labor's support varies little from week to week, while the latest polling figures continue to reveal that support for the Government fluctuates significantly. But, although the 12-14 May Newspoll -- conducted exclusively for The Australian -- reveals the May 9 Budget was less popular with voters than was the 1998 Budget, the Government is likely to be mil"
       },
       {
         "date": "2000-05-21",
@@ -32560,7 +32624,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-05-30"
       },
       {
         "date": "2000-06-04",
@@ -32593,7 +32658,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-06-20"
       },
       {
         "date": "2000-07-02",
@@ -32615,7 +32681,8 @@
         "onp": 1,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-07-04"
       },
       {
         "date": "2000-07-09",
@@ -32659,7 +32726,8 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-07-18"
       },
       {
         "date": "2000-07-30",
@@ -32714,7 +32782,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-08-15"
       },
       {
         "date": "2000-08-27",
@@ -32736,7 +32805,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-08-29"
       },
       {
         "date": "2000-09-10",
@@ -32758,7 +32828,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-09-12"
       },
       {
         "date": "2000-09-24",
@@ -32791,7 +32862,8 @@
         "onp": 2,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-09-26"
       },
       {
         "date": "2000-10-08",
@@ -32813,7 +32885,8 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-10-10"
       },
       {
         "date": "2000-10-22",
@@ -32835,7 +32908,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-10-24"
       },
       {
         "date": "2000-11-05",
@@ -32868,7 +32942,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-11-07"
       },
       {
         "date": "2000-11-19",
@@ -32890,7 +32965,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-11-21"
       },
       {
         "date": "2000-12-03",
@@ -32912,7 +32988,8 @@
         "onp": 2,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-12-05"
       },
       {
         "date": "2000-12-17",
@@ -32934,7 +33011,8 @@
         "onp": 2,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-12-19"
       },
       {
         "date": "2001-01-14",
@@ -32956,7 +33034,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-01-23"
       },
       {
         "date": "2001-01-28",
@@ -33000,7 +33079,10 @@
         "onp": 3,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-02-13",
+        "dateStart": "2001-02-09",
+        "sourceNote": "Coalition in fear of Hanson - `This is a wake-up call for all the major political parties' -- Pauline Hanson, The Australian, 2001-02-13. Printed fieldwork: porter, by voting One Nation and following their preference advice you're voting for Mr Beazley,'' he told Radio 2UE. The Australian Newspoll Primary vote Percentage support Feb 9-11 2001 Jan 19-21 2001 Coalition 39 44 ALP 47 42 Inside Richard Court says he was beaten by One Nation; Labor believes it won on Green preferences. But thankfully the"
       },
       {
         "date": "2001-02-25",
@@ -33022,7 +33104,8 @@
         "onp": 7,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-02-27"
       },
       {
         "date": "2001-03-11",
@@ -33055,7 +33138,8 @@
         "onp": 6,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-03-13"
       },
       {
         "date": "2001-03-25",
@@ -33077,7 +33161,8 @@
         "onp": 5,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-03-27"
       },
       {
         "date": "2001-04-08",
@@ -33110,7 +33195,8 @@
         "onp": 6,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-04-10"
       },
       {
         "date": "2001-04-22",
@@ -33132,7 +33218,8 @@
         "onp": 3,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-04-24"
       },
       {
         "date": "2001-05-06",
@@ -33165,7 +33252,8 @@
         "onp": 5,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-05-08"
       },
       {
         "date": "2001-05-20",
@@ -33187,7 +33275,10 @@
         "onp": 4,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-05-22",
+        "dateStart": "2001-05-18",
+        "sourceNote": "Handouts see voters swing to Coalition, The Australian, 2001-05-22. Printed fieldwork: nflate revenue forecasts by suggesting that all this year's revenue gains from the new compliance system will be repeated. NEWSPOLL Two-party preferred Percentage support: MAY 18 - 20 Coalition - 40 ALP - 41 MAY 4 - 6 Coalition - 35 ALP - 45 Caption Table Copyright, 2001, Nationwide News Pty Limited"
       },
       {
         "date": "2001-05-27",
@@ -33220,7 +33311,8 @@
         "onp": 6,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-05-29"
       },
       {
         "date": "2001-06-03",
@@ -33242,7 +33334,10 @@
         "onp": 4,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-06-05",
+        "dateStart": "2001-06-01",
+        "sourceNote": "Labor recovers winning lead, The Australian, 2001-06-05. Printed fieldwork: ction for the House of Representatives were held today, which of the following would you vote for? If 'uncommitted' to which of these do you have a leaning? Percentage support June 1-3 Liberal - 32. National - 5 Coalition - 37 ALP - 44 One Nation - 4 Democrats - 9 Greens - 2 Others - 4 BETTER PRIME MINISTER Question: Who do you think"
       },
       {
         "date": "2001-06-17",
@@ -33264,7 +33359,8 @@
         "onp": 4,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-06-19"
       },
       {
         "date": "2001-07-01",
@@ -33286,7 +33382,8 @@
         "onp": 4,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-07-03"
       },
       {
         "date": "2001-07-15",
@@ -33308,7 +33405,8 @@
         "onp": 4,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-07-17"
       },
       {
         "date": "2001-07-29",
@@ -33330,7 +33428,10 @@
         "onp": 4,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-07-31",
+        "dateStart": "2001-07-27",
+        "sourceNote": "Coalition takes the lead, The Australian, 2001-07-31. Printed fieldwork: for the House of Representatives were held today, which one of the following would you vote for? If 'uncommitted', to which of these do you have a leaning? Percentage support JULY 27-29* Coalition - 43 Liberal - 38 National - 5 ALP - 39 One Nation - 4 Democrats - 8 Greens** - 3 Others - 3 * 6% 'uncommitted' and 3% 'refused' excluded E"
       },
       {
         "date": "2001-08-12",
@@ -33363,7 +33464,8 @@
         "onp": 3,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-08-14"
       },
       {
         "date": "2001-08-26",
@@ -33385,7 +33487,8 @@
         "onp": 5,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-08-28"
       },
       {
         "date": "2001-09-02",
@@ -33418,7 +33521,8 @@
         "onp": 4,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-09-04"
       },
       {
         "date": "2001-09-09",
@@ -33440,7 +33544,8 @@
         "onp": 4,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-09-11"
       },
       {
         "date": "2001-09-16",
@@ -33519,7 +33624,8 @@
         "onp": 3,
         "oth": 9,
         "tpp_lnp": 56.5,
-        "tpp_alp": 43.5
+        "tpp_alp": 43.5,
+        "published": "2001-10-09"
       },
       {
         "date": "2001-10-10",
@@ -33552,7 +33658,8 @@
         "onp": 2,
         "oth": 6,
         "tpp_lnp": 55.5,
-        "tpp_alp": 44.5
+        "tpp_alp": 44.5,
+        "published": "2001-10-16"
       },
       {
         "date": "2001-10-21",
@@ -33585,7 +33692,8 @@
         "onp": 3,
         "oth": 8,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2001-10-23"
       },
       {
         "date": "2001-10-28",
@@ -33618,7 +33726,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2001-10-30"
       },
       {
         "date": "2001-11-04",
@@ -33640,7 +33749,8 @@
         "onp": 3,
         "oth": 10,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2001-11-06"
       },
       {
         "date": "2001-11-08",
@@ -33662,7 +33772,8 @@
         "onp": 3,
         "oth": 8.5,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2001-11-10"
       },
       {
         "date": "2001-11-10",
@@ -33686,7 +33797,8 @@
         "onp": 3,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-11-27"
       },
       {
         "date": "2001-12-16",
@@ -33697,7 +33809,8 @@
         "onp": 2,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2001-12-18"
       },
       {
         "date": "2002-01-13",
@@ -33719,7 +33832,8 @@
         "onp": 2,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-01-22"
       },
       {
         "date": "2002-01-27",
@@ -33752,7 +33866,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-02-12"
       },
       {
         "date": "2002-02-24",
@@ -33774,7 +33889,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-02-26"
       },
       {
         "date": "2002-03-10",
@@ -33796,7 +33912,8 @@
         "onp": 1,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-03-12"
       },
       {
         "date": "2002-03-24",
@@ -33818,7 +33935,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-03-27"
       },
       {
         "date": "2002-04-07",
@@ -33840,7 +33958,8 @@
         "onp": 1,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-04-09"
       },
       {
         "date": "2002-04-21",
@@ -33862,7 +33981,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-04-23"
       },
       {
         "date": "2002-05-05",
@@ -33884,7 +34004,8 @@
         "onp": 1,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-05-07"
       },
       {
         "date": "2002-05-19",
@@ -33906,7 +34027,8 @@
         "onp": 1,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-05-21"
       },
       {
         "date": "2002-06-02",
@@ -33928,7 +34050,8 @@
         "onp": 1,
         "oth": 16,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-06-04"
       },
       {
         "date": "2002-06-16",
@@ -33950,7 +34073,8 @@
         "onp": 1,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-06-25"
       },
       {
         "date": "2002-06-24",
@@ -33972,7 +34096,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-07-09"
       },
       {
         "date": "2002-07-14",
@@ -33994,7 +34119,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-07-23"
       },
       {
         "date": "2002-07-28",
@@ -34016,7 +34142,8 @@
         "onp": 1,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-08-06"
       },
       {
         "date": "2002-08-11",
@@ -34038,7 +34165,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-08-20"
       },
       {
         "date": "2002-08-25",
@@ -34060,7 +34188,10 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-09-03",
+        "dateStart": "2002-08-30",
+        "sourceNote": "Greens relish Democrat carcass, The Australian, 2002-09-03. Printed fieldwork: ty and establish their own five-member Senate bloc with Senator Lees. TABLE: NEWSPOLL - SEE IMAGE FOR DETAILS PRIMARY VOTE Percentage support----------Aug 16-18--------------Aug 30-Sept 1 Coalition-------------------------------44---------------------------41 ALP--------------------------------------38---------------------------41 Democrats------"
       },
       {
         "date": "2002-09-08",
@@ -34082,7 +34213,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-09-17"
       },
       {
         "date": "2002-09-22",
@@ -34104,7 +34236,8 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-10-01"
       },
       {
         "date": "2002-10-06",
@@ -34137,7 +34270,8 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-10-22"
       },
       {
         "date": "2002-11-03",
@@ -34159,7 +34293,8 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-11-05"
       },
       {
         "date": "2002-11-17",
@@ -34181,7 +34316,10 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2002-11-19",
+        "dateStart": "2002-11-15",
+        "sourceNote": "Howard now four times more popular than Costello, The Australian, 2002-11-19. Printed fieldwork: sm from the Government and warned that the Coalition's dominant position could change. Newspoll: Preferred Liberal leader July 1998 Howard: Total 45% Costello: Total 26% Nov 15-17 2002 Howard: Coalition supporters 84% Total 66% Costello: Coalition supporters 10% Total 16% Newspoll tables: Primary vote, Better prime minister, Howard's performa"
       },
       {
         "date": "2002-12-01",
@@ -34203,7 +34341,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2002-12-03"
       },
       {
         "date": "2002-12-15",
@@ -34225,7 +34364,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2002-12-17"
       },
       {
         "date": "2003-01-12",
@@ -34258,7 +34398,8 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2003-01-21"
       },
       {
         "date": "2003-01-26",
@@ -34280,7 +34421,8 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-02-04"
       },
       {
         "date": "2003-02-09",
@@ -34302,7 +34444,8 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-02-18"
       },
       {
         "date": "2003-02-23",
@@ -34324,7 +34467,10 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-03-04",
+        "dateStart": "2003-02-28",
+        "sourceNote": "Crean dissatisfaction at record high despite war, The Australian, 2003-03-04. Printed fieldwork: as opposition leader and Kim Beazley between 1996 and 2001 never had a gap of more than 13 percentage points. Opinion -- Page 11 Against military action without UN support Feb 28-Mar 2 ___ Jan 31- Feb 2 Percentage Total 71 ___ 76 Newspoll tables Page 2 Newspoll table not available in text-only format Caption Table Copyright, 2003, Nationwi"
       },
       {
         "date": "2003-03-09",
@@ -34357,7 +34503,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-03-18"
       },
       {
         "date": "2003-03-23",
@@ -34379,7 +34526,8 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2003-03-25"
       },
       {
         "date": "2003-03-30",
@@ -34390,7 +34538,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2003-04-01"
       },
       {
         "date": "2003-04-06",
@@ -34423,7 +34572,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "published": "2003-04-15"
       },
       {
         "date": "2003-04-20",
@@ -34467,7 +34617,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2003-05-06"
       },
       {
         "date": "2003-05-18",
@@ -34500,7 +34651,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2003-05-20"
       },
       {
         "date": "2003-06-01",
@@ -34522,7 +34674,10 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-06-03",
+        "dateStart": "2003-05-30",
+        "sourceNote": "Liberal slump no help to Crean, The Australian, 2003-06-03. Printed fieldwork: E FOR DETAILS NEWSPOLL Two-party preferred Percentage support - May 16-18 ___May 30 - June 1 Coalition - 54 - 51 ALP - 46 - 49 Best choice as G-G Percentage support - May 30 -June 1 Peter Cosgrove __ 34 Tim Fischer __ 13 Guy Green __ 12 Copyright, 2003, Nationwide News Pty Limited"
       },
       {
         "date": "2003-06-15",
@@ -34544,7 +34699,10 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2003-06-24",
+        "dateStart": "2003-06-20",
+        "sourceNote": "Crean lifts but landslide lurks, The Australian, 2003-06-24. Printed fieldwork: potential contender with Mr Beazley not running, rose from 3 to 5 per cent. TABLE: NEWSPOLL - SEE IMAGE FOR DETAILS CREAN'S PERFORMANCE PERCENTAGE SUPPORT MAY 30-JUN 1 -----JUN 20-22 SATISIFIED--------------------------------25-----------------------32 DISSATISIFIED--------------------------60-----------------------53 FULL TABLES PAGE 2 Copyri"
       },
       {
         "date": "2003-06-29",
@@ -34566,7 +34724,8 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2003-07-08"
       },
       {
         "date": "2003-07-20",
@@ -34577,7 +34736,8 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2003-07-22"
       },
       {
         "date": "2003-07-27",
@@ -34599,7 +34759,8 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2003-08-05"
       },
       {
         "date": "2003-08-10",
@@ -34632,7 +34793,8 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2003-08-19"
       },
       {
         "date": "2003-08-24",
@@ -34654,7 +34816,8 @@
         "onp": 2,
         "oth": 12,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-09-02"
       },
       {
         "date": "2003-09-07",
@@ -34676,7 +34839,8 @@
         "onp": 2,
         "oth": 14,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-09-17"
       },
       {
         "date": "2003-09-21",
@@ -34709,7 +34873,10 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2003-09-30",
+        "dateStart": "2003-09-26",
+        "sourceNote": "Labor climbs to 50-50 - HOWARD'S RESHUFFLE GAMBIT, The Australian, 2003-09-30. Printed fieldwork: ed meeting with him, Mr Swan said there would be no challenge against the Labor leader before Christmas. Two-party preferred Percentage support __ 2001 Election Nov 10 __ 2003 Sep 26-28 Coalition __ 51 __ 50 ALP __ 49 __ 50 Full tables - Page 6 Copyright, 2003, Nationwide News Pty Limited"
       },
       {
         "date": "2003-10-05",
@@ -34742,7 +34909,10 @@
         "onp": 1,
         "oth": 15,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2003-10-21",
+        "dateStart": "2003-10-17",
+        "sourceNote": "Labor in position to win next poll, The Australian, 2003-10-21. Printed fieldwork: ago, Mr Crean's satisfaction rating was up just one point to 27per cent, while his dissatisfaction rate was the same at 56 per cent. Two-party preferred Percentage support __ Oct 17-19 __ Sep 26-28 Coalition __ 50 __ 49 ALP __ 50 __ 51 Copyright, 2003, Nationwide News Pty Limited"
       },
       {
         "date": "2003-11-02",
@@ -34764,7 +34934,8 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2003-11-04"
       },
       {
         "date": "2003-11-16",
@@ -34786,7 +34957,8 @@
         "onp": 2,
         "oth": 15,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2003-11-18"
       },
       {
         "date": "2003-11-23",
@@ -34819,7 +34991,8 @@
         "onp": 2,
         "oth": 13,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2003-12-02"
       },
       {
         "date": "2003-12-07",
@@ -34852,7 +35025,8 @@
         "onp": 2,
         "oth": 9,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-12-09"
       },
       {
         "date": "2003-12-14",
@@ -34863,7 +35037,8 @@
         "onp": 1,
         "oth": 9,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2003-12-16"
       },
       {
         "date": "2003-12-21",
@@ -34896,7 +35071,10 @@
         "onp": 1,
         "oth": 13,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-01-20",
+        "dateStart": "2004-01-16",
+        "sourceNote": "Latham gamble still winning votes, The Australian, 2004-01-20. Printed fieldwork: ember. But Labor has failed to capitalise on this, with the Opposition's primary vote down 2 points to 39per cent. Newspoll Preferred PM Percentage support Dec 12-14 2003 __ Jan 16-18 2004 Howard __ 46 __ 50 Latham __ 31 __ 30 Full tables - Page 2 Copyright, 2004, Nationwide News Pty Limited"
       },
       {
         "date": "2004-01-25",
@@ -34929,7 +35107,8 @@
         "onp": 1,
         "oth": 11,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2004-02-10"
       },
       {
         "date": "2004-02-22",
@@ -34951,7 +35130,8 @@
         "onp": 1,
         "oth": 9,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-02-24"
       },
       {
         "date": "2004-02-29",
@@ -34984,7 +35164,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2004-03-09"
       },
       {
         "date": "2004-03-21",
@@ -35006,7 +35187,8 @@
         "onp": null,
         "oth": 7,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2004-03-23"
       },
       {
         "date": "2004-03-28",
@@ -35039,7 +35221,8 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2004-04-06"
       },
       {
         "date": "2004-04-18",
@@ -35061,7 +35244,8 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2004-04-20"
       },
       {
         "date": "2004-04-25",
@@ -35094,7 +35278,8 @@
         "onp": 1,
         "oth": 10,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2004-05-07"
       },
       {
         "date": "2004-05-16",
@@ -35116,7 +35301,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2004-05-18"
       },
       {
         "date": "2004-05-23",
@@ -35149,7 +35335,8 @@
         "onp": 1,
         "oth": 9,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2004-06-01"
       },
       {
         "date": "2004-06-13",
@@ -35182,7 +35369,8 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2004-06-22"
       },
       {
         "date": "2004-06-27",
@@ -35215,7 +35403,10 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2004-07-06",
+        "dateStart": "2004-07-02",
+        "sourceNote": "Leader back to where he started, The Australian, 2004-07-06. Printed fieldwork: Dennis Shanahan * Political editor; MATP Word Count: 405 Reading Level (Lexile): 1330, Grade Level(s): >12 NEWSPOLL SATISFACTION RATING Percentage support ... June 18-20 ... July 2-4 Latham ..................... 54 ............... 49 Howard ..................... 53 ............... 51 Full tables - Page 4 MARK Latham's leadership standing has dr"
       },
       {
         "date": "2004-07-11",
@@ -35248,7 +35439,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2004-07-20"
       },
       {
         "date": "2004-07-24",
@@ -35292,7 +35484,8 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-08-03"
       },
       {
         "date": "2004-08-08",
@@ -35347,7 +35540,8 @@
         "onp": 1,
         "oth": 12,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2004-08-17"
       },
       {
         "date": "2004-08-22",
@@ -35403,7 +35597,8 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2004-08-31"
       },
       {
         "date": "2004-09-05",
@@ -35436,7 +35631,8 @@
         "onp": null,
         "oth": 7,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-09-07"
       },
       {
         "date": "2004-09-12",
@@ -35458,7 +35654,9 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-09-14",
+        "sample": 1707
       },
       {
         "date": "2004-09-16",
@@ -35513,7 +35711,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 47.5,
-        "tpp_alp": 52.5
+        "tpp_alp": 52.5,
+        "published": "2004-09-21",
+        "dateStart": "2004-09-17",
+        "sample": 1674,
+        "sourceNote": "Latham in gear for run to victory, The Australian, 2004-09-21. Printed fieldwork: better prime minister fell from 50 to 47 per cent while Mr Latham's jumped from 33 to 37 per cent. NEWSPOLL - ELECTION 2004 PRIMARY VOTE PERCENTAGE SUPPORT ... SEP 10-12 ... SEP 17-19 Coalition ............................. 46 ................ 43 ALP .................................... 40 ............... 41 Full tables - Page 8 TABLE: NEWSPOLL"
       },
       {
         "date": "2004-09-22",
@@ -35557,7 +35759,8 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2004-09-28"
       },
       {
         "date": "2004-09-29",
@@ -35601,7 +35804,10 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
+        "tpp_alp": 49.5,
+        "published": "2004-10-05",
+        "dateStart": "2004-10-01",
+        "sourceNote": "ALP has fallen into `fatal zone', The Australian, 2004-10-05. Printed fieldwork: d there was just as much chance that they would change their mind and vote for the other party on Saturday. NEWSPOLL TWO-PARTY PREFERRED PERCENTAGE SUPPORT ... SEP 24-26 ... OCT 1-3 COALITION ......................... 48 ............... 50.5 ALP .................................... 52 ............... 49.5 FULL TABLES - PAGE 8 Copyright, 2004, N"
       },
       {
         "date": "2004-10-06",
@@ -35634,7 +35840,8 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2004-10-09"
       },
       {
         "date": "2004-10-08",
@@ -35691,7 +35898,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2004-11-23",
+        "sample": 1150
       },
       {
         "date": "2004-11-21",
@@ -35713,7 +35922,11 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "published": "2004-12-07",
+        "dateStart": "2004-12-03",
+        "sample": 1130,
+        "sourceNote": "Latham sinks to lowest support, The Australian, 2004-12-07. Printed fieldwork: Year''. ``I think people want to see that we've got the vision.'' Rudd the shrewd choice -- Phillip Adams, Page 13 BETTER PM Percentage support ... Oct 6-7 ... Nov 19-21 ... Dec 3-5 Howard ..................... 51 .......... 57 .............. 60 Latham ..................... 36 .......... 27 .............. 25 Full tables - Page 2 Copyright, 2004"
       },
       {
         "date": "2004-12-05",
@@ -35735,7 +35948,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2004-12-21",
+        "sample": 1132
       },
       {
         "date": "2004-12-19",
@@ -35779,7 +35994,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2005-01-25",
+        "sample": 1141
       },
       {
         "date": "2005-01-30",
@@ -35801,7 +36018,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2005-02-08",
+        "dateStart": "2005-02-04",
+        "sample": 1141,
+        "sourceNote": "Beazley factor fails to give Labor boost, The Australian, 2005-02-08. Printed fieldwork: ection. Addressing the Labor caucus yesterday, Mr Beazley appealed for party unity and greater ``collegiality''. NEWSPOLL PRIMARY VOTE Percentage support ... Jan 21-23 ... Feb 4-6 Coalition ................... 46 ............. 48 ALP ......................... 37 .............. 37 Full tables - Page 4 Copyright, 2005, Nationwide News Pty Limit"
       },
       {
         "date": "2005-02-13",
@@ -35834,7 +36055,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2005-02-22",
+        "sample": 1148
       },
       {
         "date": "2005-02-27",
@@ -35856,7 +36079,9 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2005-03-08",
+        "sample": 1129
       },
       {
         "date": "2005-03-06",
@@ -35900,7 +36125,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "published": "2005-03-22",
+        "dateStart": "2005-03-18",
+        "sample": 1156,
+        "sourceNote": "Beazley-led Labor loses ground, The Australian, 2005-03-22. Printed fieldwork: e ALP's primary vote has softened to just 36 per cent, lower than it recorded at the October 9 election, according to Newspoll. PRIMARY VOTE Percentage support ... Mar 4-6 ... Mar 18-20 Coalition ................... 45 .......... 47 ALP ......................... 37 ........... 36 Full tables - Page 2 Copyright, 2005, Nationwide News Pty Limited"
       },
       {
         "date": "2005-03-27",
@@ -35922,7 +36151,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-04-05",
+        "sample": 1145
       },
       {
         "date": "2005-04-10",
@@ -35955,7 +36186,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2005-04-19",
+        "dateStart": "2005-04-15",
+        "sample": 1155,
+        "sourceNote": "Broken promise dents PM's satisfaction rating, The Australian, 2005-04-19. Printed fieldwork: .................2004 .................................................2005 Percentage support ... election Oct 9 ... Feb 4-6 ... Feb 18-20 ... Mar 4-6 ... Mar 18-20 Apr 1-3 ... Apr 15-17* Liberal ...................... 40.8 ................. 44 .......... 43 .............. 41 ........... 43 ......................... 39 .... 41 Nationals .............."
       },
       {
         "date": "2005-04-24",
@@ -35977,7 +36212,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2005-05-03",
+        "sample": 1154
       },
       {
         "date": "2005-05-08",
@@ -36010,7 +36247,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2005-05-17",
+        "sample": 1130
       },
       {
         "date": "2005-05-15",
@@ -36032,7 +36271,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2005-05-31",
+        "dateStart": "2005-05-27",
+        "sample": 1122,
+        "sourceNote": "Bid to block tax cuts backfires on Beazley, The Australian, 2005-05-31. Printed fieldwork: ocedural vote that would allow tax cuts to be delivered on time. ``You can't put the cart before the horse,'' Mr Swan said. PRIMARY VOTE Percentage support ... May 13-15 ... May 27-29 Coalition ................... 45 ............... 47 Labor ....................... 40 ............... 37 Full tables - Page 2 Copyright, 2005, Nationwide News Pty"
       },
       {
         "date": "2005-05-29",
@@ -36076,7 +36319,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2005-06-21",
+        "sample": 1156
       },
       {
         "date": "2005-06-26",
@@ -36098,7 +36343,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2005-07-05",
+        "sample": 1147
       },
       {
         "date": "2005-07-03",
@@ -36131,7 +36378,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2005-07-19",
+        "dateStart": "2005-07-15",
+        "sample": 1140,
+        "sourceNote": "Beazley's support crashes, The Australian, 2005-07-19. Printed fieldwork: the Opposition remains competitive against the Government. Support for the Greens was softer, at 5 per cent. NEWSPOLL TWO-PARTY PREFERRED Percentage support ... Jul 1-3 ... Jul 15-17 Coalition ................... 50 ........ 51 Labor ....................... 50 ........ 49 BEAZLEY'S PERFORMANCE Satisfied .................. 39 ........ 33 Copy"
       },
       {
         "date": "2005-07-24",
@@ -36153,7 +36404,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-08-02",
+        "sample": 1149
       },
       {
         "date": "2005-07-31",
@@ -36186,7 +36439,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2005-08-16",
+        "sample": 1147
       },
       {
         "date": "2005-08-21",
@@ -36208,7 +36463,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-08-30",
+        "sample": 1147
       },
       {
         "date": "2005-08-28",
@@ -36241,7 +36498,9 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-09-13",
+        "sample": 1148
       },
       {
         "date": "2005-09-11",
@@ -36274,7 +36533,9 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2005-09-27",
+        "sample": 1155
       },
       {
         "date": "2005-09-25",
@@ -36307,7 +36568,11 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2005-10-11",
+        "dateStart": "2005-10-07",
+        "sample": 1152,
+        "sourceNote": "Beazley's rating worst since 1996, The Australian, 2005-10-11. Printed fieldwork: een dominated by the news of the latest Bali bombings. His satisfaction rating rose by three percentage points to 50per cent. NEWSPOLL Better PM Per cent ... Sep 23-25 ... Oct 7-9 Howard ..... 53 .............. 57 Beazley .... 26 .............. 23 Full tables - Page 2 Copyright, 2005, Nationwide News Pty Limited"
       },
       {
         "date": "2005-10-16",
@@ -36329,7 +36594,9 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2005-10-25",
+        "sample": 1143
       },
       {
         "date": "2005-10-23",
@@ -36362,7 +36629,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-11-08",
+        "sample": 1159
       },
       {
         "date": "2005-11-06",
@@ -36395,7 +36664,11 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2005-11-22",
+        "dateStart": "2005-11-18",
+        "sample": 1164,
+        "sourceNote": "IR puts Labor in front, The Australian, 2005-11-22. Printed fieldwork: poll shows Labor's primary vote at 42 per cent, its best result since August last year. Full report -- Page 2 NEWSPOLL Primary vote Percentage support ... Nov 4-6 2005 ... Nov 18-20 2005 Coalition ................... 41 .................. 39 Labor ....................... 39 ................... 42 Full tables - Page 2 Copyright, 2005, Nationwi"
       },
       {
         "date": "2005-11-20",
@@ -36428,7 +36701,11 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2005-12-06",
+        "dateStart": "2005-12-02",
+        "sample": 1149,
+        "sourceNote": "IR gives Beazley a boost, The Australian, 2005-12-06. Printed fieldwork: NEWSPOLL Primary vote+ AAA = Percentage support BBB = 2004 Election Oct 9 CCC = Sept 23-25 DDD = Oct 7-9 EEE = 2005 Oct 21-23 FFF = Nov 4-6 GGG = Nov 18-20 HHH = Dec 2-4 AAA .......... BBB ... CCC ... DDD ... EEE ... FFF ... GGG ... HHH Liberal ....... 40.8 .... 39 ...... 38 ...... 34 ....... 37 ..... 35 ....... 34 Nationals ... 5.9 ."
       },
       {
         "date": "2005-12-11",
@@ -36450,7 +36727,11 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2005-12-20",
+        "dateStart": "2005-12-16",
+        "sample": 1155,
+        "sourceNote": "PM back from workplace loss, The Australian, 2005-12-20. Printed fieldwork: t. It shows its claims of great productivity increases, great employment increases, are all lies,'' Mr Beazley said. NEWSPOLL PRIMARY VOTE Percentage support ... Dec 2-4 ... Dec 16-18 Coalition ................... 38 ........... 41 Labor ....................... 42 ........... 39 Full tables - Page 2 Copyright, 2005, Nationwide News Pty Limited"
       },
       {
         "date": "2005-12-18",
@@ -36483,7 +36764,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2006-01-17",
+        "sample": 1150
       },
       {
         "date": "2006-01-15",
@@ -36505,7 +36788,9 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "published": "2006-01-31",
+        "sample": 1148
       },
       {
         "date": "2006-01-29",
@@ -36549,7 +36834,9 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2006-02-14",
+        "sample": 1139
       },
       {
         "date": "2006-02-19",
@@ -36571,7 +36858,9 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2006-02-28",
+        "sample": 1164
       },
       {
         "date": "2006-02-26",
@@ -36604,7 +36893,11 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "2006-03-14",
+        "dateStart": "2006-03-10",
+        "sample": 1143,
+        "sourceNote": "ALP leader pledges to reform party after crisis talks with Crean - Beazley hits all-time low, The Australian, 2006-03-14. Printed fieldwork: leadership. That remains the case. It will not change.'' More reports -- Page 2 Steve Lewis -- Page 12 NEWSPOLL Two-party preferred Percentage support ... Feb 24-26 ... Mar 10-12 Coalition ................... 53 .............. 49 Labor ....................... 47 .............. 51 Better PM Percentage support ... Feb 24-26 ... Mar 10-12 Ho"
       },
       {
         "date": "2006-03-19",
@@ -36626,7 +36919,9 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2006-03-28",
+        "sample": 1164
       },
       {
         "date": "2006-03-26",
@@ -36659,7 +36954,11 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2006-04-11",
+        "dateStart": "2006-04-07",
+        "sample": 1144,
+        "sourceNote": "Howard's ratings slip on IR laws, The Australian, 2006-04-11. Printed fieldwork: Howard was struggling with the same level of support. The headline read: ``Why on earth does this man bother?'' NEWSPOLL IR changes Percentage support ... Dec 16-18 2005 ... Apr 7-9 2006 Good for economy ..... 38 ...................... 33 Good for jobs ............ 36 ...................... 32 Full tables p2 Copyright, 2006, Nationwide News Pty"
       },
       {
         "date": "2006-04-16",
@@ -36692,7 +36991,11 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2006-05-02",
+        "dateStart": "2006-04-28",
+        "sample": 1149,
+        "sourceNote": "Gillard, Rudd pip Beazley, The Australian, 2006-05-02. Printed fieldwork: o has an eight-point lead over Mr Beazley. More reports -- Page 4 Editorial -- Page 13 NEWSPOLL Labor leader AAA = Percantage support BBB = 2005 Jan 21-23 CCC = 2006 Apr 28-30 AAA ............... BBB ... CCC Julia Gillard ..... 18 ...... 32 Kevin Rudd ..... 24 ....... 28 Kim Beazley ... 41 ....... 24 Full tables - Page 4 Copyright,"
       },
       {
         "date": "2006-04-30",
@@ -36725,7 +37028,11 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2006-05-16",
+        "dateStart": "2006-05-12",
+        "sample": 1147,
+        "sourceNote": "Voters cool on budget tax cuts - Beazley satisfaction up in polling boost, The Australian, 2006-05-16. Printed fieldwork: in this place,'' the Treasurer said. ``The only departure I am thinking of now is my departure for the airport.'' Two-party preferred Percentage support ... Apr 28-30 2006 ... May 12-14 2006 Coalition ................... 51 ..................... 50 Labor ....................... 49 ...................... 50 Full tables More reports - Page 4 Opin"
       },
       {
         "date": "2006-05-14",
@@ -36758,7 +37065,11 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2006-05-30",
+        "dateStart": "2006-05-26",
+        "sample": 1147,
+        "sourceNote": "Howard at six-month low, The Australian, 2006-05-30. Printed fieldwork: Kim Beazley's job as Opposition Leader fell two points to 32 per cent. Full report -- Page 2 NEWSPOLL Primary vote AAA = Percentage support BBB = May 12-14 2006 CCC = May 26-28 2006 AAA ......... BBB ... CCC Coalition ... 50 ....... 48 Labor ........ 50 ...... 52 Full tables - Page 2 Copyright, 2006, Nationwide News Pty Limited"
       },
       {
         "date": "2006-05-28",
@@ -36802,7 +37113,10 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2006-06-20",
+        "dateStart": "2006-06-16",
+        "sourceNote": "Beazley's gamble puts Labor behind, The Australian, 2006-06-20. Printed fieldwork: ng was unchanged on 55 per cent and Mr Beazley's rose from 23 to 25 per cent. More reports -- Page 2 NEWSPOLL Two-party preferred Percentage support ... May 26-28 2006 ... June 16-18 2006 Coalition ................... 48 ....................... 51 Labor ....................... 52 ....................... 49 Full tables -- Page 2 Copyright, 2006"
       },
       {
         "date": "2006-06-25",
@@ -36824,7 +37138,9 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2006-07-04",
+        "sample": 1152
       },
       {
         "date": "2006-07-09",
@@ -36846,7 +37162,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2006-07-18",
+        "dateStart": "2006-07-14",
+        "sample": 1154,
+        "sourceNote": "Voters tell PM to stay, The Australian, 2006-07-18. Printed fieldwork: on -- Page 12 Editorial -- Page 13 NEWSPOLL Howard v Costello ....................................................2006.............. Percentage support ....... April ... July 14-16 Howard .............................. 62 ...... 66 Costello ............................. 24 ...... 20 Full tables - Page 2 - SEE IMAGE FOR FULL DETAILS Copyrigh"
       },
       {
         "date": "2006-07-16",
@@ -36868,7 +37188,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2006-08-01",
+        "sample": 1154
       },
       {
         "date": "2006-07-30",
@@ -36890,7 +37212,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2006-08-08",
+        "sample": 1151
       },
       {
         "date": "2006-08-13",
@@ -36901,7 +37225,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "2006-08-15",
+        "sample": 1154
       },
       {
         "date": "2006-08-13",
@@ -36923,7 +37249,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2006-08-29",
+        "dateStart": "2006-08-25",
+        "sample": 1142,
+        "sourceNote": "T3 row has ALP in front again, The Australian, 2006-08-29. Printed fieldwork: e past two weeks, from 47 per cent to 49 per cent. Dissatisfaction fell one point, to 42 per cent. Opinion -- Page14 Two-party preferred Percentage support ... Aug 11-13 ... Aug 25-27 Coalition ................... 51 .............. 49 Labor ....................... 49 ............... 51 Full tables - Page 2 --- Some table/s accompanying this art"
       },
       {
         "date": "2006-08-27",
@@ -36945,7 +37275,9 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2006-09-12",
+        "sample": 1141
       },
       {
         "date": "2006-09-10",
@@ -36967,7 +37299,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2006-09-26",
+        "sample": 1143
       },
       {
         "date": "2006-09-24",
@@ -37000,7 +37334,9 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2006-10-17",
+        "sample": 1140
       },
       {
         "date": "2006-10-22",
@@ -37022,7 +37358,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2006-10-31",
+        "sample": 1144
       },
       {
         "date": "2006-11-05",
@@ -37044,7 +37382,11 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "2006-11-14",
+        "dateStart": "2006-11-10",
+        "sample": 1152,
+        "sourceNote": "Scandals leave Howard unscathed by rising interest rates - State sleaze hits Beazley, The Australian, 2006-11-14. Printed fieldwork: nd in Victoria, Labor is racked by police corruption and branch-stacking claims. NEWSPOLL Primary vote ............................ 2006 Percentage support ... Oct 27-29 ... Nov 10-12 Coalition ..................... 42 .............. 41 Labor .......................... 41 .............. 37 Full tables - Page 6 More reports -- Pages 5,6 Editor"
       },
       {
         "date": "2006-11-19",
@@ -37066,7 +37408,11 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "2006-11-28",
+        "dateStart": "2006-11-24",
+        "sample": 1156,
+        "sourceNote": "Voters dumping Beazley for Rudd, The Australian, 2006-11-28. Printed fieldwork: t area was among those aged between 18 and 34; 30 per cent compared with 48 for the Rudd team. Dream team Best choice to lead the federal Labor Party? Percentage support ... Nov 24-26, 2006 Rudd/Gillard .............. 52 Beazley/Macklin ....... 27 Copyright, 2006, Nationwide News Pty Limited"
       },
       {
         "date": "2006-12-03",
@@ -37088,7 +37434,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2006-12-12",
+        "dateStart": "2006-12-08",
+        "sample": 1155,
+        "sourceNote": "Rudd puts Labor in front - New leader reclaims health, education from Coalition, The Australian, 2006-12-12. Printed fieldwork: l security, the Government's lead was reduced from 55 per cent to 25 per cent, to 49 per cent to 26 per cent. NEWSPOLL Primary vote Percentage support ... Nov 24-26 2006 ... Dec 8-10 2006 Coalition ................... 41 ...................... 39 Labor ....................... 39 ...................... 46 Education Percentage support ... Nov 10-"
       },
       {
         "date": "2006-12-10",
@@ -37132,7 +37482,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-01-23",
+        "dateStart": "2007-01-19",
+        "sample": 1152,
+        "sourceNote": "Rudd gains ground on Howard, The Australian, 2007-01-23. Printed fieldwork: imate change and water policy. Have your say on the Newspoll figures at www.theaustralian.com.au NEWSPOLL Two-party preferred Percentage support ... 2006 Dec 8-10 ... 2007 Jan 19-21 Coalition ..................... 45 ........................ 45 Labor ......................... 55 ........................ 55 Handling of Iraq war Total in favour"
       },
       {
         "date": "2007-01-28",
@@ -37154,7 +37508,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-02-06",
+        "dateStart": "2007-02-02",
+        "sample": 1168,
+        "sourceNote": "ALP in strongest position since '01, The Australian, 2007-02-06. Printed fieldwork: effectively started the election campaign, with intense policy work on climate change and water conservation. NEWSPOLL Primary vote Percentage support ... 2007 Jan 19-21 ... Feb 2-4 Coalition ................... 39 ..................... 38 Labor ....................... 44 ...................... 47 Two-party preferred Coalition ................."
       },
       {
         "date": "2007-02-04",
@@ -37187,7 +37545,9 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2007-02-20",
+        "sample": 1152
       },
       {
         "date": "2007-02-18",
@@ -37220,7 +37580,11 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 43,
-        "tpp_alp": 57
+        "tpp_alp": 57,
+        "published": "2007-03-06",
+        "dateStart": "2007-03-02",
+        "sample": 1156,
+        "sourceNote": "Labor's lead hits record high - Opposition surges 14 points ahead despite slip in Rudd's popularity, The Australian, 2007-03-06. Printed fieldwork: and integrity before the Australian people any day of the week,'' Ms Gillard said. NEWSPOLL Two-party preferred AAA = Percentage support BBB = 2007 Feb 16-18 CCC = 2007 Mar 2-4 AAA ......... BBB ... CCC Coalition ... 46 ....... 43 Labor ........ 54 ...... 57 Rudd's performance Satisfied ... 68 ....... 62 Copyright, 2007, Nationwide New"
       },
       {
         "date": "2007-03-04",
@@ -37264,7 +37628,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 39,
-        "tpp_alp": 61
+        "tpp_alp": 61,
+        "published": "2007-03-20",
+        "dateStart": "2007-03-16",
+        "sample": 1158,
+        "sourceNote": "Labor soars to 20-year high in polls, The Australian, 2007-03-20. Printed fieldwork: abor figure said of the Prime Minister. TABLE - NEWSPOLL Two-party preferred .......................................................2007 Percentage support ... Mar 2-4 ... Mar 16-18 Labor ..................................... 57 ........... 61 Coalition ................................ 43 .......... 39 Full tables - Page 2 TABLES: NEWSPOLL"
       },
       {
         "date": "2007-03-18",
@@ -37286,7 +37654,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 43,
-        "tpp_alp": 57
+        "tpp_alp": 57,
+        "published": "2007-04-03",
+        "sample": 1154
       },
       {
         "date": "2007-04-01",
@@ -37308,7 +37678,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 41,
-        "tpp_alp": 59
+        "tpp_alp": 59,
+        "published": "2007-04-17",
+        "dateStart": "2007-04-13",
+        "sample": 1164,
+        "sourceNote": "Sun keeps rising for Rudd, The Australian, 2007-04-17. Printed fieldwork: rating was unchanged on 66 per cent, dissatisfaction went from 14 to 16 per cent. NEWSPOLL Two-party preferred AAA = Percentage support BBB = 2007 Mar 30-Apr 1 CCC = 2007 Apr 13-15 AAA ......... BBB ... CCC Coalition ... 43 ....... 41 Labor ........ 57 ...... 59 Better PM Howard ..... 38 ...... 36 Rudd ........ 48 ....... 48 Full table"
       },
       {
         "date": "2007-04-15",
@@ -37352,7 +37726,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 43,
-        "tpp_alp": 57
+        "tpp_alp": 57,
+        "published": "2007-05-01",
+        "dateStart": "2007-04-27",
+        "sample": 1150,
+        "sourceNote": "Two-thirds want tax cut, The Australian, 2007-05-01. Printed fieldwork: etween 35 and 49, at 58 per cent, and women, at 55 per cent. More reports -- Page 6 Dennis Shanahan -- Page 6 Two-party preferred Percentage support ... Apr 13-15 2007 ... Apr 27-29 2007 Coalition ................... 41 ..................... 43 Labor ....................... 59 ...................... 57 Tax cuts Percentage support ... Apr 27-2"
       },
       {
         "date": "2007-04-29",
@@ -37385,7 +37763,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 41,
-        "tpp_alp": 59
+        "tpp_alp": 59,
+        "published": "2007-05-15",
+        "dateStart": "2007-05-11",
+        "sample": 1152,
+        "sourceNote": "Most popular budget on record, but no bounce, The Australian, 2007-05-15. Printed fieldwork: per cent; and the Higher Education Endowment Fund ranked fourth on 25 per cent. NEWSPOLL Two-party preferred AAA = Percentage support BBB = 2007 - Apr 27-29 CCC = 2007 - May 11-13 ... AAA ... BBB ... CCC Coalition ... 43 ....... 41 Labor ........ 57 ...... 59 Budget, good or bad for economy? Total good ... 60 Total bad ..... 12 How wou"
       },
       {
         "date": "2007-05-13",
@@ -37429,7 +37811,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 43,
-        "tpp_alp": 57
+        "tpp_alp": 57,
+        "published": "2007-05-22",
+        "sample": 1151
       },
       {
         "date": "2007-05-20",
@@ -37462,7 +37846,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 40,
-        "tpp_alp": 60
+        "tpp_alp": 60,
+        "published": "2007-05-29",
+        "dateStart": "2007-05-25",
+        "sample": 1159,
+        "sourceNote": "Still surging, but Rudd will warn his troops it can't last forever, The Australian, 2007-05-29. Printed fieldwork: as also singled out by the Coalition for the conduct of Labor's campaign against businesses for using AWAs. NEWSPOLL Two-party preferred Percentage support ... May 11-13 ... May 25-27 Coalition ........................... 41 ............... 40 Labor ............................... 59 ............... 60 Full tables - Page 2 TABLE: NEWSPOLL ---"
       },
       {
         "date": "2007-05-27",
@@ -37517,7 +37905,9 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-06-18",
+        "sample": 1164
       },
       {
         "date": "2007-06-17",
@@ -37561,7 +37951,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-07-10",
+        "dateStart": "2007-07-06",
+        "sample": 1168,
+        "sourceNote": "Howard checks Rudd's march - Labor holds election-winning lead but voters embrace indigenous plan, The Australian, 2007-07-10. Printed fieldwork: tello. At the time, Mr Howard told the Treasurer he intended to stay and contest this year's election. NEWSPOLL Two-party preferred Percentage support ... Jun 15-16 2007 ... July 6-8 2007 Coalition ................... 44 ..................... 44 Labor ....................... 56 ...................... 56 Preferred PM Howard ....................."
       },
       {
         "date": "2007-07-14",
@@ -37594,7 +37988,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-07-24",
+        "sample": 1152
       },
       {
         "date": "2007-07-29",
@@ -37627,7 +38023,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-08-07",
+        "dateStart": "2007-08-03",
+        "sample": 1157,
+        "sourceNote": "Haneef case wins approval but terror suspect delivers no bounce for Howard, The Australian, 2007-08-07. Printed fieldwork: n supporters (70 per cent), older voters (53 per cent) and men (50 per cent). TABLE: NEWSPOLL Two-party preferred...................2007 Percentage support ... July 20-22 ... Aug 3-5 Coalition ...................... 45 .............. 44 Labor .......................... 55 ............... 56 National security Howard ....................... 50 ..."
       },
       {
         "date": "2007-08-11",
@@ -37660,7 +38060,11 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-08-21",
+        "dateStart": "2007-08-17",
+        "sample": 1152,
+        "sourceNote": "Interest rate hike hurts Howard's economic credentials, The Australian, 2007-08-21. Printed fieldwork: ved less than 40 per cent support since 1996. NEWSPOLL Two-party preferred ........................................................ 2007 Percentage support ... Aug 3-5 ... Aug 17-19 Coalition ....................... 44 .............. 45 Labor ............................ 56 .............. 55 Handling the economy .............................."
       },
       {
         "date": "2007-08-26",
@@ -37693,7 +38097,9 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 41,
-        "tpp_alp": 59
+        "tpp_alp": 59,
+        "published": "2007-09-04",
+        "sample": 1147
       },
       {
         "date": "2007-09-02",
@@ -37737,7 +38143,11 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-09-18",
+        "dateStart": "2007-09-14",
+        "sample": 1124,
+        "sourceNote": "Howard gets back in the fight - Government defies leadership turmoil to narrow Labor lead, The Australian, 2007-09-18. Printed fieldwork: on TV last week where he finally managed to choke out that he is going to retire after the next election.'' Two-party preferred Percentage support ... Aug 31 - Sep 2 2007 ... Sep 14 - Sep 16 2007 Coalition ................... 41 ............................. 45 Labor ....................... 59 .............................. 55 Best leader Percen"
       },
       {
         "date": "2007-09-16",
@@ -37781,7 +38191,11 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-10-01",
+        "dateStart": "2007-09-28",
+        "sample": 1132,
+        "sourceNote": "Labor retains its lead, The Australian, 2007-10-01. Printed fieldwork: olds. NEWSPOLL Two-party preferred .........................................................................2007.......... ........... Percentage support ... Sep 14-16 ... Sep 28-30 Coalition ........................................ 45 .................. 44 Labor .............................................. 55 .................. 56 Full table"
       },
       {
         "date": "2007-09-30",
@@ -37836,7 +38250,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "2007-10-15",
+        "dateStart": "2007-10-12",
+        "sample": 1234,
+        "sourceNote": "Coalition still faces poll `annihilation', The Australian, 2007-10-15. Printed fieldwork: don't think the opinion polls are going to be what people vote on,'' Mr Downer told the Nine Network. NEWSPOLL Two-party preferred Percentage support ... Sep 28-30 2007 ... Oct 12-14 2007 Howard ..................... 44 ...................... 44 Rudd ........................ 56 ...................... 56 Percentage support Oct 12-14 2007 ... Sati"
       },
       {
         "date": "2007-10-14",
@@ -37891,7 +38309,11 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 42,
-        "tpp_alp": 58
+        "tpp_alp": 58,
+        "published": "2007-10-23",
+        "dateStart": "2007-10-19",
+        "sample": 1706,
+        "sourceNote": "Howard loses edge on economy - Voters extend Rudd's crushing lead in polls, The Australian, 2007-10-23. Printed fieldwork: ith Labor's 29 per cent. Election 2007 -- Pages 4-9 Opinion -- Page 16 Editorial -- Page 17 NEWSPOLL Two-party preferred Percentage support ... 2007 Oct 12-14 ... 2007 Oct 19-21 Coalition ................... 44 ...................... 42 Labor ....................... 56 ...................... 58 Best for the economy? Percentage support ..."
       },
       {
         "date": "2007-10-21",
@@ -37924,7 +38346,11 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2007-10-30",
+        "dateStart": "2007-10-26",
+        "sample": 1707,
+        "sourceNote": "Support for PM strongest since Rudd took over, The Australian, 2007-10-30. Printed fieldwork: just want to talk about the future,'' Mr Howard said. NEWSPOLL Primary vote ..................................................... 2007 Percentage support ... Oct 19-21 ... Oct 26-28 Coalition ................... 38 .............. 42 Labor ....................... 51 .............. 48 Two-party preferred Coalition ... 42 .... 46 Labor ........"
       },
       {
         "date": "2007-10-28",
@@ -37957,7 +38383,9 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "2007-11-06",
+        "sample": 1708
       },
       {
         "date": "2007-11-04",
@@ -38001,7 +38429,11 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-11-12",
+        "dateStart": "2007-11-09",
+        "sample": 1694,
+        "sourceNote": "Howard's final pitch to families - Rates hike dents PM's polling, The Australian, 2007-11-12. Printed fieldwork: going to wash with the Australian people.'' He said there would be no comparable spending from Labor. NEWSPOLL Two party preferred Percentage support ... Nov 2-4 2007 ... Nov 9-11 2007 Coalition ................... 47 .................. 45 Labor ....................... 53 ................... 55 Full tables -- Page 6 Copyright, 2007, Nationwi"
       },
       {
         "date": "2007-11-11",
@@ -38045,7 +38477,11 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "2007-11-20",
+        "dateStart": "2007-11-16",
+        "sample": 1696,
+        "sourceNote": "ALP takes winning lead into final week, The Australian, 2007-11-20. Printed fieldwork: ons, then it should not proceed,'' he said. NEWSPOLL Two-party preferred ..........................................................2007 Percentage support ... Nov 9-11 ... Nov 16-18 Coalition ........................ 45 ............ 46 Labor ............................ 55 ............ 54 Better PM Howard ... 40 ... 42 Rudd ...... 48 ... 46"
       },
       {
         "date": "2007-11-18",
@@ -38078,7 +38514,11 @@
         "onp": null,
         "oth": 6,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "2007-11-24",
+        "dateStart": "2007-11-20",
+        "sample": 2615,
+        "sourceNote": "Rudd faces late Howard surge - Tight contest as Western Australia leads last-minute swing back to Coalition, Weekend Australian, 2007-11-24. Printed fieldwork: federal election,'' he said. ELECTION 2007 NEWSPOLL Two-party preferred ........................................................2007 Percentage support ... Nov 16-18 ... Nov 20-22 Coalition ........................ 46 .............. 48 Labor .............................. 54 .............. 52 Best to handle the economy Howard .............."
       },
       {
         "date": "2007-11-22",
@@ -38228,7 +38668,9 @@
         "oth": 7,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2008/01/22/newspoll-58-42-2/"
+        "url": "https://www.pollbludger.net/2008/01/22/newspoll-58-42-2/",
+        "published": "2008-01-22",
+        "sample": 1152
       },
       {
         "date": "2008-01-24",
@@ -38330,7 +38772,9 @@
         "oth": 8,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/02/18/newspoll-57-43/"
+        "url": "https://www.pollbludger.net/2008/02/18/newspoll-57-43/",
+        "published": "2008-02-19",
+        "sample": 1140
       },
       {
         "date": "2008-02-24",
@@ -38376,7 +38820,11 @@
         "oth": 8,
         "tpp_lnp": 37,
         "tpp_alp": 63,
-        "url": "https://www.pollbludger.net/2008/03/03/newspoll-63-37/"
+        "url": "https://www.pollbludger.net/2008/03/03/newspoll-63-37/",
+        "published": "2008-03-04",
+        "dateStart": "2008-02-29",
+        "sample": 1120,
+        "sourceNote": "Nelson and Coalition at all-time low, The Australian, 2008-03-04. Printed fieldwork: 61per cent as preferred prime minister. NEWSPOLL Two-party preferred ............................................................2008 Percentage support ... Feb 15-17 ... Feb 29-Mar 2 Labor ....................... 57 .............. 63 Coalition ................... 43 .............. 37 Better PM ..............................................."
       },
       {
         "date": "2008-03-09",
@@ -38433,7 +38881,9 @@
         "oth": 7,
         "tpp_lnp": 41,
         "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2008/03/17/newspoll-59-41-2/"
+        "url": "https://www.pollbludger.net/2008/03/17/newspoll-59-41-2/",
+        "published": "2008-03-18",
+        "sample": 1144
       },
       {
         "date": "2008-03-23",
@@ -38502,7 +38952,11 @@
         "oth": 7,
         "tpp_lnp": 41,
         "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2008/04/08/newspoll-59-41-3/"
+        "url": "https://www.pollbludger.net/2008/04/08/newspoll-59-41-3/",
+        "published": "2008-04-08",
+        "dateStart": "2008-04-04",
+        "sample": 1145,
+        "sourceNote": "Win for Rudd in battle of the trips, The Australian, 2008-04-08. Printed fieldwork: fell one point to 10 per cent, while support for other parties remained unchanged on 7 per cent. NEWSPOLL Two-party preferred Percentage support ... 2008 Mar 14-16 ... 2008 Apr 4-6 Labor ....................... 59 ...................... 59 Coalition ................... 41 ...................... 41 Better PM Percentage support ... 2008 Mar 14-1"
       },
       {
         "date": "2008-04-10",
@@ -38571,7 +39025,11 @@
         "oth": 6,
         "tpp_lnp": 39,
         "tpp_alp": 61,
-        "url": "https://www.pollbludger.net/2008/04/21/newspoll-61-39/"
+        "url": "https://www.pollbludger.net/2008/04/21/newspoll-61-39/",
+        "published": "2008-04-22",
+        "dateStart": "2008-04-18",
+        "sample": 1144,
+        "sourceNote": "Costello leads Lib dream team, The Australian, 2008-04-22. Printed fieldwork: April 4 and April 6. The Coalition's primary vote stood at 34 per cent, down one point. For all Newspoll tables, go to theaustralian.com.au NEWSPOLL Better leadership team Apr 18-20, 2008 .................................................................. Coalition supporters Brendan Nelson as leader/ Julie Bishop as deputy leader ........ 26 Malc"
       },
       {
         "date": "2008-04-27",
@@ -38628,7 +39086,9 @@
         "oth": 7,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/05/05/newspoll-57-43-2/"
+        "url": "https://www.pollbludger.net/2008/05/05/newspoll-57-43-2/",
+        "published": "2008-05-06",
+        "sample": 1131
       },
       {
         "date": "2008-05-11",
@@ -38705,7 +39165,11 @@
         "oth": 7,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/05/19/newspoll-57-43-3/"
+        "url": "https://www.pollbludger.net/2008/05/19/newspoll-57-43-3/",
+        "published": "2008-05-20",
+        "dateStart": "2008-05-16",
+        "sample": 1141,
+        "sourceNote": "Fears flatten budget bounce, The Australian, 2008-05-20. Printed fieldwork: and provided no tax cuts, Mr Swan's first effort was not seen as an inflation-fighting budget. Opinion -- Page 12 Two-party preferred Percentage support ... May 2-4 2008 ... May 16-18 2008 Labor ....................... 57 .................... 57 Coalition ................... 43 ................... 43 Performance Rudd as Prime Minister Satisfi"
       },
       {
         "date": "2008-05-25",
@@ -38763,7 +39227,9 @@
         "oth": 7,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/06/02/newspoll-before-the-game/"
+        "url": "https://www.pollbludger.net/2008/06/02/newspoll-before-the-game/",
+        "published": "2008-06-03",
+        "sample": 1140
       },
       {
         "date": "2008-06-08",
@@ -38839,7 +39305,11 @@
         "oth": 9,
         "tpp_lnp": 41,
         "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2008/06/16/newspoll-59-41-4/"
+        "url": "https://www.pollbludger.net/2008/06/16/newspoll-59-41-4/",
+        "published": "2008-06-17",
+        "dateStart": "2008-06-13",
+        "sample": 1144,
+        "sourceNote": "Coalition slips back as Nelson blows fuel edge, The Australian, 2008-06-17. Printed fieldwork: me minister has recovered from a record low of 9 per cent before the budget. NEWSPOLL Two-party preferred........................2008 Percentage support ... May 30-Jun 1 ... Jun 13-15 Labor ....................... 57 ................... 59 Coalition ................... 43 ................... 41 Better PM Rudd ........................ 66 ......."
       },
       {
         "date": "2008-06-22",
@@ -38887,7 +39357,11 @@
         "oth": 7,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/06/30/newspoll-55-45-4/"
+        "url": "https://www.pollbludger.net/2008/06/30/newspoll-55-45-4/",
+        "published": "2008-07-01",
+        "dateStart": "2008-06-27",
+        "sample": 1137,
+        "sourceNote": "Voters will wear tax on carbon, The Australian, 2008-07-01. Printed fieldwork: tion because there was a risk an ETS could ``add a new tax to petrol of 10c, 20c or 30c a litre'' to petrol. NEWSPOLL Two-party preferred Percentage support ... Jun 13-15 ... Jun 27-29 Labor ............................ 59 .............. 55 Coalition ........................ 41 ............. 45 Do you support an emissions trading scheme? Yes ."
       },
       {
         "date": "2008-07-06",
@@ -38947,7 +39421,11 @@
         "oth": 8,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/07/15/newspoll-55-45-5/"
+        "url": "https://www.pollbludger.net/2008/07/15/newspoll-55-45-5/",
+        "published": "2008-07-15",
+        "dateStart": "2008-07-11",
+        "sample": 1137,
+        "sourceNote": "Rudd's support remains solid, The Australian, 2008-07-15. Printed fieldwork: archives, go to www.theaustralian.com.au ----- NEWSPOLL ----- Two-party preferred ............................................... 2008 Percentage support ... Jun 27-29 ... Jul 11-13 Labor ....................... 55 .............. 55 Coalition ................... 45 ............. 45 Better PM ............................................... 200"
       },
       {
         "firm": "ACNielsen",
@@ -39012,7 +39490,11 @@
         "oth": 6,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/07/28/newspoll-57-43-4/"
+        "url": "https://www.pollbludger.net/2008/07/28/newspoll-57-43-4/",
+        "published": "2008-07-29",
+        "dateStart": "2008-07-25",
+        "sample": 1146,
+        "sourceNote": "Voters want Costello as leader, The Australian, 2008-07-29. Printed fieldwork: gerous climate change, and not dealing with it, has a very substantial cost,'' Mr Swan said. Comment -- Page 4 Best to lead Liberals Percentage support ... 2007 Apr ... 2008 Jul 25-27 Costello .................... 23 ............ 41 Turnbull .................... 25 ............. 24 Nelson ..................... 15 ............. 18 Full tables -"
       },
       {
         "date": "2008-08-03",
@@ -39061,7 +39543,9 @@
         "oth": 6,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/08/11/newspoll-57-43-5/"
+        "url": "https://www.pollbludger.net/2008/08/11/newspoll-57-43-5/",
+        "published": "2008-08-12",
+        "sample": 1140
       },
       {
         "firm": "ACNielsen",
@@ -39128,7 +39612,9 @@
         "oth": 9,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2008/08/25/newspoll-56-44-6/"
+        "url": "https://www.pollbludger.net/2008/08/25/newspoll-56-44-6/",
+        "published": "2008-08-26",
+        "sample": 1136
       },
       {
         "date": "2008-08-31",
@@ -39178,7 +39664,9 @@
         "oth": 8,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2008/09/08/newspoll-56-44-7/"
+        "url": "https://www.pollbludger.net/2008/09/08/newspoll-56-44-7/",
+        "published": "2008-09-09",
+        "sample": 1138
       },
       {
         "date": "2008-09-14",
@@ -39247,7 +39735,11 @@
         "oth": 10,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/09/21/acnielsen-52-48/"
+        "url": "https://www.pollbludger.net/2008/09/21/acnielsen-52-48/",
+        "published": "2008-09-22",
+        "dateStart": "2008-09-19",
+        "sample": 1148,
+        "sourceNote": "Turnbull puts life into the Libs, The Australian, 2008-09-22. Printed fieldwork: to manage the environment, and Mr Turnbull's support, at 23 per cent, is nine points higher than Dr Nelson's three months ago. Better PM Percentage support ... Sep 5-7 2008 ... Sep 19-21 2008 Rudd ........................ 62 ................... 54 Nelson ..................... 16 ................... - Turnbull .................... - ................."
       },
       {
         "date": "2008-09-25",
@@ -39345,7 +39837,9 @@
         "oth": 8,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/10/13/newspoll-55-45-6/"
+        "url": "https://www.pollbludger.net/2008/10/13/newspoll-55-45-6/",
+        "published": "2008-10-14",
+        "sample": 1149
       },
       {
         "date": "2008-10-16",
@@ -39411,7 +39905,11 @@
         "oth": 8,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2008/10/27/newspoll-54-46-3/"
+        "url": "https://www.pollbludger.net/2008/10/27/newspoll-54-46-3/",
+        "published": "2008-10-28",
+        "dateStart": "2008-10-24",
+        "sample": 1144,
+        "sourceNote": "Crisis puts ETS on back burner, The Australian, 2008-10-28. Printed fieldwork: ay or there should not be an ETS at all. ----- NEWSPOLL ----- Rudd's performance Percentage support .................. 2008 ................................. Oct 10-12 ... Oct 24-26 Satisfied ................... 56 ............. 65 Dissatisfied ............... 32 ............. 26 Are you for or against a carbon pollution reduction scheme? In"
       },
       {
         "date": "2008-11-02",
@@ -39461,7 +39959,9 @@
         "oth": 9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/11/10/newspoll-55-45-7/"
+        "url": "https://www.pollbludger.net/2008/11/10/newspoll-55-45-7/",
+        "published": "2008-11-11",
+        "sample": 1146
       },
       {
         "firm": "ACNielsen",
@@ -39542,7 +40042,11 @@
         "oth": 9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/11/24/newspoll-55-45-8/"
+        "url": "https://www.pollbludger.net/2008/11/24/newspoll-55-45-8/",
+        "published": "2008-11-24",
+        "dateStart": "2008-11-21",
+        "sample": 1159,
+        "sourceNote": "Rudd rises again, but don't mention D-word, The Australian, 2008-11-24. Printed fieldwork: p is in the same ball park as the advantage Mr Rudd enjoyed over the previous Opposition leader, Brendan Nelson. TABLE: NEWSPOLL Better PM Percentage support ... Nov 7-9 ... Nov 21-23 Kevin Rudd ............... 62 .......... 63 Malcolm Turnbull ....... 22 .......... 21 Budget going into deficit Concerned & very concerned ... 56 Not concerned ."
       },
       {
         "date": "2008-11-30",
@@ -39591,7 +40095,11 @@
         "oth": 7,
         "tpp_lnp": 41,
         "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2008/12/08/newspoll-59-41-5/"
+        "url": "https://www.pollbludger.net/2008/12/08/newspoll-59-41-5/",
+        "published": "2008-12-09",
+        "dateStart": "2008-12-05",
+        "sample": 1138,
+        "sourceNote": "Voters dump divided Coalition - Newspoll rewards Rudd as families and pensioners pocket $10bn bonus, The Australian, 2008-12-09. Printed fieldwork: oll surveys and data, go to www.theaustralian.com.au/politics NEWSPOLL Primary vote ..............................................2008 Percentage support ... Nov 21-23 ... Dec 5-7 Labor ....................... 42 .............. 48 Coalition ................... 38 .............. 35 Two-party preferred Labor ....................... 55 ........."
       },
       {
         "date": "2008-12-14",
@@ -39665,7 +40173,11 @@
         "oth": 8,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2009/01/19/newspoll-54-46-4/"
+        "url": "https://www.pollbludger.net/2009/01/19/newspoll-54-46-4/",
+        "published": "2009-01-20",
+        "dateStart": "2009-01-16",
+        "sample": 1152,
+        "sourceNote": "Coalition reels in Labor lead as Rudd takes break, The Australian, 2009-01-20. Printed fieldwork: Turnbull's leadership style was sometimes autocratic. Have your say and search the Newspoll archives at www.theaustralian.com.au NEWSPOLL Percentage support ... Dec 5-7 ... Jan 16-18 Two-party preferred Labor ....................... 59 ........... 54 Liberal ...................... 41 ........... 46 Better PM Rudd ........................ 66"
       },
       {
         "date": "2009-01-25",
@@ -39751,7 +40263,9 @@
         "oth": 8,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/02/09/newspoll-58-42-3/"
+        "url": "https://www.pollbludger.net/2009/02/09/newspoll-58-42-3/",
+        "published": "2009-02-12",
+        "sample": 1133
       },
       {
         "date": "2009-02-15",
@@ -39801,7 +40315,11 @@
         "oth": 8,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/02/23/newspoll-58-42-4/"
+        "url": "https://www.pollbludger.net/2009/02/23/newspoll-58-42-4/",
+        "published": "2009-02-24",
+        "dateStart": "2009-02-20",
+        "sample": 1136,
+        "sourceNote": "Bligh runs ahead of downturn - Labor leads in Newspoll but LNP is closing as Premier calls early election, The Australian, 2009-02-24. Printed fieldwork: 49 .................... 48 Springborg ................ 30 ................... 31 Full tables - Page 4 Federal: Two-party preferred Percentage support ... Feb 6-8 2009 ... Feb 20-22 2009 Labor ....................... 58 ................... 58 Coalition ................... 42 .................. 42 Better PM Rudd ........................ 62 ..."
       },
       {
         "date": "2009-03-01",
@@ -39861,7 +40379,9 @@
         "oth": 10,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/03/09/newspoll-56-44-8/"
+        "url": "https://www.pollbludger.net/2009/03/09/newspoll-56-44-8/",
+        "published": "2009-03-10",
+        "sample": 1152
       },
       {
         "date": "2009-03-15",
@@ -39910,7 +40430,9 @@
         "oth": 10,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/03/23/newspoll-56-44-9/"
+        "url": "https://www.pollbludger.net/2009/03/23/newspoll-56-44-9/",
+        "published": "2009-03-24",
+        "sample": 1201
       },
       {
         "firm": "ACNielsen",
@@ -39977,7 +40499,11 @@
         "oth": 8,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/04/06/newspoll-58-42-5/"
+        "url": "https://www.pollbludger.net/2009/04/06/newspoll-58-42-5/",
+        "published": "2009-04-07",
+        "dateStart": "2009-04-03",
+        "sample": 1158,
+        "sourceNote": "Rudd still flying high as Turnbull hits new low rating, The Australian, 2009-04-07. Printed fieldwork: and the profile he has had in recent days on the world stage.'' More reports, tables -- Page 4 ----- NEWSPOLL ----- Rudd's performance Percentage support ... Mar 20-22 ... Apr 3-5 Satisfied ................... 63 .............. 68 Dissatisfied ............... 26 .............. 21 Turnbull's performance Satisfied ....... 42 ... 39 Dissatisfi"
       },
       {
         "date": "2009-04-12",
@@ -40026,7 +40552,9 @@
         "oth": 7,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/04/20/newspoll-58-42-6/"
+        "url": "https://www.pollbludger.net/2009/04/20/newspoll-58-42-6/",
+        "published": "2009-04-21",
+        "sample": 1142
       },
       {
         "date": "2009-04-26",
@@ -40075,7 +40603,11 @@
         "oth": 9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/05/04/newspoll-55-45-9/"
+        "url": "https://www.pollbludger.net/2009/05/04/newspoll-55-45-9/",
+        "published": "2009-05-05",
+        "dateStart": "2009-05-01",
+        "sample": 1160,
+        "sourceNote": "Deficit causes slight dip for ALP, The Australian, 2009-05-05. Printed fieldwork: economic cycle -- making sure that we have got continued activity.'' More reports -- Page 4 Comment -- Page 4 NEWSPOLL Primary vote Percentage support ... Apr 17-19 ... May 1-3 Labor ....................... 47 .............. 42 Coalition ................... 37 ............. 38 Two-party preferred Labor ....................... 58 ..........."
       },
       {
         "date": "2009-05-10",
@@ -40155,7 +40687,9 @@
         "oth": 8,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/05/18/newspoll-56-44-10/"
+        "url": "https://www.pollbludger.net/2009/05/18/newspoll-56-44-10/",
+        "published": "2009-05-19",
+        "sample": 1155
       },
       {
         "date": "2009-05-21",
@@ -40217,7 +40751,11 @@
         "oth": 9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/06/02/newspoll-55-45-10/"
+        "url": "https://www.pollbludger.net/2009/06/02/newspoll-55-45-10/",
+        "published": "2009-06-02",
+        "dateStart": "2009-05-29",
+        "sample": 1153,
+        "sourceNote": "PM weathers Turnbull attack, The Australian, 2009-06-02. Printed fieldwork: e percentage point to 38 per cent. ______________________________ >> Full report -- Page 5 Comment -- Page 5 NEWSPOLL Primary vote Percentage support ... May 15-17 ... May 29-31 Labor ....................... 46 ............... 43 Coalition ................... 37 ............... 38 Turnbull's performance Satisfied .................... 40 ."
       },
       {
         "date": "2009-06-04",
@@ -40290,7 +40828,11 @@
         "oth": 8,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2009/06/15/newspoll-53-47-2/"
+        "url": "https://www.pollbludger.net/2009/06/15/newspoll-53-47-2/",
+        "published": "2009-06-16",
+        "dateStart": "2009-06-12",
+        "sample": 1148,
+        "sourceNote": "Newspoll boost for Coalition as Costello departure paves way for reshuffle -- Turnbull rebounds as rival quits, The Australian, 2009-06-16. Printed fieldwork: ernment should be immensely proud.'' Watch Paul Kelly discuss Peter Costello at theaustralian.com.au ----- NEWSPOLL ----- Primary vote Percentage support ... May 29-31 ... Jun 12-14 Labor ....................... 43 ............... 41 Coalition ................... 38 ............... 40 Two-party preferred Labor ....................... 55 ....."
       },
       {
         "date": "2009-06-21",
@@ -40357,7 +40899,11 @@
         "oth": 9,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/06/29/newspoll-56-44-acnielsen-58-42-galaxy-56-44/"
+        "url": "https://www.pollbludger.net/2009/06/29/newspoll-56-44-acnielsen-58-42-galaxy-56-44/",
+        "published": "2009-06-29",
+        "dateStart": "2009-06-26",
+        "sample": 1156,
+        "sourceNote": "Turnbull smashed by polling, The Australian, 2009-06-29. Printed fieldwork: from 25 to 18 per cent and Mr Rudd's rising from 57 back to a near-record 65 per cent. Comment -- Page 4 NEWSPOLL Two-party preferred Percentage support ... Jun 12-14 ... Jun 26-28 Labor ....................... 53 .............. 56 Coalition ................... 47 ............. 44 Turnbull's performance Satisfied ................... 44 ....."
       },
       {
         "date": "2009-07-02",
@@ -40417,7 +40963,11 @@
         "oth": 7,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/07/14/newspoll-55-45-11/"
+        "url": "https://www.pollbludger.net/2009/07/14/newspoll-55-45-11/",
+        "published": "2009-07-14",
+        "dateStart": "2009-07-10",
+        "sample": 1132,
+        "sourceNote": "Turnbull starts to claw his way back, The Australian, 2009-07-14. Printed fieldwork: p last September, with two colleagues preferred as leader and trailing Mr Rudd as preferred prime minister. NEWSPOLL Rudd's satisfaction Percentage support ... Jun 26-28 ... Jul 10-12 Satisfied ................... 59 ............. 61 Dissatisfied ............... 30 ............. 28 Turnbull's satisfaction Satisfied ................... 25 ......"
       },
       {
         "date": "2009-07-19",
@@ -40466,7 +41016,11 @@
         "oth": 7,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2009/07/27/newspoll-57-43-6/"
+        "url": "https://www.pollbludger.net/2009/07/27/newspoll-57-43-6/",
+        "published": "2009-07-28",
+        "dateStart": "2009-07-24",
+        "sample": 1156,
+        "sourceNote": "Labor stretches lead amid Coalition infighting, The Australian, 2009-07-28. Printed fieldwork: me Minister led Dr Nelson by 62 to 16 per cent. ______________________________ >> Full report -- Page 2 NEWSPOLL Two-party preferred Percentage support ... Jul 10-12 ... Jul 24-26 Labor ....................... 55 ............. 57 Coalition ................... 45 ............ 43 Better PM Rudd ........................ 64 ............ 66 Tu"
       },
       {
         "date": "2009-08-02",
@@ -40526,7 +41080,11 @@
         "oth": 8,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2009/08/10/newspoll-57-43-7/"
+        "url": "https://www.pollbludger.net/2009/08/10/newspoll-57-43-7/",
+        "published": "2009-08-10",
+        "dateStart": "2009-08-07",
+        "sample": 1149,
+        "sourceNote": "Leader's approval takes a new hit, The Australian, 2009-08-10. Printed fieldwork: ian public would like to see being debated about debt, and deficit, and interest rates, jobs taxes,'' Mr Pyne said. Turnbull's performance Percentage support ... Jul 24-26 ... Aug 7-9 Satisfied ................... 33 ............ 26 Dissatisfied ............... 50 ............ 57 Uncommitted ............ 17 ............. 17 Two-party preferred L"
       },
       {
         "firm": "ACNielsen",
@@ -40595,7 +41153,11 @@
         "oth": 9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/08/24/newspoll-55-45-12/"
+        "url": "https://www.pollbludger.net/2009/08/24/newspoll-55-45-12/",
+        "published": "2009-08-25",
+        "dateStart": "2009-08-21",
+        "sample": 1151,
+        "sourceNote": "Newspoll lift despite ETS split -- Turnbull stems the bleeding, The Australian, 2009-08-25. Printed fieldwork: posed an ETS outright, taking the total who opposed the scheme or want it delayed to 53 per cent. Editorial -- Page 11 Two-party preferred Percentage support ... Aug 7-9 ... Aug 21-23 Labor ....................... 57 ........... 55 Coalition ................... 43 ........... 45 Turnbull as Opposition Leader Satisfied ................... 26 ..."
       },
       {
         "date": "2009-08-30",
@@ -40645,7 +41207,9 @@
         "oth": 7,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/09/08/newspoll-55-45-13/"
+        "url": "https://www.pollbludger.net/2009/09/08/newspoll-55-45-13/",
+        "published": "2009-09-08",
+        "sample": 1141
       },
       {
         "firm": "ACNielsen",
@@ -40714,7 +41278,11 @@
         "oth": 8,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/09/21/newspoll-55-45-14/"
+        "url": "https://www.pollbludger.net/2009/09/21/newspoll-55-45-14/",
+        "published": "2009-09-22",
+        "dateStart": "2009-09-18",
+        "sample": 1150,
+        "sourceNote": "Voters back ETS but not early poll, The Australian, 2009-09-22. Printed fieldwork: tinate, procrastinate. Hard decisions have to be made.'' Search the Newspoll archive at theaustralian.com.au NEWSPOLL Rudd's performance Percentage support ... Sep 4-6 ... Sep 18-20 Satisfied ................... 64 ........... 65 Dissatisfied ............... 26 .......... 24 Turnbull's performance Satisfied ................... 31 ..........."
       },
       {
         "date": "2009-09-27",
@@ -40751,7 +41319,11 @@
         "oth": 9,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/10/06/newspoll-58-42-7/"
+        "url": "https://www.pollbludger.net/2009/10/06/newspoll-58-42-7/",
+        "published": "2009-10-06",
+        "dateStart": "2009-09-28",
+        "sample": 1147,
+        "sourceNote": "Turnbull's economic, ETS woes slash voter support for Liberals, The Australian, 2009-10-06. Printed fieldwork: the election was 29per cent in June last year, under the then opposition leader Brendan Nelson. ----- NEWSPOLL ----- Two-party preferred Percentage support ... Sep 18-20 ... Sep 28-Oct 1 Labor ....................... 55 ............... 58 Coalition ................... 45 .............. 42 Better PM Rudd ........................ 65 .............."
       },
       {
         "date": "2009-10-04",
@@ -40830,7 +41402,9 @@
         "onp": null,
         "oth": 7,
         "tpp_lnp": 42,
-        "tpp_alp": 58
+        "tpp_alp": 58,
+        "published": "2009-10-12",
+        "sample": 1153
       },
       {
         "date": "2009-10-18",
@@ -40854,7 +41428,11 @@
         "oth": 8,
         "tpp_lnp": 41,
         "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2009/10/20/newspoll-59-41-6/"
+        "url": "https://www.pollbludger.net/2009/10/20/newspoll-59-41-6/",
+        "published": "2009-10-20",
+        "dateStart": "2009-10-16",
+        "sample": 1144,
+        "sourceNote": "Support for Libs slides to just 30pc, The Australian, 2009-10-20. Printed fieldwork: ple arrivals. ______________________________ >> Search the archive at www.theaustralian.com.au TABLE: NEWSPOLL Rudd's performance Percentage support ... Sep 28-Oct 1 ... Oct 16-18 Satisfied ................... 67 ................... 63 Dissatisfied ............... 24 .................. 28 Turnbull's performance Satisfied ..................."
       },
       {
         "date": "2009-10-25",
@@ -40915,7 +41493,11 @@
         "oth": 8,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2009/11/02/newspoll-52-48-2/"
+        "url": "https://www.pollbludger.net/2009/11/02/newspoll-52-48-2/",
+        "published": "2009-11-03",
+        "dateStart": "2009-10-30",
+        "sample": 1149,
+        "sourceNote": "Coalition level with Labor, The Australian, 2009-11-03. Printed fieldwork: of a preferred prime minister -- up two percentage points. Search the archive at www.theaustralian.com.au ----- NEWSPOLL ----- Primary Percentage support ... Oct 16-18 ... Oct 30-Nov 1 Labor ....................... 48 .............. 41 Coalition ................... 34 .............. 41 Two-party preferred Labor ....................... 59 ...."
       },
       {
         "firm": "ACNielsen",
@@ -41006,7 +41588,11 @@
         "oth": 9,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.theaustralian.com.au/politics/labor-increases-support-newspoll/story-e6frgczf-1225798362542"
+        "url": "https://www.theaustralian.com.au/politics/labor-increases-support-newspoll/story-e6frgczf-1225798362542",
+        "published": "2009-11-17",
+        "dateStart": "2009-11-13",
+        "sample": 1162,
+        "sourceNote": "Rudd loses on Viking standoff, The Australian, 2009-11-17. Printed fieldwork: cent. ______________________________ >> MORE REPORTS P4 NEWSPOLL PRIMARY VOTE ........................................2009 ........................... Oct 30-Nov 1 ... Nov 13-15 LABOR .............. 41 .................. 43 COALITION ........ 41 ................... 37 RUDD'S PERFORMANCE SATISFIED ........ 59 ................... 56 DISSA"
       },
       {
         "date": "2009-11-22",
@@ -41086,7 +41672,9 @@
         "oth": 10,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.theaustralian.com.au/news/malcolm-turnbull-pays-the-price-for-mayhem/story-e6frg6n6-1225805158001"
+        "url": "https://www.theaustralian.com.au/news/malcolm-turnbull-pays-the-price-for-mayhem/story-e6frg6n6-1225805158001",
+        "published": "2009-11-30",
+        "sample": 1152
       },
       {
         "date": "2009-12-03",
@@ -41123,7 +41711,11 @@
         "oth": 8,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/12/07/newspoll-56-44-12/"
+        "url": "https://www.pollbludger.net/2009/12/07/newspoll-56-44-12/",
+        "published": "2009-12-07",
+        "dateStart": "2009-12-04",
+        "sample": 1152,
+        "sourceNote": "Abbott gamble pays off for Libs - NEWSPOLL GIVES NEW LEADER A BIG MARGIN OVER TURNBULL, REINFORCING BRADFIELD AND HIGGINS BY-ELECTION WINS, The Australian, 2009-12-07. Printed fieldwork: right, we should -- but they are very concerned about this tax,'' Mr Abbott told the Nine Network yesterday. Newspoll BETTER PM ....................2009 Nov 27-29.... 2009 *Dec 4-6 RUDD .......................... 65 ... 60 TURNBULL/ABBOTT* ... 14 .... 23 QUESTION: DO YOU THINK TONY ABBOTT WILL BE A BETTER LEADER THAN MALCOLM TURNBULL? ........"
       },
       {
         "date": "2009-12-09",
@@ -41233,7 +41825,11 @@
         "oth": 10,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2010/01/18/newspoll-54-46-5/"
+        "url": "https://www.pollbludger.net/2010/01/18/newspoll-54-46-5/",
+        "published": "2010-01-19",
+        "dateStart": "2010-01-15",
+        "sample": 1144,
+        "sourceNote": "Support for PM softens as Liberal base swings to Abbott, The Australian, 2010-01-19. Printed fieldwork: tical'' policy changes that do not involve a trading scheme to encourage polluters to change their practices. NEWSPOLL TWO-PARTY-PREFERRED Percentage support ... Dec 4-6 ... Jan 15-17 LABOR .................... 56 ........... 54 COALITION ............... 44 .......... 46 RUDD'S PERFORMANCE ........................... Dec 4-6 ... Jan 15-17 SAT"
       },
       {
         "date": "2010-01-24",
@@ -41283,7 +41879,11 @@
         "oth": 7,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.theaustralian.com.au/news/tony-abbott-closes-gap-to-kevin-rudd-newspoll/story-e6frg6n6-1225825683416"
+        "url": "https://www.theaustralian.com.au/news/tony-abbott-closes-gap-to-kevin-rudd-newspoll/story-e6frg6n6-1225825683416",
+        "published": "2010-02-02",
+        "dateStart": "2010-01-29",
+        "sample": 1146,
+        "sourceNote": "Abbott keeps pulling back Labors lead, The Australian, 2010-02-02. Printed fieldwork: preferred vote has fallen four points, and dissatisfaction with Mr Rudd has risen six points to a high of 38 per cent. TWO-PARTY PREFERRED Percentage support ... Jan 15-17 ... Jan 29-31 LABOR .................... 54 .............. 52 COALITION ............... 46 ............. 48 BETTER PM KEVIN RUDD ............ 57 ............. 58 TONY ABBOTT"
       },
       {
         "firm": "ACNielsen",
@@ -41364,7 +41964,11 @@
         "oth": 9,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2010/02/15/newspoll-53-47-3/"
+        "url": "https://www.pollbludger.net/2010/02/15/newspoll-53-47-3/",
+        "published": "2010-02-16",
+        "dateStart": "2010-02-12",
+        "sample": 1151,
+        "sourceNote": "Newspoll: Rudd hits a new low, The Australian, 2010-02-16. Printed fieldwork: although Australians overwhelmingly want action on climate change. ONLINE: theaustralian.com.au COMMENTARY P12 NEWSPOLL PRIMARY VOTE Percentage support ... Jan 29-31 ... Feb 12-14 LABOR .................... 40 .............. 39 COALITION ............... 41 ............. 40 RUDD'S PERFORMANCE Percentage support ... Jan 29-31 ... Feb 12-14"
       },
       {
         "date": "2010-02-21",
@@ -41414,7 +42018,11 @@
         "oth": 10,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.theaustralian.com.au/politics/personal-vote-for-tony-abbott-now-close-to-kevin-rudds/story-e6frgczf-1225835841697"
+        "url": "https://www.theaustralian.com.au/politics/personal-vote-for-tony-abbott-now-close-to-kevin-rudds/story-e6frgczf-1225835841697",
+        "published": "2010-03-02",
+        "dateStart": "2010-02-26",
+        "sample": 1162,
+        "sourceNote": "Personal vote for Abbott now close to Rudd's, The Australian, 2010-03-02. Printed fieldwork: ect he has been a very poor minister.'' ONLINE Search the Newspoll archive at theaustralian.com.au ----- Newspoll ----- PRIMARY VOTE Percentage support ... Feb 12-14 ... Feb 26-28 LABOR .................... 39 .............. 40 COALITION ............... 40 .............. 41 TWO-PARTY PREFERRED Percentage support ... Feb12-14 .... Feb 26-28"
       },
       {
         "firm": "ACNielsen",
@@ -41482,7 +42090,9 @@
         "oth": 9,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.theaustralian.com.au/politics/kevin-rudd-hits-new-low-with-voters-newspoll/story-e6frgczf-1225841129750"
+        "url": "https://www.theaustralian.com.au/politics/kevin-rudd-hits-new-low-with-voters-newspoll/story-e6frgczf-1225841129750",
+        "published": "2010-03-16",
+        "sample": 1143
       },
       {
         "date": "2010-03-21",
@@ -41531,7 +42141,11 @@
         "oth": 7,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2010/03/29/newspoll-56-44-13/"
+        "url": "https://www.pollbludger.net/2010/03/29/newspoll-56-44-13/",
+        "published": "2010-03-30",
+        "dateStart": "2010-03-26",
+        "sample": 1141,
+        "sourceNote": "Rudd leaves Abbott in wake --- NEWSPOLL: PM BOUNCES BACK WITH RECORD VOTER SUPPORT FOR ECONOMIC MANAGEMENT AND BOOST FROM HEALTH, The Australian, 2010-03-30. Printed fieldwork: r people -- the ability of the whole community businesses, unions, workers, government -- to pull together,'' he said. TWO-PARTY PREFERRED Percentage support ... Mar 12-14 ... Mar 26-28 LABOR .................... 52 .............. 56 COALITION ............... 48 .............. 44 BETTER PM RUDD ...................... 55 .............. 59 ABBOTT"
       },
       {
         "date": "2010-04-04",
@@ -41625,7 +42239,11 @@
         "oth": 7,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2010/04/19/newspoll-54-46-6/"
+        "url": "https://www.pollbludger.net/2010/04/19/newspoll-54-46-6/",
+        "published": "2010-04-20",
+        "dateStart": "2010-04-16",
+        "sample": 1150,
+        "sourceNote": "Labor whacked on boatpeople, The Australian, 2010-04-20. Printed fieldwork: porters backed the Coalition but last weekend the figure jumped 15 points to 23 per cent. MORE REPORTS P4, 6 HANDLING ASYLUM-SEEKERS Percentage support ... 2009 Nov ... 2010 Apr 16-18 LABOR .................... 20 ............. 26 COALITION ............... 23 ............ 44 TWO-PARTY PREFERRED Percentage support ... 2010 Mar 26-28 ... 2010 Apr"
       },
       {
         "date": "2010-04-25",
@@ -41674,7 +42292,11 @@
         "oth": 12,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2010/05/03/newspoll-51-49-to-coalition/"
+        "url": "https://www.pollbludger.net/2010/05/03/newspoll-51-49-to-coalition/",
+        "published": "2010-05-04",
+        "dateStart": "2010-04-30",
+        "sample": 1201,
+        "sourceNote": "RECORD DROP IN SATISFACTION AFTER ETS BACKFLIP AS COALITION MOVES AHEAD --- Climate shifting against Rudd, The Australian, 2010-05-04. Printed fieldwork: rom 76 per cent in September 2008 to 69 per cent last weekend and Mr Abbott's first rating was 66 per cent. NEWSPOLL PRIMARY VOTE Percentage support ..... Apr 10-16 2010 ... Apr 30- May 2 2010 LABOR ...................... 43 ...................... 35 COALITION ................. 40 ..................... 43 TWO-PARTY PREFERRED LABOR .............."
       },
       {
         "date": "2010-05-05",
@@ -41790,7 +42412,11 @@
         "oth": 8,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2010/05/17/galaxy-50-50/"
+        "url": "https://www.pollbludger.net/2010/05/17/galaxy-50-50/",
+        "published": "2010-05-17",
+        "dateStart": "2010-05-14",
+        "sample": 1159,
+        "sourceNote": "Coalition holds edge on Labor - GILLARD CLOSES NEWSPOLL GAP ON RUDD, The Australian, 2010-05-17. Printed fieldwork: s great big new tax on mining, because it is the triple whammy tax.'' PRIMARY VOTE ..............................................2010 Percentage support ... Apr 30-May ... 2 May 14-16 LABOR .................... 35 ................. 37 COALITION ............... 43 ................ 43 TWO-PARTY PREFERRED LABOR .................... 49 ............"
       },
       {
         "date": "2010-05-23",
@@ -41863,7 +42489,11 @@
         "oth": 8,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.pollbludger.net/2010/05/31/newspoll-51-49/"
+        "url": "https://www.pollbludger.net/2010/05/31/newspoll-51-49/",
+        "published": "2010-06-01",
+        "dateStart": "2010-05-28",
+        "sample": 1149,
+        "sourceNote": "Voters drop main parties for Greens - LABOR PRIMARY SUPPORT PLUNGES TO 35, The Australian, 2010-06-01. Printed fieldwork: r small business and to fund the future of infrastructure.'' NEWSPOLL PRIMARY VOTE ...............................................2010 Percentage support ... May 14-16 ... May 28-30 LABOR .................... 37 ............... 35 COALITION ............... 43 .............. 41 GREENS .................. 12 .............. 16 RUDD'S PERFORMANCE"
       },
       {
         "firm": "ACNielsen",
@@ -41969,7 +42599,11 @@
         "oth": 10,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/06/20/newspoll-52-48-to-labor/"
+        "url": "https://www.pollbludger.net/2010/06/20/newspoll-52-48-to-labor/",
+        "published": "2010-06-21",
+        "dateStart": "2010-06-18",
+        "sample": 1147,
+        "sourceNote": "Abbott narrows gap on Rudd, The Australian, 2010-06-21. Printed fieldwork: y are hard and they are difficult, and as I've moved around the nation last month, I just picked this up time and time again.'' PRIMARY VOTE Percentage support... May 28-30... Jun 18-20 LABOR ......................... 35 ........... 35 COALITION ................... 41 ........... 40 BETTER PM RUDD ....... 49 ... 46 ABBOTT ... 33 ... 37 --- So"
       },
       {
         "date": "2010-06-24",
@@ -42029,7 +42663,11 @@
         "oth": 8,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.theaustralian.com.au/politics/opinion/new-pm-restores-alp-vote/story-e6frgd0x-1225884979872"
+        "url": "https://www.theaustralian.com.au/politics/opinion/new-pm-restores-alp-vote/story-e6frgd0x-1225884979872",
+        "published": "2010-06-28",
+        "dateStart": "2010-06-25",
+        "sample": 1142,
+        "sourceNote": "New PM restores ALP vote, The Australian, 2010-06-28. Printed fieldwork: r cent said they thought she would be the same as Mr Rudd. NEWSPOLL PRIMARY VOTE ..........................................2010....... Percentage support ... Jun 18-20 ... Jun 25-27 LABOR .................... 35 .............. 42 COALITION ............... 40 ............. 40 GREENS .................. 15 ............. 10 TWO-PARTY PREFERRED L"
       },
       {
         "date": "2010-06-28",
@@ -42183,7 +42821,11 @@
         "oth": 8,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/"
+        "url": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/",
+        "published": "2010-07-19",
+        "dateStart": "2010-07-16",
+        "sample": 1140,
+        "sourceNote": "Gillard poll gamble paying off --- NEWSPOLL LABOR GRABS 55-45 LEAD AS NEW PM BUILDS SUPPORT ON BOATS, CLIMATE, The Australian, 2010-07-19. Printed fieldwork: s fell from 44 per cent in April to 39 per cent last weekend. NEWSPOLL PRIMARY VOTE ..............................................2010 Percentage support ... Jun 25-27 ... Jul 16-18 LABOR .................... 42 .............. 42 COALITION ............... 40 ............. 38 TWO-PARTY PREFERRED LABOR ......... 53 ... 55 COALITION ... 47 ..."
       },
       {
         "date": "2010-07-21",
@@ -42254,7 +42896,11 @@
         "oth": 6,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/07/25/newspoll-52-48-to-labor-2/"
+        "url": "https://www.pollbludger.net/2010/07/25/newspoll-52-48-to-labor-2/",
+        "published": "2010-07-26",
+        "dateStart": "2010-07-23",
+        "sample": 1720,
+        "sourceNote": "Coalition narrows the gap - NEWSPOLL GILLARD'S HONEYMOON WANES AS WOMEN SHIFT BACK TO ABBOTT, The Australian, 2010-07-26. Printed fieldwork: the climate change decision has been unpopular. ONLINE Search the Newspoll archive at theaustralian.com.au TWO-PARTY PREFERRED 2010 Percentage support ... Jul 16-18 ... Jul 23-25 LABOR .................... 55 ............. 52 COALITION ............... 45 ............ 48 BETTER PM GILLARD ... 57 ... 50 ABBOTT .... 27 ... 34 FULL TABLES P"
       },
       {
         "date": "2010-07-28",
@@ -42324,7 +42970,8 @@
         "oth": 7,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2010/08/01/newspoll-50-50/"
+        "url": "https://www.pollbludger.net/2010/08/01/newspoll-50-50/",
+        "published": "2010-08-02"
       },
       {
         "date": "2010-08-03",
@@ -42404,7 +43051,11 @@
         "oth": 7,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/08/08/newspoll-52-48-to-labor-3/"
+        "url": "https://www.pollbludger.net/2010/08/08/newspoll-52-48-to-labor-3/",
+        "published": "2010-08-09",
+        "dateStart": "2010-08-06",
+        "sample": 1712,
+        "sourceNote": "ALP in front by a nose for last weeks, The Australian, 2010-08-09. Printed fieldwork: comeback in the week and Gillard still outrates Abbott on the key personal measures.'' COMMENT P6 NEWSPOLL TWO-PARTY PREFERRED Percentage support ... Jul 30-Aug 1 2010 ... Aug 6-8 2010 LABOR .................... 50 .......................... 52 COALITION ............... 50 ......................... 48 BETTER PM GILLARD .................. 50 .."
       },
       {
         "firm": "ACNielsen",
@@ -42487,7 +43138,11 @@
         "oth": 7,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/08/15/newspoll-52-48-to-labor-4/"
+        "url": "https://www.pollbludger.net/2010/08/15/newspoll-52-48-to-labor-4/",
+        "published": "2010-08-16",
+        "dateStart": "2010-08-13",
+        "sample": 1694,
+        "sourceNote": "Labor clings to narrow margin --- ELECTION 2010, The Australian, 2010-08-16. Printed fieldwork: per cent to the Coalition's 22 per cent. ----- NEWSPOLL ----- BEST TO HANDLE ECONOMY ........................................... 2010 Percentage support ... Jul 23-25 ... Aug 13-15 LABOR .................... 35 ............. 43 COALITION ............... 47 ............ 44 TWO-PARTY PREFERRED ............................................2010"
       },
       {
         "firm": "ACNielsen",
@@ -42542,7 +43197,11 @@
         "oth": 6.5,
         "tpp_lnp": 49.8,
         "tpp_alp": 50.2,
-        "url": "https://www.pollbludger.net/2010/08/21/newspoll-nielsen-westpoll/"
+        "url": "https://www.pollbludger.net/2010/08/21/newspoll-nielsen-westpoll/",
+        "published": "2010-08-21",
+        "dateStart": "2010-08-17",
+        "sample": 2507,
+        "sourceNote": "Gillard fights surge to fast-finishing Coalition - NEWSPOLL RACE LOCKED AT 50:50 BUT UP TO 19 LABOR SEATS COULD FALL, Weekend Australian, 2010-08-21. Printed fieldwork: alia has held firm for the Coalition, with a slight swing against Labor, suggesting one or two seats could be lost by the ALP. TWO-PARTY PREFERRED National Percentage support Aug 17-19, 2010 LABOR ......... 50.2 COALITION ... 49.8 NSW Percentage support Aug 17-19, 2010 LABOR ......... 48 COALITION ... 52 QLD Percentage support Aug 17-19,"
       },
       {
         "date": "2010-08-20",
@@ -42666,7 +43325,8 @@
         "tpp_alp": 50,
         "url": "https://www.theaustralian.com.au/national-affairs/parties-still-on-knife-edge-newspoll/story-fn59niix-1225921454296",
         "releaseUrl": null,
-        "published": "2010-09-14"
+        "published": "2010-09-14",
+        "sample": 1153
       },
       {
         "date": "2010-09-16",
@@ -42768,7 +43428,8 @@
         "tpp_alp": 50,
         "url": "https://www.theaustralian.com.au/national-affairs/parties-evenly-split-newspoll/story-fn59niix-1225937366491",
         "releaseUrl": null,
-        "published": "2010-10-12"
+        "published": "2010-10-12",
+        "sample": 1141
       },
       {
         "date": "2010-10-17",

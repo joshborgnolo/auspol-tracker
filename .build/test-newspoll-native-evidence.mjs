@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, sampleCandidates,
+} from "./newspoll-native-evidence.mjs";
+
+const content = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+const json = file => JSON.parse(content(file));
+const { collected, waves } = collectSources({ privateRecord: null });
+assert.equal(collected.size, 314, "all retained native sources and the one ProQuest citation");
+assert.equal([...collected.values()].filter(article => article.kind === "newsbank").length, 313);
+assert.equal([...collected.values()].filter(article => article.kind === "proquest").length, 1);
+const unsupported = [...["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"].filter(end => !collected.has(end))];
+assert.deepEqual(unsupported, ["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"]);
+for (const article of collected.values()) {
+  assert.equal(article.published.length, 10, `${article.end}: exact ISO publication day`);
+  if (article.kind === "newsbank") assert.match(article.extracted || "", /Newspoll/i, `${article.end}: article mentions Newspoll`);
+  assert(!article.newsBankUrl || article.newsBankUrl.startsWith("https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?"), "NewsBank host is canonical");
+  assert(!article.newsBankUrl || !/token|cookie|session/.test(article.newsBankUrl), "no session credentials in links");
+}
+
+const dated = collected.get("2007-05-27");
+assert.deepEqual([dated.fields.dateStart, dated.fields.date, dated.fields.published], ["2007-05-25", "2007-05-27", "2007-05-29"], "the actual printed window and publication date of this already-real wave are attached");
+assert.equal(collected.has("2007-05-24"), false, "that 29 May document is never falsely used to supply the separate May 24 row");
+assert.equal(dated.primaries.alp.printed, 52);
+assert.equal(dated.primaries.lnp, undefined, "no unprinted coalition primary is inferred from the canonical table");
+assert.equal(dated.publishedTwoParty.alp.printed, 60);
+assert.equal(dated.publishedTwoParty.lnp.printed, 40);
+
+const september = collected.get("2009-09-20");
+assert.equal(september.fields.published, "2009-09-22");
+assert.equal(september.fields.dateStart, "2009-09-18");
+assert.equal(september.fields.date, "2009-09-20");
+assert.equal(september.primaries.alp, undefined, "a non-party-specific government rating is not recast as Labor's primary vote");
+assert.equal(september.publishedTwoParty.alp.printed, 55);
+assert.equal(september.publishedTwoParty.lnp.printed, 45);
+
+const proquestCitation = collected.get("1998-11-15");
+assert(proquestCitation, "the ProQuest-record wave retains its public citation without private evidence");
+assert.equal(proquestCitation.kind, "proquest");
+assert.equal(proquestCitation.title, "Monica And Clinton . . . Enough Already!");
+assert.equal(proquestCitation.sourcePublication, "The Canberra Times");
+assert.equal(proquestCitation.docId, "1012309911");
+assert.equal(proquestCitation.published, "1998-11-21");
+assert.equal(proquestCitation.fields.published, "1998-11-21");
+assert(proquestCitation.noPublicPdf, "the restricted ProQuest PDF is never made public");
+assert.equal(proquestCitation.newsBankUrl, null, "a ProQuest record is not labelled NewsBank");
+assert(proquestCitation.proquestUrl.includes("1012309911"), "only the source record URL is public");
+assert.equal(proquestCitation.fields.dateStart, null, "no fieldwork start is invented from citation metadata");
+assert.equal(proquestCitation.fields.sample, null, "no sample is invented from citation metadata");
+assert.equal(Object.hasOwn(proquestCitation, "privatePdf"), false, "no local private PDF path enters the metadata fallback");
+assert.equal(Object.hasOwn(proquestCitation, "extracted"), false, "unexamined private text is not represented as extracted evidence");
+
+const approximate = collected.get("2007-10-21");
+assert.equal(approximate.fields.sample, null, "a rounded more-than count does not replace exact n");
+assert.deepEqual(approximate.sampleVariance.map(row => [row.canonical, row.printed, row.approximate]), [[1706, 1700, true]]);
+const third = collected.get("2010-08-19");
+assert.equal(third.fields.sample, null, "the 2,500 / 2,507 discrepancy remains unassigned rather than forcing an exact match");
+assert.deepEqual(third.sampleVariance.map(row => [row.canonical, row.printed, row.approximate]), [[2507, 2500, false]]);
+assert.equal(collected.get("2010-05-02").sampleVariance[0].approximate, true, "almost 1200 is also not exact metadata");
+assert.equal([...collected.values()].filter(article => article.mismatches.length).length, 0, "all identifiable primary and explicitly published two-party values reconcile");
+
+assert.deepEqual(fieldworkCandidates("March 13-15", "1998-03-17").map(row => [row.start, row.end]), [["1998-03-13", "1998-03-15"]]);
+assert.deepEqual(fieldworkCandidates("Oct 30 – Nov 1", "2009-11-03").map(row => [row.start, row.end]), [["2009-10-30", "2009-11-01"]]);
+assert.deepEqual(fieldworkCandidates("May 30 – June 1", "2003-06-03").map(row => [row.start, row.end]), [["2003-05-30", "2003-06-01"]]);
+assert.deepEqual(fieldworkCandidates("February 29 – March 2", "2008-03-04").map(row => [row.start, row.end]), [["2008-02-29", "2008-03-02"]]);
+assert.deepEqual(fieldworkCandidates("February 29–30", "2012-03-04"), [], "invalid calendar days do not become data");
+assert.equal(sampleCandidates("The survey polled almost 273 voters")[0].approximate, true, "approximation is retained as uncertainty");
+
+const lineText = "Coalition primary support rose to 46 per cent, while Labor managed 35 per cent. The Coalition's 2PP was 51 per cent and Labor 49 per cent.";
+assert.equal(printedFigure(lineText, "lnp", 46).printed, 46);
+assert.equal(printedFigure(lineText, "alp", 35).printed, 35);
+assert.equal(printedFigure(lineText, "alp", 42), null, "nearby counts never masquerade as the requested party figure");
+const explicitPair = "Labor's two-party preferred support was 55 per cent, to the Coalition's 45 per cent.";
+assert.equal(printedTwoParty(explicitPair, { tpp_alp: 55, tpp_lnp: 45 }).alp.printed, 55);
+assert.equal(printedTwoParty(explicitPair, { tpp_lnp: 45 }).lnp.printed, 45);
+
+const audit = json(".build/historical-poll-src/newspoll-native-audit.json");
+assert.equal(audit.sourceCounts.newsbank, 313);
+assert.equal(audit.sourceCounts.proquestMetadataOnly, 1);
+assert.equal(audit.sourceCounts.allDocuments, 314);
+assert.equal(audit.sourceCounts.fieldworkStarts, 103);
+assert.equal(audit.sampleDiscrepancies.length, 3);
+assert.equal(audit.conflicts.length, 0);
+const got = file => JSON.parse(execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+for (const file of ["data/polls.json"]) {
+  const before = got(file).cyclePolls, after = json(file).cyclePolls;
+  const fields = ["date", "firm", "units", "alp", "lnp", "grn", "onp", "oth", "tpp_alp", "tpp_lnp"];
+  for (const [cycle, rows] of Object.entries(after)) for (const row of rows) {
+    const prior = before[cycle].find(p => p.date === row.date && p.firm === row.firm);
+    assert(prior, `no accidental added wave in ${cycle}: ${row.date}/${row.firm}`);
+    for (const field of fields) if (field !== "units") assert.deepEqual(row[field], prior[field], `${cycle}|${row.date}|${field}: this evidence pass may not rewrite vote figures`);
+  }
+}
+const ledger = json(".build/historical-poll-src/research/1998-2010-newspoll.json");
+assert.equal(ledger.candidates.length, 314);
+for (const candidate of ledger.candidates) {
+  assert.equal(candidate.firm, "Newspoll");
+  assert.equal(candidate.cycle, waves.get(candidate.date).cycle, `${candidate.date}: the ledger carries the exact cycle needed by the renderer`);
+  if (!candidate.source.receipt) assert.equal(candidate.source.kind, "proquest-licensed-record");
+}
+const cycleSourceRef = content("polls/index.html").match(/"cycleSource":"\/(cycle-source\.[0-9a-f]+\.json)"/);
+assert(cycleSourceRef, "Dawn's polls page names its actual cycle payload");
+const cycleSourceFile = cycleSourceRef[1];
+const emitted = Object.values(json(cycleSourceFile)).flatMap(cycle => cycle.polls).filter(row => row.firm === "Newspoll" && row.date <= "2010-10-20");
+const emittedWithPdfs = emitted.filter(row => row.sources?.some(source => source.label === "Self-hosted article PDF"));
+assert.equal(emittedWithPdfs.length, 313, "all 313 public NewsBank PDFs reach the actual history payload");
+for (const row of emittedWithPdfs) {
+  const labels = row.sources.map(source => source.label);
+  assert(labels.includes("NewsBank record"), `${row.date}: the matching NewsBank link reaches the payload`);
+  assert.equal(new Set(row.sources.map(source => source.url)).size, row.sources.length, `${row.date}: source links are not duplicated`);
+}
+const emittedPrivate = emitted.find(row => row.date === "1998-11-15");
+assert(emittedPrivate.sources.some(source => source.label === "ProQuest record" && source.url.includes("1012309911")), "the licensed record is linked without its fulltext");
+assert(!emittedPrivate.sources.some(source => source.label === "Self-hosted article PDF"), "no ProQuest PDF is hosted");
+for (const date of unsupported) assert(!emitted.find(row => row.date === date)?.sources?.some(source => source.label === "Self-hosted article PDF"), `${date}: missing evidence is never given a placeholder PDF`);
+const manifest = json("data/newspoll-newsbank-1998-2010.json");
+assert.equal(manifest.waves.length, 318);
+assert.equal(manifest.counts.unresolved, 4);
+const privateManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1998-11-15");
+assert.equal(privateManifest.published.value, "1998-11-21");
+assert.equal(privateManifest.fieldworkStart.value, null);
+assert.equal(privateManifest.sample.value, null);
+const sampleManifest = manifest.waves.find(row => row.fieldworkEnd.value === "2010-08-19");
+assert.equal(sampleManifest.fieldworkStart.value, "2010-08-17");
+assert.equal(sampleManifest.published.value, "2010-08-21");
+assert.equal(sampleManifest.sample.value, 2507);
+const csv = content("data/newspoll-newsbank-1998-2010.csv").trimEnd().split("\n");
+assert.equal(csv.length, 319, "the manifest CSV has one header and all 318 waves");
+console.log("PASS: 318-wave identity, 314 source records, fieldwork and publication dates, primary and two-party figures, restricted-source privacy, and sample discrepancies preserved without false exact values");

@@ -36,6 +36,7 @@ assert.equal(primary.length, 69);
 const hist = history.polls.filter((p) => p.house === "Newspoll" && p.start >= "2010-09-01" && p.end <= "2013-09-05");
 assert.equal(hist.length, 69);
 const baseline = JSON.parse(fs.readFileSync(".build/newspoll-2013-src/pre-recovery-metadata.json", "utf8"));
+const nativeLedger = JSON.parse(fs.readFileSync(".build/historical-poll-src/research/1998-2010-newspoll.json", "utf8"));
 assert.equal(baseline.cyclePolls.filter((p) => !p.published).length, 41);
 for (const poll of primary) {
   const h = hist.find((row) => row.end === poll.date);
@@ -51,7 +52,12 @@ for (const poll of primary) {
   const old = structuredClone(before);
   delete copy.published;
   delete old.published;
-  assert.deepEqual(copy, old, `cycle poll ${poll.date}: only publication date changed`);
+  if (poll.sample != null) {
+    assert(Number.isInteger(h.n) && h.n > 0, `${poll.date}: the historical raw n stays exact`);
+    assert.equal(poll.sample, h.n, `${poll.date}: the displayed sample is the already sourced exact n`);
+    old.sample = h.n;
+  }
+  assert.deepEqual(copy, old, `cycle poll ${poll.date}: only sourced publication and sample metadata changed`);
 }
 for (const p of hist) {
   const before = baseline.historyPolls.find((row) => row.house === p.house && row.end === p.end);
@@ -59,7 +65,14 @@ for (const p of hist) {
   const old = structuredClone(before);
   delete copy.published;
   delete old.published;
-  assert.deepEqual(copy, old, `history poll ${p.end}: fieldwork, raw n, effective n and sources untouched`);
+  if (p.sourceNote !== before.sourceNote) {
+    const source = nativeLedger.candidates.find(entry => entry.date === p.end && entry.source.receipt);
+    assert(source, `${p.end}: the added source note is backed by a native receipt`);
+    const expected = `${source.source.title}, ${source.source.publisher || source.source.publication}, ${source.published}; native NewsBank evidence.`;
+    assert.equal(p.sourceNote, expected, `${p.end}: source note cites its exact retained article`);
+    old.sourceNote = p.sourceNote;
+  }
+  assert.deepEqual(copy, old, `history poll ${p.end}: only sourced publication and source-note metadata changed`);
 }
 assert.equal(primary.filter((p) => !p.published).length, 0);
 assert.equal(primary.filter((p) => p.published && baseline.cyclePolls.find((old) => old.firm === p.firm && old.date === p.date && !old.published)).length, 41);

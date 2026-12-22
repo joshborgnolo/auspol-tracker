@@ -37,7 +37,9 @@
       "alp": 38,
       "lnp": 46,
       "grn": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2004-11-23",
+      "sourceNote": "ALP's search for lost souls - Post-election Newspoll confirms sharp Latham slump, The Australian, 2004-11-23; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -64,7 +66,9 @@
       "alp": 33,
       "lnp": 47,
       "grn": 8,
-      "oth": 12
+      "oth": 12,
+      "published": "2004-12-07",
+      "sourceNote": "Latham sinks to lowest support, The Australian, 2004-12-07; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -91,7 +95,9 @@
       "alp": 39,
       "lnp": 46,
       "grn": 6,
-      "oth": 9
+      "oth": 9,
+      "published": "2004-12-21",
+      "sourceNote": "Labor out of its slump, but Latham still in his rut, The Australian, 2004-12-21; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -144,7 +150,9 @@
       "alp": 37,
       "lnp": 46,
       "grn": 7,
-      "oth": 10
+      "oth": 10,
+      "published": "2005-01-25",
+      "sourceNote": "Howard rides a wave of approval, The Australian, 2005-01-25; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -171,7 +179,9 @@
       "alp": 37,
       "lnp": 48,
       "grn": 6,
-      "oth": 9
+      "oth": 9,
+      "published": "2005-02-08",
+      "sourceNote": "Beazley factor fails to give Labor boost, The Australian, 2005-02-08; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -211,7 +221,9 @@
       "alp": 38,
       "lnp": 47,
       "grn": 6,
-      "oth": 9
+      "oth": 9,
+      "published": "2005-02-22",
+      "sourceNote": "Born-again Beazley fails to bear Labor fruit, The Australian, 2005-02-22; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -238,7 +250,9 @@
       "alp": 37,
       "lnp": 45,
       "grn": 5,
-      "oth": 13
+      "oth": 13,
+      "published": "2005-03-08",
+      "sourceNote": "Voters stick with PM in wake of rate rise, The Australian, 2005-03-08; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -292,7 +306,9 @@
       "alp": 36,
       "lnp": 47,
       "grn": 6,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-03-22",
+      "sourceNote": "Beazley-led Labor loses ground, The Australian, 2005-03-22; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -319,7 +335,9 @@
       "alp": 41,
       "lnp": 43,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-04-05",
+      "sourceNote": "Beazley dents Howard's lead, The Australian, 2005-04-05; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -359,7 +377,9 @@
       "alp": 39,
       "lnp": 45,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-04-19",
+      "sourceNote": "Broken promise dents PM's satisfaction rating, The Australian, 2005-04-19; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -386,7 +406,9 @@
       "alp": 38,
       "lnp": 46,
       "grn": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2005-05-03",
+      "sourceNote": "Overseas adventure improves standing, The Australian, 2005-05-03; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -426,7 +448,9 @@
       "alp": 40,
       "lnp": 45,
       "grn": 6,
-      "oth": 9
+      "oth": 9,
+      "published": "2005-05-17",
+      "sourceNote": "Budget earns a record welcome, The Australian, 2005-05-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -453,7 +477,9 @@
       "alp": 37,
       "lnp": 47,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-05-31",
+      "sourceNote": "Bid to block tax cuts backfires on Beazley, The Australian, 2005-05-31; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -507,7 +533,9 @@
       "alp": 37,
       "lnp": 44,
       "grn": 7,
-      "oth": 12
+      "oth": 12,
+      "published": "2005-06-21",
+      "sourceNote": "Beazley bombs with the voters, The Australian, 2005-06-21; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -534,7 +562,9 @@
       "alp": 39,
       "lnp": 44,
       "grn": 6,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-07-05",
+      "sourceNote": "Howard deserted over IR reforms - NEWSPOLL, The Australian, 2005-07-05; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -574,7 +604,9 @@
       "alp": 39,
       "lnp": 45,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-07-19",
+      "sourceNote": "Beazley's support crashes, The Australian, 2005-07-19; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -601,7 +633,9 @@
       "alp": 41,
       "lnp": 42,
       "grn": 7,
-      "oth": 10
+      "oth": 10,
+      "published": "2005-08-02",
+      "sourceNote": "ALP on top, but Beazley lags, The Australian, 2005-08-02; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -641,7 +675,9 @@
       "alp": 37,
       "lnp": 45,
       "grn": 7,
-      "oth": 11
+      "oth": 11,
+      "published": "2005-08-16",
+      "sourceNote": "Beazley hits record low, The Australian, 2005-08-16; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -668,7 +704,9 @@
       "alp": 40,
       "lnp": 42,
       "grn": 6,
-      "oth": 12
+      "oth": 12,
+      "published": "2005-08-30",
+      "sourceNote": "Coalition rows put Labor in striking distance, The Australian, 2005-08-30; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -708,7 +746,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2005-09-13",
+      "sourceNote": "PM's poll rating slumps, The Australian, 2005-09-13; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -749,7 +789,9 @@
       "alp": 34,
       "lnp": 44,
       "grn": 8,
-      "oth": 14
+      "oth": 14,
+      "published": "2005-09-27",
+      "sourceNote": "Latham dirt hits Labor in poll, The Australian, 2005-09-27; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -789,7 +831,9 @@
       "alp": 37,
       "lnp": 43,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2005-10-11",
+      "sourceNote": "Beazley's rating worst since 1996, The Australian, 2005-10-11; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -816,7 +860,9 @@
       "alp": 40,
       "lnp": 37,
       "grn": 9,
-      "oth": 14
+      "oth": 14,
+      "published": "2005-10-25",
+      "sourceNote": "IR, terror turn voters to Labor, The Australian, 2005-10-25; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -856,7 +902,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 8,
-      "oth": 12
+      "oth": 12,
+      "published": "2005-11-08",
+      "sourceNote": "PM's support lowest in 4 years - Howard satisfaction hit by IR, terror laws, The Australian, 2005-11-08; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -896,7 +944,9 @@
       "alp": 42,
       "lnp": 39,
       "grn": 7,
-      "oth": 12
+      "oth": 12,
+      "published": "2005-11-22",
+      "sourceNote": "IR puts Labor in front, The Australian, 2005-11-22; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -936,7 +986,9 @@
       "alp": 42,
       "lnp": 38,
       "grn": 6,
-      "oth": 14
+      "oth": 14,
+      "published": "2005-12-06",
+      "sourceNote": "IR gives Beazley a boost, The Australian, 2005-12-06; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -963,7 +1015,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2005-12-20",
+      "sourceNote": "PM back from workplace loss, The Australian, 2005-12-20; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1003,7 +1057,9 @@
       "alp": 37,
       "lnp": 45,
       "grn": 7,
-      "oth": 11
+      "oth": 11,
+      "published": "2006-01-17",
+      "sourceNote": "Howard rebounds from IR poll mauling, The Australian, 2006-01-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1030,7 +1086,9 @@
       "alp": 36,
       "lnp": 44,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-01-31",
+      "sourceNote": "Nationals struggling but not with the voters, The Australian, 2006-01-31; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1084,7 +1142,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 5,
-      "oth": 15
+      "oth": 15,
+      "published": "2006-02-14",
+      "sourceNote": "AWB inquiry boosts Labor, The Australian, 2006-02-14; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1111,7 +1171,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-02-28",
+      "sourceNote": "Beazley fails to reap from wheat row: poll, The Australian, 2006-02-28; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1151,7 +1213,9 @@
       "alp": 35,
       "lnp": 45,
       "grn": 6,
-      "oth": 14
+      "oth": 14,
+      "published": "2006-03-14",
+      "sourceNote": "ALP leader pledges to reform party after crisis talks with Crean - Beazley hits all-time low, The Australian, 2006-03-14; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1178,7 +1242,9 @@
       "alp": 42,
       "lnp": 41,
       "grn": 4,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-03-28",
+      "sourceNote": "Labor bounces back with IR attack, The Australian, 2006-03-28; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1218,7 +1284,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-04-11",
+      "sourceNote": "Howard's ratings slip on IR laws, The Australian, 2006-04-11; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1258,7 +1326,9 @@
       "alp": 37,
       "lnp": 42,
       "grn": 7,
-      "oth": 14
+      "oth": 14,
+      "published": "2006-05-02",
+      "sourceNote": "Gillard, Rudd pip Beazley, The Australian, 2006-05-02; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1299,7 +1369,9 @@
       "alp": 39,
       "lnp": 43,
       "grn": 6,
-      "oth": 12
+      "oth": 12,
+      "published": "2006-05-16",
+      "sourceNote": "Voters cool on budget tax cuts - Beazley satisfaction up in polling boost, The Australian, 2006-05-16; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1339,7 +1411,9 @@
       "alp": 39,
       "lnp": 40,
       "grn": 7,
-      "oth": 14
+      "oth": 14,
+      "published": "2006-05-30",
+      "sourceNote": "Howard at six-month low, The Australian, 2006-05-30; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1420,7 +1494,9 @@
       "alp": 41,
       "lnp": 40,
       "grn": 5,
-      "oth": 14
+      "oth": 14,
+      "published": "2006-07-04",
+      "sourceNote": "IR delivers Labor big poll lead, The Australian, 2006-07-04; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1460,7 +1536,9 @@
       "alp": 42,
       "lnp": 42,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2006-07-18",
+      "sourceNote": "Voters tell PM to stay, The Australian, 2006-07-18; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1487,7 +1565,9 @@
       "alp": 40,
       "lnp": 43,
       "grn": 5,
-      "oth": 12
+      "oth": 12,
+      "published": "2006-08-01",
+      "sourceNote": "Coalition draws level as leaders square off, The Australian, 2006-08-01; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1514,7 +1594,9 @@
       "alp": 41,
       "lnp": 42,
       "grn": 7,
-      "oth": 10
+      "oth": 10,
+      "published": "2006-08-08",
+      "sourceNote": "Howard escapes rate hit, The Australian, 2006-08-08; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1540,7 +1622,9 @@
       "alp": 37,
       "lnp": 44,
       "grn": 7,
-      "oth": 12
+      "oth": 12,
+      "published": "2006-08-15",
+      "sourceNote": "Coalition clears hurdles to lead, The Australian, 2006-08-15; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1567,7 +1651,9 @@
       "alp": 42,
       "lnp": 44,
       "grn": 5,
-      "oth": 9
+      "oth": 9,
+      "published": "2006-08-29",
+      "sourceNote": "T3 row has ALP in front again, The Australian, 2006-08-29; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1606,7 +1692,9 @@
       "alp": 41,
       "lnp": 39,
       "grn": 6,
-      "oth": 14
+      "oth": 14,
+      "published": "2006-09-12",
+      "sourceNote": "PM takes hit over super, The Australian, 2006-09-12; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1633,7 +1721,9 @@
       "alp": 42,
       "lnp": 41,
       "grn": 6,
-      "oth": 11
+      "oth": 11,
+      "published": "2006-09-26",
+      "sourceNote": "Citizenship test backed, The Australian, 2006-09-26; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1685,7 +1775,9 @@
       "alp": 41,
       "lnp": 41,
       "grn": 6,
-      "oth": 12
+      "oth": 12,
+      "published": "2006-10-17",
+      "sourceNote": "Labor's lead unshaken, The Australian, 2006-10-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1712,7 +1804,9 @@
       "alp": 41,
       "lnp": 42,
       "grn": 7,
-      "oth": 10
+      "oth": 10,
+      "published": "2006-10-31",
+      "sourceNote": "Big spend fails to buy votes for Coalition, The Australian, 2006-10-31; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1751,7 +1845,9 @@
       "alp": 37,
       "lnp": 41,
       "grn": 9,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-11-14",
+      "sourceNote": "Scandals leave Howard unscathed by rising interest rates - State sleaze hits Beazley, The Australian, 2006-11-14; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1778,7 +1874,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 7,
-      "oth": 13
+      "oth": 13,
+      "published": "2006-11-28",
+      "sourceNote": "Voters dumping Beazley for Rudd, The Australian, 2006-11-28; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -1817,7 +1915,9 @@
       "alp": 46,
       "lnp": 39,
       "grn": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2006-12-12",
+      "sourceNote": "Rudd puts Labor in front - New leader reclaims health, education from Coalition, The Australian, 2006-12-12; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1872,7 +1972,9 @@
       "alp": 44,
       "lnp": 39,
       "grn": 7,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-01-23",
+      "sourceNote": "Rudd gains ground on Howard, The Australian, 2007-01-23; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1899,7 +2001,9 @@
       "alp": 47,
       "lnp": 38,
       "grn": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-02-06",
+      "sourceNote": "ALP in strongest position since '01, The Australian, 2007-02-06; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1938,7 +2042,9 @@
       "alp": 46,
       "lnp": 41,
       "grn": 5,
-      "oth": 8
+      "oth": 8,
+      "published": "2007-02-20",
+      "sourceNote": "Rudd overtakes Howard for PM, The Australian, 2007-02-20; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -1979,7 +2085,9 @@
       "alp": 47,
       "lnp": 37,
       "grn": 5,
-      "oth": 11
+      "oth": 11,
+      "published": "2007-03-06",
+      "sourceNote": "Labor's lead hits record high - Opposition surges 14 points ahead despite slip in Rudd's popularity, The Australian, 2007-03-06; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2032,7 +2140,9 @@
       "alp": 52,
       "lnp": 34,
       "grn": 5,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-03-20",
+      "sourceNote": "Labor soars to 20-year high in polls, The Australian, 2007-03-20; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2059,7 +2169,9 @@
       "alp": 49,
       "lnp": 38,
       "grn": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-04-03",
+      "sourceNote": "ALP's rise in the polls had to end, The Australian, 2007-04-03; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2086,7 +2198,9 @@
       "alp": 50,
       "lnp": 35,
       "grn": 6,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-04-17",
+      "sourceNote": "Sun keeps rising for Rudd, The Australian, 2007-04-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2137,7 +2251,9 @@
       "alp": 48,
       "lnp": 37,
       "grn": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-05-01",
+      "sourceNote": "Two-thirds want tax cut, The Australian, 2007-05-01; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2190,7 +2306,9 @@
       "alp": 50,
       "lnp": 36,
       "grn": 4,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-05-15",
+      "sourceNote": "Most popular budget on record, but no bounce, The Australian, 2007-05-15; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2242,7 +2360,9 @@
       "alp": 49,
       "lnp": 39,
       "grn": 3,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-05-22",
+      "sourceNote": "Howard fairness bid fails vote test, The Australian, 2007-05-22; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2282,7 +2402,9 @@
       "alp": 52,
       "lnp": 35,
       "grn": 3,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-05-29",
+      "sourceNote": "Still surging, but Rudd will warn his troops it can't last forever, The Australian, 2007-05-29; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2374,7 +2496,9 @@
       "alp": 46,
       "lnp": 39,
       "grn": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-06-18",
+      "sourceNote": "Howard closes gap: Newspoll, The Australian, 2007-06-18; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2441,7 +2565,9 @@
       "alp": 48,
       "lnp": 39,
       "grn": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-07-10",
+      "sourceNote": "Howard checks Rudd's march - Labor holds election-winning lead but voters embrace indigenous plan, The Australian, 2007-07-10; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2492,7 +2618,9 @@
       "alp": 47,
       "lnp": 40,
       "grn": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-07-24",
+      "sourceNote": "Costello can't save Coalition - Rudd's Labor retains election-winning lead, The Australian, 2007-07-24; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2545,7 +2673,9 @@
       "alp": 48,
       "lnp": 39,
       "grn": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-08-07",
+      "sourceNote": "Haneef case wins approval but terror suspect delivers no bounce for Howard, The Australian, 2007-08-07; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2598,7 +2728,9 @@
       "alp": 46,
       "lnp": 39,
       "grn": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2007-08-21",
+      "sourceNote": "Interest rate hike hurts Howard's economic credentials, The Australian, 2007-08-21; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2651,7 +2783,9 @@
       "alp": 51,
       "lnp": 37,
       "grn": 3,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-09-04",
+      "sourceNote": "Howard humbled in polls as world leaders fly in for APEC summit - Rudd opens up crushing lead, The Australian, 2007-09-04; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2705,7 +2839,9 @@
       "alp": 47,
       "lnp": 41,
       "grn": 4,
-      "oth": 8
+      "oth": 8,
+      "published": "2007-09-18",
+      "sourceNote": "Howard gets back in the fight - Government defies leadership turmoil to narrow Labor lead, The Australian, 2007-09-18; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2772,7 +2908,9 @@
       "alp": 48,
       "lnp": 39,
       "grn": 5,
-      "oth": 8
+      "oth": 8,
+      "published": "2007-10-01",
+      "sourceNote": "Labor retains its lead, The Australian, 2007-10-01; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2838,7 +2976,9 @@
       "alp": 48,
       "lnp": 39,
       "grn": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2007-10-15",
+      "sourceNote": "Coalition still faces poll `annihilation', The Australian, 2007-10-15; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2903,7 +3043,9 @@
       "alp": 51,
       "lnp": 38,
       "grn": 5,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-10-23",
+      "sourceNote": "Howard loses edge on economy - Voters extend Rudd's crushing lead in polls, The Australian, 2007-10-23; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -2956,7 +3098,9 @@
       "alp": 48,
       "lnp": 42,
       "grn": 4,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-10-30",
+      "sourceNote": "Support for PM strongest since Rudd took over, The Australian, 2007-10-30; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3008,7 +3152,9 @@
       "alp": 47,
       "lnp": 42,
       "grn": 5,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-11-06",
+      "sourceNote": "ALP leads but green edge slips, The Australian, 2007-11-06; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3061,7 +3207,9 @@
       "alp": 48,
       "lnp": 40,
       "grn": 6,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-11-12",
+      "sourceNote": "Howard's final pitch to families - Rates hike dents PM's polling, The Australian, 2007-11-12; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3113,7 +3261,9 @@
       "alp": 46,
       "lnp": 41,
       "grn": 7,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-11-20",
+      "sourceNote": "ALP takes winning lead into final week, The Australian, 2007-11-20; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3174,7 +3324,9 @@
       "alp": 44,
       "lnp": 43,
       "grn": 7,
-      "oth": 6
+      "oth": 6,
+      "published": "2007-11-24",
+      "sourceNote": "Rudd faces late Howard surge - Tight contest as Western Australia leads last-minute swing back to Coalition, Weekend Australian, 2007-11-24; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3317,7 +3469,9 @@
       "alp": 46,
       "lnp": 35,
       "grn": 12,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-01-22",
+      "sourceNote": "Support for Rudd on high for now, The Australian, 2008-01-22; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3434,7 +3588,9 @@
       "alp": 46,
       "lnp": 36,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-02-19",
+      "sourceNote": "Rudd sets record as Mr 70 per cent, The Australian, 2008-02-19; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -3486,7 +3642,9 @@
       "alp": 51,
       "lnp": 31,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-03-04",
+      "sourceNote": "Nelson and Coalition at all-time low, The Australian, 2008-03-04; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -3551,7 +3709,9 @@
       "alp": 47,
       "lnp": 35,
       "grn": 11,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-03-18",
+      "sourceNote": "Nelson, Liberals do better, The Australian, 2008-03-18; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -3629,7 +3789,9 @@
       "alp": 48,
       "lnp": 35,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-04-08",
+      "sourceNote": "Win for Rudd in battle of the trips, The Australian, 2008-04-08; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3721,7 +3883,9 @@
       "alp": 51,
       "lnp": 34,
       "grn": 9,
-      "oth": 6
+      "oth": 6,
+      "published": "2008-04-22",
+      "sourceNote": "Costello leads Lib dream team, The Australian, 2008-04-22; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -3775,7 +3939,9 @@
       "alp": 47,
       "lnp": 37,
       "grn": 9,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-05-06",
+      "sourceNote": "Support for Coalition increases, The Australian, 2008-05-06; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3856,7 +4022,9 @@
       "alp": 47,
       "lnp": 37,
       "grn": 9,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-05-20",
+      "sourceNote": "Fears flatten budget bounce, The Australian, 2008-05-20; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -3924,7 +4092,9 @@
       "alp": 46,
       "lnp": 37,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-06-03",
+      "sourceNote": "Rudd pays personal price for anger over petrol prices, The Australian, 2008-06-03; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4019,7 +4189,9 @@
       "alp": 46,
       "lnp": 33,
       "grn": 12,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-06-17",
+      "sourceNote": "Coalition slips back as Nelson blows fuel edge, The Australian, 2008-06-17; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4074,7 +4246,9 @@
       "alp": 44,
       "lnp": 39,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-07-01",
+      "sourceNote": "Voters will wear tax on carbon, The Australian, 2008-07-01; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4129,7 +4303,9 @@
       "alp": 43,
       "lnp": 38,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-07-15",
+      "sourceNote": "Rudd's support remains solid, The Australian, 2008-07-15; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4210,7 +4386,9 @@
       "alp": 47,
       "lnp": 37,
       "grn": 10,
-      "oth": 6
+      "oth": 6,
+      "published": "2008-07-29",
+      "sourceNote": "Voters want Costello as leader, The Australian, 2008-07-29; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4266,7 +4444,9 @@
       "alp": 47,
       "lnp": 38,
       "grn": 9,
-      "oth": 6
+      "oth": 6,
+      "published": "2008-08-12",
+      "sourceNote": "Nelson under pressure as rating hits rock bottom, The Australian, 2008-08-12; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -4334,7 +4514,9 @@
       "alp": 45,
       "lnp": 38,
       "grn": 8,
-      "oth": 9
+      "oth": 9,
+      "published": "2008-08-26",
+      "sourceNote": "No gain for Libs during Olympic events, The Australian, 2008-08-26; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4388,7 +4570,9 @@
       "alp": 44,
       "lnp": 37,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-09-09",
+      "sourceNote": "Most back Rudd's emissions scheme, The Australian, 2008-09-09; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4457,7 +4641,9 @@
       "alp": 42,
       "lnp": 38,
       "grn": 10,
-      "oth": 10
+      "oth": 10,
+      "published": "2008-09-22",
+      "sourceNote": "Turnbull puts life into the Libs, The Australian, 2008-09-22; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4551,7 +4737,9 @@
       "alp": 41,
       "lnp": 38,
       "grn": 13,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-10-14",
+      "sourceNote": "Crisis helps Rudd and Turnbull, The Australian, 2008-10-14; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4632,7 +4820,9 @@
       "alp": 44,
       "lnp": 39,
       "grn": 9,
-      "oth": 8
+      "oth": 8,
+      "published": "2008-10-28",
+      "sourceNote": "Crisis puts ETS on back burner, The Australian, 2008-10-28; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4686,7 +4876,9 @@
       "alp": 44,
       "lnp": 38,
       "grn": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2008-11-11",
+      "sourceNote": "Voters keep faith in PM but support for Turnbull drops, The Australian, 2008-11-11; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4766,7 +4958,9 @@
       "alp": 42,
       "lnp": 38,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2008-11-24",
+      "sourceNote": "Rudd rises again, but don't mention D-word, The Australian, 2008-11-24; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4820,7 +5014,9 @@
       "alp": 48,
       "lnp": 35,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2008-12-09",
+      "sourceNote": "Voters dump divided Coalition - Newspoll rewards Rudd as families and pensioners pocket $10bn bonus, The Australian, 2008-12-09; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -4914,7 +5110,9 @@
       "alp": 43,
       "lnp": 39,
       "grn": 10,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-01-20",
+      "sourceNote": "Coalition reels in Labor lead as Rudd takes break, The Australian, 2009-01-20; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -4995,7 +5193,9 @@
       "alp": 48,
       "lnp": 36,
       "grn": 8,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-02-12",
+      "sourceNote": "Coalition fades in its fiscal standing, The Australian, 2009-02-12; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5062,7 +5262,9 @@
       "alp": 47,
       "lnp": 36,
       "grn": 9,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-02-24",
+      "sourceNote": "Bligh runs ahead of downturn - Labor leads in Newspoll but LNP is closing as Premier calls early election, The Australian, 2009-02-24; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5102,7 +5304,9 @@
       "alp": 44,
       "lnp": 36,
       "grn": 10,
-      "oth": 10
+      "oth": 10,
+      "published": "2009-03-10",
+      "sourceNote": "Reborn Costello strides ahead of Turnbull, The Australian, 2009-03-10; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5183,7 +5387,9 @@
       "alp": 45,
       "lnp": 37,
       "grn": 8,
-      "oth": 10
+      "oth": 10,
+      "published": "2009-03-24",
+      "sourceNote": "Rudd tops as Turnbull hits new low, The Australian, 2009-03-24; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -5251,7 +5457,9 @@
       "alp": 47,
       "lnp": 36,
       "grn": 9,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-04-07",
+      "sourceNote": "Rudd still flying high as Turnbull hits new low rating, The Australian, 2009-04-07; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5305,7 +5513,9 @@
       "alp": 47,
       "lnp": 37,
       "grn": 9,
-      "oth": 7
+      "oth": 7,
+      "published": "2009-04-21",
+      "sourceNote": "Turnbull misses boat on refugees - BOATPEOPLE CRISIS, The Australian, 2009-04-21; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5359,7 +5569,9 @@
       "alp": 42,
       "lnp": 38,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-05-05",
+      "sourceNote": "Deficit causes slight dip for ALP, The Australian, 2009-05-05; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5427,7 +5639,9 @@
       "alp": 46,
       "lnp": 37,
       "grn": 9,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-05-19",
+      "sourceNote": "Labor solid but budget backlash trims Rudd lead, The Australian, 2009-05-19; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5506,7 +5720,9 @@
       "alp": 43,
       "lnp": 38,
       "grn": 10,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-06-02",
+      "sourceNote": "PM weathers Turnbull attack, The Australian, 2009-06-02; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5586,7 +5802,9 @@
       "alp": 41,
       "lnp": 40,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-06-16",
+      "sourceNote": "Newspoll boost for Coalition as Costello departure paves way for reshuffle -- Turnbull rebounds as rival quits, The Australian, 2009-06-16; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5679,7 +5897,9 @@
       "alp": 44,
       "lnp": 37,
       "grn": 10,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-06-29",
+      "sourceNote": "Turnbull smashed by polling, The Australian, 2009-06-29; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -5746,7 +5966,9 @@
       "alp": 43,
       "lnp": 39,
       "grn": 11,
-      "oth": 7
+      "oth": 7,
+      "published": "2009-07-14",
+      "sourceNote": "Turnbull starts to claw his way back, The Australian, 2009-07-14; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5800,7 +6022,9 @@
       "alp": 46,
       "lnp": 38,
       "grn": 9,
-      "oth": 7
+      "oth": 7,
+      "published": "2009-07-28",
+      "sourceNote": "Labor stretches lead amid Coalition infighting, The Australian, 2009-07-28; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5867,7 +6091,9 @@
       "alp": 45,
       "lnp": 37,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-08-10",
+      "sourceNote": "Leader's approval takes a new hit, The Australian, 2009-08-10; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -5936,7 +6162,9 @@
       "alp": 44,
       "lnp": 38,
       "grn": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-08-25",
+      "sourceNote": "Newspoll lift despite ETS split -- Turnbull stems the bleeding, The Australian, 2009-08-25; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -5990,7 +6218,9 @@
       "alp": 44,
       "lnp": 39,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2009-09-08",
+      "sourceNote": "Turnbull up but still far behind PM, The Australian, 2009-09-08; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -6059,7 +6289,9 @@
       "alp": 43,
       "lnp": 38,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-09-22",
+      "sourceNote": "Voters back ETS but not early poll, The Australian, 2009-09-22; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -6099,7 +6331,9 @@
       "alp": 46,
       "lnp": 35,
       "grn": 10,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-10-06",
+      "sourceNote": "Turnbull's economic, ETS woes slash voter support for Liberals, The Australian, 2009-10-06; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -6167,7 +6401,9 @@
       "alp": 47,
       "lnp": 36,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2009-10-12",
+      "sourceNote": "Turnbull leadership boost -- Hockey's support falters after Costello withdraws from race, The Australian, 2009-10-12; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6207,7 +6443,9 @@
       "alp": 48,
       "lnp": 34,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-10-20",
+      "sourceNote": "Support for Libs slides to just 30pc, The Australian, 2009-10-20; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -6261,7 +6499,9 @@
       "alp": 41,
       "lnp": 41,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-11-03",
+      "sourceNote": "Coalition level with Labor, The Australian, 2009-11-03; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6355,7 +6595,9 @@
       "alp": 43,
       "lnp": 37,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2009-11-17",
+      "sourceNote": "Rudd loses on Viking standoff, The Australian, 2009-11-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6436,7 +6678,9 @@
       "alp": 43,
       "lnp": 35,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2009-11-30",
+      "sourceNote": "Hockey set to take on Turnbull --- RUDDS HOPES OF ETS AGREEMENT BEFORE COPENHAGEN FADE, The Australian, 2009-11-30; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6489,7 +6733,9 @@
       "alp": 43,
       "lnp": 38,
       "grn": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2009-12-07",
+      "sourceNote": "Abbott gamble pays off for Libs - NEWSPOLL GIVES NEW LEADER A BIG MARGIN OVER TURNBULL, REINFORCING BRADFIELD AND HIGGINS BY-ELECTION WINS, The Australian, 2009-12-07; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6596,7 +6842,9 @@
       "alp": 40,
       "lnp": 38,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2010-01-19",
+      "sourceNote": "Support for PM softens as Liberal base swings to Abbott, The Australian, 2010-01-19; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6650,7 +6898,9 @@
       "alp": 40,
       "lnp": 41,
       "grn": 12,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-02-02",
+      "sourceNote": "Abbott keeps pulling back Labors lead, The Australian, 2010-02-02; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6731,7 +6981,9 @@
       "alp": 39,
       "lnp": 40,
       "grn": 12,
-      "oth": 9
+      "oth": 9,
+      "published": "2010-02-16",
+      "sourceNote": "Newspoll: Rudd hits a new low, The Australian, 2010-02-16; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -6798,7 +7050,9 @@
       "alp": 40,
       "lnp": 41,
       "grn": 9,
-      "oth": 10
+      "oth": 10,
+      "published": "2010-03-02",
+      "sourceNote": "Personal vote for Abbott now close to Rudd's, The Australian, 2010-03-02; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -6866,7 +7120,9 @@
       "alp": 39,
       "lnp": 41,
       "grn": 11,
-      "oth": 9
+      "oth": 9,
+      "published": "2010-03-16",
+      "sourceNote": "Rudd hits new low with voters --- LABOR RETAINS LEAD BUT PRIME MINISTERS SATISFACTION WORST FOR THREE YEARS, The Australian, 2010-03-16; native NewsBank evidence."
     },
     {
       "house": "Essential",
@@ -6920,7 +7176,9 @@
       "alp": 43,
       "lnp": 38,
       "grn": 12,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-03-30",
+      "sourceNote": "Rudd leaves Abbott in wake --- NEWSPOLL: PM BOUNCES BACK WITH RECORD VOTER SUPPORT FOR ECONOMIC MANAGEMENT AND BOOST FROM HEALTH, The Australian, 2010-03-30; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7002,7 +7260,9 @@
       "alp": 43,
       "lnp": 40,
       "grn": 10,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-04-20",
+      "sourceNote": "Labor whacked on boatpeople, The Australian, 2010-04-20; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7069,7 +7329,9 @@
       "alp": 35,
       "lnp": 43,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": "2010-05-04",
+      "sourceNote": "RECORD DROP IN SATISFACTION AFTER ETS BACKFLIP AS COALITION MOVES AHEAD --- Climate shifting against Rudd, The Australian, 2010-05-04; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7189,7 +7451,9 @@
       "alp": 37,
       "lnp": 43,
       "grn": 12,
-      "oth": 8
+      "oth": 8,
+      "published": "2010-05-17",
+      "sourceNote": "Coalition holds edge on Labor - GILLARD CLOSES NEWSPOLL GAP ON RUDD, The Australian, 2010-05-17; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7269,7 +7533,9 @@
       "alp": 35,
       "lnp": 41,
       "grn": 16,
-      "oth": 8
+      "oth": 8,
+      "published": "2010-06-01",
+      "sourceNote": "Voters drop main parties for Greens - LABOR PRIMARY SUPPORT PLUNGES TO 35, The Australian, 2010-06-01; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7377,7 +7643,9 @@
       "alp": 35,
       "lnp": 40,
       "grn": 15,
-      "oth": 10
+      "oth": 10,
+      "published": "2010-06-21",
+      "sourceNote": "Abbott narrows gap on Rudd, The Australian, 2010-06-21; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7470,7 +7738,9 @@
       "alp": 42,
       "lnp": 40,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "published": "2010-06-28",
+      "sourceNote": "New PM restores ALP vote, The Australian, 2010-06-28; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7608,7 +7878,9 @@
       "alp": 42,
       "lnp": 38,
       "grn": 12,
-      "oth": 8
+      "oth": 8,
+      "published": "2010-07-19",
+      "sourceNote": "Gillard poll gamble paying off --- NEWSPOLL LABOR GRABS 55-45 LEAD AS NEW PM BUILDS SUPPORT ON BOATS, CLIMATE, The Australian, 2010-07-19; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7678,7 +7950,9 @@
       "alp": 40,
       "lnp": 42,
       "grn": 12,
-      "oth": 6
+      "oth": 6,
+      "published": "2010-07-26",
+      "sourceNote": "Coalition narrows the gap - NEWSPOLL GILLARD'S HONEYMOON WANES AS WOMEN SHIFT BACK TO ABBOTT, The Australian, 2010-07-26; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7745,7 +8019,9 @@
       "alp": 37,
       "lnp": 44,
       "grn": 12,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-08-02",
+      "sourceNote": "Abbott boost puts poll at 50-50 --- NEWSPOLL OPPOSITION LEADER GAINS GROUND ON ECONOMY, ASYLUM-SEEKERS, The Australian, 2010-08-02; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7824,7 +8100,9 @@
       "alp": 38,
       "lnp": 42,
       "grn": 13,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-08-09",
+      "sourceNote": "ALP in front by a nose for last weeks, The Australian, 2010-08-09; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7910,7 +8188,9 @@
       "alp": 38,
       "lnp": 41,
       "grn": 14,
-      "oth": 7
+      "oth": 7,
+      "published": "2010-08-16",
+      "sourceNote": "Labor clings to narrow margin --- ELECTION 2010, The Australian, 2010-08-16; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -7950,7 +8230,9 @@
       "alp": 36.2,
       "lnp": 43.4,
       "grn": 13.9,
-      "oth": 6.5
+      "oth": 6.5,
+      "published": "2010-08-21",
+      "sourceNote": "Gillard fights surge to fast-finishing Coalition - NEWSPOLL RACE LOCKED AT 50:50 BUT UP TO 19 LABOR SEATS COULD FALL, Weekend Australian, 2010-08-21; native NewsBank evidence."
     },
     {
       "house": "Nielsen",
@@ -8084,7 +8366,8 @@
       "lnp": 41,
       "grn": 14,
       "oth": 11,
-      "published": "2010-09-14"
+      "published": "2010-09-14",
+      "sourceNote": "Major parties deserted for independents, The Australian, 2010-09-14; native NewsBank evidence."
     },
     {
       "house": "Roy Morgan",
@@ -8193,7 +8476,8 @@
       "lnp": 42,
       "grn": 14,
       "oth": 9,
-      "published": "2010-10-12"
+      "published": "2010-10-12",
+      "sourceNote": "Voters still unable to split them, The Australian, 2010-10-12; native NewsBank evidence."
     },
     {
       "house": "Essential",

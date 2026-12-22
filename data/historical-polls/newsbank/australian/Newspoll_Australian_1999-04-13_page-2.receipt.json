@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Boosted Beazley still trails",
+  "published": "1999-04-13",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Fullpage, LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 318,
+  "docref": "news/0FC9F9379E2B7D2E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9379E2B7D2E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9379E2B7D2E",
+  "retrievedAt": "2026-12-22T11:10:53.201Z",
+  "captureSha256": "09601cba4cf41e40545c7a0143b2912e504fac42ee718b800af6b72e0fe2f608",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-04-13_page-2.pdf",
+  "pdfSha256": "09601cba4cf41e40545c7a0143b2912e504fac42ee718b800af6b72e0fe2f608",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-04-13_page-2.txt",
+  "bodyTextSha256": "74ece51d03e582971ccfd3ef7ba57b9231ae3380a29a048187568adaafee3685",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

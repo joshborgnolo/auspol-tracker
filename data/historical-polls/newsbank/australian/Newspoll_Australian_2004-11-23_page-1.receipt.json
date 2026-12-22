@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP's search for lost souls - Post-election Newspoll confirms sharp Latham slump",
+  "published": "2004-11-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis, Chief political reporter; MATP",
+  "wordCount": 776,
+  "docref": "news/1068849E8C01BA67",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1068849E8C01BA67",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1068849E8C01BA67",
+  "retrievedAt": "2026-12-22T11:10:53.535Z",
+  "captureSha256": "031fed73cac0961da650d02360d101140345293332847b04c242602ad3e85bdb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-11-23_page-1.pdf",
+  "pdfSha256": "031fed73cac0961da650d02360d101140345293332847b04c242602ad3e85bdb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-11-23_page-1.txt",
+  "bodyTextSha256": "c543398b7b9b2fe0dc9de2a2834c70b0e6297eb3fb6ec9ddbcb8e8e6709d2efc",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

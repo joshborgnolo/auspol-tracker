@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull's economic, ETS woes slash voter support for Liberals",
+  "published": "2009-10-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 818,
+  "docref": "news/12B27EC9717D6B18",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B27EC9717D6B18",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B27EC9717D6B18",
+  "retrievedAt": "2026-12-22T11:10:53.766Z",
+  "captureSha256": "68f81242a088ad326dc38980b0588e170fa67d9b7b5e9443a2b997fa449d753c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-06_page-1.pdf",
+  "pdfSha256": "68f81242a088ad326dc38980b0588e170fa67d9b7b5e9443a2b997fa449d753c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-06_page-1.txt",
+  "bodyTextSha256": "9db59b14fe4dccf055097119506a9e4ff59455d502eeb8b33fb9d490feeecd1f",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

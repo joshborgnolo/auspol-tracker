@@ -4440,7 +4440,12 @@ function RdAllPollsHistory(P) {
       href: source,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, ownRelease(source) ? "Source release" : "Source", " \u2197")))));
+    }, ownRelease(source) ? "Source release" : "Source", " \u2197"), (p.sources || []).filter(entry => entry.url && entry.url !== source).map(entry => React.createElement("a", {
+      key: entry.url,
+      href: entry.url,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, entry.label || "Source", " \u2197"))))));
   };
   const table = () => React.createElement(React.Fragment, null, facet === "twopp" && React.createElement("div", {
     className: "rd-ap-hist-basis"

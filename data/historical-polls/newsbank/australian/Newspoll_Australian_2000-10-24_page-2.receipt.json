@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters not hung up on phone saga",
+  "published": "2000-10-24",
+  "source": "Australian, The (Australia)",
+  "page": "2",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 251,
+  "docref": "news/19B48E94F394DD50",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E94F394DD50",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E94F394DD50",
+  "retrievedAt": "2026-12-22T11:10:53.385Z",
+  "captureSha256": "c1c61d10fc34066d7e6fa3e7a87041272e186eb6cc9c28a35a62c332073823f1",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-24_page-2.pdf",
+  "pdfSha256": "c1c61d10fc34066d7e6fa3e7a87041272e186eb6cc9c28a35a62c332073823f1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-24_page-2.txt",
+  "bodyTextSha256": "068b9e3cbca56a5e16d411ba619665dbcfefc0fa292b5fedc6df73a407ea2310",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

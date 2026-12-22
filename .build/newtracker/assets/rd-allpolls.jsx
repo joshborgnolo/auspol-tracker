@@ -3140,6 +3140,7 @@ function RdAllPollsHistory(P) {
           {facet === "primary" && p.imp_alp != null && <span>Implied ALP 2PP at the opening election’s flows: {fmtNum(p.imp_alp)}</span>}
           {(p.sourceNote || p.termNote) && <span>{p.sourceNote || p.termNote}</span>}
           {source && <a href={source} target="_blank" rel="noopener noreferrer">{ownRelease(source) ? "Source release" : "Source"} ↗</a>}
+          {(p.sources || []).filter(entry => entry.url && entry.url !== source).map(entry => <a key={entry.url} href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label || "Source"} ↗</a>)}
         </div>}
       </td></tr>}
     </React.Fragment>;

@@ -11898,7 +11898,8 @@ const CYC_REPORT_LINKS = (() => {
     if (!out.has(key)) out.set(key, []);
     if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report", ...(publisher ? { publisher } : {}) });
   };
-  const cycleForSourceId = (sourceId) => CYC_META.find((c) => (D.cyclePolls[c.src] || []).some((p) => p.sourceId === sourceId))?.src;
+  const cycleForSourceId = (sourceId, cycle) => CYC_META.find((c) => (D.cyclePolls[c.src] || []).some((p) => p.sourceId === sourceId))?.src
+    ?? CYC_META.find((c) => String(c.src) === String(cycle))?.src;
   if (!JUR) {
     for (const w of (JSON.parse(fs.readFileSync(path.join(ROOT, "data", "historical-poll-waves.json"), "utf8")).waves || [])) {
       const s = w.poll?.sourceId || w.sourceId || "";
@@ -11911,7 +11912,9 @@ const CYC_REPORT_LINKS = (() => {
         for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || []) {
           const retainer = p.source?.receipt && JSON.parse(fs.readFileSync(path.join(ROOT, p.source.receipt), "utf8"));
           const sourceId = `historical:${p.cycle}:${p.date}:${p.firm === "Spectrum Research" ? "Spectrum" : p.firm}`;
-          add(cycleForSourceId(sourceId), p.firm, p.date, retainer ? `https://auspoltracker.com/${retainer.pdf}` : p.source?.url, p.source?.title, p.source?.publisher);
+          add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, retainer ? `https://auspoltracker.com/${retainer.pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
+          const newsbank = p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
+          if (newsbank) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, newsbank, "NewsBank record", p.source?.publisher);
         }
       }
     } catch {}
