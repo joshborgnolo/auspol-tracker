@@ -179,6 +179,19 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 @media (min-width:900px){.demo-cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
 .issue-matrix-mobile{display:none}
+.tb.il td,.tb.il th{padding-right:14px}
+.tb.il .il-top,.il-figs .il-top{background:color-mix(in srgb,var(--c) 15%,transparent);border-radius:3px;font-weight:600;color:var(--ink)}
+.tb.il td.il-top{padding-left:6px;margin-right:0}
+.tb.il .il-h{text-align:left;padding-left:10px;padding-right:0}
+.tb.il .il-lead,.il-top-line .il-lead{font-weight:600;color:var(--c,var(--mute));white-space:nowrap}
+.tb.il tr.il-gap>td{box-shadow:inset 0 1px 0 var(--rule2);padding-top:8px}
+.il-m .il-top-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.il-figs{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px;font-size:13px;font-variant-numeric:tabular-nums}
+.il-figs>span{padding:0 4px}.il-figs>span:first-child{margin-left:-4px}
+.det h4{margin:22px 0 6px;font:600 14.5px/1.3 var(--sans)}.det h3+h4,.det h3+p+h4{margin-top:14px}
+.il-q{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+.il-figs i{font-style:normal;color:var(--mute);font-size:11.5px}
+.il-m .issue-mrow{display:block}.il-m .issue-mrow.il-gap{margin-top:6px;padding-top:11px;border-top:1px solid var(--rule2)}
 @media(max-width:64em){
   .issue-matrix-desktop{display:none}
   .issue-matrix-mobile{display:grid;gap:7px}
@@ -1568,7 +1581,32 @@ function historyIssueHeading(p){
   const sample=p.n!=null?'Published sample '+Number(p.n).toLocaleString('en-AU')+(p.se!=null?'; effective sample '+Number(p.se).toLocaleString('en-AU'):''):'Sample not stated in this source wave';
   return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
 }
-function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue'){
+function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue',verdict=true){
+  /* a party-by-issue table reads as a verdict: only the parties the poll printed, the one rated best in each row shaded, its lead beside it, and the six issues of the ledger row first */
+  const byName={};for(const k of Object.keys(ABBR)){byName[ABBR[k].toLowerCase()]=k;if(NAME[k])byName[NAME[k].toLowerCase()]=k}
+  const keys=options.map(o=>byName[String(o).toLowerCase().trim()]);
+  const NOT_A_CHOICE=/neither|unsure|none|don.?t know|refused|nothing|no one|undecided|not sure|other/i;
+  /* who can be rated best: the named parties or people, not the unsure and none-of-these columns */
+  const runs=options.map((o,i)=>keys[i]?keys[i]!=='oth':!NOT_A_CHOICE.test(o));
+  if(verdict&&runs.filter(Boolean).length>1&&rows.every(r=>Array.isArray(r.shares))){
+    const live=options.map((o,i)=>i).filter(i=>rows.some(r=>r.shares[i]!=null&&Number.isFinite(r.shares[i])));
+    const firstOf={};rows.forEach((r,n)=>{const id=sourceIssueKey(r.issue);if(id&&ISS.includes(id)&&firstOf[id]==null)firstOf[id]=n});
+    const rank=r=>{const id=sourceIssueKey(r.issue),at=id?ISS.indexOf(id):-1;return at>=0&&rows[firstOf[id]]===r?at:ISS.length};
+    const dec=rows.some(r=>r.shares.some(v=>v!=null&&!Number.isInteger(+v))),fmt=v=>v==null||!Number.isFinite(+v)?'–':dec?(+v).toFixed(1):String(v);
+    const q=/^Best on \((.*)\)$/.exec(firstHeading),cap=q?`<p class="il-q">Asked as: “${esc(q[1])}”</p>`:'';
+    const partyTable=keys.every(Boolean),sorted=partyTable?rows.map((r,n)=>[r,n]).sort((x,y)=>rank(x[0])-rank(y[0])||x[1]-y[1]).map(x=>x[0]):rows;
+    const lead=r=>{const v=live.filter(i=>runs[i]).map(i=>({i,v:r.shares[i]})).filter(x=>x.v!=null&&Number.isFinite(x.v)).sort((a,b)=>b.v-a.v);
+      if(!v.length)return null;const gap=v[1]?Math.round((v[0].v-v[1].v)*10)/10:null;
+      return {i:v[0].i,gap,level:gap!=null&&gap<.5}};
+    const cells=rows=>rows.map(r=>{const L=lead(r),c=L&&!L.level?(keys[L.i]?CV[keys[L.i]]:'ink2'):null;
+      const lab=L?(L.level?'<b class="il-lead" style="--c:var(--ink2)">Level</b>':`<b class="il-lead" style="--c:var(--${c})">${keys[L.i]?ABBR[keys[L.i]]:esc(options[L.i])}${L.gap==null?'':' +'+num(L.gap)}</b>`):'<b class="il-lead">–</b>';
+      return {r,L,lab}});
+    const body=cells(sorted);
+    const six=sorted.filter(r=>rank(r)<ISS.length).length,split=partyTable&&six>0&&six<sorted.length?six:-1;
+    const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb il"><thead><tr><th>Issue</th>${live.map(i=>`<th>${esc(options[i])}</th>`).join('')}<th class="il-h">Rated best</th></tr></thead><tbody>${body.map((x,n)=>`<tr${n===split?' class="il-gap"':''}><td>${esc(x.r.issue)}</td>${live.map(i=>`<td${x.L&&!x.L.level&&x.L.i===i?` class="il-top" style="--c:var(--${keys[i]?CV[keys[i]]:'ink2'})"`:''}>${fmt(x.r.shares[i])}</td>`).join('')}<td class="il-h">${x.lab}</td></tr>`).join('')}</tbody></table></div>`;
+    const mobile=`<div class="issue-matrix-mobile il-m">${body.map((x,n)=>`<div class="issue-mrow${n===split?' il-gap':''}"><div class="il-top-line"><span class="issue-mname">${esc(x.r.issue)}</span>${x.lab}</div><div class="il-figs">${live.filter(i=>x.r.shares[i]!=null).map(i=>`<span${x.L&&!x.L.level&&x.L.i===i?' class="il-top" style="--c:var(--'+(keys[i]?CV[keys[i]]:'ink2')+')"':''}><i>${esc(options[i])}</i> <b>${fmt(x.r.shares[i])}</b></span>`).join('')}</div></div>`).join('')}</div>`;
+    return cap+desktop+mobile;
+  }
   const headings=options.length?options:[singleLabel],values=r=>options.length?(r.shares||[]):[r.share];
   const desktop=`<div class="scroll issue-matrix-desktop"><table class="tb"><thead><tr><th>${esc(firstHeading)}</th>${headings.map(o=>`<th>${esc(o)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.issue)}</td>${values(r).map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const mobile=`<div class="issue-matrix-mobile">${rows.map(r=>`<div class="issue-mrow"><div class="issue-mname">${esc(r.issue)}</div><div class="issue-mnums">${headings.map((label,i)=>`<span><i>${esc(label)}</i><b>${num(values(r)[i])}</b></span>`).join('')}</div></div>`).join('')}</div>`;
@@ -1648,10 +1686,10 @@ function detail(p){
       priorities.push('<h4>'+esc(label||'Voter priorities')+'</h4>'+(q?'<p>'+esc(q)+'</p>':'')+issueDetailTable(rows.map(([issue,share])=>({issue,share}))));
     for(const battery of iss.batteries||[]){
       let chunk='<h4>'+esc(battery.title)+'</h4>';
-      for(const text of [battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))
+      for(const text of [...new Set([battery.measure,battery.responseMode,battery.coverage,battery.sampleBase,battery.questionSource,battery.derived].filter(Boolean))].filter(t=>t!==battery.title&&t!==battery.question))
         chunk+='<p>'+esc(text)+'</p>';
       if(battery.question)chunk+='<p>Question: '+esc(battery.question)+'</p>';
-      chunk+=issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents');
+      chunk+=issueDetailTable(battery.rows,battery.responseOptions||[],battery.kind==='index'?'Index':'% of respondents','Issue',battery.kind==='ownership');
       (issueBatteryIsPriority(battery)?priorities:ownership).push(chunk);
     }
     const subtitle=ISSUE_MODE==='priorities'?'Share naming each issue as a priority, on the question-and-response basis published by the pollster':'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up';
