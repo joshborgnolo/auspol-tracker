@@ -1240,18 +1240,21 @@ function RdApNativeIssues({ p }) {
     {p.historyNote && <p className="rd-apd-sub rd-apd-note">{p.historyNote}</p>}
     {batteries.map((b) => {
       const options = b.responseOptions || [];
+      const labels = options.length ? options : [b.kind === "index" ? "Index" : "% of respondents"];
       const notes = [...new Set([b.measure, b.responseMode, b.coverage, b.question].filter((x) => x && x !== b.title))];
       return <section key={b.id}>
         <h4 className="rd-ldg-h">{b.title}</h4>
         {notes.map((note) => <p className="rd-apd-sub rd-apd-note" key={note}>{note}</p>)}
-        <table className="rd-ldg-t">
-          <thead><tr><th scope="col">Issue</th>{options.length ? options.map((option) => <th scope="col" className="num" key={option}>{option}</th>) : <th scope="col" className="num">% of respondents</th>}</tr></thead>
-          <tbody>{b.rows.map((row, i) => <tr key={row.issue || i}>
-            <th scope="row">{row.issue}</th>
-            {options.length ? options.map((option, j) => <td className="num" key={option}>{row.shares?.[j] == null ? "—" : rdApNum(row.shares[j])}</td>)
-              : <td className="num">{row.share == null ? "—" : rdApNum(row.share)}</td>}
-          </tr>)}</tbody>
-        </table>
+        <div className="rd-apd-dem rd-apd-nat" role="table" aria-label={b.title} style={{ "--nat-n": labels.length }}>
+          <div className="rd-apd-demr rd-apd-isr rd-apd-demh" role="row"><span></span>{labels.map((label) => <span role="columnheader" key={label}>{label}</span>)}</div>
+          {b.rows.map((row, i) => {
+            const values = options.length ? options.map((_, j) => row.shares?.[j]) : [row.share];
+            return <div className="rd-apd-demr rd-apd-isr" role="row" key={row.issue || i}>
+              <span role="rowheader">{row.issue}</span>
+              {values.map((value, j) => <span role="cell" key={labels[j]}>{value == null ? "—" : rdApNum(value)}</span>)}
+            </div>;
+          })}
+        </div>
       </section>;
     })}
   </div>;
@@ -1800,7 +1803,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
   return (
     <RdLedger p={p} facet={facet} onM={onM} side={rail}
               lead={isDem ? demTable : isIss ? (nativeIssues || issTable) : isConf ? confLead : null}
-              wide={isDem || (isIss && issTwo)}
+              wide={isDem || (isIss && !!(nativeIssues || issTwo))}
               onLine={onFacet ? lineGo : null} demSplit={demSplit} moe={rdLgMoe(p)}
               sources={p.links && p.links.length > 0 ? rdPollLinks(p.links) : null}
               foot={<>

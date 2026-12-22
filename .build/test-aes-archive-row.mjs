@@ -364,7 +364,33 @@ try {
   assert.match(legacyIssue, /49.5/);
   assert.match(legacyIssue, /2025 post-election study/);
   assert.match(legacyIssue, /response-base n or effective sample/);
+  for (const width of [1440, 390]) {
+    await page.setViewport({ width, height: 900 });
+    await go("/old/?f=i&q=aes#allpolls", width < 640 ? ".rd-ap-card" : ".rd-ap-row");
+    await openAndRead(width < 640 ? ".rd-ap-card" : ".rd-ap-row");
+    const layout = await page.$eval(".rd-ap-open .rd-ldg", (ledger) => {
+      const native = ledger.querySelector(".rd-apd-aes");
+      const firstRow = native.querySelector(".rd-apd-nat .rd-apd-isr:not(.rd-apd-demh)");
+      const cells = [...firstRow.children].map((cell) => cell.getBoundingClientRect().top);
+      return {
+        wide: ledger.classList.contains("wide"),
+        outer: native.clientWidth,
+        scroll: native.scrollWidth,
+        rawTables: native.querySelectorAll("table.rd-ldg-t").length,
+        responsiveTables: native.querySelectorAll(".rd-apd-nat[role=table]").length,
+        rowNameOwnLine: cells.length > 1 && cells[1] > cells[0] + 1,
+        pageOverflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(layout.wide, `${width}px: native issue batteries take the wide ledger lead`);
+    assert.equal(layout.rawTables, 0, `${width}px: no fixed desktop-only tables remain`);
+    assert.equal(layout.responsiveTables, 16, `${width}px: all native batteries use the responsive issue table`);
+    assert.ok(layout.scroll <= layout.outer + 1, `${width}px: the batteries fit (${layout.scroll} ≤ ${layout.outer})`);
+    assert.equal(layout.pageOverflow, 0, `${width}px: no document overflow`);
+    if (width === 390) assert.ok(layout.rowNameOwnLine, "phone: the issue name sits above its response figures");
+  }
 
+  await page.setViewport({ width: 1280, height: 900 });
   await go("/old/?f=g&q=aes#allpolls", ".rd-ap-row");
   const legacyDem = await openAndRead(".rd-ap-row");
   assert.match(legacyDem, /recalled 2025 formal House first preferences/i);
