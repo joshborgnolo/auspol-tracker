@@ -260,8 +260,7 @@ try {
   assert.match(costIssue["ownership-history"].source, /The Greens lane uses only waves that offered the party/, "cost of living explains why Resolve is absent from its Greens series");
   await page.click("#trust-col");
   await page.waitForFunction(() => document.querySelector("#trust-col").getAttribute("aria-expanded") === "true" && !document.querySelector("#own-gap").hidden);
-  assert.equal(await page.$eval("#sq-col-h", el => el.textContent), "Cost of living: which gaps are real", "cost of living opens its four-party square too");
-  assert.equal(await page.$("#tri-col-h"), null, "it never falls back to the three-party triangle");
+  assert.equal(await page.$eval('.own-gap-i[data-issue="col"] h3', el => el.textContent), "Cost of living: which gaps are real", "cost of living opens its own gaps panel");
   await page.click(".own-close");
   /* Mood offers the same display smoother on its long windows and all-history
      series, but never on the yearly Scanlon readings. */

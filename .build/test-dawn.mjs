@@ -774,10 +774,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const fourCard = issuesMarkup({ list: [fourClimate] }).trust();
       ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("GRN 41"), "issues: the climate tile carries the fourth party");
       ok(issuesMarkup({ list: [fourClimate] }).trustNote().includes("The Greens use only polls that named them separately"), "issues: the Greens note explains the separate source pool");
-      const col4 = { ...fourClimate, id: "col", label: "Cost of living" };
+      /* the Greens clearly behind all three: the tile keeps them, the panel is the three-party triangle */
+      const last4 = { v: { alp: 29, lnp: 31, onp: 27, grn: 13 }, lo: own4.lo, hi: own4.hi, lead: "lnp", runner: "alp", third: "onp", gap: 2, leadSig: false, pairSig: false,
+        tests: [["lnp", "alp", 2, 4, false], ["lnp", "onp", 4, 5, false], ["lnp", "grn", 18, 3, true], ["alp", "onp", 2, 5, false], ["alp", "grn", 16, 3, true], ["onp", "grn", 14, 4, true]] };
+      const col4 = { ...fourClimate, id: "col", label: "Cost of living", own: ownership, own4: last4 };
       const colCard = issuesMarkup({ list: [col4] }).trust();
-      ok(colCard.includes('id="trust-col"') && colCard.includes("GRN 41") && colCard.includes('id="sq-col-h">Cost of living: which gaps are real</h3>') && !colCard.includes('id="tri-col-h"'),
-        "issues: another issue uses the same four-party tile and six-gap square, not a climate-only rule");
+      ok(colCard.includes('id="trust-col"') && colCard.includes("GRN 13") && colCard.includes('id="tri-col-h">Cost of living: which gaps are real</h3>') && !colCard.includes('id="sq-col-h"') && colCard.includes("The Greens, clearly behind all three, are left out."),
+        "issues: where the Greens are clearly last the tile keeps them and the panel is the triangle, saying they are left out");
+      const near4 = { ...last4, tests: last4.tests.map(t => t[0] === "onp" && t[1] === "grn" ? ["onp", "grn", 3, 4, false] : t) };
+      ok(issuesMarkup({ list: [{ ...col4, own4: near4 }] }).trust().includes('id="sq-col-h"'), "issues: Greens level with any of the three bring the square back, on any issue");
       /* four parties: a square of the six gaps, each from the model's own test */
       const tests4 = [["grn", "alp", 20, 4.8, true], ["grn", "onp", 21, 5, true], ["grn", "lnp", 23, 4.6, true], ["alp", "onp", 1, 3.3, false], ["alp", "lnp", 3, 2.6, true], ["onp", "lnp", 2, 3.5, false]];
       const sq = issuesMarkup({ list: [{ ...fourClimate, own4: { ...own4, tests: tests4 } }] }).trust();
@@ -848,7 +853,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       "issues: Resolve never lends its combined-other waves to the Greens lane");
     for (const item of currentOwned) {
       ok(item.own4.ci.grn > 0 && item.own4.lo.grn >= 0 && item.own4.hi.grn <= 100, `issues: ${item.id} has a credible Greens estimate and interval`);
-      ok(issueBuilt.includes(`id="sq-${item.id}-h">`), `issues: ${item.id}'s four-party tile opens its own square`);
+      const greensLast = item.own4.tests.filter(t => t.includes("grn")).every(([, b, , , sig]) => sig && b === "grn");
+      ok(issueBuilt.includes(`id="${greensLast ? "tri" : "sq"}-${item.id}-h">`) && !issueBuilt.includes(`id="${greensLast ? "sq" : "tri"}-${item.id}-h">`), `issues: ${item.id}'s tile opens a triangle where the Greens are clearly last, otherwise a square`);
       for (const m of item.monthly4) {
         eq(m.length, 9, "issues: a four-party month has four estimates and four interval half-widths");
         ok(Math.abs(m.slice(1, 5).reduce((a, v) => a + v, 0) - 100) <= 0.4, `issues: ${item.id} ${m[0]} four-party shares sum to 100`);

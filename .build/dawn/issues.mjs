@@ -55,14 +55,18 @@ function ownershipTile({ id, label, own, own4, grnTop }) {
     <span class="own-mid"><strong class="own-verdict">${verdict}</strong>${second}</span><span class="own-shares" aria-hidden="true">${shares}</span></button>`;
 }
 /* the tapped issue's triangle: the model's estimate, its 95% region, and its own test of every pair.
-   With the Greens as a fourth, a square of the six gaps instead. Its words are short: it has
-   only the tiles' room. */
+   The Greens are left out where the model puts them clearly behind all three, as three of a square's
+   six gaps would only repeat that; anywhere they compete (climate), a square of the six gaps instead.
+   Its words are short: it has only the tiles' room. */
+const greensLast = own4 => { const t = testsOf(own4).filter(x => x.a === "grn" || x.b === "grn"); return t.length === 3 && t.every(x => x.sig && x.b === "grn"); };
 const NOTE3 = "<p>The dot is the model’s estimate, the blob its 95% credible region. Where the blob crosses a solid line, the parties either side can’t be told apart; a dashed line, second and third.</p>";
+const NOTE3G = "<p>The Greens, clearly behind all three, are left out.</p>";
 const NOTE4 = "<p>Each line joins two parties: solid where the model finds a real gap at 95%, dashed (≈) where they can’t be told apart. Figures are shares of voters naming one of the four.</p>";
 function ownershipGap({ id, label, name = label, own, own4 }) {
   const what = lower(name);
   let body;
-  if (own4) {
+  const without = own4 && greensLast(own4);
+  if (own4 && !without) {
     const order = Object.keys(own4.v).sort((a, b) => own4.v[b] - own4.v[a]);
     body = sigSquare(order.map(k => ({ id: k, name: parties[k], v: own4.v[k], fill: TRIAD[k], text: textOn(TRIAD[k]) })), testsOf(own4), `sq-${id}`,
       { head: `${name}: which gaps are real`, notes: NOTE4 });
@@ -74,7 +78,7 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
     if (!T) return "";
     body = sigDraw(T, `tri-${id}`, {
       head: `${name}: which gaps are real`, where: `on ${what}`, margin: "margin of error",
-      fill: k => TRIAD[k], label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`, notes: () => NOTE3,
+      fill: k => TRIAD[k], label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`, notes: () => NOTE3 + (without ? NOTE3G : ""),
     });
   }
   if (!body) return "";
