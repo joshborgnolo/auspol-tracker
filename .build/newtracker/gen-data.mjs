@@ -13608,6 +13608,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.p && Object.keys(q.p).length) o.p = q.p;
       const u = undCell(q); if (u) o.u = u;
       if (q.alpImp != null) o.i = q.alpImp;
+      if (q.tppFlowYear != null) o.flowYear = q.tppFlowYear;
       if (q.alpOnImp != null) o.io = q.alpOnImp;
       if (q.alpN != null) o.t = q.alpN;
       // a 2PP printed with undecided kept in (Essential's "2PP+"): the raw pair, so the

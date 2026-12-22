@@ -682,10 +682,13 @@ function mapHistory(source,cycle){
       const generic=!!p.batteries?.length,meta=!generic&&p.date?metaFor(p.firm,p.date):null,
         start=p.dateStart||meta?.fieldStart||null,
         links=[...(p.links||[]),...(meta?.links||[])].filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
+      const recalled = p.p || {};
       rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
         h:p.pollster||p.firm,d:p.released||p.date||p.period?.sort||'',start,period:p.period||null,
         f:p.field||(start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null),
         pub:p.published||meta?.pub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
+        ...(Object.values(recalled).some((value) => value != null) ? { p: { alp: recalled.alp ?? null, lnp: recalled.lnp ?? null, grn: recalled.grn ?? null, onp: recalled.onp ?? null, oth: recalled.oth ?? null } } : {}),
+        i:p.alpImp ?? p.imp_alp ?? null, ...(p.tppFlowYear ? { flowYear: p.tppFlowYear } : {}),
         ...(p.sampleBases?{sampleBases:p.sampleBases}:{}),...(p.grp?{grp:p.grp}:{}),
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),
         ...(links.length?{links}:{}),iss:p,
@@ -1687,7 +1690,7 @@ function detail(p){
   }
   if(p.seats)sec.push(['seats',seatChart(p)]);
   const tp=[];if(p.i!=null)tp.push('Labor '+num(p.i)+' against the Coalition');if(p.io!=null)tp.push(num(p.io)+' against One Nation');
-  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
+  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the '+(p.flowYear||2025)+' election flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
     sec.push(['twopp',s])}
   /* an opened poll's leaders: each rating under its own measure (approval or favourability, by the poll's record),

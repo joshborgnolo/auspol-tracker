@@ -2179,7 +2179,7 @@ function RdApDetail({
       className: "rd-apd-sub rd-apd-note"
     }, iq.sal && iq.sal.length ? "Ranked: the issue’s place among those voters said matter most, and the share naming it" + (hasR1 ? "; First: the share naming it the one that matters most. " : ". ") : iq.conc ? "Ranked: the issue’s place among concerns named without prompting, and the share mentioning it. " : "This poll didn’t ask which issues matter most. ", "The party columns are each party\u2019s share of all respondents, as printed.", issMoeTxt, iq.q ? React.createElement(React.Fragment, null, " The question\u2019s wording: \u201C", iq.q, "\u201D", /[.?…]$/.test(iq.q) ? "" : ".") : "", " The party in front is shaded."));
   })();
-  const nativeIssues = isIss && p.iss?.batteries?.length ? React.createElement(RdApNativeIssues, {
+  const nativeIssues = isIss && p.iss?.batteries?.length && !(p.iss.family === "resolve" && Object.keys(p.iss.own || {}).length) ? React.createElement(RdApNativeIssues, {
     p: p
   }) : null;
   const confLead = conf && React.createElement("section", {
@@ -4196,9 +4196,16 @@ function rdApHistoryRows(source, cycle) {
 function rdAesHistoryRows(source, cycle) {
   return Object.entries(source || {}).filter(([year]) => cycle === "all" || String(year) === String(cycle)).flatMap(([year, src]) => (src.issues || []).filter(p => p.family === "aes" && p.released).map(p => ({
     ...p,
+    alp: p.p?.alp ?? null,
+    lnp: p.p?.lnp ?? null,
+    grn: p.p?.grn ?? null,
+    onp: p.p?.onp ?? null,
+    oth: p.p?.oth ?? null,
+    imp_alp: p.alpImp,
     pollster: "AES",
     firm: "AES",
     cycle: Number(year),
+    flowYear: p.tppFlowYear,
     key: year + "|AES|" + p.released,
     date: p.released,
     ym: p.released.slice(0, 7),
@@ -4246,7 +4253,7 @@ function RdAllPollsHistory(P) {
   }, [cycle]);
   const allRows = React.useMemo(() => rdApHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
   const aesRows = React.useMemo(() => rdAesHistoryRows(D.cycleSource, cycle), [D.cycleSource, cycle, sourceStatus]);
-  const facetRows = facet === "issues" ? aesRows.filter(p => p.iss?.batteries?.length) : facet === "demographics" ? aesRows.filter(p => Object.keys(p.grp?.d || {}).length) : allRows;
+  const facetRows = facet === "issues" ? aesRows.filter(p => p.iss?.batteries?.length) : facet === "demographics" ? aesRows.filter(p => Object.keys(p.grp?.d || {}).length) : facet === "twopp" ? allRows.concat(aesRows.filter(p => p.imp_alp != null)) : allRows.concat(aesRows);
   const cycleLabel = year => (options.find(o => o.year === Number(year)) || {
     label: String(year)
   }).label;

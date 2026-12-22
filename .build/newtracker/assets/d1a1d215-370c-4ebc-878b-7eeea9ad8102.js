@@ -6495,10 +6495,12 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
     const dirOnly = facet === "direction" ? dirOnlyAll.filter((p) => p.dir)
       : facet === "leadership" ? dirOnlyAll.filter((p) => p.appr && ["albNet", "taylorNet", "hansonNet"].some((k) => p.appr[k] != null) || p.ppm || p.ppmSets)
       : facet === "issues" ? dirOnlyAll.filter((p) => p.iss) : [];
-    /* issuesOnlyPolls supplements, not an issues-house roster: AES also owns
-       recalled-vote demographic cuts; Ipsos still has none and stays out. */
+    /* issuesOnlyPolls supplements, not an issues-house roster: the AES shared
+       study also owns recalled primary and implied-2PP readings. Its noAgg flag
+       keeps those readings out of every aggregate input. */
     const issOnly = facet === "issues" ? issOnlyAll
-      : facet === "demographics" ? issOnlyAll.filter((p) => demPairOf(p, demSplit)) : [];
+      : facet === "demographics" ? issOnlyAll.filter((p) => demPairOf(p, demSplit))
+      : facet === "primary" || facet === "twopp" ? issOnlyAll.filter((p) => p.family === "aes" && p.alpImp != null) : [];
     const confOnly = facet === "confidence"
       ? (window.AP.rd ? confOnlyAll.filter((p) => p.conf && CONF_BUS_LANES.has(p.conf.k) === confBus) : confOnlyAll)
       : [];

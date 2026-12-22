@@ -31,8 +31,10 @@ assert.equal(searchMatch({}, "2010-2013"), false, "missing dates never manufactu
 assert.equal(searchMatch({ d: "2012-01-01" }, "2013-2010"), false, "a reversed year range matches nothing");
 assert.equal(searchMatch({ hay: "roy morgan" }, "morgan"), true, "ordinary search still reads the haystack");
 
-const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => (source.polls || [])
-  .filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })));
+const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => [
+  ...(source.polls || []).filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })),
+  ...(source.issues || []).filter((p) => p.family === "aes" && p.released).map((p) => ({ ...p, cycle: Number(cycle), date: p.released, dateStart: null, published: null })),
+]);
 function expectedRange(lo, hi, cycle = null) {
   return primary.filter((p) => {
     if (cycle != null && p.cycle !== cycle) return false;

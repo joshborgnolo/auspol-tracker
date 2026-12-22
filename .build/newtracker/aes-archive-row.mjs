@@ -1,4 +1,5 @@
 import { adaptIssueSources } from "./issue-source-waves.mjs";
+import { impliedAlp2pp, impliedLefAlp2pp, FLOW_LEF } from "./flows.mjs";
 
 const OWN_ISSUE = { "3.3": "economy", "3.6": "health", "3.8": "climate", "3.9": "immigration" };
 const PARTY_ORDER = ["alp", "lnp", "grn", "onp", "oth"];
@@ -85,10 +86,14 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
   const demographicSampleNote = demographicEff != null
     ? `The recalled-vote base is ${Number(demographicN).toLocaleString("en-AU")} formal first-preference respondents${weighted ? `; its Kish effective sample is ${Number(demographicEff).toLocaleString("en-AU")}` : "; unweighted, so its effective sample equals that n"}.`
     : "The recalled-vote base has no supported overall effective sample in the committed stores.";
+  const primaries = Object.fromEntries(PARTY_ORDER.map((party) => [party, groups.all?.[party] ?? null]));
+  const implied2pp = year === 2025 ? impliedAlp2pp(primaries) : impliedLefAlp2pp(FLOW_LEF[year], primaries);
+  const recalledBasis = { sample: demographicN, sampleEff: demographicEff, note: demographicSampleNote };
   const historyNote = `Australian Election Study ${year} post-election study.`
     + (native ? " Its economic and non-economic issue batteries each ask for the single most important issue, not a top-three selection." : "")
     + ` Demographic figures are recalled formal House first preferences at the ${year} election, ${weighting}; group n is unweighted respondents.`
-    + (issueSampleNote ? ` ${issueSampleNote}` : "") + ` ${demographicSampleNote}`;
+    + (issueSampleNote ? ` ${issueSampleNote}` : "") + ` ${demographicSampleNote}`
+    + ` Its implied Labor–Coalition two-party figure applies the ${year} election’s preference flows; AES publishes no two-party figure.`;
   const top = ["health", "economy", "immigration", "climate"].find((id) => own[id]) || null;
   return {
     pollster: "AES",
@@ -99,11 +104,14 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
     sample: groups.respondents ?? null,
     sampleBases: {
       ...(native ? { issues: { sample: groups.respondents ?? null, sampleEff: null, note: issueSampleNote } } : {}),
-      demographics: { sample: demographicN, sampleEff: demographicEff, note: demographicSampleNote },
+      primary: recalledBasis, twopp: recalledBasis,
+      demographics: recalledBasis,
     },
-    p: {}, appr: {}, chg: null,
+    p: primaries, alpImp: implied2pp == null ? null : Math.round(implied2pp * 10) / 10,
+    tppFlowYear: year,
+    appr: {}, chg: null,
     noAgg: true,
-    noAggWhy: "The AES is a post-election study, not a contemporaneous voting-intention poll; this row joins no aggregate or demographic trend model.",
+    noAggWhy: "The AES is a post-election recalled-vote study, not an election-day exit poll or a contemporaneous voting-intention poll; this row joins no aggregate or demographic trend model.",
     historyNote,
     period,
     batteries,
