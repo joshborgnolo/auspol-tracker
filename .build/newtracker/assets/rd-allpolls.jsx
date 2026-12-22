@@ -1230,6 +1230,31 @@ function RdApSubgroups({ sg, cols, pollster }) {
   );
 }
 
+/* Native source batteries retain their own question basis: AES's economic
+   and non-economic priorities are separate single-choice tables, never a
+   synthetic top-three ranking. */
+function RdApNativeIssues({ batteries }) {
+  return <div className="rd-apd-demwrap rd-apd-aes">
+    <span className="rd-apd-h">The published issue batteries</span>
+    {batteries.map((b) => {
+      const options = b.responseOptions || [];
+      const notes = [...new Set([b.measure, b.responseMode, b.coverage, b.question].filter((x) => x && x !== b.title))];
+      return <section key={b.id}>
+        <h4 className="rd-ldg-h">{b.title}</h4>
+        {notes.map((note) => <p className="rd-apd-sub rd-apd-note" key={note}>{note}</p>)}
+        <table className="rd-ldg-t">
+          <thead><tr><th scope="col">Issue</th>{options.length ? options.map((option) => <th scope="col" className="num" key={option}>{option}</th>) : <th scope="col" className="num">% of respondents</th>}</tr></thead>
+          <tbody>{b.rows.map((row, i) => <tr key={row.issue || i}>
+            <th scope="row">{row.issue}</th>
+            {options.length ? options.map((option, j) => <td className="num" key={option}>{row.shares?.[j] == null ? "—" : rdApNum(row.shares[j])}</td>)
+              : <td className="num">{row.share == null ? "—" : rdApNum(row.share)}</td>}
+          </tr>)}</tbody>
+        </table>
+      </section>;
+    })}
+  </div>;
+}
+
 function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSplit, setDemSplit, onFacet }) {
   const D = window.AUSPOL;
   const d = p.dir;
@@ -1392,7 +1417,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
     const all = tot && <div className="rd-apd-demr rd-apd-demall" role="row"><span role="rowheader">All voters</span>{cols.map((k) => { const tv = tot[K.indexOf(k.id)]; return <span key={k.id} role="cell">{tv == null ? "—" : rdApNum(tv)}</span>; })}</div>;
     return (<>
       <div className="rd-apd-demwrap">
-        <span className="rd-apd-h">The vote by group, {p.grp.r === "measured from the charts" ? "measured off " + p.pollster + "’s charts" : "as " + p.pollster + " printed it"}</span>
+        <span className="rd-apd-h">The vote by group, {p.grp.r === "measured from the charts" ? "measured off " + p.pollster + "’s charts" : p.grp.r === "recalled 2025 formal House first preferences" ? "recalled formal House first preferences at the 2025 election" : "as " + p.pollster + " printed it"}</span>
         <div className="rd-apd-demcols">
           {split.filter((c) => c.length).map((c, i) => (
             <div key={i} className="rd-apd-dem" role="table" aria-label={"The vote by group" + (i ? ", continued" : "")}>
@@ -1402,7 +1427,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
                   <div className="rd-apd-demsub" role="row"><span role="rowheader">{DN[dim] || dim}</span></div>
                   {rows.map(([lab, v]) => (
                     <div key={lab} className={"rd-apd-demr" + (pr && (lab === pr.a || lab === pr.b) ? " on" : "")} role="row">
-                      <span role="rowheader">{lab}</span>
+                      <span role="rowheader">{lab}{p.grp.gn?.[lab] != null && <small> (n = {p.grp.gn[lab].toLocaleString()})</small>}</span>
                       {cols.map((k) => <React.Fragment key={k.id}>{cell(v[K.indexOf(k.id)], k.id)}</React.Fragment>)}
                     </div>
                   ))}
@@ -1411,7 +1436,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
             </div>
           ))}
         </div>
-        <span className="rd-apd-sub rd-apd-note">Primary vote within each group, %. Shaded: five points or more above the poll’s all-voters figure; faded: five or more below.{pr ? " Marked: " + pr.a + " and " + pr.b + ", the two groups the row compares." : ""}</span>
+        <span className="rd-apd-sub rd-apd-note">Primary vote within each group, %. {p.grp.note ? p.grp.note + " " : ""}Shaded: five points or more above the poll’s all-voters figure; faded: five or more below.{pr ? " Marked: " + pr.a + " and " + pr.b + ", the two groups the row compares." : ""}</span>
       </div>
       <RdApSubgroups sg={p.grp.sg} cols={cols} pollster={p.pollster} />
       <RdApOnp2025 data={p.grp.onp2025} />
@@ -1556,6 +1581,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       </div>
     );
   })();
+  const nativeIssues = isIss && p.iss?.batteries?.length ? <RdApNativeIssues batteries={p.iss.batteries} /> : null;
   /* the gauge leads its own facet: the figure as printed, its move on the
      publisher's previous release, and what neutral is on its scale */
   const confLead = conf && (
@@ -1666,11 +1692,13 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
       })()}
       <div className="rd-apd-facts">
         <span className="rd-apd-k">Asked</span>
-        <span>{issPrompted
-          ? <>Voters picked the three issues that matter most{iss.q ? <> – {p.pollster}’s wording: “{iss.q}”</> : p.pollster === "Ipsos" ? " – Ipsos asks its standing list of 19 issues, best party on the month’s five leaders" : ""}.</>
-          : iss.conc
-            ? <>SEC Newgate asks what concerns Australians, unprompted – anyone can name anything, so the shares are any-mentions, not forced picks. The issues panel counts it, with SEC Newgate’s usual distance from the line taken off.</>
-            : <>{p.pollster} asked only who’d be best on each issue{iss.q ? <> – its wording: “{iss.q}” –</> : ","} not which issues matter most, so this wave feeds the pooled best-party line and there’s no top-three list for it to join.</>}</span>
+        <span>{iss.batteries?.length
+          ? <>After the 2025 election, the AES asked for a single most important issue in separate economic and non-economic batteries, and which party’s policy respondents preferred. These are its printed issue shares, not a contemporaneous voting-intention reading or a current-pool estimate.</>
+          : issPrompted
+            ? <>Voters picked the three issues that matter most{iss.q ? <> – {p.pollster}’s wording: “{iss.q}”</> : p.pollster === "Ipsos" ? " – Ipsos asks its standing list of 19 issues, best party on the month’s five leaders" : ""}.</>
+            : iss.conc
+              ? <>SEC Newgate asks what concerns Australians, unprompted – anyone can name anything, so the shares are any-mentions, not forced picks. The issues panel counts it, with SEC Newgate’s usual distance from the line taken off.</>
+              : <>{p.pollster} asked only who’d be best on each issue{iss.q ? <> – its wording: “{iss.q}” –</> : ","} not which issues matter most, so this wave feeds the pooled best-party line and there’s no top-three list for it to join.</>}</span>
         {issPair != null && <>
           <span className="rd-apd-k">Between the question forms</span>
           <span>RedBridge’s and Ipsos’s wordings for what matters sit a measured <b>{Math.abs(issPair).toFixed(1)}</b> points apart on {((D.issues.labels && D.issues.labels[iss.top]) || iss.top)}; this wave’s reading was moved half that gap toward the other house’s before it entered any average.</span>
@@ -1767,7 +1795,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
   };
   return (
     <RdLedger p={p} facet={facet} onM={onM} side={rail}
-              lead={isDem ? demTable : isIss ? issTable : isConf ? confLead : null}
+              lead={isDem ? demTable : isIss ? (nativeIssues || issTable) : isConf ? confLead : null}
               wide={isDem || (isIss && issTwo)}
               onLine={onFacet ? lineGo : null} demSplit={demSplit} moe={rdLgMoe(p)}
               sources={p.links && p.links.length > 0 ? rdPollLinks(p.links) : null}

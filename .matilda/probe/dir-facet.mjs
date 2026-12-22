@@ -30,7 +30,7 @@ for (const base of [process.cwd(), homedir()]) {
 if (!puppeteer) { console.error("puppeteer-core not resolvable from ~ or cwd"); process.exit(2); }
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
-const PAGE = `file://${ROOT}/index.html`;
+const PAGE = `file://${ROOT}/old/index.html`;
 const APAGE = PAGE.endsWith("/") ? PAGE + "allpolls/" : PAGE.replace(/index\.html$/, "allpolls/index.html");
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

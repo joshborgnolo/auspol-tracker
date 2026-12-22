@@ -254,7 +254,11 @@ assert(historicalCells(jwsHistory, "priorities").filter((c) => c.html).length >=
 assert(historicalCells(freshwaterHistory).every((c) => Number.isFinite(c.value) && !c.html.includes("NaN") && !c.html.includes("undefined")), "raw historical shares and leads produce finite summary cells");
 assert(historicalCells(freshwaterHistory).every((c) => c.html.includes(`<i>${{ col: "Cost of living", housing: "Housing", health: "Health", immigration: "Immigration", crime: "Crime", economy: "Economy" }[c.id]}</i>`)), "every historical figure cell names its issue like the existing rows");
 const dawnPollPayload = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
-assert(dawnPollPayload.polls.every((p) => !p.period && !p.batteries), "the current-term presentation payload never adopts historical period or source-battery records");
+assert(dawnPollPayload.polls.filter((p) => p.h !== "AES").every((p) => !p.period && !p.batteries), "ordinary current-term presentation rows never adopt historical period or source-battery records");
+const currentAes = dawnPollPayload.polls.filter((p) => p.h === "AES");
+assert.equal(currentAes.length, 1, "the one AES supplemental wave is explicit in the current payload");
+assert.equal(currentAes[0].period.year, 2025);
+assert.equal(currentAes[0].iss.batteries.length, 6, "its six native issue batteries survive the Dawn trim");
 const pairSource = dawnPolls.slice(dawnPolls.indexOf("const SPLITS="), dawnPolls.indexOf("/* issues: who voters rate best"));
 const choosePair = vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], DATA = {groups: ${JSON.stringify(dawnPollPayload.groups)}}, OFFCUTS = [], offcutSel = {value: ""};
 ${pairSource}

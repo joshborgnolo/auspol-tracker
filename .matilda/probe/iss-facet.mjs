@@ -45,10 +45,10 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
 const server = http.createServer(async (req, res) => {
   try { let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p === "/") p = "/index.html";
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" }); res.end(await readFile(join(ROOT, p)));
-  } catch { res.writeHead(404); res.end(); }
+  } catch { if (!res.headersSent) res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(Number(process.env.PORT || 9234), r));
-const PAGE = `http://127.0.0.1:${process.env.PORT || 9234}/index.html`;
+const PAGE = `http://127.0.0.1:${process.env.PORT || 9234}/old/index.html`;
 const APAGE = PAGE.endsWith("/") ? PAGE + "allpolls/" : PAGE.replace(/index\.html$/, "allpolls/index.html");
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -76,6 +76,7 @@ const expectOf = async (page) => page.evaluate(() => {
     nAll: individual.length + dirOnly.length + issOnly.length,
     nIssAll: withIss(individual) + withIss(dirOnly) + issOnly.length,
     issOnly: issOnly.length,
+    ipsosOnly: issOnly.filter((p) => p.pollster === "Ipsos").length,
     secIss: (dirOnly.filter((p) => /^SEC Newgate/.test(p.pollster) && p.iss)).length,
     unrankedCol: unranked(individual) + unranked(dirOnly) + unranked(issOnly),
   };
@@ -217,7 +218,7 @@ await showAll(page1);
 const counts1 = await pollsterCounts(page1);
 const ipsosR = counts1.filter((w) => /^Ipsos/.test(w)).length;
 const secR = counts1.filter((w) => /^SEC Newgate/.test(w)).length;
-check(`all ${exp.issOnly} Ipsos waves land on the Issues facet`, ipsosR === exp.issOnly, `${ipsosR}/${exp.issOnly}`);
+check(`all ${exp.ipsosOnly} Ipsos waves land on the Issues facet`, ipsosR === exp.ipsosOnly, `${ipsosR}/${exp.ipsosOnly}`);
 check(`all ${exp.secIss} SEC Newgate concerns waves land too`, secR === exp.secIss, `${secR}/${exp.secIss}`);
 check("the facet lists exactly the iss-bearing waves",
   counts1.length === exp.nIssAll, `${counts1.length}/${exp.nIssAll}`);
@@ -592,7 +593,7 @@ check("phone: the pinned head names the six issues over the cards' columns",
   JSON.stringify(cardAnatomy.head) === JSON.stringify(cardAnatomy.want), cardAnatomy.head.join(" | "));
 check("phone: cards stand at the facets' 139px", Math.abs(cardAnatomy.hMin - 139) < 0.6 && Math.abs(cardAnatomy.hMax - 139) < 0.6,
   `${cardAnatomy.hMin.toFixed(1)}–${cardAnatomy.hMax.toFixed(1)}px`);
-check("phone: the Ipsos cards are there", cardAnatomy.ipsos === exp.issOnly, `${cardAnatomy.ipsos}/${exp.issOnly}`);
+check("phone: the Ipsos cards are there", cardAnatomy.ipsos === exp.ipsosOnly, `${cardAnatomy.ipsos}/${exp.ipsosOnly}`);
 
 const ipPhone = await openRowContaining(page3, /^Ipsos/);
 check("phone: an opened Ipsos card leads with its issue table, the rail beneath",

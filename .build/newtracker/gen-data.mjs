@@ -32,6 +32,7 @@ import { fitSwitch, colOf as swCol, pOf as swP, mean as swMean, quant as swQuant
 import { buildSeries as imBuildSeries, fitFamily as imFit, drawSeries as imDrawSeries, lineMoments as imMoments, salObs as imSalObs, ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN } from "./issue-model.mjs";
 import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS, FRESHWATER_LABELS } from "./issue-readings.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "./issue-source-waves.mjs";
+import { buildAesArchiveRow } from "./aes-archive-row.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 import { fitSpan, gapReading, countReading, nestCats, nestCoords, nestShares, drawMix, makeRng as gsRng } from "./group-span.mjs";
 import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "./primary-model.mjs";
@@ -3243,7 +3244,7 @@ const issuesOnlyPolls = (() => {
   const byDate = new Map();
   for (const w of [...ISSUES_FILE.salience, ...ISSUES_FILE.ownership])
     if (ISS_ONLY.has(w.pollster) && MONTH_SET.has(ymOf(w.date))) byDate.set(w.date, w);
-  return [...byDate.values()].map((w) => {
+  const rows = [...byDate.values()].map((w) => {
     const ym = ymOf(w.date), fym = w.dateStart ? ymOf(w.dateStart) : null;
     const field = fwLabel(w.dateStart, w.date);
     const pub = firstLanding.get(pdfYm(w.source) || ym) || null;
@@ -3261,7 +3262,22 @@ const issuesOnlyPolls = (() => {
       p: {}, appr: {}, chg: null,
       iss: ISS_BY.get(w.date + "|" + w.pollster),
     };
-  }).sort((a, b) => a.x - b.x || a.released.localeCompare(b.released));
+  });
+  /* The 2025 AES shares one supplemental record across Issues and
+     Demographics. It stays out of individualPolls and every aggregate;
+     its recalled first preferences never enter §7g's pools or trend fits. */
+  if (!JUR) {
+    const aes = buildAesArchiveRow({
+      issues: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-issues.json"), "utf8")),
+      groups: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-2025-groups.json"), "utf8")),
+      electionDay: IM_ELECTION_DAYS[2025],
+    });
+    if (aes) {
+      const ym = ymOf(aes.released);
+      rows.push({ ...aes, ym, x: mx(ym) + (dayOf(aes.released) - 15) / 365, day: dayOf(aes.released) });
+    }
+  }
+  return rows.sort((a, b) => a.x - b.x || a.released.localeCompare(b.released));
 })();
 
 /* Both lines carry their interval, on the same terms as the 2PP: the spread
@@ -5460,9 +5476,10 @@ const linksOf = (p) => {
 // the rows built before linksOf (SEC Newgate's and Essential's mood-only
 // waves, Ipsos's issues waves, the confidence gauges' releases) carry
 // `url` alone; they take the same list, or the views, which read only
-// `links`, show them none
+// `links`, show them none. The AES builder files both its report and its
+// respondent-data source up front, so those stay whole.
 for (const p of [...directionOnlyPolls, ...issuesOnlyPolls, ...confidenceOnlyPolls])
-  p.links = linksOf({ pollster: p.pollster, url: p.url, methodUrl: p.methodUrl, date: p.released });
+  if (!p.links?.length) p.links = linksOf({ pollster: p.pollster, url: p.url, methodUrl: p.methodUrl, date: p.released });
 
 /* tpp_split_on waves whose lnp is hand-derived, not extractor-read —
    exactly the one documented in polls.schema.json's tpp_split_on note
@@ -13552,6 +13569,8 @@ if (!JUR && PRIMM && TPM) {
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;
       if (q.sampleEffNote) o.historyNote = q.sampleEffNote;
+      if (q.historyNote) o.historyNote = q.historyNote;
+      if (q.period) o.period = q.period;
       const et = effTag(q); if (et) o.eb = et;
       const b1 = baseOf(q, "primary"), b2 = baseOf(q, "twopp");
       if (b1) o.b = b1;
@@ -13577,13 +13596,14 @@ if (!JUR && PRIMM && TPM) {
       if (q.dir) o.dir = { right: q.dir.right, wrong: q.dir.wrong, unsure: q.dir.unsure, net: q.dir.net, ...(q.dir.chg ? { chg: q.dir.chg, ref: q.dir.ref } : {}), ...(q.dir.bg ? { bg: q.dir.bg } : {}) };
       if (q.iss) {
         o.iss = {};
-        for (const key of ["own", "bp", "sal", "first", "conc", "ownRows", "ownOptions", "leaderRows", "leaderOptions", "q", "ownQ", "leaderQ", "salQ", "firstQ", "salMeasure", "firstMeasure", "sourceQuestionPolicy", "links"])
+        for (const key of ["own", "bp", "sal", "first", "conc", "ownRows", "ownOptions", "leaderRows", "leaderOptions", "q", "ownQ", "leaderQ", "salQ", "firstQ", "salMeasure", "firstMeasure", "sourceQuestionPolicy", "links", "batteries", "date", "period", "id", "family", "firm", "notes"])
           if (q.iss[key] != null) o.iss[key] = q.iss[key];
+        if (q.iss.top != null) o.iss.top = q.iss.top;
       }
       for (const key of ["cons", "consBasis", "consLoose", "consNot", "consNever"]) {
         if (q[key]) o[key] = q[key];
       }
-      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
+      if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.t ? { t: q.grp.t } : {}), ...(q.grp.gn ? { gn: q.grp.gn } : {}), ...(q.grp.r ? { r: q.grp.r } : {}), ...(q.grp.note ? { note: q.grp.note } : {}), ...(q.grp.src ? { src: q.grp.src } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
       if (q.iss?.links?.length) {
@@ -14041,7 +14061,7 @@ if (!JUR && LDM && PRIMM && TPM) {
 if (!JUR) {
   try {
     const rel = {};
-    for (const q of individualPolls.concat(directionOnlyPolls || [], issuesOnlyPolls || [])) {
+    for (const q of individualPolls.concat(directionOnlyPolls || [], (issuesOnlyPolls || []).filter((p) => !p.noAgg))) {
       const d = String(q.published || q.released || "").slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) (rel[q.pollster] ||= new Set()).add(d);
     }

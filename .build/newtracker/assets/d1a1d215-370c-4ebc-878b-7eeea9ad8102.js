@@ -6265,7 +6265,7 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
            house's rows exist only on the direction facet (an issues-only one
            likewise on the issues facet), so its selection is stale anywhere
            else */
-        const known = view === "direction" || view === "leadership" ? housesDir : view === "issues" ? housesIss : view === "confidence" ? housesConf : houses;
+        const known = view === "direction" || view === "leadership" ? housesDir : view === "issues" || view === "demographics" ? housesIss : view === "confidence" ? housesConf : houses;
         return (mask ? [...mask] : raw.split(",").map(baseHouse)).filter((h) => known.includes(h));
       })(),
       has: (() => {
@@ -6495,7 +6495,10 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
     const dirOnly = facet === "direction" ? dirOnlyAll.filter((p) => p.dir)
       : facet === "leadership" ? dirOnlyAll.filter((p) => p.appr && ["albNet", "taylorNet", "hansonNet"].some((k) => p.appr[k] != null) || p.ppm || p.ppmSets)
       : facet === "issues" ? dirOnlyAll.filter((p) => p.iss) : [];
-    const issOnly = facet === "issues" ? issOnlyAll : [];
+    /* issuesOnlyPolls supplements, not an issues-house roster: AES also owns
+       recalled-vote demographic cuts; Ipsos still has none and stays out. */
+    const issOnly = facet === "issues" ? issOnlyAll
+      : facet === "demographics" ? issOnlyAll.filter((p) => demPairOf(p, demSplit)) : [];
     const confOnly = facet === "confidence"
       ? (window.AP.rd ? confOnlyAll.filter((p) => p.conf && CONF_BUS_LANES.has(p.conf.k) === confBus) : confOnlyAll)
       : [];
@@ -6602,8 +6605,8 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
         hay: hay + " " + hay.replace(/–/g, "-"),   // hyphen typed in search matches the en dash
       };
     });
-  }, [facet, pubBasis, measure, dirOnlyAll, issOnlyAll, confOnlyAll, confBus]);
-  const housesV = facet === "issues" ? housesIss
+  }, [facet, pubBasis, measure, dirOnlyAll, issOnlyAll, confOnlyAll, confBus, demSplit]);
+  const housesV = facet === "issues" || facet === "demographics" ? housesIss
     : (facet === "confidence" && confOnlyAll.length) ? housesConf
     : ((facet === "direction" || facet === "leadership") && dirOnlyAll.length) ? housesDir : houses;
 

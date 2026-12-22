@@ -1700,7 +1700,8 @@ function detail(p){
     /* only parties printed in this table: non-null, so a real zero stays */
     const parties=ORDER.filter(k=>{const i=PK.indexOf(k);return i>=0&&vals.some(v=>v[i]!=null);});
     const columns=Array.from({length:Math.min(3,parts.length)},(_,i)=>parts.slice(i*per,(i+1)*per));
-    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
+    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')})`:'')}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
+    if(p.grp.note)s+='<p>'+esc(p.grp.note)+'</p>';
     s+=subgroupMarkup(p);
     sec.push(['demographics',s]);
   }

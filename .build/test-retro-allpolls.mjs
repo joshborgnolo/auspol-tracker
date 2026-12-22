@@ -154,7 +154,9 @@ assert.equal(RA.csv(D, st0, V0).trim().split("\r\n").length, P.length + 1, "the 
   const A = tab("dem", { g: "age" });
   assert.ok(A.rows.length > 50 && A.rows.every((r) => r.dg && r.dg.age), "Demographics on age: the polls with an age pair");
   for (const r of A.rows) {
-    const p = P[r.i], age = p.grp && p.grp.d && p.grp.d.age;
+    const p = P.concat(dirOnly, issOnly)[r.i];
+    assert.ok(p && p.grp, `${r.h} ${r.f}: every demographic row has its source poll`);
+    const age = p.grp && p.grp.d && p.grp.d.age;
     const a = age && age.find((x) => x[0] === "18–34"), b = age && age.find((x) => x[0] === "55+");
     if (r.dg.age.lab === "18–34 v 55+" && a && b) assert.equal(r.dg.age.g.alp, +(a[1][0] - b[1][0]).toFixed(1), `${r.h} ${r.f}: Labor's 18–34 less 55+`);
   }
