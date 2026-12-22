@@ -1121,7 +1121,7 @@ const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup
 const facetSample=p=>p.sampleBases?.[F]||{sample:p.n,sampleEff:p.se};
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b,s=facetSample(p);
-  return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):p.sampleUnreported?'not reported':'–';
+  return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):p.sampleUnreported?'Unreported':'–';
 }
 const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'sample undisclosed':s.sampleEff != null?'eff. '+Number(s.sampleEff).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed'};
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
@@ -1469,7 +1469,7 @@ function rowMarkup(p,colCount,family,parties){
     clientTag=client?'<small>'+client+'</small>':'';
   const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
-  const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):p.sampleUnreported?'n not reported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
+  const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):p.sampleUnreported?'Unreported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
   return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
