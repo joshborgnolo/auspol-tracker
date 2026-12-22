@@ -174,6 +174,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .tb th,.tb td{padding:3px 12px 3px 0;text-align:right;white-space:nowrap}
 .tb th:first-child,.tb td:first-child{text-align:left;font-weight:500;color:var(--ink2)}
 .tb thead th{font-weight:500;color:var(--mute);font-size:12.5px}
+.tb .g-up,.tb .g-dn{border-radius:3px;font-weight:600;color:var(--ink)}.tb .g-up{background:color-mix(in srgb,var(--c) 16%,transparent)}.tb .g-dn{background:color-mix(in srgb,var(--mute) 22%,transparent)}.tb .g-all td{color:var(--mute);font-style:normal}
 .demo-cols .tb td:first-child{white-space:normal;min-width:7.5em}
 .demo-cols{display:grid;grid-template-columns:1fr;align-items:start;gap:20px}
 @media (min-width:700px){.demo-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-cols[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -684,10 +685,15 @@ function mapHistory(source,cycle){
         start=p.dateStart||meta?.fieldStart||null,
         links=[...(p.links||[]),...(meta?.links||[])].filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       const recalled = p.p || {};
+      /* a release date the source's own link carries: a dated news address, a dated upload path, a dated file name */
+      const linkedPub=(()=>{if(p.published||meta?.pub)return null;for(const l of links){const h=String(l.href||'');
+        const m=/-(20\d{2})(\d{2})(\d{2})-p[0-9a-z]+\.html/.exec(h)||/\/(20\d{2})\/(\d{2})\/(\d{2})\/[a-z]/i.exec(h)||/\/(20\d{2})-(\d{2})-(\d{2})_/.exec(h);
+        if(!m)continue;const iso=m[1]+'-'+m[2]+'-'+m[3],end=p.date||'';
+        if(!end||(Date.parse(iso)>=Date.parse(end)&&Date.parse(iso)-Date.parse(end)<=60*864e5))return iso}return null})();
       rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
         h:p.pollster||p.firm,d:p.released||p.date||p.period?.sort||'',start,period:p.period||null,
         f:p.field||(start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null),
-        pub:p.published||meta?.pub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
+        pub:p.published||meta?.pub||linkedPub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
         ...(Object.values(recalled).some((value) => value != null) ? { p: { alp: recalled.alp ?? null, lnp: recalled.lnp ?? null, grn: recalled.grn ?? null, onp: recalled.onp ?? null, oth: recalled.oth ?? null } } : {}),
         i:p.alpImp ?? p.imp_alp ?? null, ...(p.tppFlowYear ? { flowYear: p.tppFlowYear } : {}),
         ...(p.studyKey?{studyKey:p.studyKey}:{}),
@@ -1315,11 +1321,28 @@ function monthLabel(ym){
   if(/^\d{4}$/.test(ym))return ym;
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
+/* a source period is written as the fieldwork dates are: short month, year, en dash for a range */
+function periodText(label){
+  let l=String(label||'').trim();
+  const mon=m=>MON.find(x=>x.toLowerCase()===m.slice(0,3).toLowerCase());
+  let m;
+  if((m=/^(\d{4})-(\d{2})$/.exec(l)))return MON[Number(m[2])-1]+' '+m[1];
+  if((m=/^([A-Za-z]{3,9})\s*[-–]\s*([A-Za-z]{3,9}) (\d{4})$/.exec(l))&&mon(m[1])&&mon(m[2]))return mon(m[1])+'–'+mon(m[2])+' '+m[3];
+  if((m=/^([A-Za-z]{3,9}) (\d{4})$/.exec(l))&&mon(m[1]))return mon(m[1])+' '+m[2];
+  if((m=/^([A-Za-z]+) [Qq]uarter (\d{4})$/.exec(l)))return m[1]+' quarter '+m[2];
+  return l;
+}
 function dateCells(p){
   if(p.month)return {main:monthLabel(p.month),sub:'Monthly release',mobile:monthLabel(p.month)};
   if(p.period&&!p.iss?.date&&p.iss?.family!=='aes'){
-    const label=p.period.label||p.period.sort,description=p.period.basis==='annual average'?'Annual average; exact fieldwork dates not stated':'Source period; exact fieldwork dates not stated';
-    return {main:label,sub:p.pub?'Proof or reprint supplied; '+description.toLowerCase():description,mobile:label};
+    /* the period stands for the fieldwork; the release date is the second line, as on every other row. A label that is itself a publication date moves there. */
+    const raw=String(p.period.label||p.period.sort||''),asPub=/^Published (\d{4}-\d{2}-\d{2})$/.exec(raw),stamp=p.pub||(asPub?asPub[1]:''),
+      label=asPub?'Fieldwork date unknown':periodText(raw),yr=(stamp||'').slice(0,4);
+    const hy=String(sortDate(p)||p.period.sort||'').slice(0,4),sort=String(p.period.sort||''),start=Date.parse(sort.length===4?sort+'-12-31':sort.length===7?sort+'-28':sort.slice(0,10));
+    /* a printing more than 60 days after the period closed is a later table, not the release */
+    const later=stamp&&start&&(Date.parse(stamp.slice(0,10))-start)/864e5>60;
+    const release=stamp?(later?'Later printing ':'Published ')+(yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
+    return {main:label,sub:release,mobile:label};
   }
   const published=sortSelect.value==='publication',ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
@@ -1333,8 +1356,8 @@ function dateCells(p){
     const year=String(iso).slice(0,4);
     return text.includes(year)?text:text+' '+year;
   };
-  return published?{main:stamp?withYear((later?'Later printing ':'')+release,stamp):'Unknown',sub:field?withYear('Fieldwork '+fieldwork,field):'Fieldwork unknown',mobile:stamp?withYear(pubWord+release,stamp):'Publication date unknown'}
-    :{main:withYear(fieldwork,field),sub:stamp?withYear(pubWord+release,stamp):'Publication date unknown',mobile:field?withYear(fieldwork,field):'Fieldwork unknown'};
+  return published?{main:stamp?withYear((later?'Later printing ':'')+release,stamp):'Publication date unknown',sub:field?withYear('Fieldwork '+fieldwork,field):'Fieldwork date unknown',mobile:stamp?withYear(pubWord+release,stamp):'Publication date unknown'}
+    :{main:withYear(fieldwork,field),sub:stamp?withYear(pubWord+release,stamp):'Publication date unknown',mobile:field?withYear(fieldwork,field):'Fieldwork date unknown'};
 }
 let columnSort=null;
 function measureSortValue(p,index){
@@ -1785,8 +1808,23 @@ function detail(p){
     /* only parties printed in this table: non-null, so a real zero stays */
     const parties=ORDER.filter(k=>{const i=PK.indexOf(k);return i>=0&&vals.some(v=>v[i]!=null);});
     const columns=Array.from({length:Math.min(3,parts.length)},(_,i)=>parts.slice(i*per,(i+1)*per));
-    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')}${p.grp.ge?.[lab]!=null?`; eff. n = ${Number(p.grp.ge[lab]).toLocaleString('en-AU')}`:''})`:'')}</td>${parties.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
-    if(p.grp.note)s+='<p>'+esc(p.grp.note)+'</p>';
+    /* A group's share is tested against all voters': the gap must beat its margin (the group's effective sample, with the group's own weight in the total taken out),
+       and each party's groups are corrected together (Holm, 5%), as the site's other group tests are. A group with no sample size is not tested. */
+    const T=p.grp.t,nTot=nEff(p),pn=z=>{const t=1/(1+.3275911*Math.abs(z)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return 1-y};
+    const groupN=lab=>{const ge=p.grp.ge?.[lab];if(ge)return ge;const gn=p.grp.gn?.[lab];if(gn)return gn/(DATA.deff||1);const at=DATA.groups.indexOf(lab),rn=at>=0?p.grp.n?.[at]:null;if(rn)return rn/(DATA.deff||1);return DEM_SHARE[lab]&&nTot?DEM_SHARE[lab]*nTot:null};
+    const mark={};let tested=0,flagged=0;
+    if(T)for(const k of parties){const at=PK.indexOf(k),list=[];
+      for(const rows of parts)for(const [lab,v] of rows){const n=groupN(lab),x=v[at]/100,t=T[at]/100;if(v[at]==null||T[at]==null||!n)continue;
+        const f=nTot?Math.min(.9,n/nTot):0,xx=Math.min(.995,Math.max(.005,x)),se=Math.sqrt(xx*(1-xx)/n*(1-f));list.push({lab,z:(x-t)/se,p:pn((x-t)/se)})}
+      tested+=list.length;list.sort((a,b)=>a.p-b.p);
+      for(let m=0;m<list.length;m++){if(list[m].p>.05/(list.length-m))break;mark[list[m].lab+'|'+k]=list[m].z>0?'up':'dn';flagged++}}
+    const cell=(lab,v,k)=>{const m=mark[lab+'|'+k];return `<td${m?` class="g-${m}" style="--c:var(--${CV[k]})"`:''}>${num(v[PK.indexOf(k)])}</td>`};
+    const all=T?`<tr class="g-all"><td>All voters</td>${parties.map(k=>`<td>${num(T[PK.indexOf(k)])}</td>`).join('')}</tr><tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`:'';
+    let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map((groups,ci)=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+(ci===0?all:'')+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')}${p.grp.ge?.[lab]!=null?`; eff. n = ${Number(p.grp.ge[lab]).toLocaleString('en-AU')}`:''})`:'')}</td>${parties.map(k=>cell(lab,v,k)).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
+    s+=`<p class="il-note">${tested?`Shaded where a group’s share differs from all voters’ by more than sampling error allows (95%, corrected across the groups for each party): in the party’s colour if higher, grey if lower. ${flagged} of ${tested} comparisons clear it.`:'No margin of error can be given for these groups, because the poll doesn’t state their sample sizes, so no difference is marked.'}</p>`;
+    const words=t=>new Set(String(t||'').toLowerCase().match(/[a-z]{4,}/g)||[]),gw=words(p.grp.note),hw=words(p.historyNote);
+    /* a group note whose words the poll's own note already carries says nothing more */
+    if(p.grp.note&&!(gw.size&&[...gw].filter(w=>hw.has(w)).length/gw.size>=.7))s+='<p>'+esc(p.grp.note)+'</p>';
     s+=subgroupMarkup(p);
     sec.push(['demographics',s]);
   }
