@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-/** A swipe down on a page's last panel brings it back. On a touch screen the page does that itself (.pulls): Safari's
- * own bounce stuttered the first time after each arrival. Where the pull does not run (short screens, a panel with
- * more in it than fits, no script) the panel is the end of the page, without the strip below (--ext) that the others
- * scroll through, and Safari's bounce brings it back. Nothing scripts the page's scroll. Checks the template, the
- * pull's script against a stand-in panel, and every built page with snapping panels (no browser). */
+/** A swipe down on a page's last panel brings it back. In Safari on a phone or tablet the page runs on past the panel
+ * (.pulls): Safari's own bounce at the page's end stuttered the first time after each arrival. The pull is then Safari's
+ * own scroll into that space, a scroll-linked animation gives it its stretch, and the script only asks for the page
+ * back. Where that does not run (short screens, a panel with more in it than fits, no script) the panel is the end of
+ * the page, without the strip below (--ext) that the others scroll through, and Safari's bounce brings it back. Checks
+ * the template, the script against a stand-in page, and every built page with snapping panels (no browser). */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -39,112 +40,103 @@ for (const dvh of [760, 802, 844]) {
   const top = 5000, svh = 760, pad = 12 + dvh - svh, body = top + dvh;
   ok(body - pad === top + svh - 12, `the measure holds still at a ${dvh}px screen`);
 }
-// On a touch screen the page carries on past the last panel, so Safari never meets the page's end there (it brings its
-// toolbar back at the end and drops its bounce), and the pull is the page's own. The content box stays the others'.
+// In Safari on a touch screen the page carries on past the last panel, so Safari never meets the page's end there (it
+// brings its toolbar back at the end and drops its bounce). The content box stays the others'.
 const PULLS = tpl.match(/@media \(pointer:coarse\) and \(min-height:601px\)\{\n([\s\S]*?)\n\}/)?.[1] || "";
-ok(/\.pulls main>section\.sec:last-child\{--ext:120px;height:calc\(100lvh \+ var\(--ext\)\);min-height:calc\(100lvh \+ var\(--ext\)\)/.test(PULLS), "with its own pull, the last panel is as tall as the others");
+ok(/\.pulls main>section\.sec:last-child\{--ext:120px;height:calc\(100lvh \+ var\(--ext\)\);min-height:calc\(100lvh \+ var\(--ext\)\)/.test(PULLS), "with the page running on, the last panel is as tall as the others");
 ok(/\.pulls main::after\{[^}]*height:100lvh\}/.test(PULLS), "and the page carries on a screen past it");
+// Without a snap area over that space Safari drops the page back in one frame as the finger lifts. It has to cover the
+// screen at every place the page can stop there, and end inside the page or it would lengthen one that does not clip.
+ok(/\.pulls main>section\.sec:last-child>\.snap::after\{[^}]*top:1px;[^}]*height:calc\(200lvh \+ var\(--ext\) - 2px\);scroll-snap-align:start\}/.test(PULLS), "the space past the panel is a place the scroll may rest");
+for (const [lvh, screen] of [[874, 754], [874, 714], [754, 754]]) {
+  const end = 1 + 200 / 100 * lvh + 120 - 2, page = 2 * lvh + 120, most = page - screen;
+  ok(end <= page && end >= most - 1 + screen, `it covers a ${screen}px screen all the way down, and ends inside the page`);
+}
+// The stretch: held back from the scroll so that what is seen is Safari's own, h(1 - 1/(.55 raw/h + 1))
+ok(/>\.wrap\{will-change:translate;animation:stretch 1ms linear both;animation-duration:auto;animation-timeline:scroll\(root block\);animation-range:var\(--at,0px\) calc\(var\(--at,0px\) \+ 150lvh\)\}/.test(PULLS), "the stretch follows the scroll from the panel's place");
+{
+  const keys = [...(tpl.match(/@keyframes stretch\{(.*)\}\n/)?.[1] || "").matchAll(/([\d.]+%|to)\{translate:0 ([\d.]+)(?:lvh)?\}/g)].map(([, k, v]) => [k === "to" ? 1.5 : parseFloat(k) / 100 * 1.5, v / 100]);
+  ok(keys.length === 12 && keys[0].every((v) => v === 0), "it starts from nothing");
+  const held = (q) => { const i = Math.max(1, keys.findIndex(([k]) => k >= q)), [k0, v0] = keys[i - 1], [k1, v1] = keys[i]; return v0 + (v1 - v0) * (q - k0) / (k1 - k0); };
+  let worst = 0, last = 0, still = true;
+  for (let q = .002; q <= .5; q += .002) { const seen = q - held(q); worst = Math.max(worst, Math.abs(seen - (1 - 1 / (.55 * q + 1)))); still = still && seen > last; last = seen; }
+  ok(worst * 874 < 1, `what is seen keeps to Safari's stretch (${(worst * 874).toFixed(2)}px out at most)`);
+  ok(still, "and never turns back as the page goes on");
+}
 ok(!/dvh/.test(PULLS), "nothing in that layout follows the toolbar");
 for (const [lvh, svh] of [[754, 714], [844, 760]]) for (const more of [0, 25.5, 57]) {
   const box = lvh + 120 - (Math.max(0, 12 - more) + (lvh - svh) + 120), shown = svh - Math.max(0, 12 - more);
   ok(box === shown, `the content box is the bounce layout's with the toolbar showing (${svh}px screen, key ${more}px)`);
 }
-/* the pull itself, run against a stand-in panel: a flick up lifts it and springs back; any other touch is left alone */
+/* the script, run against a stand-in page whose scroll is moved by hand */
 const PULL = tpl.match(/\{\n  const last=\$\('main>section\.sec:last-child'\),body=last[\s\S]*?\n\}\n(?=\/\* \?debug=scroll)/)?.[0] || "";
 ok(PULL, "the pull's script is in the template");
+ok(/CSS\.supports\('-webkit-touch-callout','none'\)/.test(PULL), "only Safari on a phone or tablet, which has the fault, takes it");
+ok(/CSS\.supports\('animation-timeline','scroll\(\)'\)/.test(PULL), "and only one that can link the stretch to the scroll");
+// A listener that could hold a touch makes Safari's scroll wait on the page, and a finger is drawn at 60 frames a second
+ok(!/preventDefault|passive:false|requestAnimationFrame|\.animate\(|scrollSnapType/.test(PULL), "nothing in it holds a touch, draws the pull or turns snapping off");
+ok([...PULL.matchAll(/addEventListener\('?(touch\w+|k)\b/g)].length === 3 && (PULL.match(/\{passive:true,capture:true\}/g) || []).length === 3, "each touch listener is passive");
 {
-  const on = {}, runs = [], cls = new Set(), body = { scrollHeight: 646, clientHeight: 646, children: [], style: { translate: "" } };
-  body.animate = (frames, o) => { const r = { frames, o, state: "running", play() { r.state = "running"; }, pause() { r.state = "paused"; }, cancel() { r.state = "gone"; }, }; r.finished = new Promise((end) => (r.end = end)); runs.push(r); return r; };
-  const last = { offsetTop: 2622, offsetHeight: 874, contains: (e) => e === target, addEventListener: (k, f) => (on[k] = on[k] || []).push(f), querySelector: () => body };
-  const root = { style: {}, classList: { contains: (c) => cls.has(c), toggle: (c, v) => (v ? cls.add(c) : cls.delete(c), v) } };
-  ok(/CSS\.supports\('-webkit-touch-callout','none'\)/.test(PULL), "only Safari on a phone or tablet, which has the fault, takes it");
-  const win = { CSS: { supports: () => true } }, sent = [], page = {}, asked = [];
-  const waits = [];
-  let scrolled = 2622, clock = 0;
-  // the page's scroll position moves during the test, so the script reads it through a getter
-  const scope = { get scrollY() { return scrolled; }, performance: { now: () => clock }, setTimeout: (f, ms) => waits.push({ f, ms }), clearTimeout() {}, scrollTo: (o) => asked.push(o), addEventListener: (k, f) => (page[k] = page[k] || []).push(f) };
-  new Function("scope", "$", "matchMedia", "window", "CSS", "getComputedStyle", "ResizeObserver", "root", "innerHeight", "menuOpen", "PointerEvent", `with(scope){${PULL}}`)(
-    scope, (q) => (q === "main>section.sec:last-child" ? last : body), () => ({ matches: true, addEventListener() {} }), win, win.CSS,
-    (el) => (el === body ? { translate: body.style.translate || "none" } : { minHeight: "874px", overflowY: "visible" }), class { observe() {} }, root, 754, false, class { constructor(k) { this.type = k; } });
-  ok(cls.has("pulls"), "a panel that fits the screen takes the pull");
-  const target = { parentElement: last, scrollHeight: 10, clientHeight: 10, dispatchEvent: (e) => sent.push(e.type) };
-  const lifted = (raw) => 754 * (1 - 1 / (raw * .55 / 754 + 1)), drag = (x) => x / (.55 * (1 - x / 754));
-  const fire = (k, t, y, x = 300, more = {}) => { let held = false; const e = { timeStamp: t, target, cancelable: true, touches: k === "touchend" ? [] : [{ clientX: x, clientY: y }], changedTouches: [{ clientX: x, clientY: y }], preventDefault: () => (held = true), ...more }; [...(page[k] || []), ...on[k]].forEach((f) => f(e)); return held; };
-  const scrollBy = (y) => { scrolled = y; page.scroll.forEach((f) => f()); };
-  fire("touchstart", 0, 640);
-  const held = [[16, 632], [32, 616], [48, 596], [64, 570]].map(([t, y]) => fire("touchmove", t, y));
-  ok(held.every(Boolean), "a flick up the screen is held from Safari from its first move");
-  ok(sent.join() === "pointercancel", "a chart under the finger hears the scroll's cancel, once");
-  const lift = -parseFloat(body.style.translate.split(" ")[1]);
-  ok(lift > 30 && lift < 40, `the drag gives way as Safari's does (${lift.toFixed(1)}px for 70px)`);
-  fire("touchend", 70);
-  const y = runs[0].frames.map((f) => -parseFloat(f.translate.split(" ")[1])), top = y.indexOf(Math.max(...y));
-  ok(Math.abs(y[0] - lift) < .1 && y.at(-1) === 0, "the return starts where the finger left it and ends at rest");
-  ok(y.slice(top).every((v, i, a) => !i || v <= a[i - 1]), "it turns once and never reverses");
-  ok(runs[0].o.duration > 450 && runs[0].o.duration < 800, `it takes about as long as Safari's (${Math.round(runs[0].o.duration)}ms)`);
-  ok(body.style.translate === "", "nothing is left on the panel");
-  fire("touchstart", 200, 600); ok(runs[0].state === "paused", "a finger stops the return");
-  ok(!fire("touchmove", 216, 620) && runs[0].state === "running", "a swipe the other way is Safari's, and the return carries on");
-  fire("touchend", 230);
-  fire("touchstart", 1000, 600); ok(!fire("touchmove", 1016, 596, 330), "a sideways drag is the chart's"); fire("touchend", 1030);
-  // a first move too short to tell its direction is kept from Safari, and the next one decides
-  fire("touchstart", 1100, 600); ok(fire("touchmove", 1108, 597, 305) && !body.style.translate, "a short slanted first move is held, and lifts nothing"); ok(!fire("touchmove", 1116, 594, 330), "it is the chart's if it goes on sideways"); fire("touchend", 1130);
-  fire("touchstart", 2000, 600); ok(!fire("touchmove", 2016, 580, 300, { cancelable: false }), "a swipe Safari has already taken is left with it"); fire("touchend", 2030);
-  ok(runs.length === 1, "none of those moved the panel");
-  fire("touchstart", 2100, 600); fire("touchmove", 2108, 597, 305); ok(fire("touchmove", 2116, 570, 306) && body.style.translate, "and a pull if it goes on up"); fire("touchend", 2130); ok(runs.length === 2, "which springs back like any other");
-  // Safari tells the page nothing of a finger that comes down as a panel glides in, so the last pixels are the page's own
-  // smooth scroll, with the panel moved by the difference: once per arrival, and never under a finger or on the way up
-  runs[1].end(); await null; await null;
-  for (const y of [1748, 2300, 2597, 2608]) scrollBy(y);
-  ok(!asked.length, "the glide in is Safari's until its last pixels");
-  scrollBy(2611);
-  ok(asked.length === 1 && asked[0].top === 2622 && asked[0].behavior === "smooth" && root.style.scrollSnapType === "none", "then the page asks for the rest, with snapping off");
-  const by = runs.at(-1).frames.map((f) => parseFloat(f.translate.split(" ")[1]));
-  ok(by[0] === 0 && by.at(-1) === 0 && !body.style.translate && Math.abs(runs.at(-1).o.duration - (by.length - 1) / 60 * 1000) < .01, "the panel starts and ends in its place, a step a frame");
-  // Safari's smooth scroll: 18 frames, slow at both ends. It starts up to 2.5 frames late, with what its glide has left by then
-  const drift = (f) => 15.7 * Math.exp(-f / 5.5) + 7.8 * Math.exp(-f / 25);
-  for (const late of [0, .5, 1, 1.5, 2, 2.5]) {
-    let f0 = 0; while (drift(f0) > 11 * .95) f0 += .01;
-    const rest = drift(f0 + late), seen = by.map((b, k) => b + (k < late ? drift(f0 + k) : k - late < 18 ? rest * (1 + Math.cos(Math.PI * (k - late) / 18)) / 2 : 0));
-    const off = seen.slice(1).map((v, k) => Math.abs(seen[k] - v - (drift(f0 + k) - drift(f0 + k + 1))));
-    ok(seen.every((v, k) => !k || v <= seen[k - 1] + .06) && Math.max(...off) < 1.2, `what is seen keeps to Safari's glide when it starts ${late} frames late (worst step ${Math.max(...off).toFixed(2)}px out)`);
-  }
-  for (const y of [2614, 2618]) scrollBy(y);
-  ok(asked.length === 1 && root.style.scrollSnapType === "none", "word of the scroll on its way starts nothing");
-  scrollBy(2622); ok(root.style.scrollSnapType === "", "and snapping is back as soon as the page is in its place");
-  // a finger that comes down meanwhile takes the panel from where it is
-  root.style.scrollSnapType = "none"; scrolled = 2619; body.style.translate = "0px 2px"; fire("touchstart", 3000, 640);
-  ok(runs.at(-1).state === "paused" && fire("touchmove", 3016, 638) && runs.at(-1).state === "gone", "a finger stops the glide, and has its pull");
-  ok(asked.length === 2 && asked[1].behavior === "instant" && root.style.scrollSnapType === "", "the page is put right, with snapping back on");
-  ok(body.style.translate === "0px 3.00px", `and the panel goes on from where it was seen (${body.style.translate})`);
-  scrolled = 2622; fire("touchmove", 3032, 600); ok(-parseFloat(body.style.translate.split(" ")[1]) > 10, "then it lifts as usual");
-  fire("touchend", 3040); ok(runs.at(-1).frames.at(-1).translate === "0px 0.00px", "and it springs back to its place");
-  runs.at(-1).end(); await null; await null; clock += 1000;
-  for (const y of [2618, 2612, 2500]) scrollBy(y);
-  ok(asked.length === 2, "leaving the panel starts nothing");
-  page.touchstart.forEach((f) => f({ touches: [{}], target })); scrollBy(2612); page.touchend.forEach((f) => f({ touches: [] }));
-  ok(asked.length === 2, "nor does a drag under the finger");
-  // anything else a finger does during a landing has its snapping
-  const arrive = async () => { runs.at(-1).end(); await null; await null; clock += 1000; scrolled = 2500; page.scroll.forEach((f) => f()); scrollBy(2614); };
-  await arrive(); ok(asked.length === 3 && root.style.scrollSnapType === "none", "the next arrival is finished the same way");
-  fire("touchstart", 5000, 500); fire("touchmove", 5016, 520); ok(root.style.scrollSnapType === "", "a swipe back up the page has its snapping from its first move"); fire("touchend", 5050, 560);
-  await arrive(); ok(root.style.scrollSnapType === "none", "and again");
-  page.touchstart.forEach((f) => f({ touches: [{}], target: {} })); ok(root.style.scrollSnapType === "", "a finger elsewhere on the screen has it at once"); page.touchend.forEach((f) => f({ touches: [] }));
-  await arrive(); ok(root.style.scrollSnapType === "none" && waits.at(-1).ms < 500, "and failing all else");
-  waits.at(-1).f(); ok(root.style.scrollSnapType === "", "it is back within half a second");
-  // a pull Safari kept from the page carries it past its place: it is brought back, once for each time it moves on away
-  runs.at(-1).end(); await null; await null; clock += 1000; scrolled = 2622; page.scroll.forEach((f) => f());
-  const n = asked.length; scrollBy(2700);
-  ok(asked.length === n + 1 && asked[n].top === 2622 && asked[n].behavior === "smooth", "a page carried past its place glides back");
-  clock += 16; scrollBy(2760); ok(asked.length === n + 1, "once, not every frame");
-  clock += 100; scrollBy(2700); clock += 100; scrollBy(2650); scrollBy(2630); ok(asked.length === n + 1, "and nothing as it comes back");
-  clock += 100; scrollBy(2700); ok(asked.length === n + 2, "but again if it is carried off once more");
-  page.touchstart.forEach((f) => f({ touches: [{}], target: {} })); clock += 200; scrollBy(2800); ok(asked.length === n + 2, "nothing while a finger is down");
-  page.touchend.forEach((f) => f({ touches: [] })); clock += 16; scrollBy(2850); ok(asked.length === n + 3, "and as soon as it lifts");
-  // a finger that lands as it glides back, a little past its place, has its pull from there
-  scrolled = 2624; body.style.translate = ""; fire("touchstart", 9000, 600); ok(fire("touchmove", 9016, 590), "a finger as it glides back has its pull");
-  ok(asked.length === n + 4 && asked.at(-1).top === 2622 && asked.at(-1).behavior === "instant", "the page is put in its place");
-  ok(Math.abs(-parseFloat(body.style.translate.split(" ")[1]) - lifted(drag(2) + 10)) < .05, `and the panel lifted from where it was seen (${body.style.translate})`); fire("touchend", 9040);
+  const TOP = 2622, ABOVE = 1748, page = {}, asked = [], waits = new Map(), cls = new Set(), set = {};
+  let y = TOP, clock = 0, id = 0, snap = true, active = null;
+  const body = { scrollHeight: 646, clientHeight: 646, children: [] };
+  const above = { offsetTop: ABOVE };
+  const last = { offsetHeight: 994, previousElementSibling: above, style: { setProperty: (k, v) => (set[k] = v) }, getBoundingClientRect: () => ({ top: TOP - y }), addEventListener() {} };
+  const root = { classList: { contains: (c) => cls.has(c), toggle: (c, v) => (v ? cls.add(c) : cls.delete(c)) } };
+  const scope = { get scrollY() { return y; }, get visualViewport() { return win.visualViewport; }, performance: { now: () => clock }, setTimeout: (f, ms) => (waits.set(++id, { f, at: clock + ms }), id), clearTimeout: (n) => waits.delete(n),
+    scrollTo: (o) => asked.push(o), addEventListener: (k, f) => (page[k] = page[k] || []).push(f), document: { body: {}, get activeElement() { return active; } } };
+  const win = { CSS: { supports: () => true } };
+  new Function("scope", "$", "matchMedia", "window", "CSS", "getComputedStyle", "ResizeObserver", "root", `with(scope){${PULL}}`)(
+    scope, (q, el) => (q === "main>section.sec:last-child" ? last : el === above ? (snap ? {} : null) : body), () => ({ matches: true, addEventListener() {} }), win, win.CSS, () => ({ minHeight: "994px" }), class { observe() {} }, root);
+  ok(cls.has("pulls") && set["--at"] === "2622.00px", "a panel that fits the screen runs on, and its stretch starts at its place");
+  const fire = (k, e = {}) => (page[k] || []).forEach((f) => f({ timeStamp: clock, ...e }));
+  const touch = (k, at) => fire(k, { touches: k === "touchend" ? [] : [{ clientY: at }] });
+  const run = (ms) => { const end = clock + ms; for (;;) { const next = [...waits].filter(([, w]) => w.at <= end).sort((a, b) => a[1].at - b[1].at)[0]; if (!next) break; waits.delete(next[0]); clock = Math.max(clock, next[1].at); next[1].f(); } clock = end; };
+  const to = (v, ms = 16) => { run(ms); y = v; fire("scroll"); };
+  const rest = () => { y = TOP; fire("scroll"); run(1000); asked.length = 0; };
+  const swipe = (from, by, ms = 96) => { touch("touchstart", from); for (let i = 1; i <= 8; i++) { run(ms / 8); touch("touchmove", from + by * i / 8); } run(4); touch("touchend"); };
+  const home = (n, m) => { ok(asked.length === n && asked.at(-1).top === TOP && asked.at(-1).behavior === "smooth", m); };
+  // arriving is Safari's own from start to finish
+  for (const v of [1748, 2300, 2597, 2608, 2614, 2620, 2622]) to(v);
+  run(500); ok(!asked.length, "the glide in is left to Safari to the last pixel");
+  // a pull at rest
+  touch("touchstart", 600); for (const v of [8, 30, 60, 90]) to(TOP + v); ok(!asked.length, "nothing is asked for while the finger is down");
+  touch("touchend"); for (const v of [120, 145, 165]) to(TOP + v); ok(!asked.length, "the page runs on as the finger lets go");
+  run(60); home(1, "then it is asked back, a tenth of a second on");
+  for (const v of [190, 170, 120, 60, 20, 4]) to(TOP + v); ok(asked.length === 1, "once, not at every step of the way");
+  rest();
+  // word of the scroll can be 100ms late
+  swipe(600, -150); run(110); ok(!asked.length, "a pull the page has not yet heard of asks for nothing"); to(TOP + 180, 0); home(1, "and is brought back as soon as it does");
+  rest();
+  // a pull made while the panel still glides in, which Safari hides: only the scroll is heard
+  for (const v of [-40, -38, -5, 25, 58, 92]) to(TOP + v); ok(!asked.length, "a hidden pull is left alone while it moves");
+  for (const v of [122, 146, 164]) to(TOP + v); ok(!asked.length, "and as it starts to slow"); to(TOP + 175); home(1, "and is brought back once it has slowed well down");
+  // filmed on the phone: the first a hidden pull shows is a jump, then the finger's own pace
+  rest(); for (const v of [-3, 43, 64, 85, 106]) to(TOP + v); ok(!asked.length, "a pull that starts with a jump is not taken for one that has slowed"); for (const v of [123, 137, 145]) to(TOP + v); home(1, "until it does");
+  rest();
+  to(TOP + 70, 100); to(TOP + 200, 100); run(119); ok(!asked.length, "with word every 100ms it is given that long"); run(2); home(1, "and brought back when nothing more is heard");
+  // hard behind the swipe that brought the panel in, which has nothing to do with the pull
+  rest(); y = ABOVE; swipe(600, -300); for (const v of [-500, -300, -150, -60, -20]) to(TOP + v); to(TOP + 12); ok(!asked.length, "a pull close behind the arriving swipe is not called back at its first word");
+  for (const v of [45, 80, 112]) to(TOP + v); ok(!asked.length, "nor while the finger is moving it"); for (const v of [135, 150, 159]) to(TOP + v); home(1, "but once it has let go");
+  // nothing leaves the page out of its place
+  to(TOP + 300, 360); ok(asked.length === 1, "a move while it is on its way back is waited on"); run(100); home(2, "and put right after");
+  rest(); y = TOP + 1; fire("scroll"); run(121); home(1, "a page left one pixel out is brought back too");
+  // after a still moment the first word of a pull seems slow, having the whole wait in it: the finger may be down yet
+  rest(); run(2000); to(TOP + 60, 0); ok(!asked.length, "the first word of a hidden pull asks for nothing"); to(TOP + 100); ok(!asked.length, "nor does the next while it moves on"); run(121); home(1, "and it is brought back when it stops");
+  rest(); touch("touchstart", 600); for (const v of [30, 60]) to(TOP + v); run(400); ok(!asked.length, "a pull held still is held"); touch("touchend"); run(101); home(1, "until it is let go");
+  rest(); y = TOP + 220; fire("pageshow"); run(301); home(1, "and one that opens out of its place");
+  rest();
+  // a swipe back up the page from a panel still out of its place, which Safari would stop at the panel
+  y = TOP + 120; swipe(330, 190); ok(asked.length === 1 && asked[0].top === ABOVE && asked[0].behavior === "smooth", "a swipe back up as it returns goes to the panel above");
+  run(1000); rest();
+  y = TOP + 120; touch("touchstart", 330); run(50); touch("touchmove", 380); run(300); touch("touchmove", 382); touch("touchend"); run(101); home(1, "a finger that only drags it down and stops does not");
+  rest(); swipe(330, 190); run(200); ok(!asked.length, "a swipe up from rest is Safari's");
+  y = ABOVE; fire("scroll"); run(1000); swipe(600, -150); run(300); ok(!asked.length, "and so is anything on the panels above");
+  rest(); snap = false; y = TOP + 120; swipe(330, 190); run(101); home(1, "with no panel above to snap to, it just comes back"); snap = true;
+  // Safari moves the page to show a field in use, and a zoomed page is read by moving it
+  rest(); active = { matches: () => true }; to(TOP + 200); run(500); ok(!asked.length, "a field in use keeps the page where Safari put it");
+  active = null; fire("focusout"); run(301); home(1, "until it is left");
+  rest(); win.visualViewport = { scale: 2 }; to(TOP + 200); run(500); ok(!asked.length, "a zoomed page is left alone"); delete win.visualViewport;
 }
 const pages = ["index.html", ...fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, "index.html")) && !d.startsWith(".")).map((d) => `${d}/index.html`)];
 let panelled = 0;
@@ -156,7 +148,7 @@ for (const f of pages) {
   panelled++;
   ok(html.includes(RULE), `${f}: the page ends at its last panel`);
   ok(!/addEventListener\('touchend',[^\n]*scrollTo|bounceFinal|finalBounce/.test(html), `${f}: no scripted return fights Safari's flick`);
-  ok(html.includes(PULL) && html.includes(".pulls main::after{"), `${f}: it has the last panel's pull`);
+  ok(html.includes(PULL) && html.includes(".pulls main::after{") && html.includes("@keyframes stretch{"), `${f}: it has the last panel's pull and its stretch`);
 }
 ok(panelled >= 10, `the panelled pages were found (${panelled})`);
-console.log(`PASS: dawn last panel – ${checks} checks: each panelled page's last panel springs back, by its own pull or Safari's bounce`);
+console.log(`PASS: dawn last panel – ${checks} checks: each panelled page's last panel comes back, by Safari's own scroll or its bounce`);

@@ -494,8 +494,8 @@ try {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tpp .snap");
-  /* the last panel springs back from a swipe down. In Safari on a phone it does so itself (.pulls), the page carrying on
-     a screen past it so Safari never meets the page's end there; a short screen reads down its content and leaves the
+  /* the last panel comes back from a swipe down. In Safari on a phone the page carries on a screen past it (.pulls), so
+     Safari never meets the page's end there, and the pull is the page's own scroll, stretched as Safari's bounce is; a short screen reads down its content and leaves the
      bounce to Safari. Every other browser keeps its own way, with the page ending at the panel */
   const plain = await page.evaluate(() => ({ own: document.documentElement.classList.contains("pulls"), past: document.documentElement.scrollHeight - innerHeight - document.querySelector("main>section.sec:last-child").offsetTop }));
   assert.ok(!plain.own && Math.abs(plain.past) <= 1, `outside Safari the page ends at its last panel (${plain.past}px past it)`);
@@ -510,20 +510,22 @@ try {
         own: document.documentElement.classList.contains("pulls"), others: document.querySelector("#flows").offsetHeight };
     });
     if (short) { assert.ok(!own && max >= top && panel >= screen, `${label}: a tall last panel can still be read down to its foot`); return; }
-    assert.ok(own, `${label}: the last panel takes its own pull`);
+    assert.ok(own, `${label}: the page runs on past the last panel`);
     assert.equal(panel, others, `${label}: it is as tall as the other panels`);
     assert.ok(max - top >= screen, `${label}: the page carries on past it (${max - top}px)`);
     await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), top);
     await page.waitForFunction((y) => Math.abs(scrollY - y) <= 1, {}, top);
     const cdp = await page.createCDPSession(), touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 330, y }] });
-    const lift = () => page.evaluate(() => -parseFloat(getComputedStyle(document.querySelector("#tpp>.wrap")).translate.split(" ")[1]) || 0);
+    const lift = () => page.evaluate(() => { const w = document.querySelector("#tpp>.wrap"); return { seen: w.offsetTop - w.getBoundingClientRect().top, raw: scrollY - document.querySelector("#tpp").offsetTop }; });
     await touch("touchStart", 700);
     for (const y of [688, 664, 630]) await touch("touchMove", y);
-    const held = await lift();
-    assert.ok(held > 25 && held < 45, `${label}: a 70px drag lifts the panel, giving way as Safari's does (${held}px)`);
+    /* held still first, so Chrome has no fling to carry on under the return */
+    await new Promise((r) => setTimeout(r, 200));
+    const held = await lift(), stretch = 874 * (1 - 1 / (held.raw * 0.55 / 874 + 1));
+    assert.ok(held.raw > 35 && held.raw < 80 && Math.abs(held.seen - stretch) < 1.5, `${label}: a 70px drag scrolls the page and the panel gives way as Safari's does (${JSON.stringify(held)})`);
     await touch("touchEnd");
-    await page.waitForFunction(() => { const w = document.querySelector("#tpp>.wrap"); return !w.getAnimations().length && getComputedStyle(w).translate === "none"; }, { timeout: 3000 });
-    assert.ok(Math.abs(await page.evaluate(() => scrollY) - top) <= 1, `${label}: the panel is back at rest and the page never scrolled`);
+    await page.waitForFunction((y) => Math.abs(scrollY - y) < 0.5, { timeout: 3000 }, top);
+    assert.ok(Math.abs((await lift()).seen) < 0.5, `${label}: the page comes back and the panel is in its place`);
     await cdp.detach();
   };
   await expectFinalBounce(false);
