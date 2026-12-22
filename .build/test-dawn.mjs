@@ -31,7 +31,7 @@ import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, 
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } from "./dawn/issues.mjs";
-import { TRIAD, LO, place, colourAt, issueColour, deltaE, contrast, oklab } from "./dawn/tri-colour.mjs";
+import { TRIAD, NEUTRAL, FULL, tile, deltaE, contrast } from "./dawn/tri-colour.mjs";
 import { sigEstimate } from "./dawn/sig-triangle.mjs";
 import { shiftsData } from "./dawn/demographics.mjs";
 import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
@@ -656,19 +656,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(issueCss.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
     ok(issueCss.includes(".own-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))"), "issues: the tiles sit two across on a phone");
     ok(/@media\(min-width:680px\)\{\s*\.own-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/.test(issueCss), "issues: and four across from 680px");
+    ok(issueCss.includes(":root[data-theme=dark] .own-tile{background:var(--td);color:var(--tdi)}"), "issues: a dark theme takes each tile's dark fill and text");
+    ok(issueCss.includes(".own-gap{position:absolute;inset:0;") && issueCss.includes("overflow:auto"), "issues: the gaps triangle opens over the tiles, in their room, never past it");
     ok(!issueCss.includes("data-issue-picker") && !issueCss.includes(".ownership-dot{"), "issues: the old one-issue picker and verdict dots are gone");
     const ownership = { v: { alp: 25, lnp: 40, onp: 48 }, lo: { alp: 22, lnp: 36, onp: 44 }, hi: { alp: 28, lnp: 44, onp: 52.4 }, ci: { alp: 3, lnp: 4, onp: 4.2 } };
     const trustFor = own => issuesMarkup({ list: [{ id: "economic-management", label: "Economic management", own: { ...ownership, ...own } }] }).trust();
     const trust = trustFor({ leadSig: true, lead: "onp", runner: "lnp", third: "alp", gapCi: 5.5 });
-    const shade = issueColour(ownership.v);
+    const shade = tile("onp", 8);
     ok(trust.includes('<button type="button" class="own-tile own-clear" id="trust-economic-management" data-issue="economic-management" data-lead="onp" data-gap="8.0"'), "issues: a clear lead's tile is a button keeping the issue's anchor");
-    ok(trust.includes(`style="--tl:${shade.fill};--tli:${shade.text};order:0" aria-expanded="false" aria-controls="own-gap"`), "issues: the tile carries its three-way fill and text, and opens the gaps panel");
+    ok(trust.includes(`style="--tl:${shade.light};--tli:${shade.lightText};--td:${shade.dark};--tdi:${shade.darkText}" aria-expanded="false" aria-controls="own-gap"`), "issues: the tile carries its fill and text for both themes, and opens the gaps panel");
     ok(trust.includes('<span class="own-name">Economic mgmt</span>') && trust.includes('<strong class="own-verdict">One Nation +8.0</strong>'), "issues: the shorter name, and the leader with its lead to one decimal");
     ok(trust.includes('<span>ON 48</span><span>Coal 40</span><span>Lab 25</span>'), "issues: the three shares follow, largest first");
     ok(trust.includes("One Nation 48.0% (95% credible interval 44.0%–52.4%)"), "issues: the tile's label keeps the figures and their intervals");
-    ok(trust.includes('<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>') && trust.includes('<div class="own-gap-i" data-issue="economic-management" hidden>'), "issues: one hidden gaps panel, one triangle an issue");
-    ok(trust.includes("Which gaps are real on economic management") && trust.includes("One Nation is ahead of both, beyond the margin of error"), "issues: the triangle names the issue in full and reads off the tests");
-    ok(trust.includes('class="own-key"') && (trust.match(/class="own-key-dot"/g) || []).length === 1, "issues: the key is the colour triangle with each issue placed in it");
+    ok(trust.includes('class="own-key"') && trust.includes(`from a tie to ${FULL} points or more`), "issues: the key names what the shade measures");
+    ok(/<div class="own-stage"><div class="own-grid">[\s\S]*<div class="own-key"[\s\S]*<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>/.test(trust), "issues: the gaps panel shares the tiles' and key's stage");
+    ok(trust.includes('<div class="own-gap-i" data-issue="economic-management" hidden>') && trust.includes("Economic management: which gaps are real"), "issues: one triangle an issue, named in full");
+    ok(trust.includes("One Nation is ahead of both, beyond the margin of error") && trust.includes('<button type="button" class="own-close">All issues</button>'), "issues: it reads off the tests, with a way back");
     const noLeader = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership, leadSig: false, lead: "onp", runner: "lnp", third: "alp", gapCi: 9 } }] }).trust();
     ok(noLeader.includes('<strong class="own-verdict">No clear leader</strong>') && !noLeader.includes("own-clear"), "issues: no clear lead says so in words");
     ok(noLeader.includes("No clear leader; One Nation is 8.0 points ahead"), "issues: and its label still says who is ahead, and by how much");
@@ -680,25 +683,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const d = [["alp", "lnp"], ["alp", "onp"], ["lnp", "onp"]].map(([a, b]) => deltaE(TRIAD[a], TRIAD[b]));
       ok(Math.max(...d) - Math.min(...d) < 0.002 && Math.min(...d) > 0.38, `issues: the three party colours sit equally far apart (${d.map(x => x.toFixed(3)).join(", ")})`);
       ok(deltaE("#cf3a2f", "#dc6a16") < 0.11, "issues: where the site's own red and orange nearly touch");
-    }
-    /* the three-way spectrum: corners the triad, a tie grey, each edge its own hue */
-    {
-      eq([colourAt([1, 0, 0]), colourAt([0, 1, 0]), colourAt([0, 0, 1])].join(), [TRIAD.alp, TRIAD.lnp, TRIAD.onp].join(), "issues: each corner is its party's colour");
-      const tie = oklab(colourAt([1 / 3, 1 / 3, 1 / 3]));
-      ok(Math.hypot(tie[1], tie[2]) < 0.005, "issues: a three-way tie is grey, leaning to no party");
-      eq(issueColour({ alp: 30, lnp: 30, onp: 30 }).fill, colourAt([1 / 3, 1 / 3, 1 / 3]), "issues: shares of any scale place the same");
-      const hue = c => { const [, a, b] = oklab(c); return (Math.atan2(b, a) * 180 / Math.PI + 360) % 360; };
-      const edges = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]].map(w => hue(colourAt(w)));
-      ok(edges[0] > 300 && edges[0] < 345 && edges[1] > 140 && edges[1] < 185 && edges[2] > 30 && edges[2] < 60, `issues: two-way ties are purple, green and vermilion (${edges.map(Math.round).join(", ")}°)`);
-      const around = [0.35, 0.45, 0.6, 0.8].map(t => Math.hypot(...oklab(colourAt([1 / 3 + 2 * t / 3, 1 / 3 - t / 3, 1 / 3 - t / 3])).slice(1)));
-      ok(around.every((c, i) => !i || c > around[i - 1]), "issues: colour deepens with distance from a tie");
-      eq(place({ alp: 10, lnp: 45, onp: 45 })[0], 0, `issues: a share under ${LO * 100}% sits on the triangle's edge`);
+      eq(tile("alp", 0).light, NEUTRAL.light, "issues: a tie is the neutral");
+      eq(tile("lnp", FULL + 5).dark, TRIAD.lnp, "issues: a lead of FULL points or more is the party's full colour");
       let worst = 99;
-      const N = 40;
-      for (let a = 0; a <= N; a++) for (let b = 0; a + b <= N; b++) {
-        const c = colourAt([a / N, b / N, (N - a - b) / N]); worst = Math.min(worst, contrast(c, contrast(c, "#ffffff") > contrast(c, "#000000") ? "#ffffff" : "#000000"));
+      for (const k of Object.keys(TRIAD)) for (let i = 0; i <= 100; i++) for (const th of ["light", "dark"]) {
+        const c = tile(k, FULL * i / 100); worst = Math.min(worst, contrast(c[th], c[th + "Text"]));
       }
-      ok(worst >= 4.5, `issues: tile text reads at 4.5:1 or better anywhere in the triangle (${worst.toFixed(2)})`);
+      ok(worst >= 4.5, `issues: tile text reads at 4.5:1 or better at every depth (${worst.toFixed(2)})`);
     }
     /* the gaps triangle from a model estimate: covariance from the intervals, the model's tests first */
     {

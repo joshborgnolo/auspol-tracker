@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* The Issues page's best-party tiles, in the browser: 2×4 on a phone and 4×2 wider, the whole panel
    inside one phone screen, every tile's text inside its tile and at 4.5:1 or better on its fill in
-   both themes, and a tap opening that issue's "Which gaps are real" triangle beneath the tile's row,
-   shut again by a second tap, Close or Escape. TILE_SHOTS=dir saves screenshots. */
+   both themes, and a tap opening that issue's "Which gaps are real" triangle in the tiles' place,
+   never making the panel taller. TILE_SHOTS=dir saves screenshots. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -36,7 +36,7 @@ try {
   page.on("pageerror", (e) => errors.push(String(e.stack || e)));
   const views = [
     { width: 390, height: 844, cols: 2, oneScreen: true },   // iPhone 13–16
-    { width: 375, height: 667, cols: 2, oneScreen: false },  // iPhone SE: the tiles, if not the note, fit
+    { width: 375, height: 667, cols: 2, oneScreen: true },   // iPhone SE
     { width: 768, height: 1024, cols: 4, oneScreen: true },
     { width: 1280, height: 800, cols: 4, oneScreen: true },
     { width: 1680, height: 1000, cols: 4, oneScreen: true },
@@ -83,38 +83,49 @@ try {
     }
   }
   const tap = (sel) => page.$eval(sel, (el) => el.click());
-  /* a tap opens the issue's triangle beneath the tile's row; a second tap, Close or Escape shuts it */
-  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
-  for (const v of [{ width: 390, height: 844, after: { health: "crime", immigration: "immigration" } }, { width: 1280, height: 800, after: { health: "crime", immigration: "security" } }]) {
-    await page.setViewport({ width: v.width, height: v.height });
-    await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
-    for (const [id, last] of Object.entries(v.after)) {
-      await tap(`.own-tile[data-issue="${id}"]`);
-      await new Promise((r) => setTimeout(r, 450));
-      const g = await page.evaluate((id, last) => {
-        const gap = document.querySelector("#own-gap"), r = gap.getBoundingClientRect(), grid = document.querySelector(".own-grid").getBoundingClientRect();
-        const end = document.querySelector(`.own-tile[data-issue="${last}"]`).getBoundingClientRect(), tile = document.querySelector(`.own-tile[data-issue="${id}"]`);
-        const shown = [...gap.querySelectorAll(".own-gap-i")].filter((p) => !p.hidden).map((p) => p.dataset.issue);
-        const svg = gap.querySelector(`.own-gap-i[data-issue="${id}"] .sig-tri`).getBoundingClientRect();
-        return { hidden: gap.hidden, shown, expanded: tile.getAttribute("aria-expanded"), below: r.top - end.bottom, full: Math.abs(r.width - grid.width) < 1,
-          svgW: svg.width, svgR: svg.right, vw: innerWidth, dot: document.querySelector(`.own-key-dot[data-issue="${id}"]`).classList.contains("on"),
-          say: gap.querySelector(`.own-gap-i[data-issue="${id}"] .sig-say`).textContent, spill: document.documentElement.scrollWidth };
-      }, id, last);
-      console.log(`${v.width}px ${id}: ${g.say} (triangle ${Math.round(g.svgW)}px wide)`);
-      ok(!g.hidden && g.shown.join() === id && g.expanded === "true", `${v.width}px: a tap on ${id} opens its triangle alone`);
-      ok(g.below >= 0 && g.below < 8 && g.full, `${v.width}px: ${id}'s triangle spans the grid right beneath its row (${g.below.toFixed(1)}px below ${last})`);
-      ok(g.svgW >= 200 && g.svgR <= g.vw && g.spill <= v.width, `${v.width}px: ${id}'s triangle shows whole (${Math.round(g.svgW)}px)`);
-      ok(g.dot, `${v.width}px: the key marks ${id}`);
+  /* a tap opens the issue's triangle over the tiles and key, in their room: the section is no taller
+     open than shut, and on a phone it still fits one screen. All issues or Escape goes back. */
+  for (const theme of ["light", "dark"]) {
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
+    for (const v of [{ width: 390, height: 844, phone: true }, { width: 375, height: 667, phone: true }, { width: 1280, height: 800 }, { width: 1680, height: 1000 }]) {
+      const at = `${v.width}×${v.height} ${theme}`;
+      await page.setViewport({ width: v.width, height: v.height });
+      await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
+      await page.evaluate(() => document.fonts?.ready);
+      const measure = () => page.evaluate(() => {
+        const sec = document.querySelector("#ownership"), top = sec.getBoundingClientRect().top;
+        const note = Math.max(...[...sec.querySelectorAll(".src")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().bottom)) - top;
+        const stage = document.querySelector(".own-stage").getBoundingClientRect(), gap = document.querySelector("#own-gap");
+        const g = gap.getBoundingClientRect(), pane = gap.querySelector(".own-gap-i:not([hidden])");
+        const svg = pane?.querySelector(".sig-tri").getBoundingClientRect();
+        return { note, height: sec.getBoundingClientRect().height, stage: { top: stage.top - top, h: stage.height, w: stage.width }, gap: { hidden: gap.hidden, top: g.top - top, h: g.height, w: g.width, scroll: gap.scrollHeight - gap.clientHeight },
+          svg: svg && { w: svg.width, h: svg.height, right: svg.right }, vw: innerWidth, vh: innerHeight, spill: document.documentElement.scrollWidth,
+          say: pane?.querySelector(".sig-say").textContent, focus: document.activeElement?.className };
+      });
+      const shut = await measure();
+      for (const id of ["health", "immigration", "economy"]) {
+        await tap(`.own-tile[data-issue="${id}"]`);
+        const m = await measure();
+        console.log(`${at} ${id} open: stage ${Math.round(m.stage.h)}px, triangle ${Math.round(m.svg.w)}×${Math.round(m.svg.h)}, note ends ${Math.round(m.note)} of ${m.vh} (shut ${Math.round(shut.note)}), panel overflow ${m.gap.scroll}px`);
+        if (theme === "light" && v.width === 390) console.log(`  ${id}: ${m.say}`);
+        ok(!m.gap.hidden && Math.abs(m.gap.top - m.stage.top) < 1 && Math.abs(m.gap.h - m.stage.h) < 1 && Math.abs(m.gap.w - m.stage.w) < 1, `${at}: ${id}'s triangle takes exactly the tiles' and key's room`);
+        ok(Math.abs(m.height - shut.height) < 1 && Math.abs(m.note - shut.note) < 1, `${at}: opening ${id}'s triangle leaves the section's height as it was`);
+        if (v.phone) ok(m.note <= m.vh, `${at}: with ${id}'s triangle open the panel fits one screen (${Math.round(m.note)} of ${m.vh}px)`);
+        ok(m.svg.w >= 150 && m.svg.h >= 130 && m.svg.right <= m.vw && m.spill <= v.width, `${at}: ${id}'s triangle shows whole (${Math.round(m.svg.w)}×${Math.round(m.svg.h)})`);
+        ok(m.gap.scroll <= 1, `${at}: ${id}'s triangle and its words fit the room without scrolling (${m.gap.scroll}px over)`);
+        ok(m.focus === "own-close", `${at}: focus moves to All issues`);
+        await tap(`.own-gap-i[data-issue="${id}"] .own-close`);
+        ok(await page.evaluate((id) => document.querySelector("#own-gap").hidden && document.activeElement?.dataset.issue === id, id), `${at}: All issues goes back, focus on ${id}'s tile`);
+      }
+      if (v.phone) ok(shut.note <= shut.vh, `${at}: shut, the panel fits one screen (${Math.round(shut.note)} of ${shut.vh}px)`);
     }
-    await tap('.own-tile[data-issue="immigration"]');
-    ok(await page.$eval("#own-gap", (e) => e.hidden), `${v.width}px: a second tap shuts it`);
-    await tap('.own-tile[data-issue="crime"]');
-    await tap('.own-gap-i[data-issue="crime"] .own-close');
-    ok(await page.evaluate(() => document.querySelector("#own-gap").hidden && document.activeElement?.dataset.issue === "crime"), `${v.width}px: Close shuts it and hands focus back to the tile`);
-    await page.$eval('.own-tile[data-issue="health"]', (el) => { el.click(); el.focus(); });
-    await page.keyboard.press("Escape");
-    ok(await page.$eval("#own-gap", (e) => e.hidden), `${v.width}px: Escape shuts it`);
   }
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
+  await tap('.own-tile[data-issue="health"]');
+  await page.keyboard.press("Escape");
+  ok(await page.$eval("#own-gap", (e) => e.hidden), "Escape goes back to the tiles");
   await tap('.own-tile[data-issue="immigration"]');
   await tap('.own-gap-i[data-issue="immigration"] .own-hist');
   ok(await page.$eval("#ownership-history-issue", (s) => s.value) === "immigration", "How it has moved opens Immigration in the best-party history");
