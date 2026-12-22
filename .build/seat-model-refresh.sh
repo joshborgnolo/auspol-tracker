@@ -69,6 +69,12 @@ VIC_TO="$(node -p 'JSON.parse(require("fs").readFileSync("data/seat-model-vic-20
 FILES=(data/seat-vote-layer.json data/seat-model-2028-nowcast.json data/seat-model-2028-forecast.json
   data/seat-model-2028-history.jsonl data/seat-model-vic-2026.json data/seat-model-vic-2026-history.jsonl
   model "${SITE_FILES[@]}")
+# /model2/, the unlisted trial model: it puts its own folder back if anything fails, and never holds up this run
+if node .build/model2/refresh.mjs >> "$LOG" 2>&1; then
+  FILES+=(model2)
+else
+  log "WARN model2 not refreshed; its last run stays up"
+fi
 git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
 if git diff --cached --quiet; then
   log "nothing staged after the model run; no commit"

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<meta name="robots" content="noindex">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<title>auspol tracker – Election model 2</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* ---- /model2/ ---- */
+:root{--ind:var(--bt);--h-ind:#4fc7bb}
+/* sections here run past one phone screen, and the site's mandatory snap would hold a reader at their tops */
+@media (max-width:899px),(pointer:coarse){html{scroll-snap-type:none}}
+.m2-head{margin:clamp(10px,2.2vh,22px) 0 0;font:400 clamp(20px,min(5.6vw,3.2vh),30px)/1.22 var(--serif);max-width:24em;text-wrap:balance}
+.hs{list-style:none;margin:clamp(12px,2.6vh,30px) 0 0;padding:0}
+.hs li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.2em;column-gap:14px;align-items:baseline;padding:clamp(5px,1vh,11px) 0}
+.hs span{font-size:clamp(15px,4.3vw,19px);font-weight:500}
+.hs b{font-weight:600;font-size:clamp(24px,min(7.6vw,4.2vh),40px);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.hs small{text-align:right;font-size:clamp(13px,3.7vw,16px);color:rgb(238 238 255/.82);white-space:nowrap}
+.hs .tr{grid-column:1/-1;position:relative;height:12px;margin-top:clamp(3px,.7vh,7px)}
+.hs .tr i{position:absolute;left:0;top:3.5px;height:5px;width:var(--w);border-radius:0 3px 3px 0;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.hs .tr s{position:absolute;top:5.25px;height:1.5px;left:var(--a);width:var(--d);background:#fff;box-shadow:0 0 0 .5px rgb(8 16 50/.45)}
+.hs .tr s::before,.hs .tr s::after{content:"";position:absolute;top:-3.25px;width:1.5px;height:8px;background:#fff}
+.hs .tr s::before{left:0}.hs .tr s::after{right:0}
+.hs .tr u{position:absolute;left:var(--m);top:-3px;bottom:-3px;border-left:1.5px dashed rgb(255 255 255/.55)}
+.hs-f{margin:2px 0 0;font-size:13px;color:rgb(238 238 255/.74)}
+
+.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible}
+main>section.sec:last-child{height:auto}
+.wrap.top{justify-content:flex-start}
+.p{margin:10px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2);max-width:62ch;text-wrap:pretty}
+.dek a,.p a,.src a,.tbl a{color:inherit;text-underline-offset:2px}
+.fig.h{flex:none}
+#dist text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink2));flex:none}
+.lgd i.sq{border-radius:2px;transform:rotate(45deg);width:9px;height:9px}
+.lgd i.ring{background:none;border:2px solid var(--on)}
+.lgd i.ln{height:2.5px;width:16px;border-radius:2px;background:var(--on)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px;font-size:15px}
+.tbl th,.tbl td{padding:9px 0 9px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--rule);line-height:1.3;font-weight:400}
+.tbl thead th{font-size:13px;font-weight:600;color:var(--mute);padding-top:0;padding-bottom:6px;border-bottom-color:var(--rule2);vertical-align:bottom}
+.tbl th:first-child{text-align:left;padding-left:0}
+.tbl tbody th small,.tbl td small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
+.tbl .tot th,.tbl .tot td{font-weight:600}
+.tbl .big{font-size:18px}
+.w9{max-width:900px}
+@media(min-width:600px){#steps thead th{white-space:nowrap}}
+@media(max-width:599px){.tbl{font-size:14px}.tbl th,.tbl td{padding-left:8px}.tbl .big{font-size:16px}.tbl tbody th small{font-size:12.5px}.tbl thead th{font-size:12px}}
+select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule2);border-radius:999px;height:38px;padding:0 14px;max-width:100%}
+.btn{font:600 14.5px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--rule2);border-radius:999px;height:38px;padding:0 16px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+
+/* seats */
+.two{display:grid;gap:18px 44px;margin-top:12px}
+@media(min-width:960px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.tg{display:grid;gap:12px}
+.tg h3{margin:0 0 5px;font:600 14px/1.2 var(--sans);color:var(--ink)}
+.tg h3 small{font-weight:400;color:var(--mute);margin-left:4px;font-size:13px}
+.tiles{display:flex;flex-wrap:wrap;gap:3px}
+.tiles button{width:clamp(20px,5.6vw,25px);aspect-ratio:1;padding:0;border:0;border-radius:4px;background:color-mix(in srgb,var(--c) var(--o),var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);cursor:pointer;touch-action:manipulation}
+.tiles button.off{opacity:.16}
+.tiles button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:1px}
+.card h3{margin:0 0 6px;font:400 clamp(23px,3.4vh,30px)/1.1 var(--serif)}
+.card h3 small{font:400 14px/1 var(--sans);color:var(--mute);margin-left:8px}
+.cb{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;column-gap:12px;align-items:center;font-size:14.5px;padding:5px 0}
+.cb i{display:block;height:9px;border-radius:0 3px 3px 0;background:var(--c);width:var(--w);min-width:2px}
+.cb b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.card .p{font-size:14.5px;margin-top:8px}
+
+/* explorer */
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:7px 0;font-size:14.5px;align-items:baseline}
+.sl b{font-weight:600;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;margin:2px 0 0;height:26px;cursor:pointer;-webkit-appearance:none;appearance:none;background:none}
+.sl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--f,0%),var(--rule2) var(--f,0%))}
+.sl input::-moz-range-track{height:6px;border-radius:3px;background:var(--rule2)}.sl input::-moz-range-progress{height:6px;border-radius:3px;background:var(--c)}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--rule2)}
+.sl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--rule2)}
+.fs{border:0;margin:0;padding:0}.fs legend{padding:0;font:600 14px/1.3 var(--sans);margin-bottom:2px}
+.fs+.fs{margin-top:14px}
+.res{display:grid;gap:2px;margin-top:4px;transition:opacity .2s}
+.res div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.8em;column-gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.res .bt{position:relative;height:16px}
+.res .bt i{position:absolute;left:0;top:4px;height:8px;width:var(--w);background:var(--c);border-radius:0 3px 3px 0}
+.res .bt u{position:absolute;top:0;bottom:0;left:var(--m);border-left:2px solid var(--ink)}
+.res b{text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res b small{font-weight:400;font-size:13px;color:var(--mute);margin-left:5px}
+.res.busy>div{opacity:.5}
+/* below two columns the results stay in view while the sliders move */
+@media(max-width:959px){.try .out-c{display:contents}.try .res{order:-1;position:sticky;top:50px;z-index:2;background:var(--bg);padding:4px 0;border-bottom:1px solid var(--rule)}.res div{padding:2px 0}}
+.tbl tr.nt>*{border-bottom:0;padding-bottom:0}.tbl tr.nx td{text-align:left;padding:1px 0 9px;font-size:13px;color:var(--mute)}
+
+/* outside models: a small panel, not a full screen */
+.sec.out{min-height:0;padding-bottom:44px}
+.out h2{font-size:clamp(22px,3.4vh,30px)}
+.obtn{display:block;width:100%;max-width:760px;margin-top:8px;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.obtn svg{display:block;width:100%;height:190px;overflow:visible}
+.obtn .go{display:inline-block;margin-top:6px;font:600 13.5px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.om{max-width:760px;font-size:14px}.om th,.om td{padding-top:6px;padding-bottom:6px}
+
+.prose{columns:2 26em;column-gap:56px;margin-top:6px}
+.prose section{break-inside:avoid;padding-top:14px}
+.prose h3{margin:0;font:600 16px/1.3 var(--sans)}
+.prose .p{font-size:15px;margin-top:4px}
+details{margin-top:18px;border-top:1px solid var(--rule2);padding-top:12px}
+summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
+.wk{font-size:14.5px;line-height:1.55;color:var(--ink2);max-width:74ch;padding-left:1.2em}.wk li{margin:7px 0}
+.tip2{position:absolute;pointer-events:none;top:0;left:0;padding:6px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--rule2);box-shadow:0 6px 18px rgb(20 10 40/.14);font-size:13px;line-height:1.35;color:var(--ink);white-space:nowrap;z-index:3}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections"><a href="../#votes">votes</a><a href="../polls/">polls</a></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../aes-trends/">AES trends</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../polls-vs-results/">polls vs results</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../downloads/">downloads</a></li>
+    <li><a href="../contact/">contact</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero" id="top" aria-label="Election model">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1>If Australia voted now</h1>
+    <p class="now-d">The polls to {{asOf}}, turned into seats {{draws}} times.</p>
+    <p class="m2-head">{{heroHead}}</p>
+    <ul class="hs" id="hs"></ul>
+    <p class="hs-f">Average seats, with the range covering 90% of elections. Dashed line: 76, a majority.</p>
+  </div>
+</section>
+
+<section class="sec" id="seats" data-sec="model" aria-labelledby="seats-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="seats-h"></h2><p class="dek" id="seats-dek"></p></header>
+    <div class="ctl"><div class="seg" id="mode" role="radiogroup" aria-label="When the election is held"><button type="button" role="radio" aria-checked="true" data-v="nowcast">Held now</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="forecast">In 2028</button></div></div>
+    <div class="fig" id="dist"><div class="tip2" hidden></div><svg tabindex="0" role="img" aria-label="How often each party wins each number of seats"></svg></div>
+    <p class="src" id="seats-src"></p>
+    <div class="sr"><table id="seats-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="each" data-sec="model" aria-labelledby="each-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="each-h">Every seat, by who is most likely to win it</h2><p class="dek">Paler seats are closer. Pick one to see who could win it.</p></header>
+    <div class="row"><div class="seg" id="show" role="radiogroup" aria-label="Seats to show"><button type="button" role="radio" aria-checked="true" data-v="all">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="close">Under 60%</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="changed">New favourite</button></div>
+      <select class="pk" id="pick" aria-label="Seat"></select></div>
+    <div class="two"><div class="tg" id="tg"></div><div class="card" id="card" aria-live="polite"></div></div>
+    <p class="src" id="each-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="changes" data-sec="model" aria-labelledby="changes-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="changes-h">{{changesHead}}</h2><p class="dek">Four changes to the <a href="../model/">current election model</a>, prompted by Victoria’s count in November. Each row adds one change to those above it.</p></header>
+    <table class="tbl w9" id="steps"></table>
+    <p class="src w9" id="steps-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="prefs" data-sec="model" aria-labelledby="prefs-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="prefs-h">{{onHead}}</h2><p class="dek">The 2025 count had {{onLast}} in 100. The model uses {{onSet}}.</p></header>
+    <div class="ctl"><div class="seg" id="since" role="radiogroup" aria-label="Period"><button type="button" role="radio" aria-checked="true" data-v="2016">Since 2016</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="2026">2026</button></div></div>
+    <div class="fig h" id="on" style="height:clamp(240px,40vh,400px)"><div class="tip2" hidden></div><svg tabindex="0" role="img" aria-label="Share of One Nation voters who put Labor ahead of the Coalition, in counts and surveys"></svg></div>
+    <div class="lgd"><span><i></i>Federal count</span><span><i class="sq"></i>State count</span><span><i class="ring"></i>Survey</span><span><i class="ln"></i>Estimate, with its 95% interval</span></div>
+    <p class="src w9">Without the surveys the estimate is {{onCounts}}. With them but without the two 2026 state counts it is {{onSurveys}}. By 2028 it could be anywhere from {{on28lo}} to {{on28hi}} (68% interval).</p>
+    <div class="two">
+      <div><table class="tbl" id="levels"></table></div>
+      <div><table class="tbl" id="sens"></table><p class="src">Average seats if the election were held now.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="educated" data-sec="model" aria-labelledby="edu-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="edu-h">When One Nation gains, the Coalition holds up better in educated seats</h2><p class="dek">Each dot is an election. The higher it is, the more the Coalition’s vote tilted towards seats with many degree-holders.</p></header>
+    <div class="fig" id="edu"><div class="tip2" hidden></div><svg tabindex="0" role="img" aria-label="The Coalition’s education tilt at 25 elections against One Nation’s change"></svg></div>
+    <p class="src w9">The correlation is {{eduR}} over {{eduN}} elections. Predicting each election from the others brings the seats closer at {{eduBetter}} of the {{eduBig}} where One Nation moved 2.5 points or more. One Nation is up {{rise}} points since 2025, which gives the Coalition about {{tiltPts}} points more in a seat one standard deviation above the average for degrees, and that much less in one below. Labor and the Greens show no tilt reliable enough to use.</p>
+    <div class="sr"><table id="edu-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="try" data-sec="model" aria-labelledby="try-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="try-h">Try your own numbers</h2><p class="dek">Move a vote and the others make room for it.</p></header>
+    <div class="two try">
+      <div id="ctl"><fieldset class="fs" id="votes-f"><legend>First-preference vote</legend></fieldset><fieldset class="fs" id="prefs-f"><legend>Preferences</legend></fieldset></div>
+      <div class="out-c"><div class="res" id="res"></div><p class="src" id="try-src" aria-live="polite"></p><div class="row"><button class="btn" type="button" id="reset" disabled>Reset</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="record" data-sec="model" aria-labelledby="record-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="record-h">{{recordHead}}</h2><p class="dek">Each election is run with its real vote totals and only what was known beforehand. The error is a Brier score: 0 is perfect, and lower is better.</p></header>
+    <table class="tbl w9" id="fed"></table>
+    <p class="p w9" id="record-p"></p>
+    <table class="tbl w9" id="vic" style="margin-top:30px"></table>
+    <p class="p w9" id="vic-p"></p>
+  </div>
+</section>
+
+<section class="sec out" id="outside" data-sec="model" aria-labelledby="out-h" hidden>
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="out-h">Other people’s models</h2><p class="dek" id="out-dek"></p></header>
+    <button type="button" class="obtn" id="obtn" aria-expanded="false" aria-controls="olist"><svg id="osvg" role="img" aria-label="Median seats across the outside models, by day"></svg><span class="go">Show each model</span></button>
+    <div id="olist" hidden></div>
+    <p class="src" id="out-src" style="max-width:760px"></p>
+  </div>
+</section>
+
+<section class="sec" id="how" data-sec="model" aria-labelledby="how-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="how-h">How it works</h2></header>
+    <div class="prose">
+      <section><h3>From polls to seats</h3><p class="p">The model starts from this site’s polling average and each seat’s 2025 result. It moves every seat with the national and state polls, then adjusts for sitting members, seats that surprised in 2025, and education.</p></section>
+      <section><h3>Counting preferences</h3><p class="p">Every seat is counted the way the electoral commission counts it, knocking out one candidate at a time. Ballots move on as each party’s voters in that division numbered their 2025 Senate papers, shifted to today’s levels.</p></section>
+      <section><h3>Independents</h3><p class="p">Nobody knows who will stand in 2028. The model draws challengers at the rate they appeared at the last few federal elections, which gives {{newInd}} wins by independents not now in the House. The 2026 state elections had fewer, so that may be too many.</p></section>
+      <section><h3>Uncertainty</h3><p class="p">Each simulated election has its own polling error, state swings, seat-by-seat surprises, and preferences.</p></section>
+      <section><h3>In 2028</h3><p class="p">Minor parties usually lose some of their mid-term support, so the 2028 runs take back up to 60% of their change since 2025. They also use the larger polling errors seen 13 to 20 months from an election.</p></section>
+      <section><h3>What could be wrong</h3><p class="p">No federal election has had One Nation near this vote. Its preference level leans on two state counts and two pollsters, and Victoria’s count pulls it hardest. Coalition voters are left sending 27 in 100 to Labor over One Nation, because the 2026 counts disagree about which way that has moved. New South Wales votes on 27 March 2027, the next test.</p></section>
+    </div>
+    <details><summary>Show the working</summary>
+      <ul class="wk">
+        <li><b>One Nation’s preferences.</b> A random walk in log-odds, drifting 0.32 a year<sup>½</sup>, read by the federal count and its state splits since 2016, 12 state counts, and RedBridge’s and DemosAU’s published respondent flows. States keep a fixed offset (sd 0.12). Surveys share an error (sd 0.2) and each firm has its own (0.1). The drift and the state counts’ noise (0.14) are the values that best fit the counts alone. The estimate is {{onNow}} (68% interval {{onLo}} to {{onHi}}). The model is set to {{onSet}} by judgement, because the newest national surveys all sit at or above that. Each simulation then moves the level by an error of 0.2 in log-odds now, 0.4 in 2028.</li>
+        <li><b>Labor and Greens preferences.</b> Midway in log-odds between DemosAU’s December wave and Victoria’s count. Victoria’s bundles include ballots collected from other parties: 58% of Labor’s and 49% of the Greens’ came from their own voters.</li>
+        <li><b>Education.</b> Coalition candidates move by {{tilt}} log-odds, times One Nation’s change in points, times the seat’s share of degree-holders in standard deviations. The line is fitted through zero, so no change means no tilt. Today that is {{tiltSd}} per standard deviation. It uses the change at the centre of the run, not each simulation’s own.</li>
+        <li><b>One Nation’s polling error.</b> Set to 0.15 in log-odds, from 0.25. Final-poll averages missed by {{miss15}} at the {{n15}} elections where One Nation polled 15% or more, and {{miss8}} at the {{n8}} where it polled 8% or more. The 2028 runs keep the wider error.</li>
+        <li><b>Scatter in a falling party’s seats.</b> The extra spread per unit of log-odds lost goes from 0.47 to 0.2. The old figure rested on South Australia’s Liberals. Every election together gives 0.12 (80% interval 0 to 0.28).</li>
+        <li><b>Simulations.</b> 20,000 each for now and 2028, seed 20261101. The rows in the changes table use at least 4,000, so differences under half a seat are noise.</li>
+      </ul>
+    </details>
+    <p class="src">Files: <a href="data/results.json">results</a>, <a href="data/evidence.json">preference and education readings</a>, <a href="data/backtest.json">past elections</a>, <a href="data/outside.json">outside models</a>, and <a href="data/inputs.json">model inputs</a>.</p>
+  </div>
+</section>
+</main>
+
+<script id="dawn-data" type="application/json">{{DATA}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DATA=JSON.parse($('#dawn-data').textContent);
+/*{{SHARED:sky}}*/
+/*{{SHARED:dates}}*/
+/*{{SHARED:format}}*/
+const R=DATA.R,E=DATA.E,B=DATA.B,K=['alp','lnp','on','member','grn'];
+const NM={alp:'Labor',lnp:'Coalition',on:'One Nation',grn:'Greens',member:'Independents',oth:'Others'};
+const MID={...NM,lnp:'the Coalition',grn:'the Greens',member:'an independent'},up=s=>s[0].toUpperCase()+s.slice(1);
+const CO=k=>`var(--${k==='member'?'ind':k})`;
+const bk=g=>['lp','np','lnp','clp'].includes(g)?'lnp':String(g).startsWith('member')?'member':g;
+const rd=v=>Math.round(v),P=v=>+v.toFixed(1),pct=p=>p>.995?'>99%':p<.005?'<1%':Math.round(100*p)+'%',sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+const seg=(el,on)=>{const b=$$('button',el),set=(x,focus)=>{b.forEach(y=>{const s=y===x;y.setAttribute('aria-checked',s);y.tabIndex=s?0:-1});if(focus)x.focus();on(x.dataset.v)};
+  b.forEach((x,i)=>{x.addEventListener('click',()=>set(x));x.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(b[(i+d+b.length)%b.length],true)}})})};
+/* a chart: draw(svg,W,H) gives read(px,py) for the pointer and stops for the arrow keys, each a tip {html,x,y,mark} */
+function plot(fig,draw){
+  const svg=$('svg',fig),tip=$('.tip2',fig);let L=null,at=-1;
+  const hide=()=>{tip.hidden=true;const g=$('.hv',svg);if(g)g.innerHTML='';at=-1};
+  const paint=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;L=draw(svg,W,H);hide()};
+  const show=r=>{if(!r)return hide();const g=$('.hv',svg);if(g)g.innerHTML=r.mark||'';tip.innerHTML=r.html;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight,W=fig.clientWidth;
+    tip.style.transform=`translate(${Math.max(0,Math.min(W-w,r.x+(r.x>W*.6?-w-12:12)))}px,${Math.max(0,r.y-h/2)}px)`};
+  const ev=e=>{const b=svg.getBoundingClientRect();if(L)show(L.read(e.clientX-b.left,e.clientY-b.top))};
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)ev(e)});svg.addEventListener('pointerdown',ev);svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+  document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
+  svg.addEventListener('keydown',e=>{if(e.key==='Escape')return hide();const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||!L)return;e.preventDefault();const n=L.stops.length,i=at<0?(d>0?0:n-1):Math.max(0,Math.min(n-1,at+d));show(L.stops[i]());at=i});
+  svg.addEventListener('blur',hide);new ResizeObserver(paint).observe(fig);return paint;
+}
+const nearest=(pts,at)=>(px,py)=>{let b=null,d=34;for(const q of pts){const e=Math.hypot(q.px-px,q.py-py);if(e<d){d=e;b=q}}return b?at(b):null};
+
+/* ---------- the opening figures ---------- */
+{const N=R.nowcast,ks=[...K].sort((a,b)=>N.expected[b]-N.expected[a]),max=80,h=v=>P(100*Math.min(v,max)/max)+'%';
+ $('#hs').innerHTML=ks.map(k=>{const d=N.dist[k];return `<li style="--c:var(--h-${k==='member'?'ind':k})"><span>${NM[k]}</span><b>${rd(N.expected[k])}</b><small>${d.p05}–${d.p95}</small><div class="tr" aria-hidden="true"><i style="--w:${h(N.expected[k])}"></i><s style="--a:${h(d.p05)};--d:${h(d.p95-d.p05)}"></s><u style="--m:${h(76)}"></u></div></li>`}).join('')}
+
+/* ---------- how often each party wins each number of seats ---------- */
+let MODE='nowcast';
+const smooth=(h,n)=>{const o=[];for(let i=0;i<n;i++){let s=0,w=0;for(let j=-2;j<=2;j++){if(i+j<0)continue;const q=3-Math.abs(j);s+=q*(h[i+j]||0);w+=q}o.push(s/w)}return o};
+const paintDist=plot($('#dist'),(svg,W,H)=>{
+  const M=R[MODE],ks=[...K].sort((a,b)=>R.nowcast.expected[b]-R.nowcast.expected[a]),narrow=W<620,ML=narrow?0:128,MR=narrow?0:150,MT=26,MB=24,X1=110,PW=W-ML-MR,rh=(H-MT-MB)/ks.length,x=v=>ML+PW*v/X1;
+  const hs=Object.fromEntries(ks.map(k=>[k,smooth(M.histogram[k],X1+1)])),tail=(k,v)=>{let s=0;M.histogram[k].forEach((c,i)=>{if(i>=v)s+=c});return s/M.draws};
+  let s='';
+  for(let v=0;v<=100;v+=20)s+=`<line x1="${P(x(v))}" x2="${P(x(v))}" y1="${MT}" y2="${H-MB}" stroke="var(--rule)"/><text x="${P(x(v))}" y="${H-6}" text-anchor="${v?'middle':'start'}">${v}</text>`;
+  s+=`<line x1="${P(x(76))}" x2="${P(x(76))}" y1="${MT-6}" y2="${H-MB}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><text class="nm" x="${P(x(76))}" y="${MT-12}" text-anchor="middle">76 for a majority</text>`;
+  ks.forEach((k,r)=>{const y0=MT+rh*(r+1)-5,hh=rh-12,scale=Math.max(...hs[k]),d=M.dist[k],e=M.expected[k];
+    const line=hs[k].map((v,i)=>P(x(i))+','+P(y0-hh*v/scale)).join('L');
+    s+=`<path d="M${P(x(0))},${P(y0)}L${line}L${P(x(X1))},${P(y0)}Z" style="fill:${CO(k)}" fill-opacity=".34"/><path d="M${line}" fill="none" style="stroke:${CO(k)}" stroke-width="2" stroke-linejoin="round"/>`;
+    s+=`<line x1="${P(x(e))}" x2="${P(x(e))}" y1="${P(y0)}" y2="${P(y0-hh*(hs[k][rd(e)]||0)/scale)}" style="stroke:${CO(k)}" stroke-width="2.5"/>`;
+    const most=k!=='member'&&k!=='grn'?`${pct(M.most[k])} to win most`:'';
+    if(narrow)s+=`<text class="vl" x="${W}" y="${P(y0-hh*.45-2)}" text-anchor="end">${NM[k]} ${rd(e)}</text><text x="${W}" y="${P(y0-hh*.45+14)}" text-anchor="end">${d.p05}–${d.p95}</text>`;
+    else s+=`<text class="vl" x="0" y="${P(y0-hh*.42)}">${NM[k]}</text><text x="0" y="${P(y0-hh*.42+18)}">${d.p05}–${d.p95}</text><text class="big" x="${W}" y="${P(y0-hh*.36)}" text-anchor="end">${rd(e)}</text><text x="${W}" y="${P(y0-hh*.36+18)}" text-anchor="end">${most}</text>`});
+  svg.innerHTML=s+'<g class="hv"></g>';
+  const at=v=>({x:x(v),y:H*.45,mark:`<line x1="${P(x(v))}" x2="${P(x(v))}" y1="${MT}" y2="${H-MB}" stroke="var(--ink)" stroke-opacity=".4"/>`,html:`<b>${v} seats or more</b><br>`+ks.map(k=>`${NM[k]} ${pct(tail(k,v))}`).join('<br>')});
+  return {read:px=>{const v=rd((px-ML)/PW*X1);return v<1||v>X1?null:at(v)},stops:Array.from({length:22},(_,i)=>()=>at((i+1)*5))};
+});
+function setMode(v){MODE=v;const M=R[v];$('#seats-h').textContent=R.heads[v];
+  const l=['lnp','alp','on'].sort((a,b)=>M.most[b]-M.most[a]),n=k=>rd(100*M.most[k]);
+  $('#seats-dek').textContent=`${up(MID[l[0]])} wins the most seats in ${n(l[0])} of 100, ${MID[l[1]]} in ${n(l[1])}, and ${MID[l[2]]} in ${n(l[2])}.`;
+  $('#seats-src').textContent=v==='nowcast'?'Averages, and the ranges covering 90% of 20,000 simulated elections on the polls as they stand.':'The 2028 runs start from the same polls. Minor parties give back up to 60% of their change since 2025, and the polling error is the size seen 13 to 20 months from an election.';
+  $('#seats-table').innerHTML='<caption>Seats</caption><tr><th>Party</th><th>Average</th><th>90% range</th><th>Most seats</th></tr>'+K.map(k=>`<tr><td>${NM[k]}</td><td>${f1(M.expected[k])}</td><td>${M.dist[k].p05}–${M.dist[k].p95}</td><td>${pct(M.most[k])}</td></tr>`).join('');paintDist()}
+seg($('#mode'),setMode);setMode('nowcast');
+
+/* ---------- seat by seat ---------- */
+const GN={alp:'Labor',lp:'Liberal',np:'National',lnp:'LNP',clp:'CLP',on:'One Nation',grn:'Greens',oth:'Others'},GT={alp:'Labor',lp:'the Liberals',np:'the Nationals',lnp:'the LNP',clp:'the CLP',on:'One Nation',grn:'the Greens',oth:'another candidate'};
+const cand=g=>GN[g]||(g==='member:challenge'?'New independent':up(g.slice(7))+' (sitting)'),the=g=>GT[g]||(g==='member:challenge'?'a new independent':up(g.slice(7)));
+const CH=Object.fromEntries(R.changed.map(c=>[c.n,c])),SE=R.nowcast.seats.map(s=>{const w=Object.entries(s.win).sort((a,b)=>b[1]-a[1]),b={};for(const [g,p] of w)b[bk(g)]=(b[bk(g)]||0)+p;const top=Object.keys(b).sort((x,y)=>b[y]-b[x])[0];return {...s,w,top,p:b[top]}}),BY=Object.fromEntries(SE.map(s=>[s.n,s]));
+const closest=l=>[...l].sort((a,b)=>a.p-b.p)[0].n,held=k=>SE.filter(s=>s.top===k);
+let SHOW='all',SEL=closest(SE);
+$('#tg').innerHTML=[...K].sort((a,b)=>held(b).length-held(a).length).map(k=>{const l=held(k).sort((a,b)=>b.p-a.p);
+  return l.length?`<div><h3>${NM[k]} <small>favourite in ${l.length}</small></h3><div class="tiles" style="--c:${CO(k)}">${l.map(s=>`<button type="button" data-n="${esc(s.n)}" title="${esc(s.n)}" aria-label="${esc(s.n)}, ${NM[k]} ${pct(s.p)}" style="--o:${rd(Math.max(8,Math.min(100,(s.p-.3)/.65*100)))}%"></button>`).join('')}</div></div>`:''}).join('');
+$('#pick').innerHTML=SE.map(s=>s.n).sort().map(n=>`<option>${esc(n)}</option>`).join('');
+const inShow=s=>SHOW==='all'||(SHOW==='close'?s.p<.6:!!CH[s.n]);
+function paintSeats(){
+  $$('#tg button').forEach(b=>{const s=BY[b.dataset.n];b.classList.toggle('off',!inShow(s));b.setAttribute('aria-pressed',s.n===SEL)});$('#pick').value=SEL;
+  const s=BY[SEL],[pk,pp,sh]=s.pairs[0],[a,b]=pk.split('|'),w=sh>=.5?a:b,l=w===a?b:a,v=100*Math.max(sh,1-sh),c=CH[s.n],pr=Object.entries(s.primary).filter(([,x])=>x>=.03).sort((x,y)=>y[1]-x[1]);
+  $('#card').innerHTML=`<h3>${esc(s.n)}<small>${s.st}</small></h3>`+s.w.filter(([,p],i)=>i<5&&p>=.01).map(([g,p])=>`<div class="cb" style="--c:${CO(bk(g))}"><span>${esc(cand(g))}</span><i style="--w:${P(100*p)}%"></i><b>${pct(p)}</b></div>`).join('')
+   +`<p class="p">The likeliest final two are ${esc(the(w))} and ${esc(the(l))}, in ${pct(pp)} of elections. ${v<50.05?'They finish level on average.':`The average there is ${f1(v)}% to ${esc(the(w))}.`}</p><p class="p">First preferences: ${pr.map(([g,x])=>`${g==='member:challenge'?'a new independent':esc(cand(g))} ${rd(100*x)}%`).join(', ')}.</p>`+(c?`<p class="p">The current model has ${MID[c.from]} as favourite.</p>`:'');
+  const n=SE.filter(inShow).length,cl=SE.filter(q=>q.p<.6).length;$('#each-src').textContent=SHOW==='changed'?`${n} seats have a different favourite from the current model.`:`${cl} seats have a favourite under 60%.`;
+}
+$('#tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SEL=b.dataset.n;paintSeats()}});$('#pick').addEventListener('change',e=>{SEL=e.target.value;paintSeats()});
+seg($('#show'),v=>{SHOW=v;const l=SE.filter(inShow);if(!inShow(BY[SEL])&&l.length)SEL=closest(l);paintSeats()});paintSeats();
+
+/* ---------- the changes, one at a time ---------- */
+{const miss=n=>{const q=E.finals.find(x=>x.label===n);return Math.abs(q.poll-q.res)},k3=['alp','lnp','on'],d=v=>Math.abs(v)<.5?'<span style="color:var(--mute)">≈0</span>':sg(v),why=['',
+  'One Nation voters send fewer preferences to Labor than in 2025. Labor and Greens voters put the Coalition ahead of One Nation more often.',
+  'As One Nation rises, the Coalition keeps more of its vote where more people have degrees.',
+  `Final polls missed One Nation’s vote by ${f1(miss('SA 2026'))} points in South Australia and ${f1(miss('Victoria 2026'))} in Victoria this year, so the model allows a smaller error.`,
+  'The Liberals’ fall in South Australia was unusually uneven. Other falls were not.'];
+ const S=R.steps;$('#steps').innerHTML=`<thead><tr><th></th>${k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody><tr class="tot"><th scope="row">Current model</th>${k3.map(k=>`<td class="big">${f1(S[0].expected[k])}</td>`).join('')}</tr>`+S.slice(1).map((s,i)=>`<tr><th scope="row">${esc(s.label)}<small>${why[i+1]}</small></th>${k3.map(k=>`<td>${d(s.expected[k]-S[i].expected[k])}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><th scope="row">This model</th>${k3.map(k=>`<td class="big">${f1(S[4].expected[k])}</td>`).join('')}</tr></tbody>`;
+ const to=k=>R.changed.filter(c=>c.to===k).map(c=>c.n).sort(),g=[['lnp','to the Coalition'],['alp','to Labor'],['on','to One Nation'],['grn','to the Greens'],['member','to independents']].filter(([k])=>to(k).length),and=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+ $('#steps-src').textContent=`Average seats if the election were held now; ≈0 is under half a seat. ${R.changed.length} seats get a new favourite: `+g.map(([k,t])=>`${t}, ${and(to(k))}`).join('; ')+'.'}
+
+/* ---------- One Nation's preferences ---------- */
+let SINCE='2016';
+const paintOn=plot($('#on'),(svg,W,H)=>{
+  const all=SINCE==='2016',x0=all?2016.3:2026,x1=2027,top=all?60:40,ML=38,MR=10,MT=10,MB=24,PW=W-ML-MR,PH=H-MT-MB,x=v=>ML+PW*(v-x0)/(x1-x0),y=v=>MT+PH*(1-v*100/top);let s='';
+  for(let v=0;v<=top;v+=10)s+=`<line x1="${ML}" x2="${W-MR}" y1="${P(y(v/100))}" y2="${P(y(v/100))}" stroke="var(--rule)"/><text x="${ML-7}" y="${P(y(v/100))}" dy=".35em" text-anchor="end">${v}${v===top?'%':''}</text>`;
+  if(all)for(let v=2018;v<=2026;v+=2)s+=`<text x="${P(x(v))}" y="${H-5}" text-anchor="middle">${v}</text>`;else ['Jan','Mar','May','Jul','Sep','Nov'].forEach((m,i)=>s+=`<text x="${P(x(2026+i/6))}" y="${H-5}">${m}</text>`);
+  const l=E.onLine.filter(q=>q.x>=x0-.05),lg=p=>Math.log(p/(1-p)),il=v=>1/(1+Math.exp(-v)),edge=(q,k)=>il(lg(q.v)+1.96*(lg(q[k])-lg(q.v))),path=(a,f)=>a.map(q=>P(x(q.x))+','+P(y(f(q)))).join('L');
+  s+=`<clipPath id="oc"><rect x="${ML}" y="0" width="${PW+4}" height="${H-MB}"/></clipPath><g clip-path="url(#oc)"><path d="M${path(l,q=>edge(q,'hi'))}L${path([...l].reverse(),q=>edge(q,'lo'))}Z" style="fill:var(--on)" fill-opacity="var(--band)"/><path d="M${path(l,q=>q.v)}" fill="none" style="stroke:var(--on)" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+  const pts=E.onPoints.filter(q=>q.x>=x0).map(q=>({...q,px:x(q.x),py:y(q.v)}));
+  for(const q of pts)s+=q.kind==='federal'?`<circle cx="${P(q.px)}" cy="${P(q.py)}" r="5.5" fill="var(--ink2)" stroke="var(--bg)" stroke-width="1.5"/>`:q.kind==='state'?`<rect x="${P(q.px-4.2)}" y="${P(q.py-4.2)}" width="8.4" height="8.4" rx="1.5" transform="rotate(45 ${P(q.px)} ${P(q.py)})" fill="var(--ink2)" stroke="var(--bg)" stroke-width="1.5"/>`:`<circle cx="${P(q.px)}" cy="${P(q.py)}" r="4" fill="var(--bg)" style="stroke:var(--on)" stroke-width="1.8"/>`;
+  for(const n of all?(W>620?['Federal 2016','Federal 2019','Federal 2022','Federal 2025','Victoria 2026']:['Federal 2016','Victoria 2026']):['South Australia 2026','Victoria 2026']){const q=pts.find(p=>p.label===n);if(q){const o=n==='Federal 2025',e=o||q.px>W-120;s+=`<text class="an" x="${P(q.px+(e?-9:9))}" y="${P(q.py+(o||n==='Victoria 2026'?18:-9))}" text-anchor="${e?'end':'start'}">${n}: ${f1(100*q.v)}</text>`}}
+  svg.innerHTML=s+'<g class="hv"></g>';
+  const at=q=>({x:q.px,y:q.py,mark:`<circle cx="${P(q.px)}" cy="${P(q.py)}" r="9" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`,html:`<b>${esc(q.label)}${q.st&&q.kind==='survey'?', Victorian voters':''}</b><br>${f1(100*q.v)}% to Labor, ${fdate(q.d)}${q.n?`<br>${q.n.toLocaleString('en-AU')} ${q.kind==='survey'?'One Nation voters':'ballots'}`:''}`});
+  return {read:nearest(pts,at),stops:[...pts].sort((a,b)=>a.px-b.px).map(q=>()=>at(q))};
+});
+seg($('#since'),v=>{SINCE=v;paintOn()});
+{const last=a=>a[a.length-1],c=E.over.counted,p=v=>rd(100*v),sv=f=>p(last(E.onPoints.filter(q=>q.kind==='survey'&&q.label===f&&!q.st)).v),n1=v=>f1(100*v).replace('.0',''),rows=[
+  ['One Nation','Labor over the Coalition',R.was['ON|AC'],R.targets['ON|AC'],`Newest surveys: RedBridge ${sv('RedBridge')}, DemosAU ${sv('DemosAU')}. Victoria’s count: ${f1(100*E.onPoints.find(q=>q.label==='Victoria 2026').v)}`],
+  ['Labor','the Coalition over One Nation',R.was['ALP|CO'],R.targets['ALP|CO'],`DemosAU: ${p(E.over.alp[0].v)} in March, ${p(last(E.over.alp).v)} in December. Victoria’s count: ${p(last(c.alp).v)}`],
+  ['Greens','the Coalition over One Nation',R.was['GRN|CO'],R.targets['GRN|CO'],`DemosAU: ${p(E.over.grn[0].v)} in March, ${p(last(E.over.grn).v)} in December. Victoria’s count: ${p(last(c.grn).v)}`],
+  ['Coalition','Labor over One Nation',R.was['COAL|AO'],R.was['COAL|AO'],`Unchanged. South Australia’s count: ${p(c.lnp[0].v)}. Victoria’s: ${p(c.lnp[1].v)}, from one seat`]];
+ $('#levels').innerHTML='<thead><tr><th>Of 100 voters</th><th scope="col">Current model</th><th scope="col">This model</th></tr></thead><tbody>'+rows.map(([a,b,w,n,why])=>`<tr><th scope="row">${a}: ${b}<small>${why}</small></th><td>${n1(w)}</td><td class="big"><b>${n1(n)}</b></td></tr>`).join('')+'</tbody>';
+ $('#sens').innerHTML='<thead><tr><th>One Nation to Labor</th><th scope="col">Labor</th><th scope="col">Coalition</th><th scope="col">One Nation</th></tr></thead><tbody>'+R.sensitivity.map(q=>`<tr${Math.abs(q.on-100*R.targets['ON|AC'])<.01?' class="tot"':''}><th scope="row">${q.on} in 100${q.on===25.5?' (2025)':''}</th>${['alp','lnp','on'].map(k=>`<td>${rd(q.expected[k])}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+
+/* ---------- education ---------- */
+plot($('#edu'),(svg,W,H)=>{
+  const ML=44,MR=12,MT=26,MB=40,PW=W-ML-MR,PH=H-MT-MB,x=v=>ML+PW*(v+8)/31,y=v=>MT+PH*(.24-v)/.44,k=E.education.tilt,nar=W<560;let s='';
+  for(const v of [-.2,-.1,0,.1,.2])s+=`<line x1="${ML}" x2="${W-MR}" y1="${P(y(v))}" y2="${P(y(v))}" stroke="${v?'var(--rule)':'var(--rule2)'}"/><text x="${ML-7}" y="${P(y(v))}" dy=".35em" text-anchor="end">${v?sg(v):0}</text>`;
+  for(const v of [-5,0,5,10,15,20])s+=`<text x="${P(x(v))}" y="${H-21}" text-anchor="middle">${v?sg(v,0):0}</text>`;
+  s+=`<text class="nm" x="${W-MR}" y="${H-3}" text-anchor="end">One Nation’s change since the last election, points</text><text class="nm" x="0" y="${MT-13}">${nar?'Coalition tilt to educated seats':'Coalition tilt to educated seats, log-odds per standard deviation'}</text>`;
+  s+=`<line x1="${P(x(-7.5))}" y1="${P(y(-7.5*k))}" x2="${P(x(22))}" y2="${P(y(22*k))}" style="stroke:var(--lnp)" stroke-width="2.4"/>`;
+  const pts=E.education.rows.map(q=>({...q,px:x(q.on),py:y(q.slope)}));for(const q of pts)s+=`<circle cx="${P(q.px)}" cy="${P(q.py)}" r="5.5" style="fill:var(--lnp);stroke:var(--bg)" stroke-width="1.5"/>`;
+  for(const n of nar?['Victoria 2026','SA 2026']:['Victoria 2026','SA 2026','Queensland 2017','Federal 1998','Queensland 2020','WA 2017','WA 2025']){const q=pts.find(p=>p.label===n);if(q)s+=`<text class="an" x="${P(q.px+(q.on>15?-11:11))}" y="${P(q.py)}" dy=".35em" text-anchor="${q.on>15?'end':'start'}">${n}</text>`}
+  svg.innerHTML=s+'<g class="hv"></g>';const at=q=>({x:q.px,y:q.py,mark:`<circle cx="${P(q.px)}" cy="${P(q.py)}" r="10" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`,html:`<b>${q.label}</b><br>One Nation ${sg(q.on)} points<br>Tilt ${sg(q.slope,2)}`});
+  return {read:nearest(pts,at),stops:[...pts].sort((a,b)=>a.px-b.px).map(q=>()=>at(q))};
+});
+$('#edu-table').innerHTML='<caption>Coalition education tilt by election</caption><tr><th>Election</th><th>One Nation change</th><th>Tilt</th></tr>'+E.education.rows.map(q=>`<tr><td>${q.label}</td><td>${f1(q.on)}</td><td>${q.slope}</td></tr>`).join('');
+
+/* ---------- the reader's own numbers ---------- */
+{const VK=['alp','lnp','on','grn','oth'],V0=R.now5.map(v=>100*v),PR=[['ON|AC','One Nation voters: Labor over the Coalition',5,45,100*R.targets['ON|AC'],'--on'],['COAL|AO','Coalition voters: Labor over One Nation',10,60,100*R.was['COAL|AO'],'--lnp'],['ALP|CO','Labor voters: the Coalition over One Nation',50,95,100*R.targets['ALP|CO'],'--alp']];
+ let v=[...V0],p=PR.map(q=>q[4]),W=null,ready=false,id=0,busy=false,timer=0,out=null;const res=$('#res'),src=$('#try-src');
+ const line=(label,min,max,step,c)=>`<label class="sl" style="--c:var(${c})"><span>${label}</span><b></b><input type="range" min="${min}" max="${max}" step="${step}"></label>`;
+ $('#votes-f').insertAdjacentHTML('beforeend',VK.map(k=>line(k==='oth'?'Others and independents':NM[k],3,k==='oth'?25:50,.1,'--'+k)).join(''));$('#prefs-f').insertAdjacentHTML('beforeend',PR.map(q=>line(q[1],q[2],q[3],1,q[5])).join(''));
+ const vi=$$('#votes-f input'),pi=$$('#prefs-f input'),same=()=>v.every((x,i)=>Math.abs(x-V0[i])<.05)&&p.every((x,i)=>Math.abs(x-PR[i][4])<.05);
+ const fill=el=>el.style.setProperty('--f',P(100*(el.value-el.min)/(el.max-el.min))+'%');
+ const paint=()=>{vi.forEach((el,i)=>{el.value=v[i];fill(el);$('b',el.parentNode).textContent=f1(v[i])+'%'});pi.forEach((el,i)=>{el.value=p[i];fill(el);$('b',el.parentNode).textContent=rd(p[i])+' in 100'});$('#reset').disabled=same()};
+ const show=()=>{const x=same()?R.nowcast:out;if(!x)return;res.innerHTML=K.map(k=>`<div style="--c:${CO(k)}"><span>${NM[k]}</span><span class="bt" aria-hidden="true"><i style="--w:${P(Math.min(100,x.expected[k]))}%"></i><u style="--m:${P(R.nowcast.expected[k])}%"></u></span><b>${rd(x.expected[k])}<small>${x.dist[k].p05}–${x.dist[k].p95}</small></b></div>`).join('');
+  const M=x.majority,b=[['alp',M.alp],['lnp',M.coalition],['on',M.on]].sort((a,c)=>c[1]-a[1])[0];src.textContent=(b[1]>=.005?`${up(MID[b[0]])} wins a majority in ${pct(b[1])} of elections, `+(M.noMajority>=.005?`and no party does in ${pct(M.noMajority)}.`:'more than any other party.'):'No party wins a majority in more than 99% of elections.')+' Seats are averages, with 90% ranges.'+(same()?'':' The upright line is where the model has each party.')};
+ const fail=t=>{busy=false;res.classList.remove('busy');src.textContent=t};
+ const start=()=>{if(W)return;try{W=new Worker('js/worker.mjs',{type:'module'})}catch(e){return fail('This browser can’t run the model.')}
+  W.onmessage=({data:m})=>{if(m.type==='ready'){ready=true;go()}else if(m.type==='progress'){if(m.id===id)src.textContent=`Running: ${rd(100*m.p)}%`}else if(m.type==='result'){busy=false;if(m.id===id){out=m.result;res.classList.remove('busy');show()}else go()}else if(m.type==='error')fail('The model couldn’t run: '+m.message)};
+  W.onerror=()=>fail('The model couldn’t load.');W.postMessage({type:'init',inputs:new URL('data/inputs.json',location.href).href,senate:new URL('/data/senate-rankings-2025.json',location.href).href})};
+ const go=()=>{if(same()||!ready||busy)return;busy=true;const t=v.reduce((a,b)=>a+b,0);W.postMessage({type:'run',id,now5:v.map(x=>x/t),levels:Object.fromEntries(PR.map((q,i)=>[q[0],p[i]/100])),draws:1000})};
+ const ask=()=>{id++;paint();clearTimeout(timer);if(same()){res.classList.remove('busy');show();return}res.classList.add('busy');src.textContent=ready?'Running':'Loading the model';start();timer=setTimeout(go,250)};
+ vi.forEach((el,i)=>el.addEventListener('input',()=>{const n=+el.value,rest=v.reduce((a,b,j)=>a+(j===i?0:b),0),k=(100-n)/rest;v=v.map((x,j)=>j===i?n:x*k);ask()}));pi.forEach((el,i)=>el.addEventListener('input',()=>{p[i]=+el.value;ask()}));
+ $('#reset').addEventListener('click',()=>{v=[...V0];p=PR.map(q=>q[4]);ask()});paint();show()}
+
+/* ---------- past elections ---------- */
+{const F=B.federal,V=B.victoria,b3=v=>v.toFixed(3),four=['lnp','alp','grn','on'],yrs=a=>a.length?a.join(' and '):'';
+ $('#fed').innerHTML='<thead><tr><th>Federal</th><th scope="col">Error, current</th><th scope="col">Error, this model</th><th scope="col">Winners right, current</th><th scope="col">Winners right, this model</th></tr></thead><tbody>'+F.map(f=>`<tr class="nt"><th scope="row">${f.E}</th><td>${b3(f.was.brier)}</td><td>${b3(f.now.brier)}</td><td>${f.was.right}</td><td>${f.now.right}</td></tr><tr class="nx"><td colspan="5">One Nation to Labor: ${rd(f.last)} in 100 at the last federal count, ${rd(100*f.on)} estimated from state counts, ${rd(f.counted)} in the event</td></tr>`).join('')+'</tbody>';
+ const near=F.filter(f=>Math.abs(f.on*100-f.counted)<Math.abs(f.last-f.counted)).map(f=>f.E),far=F.map(f=>f.E).filter(y=>!near.includes(y));
+ $('#record-p').textContent=`State counts foretold One Nation’s preferences better than the last federal count in ${yrs(near)}${far.length?`, and worse in ${yrs(far)}`:''}. One Nation was under 7% each time and few seats turned on it, so these elections say little about today.`;
+ const row=(t,q)=>`<tr><th scope="row">${t}</th><td>${b3(q.brier)}</td>${four.map(k=>`<td>${rd(q.expected[k])}</td>`).join('')}</tr>`;
+ $('#vic').innerHTML=`<thead><tr><th>Victoria 2026</th><th scope="col">Error</th>${four.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody>`+row('As it ran',V.was)+row('With surveyed preferences in full',V.prefsOnly)+row('With all the changes',V.now)+`<tr class="tot"><th scope="row">Result</th><td></td>${four.map(k=>`<td>${V.actual[k]}</td>`).join('')}</tr></tbody>`;
+ const r=V.now.range.lnp;$('#vic-p').textContent=`Given Victoria’s real vote, the changes still leave the Coalition ${rd(V.actual.lnp-V.now.expected.lnp)} seats short on average${V.actual.lnp>r[1]?`, and its ${V.actual.lnp} is above their 90% range of ${r[0]} to ${r[1]}`:''}. ${V.prefsOnly.brier-V.now.brier<.002?'The education change did not help there. ':''}Victoria also helped to set these changes, so this is not an independent test.`}
+
+/* ---------- other people's models ---------- */
+fetch('data/outside.json').then(r=>r.ok?r.json():null).then(O=>{
+  if(!O||!O.median.length)return;$('#outside').hidden=false;const k3=['alp','lnp','on'],svg=$('#osvg'),btn=$('#obtn'),list=$('#olist'),D=O.median.map(q=>q.d),L=O.median[O.median.length-1],N=R.nowcast.expected,w=v=>v%1?f1(v):String(v),day=d=>Date.parse(d)/864e5,short=d=>fdate(d).replace(/ \d{4}$/,'');let open=false;
+  const big=k3.map(k=>[k,rd(N[k]-L[k])]).filter(q=>Math.abs(q[1])>=2).map(([k,d])=>`${Math.abs(d)} ${d>0?'more':'fewer'} for ${MID[k]}`),and=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+  $('#out-dek').textContent=`The median of ${L.n} models published elsewhere has Labor on ${w(L.alp)} seats, the Coalition on ${w(L.lnp)}, and One Nation on ${w(L.on)}.`+(big.length?` This model has ${and(big)}.`:'');
+  function draw(){const W=svg.clientWidth,H=svg.clientHeight||190;if(!W)return;const ML=26,MR=W<480?104:124,MT=8,MB=22,PW=W-ML-MR,a=day(D[0]),b=Math.max(a+1,day(D[D.length-1])),vals=(open?O.models.flatMap(m=>m.days):O.median).flatMap(q=>k3.map(k=>q[k])).filter(v=>v!=null),top=Math.ceil((Math.max(...vals)+2)/20)*20,x=d=>ML+PW*(day(d)-a)/(b-a),y=v=>MT+(H-MT-MB)*(1-v/top);let s='';
+    for(let v=0;v<=top;v+=20)s+=`<line x1="${ML}" x2="${P(ML+PW)}" y1="${P(y(v))}" y2="${P(y(v))}" stroke="var(--rule)"/><text x="${ML-6}" y="${P(y(v))}" dy=".35em" text-anchor="end">${v}</text>`;
+    s+=`<text x="${ML}" y="${H-4}">${short(D[0])}</text><text x="${P(ML+PW)}" y="${H-4}" text-anchor="end">${short(D[D.length-1])}</text>`;
+    const path=(rows,k)=>'M'+rows.filter(q=>q[k]!=null).map(q=>P(x(q.d))+','+P(y(q[k]))).join('L');
+    if(open)for(const m of O.models)for(const k of k3)if(m.days.some(q=>q[k]!=null))s+=`<path d="${path(m.days,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="1.2" stroke-opacity=".35"/>`;
+    const ends=k3.map(k=>({k,y:y(L[k])})).sort((p,q)=>p.y-q.y);for(let i=1;i<3;i++)ends[i].y=Math.max(ends[i].y,ends[i-1].y+17);
+    for(const k of k3){s+=`<path d="${path(O.median,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="2.6" stroke-linejoin="round"/>`;if(D.length<15)for(const q of O.median)s+=`<circle cx="${P(x(q.d))}" cy="${P(y(q[k]))}" r="3" style="fill:${CO(k)}"/>`}
+    for(const e of ends)s+=`<text class="nm" x="${P(ML+PW+8)}" y="${P(e.y)}" dy=".35em">${NM[e.k]} <tspan style="font-weight:600;fill:var(--ink)">${w(L[e.k])}</tspan></text>`;svg.innerHTML=s}
+  list.innerHTML='<table class="tbl om"><thead><tr><th>Model</th>'+k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')+'</tr></thead><tbody>'+O.models.map(m=>{const q=m.days[m.days.length-1],twin=O.models.filter(o=>o.name===m.name).length>1;return `<tr><th scope="row"><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.name)}</a>${twin?(/regular/.test(m.id)?' (2028)':' (now)'):''}</th>${k3.map(k=>`<td>${q[k]==null?'–':w(q[k])}</td>`).join('')}</tr>`}).join('')+`<tr class="tot"><th scope="row">Median</th>${k3.map(k=>`<td>${w(L[k])}</td>`).join('')}</tr></tbody></table>`;
+  btn.addEventListener('click',()=>{open=!open;btn.setAttribute('aria-expanded',open);$('.go',btn).textContent=open?'Hide each model':'Show each model';list.hidden=!open;draw()});
+  $('#out-src').textContent=`Read daily since ${fdate(O.from)}. Some models forecast 2028 and others an election held now. A dash means no figure for that party.`;
+  new ResizeObserver(draw).observe(svg);draw();
+}).catch(()=>{});
+
+/*{{SHARED:nav}}*/
+}
+</script>
+</body>
+</html>

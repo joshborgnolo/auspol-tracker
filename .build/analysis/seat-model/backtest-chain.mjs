@@ -23,7 +23,7 @@
    Writes data/seat-model-backtest.json. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { rng, spreadShares, count, FLOW_CLASSES } from "./seat-engine.mjs";
-import { cohortTable, pairShare, routing, cohortKeyFor, FAM_OF_GROUP, FAM } from "./senate-flows.mjs";
+import { cohortTable, pairShare, tiltPair, routing, cohortKeyFor, FAM_OF_GROUP, FAM } from "./senate-flows.mjs";
 import { loadRankings } from "./senate-io.mjs";
 import { calibratedTable, houseHistory, flowClassOf, P5_OF } from "./seat-inputs.mjs";
 import { loadHistory, historyRows, fitTerms, stage1Residuals, termsFor, rmsOf, LONG_YEARS } from "./swing-fit.mjs";
@@ -32,6 +32,8 @@ const DRAWS = +(process.env.AUSPOL_BT_DRAWS || 2000);
 const CAL0 = JSON.parse(readFileSync("data/seat-model-calibration.json", "utf8"));
 const SIGMULT = +(process.env.AUSPOL_BT_SIGMULT || CAL0.swing?.sigMult?.value || 1.3), TDF = +(process.env.AUSPOL_BT_TDF || 5), ONLY = process.env.AUSPOL_BT_ONLY || null;
 const J = (f) => JSON.parse(readFileSync(f, "utf8"));
+const CHANGES = process.env.AUSPOL_BT_CHANGES ? JSON.parse(process.env.AUSPOL_BT_CHANGES) : null;
+const TESTS = (process.env.AUSPOL_BT_TESTS || "2019,2022,2025").split(",").map(Number);
 const logit = (p) => Math.log(p / (1 - p)), ilogit = (x) => 1 / (1 + Math.exp(-x));
 const clamp = (p) => Math.min(0.995, Math.max(0.005, p));
 const CAL = J("data/seat-model-calibration.json");
@@ -145,8 +147,19 @@ function seatsFor(E, variant) {
     seats.push({ name: dv.n, st: dv.st, cls: dv.cls, w: tot, uni: dv.demo?.uni ?? null, cands, iota: { ALP: 0.73, COAL: 0.73, GRN: 0.49, ON: 0.28, "OTH-R": 0.23, "OTH-M": 0.23, "OTH-L": 0.23, _: 0.23 }, sib: 0.72,
       actual: (() => { const w = dv.c.find((c) => c[6] === 1); const tcp = dv.tcp.map((t) => BUCKET(GROUP(dv.c[t[0]]))).sort().join("|"); const ws = dv.tcp.find((t) => dv.c[t[0]] === w); return { w: BUCKET(GROUP(w)), pair: tcp, share: ws ? ws[1] / (dv.tcp[0][1] + dv.tcp[1][1]) : null }; })() });
   }
+  /* AUSPOL_BT_CHANGES='{"2019":{"on":0.336,"tilt":0.008}}' (.build/model2/backtest.mjs): the /model2/ model's changes as
+     they would have stood before E - One Nation's national level to Labor over the Coalition set to `on`, and Coalition
+     candidates moved by `tilt` per point of One Nation's change per sd of degree-holders (below, once z is known) */
+  const CH = CHANGES?.[E];
+  if (CH?.on != null) {
+    const on = seats.flatMap((s) => s.cands.filter((c) => c.cls === "ON").map((c) => ({ c, w: s.w * c.base, p: calibratedTable(Rs, ST, { st: s.st }, s.name, c.key, hist) }))), W = on.reduce((a, r) => a + r.w, 0);
+    const lvl = (d) => on.reduce((a, r) => a + r.w * pairShare(Rs, tiltPair(Rs, r.p, 0, 1, d), 0, 1), 0) / W; let lo = -4, hi = 4;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (lvl(m) < CH.on) lo = m; else hi = m; }
+    for (const r of on) r.c.route = routing(Rs, tiltPair(Rs, r.p, 0, 1, (lo + hi) / 2));
+  }
   const us = seats.map((s) => s.uni).filter((v) => v != null), mu = us.reduce((a, b) => a + b, 0) / us.length, sd = Math.sqrt(us.reduce((a, b) => a + (b - mu) ** 2, 0) / us.length);
   for (const s of seats) s.z = s.uni == null ? 0 : (s.uni - mu) / sd;
+  if (CH?.tilt) { const on = (y) => { let a = 0, t = 0; for (const dv of RES[y].divs) for (const c of dv.c) { t += c[4]; if (c[3] === "onp") a += c[4]; } return 100 * a / t; }, k = CH.tilt * (on(E) - on(P)); for (const s of seats) for (const c of s.cands) if (c.p5 === 1) c.adj += k * s.z; }
   return { seats, ST };
 }
 
@@ -204,7 +217,7 @@ function run(E, variant, stateOracle) {
 }
 
 const results = [];
-for (const E of [2019, 2022, 2025]) for (const stateOracle of [true, false]) for (const variant of ["full", "noHist", "noGeo", "noTerms"]) {
+for (const E of TESTS) for (const stateOracle of [true, false]) for (const variant of ["full", "noHist", "noGeo", "noTerms"]) {
   if (ONLY && variant !== ONLY) continue;
   const r = run(E, variant, stateOracle); results.push(r);
   console.log(`${E} ${stateOracle ? "state totals " : "nation total "} ${variant.padEnd(6)} Brier ${r.brier.toFixed(4)} log ${r.logScore.toFixed(3)} | winners ${r.modalRight}/150 (no-noise ${r.deterministicRight}) pairs ${r.pairsRight} TCP ${r.tcpMaePts} | exp ALP ${r.expected.alp} L/NP ${r.expected.lnp} ON ${r.expected.on} GRN ${r.expected.grn} IND ${r.expected.ind} v actual ${r.actual.alp}/${r.actual.lnp}/${r.actual.on}/${r.actual.grn}/${r.actual.ind} | in 90%: ${Object.entries(r.in90).filter(([, v]) => !v).map(([k]) => k).join(",") || "all"}`);
@@ -212,5 +225,6 @@ for (const E of [2019, 2022, 2025]) for (const stateOracle of [true, false]) for
 console.log("\ncalibration, full model, national totals only, pooled 2019-2025 (mean predicted v observed):");
 const pool = {}; for (const r of results.filter((r) => r.variant === "full" && !r.stateOracle)) for (const b of r.calibration) { (pool[b.bin] = pool[b.bin] || { p: 0, o: 0, n: 0 }); pool[b.bin].p += b.meanP * b.n; pool[b.bin].o += b.observed * b.n; pool[b.bin].n += b.n; }
 for (const [k, v] of Object.entries(pool)) console.log(`  ${k.padEnd(8)} predicted ${(v.p / v.n).toFixed(3)}  observed ${(v.o / v.n).toFixed(3)}  (n ${v.n})`);
-if (!process.env.AUSPOL_BT_NOWRITE) writeFileSync("data/seat-model-backtest.json", JSON.stringify({ sigmaMultiplier: SIGMULT, tDf: TDF, _about: "backtest-chain.mjs: the seat chain for 2019, 2022 and 2025 from what was known three years earlier, with the actual vote totals given (state totals, or national with state shocks): seat terms (sitting members, defections, reversion) fitted on 1996 to the previous election, seat noise from the three elections before at the calibrated multiplier (calibrate-swing.mjs, from backtest-long.mjs over 2001-2025). Variants: full (Senate geography + House history), noHist (Senate geography only), noGeo (state-level Senate tables only), noTerms (full flows, the model before the seat terms: plain-swing noise x1.3). Brier/log score of the seat winner by party group; winners right by modal and no-noise prediction; pairs right; TCP MAE where the pair is right.", draws: DRAWS, results, calibrationPooled: pool }, null, 1) + "\n");
+if (process.env.AUSPOL_BT_OUT) writeFileSync(process.env.AUSPOL_BT_OUT, JSON.stringify({ draws: DRAWS, results }));
+else if (!process.env.AUSPOL_BT_NOWRITE) writeFileSync("data/seat-model-backtest.json", JSON.stringify({ sigmaMultiplier: SIGMULT, tDf: TDF, _about: "backtest-chain.mjs: the seat chain for 2019, 2022 and 2025 from what was known three years earlier, with the actual vote totals given (state totals, or national with state shocks): seat terms (sitting members, defections, reversion) fitted on 1996 to the previous election, seat noise from the three elections before at the calibrated multiplier (calibrate-swing.mjs, from backtest-long.mjs over 2001-2025). Variants: full (Senate geography + House history), noHist (Senate geography only), noGeo (state-level Senate tables only), noTerms (full flows, the model before the seat terms: plain-swing noise x1.3). Brier/log score of the seat winner by party group; winners right by modal and no-noise prediction; pairs right; TCP MAE where the pair is right.", draws: DRAWS, results, calibrationPooled: pool }, null, 1) + "\n");
 console.log("wrote data/seat-model-backtest.json");

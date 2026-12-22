@@ -42,6 +42,13 @@ CHANGED="$(printf '%s\n' "$LAST_LINE" | node -e 'let s="";process.stdin.on("data
 FAILURES="$(printf '%s\n' "$LAST_LINE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s.replace(/^MODEL_STATUS /,"")).failures.join(", ")))')"
 if [ "$CHANGED" = true ]; then
   FILES=(data/external-seat-models.json)
+  # the outside models' chart on /model2/ reads this at load; a failure leaves yesterday's
+  if node .build/model2/outside.mjs >> "$LOG" 2>&1; then
+    FILES+=(model2/data/outside.json)
+  else
+    log "WARN model2 outside models not refreshed"
+    git checkout -- model2/data/outside.json 2>/dev/null
+  fi
   git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
   MSG="Refresh external seat model snapshots $(date +%F)"
   if ! git commit -m "$MSG" >> "$LOG" 2>&1; then
