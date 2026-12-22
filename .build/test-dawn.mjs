@@ -773,7 +773,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(ownershipHead([health, fourClimate]), "Labor leads on health, the Greens on climate change", "issues: the overview names a four-party Greens lead without duplicating the verb");
       const fourCard = issuesMarkup({ list: [fourClimate] }).trust();
       ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("GRN 41"), "issues: the climate tile carries the fourth party");
-      ok(issuesMarkup({ list: [fourClimate] }).trustNote().includes("Climate change includes the Greens"), "issues: the Greens note explains the parallel denominator");
+      ok(issuesMarkup({ list: [fourClimate] }).trustNote().includes("The Greens use only polls that named them separately"), "issues: the Greens note explains the separate source pool");
+      const col4 = { ...fourClimate, id: "col", label: "Cost of living" };
+      const colCard = issuesMarkup({ list: [col4] }).trust();
+      ok(colCard.includes('id="trust-col"') && colCard.includes("GRN 41") && colCard.includes('id="sq-col-h">Cost of living: which gaps are real</h3>') && !colCard.includes('id="tri-col-h"'),
+        "issues: another issue uses the same four-party tile and six-gap square, not a climate-only rule");
       /* four parties: a square of the six gaps, each from the model's own test */
       const tests4 = [["grn", "alp", 20, 4.8, true], ["grn", "onp", 21, 5, true], ["grn", "lnp", 23, 4.6, true], ["alp", "onp", 1, 3.3, false], ["alp", "lnp", 3, 2.6, true], ["onp", "lnp", 2, 3.5, false]];
       const sq = issuesMarkup({ list: [{ ...fourClimate, own4: { ...own4, tests: tests4 } }] }).trust();
@@ -837,14 +841,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ok(section.includes('data-smooth hidden'), `issues: ${id} carries the shared Smoothed switch`);
     }
     const issuePayload = JSON.parse(issueBuilt.match(/<script id="issue-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-    const climate = issuePayload.list.find(i => i.id === "climate");
-    ok(climate.own4 && climate.monthly4.length > 1 && climate.dots4.length > 1, "issues: the built climate payload carries the four-party estimate and its evidence");
-    ok(issuePayload.list.every(i => i.id === "climate" || !i.own4), "issues: no other issue invents a Greens lane");
-    for (const m of climate.monthly4) {
-      eq(m.length, 9, "issues: a four-party month has four estimates and four interval half-widths");
-      ok(Math.abs(m.slice(1, 5).reduce((a, v) => a + v, 0) - 100) <= 0.4, `issues: ${m[0]} four-party shares sum to 100`);
+    const currentOwned = issuePayload.list.filter(i => i.own);
+    ok(currentOwned.every(i => i.own4 && i.monthly4.length > 1 && i.dots4.length > 1 && i.own4.tests.length === 6),
+      "issues: every current ownership card has a four-party estimate, its monthly history, offered-party dots and six pairwise tests");
+    ok(currentOwned.every(i => i.dots4.every(d => d[1] !== "Resolve")),
+      "issues: Resolve never lends its combined-other waves to the Greens lane");
+    for (const item of currentOwned) {
+      ok(item.own4.ci.grn > 0 && item.own4.lo.grn >= 0 && item.own4.hi.grn <= 100, `issues: ${item.id} has a credible Greens estimate and interval`);
+      ok(issueBuilt.includes(`id="sq-${item.id}-h">`), `issues: ${item.id}'s four-party tile opens its own square`);
+      for (const m of item.monthly4) {
+        eq(m.length, 9, "issues: a four-party month has four estimates and four interval half-widths");
+        ok(Math.abs(m.slice(1, 5).reduce((a, v) => a + v, 0) - 100) <= 0.4, `issues: ${item.id} ${m[0]} four-party shares sum to 100`);
+      }
+      ok(item.dots4.every(d => d.length === 7 && Math.abs(d.slice(3).reduce((a, v) => a + v, 0) - 100) <= 0.4), `issues: every ${item.id} published Greens dot has all four shares on one denominator`);
     }
-    ok(climate.dots4.every(d => d.length === 7 && Math.abs(d.slice(3).reduce((a, v) => a + v, 0) - 100) <= 0.4), "issues: every published Greens dot has all four shares on one denominator");
+    const cost = currentOwned.find(i => i.id === "col");
+    ok(cost && cost.own4.tests.some(([a, b]) => [a, b].includes("grn") && [a, b].includes("lnp")), "issues: cost of living tests the Coalition–Greens gap too");
     ok(issueBuilt.includes("One Nation was not offered before late 2025"), "issues: the source explains why older ownership windows use a different denominator");
     ok(issueBuilt.includes("id=\"issue-data\"") && issueBuilt.includes("data-issueshist"), "issues: current data and the long-history sidecar are wired into the page");
     ok(issueBuilt.includes('<option value="${ALL}">All issues</option>') && /--iss-col:#1d1b33;[^}]*--iss-security:#996df0\}/.test(issueBuilt) && issueBuilt.includes("data-pick="), "issues: the importance chart can show every issue, in its own colours, with names that pick a line out");

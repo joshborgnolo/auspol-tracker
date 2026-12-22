@@ -116,6 +116,8 @@
 @media(max-width:679px){
   .own-stage{margin-top:clamp(6px,1.2vh,12px)}
   .own-tile{padding:7px 8px;gap:2px;--h:68px}
+  .own-shares{flex-wrap:nowrap;gap:0 4px;font-size:10.5px}
+  .own-shares>span{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){.own-tile{transition:none}}
 </style>
@@ -183,7 +185,7 @@
   <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">Each issue in the colour of the party voters rate best on it, deeper the wider its lead</p></header>
     {{trust}}
-    <p class="src">Shares are % of voters naming Labor, the Coalition or One Nation as best on the issue. A party leads when it beats the runner-up in at least 97.5% of model draws; tap an issue to see which gaps are real.{{trustNote}}</p>
+    <p class="src">Percent naming a party shown. Tap for the 95% gaps.{{trustNote}}</p>
   </div>
 </section>
 <section class="sec" id="ownership-history" data-sec="issues" aria-labelledby="ownership-history-heading">

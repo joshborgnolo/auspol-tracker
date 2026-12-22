@@ -8773,9 +8773,9 @@ const ISSM = (() => {
     const ob = imOwnObs(r, r.n, r.step);
     dRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.d, i, raw: r });
     if (ob.o) oRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.o, i, raw: r });
-    /* Only climate has enough same-question Greens offerings to read as a
-       fourth-party series: RedBridge monthly, with YouGov and DemosAU irregular. */
-    if (ob.g && r.issue === "climate") gRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.g, i, raw: r });
+    /* Each issue's Greens series comes from waves offering that party by name,
+       never a wave whose other option hides them (in particular, Resolve). */
+    if (ob.g) gRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.g, i, raw: r });
   });
   const SS = imBuildSeries(salRows, { core: (k) => new Set([IM_SAL_ANCHOR(k)]), wide: IM_WIDE_SAL, p0: 1.5, minCore: 1, jumps: [COVID], outDays });
   const SD = imBuildSeries(dRows, { core: (k) => new Set([IM_D_ANCHOR(k)]), wide: IM_WIDE_OWN, p0: 1, minCore: 1, jumps: PM_DAYS, outDays });
@@ -8931,7 +8931,7 @@ const issues = (() => {
   // ---- who is best: three-way rows per issue and party
   const own = {};                                // issue → { alp: rows, lnp: rows, onp: rows, lead pairs }
   const dots = {};                               // issue → [[x, pollster, date, alp, lnp, onp]]
-  const dots4 = {};                              // climate → those readings that offered the Greens too
+  const dots4 = {};                              // issue → those readings that offered the Greens too
   const grnTop = {};                             // issue → the newest in-window reading a Greens-offering house has the Greens first in
   const wavesIn = [];
   for (const w of F.ownership) {
@@ -8950,7 +8950,7 @@ const issues = (() => {
       for (const q of OWN3) o[q].push({ ym, mid, x: s3[q], n, firm, s3 });
       // [x, pollster, fieldwork end, …three-way shares]: the chart's dots, each one its poll's archive row
       (dots[k] ||= []).push([r2(dx(w.date)), firm, w.date, ...OWN3.map((q) => r1(s3[q]))]);
-      if (k === "climate" && sh.grn != null) {
+      if (sh.grn != null) {
         const named4 = named + sh.grn;
         (dots4[k] ||= []).push([r2(dx(w.date)), firm, w.date, ...[...OWN3, "grn"].map((q) => r1(100 * sh[q] / named4))]);
       }
@@ -9021,8 +9021,8 @@ const issues = (() => {
         ...(c.gap2 != null ? { gap2: c.gap2, gap2Ci: c.gap2Ci, pairSig: c.pairSig } : {}), tests: c.tests,
         houses: o ? [...new Set(o.alp.filter((r) => inWin(r.mid)).map((r) => houseName(r.firm)))] : [] };
     }
-    /* Climate alone also carries a four-party estimate, parallel to the
-       common three-party comparison: only waves that offered all four feed it. */
+    /* Where the Greens were offered, a four-party estimate sits alongside the
+       common three-party comparison; only waves offering all four feed it. */
     const ownNow4 = MO && MO.cur4 ? MO.cur4 : null;
     /* [ym, alp, lnp, onp, ±alp, ±lnp, ±onp] – the model's month by month,
        from the first month One Nation was offered by name (the three shares

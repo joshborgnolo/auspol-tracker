@@ -214,8 +214,8 @@ try {
   for (const id of ["ratings", "ppm", "fav"]) await page.click(`#${id} [data-w="term"]`);
   await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.hidden));
   assert.deepEqual(await leadershipState(), weekly, "a current-only window returns to the untouched weekly model");
-  /* The two issue histories share a display smoother. Climate includes its
-     Greens lane in every reading, while the model's own figures never move. */
+  /* The two issue histories share a display smoother. Greens are present in
+     every offered-party ownership chart, while the model's own figures never move. */
   await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelectorAll("#ownership-history-svg .series, #over-time-svg .series").length);
   await page.evaluate(() => { const s = document.querySelector("#ownership-history-issue"); s.value = "climate"; s.dispatchEvent(new Event("change", { bubbles: true })); });
@@ -251,6 +251,18 @@ try {
   for (const id of ["ownership-history", "over-time"]) await page.click(`#${id} [data-w="term"]`);
   await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every(el => el.hidden));
   assert.deepEqual(await issueState(), currentIssues, "issue histories return to untouched current estimates");
+  await page.evaluate(() => { const s = document.querySelector("#ownership-history-issue"); s.value = "col"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForFunction(() => document.querySelector("#ownership-history-heading").textContent.includes("cost of living"));
+  const costIssue = await issueState();
+  assert.match(costIssue["ownership-history"].table, /Greens/, "cost of living names the fourth party in its accessible series");
+  assert.match(costIssue["ownership-history"].ends, /Greens/, "cost of living draws the Greens' end label");
+  assert.match(await page.$eval("#ownership-history-dek", el => el.textContent), /of those naming one of the four/, "cost of living's basis is four-party, not the old three-party denominator");
+  assert.match(costIssue["ownership-history"].source, /The Greens lane uses only waves that offered the party/, "cost of living explains why Resolve is absent from its Greens series");
+  await page.click("#trust-col");
+  await page.waitForFunction(() => document.querySelector("#trust-col").getAttribute("aria-expanded") === "true" && !document.querySelector("#own-gap").hidden);
+  assert.equal(await page.$eval("#sq-col-h", el => el.textContent), "Cost of living: which gaps are real", "cost of living opens its four-party square too");
+  assert.equal(await page.$("#tri-col-h"), null, "it never falls back to the three-party triangle");
+  await page.click(".own-close");
   /* Mood offers the same display smoother on its long windows and all-history
      series, but never on the yearly Scanlon readings. */
   await page.goto(`http://127.0.0.1:${port}/mood/`, { waitUntil: "domcontentloaded" });

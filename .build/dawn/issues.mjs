@@ -55,7 +55,7 @@ function ownershipTile({ id, label, own, own4, grnTop }) {
     <span class="own-mid"><strong class="own-verdict">${verdict}</strong>${second}</span><span class="own-shares" aria-hidden="true">${shares}</span></button>`;
 }
 /* the tapped issue's triangle: the model's estimate, its 95% region, and its own test of every pair.
-   With the Greens as a fourth (climate), a square of the six gaps instead. Its words are short: it has
+   With the Greens as a fourth, a square of the six gaps instead. Its words are short: it has
    only the tiles' room. */
 const NOTE3 = "<p>The dot is the model’s estimate, the blob its 95% credible region. Where the blob crosses a solid line, the parties either side can’t be told apart; a dashed line, second and third.</p>";
 const NOTE4 = "<p>Each line joins two parties: solid where the model finds a real gap at 95%, dashed (≈) where they can’t be told apart. Figures are shares of voters naming one of the four.</p>";
@@ -88,8 +88,7 @@ function ownershipKey() {
     <p class="own-key-t">Shade: runner-up lead, full colour at ${FULL}+ points</p></div>`;
 }
 function ownershipGreens(items) {
-  const four = items.find(i => i.own4);
-  if (four) return " Climate change includes the Greens, whose lane starts where pollsters offered them by name; other issues stay on the common three-party basis.";
+  if (items.some(i => i.own4)) return " The Greens use only polls that named them separately.";
   const g = items.find(i => i.grnTop);
   return g ? ` <i class="own-grn" aria-hidden="true"></i> ${g.grnTop.house} also offers the Greens, the first party named on ${lower(g.label)}, by ${Math.round(g.grnTop.grn)}% of all voters.` : "";
 }

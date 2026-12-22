@@ -63,7 +63,7 @@ function smoothShareRun(byParty, sm) {
 }
 
 /* A window reaching into the modern ownership basis keeps Labor v Coalition before it: three ways
-   where One Nation was offered, and four for climate where the Greens were offered separately. */
+   where One Nation was offered, and four where the Greens were offered separately. */
 export function joinedMonths(item, history, now) {
   const modern = endToday(issueHistoryMonths(item, null, "own", false), item, "own", now);
   if (!modern.length) return issueHistoryMonths(item, history, "own", true);

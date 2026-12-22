@@ -202,6 +202,17 @@ case the bespoke-push pattern above applies (ownership only still).
   (added 01410e0, 2026-09-30, at the user's request; the payload's `grn`
   field had always been there, just never printed) — and the rd-note under
   the rows "-house- also offers the Greens, who come first on -issue- (N%)".
+- CANONICAL DAWN ISSUES: `/issues/`'s tiles and monthly ownership charts use
+  `own4`, not this legacy fallback, wherever a Greens series can be fitted.
+  `ownObs.g` models Greens / (raw Labor + Coalition + One Nation) only on
+  waves naming the Greens; Resolve is never smuggled in through "other". The
+  completed composition keeps `own` (three parties) intact, with four-party
+  fields `own4`, `monthly4` and `dots4`. `.build/dawn/issues.mjs` renders
+  four-share tiles and all six model-tested gaps with `sigSquare`;
+  `issue-charts.mjs` selects `monthly4` and `dots4` automatically. That is
+  now every current ownership card, not a climate special case. The final
+  phone fit: 10.5px non-wrapping share labels and a short 95% caption,
+  pinned by `.build/test-issues-tiles-browser.mjs` at 375×667.
 - Salience pools RedBridge and Ipsos with `pairLeanFor`: each poll's gap to
   the other house's polls within HE_WINDOW, recency-decayed (HE_HALF), each
   house leaning HALF of it (two houses can't say which is right), NOT
