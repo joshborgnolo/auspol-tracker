@@ -19,6 +19,15 @@ import {
 } from "./issues-parse.mjs";
 import { coverOf } from "./extract-ipsos.mjs";
 import { infographicDataOf } from "./infogram.mjs";
+import { ownObs } from "./newtracker/issue-model.mjs";
+
+{
+  const o = ownObs({ alp: 18, lnp: 11, onp: 9, grn: 27 }, 855);
+  assert.equal(o.g.y, Math.log(27 / 38), "Greens are measured against the other three parties’ raw total");
+  const expectedV = 1.6 * (1 / 0.27 + 1 / 0.38) / 855 + (1 / 12 / 1e4) * (1 / (0.27 ** 2) + 2 / (0.38 ** 2));
+  assert.ok(Math.abs(o.g.v - expectedV) < 1e-15, "the Greens ratio carries multinomial sampling and rounding error");
+  assert.equal(ownObs({ alp: 18, lnp: 11, onp: 9 }, 855).g, null, "a question that did not name the Greens yields no Greens reading");
+}
 
 const RB = ".build/redbridge-src";
 // the dir carries more than Accent report caches: afr-seen.json (the AFR

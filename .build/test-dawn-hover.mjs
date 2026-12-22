@@ -214,6 +214,43 @@ try {
   for (const id of ["ratings", "ppm", "fav"]) await page.click(`#${id} [data-w="term"]`);
   await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.hidden));
   assert.deepEqual(await leadershipState(), weekly, "a current-only window returns to the untouched weekly model");
+  /* The two issue histories share a display smoother. Climate includes its
+     Greens lane in every reading, while the model's own figures never move. */
+  await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#ownership-history-svg .series, #over-time-svg .series").length);
+  await page.evaluate(() => { const s = document.querySelector("#ownership-history-issue"); s.value = "climate"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForFunction(() => document.querySelectorAll("#ownership-history-svg .series").length >= 4);
+  await page.evaluate(() => document.fonts.ready);
+  const issueState = () => page.evaluate(() => Object.fromEntries(["ownership-history", "over-time"].map((id) => {
+    const svg = document.querySelector(`#${id}-svg`);
+    return [id, { paths: [...svg.querySelectorAll(".series")].map((el) => el.getAttribute("d")),
+      ticks: [...svg.querySelectorAll(".ax")].map((el) => el.textContent), ends: svg.querySelector(".ends")?.textContent || "",
+      source: document.querySelector(`#${id}-src`).textContent, table: document.querySelector(`#${id}-table`).textContent }];
+  })));
+  assert.ok(await page.$$eval("[data-smooth]", els => els.length === 2 && els.every(el => el.hidden && el.getAttribute("aria-checked") === "true")), "issue histories hide two default-on switches on current windows");
+  const currentIssues = await issueState();
+  assert.match(currentIssues["ownership-history"].table, /Greens/, "the climate model table names the fourth party");
+  assert.match(currentIssues["ownership-history"].ends, /Greens/, "the Greens line carries its end label");
+  for (const id of ["ownership-history", "over-time"]) await page.click(`#${id} [data-w="10"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every(el => !el.hidden && el.getAttribute("aria-checked") === "true"));
+  const issueSmooth = await issueState();
+  for (const [id, state] of Object.entries(issueSmooth)) assert.match(state.source, /Smoothed across months for display/, id + " names display smoothing");
+  await page.click("#ownership-history [data-smooth]");
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every(el => el.getAttribute("aria-checked") === "false"));
+  const issueMonthly = await issueState();
+  for (const id of ["ownership-history", "over-time"]) {
+    assert.notDeepEqual(issueMonthly[id].paths, issueSmooth[id].paths, id + " switches between smoothed and monthly paths");
+    assert.deepEqual(issueMonthly[id].ticks, issueSmooth[id].ticks, id + " keeps its scale through the switch");
+    assert.deepEqual(issueMonthly[id].ends, issueSmooth[id].ends, id + " keeps its end figures through the switch");
+    assert.deepEqual(issueMonthly[id].table, issueSmooth[id].table, id + " keeps the model's accessible figures through the switch");
+    assert.doesNotMatch(issueMonthly[id].source, /Smoothed across months for display/, id + " says when its model is unsmoothed");
+  }
+  await page.click("#over-time [data-smooth]");
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every(el => el.getAttribute("aria-checked") === "true"));
+  assert.deepEqual(await issueState(), issueSmooth, "the other issue chart's switch restores both smoothed charts");
+  for (const id of ["ownership-history", "over-time"]) await page.click(`#${id} [data-w="term"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every(el => el.hidden));
+  assert.deepEqual(await issueState(), currentIssues, "issue histories return to untouched current estimates");
   /* Mood offers the same display smoother on its long windows and all-history
      series, but never on the yearly Scanlon readings. */
   await page.goto(`http://127.0.0.1:${port}/mood/`, { waitUntil: "domcontentloaded" });

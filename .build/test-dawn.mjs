@@ -668,7 +668,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(trust.includes('<span class="own-name">Economic mgmt</span>') && trust.includes('<strong class="own-verdict">One Nation +8.0</strong>'), "issues: the shorter name, and the leader with its lead to one decimal");
     ok(trust.includes('<span>ON 48</span><span>Coal 40</span><span>Lab 25</span>'), "issues: the three shares follow, largest first");
     ok(trust.includes("One Nation 48.0% (95% credible interval 44.0%–52.4%)"), "issues: the tile's label keeps the figures and their intervals");
-    ok(trust.includes('class="own-key"') && trust.includes(`from a tie to ${FULL} points or more`), "issues: the key names what the shade measures");
+    ok(trust.includes('class="own-key"') && trust.includes(`full colour at ${FULL}+ points`), "issues: the key names what the shade measures");
     ok(/<div class="own-stage"><div class="own-grid">[\s\S]*<div class="own-key"[\s\S]*<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>/.test(trust), "issues: the gaps panel shares the tiles' and key's stage");
     ok(trust.includes('<div class="own-gap-i" data-issue="economic-management" hidden>') && trust.includes("Economic management: which gaps are real"), "issues: one triangle an issue, named in full");
     ok(trust.includes("One Nation is ahead of both, beyond the margin of error") && trust.includes('<button type="button" class="own-close">All issues</button>'), "issues: it reads off the tests, with a way back");
@@ -704,6 +704,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const currentOwn = issueHistoryMonths(item, null, "own", false)[0];
     assert.deepEqual(currentOwn.ys, [30,40,30], "issues: the current ownership chart retains all three parties");
     assert.deepEqual(currentOwn.lo, [28,37,26], "issues: current party intervals use their own half-widths");
+    const climateMonths = issueHistoryMonths({ own4: {}, monthly4: [["2025-11", 25, 15, 20, 40, 1, 2, 3, 4]] }, null, "own", false)[0];
+    assert.deepEqual(climateMonths.ys, [25,15,20,40], "issues: climate keeps the Greens fourth, not folded into One Nation");
+    assert.deepEqual(climateMonths.lo, [24,13,17,36], "issues: the four parties' intervals keep their own columns");
     const oldOwn = issueHistoryMonths(item, longHistory, "own", true)[0];
     assert.deepEqual(oldOwn.ys, [42,58], "issues: historical ownership recombines Labor and the Coalition to 100%, with no fake One Nation zero");
     assert.deepEqual(oldOwn.lo, [38.5,54.5], "issues: the Coalition's interval is mirrored from Labor's in the two-party view");
@@ -719,6 +722,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       assert.deepEqual([out.length, out.at(-1).ys, out.at(-1).x], [2, [31, 39, 30], 2026.897], "issues: today's figures take the place of this month's row"); n++;
       eq(endToday(rows.slice(0, 1), it, "sal", now).length, 2, "issues: and follow the last row when this month has none");
       eq(endToday(rows, {}, "own", now), rows, "issues: with no current figure the months stand");
+      const four = endToday(rows, { ...it, own4: { v: { alp: 20.8, lnp: 18.4, onp: 19.6, grn: 41.2 },
+        lo: { alp: 19, lnp: 16, onp: 17, grn: 38 }, hi: { alp: 23, lnp: 21, onp: 22, grn: 45 } } }, "own", now).at(-1).ys;
+      assert.deepEqual(four, [20.8,18.4,19.6,41.2], "issues: today's climate estimate selects the four-party, not three-party, card figures");
     }
     /* the heads: each claim only where the model's own test carries it */
     {
@@ -747,6 +753,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const card = issuesMarkup({ list: [climate] }).trust();
       ok(card.includes('Climate change<i class="own-grn" aria-hidden="true"></i>') && card.includes("Climate change, among Labor, the Coalition and One Nation: Labor leads"), "issues: the tile marks the Greens and limits its lead to the three");
       ok(issuesMarkup({ list: [climate] }).trustNote().includes("RedBridge also offers the Greens, the first party named on climate change, by 29% of all voters."), "issues: the note carries the Greens figure");
+      const own4 = { v: { alp: 21, lnp: 18, onp: 20, grn: 41 }, lo: { alp: 19, lnp: 16, onp: 18, grn: 38 }, hi: { alp: 23, lnp: 20, onp: 22, grn: 44 },
+        lead: "grn", runner: "alp", third: "onp", leadSig: true, gapCi: 4 };
+      const fourClimate = { ...climate, own: { ...own, ci: { alp: 3, lnp: 3, onp: 3 } }, own4 };
+      eq(ownerHead(fourClimate), "The Greens lead on climate change", "issues: a four-party estimate takes its own, fully sourced head");
+      eq(ownershipHead([health, fourClimate]), "Labor leads on health, the Greens on climate change", "issues: the overview names a four-party Greens lead without duplicating the verb");
+      const fourCard = issuesMarkup({ list: [fourClimate] }).trust();
+      ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("Grn 41"), "issues: the climate tile carries the fourth party");
+      ok(fourCard.includes("Grn 41") && fourCard.includes("Show which gaps are real on the common three-party basis"), "issues: its triangle is declared a three-party comparison");
+      ok(fourCard.includes("The climate tile and its history include the Greens separately") && issuesMarkup({ list: [fourClimate] }).trustNote().includes("Climate change includes the Greens"), "issues: the Greens note explains the parallel denominator");
     }
     /* a month stands solid only within four months of a poll */
     {
@@ -759,7 +774,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const it = { monthly: [["2025-11", 43, 37, 20, 3, 3, 3]], own: { v: { alp: 32, lnp: 36, onp: 32 }, lo: { alp: 29, lnp: 33, onp: 29 }, hi: { alp: 35, lnp: 39, onp: 35 } } };
       const h = { own: { months: [["2025-10", 54.8, 52, 58], ["2025-11", 54.1, 51, 57], ["2025-12", 53, 50, 56]] } };
       const out = joinedMonths(it, h, { x: 2026.9, ym: "2026-11" });
-      assert.deepEqual(out.map(m => [m.ym, m.ys, !!m.three]), [["2025-10", [54.8, 45.2, null], false], ["2025-11", [43, 37, 20], true], ["2026-11", [32, 36, 32], true]],
+      assert.deepEqual(out.map(m => [m.ym, m.ys, !!m.modern]), [["2025-10", [54.8, 45.2, null], false], ["2025-11", [43, 37, 20], true], ["2026-11", [32, 36, 32], true]],
         "issues: two parties up to the first One Nation month, then all three, ending on today's figures"); n++;
     }
     /* the history heads for windows that end before today */
@@ -799,7 +814,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const section = issueBuilt.match(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<\\/section>`))[0];
       ok(section.includes('class="wrap votes"') && section.includes(`id="${id}-fig"`) && section.includes("data-win"), `issues: ${id} uses the full-screen Votes chart layout and its window`);
       ok(section.includes(`id="${id}-issue"`) && section.includes(`id="${id}-table"`), `issues: ${id} has its own issue selector and accessible monthly table`);
+      ok(section.includes('data-smooth hidden'), `issues: ${id} carries the shared Smoothed switch`);
     }
+    const issuePayload = JSON.parse(issueBuilt.match(/<script id="issue-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    const climate = issuePayload.list.find(i => i.id === "climate");
+    ok(climate.own4 && climate.monthly4.length > 1 && climate.dots4.length > 1, "issues: the built climate payload carries the four-party estimate and its evidence");
+    ok(issuePayload.list.every(i => i.id === "climate" || !i.own4), "issues: no other issue invents a Greens lane");
+    for (const m of climate.monthly4) {
+      eq(m.length, 9, "issues: a four-party month has four estimates and four interval half-widths");
+      ok(Math.abs(m.slice(1, 5).reduce((a, v) => a + v, 0) - 100) <= 0.4, `issues: ${m[0]} four-party shares sum to 100`);
+    }
+    ok(climate.dots4.every(d => d.length === 7 && Math.abs(d.slice(3).reduce((a, v) => a + v, 0) - 100) <= 0.4), "issues: every published Greens dot has all four shares on one denominator");
     ok(issueBuilt.includes("One Nation was not offered before late 2025"), "issues: the source explains why older ownership windows use a different denominator");
     ok(issueBuilt.includes("id=\"issue-data\"") && issueBuilt.includes("data-issueshist"), "issues: current data and the long-history sidecar are wired into the page");
     ok(issueBuilt.includes('<option value="${ALL}">All issues</option>') && /--iss-col:#1d1b33;[^}]*--iss-security:#996df0\}/.test(issueBuilt) && issueBuilt.includes("data-pick="), "issues: the importance chart can show every issue, in its own colours, with names that pick a line out");

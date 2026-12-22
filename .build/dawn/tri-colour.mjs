@@ -1,6 +1,6 @@
-/* The issues tiles' three party colours and the spectrum between them.
+/* The issues tiles' party colours and the spectrum between them.
 
-   The triad was searched in OKLab for the largest equal distance between all three pairs, with each
+   The original triad was searched in OKLab for the largest equal distance between all three pairs, with each
    colour held to its name (red 18–32°, blue 245–268°, orange 48–66° in OKLCH hue, enough chroma to read
    as itself) and with white or black text at 4.5:1 or better on it. Equal distance leaves red and
    orange apart in lightness as well as hue: a dark crimson, a mid blue, a light amber.
@@ -12,7 +12,7 @@
    FULL points. A blend of all three colours by share would run red into blue as purple and a near tie
    into grey-brown, neither of which says who leads; this keeps the hue the leader's and lets depth
    carry the margin, with the figure printed on the tile. */
-export const TRIAD = { alp: "#9b0013", lnp: "#3e83fc", onp: "#fea741" };
+export const TRIAD = { alp: "#9b0013", lnp: "#3e83fc", onp: "#fea741", grn: "#137c4b" };
 export const NEUTRAL = { light: "#ebe4dc", dark: "#34314e" };
 export const FULL = 15;
 /* black, not the page ink, is the dark text: ink falls to 4.1:1 on some crimson and amber mixes */

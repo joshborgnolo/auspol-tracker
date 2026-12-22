@@ -61,15 +61,18 @@ export function salObs(p0, n, step = 1) {
   const q = p * (1 - p);
   return { y: logit(p), v: DEFF / (n * q) + roundV(step) / (q * q) };
 }
-/* ownership: d and o from printed shares (any base) at sample n */
+/* ownership: d, o and (where offered) the Greens against the other three */
 export function ownObs(sh, n, step = 1) {
   const a = Math.max(P_FLOOR, sh.alp) / 100, l = Math.max(P_FLOOR, sh.lnp) / 100;
   const r = roundV(step);
   const d = { y: Math.log(a / l), v: DEFF * (1 / a + 1 / l) / n + r * (1 / (a * a) + 1 / (l * l)) };
-  if (sh.onp == null) return { d, o: null };
+  if (sh.onp == null) return { d, o: null, g: null };
   const o0 = Math.max(P_FLOOR, sh.onp) / 100, s = a + l;
   const o = { y: Math.log(o0 / s), v: DEFF * (1 / o0 + 1 / s) / n + r * (1 / (o0 * o0) + 2 / (s * s)) };
-  return { d, o };
+  if (sh.grn == null) return { d, o, g: null };
+  const g0 = Math.max(P_FLOOR, sh.grn) / 100, s3 = s + o0;
+  const g = { y: Math.log(g0 / s3), v: DEFF * (1 / g0 + 1 / s3) / n + r * (1 / (g0 * g0) + 2 / (s3 * s3)) };
+  return { d, o, g };
 }
 
 /* readings → one series per issue (salience) or per issue and line

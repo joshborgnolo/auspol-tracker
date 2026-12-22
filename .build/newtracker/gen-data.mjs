@@ -8741,18 +8741,22 @@ const ISSM = (() => {
   };
   const outDays = (a) => [...new Set([...monthList(a).map((m) => m.day), t1, tPrev])].sort((x, y) => x - y);
   const salRows = sal.map((r, i) => { const o = imSalObs(r.p, r.n, r.step); return { day: r.day, house: r.house, issue: r.issue, y: o.y, v: o.v + (r.avg ? 0.004 : 0), i, raw: r }; });
-  const dRows = [], oRows = [];
+  const dRows = [], oRows = [], gRows = [];
   own.forEach((r, i) => {
     const ob = imOwnObs(r, r.n, r.step);
     dRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.d, i, raw: r });
     if (ob.o) oRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.o, i, raw: r });
+    /* Only climate has enough same-question Greens offerings to read as a
+       fourth-party series: RedBridge monthly, with YouGov and DemosAU irregular. */
+    if (ob.g && r.issue === "climate") gRows.push({ day: r.day, house: r.house, issue: r.issue, ...ob.g, i, raw: r });
   });
   const SS = imBuildSeries(salRows, { core: (k) => new Set([IM_SAL_ANCHOR(k)]), wide: IM_WIDE_SAL, p0: 1.5, minCore: 1, jumps: [COVID], outDays });
   const SD = imBuildSeries(dRows, { core: (k) => new Set([IM_D_ANCHOR(k)]), wide: IM_WIDE_OWN, p0: 1, minCore: 1, jumps: PM_DAYS, outDays });
   const SO = imBuildSeries(oRows, { core: () => new Set(["RedBridge/Accent"]), wide: IM_WIDE_OWN, p0: 1, minCore: 1, outDays });
-  for (const S of [...SS, ...SD, ...SO]) if (S.t1 < t1) S.t1 = t1;
-  const stS = imFit(SS, IM_GRID_SAL), stD = imFit(SD, IM_GRID_D), stO = imFit(SO, IM_GRID_O);
-  const edges = [...stS.edges.map((e) => "salience " + e), ...stD.edges.map((e) => "Labor v Coalition " + e), ...stO.edges.map((e) => "One Nation " + e)];
+  const SG = imBuildSeries(gRows, { core: () => new Set(["RedBridge/Accent"]), wide: IM_WIDE_OWN, p0: 1, minCore: 1, outDays });
+  for (const S of [...SS, ...SD, ...SO, ...SG]) if (S.t1 < t1) S.t1 = t1;
+  const stS = imFit(SS, IM_GRID_SAL), stD = imFit(SD, IM_GRID_D), stO = imFit(SO, IM_GRID_O), stG = imFit(SG, IM_GRID_D);
+  const edges = [...stS.edges.map((e) => "salience " + e), ...stD.edges.map((e) => "Labor v Coalition " + e), ...stO.edges.map((e) => "One Nation " + e), ...stG.edges.map((e) => "Greens " + e)];
   if (edges.length) console.warn("issues model: settings on a grid edge –", edges.join(", "));
   const T1 = Date.now();
   /* one line's published draws: the line plus the convention houses' mean
@@ -8805,10 +8809,26 @@ const ISSM = (() => {
   });
   /* ---- who is best ---- */
   const ownership = {};
-  const OWN3q = ["alp", "lnp", "onp"];
+  const OWN3q = ["alp", "lnp", "onp"], OWN4q = [...OWN3q, "grn"];
+  const curOf = (parties, N, P) => {
+    if (!N) return null;
+    const v = {}, ci = {}, lo = {}, hi = {}, chg = {}, chgSig = {};
+    for (const q of parties) {
+      const [m, l, h] = q3(N[q], (x) => x); v[q] = r1(m); lo[q] = r1(l); hi[q] = r1(h); ci[q] = r1((h - l) / 2);
+      if (P) { const c = Float64Array.from(N[q], (x, i) => x - P[q][i]); const [cm, cl, ch] = q3(c, (x) => x); chg[q] = r1(cm); chgSig[q] = cl > 0 || ch < 0; }
+    }
+    const order = [...parties].sort((a, b) => imQuant(N[b], 0.5) - imQuant(N[a], 0.5));
+    const gapOf = (a, b) => { const gd = Float64Array.from(N[a], (x, i) => x - N[b][i]); const [m, l, h] = q3(gd, (x) => x); let pos = 0; for (const x of gd) if (x > 0) pos++; return { m, l, h, p: pos / IM_NDRAW }; };
+    const G1 = gapOf(order[0], order[1]), leadSig = G1.p >= 0.975;
+    const G2 = leadSig ? null : gapOf(order[1], order[2]);
+    return { v, ci, lo, hi, chg, chgSig, lead: order[0], runner: order[1], third: order[2],
+      gap: r1(G1.m), gapCi: r1((G1.h - G1.l) / 2), gapLo: r1(G1.l), gapHi: r1(G1.h), pLead: Math.round(1000 * G1.p) / 1000, leadSig,
+      ...(G2 ? { gap2: r1(G2.m), gap2Ci: r1((G2.h - G2.l) / 2), pairSig: G2.p >= 0.975 } : {}) };
+  };
   SD.forEach((S, si) => {
     const k = S.key, Pd = pubOf(S, stD, IM_OWN_CONV, 7401 + si);
     const So = SO.find((x) => x.key === k), Po = So ? pubOf(So, stO, IM_OWN_CONV, 7501 + si) : null;
+    const Sg = SG.find((x) => x.key === k), Pg = Sg ? pubOf(Sg, stG, ["RedBridge/Accent"], 7601 + si) : null;
     const share3 = (dd, oo) => { const on = imExpit(oo), a = (1 - on) * imExpit(dd); return { alp: 100 * a, lnp: 100 * (1 - on - a), onp: 100 * on }; };
     const draws3 = (day) => {
       const dd = Pd.at(day), oo = Po && Po.at(day);
@@ -8817,29 +8837,30 @@ const ISSM = (() => {
       for (let i = 0; i < IM_NDRAW; i++) { const s3 = share3(dd[i], oo[i]); for (const q of OWN3q) out[q][i] = s3[q]; }
       return out;
     };
-    const months2 = Pd.months.map(({ ym, day }) => { const [m, l, h] = q3(Pd.at(day), pct); return [ym, r1(m), r1(l), r1(h)]; });
-    const o0 = Po ? Po.months[0].ym : null;
-    const months3 = Po ? Pd.months.filter((m) => m.ym >= o0).map(({ ym, day }) => {
-      const D3 = draws3(day); if (!D3) return null;
-      const b = OWN3q.map((q) => q3(D3[q], (x) => x));
-      return [ym, ...b.map((x) => r1(x[0])), ...b.map((x) => r1((x[2] - x[1]) / 2))];
-    }).filter(Boolean) : [];
-    let cur = null;
-    const N3 = draws3(t1), P3 = draws3(tPrev);
-    if (N3) {
-      const v = {}, ci = {}, lo = {}, hi = {}, chg = {}, chgSig = {};
-      for (const q of OWN3q) {
-        const [m, l, h] = q3(N3[q], (x) => x); v[q] = r1(m); lo[q] = r1(l); hi[q] = r1(h); ci[q] = r1((h - l) / 2);
-        if (P3) { const c = Float64Array.from(N3[q], (x, i) => x - P3[q][i]); const [cm, cl, ch] = q3(c, (x) => x); chg[q] = r1(cm); chgSig[q] = cl > 0 || ch < 0; }
+    /* The Greens observation is their raw share against the raw total of the
+       existing three. Dividing that total by its share plus the Greens' adds
+       the fourth option without reusing any wave that did not offer it. */
+    const draws4 = (day) => {
+      const base = draws3(day), gg = Pg && Pg.at(day);
+      if (!base || !gg) return null;
+      const out = Object.fromEntries(OWN4q.map((q) => [q, new Float64Array(IM_NDRAW)]));
+      for (let i = 0; i < IM_NDRAW; i++) {
+        const grn = 100 * imExpit(gg[i]), rest = 1 - grn / 100;
+        for (const q of OWN3q) out[q][i] = base[q][i] * rest;
+        out.grn[i] = grn;
       }
-      const order = [...OWN3q].sort((a, b) => imQuant(N3[b], 0.5) - imQuant(N3[a], 0.5));
-      const gapOf = (a, b) => { const gd = Float64Array.from(N3[a], (x, i) => x - N3[b][i]); const [m, l, h] = q3(gd, (x) => x); let pos = 0; for (const x of gd) if (x > 0) pos++; return { m, l, h, p: pos / IM_NDRAW }; };
-      const G1 = gapOf(order[0], order[1]), leadSig = G1.p >= 0.975;
-      const G2 = leadSig ? null : gapOf(order[1], order[2]);
-      cur = { v, ci, lo, hi, chg, chgSig, lead: order[0], runner: order[1], third: order[2],
-        gap: r1(G1.m), gapCi: r1((G1.h - G1.l) / 2), gapLo: r1(G1.l), gapHi: r1(G1.h), pLead: Math.round(1000 * G1.p) / 1000, leadSig,
-        ...(G2 ? { gap2: r1(G2.m), gap2Ci: r1((G2.h - G2.l) / 2), pairSig: G2.p >= 0.975 } : {}) };
-    }
+      return out;
+    };
+    const months2 = Pd.months.map(({ ym, day }) => { const [m, l, h] = q3(Pd.at(day), pct); return [ym, r1(m), r1(l), r1(h)]; });
+    const monthShares = (parties, rows, draws) => rows.map(({ ym, day }) => {
+      const D = draws(day); if (!D) return null;
+      const b = parties.map((q) => q3(D[q], (x) => x));
+      return [ym, ...b.map((x) => r1(x[0])), ...b.map((x) => r1((x[2] - x[1]) / 2))];
+    }).filter(Boolean);
+    const months3 = Po ? monthShares(OWN3q, Pd.months.filter((m) => m.ym >= Po.months[0].ym), draws3) : [];
+    const months4 = Pg ? monthShares(OWN4q, Pd.months.filter((m) => m.ym >= Pg.months[0].ym), draws4) : [];
+    const cur = curOf(OWN3q, draws3(t1), draws3(tPrev));
+    const cur4 = curOf(OWN4q, draws4(t1), draws4(tPrev));
     /* a three-way share figure at a given month (the parked change view) */
     const at3 = (ym) => {
       const m = Pd.months.find((x) => x.ym === ym); if (!m) return null;
@@ -8861,12 +8882,12 @@ const ISSM = (() => {
       return Object.fromEntries(OWN3q.map((q) => [q, r1(hs[q] - base[q])]));
     };
     const dots2 = S.obs.map((o) => { const r = o.raw.raw || o.raw; return [r2(dx(r.date)), o.house, r.date, r1(100 * r.alp / (r.alp + r.lnp))]; });
-    ownership[k] = { cur, months2, months3, at3, leanShares, houses: [...new Set([...S.houses, ...(So ? So.houses : [])])], dots2 };
+    ownership[k] = { cur, cur4, months2, months3, months4, at3, leanShares, houses: [...new Set([...S.houses, ...(So ? So.houses : [])])], dots2 };
   });
   const T2 = Date.now();
-  console.log(`issues model: ${sal.length} what-matters readings (${new Set(sal.map((r) => r.house)).size} question forms), ${own.length} who-is-best; salience ${JSON.stringify(stS.best)}, d ${JSON.stringify(stD.best)}, o ${JSON.stringify(stO.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms`);
-  return { salience, ownership, t1, settings: { sal: stS.best, d: stD.best, o: stO.best },
-           kappa: { sal: Object.fromEntries(stS.kappa), d: Object.fromEntries(stD.kappa), o: Object.fromEntries(stO.kappa) } };
+  console.log(`issues model: ${sal.length} what-matters readings (${new Set(sal.map((r) => r.house)).size} question forms), ${own.length} who-is-best; salience ${JSON.stringify(stS.best)}, d ${JSON.stringify(stD.best)}, o ${JSON.stringify(stO.best)}, Greens ${JSON.stringify(stG.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms`);
+  return { salience, ownership, t1, settings: { sal: stS.best, d: stD.best, o: stO.best, grn: stG.best },
+           kappa: { sal: Object.fromEntries(stS.kappa), d: Object.fromEntries(stD.kappa), o: Object.fromEntries(stO.kappa), grn: Object.fromEntries(stG.kappa) } };
 })();
 const issues = (() => {
   const F = ISSUES_FILE;
@@ -8876,6 +8897,7 @@ const issues = (() => {
   // ---- who is best: three-way rows per issue and party
   const own = {};                                // issue → { alp: rows, lnp: rows, onp: rows, lead pairs }
   const dots = {};                               // issue → [[x, pollster, date, alp, lnp, onp]]
+  const dots4 = {};                              // climate → those readings that offered the Greens too
   const grnTop = {};                             // issue → the newest in-window reading a Greens-offering house has the Greens first in
   const wavesIn = [];
   for (const w of F.ownership) {
@@ -8894,6 +8916,10 @@ const issues = (() => {
       for (const q of OWN3) o[q].push({ ym, mid, x: s3[q], n, firm, s3 });
       // [x, pollster, fieldwork end, …three-way shares]: the chart's dots, each one its poll's archive row
       (dots[k] ||= []).push([r2(dx(w.date)), firm, w.date, ...OWN3.map((q) => r1(s3[q]))]);
+      if (k === "climate" && sh.grn != null) {
+        const named4 = named + sh.grn;
+        (dots4[k] ||= []).push([r2(dx(w.date)), firm, w.date, ...[...OWN3, "grn"].map((q) => r1(100 * sh[q] / named4))]);
+      }
       if (sh.grn != null && inWin(mid) && sh.grn > Math.max(sh.alp, sh.lnp, sh.onp)
           && (!grnTop[k] || grnTop[k].date < w.date)) {
         // the runner-up party on the same raw ballot: raw shares sit beside
@@ -8961,10 +8987,13 @@ const issues = (() => {
         ...(c.gap2 != null ? { gap2: c.gap2, gap2Ci: c.gap2Ci, pairSig: c.pairSig } : {}),
         houses: o ? [...new Set(o.alp.filter((r) => inWin(r.mid)).map((r) => houseName(r.firm)))] : [] };
     }
+    /* Climate alone also carries a four-party estimate, parallel to the
+       common three-party comparison: only waves that offered all four feed it. */
+    const ownNow4 = MO && MO.cur4 ? MO.cur4 : null;
     /* [ym, alp, lnp, onp, ±alp, ±lnp, ±onp] – the model's month by month,
        from the first month One Nation was offered by name (the three shares
        need it); the half-widths are half the 95% interval */
-    const monthly = MO ? MO.months3 : [];
+    const monthly = MO ? MO.months3 : [], monthly4 = ownNow4 ? MO.months4 : [];
     /* the parked change view's snapshot month, on the model's draws */
     const snap = MO ? MO.at3(SNAP0) : null;
     /* What matters' term view: the model's months since the election as
@@ -8973,10 +9002,12 @@ const issues = (() => {
        the printed share feeds the client's within-house trend tests */
     const salM = MS ? MS.months.filter((m) => m[0] >= E0).map((m) => [m[0], m[1], r1((m[3] - m[2]) / 2), m[2], m[3]]) : [];
     const salD = MS ? MS.dots.filter((d) => d[2] >= ELECTION.date && !d[7]).map((d) => d.slice(0, 7)) : [];
-    return { id: k, label: F.issues[k], imp: salNow(k), own: ownNow, monthly,
+    return { id: k, label: F.issues[k], imp: salNow(k), own: ownNow, own4: ownNow4, monthly, monthly4,
              ...(salM.length ? { salMonthly: salM } : {}), ...(salD.length ? { salDots: salD } : {}),
              ...(snap ? { snap } : {}),
-             dots: (dots[k] || []).sort((a, b) => a[0] - b[0]), ...(grnTop[k] ? { grnTop: grnTop[k] } : {}) };
+             dots: (dots[k] || []).sort((a, b) => a[0] - b[0]),
+             ...(ownNow4 ? { dots4: (dots4[k] || []).sort((a, b) => a[0] - b[0]) } : {}),
+             ...(grnTop[k] ? { grnTop: grnTop[k] } : {}) };
   }).filter((it) => it.own || it.imp);
   if (!list.length) return null;
   // ordered by how many voters put the issue in their top three
@@ -9114,6 +9145,14 @@ if (issues) {
   for (const it of issues.list) if (it.own) {
     const t = OWN3.reduce((a, q) => a + it.own.v[q], 0);
     if (Math.abs(t - 100) > 0.3) throw new Error(`issues: ${it.id} three-way shares sum to ${t}`);
+  }
+  for (const it of issues.list) if (it.own4) {
+    const t = [...OWN3, "grn"].reduce((a, q) => a + it.own4.v[q], 0);
+    if (Math.abs(t - 100) > 0.3) throw new Error(`issues: ${it.id} four-way shares sum to ${t}`);
+    for (const m of it.monthly4) {
+      const s = m.slice(1, 5).reduce((a, v) => a + v, 0);
+      if (Math.abs(s - 100) > 0.4) throw new Error(`issues: ${it.id} ${m[0]} four-way shares sum to ${s}`);
+    }
   }
 }
 

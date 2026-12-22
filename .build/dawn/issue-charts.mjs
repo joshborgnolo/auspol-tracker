@@ -1,17 +1,21 @@
 const ISSUE_OWN_PARTIES = ["alp", "lnp", "onp"];
-const ISSUE_NAMES = { alp: "Labor", lnp: "Coalition", onp: "One Nation" };
-const ISSUE_COLOURS = { alp: "var(--alp)", lnp: "var(--lnp)", onp: "var(--on)", sal: "var(--bt)" };
+const ISSUE_GREENS = [...ISSUE_OWN_PARTIES, "grn"];
+const ISSUE_NAMES = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
+const ISSUE_SHORT = { alp: "ALP", lnp: "L/NP", onp: "ON", grn: "GRN" };
+const ISSUE_COLOURS = { alp: "var(--alp)", lnp: "var(--lnp)", onp: "var(--on)", grn: "var(--grn)", sal: "var(--bt)" };
+export function issueOwnParties(item) { return item?.own4 ? ISSUE_GREENS : ISSUE_OWN_PARTIES; }
 const mx = ym => { const [y,m] = ym.split("-").map(Number); return y + (m - .5) / 12; };
 
 /* This term's line ends on today's figure, the same one the cards print (own.v, imp.v): the model's
    month rows stop at a mid-month estimate, so today's takes the place of this month's, or follows
    the last. now is {x, ym}; without it the monthly rows stand. */
 export function endToday(months, item, metric, now) {
-  const cur = metric === "own" ? item.own : item.imp;
+  const cur = metric === "own" ? (item.own4 || item.own) : item.imp;
   if (!now || !cur || !months.length) return months;
-  const ys = metric === "own" ? ["alp", "lnp", "onp"].map(k => cur.v[k]) : [cur.v];
-  const lo = metric === "own" ? ["alp", "lnp", "onp"].map(k => cur.lo[k]) : [cur.lo];
-  const hi = metric === "own" ? ["alp", "lnp", "onp"].map(k => cur.hi[k]) : [cur.hi];
+  const parties = issueOwnParties(item);
+  const ys = metric === "own" ? parties.map(k => cur.v[k]) : [cur.v];
+  const lo = metric === "own" ? parties.map(k => cur.lo[k]) : [cur.lo];
+  const hi = metric === "own" ? parties.map(k => cur.hi[k]) : [cur.hi];
   const kept = months.at(-1).ym === now.ym ? months.slice(0, -1) : months;
   return [...kept, { x: now.x, ym: now.ym, ys, lo, hi, today: true }];
 }
@@ -21,9 +25,14 @@ export function issueHistoryMonths(item, history, metric, previousTerm) {
   if (metric === "own" && previousTerm) return (history.own?.months || []).map(m => ({
     x: mx(m[0]), ym: m[0], ys: [m[1], 100 - m[1]], lo: [m[2], 100 - m[3]], hi: [m[3], 100 - m[2]],
   }));
-  if (metric === "own") return (item.monthly || []).map(m => ({
-    x: mx(m[0]), ym: m[0], ys: m.slice(1, 4), lo: m.slice(1, 4).map((v, i) => v - m[4 + i]), hi: m.slice(1, 4).map((v, i) => v + m[4 + i]),
-  }));
+  if (metric === "own") {
+    const parties = issueOwnParties(item), rows = parties.length === 4 ? item.monthly4 : item.monthly;
+    return (rows || []).map(m => ({
+      x: mx(m[0]), ym: m[0], ys: m.slice(1, 1 + parties.length),
+      lo: m.slice(1, 1 + parties.length).map((v, i) => v - m[1 + parties.length + i]),
+      hi: m.slice(1, 1 + parties.length).map((v, i) => v + m[1 + parties.length + i]),
+    }));
+  }
   const source = previousTerm ? history.sal?.months : item.salMonthly;
   return (source || []).map(m => ({ x: mx(m[0]), ym: m[0], ys: [m[1]],
     lo: [m.length === 5 ? m[3] : m[2]], hi: [m.length === 5 ? m[4] : m[3]] }));
@@ -41,14 +50,27 @@ export function dottedRuns(pts, readings) {
   }
   return runs.filter(r => r.pts.length > 1);
 }
-/* A best-party window that starts before this term and runs into the three-way polls: Labor v the
-   Coalition up to the first month a poll on the issue offered One Nation, all three from then. */
+const smoothRunOf = (run, sm) => ({ ...run, pts: sm ? smoothNow(run.pts, sm) : run.pts });
+/* Smoothed party lines still form one whole: the model readouts remain raw,
+   but a drawn month's independently fitted shares are renormalised to 100. */
+function smoothShareRun(byParty, sm) {
+  const fits = byParty.map(run => smoothRunOf(run, sm));
+  fits[0].pts.forEach((p, i) => {
+    const sum = fits.reduce((a, f) => a + f.pts[i].y, 0);
+    if (sum > 0) for (const f of fits) f.pts[i] = { ...f.pts[i], y: 100 * f.pts[i].y / sum };
+  });
+  return fits;
+}
+
+/* A window reaching into the modern ownership basis keeps Labor v Coalition before it: three ways
+   where One Nation was offered, and four for climate where the Greens were offered separately. */
 export function joinedMonths(item, history, now) {
-  const three = endToday(issueHistoryMonths(item, null, "own", false), item, "own", now);
-  if (!three.length) return issueHistoryMonths(item, history, "own", true);
-  const two = issueHistoryMonths(item, history, "own", true).filter(m => m.ym < three[0].ym)
-    .map(m => ({ ...m, ys: [...m.ys, null], lo: [...m.lo, null], hi: [...m.hi, null] }));
-  return [...two, ...three.map(m => ({ ...m, three: true }))];
+  const modern = endToday(issueHistoryMonths(item, null, "own", false), item, "own", now);
+  if (!modern.length) return issueHistoryMonths(item, history, "own", true);
+  const unused = Array(issueOwnParties(item).length - 2).fill(null);
+  const two = issueHistoryMonths(item, history, "own", true).filter(m => m.ym < modern[0].ym)
+    .map(m => ({ ...m, ys: [...m.ys, ...unused], lo: [...m.lo, ...unused], hi: [...m.hi, ...unused] }));
+  return [...two, ...modern.map(m => ({ ...m, modern: true }))];
 }
 
 /* ---------- heads for the history charts ----------
@@ -140,28 +162,29 @@ function initIssueCharts() {
   const ink = id => `var(--iss-${id})`;
   const DOT_FORM = { first: "the one most important issue", top5: "pick five", open: "open question, any number of mentions" };
   const salItems = () => ISSUES.list.filter(i => i.salMonthly?.length > 1);
-  const OWN_NAMES = ISSUE_OWN_PARTIES.map(p => ISSUE_NAMES[p]);
 
   /* one issue's months, readings and which basis they're on, for the chart's window */
   function windowData(c, id) {
     const [a, b] = winRange(c.w.win), previous = a < CUR.a - 1e-6, endsNow = b >= NOWX - 1 / 24;
     const item = ISSUES.list.find(i => i.id === id), history = previous ? HISTORY?.issues?.[id] : null;
-    const onStart = item.monthly?.length ? mx(item.monthly[0][0]) : Infinity;
+    const parties = issueOwnParties(item), modernRows = parties.length === 4 ? item.monthly4 : item.monthly;
+    const onStart = modernRows?.length ? mx(modernRows[0][0]) : Infinity;
     const joined = c.metric === "own" && previous && !!history && b > onStart + .05;
+    const currentDots = parties.length === 4 ? item.dots4 : item.dots;
     let months, dots;
     if (joined) {
       months = joinedMonths(item, history, TODAY);
-      dots = [...(history.own?.dots || []).filter(d => d[0] < onStart - .04).map(d => ({ d, two: true })), ...(item.dots || []).map(d => ({ d }))];
+      dots = [...(history.own?.dots || []).filter(d => d[0] < onStart - .04).map(d => ({ d, two: true })), ...(currentDots || []).map(d => ({ d }))];
     } else if (previous) {
       months = issueHistoryMonths(item, history, c.metric, true);
       if (c.metric === "sal" && endsNow) months = endToday(months, item, "sal", TODAY);
       dots = (history?.[c.metric]?.dots || []).map(d => ({ d, two: c.metric === "own" }));
     } else {
       months = endToday(issueHistoryMonths(item, null, c.metric, false), item, c.metric, TODAY);
-      dots = (item[c.metric === "own" ? "dots" : "salDots"] || []).map(d => ({ d }));
+      dots = ((c.metric === "own" ? currentDots : item.salDots) || []).map(d => ({ d }));
     }
     const inside = months.filter(m => m.x >= a - 1e-6 && m.x <= b + 1e-6);
-    return { a, b, previous, endsNow, item, joined, onStart, months, inside, dots, readings: dots.map(r => r.d[0]), two: c.metric === "own" && previous && !joined };
+    return { a, b, previous, endsNow, item, parties, joined, onStart, months, inside, dots, readings: dots.map(r => r.d[0]), two: c.metric === "own" && previous && !joined };
   }
   function headWords(c, d) {
     const w = c.w.win, term = w.kind === "term", year = term ? (TERMS.find(t => t.year === w.year) || CUR) : null;
@@ -177,19 +200,20 @@ function initIssueCharts() {
     return { months, partial };
   }
   const bridged = d => d.b - d.a > 0 && d.inside.some(m => !m.today && !polledAt(m.x, d.readings));
-  const namesFor = (metric, previous) => metric === "sal" ? ["All voters"] : (previous ? ISSUE_OWN_PARTIES.slice(0, 2) : ISSUE_OWN_PARTIES).map(p => ISSUE_NAMES[p]);
-  const coloursFor = (metric, previous) => metric === "sal" ? [ISSUE_COLOURS.sal] : (previous ? ISSUE_OWN_PARTIES.slice(0, 2) : ISSUE_OWN_PARTIES).map(p => ISSUE_COLOURS[p]);
-  function allScene(c) {
+  const namesFor = (metric, previous, item) => metric === "sal" ? ["All voters"] : (previous ? ISSUE_OWN_PARTIES.slice(0, 2) : issueOwnParties(item)).map(p => ISSUE_NAMES[p]);
+  const coloursFor = (metric, previous, item) => metric === "sal" ? [ISSUE_COLOURS.sal] : (previous ? ISSUE_OWN_PARTIES.slice(0, 2) : issueOwnParties(item)).map(p => ISSUE_COLOURS[p]);
+  const countWord = n => ["zero", "one", "two", "three", "four"][n];
+  function allScene(c, W = 600) {
     const per = salItems().map(item => ({ id: item.id, item, d: windowData(c, item.id) }));
-    const d0 = per[0].d, { a, b, previous } = d0, span = b - a, curOnly = !previous;
+    const d0 = per[0].d, { a, b, previous } = d0, span = b - a, curOnly = !previous, sm = previous ? smoothSpan(span, W) : 0;
     const x0 = curOnly && c.w.win.kind === "term" ? CUR.a - .01 : a, x1 = b;
     const S = { x0, x1, ys: 10, lines: [], bands: [], dots: [], rings: [], stops: [], refs: [], ends: [], direct: true, endGap: 22 };
     const stops = new Map(), ys = [];
     /* the picked line is drawn last, over the others */
     for (const { id, item, d } of per.slice().sort((p, q) => (p.id === c.focus) - (q.id === c.focus))) {
       const faded = c.focus && c.focus !== id, on = c.focus === id, color = ink(id), name = END_NAME[id] || item.label;
-      const part = d.months.filter(m => m.x >= x0 - .06 && m.x <= x1 + .05), pts = part.map(m => ({ x: m.x, y: m.ys[0] }));
-      for (const r of dottedRuns(pts, d.readings))
+      const part = d.months.filter(m => m.x >= x0 - .06 && m.x <= x1 + .05), pts = part.map(m => ({ x: m.x, y: m.ys[0], ci: (m.hi[0] - m.lo[0]) / 2 }));
+      for (const r of dottedRuns(pts, d.readings).map(run => smoothRunOf(run, sm)))
         S.lines.push({ color, pts: r.pts, smooth: true, w: on ? 3 : span > 12 ? 1.4 : 2, thin: span > 12, ...(faded ? { op: .16 } : {}), ...(r.bridge ? { dash: "0.5 4", w: on ? 2.2 : 1.4 } : {}) });
       if (on && span <= 12) S.bands.push({ color, pts: part.map(m => ({ x: m.x, lo: m.lo[0], hi: m.hi[0] })), smooth: true });
       ys.push(...pts.map(p => p.y));
@@ -214,24 +238,35 @@ function initIssueCharts() {
     S.y0 = 0; S.y1 = Math.ceil((Math.max(10, ...ys) + 2) / 10) * 10;
     return S;
   }
-  function sceneFor(c) {
-    if (c.issue === ALL) return allScene(c);
-    const d = windowData(c, c.issue), { a, b, previous, joined, months } = d, span = b - a, curOnly = !previous;
+  function sceneFor(c, W = 600) {
+    if (c.issue === ALL) return allScene(c, W);
+    const d = windowData(c, c.issue), { a, b, previous, joined, months } = d, span = b - a, curOnly = !previous, sm = previous ? smoothSpan(span, W) : 0;
     const x0 = curOnly && c.w.win.kind === "term" ? CUR.a - .01 : a, x1 = b;
     const basis = previous && !joined;
-    const colours = coloursFor(c.metric, basis), names = namesFor(c.metric, basis), short = ["ALP", "L/NP", "ON"];
+    const colours = coloursFor(c.metric, basis, d.item), names = namesFor(c.metric, basis, d.item), short = d.parties.map(p => ISSUE_SHORT[p]);
     const S = { x0, x1, ys: 5, lines: [], bands: [], dots: [], rings: [], stops: [], refs: [], ends: [], direct: true };
     const inView = months.filter(m => m.x >= x0 - .06 && m.x <= x1 + .05);
     /* a joined window draws its two bases apart: no line crosses the change of base */
-    const parts = joined ? [inView.filter(m => !m.three), inView.filter(m => m.three)] : [inView];
-    for (const part of parts) colours.forEach((color, i) => {
-      const has = part.filter(m => m.ys[i] != null);
-      if (has.length < 2) return;
-      for (const r of dottedRuns(has.map(m => ({ x: m.x, y: m.ys[i] })), d.readings))
-        S.lines.push({ color, pts: r.pts, smooth: true, w: span > 12 ? 1.3 : 2.5, thin: span > 12, ...(r.bridge ? { dash: "0.5 4", w: span > 12 ? 1.2 : 1.5 } : {}) });
-      if (span <= 12) S.bands.push({ color, pts: has.map(m => ({ x: m.x, lo: m.lo[i], hi: m.hi[i] })), smooth: true });
-    });
-    if (joined) S.split = { x: d.onStart - 1 / 24, s: "One Nation offered" };
+    const parts = joined ? [inView.filter(m => !m.modern), inView.filter(m => m.modern)] : [inView];
+    for (const part of parts) {
+      const tracks = colours.map((color, i) => {
+        const has = part.filter(m => m.ys[i] != null);
+        const pts = has.map(m => ({ x: m.x, y: m.ys[i], ci: m.lo[i] == null ? null : (m.hi[i] - m.lo[i]) / 2 }));
+        return { color, has, runs: has.length < 2 ? [] : dottedRuns(pts, d.readings) };
+      });
+      /* Older bases leave their unoffered parties absent, not zero: only the
+         parties present in this part form its compositional whole. */
+      const present = tracks.filter(t => t.runs.length);
+      for (let j = 0; j < (present[0]?.runs.length || 0); j++) {
+        const fit = c.metric === "own" ? smoothShareRun(present.map(t => t.runs[j]), sm) : present.map(t => smoothRunOf(t.runs[j], sm));
+        present.forEach(({ color }, i) => S.lines.push({ color, pts: fit[i].pts, smooth: true,
+          w: span > 12 ? 1.3 : 2.5, thin: span > 12, ...(fit[i].bridge ? { dash: "0.5 4", w: span > 12 ? 1.2 : 1.5 } : {}) }));
+      }
+      tracks.forEach(({ color, has }, i) => {
+        if (has.length >= 2 && span <= 12) S.bands.push({ color, pts: has.map(m => ({ x: m.x, lo: m.lo[i], hi: m.hi[i] })), smooth: true });
+      });
+    }
+    if (joined) S.split = { x: d.onStart - 1 / 24, s: d.parties.length === 4 ? "One Nation + Greens offered" : "One Nation offered" };
     const last = d.inside[d.inside.length - 1];
     if (last) {
       S.endX = last.x;
@@ -243,7 +278,7 @@ function initIssueCharts() {
         if (r[0] < x0 || r[0] > x1) continue;
         const poll = { who: r[1], when: fdate(r[2]) };
         if (c.metric === "own") {
-          const values = two ? [r[3], 100 - r[3]] : r.slice(3, 6);
+          const values = two ? [r[3], 100 - r[3]] : r.slice(3, 3 + d.parties.length);
           values.forEach((y, i) => S.dots.push({ x: r[0], y, color: colours[i], poll, txt: `${short[i]} ${f1(y)}` }));
         } else if (!r[7]) {
           /* a yearly average isn't a poll; a poll that asked another way is quoted with its own question */
@@ -252,13 +287,13 @@ function initIssueCharts() {
       }
     }
     S.stops = d.inside.map(m => {
-      const said = m.three ? OWN_NAMES : names;
-      return { x: m.x, label: m.today ? "Today, " + fdate(ISSUE_ASOF) : mxLabel(m.ym), sub: joined ? (m.three ? "of the three" : "Labor v Coalition") : "",
+      const said = m.modern ? namesFor(c.metric, false, d.item) : names;
+      return { x: m.x, label: m.today ? "Today, " + fdate(ISSUE_ASOF) : mxLabel(m.ym), sub: joined ? (m.modern ? `of the ${countWord(d.parties.length)}` : "Labor v Coalition") : "",
         items: m.ys.map((v, i) => v == null ? null : { color: colours[i], tc: colours[i], y: v, v, txt: `${said[i]} ${f1(v)}` }).filter(Boolean).sort((p, q) => q.v - p.v) };
     });
     if (span > 8) S.govs = govBlocks(a, b);
     S.events = !curOnly && S.govs ? [] : winEvents(curOnly ? x0 : a, curOnly ? x1 : b, curOnly);
-    const values = S.lines.flatMap(line => line.pts.map(p => p.y)).concat(S.bands.flatMap(band => band.pts.flatMap(p => [p.lo, p.hi])), S.dots.map(p => p.y));
+    const values = S.lines.flatMap(line => line.pts.map(p => p.y)).concat(inView.flatMap(m => m.ys).filter(v => v != null), S.bands.flatMap(band => band.pts.flatMap(p => [p.lo, p.hi])), S.dots.map(p => p.y));
     const hi = Math.max(10, ...values), low = Math.min(100, ...values), step = hi > 40 ? 10 : 5;
     S.ys = step; S.y0 = Math.max(0, Math.floor((low - 2) / step) * step); S.y1 = Math.ceil((hi + 2) / step) * step;
     return S;
@@ -268,6 +303,14 @@ function initIssueCharts() {
     $(`#${c.sectionId}-table`).innerHTML = `<caption>${esc(caption)}</caption><tr><th>Month</th>${names.map(n => `<th>${n}</th>`).join("")}</tr>` +
       rows.map(r => `<tr><td>${mxLabel(r.ym)}</td>${r.cells.map(v => `<td>${v == null ? "–" : f1(v) + "%"}</td>`).join("")}</tr>`).join("");
   };
+  const smoothSaid = previous => previous && SMOOTH ? " Smoothed across months for display." : "";
+  function paintSmooth(c) {
+    const b = $(`#${c.sectionId} [data-smooth]`);
+    if (!b) return;
+    b.hidden = inCur(c.w.win);
+    b.setAttribute("aria-checked", String(SMOOTH));
+    b.title = SMOOTH ? "Show past terms month by month" : "Smooth past terms across months (a sudden move then shows as a slope)";
+  }
   function allNote(c) {
     const per = salItems().map(item => ({ item, d: windowData(c, item.id) }));
     const d = per[0].d, heading = $(`#${c.sectionId}-heading`), loading = d.previous && !HISTORY;
@@ -281,6 +324,7 @@ function initIssueCharts() {
     if (per.some(p => bridged(p.d))) text += " Dotted where no poll asked for months.";
     if (d.a < REDBRIDGE_X) text += " Before December 2025, climate change follows Ipsos’s broader environment question, so compare it with the others loosely.";
     if (c.w.win.kind === "all") text += ` All starts in ${ALL_FROM}; some single issues go back further.`;
+    text += smoothSaid(d.previous);
     $(`#${c.sectionId}-src`).textContent = text;
     const yms = [...new Set(per.flatMap(p => p.d.inside.map(m => m.ym)))].sort();
     table(c, "Every issue: monthly estimates in this window", per.map(p => esc(p.item.label)),
@@ -288,20 +332,24 @@ function initIssueCharts() {
   }
   function noteFor(c) {
     c.w.use();
+    paintSmooth(c);
     if (c.issue === ALL) return allNote(c);
     const d = windowData(c, c.issue), { item, previous, joined, endsNow } = d, span = d.b - d.a, what = item.label.toLowerCase();
     const bands = span <= 12 ? ", shaded with their 95% intervals" : "", dots = span <= 4.6 ? " Dots are individual polls." : "";
     const salDots = span <= 4.6 ? " Dots are polls, moved onto the line’s terms." : "";
     const ends = endsNow ? ", ending on today’s" : "", onWords = Number.isFinite(d.onStart) ? xMonth(d.onStart) : "";
-    const loading = previous && !HISTORY;
+    const loading = previous && !HISTORY, four = d.parties.length === 4;
+    const currentSet = four ? "Labor, the Coalition, One Nation or the Greens" : "Labor, the Coalition or One Nation";
     let text = c.metric === "sal" ? `Model estimate of voters naming ${what} among their three most important issues; the line is monthly${endsNow ? ", ending on today’s estimate" : ""}${span <= 12 ? ", with its 95% band" : ""}.${salDots}` :
-      joined ? `One Nation joins in ${onWords}, when a poll on this issue first offered it by name. Labor and the Coalition step down at the dashed line only because voters are then split three ways. Lines are monthly model estimates${ends}${bands}.${dots}` :
+      joined ? `${four ? "One Nation and the Greens" : "One Nation"} join in ${onWords}, when a poll on this issue first offered all ${countWord(d.parties.length)} by name. Labor and the Coalition step down at the dashed line only because voters are then split ${countWord(d.parties.length)} ways. Lines are monthly model estimates${ends}${bands}.${dots}` :
       previous ? `One Nation was not offered before late 2025, so this window compares Labor with the Coalition among voters naming one of those two. Lines are monthly model estimates${bands}.${dots}` :
-      `Each party’s share of voters naming Labor, the Coalition or One Nation as best on ${what}; lines are monthly model estimates${ends}${bands}.${dots} They start when pollsters first offered One Nation by name.`;
+      `Each party’s share of voters naming ${currentSet} as best on ${what}; lines are monthly model estimates${ends}${bands}.${dots} They start when pollsters first offered all ${countWord(d.parties.length)} by name.`;
     if (!loading && bridged(d)) text += " Dotted where no poll asked for months.";
     if (c.metric === "sal" && c.issue === "climate" && d.a < REDBRIDGE_X) text += " Before December 2025 the line follows Ipsos’s question about the environment, which doesn’t name climate change.";
+    if (four && c.metric === "own") text += " The Greens lane uses only waves that offered the party, with RedBridge its regular source.";
     const grn = item.grnTop;
-    if (c.metric === "own" && !previous && grn) text += ` ${grn.house} also offers the Greens, who come first: ${Math.round(grn.grn)}% of all voters to ${ISSUE_NAMES[grn.next]}’s ${Math.round(grn.nextV)}%.`;
+    if (c.metric === "own" && !previous && grn && !item.own4) text += ` ${grn.house} also offers the Greens, who come first: ${Math.round(grn.grn)}% of all voters to ${ISSUE_NAMES[grn.next]}’s ${Math.round(grn.nextV)}%.`;
+    text += smoothSaid(previous);
     if (loading) text = waiting();
     $(`#${c.sectionId}-src`).textContent = text;
     /* the head: today's finding when the window ends today, else the window's own */
@@ -311,14 +359,14 @@ function initIssueCharts() {
         : (c.metric === "own" ? pastOwnHead : pastSalHead)(item.label, p.months, { ...w, partial: p.partial });
     }
     $(`#${c.sectionId}-dek`).textContent = c.metric === "sal" ? `% naming ${what} among their three most important issues`
-      : joined ? `% naming each party best on ${what}: split two ways before ${onWords}, three ways since`
+      : joined ? `% naming each party best on ${what}: split two ways before ${onWords}, ${countWord(d.parties.length)} ways since`
       : previous ? `% naming Labor or the Coalition best on ${what}, of those naming either`
-      : `% naming each party best on ${what}, of those naming one of the three`;
-    const names = namesFor(c.metric, previous && !joined);
+      : `% naming each party best on ${what}, of those naming one of the ${countWord(d.parties.length)}`;
+    const names = namesFor(c.metric, previous && !joined, item);
     table(c, `${item.label}: monthly estimates in this window`, names, d.inside.map(m => ({ ym: m.ym, cells: m.ys })));
   }
   const specs = [
-    { sectionId: "ownership-history", metric: "own", present: item => item.monthly?.length > 1 },
+    { sectionId: "ownership-history", metric: "own", present: item => (item.own4 ? item.monthly4 : item.monthly)?.length > 1 },
     { sectionId: "over-time", metric: "sal", present: item => item.salMonthly?.length > 1 },
   ];
   /* how far back this chart's own series goes, so All and the arrows stop there */
@@ -355,7 +403,7 @@ function initIssueCharts() {
       if (held) svg.querySelector(`[data-pick="${id}"]`)?.focus();
     };
     c.w = windowedChart({ section, lo: () => reach(c), src: () => { if (c.w) noteFor(c); }, load: () => loadHistory(),
-      make: use => chart({ fig: $(`#${spec.sectionId}-fig`), svg, scene: () => sceneFor(c), use, pick }) });
+      make: use => chart({ fig: $(`#${spec.sectionId}-fig`), svg, scene: (n, W) => sceneFor(c, W), use, pick }) });
     noteFor(c);
     select.addEventListener("change", () => {
       c.issue = select.value; c.focus = null; ACTIVE = c.w; c.w.use();
@@ -364,6 +412,10 @@ function initIssueCharts() {
     });
     return c.w.chart;
   }).filter(Boolean);
+  $$('[data-smooth]').forEach(b => b.addEventListener('click', () => {
+    SMOOTH = !SMOOTH;
+    for (const w of WINDOWS) { w.use(); w.src(); w.chart.clear(); w.chart.draw(); }
+  }));
   if (document.fonts?.ready) document.fonts.ready.then(() => charts.forEach(c => c.draw()));
 }
 

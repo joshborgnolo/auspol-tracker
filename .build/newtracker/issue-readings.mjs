@@ -129,10 +129,11 @@ export function buildReadings({ root, issuesFile, pollOf = () => null, rowN, key
   for (const w of F.ownership || []) {
     const p = pollOf(w) || w, day = midDay(p.dateStart, p.date || w.date), n = nOf(w);
     if (w.pollster === "Ipsos") liveIpsosOwn.add(w.date.slice(0, 7));
-    const onOffered = (w.options || []).includes("onp");
+    const onOffered = (w.options || []).includes("onp"), grnOffered = (w.options || []).includes("grn");
     for (const [k, sh] of Object.entries(w.issues)) {
       if (sh.alp == null || sh.lnp == null) continue;
       O({ day, date: w.date, house: w.pollster, issue: k, alp: sh.alp, lnp: sh.lnp, onp: onOffered && sh.onp != null ? sh.onp : null,
+          grn: grnOffered && sh.grn != null ? sh.grn : null,
           n, step: [sh.alp, sh.lnp].every(Number.isInteger) ? 1 : 0.1, onOffered, live: true });
     }
   }
