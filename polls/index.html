@@ -1641,7 +1641,7 @@ function runBy(p){
 function newspollFirms(by){
   const ygs=['Galaxy','YouGov Galaxy','YouGov'].filter(f=>by.has(f)),yg=!ygs.length?'':by.has('Galaxy')&&ygs.length>1?'Galaxy and YouGov':ygs[0]==='YouGov Galaxy'?'YouGov':ygs[0];
   const runs=[by.has('')&&['Newspoll Market Research','June 2015'],yg&&[yg,'July 2023'],by.has('Pyxis')&&['Pyxis']].filter(Boolean);
-  return runs.length<2?'':runs.map((r,i)=>i===runs.length-1?'then '+r[0]:r[0]+' to '+r[1]).join(', ');
+  return runs.length<2?'':'run by '+runs.map((r,i)=>i===runs.length-1?'then '+r[0]:r[0]+' to '+r[1]).join(', ');
 }
 /* "1973–96", "1996–2014", "2017, 2023–26": a gap of more than three years (a term without a poll) breaks the run.
    The last span stays open while the latest release (fieldwork date if publication is unknown) is inside four months. */
@@ -1662,7 +1662,7 @@ function houses(rows){
   return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
-    const was=both?'Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
+    const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
     const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was,e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];

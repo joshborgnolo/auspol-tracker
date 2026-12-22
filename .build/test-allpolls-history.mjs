@@ -556,12 +556,12 @@ try {
   assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to August 2010\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–)", "a currently releasing house has no end year");
   assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
-  assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both firms");
+  assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
   assert.match(allHouses["AGB McNair"], /^AGB McNair \(.*; McNair Anderson to July 1987\)$/);
   assert.match(allHouses["YouGov Galaxy"], /^YouGov Galaxy \(2004–19; Galaxy to December 2017, then owned by YouGov\)$/, "Galaxy's own polls name the firm's later owner");
   assert.match(allHouses["RedBridge/Accent"], /; RedBridge Group to February–March 2025\)$/, "a former name says when it was last used");
   assert.match(allHouses["YouGov"], /^YouGov \(2017, 2023–\d*\)$/, "YouGov's All-elections entry keeps only its active years");
-  assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; Newspoll Market Research to June 2015, Galaxy and YouGov to July 2023, then Pyxis\)$/, "the Newspoll entry names the firms that ran it, as Gallup's does");
+  assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; run by Newspoll Market Research to June 2015, Galaxy and YouGov to July 2023, then Pyxis\)$/, "the Newspoll entry names the firms that ran it without implying a rename");
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
   for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1996–2014\)$/]]) {
