@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition builds poll momentum",
+  "published": "2004-08-03",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 542,
+  "docref": "news/1043991DB6C17AB4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1043991DB6C17AB4",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1043991DB6C17AB4",
+  "retrievedAt": "2026-12-21T13:56:57.940Z",
+  "captureSha256": "f1d2abf5a269d49cb08a59c8cc63a1d8561eb66fae48776263110b56cb1d4bf0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-03_page-1.pdf",
+  "pdfSha256": "f1d2abf5a269d49cb08a59c8cc63a1d8561eb66fae48776263110b56cb1d4bf0",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-03_page-1.txt",
+  "bodyTextSha256": "719befb41fb05264f3e485116258850793c5b91fa2e172e8d814ff22322b890d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

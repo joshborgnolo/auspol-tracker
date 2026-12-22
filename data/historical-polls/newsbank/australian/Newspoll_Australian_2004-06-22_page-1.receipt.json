@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's comeback rattles hope of early poll",
+  "published": "2004-06-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 497,
+  "docref": "news/1035C2094BB22EF3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1035C2094BB22EF3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1035C2094BB22EF3",
+  "retrievedAt": "2026-12-21T13:56:07.587Z",
+  "captureSha256": "953ee54ec9e6622d3f35d58f3afa0c23e9a6e6d6f74da8eef47b5c53a7ea9139",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-22_page-1.pdf",
+  "pdfSha256": "953ee54ec9e6622d3f35d58f3afa0c23e9a6e6d6f74da8eef47b5c53a7ea9139",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-22_page-1.txt",
+  "bodyTextSha256": "d70e939793b81fd5ed6fdf618a73cf0d271d4b57d58dfb7584b397366bacea0f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

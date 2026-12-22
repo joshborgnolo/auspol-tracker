@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM weathers Turnbull attack",
+  "published": "2009-06-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": null,
+  "wordCount": 156,
+  "docref": "news/1288F94C4180B078",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1288F94C4180B078",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1288F94C4180B078",
+  "retrievedAt": "2026-12-22T03:08:45.211Z",
+  "captureSha256": "f7b9f554af88ac9a8e89bcae47afd2a8240509866e1787066a35d07fb2e91edc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-02_page-1.pdf",
+  "pdfSha256": "f7b9f554af88ac9a8e89bcae47afd2a8240509866e1787066a35d07fb2e91edc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-02_page-1.txt",
+  "bodyTextSha256": "770f8484b65656d449d01b298c820627bbc3c97fa946c92ce0585ff18e41e587",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM's Timor pay-off",
+  "published": "1999-09-28",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 151,
+  "docref": "news/0FC9FDA3F0D097A8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FDA3F0D097A8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FDA3F0D097A8",
+  "retrievedAt": "2026-12-21T05:33:15.591Z",
+  "captureSha256": "5091f4b560c91bc0b4e5c911fa85b1d95f7420d9f8e736258bec8115c066a527",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-28_page-2.pdf",
+  "pdfSha256": "5091f4b560c91bc0b4e5c911fa85b1d95f7420d9f8e736258bec8115c066a527",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-28_page-2.txt",
+  "bodyTextSha256": "a6aaf0d9a7d65d1a8aa88e9fe3ec654577ce4adce809ccf3b85cef9905abd6ae",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "IR gives Beazley a boost",
+  "published": "2005-12-06",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 1188,
+  "docref": "news/10E51515D12ABEB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E51515D12ABEB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E51515D12ABEB0",
+  "retrievedAt": "2026-12-21T14:21:04.447Z",
+  "captureSha256": "2cf4ceea989e4648d31dfd790f6269bcaaf2d431c7d676309b9f83a80d756123",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-06_page-2.pdf",
+  "pdfSha256": "2cf4ceea989e4648d31dfd790f6269bcaaf2d431c7d676309b9f83a80d756123",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-06_page-2.txt",
+  "bodyTextSha256": "eeed60b9629a6ea90fd0895ecad485577692e61c53d1c8b5c93ffed19f49aa2b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

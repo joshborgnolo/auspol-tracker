@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM's poll rating slumps",
+  "published": "2005-09-13",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 407,
+  "docref": "news/10C966F36FB0F430",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C966F36FB0F430",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C966F36FB0F430",
+  "retrievedAt": "2026-12-21T14:19:18.982Z",
+  "captureSha256": "7ca6e36f0123b619503f8cdb7f0aff1bfb3cf57fde69fd575e37ddcce9812225",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-13_page-2.pdf",
+  "pdfSha256": "7ca6e36f0123b619503f8cdb7f0aff1bfb3cf57fde69fd575e37ddcce9812225",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-13_page-2.txt",
+  "bodyTextSha256": "67341b4286fe291783c8cce083f0eee069471bd02d89bd7c7051469158b0e1b2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

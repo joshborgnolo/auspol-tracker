@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Poll leaves ALP feeling sorry",
+  "published": "1999-08-31",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 284,
+  "docref": "news/0FC9FB859D46CCB9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB859D46CCB9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB859D46CCB9",
+  "retrievedAt": "2026-12-21T05:32:37.373Z",
+  "captureSha256": "7394405826bf668a659129f9b700e751cff485d8230574cbb0f70dd74e8f6e49",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-31_page-2.pdf",
+  "pdfSha256": "7394405826bf668a659129f9b700e751cff485d8230574cbb0f70dd74e8f6e49",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-31_page-2.txt",
+  "bodyTextSha256": "85459738dec8cc5b5e7719d83f7ecb7d8b48d2dd6f1aad127625fb967f8ab3e8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Abbott gamble pays off for Libs - NEWSPOLL GIVES NEW LEADER A BIG MARGIN OVER TURNBULL, REINFORCING BRADFIELD AND HIGGINS BY-ELECTION WINS",
+  "published": "2009-12-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 1016,
+  "docref": "news/12C6ECD2AEE124F8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C6ECD2AEE124F8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C6ECD2AEE124F8",
+  "retrievedAt": "2026-12-22T03:24:44.615Z",
+  "captureSha256": "393d91cc80aebe996349507ae9eda9c595587e8fa8fb0c8d090d14279278c17a",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-12-07_page-1.pdf",
+  "pdfSha256": "393d91cc80aebe996349507ae9eda9c595587e8fa8fb0c8d090d14279278c17a",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-12-07_page-1.txt",
+  "bodyTextSha256": "57c0b58fb37aabe5f7f24465a0c2e89d6c186db4d43f14417fc6812ee66bc84f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

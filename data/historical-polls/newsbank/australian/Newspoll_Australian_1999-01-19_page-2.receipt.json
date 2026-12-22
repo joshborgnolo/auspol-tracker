@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard holds new year lead",
+  "published": "1999-01-19",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 267,
+  "docref": "news/0FC9F7DCEB02C4E9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F7DCEB02C4E9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F7DCEB02C4E9",
+  "retrievedAt": "2026-12-21T09:55:21.061Z",
+  "captureSha256": "28a7251a77eb47baeec005ab75acbd4d9d47912ecb468cf25d93dc6b8b2dc320",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-01-19_page-2.pdf",
+  "pdfSha256": "28a7251a77eb47baeec005ab75acbd4d9d47912ecb468cf25d93dc6b8b2dc320",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-01-19_page-2.txt",
+  "bodyTextSha256": "5ea1339b4fbd889f97434285e08c69a1ffa093387d78961e1ba8472f8fbd8068",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

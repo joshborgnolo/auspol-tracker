@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard gets back in the fight - Government defies leadership turmoil to narrow Labor lead",
+  "published": "2007-09-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 911,
+  "docref": "news/11BBABA405401DC0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBABA405401DC0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBABA405401DC0",
+  "retrievedAt": "2026-12-21T14:49:19.536Z",
+  "captureSha256": "4e6dba3c12751d3006331a025805b7dee045f126ccbfceea4e218f09963cd4a4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-18_page-1.pdf",
+  "pdfSha256": "4e6dba3c12751d3006331a025805b7dee045f126ccbfceea4e218f09963cd4a4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-18_page-1.txt",
+  "bodyTextSha256": "fd4716dbbb654d856b9a45c708339f6f982458864b2b706ae929e26c8ba63634",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "T3 row has ALP in front again",
+  "published": "2006-08-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 592,
+  "docref": "news/113CCAFC11A5E9F0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F113CCAFC11A5E9F0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F113CCAFC11A5E9F0",
+  "retrievedAt": "2026-12-21T14:33:23.924Z",
+  "captureSha256": "f362aa32363ab8482d0526f1347ae2e14f4ea3cb2758602b508ffcdeb13d6a69",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-29_page-1.pdf",
+  "pdfSha256": "f362aa32363ab8482d0526f1347ae2e14f4ea3cb2758602b508ffcdeb13d6a69",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-29_page-1.txt",
+  "bodyTextSha256": "89385382922f3e072223e703e8919f3d39b2f42a1cb2d76807b5045023df8cc9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

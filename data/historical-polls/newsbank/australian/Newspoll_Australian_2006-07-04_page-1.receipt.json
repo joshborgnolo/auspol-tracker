@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "IR delivers Labor big poll lead",
+  "published": "2006-07-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis Chief political correspondent; MATP",
+  "wordCount": 780,
+  "docref": "news/112A4DA0D4FDB010",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112A4DA0D4FDB010",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112A4DA0D4FDB010",
+  "retrievedAt": "2026-12-21T14:29:08.376Z",
+  "captureSha256": "a76b4c41b07448eee5dfa2997f77c966edadbe40d077f91b0c284ed7fcd1e60c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-04_page-1.pdf",
+  "pdfSha256": "a76b4c41b07448eee5dfa2997f77c966edadbe40d077f91b0c284ed7fcd1e60c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-04_page-1.txt",
+  "bodyTextSha256": "67b5776224839d9b9c0ac9f45c0ddeee75405addceca2bab1ad8555e66e0fb7f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

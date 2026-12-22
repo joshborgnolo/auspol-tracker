@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Budget puts PM back in the game",
+  "published": "2001-05-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 755,
+  "docref": "news/0FC5151DCF4E0D8C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5151DCF4E0D8C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5151DCF4E0D8C",
+  "retrievedAt": "2026-12-21T10:08:51.967Z",
+  "captureSha256": "b4ca6b4f64ebac2943135736413d8e6835c0e01cdaf5420ee9a35761b28e0be0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-29_page-1.pdf",
+  "pdfSha256": "b4ca6b4f64ebac2943135736413d8e6835c0e01cdaf5420ee9a35761b28e0be0",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-29_page-1.txt",
+  "bodyTextSha256": "f5548cdf7d84af63156be42a0edd98e7bbfe378ef67c9e662ac6e6d8f0e5beb3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

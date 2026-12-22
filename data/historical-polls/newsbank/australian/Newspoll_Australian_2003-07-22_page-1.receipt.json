@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "`Misled' voters stay loyal to PM",
+  "published": "2003-07-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 621,
+  "docref": "news/0FC7019606F9F404",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC7019606F9F404",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC7019606F9F404",
+  "retrievedAt": "2026-12-21T10:36:53.306Z",
+  "captureSha256": "c4e0b7cdac830c29301df24a9ad709b25661952ae6b61773370378efd3bf8014",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-22_page-1.pdf",
+  "pdfSha256": "c4e0b7cdac830c29301df24a9ad709b25661952ae6b61773370378efd3bf8014",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-22_page-1.txt",
+  "bodyTextSha256": "a045e78c5a2112a1a7031caccf3cc83f9a2096175959b5424e0629281323105b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

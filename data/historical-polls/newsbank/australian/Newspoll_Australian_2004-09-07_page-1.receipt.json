@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Faith in Howard, trust in Latham",
+  "published": "2004-09-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 523,
+  "docref": "news/104F201402EC9F29",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104F201402EC9F29",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104F201402EC9F29",
+  "retrievedAt": "2026-12-21T13:58:45.547Z",
+  "captureSha256": "654f3c66ac1f308f70430e016b110f13e3b74a1e8a743b61a5ae8765377e316b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-07_page-1.pdf",
+  "pdfSha256": "654f3c66ac1f308f70430e016b110f13e3b74a1e8a743b61a5ae8765377e316b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-07_page-1.txt",
+  "bodyTextSha256": "f387699ca8b6a978f6635b78050c3ebf42826f7eee275ca9b109371140e24462",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

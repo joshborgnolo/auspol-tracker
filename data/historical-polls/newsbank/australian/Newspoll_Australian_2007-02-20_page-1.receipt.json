@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd overtakes Howard for PM",
+  "published": "2007-02-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis, Chief political correspondent; MATP",
+  "wordCount": 848,
+  "docref": "news/1176707E8E31AAC0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1176707E8E31AAC0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1176707E8E31AAC0",
+  "retrievedAt": "2026-12-21T14:38:35.433Z",
+  "captureSha256": "4787b92306e9f548dd0a132e99680365e2c25b55153669c76330831063902cce",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-20_page-1.pdf",
+  "pdfSha256": "4787b92306e9f548dd0a132e99680365e2c25b55153669c76330831063902cce",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-20_page-1.txt",
+  "bodyTextSha256": "8d9f025630924e6e9b2f5292158b3350183cb5d8160821dc1eecbe453f2165dd",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

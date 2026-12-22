@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean lifts but landslide lurks",
+  "published": "2003-06-24",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 484,
+  "docref": "news/0FBDC71C9D708092",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FBDC71C9D708092",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FBDC71C9D708092",
+  "retrievedAt": "2026-12-21T10:36:09.799Z",
+  "captureSha256": "6f80dd0c097128961c3bf97bee04661464e47a1a8a82fb76f2e000747e402b09",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-24_page-1.pdf",
+  "pdfSha256": "6f80dd0c097128961c3bf97bee04661464e47a1a8a82fb76f2e000747e402b09",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-24_page-1.txt",
+  "bodyTextSha256": "b095a3423bf45820188dcce07dd238b0bbb09e8eb49d798b8fb7da53005e5fe8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

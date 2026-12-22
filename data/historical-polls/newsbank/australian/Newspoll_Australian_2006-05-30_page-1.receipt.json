@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard at six-month low",
+  "published": "2006-05-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "MATP",
+  "wordCount": 114,
+  "docref": "news/111ECAC3AD3D4C80",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111ECAC3AD3D4C80",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111ECAC3AD3D4C80",
+  "retrievedAt": "2026-12-21T14:28:36.742Z",
+  "captureSha256": "19a6db56a41283cbacb15e81c0fb37e132f1c68af055c65756d3dcc63dd02f1b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-30_page-1.pdf",
+  "pdfSha256": "19a6db56a41283cbacb15e81c0fb37e132f1c68af055c65756d3dcc63dd02f1b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-30_page-1.txt",
+  "bodyTextSha256": "1dfb747def9bbc5a50654df6daf2a6b7dec0b6bc73140158dd32ee7b691c1b6d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd sets record as Mr 70 per cent",
+  "published": "2008-02-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 596,
+  "docref": "news/11EE666C8EF31E30",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11EE666C8EF31E30",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11EE666C8EF31E30",
+  "retrievedAt": "2026-12-21T23:30:02.441Z",
+  "captureSha256": "a58c162bb4baafc89da095d8b66ea5b5d75e4cd14c68356ae2dbb77cee997b05",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-02-19_page-1.pdf",
+  "pdfSha256": "a58c162bb4baafc89da095d8b66ea5b5d75e4cd14c68356ae2dbb77cee997b05",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-02-19_page-1.txt",
+  "bodyTextSha256": "719e20a181d7cb34d529405a8401a3269ab09997db1e3fe9e6c8007d136e4db8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Interest rate hike hurts Howard's economic credentials",
+  "published": "2007-08-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 628,
+  "docref": "news/11B271679268F3A0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B271679268F3A0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B271679268F3A0",
+  "retrievedAt": "2026-12-21T14:47:58.045Z",
+  "captureSha256": "7fadf4652a92599e36942e7ed39fae95fde09556d26224a7cebd5d68becc10f6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-21_page-1.pdf",
+  "pdfSha256": "7fadf4652a92599e36942e7ed39fae95fde09556d26224a7cebd5d68becc10f6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-21_page-1.txt",
+  "bodyTextSha256": "6e94530ee01ebe5cae9d1e976ccf766de143f4cb809969980ffacf057f3b41e8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

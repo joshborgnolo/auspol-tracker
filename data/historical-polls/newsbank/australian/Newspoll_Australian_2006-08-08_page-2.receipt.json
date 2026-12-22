@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard escapes rate hit",
+  "published": "2006-08-08",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 511,
+  "docref": "news/1135D793D3BF57F8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1135D793D3BF57F8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1135D793D3BF57F8",
+  "retrievedAt": "2026-12-21T14:29:58.321Z",
+  "captureSha256": "2e65d77e3b21b5e88610f332867f1d010c109defba8c2c60f77d2f2015217d68",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-08_page-2.pdf",
+  "pdfSha256": "2e65d77e3b21b5e88610f332867f1d010c109defba8c2c60f77d2f2015217d68",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-08_page-2.txt",
+  "bodyTextSha256": "ab4e2407087bc116caca540ae17c6473de0e06f1c587bff059eb6a049d1d500d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

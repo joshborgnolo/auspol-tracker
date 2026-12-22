@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor climbs to 50-50 - HOWARD'S RESHUFFLE GAMBIT",
+  "published": "2003-09-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan; MATP",
+  "wordCount": 393,
+  "docref": "news/0FDE14421846D2C8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDE14421846D2C8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDE14421846D2C8",
+  "retrievedAt": "2026-12-21T10:38:51.396Z",
+  "captureSha256": "16fd9ea3d99351ef47a466ccd0d2b997f41ba9b1b4f57b624a1176b06986c919",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-30_page-1.pdf",
+  "pdfSha256": "16fd9ea3d99351ef47a466ccd0d2b997f41ba9b1b4f57b624a1176b06986c919",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-30_page-1.txt",
+  "bodyTextSha256": "a61818a18faf06681574f532fdafc883bfdd912d3a2e5b3a34aca0185886ab80",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

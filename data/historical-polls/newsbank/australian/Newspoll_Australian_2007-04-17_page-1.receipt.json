@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Sun keeps rising for Rudd",
+  "published": "2007-04-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Photo Table",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 824,
+  "docref": "news/1188E8B1FB7F3B50",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1188E8B1FB7F3B50",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1188E8B1FB7F3B50",
+  "retrievedAt": "2026-12-21T14:40:38.171Z",
+  "captureSha256": "177d989ffb714ce026773241d0b98c85cb144fc6d919e173fe400ea2252bf3aa",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-04-17_page-1.pdf",
+  "pdfSha256": "177d989ffb714ce026773241d0b98c85cb144fc6d919e173fe400ea2252bf3aa",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-04-17_page-1.txt",
+  "bodyTextSha256": "23988bf1f9632460438365d842376b57db2430ed514103e25107da2fba6a1d50",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Hockey set to take on Turnbull --- RUDDS HOPES OF ETS AGREEMENT BEFORE COPENHAGEN FADE",
+  "published": "2009-11-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, ADDITIONAL REPORTING: ANGUS HOHENBOKEN",
+  "wordCount": 952,
+  "docref": "news/12C49E3F0B7D15F8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C49E3F0B7D15F8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C49E3F0B7D15F8",
+  "retrievedAt": "2026-12-22T03:24:33.094Z",
+  "captureSha256": "cbb6ad3f7c7d6efb0f9e1533d4a83fc609a81ac7df12473344862ec31be2c922",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-30_page-1.pdf",
+  "pdfSha256": "cbb6ad3f7c7d6efb0f9e1533d4a83fc609a81ac7df12473344862ec31be2c922",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-30_page-1.txt",
+  "bodyTextSha256": "961e95f8719608152e0c230d5f2764fe3707ecd38b3a9ebd338b76615362fbc5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

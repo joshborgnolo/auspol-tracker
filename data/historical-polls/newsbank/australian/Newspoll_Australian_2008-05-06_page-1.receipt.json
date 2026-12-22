@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Support for Coalition increases",
+  "published": "2008-05-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": null,
+  "wordCount": 150,
+  "docref": "news/1207C9BC03C0E830",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1207C9BC03C0E830",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1207C9BC03C0E830",
+  "retrievedAt": "2026-12-21T23:32:00.936Z",
+  "captureSha256": "dcacf9daa10dea2f06e3874d9f59d65b6229b99e8395f509f10333be389a1402",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-06_page-1.pdf",
+  "pdfSha256": "dcacf9daa10dea2f06e3874d9f59d65b6229b99e8395f509f10333be389a1402",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-06_page-1.txt",
+  "bodyTextSha256": "b46c12e6b4f5149d17996053397f5b8df1417ce1a6d1ae64d336039d5d213bc2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

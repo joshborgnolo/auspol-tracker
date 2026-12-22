@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters keep faith in PM but support for Turnbull drops",
+  "published": "2008-11-11",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 411,
+  "docref": "news/1246B9FFB201E528",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1246B9FFB201E528",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1246B9FFB201E528",
+  "retrievedAt": "2026-12-22T03:01:00.220Z",
+  "captureSha256": "3a6c31bd53b610df1573c11d58bf845edfffc1e1d6cdf5a7cf1fc7689207c801",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-11_page-4.pdf",
+  "pdfSha256": "3a6c31bd53b610df1573c11d58bf845edfffc1e1d6cdf5a7cf1fc7689207c801",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-11_page-4.txt",
+  "bodyTextSha256": "2f5c240c748d46d5273c3237e34616d0d7bf47296cb5fbcbbbff27139e2f60e0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

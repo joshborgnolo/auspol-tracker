@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP leader pledges to reform party after crisis talks with Crean - Beazley hits all-time low",
+  "published": "2006-03-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 738,
+  "docref": "news/11056124F4F22B30",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11056124F4F22B30",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11056124F4F22B30",
+  "retrievedAt": "2026-12-21T14:26:16.650Z",
+  "captureSha256": "87dc4f7273ce90fd8c0325d88b0c6d912e0dc9a5fc8b3e8704babca520229498",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-14_page-1.pdf",
+  "pdfSha256": "87dc4f7273ce90fd8c0325d88b0c6d912e0dc9a5fc8b3e8704babca520229498",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-14_page-1.txt",
+  "bodyTextSha256": "3763ce7326f43aeaa1745fa11a6e3d9657854fed6123d9e191e31c1344734325",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

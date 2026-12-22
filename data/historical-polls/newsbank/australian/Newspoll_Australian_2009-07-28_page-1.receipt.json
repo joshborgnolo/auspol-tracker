@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor stretches lead amid Coalition infighting",
+  "published": "2009-07-28",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": null,
+  "wordCount": 207,
+  "docref": "news/129B6FC0C613FC08",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129B6FC0C613FC08",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129B6FC0C613FC08",
+  "retrievedAt": "2026-12-22T03:11:18.410Z",
+  "captureSha256": "6e37f8c234f8b3d25af73f16372eb117613100f7e4e435ebcba902cfc1002c95",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-28_page-1.pdf",
+  "pdfSha256": "6e37f8c234f8b3d25af73f16372eb117613100f7e4e435ebcba902cfc1002c95",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-28_page-1.txt",
+  "bodyTextSha256": "8d8babba5fa7710287b78f1531dfc4ae80321b39cd8fabb56bad1732f1ef9fad",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

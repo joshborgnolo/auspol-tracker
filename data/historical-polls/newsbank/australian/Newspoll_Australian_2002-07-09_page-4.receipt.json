@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Lees on Telstra line as Democrats slump",
+  "published": "2002-07-09",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "Steve Lewis * Chief political reporter",
+  "wordCount": 380,
+  "docref": "news/0FC4BCA045C16689",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCA045C16689",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCA045C16689",
+  "retrievedAt": "2026-12-21T10:21:26.612Z",
+  "captureSha256": "26cae8c5148f6dc5855fca73295ef6fbc3a377d008113a6793cb8402ba59c9cf",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-09_page-4.pdf",
+  "pdfSha256": "26cae8c5148f6dc5855fca73295ef6fbc3a377d008113a6793cb8402ba59c9cf",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-09_page-4.txt",
+  "bodyTextSha256": "7ed36236a6f2805206f7c5f216dd4f977712c239a0773e7aa1ab045037b08fca",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

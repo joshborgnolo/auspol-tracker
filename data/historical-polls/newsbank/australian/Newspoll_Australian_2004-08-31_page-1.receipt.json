@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard bites into Labor lead - But preferences give his rival the edge",
+  "published": "2004-08-31",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 561,
+  "docref": "news/104CD2509AE39CEE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104CD2509AE39CEE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104CD2509AE39CEE",
+  "retrievedAt": "2026-12-21T13:58:25.808Z",
+  "captureSha256": "d1c18d55cb16f774806b007698bb5804767b9102fa4a1ff5791402068c312fea",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-31_page-1.pdf",
+  "pdfSha256": "d1c18d55cb16f774806b007698bb5804767b9102fa4a1ff5791402068c312fea",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-31_page-1.txt",
+  "bodyTextSha256": "17d4a98c6140f0ab76cfa23cd2d01010f1a631213dc275d34126744d7d4e6bcc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

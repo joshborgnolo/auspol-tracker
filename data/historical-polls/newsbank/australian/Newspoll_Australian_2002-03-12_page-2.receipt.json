@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition regains buffer after setback",
+  "published": "2002-03-12",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political Editor",
+  "wordCount": 267,
+  "docref": "news/0FC4BBD0349B57E1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBD0349B57E1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBD0349B57E1",
+  "retrievedAt": "2026-12-21T10:18:39.116Z",
+  "captureSha256": "6863a6e0a5c2c24f62113c183d526907934640e0abafcc0ffae070c062077f12",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-12_page-2.pdf",
+  "pdfSha256": "6863a6e0a5c2c24f62113c183d526907934640e0abafcc0ffae070c062077f12",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-12_page-2.txt",
+  "bodyTextSha256": "35f718cda270a5223331aed0281d3db16c8e35015badb6b2b33ffeab1e6e45e7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

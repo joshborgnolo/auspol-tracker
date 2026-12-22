@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Budget gives little cheer to voters: Newspoll",
+  "published": "2000-05-16",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "IAN HENDERSON * Political correspondent",
+  "wordCount": 319,
+  "docref": "news/0FC9F51213E77C12",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F51213E77C12",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F51213E77C12",
+  "retrievedAt": "2026-12-21T09:57:37.091Z",
+  "captureSha256": "c17e371d623fde968eb4ad87f6f412ed701282dc65ac48288a2ee63942417e86",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-16_page-2.pdf",
+  "pdfSha256": "c17e371d623fde968eb4ad87f6f412ed701282dc65ac48288a2ee63942417e86",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-16_page-2.txt",
+  "bodyTextSha256": "c3df5cf166c733122b3ee9aa4aec9791314332373dad714f9a0a3510bfca90cf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

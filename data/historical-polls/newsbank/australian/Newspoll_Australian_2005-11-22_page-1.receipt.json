@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "IR puts Labor in front",
+  "published": "2005-11-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATP",
+  "wordCount": 71,
+  "docref": "news/10E078EFD3C6F148",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E078EFD3C6F148",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E078EFD3C6F148",
+  "retrievedAt": "2026-12-21T14:20:52.118Z",
+  "captureSha256": "c1a9d2b67d00fcb16537749ca3fe8e692e07075ede73165b0f7896c36c0e9b84",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-22_page-1.pdf",
+  "pdfSha256": "c1a9d2b67d00fcb16537749ca3fe8e692e07075ede73165b0f7896c36c0e9b84",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-22_page-1.txt",
+  "bodyTextSha256": "66baa5be9b67a734c80a73951f4b8f6cde9f5cef449dabc33eb2f554911dcab4",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

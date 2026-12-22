@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard's way leads him to new poll high - REFERENDUM '99: THE VERDICT",
+  "published": "1999-11-09",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 318,
+  "docref": "news/0FC9FE4A0072A8D5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE4A0072A8D5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE4A0072A8D5",
+  "retrievedAt": "2026-12-21T05:36:58.263Z",
+  "captureSha256": "d5d94345739a33fdfcc4f12d4e3b11571afd6ed51b2f4688e95d84ab29540ce6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-09_page-4.pdf",
+  "pdfSha256": "d5d94345739a33fdfcc4f12d4e3b11571afd6ed51b2f4688e95d84ab29540ce6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-09_page-4.txt",
+  "bodyTextSha256": "8c2d8bc599825fb7e3a033d32c26f21a64afe361f843c359e4beafd3d17ae1a7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

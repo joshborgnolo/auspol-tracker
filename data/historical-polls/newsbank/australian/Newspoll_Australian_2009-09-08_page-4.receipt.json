@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull up but still far behind PM",
+  "published": "2009-09-08",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 561,
+  "docref": "news/12A946526A601178",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A946526A601178",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A946526A601178",
+  "retrievedAt": "2026-12-22T03:12:17.936Z",
+  "captureSha256": "80bee09266de2fe00cb33fe510fb5347cc43bab3e7d34c672d7827f0faf17eaa",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-09-08_page-4.pdf",
+  "pdfSha256": "80bee09266de2fe00cb33fe510fb5347cc43bab3e7d34c672d7827f0faf17eaa",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-09-08_page-4.txt",
+  "bodyTextSha256": "fb051b483f14ba27fe394e01fefadeeda568774097e8e4f462020ceee9464c14",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

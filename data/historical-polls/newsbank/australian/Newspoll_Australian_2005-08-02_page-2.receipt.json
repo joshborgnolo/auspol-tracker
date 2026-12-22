@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP on top, but Beazley lags",
+  "published": "2005-08-02",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 478,
+  "docref": "news/10BB8F930146B4B8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB8F930146B4B8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB8F930146B4B8",
+  "retrievedAt": "2026-12-21T14:18:08.861Z",
+  "captureSha256": "464a2a6de67522e2d49a61e1bb1e8836d6641ffdff5a3faec435bb7c5643c948",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-02_page-2.pdf",
+  "pdfSha256": "464a2a6de67522e2d49a61e1bb1e8836d6641ffdff5a3faec435bb7c5643c948",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-02_page-2.txt",
+  "bodyTextSha256": "ab5ee2c35661e471ac6c72629d9a74023f8f072dda7ed9571c072f860ce148f3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

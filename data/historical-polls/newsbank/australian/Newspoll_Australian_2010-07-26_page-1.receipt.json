@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition narrows the gap - NEWSPOLL GILLARD'S HONEYMOON WANES AS WOMEN SHIFT BACK TO ABBOTT",
+  "published": "2010-07-26",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 749,
+  "docref": "news/131314784067CE38",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131314784067CE38",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131314784067CE38",
+  "retrievedAt": "2026-12-22T03:30:49.263Z",
+  "captureSha256": "3c4afbc2059add1f257869e5493967185897de91042f8e43d38f836b94615bc5",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-26_page-1.pdf",
+  "pdfSha256": "3c4afbc2059add1f257869e5493967185897de91042f8e43d38f836b94615bc5",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-26_page-1.txt",
+  "bodyTextSha256": "ce8c5befbeb69439fe4e3af1c01e23087b22849af34de9a6e38b598c081ac550",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

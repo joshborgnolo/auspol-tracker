@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Polls point to trouble for Prime Minister's GST and Hanson's survival / Howards appeals to gains tax fear / Howard starts scare campaign",
+  "published": "1998-09-08",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 569,
+  "docref": "news/0FC9A8154689CCA6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8154689CCA6",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8154689CCA6",
+  "retrievedAt": "2026-12-21T00:17:48.439Z",
+  "captureSha256": "832bce4c25b619742d0f9534053ee369ae882b04a9038faff688855cd78ff779",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-08_page-1-0fc9a8154689cca6.pdf",
+  "pdfSha256": "832bce4c25b619742d0f9534053ee369ae882b04a9038faff688855cd78ff779",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-08_page-1-0fc9a8154689cca6.txt",
+  "bodyTextSha256": "34a5d1c9df73432fb5cda5d6ae5e1af786c76e7a42c80334584634e5b42a6050",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

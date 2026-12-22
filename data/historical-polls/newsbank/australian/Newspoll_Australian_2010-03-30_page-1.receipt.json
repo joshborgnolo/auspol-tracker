@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd leaves Abbott in wake --- NEWSPOLL: PM BOUNCES BACK WITH RECORD VOTER SUPPORT FOR ECONOMIC MANAGEMENT AND BOOST FROM HEALTH",
+  "published": "2010-03-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 1021,
+  "docref": "news/12EC2E2404248818",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12EC2E2404248818",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12EC2E2404248818",
+  "retrievedAt": "2026-12-22T03:28:56.028Z",
+  "captureSha256": "78de4aa6f53a0433b56b07ee00b5bdc768c2df0208bcb6c06ce5a5d65c17cb84",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-30_page-1.pdf",
+  "pdfSha256": "78de4aa6f53a0433b56b07ee00b5bdc768c2df0208bcb6c06ce5a5d65c17cb84",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-30_page-1.txt",
+  "bodyTextSha256": "d1877b4c88edb4a6226123ff94147b72fc150d5ad99089ae9374d9a17eb18f58",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

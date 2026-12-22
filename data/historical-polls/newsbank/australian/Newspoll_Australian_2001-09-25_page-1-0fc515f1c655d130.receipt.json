@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
+  "published": "2001-09-25",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 510,
+  "docref": "news/0FC515F1C655D130",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F1C655D130",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F1C655D130",
+  "retrievedAt": "2026-12-21T10:12:21.637Z",
+  "captureSha256": "e1d6b001a20b8f0ca1def624f8b127db661867ed2941841eec5904eda26c34cb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1-0fc515f1c655d130.pdf",
+  "pdfSha256": "e1d6b001a20b8f0ca1def624f8b127db661867ed2941841eec5904eda26c34cb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1-0fc515f1c655d130.txt",
+  "bodyTextSha256": "653049ebb259d96ea827448a78cb9afa79a27ba821aeb87338d050e798d8b16c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

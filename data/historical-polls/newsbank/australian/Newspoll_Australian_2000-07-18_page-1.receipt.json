@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters back PM on GST",
+  "published": "2000-07-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 500,
+  "docref": "news/0FC9F59141272C37",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F59141272C37",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F59141272C37",
+  "retrievedAt": "2026-12-21T09:59:28.951Z",
+  "captureSha256": "2abbd27b3ae1a01917cab79b0d83e61140b9585d0c221f8e98156b1245a8b9e2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-18_page-1.pdf",
+  "pdfSha256": "2abbd27b3ae1a01917cab79b0d83e61140b9585d0c221f8e98156b1245a8b9e2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-18_page-1.txt",
+  "bodyTextSha256": "67bebf5a1df5c941afaad8ba1acd849430b09687f180625215d6fd17f1d691df",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

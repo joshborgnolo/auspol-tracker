@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "GST deal fails to move voters",
+  "published": "1999-06-22",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN",
+  "wordCount": 267,
+  "docref": "news/0FC9FA6C1AE97A88",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA6C1AE97A88",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA6C1AE97A88",
+  "retrievedAt": "2026-12-21T05:31:20.549Z",
+  "captureSha256": "e617d7f87f1a02e0f1520de45156085ca4be8f17b6e7fd65d9bb93e900a0673f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-22_page-4.pdf",
+  "pdfSha256": "e617d7f87f1a02e0f1520de45156085ca4be8f17b6e7fd65d9bb93e900a0673f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-22_page-4.txt",
+  "bodyTextSha256": "643112f5b15ff6d4edad7bbb1d8ec8d06834dba133a052d5c1474393fd19483e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

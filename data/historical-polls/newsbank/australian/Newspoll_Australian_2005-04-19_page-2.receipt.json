@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Broken promise dents PM's satisfaction rating",
+  "published": "2005-04-19",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 1027,
+  "docref": "news/1098F48339ED30D2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1098F48339ED30D2",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1098F48339ED30D2",
+  "retrievedAt": "2026-12-21T14:13:44.632Z",
+  "captureSha256": "a955cca85d7adadb7af3b3c0e13717e9c586ddf8aaa7126f46cfc0ac3ca9b45a",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-19_page-2.pdf",
+  "pdfSha256": "a955cca85d7adadb7af3b3c0e13717e9c586ddf8aaa7126f46cfc0ac3ca9b45a",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-19_page-2.txt",
+  "bodyTextSha256": "4c5e5efcd26f2b5a49383d6166dd9b5bee2aff864424bfd1db62214b23c5c32c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

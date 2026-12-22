@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham steals budget bounce",
+  "published": "2004-05-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 570,
+  "docref": "news/102A502FD5152257",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102A502FD5152257",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102A502FD5152257",
+  "retrievedAt": "2026-12-21T13:55:17.525Z",
+  "captureSha256": "e871c0727e51fd8c268deaa6ec34845f83a3942ab4703b6a6120491cd49e1e61",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-18_page-1.pdf",
+  "pdfSha256": "e871c0727e51fd8c268deaa6ec34845f83a3942ab4703b6a6120491cd49e1e61",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-18_page-1.txt",
+  "bodyTextSha256": "1430bcb8b69e871c1dda603151b76d06779b5cf7d572b16fa1abfd9440c47b1b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

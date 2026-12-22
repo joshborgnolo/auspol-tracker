@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Liberal slump no help to Crean",
+  "published": "2003-06-03",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "6 - NSW Country",
+  "author": "Steve Lewis, Dennis Shanahan; MATP",
+  "wordCount": 809,
+  "docref": "news/0FB6F5412E502779",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB6F5412E502779",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB6F5412E502779",
+  "retrievedAt": "2026-12-21T10:35:50.721Z",
+  "captureSha256": "a1feae7e7eb5f8d984a7478a4fd155e67199860bc969237a6cba9b389c9ff9fe",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-03_page-1.pdf",
+  "pdfSha256": "a1feae7e7eb5f8d984a7478a4fd155e67199860bc969237a6cba9b389c9ff9fe",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-03_page-1.txt",
+  "bodyTextSha256": "2b9c2f37a1dc56515547f2a98f2a1db1e8fafbe28cb23310f538b1414c2e9673",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

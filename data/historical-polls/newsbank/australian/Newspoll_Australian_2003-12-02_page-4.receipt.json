@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM surges after Crean's goodbye - Battle for Labor",
+  "published": "2003-12-02",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan; MATP",
+  "wordCount": 310,
+  "docref": "news/0FF2D54DF068D63B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FF2D54DF068D63B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FF2D54DF068D63B",
+  "retrievedAt": "2026-12-21T13:50:02.588Z",
+  "captureSha256": "f2721986caf1c7a3735c6aae768581218b3b8fddb0546f344302ca59602a2c3f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-12-02_page-4.pdf",
+  "pdfSha256": "f2721986caf1c7a3735c6aae768581218b3b8fddb0546f344302ca59602a2c3f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-12-02_page-4.txt",
+  "bodyTextSha256": "34156810cd5eb3dea05607b781c8b088706bab7c54313d19dde0360e10a3bb47",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

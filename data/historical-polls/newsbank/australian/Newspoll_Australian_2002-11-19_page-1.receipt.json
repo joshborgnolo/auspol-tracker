@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard now four times more popular than Costello",
+  "published": "2002-11-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, * Political editor",
+  "wordCount": 529,
+  "docref": "news/0FC4BD8AA6F4C583",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD8AA6F4C583",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD8AA6F4C583",
+  "retrievedAt": "2026-12-21T10:26:45.427Z",
+  "captureSha256": "8c7991eedac6bd5d16466cb0c271b188174a985c260d99819c2c8a18db6b4ca8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-11-19_page-1.pdf",
+  "pdfSha256": "8c7991eedac6bd5d16466cb0c271b188174a985c260d99819c2c8a18db6b4ca8",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-11-19_page-1.txt",
+  "bodyTextSha256": "6e7693726ba54607a83a1bdbe564705f6e61983b01e8d8ae80a589a194c85907",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Budget restores Coalition pedestal",
+  "published": "1998-05-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 492,
+  "docref": "news/0FB24D62F549B77E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D62F549B77E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D62F549B77E",
+  "retrievedAt": "2026-12-20T23:28:48.851Z",
+  "captureSha256": "d34096bd38f81aacc7c99fb75b82b5410ca39623d522ac7f321a0f4c25241153",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-19_page-1.pdf",
+  "pdfSha256": "d34096bd38f81aacc7c99fb75b82b5410ca39623d522ac7f321a0f4c25241153",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-19_page-1.txt",
+  "bodyTextSha256": "04946518763bbf9dae14a59314bd9eb1038a199b1ce605d5cff42aefbe8deea2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

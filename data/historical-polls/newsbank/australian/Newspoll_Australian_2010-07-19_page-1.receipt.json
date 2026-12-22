@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard poll gamble paying off --- NEWSPOLL LABOR GRABS 55-45 LEAD AS NEW PM BUILDS SUPPORT ON BOATS, CLIMATE",
+  "published": "2010-07-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 814,
+  "docref": "news/1310C4FFCDE95EF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1310C4FFCDE95EF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1310C4FFCDE95EF0",
+  "retrievedAt": "2026-12-22T03:30:35.382Z",
+  "captureSha256": "ad40b7a207c8546cdb524d1dc3f5a41437f53c697cfa850291aff0732023380b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-19_page-1.pdf",
+  "pdfSha256": "ad40b7a207c8546cdb524d1dc3f5a41437f53c697cfa850291aff0732023380b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-19_page-1.txt",
+  "bodyTextSha256": "f133592c6789691c7fc9e075814840cfabccf86c865bfd48b79e8e17bed777df",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

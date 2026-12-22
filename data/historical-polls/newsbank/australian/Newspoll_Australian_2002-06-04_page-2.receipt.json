@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean team loses `Budget bounce'",
+  "published": "2002-06-04",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan",
+  "wordCount": 300,
+  "docref": "news/0FC4BC636B6D6058",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC636B6D6058",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC636B6D6058",
+  "retrievedAt": "2026-12-21T10:21:02.232Z",
+  "captureSha256": "6b8ef47d49ecd658bb36b524d168b61451ec433a5fe5fda54188dffe0112f416",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-04_page-2.pdf",
+  "pdfSha256": "6b8ef47d49ecd658bb36b524d168b61451ec433a5fe5fda54188dffe0112f416",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-04_page-2.txt",
+  "bodyTextSha256": "e59e0c49d30320a8f661a579c94b312e5e09e0f7b6f4d4936569eeea09597688",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley hits record low",
+  "published": "2005-08-16",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 514,
+  "docref": "news/10C03291A0136530",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C03291A0136530",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C03291A0136530",
+  "retrievedAt": "2026-12-21T14:18:21.196Z",
+  "captureSha256": "7cced1d14fc08b7de823794a11eb298d1794d9a734e87b152ae3ebbc581fbb59",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-16_page-2.pdf",
+  "pdfSha256": "7cced1d14fc08b7de823794a11eb298d1794d9a734e87b152ae3ebbc581fbb59",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-16_page-2.txt",
+  "bodyTextSha256": "dbc96ecaa443ab9a7d6f2cf1f7be5a0f24128dbd4029d9184e13d5f197f0d28e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

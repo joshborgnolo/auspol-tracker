@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Cynicism on the decline?",
+  "published": "1998-03-05",
+  "source": "Australian, The (Australia)",
+  "page": "011",
+  "section": "FEATURES",
+  "edition": "1",
+  "author": "MIKE STEKETEE; MATP",
+  "wordCount": 872,
+  "docref": "news/0FC9A5986E1221A5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5986E1221A5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5986E1221A5",
+  "retrievedAt": "2026-12-20T23:18:55.262Z",
+  "captureSha256": "14dc259783eb500e34964cd3c70dbe3ca8a410beb58ba4e0f90dd051e6a026b9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-05_page-11.pdf",
+  "pdfSha256": "14dc259783eb500e34964cd3c70dbe3ca8a410beb58ba4e0f90dd051e6a026b9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-05_page-11.txt",
+  "bodyTextSha256": "ee0684ade4ae0a4de670536de4cff4be6b838d9d6bf6f6b2a039a6c646ceea1a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

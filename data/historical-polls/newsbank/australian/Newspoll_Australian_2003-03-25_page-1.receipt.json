@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "50pc now back PM's war - SPECIAL WAR EDITION: DAY FIVE",
+  "published": "2003-03-25",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "World",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 562,
+  "docref": "news/0FC31393E5265B54",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31393E5265B54",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31393E5265B54",
+  "retrievedAt": "2026-12-21T10:30:09.164Z",
+  "captureSha256": "f28eb125d9041d8b9ec38f2ba95718d37a0f94f1d43d4b71e0eacd1cc1207de8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-25_page-1.pdf",
+  "pdfSha256": "f28eb125d9041d8b9ec38f2ba95718d37a0f94f1d43d4b71e0eacd1cc1207de8",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-25_page-1.txt",
+  "bodyTextSha256": "998730f331129878b1856fd6861b5f7d16db6371907dc7f96185650d30766017",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

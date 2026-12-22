@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull puts life into the Libs",
+  "published": "2008-09-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 864,
+  "docref": "news/123598B8E33CD7F0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123598B8E33CD7F0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123598B8E33CD7F0",
+  "retrievedAt": "2026-12-22T02:59:56.636Z",
+  "captureSha256": "47c8d4308b2f7f36e73f1274d1d20d3cdc36c3f5ad84e90e98198b609a2f58e2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-22_page-1.pdf",
+  "pdfSha256": "47c8d4308b2f7f36e73f1274d1d20d3cdc36c3f5ad84e90e98198b609a2f58e2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-22_page-1.txt",
+  "bodyTextSha256": "63dabb6e08ab5af5e57b5520691b75e13f15e3ab645266bb5de07197c88a9f3c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition has `winning lead' over Labor",
+  "published": "2001-06-19",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 315,
+  "docref": "news/0FC515432A4E94C8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515432A4E94C8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515432A4E94C8",
+  "retrievedAt": "2026-12-21T10:09:19.092Z",
+  "captureSha256": "b6c4dd986becf506abc9ace69fb8123872431cca8130aaf534cb60a7cc4a49ed",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-19_page-2.pdf",
+  "pdfSha256": "b6c4dd986becf506abc9ace69fb8123872431cca8130aaf534cb60a7cc4a49ed",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-19_page-2.txt",
+  "bodyTextSha256": "4f525db0ff88d69384cef09897a44e53ffd257f8011361a93e0b6d7857987cae",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

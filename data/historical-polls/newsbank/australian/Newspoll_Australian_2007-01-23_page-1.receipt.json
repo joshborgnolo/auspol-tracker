@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd gains ground on Howard",
+  "published": "2007-01-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - NSW Xtra",
+  "author": "Steve Lewis, Chief political correspondent; MATP",
+  "wordCount": 815,
+  "docref": "news/116D344EC238A638",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F116D344EC238A638",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F116D344EC238A638",
+  "retrievedAt": "2026-12-21T14:37:46.275Z",
+  "captureSha256": "9b72f6cce7eb9c8fe097eeb034713b08ad302f218b575a58194473548a9ee42b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-01-23_page-1.pdf",
+  "pdfSha256": "9b72f6cce7eb9c8fe097eeb034713b08ad302f218b575a58194473548a9ee42b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-01-23_page-1.txt",
+  "bodyTextSha256": "c753f29d5f59316d9d126a95dc920e6596de788be0344543c1aa61fcd272acd0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

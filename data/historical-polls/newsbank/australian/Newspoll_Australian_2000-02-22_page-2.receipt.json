@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor loses its lead",
+  "published": "2000-02-22",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "RICHARD McGREGOR * Chief political reporter",
+  "wordCount": 213,
+  "docref": "news/0FC807E929DFEC4B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807E929DFEC4B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807E929DFEC4B",
+  "retrievedAt": "2026-12-21T09:55:39.224Z",
+  "captureSha256": "f751b882186f47edc39a640dd35e736a4b82183bfb8af56ba4c615bbd82ed969",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-02-22_page-2.pdf",
+  "pdfSha256": "f751b882186f47edc39a640dd35e736a4b82183bfb8af56ba4c615bbd82ed969",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-02-22_page-2.txt",
+  "bodyTextSha256": "31e764e6cefe3ce1233fb73e9cf86bfe1217bd53bfe75b95f9dc3e13d7155a0e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

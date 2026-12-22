@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP in strongest position since '01",
+  "published": "2007-02-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 733,
+  "docref": "news/1171D30041A109B8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1171D30041A109B8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1171D30041A109B8",
+  "retrievedAt": "2026-12-21T14:38:17.272Z",
+  "captureSha256": "39dc5bfb12ca352fadfd7f3c8c035fd72f98ae3dbdc5fd0b419a8f6a9302e0e2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-06_page-1.pdf",
+  "pdfSha256": "39dc5bfb12ca352fadfd7f3c8c035fd72f98ae3dbdc5fd0b419a8f6a9302e0e2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-06_page-1.txt",
+  "bodyTextSha256": "7c8f95a7421706ba026677ad03819de7eeadf1e07f53e2c565520004917076cf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

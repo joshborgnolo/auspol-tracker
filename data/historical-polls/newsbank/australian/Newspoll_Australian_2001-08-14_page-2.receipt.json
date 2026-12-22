@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor seesaws back in front",
+  "published": "2001-08-14",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "2",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 269,
+  "docref": "news/0FC515A857EB787B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515A857EB787B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515A857EB787B",
+  "retrievedAt": "2026-12-21T10:10:59.471Z",
+  "captureSha256": "44001d2818094e2f166a5457864ad7f3b9bd4b2c8cb5796ad2c2220357191b86",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-14_page-2.pdf",
+  "pdfSha256": "44001d2818094e2f166a5457864ad7f3b9bd4b2c8cb5796ad2c2220357191b86",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-14_page-2.txt",
+  "bodyTextSha256": "b31efe93d654c3c0d0149c59cdec29177b73426b51d19f760a7c2c53371e070c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

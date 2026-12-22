@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard fights surge to fast-finishing Coalition - NEWSPOLL RACE LOCKED AT 50:50 BUT UP TO 19 LABOR SEATS COULD FALL",
+  "published": "2010-08-21",
+  "source": "Weekend Australian (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 991,
+  "docref": "news/131BA39831AD3D48",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131BA39831AD3D48",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131BA39831AD3D48",
+  "retrievedAt": "2026-12-22T03:33:32.813Z",
+  "captureSha256": "93a6b04fc8b3321e24b3d3ef9464e469ffcab91a7b2b5ee0d97e661b100e45fa",
+  "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf",
+  "pdfSha256": "93a6b04fc8b3321e24b3d3ef9464e469ffcab91a7b2b5ee0d97e661b100e45fa",
+  "bodyTextFile": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-08-21_page-1.txt",
+  "bodyTextSha256": "18181e50fef7334beb9fc786758b75335ca6c4acfe0b1c72e8eb73640908ce16",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

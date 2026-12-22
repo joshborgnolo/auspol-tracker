@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard rebounds from IR poll mauling",
+  "published": "2006-01-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Sid Marris; MATP",
+  "wordCount": 401,
+  "docref": "news/10F2EB7D6EC10E20",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F2EB7D6EC10E20",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F2EB7D6EC10E20",
+  "retrievedAt": "2026-12-21T14:22:14.543Z",
+  "captureSha256": "3b15faba8c18cd1bd73aeced867a4528c6a3a019835987575f280b7844b38945",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-17_page-1.pdf",
+  "pdfSha256": "3b15faba8c18cd1bd73aeced867a4528c6a3a019835987575f280b7844b38945",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-17_page-1.txt",
+  "bodyTextSha256": "3e5a8c14f73afabb00074655e6687a21b10af2adb4002241611ba599af25fe07",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

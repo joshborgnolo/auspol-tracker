@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Deficit causes slight dip for ALP",
+  "published": "2009-05-05",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 355,
+  "docref": "news/127FBF4E1304E968",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127FBF4E1304E968",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127FBF4E1304E968",
+  "retrievedAt": "2026-12-22T03:08:15.382Z",
+  "captureSha256": "970bde4a08d4493a4d52684129ede06b9f81f6f36e46a3a6e47ff5b586fe9995",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-05_page-1.pdf",
+  "pdfSha256": "970bde4a08d4493a4d52684129ede06b9f81f6f36e46a3a6e47ff5b586fe9995",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-05_page-1.txt",
+  "bodyTextSha256": "b0c3f6647de6cf648a22aea555fcfe9ec532a3d043c125ba4937f4e1a49efff2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

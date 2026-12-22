@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition still ahead but ... Beazley's rating on upswing",
+  "published": "2001-10-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 695,
+  "docref": "news/0FC516206CA0A485",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516206CA0A485",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516206CA0A485",
+  "retrievedAt": "2026-12-21T10:13:46.338Z",
+  "captureSha256": "68c6fc071b73733e7131ddf2790182fb31c8a6dafe76fe82dec74aab3977f08d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-23_page-1.pdf",
+  "pdfSha256": "68c6fc071b73733e7131ddf2790182fb31c8a6dafe76fe82dec74aab3977f08d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-23_page-1.txt",
+  "bodyTextSha256": "b1c52ef75d014bdf0d33b8eeb5f8430abd5c1e2028d8b8817be62c4caddae468",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

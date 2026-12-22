@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor bounces back in poll lead",
+  "published": "1998-11-03",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 388,
+  "docref": "news/0FC9A920104FA8B9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A920104FA8B9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A920104FA8B9",
+  "retrievedAt": "2026-12-21T00:27:54.676Z",
+  "captureSha256": "fc577114400a709e452d4f2d3770036acc1ea9259f50e4c58d9be0c955d28318",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-03_page-4.pdf",
+  "pdfSha256": "fc577114400a709e452d4f2d3770036acc1ea9259f50e4c58d9be0c955d28318",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-03_page-4.txt",
+  "bodyTextSha256": "0b765e1d8c1eb6f3d77caf0083ea6ff3522428b2eb0084bfd2ef8b362fdbdfb8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

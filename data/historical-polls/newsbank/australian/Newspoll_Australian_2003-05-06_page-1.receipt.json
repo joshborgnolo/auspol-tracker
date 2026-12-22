@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley ALP's best bet - Newspoll rates Howard's contenders",
+  "published": "2003-05-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Photo",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 577,
+  "docref": "news/0FADA0D553EAA035",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FADA0D553EAA035",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FADA0D553EAA035",
+  "retrievedAt": "2026-12-21T10:34:49.854Z",
+  "captureSha256": "dda36cc9ca75bd7b188d0159c2cfa94c91f1f73264942cb380c70a4a5bb47f69",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-06_page-1.pdf",
+  "pdfSha256": "dda36cc9ca75bd7b188d0159c2cfa94c91f1f73264942cb380c70a4a5bb47f69",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-06_page-1.txt",
+  "bodyTextSha256": "37354870703d25d051e61e63f9c105448d916a352d224ea502dc4ccddf273e4f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

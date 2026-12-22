@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "GST gives Howard early edge",
+  "published": "1998-08-11",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 610,
+  "docref": "news/0FC9A79FA0BE5417",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A79FA0BE5417",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A79FA0BE5417",
+  "retrievedAt": "2026-12-20T23:31:26.483Z",
+  "captureSha256": "1fb8241f3858c58119e8c29217f2c506a454b67f46d2cb1c923186e0528f4056",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-11_page-1.pdf",
+  "pdfSha256": "1fb8241f3858c58119e8c29217f2c506a454b67f46d2cb1c923186e0528f4056",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-11_page-1.txt",
+  "bodyTextSha256": "204c49b2a6e300e315a2f5472230393c046b427ea3aea29b969783473d9ca3c5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

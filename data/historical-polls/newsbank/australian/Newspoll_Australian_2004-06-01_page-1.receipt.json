@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Big budget poll bounce for Howard",
+  "published": "2004-06-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "3 - All-round Metro",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 550,
+  "docref": "news/102EEF86277D235F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102EEF86277D235F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102EEF86277D235F",
+  "retrievedAt": "2026-12-21T13:55:36.539Z",
+  "captureSha256": "65824a030986635ee02d2a7cce5bbd5e7889b09f9b048eec78187034b3d759d4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-01_page-1.pdf",
+  "pdfSha256": "65824a030986635ee02d2a7cce5bbd5e7889b09f9b048eec78187034b3d759d4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-01_page-1.txt",
+  "bodyTextSha256": "27c76094aaa03508b56c5517601d8530e429b360fe2dbfe9873825c3d563a26a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

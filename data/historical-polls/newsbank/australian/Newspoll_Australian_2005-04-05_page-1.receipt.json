@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley dents Howard's lead",
+  "published": "2005-04-05",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATP",
+  "wordCount": 115,
+  "docref": "news/10945A9961DD55CD",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10945A9961DD55CD",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10945A9961DD55CD",
+  "retrievedAt": "2026-12-21T14:13:21.460Z",
+  "captureSha256": "c25a51ee5eae23bca38dc58243927c408281f33597870274c8936afb057eca45",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-05_page-1.pdf",
+  "pdfSha256": "c25a51ee5eae23bca38dc58243927c408281f33597870274c8936afb057eca45",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-05_page-1.txt",
+  "bodyTextSha256": "0103b4d17b4e5c2cbcbce1ccf9ed5e4746e623c6500566775263c618a29eb034",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

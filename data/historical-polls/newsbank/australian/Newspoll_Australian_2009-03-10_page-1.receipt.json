@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Reborn Costello strides ahead of Turnbull",
+  "published": "2009-03-10",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 831,
+  "docref": "news/126D46B6C42CA250",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F126D46B6C42CA250",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F126D46B6C42CA250",
+  "retrievedAt": "2026-12-22T03:04:12.958Z",
+  "captureSha256": "a3720705202e87e080bb52bd93531b6a9d2d1b91d8e1e8c961a3abc24469d258",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-10_page-1.pdf",
+  "pdfSha256": "a3720705202e87e080bb52bd93531b6a9d2d1b91d8e1e8c961a3abc24469d258",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-10_page-1.txt",
+  "bodyTextSha256": "054838e746035139b5a31665151e92c0e5c652c03fbe699f3c3b4efbba8681e9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

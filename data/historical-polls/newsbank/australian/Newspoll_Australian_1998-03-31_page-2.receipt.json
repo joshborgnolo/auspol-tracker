@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Telstra a good call by Coalition",
+  "published": "1998-03-31",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 278,
+  "docref": "news/0FC9A5F6B45AC8A0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5F6B45AC8A0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5F6B45AC8A0",
+  "retrievedAt": "2026-12-20T23:19:36.347Z",
+  "captureSha256": "beb4d9ae510dce6eef2a4c028bfc855a04d0de8ae01d434add94b5b937f59b3b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-31_page-2.pdf",
+  "pdfSha256": "beb4d9ae510dce6eef2a4c028bfc855a04d0de8ae01d434add94b5b937f59b3b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-31_page-2.txt",
+  "bodyTextSha256": "53918489c36b7a65c5d8ba8932b47b04c7103289651ca385c92de281263ef395",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

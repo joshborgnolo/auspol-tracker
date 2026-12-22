@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "AWB inquiry boosts Labor",
+  "published": "2006-02-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 499,
+  "docref": "news/10FC25E443D1CC68",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10FC25E443D1CC68",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10FC25E443D1CC68",
+  "retrievedAt": "2026-12-21T14:22:51.225Z",
+  "captureSha256": "55d7b2f223267a021b88669299a212909a90aab9fda31216aaf4ba83184c83c0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-02-14_page-1.pdf",
+  "pdfSha256": "55d7b2f223267a021b88669299a212909a90aab9fda31216aaf4ba83184c83c0",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-02-14_page-1.txt",
+  "bodyTextSha256": "3f991dfef4b2cb65567b0f3e5c2d4abf6d0ac1868559a6399c8703ef37163de7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

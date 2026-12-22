@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Poll setback for Coalition",
+  "published": "2000-09-12",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 336,
+  "docref": "news/0FC9F5F71AADE581",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5F71AADE581",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5F71AADE581",
+  "retrievedAt": "2026-12-21T10:00:43.211Z",
+  "captureSha256": "f793e319daade09360a724fc690abbdf2a25a9f4a93da43f9fa769323c619e16",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-09-12_page-4.pdf",
+  "pdfSha256": "f793e319daade09360a724fc690abbdf2a25a9f4a93da43f9fa769323c619e16",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-09-12_page-4.txt",
+  "bodyTextSha256": "8031645b3eb8b9fdb0d6b11375790522d9d5ccfe06ef36328327cff6c9ecf67c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

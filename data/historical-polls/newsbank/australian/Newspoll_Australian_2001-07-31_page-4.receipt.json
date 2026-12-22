@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition takes the lead",
+  "published": "2001-07-31",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 419,
+  "docref": "news/0FC5158DDFBB6ADE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5158DDFBB6ADE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5158DDFBB6ADE",
+  "retrievedAt": "2026-12-21T10:10:03.351Z",
+  "captureSha256": "093fb176accde422ce68cc9437745fe16ac1a5dc64b5155c226f0191a147dd31",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-31_page-4.pdf",
+  "pdfSha256": "093fb176accde422ce68cc9437745fe16ac1a5dc64b5155c226f0191a147dd31",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-31_page-4.txt",
+  "bodyTextSha256": "0079ad2594277f2a7669c6e9c91c56fcc64ccfda436a7751be1775b02d0c7565",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

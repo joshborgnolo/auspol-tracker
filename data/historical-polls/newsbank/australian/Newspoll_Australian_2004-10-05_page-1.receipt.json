@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP has fallen into `fatal zone'",
+  "published": "2004-10-05",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 607,
+  "docref": "news/10585C3160DC461B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10585C3160DC461B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10585C3160DC461B",
+  "retrievedAt": "2026-12-21T14:05:22.612Z",
+  "captureSha256": "166cedbc01018be2ebfd98181d460df35312247db8a919cc47a124da0bad14fb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-10-05_page-1.pdf",
+  "pdfSha256": "166cedbc01018be2ebfd98181d460df35312247db8a919cc47a124da0bad14fb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-10-05_page-1.txt",
+  "bodyTextSha256": "c6c94cfae72dd8010fdec155280a928ccc5be0f22279d5abb025b36cd65e8bd5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

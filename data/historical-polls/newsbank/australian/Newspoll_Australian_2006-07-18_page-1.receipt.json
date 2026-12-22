@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters tell PM to stay",
+  "published": "2006-07-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 689,
+  "docref": "news/112EEFB859C50008",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112EEFB859C50008",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112EEFB859C50008",
+  "retrievedAt": "2026-12-21T14:29:27.444Z",
+  "captureSha256": "98762fed3a14ead0986724547452af7c8781ff69dee33bd2ff6ab993b9011aa2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-18_page-1.pdf",
+  "pdfSha256": "98762fed3a14ead0986724547452af7c8781ff69dee33bd2ff6ab993b9011aa2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-18_page-1.txt",
+  "bodyTextSha256": "09b51ff715cd3872ede87089e41935661b6226ce48e1f3438d66351fbe64b61a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

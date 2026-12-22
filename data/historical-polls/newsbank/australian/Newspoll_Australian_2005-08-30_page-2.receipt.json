@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition rows put Labor in striking distance",
+  "published": "2005-08-30",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 493,
+  "docref": "news/10C4D405C1621488",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D405C1621488",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D405C1621488",
+  "retrievedAt": "2026-12-21T14:19:00.111Z",
+  "captureSha256": "7c9592499f11cba2062d200a465f4daeae5d927bb616fdb54f4e3a9c29d48be9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-30_page-2.pdf",
+  "pdfSha256": "7c9592499f11cba2062d200a465f4daeae5d927bb616fdb54f4e3a9c29d48be9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-30_page-2.txt",
+  "bodyTextSha256": "6c339067d35a110b8572145237baee97c1328eafafa2ab8d387a1899ba814817",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

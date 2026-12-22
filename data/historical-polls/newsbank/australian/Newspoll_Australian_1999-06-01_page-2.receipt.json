@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Democrats score 7pc",
+  "published": "1999-06-01",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 250,
+  "docref": "news/0FC9FA144603ACF6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA144603ACF6",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA144603ACF6",
+  "retrievedAt": "2026-12-21T05:31:07.371Z",
+  "captureSha256": "06c417edbd0c0623da779a3b55f9212e6b5d486eb6bc2bee6f6257e877562297",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-01_page-2.pdf",
+  "pdfSha256": "06c417edbd0c0623da779a3b55f9212e6b5d486eb6bc2bee6f6257e877562297",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-01_page-2.txt",
+  "bodyTextSha256": "da220c599af30100cc201612531e39e30a834f0217d58a974e593182206ef76f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

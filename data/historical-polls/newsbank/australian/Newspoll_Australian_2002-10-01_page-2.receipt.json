@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor regains ground at minor parties' expense",
+  "published": "2002-10-01",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 239,
+  "docref": "news/0FC4BD33CE04E8A2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD33CE04E8A2",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD33CE04E8A2",
+  "retrievedAt": "2026-12-21T10:23:18.947Z",
+  "captureSha256": "5e6825478f7a3d28bcd30175028279707f676bcc047c5bdcee4f5ede070b630e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-01_page-2.pdf",
+  "pdfSha256": "5e6825478f7a3d28bcd30175028279707f676bcc047c5bdcee4f5ede070b630e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-01_page-2.txt",
+  "bodyTextSha256": "d501fc3dc186a08e5a33bc1a766f02ef69ebc78ee3e138954e10474cee93aa5d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

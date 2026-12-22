@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Fears flatten budget bounce",
+  "published": "2008-05-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 722,
+  "docref": "news/120C62CD09A7CD40",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C62CD09A7CD40",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C62CD09A7CD40",
+  "retrievedAt": "2026-12-21T23:33:13.180Z",
+  "captureSha256": "3d46011602aea7fc7b0de002dffee5691fe90fa4a0ef55bbefcc9df53e081f2c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-20_page-1.pdf",
+  "pdfSha256": "3d46011602aea7fc7b0de002dffee5691fe90fa4a0ef55bbefcc9df53e081f2c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-20_page-1.txt",
+  "bodyTextSha256": "acf0abb1fe41979eb8fe1f328cb793ca6782dd7a9b61088c70ae8eb9b32a0b3a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

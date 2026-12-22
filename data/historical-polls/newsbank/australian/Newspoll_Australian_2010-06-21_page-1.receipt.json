@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Abbott narrows gap on Rudd",
+  "published": "2010-06-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN POLITICAL EDITOR",
+  "wordCount": 774,
+  "docref": "news/13078D296021EFD8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13078D296021EFD8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13078D296021EFD8",
+  "retrievedAt": "2026-12-22T03:30:09.434Z",
+  "captureSha256": "b3b23f9c9a8dcc961195a3921f4350538dfaaff7360544c68d1fd643ba8a1778",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-21_page-1.pdf",
+  "pdfSha256": "b3b23f9c9a8dcc961195a3921f4350538dfaaff7360544c68d1fd643ba8a1778",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-21_page-1.txt",
+  "bodyTextSha256": "22c41593c8407759cdf752398aaecfe311df66b006bdc571f56e46139ed638fe",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

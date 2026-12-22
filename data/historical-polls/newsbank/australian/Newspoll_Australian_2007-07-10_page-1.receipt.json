@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard checks Rudd's march - Labor holds election-winning lead but voters embrace indigenous plan",
+  "published": "2007-07-10",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 666,
+  "docref": "news/11A49686118E5AB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A49686118E5AB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A49686118E5AB0",
+  "retrievedAt": "2026-12-21T14:47:08.181Z",
+  "captureSha256": "3420f29fdcd20ee92a21c97ec63b6c9d0283d9f1244089b12e32d167862e4c8e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-10_page-1.pdf",
+  "pdfSha256": "3420f29fdcd20ee92a21c97ec63b6c9d0283d9f1244089b12e32d167862e4c8e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-10_page-1.txt",
+  "bodyTextSha256": "e67dc807fb3e9df0640eb798a9a98d697d7c2f83e8d2690d68b29160932b1dbd",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

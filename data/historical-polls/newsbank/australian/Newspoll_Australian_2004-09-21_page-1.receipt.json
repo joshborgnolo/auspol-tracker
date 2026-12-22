@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham in gear for run to victory",
+  "published": "2004-09-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 806,
+  "docref": "news/1053BE4D07807635",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053BE4D07807635",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053BE4D07807635",
+  "retrievedAt": "2026-12-21T14:04:42.723Z",
+  "captureSha256": "fd0666d3d7003810d4adbaee56d287091ec8f6061c4b641ac074e41457cb2570",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-21_page-1.pdf",
+  "pdfSha256": "fd0666d3d7003810d4adbaee56d287091ec8f6061c4b641ac074e41457cb2570",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-21_page-1.txt",
+  "bodyTextSha256": "d4ae412c1f09d013b26ba1931c119413f0c0ef8c7731925b1de0e9010942f2f2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

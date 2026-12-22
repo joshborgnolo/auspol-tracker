@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Nationals struggling but not with the voters",
+  "published": "2006-01-31",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 515,
+  "docref": "news/10F78C7E7542EEF8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F78C7E7542EEF8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F78C7E7542EEF8",
+  "retrievedAt": "2026-12-21T14:22:26.725Z",
+  "captureSha256": "4d1dcd6f05a63f163894a6a942d04af8896276f2b9ef8027a83e21fdcc5fe6a6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-31_page-2.pdf",
+  "pdfSha256": "4d1dcd6f05a63f163894a6a942d04af8896276f2b9ef8027a83e21fdcc5fe6a6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-31_page-2.txt",
+  "bodyTextSha256": "92a48d7f6b6b2c7c5541022ba0ac31fc644b7ffd766f0adb148662ece28578f3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

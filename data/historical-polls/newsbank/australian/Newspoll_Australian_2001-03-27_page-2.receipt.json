@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP maintains momentum",
+  "published": "2001-03-27",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 287,
+  "docref": "news/0FC514ABF60A11CA",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514ABF60A11CA",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514ABF60A11CA",
+  "retrievedAt": "2026-12-21T10:07:28.217Z",
+  "captureSha256": "7d1c23d39118c77f37c6a7510ccd27ce8fba8ce526226c4f1238f873772ae4d7",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-03-27_page-2.pdf",
+  "pdfSha256": "7d1c23d39118c77f37c6a7510ccd27ce8fba8ce526226c4f1238f873772ae4d7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-03-27_page-2.txt",
+  "bodyTextSha256": "88f7728099565aac98589d9ae6c4ac37085f26780d70433010c284e4f6005f8f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley narrows the gap on Howard",
+  "published": "2001-11-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 538,
+  "docref": "news/0FC5163ACC4C5806",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5163ACC4C5806",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5163ACC4C5806",
+  "retrievedAt": "2026-12-21T10:14:38.949Z",
+  "captureSha256": "43cafdfed2e22998949e98451056f149317b2aa18e8aba8b53400c61c3eb0eba",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-06_page-1.pdf",
+  "pdfSha256": "43cafdfed2e22998949e98451056f149317b2aa18e8aba8b53400c61c3eb0eba",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-06_page-1.txt",
+  "bodyTextSha256": "f7dcc35133ff0834397b6fe4247e9e9052e2a9f7bc2e294eacefab10aaac7977",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

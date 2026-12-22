@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Down to the wire: PM claws back lead",
+  "published": "1998-09-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 487,
+  "docref": "news/0FC9A860F791391C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A860F791391C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A860F791391C",
+  "retrievedAt": "2026-12-21T00:18:31.027Z",
+  "captureSha256": "7c569a69b38ae963f04d6759cdfe74eddb4870a695a420f5f03ef5d2fb583042",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-22_page-1.pdf",
+  "pdfSha256": "7c569a69b38ae963f04d6759cdfe74eddb4870a695a420f5f03ef5d2fb583042",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-22_page-1.txt",
+  "bodyTextSha256": "20a0005a6390b94d55ca6812433b0132e9561c9a0dd8fcc782a82b819e4e67f2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

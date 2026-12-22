@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Budget earns a record welcome",
+  "published": "2005-05-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 707,
+  "docref": "news/10A22F1ED12FA9FC",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A22F1ED12FA9FC",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A22F1ED12FA9FC",
+  "retrievedAt": "2026-12-21T23:28:49.747Z",
+  "captureSha256": "0563b9b8f87a40cbbde3af9429435651a3771b5ff608a05cbaf7d23e217259ca",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-17_page-1.pdf",
+  "pdfSha256": "0563b9b8f87a40cbbde3af9429435651a3771b5ff608a05cbaf7d23e217259ca",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-17_page-1.txt",
+  "bodyTextSha256": "ff9a4a56e86850428cef489c3245ae923851a15ac92b37fb779cc6404e997dcf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

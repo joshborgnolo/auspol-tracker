@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham dirt hits Labor in poll",
+  "published": "2005-09-27",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 599,
+  "docref": "news/10CE0DD90CD7C7E0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE0DD90CD7C7E0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE0DD90CD7C7E0",
+  "retrievedAt": "2026-12-21T14:19:31.210Z",
+  "captureSha256": "7666c2c69173904165a7583fe9dede22d3e0fea626bb6ff2e21ff0b26bd330f6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-27_page-1.pdf",
+  "pdfSha256": "7666c2c69173904165a7583fe9dede22d3e0fea626bb6ff2e21ff0b26bd330f6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-27_page-1.txt",
+  "bodyTextSha256": "f9cfa16f879603201354f4aca128b761b68cf1b5284c54633210340224a11a4a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Abbott keeps pulling back Labors lead",
+  "published": "2010-02-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN, SAMANTHA MAIDEN",
+  "wordCount": 510,
+  "docref": "news/12D9B66267180A98",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D9B66267180A98",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D9B66267180A98",
+  "retrievedAt": "2026-12-22T03:26:24.452Z",
+  "captureSha256": "8d0632eac8ca8179cd0889846e4ca26e4ea03ab0c235661b94d4504593ff7811",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-02_page-1.pdf",
+  "pdfSha256": "8d0632eac8ca8179cd0889846e4ca26e4ea03ab0c235661b94d4504593ff7811",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-02_page-1.txt",
+  "bodyTextSha256": "b40be594795cd01143a865c483f717c33e2243f221e08299f37f1aa78accaaf2",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

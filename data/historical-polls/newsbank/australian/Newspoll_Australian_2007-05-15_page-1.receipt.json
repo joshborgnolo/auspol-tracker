@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Most popular budget on record, but no bounce",
+  "published": "2007-05-15",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 735,
+  "docref": "news/11921FF069574080",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11921FF069574080",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11921FF069574080",
+  "retrievedAt": "2026-12-21T14:41:39.553Z",
+  "captureSha256": "7ad731e495552b1368d93f4aaeaa4792a83d3474771dd066627eb692e5e4f6da",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-15_page-1.pdf",
+  "pdfSha256": "7ad731e495552b1368d93f4aaeaa4792a83d3474771dd066627eb692e5e4f6da",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-15_page-1.txt",
+  "bodyTextSha256": "c33ad0f8a6cbc06a2df5c8b23dc6887aa66dbb7751ecf6376b5d669e47f0a029",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

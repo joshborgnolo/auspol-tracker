@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Poll backs PM's stand - The Tampa crisis: transfer to navy troop-carrier begins",
+  "published": "2001-09-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan, Megan Saunders",
+  "wordCount": 596,
+  "docref": "news/0FC515CC0021D347",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515CC0021D347",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515CC0021D347",
+  "retrievedAt": "2026-12-21T10:11:43.098Z",
+  "captureSha256": "6765a4ba02f3b44f5dae1ea7d222631d2b33bcbbfd8ceddb4f4bd0fa072f857b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-04_page-1.pdf",
+  "pdfSha256": "6765a4ba02f3b44f5dae1ea7d222631d2b33bcbbfd8ceddb4f4bd0fa072f857b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-04_page-1.txt",
+  "bodyTextSha256": "706949b33cc76376cda9ebe9b6c234fc1c64c02d8971b140079f8f9cba6722f3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

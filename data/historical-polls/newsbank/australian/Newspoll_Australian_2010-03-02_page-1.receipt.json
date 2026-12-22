@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Personal vote for Abbott now close to Rudd's",
+  "published": "2010-03-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 892,
+  "docref": "news/12E2F27820A427C8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E2F27820A427C8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E2F27820A427C8",
+  "retrievedAt": "2026-12-22T03:28:10.370Z",
+  "captureSha256": "d3aa24a3f478d6196788b61856b6d71be949bf6d075fe4ee80d9d210c47ac5cc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-02_page-1.pdf",
+  "pdfSha256": "d3aa24a3f478d6196788b61856b6d71be949bf6d075fe4ee80d9d210c47ac5cc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-02_page-1.txt",
+  "bodyTextSha256": "c62688f5572ef99608f21851859522b12bdabd8b28e21d3f0985f88ec272ace7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

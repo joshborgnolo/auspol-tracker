@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Iraq isn't shifting votes",
+  "published": "2004-05-07",
+  "source": "Australian, The (Australia)",
+  "page": "015",
+  "section": "Features",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 917,
+  "docref": "news/1026A27BEFF7BFC3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1026A27BEFF7BFC3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1026A27BEFF7BFC3",
+  "retrievedAt": "2026-12-21T13:54:53.153Z",
+  "captureSha256": "d50b7670cbb2dc7a372ad54c1b5be8cdeca203c5c6a1eb7b3536ce7ee4a8afba",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-07_page-15.pdf",
+  "pdfSha256": "d50b7670cbb2dc7a372ad54c1b5be8cdeca203c5c6a1eb7b3536ce7ee4a8afba",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-07_page-15.txt",
+  "bodyTextSha256": "12ac1ddfb4be55bb2e237e808705e6d60438a39fa09e70a777ccb97f27e9ba9e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "War talk boosts the Greens",
+  "published": "2002-09-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 347,
+  "docref": "news/0FC4BD1A4895929E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD1A4895929E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD1A4895929E",
+  "retrievedAt": "2026-12-21T10:22:54.839Z",
+  "captureSha256": "c44f2420c148398734d77087cb9b0241c2744949075a323821c0fd6bd1aeae2e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-17_page-1.pdf",
+  "pdfSha256": "c44f2420c148398734d77087cb9b0241c2744949075a323821c0fd6bd1aeae2e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-17_page-1.txt",
+  "bodyTextSha256": "6539b1cfb3e8c0a61cb84a5a953e6e832a174137e87d7b46a5701ca79ee6a432",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

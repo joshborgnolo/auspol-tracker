@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Two-thirds want tax cut",
+  "published": "2007-05-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political Editor; MATP",
+  "wordCount": 591,
+  "docref": "news/118D86A1841E7D38",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F118D86A1841E7D38",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F118D86A1841E7D38",
+  "retrievedAt": "2026-12-21T14:41:27.663Z",
+  "captureSha256": "51d1da09c19383fd5af7bdba961f64341a62c0a6c394c8bf15763103feec5198",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-01_page-1.pdf",
+  "pdfSha256": "51d1da09c19383fd5af7bdba961f64341a62c0a6c394c8bf15763103feec5198",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-01_page-1.txt",
+  "bodyTextSha256": "ddd994dfe42b7ccb3bc6d4c6f2e35ec083abf8209eef7bd046dfc5f6c74fb5aa",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition gets a break on Labor",
+  "published": "1999-07-06",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 493,
+  "docref": "news/0FC9FAA1997BEDB6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAA1997BEDB6",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAA1997BEDB6",
+  "retrievedAt": "2026-12-21T05:31:39.292Z",
+  "captureSha256": "4a1a379c1bee7bf1236a016099d366cdc801b607b39e64a995cb337278acf9e4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-06_page-4.pdf",
+  "pdfSha256": "4a1a379c1bee7bf1236a016099d366cdc801b607b39e64a995cb337278acf9e4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-06_page-4.txt",
+  "bodyTextSha256": "486c0ac550f86ceb2696ba72b59703822164be728fce8aab205c3fe788d193ee",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

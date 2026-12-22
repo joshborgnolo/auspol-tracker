@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor regains poll lead",
+  "published": "1998-02-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 256,
+  "docref": "news/0FC9A562290D643A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A562290D643A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A562290D643A",
+  "retrievedAt": "2026-12-20T23:15:51.588Z",
+  "captureSha256": "b3ad97c9e3d91833b0404e8f0d6406dc86a7883a5f1e8d5c6d354ce319945ac6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-17_page-2.pdf",
+  "pdfSha256": "b3ad97c9e3d91833b0404e8f0d6406dc86a7883a5f1e8d5c6d354ce319945ac6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-17_page-2.txt",
+  "bodyTextSha256": "8d106dd24a243abd81ee34cef3ff58b80e4393c5b23797c5374413bfdd772214",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

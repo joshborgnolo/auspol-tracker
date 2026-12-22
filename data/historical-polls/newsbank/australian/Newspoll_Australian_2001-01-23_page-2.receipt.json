@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Summer takes the heat off Howard",
+  "published": "2001-01-23",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 229,
+  "docref": "news/0FC5143466C30519",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5143466C30519",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5143466C30519",
+  "retrievedAt": "2026-12-21T10:04:18.408Z",
+  "captureSha256": "4bb7b7943a05a794ebadf80748dff72c1b58af020089f5aa6bf0bb7ca0045e77",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-01-23_page-2.pdf",
+  "pdfSha256": "4bb7b7943a05a794ebadf80748dff72c1b58af020089f5aa6bf0bb7ca0045e77",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-01-23_page-2.txt",
+  "bodyTextSha256": "20d208b252a6b3a526229851ebed3fc170f04a8b6ac337d9d8d97bf7fe9d1003",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

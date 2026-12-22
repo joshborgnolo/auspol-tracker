@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Bligh runs ahead of downturn - Labor leads in Newspoll but LNP is closing as Premier calls early election",
+  "published": "2009-02-24",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Sean Parnell, Queensland political reporter",
+  "wordCount": 931,
+  "docref": "news/1268A9798AB82BD0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1268A9798AB82BD0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1268A9798AB82BD0",
+  "retrievedAt": "2026-12-22T03:03:54.391Z",
+  "captureSha256": "810705508ce0e1fae22337cbc454fe5b68777aa03b59c08cf35dbe5d6044455d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-24_page-1.pdf",
+  "pdfSha256": "810705508ce0e1fae22337cbc454fe5b68777aa03b59c08cf35dbe5d6044455d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-24_page-1.txt",
+  "bodyTextSha256": "fea4dea4bc4b1a55f15cd640fef614fc74682c458f9af312829bc8ae22c1a957",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

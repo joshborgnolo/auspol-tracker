@@ -15,15 +15,16 @@ function receipts(dir) {
 }
 const files = receipts(root);
 assert(files.length > 0, "NewsBank receipts exist");
-const docrefs = new Set();
+const receiptIdentities = new Set();
 for (const file of files) {
   const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.equal(receipt.schema, 1, `${file}: schema`);
   assert(["newsbank-text-rendition", "newsbank-original-pdf"].includes(receipt.kind), `${file}: kind`);
   const originalPdf = receipt.kind === "newsbank-original-pdf";
   assert.match(receipt.docref, /^news\/[A-Z0-9]+$/, `${file}: document ref`);
-  assert(!docrefs.has(receipt.docref), `${file}: docref is unique`);
-  docrefs.add(receipt.docref);
+  const identity = `${receipt.kind}:${receipt.docref}`;
+  assert(!receiptIdentities.has(identity), `${file}: duplicate NewsBank document and rendition`);
+  receiptIdentities.add(identity);
   assert(receipt.title && receipt.published && receipt.source, `${file}: article metadata`);
   assert.equal(receipt.pdf, path.relative(process.cwd(), file.replace(/\.receipt\.json$/, ".pdf")), `${file}: colocated PDF`);
   assert.match(receipt.captureSha256, /^[0-9a-f]{64}$/, `${file}: captured response hash`);

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean rises from depths",
+  "published": "2003-07-08",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 519,
+  "docref": "news/0FC264889A3A41C0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC264889A3A41C0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC264889A3A41C0",
+  "retrievedAt": "2026-12-21T10:36:33.939Z",
+  "captureSha256": "3700e5f8698103e4162c9e2ab78af99f0acd00a1eeee190f0dd1463e68a84ec2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-08_page-1.pdf",
+  "pdfSha256": "3700e5f8698103e4162c9e2ab78af99f0acd00a1eeee190f0dd1463e68a84ec2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-08_page-1.txt",
+  "bodyTextSha256": "1febf9686157e13cbbf774891550b6f5a5ce7bde2c5a176846d3a2a058fc274f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

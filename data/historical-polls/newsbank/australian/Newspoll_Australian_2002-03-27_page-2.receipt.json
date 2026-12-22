@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Libs ahead of ALP, but scandals erode PM",
+  "published": "2002-03-27",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 296,
+  "docref": "news/0FC4BBEC736A34A1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBEC736A34A1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBEC736A34A1",
+  "retrievedAt": "2026-12-21T10:19:23.318Z",
+  "captureSha256": "67849978a00969f7e615adfb5a509c83d7d9c160c12264576970099405689c5d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-27_page-2.pdf",
+  "pdfSha256": "67849978a00969f7e615adfb5a509c83d7d9c160c12264576970099405689c5d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-27_page-2.txt",
+  "bodyTextSha256": "f757151059b00963b6e5d358459d28563f8b8cceb3cb5ea092069e6d7b7c0aaf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

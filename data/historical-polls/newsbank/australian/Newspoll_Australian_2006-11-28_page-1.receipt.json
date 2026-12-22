@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters dumping Beazley for Rudd",
+  "published": "2006-11-28",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political Editor; MATP",
+  "wordCount": 676,
+  "docref": "news/115AC2AE2B1A6898",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115AC2AE2B1A6898",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115AC2AE2B1A6898",
+  "retrievedAt": "2026-12-21T14:36:09.962Z",
+  "captureSha256": "7386b69662edca9998821cc5a591763c974682db5bd34f2d730285cc652d5c64",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-28_page-1.pdf",
+  "pdfSha256": "7386b69662edca9998821cc5a591763c974682db5bd34f2d730285cc652d5c64",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-28_page-1.txt",
+  "bodyTextSha256": "7cde00c0a0695f6d419d1a083fdf1d45c71ad13255dfddce818da1c424d4152f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

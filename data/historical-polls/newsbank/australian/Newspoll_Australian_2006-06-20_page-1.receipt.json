@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley's gamble puts Labor behind",
+  "published": "2006-06-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 606,
+  "docref": "news/1125AFBCCD728910",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1125AFBCCD728910",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1125AFBCCD728910",
+  "retrievedAt": "2026-12-21T14:28:56.285Z",
+  "captureSha256": "be0720d7b03e8089c019ac722c51a182c85f4344db519934088cf51e550bfe72",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-06-20_page-1.pdf",
+  "pdfSha256": "be0720d7b03e8089c019ac722c51a182c85f4344db519934088cf51e550bfe72",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-06-20_page-1.txt",
+  "bodyTextSha256": "7a220d65aa71a3decfd4db7e9363be92c5b7f7ae72dc132cb0c79cc0f76d3bfc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

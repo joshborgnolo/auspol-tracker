@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Most back Rudd's emissions scheme",
+  "published": "2008-09-09",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, David Uren",
+  "wordCount": 570,
+  "docref": "news/123150B1DF85ABF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123150B1DF85ABF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123150B1DF85ABF0",
+  "retrievedAt": "2026-12-22T02:59:44.096Z",
+  "captureSha256": "dcd59efbbda29c80cd1f4b8194ce90c9f252d1e0c2a2a269452e74d6ceeaac56",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-09_page-1.pdf",
+  "pdfSha256": "dcd59efbbda29c80cd1f4b8194ce90c9f252d1e0c2a2a269452e74d6ceeaac56",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-09_page-1.txt",
+  "bodyTextSha256": "cba0207e9f3fdbe523f9dc52fa43227f88643cf25a0311c665600c266deb487e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

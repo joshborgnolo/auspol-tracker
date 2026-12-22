@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Win for Rudd in battle of the trips",
+  "published": "2008-04-08",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Sid Maher",
+  "wordCount": 595,
+  "docref": "news/11FE8B77A854A178",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11FE8B77A854A178",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11FE8B77A854A178",
+  "retrievedAt": "2026-12-21T23:31:34.879Z",
+  "captureSha256": "ecbe3142635530960861f31ecb571bbc3c55e173ad379ca1d9efae050d065fae",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-08_page-1.pdf",
+  "pdfSha256": "ecbe3142635530960861f31ecb571bbc3c55e173ad379ca1d9efae050d065fae",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-08_page-1.txt",
+  "bodyTextSha256": "b6a5e360ecd907c4f6bf7a2c05a9dfaba35d0ad33cfdec3c54bb9924f9456531",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

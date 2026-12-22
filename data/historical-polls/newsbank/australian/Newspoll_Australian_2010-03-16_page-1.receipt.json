@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd hits new low with voters --- LABOR RETAINS LEAD BUT PRIME MINISTERS SATISFACTION WORST FOR THREE YEARS",
+  "published": "2010-03-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 889,
+  "docref": "news/12E78E7B51627468",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E78E7B51627468",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E78E7B51627468",
+  "retrievedAt": "2026-12-22T03:28:42.903Z",
+  "captureSha256": "39f22580d53b0cb31672eaf7591470ece08455286b7e1546ed1c518ec87f4fa3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-16_page-1.pdf",
+  "pdfSha256": "39f22580d53b0cb31672eaf7591470ece08455286b7e1546ed1c518ec87f4fa3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-16_page-1.txt",
+  "bodyTextSha256": "2593eec4c4c38f3a9178fc3f28af574afa1275af8e0a2f5a57bf59591d02fc37",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Costello can't save Coalition - Rudd's Labor retains election-winning lead",
+  "published": "2007-07-24",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 868,
+  "docref": "news/11A933D4F34E00B0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A933D4F34E00B0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A933D4F34E00B0",
+  "retrievedAt": "2026-12-21T14:47:32.118Z",
+  "captureSha256": "153f6755fec15aa9e8e49896664121c2c227298db067699857a2358974b4d3de",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-24_page-1.pdf",
+  "pdfSha256": "153f6755fec15aa9e8e49896664121c2c227298db067699857a2358974b4d3de",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-24_page-1.txt",
+  "bodyTextSha256": "9baa74d8447b1b54ff4d8cf4466878e4eba12588e4806aa7f2e65e4ddab041e1",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

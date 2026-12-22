@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham strong enough to win election",
+  "published": "2004-02-10",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 373,
+  "docref": "news/100FA9A72C2CD203",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100FA9A72C2CD203",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100FA9A72C2CD203",
+  "retrievedAt": "2026-12-21T13:51:48.610Z",
+  "captureSha256": "ec50c9b0a7e66a6c477e05355b8ac8e3a2b948731350a4bc33fb723e5ca6ef83",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-10_page-1.pdf",
+  "pdfSha256": "ec50c9b0a7e66a6c477e05355b8ac8e3a2b948731350a4bc33fb723e5ca6ef83",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-10_page-1.txt",
+  "bodyTextSha256": "d423871e509627e05a1274e6243c3602310a68a21b713d11ee122f26fec24023",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

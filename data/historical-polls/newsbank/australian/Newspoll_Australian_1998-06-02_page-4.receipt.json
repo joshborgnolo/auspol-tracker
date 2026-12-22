@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Taxing time for Coalition",
+  "published": "1998-06-02",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 272,
+  "docref": "news/0FC9A6BBCE595AA9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6BBCE595AA9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6BBCE595AA9",
+  "retrievedAt": "2026-12-20T23:29:13.522Z",
+  "captureSha256": "6c6f72926c13cf9fa47ea4ebab28776b21a3aa859053af8853bacf5415a1b180",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-02_page-4.pdf",
+  "pdfSha256": "6c6f72926c13cf9fa47ea4ebab28776b21a3aa859053af8853bacf5415a1b180",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-02_page-4.txt",
+  "bodyTextSha256": "46a9a0ad52e8ecd95609c6888aa42e7f57b22610e4ee583e4f9b672797e97578",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

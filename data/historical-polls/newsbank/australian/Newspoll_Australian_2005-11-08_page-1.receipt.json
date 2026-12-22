@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM's support lowest in 4 years - Howard satisfaction hit by IR, terror laws",
+  "published": "2005-11-08",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 585,
+  "docref": "news/10DBD785A2829840",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10DBD785A2829840",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10DBD785A2829840",
+  "retrievedAt": "2026-12-21T14:20:26.750Z",
+  "captureSha256": "f77e046f294556294047623007d3c18f4688e079d731ca6a2d490dd41902820c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-08_page-1.pdf",
+  "pdfSha256": "f77e046f294556294047623007d3c18f4688e079d731ca6a2d490dd41902820c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-08_page-1.txt",
+  "bodyTextSha256": "f45378c5b41a80df1ab605ab2cce0c0d4e76921dde24f649e7dabba49b925f6c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

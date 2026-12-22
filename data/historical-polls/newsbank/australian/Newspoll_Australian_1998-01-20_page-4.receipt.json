@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Parties stay neck and neck",
+  "published": "1998-01-20",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 414,
+  "docref": "news/0FC9A5122B760E7F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5122B760E7F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5122B760E7F",
+  "retrievedAt": "2026-12-20T23:16:16.895Z",
+  "captureSha256": "d19ca3799ae371594032b20a4f58312986f68c99f77326746d6470f522648688",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-01-20_page-4.pdf",
+  "pdfSha256": "d19ca3799ae371594032b20a4f58312986f68c99f77326746d6470f522648688",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-01-20_page-4.txt",
+  "bodyTextSha256": "d374fc2c662dad0e0a1830f342866eb2dd86a188b992307078eb19cfd79bb6d5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

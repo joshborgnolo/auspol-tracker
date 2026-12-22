@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Push for Pauline boosts Labor",
+  "published": "1998-06-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 438,
+  "docref": "news/0FC9A71B2EA5E696",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A71B2EA5E696",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A71B2EA5E696",
+  "retrievedAt": "2026-12-20T23:30:05.084Z",
+  "captureSha256": "c10e47dbacca49d75e13af2841919eed085e545583957ebe76cfafc71c9a62b4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-30_page-1.pdf",
+  "pdfSha256": "c10e47dbacca49d75e13af2841919eed085e545583957ebe76cfafc71c9a62b4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-30_page-1.txt",
+  "bodyTextSha256": "5d0fdce9624c20156e971f5820ba5a1cd4dc52d02860a4a96d4a5caa57749a75",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

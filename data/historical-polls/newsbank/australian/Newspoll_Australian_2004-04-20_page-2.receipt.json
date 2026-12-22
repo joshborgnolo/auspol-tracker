@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham consolidates Labor edge",
+  "published": "2004-04-20",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 268,
+  "docref": "news/1020FE222F597705",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1020FE222F597705",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1020FE222F597705",
+  "retrievedAt": "2026-12-21T13:54:28.165Z",
+  "captureSha256": "8ee01c6d0cdd23b69de98c9e5ddcce6088a312457bfad42deb288ae7e5002f7a",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-20_page-2.pdf",
+  "pdfSha256": "8ee01c6d0cdd23b69de98c9e5ddcce6088a312457bfad42deb288ae7e5002f7a",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-20_page-2.txt",
+  "bodyTextSha256": "cc7823d16b376c2a35e36b3de920f410dbe4409bcb4d3bb442df3d419141e078",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

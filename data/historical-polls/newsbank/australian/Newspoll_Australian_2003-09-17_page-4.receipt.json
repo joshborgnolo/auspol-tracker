@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Our truth hurts Labor leader",
+  "published": "2003-09-17",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Steve Lewis; MATP",
+  "wordCount": 325,
+  "docref": "news/0FDAC58E8C5E5540",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDAC58E8C5E5540",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDAC58E8C5E5540",
+  "retrievedAt": "2026-12-21T10:38:32.263Z",
+  "captureSha256": "3f6b69051c9025fdb8d4ad9c0d1b5a72ffa6defe52b83e278bcb181d1da0cb4e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-17_page-4.pdf",
+  "pdfSha256": "3f6b69051c9025fdb8d4ad9c0d1b5a72ffa6defe52b83e278bcb181d1da0cb4e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-17_page-4.txt",
+  "bodyTextSha256": "e9beb90a6394d3b5ef6df58a94c2fd099e49e60fc9d215a2feaa8310333fc7fb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Public supports Patrick",
+  "published": "1998-04-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 368,
+  "docref": "news/0FC9A63513C72717",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A63513C72717",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A63513C72717",
+  "retrievedAt": "2026-12-20T23:28:07.013Z",
+  "captureSha256": "b82233e6d88f41f2a545ca360db230b5bb529979329404321facc6289ecdce38",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-04-21_page-1.pdf",
+  "pdfSha256": "b82233e6d88f41f2a545ca360db230b5bb529979329404321facc6289ecdce38",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-04-21_page-1.txt",
+  "bodyTextSha256": "78e3a1c8a6aa6d88bb2cb05fd12fc25b786f6d571d65e38a79e620dfb7032a63",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

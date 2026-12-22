@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard slips but Crean stalled",
+  "published": "2003-01-21",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Mike Steketee * National affairs editor",
+  "wordCount": 335,
+  "docref": "news/0FC31325D67CD1BD",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31325D67CD1BD",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31325D67CD1BD",
+  "retrievedAt": "2026-12-21T10:28:04.494Z",
+  "captureSha256": "ba69edc3677b311791da2fa044cd3706e897b7ac304a41ab94a4f230e9e225ab",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-01-21_page-2.pdf",
+  "pdfSha256": "ba69edc3677b311791da2fa044cd3706e897b7ac304a41ab94a4f230e9e225ab",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-01-21_page-2.txt",
+  "bodyTextSha256": "f907c96c4bef3ff07a9ec34b7e2b71196185a28c19ae873dce3aad27a7ca4e89",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

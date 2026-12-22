@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley takes lead over PM",
+  "published": "2000-06-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 328,
+  "docref": "news/0FC9F55B792E762C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F55B792E762C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F55B792E762C",
+  "retrievedAt": "2026-12-21T09:58:19.679Z",
+  "captureSha256": "a971e631edf3b3f92e7e3c244a519cf556f3a3a066be690cec1c60773ceae60a",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-06-20_page-1.pdf",
+  "pdfSha256": "a971e631edf3b3f92e7e3c244a519cf556f3a3a066be690cec1c60773ceae60a",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-06-20_page-1.txt",
+  "bodyTextSha256": "f0d830860269211cbe4e6a2ff391326216cc707712068c25158f10f4dd68f421",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

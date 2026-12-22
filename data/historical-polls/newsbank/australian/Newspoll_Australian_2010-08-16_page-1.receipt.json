@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor clings to narrow margin --- ELECTION 2010",
+  "published": "2010-08-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 707,
+  "docref": "news/131A017E223CD8C8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131A017E223CD8C8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131A017E223CD8C8",
+  "retrievedAt": "2026-12-22T03:32:07.851Z",
+  "captureSha256": "d804695f98861047cf10230c834948de73579011081eb7b8881096c11f1bbd12",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-16_page-1.pdf",
+  "pdfSha256": "d804695f98861047cf10230c834948de73579011081eb7b8881096c11f1bbd12",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-16_page-1.txt",
+  "bodyTextSha256": "f49274b6ae53dfd3999c1f2c9d5d4bbe4cd9b179c6a4c89380d2b86c99d1edb6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

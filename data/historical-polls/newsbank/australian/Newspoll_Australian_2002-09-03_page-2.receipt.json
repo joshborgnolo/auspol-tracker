@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Greens relish Democrat carcass",
+  "published": "2002-09-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 395,
+  "docref": "news/0FC4BD02D1D02046",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD02D1D02046",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD02D1D02046",
+  "retrievedAt": "2026-12-21T10:22:35.529Z",
+  "captureSha256": "a488e53bd41956c1ad731fcad05c583a54f028f01f6f10eab3b7b46131333a89",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-03_page-2.pdf",
+  "pdfSha256": "a488e53bd41956c1ad731fcad05c583a54f028f01f6f10eab3b7b46131333a89",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-03_page-2.txt",
+  "bodyTextSha256": "e54046718aa5f454dae8960bcd02e902e95df8a9c885e5041b29f10210e2cf32",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

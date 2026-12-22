@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Fuel prices put ALP in poll position",
+  "published": "2000-10-10",
+  "source": "Australian, The (Australia)",
+  "page": "2",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 195,
+  "docref": "news/19B48E8AF727CBF8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E8AF727CBF8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E8AF727CBF8",
+  "retrievedAt": "2026-12-21T10:01:55.220Z",
+  "captureSha256": "c55210948a03b0b80e8fbea7a9124f6b13f9395b34e74dcfb91afbc4deac5ce0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-10_page-2.pdf",
+  "pdfSha256": "c55210948a03b0b80e8fbea7a9124f6b13f9395b34e74dcfb91afbc4deac5ce0",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-10_page-2.txt",
+  "bodyTextSha256": "cbfaa141d4ebd7b48f2f6111b90676efa78c677d96c499c95687be031e346ea0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

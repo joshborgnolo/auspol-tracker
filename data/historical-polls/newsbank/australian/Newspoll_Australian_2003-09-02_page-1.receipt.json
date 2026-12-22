@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard takes a poll hit but Crean fails to land a punch",
+  "published": "2003-09-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 471,
+  "docref": "news/0FD4DACC4E82A1C1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD4DACC4E82A1C1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD4DACC4E82A1C1",
+  "retrievedAt": "2026-12-21T10:38:01.054Z",
+  "captureSha256": "f6d61c4e589eefb0074e34c6cf89da9a9fe34416e104ca92c94145298d0a587d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-02_page-1.pdf",
+  "pdfSha256": "f6d61c4e589eefb0074e34c6cf89da9a9fe34416e104ca92c94145298d0a587d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-02_page-1.txt",
+  "bodyTextSha256": "bf25ea8a41e463d8b3700d0388b4c9df31b77346200c6d1d7fca54a020d8df04",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

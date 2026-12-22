@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Handouts see voters swing to Coalition",
+  "published": "2001-05-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson, Sid Marris",
+  "wordCount": 461,
+  "docref": "news/0FC51510A8069308",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51510A8069308",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51510A8069308",
+  "retrievedAt": "2026-12-21T10:08:33.343Z",
+  "captureSha256": "05ee93690375f4bcd52c454b4e22cc7467e6b27aa741b2983e9102601b7647cb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-22_page-1.pdf",
+  "pdfSha256": "05ee93690375f4bcd52c454b4e22cc7467e6b27aa741b2983e9102601b7647cb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-22_page-1.txt",
+  "bodyTextSha256": "7f993f08b02749a5c0ec0a72e187897919bd1b25c7eea3f86e362e1d1859030d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

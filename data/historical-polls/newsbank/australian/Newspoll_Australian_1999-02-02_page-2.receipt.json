@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition solid as Labor lifts",
+  "published": "1999-02-02",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "SID MARRIS; MATP",
+  "wordCount": 282,
+  "docref": "news/0FC9F804FB4FDE4B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F804FB4FDE4B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F804FB4FDE4B",
+  "retrievedAt": "2026-12-21T00:29:21.930Z",
+  "captureSha256": "86ffa6a280fd6c48cef99a791342659224429276bf9219f611eec984b10e0a4b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-02_page-2.pdf",
+  "pdfSha256": "86ffa6a280fd6c48cef99a791342659224429276bf9219f611eec984b10e0a4b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-02_page-2.txt",
+  "bodyTextSha256": "0059d9f818c81247b8f609a4ea07b956cc8709f13327ca9e3a81154522af96d4",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

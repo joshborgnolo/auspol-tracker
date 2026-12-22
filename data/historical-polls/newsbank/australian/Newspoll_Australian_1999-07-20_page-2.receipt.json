@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP claws back Howard's lead",
+  "published": "1999-07-20",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "SID MARRIS",
+  "wordCount": 313,
+  "docref": "news/0FC9FAD497F26256",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAD497F26256",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAD497F26256",
+  "retrievedAt": "2026-12-21T05:31:53.374Z",
+  "captureSha256": "5674cf10f2a711b699451301e626e589fc198626e2a3526493287ca18c1c6c1c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-20_page-2.pdf",
+  "pdfSha256": "5674cf10f2a711b699451301e626e589fc198626e2a3526493287ca18c1c6c1c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-20_page-2.txt",
+  "bodyTextSha256": "976c02405664dc38ad6e3c424abbb00c487933a2e9fb7fcdc4cce515d603b967",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

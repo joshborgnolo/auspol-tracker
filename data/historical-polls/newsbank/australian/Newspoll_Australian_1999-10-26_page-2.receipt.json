@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor moves into the lead",
+  "published": "1999-10-26",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 510,
+  "docref": "news/0FC9FE0BE9B2E6D0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE0BE9B2E6D0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE0BE9B2E6D0",
+  "retrievedAt": "2026-12-21T05:36:34.197Z",
+  "captureSha256": "4f187be13b13729677eaadcfd103e0bf1224a37dbacdd7624512696a98b16d55",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-10-26_page-2.pdf",
+  "pdfSha256": "4f187be13b13729677eaadcfd103e0bf1224a37dbacdd7624512696a98b16d55",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-10-26_page-2.txt",
+  "bodyTextSha256": "b5e0550320d7b7dad441c5a4dd2b1b4673d28d6dabfa00a4e55a18760a09e322",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

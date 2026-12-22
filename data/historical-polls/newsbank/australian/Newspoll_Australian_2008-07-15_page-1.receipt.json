@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd's support remains solid",
+  "published": "2008-07-15",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 603,
+  "docref": "news/121ED7D50E3AF990",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121ED7D50E3AF990",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121ED7D50E3AF990",
+  "retrievedAt": "2026-12-22T02:51:39.658Z",
+  "captureSha256": "c8de4cbdcc4dc05b6272b3cbe90a67b4f41ef31adab368cf928af459efa1e301",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-07-15_page-1.pdf",
+  "pdfSha256": "c8de4cbdcc4dc05b6272b3cbe90a67b4f41ef31adab368cf928af459efa1e301",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-07-15_page-1.txt",
+  "bodyTextSha256": "682ee39fcc0a40e4b8577e9e43f03e1571a48764b7a2a85a0f391f5307f25d07",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

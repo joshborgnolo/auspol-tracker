@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Battlers turning to PM's war",
+  "published": "2003-02-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 650,
+  "docref": "news/0FC3133BC5368E54",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3133BC5368E54",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3133BC5368E54",
+  "retrievedAt": "2026-12-21T10:28:17.045Z",
+  "captureSha256": "69cb7f8bc4bac33a29a6d4eb2be59ce8650d4858cf11a0440b08a7e6591ca1d4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-04_page-1.pdf",
+  "pdfSha256": "69cb7f8bc4bac33a29a6d4eb2be59ce8650d4858cf11a0440b08a7e6591ca1d4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-04_page-1.txt",
+  "bodyTextSha256": "033b50d8f3b25283f0df01ebd568bea911180144d9ef3c7b4dfad544f6ce2cec",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

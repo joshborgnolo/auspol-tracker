@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "IR, terror turn voters to Labor",
+  "published": "2005-10-25",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis; MATP",
+  "wordCount": 549,
+  "docref": "news/10D73FF05B241EC0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D73FF05B241EC0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D73FF05B241EC0",
+  "retrievedAt": "2026-12-21T14:20:01.977Z",
+  "captureSha256": "aeeb3aac2ed384739d1843593b5055328a397da57d44142e25933c6df6a35786",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-25_page-1.pdf",
+  "pdfSha256": "aeeb3aac2ed384739d1843593b5055328a397da57d44142e25933c6df6a35786",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-25_page-1.txt",
+  "bodyTextSha256": "732ffdfda755bdc9326939e0f531bda5bd8db642f780a73b0d7502399da5858e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

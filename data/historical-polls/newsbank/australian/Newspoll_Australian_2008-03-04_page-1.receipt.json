@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Nelson and Coalition at all-time low",
+  "published": "2008-03-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 730,
+  "docref": "news/11F3042B69103118",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F3042B69103118",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F3042B69103118",
+  "retrievedAt": "2026-12-21T23:30:27.502Z",
+  "captureSha256": "939410f75e50a473ff31a6b0b59056d37b2035cd23ce405872cb664585bf70d9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-04_page-1.pdf",
+  "pdfSha256": "939410f75e50a473ff31a6b0b59056d37b2035cd23ce405872cb664585bf70d9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-04_page-1.txt",
+  "bodyTextSha256": "7319e894fb6cd087b76189693f52b8ac607b96181a20331873f5e13c31677bdc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

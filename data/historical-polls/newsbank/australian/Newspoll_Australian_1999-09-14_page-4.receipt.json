@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Support for peacekeepers / East Timor: hope dawns",
+  "published": "1999-09-14",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "World",
+  "edition": "1",
+  "author": "IAN HENDERSON DAVID NASON",
+  "wordCount": 432,
+  "docref": "news/0FC9FBC57128DDBC",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FBC57128DDBC",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FBC57128DDBC",
+  "retrievedAt": "2026-12-21T05:32:50.216Z",
+  "captureSha256": "78e8dcea82f9c3cd6d4ec797a2f33af2dcc8922385bb599aa785f4bd9a161b8e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-14_page-4.pdf",
+  "pdfSha256": "78e8dcea82f9c3cd6d4ec797a2f33af2dcc8922385bb599aa785f4bd9a161b8e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-14_page-4.txt",
+  "bodyTextSha256": "9076f64cf0f3ec439afce58f394a046467fa41fc540faa3a54ddebc208b94b92",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

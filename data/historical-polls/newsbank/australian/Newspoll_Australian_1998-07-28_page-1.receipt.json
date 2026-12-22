@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard in Beazley's wake",
+  "published": "1998-07-28",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 408,
+  "docref": "news/0FC9A7736E0B1BFF",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7736E0B1BFF",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7736E0B1BFF",
+  "retrievedAt": "2026-12-20T23:31:09.326Z",
+  "captureSha256": "13086be56df207e6334d791491803cb0f42c87002026b9849cae1bdc901a0815",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-28_page-1.pdf",
+  "pdfSha256": "13086be56df207e6334d791491803cb0f42c87002026b9849cae1bdc901a0815",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-28_page-1.txt",
+  "bodyTextSha256": "1362654788ad469d9fc83e4b5526c2f5443a4f055c104c86d6860874cc85b443",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

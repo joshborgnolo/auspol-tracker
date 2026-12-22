@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor solid but budget backlash trims Rudd lead",
+  "published": "2009-05-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 741,
+  "docref": "news/12845E878F3EADF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12845E878F3EADF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12845E878F3EADF0",
+  "retrievedAt": "2026-12-22T03:08:30.444Z",
+  "captureSha256": "25c2775c0762d253bf9671e1b9d95086df9f565ccacebdcbcaf8eb2df043defc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-19_page-1.pdf",
+  "pdfSha256": "25c2775c0762d253bf9671e1b9d95086df9f565ccacebdcbcaf8eb2df043defc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-19_page-1.txt",
+  "bodyTextSha256": "89f7712f176d200fe43a9a168d360f0cb95fcde34cb1e88fcb9d325683fd9559",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

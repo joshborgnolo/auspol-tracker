@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition widens its election lead",
+  "published": "1998-10-21",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 350,
+  "docref": "news/0FC9A8E10CA93FD4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8E10CA93FD4",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8E10CA93FD4",
+  "retrievedAt": "2026-12-21T00:27:26.147Z",
+  "captureSha256": "5c24af36ca2d67bb50b86ba7f667cc08fcfa1fc6ec3c23a3eeaf0a8b35b6f05b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-21_page-4.pdf",
+  "pdfSha256": "5c24af36ca2d67bb50b86ba7f667cc08fcfa1fc6ec3c23a3eeaf0a8b35b6f05b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-21_page-4.txt",
+  "bodyTextSha256": "25396d4eeaae9f5eadd87bbd963335a61036a5d760eabe2b40fe13f1c12341ca",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

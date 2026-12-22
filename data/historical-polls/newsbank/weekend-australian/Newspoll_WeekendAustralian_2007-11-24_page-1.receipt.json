@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd faces late Howard surge - Tight contest as Western Australia leads last-minute swing back to Coalition",
+  "published": "2007-11-24",
+  "source": "Weekend Australian (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 931,
+  "docref": "news/11D1BDD220C57EF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1BDD220C57EF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1BDD220C57EF0",
+  "retrievedAt": "2026-12-21T14:53:54.496Z",
+  "captureSha256": "c78279870135f713ed6ece083f256f17d35b52ed2766bc1c9feca05a7b3e3997",
+  "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-11-24_page-1.pdf",
+  "pdfSha256": "c78279870135f713ed6ece083f256f17d35b52ed2766bc1c9feca05a7b3e3997",
+  "bodyTextFile": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-11-24_page-1.txt",
+  "bodyTextSha256": "75473ef64d0081240253a2a3d37ba011698e38a6f339ba52d0444d126905308b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

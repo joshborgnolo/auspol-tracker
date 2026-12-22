@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard humbled in polls as world leaders fly in for APEC summit - Rudd opens up crushing lead",
+  "published": "2007-09-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 973,
+  "docref": "news/11B70EC2C9588848",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B70EC2C9588848",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B70EC2C9588848",
+  "retrievedAt": "2026-12-21T14:48:13.304Z",
+  "captureSha256": "b96ecc9d689a90984f5e31c26e2d8f354fe0d774064072ca67506bd0e1b11535",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-04_page-1.pdf",
+  "pdfSha256": "b96ecc9d689a90984f5e31c26e2d8f354fe0d774064072ca67506bd0e1b11535",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-04_page-1.txt",
+  "bodyTextSha256": "bf5ab1659dd4e9423610e4789a691b8c43adfb5696a59791420f6e64ea3937d9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor in position to win next poll",
+  "published": "2003-10-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 552,
+  "docref": "news/0FE500895E05B44F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE500895E05B44F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE500895E05B44F",
+  "retrievedAt": "2026-12-21T10:39:05.591Z",
+  "captureSha256": "f533d3b8abdcb73975dfc9e5f279fcbfc956b6d561013a1d356b1036000e4a37",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-10-21_page-1.pdf",
+  "pdfSha256": "f533d3b8abdcb73975dfc9e5f279fcbfc956b6d561013a1d356b1036000e4a37",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-10-21_page-1.txt",
+  "bodyTextSha256": "186dab741437a2799e30eaa8f66087f49710ae05dd835ef87c1fa851cfec3578",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

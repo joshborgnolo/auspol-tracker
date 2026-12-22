@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Newspoll boost for Coalition as Costello departure paves way for reshuffle -- Turnbull rebounds as rival quits",
+  "published": "2009-06-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 1047,
+  "docref": "news/128D996DA927E380",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F128D996DA927E380",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F128D996DA927E380",
+  "retrievedAt": "2026-12-22T03:10:03.180Z",
+  "captureSha256": "ec97eccd19e501e5d17f2e2a0d942355db22fc1de2d3eda38384a89bcbb2bc1f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-16_page-1.pdf",
+  "pdfSha256": "ec97eccd19e501e5d17f2e2a0d942355db22fc1de2d3eda38384a89bcbb2bc1f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-16_page-1.txt",
+  "bodyTextSha256": "00ee71a8013f3dce83c1be9bbed70e9a3018ad020480fc36e3c8abe6d83c33fb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

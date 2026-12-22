@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM back from workplace loss",
+  "published": "2005-12-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 473,
+  "docref": "news/10E9B1545336CAF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9B1545336CAF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9B1545336CAF0",
+  "retrievedAt": "2026-12-21T14:21:24.899Z",
+  "captureSha256": "d8ca7a2980c4719c3df651f028f138ade2716941db5d28ab06dbb82bd89e009d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-20_page-1.pdf",
+  "pdfSha256": "d8ca7a2980c4719c3df651f028f138ade2716941db5d28ab06dbb82bd89e009d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-20_page-1.txt",
+  "bodyTextSha256": "4560bd13cb0b12414c5fd24d21b336ce83670461be7cbb0f370166f97ef0e63d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

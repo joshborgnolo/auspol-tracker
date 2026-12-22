@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley reels in Howard's poll lead",
+  "published": "1999-12-21",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 300,
+  "docref": "news/0FC9FF0D5865EC42",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FF0D5865EC42",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FF0D5865EC42",
+  "retrievedAt": "2026-12-21T05:37:53.129Z",
+  "captureSha256": "9896566d991eeb46f4b195520d74dbef06e1c870b7115b664248b49106160cf9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-21_page-2.pdf",
+  "pdfSha256": "9896566d991eeb46f4b195520d74dbef06e1c870b7115b664248b49106160cf9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-21_page-2.txt",
+  "bodyTextSha256": "b7265066a4e7f8a6e6060ccbbb8a7ff92952b95d81b2c706767e229e0145b517",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Hanson's vote surges nationally / ONE NATION'S REVOLUTION",
+  "published": "1998-06-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 704,
+  "docref": "news/0FC9A6EA087A09E7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6EA087A09E7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6EA087A09E7",
+  "retrievedAt": "2026-12-20T23:29:34.851Z",
+  "captureSha256": "d2b8fc37333549497b24f4658efa33a7716e633cfdcafe847c6356815d02e590",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-16_page-1.pdf",
+  "pdfSha256": "d2b8fc37333549497b24f4658efa33a7716e633cfdcafe847c6356815d02e590",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-16_page-1.txt",
+  "bodyTextSha256": "1eeeb484072f43238aeb31785af8bd2d661905f8a6b6afca7bb53765865d84bc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

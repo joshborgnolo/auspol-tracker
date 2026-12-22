@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard's final pitch to families - Rates hike dents PM's polling",
+  "published": "2007-11-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Matthew Franklin",
+  "wordCount": 1119,
+  "docref": "news/11CDC60D42BE4540",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CDC60D42BE4540",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CDC60D42BE4540",
+  "retrievedAt": "2026-12-21T14:52:17.364Z",
+  "captureSha256": "b48ee5e96e763ebbfa881a41f21a87f4ec8df3351ff9375c963a40074c19d2d9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-12_page-1.pdf",
+  "pdfSha256": "b48ee5e96e763ebbfa881a41f21a87f4ec8df3351ff9375c963a40074c19d2d9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-12_page-1.txt",
+  "bodyTextSha256": "b0fd50ee299a900d03930732fdf337e57748fd8747d06817285a2a0b720f329b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

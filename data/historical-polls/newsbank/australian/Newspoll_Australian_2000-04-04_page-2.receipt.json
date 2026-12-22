@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's go on seesaw",
+  "published": "2000-04-04",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 222,
+  "docref": "news/0FC8083F5905359D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC8083F5905359D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC8083F5905359D",
+  "retrievedAt": "2026-12-21T09:56:22.641Z",
+  "captureSha256": "453c7bb5c72b8771c43e574f4b5ed4f3a399ba7a3a3dc81aa51b04e39d07d15e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-04_page-2.pdf",
+  "pdfSha256": "453c7bb5c72b8771c43e574f4b5ed4f3a399ba7a3a3dc81aa51b04e39d07d15e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-04_page-2.txt",
+  "bodyTextSha256": "07f32e77b6d52c062346dddac51ba2853246eb8fa52a3aa5ea7b52e094cc81d3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

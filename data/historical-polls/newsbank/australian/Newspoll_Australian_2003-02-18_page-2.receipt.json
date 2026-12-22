@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "War damage gives Crean a dead cat bounce",
+  "published": "2003-02-18",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter",
+  "wordCount": 269,
+  "docref": "news/0FC3135355610BF9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3135355610BF9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3135355610BF9",
+  "retrievedAt": "2026-12-21T10:28:59.936Z",
+  "captureSha256": "29fe9b2bf59605951402dfa7add785ab9d96fde4aaf832e244d7555443a714c6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-18_page-2.pdf",
+  "pdfSha256": "29fe9b2bf59605951402dfa7add785ab9d96fde4aaf832e244d7555443a714c6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-18_page-2.txt",
+  "bodyTextSha256": "107183a565e6d1793e5de20c923b52786a11da6959bce7a0b0e642a0db72f272",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

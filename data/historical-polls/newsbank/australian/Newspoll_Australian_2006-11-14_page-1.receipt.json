@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Scandals leave Howard unscathed by rising interest rates - State sleaze hits Beazley",
+  "published": "2006-11-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 684,
+  "docref": "news/115625E5F3B15278",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115625E5F3B15278",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115625E5F3B15278",
+  "retrievedAt": "2026-12-21T14:35:33.551Z",
+  "captureSha256": "069639807d7cd12ce9e24c914d557f0fa501c4636a2ba69c6072482f437f1493",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-14_page-1.pdf",
+  "pdfSha256": "069639807d7cd12ce9e24c914d557f0fa501c4636a2ba69c6072482f437f1493",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-14_page-1.txt",
+  "bodyTextSha256": "e71b54fdfe1fa45ddf2c855c5a17dd93de02a454500e205731070b6c7f298e8d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

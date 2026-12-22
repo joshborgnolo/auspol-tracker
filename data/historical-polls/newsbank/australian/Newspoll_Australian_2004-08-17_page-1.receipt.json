@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham trades off FTA for poll-leading boost",
+  "published": "2004-08-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 512,
+  "docref": "news/1048354ECD4C355C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1048354ECD4C355C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1048354ECD4C355C",
+  "retrievedAt": "2026-12-21T13:57:24.339Z",
+  "captureSha256": "a1cd8c989ca0fd758d12b8a0b12c1a5f94f41e0bc64a275a8a0988aa254f6490",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-17_page-1.pdf",
+  "pdfSha256": "a1cd8c989ca0fd758d12b8a0b12c1a5f94f41e0bc64a275a8a0988aa254f6490",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-17_page-1.txt",
+  "bodyTextSha256": "5a4ecb2b9f32d003735803151bcf3dd52dd1ebb77e2d33f64c848d1aecb73d48",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

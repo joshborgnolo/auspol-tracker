@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Big spend fails to buy votes for Coalition",
+  "published": "2006-10-31",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 363,
+  "docref": "news/115183638E6695A0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115183638E6695A0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115183638E6695A0",
+  "retrievedAt": "2026-12-21T14:34:38.797Z",
+  "captureSha256": "c2d2d152d47794a9428f043690dd74bc083bc853bcdf504a48589d07e53e3e88",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-31_page-2.pdf",
+  "pdfSha256": "c2d2d152d47794a9428f043690dd74bc083bc853bcdf504a48589d07e53e3e88",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-31_page-2.txt",
+  "bodyTextSha256": "d84b4302e14dc0d84bdf4004a5d1480426696ee8d82c9801cb818be2d504fd11",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Wildcard marginals hold the key in tight poll - HOWARD CLINGS TO LEAD",
+  "published": "2001-11-10",
+  "source": "Weekend Australian (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 528,
+  "docref": "news/0FC516419D9FC824",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516419D9FC824",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516419D9FC824",
+  "retrievedAt": "2026-12-21T10:15:37.186Z",
+  "captureSha256": "f72ba35d5b4f9e88bc0c5d1bbe00bfb7e10db3b62a736c3890508aff1a5674f4",
+  "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2001-11-10_page-1.pdf",
+  "pdfSha256": "f72ba35d5b4f9e88bc0c5d1bbe00bfb7e10db3b62a736c3890508aff1a5674f4",
+  "bodyTextFile": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2001-11-10_page-1.txt",
+  "bodyTextSha256": "6bee5401c159cbdb7e0471d4a0d5cc70e9b18e7612b9f8a83b946b89c388d092",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

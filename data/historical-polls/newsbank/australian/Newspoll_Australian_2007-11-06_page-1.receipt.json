@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP leads but green edge slips",
+  "published": "2007-11-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 803,
+  "docref": "news/11CBCAA6ABED0E60",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CBCAA6ABED0E60",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CBCAA6ABED0E60",
+  "retrievedAt": "2026-12-21T14:52:03.865Z",
+  "captureSha256": "4d4eb687797d81914e6022ff4c02b73cba3673d4b1f319debca0209c1e1b4af3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-06_page-1.pdf",
+  "pdfSha256": "4d4eb687797d81914e6022ff4c02b73cba3673d4b1f319debca0209c1e1b4af3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-06_page-1.txt",
+  "bodyTextSha256": "b70d4715b009d9190cc2b38f51a3c8bfc6c51fcdde1e4d290fefa42d4ac5e607",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

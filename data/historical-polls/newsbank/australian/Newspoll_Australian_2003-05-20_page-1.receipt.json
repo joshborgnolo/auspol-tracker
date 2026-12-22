@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "No budget rebound for Crean",
+  "published": "2003-05-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 601,
+  "docref": "news/0FB24D635076917A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D635076917A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D635076917A",
+  "retrievedAt": "2026-12-21T10:35:20.465Z",
+  "captureSha256": "f54510c399faf8f2b46bed8021dae9a66f73a59623199abcf807bda256923baf",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-20_page-1.pdf",
+  "pdfSha256": "f54510c399faf8f2b46bed8021dae9a66f73a59623199abcf807bda256923baf",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-20_page-1.txt",
+  "bodyTextSha256": "5b482f0db769901da35d329c51b4b73e261ec14a46f2f97e7ad2931475bb7b05",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

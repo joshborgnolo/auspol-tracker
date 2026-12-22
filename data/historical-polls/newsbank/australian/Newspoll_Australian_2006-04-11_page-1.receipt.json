@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard's ratings slip on IR laws",
+  "published": "2006-04-11",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 721,
+  "docref": "news/110E9EE13A880628",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110E9EE13A880628",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110E9EE13A880628",
+  "retrievedAt": "2026-12-21T14:26:53.152Z",
+  "captureSha256": "a58c64437497bc0f3da221007011fc551556b531b31c29595e101682ed67d0d4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-04-11_page-1.pdf",
+  "pdfSha256": "a58c64437497bc0f3da221007011fc551556b531b31c29595e101682ed67d0d4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-04-11_page-1.txt",
+  "bodyTextSha256": "1fb3c6d953c040a005ca576b8c57e9fde98284c88ec459bc70a114fa82851d80",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd pays personal price for anger over petrol prices",
+  "published": "2008-06-03",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 696,
+  "docref": "news/121101E7563F5BB8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121101E7563F5BB8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121101E7563F5BB8",
+  "retrievedAt": "2026-12-21T23:33:25.600Z",
+  "captureSha256": "1ef5bf3607244c245c93781ac5bb2789bb26d42f3ddcfd438dd3b0e582e535a1",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-03_page-1.pdf",
+  "pdfSha256": "1ef5bf3607244c245c93781ac5bb2789bb26d42f3ddcfd438dd3b0e582e535a1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-03_page-1.txt",
+  "bodyTextSha256": "cd8b0759b320e61a48d8a11fb9954fcf3dcd3e5acc5a0d1f0be97c8744b3bce0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

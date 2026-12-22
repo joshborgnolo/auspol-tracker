@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition level with Labor",
+  "published": "2009-11-03",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 654,
+  "docref": "news/12BBB9DD1BDB9B68",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12BBB9DD1BDB9B68",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12BBB9DD1BDB9B68",
+  "retrievedAt": "2026-12-22T03:21:43.374Z",
+  "captureSha256": "446e727ecef5e364f1c10cf8b23e33a7f16a6486e764da21a5478ee9b3827b16",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-03_page-1.pdf",
+  "pdfSha256": "446e727ecef5e364f1c10cf8b23e33a7f16a6486e764da21a5478ee9b3827b16",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-03_page-1.txt",
+  "bodyTextSha256": "82345db2288dcefc9751ac2290546802938cbdbf9af1792dcacdfa143e240155",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

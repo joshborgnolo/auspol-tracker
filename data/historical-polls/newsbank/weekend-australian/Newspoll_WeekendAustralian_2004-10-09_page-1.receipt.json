@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham within striking distance - Final Newspoll tightens to 50:50, but Coalition ahead in key marginals",
+  "published": "2004-10-09",
+  "source": "Weekend Australian (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 637,
+  "docref": "news/1059ACF7B50810C7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1059ACF7B50810C7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1059ACF7B50810C7",
+  "retrievedAt": "2026-12-21T14:06:11.679Z",
+  "captureSha256": "0591a54b2cbd44167890b324a2f9e592c43ad55601642a53e9fa2b2745ecdd79",
+  "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2004-10-09_page-1.pdf",
+  "pdfSha256": "0591a54b2cbd44167890b324a2f9e592c43ad55601642a53e9fa2b2745ecdd79",
+  "bodyTextFile": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2004-10-09_page-1.txt",
+  "bodyTextSha256": "bdfe2ca073643571dec144547dfa924cc372a71468b70c5831207a4181b38fbf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

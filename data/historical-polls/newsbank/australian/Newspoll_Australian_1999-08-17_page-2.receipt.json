@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Democrats poll vault",
+  "published": "1999-08-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 258,
+  "docref": "news/0FC9FB4B2270934E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB4B2270934E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB4B2270934E",
+  "retrievedAt": "2026-12-21T05:32:24.458Z",
+  "captureSha256": "4c2144ac5a042fbc7f9c1712690e40a6f11618130794930d92b54ee4390165aa",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-17_page-2.pdf",
+  "pdfSha256": "4c2144ac5a042fbc7f9c1712690e40a6f11618130794930d92b54ee4390165aa",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-17_page-2.txt",
+  "bodyTextSha256": "b02e06739af60dd0e2c3f7b93b50caf435f415412abe48aaf9b706093b0d16cb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

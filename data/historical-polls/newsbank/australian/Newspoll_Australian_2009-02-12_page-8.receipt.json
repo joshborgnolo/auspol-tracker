@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition fades in its fiscal standing",
+  "published": "2009-02-12",
+  "source": "Australian, The (Australia)",
+  "page": "008",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 535,
+  "docref": "news/1264B5F832ABB5D0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1264B5F832ABB5D0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1264B5F832ABB5D0",
+  "retrievedAt": "2026-12-22T03:03:41.654Z",
+  "captureSha256": "157f9aa4e4432f5e414ce502a3d2b8cfd9d1f5cddde50b81dfcfc8fa682dfb08",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-12_page-8.pdf",
+  "pdfSha256": "157f9aa4e4432f5e414ce502a3d2b8cfd9d1f5cddde50b81dfcfc8fa682dfb08",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-12_page-8.txt",
+  "bodyTextSha256": "59f935435b7c1bd3e72f28d7802767e276620000872ec9dec1eb0c039dddbdcf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

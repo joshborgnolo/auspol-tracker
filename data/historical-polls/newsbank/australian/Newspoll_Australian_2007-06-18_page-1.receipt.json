@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard closes gap: Newspoll",
+  "published": "2007-06-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 637,
+  "docref": "news/119D57EEAC4BB4D8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119D57EEAC4BB4D8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119D57EEAC4BB4D8",
+  "retrievedAt": "2026-12-21T14:46:54.486Z",
+  "captureSha256": "8eaff31a4d6ae7d8baa408f5e0b43673d0958384e74669f6e93441a251e01089",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-06-18_page-1.pdf",
+  "pdfSha256": "8eaff31a4d6ae7d8baa408f5e0b43673d0958384e74669f6e93441a251e01089",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-06-18_page-1.txt",
+  "bodyTextSha256": "d025071abee904ec979f740b3d6d96b6c771e8f3a0d1ab65e3d114fb89ee5c33",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

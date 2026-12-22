@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters dump divided Coalition - Newspoll rewards Rudd as families and pensioners pocket $10bn bonus",
+  "published": "2008-12-09",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 1000,
+  "docref": "news/124F48DF9AC48618",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124F48DF9AC48618",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124F48DF9AC48618",
+  "retrievedAt": "2026-12-22T03:01:27.464Z",
+  "captureSha256": "a868881d85c831af4ddad3fb10136dbc7fd405c287aa5fba7c274bf1396bc9f6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-12-09_page-1.pdf",
+  "pdfSha256": "a868881d85c831af4ddad3fb10136dbc7fd405c287aa5fba7c274bf1396bc9f6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-12-09_page-1.txt",
+  "bodyTextSha256": "f3c87c68ed6b2af7e543f07ec4aa04533b706448ec14d1b46841228286b119c6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Major parties deserted for independents",
+  "published": "2010-09-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 635,
+  "docref": "news/13239011969599D8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13239011969599D8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13239011969599D8",
+  "retrievedAt": "2026-12-22T03:34:10.236Z",
+  "captureSha256": "ecf98f26cafaa9eb376017695d29208e2ce766d09aa7b68295f7b3f43e700f2d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-09-14_page-1.pdf",
+  "pdfSha256": "ecf98f26cafaa9eb376017695d29208e2ce766d09aa7b68295f7b3f43e700f2d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-09-14_page-1.txt",
+  "bodyTextSha256": "85c02f441829ea949536fd41211138d91f6c73c5133745446f05ecfeba675ac9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "No gain for Libs during Olympic events",
+  "published": "2008-08-26",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 465,
+  "docref": "news/122CB309A91257E0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122CB309A91257E0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122CB309A91257E0",
+  "retrievedAt": "2026-12-22T02:58:49.599Z",
+  "captureSha256": "03fa53482814e67b46b954e0d8538ab4d6b650b32d134024e09d52c6e9ee0692",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-08-26_page-2.pdf",
+  "pdfSha256": "03fa53482814e67b46b954e0d8538ab4d6b650b32d134024e09d52c6e9ee0692",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-08-26_page-2.txt",
+  "bodyTextSha256": "130a64cad74dbf074b3ee2d27232ed730fd981bf15e58a3879add551fd5fec94",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

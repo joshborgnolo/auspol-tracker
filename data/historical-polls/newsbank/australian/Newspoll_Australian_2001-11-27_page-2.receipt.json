@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "New leader struggles to persuade sceptical voters",
+  "published": "2001-11-27",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 336,
+  "docref": "news/0FC5165EB1F7309F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5165EB1F7309F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5165EB1F7309F",
+  "retrievedAt": "2026-12-21T10:15:49.803Z",
+  "captureSha256": "3fb6a4c1c7a61d8d1fc77d062fb6c76f67aeb6d271b7aa09cb295d9f614798e3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-27_page-2.pdf",
+  "pdfSha256": "3fb6a4c1c7a61d8d1fc77d062fb6c76f67aeb6d271b7aa09cb295d9f614798e3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-27_page-2.txt",
+  "bodyTextSha256": "16d7452bf142d258753e76ab445575b2632e15f4c6616aa3738e3e9b83f5ebf0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

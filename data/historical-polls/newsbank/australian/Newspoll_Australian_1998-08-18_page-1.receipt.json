@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "The tax verdict: Sceptical voters put PM in front",
+  "published": "1998-08-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 618,
+  "docref": "news/0FC9A7B545FC9A30",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7B545FC9A30",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7B545FC9A30",
+  "retrievedAt": "2026-12-20T23:34:37.197Z",
+  "captureSha256": "d82daac26099c5ccacae20a06c4140e169c42910b64057802f4744b59dd3a3ae",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-18_page-1.pdf",
+  "pdfSha256": "d82daac26099c5ccacae20a06c4140e169c42910b64057802f4744b59dd3a3ae",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-18_page-1.txt",
+  "bodyTextSha256": "c40184573a4859110f6884041ce17bd79baa16591e6db0c5eb5c873f03ee9b1d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd still flying high as Turnbull hits new low rating",
+  "published": "2009-04-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Lenore Taylor, National correspondent",
+  "wordCount": 634,
+  "docref": "news/127684CFB0A61230",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127684CFB0A61230",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127684CFB0A61230",
+  "retrievedAt": "2026-12-22T03:05:24.522Z",
+  "captureSha256": "e862a2f41bf49bb37e0215bf9b1d82cb171115676846d589fef277c67f108b3c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-04-07_page-1.pdf",
+  "pdfSha256": "e862a2f41bf49bb37e0215bf9b1d82cb171115676846d589fef277c67f108b3c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-04-07_page-1.txt",
+  "bodyTextSha256": "ca194fa40e0c9a70ec78f0e69b326a1254da749e84f499ecf7ce684351657f19",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

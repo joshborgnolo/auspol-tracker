@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "New PM restores ALP vote",
+  "published": "2010-06-28",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 879,
+  "docref": "news/1309DB3A039F1408",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1309DB3A039F1408",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1309DB3A039F1408",
+  "retrievedAt": "2026-12-22T03:30:22.575Z",
+  "captureSha256": "3acdff928a463be470223117304ae9d2e18d23e1a5cbc114234ef6f5adbb0c1c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-28_page-1.pdf",
+  "pdfSha256": "3acdff928a463be470223117304ae9d2e18d23e1a5cbc114234ef6f5adbb0c1c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-28_page-1.txt",
+  "bodyTextSha256": "32e693e7715f05e63520a5cdcdbf5be146a9f9d1363540081900a0414aefc01f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

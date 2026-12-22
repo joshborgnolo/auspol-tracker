@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition draws level as leaders square off",
+  "published": "2006-08-01",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan; MATP",
+  "wordCount": 460,
+  "docref": "news/1133883531CF2110",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1133883531CF2110",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1133883531CF2110",
+  "retrievedAt": "2026-12-21T14:29:39.585Z",
+  "captureSha256": "795cc584098c78cd831bcd08bdeecccf57bf42084a25ab5550a97a4a3111ba49",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-01_page-4.pdf",
+  "pdfSha256": "795cc584098c78cd831bcd08bdeecccf57bf42084a25ab5550a97a4a3111ba49",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-01_page-4.txt",
+  "bodyTextSha256": "78301b57f8c61e8e1daf0f88468a2463551d1cb532a256a24b6e31c45271f45b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

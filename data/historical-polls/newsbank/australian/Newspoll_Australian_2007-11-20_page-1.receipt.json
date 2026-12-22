@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP takes winning lead into final week",
+  "published": "2007-11-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 733,
+  "docref": "news/11D06BB676A1E2B8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D06BB676A1E2B8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D06BB676A1E2B8",
+  "retrievedAt": "2026-12-21T14:52:35.312Z",
+  "captureSha256": "d93737a8178c135156f7e72179ef92cf1b04293a897531aa5f5000dd3e8db63e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-20_page-1.pdf",
+  "pdfSha256": "d93737a8178c135156f7e72179ef92cf1b04293a897531aa5f5000dd3e8db63e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-20_page-1.txt",
+  "bodyTextSha256": "ce734c02a4d140b983c6b8f674679f1431331e422730885a447ad62cc64b36ca",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

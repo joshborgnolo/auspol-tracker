@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham on equal footing with PM",
+  "published": "2004-03-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 278,
+  "docref": "news/1017BE6BD293966A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1017BE6BD293966A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1017BE6BD293966A",
+  "retrievedAt": "2026-12-21T13:53:49.643Z",
+  "captureSha256": "33829c9a1f8f2f5481085c6276f8d827e901b0cfa4b5bca736f61f56bbb83add",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-23_page-1.pdf",
+  "pdfSha256": "33829c9a1f8f2f5481085c6276f8d827e901b0cfa4b5bca736f61f56bbb83add",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-23_page-1.txt",
+  "bodyTextSha256": "6822522a3a8e2736ab1bc7cd451053eb3e8ea44dc86f4c5fcf8ac3fad7ed675d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

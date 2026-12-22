@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham appeal a record but ...",
+  "published": "2004-02-24",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 482,
+  "docref": "news/100E8380DB454960",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100E8380DB454960",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100E8380DB454960",
+  "retrievedAt": "2026-12-21T13:53:12.603Z",
+  "captureSha256": "8cc802e982c7abb2f7e6968db76bb1d3da7bf144871c492d039d21570d955dce",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-24_page-1.pdf",
+  "pdfSha256": "8cc802e982c7abb2f7e6968db76bb1d3da7bf144871c492d039d21570d955dce",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-24_page-1.txt",
+  "bodyTextSha256": "f9cab5d4cbeb9700739acab7b9ddfac134b39aeec184144ff777a9eea970572b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

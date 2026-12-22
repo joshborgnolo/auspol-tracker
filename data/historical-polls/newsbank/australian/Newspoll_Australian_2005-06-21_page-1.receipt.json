@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley bombs with the voters",
+  "published": "2005-06-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 503,
+  "docref": "news/10ADB649DC03D10A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10ADB649DC03D10A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10ADB649DC03D10A",
+  "retrievedAt": "2026-12-21T14:17:18.142Z",
+  "captureSha256": "7345b5592b9ad087587260fe519a6643e7b63d5d3c02fefa8b8419e42edc0504",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-06-21_page-1.pdf",
+  "pdfSha256": "7345b5592b9ad087587260fe519a6643e7b63d5d3c02fefa8b8419e42edc0504",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-06-21_page-1.txt",
+  "bodyTextSha256": "a502516a5fc2b0a9bf452e2e115f671f7a277668b03eb223b6bc6285c093f525",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

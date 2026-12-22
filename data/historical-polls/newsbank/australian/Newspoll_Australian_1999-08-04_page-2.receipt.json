@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Poll position: a close race",
+  "published": "1999-08-04",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 246,
+  "docref": "news/0FC9FB1A95A0D0AF",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB1A95A0D0AF",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB1A95A0D0AF",
+  "retrievedAt": "2026-12-21T05:32:11.544Z",
+  "captureSha256": "0d16635211a2bb770ad1cd3b2ddf97bc9e8f6783c5e3d214234f64e6d4bffd96",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-04_page-2.pdf",
+  "pdfSha256": "0d16635211a2bb770ad1cd3b2ddf97bc9e8f6783c5e3d214234f64e6d4bffd96",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-04_page-2.txt",
+  "bodyTextSha256": "903ce213af99b3fd1ea553d02a703246b32106564e2b35eefe0f30a18419cc6b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

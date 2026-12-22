@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's lead unshaken",
+  "published": "2006-10-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 513,
+  "docref": "news/114CE9E9D9FBDB00",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114CE9E9D9FBDB00",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114CE9E9D9FBDB00",
+  "retrievedAt": "2026-12-21T14:34:19.869Z",
+  "captureSha256": "7045031d2f983542c53e41492df2707d2cf9d7f1177c649b2c3b89c6f489df06",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-17_page-2.pdf",
+  "pdfSha256": "7045031d2f983542c53e41492df2707d2cf9d7f1177c649b2c3b89c6f489df06",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-17_page-2.txt",
+  "bodyTextSha256": "43b1b7abc3ef324da99b434a583d9a5fca25666a6f558fa74a59bdee3103e648",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

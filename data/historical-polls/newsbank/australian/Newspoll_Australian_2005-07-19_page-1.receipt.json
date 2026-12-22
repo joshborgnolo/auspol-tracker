@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley's support crashes",
+  "published": "2005-07-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis Chief political reporter; MATP",
+  "wordCount": 530,
+  "docref": "news/10B6F3BB60021398",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B6F3BB60021398",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B6F3BB60021398",
+  "retrievedAt": "2026-12-21T14:17:46.697Z",
+  "captureSha256": "d336a7414cd06ae720b1cd2621c5821d237b672b4d0b0a0e207684504bbe2213",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-19_page-1.pdf",
+  "pdfSha256": "d336a7414cd06ae720b1cd2621c5821d237b672b4d0b0a0e207684504bbe2213",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-19_page-1.txt",
+  "bodyTextSha256": "2449b26bbb61b8f9631d689bf942a72bdb6bb45170e687df33631ff3d5a9cc38",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

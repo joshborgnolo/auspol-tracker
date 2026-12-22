@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Parties even as PM pulls ahead",
+  "published": "2001-08-28",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 349,
+  "docref": "news/0FC515BF5713FAB1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515BF5713FAB1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515BF5713FAB1",
+  "retrievedAt": "2026-12-21T10:11:18.244Z",
+  "captureSha256": "25c90ca8d6114b21cf80078c59c22ab101c3115512f460c653d3d2492133217e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-28_page-2.pdf",
+  "pdfSha256": "25c90ca8d6114b21cf80078c59c22ab101c3115512f460c653d3d2492133217e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-28_page-2.txt",
+  "bodyTextSha256": "559c303d1a640326880096f8299ed897d0095a4f5ec1c5a934c319c3ad4b78aa",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

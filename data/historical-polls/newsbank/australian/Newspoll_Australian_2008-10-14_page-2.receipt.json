@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crisis helps Rudd and Turnbull",
+  "published": "2008-10-14",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 635,
+  "docref": "news/123CD3DFE6677F48",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123CD3DFE6677F48",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123CD3DFE6677F48",
+  "retrievedAt": "2026-12-22T03:00:14.068Z",
+  "captureSha256": "f629d6a70f8692f24bc6e01c02ded700efab752fdb13b8389d07e2c96be773d3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-14_page-2.pdf",
+  "pdfSha256": "f629d6a70f8692f24bc6e01c02ded700efab752fdb13b8389d07e2c96be773d3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-14_page-2.txt",
+  "bodyTextSha256": "b1c74b47d92edab4c7a6117f1afb1bcd05876a1d9d3d33f10bba79942f9bfd3c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

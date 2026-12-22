@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Costello leads Lib dream team",
+  "published": "2008-04-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Matthew Franklin, Chief political correspondent",
+  "wordCount": 1015,
+  "docref": "news/1203294A24101DE0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1203294A24101DE0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1203294A24101DE0",
+  "retrievedAt": "2026-12-21T23:31:47.135Z",
+  "captureSha256": "e7e13171d31bc73ec4068345c512ec7290c794e1773afc71433fa3cf8a877ff4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-22_page-1.pdf",
+  "pdfSha256": "e7e13171d31bc73ec4068345c512ec7290c794e1773afc71433fa3cf8a877ff4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-22_page-1.txt",
+  "bodyTextSha256": "0a2b2c5bc881a4a157b0bd00bfa6c07e9ef83c32b72abb71d4b96045a591676c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

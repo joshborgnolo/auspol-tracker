@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition reverses ALP swing",
+  "published": "1998-09-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 472,
+  "docref": "news/0FC9A87E6BE2C0C5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A87E6BE2C0C5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A87E6BE2C0C5",
+  "retrievedAt": "2026-12-21T00:19:01.895Z",
+  "captureSha256": "423172ca840500f44be81ff11604f8b79d28c3c3c7619ce8132059913c01befc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-29_page-1.pdf",
+  "pdfSha256": "423172ca840500f44be81ff11604f8b79d28c3c3c7619ce8132059913c01befc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-29_page-1.txt",
+  "bodyTextSha256": "a7d69f52f43d9b461fcaa09130828f6f4ddde47f29450680b5dc0f58c909e00f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

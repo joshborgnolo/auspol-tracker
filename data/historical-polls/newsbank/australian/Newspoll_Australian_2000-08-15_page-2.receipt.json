@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley softens ALP's fall",
+  "published": "2000-08-15",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "2",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 277,
+  "docref": "news/0FC9ECEF449C12F3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9ECEF449C12F3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9ECEF449C12F3",
+  "retrievedAt": "2026-12-21T10:00:12.934Z",
+  "captureSha256": "c669d6cd844083a1e4599754e3c0824decac06b6e25a1e24b62ec28e69807674",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-08-15_page-2.pdf",
+  "pdfSha256": "c669d6cd844083a1e4599754e3c0824decac06b6e25a1e24b62ec28e69807674",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-08-15_page-2.txt",
+  "bodyTextSha256": "bd87efa18d763b3f4a8181e927c6f450c5b5edda522dfc31ba47630be2a0f332",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

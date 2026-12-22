@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Democrats' influence up",
+  "published": "2000-12-05",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 267,
+  "docref": "news/0FC9EE2DE5FECD4A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE2DE5FECD4A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE2DE5FECD4A",
+  "retrievedAt": "2026-12-21T10:03:08.844Z",
+  "captureSha256": "17cfa651fc06a6c0fb7e29b8e9080269a26f48a631ba842ba67a81b94132dcc3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-05_page-2.pdf",
+  "pdfSha256": "17cfa651fc06a6c0fb7e29b8e9080269a26f48a631ba842ba67a81b94132dcc3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-05_page-2.txt",
+  "bodyTextSha256": "3bc2e28da2ac9eb8b63b3d48b6333fd9d48fb3d70ad962fc5403de77cf52d026",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley-led Labor loses ground",
+  "published": "2005-03-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATP",
+  "wordCount": 71,
+  "docref": "news/108FB7360D7C599A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108FB7360D7C599A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108FB7360D7C599A",
+  "retrievedAt": "2026-12-21T14:13:03.472Z",
+  "captureSha256": "8e74962ca89dfcd3a0dfda17c233b1ededd2e5344809bdb800b8e0287a73e56b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-03-22_page-1.pdf",
+  "pdfSha256": "8e74962ca89dfcd3a0dfda17c233b1ededd2e5344809bdb800b8e0287a73e56b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-03-22_page-1.txt",
+  "bodyTextSha256": "ae63f002486593314613baf042a1c8a7ae1f95c2157bf7cc04583ace739c49ca",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

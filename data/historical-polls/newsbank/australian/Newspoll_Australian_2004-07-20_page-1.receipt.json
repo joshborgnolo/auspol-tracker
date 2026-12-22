@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor gets no kick out of Kim",
+  "published": "2004-07-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 498,
+  "docref": "news/103EFBA4D1224EB7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103EFBA4D1224EB7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103EFBA4D1224EB7",
+  "retrievedAt": "2026-12-21T13:56:45.077Z",
+  "captureSha256": "77a5a498e8dd310e6855e5eb348611eb4b01dcb69c8ebe566c88057c1bcb2a83",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-20_page-1.pdf",
+  "pdfSha256": "77a5a498e8dd310e6855e5eb348611eb4b01dcb69c8ebe566c88057c1bcb2a83",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-20_page-1.txt",
+  "bodyTextSha256": "edf566fa9e0d8655efc317f530ce6126b18968c4a8cc367a4da97b004c6ac841",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

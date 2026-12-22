@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Leader's approval takes a new hit",
+  "published": "2009-08-10",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 819,
+  "docref": "news/129FB80F933E21D8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129FB80F933E21D8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129FB80F933E21D8",
+  "retrievedAt": "2026-12-22T03:11:36.336Z",
+  "captureSha256": "13c045651c8ea4fdad33b1cb3c2d307b1ad13bf8dbb6f4dd617dcebb57544517",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-10_page-1.pdf",
+  "pdfSha256": "13c045651c8ea4fdad33b1cb3c2d307b1ad13bf8dbb6f4dd617dcebb57544517",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-10_page-1.txt",
+  "bodyTextSha256": "11c853ead9ad17044bb1219efbaa254dafa4e3262614e917751e65ce430b7601",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

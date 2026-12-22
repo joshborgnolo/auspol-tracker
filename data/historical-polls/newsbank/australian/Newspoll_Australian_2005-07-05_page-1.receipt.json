@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard deserted over IR reforms - NEWSPOLL",
+  "published": "2005-07-05",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "3 - All-round Metro",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 583,
+  "docref": "news/10B2794845954E58",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B2794845954E58",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B2794845954E58",
+  "retrievedAt": "2026-12-21T14:17:34.211Z",
+  "captureSha256": "5ab737b64a33ee81fbe5e6b27d7f9b008ce3c5bc9f188c36e0b702c239cf766b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-05_page-1.pdf",
+  "pdfSha256": "5ab737b64a33ee81fbe5e6b27d7f9b008ce3c5bc9f188c36e0b702c239cf766b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-05_page-1.txt",
+  "bodyTextSha256": "ad84aae9bc651070cea5a53f64249a73e8ff1ab2a81894ad7a5ba7ce64939fcb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

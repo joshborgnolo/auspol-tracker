@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition in fear of Hanson - `This is a wake-up call for all the major political parties' -- Pauline Hanson",
+  "published": "2001-02-13",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan, * Political editor",
+  "wordCount": 641,
+  "docref": "news/0FC5145A653858CE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5145A653858CE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5145A653858CE",
+  "retrievedAt": "2026-12-21T10:04:31.437Z",
+  "captureSha256": "81d7ef9311b6b6267c5c83305d5939f40acf184f7784c0f5d96b5e52a5ae1ca6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-13_page-1.pdf",
+  "pdfSha256": "81d7ef9311b6b6267c5c83305d5939f40acf184f7784c0f5d96b5e52a5ae1ca6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-13_page-1.txt",
+  "bodyTextSha256": "16f0232d1848c5e1bfd48344ec59a420a4ae25b3b8c39911b7140c270f00464f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

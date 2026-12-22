@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters drop main parties for Greens - LABOR PRIMARY SUPPORT PLUNGES TO 35",
+  "published": "2010-06-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "DENNIS SHANAHAN",
+  "wordCount": 888,
+  "docref": "news/1300F51E0D3C5DE0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1300F51E0D3C5DE0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1300F51E0D3C5DE0",
+  "retrievedAt": "2026-12-22T03:29:54.531Z",
+  "captureSha256": "fa597cec17bedd302e806e1db51f7da408fa850d45b1f8b500559122866ef7ff",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-01_page-1.pdf",
+  "pdfSha256": "fa597cec17bedd302e806e1db51f7da408fa850d45b1f8b500559122866ef7ff",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-01_page-1.txt",
+  "bodyTextSha256": "f9ee99bd699fe80d27ae1eec6c8f24c0ccb7bc50521d99805525c3346fb42cc8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

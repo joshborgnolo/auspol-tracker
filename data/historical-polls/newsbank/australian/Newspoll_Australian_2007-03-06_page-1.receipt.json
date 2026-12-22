@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's lead hits record high - Opposition surges 14 points ahead despite slip in Rudd's popularity",
+  "published": "2007-03-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Photo Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 941,
+  "docref": "news/117B0F1AE1FED9B0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117B0F1AE1FED9B0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117B0F1AE1FED9B0",
+  "retrievedAt": "2026-12-21T14:39:18.187Z",
+  "captureSha256": "7db871b14d62ff97bf9b966aec6706e1abe1f7ad05e6e245eadd1dbda2617279",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-06_page-1.pdf",
+  "pdfSha256": "7db871b14d62ff97bf9b966aec6706e1abe1f7ad05e6e245eadd1dbda2617279",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-06_page-1.txt",
+  "bodyTextSha256": "afd71480067126ce1a3cdab798d55f42662cf327f2bd85526ba8c11788f0aa06",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

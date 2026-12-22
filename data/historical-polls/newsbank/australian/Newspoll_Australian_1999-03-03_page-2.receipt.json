@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition still out in front",
+  "published": "1999-03-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 310,
+  "docref": "news/0FC9F896E1FD856E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F896E1FD856E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F896E1FD856E",
+  "retrievedAt": "2026-12-21T09:55:33.005Z",
+  "captureSha256": "62f3a7b8d0835ae2da94632f3adfbeae45df627655aefeca12cb4db607d4dc7e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-03_page-2.pdf",
+  "pdfSha256": "62f3a7b8d0835ae2da94632f3adfbeae45df627655aefeca12cb4db607d4dc7e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-03_page-2.txt",
+  "bodyTextSha256": "c342028b968191af292f5a022384fb51cde0a2b6118e4dc99a813489323a0fb9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

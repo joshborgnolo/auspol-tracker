@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor recovers winning lead",
+  "published": "2001-06-05",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 418,
+  "docref": "news/0FC5152A82A01AE9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5152A82A01AE9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5152A82A01AE9",
+  "retrievedAt": "2026-12-21T10:09:05.531Z",
+  "captureSha256": "fcbd543c3215c0a01246d852c5016020da92484161e1860e519937beca947773",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-05_page-2.pdf",
+  "pdfSha256": "fcbd543c3215c0a01246d852c5016020da92484161e1860e519937beca947773",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-05_page-2.txt",
+  "bodyTextSha256": "15f924e730e406150dc25c201d95759d73b6334575b8e03da8c5b1f2378f7a2f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

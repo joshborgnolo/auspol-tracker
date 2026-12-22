@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor in poll position but minors gain",
+  "published": "2001-02-27",
+  "source": "Australian, The (Australia)",
+  "page": "010",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 429,
+  "docref": "news/0FC514761D2D35B9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514761D2D35B9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514761D2D35B9",
+  "retrievedAt": "2026-12-21T10:04:50.904Z",
+  "captureSha256": "4ac88544a4cbeef1ac04e8ac17fdf4f8d792aabcf7b14b875dcb4754858f415f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-27_page-10.pdf",
+  "pdfSha256": "4ac88544a4cbeef1ac04e8ac17fdf4f8d792aabcf7b14b875dcb4754858f415f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-27_page-10.txt",
+  "bodyTextSha256": "fa9e1c5e9a667481be5a6944d93ffbde09c8d1dcb9af535ff376c0fa741aa5aa",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Gillard, Rudd pip Beazley",
+  "published": "2006-05-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 666,
+  "docref": "news/11158AE90AC7CFB8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11158AE90AC7CFB8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11158AE90AC7CFB8",
+  "retrievedAt": "2026-12-21T14:27:17.441Z",
+  "captureSha256": "3c8e342fe530b20509d3381bfaf5bd3d1103a83f90a26f199c972dc3065e3a7a",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-02_page-1.pdf",
+  "pdfSha256": "3c8e342fe530b20509d3381bfaf5bd3d1103a83f90a26f199c972dc3065e3a7a",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-02_page-1.txt",
+  "bodyTextSha256": "8b061725db340270e7b7eb914694caa3a9fd5c840eaa54cff4aac816547b2472",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

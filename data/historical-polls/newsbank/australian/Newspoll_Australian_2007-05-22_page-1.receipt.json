@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard fairness bid fails vote test",
+  "published": "2007-05-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 663,
+  "docref": "news/119473694C8732F8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119473694C8732F8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119473694C8732F8",
+  "retrievedAt": "2026-12-21T14:41:52.095Z",
+  "captureSha256": "1ab0eed8a72a2fddee80e97582805efc07b297b1cf9f72469263d46ef6369026",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-22_page-1.pdf",
+  "pdfSha256": "1ab0eed8a72a2fddee80e97582805efc07b297b1cf9f72469263d46ef6369026",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-22_page-1.txt",
+  "bodyTextSha256": "1159799ae822e4371d7c053009b243edf0c2bbdd4768836754925e3ed1c78bb0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

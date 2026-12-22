@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor slides despite strife for Coalition",
+  "published": "2002-05-07",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 305,
+  "docref": "news/0FC4BC2FCB61D181",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC2FCB61D181",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC2FCB61D181",
+  "retrievedAt": "2026-12-21T10:20:01.242Z",
+  "captureSha256": "dcd514e2a9ea2d697987397e569594b135326b81c86b8b4b7dc0576e397059bd",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-05-07_page-2.pdf",
+  "pdfSha256": "dcd514e2a9ea2d697987397e569594b135326b81c86b8b4b7dc0576e397059bd",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-05-07_page-2.txt",
+  "bodyTextSha256": "423d10e7630e464cff0314d2f6e14b6ddb3322b9dde53c8ff32a95b574d3af8b",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

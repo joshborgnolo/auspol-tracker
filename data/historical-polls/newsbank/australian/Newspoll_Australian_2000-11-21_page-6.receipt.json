@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM's surplus turnaround",
+  "published": "2000-11-21",
+  "source": "Australian, The (Australia)",
+  "page": "6",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 225,
+  "docref": "news/19B48EA8242937A8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48EA8242937A8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48EA8242937A8",
+  "retrievedAt": "2026-12-21T10:02:56.371Z",
+  "captureSha256": "d048781e6437f7875fcace8b5d2281f4376ecbab5ec10121148369195ad7dc94",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-21_page-6.pdf",
+  "pdfSha256": "d048781e6437f7875fcace8b5d2281f4376ecbab5ec10121148369195ad7dc94",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-21_page-6.txt",
+  "bodyTextSha256": "d2243e6c0004188b5da10d6ed8ca76a994acd6d6519c027ff836a8b19b290a72",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Leader still floundering despite ALP success",
+  "published": "2002-04-23",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political Editor",
+  "wordCount": 300,
+  "docref": "news/0FC4BC188DAC13CD",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC188DAC13CD",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC188DAC13CD",
+  "retrievedAt": "2026-12-21T10:19:47.712Z",
+  "captureSha256": "148093a2e2e29ba77bb3c5989521aa8836089db704e12d743a6628ac7e907f18",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-04-23_page-2.pdf",
+  "pdfSha256": "148093a2e2e29ba77bb3c5989521aa8836089db704e12d743a6628ac7e907f18",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-04-23_page-2.txt",
+  "bodyTextSha256": "7e6d577ecb4c18931d9707d3e51c6ffea8fd48d885625123c5d09ee5c558414d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard hit by fortnight of scandals",
+  "published": "2002-02-26",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 576,
+  "docref": "news/0FC4BBB4F84E9CF1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBB4F84E9CF1",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBB4F84E9CF1",
+  "retrievedAt": "2026-12-21T13:49:49.559Z",
+  "captureSha256": "84d2340dee30562051b1bed9238be7ec09f6a4f11e7d565401a06afab74c1b55",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-26_page-1.pdf",
+  "pdfSha256": "84d2340dee30562051b1bed9238be7ec09f6a4f11e7d565401a06afab74c1b55",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-26_page-1.txt",
+  "bodyTextSha256": "69d65818b19bf4409791aa80f59b14cbccd1cf92b6afa7b0444ae8e47a8eb9e9",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

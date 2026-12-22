@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull smashed by polling",
+  "published": "2009-06-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 980,
+  "docref": "news/1291DF76926682A0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DF76926682A0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DF76926682A0",
+  "retrievedAt": "2026-12-22T03:10:22.022Z",
+  "captureSha256": "df70f3f3ae7d183876ef4042734dd79d778c0a6f34483a00ee5800524b73908b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-29_page-1.pdf",
+  "pdfSha256": "df70f3f3ae7d183876ef4042734dd79d778c0a6f34483a00ee5800524b73908b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-29_page-1.txt",
+  "bodyTextSha256": "43177ce78da3ef41f9a3a03254a96ae7cb5d83bded09c2f0f5a33702bfeac69f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

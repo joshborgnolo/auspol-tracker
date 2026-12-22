@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd puts Labor in front - New leader reclaims health, education from Coalition",
+  "published": "2006-12-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 736,
+  "docref": "news/115F59BE2E676118",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115F59BE2E676118",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115F59BE2E676118",
+  "retrievedAt": "2026-12-21T14:36:21.903Z",
+  "captureSha256": "70bc4888c3ea1ad5750b8ca42f53f7d4239a5b5837c90ec1574da5e383f160fc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-12-12_page-1.pdf",
+  "pdfSha256": "70bc4888c3ea1ad5750b8ca42f53f7d4239a5b5837c90ec1574da5e383f160fc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-12-12_page-1.txt",
+  "bodyTextSha256": "9aaf3003eeeef2bf22965ff38faff572bbf43cc0a213c56772a8be1600b26909",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

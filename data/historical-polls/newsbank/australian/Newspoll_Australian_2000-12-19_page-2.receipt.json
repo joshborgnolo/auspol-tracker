@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's lead enough to win despite rorts ruckus",
+  "published": "2000-12-19",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 243,
+  "docref": "news/0FC9EE5276E8D32F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE5276E8D32F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE5276E8D32F",
+  "retrievedAt": "2026-12-21T10:03:35.700Z",
+  "captureSha256": "52914e9a852c2c2a012aa76bafda75dd6e1bb4398a0748f31527990096b33fb4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-19_page-2.pdf",
+  "pdfSha256": "52914e9a852c2c2a012aa76bafda75dd6e1bb4398a0748f31527990096b33fb4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-19_page-2.txt",
+  "bodyTextSha256": "25a7c39fbcda3599e2fdcb8f70373343c176d6018d2944aedf5cba7410d09253",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

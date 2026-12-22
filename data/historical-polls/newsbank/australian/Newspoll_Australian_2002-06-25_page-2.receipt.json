@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor and Crean back where they started from",
+  "published": "2002-06-25",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan, * Political editor",
+  "wordCount": 475,
+  "docref": "news/0FC4BC882F0203EE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC882F0203EE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC882F0203EE",
+  "retrievedAt": "2026-12-21T10:21:14.636Z",
+  "captureSha256": "9889570bde127dbb7c018134e7af1e55aaac00e7ab0edb2ddb8a8f914baf70a6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-25_page-2.pdf",
+  "pdfSha256": "9889570bde127dbb7c018134e7af1e55aaac00e7ab0edb2ddb8a8f914baf70a6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-25_page-2.txt",
+  "bodyTextSha256": "af1f1ec80db25e553a66762b0fb27989d6b215396d0f6e08d5ddf2f4560e24d0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor fails to get tax policy bounce",
+  "published": "2004-09-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "3 - All-round Metro",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 602,
+  "docref": "news/10518B1FB02CC314",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10518B1FB02CC314",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10518B1FB02CC314",
+  "retrievedAt": "2026-12-21T13:58:59.714Z",
+  "captureSha256": "98a97e13669660636b4b2a5de60ad36545227cdd424246ce396236ac63401636",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-14_page-1.pdf",
+  "pdfSha256": "98a97e13669660636b4b2a5de60ad36545227cdd424246ce396236ac63401636",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-14_page-1.txt",
+  "bodyTextSha256": "de7123f942e14ac7cc8e3589537b38e287e17809c197bb811507add6428094ee",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

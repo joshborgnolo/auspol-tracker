@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP gains ground at Democrats' expense - Election 2001",
+  "published": "2001-10-16",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 399,
+  "docref": "news/0FC5161549A286FF",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5161549A286FF",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5161549A286FF",
+  "retrievedAt": "2026-12-21T10:13:24.655Z",
+  "captureSha256": "f006da6545456d2e0a92efee2100ef620aff16392f24d317361d9a66a26e07cd",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-16_page-4.pdf",
+  "pdfSha256": "f006da6545456d2e0a92efee2100ef620aff16392f24d317361d9a66a26e07cd",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-16_page-4.txt",
+  "bodyTextSha256": "29cccd3a441214e6cac5fe396cfe0d164e22292e16ca14d4e566be9cfb99efb6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

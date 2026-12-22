@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd rises again, but don't mention D-word",
+  "published": "2008-11-24",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": null,
+  "wordCount": 735,
+  "docref": "news/124A5911E6FD23E0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124A5911E6FD23E0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124A5911E6FD23E0",
+  "retrievedAt": "2026-12-22T03:01:11.942Z",
+  "captureSha256": "8122655baf440e68b733955e0dc605b7f7bc65ba6708f18fa3599ab89361c68b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-24_page-1.pdf",
+  "pdfSha256": "8122655baf440e68b733955e0dc605b7f7bc65ba6708f18fa3599ab89361c68b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-24_page-1.txt",
+  "bodyTextSha256": "527df3dd9495e93e021bb545171d27de21b5d9949a18185a2cbbc7933236404e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

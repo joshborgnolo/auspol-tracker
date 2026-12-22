@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM and Patrick win poll favour",
+  "published": "1998-05-05",
+  "source": "Australian, The (Australia)",
+  "page": "006",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 425,
+  "docref": "news/0FC9A65F40BEAF55",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A65F40BEAF55",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A65F40BEAF55",
+  "retrievedAt": "2026-12-20T23:28:28.289Z",
+  "captureSha256": "af0553c4973548fb2c351ee9305cf618386487525193ba196331851203136ebf",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-05_page-6.pdf",
+  "pdfSha256": "af0553c4973548fb2c351ee9305cf618386487525193ba196331851203136ebf",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-05_page-6.txt",
+  "bodyTextSha256": "4deeda5be0c083800d6d30e52c3d4e3fb3f4bc4ec08174632130b1894cc81eec",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

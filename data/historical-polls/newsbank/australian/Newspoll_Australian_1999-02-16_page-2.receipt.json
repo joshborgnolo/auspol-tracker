@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "One Nation slumps after defections",
+  "published": "1999-02-16",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 253,
+  "docref": "news/0FC9F84CA3EB782C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F84CA3EB782C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F84CA3EB782C",
+  "retrievedAt": "2026-12-21T09:55:27.135Z",
+  "captureSha256": "bd6f0267d7637b78b4b384a6e2812a1772630fa5afb54ac0f537da7a5b2433a3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-16_page-2.pdf",
+  "pdfSha256": "bd6f0267d7637b78b4b384a6e2812a1772630fa5afb54ac0f537da7a5b2433a3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-16_page-2.txt",
+  "bodyTextSha256": "21b9e29e7e4e28b5aa0cc63bc2f44e6c646f5a267d76eac269973e0978d9c9c6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Kernot gloss loses its shine",
+  "published": "1998-02-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 440,
+  "docref": "news/0FC9A53706994E69",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A53706994E69",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A53706994E69",
+  "retrievedAt": "2026-12-20T23:15:35.543Z",
+  "captureSha256": "49a08c5ef97d710e41cdc50d09c1d04c59e8ab3618e6dadac7b36562995da856",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-03_page-2.pdf",
+  "pdfSha256": "49a08c5ef97d710e41cdc50d09c1d04c59e8ab3618e6dadac7b36562995da856",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-03_page-2.txt",
+  "bodyTextSha256": "48549281d286fcbf2d9323dbf060410685fe28fd7d1e4dd3c6e1ac990578e582",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

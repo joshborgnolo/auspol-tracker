@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Leader back to where he started",
+  "published": "2004-07-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 405,
+  "docref": "news/103A5F332BD7216D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103A5F332BD7216D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103A5F332BD7216D",
+  "retrievedAt": "2026-12-21T13:56:31.502Z",
+  "captureSha256": "f39bd7a6ecc0eed22fe8dc62fb11e731638fc54276ba29e24421a4ee82c79e51",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-06_page-1.pdf",
+  "pdfSha256": "f39bd7a6ecc0eed22fe8dc62fb11e731638fc54276ba29e24421a4ee82c79e51",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-06_page-1.txt",
+  "bodyTextSha256": "200e8e6b874b18d96f6260e4bb59026961b50e89e9fad8b9e311148fe0add3e0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

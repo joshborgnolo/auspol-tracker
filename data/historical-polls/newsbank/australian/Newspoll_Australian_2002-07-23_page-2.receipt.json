@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor and Greens gain ground",
+  "published": "2002-07-23",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Steve Lewis * Chief political reporter",
+  "wordCount": 361,
+  "docref": "news/0FC4BCB8317F0F9A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCB8317F0F9A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCB8317F0F9A",
+  "retrievedAt": "2026-12-21T10:21:51.497Z",
+  "captureSha256": "b75700b9a8e0b3585f4bc8c8f4b554c769423cb88492b3587ee60a17d9073126",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-23_page-2.pdf",
+  "pdfSha256": "b75700b9a8e0b3585f4bc8c8f4b554c769423cb88492b3587ee60a17d9073126",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-23_page-2.txt",
+  "bodyTextSha256": "5b22bba7f945261cc7cc7fdcc3dddf6d511710fe8b747144f7e2d51e293e6be5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

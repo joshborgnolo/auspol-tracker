@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham sinks to lowest support",
+  "published": "2004-12-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 721,
+  "docref": "news/106D1B924491A15F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F106D1B924491A15F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F106D1B924491A15F",
+  "retrievedAt": "2026-12-21T14:06:48.709Z",
+  "captureSha256": "3352ecf0ea363456ea195d749d1c8c766289c12156574d583547920fb1776452",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-07_page-1.pdf",
+  "pdfSha256": "3352ecf0ea363456ea195d749d1c8c766289c12156574d583547920fb1776452",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-07_page-1.txt",
+  "bodyTextSha256": "fb8166691b6ef220d32535e81a6513059df986cbda8cd57e3776777a256a1364",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

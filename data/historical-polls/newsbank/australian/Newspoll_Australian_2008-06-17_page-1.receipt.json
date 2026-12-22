@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition slips back as Nelson blows fuel edge",
+  "published": "2008-06-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 479,
+  "docref": "news/12159F4155488C20",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12159F4155488C20",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12159F4155488C20",
+  "retrievedAt": "2026-12-21T23:33:37.726Z",
+  "captureSha256": "b126f387ce138294bd029e96446faa289d263d62792792eb671bf1e8e7754ce9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-17_page-1.pdf",
+  "pdfSha256": "b126f387ce138294bd029e96446faa289d263d62792792eb671bf1e8e7754ce9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-17_page-1.txt",
+  "bodyTextSha256": "9159461dd34755f18354a092ab33a6c573e41bd20b6cab425aee202744654c81",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition holding pattern",
+  "published": "1999-11-23",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 278,
+  "docref": "news/0FC9FE7E263286C0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE7E263286C0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE7E263286C0",
+  "retrievedAt": "2026-12-21T05:37:11.062Z",
+  "captureSha256": "caed64f295f4fc3aebcc819246634e6f179ac74ead355f43aec706604e629119",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-23_page-4.pdf",
+  "pdfSha256": "caed64f295f4fc3aebcc819246634e6f179ac74ead355f43aec706604e629119",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-23_page-4.txt",
+  "bodyTextSha256": "559ef208ba9d2adaed96921b32629b7ff14cbf48a85911033541d1aa739906c0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

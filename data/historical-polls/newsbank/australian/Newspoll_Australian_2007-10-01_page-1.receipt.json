@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor retains its lead",
+  "published": "2007-10-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 633,
+  "docref": "news/11C0268CAA211860",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C0268CAA211860",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C0268CAA211860",
+  "retrievedAt": "2026-12-21T14:49:37.971Z",
+  "captureSha256": "46f09eecb9dad280b907df29656344fbc459d43fa7b4dec31dec61cbd82da0b6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-01_page-1.pdf",
+  "pdfSha256": "46f09eecb9dad280b907df29656344fbc459d43fa7b4dec31dec61cbd82da0b6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-01_page-1.txt",
+  "bodyTextSha256": "2c3ef17614a77049f78a188f4a3de806a568e2455b6826e9854fa4521a219f1f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

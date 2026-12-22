@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull starts to claw his way back",
+  "published": "2009-07-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 660,
+  "docref": "news/1296D2D0169791C0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1296D2D0169791C0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1296D2D0169791C0",
+  "retrievedAt": "2026-12-22T03:10:45.180Z",
+  "captureSha256": "437144d2539886ad1a73c8a52f0b2c4af8e8e545260768bb9aaf896cc5a415fc",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-14_page-1.pdf",
+  "pdfSha256": "437144d2539886ad1a73c8a52f0b2c4af8e8e545260768bb9aaf896cc5a415fc",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-14_page-1.txt",
+  "bodyTextSha256": "e724e5834d6c1274a4e965f2cbbe8b7e19c030b8c57d3e851e4690f0a06e6a21",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters still unable to split them",
+  "published": "2010-10-12",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "MATTHEW FRANKLIN, CHIEF POLITICAL CORRESPONDENT",
+  "wordCount": 320,
+  "docref": "news/132CC43B16CDFF58",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F132CC43B16CDFF58",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F132CC43B16CDFF58",
+  "retrievedAt": "2026-12-22T03:34:34.888Z",
+  "captureSha256": "08375f95117a9c053d487264a20b3cf0c64840a22c76d0f3bf13b3af9bbbc639",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-12_page-2.pdf",
+  "pdfSha256": "08375f95117a9c053d487264a20b3cf0c64840a22c76d0f3bf13b3af9bbbc639",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-12_page-2.txt",
+  "bodyTextSha256": "7c08ab1319d4e8d2ed95a54cc2b1851e4bec0e7f270ebb0bc8192027dc05bb2f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

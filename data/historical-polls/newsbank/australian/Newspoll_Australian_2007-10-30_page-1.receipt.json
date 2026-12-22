@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Support for PM strongest since Rudd took over",
+  "published": "2007-10-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 766,
+  "docref": "news/11C97B964CD36AB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C97B964CD36AB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C97B964CD36AB0",
+  "retrievedAt": "2026-12-21T14:51:20.635Z",
+  "captureSha256": "52b5b815b610c163328ae8cd37b7ee4690687386545824a4c7caf6e8ff1010be",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-30_page-1.pdf",
+  "pdfSha256": "52b5b815b610c163328ae8cd37b7ee4690687386545824a4c7caf6e8ff1010be",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-30_page-1.txt",
+  "bodyTextSha256": "7bc9f942322d119e9c009c0a17aae2263cb08e445f58f92148ee2721ec1a7d23",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

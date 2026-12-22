@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Abbott boost puts poll at 50-50 --- NEWSPOLL OPPOSITION LEADER GAINS GROUND ON ECONOMY, ASYLUM-SEEKERS",
+  "published": "2010-08-02",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 759,
+  "docref": "news/1315643C85C40360",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1315643C85C40360",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1315643C85C40360",
+  "retrievedAt": "2026-12-22T03:31:03.178Z",
+  "captureSha256": "c8855d43e3c281d4fd64809c26f6b4b6687785de9ffa6e8f040e690d2ffed401",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-02_page-1.pdf",
+  "pdfSha256": "c8855d43e3c281d4fd64809c26f6b4b6687785de9ffa6e8f040e690d2ffed401",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-02_page-1.txt",
+  "bodyTextSha256": "816d66cc4af2e89c26e3478bdc7cb46dbc02b0755da579f814779915e8740257",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

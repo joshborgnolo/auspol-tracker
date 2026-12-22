@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crisis puts ETS on back burner",
+  "published": "2008-10-28",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 622,
+  "docref": "news/124170966950F338",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124170966950F338",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124170966950F338",
+  "retrievedAt": "2026-12-22T03:00:44.647Z",
+  "captureSha256": "caf6ded509824da798c69b717ac3a689bcf0c4a700e31d657a33b15ca9e3e344",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-28_page-1.pdf",
+  "pdfSha256": "caf6ded509824da798c69b717ac3a689bcf0c4a700e31d657a33b15ca9e3e344",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-28_page-1.txt",
+  "bodyTextSha256": "8fe59af993109ace7f309fbd3fcd6bc16840f0717d6df830ca836f3762d5644c",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

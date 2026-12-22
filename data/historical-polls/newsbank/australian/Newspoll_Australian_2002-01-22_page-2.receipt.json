@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters don't regret return of Howard",
+  "published": "2002-01-22",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson * Political correspondent",
+  "wordCount": 302,
+  "docref": "news/0FC4BB7824410489",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB7824410489",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB7824410489",
+  "retrievedAt": "2026-12-21T10:16:54.531Z",
+  "captureSha256": "fca24d53c98bf729c480335ccf72e8fec8dc6aedfa9685472dc0140930075549",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-01-22_page-2.pdf",
+  "pdfSha256": "fca24d53c98bf729c480335ccf72e8fec8dc6aedfa9685472dc0140930075549",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-01-22_page-2.txt",
+  "bodyTextSha256": "e3202b5b9643317dafdbefebe796c681a992fb3382a77fb23aba5d314097c234",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP rides Coalition big dipper",
+  "published": "2000-05-30",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": null,
+  "wordCount": 244,
+  "docref": "news/0FC9F5307B442701",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5307B442701",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5307B442701",
+  "retrievedAt": "2026-12-21T09:57:55.229Z",
+  "captureSha256": "74ed67b7aa248b72ab97a5e624609b805978229d07bfaa0abf2b9cc590097488",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-30_page-2.pdf",
+  "pdfSha256": "74ed67b7aa248b72ab97a5e624609b805978229d07bfaa0abf2b9cc590097488",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-30_page-2.txt",
+  "bodyTextSha256": "9abdcf6c001b34c5301a6d3cdfde9e593a9d21a1d0d80bccdf7d13813b663aaa",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

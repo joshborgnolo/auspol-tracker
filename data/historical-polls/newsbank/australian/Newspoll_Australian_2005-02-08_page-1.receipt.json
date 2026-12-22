@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley factor fails to give Labor boost",
+  "published": "2005-02-08",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis Chief political reporter; MATP",
+  "wordCount": 492,
+  "docref": "news/1081DE21D65C410D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1081DE21D65C410D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1081DE21D65C410D",
+  "retrievedAt": "2026-12-21T14:10:25.909Z",
+  "captureSha256": "bf8db83d39d021a5d2a5ba51567d8406d26104cdbf300d75b2d5c4d9f3902732",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-02-08_page-1.pdf",
+  "pdfSha256": "bf8db83d39d021a5d2a5ba51567d8406d26104cdbf300d75b2d5c4d9f3902732",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-02-08_page-1.txt",
+  "bodyTextSha256": "87a7ff8efbafdf20df072e914afbedbe03d96991c69d2d0ea5a528bc8652ba62",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

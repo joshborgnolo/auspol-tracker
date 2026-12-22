@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Defiant Howard sticks to guns in poll fightback",
+  "published": "1998-07-14",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 589,
+  "docref": "news/0FC9A7469AFA7521",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7469AFA7521",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7469AFA7521",
+  "retrievedAt": "2026-12-20T23:36:32.025Z",
+  "captureSha256": "55e7abad8065c4c339e010a20043ef19db582d7042d334ddb5be11f46dee8e0e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-14_page-1.pdf",
+  "pdfSha256": "55e7abad8065c4c339e010a20043ef19db582d7042d334ddb5be11f46dee8e0e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-14_page-1.txt",
+  "bodyTextSha256": "d325fbd2ba63d901a7cbf6541c6260cd7179c1749291779193ac0d4b5bb42b86",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

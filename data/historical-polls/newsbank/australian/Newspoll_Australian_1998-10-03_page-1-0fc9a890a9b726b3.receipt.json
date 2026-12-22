@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "LATE SURGE TO BEAZLEY / FINAL NEWSPOLL PUTS LABOR WITHIN SIGHT OF VICTORY",
+  "published": "1998-10-03",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN, LOBBECKE; MATP",
+  "wordCount": 572,
+  "docref": "news/0FC9A890A9B726B3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A890A9B726B3",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A890A9B726B3",
+  "retrievedAt": "2026-12-21T00:27:13.959Z",
+  "captureSha256": "e61a168377f0bf5e6e1c898c795e86526ae194944bbf0cbcc4c2cae4cc035074",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1-0fc9a890a9b726b3.pdf",
+  "pdfSha256": "e61a168377f0bf5e6e1c898c795e86526ae194944bbf0cbcc4c2cae4cc035074",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1-0fc9a890a9b726b3.txt",
+  "bodyTextSha256": "02318957280826226326e248406ff269fce2af2236df1938e0940ed8297e29e6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

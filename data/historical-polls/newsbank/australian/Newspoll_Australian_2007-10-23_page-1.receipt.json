@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard loses edge on economy - Voters extend Rudd's crushing lead in polls",
+  "published": "2007-10-23",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 858,
+  "docref": "news/11C73068B4975548",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C73068B4975548",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C73068B4975548",
+  "retrievedAt": "2026-12-21T14:50:32.180Z",
+  "captureSha256": "4e580a5d0f3f022dabd4307f1857486024699daefeca76a32c6f3cffd84cfb60",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-23_page-1.pdf",
+  "pdfSha256": "4e580a5d0f3f022dabd4307f1857486024699daefeca76a32c6f3cffd84cfb60",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-23_page-1.txt",
+  "bodyTextSha256": "97ef4205db3a9ebed1ed5a1c8220ef608474fadaf8736c3d7c63e850968bd0a0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

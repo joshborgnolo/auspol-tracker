@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Support for PM softens as Liberal base swings to Abbott",
+  "published": "2010-01-19",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Samantha Maiden",
+  "wordCount": 666,
+  "docref": "news/12D519E9E53C5940",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D519E9E53C5940",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D519E9E53C5940",
+  "retrievedAt": "2026-12-22T03:26:11.044Z",
+  "captureSha256": "58c5fb7237942844cee0105df19d8ccc52039b621f9477d93fdf3657b45d1333",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-01-19_page-1.pdf",
+  "pdfSha256": "58c5fb7237942844cee0105df19d8ccc52039b621f9477d93fdf3657b45d1333",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-01-19_page-1.txt",
+  "bodyTextSha256": "52f817d6a1bb874c6141e893f6883eceed0715802b02497f963faf9afcf78360",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

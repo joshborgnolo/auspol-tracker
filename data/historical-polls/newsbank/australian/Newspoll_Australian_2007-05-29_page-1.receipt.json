@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Still surging, but Rudd will warn his troops it can't last forever",
+  "published": "2007-05-29",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 650,
+  "docref": "news/1196BE54E4365AF0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1196BE54E4365AF0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1196BE54E4365AF0",
+  "retrievedAt": "2026-12-21T14:46:42.015Z",
+  "captureSha256": "c09ae8f45cf6a5c850e9ba83c32ca67291fa2e99b8f78966437e854bbbb6e8a3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-29_page-1.pdf",
+  "pdfSha256": "c09ae8f45cf6a5c850e9ba83c32ca67291fa2e99b8f78966437e854bbbb6e8a3",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-29_page-1.txt",
+  "bodyTextSha256": "56417406651fe097d7500f4cf91520f65301343d352744e56ac30d6dff894cfb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

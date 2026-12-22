@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor's lead cut but still enough",
+  "published": "2001-07-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 273,
+  "docref": "news/0FC51574CE9FA8D9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51574CE9FA8D9",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51574CE9FA8D9",
+  "retrievedAt": "2026-12-21T10:09:50.176Z",
+  "captureSha256": "3b4d3ce8890667341c35656ab94ba86e5351ba07959b6e1647ad5905bc7524f6",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-17_page-2.pdf",
+  "pdfSha256": "3b4d3ce8890667341c35656ab94ba86e5351ba07959b6e1647ad5905bc7524f6",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-17_page-2.txt",
+  "bodyTextSha256": "6099554e7118766f8fad2fa0b61c419f5c42ea00756c8946acf88a3ee2fb79c6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

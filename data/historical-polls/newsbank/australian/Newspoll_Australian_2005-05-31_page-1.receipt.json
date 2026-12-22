@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Bid to block tax cuts backfires on Beazley",
+  "published": "2005-05-31",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 541,
+  "docref": "news/10A6C9018E740D1F",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A6C9018E740D1F",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A6C9018E740D1F",
+  "retrievedAt": "2026-12-21T14:16:59.954Z",
+  "captureSha256": "1bb1a8f84e5730abf65fceab26e52ba3cb984545ecc0ff18ddb87530b684fdb4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-31_page-1.pdf",
+  "pdfSha256": "1bb1a8f84e5730abf65fceab26e52ba3cb984545ecc0ff18ddb87530b684fdb4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-31_page-1.txt",
+  "bodyTextSha256": "3028d86368747b027d9e2c119418209ddd01b4ce3bcf1096e52e033318ee82a3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

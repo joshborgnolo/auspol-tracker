@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor in deep trouble - Campaign stalls at critical point",
+  "published": "2001-10-30",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan",
+  "wordCount": 530,
+  "docref": "news/0FC5162DB60B856B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5162DB60B856B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5162DB60B856B",
+  "retrievedAt": "2026-12-21T10:14:04.720Z",
+  "captureSha256": "eed63149c885e28c0f097d747273fe8553e88f20bb214a0a270f8c6a48183699",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-30_page-1.pdf",
+  "pdfSha256": "eed63149c885e28c0f097d747273fe8553e88f20bb214a0a270f8c6a48183699",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-30_page-1.txt",
+  "bodyTextSha256": "1939c73921d2bf4f7c74fc5b067ef1a4a6d47642b6b19426b573d9b866c52897",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

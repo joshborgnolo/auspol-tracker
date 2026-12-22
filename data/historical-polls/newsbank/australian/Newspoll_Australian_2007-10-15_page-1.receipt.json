@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition still faces poll `annihilation'",
+  "published": "2007-10-15",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 694,
+  "docref": "news/11C48F546A965800",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C48F546A965800",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C48F546A965800",
+  "retrievedAt": "2026-12-21T14:49:50.818Z",
+  "captureSha256": "c5e0af9a1e8f79c18b4af84348cd8deff20d3220d1944815ca1c7a7bf1b4a8bb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-15_page-1.pdf",
+  "pdfSha256": "c5e0af9a1e8f79c18b4af84348cd8deff20d3220d1944815ca1c7a7bf1b4a8bb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-15_page-1.txt",
+  "bodyTextSha256": "6e723c6a55a54f4d55385cab7628349b8bd4ed2ebf9cb3500d1fee70f7b1f32f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

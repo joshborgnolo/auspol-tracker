@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition narrows Labor's election-winning lead",
+  "published": "2001-04-10",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 263,
+  "docref": "news/0FC514C6EEE91E79",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514C6EEE91E79",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514C6EEE91E79",
+  "retrievedAt": "2026-12-21T10:07:42.040Z",
+  "captureSha256": "d2de47c3ec906a20e82f5f43a43d1e0a227d853029ab1ab1822e1ad91d327efb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-10_page-2.pdf",
+  "pdfSha256": "d2de47c3ec906a20e82f5f43a43d1e0a227d853029ab1ab1822e1ad91d327efb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-10_page-2.txt",
+  "bodyTextSha256": "b125f69934d7471d76ecae7a4e15bf5708bb40d06ca7628ce8156f99a6324c92",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

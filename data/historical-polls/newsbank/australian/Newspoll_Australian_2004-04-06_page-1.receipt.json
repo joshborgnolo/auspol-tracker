@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham's bubble bursts",
+  "published": "2004-04-06",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 517,
+  "docref": "news/101C6B5A760459F7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F101C6B5A760459F7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F101C6B5A760459F7",
+  "retrievedAt": "2026-12-21T13:54:03.060Z",
+  "captureSha256": "a5e205289ae558c3435a0302d777e0888accbde5ff761b8dc73547fc766e7bc8",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-06_page-1.pdf",
+  "pdfSha256": "a5e205289ae558c3435a0302d777e0888accbde5ff761b8dc73547fc766e7bc8",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-06_page-1.txt",
+  "bodyTextSha256": "aaaa2a819231461f9b0f12d917d95daab23e5580b1a0145140eca2fa99bad7c0",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

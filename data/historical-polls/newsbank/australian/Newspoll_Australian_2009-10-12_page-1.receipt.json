@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull leadership boost -- Hockey's support falters after Costello withdraws from race",
+  "published": "2009-10-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "6 - NSW Country",
+  "author": "Dennis Shanahan, Political editor; Additional reporting: AAP",
+  "wordCount": 1006,
+  "docref": "news/12B477AFB4AEC548",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B477AFB4AEC548",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B477AFB4AEC548",
+  "retrievedAt": "2026-12-22T03:19:39.806Z",
+  "captureSha256": "a97e9084cadb4e940cb4760197e50c0c4c050b42898f87d52863fe97c00fda3d",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-12_page-1.pdf",
+  "pdfSha256": "a97e9084cadb4e940cb4760197e50c0c4c050b42898f87d52863fe97c00fda3d",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-12_page-1.txt",
+  "bodyTextSha256": "f7d01263609f2b6c317bcb3e224287a7004b7721974ede8bac6eebc2d0399b57",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean ends year at all-time low",
+  "published": "2002-12-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": null,
+  "wordCount": 441,
+  "docref": "news/0FC4BDBE4D022E5E",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDBE4D022E5E",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDBE4D022E5E",
+  "retrievedAt": "2026-12-21T10:27:22.359Z",
+  "captureSha256": "0d9c7387905d2aa77788b93483698b00e5ae469d72357b9376ecfe309296715b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-17_page-2.pdf",
+  "pdfSha256": "0d9c7387905d2aa77788b93483698b00e5ae469d72357b9376ecfe309296715b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-17_page-2.txt",
+  "bodyTextSha256": "f3c7c81db031328e3554178f8b12c13aa0c6a21d7455ebc0509b2ca873be462e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

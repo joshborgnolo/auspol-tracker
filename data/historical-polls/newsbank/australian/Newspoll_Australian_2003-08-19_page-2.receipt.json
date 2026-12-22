@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean makes no impact with ethanol attack",
+  "published": "2003-08-19",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 324,
+  "docref": "news/0FD03CDDE2B231B0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD03CDDE2B231B0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD03CDDE2B231B0",
+  "retrievedAt": "2026-12-21T10:37:41.762Z",
+  "captureSha256": "2aec8be2c43abba5ae5a7cecf0f6a410868ec3b33c37c7b8fce256ef9438f968",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-08-19_page-2.pdf",
+  "pdfSha256": "2aec8be2c43abba5ae5a7cecf0f6a410868ec3b33c37c7b8fce256ef9438f968",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-08-19_page-2.txt",
+  "bodyTextSha256": "8e1ae125917f6402baa48ba0afe54de02d766dbd0546ebcd105d88aea5aed395",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

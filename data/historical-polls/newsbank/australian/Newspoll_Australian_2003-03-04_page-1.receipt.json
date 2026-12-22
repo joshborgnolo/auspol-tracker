@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean dissatisfaction at record high despite war",
+  "published": "2003-03-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 516,
+  "docref": "news/0FC3136CB02F4ECB",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3136CB02F4ECB",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3136CB02F4ECB",
+  "retrievedAt": "2026-12-21T10:29:11.865Z",
+  "captureSha256": "2461a2fd0fe0f41161d8a04f2f53836ca29cd7b16f9c039a7cd4b9ae9248a56f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-04_page-1.pdf",
+  "pdfSha256": "2461a2fd0fe0f41161d8a04f2f53836ca29cd7b16f9c039a7cd4b9ae9248a56f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-04_page-1.txt",
+  "bodyTextSha256": "4b9fff0246a74bedb342e9b0240530eedcb620966b03888b9d5e17e586049c60",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Liberals keep the edge on Labor",
+  "published": "1999-12-07",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 281,
+  "docref": "news/0FC9FEDBABF0B191",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FEDBABF0B191",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FEDBABF0B191",
+  "retrievedAt": "2026-12-21T05:37:30.972Z",
+  "captureSha256": "621c0413336b3b584917a05c5f57a195fea90608dd939d893d3d54a73dba562c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-07_page-2.pdf",
+  "pdfSha256": "621c0413336b3b584917a05c5f57a195fea90608dd939d893d3d54a73dba562c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-07_page-2.txt",
+  "bodyTextSha256": "2b3048893e57abcce4279fafc08fe799d6d98d7394b035d9fb8e85f52da90aea",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor out of its slump, but Latham still in his rut",
+  "published": "2004-12-21",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 480,
+  "docref": "news/1071B8070DEB7897",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1071B8070DEB7897",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1071B8070DEB7897",
+  "retrievedAt": "2026-12-21T14:07:01.188Z",
+  "captureSha256": "4fc9bc953a160fe4d13c08fc950dd58a878cad20c846c78323bb469045b19a31",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-21_page-1.pdf",
+  "pdfSha256": "4fc9bc953a160fe4d13c08fc950dd58a878cad20c846c78323bb469045b19a31",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-21_page-1.txt",
+  "bodyTextSha256": "d6cedcd161eea1d1be1f27267a24fa793f6c48b948479b60b8ae90b8c3b73013",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

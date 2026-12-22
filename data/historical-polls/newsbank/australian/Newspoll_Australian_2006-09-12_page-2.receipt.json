@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM takes hit over super",
+  "published": "2006-09-12",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 543,
+  "docref": "news/114165AEECE25B40",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114165AEECE25B40",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114165AEECE25B40",
+  "retrievedAt": "2026-12-21T14:33:48.011Z",
+  "captureSha256": "71a9f18e7d98fd2f451794b0af2b29b1530af3f5cf26756d7d2b1a7420ddd5ad",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-12_page-2.pdf",
+  "pdfSha256": "71a9f18e7d98fd2f451794b0af2b29b1530af3f5cf26756d7d2b1a7420ddd5ad",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-12_page-2.txt",
+  "bodyTextSha256": "df83a40ad21f59de5dff51c8714721c5b306ab568580224489e408f3c55d23d8",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

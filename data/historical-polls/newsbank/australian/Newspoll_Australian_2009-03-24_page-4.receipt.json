@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd tops as Turnbull hits new low",
+  "published": "2009-03-24",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 415,
+  "docref": "news/1271E4BF761EACE0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1271E4BF761EACE0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1271E4BF761EACE0",
+  "retrievedAt": "2026-12-22T03:05:13.049Z",
+  "captureSha256": "5b7d0d955006e1d5ee0819b54d31cfba660801806e4dd821b1e4a10132e48705",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-24_page-4.pdf",
+  "pdfSha256": "5b7d0d955006e1d5ee0819b54d31cfba660801806e4dd821b1e4a10132e48705",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-24_page-4.txt",
+  "bodyTextSha256": "6879c9b1677ad6e0bdf91b72588ef379acc354c02f3b9c71c91aab015da923d3",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "ALP rides Latham to poll lead",
+  "published": "2004-03-09",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 624,
+  "docref": "news/10132A52CAE14140",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10132A52CAE14140",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10132A52CAE14140",
+  "retrievedAt": "2026-12-21T13:53:30.625Z",
+  "captureSha256": "5d14d18aa0553548d47ede64a365915a629ebcf08c771ecc82645ede6f52debb",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-09_page-1.pdf",
+  "pdfSha256": "5d14d18aa0553548d47ede64a365915a629ebcf08c771ecc82645ede6f52debb",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-09_page-1.txt",
+  "bodyTextSha256": "6a16ff7f2a0997d9f3c1ea9abb9614e6091f021a47e4b8670a1381f08c047144",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

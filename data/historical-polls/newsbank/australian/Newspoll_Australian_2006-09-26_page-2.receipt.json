@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Citizenship test backed",
+  "published": "2006-09-26",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 492,
+  "docref": "news/1145FE34E9425CD8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1145FE34E9425CD8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1145FE34E9425CD8",
+  "retrievedAt": "2026-12-21T14:34:07.027Z",
+  "captureSha256": "c9f397379c103f1d00a05575c3756ad62ddec28edc46eebb9ec24eafde157f1c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-26_page-2.pdf",
+  "pdfSha256": "c9f397379c103f1d00a05575c3756ad62ddec28edc46eebb9ec24eafde157f1c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-26_page-2.txt",
+  "bodyTextSha256": "83d97c2af56e2825334497f8d50b141c29b3975c5690d1fc17ef1e711833b01f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

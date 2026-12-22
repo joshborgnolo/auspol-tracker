@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "RECORD DROP IN SATISFACTION AFTER ETS BACKFLIP AS COALITION MOVES AHEAD --- Climate shifting against Rudd",
+  "published": "2010-05-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "Dennis Shanahan",
+  "wordCount": 942,
+  "docref": "news/12F7B75F0E2D9BB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F7B75F0E2D9BB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F7B75F0E2D9BB0",
+  "retrievedAt": "2026-12-22T03:29:24.393Z",
+  "captureSha256": "c678743c01bcbb09b0004d61832ad5ecb094c33bd16132f6fbefd3bf5aba2cd7",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-04_page-1.pdf",
+  "pdfSha256": "c678743c01bcbb09b0004d61832ad5ecb094c33bd16132f6fbefd3bf5aba2cd7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-04_page-1.txt",
+  "bodyTextSha256": "8142203e96ed5979cda53be8d9cca2d738e74ab013a8144aa3307a554572015a",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

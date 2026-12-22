@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM favoured but Coalition support falls from Bali high",
+  "published": "2002-12-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 281,
+  "docref": "news/0FC4BDA3F3DE590D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDA3F3DE590D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDA3F3DE590D",
+  "retrievedAt": "2026-12-21T10:27:03.847Z",
+  "captureSha256": "4a6f23975f780df7ecfb4482205fdd9c17242576799e74ff78afefc1d4b7e885",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-03_page-2.pdf",
+  "pdfSha256": "4a6f23975f780df7ecfb4482205fdd9c17242576799e74ff78afefc1d4b7e885",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-03_page-2.txt",
+  "bodyTextSha256": "ed4765f5b9c1700e26b3578324fb9ec24998b0d3b17735323c71053bca7ae1e4",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

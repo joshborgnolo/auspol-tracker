@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor soars to 20-year high in polls",
+  "published": "2007-03-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis Chief political correspondent; MATP",
+  "wordCount": 952,
+  "docref": "news/117FB1890880A2C0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117FB1890880A2C0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117FB1890880A2C0",
+  "retrievedAt": "2026-12-21T14:39:54.664Z",
+  "captureSha256": "b3e315cc45ed65b5709dd72eb81fff6391ae1f02a3e14b5b56589a7be2714023",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-20_page-1.pdf",
+  "pdfSha256": "b3e315cc45ed65b5709dd72eb81fff6391ae1f02a3e14b5b56589a7be2714023",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-20_page-1.txt",
+  "bodyTextSha256": "3e9b505045145a8339b1d3f2f50c3c7b6c64737fee1bf189d2e00ffe064291b4",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

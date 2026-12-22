@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Haneef case wins approval but terror suspect delivers no bounce for Howard",
+  "published": "2007-08-07",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor",
+  "wordCount": 874,
+  "docref": "news/11ADD21F144B7328",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11ADD21F144B7328",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11ADD21F144B7328",
+  "retrievedAt": "2026-12-21T14:47:45.491Z",
+  "captureSha256": "5108e2297be345265cc51702b566a4730c4d61b0002ac3a892bd2bd4a85e5fd4",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-07_page-1.pdf",
+  "pdfSha256": "5108e2297be345265cc51702b566a4730c4d61b0002ac3a892bd2bd4a85e5fd4",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-07_page-1.txt",
+  "bodyTextSha256": "15bbf1135bb3972320666550293acb88696b07fd47d19b43268f546bf8ca2b9e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Nelson, Liberals do better",
+  "published": "2008-03-18",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor, Additional reporting: Matthew Franklin",
+  "wordCount": 608,
+  "docref": "news/11F79CAD45EE6308",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F79CAD45EE6308",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F79CAD45EE6308",
+  "retrievedAt": "2026-12-21T23:30:46.623Z",
+  "captureSha256": "b9b6f381896adc8a28c34dad352e11bd374d128b6565b604863c51dd28c284d1",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-18_page-2.pdf",
+  "pdfSha256": "b9b6f381896adc8a28c34dad352e11bd374d128b6565b604863c51dd28c284d1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-18_page-2.txt",
+  "bodyTextSha256": "c0b048544f888878b4f19bb85ea85034f73c5489a742c8f6b68abb9788c3099d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

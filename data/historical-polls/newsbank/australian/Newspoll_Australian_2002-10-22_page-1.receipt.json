@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "PM soars in wake of terror",
+  "published": "2002-10-22",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 507,
+  "docref": "news/0FC4BD5860B2726D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD5860B2726D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD5860B2726D",
+  "retrievedAt": "2026-12-21T10:23:49.005Z",
+  "captureSha256": "19279c1c851a67018827a700a1dbd5fedf2fff72f9e3410caf5d63ce100cf633",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-22_page-1.pdf",
+  "pdfSha256": "19279c1c851a67018827a700a1dbd5fedf2fff72f9e3410caf5d63ce100cf633",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-22_page-1.txt",
+  "bodyTextSha256": "85fcbf6cae73502b905c9b726f3b2ba91431b7dd57b3b1dda9f3895be7c48e35",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

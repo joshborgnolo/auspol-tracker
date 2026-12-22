@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "War of words takes toll on leaders",
+  "published": "1998-03-17",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Fullpage, LOCAL",
+  "edition": "1",
+  "author": "IAN HENDERSON; MATP",
+  "wordCount": 334,
+  "docref": "news/0FC9A5BF2C693D96",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5BF2C693D96",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5BF2C693D96",
+  "retrievedAt": "2026-12-20T23:19:11.097Z",
+  "captureSha256": "27992365a41e179742cb80159d4cbb42a92b1f221a4bdc29c025626192a49470",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-17_page-2.pdf",
+  "pdfSha256": "27992365a41e179742cb80159d4cbb42a92b1f221a4bdc29c025626192a49470",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-17_page-2.txt",
+  "bodyTextSha256": "ab74a4ef148e0443c266c4a084487f9f25febc83deb4c373a88bdb578e2fc396",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

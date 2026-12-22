@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor whacked on boatpeople",
+  "published": "2010-04-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 479,
+  "docref": "news/12F31CA3C53A1AB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F31CA3C53A1AB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F31CA3C53A1AB0",
+  "retrievedAt": "2026-12-22T03:29:09.398Z",
+  "captureSha256": "bb6d94eeab0cf5330a0d5a4d96de64b91815533da66974863d5008333fa4808e",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-04-20_page-1.pdf",
+  "pdfSha256": "bb6d94eeab0cf5330a0d5a4d96de64b91815533da66974863d5008333fa4808e",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-04-20_page-1.txt",
+  "bodyTextSha256": "be88b158c59e66524c4eb9b64f5d35c2390dbc0481768232f9daa782579c96cc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

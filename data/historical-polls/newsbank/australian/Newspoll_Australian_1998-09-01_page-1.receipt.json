@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Now it's neck and neck",
+  "published": "1998-09-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 591,
+  "docref": "news/0FC9A7EE94F243A7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7EE94F243A7",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7EE94F243A7",
+  "retrievedAt": "2026-12-20T23:36:01.474Z",
+  "captureSha256": "086fb8ecf97b94d01b6ce4144be77b975fb45c2142a62f7fe1234e9fca1c5c6c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-01_page-1.pdf",
+  "pdfSha256": "086fb8ecf97b94d01b6ce4144be77b975fb45c2142a62f7fe1234e9fca1c5c6c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-01_page-1.txt",
+  "bodyTextSha256": "be13b1fa2a972ba141d4a2c742f80411c6dea8544bb0d6a542a8ccaf54a655a6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

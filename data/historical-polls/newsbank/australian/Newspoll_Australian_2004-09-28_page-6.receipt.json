@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Preferences keep Labor nose in front - Election 2004",
+  "published": "2004-09-28",
+  "source": "Australian, The (Australia)",
+  "page": "006",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 532,
+  "docref": "news/10560F299E7497B6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10560F299E7497B6",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10560F299E7497B6",
+  "retrievedAt": "2026-12-21T14:05:02.621Z",
+  "captureSha256": "d2a572310d61a958ba06e51604adfd754ba4c13a32210e654f79a795d7457820",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-28_page-6.pdf",
+  "pdfSha256": "d2a572310d61a958ba06e51604adfd754ba4c13a32210e654f79a795d7457820",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-28_page-6.txt",
+  "bodyTextSha256": "8d2477ff03908e3dd74646b8fc7fdc450856931f70dd60a550ff641bf1e3b02d",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

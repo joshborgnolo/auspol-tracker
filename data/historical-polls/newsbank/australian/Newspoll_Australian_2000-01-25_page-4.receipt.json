@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition gaffes give Labor the lead",
+  "published": "2000-01-25",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "RICHARD McGREGOR * Chief political reporter",
+  "wordCount": 284,
+  "docref": "news/0FC807AEEAE6111C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807AEEAE6111C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807AEEAE6111C",
+  "retrievedAt": "2026-12-21T05:54:31.689Z",
+  "captureSha256": "e0bc3ffafd8d430a40e9b172beebe74b39216d60b73752373c062d35f3abd061",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-01-25_page-4.pdf",
+  "pdfSha256": "e0bc3ffafd8d430a40e9b172beebe74b39216d60b73752373c062d35f3abd061",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-01-25_page-4.txt",
+  "bodyTextSha256": "8492536753b896c5b15cb38020b5caa5817b16fd1327593dee64eba989b6cbb1",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

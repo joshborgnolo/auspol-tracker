@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition holds edge on Labor - GILLARD CLOSES NEWSPOLL GAP ON RUDD",
+  "published": "2010-05-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+  "wordCount": 1071,
+  "docref": "news/12FC02C032CC70B8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12FC02C032CC70B8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12FC02C032CC70B8",
+  "retrievedAt": "2026-12-22T03:29:37.961Z",
+  "captureSha256": "55f9390ef2ba1c02745e4bbbf05719916321dae5151ccab1dc24b13d71f407a1",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-17_page-1.pdf",
+  "pdfSha256": "55f9390ef2ba1c02745e4bbbf05719916321dae5151ccab1dc24b13d71f407a1",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-17_page-1.txt",
+  "bodyTextSha256": "d179df29e7bee545e151eb194fbc161e8aaf4f4e6679cfa7b6556f75ef9437ff",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

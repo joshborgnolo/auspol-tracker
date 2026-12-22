@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition reels in Labor lead as Rudd takes break",
+  "published": "2009-01-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Samantha Maiden, Online Political Editor",
+  "wordCount": 472,
+  "docref": "news/125D201006B71DC0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F125D201006B71DC0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F125D201006B71DC0",
+  "retrievedAt": "2026-12-22T03:02:27.941Z",
+  "captureSha256": "861f63a0b4a8f1e2feedebae19baf354bc8922bdb09c7cdf68654cf6c5e84df5",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-01-20_page-1.pdf",
+  "pdfSha256": "861f63a0b4a8f1e2feedebae19baf354bc8922bdb09c7cdf68654cf6c5e84df5",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-01-20_page-1.txt",
+  "bodyTextSha256": "06c592115e7bfcbfb5c10a9f066f3158d82a82c36af77853c717a143434f17d7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

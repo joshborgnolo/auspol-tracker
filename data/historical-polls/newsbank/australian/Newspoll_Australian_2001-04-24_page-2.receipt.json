@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters follow lead of Stott Despoja",
+  "published": "2001-04-24",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 271,
+  "docref": "news/0FC514DE12B212CE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514DE12B212CE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514DE12B212CE",
+  "retrievedAt": "2026-12-21T10:07:55.913Z",
+  "captureSha256": "24323c1b14979d4ee51bbdf868299453fb512ae0463e5099145953e05478747c",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-24_page-2.pdf",
+  "pdfSha256": "24323c1b14979d4ee51bbdf868299453fb512ae0463e5099145953e05478747c",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-24_page-2.txt",
+  "bodyTextSha256": "71d8fe07db0d85356027aaa7bebb4b7fc3fccf175be62d32199032026816c6cf",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

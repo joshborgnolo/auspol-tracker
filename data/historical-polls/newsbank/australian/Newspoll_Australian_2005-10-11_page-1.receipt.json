@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley's rating worst since 1996",
+  "published": "2005-10-11",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan Political editor; MATP",
+  "wordCount": 583,
+  "docref": "news/10D2ACD0BA457B00",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D2ACD0BA457B00",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D2ACD0BA457B00",
+  "retrievedAt": "2026-12-21T14:19:49.412Z",
+  "captureSha256": "a1403277ed99d53308e293dee802f5b78252debf17fa838b056ede70871576c7",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-11_page-1.pdf",
+  "pdfSha256": "a1403277ed99d53308e293dee802f5b78252debf17fa838b056ede70871576c7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-11_page-1.txt",
+  "bodyTextSha256": "68df665ce3bd493e2b73bc36b345a29b3de8d419176856f1e426f17e5b9f3c07",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

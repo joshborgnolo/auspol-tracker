@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Overseas adventure improves standing",
+  "published": "2005-05-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 362,
+  "docref": "news/109D92101DDC6874",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109D92101DDC6874",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109D92101DDC6874",
+  "retrievedAt": "2026-12-21T23:28:42.778Z",
+  "captureSha256": "4025de832f27e4c7abb1b46c404c144785515139f8b3d9804c3e8ba41bbe8202",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-03_page-2.pdf",
+  "pdfSha256": "4025de832f27e4c7abb1b46c404c144785515139f8b3d9804c3e8ba41bbe8202",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-03_page-2.txt",
+  "bodyTextSha256": "3e4b0aede56475537ee4d70dc05a2f1b7fb9eef9a2b84dd26590ccac190dc7e6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

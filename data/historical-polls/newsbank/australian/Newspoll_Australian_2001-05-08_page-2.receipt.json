@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition drops like Stone",
+  "published": "2001-05-08",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 248,
+  "docref": "news/0FC514F736AE6E54",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514F736AE6E54",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514F736AE6E54",
+  "retrievedAt": "2026-12-21T10:08:08.684Z",
+  "captureSha256": "4c1e3508e2bb4290f30389a2c61e4d2a4d351376b5fbf4e80c7ca71e962420f2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-08_page-2.pdf",
+  "pdfSha256": "4c1e3508e2bb4290f30389a2c61e4d2a4d351376b5fbf4e80c7ca71e962420f2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-08_page-2.txt",
+  "bodyTextSha256": "a7a2354c7922b6a1fabeadd1efc056751176337bf5707057b082468cfb382565",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard surges on Bush and Hu",
+  "published": "2003-11-04",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local Table",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor; MATP",
+  "wordCount": 618,
+  "docref": "news/0FE9A1592494AF7A",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE9A1592494AF7A",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE9A1592494AF7A",
+  "retrievedAt": "2026-12-21T10:39:42.793Z",
+  "captureSha256": "de146ae79358633e0aec5e478ef3310a60b43280547d01bd1b2e1971f57fa34b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-11-04_page-1.pdf",
+  "pdfSha256": "de146ae79358633e0aec5e478ef3310a60b43280547d01bd1b2e1971f57fa34b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-11-04_page-1.txt",
+  "bodyTextSha256": "121a29be0fefbe458c7c08c5bd7f0108f15954d5437645d8c2f20773d6f85405",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

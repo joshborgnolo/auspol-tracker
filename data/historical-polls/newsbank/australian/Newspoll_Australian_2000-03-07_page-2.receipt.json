@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Beazley, Labor in a slump",
+  "published": "2000-03-07",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "RICHARD McGREGOR * Chief political reporter",
+  "wordCount": 203,
+  "docref": "news/0FC808066364E8F0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC808066364E8F0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC808066364E8F0",
+  "retrievedAt": "2026-12-21T09:55:45.383Z",
+  "captureSha256": "5d29ae24b6fbe09f7bdb461994c822161763f8f2690ad4961ef944f05d2ffe31",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-03-07_page-2.pdf",
+  "pdfSha256": "5d29ae24b6fbe09f7bdb461994c822161763f8f2690ad4961ef944f05d2ffe31",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-03-07_page-2.txt",
+  "bodyTextSha256": "69ef4d35a9fedaab8161c789330a837608b506b968c2e98d1ba2b23eb5cc45cb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor takes poll lead",
+  "published": "1998-09-15",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 434,
+  "docref": "news/0FC9A83F2D06F1C5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A83F2D06F1C5",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A83F2D06F1C5",
+  "retrievedAt": "2026-12-21T00:18:09.777Z",
+  "captureSha256": "705e73a0ac4b404f758e3451f2313dcde9825a785b8a03dc88906d30216a4864",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-15_page-1.pdf",
+  "pdfSha256": "705e73a0ac4b404f758e3451f2313dcde9825a785b8a03dc88906d30216a4864",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-15_page-1.txt",
+  "bodyTextSha256": "7ba1c6a411ef5006bf9251d41a239f6fb897c889b7c25ae66b4f1f5a8ea8c815",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

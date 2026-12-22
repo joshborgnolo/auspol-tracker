@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Lead a stretch for Howard",
+  "published": "1999-03-30",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN; MATP",
+  "wordCount": 184,
+  "docref": "news/0FC9F8F6D6367F6C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8F6D6367F6C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8F6D6367F6C",
+  "retrievedAt": "2026-12-21T05:28:42.731Z",
+  "captureSha256": "eeb1c878f72d31fad2a27fb1cc23064d432359286989c48bbb46fe6af2016dd0",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-30_page-2.pdf",
+  "pdfSha256": "eeb1c878f72d31fad2a27fb1cc23064d432359286989c48bbb46fe6af2016dd0",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-30_page-2.txt",
+  "bodyTextSha256": "34b36c139de429bf00cb45a6516eafb41351e8d59a75845c03f5403c4c24a030",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard maintains commanding lead - Election 2001",
+  "published": "2001-10-09",
+  "source": "Australian, The (Australia)",
+  "page": "008",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 352,
+  "docref": "news/0FC5160906AAED17",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5160906AAED17",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5160906AAED17",
+  "retrievedAt": "2026-12-21T10:12:46.725Z",
+  "captureSha256": "683e6502e1cee4076d97e059507f1f9d31f1ae1bde95a02a19b308fa895459fa",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-09_page-8.pdf",
+  "pdfSha256": "683e6502e1cee4076d97e059507f1f9d31f1ae1bde95a02a19b308fa895459fa",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-09_page-8.txt",
+  "bodyTextSha256": "524789e1866e01328e525e039f61caba32d44bd10bc43a494c4822911119a0bc",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

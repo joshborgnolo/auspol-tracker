@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Pendulum swings back to Labor",
+  "published": "2001-07-03",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 329,
+  "docref": "news/0FC5155BA31961A6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5155BA31961A6",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5155BA31961A6",
+  "retrievedAt": "2026-12-21T10:09:31.490Z",
+  "captureSha256": "92ef4a3d9a7a53fe380b9cfa5566234bce65e08650cc152558a8c334e92fd244",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-03_page-2.pdf",
+  "pdfSha256": "92ef4a3d9a7a53fe380b9cfa5566234bce65e08650cc152558a8c334e92fd244",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-03_page-2.txt",
+  "bodyTextSha256": "c1f7d5a073bf82d804d018ec23c1c77e39a0c923fbcbe7e88db53b3dd4ddc2e6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

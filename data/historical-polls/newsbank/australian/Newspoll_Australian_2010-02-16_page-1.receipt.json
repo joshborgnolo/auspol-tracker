@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Newspoll: Rudd hits a new low",
+  "published": "2010-02-16",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 885,
+  "docref": "news/12DE5607E0307A80",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DE5607E0307A80",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DE5607E0307A80",
+  "retrievedAt": "2026-12-22T03:26:36.853Z",
+  "captureSha256": "6423b8531611cceb9b596e2a30936e3502f5a0436871cee39b078d1fe6f6dff7",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-16_page-1.pdf",
+  "pdfSha256": "6423b8531611cceb9b596e2a30936e3502f5a0436871cee39b078d1fe6f6dff7",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-16_page-1.txt",
+  "bodyTextSha256": "f4276874e3968c48ce969f1efc6686cb3befd5c58ef32c50648b8479b576ceb6",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

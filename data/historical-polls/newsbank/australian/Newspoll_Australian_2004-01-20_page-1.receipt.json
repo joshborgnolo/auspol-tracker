@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Latham gamble still winning votes",
+  "published": "2004-01-20",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 407,
+  "docref": "news/1002FA6E40DCCBEE",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1002FA6E40DCCBEE",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1002FA6E40DCCBEE",
+  "retrievedAt": "2026-12-21T13:51:23.597Z",
+  "captureSha256": "61ac91097b84a43a2a0661d239ff72943bae65f2e199e679993e337e9623f4dd",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-01-20_page-1.pdf",
+  "pdfSha256": "61ac91097b84a43a2a0661d239ff72943bae65f2e199e679993e337e9623f4dd",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-01-20_page-1.txt",
+  "bodyTextSha256": "9c89ba31dac99dd1eda2857219229a65b9358515da17a35891429d3a64848248",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

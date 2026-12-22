@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean fails to turn Tampa tide in ominous end to year",
+  "published": "2001-12-18",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 333,
+  "docref": "news/0FC51682325BF389",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51682325BF389",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51682325BF389",
+  "retrievedAt": "2026-12-21T10:16:04.295Z",
+  "captureSha256": "cd32725a392d112014f0236770c94142c9fed71eaec113a68fd11b79469f8835",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-12-18_page-2.pdf",
+  "pdfSha256": "cd32725a392d112014f0236770c94142c9fed71eaec113a68fd11b79469f8835",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-12-18_page-2.txt",
+  "bodyTextSha256": "ab20b8e2be238c4247b774bdd106f45160470e8273b9e9c104359dc29729aaaa",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

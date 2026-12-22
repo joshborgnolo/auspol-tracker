@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Telecard woes give Howard wrong number",
+  "published": "2000-11-07",
+  "source": "Australian, The (Australia)",
+  "page": "2",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 337,
+  "docref": "news/19AA6BBCAAC70CC0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19AA6BBCAAC70CC0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19AA6BBCAAC70CC0",
+  "retrievedAt": "2026-12-21T10:02:38.041Z",
+  "captureSha256": "459d92fd4e6e1222ef82d355f8dee7ec78ed04bd2cf1dfc8714b33561121afd9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-07_page-2.pdf",
+  "pdfSha256": "459d92fd4e6e1222ef82d355f8dee7ec78ed04bd2cf1dfc8714b33561121afd9",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-07_page-2.txt",
+  "bodyTextSha256": "d50398b03f46588da3d048b33042966968dc03ecdc19faed1f15774ad9a8c6d7",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

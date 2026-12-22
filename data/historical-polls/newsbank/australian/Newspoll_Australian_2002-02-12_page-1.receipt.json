@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard lets triumph show",
+  "published": "2002-02-12",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 505,
+  "docref": "news/0FC4BB9C59183457",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB9C59183457",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB9C59183457",
+  "retrievedAt": "2026-12-21T10:17:20.324Z",
+  "captureSha256": "9b1ad692e0048f3899e13050cc16bc08fb6c169316c74ce3f87e747178565e1b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-12_page-1.pdf",
+  "pdfSha256": "9b1ad692e0048f3899e13050cc16bc08fb6c169316c74ce3f87e747178565e1b",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-12_page-1.txt",
+  "bodyTextSha256": "9209bd31f0c98d2076dbae37aa46986b2664dcf183eb640bf928890434a35256",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

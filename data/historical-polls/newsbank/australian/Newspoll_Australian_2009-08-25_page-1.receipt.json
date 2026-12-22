@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Newspoll lift despite ETS split -- Turnbull stems the bleeding",
+  "published": "2009-08-25",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "N - Canberra",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 710,
+  "docref": "news/12A4AA90A88E7628",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A4AA90A88E7628",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A4AA90A88E7628",
+  "retrievedAt": "2026-12-22T03:11:52.514Z",
+  "captureSha256": "bcc0e53b3853ff394f8b1407a27bc88410cdda02d8da5c7b53b72bbffcc02f65",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-25_page-1.pdf",
+  "pdfSha256": "bcc0e53b3853ff394f8b1407a27bc88410cdda02d8da5c7b53b72bbffcc02f65",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-25_page-1.txt",
+  "bodyTextSha256": "631484513192a6035b0474b681f644ab07a2a17bd1621b26806c73e971c6d45e",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

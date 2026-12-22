@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor bounces back with IR attack",
+  "published": "2006-03-28",
+  "source": "Australian, The (Australia)",
+  "page": "008",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor; MATP",
+  "wordCount": 523,
+  "docref": "news/110A038DB36ACFB0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A038DB36ACFB0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A038DB36ACFB0",
+  "retrievedAt": "2026-12-21T14:26:34.665Z",
+  "captureSha256": "904afedab19109ef379e5a847605763b6b5aebc52bf6d3521ef4b971a4f6b917",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-28_page-8.pdf",
+  "pdfSha256": "904afedab19109ef379e5a847605763b6b5aebc52bf6d3521ef4b971a4f6b917",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-28_page-8.txt",
+  "bodyTextSha256": "ae27bdb618e36c0956df13128ce5e98e86102373ab7d70a605d5e38f02e02777",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

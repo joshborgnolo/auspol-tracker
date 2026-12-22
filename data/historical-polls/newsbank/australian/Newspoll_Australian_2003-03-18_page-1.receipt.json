@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard winning own war at home",
+  "published": "2003-03-18",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 486,
+  "docref": "news/0FC313865B98271B",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC313865B98271B",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC313865B98271B",
+  "retrievedAt": "2026-12-21T10:29:24.631Z",
+  "captureSha256": "591720c6aa0497adae5dc8fd3f9e3fd07211612fe0578ee98f61cd61f6619c3f",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-18_page-1.pdf",
+  "pdfSha256": "591720c6aa0497adae5dc8fd3f9e3fd07211612fe0578ee98f61cd61f6619c3f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-18_page-1.txt",
+  "bodyTextSha256": "5efdd96698831df3e018790eb3962d5a943966a73dd3af561511ed43065ab83f",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

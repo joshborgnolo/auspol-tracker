@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Hiccup in Labor's lead over Coalition",
+  "published": "2000-04-18",
+  "source": "Australian, The (Australia)",
+  "page": "006",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 230,
+  "docref": "news/0FC9F4D40C24AACF",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F4D40C24AACF",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F4D40C24AACF",
+  "retrievedAt": "2026-12-21T09:56:35.805Z",
+  "captureSha256": "8cbfe6f09c26fc9cad5dac4d2de0895fde3dfe51da5aaa7ec55d8aec46e1add2",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-18_page-6.pdf",
+  "pdfSha256": "8cbfe6f09c26fc9cad5dac4d2de0895fde3dfe51da5aaa7ec55d8aec46e1add2",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-18_page-6.txt",
+  "bodyTextSha256": "a2164284c1a63288c4aeea15ed50f56c247b0116609a7d239197e3683b93c3b5",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}
