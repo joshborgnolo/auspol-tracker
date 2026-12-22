@@ -3884,7 +3884,7 @@ function RdAllPolls(P) {
       const undCell = !consM && (
         <span className="rd-ap-und">
           <b>{und && und.v != null && rdPrimMoeTxt(p, und.v, true) ? <><span className="rd-ap-pf">{rdApPrimFig(und.v)}</span><i className="rd-ap-pm">{rdPrimMoeTxt(p, und.v, true)}</i></> : und ? rdApPrimFig(und.v) : "—"}</b>
-          {und && <span className="rd-ap-sub">{und.label}</span>}
+          {und && <span className="rd-ap-sub">, {und.label}</span>}
         </span>
       );
       const primNums = (m) => <span className={"rd-ap-pnums" + (consM ? "" : " rd-ap-hasund")}>{prims.map((k) => <b key={k.id} style={{ color: k.ink }}>{m[k.id] != null ? rdApPrimFig(m[k.id]) : "—"}</b>)}{undCell}</span>;

@@ -52,8 +52,8 @@ for (const [d, v] of mrps.map(({ p }) => [p.released, p.undecidedLeaner ?? p.und
 const src = readFileSync(".build/newtracker/assets/rd-allpolls.jsx", "utf8");
 assert.ok(src.indexOf('th("Und", "und"') > src.indexOf('prims.map((k)'),
   "the sortable UND header follows the party headers, with OTH last among them");
-assert.ok(src.includes('className="rd-ap-sub">{und.label}</span>'),
-  "desktop cells read the shared inclusion or forced-choice label");
+assert.ok(src.includes('className="rd-ap-sub">, {und.label}</span>'),
+  "desktop cells separate the margin and shared inclusion or forced-choice label with a comma");
 assert.match(src, /<b>\{rdApPrimFig\(und\.v\)\}<\/b>.*, \{und\.label\}/,
   "phone metadata reads the same shared label, with its margin when available");
 for (const [released, display, source] of [["2026-08-18", 3, 3.2], ["2026-02-19", 4.5, 4.7]]) {
