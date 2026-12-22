@@ -21423,15 +21423,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-01-18",
+      "field": "start",
+      "value": "1998-01-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-02-01",
       "field": "published",
       "value": "1998-02-03"
     },
     {
       "house": "Newspoll",
+      "end": "1998-02-01",
+      "field": "start",
+      "value": "1998-01-31"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-02-15",
       "field": "published",
       "value": "1998-02-17"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-02-15",
+      "field": "start",
+      "value": "1998-02-14"
     },
     {
       "house": "Newspoll",
@@ -21465,6 +21483,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-04-19",
+      "field": "start",
+      "value": "1998-04-18"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-05-03",
       "field": "published",
       "value": "1998-05-05"
@@ -21474,6 +21498,12 @@
       "end": "1998-05-17",
       "field": "published",
       "value": "1998-05-19"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-05-17",
+      "field": "start",
+      "value": "1998-05-16"
     },
     {
       "house": "Newspoll",
@@ -21495,9 +21525,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-06-28",
+      "field": "start",
+      "value": "1998-06-27"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-07-12",
       "field": "published",
       "value": "1998-07-14"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-07-12",
+      "field": "start",
+      "value": "1998-07-11"
     },
     {
       "house": "Newspoll",
@@ -21513,9 +21555,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-08-09",
+      "field": "start",
+      "value": "1998-08-08"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-08-16",
       "field": "published",
       "value": "1998-08-18"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-08-16",
+      "field": "start",
+      "value": "1998-08-15"
     },
     {
       "house": "Newspoll",
@@ -21531,9 +21585,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-09-06",
+      "field": "start",
+      "value": "1998-09-05"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-09-13",
       "field": "published",
       "value": "1998-09-15"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-09-13",
+      "field": "start",
+      "value": "1998-09-12"
     },
     {
       "house": "Newspoll",
@@ -21549,6 +21615,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "1998-09-27",
+      "field": "start",
+      "value": "1998-09-26"
+    },
+    {
+      "house": "Newspoll",
       "end": "1998-10-01",
       "field": "published",
       "value": "1998-10-03"
@@ -21558,6 +21630,12 @@
       "end": "1998-10-18",
       "field": "published",
       "value": "1998-10-21"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1998-10-18",
+      "field": "start",
+      "value": "1998-10-17"
     },
     {
       "house": "Newspoll",
@@ -21591,6 +21669,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-02-28",
+      "field": "start",
+      "value": "1999-02-27"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-03-14",
       "field": "published",
       "value": "1999-03-16"
@@ -21600,6 +21684,12 @@
       "end": "1999-03-28",
       "field": "published",
       "value": "1999-03-30"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1999-03-28",
+      "field": "start",
+      "value": "1999-03-27"
     },
     {
       "house": "Newspoll",
@@ -21627,9 +21717,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-05-16",
+      "field": "start",
+      "value": "1999-05-15"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-05-30",
       "field": "published",
       "value": "1999-06-01"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1999-05-30",
+      "field": "start",
+      "value": "1999-05-29"
     },
     {
       "house": "Newspoll",
@@ -21639,9 +21741,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-06-20",
+      "field": "start",
+      "value": "1999-06-19"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-07-04",
       "field": "published",
       "value": "1999-07-06"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1999-07-04",
+      "field": "start",
+      "value": "1999-07-03"
     },
     {
       "house": "Newspoll",
@@ -21651,15 +21765,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-07-18",
+      "field": "start",
+      "value": "1999-07-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-08-01",
       "field": "published",
       "value": "1999-08-04"
     },
     {
       "house": "Newspoll",
+      "end": "1999-08-01",
+      "field": "start",
+      "value": "1999-07-31"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-08-15",
       "field": "published",
       "value": "1999-08-17"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1999-08-15",
+      "field": "start",
+      "value": "1999-08-14"
     },
     {
       "house": "Newspoll",
@@ -21687,6 +21819,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-09-26",
+      "field": "start",
+      "value": "1999-09-25"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-10-10",
       "field": "published",
       "value": "1999-10-12"
@@ -21699,15 +21837,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-10-24",
+      "field": "start",
+      "value": "1999-10-23"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-11-07",
       "field": "published",
       "value": "1999-11-09"
     },
     {
       "house": "Newspoll",
+      "end": "1999-11-07",
+      "field": "start",
+      "value": "1999-11-06"
+    },
+    {
+      "house": "Newspoll",
       "end": "1999-11-21",
       "field": "published",
       "value": "1999-11-23"
+    },
+    {
+      "house": "Newspoll",
+      "end": "1999-11-21",
+      "field": "start",
+      "value": "1999-11-20"
     },
     {
       "house": "Newspoll",
@@ -21723,9 +21879,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "1999-12-19",
+      "field": "start",
+      "value": "1999-12-18"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-01-23",
       "field": "published",
       "value": "2000-01-25"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-01-23",
+      "field": "start",
+      "value": "2000-01-22"
     },
     {
       "house": "Newspoll",
@@ -21741,9 +21909,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-02-20",
+      "field": "start",
+      "value": "2000-02-19"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-03-05",
       "field": "published",
       "value": "2000-03-07"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-03-05",
+      "field": "start",
+      "value": "2000-03-04"
     },
     {
       "house": "Newspoll",
@@ -21759,9 +21939,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-04-02",
+      "field": "start",
+      "value": "2000-04-01"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-04-16",
       "field": "published",
       "value": "2000-04-18"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-04-16",
+      "field": "start",
+      "value": "2000-04-15"
     },
     {
       "house": "Newspoll",
@@ -21789,9 +21981,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-05-28",
+      "field": "start",
+      "value": "2000-05-27"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-06-18",
       "field": "published",
       "value": "2000-06-20"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-06-18",
+      "field": "start",
+      "value": "2000-06-17"
     },
     {
       "house": "Newspoll",
@@ -21801,9 +22005,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-07-02",
+      "field": "start",
+      "value": "2000-07-01"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-07-16",
       "field": "published",
       "value": "2000-07-18"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-07-16",
+      "field": "start",
+      "value": "2000-07-15"
     },
     {
       "house": "Newspoll",
@@ -21825,15 +22041,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-09-10",
+      "field": "start",
+      "value": "2000-09-09"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-09-24",
       "field": "published",
       "value": "2000-09-26"
     },
     {
       "house": "Newspoll",
+      "end": "2000-09-24",
+      "field": "start",
+      "value": "2000-09-23"
+    },
+    {
+      "house": "Newspoll",
       "end": "2000-10-08",
       "field": "published",
       "value": "2000-10-10"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2000-10-08",
+      "field": "start",
+      "value": "2000-10-07"
     },
     {
       "house": "Newspoll",
@@ -21867,9 +22101,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2000-12-17",
+      "field": "start",
+      "value": "2000-12-16"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-01-21",
       "field": "published",
       "value": "2001-01-23"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-01-21",
+      "field": "start",
+      "value": "2001-01-20"
     },
     {
       "house": "Newspoll",
@@ -21891,6 +22137,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-02-25",
+      "field": "start",
+      "value": "2001-02-24"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-03-11",
       "field": "published",
       "value": "2001-03-13"
@@ -21900,6 +22152,12 @@
       "end": "2001-03-25",
       "field": "published",
       "value": "2001-03-27"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-03-25",
+      "field": "start",
+      "value": "2001-03-24"
     },
     {
       "house": "Newspoll",
@@ -21915,9 +22173,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-04-22",
+      "field": "start",
+      "value": "2001-04-21"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-05-06",
       "field": "published",
       "value": "2001-05-08"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-05-06",
+      "field": "start",
+      "value": "2001-05-05"
     },
     {
       "house": "Newspoll",
@@ -21957,15 +22227,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-06-17",
+      "field": "start",
+      "value": "2001-06-16"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-07-01",
       "field": "published",
       "value": "2001-07-03"
     },
     {
       "house": "Newspoll",
+      "end": "2001-07-01",
+      "field": "start",
+      "value": "2001-06-30"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-07-15",
       "field": "published",
       "value": "2001-07-17"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-07-15",
+      "field": "start",
+      "value": "2001-07-14"
     },
     {
       "house": "Newspoll",
@@ -21993,9 +22281,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-08-26",
+      "field": "start",
+      "value": "2001-08-25"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-09-02",
       "field": "published",
       "value": "2001-09-04"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2001-09-02",
+      "field": "start",
+      "value": "2001-09-01"
     },
     {
       "house": "Newspoll",
@@ -22083,6 +22383,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-11-04",
+      "field": "start",
+      "value": "2001-11-03"
+    },
+    {
+      "house": "Newspoll",
       "end": "2001-11-08",
       "field": "published",
       "value": "2001-11-10"
@@ -22101,6 +22407,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2001-12-16",
+      "field": "start",
+      "value": "2001-12-15"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-01-20",
       "field": "published",
       "value": "2002-01-22"
@@ -22110,6 +22422,12 @@
       "end": "2002-02-10",
       "field": "published",
       "value": "2002-02-12"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2002-02-10",
+      "field": "start",
+      "value": "2002-02-09"
     },
     {
       "house": "Newspoll",
@@ -22125,6 +22443,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2002-03-10",
+      "field": "start",
+      "value": "2002-03-09"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-03-24",
       "field": "published",
       "value": "2002-03-27"
@@ -22137,15 +22461,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "2002-04-07",
+      "field": "start",
+      "value": "2002-04-06"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-04-21",
       "field": "published",
       "value": "2002-04-23"
     },
     {
       "house": "Newspoll",
+      "end": "2002-04-21",
+      "field": "start",
+      "value": "2002-04-20"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-05-05",
       "field": "published",
       "value": "2002-05-07"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2002-05-05",
+      "field": "start",
+      "value": "2002-05-04"
     },
     {
       "house": "Newspoll",
@@ -22167,15 +22509,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "2002-06-23",
+      "field": "start",
+      "value": "2002-06-22"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-07-07",
       "field": "published",
       "value": "2002-07-09"
     },
     {
       "house": "Newspoll",
+      "end": "2002-07-07",
+      "field": "start",
+      "value": "2002-07-06"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-07-21",
       "field": "published",
       "value": "2002-07-23"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2002-07-21",
+      "field": "start",
+      "value": "2002-07-20"
     },
     {
       "house": "Newspoll",
@@ -22188,6 +22548,12 @@
       "end": "2002-08-18",
       "field": "published",
       "value": "2002-08-20"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2002-08-18",
+      "field": "start",
+      "value": "2002-08-17"
     },
     {
       "house": "Newspoll",
@@ -22209,9 +22575,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2002-09-15",
+      "field": "start",
+      "value": "2002-09-14"
+    },
+    {
+      "house": "Newspoll",
       "end": "2002-09-29",
       "field": "published",
       "value": "2002-10-01"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2002-09-29",
+      "field": "start",
+      "value": "2002-09-28"
     },
     {
       "house": "Newspoll",
@@ -22251,9 +22629,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2002-12-15",
+      "field": "start",
+      "value": "2002-12-14"
+    },
+    {
+      "house": "Newspoll",
       "end": "2003-01-19",
       "field": "published",
       "value": "2003-01-21"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2003-01-19",
+      "field": "start",
+      "value": "2003-01-18"
     },
     {
       "house": "Newspoll",
@@ -22263,9 +22653,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2003-02-02",
+      "field": "start",
+      "value": "2003-02-01"
+    },
+    {
+      "house": "Newspoll",
       "end": "2003-02-16",
       "field": "published",
       "value": "2003-02-18"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2003-02-16",
+      "field": "start",
+      "value": "2003-02-15"
     },
     {
       "house": "Newspoll",
@@ -22383,9 +22785,21 @@
     },
     {
       "house": "Newspoll",
+      "end": "2003-07-06",
+      "field": "start",
+      "value": "2003-07-05"
+    },
+    {
+      "house": "Newspoll",
       "end": "2003-07-20",
       "field": "published",
       "value": "2003-07-22"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2003-07-20",
+      "field": "start",
+      "value": "2003-07-19"
     },
     {
       "house": "Newspoll",
@@ -22701,6 +23115,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2004-06-20",
+      "field": "start",
+      "value": "2004-06-19"
+    },
+    {
+      "house": "Newspoll",
       "end": "2004-07-04",
       "field": "published",
       "value": "2004-07-06"
@@ -22719,6 +23139,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2004-07-18",
+      "field": "start",
+      "value": "2004-07-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "2004-08-01",
       "field": "published",
       "value": "2004-08-03"
@@ -22731,15 +23157,33 @@
     },
     {
       "house": "Newspoll",
+      "end": "2004-08-15",
+      "field": "start",
+      "value": "2004-08-14"
+    },
+    {
+      "house": "Newspoll",
       "end": "2004-08-29",
       "field": "published",
       "value": "2004-08-31"
     },
     {
       "house": "Newspoll",
+      "end": "2004-08-29",
+      "field": "start",
+      "value": "2004-08-28"
+    },
+    {
+      "house": "Newspoll",
       "end": "2004-09-05",
       "field": "published",
       "value": "2004-09-07"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2004-09-05",
+      "field": "start",
+      "value": "2004-09-04"
     },
     {
       "house": "Newspoll",
@@ -22785,6 +23229,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2004-09-26",
+      "field": "start",
+      "value": "2004-09-25"
+    },
+    {
+      "house": "Newspoll",
       "end": "2004-10-03",
       "field": "published",
       "value": "2004-10-05"
@@ -22812,6 +23262,12 @@
       "end": "2004-11-21",
       "field": "sample",
       "value": 1150
+    },
+    {
+      "house": "Newspoll",
+      "end": "2004-11-21",
+      "field": "start",
+      "value": "2004-11-19"
     },
     {
       "house": "Newspoll",
@@ -22845,6 +23301,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2004-12-19",
+      "field": "start",
+      "value": "2004-12-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-01-23",
       "field": "published",
       "value": "2005-01-25"
@@ -22854,6 +23316,12 @@
       "end": "2005-01-23",
       "field": "sample",
       "value": 1141
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-01-23",
+      "field": "start",
+      "value": "2005-01-21"
     },
     {
       "house": "Newspoll",
@@ -22887,6 +23355,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-02-20",
+      "field": "start",
+      "value": "2005-02-18"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-03-06",
       "field": "published",
       "value": "2005-03-08"
@@ -22896,6 +23370,12 @@
       "end": "2005-03-06",
       "field": "sample",
       "value": 1129
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-03-06",
+      "field": "start",
+      "value": "2005-03-04"
     },
     {
       "house": "Newspoll",
@@ -22929,6 +23409,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-04-03",
+      "field": "start",
+      "value": "2005-04-01"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-04-17",
       "field": "published",
       "value": "2005-04-19"
@@ -22959,6 +23445,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-05-01",
+      "field": "start",
+      "value": "2005-04-29"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-05-15",
       "field": "published",
       "value": "2005-05-17"
@@ -22968,6 +23460,12 @@
       "end": "2005-05-15",
       "field": "sample",
       "value": 1130
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-05-15",
+      "field": "start",
+      "value": "2005-05-13"
     },
     {
       "house": "Newspoll",
@@ -23001,6 +23499,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-06-19",
+      "field": "start",
+      "value": "2005-06-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-07-03",
       "field": "published",
       "value": "2005-07-05"
@@ -23010,6 +23514,12 @@
       "end": "2005-07-03",
       "field": "sample",
       "value": 1147
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-07-03",
+      "field": "start",
+      "value": "2005-07-01"
     },
     {
       "house": "Newspoll",
@@ -23043,6 +23553,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-07-31",
+      "field": "start",
+      "value": "2005-07-29"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-08-14",
       "field": "published",
       "value": "2005-08-16"
@@ -23052,6 +23568,12 @@
       "end": "2005-08-14",
       "field": "sample",
       "value": 1147
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-08-14",
+      "field": "start",
+      "value": "2005-08-12"
     },
     {
       "house": "Newspoll",
@@ -23067,6 +23589,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-08-28",
+      "field": "start",
+      "value": "2005-08-26"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-09-11",
       "field": "published",
       "value": "2005-09-13"
@@ -23079,6 +23607,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-09-11",
+      "field": "start",
+      "value": "2005-09-09"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-09-25",
       "field": "published",
       "value": "2005-09-27"
@@ -23088,6 +23622,12 @@
       "end": "2005-09-25",
       "field": "sample",
       "value": 1155
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-09-25",
+      "field": "start",
+      "value": "2005-09-23"
     },
     {
       "house": "Newspoll",
@@ -23121,6 +23661,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2005-10-23",
+      "field": "start",
+      "value": "2005-10-21"
+    },
+    {
+      "house": "Newspoll",
       "end": "2005-11-06",
       "field": "published",
       "value": "2005-11-08"
@@ -23130,6 +23676,12 @@
       "end": "2005-11-06",
       "field": "sample",
       "value": 1159
+    },
+    {
+      "house": "Newspoll",
+      "end": "2005-11-06",
+      "field": "start",
+      "value": "2005-11-04"
     },
     {
       "house": "Newspoll",
@@ -23199,6 +23751,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-01-15",
+      "field": "start",
+      "value": "2006-01-13"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-01-29",
       "field": "published",
       "value": "2006-01-31"
@@ -23208,6 +23766,12 @@
       "end": "2006-01-29",
       "field": "sample",
       "value": 1148
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-01-29",
+      "field": "start",
+      "value": "2006-01-27"
     },
     {
       "house": "Newspoll",
@@ -23223,6 +23787,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-02-12",
+      "field": "start",
+      "value": "2006-02-10"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-02-26",
       "field": "published",
       "value": "2006-02-28"
@@ -23232,6 +23802,12 @@
       "end": "2006-02-26",
       "field": "sample",
       "value": 1164
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-02-26",
+      "field": "start",
+      "value": "2006-02-24"
     },
     {
       "house": "Newspoll",
@@ -23262,6 +23838,12 @@
       "end": "2006-03-26",
       "field": "sample",
       "value": 1164
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-03-26",
+      "field": "start",
+      "value": "2006-03-24"
     },
     {
       "house": "Newspoll",
@@ -23361,6 +23943,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-07-02",
+      "field": "start",
+      "value": "2006-06-30"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-07-16",
       "field": "published",
       "value": "2006-07-18"
@@ -23391,6 +23979,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-07-30",
+      "field": "start",
+      "value": "2006-07-28"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-08-06",
       "field": "published",
       "value": "2006-08-08"
@@ -23403,6 +23997,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-08-06",
+      "field": "start",
+      "value": "2006-08-04"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-08-13",
       "field": "published",
       "value": "2006-08-15"
@@ -23412,6 +24012,12 @@
       "end": "2006-08-13",
       "field": "sample",
       "value": 1154
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-08-13",
+      "field": "start",
+      "value": "2006-08-11"
     },
     {
       "house": "Newspoll",
@@ -23445,6 +24051,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-09-10",
+      "field": "start",
+      "value": "2006-09-08"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-09-24",
       "field": "published",
       "value": "2006-09-26"
@@ -23454,6 +24066,12 @@
       "end": "2006-09-24",
       "field": "sample",
       "value": 1143
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-09-24",
+      "field": "start",
+      "value": "2006-09-22"
     },
     {
       "house": "Newspoll",
@@ -23469,6 +24087,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2006-10-15",
+      "field": "start",
+      "value": "2006-10-13"
+    },
+    {
+      "house": "Newspoll",
       "end": "2006-10-29",
       "field": "published",
       "value": "2006-10-31"
@@ -23478,6 +24102,12 @@
       "end": "2006-10-29",
       "field": "sample",
       "value": 1144
+    },
+    {
+      "house": "Newspoll",
+      "end": "2006-10-29",
+      "field": "start",
+      "value": "2006-10-27"
     },
     {
       "house": "Newspoll",
@@ -23583,6 +24213,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2007-02-18",
+      "field": "start",
+      "value": "2007-02-16"
+    },
+    {
+      "house": "Newspoll",
       "end": "2007-03-04",
       "field": "published",
       "value": "2007-03-06"
@@ -23628,6 +24264,12 @@
       "end": "2007-04-01",
       "field": "sample",
       "value": 1154
+    },
+    {
+      "house": "Newspoll",
+      "end": "2007-04-01",
+      "field": "start",
+      "value": "2007-03-30"
     },
     {
       "house": "Newspoll",
@@ -23697,6 +24339,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2007-05-20",
+      "field": "start",
+      "value": "2007-05-18"
+    },
+    {
+      "house": "Newspoll",
       "end": "2007-05-27",
       "field": "published",
       "value": "2007-05-29"
@@ -23727,6 +24375,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2007-06-17",
+      "field": "start",
+      "value": "2007-06-15"
+    },
+    {
+      "house": "Newspoll",
       "end": "2007-07-08",
       "field": "published",
       "value": "2007-07-10"
@@ -23754,6 +24408,12 @@
       "end": "2007-07-22",
       "field": "sample",
       "value": 1152
+    },
+    {
+      "house": "Newspoll",
+      "end": "2007-07-22",
+      "field": "start",
+      "value": "2007-07-20"
     },
     {
       "house": "Newspoll",
@@ -23802,6 +24462,12 @@
       "end": "2007-09-02",
       "field": "sample",
       "value": 1147
+    },
+    {
+      "house": "Newspoll",
+      "end": "2007-09-02",
+      "field": "start",
+      "value": "2007-08-31"
     },
     {
       "house": "Newspoll",
@@ -23907,6 +24573,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2007-11-04",
+      "field": "start",
+      "value": "2007-11-02"
+    },
+    {
+      "house": "Newspoll",
       "end": "2007-11-11",
       "field": "published",
       "value": "2007-11-12"
@@ -23973,6 +24645,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2008-01-20",
+      "field": "start",
+      "value": "2008-01-18"
+    },
+    {
+      "house": "Newspoll",
       "end": "2008-02-17",
       "field": "published",
       "value": "2008-02-19"
@@ -23982,6 +24660,12 @@
       "end": "2008-02-17",
       "field": "sample",
       "value": 1140
+    },
+    {
+      "house": "Newspoll",
+      "end": "2008-02-17",
+      "field": "start",
+      "value": "2008-02-15"
     },
     {
       "house": "Newspoll",
@@ -24012,6 +24696,12 @@
       "end": "2008-03-16",
       "field": "sample",
       "value": 1144
+    },
+    {
+      "house": "Newspoll",
+      "end": "2008-03-16",
+      "field": "start",
+      "value": "2008-03-14"
     },
     {
       "house": "Newspoll",
@@ -24063,6 +24753,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2008-05-04",
+      "field": "start",
+      "value": "2008-05-02"
+    },
+    {
+      "house": "Newspoll",
       "end": "2008-05-18",
       "field": "published",
       "value": "2008-05-20"
@@ -24090,6 +24786,12 @@
       "end": "2008-06-01",
       "field": "sample",
       "value": 1140
+    },
+    {
+      "house": "Newspoll",
+      "end": "2008-06-01",
+      "field": "start",
+      "value": "2008-05-30"
     },
     {
       "house": "Newspoll",
@@ -24177,6 +24879,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2008-08-10",
+      "field": "start",
+      "value": "2008-08-08"
+    },
+    {
+      "house": "Newspoll",
       "end": "2008-08-24",
       "field": "published",
       "value": "2008-08-26"
@@ -24189,6 +24897,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2008-08-24",
+      "field": "start",
+      "value": "2008-08-22"
+    },
+    {
+      "house": "Newspoll",
       "end": "2008-09-07",
       "field": "published",
       "value": "2008-09-09"
@@ -24198,6 +24912,12 @@
       "end": "2008-09-07",
       "field": "sample",
       "value": 1138
+    },
+    {
+      "house": "Newspoll",
+      "end": "2008-09-07",
+      "field": "start",
+      "value": "2008-09-05"
     },
     {
       "house": "Newspoll",
@@ -24231,6 +24951,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2008-10-12",
+      "field": "start",
+      "value": "2008-10-10"
+    },
+    {
+      "house": "Newspoll",
       "end": "2008-10-26",
       "field": "published",
       "value": "2008-10-28"
@@ -24258,6 +24984,12 @@
       "end": "2008-11-09",
       "field": "sample",
       "value": 1146
+    },
+    {
+      "house": "Newspoll",
+      "end": "2008-11-09",
+      "field": "start",
+      "value": "2008-11-07"
     },
     {
       "house": "Newspoll",
@@ -24327,6 +25059,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2009-02-08",
+      "field": "start",
+      "value": "2009-02-06"
+    },
+    {
+      "house": "Newspoll",
       "end": "2009-02-22",
       "field": "published",
       "value": "2009-02-24"
@@ -24357,6 +25095,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2009-03-08",
+      "field": "start",
+      "value": "2009-03-06"
+    },
+    {
+      "house": "Newspoll",
       "end": "2009-03-22",
       "field": "published",
       "value": "2009-03-24"
@@ -24366,6 +25110,12 @@
       "end": "2009-03-22",
       "field": "sample",
       "value": 1201
+    },
+    {
+      "house": "Newspoll",
+      "end": "2009-03-22",
+      "field": "start",
+      "value": "2009-03-20"
     },
     {
       "house": "Newspoll",
@@ -24399,6 +25149,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2009-04-19",
+      "field": "start",
+      "value": "2009-04-17"
+    },
+    {
+      "house": "Newspoll",
       "end": "2009-05-03",
       "field": "published",
       "value": "2009-05-05"
@@ -24426,6 +25182,12 @@
       "end": "2009-05-17",
       "field": "sample",
       "value": 1155
+    },
+    {
+      "house": "Newspoll",
+      "end": "2009-05-17",
+      "field": "start",
+      "value": "2009-05-15"
     },
     {
       "house": "Newspoll",
@@ -24567,6 +25329,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2009-09-06",
+      "field": "start",
+      "value": "2009-09-04"
+    },
+    {
+      "house": "Newspoll",
       "end": "2009-09-20",
       "field": "published",
       "value": "2009-09-22"
@@ -24612,6 +25380,12 @@
       "end": "2009-10-11",
       "field": "sample",
       "value": 1153
+    },
+    {
+      "house": "Newspoll",
+      "end": "2009-10-11",
+      "field": "start",
+      "value": "2009-10-09"
     },
     {
       "house": "Newspoll",
@@ -24678,6 +25452,12 @@
       "end": "2009-11-29",
       "field": "sample",
       "value": 1152
+    },
+    {
+      "house": "Newspoll",
+      "end": "2009-11-29",
+      "field": "start",
+      "value": "2009-11-27"
     },
     {
       "house": "Newspoll",
@@ -24780,6 +25560,12 @@
       "end": "2010-03-14",
       "field": "sample",
       "value": 1143
+    },
+    {
+      "house": "Newspoll",
+      "end": "2010-03-14",
+      "field": "start",
+      "value": "2010-03-12"
     },
     {
       "house": "Newspoll",
@@ -25017,6 +25803,12 @@
     },
     {
       "house": "Newspoll",
+      "end": "2010-09-12",
+      "field": "start",
+      "value": "2010-09-10"
+    },
+    {
+      "house": "Newspoll",
       "end": "2010-10-10",
       "field": "published",
       "value": "2010-10-12"
@@ -25026,6 +25818,12 @@
       "end": "2010-10-10",
       "field": "sample",
       "value": 1141
+    },
+    {
+      "house": "Newspoll",
+      "end": "2010-10-10",
+      "field": "start",
+      "value": "2010-10-08"
     },
     {
       "house": "Newspoll",

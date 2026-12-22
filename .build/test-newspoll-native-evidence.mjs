@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, sampleCandidates,
+  ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, sampleCandidates, weekendStartOfPoll,
 } from "./newspoll-native-evidence.mjs";
 
 const content = file => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -37,6 +37,15 @@ assert.equal(september.primaries.alp, undefined, "a non-party-specific governmen
 assert.equal(september.publishedTwoParty.alp.printed, 55);
 assert.equal(september.publishedTwoParty.lnp.printed, 45);
 
+const february = collected.get("1999-02-28");
+assert.equal(february.fields.dateStart, "1999-02-27", "the explicitly referenced two-day weekend supplies the preceding Saturday");
+assert.equal(february.fields.date, null, "the canonical end date is not misrepresented as a printed end date");
+assert.equal(february.weekendStart.basis, "two-day-weekend");
+assert.match(february.weekendStart.quote, /Newspoll.*on the weekend/i);
+const retainedRange = collected.get("2001-10-07");
+assert.equal(retainedRange.fields.dateStart, "2001-10-05", "an exact retained Friday start outranks the generic weekend inference");
+assert.equal(retainedRange.weekendStart, null, "a known longer fieldwork range is not rewritten to the two-day assumption");
+
 const proquestCitation = collected.get("1998-11-15");
 assert(proquestCitation, "the ProQuest-record wave retains its public citation without private evidence");
 assert.equal(proquestCitation.kind, "proquest");
@@ -67,6 +76,10 @@ assert.deepEqual(fieldworkCandidates("Oct 30 – Nov 1", "2009-11-03").map(row =
 assert.deepEqual(fieldworkCandidates("May 30 – June 1", "2003-06-03").map(row => [row.start, row.end]), [["2003-05-30", "2003-06-01"]]);
 assert.deepEqual(fieldworkCandidates("February 29 – March 2", "2008-03-04").map(row => [row.start, row.end]), [["2008-02-29", "2008-03-02"]]);
 assert.deepEqual(fieldworkCandidates("February 29–30", "2012-03-04"), [], "invalid calendar days do not become data");
+assert.equal(weekendStartOfPoll("Newspoll taken exclusively for The Australian on the weekend", "1999-03-03", "1999-02-28")?.start, "1999-02-27");
+assert.equal(weekendStartOfPoll("Poll conducted last weekend", "1999-02-28", "1999-02-21")?.start, "1999-02-20", "a Sunday publication's last weekend is the preceding Sunday");
+assert.equal(weekendStartOfPoll("Poll conducted on the weekend", "1999-03-03", "1999-02-27"), null, "publication day never determines a fieldwork weekend on its own");
+assert.equal(weekendStartOfPoll("The poll would be taken on the weekend", "1999-03-03", "1999-02-28"), null, "hypothetical polls are not fieldwork evidence");
 assert.equal(sampleCandidates("The survey polled almost 273 voters")[0].approximate, true, "approximation is retained as uncertainty");
 
 const lineText = "Coalition primary support rose to 46 per cent, while Labor managed 35 per cent. The Coalition's 2PP was 51 per cent and Labor 49 per cent.";
@@ -81,7 +94,8 @@ const audit = json(".build/historical-poll-src/newspoll-native-audit.json");
 assert.equal(audit.sourceCounts.newsbank, 313);
 assert.equal(audit.sourceCounts.proquestMetadataOnly, 1);
 assert.equal(audit.sourceCounts.allDocuments, 314);
-assert.equal(audit.sourceCounts.fieldworkStarts, 103);
+assert.equal(audit.sourceCounts.fieldworkStarts, 265);
+assert.equal([...collected.values()].filter(article => article.weekendStart).length, 75, "only previously unknown starts can receive the two-day weekend inference");
 assert.equal(audit.sampleDiscrepancies.length, 3);
 assert.equal(audit.conflicts.length, 0);
 const got = file => JSON.parse(execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
@@ -123,6 +137,22 @@ const privateManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1
 assert.equal(privateManifest.published.value, "1998-11-21");
 assert.equal(privateManifest.fieldworkStart.value, null);
 assert.equal(privateManifest.sample.value, null);
+for (const row of manifest.waves) {
+  const sourced = !!(row.pdf || row.proquestUrl);
+  assert.equal(!!row.published.value, sourced, `${row.fieldworkEnd.value}: every sourced article carries its own publication date`);
+  if (sourced) assert(!/^\d{4}-\d{2}-\d{2}$/.test(row.sourcePublication), `${row.fieldworkEnd.value}: sourcePublication is the outlet, not the publication date`);
+}
+const privatePoll = Object.values(json("data/polls.json").cyclePolls).flat().find(row => row.firm === "Newspoll" && row.date === "1998-11-15");
+assert(privatePoll, "the ProQuest citation matches its exact historical wave");
+assert.equal(privatePoll.published, "1998-11-21");
+const weekendManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1999-02-28");
+assert.equal(weekendManifest.fieldworkStart.value, "1999-02-27");
+assert.equal(weekendManifest.fieldworkStart.basis, "two-day-weekend", "the derived weekend is not misrepresented as a literally printed day range");
+assert.match(weekendManifest.fieldworkStart.quote, /Newspoll.*on the weekend/i);
+const retainedManifest = manifest.waves.find(row => row.fieldworkEnd.value === "2001-10-07");
+assert.equal(retainedManifest.fieldworkStart.value, "2001-10-05");
+assert.equal(retainedManifest.fieldworkStart.source, "data/poll-wave-facts.json");
+assert.equal(retainedManifest.fieldworkStart.basis, undefined, "longer retained ranges are never stamped as a two-day weekend");
 const sampleManifest = manifest.waves.find(row => row.fieldworkEnd.value === "2010-08-19");
 assert.equal(sampleManifest.fieldworkStart.value, "2010-08-17");
 assert.equal(sampleManifest.published.value, "2010-08-21");

@@ -5,7 +5,7 @@
       "date": "1998-01-18",
       "firm": "Newspoll",
       "published": "1998-01-20",
-      "dateStart": null,
+      "dateStart": "1998-01-17",
       "sample": null,
       "sourceNote": "The Australian, 1998-01-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -23,7 +23,7 @@
       "date": "1998-02-01",
       "firm": "Newspoll",
       "published": "1998-02-03",
-      "dateStart": null,
+      "dateStart": "1998-01-31",
       "sample": null,
       "sourceNote": "The Australian, 1998-02-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -41,7 +41,7 @@
       "date": "1998-02-15",
       "firm": "Newspoll",
       "published": "1998-02-17",
-      "dateStart": null,
+      "dateStart": "1998-02-14",
       "sample": null,
       "sourceNote": "The Australian, 1998-02-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -113,7 +113,7 @@
       "date": "1998-04-19",
       "firm": "Newspoll",
       "published": "1998-04-21",
-      "dateStart": null,
+      "dateStart": "1998-04-18",
       "sample": null,
       "sourceNote": "The Australian, 1998-04-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -149,7 +149,7 @@
       "date": "1998-05-17",
       "firm": "Newspoll",
       "published": "1998-05-19",
-      "dateStart": null,
+      "dateStart": "1998-05-16",
       "sample": null,
       "sourceNote": "The Australian, 1998-05-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -203,7 +203,7 @@
       "date": "1998-06-28",
       "firm": "Newspoll",
       "published": "1998-06-30",
-      "dateStart": null,
+      "dateStart": "1998-06-27",
       "sample": null,
       "sourceNote": "The Australian, 1998-06-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -221,7 +221,7 @@
       "date": "1998-07-12",
       "firm": "Newspoll",
       "published": "1998-07-14",
-      "dateStart": null,
+      "dateStart": "1998-07-11",
       "sample": null,
       "sourceNote": "The Australian, 1998-07-14; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -257,7 +257,7 @@
       "date": "1998-08-09",
       "firm": "Newspoll",
       "published": "1998-08-11",
-      "dateStart": null,
+      "dateStart": "1998-08-08",
       "sample": null,
       "sourceNote": "The Australian, 1998-08-11; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -275,7 +275,7 @@
       "date": "1998-08-16",
       "firm": "Newspoll",
       "published": "1998-08-18",
-      "dateStart": null,
+      "dateStart": "1998-08-15",
       "sample": null,
       "sourceNote": "The Australian, 1998-08-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -311,7 +311,7 @@
       "date": "1998-09-06",
       "firm": "Newspoll",
       "published": "1998-09-08",
-      "dateStart": null,
+      "dateStart": "1998-09-05",
       "sample": null,
       "sourceNote": "The Australian, 1998-09-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -329,7 +329,7 @@
       "date": "1998-09-13",
       "firm": "Newspoll",
       "published": "1998-09-15",
-      "dateStart": null,
+      "dateStart": "1998-09-12",
       "sample": null,
       "sourceNote": "The Australian, 1998-09-15; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -365,7 +365,7 @@
       "date": "1998-09-27",
       "firm": "Newspoll",
       "published": "1998-09-29",
-      "dateStart": null,
+      "dateStart": "1998-09-26",
       "sample": null,
       "sourceNote": "The Australian, 1998-09-29; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -401,7 +401,7 @@
       "date": "1998-10-18",
       "firm": "Newspoll",
       "published": "1998-10-21",
-      "dateStart": null,
+      "dateStart": "1998-10-17",
       "sample": null,
       "sourceNote": "The Australian, 1998-10-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -491,7 +491,7 @@
       "date": "1999-02-28",
       "firm": "Newspoll",
       "published": "1999-03-03",
-      "dateStart": null,
+      "dateStart": "1999-02-27",
       "sample": null,
       "sourceNote": "The Australian, 1999-03-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -527,7 +527,7 @@
       "date": "1999-03-28",
       "firm": "Newspoll",
       "published": "1999-03-30",
-      "dateStart": null,
+      "dateStart": "1999-03-27",
       "sample": null,
       "sourceNote": "The Australian, 1999-03-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -581,7 +581,7 @@
       "date": "1999-05-16",
       "firm": "Newspoll",
       "published": "1999-05-18",
-      "dateStart": null,
+      "dateStart": "1999-05-15",
       "sample": null,
       "sourceNote": "The Australian, 1999-05-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -599,7 +599,7 @@
       "date": "1999-05-30",
       "firm": "Newspoll",
       "published": "1999-06-01",
-      "dateStart": null,
+      "dateStart": "1999-05-29",
       "sample": null,
       "sourceNote": "The Australian, 1999-06-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -617,7 +617,7 @@
       "date": "1999-06-20",
       "firm": "Newspoll",
       "published": "1999-06-22",
-      "dateStart": null,
+      "dateStart": "1999-06-19",
       "sample": null,
       "sourceNote": "The Australian, 1999-06-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -635,7 +635,7 @@
       "date": "1999-07-04",
       "firm": "Newspoll",
       "published": "1999-07-06",
-      "dateStart": null,
+      "dateStart": "1999-07-03",
       "sample": null,
       "sourceNote": "The Australian, 1999-07-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -653,7 +653,7 @@
       "date": "1999-07-18",
       "firm": "Newspoll",
       "published": "1999-07-20",
-      "dateStart": null,
+      "dateStart": "1999-07-17",
       "sample": null,
       "sourceNote": "The Australian, 1999-07-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -671,7 +671,7 @@
       "date": "1999-08-01",
       "firm": "Newspoll",
       "published": "1999-08-04",
-      "dateStart": null,
+      "dateStart": "1999-07-31",
       "sample": null,
       "sourceNote": "The Australian, 1999-08-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -689,7 +689,7 @@
       "date": "1999-08-15",
       "firm": "Newspoll",
       "published": "1999-08-17",
-      "dateStart": null,
+      "dateStart": "1999-08-14",
       "sample": null,
       "sourceNote": "The Australian, 1999-08-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -743,7 +743,7 @@
       "date": "1999-09-26",
       "firm": "Newspoll",
       "published": "1999-09-28",
-      "dateStart": null,
+      "dateStart": "1999-09-25",
       "sample": null,
       "sourceNote": "The Australian, 1999-09-28; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -779,7 +779,7 @@
       "date": "1999-10-24",
       "firm": "Newspoll",
       "published": "1999-10-26",
-      "dateStart": null,
+      "dateStart": "1999-10-23",
       "sample": null,
       "sourceNote": "The Australian, 1999-10-26; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -797,7 +797,7 @@
       "date": "1999-11-07",
       "firm": "Newspoll",
       "published": "1999-11-09",
-      "dateStart": null,
+      "dateStart": "1999-11-06",
       "sample": null,
       "sourceNote": "The Australian, 1999-11-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -815,7 +815,7 @@
       "date": "1999-11-21",
       "firm": "Newspoll",
       "published": "1999-11-23",
-      "dateStart": null,
+      "dateStart": "1999-11-20",
       "sample": null,
       "sourceNote": "The Australian, 1999-11-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -851,7 +851,7 @@
       "date": "1999-12-19",
       "firm": "Newspoll",
       "published": "1999-12-21",
-      "dateStart": null,
+      "dateStart": "1999-12-18",
       "sample": null,
       "sourceNote": "The Australian, 1999-12-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -869,7 +869,7 @@
       "date": "2000-01-23",
       "firm": "Newspoll",
       "published": "2000-01-25",
-      "dateStart": null,
+      "dateStart": "2000-01-22",
       "sample": null,
       "sourceNote": "The Australian, 2000-01-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -905,7 +905,7 @@
       "date": "2000-02-20",
       "firm": "Newspoll",
       "published": "2000-02-22",
-      "dateStart": null,
+      "dateStart": "2000-02-19",
       "sample": null,
       "sourceNote": "The Australian, 2000-02-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -923,7 +923,7 @@
       "date": "2000-03-05",
       "firm": "Newspoll",
       "published": "2000-03-07",
-      "dateStart": null,
+      "dateStart": "2000-03-04",
       "sample": null,
       "sourceNote": "The Australian, 2000-03-07; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -959,7 +959,7 @@
       "date": "2000-04-02",
       "firm": "Newspoll",
       "published": "2000-04-04",
-      "dateStart": null,
+      "dateStart": "2000-04-01",
       "sample": null,
       "sourceNote": "The Australian, 2000-04-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -977,7 +977,7 @@
       "date": "2000-04-16",
       "firm": "Newspoll",
       "published": "2000-04-18",
-      "dateStart": null,
+      "dateStart": "2000-04-15",
       "sample": null,
       "sourceNote": "The Australian, 2000-04-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1031,7 +1031,7 @@
       "date": "2000-05-28",
       "firm": "Newspoll",
       "published": "2000-05-30",
-      "dateStart": null,
+      "dateStart": "2000-05-27",
       "sample": null,
       "sourceNote": "The Australian, 2000-05-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1049,7 +1049,7 @@
       "date": "2000-06-18",
       "firm": "Newspoll",
       "published": "2000-06-20",
-      "dateStart": null,
+      "dateStart": "2000-06-17",
       "sample": null,
       "sourceNote": "The Australian, 2000-06-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1067,7 +1067,7 @@
       "date": "2000-07-02",
       "firm": "Newspoll",
       "published": "2000-07-04",
-      "dateStart": null,
+      "dateStart": "2000-07-01",
       "sample": null,
       "sourceNote": "The Australian, 2000-07-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1085,7 +1085,7 @@
       "date": "2000-07-16",
       "firm": "Newspoll",
       "published": "2000-07-18",
-      "dateStart": null,
+      "dateStart": "2000-07-15",
       "sample": null,
       "sourceNote": "The Australian, 2000-07-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1139,7 +1139,7 @@
       "date": "2000-09-10",
       "firm": "Newspoll",
       "published": "2000-09-12",
-      "dateStart": null,
+      "dateStart": "2000-09-09",
       "sample": null,
       "sourceNote": "The Australian, 2000-09-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1157,7 +1157,7 @@
       "date": "2000-09-24",
       "firm": "Newspoll",
       "published": "2000-09-26",
-      "dateStart": null,
+      "dateStart": "2000-09-23",
       "sample": null,
       "sourceNote": "The Australian, 2000-09-26; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1175,7 +1175,7 @@
       "date": "2000-10-08",
       "firm": "Newspoll",
       "published": "2000-10-10",
-      "dateStart": null,
+      "dateStart": "2000-10-07",
       "sample": null,
       "sourceNote": "The Australian, 2000-10-10; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1265,7 +1265,7 @@
       "date": "2000-12-17",
       "firm": "Newspoll",
       "published": "2000-12-19",
-      "dateStart": null,
+      "dateStart": "2000-12-16",
       "sample": null,
       "sourceNote": "The Australian, 2000-12-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1283,7 +1283,7 @@
       "date": "2001-01-21",
       "firm": "Newspoll",
       "published": "2001-01-23",
-      "dateStart": null,
+      "dateStart": "2001-01-20",
       "sample": null,
       "sourceNote": "The Australian, 2001-01-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1319,7 +1319,7 @@
       "date": "2001-02-25",
       "firm": "Newspoll",
       "published": "2001-02-27",
-      "dateStart": null,
+      "dateStart": "2001-02-24",
       "sample": null,
       "sourceNote": "The Australian, 2001-02-27; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1355,7 +1355,7 @@
       "date": "2001-03-25",
       "firm": "Newspoll",
       "published": "2001-03-27",
-      "dateStart": null,
+      "dateStart": "2001-03-24",
       "sample": null,
       "sourceNote": "The Australian, 2001-03-27; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1391,7 +1391,7 @@
       "date": "2001-04-22",
       "firm": "Newspoll",
       "published": "2001-04-24",
-      "dateStart": null,
+      "dateStart": "2001-04-21",
       "sample": null,
       "sourceNote": "The Australian, 2001-04-24; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1409,7 +1409,7 @@
       "date": "2001-05-06",
       "firm": "Newspoll",
       "published": "2001-05-08",
-      "dateStart": null,
+      "dateStart": "2001-05-05",
       "sample": null,
       "sourceNote": "The Australian, 2001-05-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1481,7 +1481,7 @@
       "date": "2001-06-17",
       "firm": "Newspoll",
       "published": "2001-06-19",
-      "dateStart": null,
+      "dateStart": "2001-06-16",
       "sample": null,
       "sourceNote": "The Australian, 2001-06-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1499,7 +1499,7 @@
       "date": "2001-07-01",
       "firm": "Newspoll",
       "published": "2001-07-03",
-      "dateStart": null,
+      "dateStart": "2001-06-30",
       "sample": null,
       "sourceNote": "The Australian, 2001-07-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1517,7 +1517,7 @@
       "date": "2001-07-15",
       "firm": "Newspoll",
       "published": "2001-07-17",
-      "dateStart": null,
+      "dateStart": "2001-07-14",
       "sample": null,
       "sourceNote": "The Australian, 2001-07-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1571,7 +1571,7 @@
       "date": "2001-08-26",
       "firm": "Newspoll",
       "published": "2001-08-28",
-      "dateStart": null,
+      "dateStart": "2001-08-25",
       "sample": null,
       "sourceNote": "The Australian, 2001-08-28; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1589,7 +1589,7 @@
       "date": "2001-09-02",
       "firm": "Newspoll",
       "published": "2001-09-04",
-      "dateStart": null,
+      "dateStart": "2001-09-01",
       "sample": null,
       "sourceNote": "The Australian, 2001-09-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1625,7 +1625,7 @@
       "date": "2001-09-23",
       "firm": "Newspoll",
       "published": "2001-09-25",
-      "dateStart": null,
+      "dateStart": "2001-09-21",
       "sample": null,
       "sourceNote": "The Australian, 2001-09-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1643,7 +1643,7 @@
       "date": "2001-10-07",
       "firm": "Newspoll",
       "published": "2001-10-09",
-      "dateStart": null,
+      "dateStart": "2001-10-05",
       "sample": null,
       "sourceNote": "The Australian, 2001-10-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1661,7 +1661,7 @@
       "date": "2001-10-14",
       "firm": "Newspoll",
       "published": "2001-10-16",
-      "dateStart": null,
+      "dateStart": "2001-10-12",
       "sample": null,
       "sourceNote": "The Australian, 2001-10-16; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1679,7 +1679,7 @@
       "date": "2001-10-21",
       "firm": "Newspoll",
       "published": "2001-10-23",
-      "dateStart": null,
+      "dateStart": "2001-10-19",
       "sample": null,
       "sourceNote": "The Australian, 2001-10-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1697,7 +1697,7 @@
       "date": "2001-10-28",
       "firm": "Newspoll",
       "published": "2001-10-30",
-      "dateStart": null,
+      "dateStart": "2001-10-26",
       "sample": null,
       "sourceNote": "The Australian, 2001-10-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1715,7 +1715,7 @@
       "date": "2001-11-04",
       "firm": "Newspoll",
       "published": "2001-11-06",
-      "dateStart": null,
+      "dateStart": "2001-11-03",
       "sample": null,
       "sourceNote": "The Australian, 2001-11-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1769,7 +1769,7 @@
       "date": "2001-12-16",
       "firm": "Newspoll",
       "published": "2001-12-18",
-      "dateStart": null,
+      "dateStart": "2001-12-15",
       "sample": null,
       "sourceNote": "The Australian, 2001-12-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1805,7 +1805,7 @@
       "date": "2002-02-10",
       "firm": "Newspoll",
       "published": "2002-02-12",
-      "dateStart": null,
+      "dateStart": "2002-02-09",
       "sample": null,
       "sourceNote": "The Australian, 2002-02-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1841,7 +1841,7 @@
       "date": "2002-03-10",
       "firm": "Newspoll",
       "published": "2002-03-12",
-      "dateStart": null,
+      "dateStart": "2002-03-09",
       "sample": null,
       "sourceNote": "The Australian, 2002-03-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1877,7 +1877,7 @@
       "date": "2002-04-07",
       "firm": "Newspoll",
       "published": "2002-04-09",
-      "dateStart": null,
+      "dateStart": "2002-04-06",
       "sample": null,
       "sourceNote": "The Australian, 2002-04-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1895,7 +1895,7 @@
       "date": "2002-04-21",
       "firm": "Newspoll",
       "published": "2002-04-23",
-      "dateStart": null,
+      "dateStart": "2002-04-20",
       "sample": null,
       "sourceNote": "The Australian, 2002-04-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1913,7 +1913,7 @@
       "date": "2002-05-05",
       "firm": "Newspoll",
       "published": "2002-05-07",
-      "dateStart": null,
+      "dateStart": "2002-05-04",
       "sample": null,
       "sourceNote": "The Australian, 2002-05-07; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1967,7 +1967,7 @@
       "date": "2002-06-23",
       "firm": "Newspoll",
       "published": "2002-06-25",
-      "dateStart": null,
+      "dateStart": "2002-06-22",
       "sample": null,
       "sourceNote": "The Australian, 2002-06-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -1985,7 +1985,7 @@
       "date": "2002-07-07",
       "firm": "Newspoll",
       "published": "2002-07-09",
-      "dateStart": null,
+      "dateStart": "2002-07-06",
       "sample": null,
       "sourceNote": "The Australian, 2002-07-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2003,7 +2003,7 @@
       "date": "2002-07-21",
       "firm": "Newspoll",
       "published": "2002-07-23",
-      "dateStart": null,
+      "dateStart": "2002-07-20",
       "sample": null,
       "sourceNote": "The Australian, 2002-07-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2039,7 +2039,7 @@
       "date": "2002-08-18",
       "firm": "Newspoll",
       "published": "2002-08-20",
-      "dateStart": null,
+      "dateStart": "2002-08-17",
       "sample": null,
       "sourceNote": "The Australian, 2002-08-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2075,7 +2075,7 @@
       "date": "2002-09-15",
       "firm": "Newspoll",
       "published": "2002-09-17",
-      "dateStart": null,
+      "dateStart": "2002-09-14",
       "sample": null,
       "sourceNote": "The Australian, 2002-09-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2093,7 +2093,7 @@
       "date": "2002-09-29",
       "firm": "Newspoll",
       "published": "2002-10-01",
-      "dateStart": null,
+      "dateStart": "2002-09-28",
       "sample": null,
       "sourceNote": "The Australian, 2002-10-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2183,7 +2183,7 @@
       "date": "2002-12-15",
       "firm": "Newspoll",
       "published": "2002-12-17",
-      "dateStart": null,
+      "dateStart": "2002-12-14",
       "sample": null,
       "sourceNote": "The Australian, 2002-12-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2201,7 +2201,7 @@
       "date": "2003-01-19",
       "firm": "Newspoll",
       "published": "2003-01-21",
-      "dateStart": null,
+      "dateStart": "2003-01-18",
       "sample": null,
       "sourceNote": "The Australian, 2003-01-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2219,7 +2219,7 @@
       "date": "2003-02-02",
       "firm": "Newspoll",
       "published": "2003-02-04",
-      "dateStart": null,
+      "dateStart": "2003-02-01",
       "sample": null,
       "sourceNote": "The Australian, 2003-02-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2237,7 +2237,7 @@
       "date": "2003-02-16",
       "firm": "Newspoll",
       "published": "2003-02-18",
-      "dateStart": null,
+      "dateStart": "2003-02-15",
       "sample": null,
       "sourceNote": "The Australian, 2003-02-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2291,7 +2291,7 @@
       "date": "2003-03-23",
       "firm": "Newspoll",
       "published": "2003-03-25",
-      "dateStart": null,
+      "dateStart": "2003-03-21",
       "sample": null,
       "sourceNote": "The Australian, 2003-03-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2309,7 +2309,7 @@
       "date": "2003-03-30",
       "firm": "Newspoll",
       "published": "2003-04-01",
-      "dateStart": null,
+      "dateStart": "2003-03-28",
       "sample": null,
       "sourceNote": "The Australian, 2003-04-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2327,7 +2327,7 @@
       "date": "2003-04-13",
       "firm": "Newspoll",
       "published": "2003-04-15",
-      "dateStart": null,
+      "dateStart": "2003-04-11",
       "sample": null,
       "sourceNote": "The Australian, 2003-04-15; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2345,7 +2345,7 @@
       "date": "2003-05-04",
       "firm": "Newspoll",
       "published": "2003-05-06",
-      "dateStart": null,
+      "dateStart": "2003-05-02",
       "sample": null,
       "sourceNote": "The Australian, 2003-05-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2363,7 +2363,7 @@
       "date": "2003-05-18",
       "firm": "Newspoll",
       "published": "2003-05-20",
-      "dateStart": null,
+      "dateStart": "2003-05-16",
       "sample": null,
       "sourceNote": "The Australian, 2003-05-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2417,7 +2417,7 @@
       "date": "2003-07-06",
       "firm": "Newspoll",
       "published": "2003-07-08",
-      "dateStart": null,
+      "dateStart": "2003-07-05",
       "sample": null,
       "sourceNote": "The Australian, 2003-07-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2435,7 +2435,7 @@
       "date": "2003-07-20",
       "firm": "Newspoll",
       "published": "2003-07-22",
-      "dateStart": null,
+      "dateStart": "2003-07-19",
       "sample": null,
       "sourceNote": "The Australian, 2003-07-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2453,7 +2453,7 @@
       "date": "2003-08-03",
       "firm": "Newspoll",
       "published": "2003-08-05",
-      "dateStart": null,
+      "dateStart": "2003-08-01",
       "sample": null,
       "sourceNote": "The Australian, 2003-08-05; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2471,7 +2471,7 @@
       "date": "2003-08-17",
       "firm": "Newspoll",
       "published": "2003-08-19",
-      "dateStart": null,
+      "dateStart": "2003-08-15",
       "sample": null,
       "sourceNote": "The Australian, 2003-08-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2489,7 +2489,7 @@
       "date": "2003-08-31",
       "firm": "Newspoll",
       "published": "2003-09-02",
-      "dateStart": null,
+      "dateStart": "2003-08-29",
       "sample": null,
       "sourceNote": "The Australian, 2003-09-02; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2507,7 +2507,7 @@
       "date": "2003-09-14",
       "firm": "Newspoll",
       "published": "2003-09-17",
-      "dateStart": null,
+      "dateStart": "2003-09-12",
       "sample": null,
       "sourceNote": "The Australian, 2003-09-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2561,7 +2561,7 @@
       "date": "2003-11-02",
       "firm": "Newspoll",
       "published": "2003-11-04",
-      "dateStart": null,
+      "dateStart": "2003-10-31",
       "sample": null,
       "sourceNote": "The Australian, 2003-11-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2579,7 +2579,7 @@
       "date": "2003-11-16",
       "firm": "Newspoll",
       "published": "2003-11-18",
-      "dateStart": null,
+      "dateStart": "2003-11-14",
       "sample": null,
       "sourceNote": "The Australian, 2003-11-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2597,7 +2597,7 @@
       "date": "2003-11-30",
       "firm": "Newspoll",
       "published": "2003-12-02",
-      "dateStart": null,
+      "dateStart": "2003-11-28",
       "sample": null,
       "sourceNote": "The Australian, 2003-12-02; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2615,7 +2615,7 @@
       "date": "2003-12-07",
       "firm": "Newspoll",
       "published": "2003-12-09",
-      "dateStart": null,
+      "dateStart": "2003-12-05",
       "sample": null,
       "sourceNote": "The Australian, 2003-12-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2633,7 +2633,7 @@
       "date": "2003-12-14",
       "firm": "Newspoll",
       "published": "2003-12-16",
-      "dateStart": null,
+      "dateStart": "2003-12-12",
       "sample": null,
       "sourceNote": "The Australian, 2003-12-16; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2669,7 +2669,7 @@
       "date": "2004-02-08",
       "firm": "Newspoll",
       "published": "2004-02-10",
-      "dateStart": null,
+      "dateStart": "2004-02-06",
       "sample": null,
       "sourceNote": "The Australian, 2004-02-10; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2687,7 +2687,7 @@
       "date": "2004-02-22",
       "firm": "Newspoll",
       "published": "2004-02-24",
-      "dateStart": null,
+      "dateStart": "2004-02-20",
       "sample": null,
       "sourceNote": "The Australian, 2004-02-24; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2705,7 +2705,7 @@
       "date": "2004-03-07",
       "firm": "Newspoll",
       "published": "2004-03-09",
-      "dateStart": null,
+      "dateStart": "2004-03-05",
       "sample": null,
       "sourceNote": "The Australian, 2004-03-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2723,7 +2723,7 @@
       "date": "2004-03-21",
       "firm": "Newspoll",
       "published": "2004-03-23",
-      "dateStart": null,
+      "dateStart": "2004-03-19",
       "sample": null,
       "sourceNote": "The Australian, 2004-03-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2741,7 +2741,7 @@
       "date": "2004-04-04",
       "firm": "Newspoll",
       "published": "2004-04-06",
-      "dateStart": null,
+      "dateStart": "2004-04-02",
       "sample": null,
       "sourceNote": "The Australian, 2004-04-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2759,7 +2759,7 @@
       "date": "2004-04-18",
       "firm": "Newspoll",
       "published": "2004-04-20",
-      "dateStart": null,
+      "dateStart": "2004-04-16",
       "sample": null,
       "sourceNote": "The Australian, 2004-04-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2777,7 +2777,7 @@
       "date": "2004-05-02",
       "firm": "Newspoll",
       "published": "2004-05-07",
-      "dateStart": null,
+      "dateStart": "2004-04-30",
       "sample": null,
       "sourceNote": "The Australian, 2004-05-07; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2795,7 +2795,7 @@
       "date": "2004-05-16",
       "firm": "Newspoll",
       "published": "2004-05-18",
-      "dateStart": null,
+      "dateStart": "2004-05-14",
       "sample": null,
       "sourceNote": "The Australian, 2004-05-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2813,7 +2813,7 @@
       "date": "2004-05-30",
       "firm": "Newspoll",
       "published": "2004-06-01",
-      "dateStart": null,
+      "dateStart": "2004-05-28",
       "sample": null,
       "sourceNote": "The Australian, 2004-06-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2831,7 +2831,7 @@
       "date": "2004-06-20",
       "firm": "Newspoll",
       "published": "2004-06-22",
-      "dateStart": null,
+      "dateStart": "2004-06-19",
       "sample": null,
       "sourceNote": "The Australian, 2004-06-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2867,7 +2867,7 @@
       "date": "2004-07-18",
       "firm": "Newspoll",
       "published": "2004-07-20",
-      "dateStart": null,
+      "dateStart": "2004-07-17",
       "sample": null,
       "sourceNote": "The Australian, 2004-07-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2903,7 +2903,7 @@
       "date": "2004-08-15",
       "firm": "Newspoll",
       "published": "2004-08-17",
-      "dateStart": null,
+      "dateStart": "2004-08-14",
       "sample": null,
       "sourceNote": "The Australian, 2004-08-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2921,7 +2921,7 @@
       "date": "2004-08-29",
       "firm": "Newspoll",
       "published": "2004-08-31",
-      "dateStart": null,
+      "dateStart": "2004-08-28",
       "sample": null,
       "sourceNote": "The Australian, 2004-08-31; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2939,7 +2939,7 @@
       "date": "2004-09-05",
       "firm": "Newspoll",
       "published": "2004-09-07",
-      "dateStart": null,
+      "dateStart": "2004-09-04",
       "sample": null,
       "sourceNote": "The Australian, 2004-09-07; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2957,7 +2957,7 @@
       "date": "2004-09-12",
       "firm": "Newspoll",
       "published": "2004-09-14",
-      "dateStart": null,
+      "dateStart": "2004-09-10",
       "sample": 1707,
       "sourceNote": "The Australian, 2004-09-14; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -2993,7 +2993,7 @@
       "date": "2004-09-26",
       "firm": "Newspoll",
       "published": "2004-09-28",
-      "dateStart": null,
+      "dateStart": "2004-09-25",
       "sample": null,
       "sourceNote": "The Australian, 2004-09-28; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3047,7 +3047,7 @@
       "date": "2004-11-21",
       "firm": "Newspoll",
       "published": "2004-11-23",
-      "dateStart": null,
+      "dateStart": "2004-11-19",
       "sample": 1150,
       "sourceNote": "The Australian, 2004-11-23; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3083,7 +3083,7 @@
       "date": "2004-12-19",
       "firm": "Newspoll",
       "published": "2004-12-21",
-      "dateStart": null,
+      "dateStart": "2004-12-17",
       "sample": 1132,
       "sourceNote": "The Australian, 2004-12-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3101,7 +3101,7 @@
       "date": "2005-01-23",
       "firm": "Newspoll",
       "published": "2005-01-25",
-      "dateStart": null,
+      "dateStart": "2005-01-21",
       "sample": 1141,
       "sourceNote": "The Australian, 2005-01-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3137,7 +3137,7 @@
       "date": "2005-02-20",
       "firm": "Newspoll",
       "published": "2005-02-22",
-      "dateStart": null,
+      "dateStart": "2005-02-18",
       "sample": 1148,
       "sourceNote": "The Australian, 2005-02-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3155,7 +3155,7 @@
       "date": "2005-03-06",
       "firm": "Newspoll",
       "published": "2005-03-08",
-      "dateStart": null,
+      "dateStart": "2005-03-04",
       "sample": 1129,
       "sourceNote": "The Australian, 2005-03-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3191,7 +3191,7 @@
       "date": "2005-04-03",
       "firm": "Newspoll",
       "published": "2005-04-05",
-      "dateStart": null,
+      "dateStart": "2005-04-01",
       "sample": 1145,
       "sourceNote": "The Australian, 2005-04-05; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3227,7 +3227,7 @@
       "date": "2005-05-01",
       "firm": "Newspoll",
       "published": "2005-05-03",
-      "dateStart": null,
+      "dateStart": "2005-04-29",
       "sample": 1154,
       "sourceNote": "The Australian, 2005-05-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3245,7 +3245,7 @@
       "date": "2005-05-15",
       "firm": "Newspoll",
       "published": "2005-05-17",
-      "dateStart": null,
+      "dateStart": "2005-05-13",
       "sample": 1130,
       "sourceNote": "The Australian, 2005-05-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3281,7 +3281,7 @@
       "date": "2005-06-19",
       "firm": "Newspoll",
       "published": "2005-06-21",
-      "dateStart": null,
+      "dateStart": "2005-06-17",
       "sample": 1156,
       "sourceNote": "The Australian, 2005-06-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3299,7 +3299,7 @@
       "date": "2005-07-03",
       "firm": "Newspoll",
       "published": "2005-07-05",
-      "dateStart": null,
+      "dateStart": "2005-07-01",
       "sample": 1147,
       "sourceNote": "The Australian, 2005-07-05; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3335,7 +3335,7 @@
       "date": "2005-07-31",
       "firm": "Newspoll",
       "published": "2005-08-02",
-      "dateStart": null,
+      "dateStart": "2005-07-29",
       "sample": 1149,
       "sourceNote": "The Australian, 2005-08-02; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3353,7 +3353,7 @@
       "date": "2005-08-14",
       "firm": "Newspoll",
       "published": "2005-08-16",
-      "dateStart": null,
+      "dateStart": "2005-08-12",
       "sample": 1147,
       "sourceNote": "The Australian, 2005-08-16; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3371,7 +3371,7 @@
       "date": "2005-08-28",
       "firm": "Newspoll",
       "published": "2005-08-30",
-      "dateStart": null,
+      "dateStart": "2005-08-26",
       "sample": 1147,
       "sourceNote": "The Australian, 2005-08-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3389,7 +3389,7 @@
       "date": "2005-09-11",
       "firm": "Newspoll",
       "published": "2005-09-13",
-      "dateStart": null,
+      "dateStart": "2005-09-09",
       "sample": 1148,
       "sourceNote": "The Australian, 2005-09-13; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3407,7 +3407,7 @@
       "date": "2005-09-25",
       "firm": "Newspoll",
       "published": "2005-09-27",
-      "dateStart": null,
+      "dateStart": "2005-09-23",
       "sample": 1155,
       "sourceNote": "The Australian, 2005-09-27; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3443,7 +3443,7 @@
       "date": "2005-10-23",
       "firm": "Newspoll",
       "published": "2005-10-25",
-      "dateStart": null,
+      "dateStart": "2005-10-21",
       "sample": 1143,
       "sourceNote": "The Australian, 2005-10-25; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3461,7 +3461,7 @@
       "date": "2005-11-06",
       "firm": "Newspoll",
       "published": "2005-11-08",
-      "dateStart": null,
+      "dateStart": "2005-11-04",
       "sample": 1159,
       "sourceNote": "The Australian, 2005-11-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3533,7 +3533,7 @@
       "date": "2006-01-15",
       "firm": "Newspoll",
       "published": "2006-01-17",
-      "dateStart": null,
+      "dateStart": "2006-01-13",
       "sample": 1150,
       "sourceNote": "The Australian, 2006-01-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3551,7 +3551,7 @@
       "date": "2006-01-29",
       "firm": "Newspoll",
       "published": "2006-01-31",
-      "dateStart": null,
+      "dateStart": "2006-01-27",
       "sample": 1148,
       "sourceNote": "The Australian, 2006-01-31; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3569,7 +3569,7 @@
       "date": "2006-02-12",
       "firm": "Newspoll",
       "published": "2006-02-14",
-      "dateStart": null,
+      "dateStart": "2006-02-10",
       "sample": 1139,
       "sourceNote": "The Australian, 2006-02-14; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3587,7 +3587,7 @@
       "date": "2006-02-26",
       "firm": "Newspoll",
       "published": "2006-02-28",
-      "dateStart": null,
+      "dateStart": "2006-02-24",
       "sample": 1164,
       "sourceNote": "The Australian, 2006-02-28; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3623,7 +3623,7 @@
       "date": "2006-03-26",
       "firm": "Newspoll",
       "published": "2006-03-28",
-      "dateStart": null,
+      "dateStart": "2006-03-24",
       "sample": 1164,
       "sourceNote": "The Australian, 2006-03-28; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3731,7 +3731,7 @@
       "date": "2006-07-02",
       "firm": "Newspoll",
       "published": "2006-07-04",
-      "dateStart": null,
+      "dateStart": "2006-06-30",
       "sample": 1152,
       "sourceNote": "The Australian, 2006-07-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3767,7 +3767,7 @@
       "date": "2006-07-30",
       "firm": "Newspoll",
       "published": "2006-08-01",
-      "dateStart": null,
+      "dateStart": "2006-07-28",
       "sample": 1154,
       "sourceNote": "The Australian, 2006-08-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3785,7 +3785,7 @@
       "date": "2006-08-06",
       "firm": "Newspoll",
       "published": "2006-08-08",
-      "dateStart": null,
+      "dateStart": "2006-08-04",
       "sample": 1151,
       "sourceNote": "The Australian, 2006-08-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3803,7 +3803,7 @@
       "date": "2006-08-13",
       "firm": "Newspoll",
       "published": "2006-08-15",
-      "dateStart": null,
+      "dateStart": "2006-08-11",
       "sample": 1154,
       "sourceNote": "The Australian, 2006-08-15; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3839,7 +3839,7 @@
       "date": "2006-09-10",
       "firm": "Newspoll",
       "published": "2006-09-12",
-      "dateStart": null,
+      "dateStart": "2006-09-08",
       "sample": 1141,
       "sourceNote": "The Australian, 2006-09-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3857,7 +3857,7 @@
       "date": "2006-09-24",
       "firm": "Newspoll",
       "published": "2006-09-26",
-      "dateStart": null,
+      "dateStart": "2006-09-22",
       "sample": 1143,
       "sourceNote": "The Australian, 2006-09-26; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3875,7 +3875,7 @@
       "date": "2006-10-15",
       "firm": "Newspoll",
       "published": "2006-10-17",
-      "dateStart": null,
+      "dateStart": "2006-10-13",
       "sample": 1140,
       "sourceNote": "The Australian, 2006-10-17; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -3893,7 +3893,7 @@
       "date": "2006-10-29",
       "firm": "Newspoll",
       "published": "2006-10-31",
-      "dateStart": null,
+      "dateStart": "2006-10-27",
       "sample": 1144,
       "sourceNote": "The Australian, 2006-10-31; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4001,7 +4001,7 @@
       "date": "2007-02-18",
       "firm": "Newspoll",
       "published": "2007-02-20",
-      "dateStart": null,
+      "dateStart": "2007-02-16",
       "sample": 1152,
       "sourceNote": "The Australian, 2007-02-20; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4055,7 +4055,7 @@
       "date": "2007-04-01",
       "firm": "Newspoll",
       "published": "2007-04-03",
-      "dateStart": null,
+      "dateStart": "2007-03-30",
       "sample": 1154,
       "sourceNote": "The Australian, 2007-04-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4127,7 +4127,7 @@
       "date": "2007-05-20",
       "firm": "Newspoll",
       "published": "2007-05-22",
-      "dateStart": null,
+      "dateStart": "2007-05-18",
       "sample": 1151,
       "sourceNote": "The Australian, 2007-05-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4163,7 +4163,7 @@
       "date": "2007-06-17",
       "firm": "Newspoll",
       "published": "2007-06-18",
-      "dateStart": null,
+      "dateStart": "2007-06-15",
       "sample": 1164,
       "sourceNote": "The Australian, 2007-06-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4199,7 +4199,7 @@
       "date": "2007-07-22",
       "firm": "Newspoll",
       "published": "2007-07-24",
-      "dateStart": null,
+      "dateStart": "2007-07-20",
       "sample": 1152,
       "sourceNote": "The Australian, 2007-07-24; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4253,7 +4253,7 @@
       "date": "2007-09-02",
       "firm": "Newspoll",
       "published": "2007-09-04",
-      "dateStart": null,
+      "dateStart": "2007-08-31",
       "sample": 1147,
       "sourceNote": "The Australian, 2007-09-04; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4361,7 +4361,7 @@
       "date": "2007-11-04",
       "firm": "Newspoll",
       "published": "2007-11-06",
-      "dateStart": null,
+      "dateStart": "2007-11-02",
       "sample": 1708,
       "sourceNote": "The Australian, 2007-11-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4433,7 +4433,7 @@
       "date": "2008-01-20",
       "firm": "Newspoll",
       "published": "2008-01-22",
-      "dateStart": null,
+      "dateStart": "2008-01-18",
       "sample": 1152,
       "sourceNote": "The Australian, 2008-01-22; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4451,7 +4451,7 @@
       "date": "2008-02-17",
       "firm": "Newspoll",
       "published": "2008-02-19",
-      "dateStart": null,
+      "dateStart": "2008-02-15",
       "sample": 1140,
       "sourceNote": "The Australian, 2008-02-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4487,7 +4487,7 @@
       "date": "2008-03-16",
       "firm": "Newspoll",
       "published": "2008-03-18",
-      "dateStart": null,
+      "dateStart": "2008-03-14",
       "sample": 1144,
       "sourceNote": "The Australian, 2008-03-18; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4541,7 +4541,7 @@
       "date": "2008-05-04",
       "firm": "Newspoll",
       "published": "2008-05-06",
-      "dateStart": null,
+      "dateStart": "2008-05-02",
       "sample": 1131,
       "sourceNote": "The Australian, 2008-05-06; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4577,7 +4577,7 @@
       "date": "2008-06-01",
       "firm": "Newspoll",
       "published": "2008-06-03",
-      "dateStart": null,
+      "dateStart": "2008-05-30",
       "sample": 1140,
       "sourceNote": "The Australian, 2008-06-03; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4667,7 +4667,7 @@
       "date": "2008-08-10",
       "firm": "Newspoll",
       "published": "2008-08-12",
-      "dateStart": null,
+      "dateStart": "2008-08-08",
       "sample": 1140,
       "sourceNote": "The Australian, 2008-08-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4685,7 +4685,7 @@
       "date": "2008-08-24",
       "firm": "Newspoll",
       "published": "2008-08-26",
-      "dateStart": null,
+      "dateStart": "2008-08-22",
       "sample": 1136,
       "sourceNote": "The Australian, 2008-08-26; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4703,7 +4703,7 @@
       "date": "2008-09-07",
       "firm": "Newspoll",
       "published": "2008-09-09",
-      "dateStart": null,
+      "dateStart": "2008-09-05",
       "sample": 1138,
       "sourceNote": "The Australian, 2008-09-09; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4739,7 +4739,7 @@
       "date": "2008-10-12",
       "firm": "Newspoll",
       "published": "2008-10-14",
-      "dateStart": null,
+      "dateStart": "2008-10-10",
       "sample": 1149,
       "sourceNote": "The Australian, 2008-10-14; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4775,7 +4775,7 @@
       "date": "2008-11-09",
       "firm": "Newspoll",
       "published": "2008-11-11",
-      "dateStart": null,
+      "dateStart": "2008-11-07",
       "sample": 1146,
       "sourceNote": "The Australian, 2008-11-11; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4847,7 +4847,7 @@
       "date": "2009-02-08",
       "firm": "Newspoll",
       "published": "2009-02-12",
-      "dateStart": null,
+      "dateStart": "2009-02-06",
       "sample": 1133,
       "sourceNote": "The Australian, 2009-02-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4883,7 +4883,7 @@
       "date": "2009-03-08",
       "firm": "Newspoll",
       "published": "2009-03-10",
-      "dateStart": null,
+      "dateStart": "2009-03-06",
       "sample": 1152,
       "sourceNote": "The Australian, 2009-03-10; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4901,7 +4901,7 @@
       "date": "2009-03-22",
       "firm": "Newspoll",
       "published": "2009-03-24",
-      "dateStart": null,
+      "dateStart": "2009-03-20",
       "sample": 1201,
       "sourceNote": "The Australian, 2009-03-24; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4937,7 +4937,7 @@
       "date": "2009-04-19",
       "firm": "Newspoll",
       "published": "2009-04-21",
-      "dateStart": null,
+      "dateStart": "2009-04-17",
       "sample": 1142,
       "sourceNote": "The Australian, 2009-04-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -4973,7 +4973,7 @@
       "date": "2009-05-17",
       "firm": "Newspoll",
       "published": "2009-05-19",
-      "dateStart": null,
+      "dateStart": "2009-05-15",
       "sample": 1155,
       "sourceNote": "The Australian, 2009-05-19; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5117,7 +5117,7 @@
       "date": "2009-09-06",
       "firm": "Newspoll",
       "published": "2009-09-08",
-      "dateStart": null,
+      "dateStart": "2009-09-04",
       "sample": 1141,
       "sourceNote": "The Australian, 2009-09-08; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5171,7 +5171,7 @@
       "date": "2009-10-11",
       "firm": "Newspoll",
       "published": "2009-10-12",
-      "dateStart": null,
+      "dateStart": "2009-10-09",
       "sample": 1153,
       "sourceNote": "The Australian, 2009-10-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5243,7 +5243,7 @@
       "date": "2009-11-29",
       "firm": "Newspoll",
       "published": "2009-11-30",
-      "dateStart": null,
+      "dateStart": "2009-11-27",
       "sample": 1152,
       "sourceNote": "The Australian, 2009-11-30; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5351,7 +5351,7 @@
       "date": "2010-03-14",
       "firm": "Newspoll",
       "published": "2010-03-16",
-      "dateStart": null,
+      "dateStart": "2010-03-12",
       "sample": 1143,
       "sourceNote": "The Australian, 2010-03-16; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5603,7 +5603,7 @@
       "date": "2010-09-12",
       "firm": "Newspoll",
       "published": "2010-09-14",
-      "dateStart": null,
+      "dateStart": "2010-09-10",
       "sample": 1153,
       "sourceNote": "The Australian, 2010-09-14; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {
@@ -5621,7 +5621,7 @@
       "date": "2010-10-10",
       "firm": "Newspoll",
       "published": "2010-10-12",
-      "dateStart": null,
+      "dateStart": "2010-10-08",
       "sample": 1141,
       "sourceNote": "The Australian, 2010-10-12; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
       "source": {

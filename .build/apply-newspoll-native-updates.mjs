@@ -44,8 +44,13 @@ function evidenceFor(row) {
   return {
     cycle: row.cycle, firm: "Newspoll",
     published: { value: published, source: article.kind === "proquest" ? "proquest" : "newsbank", quote: `Date: ${published}` },
-    fieldworkStart: { value: article.fields.dateStart || previousStart, source: article.fields.dateStart ? "newsbank" : previousStartSource, quote: article.fields.dateStart ? article.ranges.find(r => r.end === article.end)?.quote || null : null },
-    fieldworkEnd: { value: article.fields.date || row.fieldworkEnd.value, source: article.fields.date ? "newsbank" : "data/polls.json", quote: article.fields.date ? article.ranges.find(r => r.end === article.end)?.quote || null : null },
+    fieldworkStart: {
+      value: article.fields.dateStart || previousStart,
+      source: article.fields.dateStart ? article.fields.dateStartSource : previousStartSource,
+      quote: article.fields.dateStart ? article.fields.dateStartQuote || null : null,
+      ...(article.weekendStart ? { basis: article.weekendStart.basis } : {}),
+    },
+    fieldworkEnd: { value: article.fields.date || row.fieldworkEnd.value, source: article.fields.date ? "newsbank" : "data/polls.json", quote: article.fields.date ? article.ranges.find(r => r.end === article.end)?.quote || article.weekendStart?.quote || null : null },
     sample: {
       value: n ?? previousSample,
       source: n == null ? previousSampleSource : nativeSample === n ? (article.kind === "proquest" ? "proquest" : "newsbank") : historicalSample(article) === n ? "data/history-polls-2004-2025.json" : previousSampleSource,
@@ -53,7 +58,7 @@ function evidenceFor(row) {
     },
     status: "retrieved",
     title: article.title,
-    sourcePublication: article.publication || article.sourcePublication,
+    sourcePublication: article.sourcePublication,
     docref: article.kind === "newsbank" ? article.docref : null,
     newsBankUrl: article.kind === "newsbank" ? docrefUrl(article.docref) : null,
     ...(article.kind === "newsbank" ? {
@@ -138,9 +143,12 @@ function preferredSample(article) {
 }
 
 function fillRow(row, article, where) {
-  if (article.kind === "proquest") return;
+  if (article.kind === "proquest") {
+    setOnlyMissing(row, "published", article.published, where);
+    return;
+  }
   const n = preferredSample(article);
-  const quote = article.ranges.find(r => r.end === article.end)?.quote || null;
+  const quote = article.weekendStart?.quote || article.ranges.find(r => r.end === article.end)?.quote || null;
   setOnlyMissing(row, "published", article.published, where);
   setOnlyMissing(row, "dateStart", article.fields.dateStart, where);
   setOnlyMissing(row, "sample", n, where);
@@ -163,7 +171,7 @@ function applyCandidateMetadata() {
       ...(prior.published || !article.published ? {} : { published: article.published }),
       ...(prior.sample || !preferredSample(article) ? {} : { sample: preferredSample(article) }),
       ...(article.kind === "proquest" ? { noPublicPdf: true, sourceArticle: `${article.title}, ${article.sourcePublication}, ${article.published}`, proquestUrl: article.proquestUrl } : { sourceReceipt: receiptPath(article).path }),
-      ...(article.fields.dateStart && !prior.fieldworkQuote ? { fieldworkQuote: article.ranges.find(r => r.end === article.end)?.quote || null } : {}),
+      ...(article.fields.dateStart && !prior.fieldworkQuote ? { fieldworkQuote: article.ranges.find(r => r.end === article.end)?.quote || article.weekendStart?.quote || null } : {}),
     };
     if (article.kind === "proquest") continue;
     const record = history.polls.find(r => r.house === "Newspoll" && r.end === article.end);

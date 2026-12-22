@@ -145,6 +145,21 @@ export function fieldworkCandidates(text, published) {
   for (const match of text.matchAll(regex)) add(monthNumber(match[3]), Number(match[1]), monthNumber(match[3]), Number(match[2]), match.index);
   return out;
 }
+export function weekendStartOfPoll(text, published, end) {
+  if (!isoCheck(published) || !isoCheck(end) || new Date(`${end}T00:00:00Z`).getUTCDay() !== 0) return null;
+  const shiftDay = (iso, offset) => new Date(Date.parse(`${iso}T00:00:00Z`) + offset * 86400000).toISOString().slice(0, 10);
+  const matches = [];
+  const reference = /\b(?:newspoll|poll|survey)[^.\n!?]{0,160}?\b(?:taken|conducted|held|polled|surveyed|carried\s+out)[^.\n!?]{0,80}?\b(on the|last) weekend\b/gi;
+  for (const match of text.matchAll(reference)) {
+    if (/\b(?:if|would be|next weekend)\b/i.test(match[0])) continue;
+    const last = match[1].toLowerCase() === "last";
+    const publicationDay = new Date(`${published}T00:00:00Z`).getUTCDay();
+    const referencedEnd = shiftDay(published, -(publicationDay === 0 ? (last ? 7 : 0) : publicationDay));
+    if (referencedEnd !== end) continue;
+    matches.push({ start: shiftDay(end, -1), quote: quote(text, match.index), basis: "two-day-weekend" });
+  }
+  return matches.length === 1 ? matches[0] : null;
+}
 export function sampleCandidates(text) {
   const rows = [];
   const add = (value, index) => {
@@ -219,13 +234,26 @@ function jsonHistory() {
   historicSamples ||= new Map(readJson("data/history-polls-2004-2025.json").polls.filter(row => row.house === "Newspoll").map(row => [row.end, row]));
   return historicSamples;
 }
+let factualStarts;
+function retainedStarts() {
+  factualStarts ||= new Map(readJson("data/poll-wave-facts.json").waves
+    .filter(row => row.house === "Newspoll" && row.field === "start")
+    .map(row => [row.end, { value: row.value, source: "data/poll-wave-facts.json", quote: row.quote || null }]));
+  return factualStarts;
+}
 export function reconcileArticle(article, wave) {
   assert(article.published, `${wave.end}: no publication date for evidence matching`);
   const ranges = fieldworkCandidates(article.extracted, article.published);
   const matching = ranges.find(row => row.end === wave.end);
+  const historic = jsonHistory().get(wave.end);
+  const retained = retainedStarts().get(wave.end)
+    || (wave.row.dateStart ? { value: wave.row.dateStart, source: "data/polls.json" } : null)
+    || (historic?.start ? { value: historic.start, source: "data/history-polls-2004-2025.json", quote: historic.fieldworkQuote || null } : null)
+    || null;
+  const weekendCandidate = !matching && !ranges.length ? weekendStartOfPoll(article.extracted, article.published, wave.end) : null;
+  const weekendStart = weekendCandidate && (!retained || retained.value === weekendCandidate.start) ? weekendCandidate : null;
   const samples = sampleCandidates(article.extracted);
-  const historic = jsonHistory().get(wave.end)?.n ?? null;
-  const knownSample = wave.row.sample ?? historic;
+  const knownSample = wave.row.sample ?? historic?.n ?? null;
   const sample = knownSample == null ? samples.length === 1 ? samples[0] : null : samples.find(row => row.n === knownSample) || (samples.length === 1 ? samples[0] : null);
   const primaries = {};
   for (const field of ["lnp", "alp", "grn", "onp", "dem"]) {
@@ -252,10 +280,13 @@ export function reconcileArticle(article, wave) {
   return {
     fields: {
       published: article.published,
-      dateStart: matching?.start || null,
+      dateStart: matching?.start || retained?.value || weekendStart?.start || null,
+      dateStartSource: matching || weekendStart ? "newsbank" : retained?.source || null,
+      dateStartQuote: matching?.quote || weekendStart?.quote || retained?.quote || null,
       date: matching?.end || null,
       sample: knownSample != null && sample && sample.n !== knownSample ? null : sample || null,
     },
+    weekendStart,
     sampleVariance,
     primaries,
     publishedTwoParty,

@@ -57,7 +57,11 @@ for (const poll of primary) {
     assert.equal(poll.sample, h.n, `${poll.date}: the displayed sample is the already sourced exact n`);
     old.sample = h.n;
   }
-  assert.deepEqual(copy, old, `cycle poll ${poll.date}: only sourced publication and sample metadata changed`);
+  if (poll.dateStart != null) {
+    assert.equal(poll.dateStart, h.start, `${poll.date}: fieldwork start mirrors the retained sourced range`);
+    old.dateStart = h.start;
+  }
+  assert.deepEqual(copy, old, `cycle poll ${poll.date}: only sourced publication, fieldwork and sample metadata changed`);
 }
 for (const p of hist) {
   const before = baseline.historyPolls.find((row) => row.house === p.house && row.end === p.end);
