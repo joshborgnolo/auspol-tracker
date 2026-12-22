@@ -1017,8 +1017,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(effFor({ h: "Essential", d: "2021-05-10", se: 1000 }), "", "a pre-code wave hides effective-sample text, even if a value is stored");
   eq(effFor({ h: "Essential", d: "2021-05-23", se: 1006 }), "eff. 1,006", "the Essential pre-code exception stays visible");
   ok(ph.includes('<div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode"'), "the primary measure heading carries the voting-mode toggle");
+  ok(ph.includes('<h2 class="fopt" data-for="confidence"><button type="button" class="vote-flip" id="conf-pick"'), "the confidence measure heading carries the same toggle form");
   const filterMarkup = ph.slice(ph.indexOf('<div class="ctl">'), ph.indexOf('<div class="measure-line">'));
   ok(!filterMarkup.includes('id="vote-mode"'), "the filters do not duplicate the primary heading's toggle");
+  ok(!filterMarkup.includes('id="conf-pick"'), "the filters do not duplicate the confidence heading's toggle");
   const pollScript = ph.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!pollScript, "the ledger's whole client is present");
   new vm.Script(pollScript[1]);

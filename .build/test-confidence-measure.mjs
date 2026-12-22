@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Polls page, Confidence: a Consumer · Business choice with no All, opening on Consumer, since the two
-   kinds sit on different scales (owner, 20 Dec 2026); each row's note is its own neutral point. */
+/* Polls page, Confidence: the measure heading switches Consumer · Business, matching the
+   voting-intention heading; each measure carries its own definition and each row its own neutral point. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -22,6 +22,10 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
 const CONSUMER = ["ANZ–Roy Morgan", "Westpac–MI", "DemosAU"], BUSINESS = ["NAB", "Roy Morgan"];
 const NEUTRAL = { "ANZ–Roy Morgan": "100", "Westpac–MI": "100", DemosAU: "50", NAB: "0", "Roy Morgan": "100" };
+const SUBTITLE = {
+  consumer: "Households’ assessments of their current and expected financial circumstances and broader economic conditions, and their consequent willingness to spend (index)",
+  business: "Businesses’ assessments of their current and expected economic and trading conditions, particularly sales, profitability, and employment, and their consequent willingness to invest, hire, and expand (index)",
+};
 try {
   const page = await browser.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -34,22 +38,25 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=confidence`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "confidence" && document.querySelectorAll("#list tr.poll").length > 5);
     const layout = await page.evaluate(() => {
-      const control = document.querySelector("#conf-pick"), basis = document.querySelector("#basis-toggle"), c = getComputedStyle(control), b = getComputedStyle(basis);
+      const control = document.querySelector("#conf-pick"), vote = document.querySelector("#vote-mode"), c = getComputedStyle(control), v = getComputedStyle(vote);
       return { shown: control.getClientRects().length > 0, tag: control.tagName, role: control.getAttribute("role"), className: control.className,
-        label: control.querySelector(".vote-label").textContent, checked: control.getAttribute("aria-checked"), glyph: control.querySelector("span[aria-hidden]").textContent,
-        subtitle: document.querySelector("#method-key").textContent, styles: ["backgroundColor", "borderRadius", "color", "fontFamily", "fontSize", "gap", "minHeight"].map((k) => [c[k], b[k]]),
+        label: control.querySelector(".vote-label").textContent, title: control.title, glyph: control.querySelector("span[aria-hidden]").textContent,
+        heading: control.parentElement.tagName, inMeasureLine: Boolean(control.closest(".measure-line")), inFilters: Boolean(control.closest(".ctl")),
+        subtitle: document.querySelector("#method-key").textContent, styles: ["backgroundColor", "borderRadius", "color", "fontFamily", "fontSize", "gap", "minHeight"].map((k) => [c[k], v[k]]),
         leadersPick: !document.querySelector("#measure-pick").closest(".measure-pick").hidden, doc: document.documentElement.scrollWidth <= innerWidth };
     });
     assert.ok(layout.shown, `${width}px: the Confidence switch shows`);
     assert.ok(!layout.leadersPick, `${width}px: the Leaders row does not`);
     assert.equal(layout.tag, "BUTTON", `${width}px: one measure switch, not a pill group`);
-    assert.equal(layout.role, "switch", `${width}px: a native button with switch semantics`);
-    assert.equal(layout.className, "vote-flip", `${width}px: shares the Implied/Published control class`);
+    assert.equal(layout.role, null, `${width}px: uses the voting-mode button semantics`);
+    assert.equal(layout.className, "vote-flip", `${width}px: shares the voting-mode control class`);
     assert.equal(layout.label, "Consumer confidence", `${width}px: opens on Consumer confidence`);
-    assert.equal(layout.checked, "false", `${width}px: Consumer is the switch's off state`);
+    assert.equal(layout.title, "Switch to business confidence", `${width}px: names where activation goes`);
     assert.equal(layout.glyph, "⇄", `${width}px: carries the same switch glyph`);
-    assert.equal(layout.subtitle, "Households’ and businesses’ optimism about economic conditions and their willingness to spend, invest, and hire", `${width}px: uses the requested Confidence subtitle`);
-    assert.ok(layout.styles.every(([confidence, basis]) => confidence === basis), `${width}px: matches the Implied/Published visual style`);
+    assert.equal(layout.heading, "H2", `${width}px: sits in the measure heading`);
+    assert.ok(layout.inMeasureLine && !layout.inFilters, `${width}px: replaces the filter-row switch`);
+    assert.equal(layout.subtitle, SUBTITLE.consumer, `${width}px: uses the Consumer confidence subtitle`);
+    assert.ok(layout.styles.every(([confidence, vote]) => confidence === vote), `${width}px: matches the voting-mode visual style`);
     assert.ok(layout.doc, `${width}px: no document overflow`);
     const check = async (kind, houses) => {
       const list = await rows();
@@ -63,17 +70,21 @@ try {
     };
     await check("consumer", CONSUMER);
     await page.click("#conf-pick");
-    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Business confidence", "true"], `${width}px: the switch shows Business confidence after activation`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: the switch shows Business confidence after activation`);
+    assert.equal(await page.$eval("#conf-pick", (e) => e.title), "Switch to consumer confidence", `${width}px: the next activation returns to Consumer confidence`);
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.business, `${width}px: uses the Business confidence subtitle`);
     const business = await check("business", BUSINESS);
     assert.ok(business.some((r) => r.house === "NAB"), `${width}px: NAB's 0-neutral net balance is listed under Business`);
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 5);
     await check("business, 2022–25", BUSINESS);
     assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Business confidence", `${width}px: term changes retain Business confidence`);
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.business, `${width}px: term changes retain the Business confidence subtitle`);
     await page.click("#conf-pick");
-    assert.deepEqual(await page.$eval("#conf-pick", (e) => [e.querySelector(".vote-label").textContent, e.getAttribute("aria-checked")]), ["Consumer confidence", "false"], `${width}px: a second activation returns to Consumer confidence`);
+    assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Consumer confidence", `${width}px: a second activation returns to Consumer confidence`);
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.consumer, `${width}px: the Consumer confidence subtitle returns too`);
     await check("consumer, 2022–25", CONSUMER);
-    console.log(`PASS: ${width}px — Confidence: vote-flip switch, each row's own neutral point`);
+    console.log(`PASS: ${width}px — Confidence: voting-mode heading and active-measure subtitle`);
   }
   assert.deepEqual(errors, [], "no page errors");
 } finally {
