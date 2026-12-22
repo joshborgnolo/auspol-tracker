@@ -88,9 +88,10 @@ try {
       }
       const p = byKey[row.k];
       if (!p) continue;
+      const se = p.sampleBases?.primary ? p.sampleBases.primary.sampleEff : p.se;
       known++;
-      if (p.se != null) {
-        const want = ` (eff. ${Number(p.se).toLocaleString("en-AU")})`;
+      if (se != null) {
+        const want = ` (eff. ${Number(se).toLocaleString("en-AU")})`;
         assert.ok(row.text.endsWith(want), `${width}px ${row.k}: ${row.text} ends with ${want}`);
         effNumbers++;
       } else if (p.eb === "TBC" || p.eb === "missing") assert.ok(row.text.endsWith(` (eff. ${p.eb})`), `${width}px ${row.k}: ${p.eb} is shown`);

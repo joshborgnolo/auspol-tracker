@@ -328,8 +328,9 @@ try {
   /* an opened Issues poll shows only the measure the facet is on (0782ec0): ownership here, priorities after the switch */
   const dawnIssue = await openAndRead("tr.poll");
   assert.match(dawnIssue, /Issue ownership/);
-  assert.match(dawnIssue, /Preferred party policy on health/);
-  assert.match(dawnIssue, /Preferred party policy on education/);
+  assert.match(dawnIssue, /Preferred party policyPreferred party policy response shares, including No difference/);
+  assert.match(dawnIssue, /Health49\.514\.421\.1ALP \+35\.1/);
+  assert.match(dawnIssue, /Education39\.715\.226\.3ALP \+24\.5/);
   assert.match(dawnIssue, /49.5/);
   assert.match(dawnIssue, /No difference/);
   assert.match(dawnIssue, /Published sample 2,070; question-specific effective sample undisclosed/);
@@ -341,7 +342,7 @@ try {
   assert.match(priorities, /Most important non-economic election issues/);
   assert.match(priorities, /Cost of living\D{0,40}35\.7/);
   assert.match(priorities, /Published sample 2,070/);
-  assert.doesNotMatch(priorities, /Preferred party policy on health/, "the ownership tables stay out of the priorities view");
+  assert.doesNotMatch(priorities, /Preferred party policy/, "the ownership tables stay out of the priorities view");
 
   await go("/polls/?facet=demographics&q=AES", "tr.poll");
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
@@ -356,12 +357,13 @@ try {
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,037eff\. undisclosed/);
   const oldIssue = await openAndRead("tr.poll", "Australian Election Study 1990 post-election study");
   assert.match(oldIssue, /Australian Election Study 1990 post-election study/);
-  assert.match(oldIssue, /Preferred party policy on education/);
+  assert.match(oldIssue, /Preferred party policy/);
+  assert.match(oldIssue, /Education/);
   assert.doesNotMatch(oldIssue, /GREG/);
   await dawnCycle("1987", "demographics");
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,979eff\. 1,979/);
   const oldDem = await openAndRead("tr.poll");
-  assert.match(oldDem, /Recalled formal House first preferences at the 1990 election/);
+  assert.match(oldDem, /Recalled formal House first preferences at the 1990 election/i);
   assert.match(oldDem, /Men \(n = 952; eff. n = 952\)/);
   assert.match(oldDem, /unweighted in the AES release/);
 
@@ -371,13 +373,14 @@ try {
   await dawnCycle("1984", "demographics");
   const earliestDem = await openAndRead("tr.poll");
   assert.match(earliestDem, /Australian Election Study 1987 post-election study/);
-  assert.match(earliestDem, /Recalled formal House first preferences at the 1987 election/);
+  assert.match(earliestDem, /Recalled formal House first preferences at the 1987 election/i);
   assert.match(earliestDem, /Men \(n = 848; eff. n = 848\)/);
 
   await dawnCycle("2013", "issues");
   const midIssue = await openAndRead("tr.poll", "Australian Election Study 2016 post-election study");
   assert.match(midIssue, /Australian Election Study 2016 post-election study/);
-  assert.match(midIssue, /Preferred party policy on immigration/);
+  assert.match(midIssue, /Preferred party policy/);
+  assert.match(midIssue, /Immigration/);
   await dawnCycle("2013", "demographics");
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,501eff\. 1,811/);
   const midDem = await openAndRead("tr.poll");
@@ -436,9 +439,9 @@ try {
   await go("/polls/?category=past&cycle=2022&facet=twopp&q=AES", "tr.poll");
   assert.match(await openAndRead("tr.poll"), /Implied by the 2025 election flows: Labor 54.6 against the Coalition/);
   await go("/polls/?category=past&cycle=2022&facet=issues&q=AES", "tr.poll");
-  assert.match(await openAndRead("tr.poll"), /Preferred party policy on health/);
+  assert.match(await openAndRead("tr.poll"), /Preferred party policy/);
   await go("/polls/?category=past&cycle=2022&facet=demographics&q=AES", "tr.poll");
-  assert.match(await openAndRead("tr.poll"), /Recalled formal House first preferences at the 2025 election/);
+  assert.match(await openAndRead("tr.poll"), /Recalled formal House first preferences at the 2025 election/i);
 
   await dawnCycle("all", "issues");
   assert.equal(await page.$$eval("tr.poll", (rs) => rs.length), 13, "All has 1990–2025 issue rows once each; 1987 is issue-free");
