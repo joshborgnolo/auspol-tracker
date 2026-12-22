@@ -95,12 +95,12 @@ try {
   const management = janIssue.tables.find((table) => table.head.includes("Albanese-led Labor government"));
   ok(management && management.rows === 15, "the full 15-row management battery renders, not only the six summary issues");
   ok(!janIssue.tables.some((table) => table.head.includes("Issue% of respondents")), "the ownership view leaves the priority list to the priorities view");
-  assert.deepEqual(janIssue.headings, ["Ownership (point lead)"], "the ownership view shows the ownership measure under one heading");
+  assert.deepEqual(janIssue.headings, ["Issue ownership (point lead)"], "the ownership view shows the ownership measure under one heading");
   ok(!janIssue.text.includes("Preferred prime minister:"), "the generic source-wave issue row does not borrow poll leadership");
   await page.$eval("#issue-mode", button => button.click());
   await page.waitForFunction(() => document.querySelector("#issue-measure").textContent.startsWith("Issue priorities"));
   const janPriorities = await open("2022|issues|freshwater|2025-01|2025-01-19");
-  assert.deepEqual(janPriorities.headings, ["Priorities (top three)"], "the priorities view shows the priorities measure under one heading");
+  assert.deepEqual(janPriorities.headings, ["Issue priorities (top three)"], "the priorities view shows the priorities measure under one heading");
   includes(janPriorities.text, "The cost & standard of living73", "January 2025 salience is the source's 73%");
   const priorities = janPriorities.tables.filter((table) => table.head.includes("Issue% of respondents"));
   ok(priorities.length === 1 && priorities[0].rows === 16, "all 16 voter-priority rows render");
@@ -123,7 +123,7 @@ try {
   ok(!jan26.tables.some((table) => table.head.includes("Albanese-led Labor government")), "January 2026 does not borrow an unasked management battery");
 
   const april26 = await open("freshwater-2026-04-30");
-  includes(april26.text, "Priorities (most important)", "April 2026's single-priority table is retained under its own heading");
+  includes(april26.text, "Issue priorities (most important)", "April 2026's single-priority table is retained under its own heading");
   ok(!april26.text.includes("Please pick up to three"), "April 2026 does not invent the pick-three question it omitted");
   ok(!april26.tables.some((table) => table.head.includes("Larissa Waters and the Greens")), "the priorities view leaves the management table to the ownership view");
   await page.$eval("#issue-mode", button => button.click());

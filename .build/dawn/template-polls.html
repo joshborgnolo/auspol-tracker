@@ -1009,14 +1009,14 @@ function issuePriorityBasis(battery){
   return 'priority';
 }
 function issuePriorityHeading(p,mode=ISSUE_MODE){
-  if(mode!=='priorities')return 'Ownership (point lead)';
+  if(mode!=='priorities')return 'Issue ownership (point lead)';
   const bases=new Set(),i=p.iss||{};
   if(i.sal?.length)bases.add('top3');
   if(i.first?.length)bases.add('most');
   if(i.conc?.length)bases.add('open');
   for(const battery of i.batteries||[])if(issueBatteryIsPriority(battery))bases.add(issuePriorityBasis(battery));
   const order=[['most','most important'],['top3','top three'],['top5','top five'],['open','unprompted mentions'],['rating','importance ratings'],['priority','named shares']];
-  return `Priorities (${order.filter(([id])=>bases.has(id)).map(([,label])=>label).join(' · ')||'named shares'})`;
+  return `Issue priorities (${order.filter(([id])=>bases.has(id)).map(([,label])=>label).join(' · ')||'named shares'})`;
 }
 
 const FACETS={
@@ -1726,7 +1726,7 @@ function detail(p){
     }
     const chunksHtml=chunks=>chunks.map(c=>(chunks.length>1&&c.label?'<h4>'+esc(c.label)+'</h4>':c.keep&&c.label?'<p class="il-q">'+esc(c.label)+'</p>':'')+c.notes.filter(Boolean).map(t=>'<p class="il-q">'+esc(t)+'</p>').join('')+c.table).join('');
     const section=(heading,chunks)=>chunks.length?'<h3>'+heading+'</h3>'+chunksHtml(chunks):'';
-    const prioritiesHtml=section(issuePriorityHeading(p,'priorities'),priorities),ownershipHtml=section('Ownership (point lead)',ownership);
+    const prioritiesHtml=section(issuePriorityHeading(p,'priorities'),priorities),ownershipHtml=section('Issue ownership (point lead)',ownership);
     /* the measure the facet is showing; the other is one tap away on the switch. A poll with nothing for it (opened from another facet) shows what it has */
     const [shown,other]=ISSUE_MODE==='priorities'?[prioritiesHtml,ownershipHtml]:[ownershipHtml,prioritiesHtml];
     sec.push(['issues',shown||other])}
