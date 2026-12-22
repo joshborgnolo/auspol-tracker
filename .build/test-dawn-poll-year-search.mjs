@@ -18,6 +18,10 @@ const searchDateSource = [
 const searchMatch = vm.runInNewContext(`${searchDateSource}\n(p, query) => termHit(searchTerms(query)[0], p, () => p.hay || "")`);
 assert.equal(searchMatch({ d: "2010-01-01" }, "2010-2013"), true, "the first day of the range is included");
 assert.equal(searchMatch({ d: "2013-12-31" }, "2010-2013"), true, "the last day of the range is included");
+assert.equal(searchMatch({ d: "2012-06-01" }, "2010-13"), true, "a two-digit end year expands within the century");
+assert.equal(searchMatch({ d: "2014-01-01" }, "2010-13"), false, "the shortened range keeps its end boundary");
+assert.equal(searchMatch({ d: "2001-06-01" }, "1998-04"), true, "a shortened range can cross a century boundary");
+assert.equal(searchMatch({ d: "2005-01-01" }, "1998-04"), false, "a century-crossing shortened range still excludes later fieldwork");
 assert.equal(searchMatch({ d: "2009-12-31" }, "2010-2013"), false, "fieldwork before the range stays out");
 assert.equal(searchMatch({ d: "2014-01-01" }, "2010-2013"), false, "fieldwork after the range stays out");
 assert.equal(searchMatch({ start: "2013-12-28", d: "2014-01-03" }, "2010-2013"), true, "a historical fieldwork start inside the range is enough");
@@ -89,8 +93,9 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
   await page.waitForSelector("#cycle");
 
-  const searchCount = async (query, expected) => {
+  const searchCount = async (query, expected, cycle = "") => {
     await page.$eval("#q", (input, value) => { input.value = value; input.dispatchEvent(new Event("input", { bubbles: true })); }, query);
+    if (cycle) await page.waitForFunction((id) => document.querySelector("#cycle").value === id, {}, cycle);
     if (!expected) {
       await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 0 && document.querySelector("#list .empty"));
       return;
@@ -99,9 +104,9 @@ try {
     assert.equal(await page.$$eval("tr.poll", (rows) => rows.length), expected, `${query} returns its exact date-derived row count`);
   };
 
-  await page.select("#cycle", "2010");
   try {
-    await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2013 federal election" && !document.querySelector("#list").textContent.includes("Loading historical") && document.querySelectorAll("tr.poll").length > 0, { timeout: 5000 });
+    await searchCount("2010-13", expected2010, "2010");
+    await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2013 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"), { timeout: 5000 });
   } catch (error) {
     console.log("cycle-load state", await page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, wording: document.querySelector("#cycle-pick").textContent, count: document.querySelector("#count").textContent, list: document.querySelector("#list").textContent.slice(0, 300) })), errors);
     throw error;
@@ -111,15 +116,16 @@ try {
   await page.$eval("#q", (input) => { input.value = "2010-2013 newspoll"; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 0 && [...document.querySelectorAll("tr.poll .expand")].every((el) => el.textContent.includes("Newspoll")));
   assert(await page.$$eval("tr.poll .expand", (rows) => rows.length > 0 && rows.every((el) => el.textContent.includes("Newspoll"))), "a year range combines with ordinary terms using AND semantics");
-  await searchCount("2009-2009", 0);
+  await searchCount("2013-2010", 0);
 
   await page.$eval("#q", (input) => { input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction((n) => !document.querySelector("#q").value && document.querySelectorAll("tr.poll").length === n, {}, expected2010);
-  await page.select("#cycle", "all");
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && !document.querySelector("#list").textContent.includes("Loading historical") && document.querySelector("#list").textContent.includes("December 2026"));
-  await searchCount("1985–1999", expectedMultiTerm);
+  await searchCount("1985–99", expectedMultiTerm, "all");
+  const allState = await page.evaluate(() => ({ wording: document.querySelector("#cycle-pick .fd-text").textContent, loading: document.querySelector("#list").textContent.includes("Loading historical") }));
+  assert.deepEqual(allState, { wording: "all federal elections (since 1943)", loading: false });
   const cycles = await page.$$eval("tr.poll", (rows) => [...new Set(rows.map((row) => row.dataset.poll.split("|")[0]))]);
   assert(cycles.includes("1984") && cycles.includes("1996") && cycles.length >= 5, "1985–1999 spans multiple parliamentary terms rather than looking up one term");
+  await searchCount("2010-13", expected2010, "2010");
   assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
   console.log(`PASS: Dawn year-range search – 2010–13 (${expected2010}), 2013 (${expected2013}), and multi-term 1985–99 (${expectedMultiTerm})`);
 } finally {
