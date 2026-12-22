@@ -666,7 +666,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(trust.includes('<button type="button" class="own-tile own-clear" id="trust-economic-management" data-issue="economic-management" data-lead="onp" data-gap="8.0"'), "issues: a clear lead's tile is a button keeping the issue's anchor");
     ok(trust.includes(`style="--tl:${shade.light};--tli:${shade.lightText};--td:${shade.dark};--tdi:${shade.darkText}" aria-expanded="false" aria-controls="own-gap"`), "issues: the tile carries its fill and text for both themes, and opens the gaps panel");
     ok(trust.includes('<span class="own-name">Economic mgmt</span>') && trust.includes('<strong class="own-verdict">One Nation +8.0</strong>'), "issues: the shorter name, and the leader with its lead to one decimal");
-    ok(trust.includes('<span>ON 48</span><span>Coal 40</span><span>Lab 25</span>'), "issues: the three shares follow, largest first");
+    ok(trust.includes('<span>ON 48</span><span>L/NP 40</span><span>ALP 25</span>'), "issues: the three shares follow, largest first, as ALP, L/NP and ON");
+    ok(!trust.includes("own-loser"), "issues: a clear leader gets no second line");
     ok(trust.includes("One Nation 48.0% (95% credible interval 44.0%–52.4%)"), "issues: the tile's label keeps the figures and their intervals");
     ok(trust.includes('class="own-key"') && trust.includes(`full colour at ${FULL}+ points`), "issues: the key names what the shade measures");
     ok(/<div class="own-stage"><div class="own-grid">[\s\S]*<div class="own-key"[\s\S]*<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>/.test(trust), "issues: the gaps panel shares the tiles' and key's stage");
@@ -678,6 +679,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(noLeader.includes("One Nation is ahead on immigration, but not clearly: the blob reaches into the Coalition’s corner"), "issues: the triangle takes the model's lead test over its own ellipse");
     const paired = trustFor({ leadSig: false, pairSig: true, lead: "lnp", runner: "alp", third: "onp" });
     ok(paired.includes("Coalition and Labor lead One Nation, with no clear leader between them"), "issues: the paired verdict names both parties for assistive readers");
+    /* no clear leader: a second line names the clear loser, from the model's tests, or says there is none */
+    {
+      const T = (lead, runner, third, sig12, sig13, sig23) => ({ ...ownership, leadSig: false, lead, runner, third, tests: [[lead, runner, 1, 4, sig12], [lead, third, 9, 4, sig13], [runner, third, 8, 4, sig23]] });
+      const tileFor = own => issuesMarkup({ list: [{ id: "economy", label: "Economic management", own }] }).trust();
+      const lost = tileFor(T("onp", "lnp", "alp", false, true, true));
+      ok(lost.includes('<span class="own-mid"><strong class="own-verdict">No clear leader</strong><span class="own-loser"><span class="own-full">Labor</span><span class="own-abbr">ALP</span> is the clear loser</span></span>'),
+        "issues: last behind both others on the model's tests: the clear loser, in full where wide and ALP where narrow");
+      ok(lost.includes("; Labor is the clear loser."), "issues: its label says so too");
+      const notLost = tileFor(T("onp", "lnp", "alp", false, true, false));
+      ok(notLost.includes('<span class="own-loser">No clear loser either</span>') && notLost.includes("; no clear loser either."), "issues: last but not clearly behind the runner-up: no clear loser either");
+      ok(tileFor({ ...ownership, leadSig: false, lead: "onp", runner: "lnp", third: "alp", pairSig: true }).includes("is the clear loser"), "issues: without the full tests, the runner-up–third test stands in");
+    }
     /* the triad: three colours equally far apart in OKLab, as far as their names allow */
     {
       const d = [["alp", "lnp"], ["alp", "onp"], ["lnp", "onp"]].map(([a, b]) => deltaE(TRIAD[a], TRIAD[b]));
@@ -759,9 +772,16 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(ownerHead(fourClimate), "The Greens lead on climate change", "issues: a four-party estimate takes its own, fully sourced head");
       eq(ownershipHead([health, fourClimate]), "Labor leads on health, the Greens on climate change", "issues: the overview names a four-party Greens lead without duplicating the verb");
       const fourCard = issuesMarkup({ list: [fourClimate] }).trust();
-      ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("Grn 41"), "issues: the climate tile carries the fourth party");
-      ok(fourCard.includes("Grn 41") && fourCard.includes("Show which gaps are real on the common three-party basis"), "issues: its triangle is declared a three-party comparison");
-      ok(fourCard.includes("The climate tile and its history include the Greens separately") && issuesMarkup({ list: [fourClimate] }).trustNote().includes("Climate change includes the Greens"), "issues: the Greens note explains the parallel denominator");
+      ok(fourCard.includes('data-lead="grn"') && fourCard.includes("Greens +20.0") && fourCard.includes("GRN 41"), "issues: the climate tile carries the fourth party");
+      ok(issuesMarkup({ list: [fourClimate] }).trustNote().includes("Climate change includes the Greens"), "issues: the Greens note explains the parallel denominator");
+      /* four parties: a square of the six gaps, each from the model's own test */
+      const tests4 = [["grn", "alp", 20, 4.8, true], ["grn", "onp", 21, 5, true], ["grn", "lnp", 23, 4.6, true], ["alp", "onp", 1, 3.3, false], ["alp", "lnp", 3, 2.6, true], ["onp", "lnp", 2, 3.5, false]];
+      const sq = issuesMarkup({ list: [{ ...fourClimate, own4: { ...own4, tests: tests4 } }] }).trust();
+      ok(sq.includes('id="sq-climate-h">Climate change: which gaps are real</h3>') && !sq.includes('id="tri-climate-h"'), "issues: climate's panel is a square, not the triangle");
+      eq((sq.match(/class="sq-edge real"/g) || []).length, 4, "issues: four real gaps drawn solid");
+      eq((sq.match(/class="sq-edge tie"/g) || []).length, 2, "issues: and two that can't be told apart, dashed");
+      ok(sq.includes("The Greens are clearly ahead of all three. Labor is clearly ahead of the Coalition."), "issues: its sentence reads off the six tests");
+      eq((sq.match(/class="sq-node"/g) || []).length, 4, "issues: one corner a party");
     }
     /* a month stands solid only within four months of a poll */
     {

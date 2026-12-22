@@ -8838,9 +8838,16 @@ const ISSM = (() => {
     const gapOf = (a, b) => { const gd = Float64Array.from(N[a], (x, i) => x - N[b][i]); const [m, l, h] = q3(gd, (x) => x); let pos = 0; for (const x of gd) if (x > 0) pos++; return { m, l, h, p: pos / IM_NDRAW }; };
     const G1 = gapOf(order[0], order[1]), leadSig = G1.p >= 0.975;
     const G2 = leadSig ? null : gapOf(order[1], order[2]);
+    /* every pair's own test on the draws, higher-ranked first: [a, b, gap, ± half the 95% interval,
+       whether a is ahead in 97.5% of draws]. The tiles name a clear loser from the last pair, and
+       four-party issues draw all six */
+    const tests = [];
+    for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) {
+      const G = gapOf(order[i], order[j]); tests.push([order[i], order[j], r1(G.m), r1((G.h - G.l) / 2), G.p >= 0.975]);
+    }
     return { v, ci, lo, hi, chg, chgSig, lead: order[0], runner: order[1], third: order[2],
       gap: r1(G1.m), gapCi: r1((G1.h - G1.l) / 2), gapLo: r1(G1.l), gapHi: r1(G1.h), pLead: Math.round(1000 * G1.p) / 1000, leadSig,
-      ...(G2 ? { gap2: r1(G2.m), gap2Ci: r1((G2.h - G2.l) / 2), pairSig: G2.p >= 0.975 } : {}) };
+      ...(G2 ? { gap2: r1(G2.m), gap2Ci: r1((G2.h - G2.l) / 2), pairSig: G2.p >= 0.975 } : {}), tests };
   };
   SD.forEach((S, si) => {
     const k = S.key, Pd = pubOf(S, stD, IM_OWN_CONV, 7401 + si);
@@ -9001,7 +9008,7 @@ const issues = (() => {
       ownNow = { v: c.v, ci: c.ci, lo: c.lo, hi: c.hi, chg: c.chg, chgSig: c.chgSig,
         n: o ? Math.round(o.alp.filter((r) => inWin(r.mid)).reduce((a, r) => a + r.n, 0)) : null,
         lead: c.lead, runner: c.runner, third: c.third, gap: c.gap, gapCi: c.gapCi, gapLo: c.gapLo, gapHi: c.gapHi, pLead: c.pLead, leadSig: c.leadSig,
-        ...(c.gap2 != null ? { gap2: c.gap2, gap2Ci: c.gap2Ci, pairSig: c.pairSig } : {}),
+        ...(c.gap2 != null ? { gap2: c.gap2, gap2Ci: c.gap2Ci, pairSig: c.pairSig } : {}), tests: c.tests,
         houses: o ? [...new Set(o.alp.filter((r) => inWin(r.mid)).map((r) => houseName(r.firm)))] : [] };
     }
     /* Climate alone also carries a four-party estimate, parallel to the

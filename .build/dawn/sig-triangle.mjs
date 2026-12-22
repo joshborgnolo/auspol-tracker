@@ -113,3 +113,46 @@ export function sigDraw(T, uid, words = {}) {
   s += `</svg><div class="sig-text">${w.notes(T, shares, step)}</div></div></section>`;
   return s;
 }
+
+/* Four parties: no triangle holds them, so the square shows the six gaps themselves. Each party is a
+   corner, ranked clockwise from the top left; each of the four sides and two diagonals joins a pair,
+   solid where the model's test finds a real gap at 95%, dashed where the two can't be told apart.
+   parties: [{ id, name, v, fill, text }] in rank order; tests: [{ a, b, gap, m, sig }] (ids). */
+export function sigSquare(parties, tests, uid, w = {}) {
+  if (parties.length !== 4) return "";
+  const VERB = { grn: "are" }, CAPN = { lnp: "The Coalition", grn: "The Greens" }, LOWN = { lnp: "the Coalition", grn: "the Greens" };
+  const cap = p => CAPN[p.id] || p.name, low = p => LOWN[p.id] || p.name, is = p => VERB[p.id] || "is";
+  const test = (a, b) => tests.find(t => (t.a === a.id && t.b === b.id) || (t.a === b.id && t.b === a.id));
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+  const [L, ...rest] = parties, clear = rest.filter(p => test(L, p)?.sig), level = rest.filter(p => !test(L, p)?.sig);
+  let say = !level.length ? `${cap(L)} ${is(L)} clearly ahead of all three.`
+    : !clear.length ? "No party is clearly ahead."
+    : `${cap(L)} ${is(L)} clearly ahead of ${list(clear.map(low))}, but not of ${list(level.map(low))}.`;
+  const pairs = [];
+  for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) pairs.push([rest[i], rest[j]]);
+  const real = pairs.filter(([a, b]) => test(a, b)?.sig);
+  say += !real.length ? ` ${cap(rest[0])}, ${low(rest[1])} and ${low(rest[2])} can’t be told apart.`
+    : real.map(([a, b]) => ` ${cap(a)} ${is(a)} clearly ahead of ${low(b)}.`).join("");
+  const W = 320, H = 262, P = [[70, 62], [250, 62], [250, 208], [70, 208]], R = 23;
+  const fmt = v => (Math.round(v * 10) / 10).toFixed(1);
+  let s = `<section class="sigw" aria-labelledby="${uid}-h"><h3 id="${uid}-h">${w.head || "Which gaps are real"}</h3><p class="sig-say">${say}</p><div class="sig-row"><svg class="sig-tri sig-sq" viewBox="0 0 ${W} ${H}" role="img" aria-label="Square of the ${parties.length} parties: ${parties.map(p => `${p.name} ${Math.round(p.v)}`).join(", ")}. ${say}">`;
+  const edges = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]];
+  for (const [i, j] of edges) {
+    const t = test(parties[i], parties[j]), a = P[i], b = P[j];
+    const ux = (b[0] - a[0]), uy = (b[1] - a[1]), len = Math.hypot(ux, uy), k1 = R / len, k2 = 1 - R / len;
+    s += `<line x1="${(a[0] + ux * k1).toFixed(1)}" y1="${(a[1] + uy * k1).toFixed(1)}" x2="${(a[0] + ux * k2).toFixed(1)}" y2="${(a[1] + uy * k2).toFixed(1)}" class="sq-edge ${t?.sig ? "real" : "tie"}"/>`;
+  }
+  for (const [i, j] of edges) {
+    const t = test(parties[i], parties[j]); if (!t) continue;
+    const diag = (i + j) % 2 === 0, f = diag ? (i < j ? 0.3 : 0.7) : 0.5, a = P[i], b = P[j];
+    const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f + (diag ? 0 : 4);
+    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="sq-gap${t.sig ? "" : " tie"}">${t.sig ? `+${fmt(Math.abs(t.gap))}` : "≈"}</text>`;
+  }
+  parties.forEach((p, k) => {
+    const [x, y] = P[k];
+    s += `<circle cx="${x}" cy="${y}" r="${R}" style="fill:${p.fill}" class="sq-node"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="sq-v" style="fill:${p.text}">${Math.round(p.v)}</text>`;
+    s += `<text x="${x}" y="${k < 2 ? y - R - 8 : y + R + 17}" text-anchor="middle" class="sq-name">${p.name}</text>`;
+  });
+  s += `</svg><div class="sig-text">${w.notes || ""}</div></div></section>`;
+  return s;
+}

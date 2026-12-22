@@ -1,7 +1,7 @@
 // All shares and intervals are the main site's fitted estimates.
 import { combinedHead, endToday, issueHistoryMonths } from "./issue-charts.mjs";
-import { TRIAD, FULL, tile, ramp } from "./tri-colour.mjs";
-import { sigEstimate, sigDraw } from "./sig-triangle.mjs";
+import { TRIAD, FULL, tile, ramp, textOn } from "./tri-colour.mjs";
+import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
 // one decimal throughout, as the votes charts print their figures
 const pct = n => n.toFixed(1) + "%";
@@ -20,40 +20,64 @@ function bar(label, value, low, high, colour, scale = 100) {
    tile. A lead the model can't separate from the runner-up's says so in words, though its faint tint
    still leans the leader's way. Each tile carries its fill and text for both themes. A tap opens the
    issue's "Which gaps are real" triangle in the tiles' place, so the panel never grows. */
-const SHORT = { alp: "Lab", lnp: "Coal", onp: "ON", grn: "Grn" };
+const SHORT = { alp: "ALP", lnp: "L/NP", onp: "ON", grn: "GRN" };
+/* the model's own test of each pair, as { a, b, gap, m, sig } (gen-data's [a, b, gap, ±, sig]) */
+const testsOf = o => (o.tests || []).map(([a, b, gap, m, sig]) => ({ a, b, gap, m, sig }));
+/* the clear loser: the last party, when the model's test finds every other ahead of it */
+function loserOf(o, order) {
+  const last = order.at(-1), t = testsOf(o).filter(x => x.a === last || x.b === last);
+  if (t.length === order.length - 1) return t.every(x => x.sig) ? last : null;
+  return o.pairSig === true && o.third === last ? last : null;
+}
 const tidy = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 function ownershipTile({ id, label, own, own4, grnTop }) {
   const cur = own4 || own;
   const order = Object.keys(cur.v).sort((a, b) => cur.v[b] - cur.v[a]);
   const gap = cur.v[order[0]] - cur.v[order[1]], c = tile(order[0], gap);
   const verdict = cur.leadSig ? `${parties[order[0]]} +${gap.toFixed(1)}` : "No clear leader";
+  /* no clear leader: the second line says who is clearly last, or that no one is; the party in full
+     where the tile is wide and short where it isn't */
+  const loser = cur.leadSig ? null : loserOf(cur, order);
+  const second = cur.leadSig ? "" : loser
+    ? `<span class="own-loser"><span class="own-full">${parties[loser]}</span><span class="own-abbr">${SHORT[loser]}</span> is the clear loser</span>`
+    : `<span class="own-loser">No clear loser either</span>`;
   const shares = order.map(k => `<span>${SHORT[k]} ${Math.round(cur.v[k])}</span>`).join("");
   const interval = k => Number.isFinite(cur.lo?.[k]) && Number.isFinite(cur.hi?.[k]) ? ` (95% credible interval ${pct(cur.lo[k])}–${pct(cur.hi[k])})` : "";
   const said = cur.leadSig ? `${parties[order[0]]} leads by ${gap.toFixed(1)} points`
     : cur.pairSig ? `${parties[cur.lead]} and ${parties[cur.runner]} lead ${parties[cur.third]}, with no clear leader between them`
     : `No clear leader; ${parties[order[0]]} is ${gap.toFixed(1)} points ahead`;
+  const saidLoser = cur.leadSig ? "" : loser ? `; ${parties[loser]} is the clear loser` : "; no clear loser either";
   const greens = !own4 && grnTop ? `${grnTop.house} also offers the Greens, the first party named on it, by ${Math.round(grnTop.grn)}% of all voters.` : "";
-  const full = `${label}${!own4 && grnTop ? ", among Labor, the Coalition and One Nation" : ""}: ${said}. ${order.map(k => `${parties[k]} ${pct(cur.v[k])}${interval(k)}`).join(", ")}.${greens ? " " + greens : ""}`;
+  const full = `${label}${!own4 && grnTop ? ", among Labor, the Coalition and One Nation" : ""}: ${said}${saidLoser}. ${order.map(k => `${parties[k]} ${pct(cur.v[k])}${interval(k)}`).join(", ")}.${greens ? " " + greens : ""}`;
   return `<button type="button" class="own-tile${cur.leadSig ? " own-clear" : ""}" id="trust-${id}" data-issue="${id}" data-lead="${order[0]}" data-gap="${gap.toFixed(1)}"
-    style="--tl:${c.light};--tli:${c.lightText};--td:${c.dark};--tdi:${c.darkText}" aria-expanded="false" aria-controls="own-gap" title="${tidy(full)}" aria-label="${tidy(full)} Show which gaps are real${own4 ? " on the common three-party basis" : ""}.">
+    style="--tl:${c.light};--tli:${c.lightText};--td:${c.dark};--tdi:${c.darkText}" aria-expanded="false" aria-controls="own-gap" title="${tidy(full)}" aria-label="${tidy(full)} Show which gaps are real.">
     <span class="own-name">${label}${!own4 && grnTop ? '<i class="own-grn" aria-hidden="true"></i>' : ""}</span>
-    <strong class="own-verdict">${verdict}</strong><span class="own-shares" aria-hidden="true">${shares}</span></button>`;
+    <span class="own-mid"><strong class="own-verdict">${verdict}</strong>${second}</span><span class="own-shares" aria-hidden="true">${shares}</span></button>`;
 }
-/* the tapped issue's triangle: the model's estimate, its 95% region, and its own tests of the gaps
-   between first and second and between second and third. Its words are short: it has only the
-   tiles' room. */
+/* the tapped issue's triangle: the model's estimate, its 95% region, and its own test of every pair.
+   With the Greens as a fourth (climate), a square of the six gaps instead. Its words are short: it has
+   only the tiles' room. */
+const NOTE3 = "<p>The dot is the model’s estimate, the blob its 95% credible region. Where the blob crosses a solid line, the parties either side can’t be told apart; a dashed line, second and third.</p>";
+const NOTE4 = "<p>Each line joins two parties: solid where the model finds a real gap at 95%, dashed (≈) where they can’t be told apart. Figures are shares of voters naming one of the four.</p>";
 function ownershipGap({ id, label, name = label, own, own4 }) {
-  const tests = [{ a: own.lead, b: own.runner, m: own.gapCi, sig: own.leadSig }];
-  if (own.pairSig != null) tests.push({ a: own.runner, b: own.third, m: own.gap2Ci, sig: own.pairSig });
-  const T = sigEstimate(own.v, own.ci || {}, tests);
-  if (!T) return "";
   const what = lower(name);
-  const body = sigDraw(T, `tri-${id}`, {
-    head: `${name}: which gaps are real`, where: `on ${what}`, margin: "margin of error",
-    fill: k => TRIAD[k], label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`,
-    notes: () => "<p>The dot is the model’s estimate, the blob its 95% credible region. Where the blob crosses a solid line, the parties either side can’t be told apart; a dashed line, second and third.</p>"
-      + (own4 ? "<p>Every issue’s triangle shares the three-party basis. The climate tile and its history include the Greens separately.</p>" : ""),
-  });
+  let body;
+  if (own4) {
+    const order = Object.keys(own4.v).sort((a, b) => own4.v[b] - own4.v[a]);
+    body = sigSquare(order.map(k => ({ id: k, name: parties[k], v: own4.v[k], fill: TRIAD[k], text: textOn(TRIAD[k]) })), testsOf(own4), `sq-${id}`,
+      { head: `${name}: which gaps are real`, notes: NOTE4 });
+  } else {
+    const given = testsOf(own);
+    const tests = given.length ? given : [{ a: own.lead, b: own.runner, m: own.gapCi, sig: own.leadSig },
+      ...(own.pairSig != null ? [{ a: own.runner, b: own.third, m: own.gap2Ci, sig: own.pairSig }] : [])];
+    const T = sigEstimate(own.v, own.ci || {}, tests);
+    if (!T) return "";
+    body = sigDraw(T, `tri-${id}`, {
+      head: `${name}: which gaps are real`, where: `on ${what}`, margin: "margin of error",
+      fill: k => TRIAD[k], label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`, notes: () => NOTE3,
+    });
+  }
+  if (!body) return "";
   return `<div class="own-gap-i" data-issue="${id}" hidden>${body}<p class="own-gap-act"><button type="button" class="own-close">All issues</button><a href="#ownership-history" class="own-hist" data-issue="${id}">How it has moved</a></p></div>`;
 }
 /* the key: each party's ramp from a tie to a lead of FULL points or more */

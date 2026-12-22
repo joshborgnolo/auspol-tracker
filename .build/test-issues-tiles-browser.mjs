@@ -104,7 +104,7 @@ try {
           say: pane?.querySelector(".sig-say").textContent, focus: document.activeElement?.className };
       });
       const shut = await measure();
-      for (const id of ["health", "immigration", "economy"]) {
+      for (const id of ["health", "immigration", "economy", "climate"]) {
         await tap(`.own-tile[data-issue="${id}"]`);
         const m = await measure();
         console.log(`${at} ${id} open: stage ${Math.round(m.stage.h)}px, triangle ${Math.round(m.svg.w)}×${Math.round(m.svg.h)}, note ends ${Math.round(m.note)} of ${m.vh} (shut ${Math.round(shut.note)}), panel overflow ${m.gap.scroll}px`);
