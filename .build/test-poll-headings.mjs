@@ -71,23 +71,12 @@ try {
     assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
     assert.deepEqual(await page.$eval("#fdek", (el) => ({ hidden: el.hidden, text: el.textContent })), { hidden: true, text: "" }, "the duplicate dek beneath the facet selector is removed");
     assert.ok(!(await page.evaluate(() => document.body.innerText)).includes("The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level."), "the replaced caveat is absent");
-    const singleLineCells = async () => {
-      if (width > 1024) return;
-      const cells = await page.$$eval("tr.poll", rows => [...rows[0].querySelectorAll(":scope > td.other-cell")].map(cell => ({ height: cell.querySelector(".f").getBoundingClientRect().height, fullWidth: Math.abs(cell.getBoundingClientRect().width - rows[0].getBoundingClientRect().width) < 1.5 })));
-      assert.equal(cells.length, 6, "each native issue still has one cell, not a mobile battery table");
-      for (const cell of cells) {
-        assert(cell.fullWidth, "every issue gets its own full-width phone row");
-        assert(cell.height < 26, `each issue plus its verdict stays on one phone line (${JSON.stringify(cells)})`);
-      }
-    };
     const ownershipRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
-    await singleLineCells();
     await page.$eval("#issue-mode", button => button.click());
     await page.waitForFunction(() => document.querySelector("#issue-measure").textContent === "Issue priorities (%)");
     assert.equal(await page.$eval("#method-key", el => el.textContent.trim()), "Share naming each issue as a priority, on the question-and-response basis published by the pollster");
     const priorityRows = await page.$$eval("tr.poll", rows => rows.map(row => row.dataset.poll));
     assert(priorityRows.length > 0 && priorityRows.some(key => !ownershipRows.includes(key)), "issue priorities admits salience-only waves rather than only renaming ownership rows");
-    await singleLineCells();
     const secPriorities = await page.$$eval('tr.poll[data-poll="sec-newgate-2026-11-23"]', rows => rows.map(row => row.textContent));
     assert.equal(secPriorities.length, 1, "SEC Newgate's own priority wave reaches the current-term ledger");
     assert.match(secPriorities[0], /Cost of living71/, "SEC's latest unprompted cost-of-living share survives Dawn's issue payload");

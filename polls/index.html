@@ -207,12 +207,12 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 @media(max-width:64em){
   .issue-matrix-desktop{display:none}
   .issue-matrix-mobile{display:grid;gap:7px}
-  .issue-mrow{padding:5px 0;border-bottom:1px solid var(--rule)}
-  .issue-mname{color:var(--ink2);font-weight:500;margin-bottom:4px}
-  .issue-mnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:4px 12px}
-  .issue-mnums>span{min-width:0}
+  .issue-mrow{display:grid;grid-template-columns:minmax(60px,1fr) auto;align-items:start;gap:7px;padding:5px 0;border-bottom:1px solid var(--rule)}
+  .issue-mname{min-width:0;color:var(--ink2);font-weight:500}
+  .issue-mnums{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 7px}
+  .issue-mnums>span{display:flex;flex-direction:column;min-width:0}
   .issue-mnums i{display:block;color:var(--mute);font-size:11px;font-style:normal;white-space:normal;overflow-wrap:anywhere}
-  .issue-mnums b{font-weight:600}
+  .issue-mnums b{margin-top:auto;font-weight:600;white-space:nowrap}
 }
 .tb.sg caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--mute);padding:0 0 4px}
 .tb.sg .sgg th{text-align:left;font-weight:600;color:var(--ink);padding-top:8px}
@@ -364,12 +364,6 @@ body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
 body[data-f=demographics] :is(.poll,.ref-row),body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
 body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
-body[data-f=issues] :is(.poll,.ref-row)>td.other-cell{grid-column:1/-1;text-align:left}
-body[data-f=issues] .other-cell .f{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
-body[data-f=issues] .other-cell .f>i{flex:none;margin:0;white-space:nowrap}
-body[data-f=issues] .other-cell .f b{white-space:nowrap}
-body[data-f=issues] .other-cell .f:not(:has(.bar)) b{margin-left:auto}
-body[data-f=issues] .other-cell .f .bar{flex:0 0 64px;width:64px;min-width:0;max-width:64px;margin:0 0 0 auto}
 }
 /* phones: the row's grid keeps the polls' columns (no side padding on the row, so the figures stay under
    the party heads); only the label, the basis line and a 2PP cell step in off the tint's edge */

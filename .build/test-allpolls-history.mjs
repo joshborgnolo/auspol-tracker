@@ -814,14 +814,18 @@ try {
         matrices: detail.querySelectorAll(".issue-matrix-mobile").length,
         desktopHidden: [...detail.querySelectorAll(".issue-matrix-desktop")].every((el) => getComputedStyle(el).display === "none"),
         mobileVisible: [...detail.querySelectorAll(".issue-matrix-mobile")].every((el) => getComputedStyle(el).display === "grid"),
-        singleLines: [...document.querySelector("tr.poll").querySelectorAll(":scope > td.other-cell")].map((cell) => ({ height: cell.querySelector(".f").getBoundingClientRect().height, width: cell.getBoundingClientRect().width, rowWidth: cell.closest("tr.poll").getBoundingClientRect().width })),
+        valueSets: [...detail.querySelectorAll(".issue-mrow")].map((row) => ({
+          count: row.querySelectorAll(".issue-mnums>span").length,
+          bottoms: [...row.querySelectorAll(".issue-mnums>span>b")].map((b) => b.getBoundingClientRect().bottom),
+          right: row.getBoundingClientRect().right,
+        })),
         scrolling: [...detail.querySelectorAll(".scroll")].filter(visible).filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => ({ width: el.clientWidth, content: el.scrollWidth })),
         wide: [...detail.querySelectorAll("*")].filter(visible).filter((el) => el.getBoundingClientRect().width > innerWidth + 1).map((el) => ({ tag: el.tagName, cls: el.className, width: el.getBoundingClientRect().width })),
       };
     });
     assert.equal(fit.innerWidth, width, `${width}px: the expanded issue view never widens the phone viewport`);
     assert(fit.scrollWidth <= width, `${width}px: no document-level horizontal overflow`);
-    assert(fit.singleLines.length === 6 && fit.singleLines.every((cell) => cell.height < 26 && Math.abs(cell.width - cell.rowWidth) < 1), `${width}px: each issue takes exactly one full-width line with its verdict`);
+    assert(fit.valueSets.length > 0 && fit.valueSets.every((set) => set.count > 2 && set.right <= fit.innerWidth && Math.max(...set.bottoms) - Math.min(...set.bottoms) < 0.75), `${width}px: each issue's full set of values stays aligned on one line`);
     assert(fit.matrices > 0 && fit.desktopHidden && fit.mobileVisible, `${width}px: responsive issue readings replace the horizontally scrolling matrix`);
     assert.deepEqual(fit.scrolling, [], `${width}px: no issue-detail wrapper scrolls sideways`);
     assert.deepEqual(fit.wide, [], `${width}px: no expanded element exceeds the phone width`);
