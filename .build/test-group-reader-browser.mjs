@@ -33,6 +33,8 @@ async function screen({ w, h, dark, replay }) {
   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }]);
   await page.goto(`http://127.0.0.1:${server.address().port}/demographics/`, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
+  /* a slow machine still has captions to cut to three lines after the fonts are in */
+  await page.waitForFunction(() => [...document.querySelectorAll(".chart-panel .foot")].every((el) => el.offsetHeight < 60));
   const ids = await page.$$eval(".chart-panel", (els) => els.map((el) => el.id));
   assert.equal(ids.length, 10);
   for (const id of ids) {
