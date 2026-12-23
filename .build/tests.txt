@@ -236,6 +236,7 @@ test-demographic-lanes.mjs
 test-dawn-offcuts.mjs
 test-dawn-not-found.mjs
 test-dawn-contact.mjs
+test-dawn-downloads.mjs
 test-dawn-hover.mjs
 test-dawn-hero-replay-browser.mjs
 test-dawn-cycles-browser.mjs
