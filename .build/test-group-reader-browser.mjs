@@ -22,12 +22,15 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(full).pipe(res);
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
+/* one browser a screen: full Chrome stops drawing a tab that sits behind another, so its captions and replay never run */
+const browsers = [];
 const num = (s) => Number(s.replace("−", "-").replace("+", ""));
 let read = 0;
 
 async function screen({ w, h, dark, replay }) {
-  const page = await browser.newPage(), errors = [], at = `${w}x${h}`;
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
+  browsers.push(browser);
+  const page = (await browser.pages())[0] || await browser.newPage(), errors = [], at = `${w}x${h}`;
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewport({ width: w, height: h, isMobile: w < 700, hasTouch: w < 700 });
   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }]);
@@ -113,6 +116,6 @@ try {
   ]);
   console.log(`PASS: group reader — ${read} printed figures match the model across ten charts, four screens and the replay; nothing moves`);
 } finally {
-  await browser.close();
+  await Promise.all(browsers.map((b) => b.close()));
   await new Promise((resolve) => server.close(resolve));
 }
