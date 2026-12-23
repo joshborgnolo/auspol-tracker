@@ -90,6 +90,12 @@ for _q in ("int", "comp", "sens", "strg", "hon", "know", "insp", "trus"):
 df.loc[(df.aeswave >= 2022) & (df.vtch == 3), "vtch"] = 2
 df.loc[(df.aeswave >= 2013) & (df.vtch == 4), "vtch"] = 3
 
+# From 2019 the previous-House-vote question's code 5 is the only non-major-party answer:
+# it pools Greens, One Nation, other parties and independents. Keep that mixed category,
+# rather than inventing a Greens share, under a derived code of our own (the file ends at 19).
+df.loc[(df.aeswave >= 2019) & (df.prevthor == 5), "prevthor"] = 20
+inv["vars"]["prevthor"]["values"]["20.0"] = "Greens, other parties and independents"
+
 # ---- cut membership --------------------------------------------------------
 y = df.aeswave.values
 age = np.where((df.age >= 18) & (df.age <= 110), df.age, np.where((df.yrbth > 1880) & (df.yrbth <= y - 17), y - df.yrbth, np.nan))

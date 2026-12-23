@@ -308,7 +308,7 @@ const STACKS = [
   [/^very easy/, "Very easy, Somewhat easy|Easy, Somewhat hard|Hard, Very hard"],
   [/^very worried\|somewhat/, "Very worried, Somewhat worried|Somewhat, Not at all worried|Not at all"], [/^very worried\|quite/, "Very worried, Quite worried, Not very worried|Not very, Not worried at all|Not at all"],
 ];
-const PARTY = [[/coalition|liberal-national/i, "Coalition", "var(--lnp)"], [/liberal/i, "Liberal", "var(--lnp)"], [/^(yes, to )?(australian )?labor( party)?$/i, "Labor", "var(--alp)"], [/green/i, "Greens", "var(--grn)"], [/one nation/i, "One Nation", "var(--on)"], [/national party/i, "Nationals", "var(--a4)"], [/democratic labor/i, "Democratic Labor", "var(--a5)", "DLP"], [/democrat/i, "Democrats", "var(--a3)"]];
+const PARTY = [[/^greens, other parties and independents$/i, "Greens and all others", "var(--oth)", "Greens + all"], [/coalition|liberal-national/i, "Coalition", "var(--lnp)"], [/liberal/i, "Liberal", "var(--lnp)"], [/^(yes, to )?(australian )?labor( party)?$/i, "Labor", "var(--alp)"], [/green/i, "Greens", "var(--grn)"], [/one nation/i, "One Nation", "var(--on)"], [/national party/i, "Nationals", "var(--a4)"], [/democratic labor/i, "Democratic Labor", "var(--a5)", "DLP"], [/democrat/i, "Democrats", "var(--a3)"]];
 const PAL = ["var(--a2)", "var(--a3)", "var(--a4)", "var(--a5)", "var(--a6)", "var(--a1)"];
 const cutName = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 /* the file's answers, as a reader would say them */
@@ -318,7 +318,7 @@ export const aesAnswer = (s) => (s === "Selected" ? "Yes" : s === "Not selected"
 /* the answer that is right, for the quiz on politics */
 export const QUIZ = { qzaufed: "True", qzhor: "False", qzcnst: "False", qzsnt: "True", qzprl: "True" };
 /* what a reader needs told about one question */
-export const ASIDE = { qzelcyr: "The answers moved some 25 points in 2025 after eight steady elections, so that year’s wording may have differed." };
+export const ASIDE = { qzelcyr: "The answers moved some 25 points in 2025 after eight steady elections, so that year’s wording may have differed.", prevthor: "From 2019 the file pools every party outside Labor, the Liberals and Nationals, independents included. Those answers are shown together as “Greens and all others”; no separate shares are inferred." };
 /* the longer answers, named to fit beside a line and on a phone */
 const BRIEF = Object.fromEntries(`
 Have access but didn’t use it for election information|Had access, did not use it|Not used

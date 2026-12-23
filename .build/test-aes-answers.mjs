@@ -141,4 +141,20 @@ for (const [w, share] of Object.entries({ 1990: 30, 1993: 25, 1998: 29, 2007: 23
 /* the party they thought of: Labor is there in 2022 and 2025, and mostly for Coalition, Greens and other voters */
 for (const w of [2022, 2025]) assert.ok(at("vtch", w, "vote:lnp", "Yes - to Australian Labor Party") > 3 && at("vtch", w, "vote:alp", "Yes - to Australian Labor Party") < 1, `vtch ${w}: Labor's code`);
 
+/* the previous-House-vote file pools every non-major party under "Greens" in 2019, 2022 and 2025.
+   Those respondents stay one mixed category; separate shares end in 2016 rather than being fabricated. */
+const PREVIOUS = read("prevthor"), MIXED = "Greens, other parties and independents";
+for (const [w, share, n] of [[2019, 23.3, 2122], [2022, 20.3, 2452], [2025, 24.5, 2030]]) {
+  const cell = PREVIOUS.waves[w].all;
+  assert.equal(cell.d[PREVIOUS.names.indexOf("Greens")], 0, `prevthor ${w}: no pooled answer is called Greens alone`);
+  assert.equal(cell.d[PREVIOUS.names.indexOf(MIXED)], share, `prevthor ${w}: the whole pooled answer is kept, with its own name`);
+  assert.equal(cell.n, n, `prevthor ${w}: relabelling does not change the base`);
+}
+assert.equal(at("prevthor", 2016, "all", "Greens"), 6.7, "prevthor 2016: the genuine Greens answer is unchanged");
+assert.equal(at("prevthor", 2016, "all", MIXED), 0, "prevthor 2016: no mixed answer is backdated");
+const previousLines = aesMode("prevthor", PREVIOUS).lines;
+assert.deepEqual(previousLines.find((l) => l.name === "Greens").on, [5], "the chart's Greens line reads only the genuine Greens code");
+assert.deepEqual(previousLines.find((l) => l.name === "Greens and all others").on, [20], "the chart never joins the pooled answer to the Greens series");
+assert.equal(previousLines.find((l) => l.name === "Greens and all others").abbr, "Greens + all", "the mixed series also says what it is on a phone");
+
 console.log(`AES answers: ${cats.length} questions checked, ${Object.keys(RIGHT).length} corrected ones pinned`);
