@@ -282,6 +282,7 @@ analysis/seat-model/test-census-2025-frame.mjs
 analysis/seat-model/test-census-frame.mjs
 analysis/seat-model/test-division-classifications.mjs
 model2/test-model2.mjs
+test-model2-panels-browser.mjs
 newtracker/test-allpolls-url.mjs
 test-2005-2010-admissions.mjs
 test-acnielsen-2010-methods.mjs

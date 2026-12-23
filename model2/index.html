@@ -162,11 +162,13 @@ main>section.sec:last-child{--ext:0px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
 .rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* the primaries' replay: its icon with its words beside it, as the Issues tiles' and demographics charts' replay buttons */
+.rp.rp-l{width:auto;display:inline-flex;align-items:center;gap:7px;margin-right:0;font:500 13px var(--sans);white-space:nowrap}
 /* a 44px tap target round the small icon */
 .rp::before{content:"";position:absolute;inset:-13px}
 @media (hover:hover){.rp:hover{color:#fff}}
 .rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
-.rp svg{width:12px;height:12px;display:none}
+.rp svg{width:12px;height:12px;display:none}.rp-l svg{flex:none}
 /* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
 .rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
 .pv{position:relative}
@@ -485,8 +487,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 
 /* ---- /model2/ ---- */
 :root{--ind:var(--bt);--h-ind:#4fc7bb}
-/* sections here run past one phone screen, and the site's mandatory snap would hold a reader at their tops */
-@media (max-width:899px),(pointer:coarse){html{scroll-snap-type:none}}
 .m2-head{margin:clamp(10px,2.2vh,22px) 0 0;font:400 clamp(20px,min(5.6vw,3.2vh),30px)/1.22 var(--serif);max-width:24em;text-wrap:balance}
 .hs{list-style:none;margin:clamp(12px,2.6vh,30px) 0 0;padding:0}
 .hs li{display:grid;grid-template-columns:minmax(0,1fr) auto 5.2em;column-gap:14px;align-items:baseline;padding:clamp(5px,1vh,11px) 0}
@@ -501,12 +501,19 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .hs .tr u{position:absolute;left:var(--m);top:-3px;bottom:-3px;border-left:1.5px dashed rgb(255 255 255/.55)}
 .hs-f{margin:2px 0 0;font-size:13px;color:rgb(238 238 255/.74)}
 
-.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible}
-main>section.sec:last-child{height:auto}
-.wrap.top{justify-content:flex-start}
+/* Every panel is one screen and snaps, as on the site's other pages: the shared .sec and .snap do it. A panel whose
+   content outgrows the screen (a short window, larger text, a day's data with longer names) is let grow by the fit
+   script, and then its whole box is the snap area, so it is read by scrolling and nothing is cut off */
+.sec.tall{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible;scroll-snap-align:start;scroll-snap-stop:always}
+main>section.sec.tall:last-child{height:auto;overflow:visible}
+.sec.tall>.snap{display:none}
+/* two halves of one panel: side by side where there is room, one at a time under a switch where there isn't */
+.half-sw{margin-top:clamp(8px,1.6svh,14px)}.half>.half-sw{margin-bottom:4px}
+@media(min-width:960px){.half-sw{display:none}}
+@media(min-width:600px){.half-sw.ph{display:none}}
+@media(max-width:959px){[data-half=a]>.half-b,[data-half=b]>.half-a{display:none}}
 .p{margin:10px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2);max-width:62ch;text-wrap:pretty}
 .dek a,.p a,.src a,.tbl a{color:inherit;text-underline-offset:2px}
-.fig.h{flex:none}
 #dist text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lgd{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--ink2)}
 .lgd span{display:inline-flex;align-items:center;gap:6px}
@@ -515,7 +522,7 @@ main>section.sec:last-child{height:auto}
 .lgd i.ring{background:none;border:2px solid var(--on)}
 .lgd i.ln{height:2.5px;width:16px;border-radius:2px;background:var(--on)}
 .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px;font-size:15px}
-.tbl th,.tbl td{padding:9px 0 9px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--rule);line-height:1.3;font-weight:400}
+.tbl th,.tbl td{padding:clamp(4px,1.05svh,11px) 0 clamp(4px,1.05svh,11px) 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--rule);line-height:1.3;font-weight:400}
 .tbl thead th{font-size:13px;font-weight:600;color:var(--mute);padding-top:0;padding-bottom:6px;border-bottom-color:var(--rule2);vertical-align:bottom}
 .tbl th:first-child{text-align:left;padding-left:0}
 .tbl tbody th small,.tbl td small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
@@ -530,13 +537,14 @@ select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);bo
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
 
 /* seats */
-.two{display:grid;gap:18px 44px;margin-top:12px}
+.two>*>.tbl{margin-top:0}
+.two{position:relative;display:grid;gap:18px 44px;margin-top:12px}
 @media(min-width:960px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
-.tg{display:grid;gap:12px}
-.tg h3{margin:0 0 5px;font:600 14px/1.2 var(--sans);color:var(--ink)}
+.tg{display:grid;gap:clamp(4px,1svh,14px)}
+.tg h3{margin:0 0 4px;font:600 14px/1.2 var(--sans);color:var(--ink)}
 .tg h3 small{font-weight:400;color:var(--mute);margin-left:4px;font-size:13px}
 .tiles{display:flex;flex-wrap:wrap;gap:3px}
-.tiles button{width:clamp(20px,5.6vw,25px);aspect-ratio:1;padding:0;border:0;border-radius:4px;background:color-mix(in srgb,var(--c) var(--o),var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);cursor:pointer;touch-action:manipulation}
+.tiles button{width:clamp(19px,min(5.6vw,2.9svh),25px);aspect-ratio:1;padding:0;border:0;border-radius:4px;background:color-mix(in srgb,var(--c) var(--o),var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);cursor:pointer;touch-action:manipulation}
 .tiles button.off{opacity:.16}
 .tiles button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:1px}
 .card h3{margin:0 0 6px;font:400 clamp(23px,3.4vh,30px)/1.1 var(--serif)}
@@ -545,9 +553,27 @@ select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);bo
 .cb i{display:block;height:9px;border-radius:0 3px 3px 0;background:var(--c);width:var(--w);min-width:2px}
 .cb b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .card .p{font-size:14.5px;margin-top:8px}
+.card .x{display:none}
+/* a phone has room for the seats or for one seat's figures, so a seat opens over the others, clear of its
+   own tile, and the filters show only the seats they pick */
+@media(max-width:599px){
+#each .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(auto,1fr) auto;column-gap:14px}
+#each .wrap>*,#show{grid-column:1/-1}#each-ctl{display:contents}#show{justify-self:start;margin-top:9px}
+#each .two{align-content:start;margin-top:9px}#each .src{grid-column:1;grid-row:4;align-self:center}#each.names .src{grid-column:1/-1;grid-row:5}#pick{grid-column:2;grid-row:4;margin-top:7px;max-width:11em;align-self:start}
+.card{position:absolute;left:0;right:0;z-index:2;padding:12px 14px 13px;border:1px solid var(--rule2);border-radius:14px;background:var(--bg);box-shadow:0 10px 34px rgb(10 5 30/.24)}
+#each-two:not(.open)>.card{display:none}
+.card h3{padding-right:36px;font-size:22px}
+.card .x{display:grid;place-items:center;position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--ink2);cursor:pointer;padding:0}
+.card .x svg{width:14px;height:14px}
+.cb{padding:3px 0;font-size:14px}.card .p{font-size:13.5px;line-height:1.42;margin-top:6px}
+.tiles button.off,.tg>.none{display:none}
+}
+
+/* the changes on a phone: their seats, or the reasons for them */
+@media(max-width:599px){#steps[data-half=a] .nx,#steps[data-half=b] :is(thead,.tot,.nt td){display:none}#steps[data-half=a] .nt>*{border-bottom:1px solid var(--rule);padding-bottom:clamp(4px,1.05svh,11px)}#steps[data-half=b] .nx td{font-size:14px;color:var(--ink2);padding-bottom:clamp(3px,1.1svh,12px)}#steps[data-half=b] .nt th{padding-top:clamp(3px,.8svh,9px)}#steps[data-half=b] .nt th{font-weight:600}}
 
 /* explorer */
-.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:7px 0;font-size:14.5px;align-items:baseline}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:clamp(2px,.8svh,7px) 0;font-size:14.5px;align-items:baseline}
 .sl b{font-weight:600;font-variant-numeric:tabular-nums}
 .sl input{grid-column:1/-1;width:100%;margin:2px 0 0;height:26px;cursor:pointer;-webkit-appearance:none;appearance:none;background:none}
 .sl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--f,0%),var(--rule2) var(--f,0%))}
@@ -564,26 +590,39 @@ select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);bo
 .res b{text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .res b small{font-weight:400;font-size:13px;color:var(--mute);margin-left:5px}
 .res.busy>div{opacity:.5}
-/* below two columns the results stay in view while the sliders move */
-@media(max-width:959px){.try .out-c{display:contents}.try .res{order:-1;position:sticky;top:50px;z-index:2;background:var(--bg);padding:4px 0;border-bottom:1px solid var(--rule)}.res div{padding:2px 0}}
+/* below two columns the results sit above the sliders */
+@media(max-width:959px){.try{gap:0;margin-top:clamp(4px,1.2svh,12px)}.try .out-c{order:-1}.res div{padding:clamp(1px,.45svh,6px) 0}.res b{font-size:17px}.res div{line-height:1.3}.sl{line-height:1.2;padding:2px 0}.sl input{height:24px;margin:0}.half .fs legend{display:none}.half .fs+.fs{margin-top:0}
+.try .foot{display:flex;align-items:flex-start;gap:12px}.try .foot .src{flex:1;min-height:3.8lh}.try .foot .row{margin-top:6px}}
 .tbl tr.nt>*{border-bottom:0;padding-bottom:0}.tbl tr.nx td{text-align:left;padding:1px 0 9px;font-size:13px;color:var(--mute)}
 
-/* outside models: a small panel, not a full screen */
-.sec.out{min-height:0;padding-bottom:44px}
-.out h2{font-size:clamp(22px,3.4vh,30px)}
-.obtn{display:block;width:100%;max-width:760px;margin-top:8px;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.obtn svg{display:block;width:100%;height:190px;overflow:visible}
-.obtn .go{display:inline-block;margin-top:6px;font:600 13.5px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
-.om{max-width:760px;font-size:14px}.om th,.om td{padding-top:6px;padding-bottom:6px}
+/* outside models */
+.tbl.om{font-size:14px}.tbl.om :is(th,td){padding-top:clamp(2px,.72svh,8px);padding-bottom:clamp(2px,.72svh,8px)}
+.om-w{display:grid;gap:0 48px;align-items:start}
+@media(min-width:960px){.om-w{grid-template-columns:repeat(2,minmax(0,1fr))}#outside .fig{flex:1 1 0;max-width:900px}.om-a .tot{display:none}.tbl.om :is(th,td){padding-top:clamp(1px,.42svh,7px);padding-bottom:clamp(1px,.42svh,7px)}}
+@media(max-width:959px){#outside[data-om=m] .om-w,#outside:not([data-om=m]) .fig,#outside[data-om=a] .om-b,#outside[data-om=b] .om-a,#outside:not([data-om=m]) .for-m,#outside[data-om=m] .for-t{display:none}}
+/* the tables end with the median, so on a phone they take the place of the sentence that gives it */
+@media(max-width:599px){#outside:not([data-om=m]) .dek{display:none}}
 
-.prose{columns:2 26em;column-gap:56px;margin-top:6px}
-.prose section{break-inside:avoid;padding-top:14px}
+.prose{display:grid;gap:clamp(10px,2.4svh,24px) 48px;margin-top:clamp(10px,2.4svh,28px)}
+@media(min-width:960px){.prose{grid-template-columns:repeat(2,minmax(0,1fr))}.prose.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prose h3{margin:0;font:600 16px/1.3 var(--sans)}
-.prose .p{font-size:15px;margin-top:4px}
-details{margin-top:18px;border-top:1px solid var(--rule2);padding-top:12px}
-summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
-.wk{font-size:14.5px;line-height:1.55;color:var(--ink2);max-width:74ch;padding-left:1.2em}.wk li{margin:7px 0}
+.prose .p{font-size:15px;line-height:1.46;margin-top:4px}
+/* the working: one part open at a time, so the panel never outgrows the screen */
+.wk{margin-top:clamp(4px,1.4svh,18px);max-width:900px}
+.wk details{border-bottom:1px solid var(--rule)}
+.wk summary{display:flex;align-items:center;gap:10px;min-height:clamp(33px,5.4svh,48px);cursor:pointer;font:600 15px/1.3 var(--sans);list-style:none}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 3px auto;border:solid var(--mute);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.wk details[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.wk .p{margin:0 0 clamp(8px,1.6svh,16px);font-size:clamp(13.5px,2.1svh,15.5px);line-height:1.45;max-width:78ch}
 .tip2{position:absolute;pointer-events:none;top:0;left:0;padding:6px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--rule2);box-shadow:0 6px 18px rgb(20 10 40/.14);font-size:13px;line-height:1.35;color:var(--ink);white-space:nowrap;z-index:3}
+/* a big screen's words and tables are set larger, so a panel of them doesn't sit in a corner of it */
+@media(min-width:768px) and (min-height:700px){
+.tbl:not(.om){font-size:17px}.tbl:not(.om) :is(th,td){padding-top:1.35svh;padding-bottom:1.35svh}.tbl:not(.om) thead th{font-size:14px;padding-top:0}.tbl:not(.om) .big{font-size:20px}.tbl tr.nt>*{padding-bottom:0!important}.tbl tr.nx td{font-size:14.5px;padding-top:2px!important}
+.two .tbl:not(.om){font-size:16px}.w9{max-width:1000px}.p.w9{font-size:17px;margin-top:16px}
+.prose{margin-top:4svh}.prose h3{font-size:19px}.prose .p{font-size:18px;line-height:1.5;margin-top:8px}
+.wk{max-width:1000px}.wk summary{font-size:17px}.wk .p{font-size:16.5px}
+}
 </style>
 <style>
 /* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
@@ -664,10 +703,10 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
 <section class="sec" id="each" data-sec="model" aria-labelledby="each-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap top">
-    <header class="hd"><h2 id="each-h">Every seat, by who is most likely to win it</h2><p class="dek">Paler seats are closer. Pick one to see who could win it.</p></header>
-    <div class="row"><div class="seg" id="show" role="radiogroup" aria-label="Seats to show"><button type="button" role="radio" aria-checked="true" data-v="all">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="close">Under 60%</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="changed">New favourite</button></div>
+    <header class="hd"><h2 id="each-h">Every seat, by who is most likely to win it</h2><p class="dek">Paler seats are closer. Pick one to see its odds.</p></header>
+    <div class="row" id="each-ctl"><div class="seg" id="show" role="radiogroup" aria-label="Seats to show"><button type="button" role="radio" aria-checked="true" data-v="all">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="close">Under 60%</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="changed">New favourite</button></div>
       <select class="pk" id="pick" aria-label="Seat"></select></div>
-    <div class="two"><div class="tg" id="tg"></div><div class="card" id="card" aria-live="polite"></div></div>
+    <div class="two" id="each-two"><div class="tg" id="tg"></div><div class="card" id="card" aria-live="polite"></div></div>
     <p class="src" id="each-src"></p>
   </div>
 </section>
@@ -676,7 +715,8 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap top">
     <header class="hd"><h2 id="changes-h">Almost all of the difference from the current model is preferences</h2><p class="dek">Four changes to the <a href="../model/">current election model</a>, prompted by Victoria’s count in November. Each row adds one change to those above it.</p></header>
-    <table class="tbl w9" id="steps"></table>
+    <div class="half-sw ph"><div class="seg" id="steps-half" role="radiogroup" aria-label="Show"><button type="button" role="radio" aria-checked="true" data-v="a">Seats</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="b">Reasons</button></div></div>
+    <table class="tbl w9" id="steps" data-half="a"></table>
     <p class="src w9" id="steps-src"></p>
   </div>
 </section>
@@ -686,12 +726,20 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
   <div class="wrap top">
     <header class="hd"><h2 id="prefs-h">About 14 in 100 One Nation voters now put Labor ahead of the Coalition</h2><p class="dek">The 2025 count had 25.5 in 100. The model uses 15.</p></header>
     <div class="ctl"><div class="seg" id="since" role="radiogroup" aria-label="Period"><button type="button" role="radio" aria-checked="true" data-v="2016">Since 2016</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="2026">2026</button></div></div>
-    <div class="fig h" id="on" style="height:clamp(240px,40vh,400px)"><div class="tip2" hidden></div><svg tabindex="0" role="img" aria-label="Share of One Nation voters who put Labor ahead of the Coalition, in counts and surveys"></svg></div>
+    <div class="fig" id="on"><div class="tip2" hidden></div><svg tabindex="0" role="img" aria-label="Share of One Nation voters who put Labor ahead of the Coalition, in counts and surveys"></svg></div>
     <div class="lgd"><span><i></i>Federal count</span><span><i class="sq"></i>State count</span><span><i class="ring"></i>Survey</span><span><i class="ln"></i>Estimate, with its 95% interval</span></div>
     <p class="src w9">Without the surveys the estimate is 14. With them but without the two 2026 state counts it is 17. By 2028 it could be anywhere from 10 to 20 (68% interval).</p>
-    <div class="two">
-      <div><table class="tbl" id="levels"></table></div>
-      <div><table class="tbl" id="sens"></table><p class="src">Average seats if the election were held now.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="parties" data-sec="model" aria-labelledby="parties-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="parties-h">Labor and Greens voters now put the Coalition ahead of One Nation more often</h2><p class="dek">What each party’s voters do, out of 100.</p></header>
+    <div class="half-sw"><div class="seg" id="parties-half" role="radiogroup" aria-label="Show"><button type="button" role="radio" aria-checked="true" data-v="a">Every party</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="b">Effect on seats</button></div></div>
+    <div class="two" data-half="a">
+      <div class="half-a"><table class="tbl" id="levels"></table></div>
+      <div class="half-b"><table class="tbl" id="sens"></table><p class="src">Average seats if the election were held now.</p></div>
     </div>
   </div>
 </section>
@@ -711,8 +759,11 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
   <div class="wrap top">
     <header class="hd"><h2 id="try-h">Try your own numbers</h2><p class="dek">Move a vote and the others make room for it.</p></header>
     <div class="two try">
-      <div id="ctl"><fieldset class="fs" id="votes-f"><legend>First-preference vote</legend></fieldset><fieldset class="fs" id="prefs-f"><legend>Preferences</legend></fieldset></div>
-      <div class="out-c"><div class="res" id="res"></div><p class="src" id="try-src" aria-live="polite"></p><div class="row"><button class="btn" type="button" id="reset" disabled>Reset</button></div></div>
+      <div class="half" data-half="a">
+        <div class="half-sw"><div class="seg" id="try-half" role="radiogroup" aria-label="What to change"><button type="button" role="radio" aria-checked="true" data-v="a">Votes</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="b">Preferences</button></div></div>
+        <fieldset class="fs half-a" id="votes-f"><legend>First-preference vote</legend></fieldset><fieldset class="fs half-b" id="prefs-f"><legend>Preferences</legend></fieldset>
+      </div>
+      <div class="out-c"><div class="res" id="res"></div><div class="foot"><p class="src" id="try-src" aria-live="polite"></p><div class="row"><button class="btn" type="button" id="reset" disabled>Reset</button></div></div></div>
     </div>
   </div>
 </section>
@@ -723,18 +774,26 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
     <header class="hd"><h2 id="record-h">On past federal elections, the changes make little difference</h2><p class="dek">Each election is run with its real vote totals and only what was known beforehand. The error is a Brier score: 0 is perfect, and lower is better.</p></header>
     <table class="tbl w9" id="fed"></table>
     <p class="p w9" id="record-p"></p>
-    <table class="tbl w9" id="vic" style="margin-top:30px"></table>
+  </div>
+</section>
+
+<section class="sec" id="victoria" data-sec="model" aria-labelledby="vic-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="vic-h">Given Victoria’s real vote, the changes still leave the Coalition 12 seats too low</h2><p class="dek">The Victorian model of November 2026, run again on the real vote totals.</p></header>
+    <table class="tbl w9" id="vic"></table>
     <p class="p w9" id="vic-p"></p>
   </div>
 </section>
 
-<section class="sec out" id="outside" data-sec="model" aria-labelledby="out-h" hidden>
+<section class="sec" id="outside" data-sec="model" data-om="m" aria-labelledby="out-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap top">
-    <header class="hd"><h2 id="out-h">Other people’s models</h2><p class="dek" id="out-dek"></p></header>
-    <button type="button" class="obtn" id="obtn" aria-expanded="false" aria-controls="olist"><svg id="osvg" role="img" aria-label="Median seats across the outside models, by day"></svg><span class="go">Show each model</span></button>
-    <div id="olist" hidden></div>
-    <p class="src" id="out-src" style="max-width:760px"></p>
+    <header class="hd"><h2 id="out-h">Other people’s models</h2><p class="dek" id="out-dek">&nbsp;</p></header>
+    <div class="half-sw"><div class="seg" id="om-sw" role="radiogroup" aria-label="Show"><button type="button" role="radio" aria-checked="true" data-v="m">Median</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="a">Each model</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="b">More models</button></div></div>
+    <div class="fig" id="ofig"><svg id="osvg" role="img" aria-label="Seats in the outside models, by day, with their median"></svg></div>
+    <div class="om-w" id="olist"></div>
+    <p class="src" id="out-src"></p>
   </div>
 </section>
 
@@ -742,24 +801,38 @@ summary{cursor:pointer;font:600 15px/1.4 var(--sans)}
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap top">
     <header class="hd"><h2 id="how-h">How it works</h2></header>
-    <div class="prose">
+    <div class="prose n3">
       <section><h3>From polls to seats</h3><p class="p">The model starts from this site’s polling average and each seat’s 2025 result. It moves every seat with the national and state polls, then adjusts for sitting members, seats that surprised in 2025, and education.</p></section>
       <section><h3>Counting preferences</h3><p class="p">Every seat is counted the way the electoral commission counts it, knocking out one candidate at a time. Ballots move on as each party’s voters in that division numbered their 2025 Senate papers, shifted to today’s levels.</p></section>
       <section><h3>Independents</h3><p class="p">Nobody knows who will stand in 2028. The model draws challengers at the rate they appeared at the last few federal elections, which gives about 9 wins by independents not now in the House. The 2026 state elections had fewer, so that may be too many.</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sure" data-sec="model" aria-labelledby="sure-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="sure-h">How sure it is</h2></header>
+    <div class="prose n3">
       <section><h3>Uncertainty</h3><p class="p">Each simulated election has its own polling error, state swings, seat-by-seat surprises, and preferences.</p></section>
       <section><h3>In 2028</h3><p class="p">Minor parties usually lose some of their mid-term support, so the 2028 runs take back up to 60% of their change since 2025. They also use the larger polling errors seen 13 to 20 months from an election.</p></section>
       <section><h3>What could be wrong</h3><p class="p">No federal election has had One Nation near this vote. Its preference level leans on two state counts and two pollsters, and Victoria’s count pulls it hardest. Coalition voters are left sending 27 in 100 to Labor over One Nation, because the 2026 counts disagree about which way that has moved. New South Wales votes on 27 March 2027, the next test.</p></section>
     </div>
-    <details><summary>Show the working</summary>
-      <ul class="wk">
-        <li><b>One Nation’s preferences.</b> A random walk in log-odds, drifting 0.32 a year<sup>½</sup>, read by the federal count and its state splits since 2016, 12 state counts, and RedBridge’s and DemosAU’s published respondent flows. States keep a fixed offset (sd 0.12). Surveys share an error (sd 0.2) and each firm has its own (0.1). The drift and the state counts’ noise (0.14) are the values that best fit the counts alone. The estimate is 14 (68% interval 13 to 16). The model is set to 15 by judgement, because the newest national surveys all sit at or above that. Each simulation then moves the level by an error of 0.2 in log-odds now, 0.4 in 2028.</li>
-        <li><b>Labor and Greens preferences.</b> Midway in log-odds between DemosAU’s December wave and Victoria’s count. Victoria’s bundles include ballots collected from other parties: 58% of Labor’s and 49% of the Greens’ came from their own voters.</li>
-        <li><b>Education.</b> Coalition candidates move by 0.0066 log-odds, times One Nation’s change in points, times the seat’s share of degree-holders in standard deviations. The line is fitted through zero, so no change means no tilt. Today that is 0.13 per standard deviation. It uses the change at the centre of the run, not each simulation’s own.</li>
-        <li><b>One Nation’s polling error.</b> Set to 0.15 in log-odds, from 0.25. Final-poll averages missed by 0.09 at the 3 elections where One Nation polled 15% or more, and 0.18 at the 5 where it polled 8% or more. The 2028 runs keep the wider error.</li>
-        <li><b>Scatter in a falling party’s seats.</b> The extra spread per unit of log-odds lost goes from 0.47 to 0.2. The old figure rested on South Australia’s Liberals. Every election together gives 0.12 (80% interval 0 to 0.28).</li>
-        <li><b>Simulations.</b> 20,000 each for now and 2028, seed 20261101. The rows in the changes table use at least 4,000, so differences under half a seat are noise.</li>
-      </ul>
-    </details>
+  </div>
+</section>
+
+<section class="sec" id="working" data-sec="model" aria-labelledby="working-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap top">
+    <header class="hd"><h2 id="working-h">The working</h2></header>
+    <div class="wk">
+      <details name="wk" open><summary>One Nation’s preferences</summary><p class="p">A random walk in log-odds, drifting 0.32 a year<sup>½</sup>, read by the federal count and its state splits since 2016, 12 state counts, and RedBridge’s and DemosAU’s published respondent flows. States keep a fixed offset (sd 0.12). Surveys share an error (sd 0.2) and each firm has its own (0.1). The drift and the state counts’ noise (0.14) are the values that best fit the counts alone. The estimate is 14 (68% interval 13 to 16). The model is set to 15 by judgement, because the newest national surveys all sit at or above that. Each simulation then moves the level by an error of 0.2 in log-odds now, 0.4 in 2028.</p></details>
+      <details name="wk"><summary>Labor and Greens preferences</summary><p class="p">Midway in log-odds between DemosAU’s December wave and Victoria’s count. Victoria’s bundles include ballots collected from other parties: 58% of Labor’s and 49% of the Greens’ came from their own voters.</p></details>
+      <details name="wk"><summary>Education</summary><p class="p">Coalition candidates move by 0.0066 log-odds, times One Nation’s change in points, times the seat’s share of degree-holders in standard deviations. The line is fitted through zero, so no change means no tilt. Today that is 0.13 per standard deviation. It uses the change at the centre of the run, not each simulation’s own.</p></details>
+      <details name="wk"><summary>One Nation’s polling error</summary><p class="p">Set to 0.15 in log-odds, from 0.25. Final-poll averages missed by 0.09 at the 3 elections where One Nation polled 15% or more, and 0.18 at the 5 where it polled 8% or more. The 2028 runs keep the wider error.</p></details>
+      <details name="wk"><summary>Scatter in a falling party’s seats</summary><p class="p">The extra spread per unit of log-odds lost goes from 0.47 to 0.2. The old figure rested on South Australia’s Liberals. Every election together gives 0.12 (80% interval 0 to 0.28).</p></details>
+      <details name="wk"><summary>Simulations</summary><p class="p">20,000 each for now and 2028, seed 20261101. The rows in the changes table use at least 4,000, so differences under half a seat are noise.</p></details>
+    </div>
     <p class="src">Files: <a href="data/results.json">results</a>, <a href="data/evidence.json">preference and education readings</a>, <a href="data/backtest.json">past elections</a>, <a href="data/outside.json">outside models</a>, and <a href="data/inputs.json">model inputs</a>.</p>
   </div>
 </section>
@@ -887,7 +960,7 @@ const CHART_NOTE_SELECTORS = {
   "/leadership-ratings/": "#ratings-src,#ppm-src,#fav-src",
   "/mood/": "#direction > .wrap > .src,#trust > .wrap > .src,#life > .wrap > .src,#cohesion > .wrap > .src",
   "/issues/": "#priorities > .wrap > .src,#ownership > .wrap > .src,#ownership-history-src,#over-time-src",
-  "/demographics/": "section.chart-panel > .wrap > .src:not(.st-key),#shifts-src",
+  "/demographics/": "section.chart-panel > .wrap > .foot > .src,#shifts-src",
   "/aes-trends/": "section[data-sec=aes] .src",
   "/poll-disagreement/": "#split-src,#spread-src,#leans-src",
   "/polls-vs-results/": "#elections-src",
@@ -1136,6 +1209,8 @@ const bk=g=>['lp','np','lnp','clp'].includes(g)?'lnp':String(g).startsWith('memb
 const rd=v=>Math.round(v),P=v=>+v.toFixed(1),pct=p=>p>.995?'>99%':p<.005?'<1%':Math.round(100*p)+'%',sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
 const seg=(el,on)=>{const b=$$('button',el),set=(x,focus)=>{b.forEach(y=>{const s=y===x;y.setAttribute('aria-checked',s);y.tabIndex=s?0:-1});if(focus)x.focus();on(x.dataset.v)};
   b.forEach((x,i)=>{x.addEventListener('click',()=>set(x));x.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(b[(i+d+b.length)%b.length],true)}})})};
+/* a panel's two halves on a narrow screen */
+for(const [sw,box] of [['#steps-half','#steps'],['#parties-half','#parties .two'],['#try-half','#try .half']])seg($(sw),v=>{$(box).dataset.half=v});
 /* a chart: draw(svg,W,H) gives read(px,py) for the pointer and stops for the arrow keys, each a tip {html,x,y,mark} */
 function plot(fig,draw){
   const svg=$('svg',fig),tip=$('.tip2',fig);let L=null,at=-1;
@@ -1187,20 +1262,27 @@ const GN={alp:'Labor',lp:'Liberal',np:'National',lnp:'LNP',clp:'CLP',on:'One Nat
 const cand=g=>GN[g]||(g==='member:challenge'?'New independent':up(g.slice(7))+' (sitting)'),the=g=>GT[g]||(g==='member:challenge'?'a new independent':up(g.slice(7)));
 const CH=Object.fromEntries(R.changed.map(c=>[c.n,c])),SE=R.nowcast.seats.map(s=>{const w=Object.entries(s.win).sort((a,b)=>b[1]-a[1]),b={};for(const [g,p] of w)b[bk(g)]=(b[bk(g)]||0)+p;const top=Object.keys(b).sort((x,y)=>b[y]-b[x])[0];return {...s,w,top,p:b[top]}}),BY=Object.fromEntries(SE.map(s=>[s.n,s]));
 const closest=l=>[...l].sort((a,b)=>a.p-b.p)[0].n,held=k=>SE.filter(s=>s.top===k);
-let SHOW='all',SEL=closest(SE);
+const PH=matchMedia('(max-width:599px)'),TWO=$('#each-two');let SHOW='all',SEL=closest(SE),OPEN=false;
+const FAV=(()=>{const to=k=>R.changed.filter(c=>c.to===k).map(c=>c.n).sort(),g=[['lnp','to the Coalition'],['alp','to Labor'],['on','to One Nation'],['grn','to the Greens'],['member','to independents']].filter(([k])=>to(k).length),and=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];return g.map(([k,t])=>`${t}, ${and(to(k))}`).join('; ')+'.'})();
 $('#tg').innerHTML=[...K].sort((a,b)=>held(b).length-held(a).length).map(k=>{const l=held(k).sort((a,b)=>b.p-a.p);
-  return l.length?`<div><h3>${NM[k]} <small>favourite in ${l.length}</small></h3><div class="tiles" style="--c:${CO(k)}">${l.map(s=>`<button type="button" data-n="${esc(s.n)}" title="${esc(s.n)}" aria-label="${esc(s.n)}, ${NM[k]} ${pct(s.p)}" style="--o:${rd(Math.max(8,Math.min(100,(s.p-.3)/.65*100)))}%"></button>`).join('')}</div></div>`:''}).join('');
+  return l.length?`<div class="grp"><h3>${NM[k]} <small>favourite in ${l.length}</small></h3><div class="tiles" style="--c:${CO(k)}">${l.map(s=>`<button type="button" data-n="${esc(s.n)}" title="${esc(s.n)}" aria-label="${esc(s.n)}, ${NM[k]} ${pct(s.p)}" style="--o:${rd(Math.max(8,Math.min(100,(s.p-.3)/.65*100)))}%"></button>`).join('')}</div></div>`:''}).join('');
 $('#pick').innerHTML=SE.map(s=>s.n).sort().map(n=>`<option>${esc(n)}</option>`).join('');
 const inShow=s=>SHOW==='all'||(SHOW==='close'?s.p<.6:!!CH[s.n]);
 function paintSeats(){
-  $$('#tg button').forEach(b=>{const s=BY[b.dataset.n];b.classList.toggle('off',!inShow(s));b.setAttribute('aria-pressed',s.n===SEL)});$('#pick').value=SEL;
+  $$('#tg button').forEach(b=>{const s=BY[b.dataset.n];b.classList.toggle('off',!inShow(s));b.setAttribute('aria-pressed',s.n===SEL&&(OPEN||!PH.matches))});$('#pick').value=SEL;
+  $('#each').classList.toggle('names',SHOW==='changed');
+  $$('#tg .grp').forEach(g=>{const all=$$('button',g).length,few=$$('button:not(.off)',g).length;g.classList.toggle('none',!few);$('small',g).textContent=SHOW==='all'?`favourite in ${all}`:`${few} of ${all}`});TWO.classList.toggle('open',OPEN);
   const s=BY[SEL],[pk,pp,sh]=s.pairs[0],[a,b]=pk.split('|'),w=sh>=.5?a:b,l=w===a?b:a,v=100*Math.max(sh,1-sh),c=CH[s.n],pr=Object.entries(s.primary).filter(([,x])=>x>=.03).sort((x,y)=>y[1]-x[1]);
-  $('#card').innerHTML=`<h3>${esc(s.n)}<small>${s.st}</small></h3>`+s.w.filter(([,p],i)=>i<5&&p>=.01).map(([g,p])=>`<div class="cb" style="--c:${CO(bk(g))}"><span>${esc(cand(g))}</span><i style="--w:${P(100*p)}%"></i><b>${pct(p)}</b></div>`).join('')
+  $('#card').innerHTML=`<h3>${esc(s.n)}<small>${s.st}</small></h3><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`+s.w.filter(([,p],i)=>i<5&&p>=.01).map(([g,p])=>`<div class="cb" style="--c:${CO(bk(g))}"><span>${esc(cand(g))}</span><i style="--w:${P(100*p)}%"></i><b>${pct(p)}</b></div>`).join('')
    +`<p class="p">The likeliest final two are ${esc(the(w))} and ${esc(the(l))}, in ${pct(pp)} of elections. ${v<50.05?'They finish level on average.':`The average there is ${f1(v)}% to ${esc(the(w))}.`}</p><p class="p">First preferences: ${pr.map(([g,x])=>`${g==='member:challenge'?'a new independent':esc(cand(g))} ${rd(100*x)}%`).join(', ')}.</p>`+(c?`<p class="p">The current model has ${MID[c.from]} as favourite.</p>`:'');
-  const n=SE.filter(inShow).length,cl=SE.filter(q=>q.p<.6).length;$('#each-src').textContent=SHOW==='changed'?`${n} seats have a different favourite from the current model.`:`${cl} seats have a favourite under 60%.`;
+  const n=SE.filter(inShow).length,cl=SE.filter(q=>q.p<.6).length;$('#each-src').textContent=SHOW==='changed'?`${n} seats have a different favourite from the current model: ${FAV}`:`${cl} seats have a favourite under 60%.`;
 }
-$('#tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SEL=b.dataset.n;paintSeats()}});$('#pick').addEventListener('change',e=>{SEL=e.target.value;paintSeats()});
-seg($('#show'),v=>{SHOW=v;const l=SE.filter(inShow);if(!inShow(BY[SEL])&&l.length)SEL=closest(l);paintSeats()});paintSeats();
+/* on a phone the seat's figures sit at the foot of the panel, or just above their tile when that is where it is */
+const openSeat=(n,tile)=>{const c=$('#card');SEL=n;OPEN=true;paintSeats();let up=0;if(tile&&PH.matches){const t=tile.getBoundingClientRect(),b=TWO.getBoundingClientRect();if(t.bottom>b.bottom-c.offsetHeight-4)up=b.bottom-t.top+6}c.style.bottom=up+'px'},shutSeat=()=>{if(OPEN){OPEN=false;paintSeats()}};
+$('#tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(PH.matches&&OPEN&&b.dataset.n===SEL)shutSeat();else openSeat(b.dataset.n,b)});$('#pick').addEventListener('change',e=>openSeat(e.target.value));
+$('#card').addEventListener('click',e=>{if(e.target.closest('.x')){shutSeat();$('#pick').focus({preventScroll:true})}});
+document.addEventListener('click',e=>{if(PH.matches&&OPEN&&!e.target.closest('#card,#tg button,#pick'))shutSeat()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PH.matches)shutSeat()});PH.addEventListener('change',()=>paintSeats());
+const setShow=v=>{SHOW=v;OPEN=false;const l=SE.filter(inShow);if(!inShow(BY[SEL])&&l.length)SEL=closest(l);paintSeats()};seg($('#show'),setShow);paintSeats();
 
 /* ---------- the changes, one at a time ---------- */
 {const miss=n=>{const q=E.finals.find(x=>x.label===n);return Math.abs(q.poll-q.res)},k3=['alp','lnp','on'],d=v=>Math.abs(v)<.5?'<span style="color:var(--mute)">≈0</span>':sg(v),why=['',
@@ -1208,9 +1290,8 @@ seg($('#show'),v=>{SHOW=v;const l=SE.filter(inShow);if(!inShow(BY[SEL])&&l.lengt
   'As One Nation rises, the Coalition keeps more of its vote where more people have degrees.',
   `Final polls missed One Nation’s vote by ${f1(miss('SA 2026'))} points in South Australia and ${f1(miss('Victoria 2026'))} in Victoria this year, so the model allows a smaller error.`,
   'The Liberals’ fall in South Australia was unusually uneven. Other falls were not.'];
- const S=R.steps;$('#steps').innerHTML=`<thead><tr><th></th>${k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody><tr class="tot"><th scope="row">Current model</th>${k3.map(k=>`<td class="big">${f1(S[0].expected[k])}</td>`).join('')}</tr>`+S.slice(1).map((s,i)=>`<tr><th scope="row">${esc(s.label)}<small>${why[i+1]}</small></th>${k3.map(k=>`<td>${d(s.expected[k]-S[i].expected[k])}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><th scope="row">This model</th>${k3.map(k=>`<td class="big">${f1(S[4].expected[k])}</td>`).join('')}</tr></tbody>`;
- const to=k=>R.changed.filter(c=>c.to===k).map(c=>c.n).sort(),g=[['lnp','to the Coalition'],['alp','to Labor'],['on','to One Nation'],['grn','to the Greens'],['member','to independents']].filter(([k])=>to(k).length),and=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
- $('#steps-src').textContent=`Average seats if the election were held now; ≈0 is under half a seat. ${R.changed.length} seats get a new favourite: `+g.map(([k,t])=>`${t}, ${and(to(k))}`).join('; ')+'.'}
+ const S=R.steps;$('#steps').innerHTML=`<thead><tr><th></th>${k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody><tr class="tot"><th scope="row">Current model</th>${k3.map(k=>`<td class="big">${f1(S[0].expected[k])}</td>`).join('')}</tr>`+S.slice(1).map((s,i)=>`<tr class="nt"><th scope="row">${esc(s.label)}</th>${k3.map(k=>`<td>${d(s.expected[k]-S[i].expected[k])}</td>`).join('')}</tr><tr class="nx"><td colspan="4">${why[i+1]}</td></tr>`).join('')+`<tr class="tot"><th scope="row">This model</th>${k3.map(k=>`<td class="big">${f1(S[4].expected[k])}</td>`).join('')}</tr></tbody>`;
+$('#steps-src').innerHTML=`Average seats if the election were held now; ≈0 is under half a seat. <a href="#each" id="to-new">${R.changed.length} seats get a new favourite.</a>`;$('#to-new').addEventListener('click',()=>$('#show [data-v=changed]').click())}
 
 /* ---------- One Nation's preferences ---------- */
 let SINCE='2016';
@@ -1233,7 +1314,7 @@ seg($('#since'),v=>{SINCE=v;paintOn()});
   ['Labor','the Coalition over One Nation',R.was['ALP|CO'],R.targets['ALP|CO'],`DemosAU: ${p(E.over.alp[0].v)} in March, ${p(last(E.over.alp).v)} in December. Victoria’s count: ${p(last(c.alp).v)}`],
   ['Greens','the Coalition over One Nation',R.was['GRN|CO'],R.targets['GRN|CO'],`DemosAU: ${p(E.over.grn[0].v)} in March, ${p(last(E.over.grn).v)} in December. Victoria’s count: ${p(last(c.grn).v)}`],
   ['Coalition','Labor over One Nation',R.was['COAL|AO'],R.was['COAL|AO'],`Unchanged. South Australia’s count: ${p(c.lnp[0].v)}. Victoria’s: ${p(c.lnp[1].v)}, from one seat`]];
- $('#levels').innerHTML='<thead><tr><th>Of 100 voters</th><th scope="col">Current model</th><th scope="col">This model</th></tr></thead><tbody>'+rows.map(([a,b,w,n,why])=>`<tr><th scope="row">${a}: ${b}<small>${why}</small></th><td>${n1(w)}</td><td class="big"><b>${n1(n)}</b></td></tr>`).join('')+'</tbody>';
+ $('#levels').innerHTML='<thead><tr><th>Of 100 voters</th><th scope="col">Current model</th><th scope="col">This model</th></tr></thead><tbody>'+rows.map(([a,b,w,n,why])=>`<tr class="nt"><th scope="row">${a}: ${b}</th><td>${n1(w)}</td><td class="big"><b>${n1(n)}</b></td></tr><tr class="nx"><td colspan="3">${why}</td></tr>`).join('')+'</tbody>';
  $('#sens').innerHTML='<thead><tr><th>One Nation to Labor</th><th scope="col">Labor</th><th scope="col">Coalition</th><th scope="col">One Nation</th></tr></thead><tbody>'+R.sensitivity.map(q=>`<tr${Math.abs(q.on-100*R.targets['ON|AC'])<.01?' class="tot"':''}><th scope="row">${q.on} in 100${q.on===25.5?' (2025)':''}</th>${['alp','lnp','on'].map(k=>`<td>${rd(q.expected[k])}</td>`).join('')}</tr>`).join('')+'</tbody>'}
 
 /* ---------- education ---------- */
@@ -1275,27 +1356,45 @@ $('#edu-table').innerHTML='<caption>Coalition education tilt by election</captio
  const near=F.filter(f=>Math.abs(f.on*100-f.counted)<Math.abs(f.last-f.counted)).map(f=>f.E),far=F.map(f=>f.E).filter(y=>!near.includes(y));
  $('#record-p').textContent=`State counts foretold One Nation’s preferences better than the last federal count in ${yrs(near)}${far.length?`, and worse in ${yrs(far)}`:''}. One Nation was under 7% each time and few seats turned on it, so these elections say little about today.`;
  const row=(t,q)=>`<tr><th scope="row">${t}</th><td>${b3(q.brier)}</td>${four.map(k=>`<td>${rd(q.expected[k])}</td>`).join('')}</tr>`;
- $('#vic').innerHTML=`<thead><tr><th>Victoria 2026</th><th scope="col">Error</th>${four.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody>`+row('As it ran',V.was)+row('With surveyed preferences in full',V.prefsOnly)+row('With all the changes',V.now)+`<tr class="tot"><th scope="row">Result</th><td></td>${four.map(k=>`<td>${V.actual[k]}</td>`).join('')}</tr></tbody>`;
- const r=V.now.range.lnp;$('#vic-p').textContent=`Given Victoria’s real vote, the changes still leave the Coalition ${rd(V.actual.lnp-V.now.expected.lnp)} seats short on average${V.actual.lnp>r[1]?`, and its ${V.actual.lnp} is above their 90% range of ${r[0]} to ${r[1]}`:''}. ${V.prefsOnly.brier-V.now.brier<.002?'The education change did not help there. ':''}Victoria also helped to set these changes, so this is not an independent test.`}
+ $('#vic').innerHTML=`<thead><tr><th></th><th scope="col">Error</th>${four.map(k=>`<th scope="col">${NM[k]}</th>`).join('')}</tr></thead><tbody>`+row('As it ran',V.was)+row('With surveyed preferences in full',V.prefsOnly)+row('With all the changes',V.now)+`<tr class="tot"><th scope="row">Result</th><td></td>${four.map(k=>`<td>${V.actual[k]}</td>`).join('')}</tr></tbody>`;
+ const r=V.now.range.lnp;$('#vic-p').textContent=`The Coalition won ${V.actual.lnp}${V.actual.lnp>r[1]?`, above the 90% range of ${r[0]} to ${r[1]}`:V.actual.lnp<r[0]?`, below the 90% range of ${r[0]} to ${r[1]}`:`, inside the 90% range of ${r[0]} to ${r[1]}`}. ${V.prefsOnly.brier-V.now.brier<.002?'The education change did not help there. ':''}Victoria also helped to set these changes, so this is not an independent test.`}
 
 /* ---------- other people's models ---------- */
+{const box=$('#outside'),gone=()=>{box.hidden=true};
 fetch('data/outside.json').then(r=>r.ok?r.json():null).then(O=>{
-  if(!O||!O.median.length)return;$('#outside').hidden=false;const k3=['alp','lnp','on'],svg=$('#osvg'),btn=$('#obtn'),list=$('#olist'),D=O.median.map(q=>q.d),L=O.median[O.median.length-1],N=R.nowcast.expected,w=v=>v%1?f1(v):String(v),day=d=>Date.parse(d)/864e5,short=d=>fdate(d).replace(/ \d{4}$/,'');let open=false;
+  if(!O||!O.median.length)return gone();const k3=['alp','lnp','on'],svg=$('#osvg'),list=$('#olist'),D=O.median.map(q=>q.d),L=O.median[O.median.length-1],N=R.nowcast.expected,w=v=>v%1?f1(v):String(v),day=d=>Date.parse(d)/864e5,short=d=>fdate(d).replace(/ \d{4}$/,'');
   const big=k3.map(k=>[k,rd(N[k]-L[k])]).filter(q=>Math.abs(q[1])>=2).map(([k,d])=>`${Math.abs(d)} ${d>0?'more':'fewer'} for ${MID[k]}`),and=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
   $('#out-dek').textContent=`The median of ${L.n} models published elsewhere has Labor on ${w(L.alp)} seats, the Coalition on ${w(L.lnp)}, and One Nation on ${w(L.on)}.`+(big.length?` This model has ${and(big)}.`:'');
-  function draw(){const W=svg.clientWidth,H=svg.clientHeight||190;if(!W)return;const ML=26,MR=W<480?104:124,MT=8,MB=22,PW=W-ML-MR,a=day(D[0]),b=Math.max(a+1,day(D[D.length-1])),vals=(open?O.models.flatMap(m=>m.days):O.median).flatMap(q=>k3.map(k=>q[k])).filter(v=>v!=null),top=Math.ceil((Math.max(...vals)+2)/20)*20,x=d=>ML+PW*(day(d)-a)/(b-a),y=v=>MT+(H-MT-MB)*(1-v/top);let s='';
+  function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const ML=26,MR=W<480?104:124,MT=8,MB=22,PW=W-ML-MR,a=day(D[0]),b=Math.max(a+1,day(D[D.length-1])),vals=O.models.flatMap(m=>m.days).flatMap(q=>k3.map(k=>q[k])).filter(v=>v!=null),top=Math.ceil((Math.max(...vals)+2)/20)*20,x=d=>ML+PW*(day(d)-a)/(b-a),y=v=>MT+(H-MT-MB)*(1-v/top);let s='';
     for(let v=0;v<=top;v+=20)s+=`<line x1="${ML}" x2="${P(ML+PW)}" y1="${P(y(v))}" y2="${P(y(v))}" stroke="var(--rule)"/><text x="${ML-6}" y="${P(y(v))}" dy=".35em" text-anchor="end">${v}</text>`;
     s+=`<text x="${ML}" y="${H-4}">${short(D[0])}</text><text x="${P(ML+PW)}" y="${H-4}" text-anchor="end">${short(D[D.length-1])}</text>`;
     const path=(rows,k)=>'M'+rows.filter(q=>q[k]!=null).map(q=>P(x(q.d))+','+P(y(q[k]))).join('L');
-    if(open)for(const m of O.models)for(const k of k3)if(m.days.some(q=>q[k]!=null))s+=`<path d="${path(m.days,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="1.2" stroke-opacity=".35"/>`;
+    for(const m of O.models)for(const k of k3)if(m.days.some(q=>q[k]!=null))s+=`<path d="${path(m.days,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="1.2" stroke-opacity=".28"/>`;
     const ends=k3.map(k=>({k,y:y(L[k])})).sort((p,q)=>p.y-q.y);for(let i=1;i<3;i++)ends[i].y=Math.max(ends[i].y,ends[i-1].y+17);
-    for(const k of k3){s+=`<path d="${path(O.median,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="2.6" stroke-linejoin="round"/>`;if(D.length<15)for(const q of O.median)s+=`<circle cx="${P(x(q.d))}" cy="${P(y(q[k]))}" r="3" style="fill:${CO(k)}"/>`}
+    for(const k of k3){s+=`<path d="${path(O.median,k)}" fill="none" style="stroke:${CO(k)}" stroke-width="2.8" stroke-linejoin="round"/>`;if(D.length<15)for(const q of O.median)s+=`<circle cx="${P(x(q.d))}" cy="${P(y(q[k]))}" r="3.4" style="fill:${CO(k)}"/>`}
     for(const e of ends)s+=`<text class="nm" x="${P(ML+PW+8)}" y="${P(e.y)}" dy=".35em">${NM[e.k]} <tspan style="font-weight:600;fill:var(--ink)">${w(L[e.k])}</tspan></text>`;svg.innerHTML=s}
-  list.innerHTML='<table class="tbl om"><thead><tr><th>Model</th>'+k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')+'</tr></thead><tbody>'+O.models.map(m=>{const q=m.days[m.days.length-1],twin=O.models.filter(o=>o.name===m.name).length>1;return `<tr><th scope="row"><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.name)}</a>${twin?(/regular/.test(m.id)?' (2028)':' (now)'):''}</th>${k3.map(k=>`<td>${q[k]==null?'–':w(q[k])}</td>`).join('')}</tr>`}).join('')+`<tr class="tot"><th scope="row">Median</th>${k3.map(k=>`<td>${w(L[k])}</td>`).join('')}</tr></tbody></table>`;
-  btn.addEventListener('click',()=>{open=!open;btn.setAttribute('aria-expanded',open);$('.go',btn).textContent=open?'Hide each model':'Show each model';list.hidden=!open;draw()});
-  $('#out-src').textContent=`Read daily since ${fdate(O.from)}. Some models forecast 2028 and others an election held now. A dash means no figure for that party.`;
+  /* the models in two tables: beside each other where there is room, a switch apart on a phone */
+  const row=m=>{const q=m.days[m.days.length-1],twin=O.models.filter(o=>o.name===m.name).length>1;return `<tr><th scope="row"><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.name)}</a>${twin?(/regular/.test(m.id)?' (2028)':' (now)'):''}</th>${k3.map(k=>`<td>${q[k]==null?'–':w(q[k])}</td>`).join('')}</tr>`},cut=Math.ceil(O.models.length/2),head='<thead><tr><th>Model</th>'+k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')+'</tr></thead>',med=`<tr class="tot"><th scope="row">Median</th>${k3.map(k=>`<td>${w(L[k])}</td>`).join('')}</tr>`;
+  list.innerHTML=[['a',O.models.slice(0,cut)],['b',O.models.slice(cut)]].map(([c,l])=>`<table class="tbl om om-${c}">${head}<tbody>${l.map(row).join('')}${med}</tbody></table>`).join('');
+  seg($('#om-sw'),v=>{box.dataset.om=v});
+  $('#out-src').innerHTML=`Read daily since ${fdate(O.from)}. <span class="for-m">Thick lines are the median and thin ones each model. </span>Some models forecast 2028 and others an election held now.<span class="for-t"> A dash means no figure for that party.</span>`;
   new ResizeObserver(draw).observe(svg);draw();
-}).catch(()=>{});
+}).catch(gone)}
+
+/* ---------- a panel that needs more than the screen is let grow (.tall), and goes back when it fits ---------- */
+{const boxes=$$('main>section.sec').map(sec=>[sec,$(':scope>.wrap',sec)]),px=v=>parseFloat(v)||0;
+ const fit=()=>{for(const [sec,w] of boxes){if(sec.hidden||!w)continue;const was=sec.classList.contains('tall');let over;
+   if(was){const c=getComputedStyle(sec),room=px(c.minHeight)-px(c.paddingTop)-px(c.paddingBottom),spare=$$('.fig',w).reduce((a,f)=>a+Math.max(0,f.offsetHeight-px(getComputedStyle(f).minHeight)),0);over=w.offsetHeight-spare>room+1}
+   else over=w.scrollHeight-w.clientHeight>1;
+   if(over!==was)sec.classList.toggle('tall',over)}};
+ let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;fit()})},ro=new ResizeObserver(soon);for(const [,w] of boxes)if(w){ro.observe(w);for(const el of w.children)ro.observe(el)}
+ addEventListener('resize',soon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()}
+/* turning the phone keeps the reader's panel: on its side the panels are other heights, and the browser alone can land a
+   panel away. Only a change of width counts, since Safari's toolbar changes the height as it folds */
+{const all=$$('main>section'),here=()=>{const m=innerHeight/2;return all.find(s=>{const b=s.getBoundingClientRect();return b.top<=m&&b.bottom>m})};let cur=here(),wide=innerWidth,held=0;
+ const back=()=>{const t=cur?cur.getBoundingClientRect().top:0;if(Math.abs(t)>1)scrollTo({top:t+scrollY,behavior:'instant'})};
+ addEventListener('scroll',()=>{if(!held&&innerWidth===wide)cur=here()||cur},{passive:true});
+ addEventListener('resize',()=>{if(innerWidth===wide)return;wide=innerWidth;clearTimeout(held);held=setTimeout(()=>{back();held=0},400);requestAnimationFrame(()=>requestAnimationFrame(back))})}
 
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');

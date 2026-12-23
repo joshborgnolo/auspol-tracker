@@ -36,6 +36,14 @@ export function recordHead(B) {
   const was = B.federal.reduce((s, f) => s + f.was.brier, 0) / 3, now = B.federal.reduce((s, f) => s + f.now.brier, 0) / 3, d = was - now, better = B.federal.filter((f) => f.was.brier - f.now.brier > 0.002).length, worse = B.federal.filter((f) => f.now.brier - f.was.brier > 0.002).length;
   return better === 3 ? "The changes improve every past election tested" : worse === 3 ? "The changes make every past election tested worse" : Math.abs(d) < 0.005 ? "On past federal elections, the changes make little difference" : d > 0 ? "On past federal elections, the changes help a little" : "On past federal elections, the changes hurt a little";
 }
+export function partiesHead(R) {
+  const up = [["ALP|CO", "Labor"], ["GRN|CO", "Greens"]].filter(([k]) => R.targets[k] - R.was[k] >= 0.02).map(([, n]) => n);
+  return up.length ? `${up.join(" and ")} voters now put the Coalition ahead of One Nation more often` : "What each party’s voters do with their preferences";
+}
+export function vicHead(B) {
+  const V = B.victoria, short = Math.round(V.actual.lnp - V.now.expected.lnp);
+  return Math.abs(short) < 2 ? "Given Victoria’s real vote, the changes get the Coalition’s seats about right" : `Given Victoria’s real vote, the changes still leave the Coalition ${Math.abs(short)} seats too ${short > 0 ? "low" : "high"}`;
+}
 
 export function buildPage() {
   const R = J("model2/data/results.json"), E = J("model2/data/evidence.json"), B = J("model2/data/backtest.json"), TPL = T("template.html"), shared = (n) => sharedBlock(TPL, n);
@@ -45,7 +53,7 @@ export function buildPage() {
   const font = "/assets/fonts/" + fs.readdirSync(path.join(ROOT, "assets", "fonts")).find((f) => /^commissioner-latin\.[0-9a-f]+\.woff2$/.test(f));
   const now = E.onNow.all, rise = R.nowcast.onChange, tiltNow = RULES.tilt * rise, on15 = E.finals.filter((f) => f.poll >= 15), rms = (a) => Math.sqrt(a.reduce((s, f) => s + f.miss ** 2, 0) / a.length);
   const words = {
-    FONT: font, asOf: fdate(R.asOf), draws: R.nowcast.draws.toLocaleString("en-AU"), heroHead: heroHead(R.nowcast), changesHead: changesHead(R), recordHead: recordHead(B),
+    FONT: font, asOf: fdate(R.asOf), draws: R.nowcast.draws.toLocaleString("en-AU"), heroHead: heroHead(R.nowcast), changesHead: changesHead(R), recordHead: recordHead(B), partiesHead: partiesHead(R), vicHead: vicHead(B),
     onHead: `About ${Math.round(100 * now.v)} in 100 One Nation voters now put Labor ahead of the Coalition`, onLast: String(R.was["ON|AC"] * 100), onNow: (100 * now.v).toFixed(0), onLo: (100 * now.lo).toFixed(0), onHi: (100 * now.hi).toFixed(0), onSet: String(Math.round(100 * R.targets["ON|AC"])),
     onCounts: (100 * E.onNow.counts.v).toFixed(0), onSurveys: (100 * E.onNow.surveys.v).toFixed(0), on28lo: (100 * E.onNow.y2028.lo).toFixed(0), on28hi: (100 * E.onNow.y2028.hi).toFixed(0),
     eduR: E.education.r.toFixed(2), eduN: String(E.education.rows.length), eduBetter: String(E.education.held.better), eduBig: String(E.education.held.elections), tiltPts: (100 * R.now5[1] * (1 - R.now5[1]) * tiltNow).toFixed(1), newInd: "about " + R.nowcast.seats.reduce((a, s) => a + (s.win["member:challenge"] || 0), 0).toFixed(0), rise: rise.toFixed(0), tilt: String(RULES.tilt), tiltSd: tiltNow.toFixed(2),

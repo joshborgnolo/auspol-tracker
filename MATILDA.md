@@ -20,6 +20,8 @@ artifacts — never hand-edit any of them.
   shared `site-card.json` supplies share-card metadata, so Dawn never scrapes
   `/old/` to build its own head. A Dawn data or render failure stops the
   normal federal build rather than retaining a stale primary site.
+  Page design default: panels that snap, one screen each (see PRODUCT.md,
+  Design Defaults).
 - `.build/newtracker/` — the shared data pipeline and legacy `/old/` renderer:
   - `template.html` — legacy page shell (CSS, copy, `<!--STATIC_SUMMARY-->` /
     `<!--SCRIPTS-->` markers)

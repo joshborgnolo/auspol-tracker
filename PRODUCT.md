@@ -61,6 +61,12 @@ Name is "auspol tracker" — plain and descriptive, no separate brand identity b
 - The dataset is the single source of truth; the page is always a rebuild away from it, never hand-patched.
 - Prefer a documented exception over a silent one: a build that passes validation should mean the data is actually clean.
 
+## Design Defaults
+
+- New and reworked pages are built as panels that snap (Josh, 23 Dec 2026: "all page designs should be like this by default"). Each panel is one screen, on a phone as on a laptop, with nothing to scroll inside it. Use the shared blocks of `.build/dawn/template.html`: `section.sec` with `<i class="snap">` as its first child, one `.wrap`, and a `.fig` that takes the height left over.
+- Content that doesn't fit a phone's screen is split into another panel, or put behind a switch in the same panel. It isn't left to run on: the snap holds a phone at a long panel's top. `/model2/` has both, and a fit script that lets a panel grow, and scroll freely, when larger text or a new day's data overflows it. `.build/test-model2-panels-browser.mjs` checks every panel in every state.
+- Long lists (all polls, the changelog, archives) stay ordinary scrolling pages.
+
 ## Accessibility & Inclusion
 
 No formal accessibility standard has been established for this project.
