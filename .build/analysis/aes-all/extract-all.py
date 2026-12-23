@@ -41,6 +41,16 @@ df = pd.read_stata(sys.argv[1], convert_categoricals=False)
 df["aeswave"] = df.aeswave.astype(int)
 df = df[df.weight > 0].copy()
 
+# 2001's eight leader qualities are filed under the wrong leader: Howard's ratings are in
+# alpl* (Labor leader) and Beazley's in libl*. The AES's own report has them the right way
+# round (Trends in Australian Political Opinion 1987-2025, "Leader characteristics": strong
+# leadership, Howard 72 and Beazley 45), and only in 2001 does the file have each party's
+# voters rating their own leader below the other side's. The 0-10 scores are not affected.
+_w = df.aeswave == 2001
+for _q in ("int", "comp", "sens", "strg", "hon", "know", "insp", "trus"):
+    _a, _l = "alpl" + _q, "libl" + _q
+    df.loc[_w, [_a, _l]] = df.loc[_w, [_l, _a]].values
+
 # ---- cut membership --------------------------------------------------------
 y = df.aeswave.values
 age = np.where((df.age >= 18) & (df.age <= 110), df.age, np.where((df.yrbth > 1880) & (df.yrbth <= y - 17), y - df.yrbth, np.nan))

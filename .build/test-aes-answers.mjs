@@ -98,6 +98,21 @@ for (const [v, [label, names]] of Object.entries(RIGHT)) {
   assert.ok(new Set(abbr).size === names.length && abbr.every((s) => s.length <= 12), `${v}: on a phone each answer has a name of its own that fits`);
 }
 
+/* 2001's leader qualities, which the file has under the wrong leader: the AES's own report
+   (Trends in Australian Political Opinion 1987-2025, "Leader characteristics") gives these, Howard then
+   Beazley, for the share answering extremely or quite well */
+const TRAITS_2001 = { int: [82, 83], know: [78, 76], sens: [74, 67], strg: [72, 45], comp: [54, 76], hon: [55, 63], trus: [50, 56], insp: [35, 36] };
+const well = (v, w, cut) => { const d = read(v).waves[w][cut].d; return d[0] + d[1]; };
+for (const [q, [howard, beazley]] of Object.entries(TRAITS_2001)) {
+  /* the file's shares are cut to a decimal before they are added, so a half can round the other way */
+  assert.ok(Math.abs(well("libl" + q, 2001, "all") - howard) < 0.65, `libl${q}: 2001 is Howard's rating`);
+  assert.ok(Math.abs(well("alpl" + q, 2001, "all") - beazley) < 0.65, `alpl${q}: 2001 is Beazley's rating`);
+}
+/* at every election a party's own voters rate its leader above the other side's voters do */
+for (const [p, own, other] of [["alpl", "alp", "lnp"], ["libl", "lnp", "alp"]]) for (const q of Object.keys(TRAITS_2001))
+  for (const w of Object.keys(read(p + q).waves)) assert.ok(well(p + q, w, "vote:" + own) > well(p + q, w, "vote:" + other), `${p}${q} ${w}: rated higher by the leader's own voters`);
+for (const s of ["df.aeswave == 2001", '"alpl" + _q, "libl" + _q']) assert.ok(fixes.includes(s), "the extractor puts 2001's leader qualities under their own leaders");
+
 /* and the figures sit the right way round under them */
 const at = (v, w, cut, name) => { const Q = read(v); return Q.waves[w][cut].d[Q.names.indexOf(name)]; };
 assert.deepEqual(["Increased", "Stayed about the same", "Decreased"].map((n) => Math.round(at("apphiraq", 2004, "all", n))), [68, 31, 1], "the 2004 terrorist-threat figures are those published (Gibson and McAllister 2007, note 7)");
