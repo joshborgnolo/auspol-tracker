@@ -557,7 +557,7 @@ function panel(chart, { month, top, opening }) {
     const open = " A dot is open where a gap is within its 95% margin.";
     if (dumbbell) return `${lead}Tap for the gaps. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference. R${recent}.${rankNote}`;
     const tap = `Tap ${chart.tapNoun} to read it, another for the gap.`;
-    if (states) return `${lead}${tap}${open} The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly. R${recent}.${rankNote}`;
+    if (states) return `${lead}${tap}${open} ${stateStart(chart) > 0 ? `The scale starts at ${stateStart(chart)}%, not zero. ` : ""}ACT, NT and Tasmania are pooled: read them roughly. R${recent}.${rankNote}`;
     if (dots || id === "seat-type") return `${lead}${tap}${open} ${clearNote(chart)} R${recent}.${rankNote}`;
     if (id === "generation") return `Estimated first preferences, ${month}. Bars are 95% intervals. ${tap} Generations are as they are today, not as they age.${open} From the group model: ${chart.polls} r${recent}, ${chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU")} respondents.${rankNote}`;
     return `${lead}${tap}${open} R${recent}.${rankNote}`;

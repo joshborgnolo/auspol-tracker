@@ -119,6 +119,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(!/aria-label/.test(attrs), `${id}: a screen reader hears the replay button's visible words`);
   }
   eq(replays.find(([, id]) => id === "income")[3], "Replay since Aug 2025", "income's replay starts from its first estimate, not the election");
+  /* the state chart's small print says where its scale starts only when that isn't zero */
+  const states = JSON.parse(page.match(/class="st" data-st="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+  eq(page.match(/The scale starts at [^.]*\./)?.[0], states.start > 0 ? `The scale starts at ${states.start}%, not zero.` : undefined, "the state chart's note on its scale is true, and absent when the scale starts at zero");
+  const lifted = structuredClone(demo);
+  for (const g of lifted.tabs.flatMap((t) => t.sets).find((st) => st.id === "state").groups) for (const k in g.v) g.v[k] += 20;
+  ok(/The scale starts at (1\d|2\d)%, not zero\. ACT/.test(markupOf(lifted, D0.asOf, pop, ctx.window.AUSPOL.demoIncome).panels()), "and it returns when the scale starts higher");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row"><span class="gm-full">Queenslanders</span><span class="gm-short">Queensland</span></th>'), "demographics' tables use the primaries menu's names and responsive state labels");

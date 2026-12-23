@@ -48,7 +48,7 @@
    standing, so extra destinations (a Coalition partner not running, ON not
    contesting) drop out at use time. Coalition-destination shares are spread
    across lp/np/lnp/clp by 2025 candidacy counts (106/19/30/2) so each row
-   sums to 1. Every row sums to 1 — pinned by test-swing-simulate.mjs. */
+   sums to 1. Every row sums to 1. */
 
 import { FLOW } from "../../newtracker/flows.mjs";
 
