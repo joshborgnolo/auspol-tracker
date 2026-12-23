@@ -247,6 +247,7 @@ try {
 } finally {
   if (browser) await browser.close();
   server.close();
-  /* a connection the browser left open would keep the finished test running */
-  server.closeAllConnections();
 }
+/* reached only when every check has passed: Chrome's helpers can hold its output pipes open after it
+   closes, which would keep the finished test running */
+process.exit(0);
