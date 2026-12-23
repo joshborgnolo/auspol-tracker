@@ -272,7 +272,8 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 /*{{SHARED:dates}}*/
 /*{{SHARED:format}}*/
 /*{{FILTERSJS}}*/
-const R=DATA.readings,HEADS=DATA.heads,SIGN=v=>f1(v)==='0.0'?'0.0':sgn(v);
+/* a missing figure prints as a dash: the shared f1 would round it to 0.0 */
+const R=DATA.readings,HEADS=DATA.heads,PT=v=>v==null?'–':f1(v),SIGN=v=>v==null?'–':f1(v)==='0.0'?'0.0':sgn(v);
 const dirC=v=>f1(v)==='0.0'?'var(--mute)':v>0?'var(--alp)':'var(--lnp)';
 let basis='pub',set='current';
 
@@ -299,10 +300,12 @@ function electionChart(onPick){
     for(let i=n-1;i>=0;i--){const lab=narrow?'’'+String(C[i].year).slice(2):String(C[i].year),w=tw(lab,'13px'),x0=Math.max(ML-4,Math.min(W-w,x(i)-w/2));
       if(taken.some(([a,b])=>x0<b+6&&x0+w>a-6))continue;taken.push([x0,x0+w]);s+=`<text x="${P1(x0+w/2)}" y="${H-5}" text-anchor="middle">${lab}</text>`}
     const r=Math.max(2.2,Math.min(4,step*.2)),ra=Math.max(3.8,Math.min(6.5,step*.32));
-    C.forEach((c,i)=>{const cx=P1(x(i));
-      s+=`<g class="col" data-i="${i}"><line x1="${cx}" x2="${cx}" y1="${P1(y(0))}" y2="${P1(y(c.err))}" style="stroke:${dirC(c.err)}" stroke-width="1.6"/>`;
-      if(c.houses.length>1)for(const h of c.houses)s+=`<circle class="poll" cx="${cx}" cy="${P1(y(h.err))}" r="${P1(r)}" fill="none" style="stroke:${dirC(h.err)}" stroke-width="1.3" stroke-opacity=".75"/>`;
-      s+=`<circle cx="${cx}" cy="${P1(y(c.err))}" r="${P1(ra)}" style="fill:${dirC(c.err)}" stroke="var(--bg)" stroke-width="1.2"/></g>`});
+    C.forEach((c,i)=>{const cx=P1(x(i)),avg=c.err!=null;
+      s+=`<g class="col" data-i="${i}">`;
+      if(avg)s+=`<line x1="${cx}" x2="${cx}" y1="${P1(y(0))}" y2="${P1(y(c.err))}" style="stroke:${dirC(c.err)}" stroke-width="1.6"/>`;
+      if(c.houses.length>1||!avg)for(const h of c.houses)if(h.err!=null)s+=`<circle class="poll" cx="${cx}" cy="${P1(y(h.err))}" r="${P1(r)}" fill="none" style="stroke:${dirC(h.err)}" stroke-width="1.3" stroke-opacity=".75"/>`;
+      if(avg)s+=`<circle class="avg" cx="${cx}" cy="${P1(y(c.err))}" r="${P1(ra)}" style="fill:${dirC(c.err)}" stroke="var(--bg)" stroke-width="1.2"/>`;
+      s+='</g>'});
     s+='<g class="scrub"></g>';svg.innerHTML=s;
     L={W,ML,PW,step,x,y,MT,PH,n,narrow,sg:$('.scrub',svg)};
     if(hover!=null)show(hover);else idle();
@@ -315,8 +318,8 @@ function electionChart(onPick){
     L.sg.innerHTML=`<line x1="${P1(L.x(i))}" x2="${P1(L.x(i))}" y1="${L.MT}" y2="${L.MT+L.PH}" stroke="var(--ink)" stroke-opacity=".2"/>`;
     const one=c.houses.length===1;
     /* a narrow screen has room for each pollster's miss, not its figure too */
-    const each=h=>`<span style="white-space:nowrap">${esc(h.label||h.firm)} ${L.narrow&&c.houses.length>5?SIGN(h.err):f1(h.alp)+' ('+SIGN(h.err)+')'}</span>`;
-    setTip(`<b>${c.year}</b> · result ${f1(c.result)}${one?'':` · average ${f1(c.mean)} (<b>${SIGN(c.err)}</b>)`}<br>${c.houses.map(each).join(' · ')}`);
+    const each=h=>`<span style="white-space:nowrap">${esc(h.label||h.firm)} ${L.narrow&&c.houses.length>5?SIGN(h.err):PT(h.alp)+' ('+SIGN(h.err)+')'}</span>`;
+    setTip(`<b>${c.year}</b> · result ${f1(c.result)}${one?'':` · average ${PT(c.mean)} (<b>${SIGN(c.err)}</b>)`}<br>${c.houses.map(each).join(' · ')}${c.without?`<br>Primary votes only: ${c.without.map(esc).join(', ')}`:''}`);
   }
   const clear=()=>{hover=null;idle()};
   const at=cx=>{const px=cx-svg.getBoundingClientRect().left;return px<L.ML-6?null:Math.max(0,Math.min(L.n-1,Math.floor((px-L.ML)/L.step)))};
@@ -330,8 +333,9 @@ function electionChart(onPick){
   new ResizeObserver(draw).observe(fig);
   function paint(){
     $('#elections-h').textContent=HEADS[basis].elections.head;$('#elections-dek').textContent=HEADS[basis].elections.dek;
-    $('#elections-src').innerHTML=(basis==='imp'?'Points: each final poll’s primary votes on the previous election’s preference flows, as Labor’s two-party figure, less the result.':'Points: each pollster’s last published Labor two-party figure, less the result.')+' Misses have run both ways, so their size says more about today’s figures than their direction.<span class="pv-more"> Exit polls and YouGov’s 2025 MRP, a model, are left out; a poll that kept the undecided in its figures has them shared out first. Up to 1987 each poll’s two-party figure is worked out from its primary votes on the last election’s flows, so its miss includes any drift in those flows.</span>';
-    $('#elections-table').innerHTML='<caption>Final polls’ Labor two-party figure less the result, points</caption><tr><th>Election</th><th>Result</th><th>Average miss</th><th>Final polls</th></tr>'+R[basis].cycles.map(c=>`<tr><td>${c.year}</td><td>${f1(c.result)}</td><td>${SIGN(c.err)}</td><td>${c.houses.map(h=>`${esc(h.label||h.firm)} ${f1(h.alp)} (${SIGN(h.err)})`).join(', ')}</td></tr>`).join('');
+    const gone=R[basis].cycles.filter(c=>c.without).map(c=>c.year).reverse();
+    $('#elections-src').innerHTML=(basis==='imp'?'Points: each final poll’s primary votes on the previous election’s preference flows, as Labor’s two-party figure, less the result.':'Points: each pollster’s last published Labor two-party figure, less the result.')+' The average keeps direction, so misses either side cancel; the headline averages its size. Misses run both ways, so size says more about today’s figures than direction.<span class="pv-more"> Exit polls, YouGov’s 2025 MRP (a model)'+(gone.length?' and final polls with primary votes only (some in '+gone.join(', ').replace(/, (?=[^,]*$)/,' and ')+')':'')+' are left out; undecided voters kept in a poll are shared out first. Up to 1987 each two-party figure is worked out from primary votes on the last election’s flows, so its miss includes any drift in them.</span>';
+    $('#elections-table').innerHTML='<caption>Final polls’ Labor two-party figure less the result, points</caption><tr><th>Election</th><th>Result</th><th>Polls’ average less the result</th><th>Final polls</th></tr>'+R[basis].cycles.map(c=>`<tr><td>${c.year}</td><td>${f1(c.result)}</td><td>${SIGN(c.err)}</td><td>${c.houses.map(h=>`${esc(h.label||h.firm)} ${PT(h.alp)} (${SIGN(h.err)})`).join(', ')}${c.without?'; primary votes only: '+c.without.map(esc).join(', '):''}</td></tr>`).join('');
     draw();
   }
   paint();

@@ -24,11 +24,28 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const nw = (n) => WORDS[n] ?? String(n);
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const r2 = (v) => Math.round(v * 100) / 100;
-const f1 = (v) => (Math.round(Math.abs(v) * 10) / 10).toFixed(1);
+/* a missing figure stays missing. Arithmetic reads null as 0, which once drew the average misses of 1974, 1984 and
+   1990 as dead on the result, so rounding passes it through and printing it is an error (23 Dec 2026) */
+const r2 = (v) => (v == null ? null : Math.round(v * 100) / 100);
+const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+const f1 = (v) => {
+  if (v == null || Number.isNaN(v)) throw new Error("dawn results: a missing figure has no number to print");
+  return (Math.round(Math.abs(v) * 10) / 10).toFixed(1);
+};
 const pts = (v) => f1(v) + (f1(v) === "1.0" ? " point" : " points");
 const mean = (a) => a.reduce((t, v) => t + v, 0) / a.length;
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+
+/* one election's final polls taken together: the average of the two-party figures they gave, one value a house (a
+   house with two series, Roy Morgan in 1998, counts once), and its miss with the direction kept. A final poll that gave
+   primary votes only has no figure to add and is left out, never counted as zero; with none at all there is no average */
+export function pollAverage(houses, result) {
+  const by = new Map();
+  for (const h of houses) if (h.alp != null) by.set(h.group || h.firm, [...(by.get(h.group || h.firm) || []), h.alp]);
+  if (!by.size) return { mean: null, err: null, oneWay: false };
+  const m = mean([...by.values()].map(mean)), errs = houses.filter((h) => h.err != null).map((h) => h.err);
+  return { mean: r1(m), err: r1(m - result), oneWay: errs.length > 1 && (errs.every((e) => e > 0) || errs.every((e) => e < 0)) };
+}
 
 /* one reading of the record: "pub" the two-party figure each house printed, "imp" its primaries
    on the previous election's flows */
@@ -38,8 +55,9 @@ export function reading(A, basis) {
     const houses = c.houses.filter((h) => h.alp2pp != null && (!imp || h.errImp != null))
       .map((h) => ({ firm: h.firm, label: finalLabel(h, c.houses), group: h.group || h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
       .sort((a, b) => b.err - a.err);
-    return { year: c.year, date: c.eDate, result: c.result, mean: imp ? c.meanImp ?? c.mean : c.mean,
-      err: r2(imp ? c.errImp ?? c.err : c.err), oneWay: !!(imp ? c.sameSideImp : c.sameSide) && houses.length > 1, houses };
+    /* the final polls that gave no two-party figure, which the page names */
+    const without = c.houses.filter((h) => h.alp2pp == null).map((h) => finalLabel(h, c.houses) || h.firm);
+    return { year: c.year, date: c.eDate, result: c.result, ...pollAverage(houses, c.result), houses, ...(without.length ? { without } : {}) };
   }).filter((c) => c.houses.length);
   const all = cycles.flatMap((c) => c.houses.map((h) => ({ c, h })));
   const wrongSide = ({ c, h }) => (h.alp - 50) * (c.result - 50) < 0;
@@ -63,7 +81,8 @@ export function reading(A, basis) {
   const last = cycles[0], lastFirms = new Set(last.houses.map((h) => sayFirm(h.firm)));
   const current = firms.filter((f) => f.name !== "Ipsos" && (f.n > 1 || f.name === "YouGov") && lastFirms.has(f.name));
   return {
-    meanAbs: imp ? A.meanAbsImp ?? A.meanAbs : A.meanAbs,
+    /* the size of each election's average miss, direction dropped, averaged over the elections */
+    meanAbs: r1(mean(cycles.map((c) => Math.abs(c.err)))),
     cycles, polls: all.length,
     high: all.filter(({ h }) => h.err > 0).length, low: all.filter(({ h }) => h.err < 0).length,
     wrong: all.filter(wrongSide).length, level: all.filter(({ h }) => h.alp === 50).length,
@@ -76,8 +95,9 @@ export function reading(A, basis) {
 /* the elections in which every pollster missed the same way: do they run both ways? */
 export const bothWays = (R) => R.cycles.some((c) => c.oneWay && c.err > 0) && R.cycles.some((c) => c.oneWay && c.err < 0);
 
+/* the number is the size of the averages' misses, not of each poll's, which is bigger (misses either side of a result cancel in its average) */
 export function recordHead(R) {
-  return "Final polls have missed by " + pts(R.meanAbs) + " on average" + (bothWays(R) ? ", in both directions" : "");
+  return "The final polls’ average has missed by " + pts(R.meanAbs) + " an election" + (bothWays(R) ? ", in both directions" : "");
 }
 export function recordDek(R) {
   const last = R.cycles[0], out = [];
@@ -198,7 +218,6 @@ const sharesOf = (o, parties) => {
    poll's, so a miss inside it is not proof of a good poll. */
 export const Z95 = 1.96;
 export const moeOf = (shareP, n) => (n > 0 && shareP != null ? Z95 * Math.sqrt((shareP / 100) * (1 - shareP / 100) / n) * 100 : null);
-const r1 = (x) => Math.round(x * 10) / 10;
 /* the average miss across parties has sampling noise of its own. With the count as the truth, each
    party's miss is about normal with its standard error, and an absolute normal has variance
    (1 - 2/pi) of its square; treating the parties as independent, the average's sd follows. */
@@ -401,7 +420,7 @@ export function resultsMarkup(P) {
   const off = f1(last.err), dir = off === "0.0" ? "Matched the result" : last.err < 0 ? "Understated Labor" : "Overstated Labor";
   return {
     chapeau: `${f1(R.meanAbs)} points: the average miss`,
-    tally: `Of ${R.polls} final polls, ${R.high} were too high on Labor and ${R.low} too low.`,
+    tally: `How far the polls’ average was out, either way. Of ${R.polls} final polls, ${R.high} were too high on Labor and ${R.low} too low.`,
     stats: [
       row(`In ${last.year}, the ${nw(last.houses.length)} final polls’ average`, dir, off, last.oneWay ? "points, all one way" : "points"),
       row("Wrong side ahead", "Put the two-party loser in front", R.wrong, `of ${R.polls} polls`),

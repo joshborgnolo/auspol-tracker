@@ -1994,8 +1994,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const STATES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "state-final-elections.json"), "utf8"));
   const VIC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vic-polls.json"), "utf8"));
   const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES, LINKS, METHODS, STATES, VIC), R = P.readings.pub, S = D.accuracy;
-  eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
-  eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
+  /* the record (accuracy.mjs) holds back an election's published average when any final poll gave no two-party figure;
+     the page averages the ones that did, so the two agree wherever the record has an average (test-results-misses.mjs) */
+  for (const c of R.cycles) { const s = S.cycles.find((q) => q.year === c.year); ok(s.err == null || (c.err === s.err && c.mean === s.mean && c.oneWay === s.sameSide), `results ${c.year}: the average is the record's`); }
+  for (const c of P.readings.imp.cycles) { const s = S.cycles.find((q) => q.year === c.year); ok(c.err === s.errImp && c.mean === s.meanImp && c.oneWay === s.sameSideImp, `results ${c.year}: and on last-election flows`); }
+  eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: the average miss on last-election flows is the record's");
   const measured = S.cycles.filter((c) => c.houses.some((h) => h.alp2pp != null));
   eq(R.cycles.length, measured.length, "results: every election with a two-party figure");
   eq(R.polls, measured.reduce((t, c) => t + c.houses.filter((h) => h.alp2pp != null).length, 0), "results: every final poll with a two-party figure");
@@ -2012,8 +2015,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(M.pollsterHead([f("A", 3, 1)]), "How each pollster has done", "results: one record ranks nothing");
   const cyc = (year, err, oneWay, n = 2) => ({ year, err, oneWay, houses: Array.from({ length: n }, () => ({ err })) });
   const rd = (...cycles) => ({ meanAbs: 1, cycles });
-  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "Final polls have missed by 1.0 point on average, in both directions", "results: both ways");
-  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, false))), "Final polls have missed by 1.0 point on average", "results: one way alone");
+  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "The final polls’ average has missed by 1.0 point an election, in both directions", "results: both ways");
+  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, false))), "The final polls’ average has missed by 1.0 point an election", "results: one way alone");
   eq(M.recordDek(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "In 2025 all two pollsters understated Labor, by 2.0 points on average; in 2022 all two overstated it.", "results: the dek's two elections");
   eq(M.recordDek(rd(cyc(2025, -2, false))), "In 2025 the final polls’ average understated Labor by 2.0 points.", "results: a split field");
   eq(M.recordDek(rd(cyc(2025, .01, false))), "In 2025 the final polls’ average matched the result.", "results: on the result");
@@ -2064,9 +2067,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(score90.houses.filter((h) => h.firm !== "Saulwick").every((h) => h.alp2pp === null && h.err === null && h.alp2ppImp === null), "1990: the primary-only finals keep null two-party score fields");
   const sScore90 = score90.houses.find((h) => h.firm === "Saulwick");
   ok(sScore90.alp2pp === 53.6 && sScore90.err === 3.7 && sScore90.primaryOnly === false, "1990 Saulwick: scored on its printed 53.6 against the 49.9 count");
-  ok(score90.mean === null && score90.err === null, "1990: no cycle average from one house of four");
+  ok(score90.mean === null && score90.err === null, "1990: the record holds back a field average from one house of four");
   const board90 = R.cycles.find((c) => c.year === 1990);
-  ok(board90 && board90.houses.length === 1 && board90.houses[0].firm === "Saulwick" && board90.mean === null && !board90.oneWay, "1990: the scoreboard holds the one printed figure, as 1974 and 1984 hold theirs, and never a poll average");
+  ok(board90 && board90.houses.length === 1 && board90.houses[0].firm === "Saulwick" && board90.mean === 53.6 && board90.err === 3.7 && !board90.oneWay && board90.without.length === 3, "1990: the scoreboard holds the one printed figure, at its own miss and not at zero, and names the three finals without one");
   const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: 3, oth: 7 }, { ...count, onp: null, oth: 10 }).miss.oth, 0, "primaries: and the other way round");
