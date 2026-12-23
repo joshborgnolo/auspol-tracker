@@ -215,7 +215,7 @@ export const PAGE_DESC = {
   decidedness: "How many Australian voters say they are undecided or might change their vote.",
   "electoral-map": "Every federal electorate's results, election by election, on a map.",
   contact: "Get in touch with auspol tracker: a wrong figure, a missing poll, a bug or anything else.",
-  "aes-trends": "Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.",
+  "aes-trends": "How Australian voters’ views on democracy, immigration, leaders, tax, and more have changed since 1987, from the Australian Election Study.",
   downloads: "Every poll and series on auspol tracker, and the poll archives' files, as CSV downloads.",
   "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
   "preference-flows": "Where Australian federal preferences are flowing, from the polls and from the count.",
@@ -498,8 +498,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   }
   /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
   const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
-  /* the AES trends page (template-aes-trends.html): a chart for each topic, its question index and opening figures written here from data/aes-all/;
-     the figures behind a chart are read in the browser as it nears the screen */
+  /* the AES trends page (template-aes-trends.html): ten lead charts and one that opens any other question; the headings, question list and
+     opening figures are written here from data/aes-all/, and the figures behind a chart are read in the browser as it nears the screen */
   const AES = aesTrendsData(root, D), AESM = aesTrendsMarkup(AES);
   const aesTrends = sunPage({ data: () => AES, dir: "aes-trends", template: "template-aes-trends.html",
     fill: { aesFirst: (P) => P.first, aesCount: (P) => P.n },

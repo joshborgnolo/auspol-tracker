@@ -970,47 +970,59 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  /* the AES trends page: a chart for each topic, opening on its default question; the figures stay in data/aes-all/ for the browser */
+  /* the AES trends page: ten lead charts under tested headings, then a box that opens any other question */
   {
     const aes = fs.readFileSync(path.join(tmp, "aes-trends", "index.html"), "utf8");
     const P = JSON.parse(aes.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-    ok(P.n > 300 && P.topics.length >= 12 && P.topics.every((t) => t.def && !("qs" in t)), "AES trends: the page carries its topics and defaults, not the question lists");
-    ok(!/\/Users\/|_dir/.test(aes), "AES trends: no local path in the page");
+    const L = await import("./dawn/aes-lib.mjs"), AD = path.join(HERE, "..", "data", "aes-all"), files = {};
+    const get = (v) => files[v] || (files[v] = JSON.parse(fs.readFileSync(path.join(AD, v + ".json"), "utf8")));
+    ok(!/\/Users\/|_get/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: no local path in the page, every placeholder filled");
     const secs = [...aes.matchAll(/<section class="sec" id="([a-z]+)" data-sec="aes"/g)].map((m) => m[1]);
-    ok(secs.join() === P.topics.map((t) => t.id).join(), "AES trends: one chart section per topic, in the page's order");
-    const opts = secs.map((id) => [...aes.match(new RegExp(`<select id="${id}-q"[^>]*>([\\s\\S]*?)</select>`))[1].matchAll(/<option value="([^"]+)"( selected)?>/g)]);
-    const all = opts.flatMap((o) => o.map((m) => m[1]));
-    ok(new Set(all).size === all.length, "AES trends: no question under two topics");
-    ok(!all.includes("vthor") && !all.includes("age") && all.includes("vtcrdhor"), "AES trends: the vote and group variables other pages chart are out, the rest are in");
-    ok(opts.every((o, k) => o.some((m) => m[1] === P.topics[k].def && m[2])), "AES trends: each chart opens on its default question");
-    eq((aes.match(/<div class="st">(.*?)<\/div>/s)[1].match(/<a href="#/g) || []).length, 6, "AES trends: six figures on the opening screen");
-    ok(/data-sec="aes"/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: every placeholder is filled");
-    const rendered = aes.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-    ok(rendered.includes("Followed a how-to-vote card") && rendered.includes("Follow how-to-vote card for the House of Representatives"), "AES trends: vote-card wording is hyphenated in the summary and question");
-    ok(!rendered.includes("How to Vote card"), "AES trends: the old vote-card capitalisation is absent from rendered copy");
+    eq(secs.join(), [...L.LEADS.map((c) => c.id), "explore"].join(), "AES trends: the ten lead charts in order, then the explorer");
+    eq(L.LEADS.length, 10, "AES trends: ten lead charts");
+    const plain = (s) => s.replace(/<[^>]+>/g, "");
+    for (const c of L.LEADS) {
+      const m = c.modes[0], h = plain(aes.match(new RegExp(`<h2 id="${c.id}-h">(.*?)</h2>`))[1]);
+      eq(h, L.aesHead(c.id, m, c.own, m.lines.findIndex((l) => l.pick), get, P.deff), `AES trends: ${c.id} opens on its own tested heading`);
+      /* a question last asked before 2025 says so, whichever way it is headed */
+      for (const mode of c.modes) mode.lines.forEach((l, i) => { const last = L.wavesOf(mode, l, get).at(-1); if (l.pick && last < 2025 && mode.qs.length > 1) ok(L.aesHead(c.id, mode, "all", i, get, P.deff, true).includes(" in " + last), `AES trends: ${l.name}'s own heading gives its year, ${last}`); });
+      /* each view a reader can reach has a heading, a note of what is counted, and names for every answer */
+      for (const mode of c.modes) {
+        for (const q of mode.qs) { const D = get(q.v); ok(q.names.length === q.base.length && q.abbr.length === q.base.length && q.base.every((k) => D.codes.includes(k)), `AES trends: ${q.v} names each answer it stacks`); }
+        for (const cut of L.CUTS) mode.lines.forEach((l, i) => { if (!l.pick) return;
+          const t = L.aesHead(c.id, mode, cut.id, i, get, P.deff); ok(t && !/undefined|NaN|null/.test(t + L.aesDek(c.id, mode, cut.id, i, false, get, P.deff)), `AES trends: ${c.id} by ${cut.id}: ${t}`); });
+      }
+    }
+    const qs = P.topics.flatMap((t) => t.qs), vs = qs.map((q) => q[0]);
+    ok(P.n === qs.length && P.n > 300 && new Set(vs).size === vs.length && new Set(qs.map((q) => q[1])).size === qs.length, "AES trends: every question once, each under a title of its own");
+    ok(!vs.includes("vthor") && !vs.includes("age") && vs.includes("vtcrdhor") && vs.includes(P.opens), "AES trends: the vote and group variables other pages chart are out, the rest are in");
+    ok(!vs.some((v) => secs.includes(v)), "AES trends: a link to #variable can't be mistaken for a section");
+    for (const v of vs) { const m = L.aesMode(v, get(v)); ok(m && m.lines.every((l) => l.name && !/undefined|…/.test(l.name + (l.abbr || ""))), `AES trends: ${v}'s answers are named in full`); }
+    for (const c of L.LEADS) for (const m of c.modes) for (const q of m.qs) ok(vs.includes(q.v), `AES trends: ${q.v} can be searched for too`);
+    const st = aes.match(/<div class="st">(.*?)<\/div>/s)[1], links = [...st.matchAll(/<a href="#([a-z]+)">/g)].map((m) => m[1]);
+    ok(links.length === 6 && links.every((id) => secs.includes(id)), "AES trends: six figures on the opening screen, each opening its chart");
+    ok(!plain(aes.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")).includes("How to Vote card"), "AES trends: the codebook's vote-card capitals are absent from the copy");
   }
-  /* what the figures become: lines, the answer that moved furthest, the sentence */
+  /* what the figures become: shares, intervals, the elections that can be compared, the claims */
   {
-    const { aesSeries, aesBest, aesFinding, aesLabel, aesQuestion } = await import("./dawn/aes-lib.mjs");
-    const Q = { label: "Q", codes: [1, 2, 3], names: ["Yes", "No", "Late"], waves: {
-      1990: { all: { n: 100, d: [60, 40, 0] } }, 1993: { all: { n: 100, d: [50, 47, 3] } }, 1996: { all: { n: 100, d: [40, 55, 5] } } } };
-    const V = aesSeries(Q, "all", 0);
-    eq(V.lines.find((l) => l.name === "Late").pts.length, 2, "AES lines: an exact 0% (an answer not offered) is left out, not drawn as a collapse");
-    ok(V.trimmed, "AES lines: and the page can say so");
-    eq(aesBest(V).name, "Yes", "AES lines: a tie in movement goes to the answer listed first");
-    eq(aesFinding(Q, V, "all", 0), "Q: “Yes” 60% in 1990, 40% in 1996.", "AES finding: only the two ends");
-    eq(aesLabel("Statement describes [ALP LEADER] - Honest"), "Statement describes the Labor leader: Honest", "AES labels: the codebook's placeholders are named");
-    for (const [before, after] of [
-      ["Importance of Industrial Relations", "Importance of industrial relations"],
-      ["Importance of Health and Medicare", "Importance of health and Medicare"],
-      ["Importance of Management of the economy", "Importance of management of the economy"],
-      ["Party closest to own view on Government debt", "Party closest to own view on government debt"],
-      ["Party closest to own view on Superannuation", "Party closest to own view on superannuation"],
-    ]) eq(aesLabel(before), after, `AES labels: descriptor, not sentence-initial capitals, comes down in ${after}`);
-    eq(aesLabel("Importance of GST"), "Importance of GST", "AES labels: acronyms and proper nouns stay intact");
-    const voteQ = aesQuestion({ label: "Follow How to Vote card for H of R", names: ["Followed a How to Vote card"] });
-    eq(voteQ.label, "Follow how-to-vote card for the House of Representatives", "AES questions: the how-to-vote label is hyphenated");
-    eq(voteQ.names[0], "Followed a how-to-vote card", "AES answers: the same wording applies to the quoted answer");
+    const L = await import("./dawn/aes-lib.mjs");
+    const Q = (waves, names = ["Strongly agree", "Agree", "Neither agree nor disagree", "Disagree", "Strongly disagree"]) => ({ label: "Q", kind: "cat", codes: names.map((n, i) => i + 1), names, waves });
+    const all = (n, d) => ({ all: { n, d } });
+    const D = Q({ 1990: all(1000, [20, 20, 0, 30, 30]), 1993: all(1000, [20, 30, 20, 20, 10]), 1996: all(1000, [30, 30, 20, 10, 10]) }), m = L.aesMode("x", D), get = () => D;
+    eq(L.wavesOf(m, m.lines[0], get).join(), "1993,1996", "AES lines: an election that offered no middle answer is left out");
+    const s = L.lineAt(m, m.lines[0], 1996, "all", get, {});
+    ok(Math.abs(s.y - 60) < 1e-9 && s.lo > 56.8 && s.lo < 57 && s.hi > 62.9 && s.hi < 63.1, "AES lines: a share with its 95% interval");
+    const w = L.lineAt(m, m.lines[0], 1996, "all", get, { 1996: { all: 2 } });
+    ok(w.hi - w.lo > (s.hi - s.lo) * 1.39, "AES lines: unequal weights widen the interval");
+    eq(L.aesFinding(m, "all", 0, get, {}), "“Agree”: 50% in 1993, 60% in 1996.", "AES finding: a significant change is just its two ends");
+    const B = Q({ 1993: all(300, [20, 20, 20, 20, 20]), 1996: { ...all(1800, [25, 25, 20, 15, 15]), "gender:Men": { n: 900, d: [20, 20, 20, 20, 20] }, "gender:Women": { n: 900, d: [30, 30, 20, 10, 10] } } }), bm = L.aesMode("x", B);
+    eq(L.aesFinding(bm, "gender", 0, () => B, {}), "“Agree” in 1996: women 60%, men 40%.", "AES finding: the group with most, then the group with least");
+    const F = Q({ 1993: all(300, [25, 25, 20, 20, 10]), 1996: all(300, [26, 26, 20, 18, 10]) }), fm = L.aesMode("x", F);
+    ok(L.aesFinding(fm, "all", 0, () => F, {}).endsWith(", not a significant change."), "AES finding: one that isn't says so");
+    const T = Q({ 2010: all(800, [0, 100]), 2016: all(800, [60, 40]), 2019: all(800, [70, 30]) }, ["Not selected", "Selected"]); T.codes = [0, 1];
+    const tm = L.aesMode("x", T); eq(tm.lines.map((l) => l.name).join() + L.wavesOf(tm, tm.lines[0], () => T).join(), "Yes2016,2019", "AES lines: a year that recorded only those who ticked is left out, and the No is not drawn");
+    ok(Math.abs(L.aesCrit(1) - 1.96) < 0.001 && Math.abs(L.aesCrit(6) - 2.638) < 0.001, "AES tests: the bar for one comparison, and for the widest of six");
+    eq(L.aesHeadHtml("a how-to-vote card <b"), 'a <span style="white-space:nowrap">how-to-vote</span> card &lt;b', "AES headings: how-to-vote stays on one line");
   }
   const titles = {
     "": "auspol tracker – Australian federal election polling",
@@ -2763,7 +2775,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const inc = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "aes-all", "imginc.json"), "utf8")), fixes = fs.readFileSync(path.join(HERE, "analysis", "aes-all", "extract-all.py"), "utf8");
     assert.deepEqual(inc.names, ["Increased a lot", "Increased a little", "Remain about the same", "Reduced a little", "Reduced a lot"], "aes-trends: the immigration numbers question carries its own answers"); n++;
     ok([inc.label, ...inc.names, ...inc.short].every((s) => fixes.includes(JSON.stringify(s))), "aes-trends: and the extractor writes the same ones");
-    { const { aesSeries } = await import("./dawn/aes-lib.mjs"); eq(new Set(aesSeries(inc, "all", 0).lines.map((l) => l.abbr)).size, 5, "aes-trends: on a phone its five answers have five different names"); }
+    { const { aesMode } = await import("./dawn/aes-lib.mjs"); eq(new Set(aesMode("imginc", inc).qs[0].abbr).size, 5, "aes-trends: on a phone its five answers have five different names"); }
     ok(aes.every((r) => r.key === (+r.label < 2019 ? "aes-paper" : "aes-online")), "immigration: the Election Study's paper-first and online-first waves are separate methods");
     ok(Math.floor(im.trend[0].x) === 1990 && im.sources.aes.startsWith("https://australianelectionstudy.org/"), "immigration: the line starts with the 1990 election, its source named");
     const jsx = fs.readFileSync(path.join(HERE, "shared", "rd-public-opinion.jsx"), "utf8");

@@ -175,7 +175,7 @@ try {
         assert.equal(await page.$eval("#questions-direction", el => el.open), false, "Mood's question guide closes normally");
       }
       if (route === "/aes-trends/") {
-        const link = await displayedLink(page, "#vote-src");
+        const link = await displayedLink(page, "#democracy-src");
         assert.equal(link.text, "Australian Election Study", `AES's source link survives shortening: ${JSON.stringify(link)}`);
       }
       if (route === "/economy/" && width === 1280) {

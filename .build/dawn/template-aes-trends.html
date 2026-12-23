@@ -11,10 +11,11 @@
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
 <style>
 /*{{SHARED:css}}*/
-/* the AES trends' own colours for answers that are not parties, steady across the page */
-:root{--a1:var(--ink);--a2:#7e52a8;--a3:#10998d;--a4:#b27a12;--a5:#4f7fb8;--a6:#b0587a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0}}
-:root[data-theme=dark]{--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0}
+/* the page's own colours for answers and groups that are not parties, steady from chart to chart:
+   --s1 and --s2 are a question's two sides */
+:root{--a1:var(--ink);--a2:#7e52a8;--a3:#10998d;--a4:#b27a12;--a5:#4f7fb8;--a6:#b0587a;--s1:#0c8a7f;--s2:#7e52a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0;--s1:#3fd0c4;--s2:#b99be0}}
+:root[data-theme=dark]{--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0;--s1:#3fd0c4;--s2:#b99be0}
 /* the opening screen's figures, as the economy page sets its own */
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.6vh,28px) 14px;margin-top:clamp(14px,3vh,30px)}
 .st a{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none;border-top:1px solid rgb(238 238 255/.35);padding-top:8px}
@@ -26,10 +27,21 @@
 @media(max-width:720px) and (max-height:600px){.at-hero .now-d{display:none}.st{gap:7px 12px;margin-top:8px}}
 .at .at-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .at .at-ctl .pick[hidden]{display:none}
-.at .at-ctl .fd-trigger{max-width:min(100%,34rem)}
-@media(max-width:560px){.at .at-ctl .pick{max-width:100%}.at .at-ctl .fd-text{max-width:78vw}}
+.at .at-ctl .fd-trigger{max-width:min(100%,24rem)}
 .at .src a{color:inherit}
-</style>
+.rst{font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rst[hidden]{display:none}
+/* the last chart's question box: type, and the questions that match hang below it by topic */
+.aq{position:relative;flex:0 1 25rem;min-width:min(100%,15rem)}
+.aq input{width:100%;height:36px;padding:0 12px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);font:400 16px/1.2 var(--sans);-webkit-appearance:none;appearance:none}
+.aq input::placeholder{color:var(--mute);opacity:1}
+.aq input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.votes .aq .aq-pop{width:100%;max-width:none;max-height:min(46vh,380px);overscroll-behavior:contain;gap:1px}
+.votes .aq .fd-opt{text-wrap:pretty}
+.aq .fd-opt.on{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.aq-none{padding:8px 12px;color:var(--mute)}
+@media(min-width:900px){.aq input{font-size:14.5px}}
+@media(max-width:560px){.at .at-ctl .pick{max-width:100%}.at .at-ctl .fd-text{max-width:78vw}.at .seg button{padding:0 10px;font-size:13px}.aq{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -81,7 +93,7 @@
   <div class="now" id="now">
     <h1 class="sr">auspol tracker: how Australian voters’ answers have changed, from the Australian Election Study</h1>
     <h2>AES trends</h2>
-    <p class="now-d">How voters have answered the Australian Election Study at each federal election since {{aesFirst}}, across {{aesCount}} questions.</p>
+    <p class="now-d">How voters have answered the Australian Election Study at each federal election since {{aesFirst}}: ten charts, then any of {{aesCount}} questions.</p>
     <div class="st">{{stats}}</div>
   </div>
 </section>
@@ -116,82 +128,186 @@ const POLLS_HREF='../polls/';
 /*{{SHARED:events}}*/
 
 /* ---------- what the figures are and say (shared with the build) ---------- */
+{
 {{aesLib}}
 
-/* ---------- one chart for each topic ---------- */
-const AESX=w=>isoX(DATA.dates[w]);
-const f0=v=>Math.round(v)+'%';
-const cache={};
-const loadQ=v=>cache[v]||(cache[v]=fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(aesQuestion));
-const charts=[];
-function topic(t){
-  const sec=$('#'+t.id),qs=$('#'+t.id+'-q'),cs=$('#'+t.id+'-cut'),as=$('#'+t.id+'-ans'),fig=$('#'+t.id+'-fig'),svg=$('#'+t.id+'-svg');
-  const st={v:qs.value,cut:'all',ans:0,D:null,V:null,sig:''};
-  const opts=(sel,items,value)=>{sel.innerHTML=items.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('');sel.value=value;sel.dispatchEvent(new Event('input'))};
-  const mq=filterSelect({select:qs,label:'Question'}),mc=filterSelect({select:cs,label:'Compare'}),ma=filterSelect({select:as,label:'Answer'});
-  qs.addEventListener('input',()=>mq.refresh());cs.addEventListener('input',()=>mc.refresh());as.addEventListener('input',()=>ma.refresh());
-  function scene(){
-    const V=st.V,S={x0:0,x1:1,ys:10,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],events:[],fmt:f0};
-    const xs=V.ws.map(AESX);S.x0=xs[0];S.x1=xs[xs.length-1];
-    let top=0;V.lines.forEach(l=>l.pts.forEach(p=>{if(p.y>top)top=p.y}));
-    S.ys=top>60?20:top>30?10:top>12?5:2;S.y1=Math.ceil((top+.5)/S.ys)*S.ys;
-    V.lines.forEach(l=>{
-      /* a line breaks where a wave is missing for it */
-      const runs=[];let run=[],pj=-9;
-      l.pts.forEach(p=>{const j=V.ws.indexOf(p.w);if(run.length&&j!==pj+1){runs.push(run);run=[]}run.push({x:AESX(p.w),y:p.y});pj=j});
-      runs.push(run);runs.filter(r=>r.length>1).forEach(r=>S.lines.push({color:l.color,pts:r,w:2.25}));
-      const pts=l.pts.map(p=>({x:AESX(p.w),y:p.y}));
-      l.pts.forEach(p=>S.dots.push({x:AESX(p.w),y:p.y,color:l.color,r:3,poll:{who:l.name,when:p.w+' election',n:'n = '+p.n.toLocaleString('en-AU')},txt:f0(p.y)}));
-      const e=pts[pts.length-1];S.ends.push({name:l.short,abbr:l.abbr,color:l.color,y:e.y,v:e.y});
-    });
+/* ---------- the charts ---------- */
+const AESX=w=>isoX(DATA.dates[w]),DEFF=DATA.deff,LAST=2025;
+const cache={},files={};
+const pull=v=>fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+/* a dropped connection is tried once more before the chart says so */
+const loadQ=v=>files[v]||(files[v]=pull(v).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>pull(v))).then(D=>cache[v]=D).catch(e=>{delete files[v];throw e}));
+const get=v=>cache[v];
+/* one comparison for the whole page: SHARED, until it is set, leaves each chart on its own */
+let SHARED=null;const secs=[];
+/* consecutive elections under one leader */
+const stints=(m,ws)=>{const o=[];ws.forEach(w=>{const l=o[o.length-1];if(l&&l.n===m[w])l.ws.push(w);else o.push({n:m[w],ws:[w]})});return o};
+/* the leaders' names in one row over the plot, two where they crowd */
+function nameRow(list,L,color){
+  const {x,ML,MR,MT,W}=L,fs=W<560?11:12.5,e=[-1e9,-1e9];
+  return list.map(g=>{const cx=(x(AESX(g.ws[0]))+x(AESX(g.ws[g.ws.length-1])))/2,w=tw(g.n,'600 '+fs+'px'),l=Math.max(ML-6,Math.min(W-MR-w+6,cx-w/2)),r=l>e[0]+5?0:1;e[r]=l+w;
+    return `<text x="${P1(l)}" y="${MT-7-r*14}" class="gv" style="fill:${color};font-size:${fs}px;font-weight:600">${g.n}</text>`}).join('')}
+/* each leader's name once a stint, by its line and clear of every dot, line and other name */
+function lineNames(runs,L,last){
+  const {x,y,W,ML,MR,MT,PH}=L,fs=W<560?11:12.5,box=[],pts=[];let s='';
+  runs.forEach(r=>r.run.forEach((p,i)=>{const n=r.run[i+1];for(let k=0;k<(n?8:1);k++)pts.push([x(p.x+(n?(n.x-p.x)*k/8:0)),y(p.y+(n?(n.y-p.y)*k/8:0))]);if(!n)pts.push([x(p.x),y(p.lo)],[x(p.x),y(p.hi)])}));
+  runs.filter(r=>r.run[r.run.length-1].w!==last).sort((a,b)=>a.run.length-b.run.length).forEach(r=>{
+    const nm=r.s.lead[r.run[0].w],w=tw(nm,'600 '+fs+'px');let best=null;
+    r.run.forEach((p,j)=>{for(const dy of [-12,20,-26,34,-40,48])for(const dx of [0,-w*.3,w*.3,-w*.5,w*.5]){
+      const cx=Math.max(ML+w/2+2,Math.min(W-MR-w/2-2,x(p.x)+dx)),cy=y(p.y)+dy;if(cy<MT+12||cy>MT+PH-4)continue;
+      if(box.some(b=>Math.abs(b.cx-cx)<(b.w+w)/2+4&&Math.abs(b.cy-cy)<fs+1))continue;
+      const hit=pts.filter(([a,b])=>a>cx-w/2-3&&a<cx+w/2+3&&b>cy-fs-1&&b<cy+5).length,cost=hit*40+Math.abs(dy+4)+Math.abs(dx)*.4+j*.1;
+      if(!best||cost<best.cost)best={cx,cy,cost,w}}});
+    if(best){box.push(best);s+=`<text x="${P1(best.cx)}" y="${P1(best.cy)}" text-anchor="middle" class="gv" style="fill:${r.s.color};font-size:${fs}px;font-weight:600">${nm}</text>`}});
+  return s}
+
+/* c: {id, own, modes, link}. The explorer's one mode is set by the question chosen (load) */
+function section(c){
+  const id=c.id,E=s=>$('#'+id+'-'+s),ex=id==='explore',st={mode:0,view:'sum',line:-1,grp:null},fig=E('fig'),svg=E('svg');
+  const m=()=>c.modes[st.mode],want=()=>SHARED||c.own;
+  /* a question never put to these groups shows everyone */
+  const cut=()=>hasCut(m(),want(),get)?want():'all';
+  const menu=(k,label)=>{const s=E(k);return s&&s.tagName==='SELECT'?{s,m:filterSelect({select:s,label})}:null};
+  const fill=(o,items,v)=>{o.s.innerHTML=items.map(i=>`<option value="${esc(i[0])}">${esc(i[1])}</option>`).join('');o.s.value=v;o.m.refresh()};
+  const mc=menu('cut','Compare all charts'),ml=menu('line','Answer shown'),mg=menu('grp','Voters shown'),mm=menu('mode',c.modeLabel);
+  const hide=(o,h)=>{o.s.closest('.pick').hidden=h};
+  const radio=(box,items,on,go)=>{box.hidden=false;box.innerHTML=items.map((t,i)=>`<button type="button" role="radio" aria-checked="${i===on}" tabindex="${i===on?0:-1}">${esc(t)}</button>`).join('');
+    const bs=$$('button',box);bs.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const d=/Right|Down/.test(e.key)?1:/Left|Up/.test(e.key)?-1:0;if(!d)return;e.preventDefault();go((i+d+bs.length)%bs.length);$$('button',box)[(i+d+bs.length)%bs.length].focus()}})};
+  const picks=()=>m().lines.map((l,i)=>l.pick?i:-1).filter(i=>i>=0);
+  const at=(l,w,key)=>lineAt(m(),l,w,key,get,DEFF),fmt=v=>f1(v);
+
+  /* what a view draws: [{name, abbr, color, thin, lead, pts}], a point for each of the chart's elections or null */
+  function series(){
+    const c0=cut(),M=m(),ws=modeWaves(M,get),l0=M.lines[st.line],one=(l,key,o)=>{const own=new Set(wavesOf(M,l,get));return {...o,pts:ws.map(w=>{const r=own.has(w)&&at(l,w,key);return r?{w,x:AESX(w),...r}:null})}};
+    const ser=c0==='all'?M.lines.map(l=>one(l,'all',{name:l.name,abbr:l.abbr||l.name,color:l.color,thin:l.thin,lead:l.lead})):cutOf(c0).g.map(g=>one(l0,g[0],{name:g[1],abbr:g[4]||g[1],color:g[2]}));
+    return {ws:ws.filter(w=>ser.some(s=>s.pts[ws.indexOf(w)])),ser:ser.filter(s=>s.pts.some(Boolean)).map(s=>({...s,pts:s.pts.filter((p,i)=>ser.some(t=>t.pts[i]))}))};
+  }
+  function scene(narrow){
+    const c0=cut(),M=m(),S={ys:20,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],events:[],fmt};
+    if(st.view==='all')return stack(S,narrow);
+    const {ws,ser}=series(),last=ws[ws.length-1],unit=M.mean?'':'%';S.x0=AESX(ws[0]);S.x1=AESX(last);
+    let top=0,bottom=100;ser.forEach(s=>s.pts.forEach(p=>{if(p){top=Math.max(top,p.n<HOLLOW?p.y:p.hi);bottom=Math.min(bottom,p.n<HOLLOW?p.y:p.lo)}}));
+    if(M.mean){S.ys=2;S.y1=Math.min(10,Math.ceil(top/2)*2);S.y0=Math.floor(bottom/2)*2;S.tick=v=>String(v)}
+    else{S.ys=top>55?20:top>22?10:top>9?5:2;S.y1=Math.min(100,Math.ceil((top+.3)/S.ys)*S.ys);S.y0=top>55?Math.floor(bottom/20)*20:0;if(S.y0<=20&&S.y1<100)S.y0=0}
+    const bars=[],runs=[],one=c0!=='all'&&M.lines[st.line].lead;
+    ser.forEach(s=>{
+      /* a line stops where an election is missing, a sample is small, or the leader changes */
+      const who=s.lead||one;let run=[];const close=()=>{if(run.length){runs.push({s,run});if(run.length>1){S.bands.push({color:s.color,pts:run});S.lines.push({color:s.color,pts:run,w:s.thin?1.5:2.25})}else bars.push({p:run[0],color:s.color})}run=[]};
+      s.pts.forEach(p=>{
+        if(!p){close();return}
+        if(p.n<HOLLOW){close();S.rings.push({x:p.x,y:p.y,color:s.color,r:3.6});bars.push({p,color:s.color,small:1});return}
+        if(who&&run.length&&who[p.w]!==who[run[0].w])close();
+        run.push(p);S.dots.push({x:p.x,y:p.y,color:s.color,r:3,poll:{who:s.lead?s.lead[p.w]:s.name,when:p.w+' election',n:'95% interval '+f1(p.lo)+'–'+f1(p.hi)+unit+' · n = '+p.n.toLocaleString('en-AU')},txt:f1(p.y)})});
+      close();
+      /* a line that stops short of the last election says when */
+      const e=s.pts.filter(Boolean).pop(),nm=s.lead?s.lead[e.w]:s.name,early=e.w!==last?' ('+e.w+')':'';
+      S.ends.push({name:nm+early,abbr:s.lead?nm:s.abbr,color:s.thin?'var(--ink2)':s.color,y:e.y,v:e.y,dot:!early&&e.n>=HOLLOW})});
     S.ends.sort((a,b)=>b.v-a.v);S.endX=S.x1;
-    V.ws.forEach(w=>S.stops.push({x:AESX(w),label:String(w),sub:'Australian Election Study',items:V.lines.map(l=>{const p=l.pts.find(q=>q.w===w);return p&&{y:p.y,v:p.y,color:l.color,tc:l.color,txt:l.short+' '+f0(p.y)}}).filter(Boolean)}));
-    S.govs=govBlocks(S.x0,S.x1);S.govShade=1;
-    return S;
-  }
-  /* made when its figures arrive: the chart draws as soon as it exists */
+    ws.forEach((w,i)=>{const items=ser.map(s=>{const p=s.pts[i];return p&&{y:p.y,v:p.y,color:s.color,tc:s.thin?'var(--ink2)':s.color,txt:(s.lead?s.lead[w]:s.name)+' '+f1(p.y)}}).filter(Boolean);if(items.length)S.stops.push({x:AESX(w),label:w+' election',items})});
+    if(one)S.head=narrow?26:8;S.govs=govBlocks(S.x0,S.x1);S.govShade=1;if(id==='leaders')S.govs.forEach(g=>{g.pms=['']});
+    S.extra=L=>bars.map(({p,color,small})=>`<line x1="${P1(L.x(p.x))}" x2="${P1(L.x(p.x))}" y1="${P1(L.y(Math.min(S.y1,p.hi)))}" y2="${P1(L.y(Math.max(S.y0,p.lo)))}" style="stroke:${color}" stroke-width="1.5" stroke-opacity="${small?.45:.7}"/>`+(small?'':`<circle cx="${P1(L.x(p.x))}" cy="${P1(L.y(p.y))}" r="4" style="fill:${color}"/>`)).join('')
+      +(one?nameRow(stints(one,ws),L,M.lines[st.line].color):ser.some(s=>s.lead)?lineNames(runs,L,last):'');
+    return S}
+
+  /* every answer: a column an election, side one from the foot and side two from the top, so each reads off an edge */
+  function stack(S,narrow){
+    const M=m(),l=M.lines[st.line],q=M.qs[l.q],D=get(q.v),g=cut()==='all'?'all':st.grp,lead=l.lead,ord=aesStack(q);
+    const rows=aesWaves(D,q).map(w=>{const n=aesShare(D,w,g,q.base,q.base,DEFF);return n&&{w,n:n.n,v:ord.map(o=>aesShare(D,w,g,[o.k],q.base,DEFF).y)}}).filter(Boolean);
+    if(!rows.length)return {...S,x0:AESX(1987),x1:AESX(LAST)};
+    S.x0=AESX(rows[0].w);S.x1=AESX(rows[rows.length-1].w);const pad=(S.x1-S.x0)*.03||.5;
+    if(lead)S.head=narrow?26:8;S.x0-=pad;S.x1+=pad;S.ys=25;S.endX=S.x1;
+    rows.forEach(o=>{let a=0;o.s=o.v.map(v=>{const t={lo:a,hi:a+v,v};a+=v;return t});
+      S.stops.push({x:AESX(o.w),label:o.w+' election'+(lead?', '+lead[o.w]:''),sub:'n = '+o.n.toLocaleString('en-AU'),items:o.s.map((p,k)=>({y:(p.lo+p.hi)/2,v:p.v,color:ord[k].c,tc:'var(--ink)',txt:q.names[k]+' '+f1(p.v)}))})});
+    /* an answer nobody could give at the last election has no place beside it */
+    rows[rows.length-1].s.forEach((p,k)=>p.v>0&&S.ends.push({name:q.names[k],abbr:q.abbr[k],color:ord[k].t,y:(p.lo+p.hi)/2,v:p.v,dot:false}));
+    S.extra=L=>{const {x,y}=L,xs=rows.map(o=>x(AESX(o.w)));let gap=1e9;xs.forEach((v,i)=>{if(i)gap=Math.min(gap,v-xs[i-1])});const bw=Math.min(46,gap*.74);
+      return rows.map((o,i)=>o.s.map((p,k)=>{const h=y(p.lo)-y(p.hi);
+        return `<rect x="${P1(xs[i]-bw/2)}" y="${P1(y(p.hi)+.5)}" width="${P1(bw)}" height="${P1(Math.max(0,h-1))}" style="fill:${ord[k].c}"/>`
+          +(bw>=24&&h>=17?`<text x="${P1(xs[i])}" y="${P1((y(p.lo)+y(p.hi))/2)}" dy=".35em" text-anchor="middle" style="font-size:12px;font-weight:500;stroke:none;fill:${ord[k].full?'var(--bg)':'var(--ink)'}">${Math.round(p.v)}</text>`:'')}).join('')).join('')
+        +(lead?nameRow(stints(lead,rows.map(o=>o.w)),L,'var(--ink2)'):'')};
+    return S}
+
   let ch=null;
-  const make=()=>{ch=chart({fig,svg,scene,words:()=>({head:st.D.label,sub:'Australian Election Study'}),use:()=>{WIN={kind:'all'};HIST.terms[0].a=(st.V&&st.V.ws.length?AESX(st.V.ws[0]):ELX)-.01}});charts.push(ch)};
   function show(){
-    const D=st.D,avail=CUTS.filter(c=>aesHasCut(D,c)),sig=avail.map(c=>c.id).join();
-    if(!avail.some(c=>c.id===st.cut))st.cut='all';
-    if(sig!==st.sig){st.sig=sig;opts(cs,avail.map(c=>[c.id,c.label]),st.cut)}else{cs.value=st.cut;cs.dispatchEvent(new Event('input'))}
-    as.closest('.pick').hidden=st.cut==='all';
-    if(st.ans>=D.codes.length)st.ans=0;
-    opts(as,D.names.map((n,i)=>[String(i),n||'Answer '+D.codes[i]]),String(st.ans));
-    st.V=aesSeries(D,st.cut,st.ans);
-    $('#'+t.id+'-dek').textContent=aesFinding(D,st.V,st.cut,st.ans);
-    const ws=st.V.ws;
-    $('#'+t.id+'-src').innerHTML=(ws.length?'Asked at '+ws.length+' federal elections, '+ws[0]+' to '+ws[ws.length-1]+'. ':'')
-      +(st.cut==='all'?'Each line is the share of voters giving that answer'+(D.codes.length>6?' (the six most chosen)':'')+'. ':'Each line is the share of that group giving the answer shown. ')
-      +(st.cut==='vote'?'Vote is the House first preference reported at that election. ':'')
-      +(st.V.trimmed?'A line breaks where an election’s survey did not offer or code that answer. ':'')
-      +(st.V.ticked.length?'In '+st.V.ticked.join(' and ')+' only those who ticked an answer were recorded, so '+(st.V.ticked.length>1?'those elections are':'that election is')+' left out. ':'')
-      +'Shares are of valid answers, weighted; a point rests on at least 30 respondents. Source: <a href="https://ada.edu.au/australian-election-study/">Australian Election Study</a>, integrated file 1967–2025.';
-    const lines=st.V.lines;
-    $('#'+t.id+'-table').innerHTML='<caption>'+esc(D.label)+', percent of valid answers</caption><tr><th>Election</th>'+lines.map(l=>'<th>'+esc(l.name)+'</th>').join('')+'</tr>'+ws.map(w=>'<tr><td>'+w+'</td>'+lines.map(l=>{const p=l.pts.find(q=>q.w===w);return '<td>'+(p?p.y.toFixed(1):'')+'</td>'}).join('')+'</tr>').join('');
-    svg.setAttribute('aria-label',D.label+'. '+aesFinding(D,st.V,st.cut,st.ans)+' Use the left and right arrow keys to read each election.');
-    if(!ch)make();else{ch.clear();ch.draw()}
+    const M=m(),c0=cut(),set=cutOf(c0),g=set.g,ps=picks(),/* with two answers, one line already says both */
+      flat=!!(M.flat||M.mean||M.qs.every(q=>q.base.length<3));
+    if(!ps.includes(st.line))st.line=ps[0];if(flat)st.view='sum';
+    const all=st.view==='all',l=M.lines[st.line],q=M.qs[l.q];
+    mc.s.value=want();mc.m.refresh();
+    if(mm)fill(mm,c.modes.map((o,i)=>[String(i),o.label]),String(st.mode));else if(E('mode'))radio(E('mode'),c.modes.map(o=>o.label),st.mode,i=>{st.mode=i;st.line=-1;st.view='sum';go()});
+    if(g){if(!g.some(o=>o[0]===st.grp))st.grp=g[0][0];fill(mg,g.map(o=>[o[0],o[3]]),st.grp)}
+    hide(mg,!(all&&g));
+    /* a comparison of groups draws one line at a time, and every answer one question at a time: which, where there is a choice */
+    const need=ps.length>1&&(all?M.qs.length>1:!!g),opts=ps.map(i=>[String(i),M.lines[i].name]);
+    E('side').hidden=true;hide(ml,true);
+    if(need){if(ps.length<3)radio(E('side'),opts.map(o=>o[1]),ps.indexOf(st.line),i=>{st.line=ps[i];show()});else{fill(ml,opts,String(st.line));hide(ml,false)}}
+    if(flat)E('view').hidden=true;else radio(E('view'),['Combined','All answers'],all?1:0,i=>{st.view=i?'all':'sum';show()});
+    E('reset').hidden=!SHARED;
+    E('h').innerHTML=aesHeadHtml(ex?c.title:aesHead(id,M,c0,st.line,get,DEFF,all));
+    E('dek').textContent=ex?(M.mean?M.dek+'. ':'')+aesFinding(M,c0,st.line,get,DEFF):aesDek(id,M,c0,st.line,all,get,DEFF);
+    const {ws,ser}=series(),small=!all&&ser.some(s=>s.pts.some(p=>p&&p.n<HOLLOW));
+    E('src').innerHTML=(all?'':'Bands are 95% intervals. ')+(small?'A hollow dot rests on fewer than 100 respondents. ':'')
+      +(want()!==c0?'This question has no figures '+cutOf(want()).label.toLowerCase()+'. ':'')
+      +(ex&&M.six?'Shown are the six most common answers. ':'')+(ex&&M.dk?'“Don’t know” is left out. ':'')+(ex&&ASIDE[q.v]?esc(ASIDE[q.v])+' ':'')
+      +(M.note?esc(M.note)+' ':'')+'Source: <a href="https://ada.edu.au/australian-election-study/">Australian Election Study</a>, '+ws[0]+'–'+ws[ws.length-1]+'.'
+      +(c.link?' See also <a href="'+esc(c.link[1])+'">'+esc(c.link[0][0].toLowerCase()+c.link[0].slice(1))+'</a>.':'');
+    E('table').innerHTML='<caption>'+esc(E('h').textContent)+'</caption><tr><th>Election</th>'+ser.map(s=>'<th>'+esc(s.name)+'</th>').join('')+'</tr>'+ws.map((w,i)=>'<tr><td>'+w+'</td>'+ser.map(s=>'<td>'+(s.pts[i]?f1(s.pts[i].y):'')+'</td>').join('')+'</tr>').join('');
+    svg.setAttribute('aria-label',E('h').textContent+'. Use the left and right arrow keys to read each election.');
+    if(ch){ch.clear();ch.draw()}
+    else ch=chart({fig,svg,scene,/* only what the menus over it don't already say */
+      words:()=>({head:cut()==='vote'&&st.view!=='all'?'By House first preference at each election':''}),use:()=>{WIN={kind:'all'};HIST.terms[0].a=AESX(modeWaves(m(),get)[0]||1987)-.01}});
   }
-  function pick(v,keep){
-    st.v=v;
-    return loadQ(v).then(D=>{if(st.v!==v)return;st.D=D;if(!keep)st.ans=aesBest(aesSeries(D,'all',0)).i;show()})
-      .catch(e=>{$('#'+t.id+'-src').textContent='That question didn’t load ('+(e&&e.message||e)+'). Try again in a moment.'});
-  }
-  qs.addEventListener('change',()=>{st.cut='all';pick(qs.value)});
-  cs.addEventListener('change',()=>{st.cut=cs.value;if(st.D)show()});
-  as.addEventListener('change',()=>{st.ans=+as.value;if(st.D)show()});
+  /* the figures a mode needs, then the chart */
+  let turn=0;
+  function go(){const t=++turn;return Promise.all(m().qs.map(q=>loadQ(q.v))).then(()=>{if(t===turn)show()}).catch(e=>{if(t===turn)E('src').textContent='These figures didn’t load ('+(e&&e.message||e)+'). Reload the page to try again.'})}
+  mc.s.addEventListener('change',()=>{SHARED=mc.s.value;secs.forEach(s=>s.again())});
+  ml.s.addEventListener('change',()=>{st.line=+ml.s.value;show()});
+  mg.s.addEventListener('change',()=>{st.grp=mg.s.value;show()});
+  if(mm)mm.s.addEventListener('change',()=>{st.mode=+mm.s.value;go()});
+  E('reset').onclick=()=>{SHARED=null;secs.forEach(s=>s.again())};
   /* a chart reads its figures as it nears the screen */
   let started=false;
-  const go=()=>{if(started)return;started=true;pick(st.v)};
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'150% 0px'});io.observe(sec)}else go();
-  return {go,pick,qs,sec,id:t.id};
+  const start=()=>{if(started)return;started=true;if(ex)c.load(c.v);else go()};
+  const T={id,start,again:()=>{if(ch)show()},
+    /* the explorer's question */
+    set(v,title){const t=++turn;started=true;return loadQ(v).then(D=>{if(t!==turn)return;const M=aesMode(v,D);if(!M)return;c.modes=[M];c.title=title;st.mode=0;st.line=-1;st.view='sum';show()}).catch(e=>{if(t===turn)E('src').textContent='That question didn’t load ('+(e&&e.message||e)+'). Try again in a moment.'})}};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'150% 0px'});io.observe($('#'+id))}else start();
+  secs.push(T);return T;
 }
-const tops=DATA.topics.map(topic);
-/* a link to #variable opens that question's chart */
-{const h=decodeURIComponent((location.hash||'').slice(1));
- for(const T of tops){const o=[...T.qs.options].find(o=>o.value===h);if(o){T.qs.value=h;T.qs.dispatchEvent(new Event('input'));T.go();T.pick(h);requestAnimationFrame(()=>T.sec.scrollIntoView());break}}}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>charts.forEach(c=>c.draw()));
+LEADS.forEach(section);
+
+/* ---------- any question: a box to search them all ---------- */
+{
+  const key=s=>s.toLowerCase().replace(/[’']/g,'');
+  const QS=DATA.topics.flatMap(t=>t.qs.map(([v,title])=>({v,title,topic:t.label,own:key(title),hay:key(title+' '+t.label)}))),of=v=>QS.find(q=>q.v===v);
+  const box=$('#aq'),inp=$('#aq-in'),pop=$('#aq-pop'),C={id:'explore',own:'all',modes:[],v:DATA.opens};
+  let hits=[],on=-1;
+  C.load=v=>X.set(v,of(v).title);
+  const X=section(C);
+  const mark=i=>{on=i;$$('.fd-opt',pop).forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',String(k===i))});const b=$$('.fd-opt',pop)[i];if(b){inp.setAttribute('aria-activedescendant',b.id);const r=b.offsetTop;if(r<pop.scrollTop+24)pop.scrollTop=Math.max(0,r-30);else if(r+b.offsetHeight>pop.scrollTop+pop.clientHeight)pop.scrollTop=r+b.offsetHeight-pop.clientHeight+8}else inp.removeAttribute('aria-activedescendant')};
+  const shut=()=>{pop.hidden=true;on=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')};
+  function list(){
+    /* the questions that use the words, then the rest of a topic named by them */
+    const words=key(inp.value).split(/\s+/).filter(Boolean),own=q=>words.every(w=>q.own.includes(w));
+    hits=QS.filter(q=>words.every(w=>q.hay.includes(w)));hits=[...hits.filter(own),...hits.filter(q=>!own(q))];let t='';
+    pop.innerHTML=hits.map((q,i)=>(q.topic!==t?`<div class="fd-group" aria-hidden="true">${esc(t=q.topic)}</div>`:'')+`<button type="button" class="fd-opt" role="option" tabindex="-1" id="aq-${i}" data-i="${i}" aria-selected="false">${esc(q.title)}</button>`).join('')||'<div class="aq-none">No question matches.</div>';
+    pop.hidden=false;pop.scrollTop=0;inp.setAttribute('aria-expanded','true');mark(words.length&&hits.length?0:-1);
+  }
+  const pick=q=>{C.v=q.v;inp.value='';shut();inp.blur();try{history.replaceState(history.state,'','#'+q.v)}catch(e){}X.set(q.v,q.title)};
+  inp.addEventListener('input',list);inp.addEventListener('focus',list);inp.addEventListener('click',()=>{if(pop.hidden)list()});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(pop.hidden)list();if(hits.length)mark((on+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length)}
+    else if(e.key==='Enter'){if(hits[on]){e.preventDefault();pick(hits[on])}}
+    else if(e.key==='Escape'){e.preventDefault();shut()}else if(e.key==='Tab')shut()});
+  pop.addEventListener('mousedown',e=>e.preventDefault());
+  pop.addEventListener('click',e=>{const b=e.target.closest('.fd-opt');if(b)pick(hits[+b.dataset.i])});
+  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!box.contains(e.target))shut()});
+  /* a link to #variable opens that question */
+  const open=()=>{const q=of(decodeURIComponent((location.hash||'').slice(1)));if(q&&q.v!==C.v){C.v=q.v;X.set(q.v,q.title)}if(q)requestAnimationFrame(()=>$('#explore').scrollIntoView())};
+  open();addEventListener('hashchange',open);
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>secs.forEach(s=>s.again()));
+}
 
 /*{{SHARED:nav}}*/
 }

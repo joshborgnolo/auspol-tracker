@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { aesSeries } from "./dawn/aes-lib.mjs";
+import { aesBrief, aesMode, aesMean } from "./dawn/aes-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DIR = path.join(HERE, "..", "data", "aes-all");
 const read = (v) => JSON.parse(fs.readFileSync(path.join(DIR, v + ".json"), "utf8"));
@@ -94,8 +94,8 @@ for (const [v, [label, names]] of Object.entries(RIGHT)) {
   assert.equal(Q.label, label, `${v}: its question`);
   assert.deepEqual(Q.names, names, `${v}: its answers`);
   for (const s of [...(label === inventory[v].label ? [] : [label]), ...names, ...Q.short]) assert.ok(fixes.includes(JSON.stringify(s)), `${v}: the extractor writes "${s}" too`);
-  const abbr = aesSeries(Q, "all", 0).lines.map((l) => l.abbr);
-  assert.ok(new Set(abbr).size === names.length && abbr.every((s) => s.length <= 12), `${v}: on a phone each answer has a name of its own that fits`);
+  const M = aesMode(v, Q), abbr = M.qs[0].abbr || Q.names.map((n) => aesBrief(n)[1]);
+  assert.ok(new Set(abbr).size === names.length && abbr.every((s) => s.length <= 14), `${v}: on a phone each answer has a name of its own that fits`);
 }
 
 /* 2001's leader qualities, which the file has under the wrong leader: the AES's own report
@@ -123,5 +123,22 @@ for (const w of [2013, 2016, 2019]) {
   assert.ok(at("hdlbtrfg", w, "vote:lnp", "Process and resettle offshore") > 50 && at("hdlbtrfg", w, "vote:grn", "Process and resettle offshore") < 15, `${w}: offshore is the Coalition voters'`);
 }
 for (const w of [1993, 1996]) assert.ok(at("worenvp5", w, "vote:alp", "More worried") > at("worenvp5", w, "vote:lnp", "More worried"), `${w}: Labor voters likelier to be more worried`);
+
+/* 0 is an answer where the file gives it a meaning. Dropped, it left the like-dislike scales without everyone
+   who answered 0, and tick boxes without anyone who had not ticked. The AES's own report has the averages:
+   voters' left-right position (its page 86), and feelings about the parties (page 78) */
+const REPORT = {
+  selfidea: { 1996: 5.46, 1998: 5.36, 2001: 5.30, 2004: 5.34, 2007: 5.29, 2010: 5.03, 2013: 5.03, 2016: 4.91, 2019: 4.98, 2022: 5.05, 2025: 4.93 },
+  flalp: { 1993: 5.4, 1996: 5.0, 1998: 5.7, 2001: 5.5, 2004: 5.4, 2007: 5.9, 2010: 5.1, 2013: 4.8, 2016: 4.8, 2019: 5.0, 2022: 5.0, 2025: 5.0 },
+};
+for (const [v, years] of Object.entries(REPORT)) for (const [w, mean] of Object.entries(years)) {
+  const Q = read(v), y = aesMean(Q, w, "all", Q.codes.filter((c) => c <= 10)).y;
+  assert.ok(Math.abs(y - mean) < (v === "selfidea" ? 0.011 : 0.056), `${v} ${w}: the average is the AES's own (${y.toFixed(2)} v ${mean})`);
+}
+for (const [v, m] of Object.entries(inventory)) if (index[v] && index[v].kind === "cat" && m.values["0.0"] && m.values["0.0"] !== "Inadequately Described") assert.ok(read(v).codes.includes(0), `${v}: its 0 ("${m.values["0.0"]}") is one of its answers`);
+/* and the report's "considered voting for another party": 1990 to 2025 */
+for (const [w, share] of Object.entries({ 1990: 30, 1993: 25, 1998: 29, 2007: 23, 2013: 30, 2019: 34, 2022: 36, 2025: 34 })) assert.ok(Math.abs(100 - at("vtch", w, "all", "No") - share) < 0.6, `vtch ${w}: ${share}% thought of voting for another party`);
+/* the party they thought of: Labor is there in 2022 and 2025, and mostly for Coalition, Greens and other voters */
+for (const w of [2022, 2025]) assert.ok(at("vtch", w, "vote:lnp", "Yes - to Australian Labor Party") > 3 && at("vtch", w, "vote:alp", "Yes - to Australian Labor Party") < 1, `vtch ${w}: Labor's code`);
 
 console.log(`AES answers: ${cats.length} questions checked, ${Object.keys(RIGHT).length} corrected ones pinned`);

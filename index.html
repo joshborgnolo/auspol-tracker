@@ -1966,7 +1966,8 @@ function chart(o){
       if(evs.length&&!S.evRich)B.forEach(v=>v.nm='');
       else if(W<600)B.forEach(v=>v.nm='');else if(!evs.length)EVH=22+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r))}
     const GVH=S.evRich&&evs.length&&GV.some(v=>v.nm)?18+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r)):0;
-    const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
+    /* S.head: room a scene asks for over the plot; S.extra: what it draws itself, in the plot's own scales */
+    const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0)+(S.head||0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
     let s='',gvs='';
     GV.forEach(({g,ga,gb,nm,r,cx})=>{const col=`var(--${g.gov==='alp'?'alp':'lnp'})`;
       s+=`<rect x="${P1(ga)}" y="${MT}" width="${P1(gb-ga)}" height="${PH}" style="fill:${col}" fill-opacity=".075"/>`;
@@ -2055,6 +2056,7 @@ function chart(o){
         /* its shorter name, where it has one, when the full one would run over the scale's figures */
         name=S.split.abbr&&!right(S.split.s)&&sx-6-tw(S.split.s,'12px')<ML?S.split.abbr:S.split.s,left=!right(name);
       s+=`<line class="split" x1="${P1(sx)}" x2="${P1(sx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${P1(sx+(left?-6:6))}" y="${MT+12}" text-anchor="${left?'end':'start'}" class="el">${esc(name)}</text>`}
+    if(S.extra)s+=S.extra({x,y,W,H,ML,MR,MT,PH,PW});
     s+=`<g class="ends">${eg}</g><g class="scrub"></g>`;
     svg.innerHTML=s;
     settleOutcomeLabels(svg, Math.round(y(S.y1)) + 18, Math.round(y(S.y0)) - 18);

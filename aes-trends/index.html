@@ -14,13 +14,13 @@
 <!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
 <title>auspol tracker – AES trends</title>
-<meta name="description" content="Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.">
+<meta name="description" content="How Australian voters’ views on democracy, immigration, leaders, tax, and more have changed since 1987, from the Australian Election Study.">
 <link rel="canonical" href="https://auspoltracker.com/aes-trends/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="auspoltracker.com">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="auspol tracker – AES trends">
-<meta property="og:description" content="Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.">
+<meta property="og:description" content="How Australian voters’ views on democracy, immigration, leaders, tax, and more have changed since 1987, from the Australian Election Study.">
 <meta property="og:url" content="https://auspoltracker.com/aes-trends/">
 <meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-17-6446bb8b">
 <meta property="og:image:width" content="1200">
@@ -516,10 +516,11 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .fd-opt:disabled{opacity:.4;cursor:default}
 .fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
-/* the AES trends' own colours for answers that are not parties, steady across the page */
-:root{--a1:var(--ink);--a2:#7e52a8;--a3:#10998d;--a4:#b27a12;--a5:#4f7fb8;--a6:#b0587a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0}}
-:root[data-theme=dark]{--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0}
+/* the page's own colours for answers and groups that are not parties, steady from chart to chart:
+   --s1 and --s2 are a question's two sides */
+:root{--a1:var(--ink);--a2:#7e52a8;--a3:#10998d;--a4:#b27a12;--a5:#4f7fb8;--a6:#b0587a;--s1:#0c8a7f;--s2:#7e52a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0;--s1:#3fd0c4;--s2:#b99be0}}
+:root[data-theme=dark]{--a2:#b99be0;--a3:#3fd0c4;--a4:#e6b44a;--a5:#8fb4e6;--a6:#e58cb0;--s1:#3fd0c4;--s2:#b99be0}
 /* the opening screen's figures, as the economy page sets its own */
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.6vh,28px) 14px;margin-top:clamp(14px,3vh,30px)}
 .st a{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none;border-top:1px solid rgb(238 238 255/.35);padding-top:8px}
@@ -531,10 +532,21 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 @media(max-width:720px) and (max-height:600px){.at-hero .now-d{display:none}.st{gap:7px 12px;margin-top:8px}}
 .at .at-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .at .at-ctl .pick[hidden]{display:none}
-.at .at-ctl .fd-trigger{max-width:min(100%,34rem)}
-@media(max-width:560px){.at .at-ctl .pick{max-width:100%}.at .at-ctl .fd-text{max-width:78vw}}
+.at .at-ctl .fd-trigger{max-width:min(100%,24rem)}
 .at .src a{color:inherit}
-</style>
+.rst{font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rst[hidden]{display:none}
+/* the last chart's question box: type, and the questions that match hang below it by topic */
+.aq{position:relative;flex:0 1 25rem;min-width:min(100%,15rem)}
+.aq input{width:100%;height:36px;padding:0 12px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);font:400 16px/1.2 var(--sans);-webkit-appearance:none;appearance:none}
+.aq input::placeholder{color:var(--mute);opacity:1}
+.aq input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.votes .aq .aq-pop{width:100%;max-width:none;max-height:min(46vh,380px);overscroll-behavior:contain;gap:1px}
+.votes .aq .fd-opt{text-wrap:pretty}
+.aq .fd-opt.on{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.aq-none{padding:8px 12px;color:var(--mute)}
+@media(min-width:900px){.aq input{font-size:14.5px}}
+@media(max-width:560px){.at .at-ctl .pick{max-width:100%}.at .at-ctl .fd-text{max-width:78vw}.at .seg button{padding:0 10px;font-size:13px}.aq{flex-basis:100%}}
 </style>
 <style>
 /* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
@@ -621,163 +633,123 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="now" id="now">
     <h1 class="sr">auspol tracker: how Australian voters’ answers have changed, from the Australian Election Study</h1>
     <h2>AES trends</h2>
-    <p class="now-d">How voters have answered the Australian Election Study at each federal election since 1987, across 395 questions.</p>
-    <div class="st"><a href="#vote"><b>31%</b><span>followed a how-to-vote card</span><small>2025 · 56% in 1996</small></a><a href="#trust"><b>16%</b><span>are very satisfied with how democracy works</span><small>2025 · 31% in 1996</small></a><a href="#issues"><b>72%</b><span>call health and Medicare extremely important</span><small>2025 · 53% in 1987</small></a><a href="#participation"><b>17%</b><span>belong to a trade union or staff association</span><small>2025 · 30% in 1996</small></a><a href="#life"><b>43%</b><span>say they have no religion</span><small>2022 · 13% in 1987</small></a><a href="#foreign"><b>41%</b><span>think China a very likely threat to Australia’s security</span><small>2025 · 19% in 1996</small></a></div>
+    <p class="now-d">How voters have answered the Australian Election Study at each federal election since 1987: ten charts, then any of 367 questions.</p>
+    <div class="st"><a href="#democracy"><b>70%</b><span>are satisfied with democracy</span><small>2025 · 78% in 1996</small></a><a href="#immigration"><b>53%</b><span>want fewer immigrants</span><small>2025 · 63% in 1996</small></a><a href="#abroad"><b>31%</b><span>see the United States as a likely threat</span><small>2025 · 10% in 1996</small></a><a href="#land"><b>45%</b><span>say Indigenous land rights have gone too far</span><small>2025 · 61% in 1996</small></a><a href="#women"><b>40%</b><span>say equal opportunities for women have not gone far enough</span><small>2025 · 20% in 1987</small></a><a href="#cards"><b>31%</b><span>followed a how-to-vote card</span><small>2025 · 56% in 1996</small></a></div>
   </div>
 </section>
 
-<section class="sec" id="vote" data-sec="aes" aria-labelledby="vote-h">
+<section class="sec" id="democracy" data-sec="aes" aria-labelledby="democracy-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="vote-h">How people decided to vote</h2><p class="dek" id="vote-dek">Follow how-to-vote card for the House of Representatives: “Followed a how-to-vote card” 56% in 1996, 31% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="vote-q" aria-label="Question"><option value="vtcomp">Should voting be compulsory</option><option value="vtntcomp">Would vote if not compulsory voting</option><option value="vtage">Favour lowering voting age to 16 or stay at 18</option><option value="prtid">Party identification</option><option value="strprtid">Strength of party identification</option><option value="dcdvote">When decided which way to vote</option><option value="vtearly">Voted in person on election day or casted vote before election day</option><option value="prfhor">Preferences to in House of Representatives</option><option value="vtcrdhor" selected>Follow how-to-vote card for the House of Representatives</option><option value="prevthor">Vote in House of Representatives in previous election</option><option value="vtsen">Vote in Senate</option><option value="prfsnt">Preferences to in Senate</option><option value="pbprfsnt">Party box or own preferences for Senate</option><option value="prevtsnt">Vote in Senate in previous election</option><option value="vtch">Thought of changing vote during campaign</option><option value="prevtsame">Previous vote - always same</option><option value="prevtlib">Previous vote - sometimes Liberal</option><option value="prevtalp">Previous vote - sometimes Labor</option><option value="prevtnat">Previous vote - sometimes National</option><option value="prevtdem">Previous vote - sometimes Democrat</option><option value="prevtgrn">Previous vote - sometimes Greens</option><option value="prevtoth">Previous vote - sometimes others</option><option value="prevtna">Previous vote - not before this election</option><option value="prevtskp">Previous vote - item skipped</option><option value="impvtdcd">Most important in vote decision</option><option value="majbthhs">Better with majority in both houses</option><option value="faptid14">Fathers political preference at R Age 14</option><option value="moptid14">Mothers political preference at R Age 14</option><option value="enrvote">Are you currently enrolled to vote in Australia</option><option value="enrvotpr">Were you enrolled to vote in Australia at the previous federal election</option></select></div><div class="pick"><select id="vote-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="vote-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="vote-fig"><div class="tip" aria-live="polite"></div><svg id="vote-svg" tabindex="0" aria-label="Follow how-to-vote card for the House of Representatives. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="vote-src"></p>
-    <div class="sr"><table id="vote-table"></table></div>
-  </div>
-</section>
-<section class="sec" id="trust" data-sec="aes" aria-labelledby="trust-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes at">
-    <header class="hd"><h2 id="trust-h">Trust and satisfaction with democracy</h2><p class="dek" id="trust-dek">Satisfied with Australian democracy: “Very satisfied” 31% in 1996, 16% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="trust-q" aria-label="Question"><option value="prtcare">Political parties care what people think</option><option value="prtsyswk">Political parties make system work</option><option value="diffprty">Difference between parties</option><option value="prtgdbd">Parties doing good or bad job</option><option value="govperf">Performance of govt in Canberra last 3 yrs</option><option value="stfaudem" selected>Satisfied with Australian democracy</option><option value="govtrust">Government looks after themselves OR can be trusted</option><option value="govintr">Government run by big interests OR for benefit of all</option><option value="tstfedgv">Trust in Federal Government</option><option value="fedptknw">Federal Politicians know what people think</option><option value="pwrdiff">Makes a difference who is in power</option><option value="votediff">Doesnt make a difference who vote for</option><option value="pplplcy">The people instead of politicians should make our most important policy decisions</option><option value="polcorr">Politicians in the government are corrupt</option><option value="polharmd">Politicians make decisions that harm the interests of the ordinary people</option><option value="peopbigc">The ordinary people should have more influence in political decision-making than big companies that only want to make profits</option><option value="gdundpol">Good understanding of political issues</option><option value="gdjbpbo">Could do good job in public office</option><option value="confarmf">The armed forces - How much confidence do you have</option><option value="confleg">The legal system - How much confidence do you have</option><option value="confpres">The press - How much confidence do you have</option><option value="conftv">Television - How much confidence do you have</option><option value="conftrun">Trade unions - How much confidence do you have</option><option value="confpol">Police - How much confidence do you have</option><option value="conffgov">The Federal government in Canberra - How much confidence do you have</option><option value="confppar">Australian political parties - How much confidence do you have</option><option value="conffpar">The Federal parliament - How much confidence do you have</option><option value="confpuse">The public service - How much confidence do you have</option><option value="confmcom">Major Australian companies - How much confidence do you have</option><option value="confbank">Banks and financial institutions - How much confidence do you have</option><option value="confuniv">Universities - How much confidence do you have</option><option value="confpsys">The Australian political system - How much confidence do you have</option><option value="trstppl">Most people can be trusted</option></select></div><div class="pick"><select id="trust-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="trust-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="trust-fig"><div class="tip" aria-live="polite"></div><svg id="trust-svg" tabindex="0" aria-label="Satisfied with Australian democracy. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="trust-src"></p>
-    <div class="sr"><table id="trust-table"></table></div>
-  </div>
-</section>
-<section class="sec" id="issues" data-sec="aes" aria-labelledby="issues-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes at">
-    <header class="hd"><h2 id="issues-h">The issues that matter and who handles them</h2><p class="dek" id="issues-dek">Importance of health and Medicare: “Extremely important” 53% in 1987, 72% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="issues-q" aria-label="Question"><option value="imptax">Importance of taxation</option><option value="impedu">Importance of education issue</option><option value="impunemp">Importance of unemployment issue</option><option value="impiftn">Importance of inflation issue</option><option value="impintrt">Importance of interest rates</option><option value="impgst">Importance of GST</option><option value="impindrlo">Importance of industrial relations</option><option value="imphlth" selected>Importance of health and Medicare</option><option value="impemngt">Importance of management of the economy</option><option value="impgovde">Importance of government debt</option><option value="impgovsp">Importance of government spending</option><option value="impsuper">Importance of superannuation</option><option value="impcostlv">Importance of cost of living</option><option value="prttax">Party closest to own view on taxation</option><option value="prtedu">Party closest to own view on education issue</option><option value="prtunemp">Party closest to own view on unemployment issue</option><option value="prtiftn">Party closest to own view on inflation issue</option><option value="prtintrt">Party closest to own view on interest rates</option><option value="prtgst">Party closest to own view on GST</option><option value="prtindrlo">Party closest to own view on industrial relations</option><option value="prthlth">Party closest to own view on health and Medicare</option><option value="prtemngt">Party closest to own view on management of the economy</option><option value="prtpriv">Party closest to own view on privatisation</option><option value="prtgovde">Party closest to own view on government debt</option><option value="prtsuper">Party closest to own view on superannuation</option><option value="prtcostlv">Party closest to own view on cost of living</option></select></div><div class="pick"><select id="issues-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="issues-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="issues-fig"><div class="tip" aria-live="polite"></div><svg id="issues-svg" tabindex="0" aria-label="Importance of health and Medicare. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="issues-src"></p>
-    <div class="sr"><table id="issues-table"></table></div>
+    <header class="hd"><h2 id="democracy-h">Satisfaction with democracy rose among Labor voters and fell among Coalition voters in 2025</h2><p class="dek" id="democracy-dek">% very or fairly satisfied with the way democracy works in Australia. The winning side’s voters were the more satisfied after 9 of the 11 elections</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="democracy-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="democracy-side" hidden></div><div class="pick" hidden><select id="democracy-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="democracy-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="democracy-view" hidden></div><button type="button" class="rst" id="democracy-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="democracy-fig"><div class="tip" aria-live="polite"></div><svg id="democracy-svg" tabindex="0" aria-label="Satisfaction with democracy rose among Labor voters and fell among Coalition voters in 2025. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="democracy-src"></p>
+    <div class="sr"><table id="democracy-table"></table></div>
   </div>
 </section>
 <section class="sec" id="immigration" data-sec="aes" aria-labelledby="immigration-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="immigration-h">Immigration, asylum and Indigenous Australians</h2><p class="dek" id="immigration-dek">No. of migrants allowed into Australia: “Gone much too far” 29% in 1990, 11% in 2022.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="immigration-q" aria-label="Question"><option value="impimmi">Importance of immigration</option><option value="imprfg">Importance of Refugees and Asylum Seekers</option><option value="prtimmi">Party closest to own view on immigration</option><option value="prtrfg">Party closest to own view on Refugees and Asylum Seekers</option><option value="eqoppmig">Equal opportunities for migrants</option><option value="aborland">Land rights for Indigenous Australians</option><option value="numimmig" selected>No. of migrants allowed into Australia</option><option value="benindig">Government help for Indigenous Australians</option><option value="kpethnid">Migrants keeping their ethnic identity</option><option value="hdlbtrfg">Best way of handling asylum seekers who come by boat</option><option value="btbkrfg">Turn back boats carrying asylum seekers</option><option value="indigrec">Support recognition of Indigenous Australians in the Constitution</option><option value="imginc">Increase or reduce the number of immigrants</option><option value="imgcrm">Immigrants increase crime</option><option value="imgecn">Immigrants good for economy</option><option value="imgjbau">Immigrants take jobs from Australians</option><option value="imgauopn">Immigrants make Aust more open</option><option value="indigsid">Aboriginal or Torres Strait Islander self-identification</option></select></div><div class="pick"><select id="immigration-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="immigration-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="immigration-fig"><div class="tip" aria-live="polite"></div><svg id="immigration-svg" tabindex="0" aria-label="No. of migrants allowed into Australia. Use the left and right arrow keys to read each election."></svg></div>
+    <header class="hd"><h2 id="immigration-h">53% of voters want fewer immigrants, up from 30% in 2022</h2><p class="dek" id="immigration-dek">% wanting the number of immigrants allowed into Australia reduced, kept about the same, or increased</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="immigration-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="immigration-side" hidden></div><div class="pick" hidden><select id="immigration-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="immigration-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="immigration-view" hidden></div><button type="button" class="rst" id="immigration-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="immigration-fig"><div class="tip" aria-live="polite"></div><svg id="immigration-svg" tabindex="0" aria-label="53% of voters want fewer immigrants, up from 30% in 2022. Use the left and right arrow keys to read each election."></svg></div>
     <p class="src" id="immigration-src"></p>
     <div class="sr"><table id="immigration-table"></table></div>
-  </div>
-</section>
-<section class="sec" id="economy" data-sec="aes" aria-labelledby="economy-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes at">
-    <header class="hd"><h2 id="economy-h">The economy and household finances</h2><p class="dek" id="economy-dek">Financial situation of household now to 1 year ago: “A lot worse” 15% in 1987, 20% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="economy-q" aria-label="Question"><option value="fnshhold" selected>Financial situation of household now to 1 year ago</option><option value="gpolhh">Effect of government policies on household situation in one year</option><option value="fnshhf">Financial situation of household in one year</option><option value="fnscnt">Economic situation of country now to 1 year ago</option><option value="gpolcnt">Effect of government policies on country situation</option><option value="fnscntf">Economic situation of country in 1 year</option><option value="gpolcntf">Effect of government policies on country situation in one year</option><option value="sataueco">Satisfaction with present state of Australian economy</option><option value="hhmbue">Worry that household member will be unemployed next 12 months</option><option value="easyjob">How easy to get a job</option><option value="jobpvsf">Job availability better in past or future</option><option value="worintra">How worried about increases in interest rates</option><option value="impsl">Likelihood you will improve your standard of living next 10 years</option><option value="findjobf">Ease of finding another job in next 12 months - You</option><option value="spfnjobf">Ease of finding another job next 12 months - Spouse</option><option value="unemppre">Unemployment since previous Federal election</option><option value="pricepre">Prices since previous Federal election</option><option value="taxespre">Taxes since previous Federal election</option><option value="hlthspre">Standard of health services since previous Federal election</option><option value="educpre">Quality of education since previous Fed election</option><option value="indrepre">Quality of industrial relations since previous Federal election</option><option value="ownslpre">Own standard of living since previous Fed election</option><option value="genslpre">General standard of living since previous Federal election</option><option value="owniprop">Own an investment property</option><option value="smsuper">Do you have a self-managed superannuation fund</option><option value="ownshare">Own shares in Australian Stock Exchange</option></select></div><div class="pick"><select id="economy-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="economy-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="economy-fig"><div class="tip" aria-live="polite"></div><svg id="economy-svg" tabindex="0" aria-label="Financial situation of household now to 1 year ago. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="economy-src"></p>
-    <div class="sr"><table id="economy-table"></table></div>
-  </div>
-</section>
-<section class="sec" id="participation" data-sec="aes" aria-labelledby="participation-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes at">
-    <header class="hd"><h2 id="participation-h">Political participation</h2><p class="dek" id="participation-dek">Belong to a trade union or staff association: “No” 58% in 1987, 83% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="participation-q" aria-label="Question"><option value="polintr">Interest in politics</option><option value="conteml">Contact official via email, in the past five years</option><option value="contmp">Contact official in person or in writing, in the past five years</option><option value="protest">Protest/march, in the past five years</option><option value="wrkothrs">Work with like others, in the past five years</option><option value="signwpet">Signed written petition, in the past five years</option><option value="signepet">Signed electronic petition, in the past five years</option><option value="volwork">Over the last 12 months did you spend any time doing voluntary work through an organisation or group</option><option value="unionmem" selected>Belong to a trade union or staff association</option></select></div><div class="pick"><select id="participation-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="participation-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="participation-fig"><div class="tip" aria-live="polite"></div><svg id="participation-svg" tabindex="0" aria-label="Belong to a trade union or staff association. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="participation-src"></p>
-    <div class="sr"><table id="participation-table"></table></div>
-  </div>
-</section>
-<section class="sec" id="campaign" data-sec="aes" aria-labelledby="campaign-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes at">
-    <header class="hd"><h2 id="campaign-h">The campaign and the media</h2><p class="dek" id="campaign-dek">Followed election news on television: “A good deal” 51% in 1987, 22% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="campaign-q" aria-label="Question"><option value="elcnwsp">Followed election news in the newspapers</option><option value="elctv" selected>Followed election news on television</option><option value="elcrd">Followed election news on the radio</option><option value="elcnet">Followed election news on the internet</option><option value="intrelc">Interest in election campaign</option><option value="dspla">During election: discussed politics with others (Yes/No) - 1993-98</option><option value="dsplb">During election: discussed politics with others (Scale) - 2001 to present</option><option value="dsplnet">During election: discussed politics with others online</option><option value="dsvotea">Talk to people about vote (Yes/No) - 1993-98</option><option value="dsvoteb">Talk to people about vote (Scale) - 2001 to present</option><option value="ptpwkprta">Work for party or candidate (Yes/No) - 1993-98</option><option value="ptpwkprtb">Work for party or candidate (Scale) - 2001 to present</option><option value="ptpmeeta">Go to meetings or rallies (Yes/No) - 1993-98</option><option value="ptpmeetb">Go to meetings or rallies (Scale) - 2001 to present</option><option value="ptpmnya">Contribute money (Yes-No) - 1993-1998</option><option value="ptpmnyb">Contribute money (Scale) - 2001 to present</option><option value="prfdvdbta">Who performed better in televised debate - ALP or Lib leader</option><option value="prfdvdbtb">Who performed better in televised debate - Prime Minister or Opp Leader</option><option value="cndvtno">Contact from candidate to persuade to vote - No</option><option value="cndvtphn">Contact from candidate to persuade to vote - By telephone</option><option value="cndvtml">Contact from candidate to persuade to vote - By mail</option><option value="cndvtftf">Contact from candidate to persuade to vote - By face to face</option><option value="cndvttxt">Contact from candidate to persuade to vote - By text message or SMS</option><option value="cndvteml">Contact from candidate to persuade to vote - By email</option><option value="cndvtsns">Contact from candidate to persuade to vote - By social network site or other web-based method</option><option value="contno">Which parties or candidates contacted you by any of these means - None</option><option value="contlibs">Which parties or candidates contacted you by any of these means - Liberal</option><option value="contalp">Which parties or candidates contacted you by any of these means - Labor</option><option value="contnats">Which parties or candidates contacted you by any of these means - National</option><option value="contgrn">Which parties or candidates contacted you by any of these means - Greens</option><option value="contoth">Which parties or candidates contacted you by any of these means - Other party or candidate</option><option value="contskip">Which parties or candidates contacted you by any of these means - Item skipped</option><option value="netelct">Used Internet to get election information</option><option value="webprty">Website: Party or candidate campaign sites</option><option value="webmda">Website: Mainstream news media</option><option value="webnetvid">Website:  Election blogs</option><option value="webfedprl">Website: Federal parliament site</option><option value="webaec">Website: Australian Electoral Commission site</option><option value="webvaw">Website: Voting advice website (e.g. VoteCompass)</option><option value="webnoa">Website: None of the above</option><option value="webskip">Website: Item skipped</option><option value="onprtsp">Activities online - Signed up to receive information from a party or candidate and/or registered as a follower/friend/supporter</option><option value="onprttl">Activities online - Used online tools to help parties and candidates</option><option value="onunofcl">Activities online - Shared unofficial campaign content with others via email, Facebook, twitter or sms</option><option value="onprtsns">Activities online - Joined or started a political or election related group on a social networking site</option><option value="onprtnon">Activities online - None of the above</option><option value="onprtskp">Activities online - Item skipped</option><option value="prtywin">Which party would win election</option></select></div><div class="pick"><select id="campaign-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="campaign-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="campaign-fig"><div class="tip" aria-live="polite"></div><svg id="campaign-svg" tabindex="0" aria-label="Followed election news on television. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="campaign-src"></p>
-    <div class="sr"><table id="campaign-table"></table></div>
   </div>
 </section>
 <section class="sec" id="leaders" data-sec="aes" aria-labelledby="leaders-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="leaders-h">Parties and leaders</h2><p class="dek" id="leaders-dek">Statement describes the Liberal leader: Intelligent: “Extremely well” 43% in 1993, 9% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="leaders-q" aria-label="Question"><option value="fllibs">Feelings about Liberal Party</option><option value="flalp">Feelings about Labor Party</option><option value="flnats">Feelings about National Party</option><option value="flgrns">Feelings about Greens</option><option value="flonp">Feelings about One Nation Party</option><option value="fldemo">Feelings about Australian Democrats</option><option value="selfidea">Own left-right position</option><option value="libsidea">Liberal left-right position</option><option value="alpidea">Labor left-right position</option><option value="natsidea">Nationals left-right position</option><option value="grnidea">Greens left-right position</option><option value="demoidea">Democrats left-right position</option><option value="onpidea">One Nation Party left-right position</option><option value="flpm">Feelings about the prime minister</option><option value="flopplea">Feelings about the One Nation leader</option><option value="flalplea">Feelings about the Labor leader</option><option value="flliblea">Feelings about the Liberal leader</option><option value="flpreval">Feelings about the previous Labor leader</option><option value="flprevll">Feelings about the previous Liberal leader</option><option value="fldemlea">Feelings about the Democrats leader</option><option value="flgrnlea">Feelings about the Greens leader</option><option value="alplmor">Statement describes the Labor leader: Moral</option><option value="alplint">Statement describes the Labor leader: Intelligent</option><option value="alplcomp">Statement describes the Labor leader: Compassionate</option><option value="alplcmpt">Statement describes the Labor leader: Competent</option><option value="alplsens">Statement describes the Labor leader: Sensible</option><option value="alplstrg">Statement describes the Labor leader: Provides strong leadership</option><option value="alplhon">Statement describes the Labor leader: Honest</option><option value="alplrel">Statement describes the Labor leader: Reliable</option><option value="alplknow">Statement describes the Labor leader: Knowledgeable</option><option value="alplinsp">Statement describes the Labor leader: Inspiring</option><option value="alpldepn">Statement describes the Labor leader: Dependable</option><option value="alpltrus">Statement describes the Labor leader: Trustworthy</option><option value="liblmor">Statement describes the Liberal leader: Moral</option><option value="liblint" selected>Statement describes the Liberal leader: Intelligent</option><option value="liblcomp">Statement describes the Liberal leader: Compassionate</option><option value="liblcmpt">Statement describes the Liberal leader: Competent</option><option value="liblsens">Statement describes the Liberal leader: Sensible</option><option value="liblstrg">Statement describes the Liberal leader: Provides strong leadership</option><option value="liblhon">Statement describes the Liberal leader: Honest</option><option value="liblrel">Statement describes the Liberal leader: Reliable</option><option value="liblknow">Statement describes the Liberal leader: Knowledgeable</option><option value="liblinsp">Statement describes the Liberal leader: Inspiring</option><option value="libldepn">Statement describes the Liberal leader: Dependable</option><option value="libltrus">Statement describes the Liberal leader: Trustworthy</option></select></div><div class="pick"><select id="leaders-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="leaders-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="leaders-fig"><div class="tip" aria-live="polite"></div><svg id="leaders-svg" tabindex="0" aria-label="Statement describes the Liberal leader: Intelligent. Use the left and right arrow keys to read each election."></svg></div>
+    <header class="hd"><h2 id="leaders-h">Fewer voters saw strong leadership in Dutton than in any other Liberal leader since 1993</h2><p class="dek" id="leaders-dek">% saying “provides strong leadership” describes each party’s leader extremely or quite well</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="leaders-mode" aria-label="Quality"></select></div><div class="pick"><select id="leaders-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="leaders-side" hidden></div><div class="pick" hidden><select id="leaders-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="leaders-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="leaders-view" hidden></div><button type="button" class="rst" id="leaders-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="leaders-fig"><div class="tip" aria-live="polite"></div><svg id="leaders-svg" tabindex="0" aria-label="Fewer voters saw strong leadership in Dutton than in any other Liberal leader since 1993. Use the left and right arrow keys to read each election."></svg></div>
     <p class="src" id="leaders-src"></p>
     <div class="sr"><table id="leaders-table"></table></div>
   </div>
 </section>
-<section class="sec" id="values" data-sec="aes" aria-labelledby="values-h">
+<section class="sec" id="abroad" data-sec="aes" aria-labelledby="abroad-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="values-h">Social values</h2><p class="dek" id="values-dek">Decriminalise smoking of marijuana: “Strongly disagree” 47% in 1987, 14% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="values-q" aria-label="Question"><option value="nudsex">Nudity and sex in films and magazines</option><option value="eqoppwom">Equal opportunities for women</option><option value="gctrlarms">Government controls on firearms</option><option value="abortion">Feelings about abortion</option><option value="samesexm">Feelings about same sex marriage</option><option value="deathpt">Death penalty reintroduced for murder</option><option value="marij" selected>Decriminalise smoking of marijuana</option><option value="brklw">Stiffer sentences if break the law</option><option value="wmntrt">Women given preferential treatment</option><option value="euthan">Terminally ill patients end their own lives</option><option value="bsnwmn">Increase business opportunities for women</option><option value="polpow">The police should be given more power</option><option value="pilltest">Pill testing should be allowed at music festivals</option><option value="womenrem">Many women interpret innocent remarks or acts as being sexist - agree or disagree</option><option value="womenapp">Women fail to appreciate what men do for them - agree or disagree</option><option value="womenpow">Women seek to gain power by getting control over men - agree or disagree</option></select></div><div class="pick"><select id="values-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="values-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="values-fig"><div class="tip" aria-live="polite"></div><svg id="values-svg" tabindex="0" aria-label="Decriminalise smoking of marijuana. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="values-src"></p>
-    <div class="sr"><table id="values-table"></table></div>
+    <header class="hd"><h2 id="abroad-h">31% of voters see the United States as a likely threat, up from 15% in 2022</h2><p class="dek" id="abroad-dek">% calling each country a very or fairly likely security threat to Australia</p></header>
+    <div class="ctl at-ctl"><div class="seg" role="radiogroup" aria-label="Question" id="abroad-mode" hidden></div><div class="pick"><select id="abroad-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="abroad-side" hidden></div><div class="pick" hidden><select id="abroad-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="abroad-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="abroad-view" hidden></div><button type="button" class="rst" id="abroad-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="abroad-fig"><div class="tip" aria-live="polite"></div><svg id="abroad-svg" tabindex="0" aria-label="31% of voters see the United States as a likely threat, up from 15% in 2022. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="abroad-src"></p>
+    <div class="sr"><table id="abroad-table"></table></div>
   </div>
 </section>
-<section class="sec" id="government" data-sec="aes" aria-labelledby="government-h">
+<section class="sec" id="tax" data-sec="aes" aria-labelledby="tax-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="government-h">The role of government and spending</h2><p class="dek" id="government-dek">Choice between taxes and social services: “Strongly favour reducing taxes” 44% in 1987, 27% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="government-q" aria-label="Question"><option value="taxwrk">High tax makes people less willing to work</option><option value="trupwr">Trade union has too much power</option><option value="bigbsnpwr">Big business has too much power power</option><option value="incred">Income and wealth should be redistributed</option><option value="lwtru">Stricter regulation of trade unions</option><option value="inceqlty">Income and wealth should be redistributed</option><option value="empcind">Employee control of industry</option><option value="symstrik">Sympathy for or against strikers</option><option value="spredpov">Spend to reduce poverty</option><option value="taxvsscl" selected>Choice between taxes and social services</option><option value="sphlth">Education - more or less public expenditure</option><option value="spunemp">Unemployment benefits - more or less public expenditure</option><option value="spdef">Defence - more or less public expenditure</option><option value="sppensn">Old age pensions - more or less public expenditure</option><option value="spbusind">Business and industry - more or less public expenditure</option><option value="sppolice">Police and law enforcement - more or less public expenditure</option><option value="spndis">National Disability Insurance Scheme - more or less public expenditure</option><option value="sppubtr">Public transport infrastructure - more or less public expenditure</option><option value="spchldcr">Childcare - more or less public expenditure</option><option value="spenvir">Protecting the environment - more or less public expenditure</option><option value="govhnd">Too many rely on government handouts</option><option value="spendenv">Increase spending to protect environment</option></select></div><div class="pick"><select id="government-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="government-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="government-fig"><div class="tip" aria-live="polite"></div><svg id="government-svg" tabindex="0" aria-label="Choice between taxes and social services. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="government-src"></p>
-    <div class="sr"><table id="government-table"></table></div>
+    <header class="hd"><h2 id="tax-h">Voters favour lower taxes over more social spending, the reverse of 2007</h2><p class="dek" id="tax-dek">% favouring each when asked to choose between reducing taxes and spending more on social services</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="tax-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="tax-side" hidden></div><div class="pick" hidden><select id="tax-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="tax-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="tax-view" hidden></div><button type="button" class="rst" id="tax-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="tax-fig"><div class="tip" aria-live="polite"></div><svg id="tax-svg" tabindex="0" aria-label="Voters favour lower taxes over more social spending, the reverse of 2007. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="tax-src"></p>
+    <div class="sr"><table id="tax-table"></table></div>
   </div>
 </section>
-<section class="sec" id="environment" data-sec="aes" aria-labelledby="environment-h">
+<section class="sec" id="land" data-sec="aes" aria-labelledby="land-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="environment-h">The environment and energy</h2><p class="dek" id="environment-dek">Importance of the environment: “Extremely important” 26% in 1987, 44% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="environment-q" aria-label="Question"><option value="impenv" selected>Importance of the environment</option><option value="impgblwrm">Importance of Global warming</option><option value="prtenv">Party closest to own view on the environment</option><option value="prtgblwrm">Party closest to own view on Global warming</option><option value="polutlaw">Stronger measures against pollution</option><option value="envcpltn">Population - urgent environmental concern</option><option value="envcwst">Waste disposal - urgent environmental concern</option><option value="envcumng">Uranium mining - urgent environmental concern</option><option value="envclgn">Logging - urgent environmental concern</option><option value="envcwlyf">Wildlife - urgent environmental concern</option><option value="envcsoil">Soil - urgent environmental concern</option><option value="envcghg">Greenhouse - urgent environmental concern</option><option value="envgmcrp">Genetically modified crops - urgent environmental concern</option><option value="envhumti">Cloning human tissue - urgent environmental concern</option><option value="urgenvc1">Most urgent environmental concern</option><option value="urgenvc2">Second most urgent environmental concern</option><option value="mbenvgrp">Member of environment group</option><option value="prcenv">Views on prices and the environment</option><option value="worenvp5">Worried about environment compared to 5 years ago</option><option value="taxenv">Views on taxes and the environment</option><option value="nukneed">Nuclear energy a necessity</option><option value="polutlaw2">Stronger measures against pollution</option><option value="nature">Nature most precious in life</option><option value="umng">Australia should mine its uranium</option><option value="thtglbwrm">Threat of global warming to way of life</option></select></div><div class="pick"><select id="environment-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="environment-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="environment-fig"><div class="tip" aria-live="polite"></div><svg id="environment-svg" tabindex="0" aria-label="Importance of the environment. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="environment-src"></p>
-    <div class="sr"><table id="environment-table"></table></div>
+    <header class="hd"><h2 id="land-h">45% of voters say Indigenous land rights have gone too far, up from 28% in 2016</h2><p class="dek" id="land-dek">% saying land rights for Indigenous Australians have gone too far, are about right, or have not gone far enough</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="land-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="land-side" hidden></div><div class="pick" hidden><select id="land-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="land-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="land-view" hidden></div><button type="button" class="rst" id="land-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="land-fig"><div class="tip" aria-live="polite"></div><svg id="land-svg" tabindex="0" aria-label="45% of voters say Indigenous land rights have gone too far, up from 28% in 2016. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="land-src"></p>
+    <div class="sr"><table id="land-table"></table></div>
   </div>
 </section>
-<section class="sec" id="identity" data-sec="aes" aria-labelledby="identity-h">
+<section class="sec" id="women" data-sec="aes" aria-labelledby="women-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="identity-h">The republic and national identity</h2><p class="dek" id="identity-dek">Australia a republic: “Favour retaining the Queen as head of state” 29% in 1996, 32% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="identity-q" aria-label="Question"><option value="aussoc">In Australian society anyone can succeed</option><option value="ausaim1">First choice Australian aims</option><option value="ausaim2">Second choice Australian aims</option><option value="tenyaim1">Aims in next 10 years 2 - First choice</option><option value="tenyaim2">Aims in next 10 years 2 - Second choice</option><option value="tenyaim3">Aims in next 10 years 3 - First choice</option><option value="tenyaim4">Aims in next 10 years 3 - Second choice</option><option value="impqueen">Importance of Queen or King</option><option value="aurpblc" selected>Australia a republic</option><option value="vtrpblc">Head of republic from voters</option><option value="chauflag">Change or retain Aust flag</option></select></div><div class="pick"><select id="identity-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="identity-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="identity-fig"><div class="tip" aria-live="polite"></div><svg id="identity-svg" tabindex="0" aria-label="Australia a republic. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="identity-src"></p>
-    <div class="sr"><table id="identity-table"></table></div>
+    <header class="hd"><h2 id="women-h">Women are more likely than men to say equal opportunities for women have not gone far enough</h2><p class="dek" id="women-dek">% saying equal opportunities for women have not gone far, or nearly far, enough</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="women-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="women-side" hidden></div><div class="pick" hidden><select id="women-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="women-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="women-view" hidden></div><button type="button" class="rst" id="women-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="women-fig"><div class="tip" aria-live="polite"></div><svg id="women-svg" tabindex="0" aria-label="Women are more likely than men to say equal opportunities for women have not gone far enough. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="women-src"></p>
+    <div class="sr"><table id="women-table"></table></div>
   </div>
 </section>
-<section class="sec" id="foreign" data-sec="aes" aria-labelledby="foreign-h">
+<section class="sec" id="power" data-sec="aes" aria-labelledby="power-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="foreign-h">Foreign policy and defence</h2><p class="dek" id="foreign-dek">China threat to Australian security: “Very likely” 19% in 1996, 41% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="foreign-q" aria-label="Question"><option value="impdef">Importance of Defence and National Security</option><option value="imptrr">Importance of terrorism</option><option value="impasia">Importance of links with Asia</option><option value="impiraqw">Importance of the war in Iraq</option><option value="impnatsc">Importance of national security</option><option value="prtdef">Party closest to own view on Defence and National Security</option><option value="prttrr">Party closest to own view on terrorism</option><option value="prtasia">Party closest to own view on links with Asia</option><option value="prtiraqw">Party closest to own view on the war in Iraq</option><option value="prtnatsc">Party closest to own view on national security</option><option value="rlasia">Building closer relations with Asia</option><option value="auvstrr">Aust support fight against terrorism</option><option value="anzus">United States alliance under ANZUS</option><option value="auusben">Benefits from Australian alliance with US</option><option value="auusdef">If Australia threatened, trust US to defend</option><option value="srthtjp">Japan threat to Australian security</option><option value="srthtus">United States threat to Australian security</option><option value="srthtcn" selected>China threat to Australian security</option><option value="srthtpng">Papua New Guinea threat to Australian security</option><option value="srthtvn">Vietnam threat to Australian security</option><option value="srthtmy">Malaysia threat to Australian security</option><option value="srthtsg">Singapore threat to Australian security</option><option value="srthtid">Indonesia threat to Australian security</option><option value="srthtnz">New Zealand threat to Australian security</option><option value="srthtin">India threat to Australian security</option><option value="srthtrus">Russia threat to Australian security</option><option value="audef10">Aust defence stronger than 10 yrs ago</option><option value="srauid">Security agreement between Aust and Indon</option><option value="auslfdef">Aust would be able to defend itself</option><option value="trdfasia">Trading future lies in Asia</option><option value="aumlttrr">Aust provide military for war on terrorism</option><option value="apphiraq">Effect of the Iraq war on the terrorist threat to Australia</option><option value="iraqcost">War in Iraq been worth the cost</option><option value="conttrf">Should continue to use tariffs</option><option value="jpnotus">Side with Japan not US</option><option value="jpninf">Japanese influence too great</option><option value="limitimp">Limit imports</option><option value="tchflang">Schools teach foreign languages</option><option value="ausfint">Aust follow own interests regardless</option><option value="forownld">Foreigners shouldnt buy land</option></select></div><div class="pick"><select id="foreign-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="foreign-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="foreign-fig"><div class="tip" aria-live="polite"></div><svg id="foreign-svg" tabindex="0" aria-label="China threat to Australian security. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="foreign-src"></p>
-    <div class="sr"><table id="foreign-table"></table></div>
+    <header class="hd"><h2 id="power-h">71% of voters say big business has too much power; 46% say trade unions do</h2><p class="dek" id="power-dek">% agreeing that each has too much power</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="power-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="power-side" hidden></div><div class="pick" hidden><select id="power-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="power-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="power-view" hidden></div><button type="button" class="rst" id="power-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="power-fig"><div class="tip" aria-live="polite"></div><svg id="power-svg" tabindex="0" aria-label="71% of voters say big business has too much power; 46% say trade unions do. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="power-src"></p>
+    <div class="sr"><table id="power-table"></table></div>
   </div>
 </section>
-<section class="sec" id="knowledge" data-sec="aes" aria-labelledby="knowledge-h">
+<section class="sec" id="social" data-sec="aes" aria-labelledby="social-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="knowledge-h">Political knowledge</h2><p class="dek" id="knowledge-dek">Quiz: Four years between elections: “True” 55% in 1996, 30% in 2025.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="knowledge-q" aria-label="Question"><option value="qzaufed">Quiz: Australia a federation in 1901</option><option value="qzhor">Quiz: 75 in House of Reps</option><option value="qzcnst">Quiz: High Court change Constitution</option><option value="qzsnt">Quiz: Senate proportional representation</option><option value="qzprl">Quiz: Pay to stand for Parliament</option><option value="qzelcyr" selected>Quiz: Four years between elections</option></select></div><div class="pick"><select id="knowledge-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="knowledge-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="knowledge-fig"><div class="tip" aria-live="polite"></div><svg id="knowledge-svg" tabindex="0" aria-label="Quiz: Four years between elections. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="knowledge-src"></p>
-    <div class="sr"><table id="knowledge-table"></table></div>
+    <header class="hd"><h2 id="social-h">Support has grown for abortion and decriminalising marijuana, and fallen for the death penalty</h2><p class="dek" id="social-dek">% who say abortion should be readily available, and who agree with decriminalising marijuana and bringing back the death penalty for murder</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="social-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="social-side" hidden></div><div class="pick" hidden><select id="social-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="social-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="social-view" hidden></div><button type="button" class="rst" id="social-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="social-fig"><div class="tip" aria-live="polite"></div><svg id="social-svg" tabindex="0" aria-label="Support has grown for abortion and decriminalising marijuana, and fallen for the death penalty. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="social-src"></p>
+    <div class="sr"><table id="social-table"></table></div>
   </div>
 </section>
-<section class="sec" id="life" data-sec="aes" aria-labelledby="life-h">
+<section class="sec" id="cards" data-sec="aes" aria-labelledby="cards-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes at">
-    <header class="hd"><h2 id="life-h">Voters’ lives and circumstances</h2><p class="dek" id="life-dek">Religion: “No religion” 13% in 1987, 43% in 2022.</p></header>
-    <div class="ctl at-ctl"><div class="pick"><select id="life-q" aria-label="Question"><option value="marstat">Marital Status</option><option value="mobphcnt">How many mobile phones</option><option value="hhintnet">Does any member of your household access the internet from home</option><option value="agelftsch">Age left school</option><option value="schlsect">School sector of secondary education - public or private</option><option value="schsecch">School sector of secondary education of child - public or private</option><option value="work4pay">Do you currently or have you ever worked for pay?</option><option value="oanzsco1">Occupation - ANZSCO 1 digit</option><option value="opos">Position in organisation</option><option value="empsect">Employer sector</option><option value="supother">Supervisory responsibility</option><option value="religion" selected>Religion</option><option value="xreligio">EXTENDED:Religion</option><option value="rlgatten">Religious attendance</option><option value="ownpc">Own a personal computer</option><option value="socclass">Social class</option><option value="rururbn">Live rural or urban</option><option value="firearm">Own a firearm</option><option value="netfreq">How often use internet</option><option value="stt">When start using internet</option><option value="emlatt">Sent an attachment with an email</option><option value="post">Posted audio, video or image files</option><option value="dsnweb">Personally designed a webpage or blog</option><option value="dnld">Downloaded a software program to your computer</option><option value="cabsattv">You get cable or satellite television</option><option value="benfampy">Family payments (Family Tax Benefit A and B) - receive gov benefit</option><option value="bencldcr">Child Care Benefit - receive gov benefit</option><option value="benunemp">Unemployment benefits - receive gov benefit</option><option value="benagep">Aged Pension - receive gov benefit</option><option value="bendisab">Disability Support Pension - receive gov benefit</option><option value="benvetpn">Veterans Pension - receive gov benefit</option><option value="bennone">None of the above - receive gov benefit</option><option value="benskip">Item skipped - receive gov benefit</option><option value="mainstap">Main activity in past week - partner</option><option value="ptnwkpay">Partner - ever worked for pay</option><option value="ptnemp">Partner employer</option><option value="ptnspv">Does partner supervise people at work</option><option value="ptntru">Partner member of trade union</option><option value="hh18plus">How many people aged 18 years or older live in your household including yourself</option><option value="hhlandph">Is there a fixed line telephone that is used</option></select></div><div class="pick"><select id="life-cut" aria-label="Compare"><option value="all">Everyone</option><option value="vote">By vote at that election</option><option value="gender">By gender</option><option value="age">By age group</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="pick" hidden><select id="life-ans" aria-label="Answer"></select></div></div>
-    <div class="fig" id="life-fig"><div class="tip" aria-live="polite"></div><svg id="life-svg" tabindex="0" aria-label="Religion. Use the left and right arrow keys to read each election."></svg></div>
-    <p class="src" id="life-src"></p>
-    <div class="sr"><table id="life-table"></table></div>
+    <header class="hd"><h2 id="cards-h">31% of voters followed a <span style="white-space:nowrap">how-to-vote</span> card, down from 56% in 1996</h2><p class="dek" id="cards-dek">% who followed a how-to-vote card for the House of Representatives, rather than deciding their own preferences</p></header>
+    <div class="ctl at-ctl"><div class="pick"><select id="cards-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="cards-side" hidden></div><div class="pick" hidden><select id="cards-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="cards-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="cards-view" hidden></div><button type="button" class="rst" id="cards-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="cards-fig"><div class="tip" aria-live="polite"></div><svg id="cards-svg" tabindex="0" aria-label="31% of voters followed a how-to-vote card, down from 56% in 1996. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="cards-src"></p>
+    <div class="sr"><table id="cards-table"></table></div>
+  </div>
+</section>
+<section class="sec" id="explore" data-sec="aes" aria-labelledby="explore-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes at">
+    <header class="hd"><h2 id="explore-h">Union or staff association membership</h2><p class="dek" id="explore-dek">“Yes”: 42% in 1987, 17% in 2025.</p></header>
+    <div class="ctl at-ctl"><div class="aq" id="aq"><input type="search" id="aq-in" role="combobox" aria-expanded="false" aria-controls="aq-pop" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search all 367 questions" aria-label="Search all 367 questions"><div class="fd-pop aq-pop" id="aq-pop" role="listbox" aria-label="Questions" hidden></div></div><div class="pick"><select id="explore-cut" aria-label="Compare all charts"><option value="all">Everyone</option><option value="vote">By vote</option><option value="gender">By gender</option><option value="age">By age</option><option value="generation">By generation</option><option value="education">By education</option><option value="housing">By home</option><option value="working">By work status</option><option value="state">By state</option></select></div><div class="seg" role="radiogroup" aria-label="Answer shown" id="explore-side" hidden></div><div class="pick" hidden><select id="explore-line" aria-label="Answer shown"></select></div><div class="pick" hidden><select id="explore-grp" aria-label="Voters shown"></select></div><div class="seg" role="radiogroup" aria-label="Answers" id="explore-view" hidden></div><button type="button" class="rst" id="explore-reset" hidden>Reset all charts</button></div>
+    <div class="fig" id="explore-fig"><div class="tip" aria-live="polite"></div><svg id="explore-svg" tabindex="0" aria-label="Union or staff association membership. Use the left and right arrow keys to read each election."></svg></div>
+    <p class="src" id="explore-src"></p>
+    <div class="sr"><table id="explore-table"></table></div>
   </div>
 </section>
 </main>
-<script id="dawn-data" type="application/json">{"asOf":"2026-12-15","election":{"date":"2025-05-03","tpp":55.2},"terms":[{"year":1940,"gov":"lnp","pm":"Menzies → Fadden → Curtin","e":"1940-09-21"},{"year":1943,"gov":"alp","pm":"Curtin → Chifley","e":"1943-08-21"},{"year":1946,"gov":"alp","pm":"Chifley","e":"1946-09-28"},{"year":1949,"gov":"lnp","pm":"Menzies","e":"1949-12-10"},{"year":1951,"gov":"lnp","pm":"Menzies","e":"1951-04-28"},{"year":1954,"gov":"lnp","pm":"Menzies","e":"1954-05-29"},{"year":1955,"gov":"lnp","pm":"Menzies","e":"1955-12-10"},{"year":1958,"gov":"lnp","pm":"Menzies","e":"1958-11-22"},{"year":1961,"gov":"lnp","pm":"Menzies","e":"1961-12-09"},{"year":1963,"gov":"lnp","pm":"Menzies → Holt","e":"1963-11-30"},{"year":1966,"gov":"lnp","pm":"Holt → McEwen → Gorton","e":"1966-11-26"},{"year":1969,"gov":"lnp","pm":"Gorton → McMahon","e":"1969-10-25"},{"year":1972,"gov":"alp","pm":"Whitlam","e":"1972-12-02"},{"year":1974,"gov":"alp","pm":"Whitlam → Fraser","e":"1974-05-18"},{"year":1975,"gov":"lnp","pm":"Fraser","e":"1975-12-13"},{"year":1977,"gov":"lnp","pm":"Fraser","e":"1977-12-10"},{"year":1980,"gov":"lnp","pm":"Fraser","e":"1980-10-18"},{"year":1983,"gov":"alp","pm":"Hawke","e":"1983-03-05"},{"year":1984,"gov":"alp","pm":"Hawke","e":"1984-12-01"},{"year":1987,"gov":"alp","pm":"Hawke","e":"1987-07-11"},{"year":1990,"gov":"alp","pm":"Hawke → Keating","e":"1990-03-24"},{"year":1993,"gov":"alp","pm":"Keating","e":"1993-03-13"},{"year":1996,"gov":"lnp","pm":"Howard","e":"1996-03-02"},{"year":1998,"gov":"lnp","pm":"Howard","e":"1998-10-03"},{"year":2001,"gov":"lnp","pm":"Howard","e":"2001-11-10"},{"year":2004,"gov":"lnp","pm":"Howard","e":"2004-10-09"},{"year":2007,"gov":"alp","pm":"Rudd → Gillard","e":"2007-11-24"},{"year":2010,"gov":"alp","pm":"Gillard → Rudd","e":"2010-08-21"},{"year":2013,"gov":"lnp","pm":"Abbott → Turnbull","e":"2013-09-07"},{"year":2016,"gov":"lnp","pm":"Turnbull → Morrison","e":"2016-07-02"},{"year":2019,"gov":"lnp","pm":"Morrison","e":"2019-05-18"},{"year":2022,"gov":"alp","pm":"Albanese","e":"2022-05-21"},{"year":2025,"gov":"alp","pm":"Albanese","e":"2025-05-03","current":1}],"events":{},"dates":{"1987":"1987-07-11","1990":"1990-03-24","1993":"1993-03-13","1996":"1996-03-02","1998":"1998-10-03","2001":"2001-11-10","2004":"2004-10-09","2007":"2007-11-24","2010":"2010-08-21","2013":"2013-09-07","2016":"2016-07-02","2019":"2019-05-18","2022":"2022-05-21","2025":"2025-05-03"},"n":395,"first":1987,"last":2025,"topics":[{"id":"vote","label":"How people decided to vote","def":"vtcrdhor"},{"id":"trust","label":"Trust and satisfaction with democracy","def":"stfaudem"},{"id":"issues","label":"The issues that matter and who handles them","def":"imphlth"},{"id":"immigration","label":"Immigration, asylum and Indigenous Australians","def":"numimmig"},{"id":"economy","label":"The economy and household finances","def":"fnshhold"},{"id":"participation","label":"Political participation","def":"unionmem"},{"id":"campaign","label":"The campaign and the media","def":"elctv"},{"id":"leaders","label":"Parties and leaders","def":"liblint"},{"id":"values","label":"Social values","def":"marij"},{"id":"government","label":"The role of government and spending","def":"taxvsscl"},{"id":"environment","label":"The environment and energy","def":"impenv"},{"id":"identity","label":"The republic and national identity","def":"aurpblc"},{"id":"foreign","label":"Foreign policy and defence","def":"srthtcn"},{"id":"knowledge","label":"Political knowledge","def":"qzelcyr"},{"id":"life","label":"Voters’ lives and circumstances","def":"religion"}]}</script>
+<script id="dawn-data" type="application/json">{"asOf":"2026-12-15","election":{"date":"2025-05-03","tpp":55.2},"terms":[{"year":1940,"gov":"lnp","pm":"Menzies → Fadden → Curtin","e":"1940-09-21"},{"year":1943,"gov":"alp","pm":"Curtin → Chifley","e":"1943-08-21"},{"year":1946,"gov":"alp","pm":"Chifley","e":"1946-09-28"},{"year":1949,"gov":"lnp","pm":"Menzies","e":"1949-12-10"},{"year":1951,"gov":"lnp","pm":"Menzies","e":"1951-04-28"},{"year":1954,"gov":"lnp","pm":"Menzies","e":"1954-05-29"},{"year":1955,"gov":"lnp","pm":"Menzies","e":"1955-12-10"},{"year":1958,"gov":"lnp","pm":"Menzies","e":"1958-11-22"},{"year":1961,"gov":"lnp","pm":"Menzies","e":"1961-12-09"},{"year":1963,"gov":"lnp","pm":"Menzies → Holt","e":"1963-11-30"},{"year":1966,"gov":"lnp","pm":"Holt → McEwen → Gorton","e":"1966-11-26"},{"year":1969,"gov":"lnp","pm":"Gorton → McMahon","e":"1969-10-25"},{"year":1972,"gov":"alp","pm":"Whitlam","e":"1972-12-02"},{"year":1974,"gov":"alp","pm":"Whitlam → Fraser","e":"1974-05-18"},{"year":1975,"gov":"lnp","pm":"Fraser","e":"1975-12-13"},{"year":1977,"gov":"lnp","pm":"Fraser","e":"1977-12-10"},{"year":1980,"gov":"lnp","pm":"Fraser","e":"1980-10-18"},{"year":1983,"gov":"alp","pm":"Hawke","e":"1983-03-05"},{"year":1984,"gov":"alp","pm":"Hawke","e":"1984-12-01"},{"year":1987,"gov":"alp","pm":"Hawke","e":"1987-07-11"},{"year":1990,"gov":"alp","pm":"Hawke → Keating","e":"1990-03-24"},{"year":1993,"gov":"alp","pm":"Keating","e":"1993-03-13"},{"year":1996,"gov":"lnp","pm":"Howard","e":"1996-03-02"},{"year":1998,"gov":"lnp","pm":"Howard","e":"1998-10-03"},{"year":2001,"gov":"lnp","pm":"Howard","e":"2001-11-10"},{"year":2004,"gov":"lnp","pm":"Howard","e":"2004-10-09"},{"year":2007,"gov":"alp","pm":"Rudd → Gillard","e":"2007-11-24"},{"year":2010,"gov":"alp","pm":"Gillard → Rudd","e":"2010-08-21"},{"year":2013,"gov":"lnp","pm":"Abbott → Turnbull","e":"2013-09-07"},{"year":2016,"gov":"lnp","pm":"Turnbull → Morrison","e":"2016-07-02"},{"year":2019,"gov":"lnp","pm":"Morrison","e":"2019-05-18"},{"year":2022,"gov":"alp","pm":"Albanese","e":"2022-05-21"},{"year":2025,"gov":"alp","pm":"Albanese","e":"2025-05-03","current":1}],"events":{},"dates":{"1987":"1987-07-11","1990":"1990-03-24","1993":"1993-03-13","1996":"1996-03-02","1998":"1998-10-03","2001":"2001-11-10","2004":"2004-10-09","2007":"2007-11-24","2010":"2010-08-21","2013":"2013-09-07","2016":"2016-07-02","2019":"2019-05-18","2022":"2022-05-21","2025":"2025-05-03"},"n":367,"first":1987,"opens":"unionmem","deff":{"1993":{"all":1.271,"vote:alp":1.255,"vote:lnp":1.279,"vote:oth":1.325,"vote:any":1.272,"gender:Men":1.261,"gender:Women":1.281,"age:18–34":1.207,"age:35–54":1.279,"age:55+":1.28,"generation:Gen X":1.177,"generation:Boomers":1.266,"education:Year 12 or less":1.293,"education:TAFE or trade":1.264,"education:University":1.202,"working:Full time":1.252,"working:Part time":1.291,"working:Retired":1.286,"state:ACT/NT/Tas":1.794,"state:Non-NSW/Vic/Qld":1.166},"2010":{"all":1.448,"vote:alp":1.35,"vote:lnp":1.374,"vote:grn":1.295,"vote:oth":1.737,"vote:any":1.38,"gender:Men":1.45,"gender:Women":1.44,"age:18–34":1.12,"age:35–54":1.2,"age:55+":1.066,"generation:Millennials":1.148,"generation:Gen X":1.111,"generation:Boomers":1.116,"education:Year 12 or less":1.416,"education:TAFE or trade":1.456,"education:University":1.405,"housing:Own outright":1.245,"housing:Mortgage":1.292,"housing:Renting":1.46,"working:Full time":1.356,"working:Part time":1.35,"working:Retired":1.091,"state:NSW":1.454,"state:Vic":1.426,"state:Qld":1.39,"state:SA":1.468,"state:WA":1.447,"state:ACT/NT/Tas":1.521,"state:Non-NSW/Vic/Qld":1.484},"2013":{"all":1.309,"vote:alp":1.139,"vote:lnp":1.126,"vote:grn":1.113,"vote:oth":1.138,"vote:any":1.138,"gender:Men":1.307,"gender:Women":1.313,"age:18–34":1.2,"age:35–54":1.17,"age:55+":1.091,"generation:Millennials":1.201,"generation:Gen X":1.195,"generation:Boomers":1.117,"education:Year 12 or less":1.293,"education:TAFE or trade":1.354,"education:University":1.267,"housing:Own outright":1.158,"housing:Mortgage":1.204,"housing:Renting":1.344,"working:Full time":1.293,"working:Part time":1.289,"working:Retired":1.142,"state:NSW":1.286,"state:Vic":1.279,"state:Qld":1.261,"state:SA":1.347,"state:WA":1.383,"state:ACT/NT/Tas":1.489,"state:Non-NSW/Vic/Qld":1.405},"2016":{"all":1.578,"vote:alp":1.364,"vote:lnp":1.368,"vote:onp":1.218,"vote:grn":1.344,"vote:oth":1.338,"vote:any":1.381,"gender:Men":1.54,"gender:Women":1.545,"age:18–34":1.172,"age:35–54":1.204,"age:55+":1.12,"generation:Gen Z":1.173,"generation:Millennials":1.188,"generation:Gen X":1.202,"generation:Boomers":1.197,"education:Year 12 or less":1.675,"education:TAFE or trade":1.499,"education:University":1.492,"housing:Own outright":1.255,"housing:Mortgage":1.378,"housing:Renting":1.477,"working:Full time":1.407,"working:Part time":1.424,"working:Retired":1.123,"state:NSW":1.597,"state:Vic":1.579,"state:Qld":1.588,"state:SA":1.371,"state:WA":1.562,"state:ACT/NT/Tas":1.501,"state:Non-NSW/Vic/Qld":1.519},"2019":{"all":2.385,"vote:alp":2.47,"vote:lnp":2.541,"vote:onp":1.63,"vote:grn":2.555,"vote:oth":1.948,"vote:any":2.474,"gender:Men":2.282,"gender:Women":2.481,"age:18–34":1.464,"age:35–54":1.825,"age:55+":2.26,"generation:Gen Z":1.282,"generation:Millennials":1.575,"generation:Gen X":1.84,"generation:Boomers":2.332,"education:Year 12 or less":2.157,"education:TAFE or trade":2.082,"education:University":2.267,"housing:Own outright":2.634,"housing:Mortgage":2.084,"housing:Renting":2.007,"working:Full time":2.072,"working:Part time":2.403,"working:Retired":2.114,"state:NSW":2.31,"state:Vic":2.386,"state:Qld":2.36,"state:SA":2.534,"state:WA":2.3,"state:ACT/NT/Tas":2.773,"state:Non-NSW/Vic/Qld":2.508},"2022":{"all":2.039,"vote:alp":1.882,"vote:lnp":1.721,"vote:onp":1.144,"vote:grn":1.705,"vote:oth":1.888,"vote:any":1.988,"gender:Men":2.013,"gender:Women":2.041,"age:18–34":1.42,"age:35–54":1.737,"age:55+":1.882,"generation:Gen Z":1.215,"generation:Millennials":1.707,"generation:Gen X":1.76,"generation:Boomers":1.96,"education:Year 12 or less":1.821,"education:TAFE or trade":1.725,"education:University":2.215,"housing:Own outright":2.081,"housing:Mortgage":1.902,"housing:Renting":1.7,"working:Full time":1.874,"working:Part time":1.9,"working:Retired":1.946,"state:NSW":1.945,"state:Vic":2.182,"state:Qld":1.923,"state:SA":2.132,"state:WA":2.142,"state:ACT/NT/Tas":1.87,"state:Non-NSW/Vic/Qld":2.09},"2025":{"all":1.994,"vote:alp":1.624,"vote:lnp":1.545,"vote:onp":1.168,"vote:grn":1.421,"vote:oth":1.625,"vote:any":1.702,"gender:Men":1.951,"gender:Women":2.029,"age:18–34":1.806,"age:35–54":1.625,"age:55+":2.069,"generation:Gen Z":1.761,"generation:Millennials":1.667,"generation:Gen X":1.789,"generation:Boomers":2.155,"education:Year 12 or less":1.853,"education:TAFE or trade":1.69,"education:University":1.993,"housing:Own outright":2.19,"housing:Mortgage":1.768,"housing:Renting":1.866,"working:Full time":1.797,"working:Part time":1.706,"working:Retired":2.212,"state:NSW":1.888,"state:Vic":2.095,"state:Qld":1.882,"state:SA":1.943,"state:WA":2.122,"state:ACT/NT/Tas":2.376,"state:Non-NSW/Vic/Qld":2.128}},"topics":[{"label":"How people decided to vote","qs":[["vtcomp","Compulsory voting"],["vtntcomp","Would vote if it were not compulsory"],["vtage","Lowering the voting age to 16"],["prtid","Party voters identify with"],["strprtid","Strength of party identification"],["dcdvote","When voters decided how to vote"],["vtearly","How voters cast their ballot"],["prfhor","Major party preferred in the House of Representatives"],["vtcrdhor","Following a how-to-vote card"],["prevthor","House of Representatives vote at the previous election"],["vtsen","Senate vote"],["prfsnt","Major party preferred in the Senate"],["pbprfsnt","Voting above or below the line in the Senate"],["prevtsnt","Senate vote at the previous election"],["vtch","Thought of voting for another party during the campaign"],["prevtsame","Always voted for the same party"],["prevtlib","Sometimes voted Liberal before"],["prevtalp","Sometimes voted Labor before"],["prevtnat","Sometimes voted National before"],["prevtdem","Sometimes voted Democrat before"],["prevtgrn","Sometimes voted Green before"],["prevtoth","Sometimes voted for other parties before"],["prevtna","Had not voted before this election"],["impvtdcd","What mattered most in deciding how to vote"],["majbthhs","Whether the government should control both houses"],["faptid14","Father’s party when they were 14"],["moptid14","Mother’s party when they were 14"]]},{"label":"Trust and democracy","qs":[["prtcare","Whether parties care what people think"],["prtsyswk","Whether parties are necessary"],["diffprty","Difference between the parties"],["prtgdbd","How good a job the parties do"],["govperf","The federal government’s performance over three years"],["stfaudem","Satisfaction with democracy"],["govtrust","Whether people in government can be trusted"],["govintr","Whether government is run for big interests"],["tstfedgv","Trust in the federal government"],["fedptknw","Whether politicians know what ordinary people think"],["pwrdiff","Whether it matters who is in power"],["votediff","Whether it matters who people vote for"],["pplplcy","The people, not politicians, should make the big policy decisions"],["polcorr","Politicians in the government are corrupt"],["polharmd","Politicians’ decisions harm ordinary people"],["peopbigc","Ordinary people should have more influence than big companies"],["gdundpol","I have a good understanding of political issues"],["gdjbpbo","I could do a good job in public office"],["confarmf","Confidence in the armed forces"],["confleg","Confidence in the legal system"],["confpres","Confidence in the press"],["conftv","Confidence in television"],["conftrun","Confidence in trade unions"],["confpol","Confidence in the police"],["conffgov","Confidence in the federal government"],["confppar","Confidence in political parties"],["conffpar","Confidence in the federal parliament"],["confpuse","Confidence in the public service"],["confmcom","Confidence in major Australian companies"],["confbank","Confidence in banks and financial institutions"],["confuniv","Confidence in universities"],["confpsys","Confidence in the Australian political system"],["trstppl","Whether most people can be trusted"]]},{"label":"Importance of issues","qs":[["imptax","Importance of taxation"],["impimmi","Importance of immigration"],["impedu","Importance of education"],["impunemp","Importance of unemployment"],["impiftn","Importance of inflation"],["impintrt","Importance of interest rates"],["impenv","Importance of the environment"],["impgst","Importance of the GST"],["impindrlo","Importance of industrial relations"],["imphlth","Importance of health and Medicare"],["imprfg","Importance of refugees and asylum seekers"],["impdef","Importance of defence and national security"],["impgblwrm","Importance of global warming"],["imptrr","Importance of terrorism"],["impemngt","Importance of management of the economy"],["impgovde","Importance of government debt"],["impasia","Importance of links with Asia"],["impiraqw","Importance of the war in Iraq"],["impgovsp","Importance of government spending"],["impsuper","Importance of superannuation"],["impcostlv","Importance of the cost of living"],["impnatsc","Importance of national security"]]},{"label":"Party closest on issues","qs":[["prttax","Party closest to voters on taxation"],["prtimmi","Party closest to voters on immigration"],["prtedu","Party closest to voters on education"],["prtunemp","Party closest to voters on unemployment"],["prtiftn","Party closest to voters on inflation"],["prtintrt","Party closest to voters on interest rates"],["prtenv","Party closest to voters on the environment"],["prtgst","Party closest to voters on the GST"],["prtindrlo","Party closest to voters on industrial relations"],["prthlth","Party closest to voters on health and Medicare"],["prtrfg","Party closest to voters on refugees and asylum seekers"],["prtdef","Party closest to voters on defence and national security"],["prtgblwrm","Party closest to voters on global warming"],["prttrr","Party closest to voters on terrorism"],["prtemngt","Party closest to voters on management of the economy"],["prtpriv","Party closest to voters on privatisation"],["prtgovde","Party closest to voters on government debt"],["prtasia","Party closest to voters on links with Asia"],["prtiraqw","Party closest to voters on the war in Iraq"],["prtsuper","Party closest to voters on superannuation"],["prtcostlv","Party closest to voters on the cost of living"],["prtnatsc","Party closest to voters on national security"]]},{"label":"Immigration and asylum seekers","qs":[["eqoppmig","Equal opportunities for migrants"],["numimmig","The number of migrants allowed into Australia"],["kpethnid","Migrants keeping their ethnic identity"],["hdlbtrfg","Asylum seekers who come by boat"],["btbkrfg","Boats carrying asylum seekers should be turned back"],["imginc","Whether to increase or reduce immigration"],["imgcrm","Immigrants increase the crime rate"],["imgecn","Immigrants are good for the economy"],["imgjbau","Immigrants take jobs from Australians"],["imgauopn","Immigrants make Australia more open"]]},{"label":"Indigenous Australians","qs":[["aborland","Indigenous land rights"],["benindig","Government help for Indigenous Australians"],["indigrec","Recognising Indigenous Australians in the Constitution"],["indigsid","Aboriginal or Torres Strait Islander"]]},{"label":"Economy and household finances","qs":[["fnshhold","Household finances over the past year"],["gpolhh","Effect of government policy on household finances in a year"],["fnshhf","Household finances in a year’s time"],["fnscnt","The national economy over the past year"],["gpolcnt","Effect of government policy on the economy"],["fnscntf","The national economy in a year’s time"],["gpolcntf","Effect of government policy on the economy in a year"],["sataueco","Satisfaction with the economy"],["hhmbue","Worry about unemployment in the household"],["easyjob","How easy it is to get a job"],["jobpvsf","Whether the best years for jobs are past"],["worintra","Worry about higher interest rates"],["impsl","Chance of a better standard of living in 10 years"],["findjobf","How easily voters could find another job"],["spfnjobf","How easily their partner could find another job"],["unemppre","Unemployment since the last election"],["pricepre","Prices since the last election"],["taxespre","Taxes since the last election"],["hlthspre","The standard of health services since the last election"],["educpre","The quality of education since the last election"],["indrepre","The quality of industrial relations since the last election"],["ownslpre","Voters’ own standard of living since the last election"],["genslpre","The general standard of living since the last election"],["owniprop","Owns an investment property"],["smsuper","Has a self-managed super fund"],["ownshare","Owns shares"]]},{"label":"Tax, spending, and power","qs":[["taxwrk","High tax makes people less willing to work"],["trupwr","Trade unions have too much power"],["bigbsnpwr","Big business has too much power"],["incred","Income and wealth should be redistributed"],["lwtru","Trade unions should be regulated more strictly"],["empcind","Employees’ control over industry"],["symstrik","Sympathy with strikers"],["spredpov","Government should spend to reduce poverty"],["taxvsscl","Taxes or social spending"],["sphlth","Government spending on education"],["spunemp","Government spending on unemployment benefits"],["spdef","Government spending on defence"],["sppensn","Government spending on old age pensions"],["spbusind","Government spending on business and industry"],["sppolice","Government spending on police and law enforcement"],["spndis","Government spending on the National Disability Insurance Scheme"],["sppubtr","Government spending on public transport"],["spchldcr","Government spending on childcare"]]},{"label":"Parties and leaders","qs":[["fllibs","Feelings about the Liberal Party"],["flalp","Feelings about the Labor Party"],["flnats","Feelings about the National Party"],["flgrns","Feelings about the Greens"],["flonp","Feelings about One Nation"],["fldemo","Feelings about the Democrats"],["selfidea","Voters’ own place from left to right"],["libsidea","The Liberal Party from left to right"],["alpidea","The Labor Party from left to right"],["natsidea","The National Party from left to right"],["grnidea","The Greens from left to right"],["demoidea","The Democrats from left to right"],["onpidea","One Nation from left to right"],["flpm","Feelings about the prime minister"],["flopplea","Feelings about the One Nation leader"],["flalplea","Feelings about the Labor leader"],["flliblea","Feelings about the Liberal leader"],["flprevll","Feelings about the previous Liberal leader"],["fldemlea","Feelings about the Democrats leader"],["flgrnlea","Feelings about the Greens leader"],["alplmor","The Labor leader is moral"],["alplint","The Labor leader is intelligent"],["alplcomp","The Labor leader is compassionate"],["alplcmpt","The Labor leader is competent"],["alplsens","The Labor leader is sensible"],["alplstrg","The Labor leader is a strong leader"],["alplhon","The Labor leader is honest"],["alplrel","The Labor leader is reliable"],["alplknow","The Labor leader is knowledgeable"],["alplinsp","The Labor leader is inspiring"],["alpldepn","The Labor leader is dependable"],["alpltrus","The Labor leader is trustworthy"],["liblmor","The Liberal leader is moral"],["liblint","The Liberal leader is intelligent"],["liblcomp","The Liberal leader is compassionate"],["liblcmpt","The Liberal leader is competent"],["liblsens","The Liberal leader is sensible"],["liblstrg","The Liberal leader is a strong leader"],["liblhon","The Liberal leader is honest"],["liblrel","The Liberal leader is reliable"],["liblknow","The Liberal leader is knowledgeable"],["liblinsp","The Liberal leader is inspiring"],["libldepn","The Liberal leader is dependable"],["libltrus","The Liberal leader is trustworthy"]]},{"label":"Social values","qs":[["nudsex","Nudity and sex in films and magazines"],["eqoppwom","Equal opportunities for women"],["gctrlarms","Gun controls"],["abortion","Abortion"],["samesexm","Same-sex marriage"],["deathpt","The death penalty should be brought back for murder"],["marij","Smoking marijuana should be decriminalised"],["brklw","People who break the law should get stiffer sentences"],["wmntrt","Women should be given preferential treatment"],["euthan","Terminally ill patients should be able to end their own lives"],["bsnwmn","Business opportunities for women should be increased"],["polpow","The police should have more power"],["aussoc","Anyone can succeed in Australian society"],["pilltest","Pill testing should be allowed at music festivals"],["womenrem","Many women take innocent remarks or acts as sexist"],["womenapp","Women fail to appreciate what men do for them"],["womenpow","Women seek power by getting control over men"]]},{"label":"Environment and energy","qs":[["polutlaw","There should be stronger measures against pollution"],["envcpltn","How urgent: population"],["envcwst","How urgent: waste disposal"],["envcumng","How urgent: uranium mining"],["envclgn","How urgent: logging"],["envcwlyf","How urgent: wildlife"],["envcsoil","How urgent: soil"],["envcghg","How urgent: the greenhouse effect"],["envgmcrp","How urgent: genetically modified crops"],["envhumti","How urgent: cloning human tissue"],["urgenvc1","Most urgent environmental concern"],["urgenvc2","Second most urgent environmental concern"],["mbenvgrp","Membership of an environmental group"],["prcenv","Higher prices to protect the environment"],["worenvp5","Worry about the environment compared with five years ago"],["taxenv","Higher taxes to protect the environment"],["nukneed","Nuclear energy is a necessity"],["nature","Nature is the most precious thing in life"],["umng","Australia should mine its uranium"],["spendenv","Spending to protect the environment should rise"],["thtglbwrm","Global warming as a threat to our way of life"]]},{"label":"Defence and foreign affairs","qs":[["rlasia","Building closer relations with Asia"],["auvstrr","Support for the fight against terrorism"],["ausaim1","Most important national aim"],["ausaim2","Second most important national aim"],["anzus","Importance of the ANZUS alliance"],["auusben","How much Australia benefits from the US alliance"],["auusdef","Trust in the United States to defend Australia"],["srthtjp","Japan as a security threat"],["srthtus","The United States as a security threat"],["srthtcn","China as a security threat"],["srthtpng","Papua New Guinea as a security threat"],["srthtvn","Vietnam as a security threat"],["srthtmy","Malaysia as a security threat"],["srthtsg","Singapore as a security threat"],["srthtid","Indonesia as a security threat"],["srthtnz","New Zealand as a security threat"],["srthtin","India as a security threat"],["srthtrus","Russia as a security threat"],["audef10","Australia’s defence is stronger than 10 years ago"],["srauid","Australia’s security agreement with Indonesia"],["auslfdef","Australia could defend itself"],["trdfasia","Australia’s trading future lies in Asia"],["aumlttrr","Australia should give military help in the war on terrorism"],["apphiraq","Effect of the Iraq war on the terrorist threat"],["iraqcost","Whether the war in Iraq was worth the cost"],["conttrf","Australia should keep using tariffs"],["jpnotus","Australia should side with Japan, not the United States"],["jpninf","Japan has too much influence"],["limitimp","Imports should be limited"],["tchflang","Schools should teach foreign languages"],["ausfint","Australia should follow its own interests regardless"],["forownld","Foreigners should not be able to buy land"]]},{"label":"Republic and national aims","qs":[["tenyaim1","Most important aim for 10 years: growth, defence, say, or cities"],["tenyaim2","Second aim for 10 years: growth, defence, say, or cities"],["tenyaim3","Most important aim for 10 years: economy, society, ideas, or crime"],["tenyaim4","Second aim for 10 years: economy, society, ideas, or crime"],["impqueen","Importance of the monarch"],["aurpblc","Australia becoming a republic"],["vtrpblc","Who should choose a republic’s head of state"],["chauflag","Changing the Australian flag"]]},{"label":"The campaign and the media","qs":[["elcnwsp","Followed the election in newspapers"],["elctv","Followed the election on television"],["elcrd","Followed the election on radio"],["elcnet","Followed the election on the internet"],["intrelc","Interest in the election campaign"],["dsplb","Discussed politics during the campaign"],["dsplnet","Discussed politics online during the campaign"],["dsvoteb","Tried to persuade others how to vote"],["ptpwkprtb","Worked for a party or candidate"],["ptpmeetb","Went to political meetings or rallies"],["ptpmnyb","Gave money to a party or candidate"],["prfdvdbta","Who won the leaders’ debate"],["cndvtno","Contacted by a candidate: not at all"],["cndvtphn","Contacted by a candidate: by telephone"],["cndvtml","Contacted by a candidate: by mail"],["cndvtftf","Contacted by a candidate: face to face"],["cndvttxt","Contacted by a candidate: by text message"],["cndvteml","Contacted by a candidate: by email"],["cndvtsns","Contacted by a candidate: through social media or the web"],["contlibs","Contacted by the Liberals, among those contacted"],["contalp","Contacted by Labor, among those contacted"],["contnats","Contacted by the Nationals, among those contacted"],["contgrn","Contacted by the Greens, among those contacted"],["contoth","Contacted by another party or candidate, among those contacted"],["netelct","Used the internet for election information"],["webprty","Used party or candidate websites in the campaign"],["webmda","Used news websites in the campaign"],["webnetvid","Read election blogs in the campaign"],["webfedprl","Used the federal parliament’s website in the campaign"],["webaec","Used the Electoral Commission’s website in the campaign"],["webvaw","Used a voting advice website in the campaign"],["webnoa","Used none of the listed websites in the campaign"],["onprtsp","Signed up online to hear from a party or candidate"],["onprtsns","Joined a political group on social media"],["onprtnon","Did none of the listed political activities online"],["prtywin","Party expected to win"]]},{"label":"Taking part in politics","qs":[["polintr","Interest in politics"],["conteml","Emailed an official in the past five years"],["contmp","Contacted an official in person or in writing in the past five years"],["protest","Joined a protest or march in the past five years"],["wrkothrs","Worked with others on a shared concern in the past five years"],["signwpet","Signed a written petition in the past five years"],["signepet","Signed an online petition in the past five years"],["volwork","Volunteered in the past year"],["unionmem","Union or staff association membership"]]},{"label":"Political knowledge","qs":[["qzaufed","Quiz: Australia became a federation in 1901"],["qzhor","Quiz: the House of Representatives has 75 members"],["qzcnst","Quiz: the High Court can change the Constitution"],["qzsnt","Quiz: the Senate is elected by proportional representation"],["qzprl","Quiz: candidates for Parliament must pay a deposit"],["qzelcyr","Quiz: four years is the longest time between elections"]]},{"label":"Voters’ lives","qs":[["marstat","Marital status"],["mobphcnt","Mobile phones in the household"],["hhintnet","Internet at home"],["schlsect","School attended: government, Catholic, or other"],["schsecch","Children’s school: government, Catholic, or other"],["work4pay","Ever worked for pay"],["oanzsco1","Occupation"],["opos","Position at work"],["empsect","Who they work for"],["supother","Supervises others at work"],["religion","Religion"],["rlgatten","Religious attendance"],["ownpc","Owns a computer"],["socclass","Social class"],["rururbn","City, town, or country"],["firearm","Owns a gun"],["netfreq","How often they use the internet"],["stt","When they started using the internet"],["cabsattv","Has cable or satellite television"],["benfampy","Receives Family Tax Benefit"],["bencldcr","Receives the Child Care Benefit"],["benunemp","Receives unemployment benefits"],["benagep","Receives the age pension"],["bendisab","Receives the Disability Support Pension"],["benvetpn","Receives a veterans’ pension"],["bennone","Receives none of the listed government benefits"],["mainstap","Partner’s main activity"],["ptnwkpay","Partner has ever worked for pay"],["ptnemp","Who their partner works for"],["ptnspv","Partner supervises others at work"],["ptntru","Partner is a union member"],["hhlandph","Has a landline telephone"]]}]}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1532,7 +1504,8 @@ function chart(o){
       if(evs.length&&!S.evRich)B.forEach(v=>v.nm='');
       else if(W<600)B.forEach(v=>v.nm='');else if(!evs.length)EVH=22+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r))}
     const GVH=S.evRich&&evs.length&&GV.some(v=>v.nm)?18+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r)):0;
-    const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
+    /* S.head: room a scene asks for over the plot; S.extra: what it draws itself, in the plot's own scales */
+    const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0)+(S.head||0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
     let s='',gvs='';
     GV.forEach(({g,ga,gb,nm,r,cx})=>{const col=`var(--${g.gov==='alp'?'alp':'lnp'})`;
       s+=`<rect x="${P1(ga)}" y="${MT}" width="${P1(gb-ga)}" height="${PH}" style="fill:${col}" fill-opacity=".075"/>`;
@@ -1621,6 +1594,7 @@ function chart(o){
         /* its shorter name, where it has one, when the full one would run over the scale's figures */
         name=S.split.abbr&&!right(S.split.s)&&sx-6-tw(S.split.s,'12px')<ML?S.split.abbr:S.split.s,left=!right(name);
       s+=`<line class="split" x1="${P1(sx)}" x2="${P1(sx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${P1(sx+(left?-6:6))}" y="${MT+12}" text-anchor="${left?'end':'start'}" class="el">${esc(name)}</text>`}
+    if(S.extra)s+=S.extra({x,y,W,H,ML,MR,MT,PH,PW});
     s+=`<g class="ends">${eg}</g><g class="scrub"></g>`;
     svg.innerHTML=s;
     settleOutcomeLabels(svg, Math.round(y(S.y1)) + 18, Math.round(y(S.y0)) - 18);
@@ -1762,196 +1736,737 @@ function winEvents(a,b,curOnly){
 
 
 /* ---------- what the figures are and say (shared with the build) ---------- */
-/* What the AES trends page and its build share: how a question's figures
-   (data/aes-all/<variable>.json) become lines, and the one sentence that
-   says what they show. The page inlines this file as plain script. */
-const MIN_N = 30;                       // respondents a plotted point rests on
+{
+/* What the AES trends page and its build share: how a question's figures (data/aes-all/<variable>.json)
+   become lines with their 95% intervals, the ten lead charts, and the sentences over them. Every claim
+   in a heading is behind a two-sided 95% test. The page inlines this file as plain script. */
+const MIN_N = 30, HOLLOW = 100, Z = 1.96;       // respondents: under 30 nothing is drawn, under 100 a hollow dot
+/* the comparisons: [key in the data, name on the chart, colour, the voters in a sentence, a phone's name] */
 const CUTS = [
   { id: "all", label: "Everyone" },
-  { id: "vote", label: "By vote at that election", g: [["vote:alp", "Labor", "var(--alp)"], ["vote:lnp", "Coalition", "var(--lnp)"], ["vote:onp", "One Nation", "var(--on)"], ["vote:grn", "Greens", "var(--grn)"], ["vote:oth", "Others", "var(--oth)"]] },
-  { id: "gender", label: "By gender", g: [["gender:Men", "Men"], ["gender:Women", "Women"]] },
-  { id: "age", label: "By age group", g: [["age:18–34", "18–34"], ["age:35–54", "35–54"], ["age:55+", "55+"]] },
-  { id: "generation", label: "By generation", g: [["generation:Gen Z", "Gen Z"], ["generation:Millennials", "Millennials"], ["generation:Gen X", "Gen X"], ["generation:Boomers", "Boomers"]] },
-  { id: "education", label: "By education", g: [["education:Year 12 or less", "Year 12 or less"], ["education:TAFE or trade", "TAFE or trade"], ["education:University", "University"]] },
-  { id: "housing", label: "By home", g: [["housing:Own outright", "Own outright"], ["housing:Mortgage", "Mortgage"], ["housing:Renting", "Renting"]] },
-  { id: "working", label: "By work status", g: [["working:Full time", "Full time"], ["working:Part time", "Part time"], ["working:Retired", "Retired"]] },
-  { id: "state", label: "By state", g: [["state:NSW", "NSW"], ["state:Vic", "Vic"], ["state:Qld", "Qld"], ["state:SA", "SA"], ["state:WA", "WA"], ["state:ACT/NT/Tas", "ACT, NT and Tas"]] },
+  { id: "vote", label: "By vote", g: [["vote:alp", "Labor", "var(--alp)", "Labor voters"], ["vote:lnp", "Coalition", "var(--lnp)", "Coalition voters"], ["vote:grn", "Greens", "var(--grn)", "Greens voters"], ["vote:onp", "One Nation", "var(--on)", "One Nation voters", "One Nat."]] },
+  { id: "gender", label: "By gender", g: [["gender:Men", "Men", "var(--a2)", "Men"], ["gender:Women", "Women", "var(--a4)", "Women"]] },
+  { id: "age", label: "By age", g: [["age:18–34", "18–34", "var(--a3)", "Voters aged 18–34"], ["age:35–54", "35–54", "var(--a2)", "Voters aged 35–54"], ["age:55+", "55+", "var(--a4)", "Voters aged 55 and over"]] },
+  { id: "generation", label: "By generation", g: [["generation:Gen Z", "Gen Z", "var(--a3)", "Gen Z voters"], ["generation:Millennials", "Millennials", "var(--a2)", "Millennials", "Millen."], ["generation:Gen X", "Gen X", "var(--a5)", "Gen X voters"], ["generation:Boomers", "Boomers", "var(--a4)", "Boomers"]] },
+  { id: "education", label: "By education", g: [["education:Year 12 or less", "Year 12 or less", "var(--a4)", "Voters with Year 12 or less", "Year 12"], ["education:TAFE or trade", "TAFE or trade", "var(--a3)", "Voters with a TAFE or trade qualification", "TAFE"], ["education:University", "University", "var(--a2)", "University graduates", "Uni"]] },
+  { id: "housing", label: "By home", g: [["housing:Own outright", "Own outright", "var(--a4)", "Outright owners", "Owners"], ["housing:Mortgage", "Mortgage", "var(--a2)", "Voters with a mortgage"], ["housing:Renting", "Renting", "var(--a3)", "Renters"]] },
+  { id: "working", label: "By work status", g: [["working:Full time", "Full time", "var(--a2)", "Full-time workers"], ["working:Part time", "Part time", "var(--a3)", "Part-time workers"], ["working:Retired", "Retired", "var(--a4)", "Retirees"]] },
+  { id: "state", label: "By state", g: [["state:NSW", "NSW", "var(--a5)", "NSW voters"], ["state:Vic", "Vic", "var(--a2)", "Victorian voters"], ["state:Qld", "Qld", "var(--a6)", "Queensland voters"], ["state:SA", "SA", "var(--a4)", "South Australian voters"], ["state:WA", "WA", "var(--a3)", "Western Australian voters"], ["state:ACT/NT/Tas", "ACT, NT, and Tas", "var(--ink2)", "Voters in the ACT, NT, and Tasmania", "Other"]] },
 ];
-const aesCell = (D, w, id) => { const c = D.waves[String(w)] && D.waves[String(w)][id]; return c && c.n >= MIN_N && c.d ? c : null; };
-const aesHasCut = (D, cut) => cut.id === "all" || cut.g.some((g) => Object.keys(D.waves).some((w) => aesCell(D, w, g[0])));
-const PAL = ["var(--a1)", "var(--a2)", "var(--a3)", "var(--a4)", "var(--a5)", "var(--a6)"];
-/* the codebook's labels, as a reader would say them: its [LEADER] placeholders named, its jargon dropped */
-const AES_SENTENCE_NOUNS = new Map([
-  ["Industrial Relations", "industrial relations"],
-  ["Health and Medicare", "health and Medicare"],
-  ["Management of the economy", "management of the economy"],
-  ["Government debt", "government debt"],
-  ["Superannuation", "superannuation"],
-]);
-function aesLabel(s) {
-  let label = s.replace(/\[PREVIOUS ALP LEADER\]/g, "the previous Labor leader").replace(/\[PREVIOUS LIBERAL LEADER\]/g, "the previous Liberal leader")
-    .replace(/\[ALP LEADER\]/g, "the Labor leader").replace(/\[LIBERAL LEADER\]/g, "the Liberal leader").replace(/\[PRIME MINISTER\]/g, "the prime minister")
-    .replace(/\[ONE NATION PARTY LEADER\]/g, "the One Nation leader").replace(/\[DEMOCRATS LEADER\]/g, "the Democrats leader").replace(/\[GREENS LEADER\]/g, "the Greens leader")
-    .replace(/ - ASCRG ver 3$/, "").replace(/\bH of R\b/g, "the House of Representatives").replace(/^Statement describes (.+?) - /, "Statement describes $1: ")
-    .replace(/ - Over past 5 yrs have you done to express views$/, ", in the past five years").replace(/^Quiz /, "Quiz: ")
-    .replace(/\bHow to Vote card\b/g, "how-to-vote card");
-  for (const [formal, sentence] of AES_SENTENCE_NOUNS) label = label.replaceAll(formal, sentence);
-  return label;
+const cutOf = (id) => CUTS.find((c) => c.id === id);
+
+/* ---- figures ---- */
+/* one cell's share of the answers `on`, out of the answers `base`, with its Wilson interval on the effective
+   sample (n over the weights' design effect), which stays inside 0–100 in a small group */
+function aesShare(D, w, key, on, base, deff) {
+  const c = D.waves[w] && D.waves[w][key]; if (!c || !c.d) return null;
+  const at = (codes) => codes.reduce((s, k) => s + (c.d[D.codes.indexOf(k)] || 0), 0), whole = at(base || D.codes);
+  if (!whole) return null;
+  const n = Math.round(c.n * Math.min(1, whole / 100)), e = n / (((deff || {})[w] || {})[key] || 1);
+  if (n < MIN_N) return null;
+  const p = Math.min(1, at(on) / whole), z2 = Z * Z, u = p * (1 - p) / e, mid = (p + z2 / (2 * e)) / (1 + z2 / e), h = Z * Math.sqrt(u + z2 / (4 * e * e)) / (1 + z2 / e);
+  return { y: p * 100, lo: Math.max(0, mid - h) * 100, hi: Math.min(1, mid + h) * 100, v: u * 1e4, n };
+}
+/* the average on a 0–10 scale */
+function aesMean(D, w, key, base, deff) {
+  const c = D.waves[w] && D.waves[w][key]; if (!c || !c.d) return null;
+  let s = 0, m = 0, q = 0; base.forEach((k) => { const v = c.d[D.codes.indexOf(k)] || 0; s += v; m += v * k; q += v * k * k; });
+  const n = Math.round(c.n * Math.min(1, s / 100)); if (!s || n < MIN_N) return null;
+  const y = m / s, v = (q / s - y * y) / (n / (((deff || {})[w] || {})[key] || 1)), h = Z * Math.sqrt(v);
+  return { y, lo: Math.max(0, y - h), hi: Math.min(10, y + h), v, n };
+}
+const zed = (a, b) => (a.y - b.y) / Math.sqrt(a.v + b.v);
+/* the two-sided 95% bar for the largest of k comparisons (Bonferroni) */
+function aesCrit(k) {
+  const tail = (z) => { const t = 1 / (1 + 0.2316419 * z); return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); };
+  let a = 1, b = 6; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (tail(m) > 0.025 / Math.max(1, k)) a = m; else b = m; }
+  return (a + b) / 2;
+}
+/* the elections whose answers fit the scale. Left out: one that put the question with other answers (over a tenth
+   of them outside the scale), one that did not offer the middle, and one that recorded only those who ticked. */
+function aesWaves(D, q) {
+  const part = (w, codes) => { const c = D.waves[w].all; return codes.reduce((s, k) => s + (c.d[D.codes.indexOf(k)] || 0), 0); };
+  return Object.keys(D.waves).map(Number).sort((a, b) => a - b).filter((w) => {
+    const c = D.waves[w].all; if (!c || !c.d || c.n < MIN_N) return false;
+    if (q.base.length > 1 && Math.max(...c.d) >= 99.9) return false;
+    if (part(w, [...q.base, ...(q.drop || [])]) < 90) return false;
+    if (q.mean) return part(w, [q.base[0]]) > 0;
+    return !q.mid || q.mid.every((k) => part(w, [k]) > 0);
+  });
 }
 
-/* Both the build and browser readers use this, so a question change keeps
-   its label and answer text on the same wording. Raw survey labels stay intact. */
-function aesQuestion(Q) {
-  Q.label = aesLabel(Q.label);
-  if (Q.names) Q.names = Q.names.map(aesLabel);
-  return Q;
+/* ---- the colours of a scale: side one from the foot, side two from the top, the middle grey ---- */
+const S1 = "var(--s1)", S2 = "var(--s2)";
+const tint = (c, k, n) => (n < 2 || k === 0 ? c : `color-mix(in srgb,${c} ${Math.round(100 - 58 * k / (n - 1))}%,var(--bg))`);
+/* the order answers stack in, from the foot, each with its colour */
+function aesStack(q) {
+  const a = q.foot, b = q.top;
+  return [...a.map((k, i) => ({ k, c: tint(S1, i, a.length), t: S1, full: i === 0 })), ...(q.mid || []).map((k) => ({ k, c: "color-mix(in srgb,var(--ink) 13%,var(--bg))", t: "var(--ink2)" })),
+    ...b.map((k, i) => ({ k, c: tint(S2, b.length - 1 - i, b.length), t: S2, full: i === b.length - 1 }))];
 }
-const short = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 
-/* the lines of one question under one comparison: { ws, lines:[{name, short, color, pts:[{w,y,n}]}], trimmed }.
-   "Everyone" draws the six most-chosen answers; a group comparison draws one answer for each group.
-   With some 2,000 respondents an answer others choose has no exact 0.0% share: a wave that shows one is a
-   wave that did not offer (or did not code) that answer. Those points are left out, so the line breaks
-   there instead of collapsing to nothing. */
-function aesSeries(D, cutId, ans) {
-  let ws = Object.keys(D.waves).map(Number).sort((a, b) => a - b);
-  /* a tick-box question some elections recorded only for those who ticked: that wave is one answer at 100%
-     while the question's other waves split. Such a wave says nothing about the rest, so it is left out. */
-  const top = (w) => { const c = aesCell(D, w, "all"); return c ? Math.max(...c.d) : 0; };
-  const ticked = D.codes.length > 1 && ws.some((w) => top(w) < 97) ? ws.filter((w) => top(w) >= 99.9) : [];
-  ws = ws.filter((w) => !ticked.includes(w));
-  let lines, trimmed = false;
-  if (cutId === "all") {
-    const mean = D.codes.map((c, i) => { let s = 0, k = 0; ws.forEach((w) => { const c0 = aesCell(D, w, "all"); if (c0) { s += c0.d[i]; k++; } }); return k ? s / k : 0; });
-    const order = mean.map((m, i) => i).sort((a, b) => mean[b] - mean[a]).slice(0, 6);
-    lines = order.map((i, k) => {
-      let pts = ws.map((w) => { const c0 = aesCell(D, w, "all"); return c0 ? { w, y: c0.d[i], n: c0.n } : null; }).filter(Boolean);
-      if (pts.some((p) => p.y > 0)) {
-        const before = pts.length;
-        pts = pts.filter((p) => p.y > 0);
-        if (pts.length < before) trimmed = true;
-      }
-      const name = D.names[i] || "Answer " + D.codes[i];
-      return { i, name, short: short(name, 30), abbr: (D.short && D.short[i]) || short(name, 11), color: PAL[k % PAL.length], pts };
-    });
-  } else {
-    const set = CUTS.filter((c) => c.id === cutId)[0];
-    lines = set.g.map((g, k) => ({
-      name: g[1], short: g[1], abbr: short(g[1], 11), color: g[2] || PAL[k % PAL.length],
-      pts: ws.map((w) => { const c0 = aesCell(D, w, g[0]); return c0 ? { w, y: c0.d[ans], n: c0.n } : null; }).filter(Boolean),
-    }));
+/* ---- the ten lead charts ----
+   A chart has one or more modes; a mode has questions (v, and its scale: foot, mid, top, drop) and lines, each
+   the share giving the answers `on`. `pick` lines can be compared across groups. `to` and `do` finish
+   "are more likely to …" and "% of voters …". */
+const LIB = { 1993: "Hewson", 1996: "Howard", 1998: "Howard", 2001: "Howard", 2004: "Howard", 2007: "Howard", 2010: "Abbott", 2013: "Abbott", 2016: "Turnbull", 2019: "Morrison", 2022: "Morrison", 2025: "Dutton" };
+const ALP = { 1993: "Keating", 1996: "Keating", 1998: "Beazley", 2001: "Beazley", 2004: "Latham", 2007: "Rudd", 2010: "Gillard", 2013: "Rudd", 2016: "Shorten", 2019: "Shorten", 2022: "Albanese", 2025: "Albanese" };
+const WON = { 1996: "lnp", 1998: "lnp", 2001: "lnp", 2004: "lnp", 2007: "alp", 2010: "alp", 2013: "lnp", 2016: "lnp", 2019: "lnp", 2022: "alp", 2025: "alp" };
+/* a leader's quality: its name in the menu, and the words voters were given */
+const TRAITS = { strg: ["Strong leadership", "provides strong leadership"], int: ["Intelligent", "intelligent"], know: ["Knowledgeable", "knowledgeable"], sens: ["Sensible", "sensible"], hon: ["Honest", "honest"], trus: ["Trustworthy", "trustworthy"], comp: ["Compassionate", "compassionate"], insp: ["Inspiring", "inspiring"] };
+const saw = (t, who) => (t === "strg" ? "saw strong leadership in " + who : "rated " + who + " " + TRAITS[t][1]);
+const see = (t, who) => (t === "strg" ? "see strong leadership in " + who : "rate " + who + " " + TRAITS[t][1]);
+const FAR = { names: ["Gone much too far", "Gone too far", "About right", "Not far enough", "Not nearly far enough"], abbr: ["Much too far", "Too far", "About right", "Not enough", "Nowhere near"] };
+const AGREE = { names: ["Strongly agree", "Agree", "Neither", "Disagree", "Strongly disagree"], abbr: ["Agree, str.", "Agree", "Neither", "Disagree", "Disagr., str."] };
+const LIKELY = { names: ["Very likely", "Fairly likely", "Not very likely"], abbr: ["Very", "Fairly", "Not very"] };
+const threat = (v, who) => ({ v, foot: [1, 2], top: [3], ...LIKELY, ask: "how likely " + who + " is to be a security threat to Australia" });
+const LEADS = [
+  { id: "democracy", own: "vote", modes: [{
+    qs: [{ v: "stfaudem", foot: [1, 2], top: [3, 4], names: ["Very satisfied", "Fairly satisfied", "Not very satisfied", "Not at all satisfied"], abbr: ["Very", "Fairly", "Not very", "Not at all"], ask: "the way democracy works in Australia" }],
+    lines: [{ q: 0, on: [1, 2], name: "Satisfied", color: S1, pick: 1, do: "are satisfied with democracy", to: "be satisfied with democracy" }],
+    dek: "% very or fairly satisfied with the way democracy works in Australia" }] },
+  { id: "immigration", own: "all", link: ["Polls on immigration since 1990", "../public-opinion/"], modes: [{
+    qs: [{ v: "imginc", foot: [5, 4], mid: [3], top: [2, 1], names: ["Reduced a lot", "Reduced a little", "About the same", "Increased a little", "Increased a lot"], abbr: ["Cut a lot", "Cut a little", "The same", "Up a little", "Up a lot"], ask: "the number of immigrants allowed into Australia" }],
+    lines: [{ q: 0, on: [5, 4], name: "Reduced", color: S1, pick: 1, do: "want fewer immigrants", to: "want fewer immigrants", dek: "% wanting the number of immigrants allowed into Australia reduced" },
+      { q: 0, on: [3], name: "The same", abbr: "Same", color: "var(--mute)", thin: 1 },
+      { q: 0, on: [2, 1], name: "Increased", abbr: "More", color: S2, pick: 1, do: "want more immigrants", to: "want more immigrants", dek: "% wanting the number of immigrants allowed into Australia increased" }],
+    dek: "% wanting the number of immigrants allowed into Australia reduced, kept about the same, or increased" }] },
+  { id: "leaders", own: "all", modeLabel: "Quality", modes: Object.entries(TRAITS).map(([t, [label, words]]) => {
+    const q = (p, who) => ({ v: p + t, foot: [1, 2], top: [3, 4], names: ["Extremely well", "Quite well", "Not too well", "Not well at all"], abbr: ["Extremely", "Quite", "Not too", "Not at all"], ask: `how well “${words}” describes the ${who} leader` });
+    return { label, trait: t, qs: [q("libl", "Liberal"), q("alpl", "Labor")],
+      lines: [{ q: 0, on: [1, 2], name: "Liberal", color: "var(--lnp)", lead: LIB, pick: 1, dek: `% saying “${words}” describes the Liberal leader extremely or quite well` }, { q: 1, on: [1, 2], name: "Labor", color: "var(--alp)", lead: ALP, pick: 1, dek: `% saying “${words}” describes the Labor leader extremely or quite well` }],
+      dek: `% saying “${words}” describes each party’s leader extremely or quite well`, note: "The study’s file has the two leaders’ 2001 ratings swapped; they are corrected here." }; }) },
+  { id: "abroad", own: "all", modeLabel: "Question", modes: [
+    { label: "Security threats", qs: [threat("srthtcn", "China"), threat("srthtid", "Indonesia"), threat("srthtus", "the United States")],
+      lines: [["China", 0, "var(--a4)"], ["Indonesia", 1, "var(--a3)"], ["United States", 2, "var(--a2)", "US"]].map(([name, q, color, abbr]) => { const who = name === "United States" ? "the United States" : name; return { q, on: [1, 2], name, abbr, color, pick: 1, do: `see ${who} as a likely threat`, to: `see ${who} as a likely threat`, dek: `% calling ${who} a very or fairly likely security threat to Australia` }; }),
+      dek: "% calling each country a very or fairly likely security threat to Australia", latest: 1 },
+    { label: "Trust in the US", qs: [{ v: "auusdef", foot: [1, 2], top: [3, 4], names: ["A great deal", "A fair amount", "Not very much", "None at all"], abbr: ["Great deal", "Fair amount", "Not much", "None"], ask: "how much they trust the United States to defend Australia if it were threatened" }],
+      lines: [{ q: 0, on: [1, 2], name: "Trust the US", abbr: "Trust", color: S1, pick: 1, do: "trust the United States to defend Australia", to: "trust the United States to defend Australia" }],
+      dek: "% with a great deal or a fair amount of trust in the United States to defend Australia if it were threatened" }] },
+  { id: "tax", own: "all", modes: [{
+    qs: [{ v: "taxvsscl", foot: [1, 2], mid: [3], top: [4, 5], names: ["Lower taxes, strongly", "Lower taxes, mildly", "Depends", "More spending, mildly", "More spending, strongly"], abbr: ["Tax, strong", "Tax, mild", "Depends", "Spend, mild", "Spend, str."], ask: "reducing taxes or spending more on social services" }],
+    lines: [{ q: 0, on: [1, 2], name: "Lower taxes", abbr: "Low tax", color: S1, pick: 1, to: "favour lower taxes", do: "favour lower taxes", dek: "% favouring lower taxes over more spending on social services" }, { q: 0, on: [3], name: "Depends", color: "var(--mute)", thin: 1 },
+      { q: 0, on: [4, 5], name: "More social spending", abbr: "Spend", color: S2, pick: 1, to: "favour more social spending", do: "favour more social spending", dek: "% favouring more spending on social services over lower taxes" }],
+    dek: "% favouring each when asked to choose between reducing taxes and spending more on social services" }] },
+  { id: "land", own: "all", modes: [{
+    qs: [{ v: "aborland", foot: [1, 2], mid: [3], top: [4, 5], ...FAR, ask: "land rights for Indigenous Australians" }],
+    lines: [{ q: 0, on: [1, 2], name: "Too far", color: S1, pick: 1, do: "say Indigenous land rights have gone too far", to: "say Indigenous land rights have gone too far", dek: "% saying land rights for Indigenous Australians have gone too far or much too far" }, { q: 0, on: [3], name: "About right", color: "var(--mute)", thin: 1 },
+      { q: 0, on: [4, 5], name: "Not far enough", abbr: "Not enough", color: S2, pick: 1, do: "say Indigenous land rights have not gone far enough", to: "say Indigenous land rights have not gone far enough", dek: "% saying land rights for Indigenous Australians have not gone far, or nearly far, enough" }],
+    dek: "% saying land rights for Indigenous Australians have gone too far, are about right, or have not gone far enough" }] },
+  { id: "women", own: "gender", modes: [{
+    qs: [{ v: "eqoppwom", foot: [5, 4], mid: [3], top: [2, 1], names: FAR.names.slice().reverse(), abbr: FAR.abbr.slice().reverse(), ask: "equal opportunities for women" }],
+    lines: [{ q: 0, on: [5, 4], name: "Not far enough", abbr: "Not enough", color: S1, pick: 1, do: "say equal opportunities for women have not gone far enough", to: "say equal opportunities for women have not gone far enough", dek: "% saying equal opportunities for women have not gone far, or nearly far, enough" }, { q: 0, on: [3], name: "About right", color: "var(--mute)", thin: 1 },
+      { q: 0, on: [2, 1], name: "Too far", color: S2, pick: 1, do: "say equal opportunities for women have gone too far", to: "say equal opportunities for women have gone too far", dek: "% saying equal opportunities for women have gone too far or much too far" }],
+    dek: "% saying equal opportunities for women have not gone far enough, are about right, or have gone too far", note: "In 1987 voters were offered three answers, not five." }] },
+  { id: "power", own: "all", modes: [{
+    qs: [{ v: "bigbsnpwr", foot: [1, 2], mid: [3], top: [4, 5], ...AGREE, ask: "whether big business has too much power" }, { v: "trupwr", foot: [1, 2], mid: [3], top: [4, 5], ...AGREE, ask: "whether trade unions have too much power" }],
+    lines: [{ q: 0, on: [1, 2], name: "Big business", abbr: "Business", color: S2, pick: 1, do: "say big business has too much power", to: "say big business has too much power", dek: "% agreeing that big business has too much power" }, { q: 1, on: [1, 2], name: "Trade unions", abbr: "Unions", color: S1, pick: 1, do: "say trade unions have too much power", to: "say trade unions have too much power", dek: "% agreeing that trade unions have too much power" }],
+    dek: "% agreeing that each has too much power" }] },
+  { id: "social", own: "all", modes: [{
+    qs: [{ v: "abortion", foot: [1], mid: [2], top: [3], drop: [4], names: ["Readily available", "Special circumstances", "Never allowed"], abbr: ["Readily", "Special", "Never"], ask: "abortion" }, { v: "marij", foot: [1, 2], mid: [3], top: [4, 5], drop: [6], ...AGREE, ask: "decriminalising marijuana" }, { v: "deathpt", foot: [1, 2], mid: [3], top: [4, 5], drop: [6], ...AGREE, ask: "bringing back the death penalty for murder" }],
+    lines: [{ q: 0, on: [1], name: "Abortion", color: "var(--a2)", pick: 1, what: "abortion", do: "support readily available abortion", to: "support readily available abortion", dek: "% saying women should be able to obtain an abortion readily when they want one" }, { q: 1, on: [1, 2], name: "Marijuana", color: "var(--a3)", pick: 1, what: "decriminalising marijuana", do: "support decriminalising marijuana", to: "support decriminalising marijuana", dek: "% agreeing that smoking marijuana should be decriminalised" },
+      { q: 2, on: [1, 2], name: "Death penalty", abbr: "Death pen.", color: "var(--a4)", pick: 1, what: "the death penalty", do: "support the death penalty for murder", to: "support the death penalty for murder", dek: "% agreeing that the death penalty should be brought back for murder" }],
+    dek: "% who say abortion should be readily available, and who agree with decriminalising marijuana and bringing back the death penalty for murder", note: "“Don’t know” and “not sure” are left out." }] },
+  { id: "cards", own: "all", modes: [{
+    qs: [{ v: "vtcrdhor", foot: [1], top: [2], names: ["Followed a card", "Own preferences"], abbr: ["Card", "Own"], ask: "how they chose their preferences" }],
+    lines: [{ q: 0, on: [1], name: "Followed a card", abbr: "Card", color: S1, pick: 1, do: "followed a how-to-vote card", to: "follow a how-to-vote card" }],
+    dek: "% who followed a how-to-vote card for the House of Representatives, rather than deciding their own preferences" }] },
+];
+for (const c of LEADS) for (const m of c.modes) for (const q of m.qs) q.base = [...q.foot, ...(q.mid || []), ...q.top];
+
+/* ---- a mode's figures ---- `get(v)` gives a question's file */
+const lineAt = (m, l, w, key, get, deff) => { const q = m.qs[l.q], D = get(q.v); return q.mean ? aesMean(D, w, key, q.base, deff) : aesShare(D, w, key, l.on, q.base, deff); };
+const wavesOf = (m, l, get) => { const q = m.qs[l.q]; let ws = aesWaves(get(q.v), q);
+  /* an answer nobody gave at one election was not on offer there */
+  if (l.nominal) ws = ws.filter((w) => { const s = aesShare(get(q.v), w, "all", l.on, q.base); return s && s.y > 0; });
+  return ws; };
+const modeWaves = (m, get) => [...new Set(m.lines.flatMap((l) => wavesOf(m, l, get)))].sort((a, b) => a - b);
+const hasCut = (m, cut, get) => cut === "all" || m.lines.some((l) => wavesOf(m, l, get).some((w) => cutOf(cut).g.filter((g) => lineAt(m, l, w, g[0], get)).length > 1));
+
+/* ---- the words ---- */
+const inline = (s) => (/^(Labor|Coalition|Greens|One Nation|Gen |Millenn|Boomers|NSW|Victorian|Queensland|South|Western)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+const r0 = (v) => Math.round(v) + "%";
+const list = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a[a.length - 1]);
+/* "x% of voters …, up from y% in year": the year is the significant difference that is largest, or the election before */
+function trendHead(m, l, get, deff, back) {
+  const ws = wavesOf(m, l, get), L = ws[ws.length - 1], now = lineAt(m, l, L, "all", get, deff), old = (back ? ws.slice(-2, -1) : ws.slice(0, -1)).map((w) => ({ w, s: lineAt(m, l, w, "all", get, deff) }));
+  const crit = aesCrit(old.length), far = old.filter((o) => Math.abs(zed(now, o.s)) > crit).sort((a, b) => Math.abs(b.s.y - now.y) - Math.abs(a.s.y - now.y))[0];
+  return r0(now.y) + " of voters " + (L < 2025 ? l.do.replace(/^support /, "supported ") + " in " + L : l.do) + (far ? ", " + (now.y > far.s.y ? "up" : "down") + " from " + r0(far.s.y) + " in " + far.w : "");
+}
+/* solo: one question of several is on show (every answer to it), so the heading is about that one */
+function aesHead(id, m, cut, pick, get, deff, solo) {
+  const l = m.lines[pick], ws = wavesOf(m, l, get), L = ws[ws.length - 1], at = (ln, w, key) => lineAt(m, ln, w, key, get, deff);
+  if (cut === "all" && solo && m.qs.length > 1) return l.lead ? r0(at(l, L, "all").y) + " of voters " + saw(m.trait, l.lead[L]) : trendHead(m, l, get, deff);
+  if (cut === "all") {
+    if (id === "tax") {
+      const [A, , B] = m.lines, D = get("taxvsscl"), q = m.qs[0];
+      const d = (w) => { const a = at(A, w, "all").y / 100, b = at(B, w, "all").y / 100, e = D.waves[w].all.n / (((deff || {})[w] || {}).all || 1); return (a - b) / Math.sqrt((a + b - (a - b) ** 2) / e); }, now = d(L);
+      if (Math.abs(now) < Z) return "Voters are split between lower taxes and more social spending";
+      const rev = ws.filter((w) => Math.abs(d(w)) > Z && d(w) * now < 0).pop(), n = ["lower taxes", "more social spending"]; if (now < 0) n.reverse();
+      return "Voters favour " + n[0] + " over " + n[1] + (rev ? ", the reverse of " + rev : "");
+    }
+    if (id === "leaders") {
+      const t = m.trait, me = LIB[L], a = at(m.lines[0], L, "all"), b = at(m.lines[1], L, "all"), others = ws.filter((w) => LIB[w] !== me).map((w) => at(m.lines[0], w, "all"));
+      const inn = t === "strg" ? "in " : "";
+      if (others.every((o) => zed(o, a) > Z)) return "Fewer voters " + saw(t, me) + " than " + inn + "any other Liberal leader since " + ws[0];
+      const z = zed(b, a); if (Math.abs(z) < Z) return "No significant difference between " + ALP[L] + " and " + me + " on “" + TRAITS[t][1] + "”";
+      const [h, o] = z > 0 ? [ALP[L], me] : [me, ALP[L]]; return "More voters " + saw(t, h) + " than " + inn + o;
+    }
+    if (id === "power") {
+      const [a, b] = m.lines.map((ln) => at(ln, L, "all"));
+      if (Math.abs(zed(a, b)) < Z) return "No significant difference between the shares who say big business and trade unions have too much power";
+      return r0(a.y) + " of voters say big business has too much power; " + r0(b.y) + " say trade unions do";
+    }
+    if (id === "social") {
+      const up = [], down = [];
+      m.lines.forEach((ln) => { const w = wavesOf(m, ln, get), z = zed(at(ln, w[w.length - 1], "all"), at(ln, w[0], "all")); if (Math.abs(z) > Z) (z > 0 ? up : down).push(ln.what); });
+      if (!up.length && !down.length) return "No significant change in support for abortion, decriminalising marijuana, or the death penalty";
+      return "Support has " + [up.length ? "grown for " + list(up) : "", down.length ? "fallen for " + list(down) : ""].filter(Boolean).join(", and ");
+    }
+    if (m.latest) {
+      /* the line that moved most since the election before, if any moved significantly */
+      const mv = m.lines.map((ln) => { const w = wavesOf(m, ln, get), z = [at(ln, w[w.length - 1], "all"), at(ln, w[w.length - 2], "all")]; return { ln, d: Math.abs(z[0].y - z[1].y), z: Math.abs(zed(...z)) }; }).filter((o) => o.z > aesCrit(m.lines.length)).sort((a, b) => b.d - a.d)[0];
+      return trendHead(m, mv ? mv.ln : m.lines[0], get, deff, !!mv);
+    }
+    return trendHead(m, l, get, deff);
   }
-  lines = lines.filter((l) => l.pts.length);
-  /* a sub-answer asked at one election alone is a dot, not a trend: left out while other answers have a run */
-  if (lines.some((l) => l.pts.length > 1)) lines = lines.filter((l) => l.pts.length > 1);
-  const used = ws.filter((w) => lines.some((l) => l.pts.some((p) => p.w === w)));
-  return { ws: used, lines, trimmed, ticked };
-}
-const pc = (v) => Math.round(v) + "%";
-/* a line's latest unbroken stretch: the run of elections up to its last point with none missing between, which is
-   all two readings can fairly be compared across */
-function aesRun(V, l) {
-  const idx = (p) => V.ws.indexOf(p.w);
-  let k = l.pts.length - 1;
-  while (k > 0 && idx(l.pts[k - 1]) === idx(l.pts[k]) - 1) k--;
-  return l.pts.slice(k);
-}
-/* the answer that moved furthest across its latest unbroken stretch (a tie goes to the answer listed first) */
-function aesBest(V) {
-  const mv = (l) => { const r = aesRun(V, l); return r.length > 1 ? Math.round(Math.abs(r[r.length - 1].y - r[0].y) * 10) : -1; };
-  return V.lines.slice().sort((a, b) => mv(b) - mv(a) || a.i - b.i)[0];
-}
-/* one sentence, only what the two ends of the figures say */
-function aesFinding(D, V, cutId, ans) {
-  if (!V.lines.length) return D.label + ".";
-  const last = (l) => l.pts[l.pts.length - 1];
-  if (cutId === "all") {
-    const best = aesBest(V), run = aesRun(V, best), f = run[0], l = run[run.length - 1];
-    return D.label + ": " + (f.w === l.w ? "“" + best.name + "” " + pc(l.y) + " in " + l.w + "." : "“" + best.name + "” " + pc(f.y) + " in " + f.w + ", " + pc(l.y) + " in " + l.w + ".");
+  const say = (a, b, w) => { const late = w < 2025; return a + (id === "leaders" || late ? " were" : " are") + " more likely than " + inline(b) + " to " + (id === "leaders" ? see(m.trait, l.lead[w]) : l.to) + (late ? " in " + w : ""); };
+  const group = (w) => cutOf(cut).g.map((g) => ({ k: g[0], nm: g[3], s: at(l, w, g[0]) })).filter((g) => g.s && g.s.n >= HOLLOW);
+  const W = ws.slice().reverse().find((w) => group(w).length > 1); if (!W) return trendHead(m, l, get, deff);
+  if (id === "democracy" && cut === "vote") {
+    const P = ws[ws.indexOf(W) - 1], [a, b] = ["vote:alp", "vote:lnp"].map((c) => zed(at(l, W, c), at(l, P, c))).map((z) => (z > Z ? "rose" : z < -Z ? "fell" : ""));
+    if (a && b && a !== b) return "Satisfaction with democracy " + a + " among Labor voters and " + b + " among Coalition voters in " + W;
   }
-  for (let j = V.ws.length - 1; j >= 0; j--) {
-    const at = V.lines.map((l) => ({ n: l.name, p: l.pts.filter((p) => p.w === V.ws[j])[0] })).filter((o) => o.p).sort((a, b) => b.p.y - a.p.y);
-    if (at.length < 2) continue;
-    return D.label + ", answering “" + D.names[ans] + "” in " + V.ws[j] + ": " + at[0].n + " " + pc(at[0].p.y) + ", " + at[at.length - 1].n + " " + pc(at[at.length - 1].p.y) + ".";
+  const gs = group(W).sort((x, y) => y.s.y - x.s.y), k = gs.length * (gs.length - 1) / 2, crit = aesCrit(k);
+  /* by vote the two main parties first; otherwise the highest group against the lowest */
+  const two = cut === "vote" ? gs.filter((g) => /alp|lnp/.test(g.k)) : [];
+  if (two.length === 2 && zed(two[0].s, two[1].s) > crit) return say(two[0].nm, two[1].nm, W);
+  if (zed(gs[0].s, gs[gs.length - 1].s) > crit) return say(gs[0].nm, gs[gs.length - 1].nm, W);
+  return "No significant difference " + cutOf(cut).label.toLowerCase() + " in the share who " + (id === "leaders" ? saw(m.trait, l.lead[W]) : W < 2025 ? l.do.replace(/^support /, "supported ") : l.do) + (W < 2025 ? " in " + W : "");
+}
+/* a heading as markup: a how-to-vote card is never split across lines */
+const aesHeadHtml = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(/how-to-vote/g, '<span style="white-space:nowrap">how-to-vote</span>');
+function aesDek(id, m, cut, pick, all, get, deff) {
+  const l = m.lines[pick];
+  if (all) return "% giving each answer on " + m.qs[l.q].ask;
+  let d = cut === "all" ? m.dek : l.dek || m.dek;
+  if (id === "democracy" && cut === "vote") {
+    const ws = wavesOf(m, l, get), at = (w, p) => lineAt(m, l, w, "vote:" + p, get, deff), n = ws.filter((w) => zed(at(w, WON[w]), at(w, WON[w] === "alp" ? "lnp" : "alp")) > Z).length;
+    d += ". The winning side’s voters were the more satisfied after " + n + " of the " + ws.length + " elections";
   }
-  return D.label + ".";
+  return d;
+}
+
+/* ---- the explorer: any question, given a scale from its answers ----
+   [the answers in order, as the file words them; the answers for the foot / middle / top, strongest first at the foot
+   and last at the top; the two sides' names; the two sides' names on a phone] */
+const SCALES = [
+  [/^strongly ag+ree\|agree\|neither/, "12/3/45", "Agree", "Disagree"],
+  [/^extremely well\|/, "12//34", "Well", "Not well"],
+  [/^extremely important\|quite important\|not very important/, "1/2/34", "Extremely important", "Not important", "Extremely", "Not"],
+  [/^very important\|fairly important\|not very important/, "12//34", "Important", "Not important", "Important", "Not"],
+  [/^a great deal of confidence\|/, "12//34", "Confident", "Not confident", "Confident", "Not"],
+  [/^a great deal\|a fair amount\|/, "12//34", "A great deal or a fair amount", "Not much or none", "Fair amount +", "Not much"],
+  [/^a good deal\|some\|not much\|/, "12//34", "A good deal or some", "Not much or none", "Some or more", "Not much"],
+  [/^frequently\|occasionally\|/, "12//34", "Frequently or occasionally", "Rarely or not at all", "At times", "Rarely"],
+  [/^very likely\|fairly likely\|not very/, "12//3", "Likely", "Not very likely", "Likely", "Not very"],
+  [/^very likely\|somewhat likely\|/, "12//34", "Likely", "Unlikely"],
+  [/^much more than now\|/, "12/3/45", "More than now", "Less than now", "More", "Less"],
+  [/^gone much too far\|/, "12/3/45", "Too far", "Not far enough", "Too far", "Not enough"],
+  [/^a lot better\|/, "12/3/45", "Better", "Worse"],
+  [/^increased a lot\|increased a little\|stayed/, "12/3/45", "Increased", "Fallen"],
+  [/^increased a lot\|increased a little\|remain/, "54/3/21", "Reduced", "Increased"],
+  [/^increased\|stayed/, "1/2/3", "Increased", "Decreased"],
+  [/^a good effect\|/, "1/2/3", "A good effect", "A bad effect", "Good", "Bad"],
+  [/^very satisfied\|/, "12//34", "Satisfied", "Not satisfied", "Satisfied", "Not"],
+  [/^1 not urgent\|/, "54/3/21", "Urgent", "Not urgent"],
+  [/^very serious\|/, "12//34", "Serious", "Not serious"],
+  [/^very worried\|somewhat worried\|/, "12//3", "Worried", "Not worried"],
+  [/^very worried\|quite worried\|/, "12//34", "Worried", "Not worried"],
+  [/^more worried\|/, "1/3/2", "More worried", "Less worried"],
+  [/^very easy\|/, "12//34", "Easy", "Hard"],
+  [/^strongly favour compulsory/, "12//34", "Compulsory", "Voluntary"],
+  [/^definitely would have voted\|/, "12/3/45", "Would have voted", "Would not", "Would vote", "Would not"],
+  [/^definitely lowered/, "12//34", "Lower to 16", "Stay at 18"],
+  [/^strongly favour becoming republic/, "12//34", "Republic", "Keep the monarch", "Republic", "Monarch"],
+  [/^strongly favour election by voters/, "12//34", "Elected by voters", "Elected by Parliament", "Voters", "Parliament"],
+  [/^strongly favour flag/, "12//34", "Change the flag", "Keep the flag", "Change", "Keep"],
+  [/^strongly favour reducing taxes/, "12/3/45", "Lower taxes", "More social spending", "Low tax", "Spend"],
+  [/^strongly (favour|support)\|/, "12//34", "Support", "Oppose"],
+  [/^doing a very good job/, "12/3/45", "A good job", "A bad job", "Good", "Bad"],
+  [/^a very good job/, "12//34", "A good job", "A bad job", "Good", "Bad"],
+  [/^a good deal of difference/, "12//34", "Some or a good deal", "Not much or none", "Some +", "Not much"],
+  [/^just about always/, "12//34", "Always or mostly", "Sometimes or never", "Mostly", "Rarely"],
+  [/^usually look after/, "43//21", "Can be trusted", "Look after themselves", "Trusted", "Themselves"],
+  [/^entirely run for the big/, "12/3/45", "For big interests", "For the benefit of all", "Interests", "All"],
+  [/^best years definitely behind/, "12//34", "Best years behind", "Best years to come", "Behind", "To come"],
+  [/^more employee control/, "1/2/3", "More", "Less"],
+  [/^usually for strikers/, "1/2/3", "For strikers", "Against strikers", "For", "Against"],
+  [/^much better when government controls/, "12/3/45", "Controls both", "Does not control both", "Both", "Not both"],
+  [/^(alp leader|prime minister) did much/, "12/3/45", null, null],
+  [/^women should be able/, "1/2/3", "Readily available", "Never allowed", "Readily", "Never"],
+  [/^political parties in australia care|^1 - political parties in australia care/, "12/3/45", "Parties care", "Parties don’t care", "Care", "Don’t care"],
+  [/^1 - political parties are necessary/, "12/3/45", "Parties are necessary", "Parties are not needed", "Necessary", "Not needed"],
+  [/^federal politicians know/, "12/3/45", "Politicians know", "Politicians don’t know", "Know", "Don’t know"],
+  [/^1 - (it makes|who people vote for can)/, "12/3/45", "Makes a big difference", "Makes no difference", "Big", "None"],
+  [/^followed a how to vote/, "1//2", "Followed a card", "Own preferences", "Card", "Own"],
+  [/^worth it/, "1//2", "Worth it", "Not worth it", "Worth it", "Not"],
+  [/^true\|false/, "TF", "", ""],
+];
+/* the scales whose answers are too long, or too alike once cut, to name as the file does: in the order they stack, each with a phone's name */
+const STACKS = [
+  [/^alp leader did/, "Labor leader· by a lot|Labor· lot, Labor leader· somewhat|Labor· bit, About equal|Equal, Liberal leader· somewhat|Liberal· bit, Liberal leader· by a lot|Liberal· lot"],
+  [/^strongly favour compulsory/, "Compulsory· strongly|Comp.· str., Compulsory|Compulsory, Voluntary|Voluntary, Voluntary· strongly|Vol.· str."],
+  [/^definitely would have voted/, "Definitely would|Def. would, Probably would|Prob. would, Might or might not|Might, Probably would not|Prob. not, Definitely would not|Def. not"],
+  [/^definitely lowered/, "Definitely lower to 16|Def. 16, Probably lower to 16|Prob. 16, Probably stay at 18|Prob. 18, Definitely stay at 18|Def. 18"],
+  [/^political parties in australia care/, "Parties care|Care, 2, 3, 4, Parties don’t care|Don’t care"], [/^1 - political parties in australia care/, "Parties care|Care, 2, 3, 4, Parties don’t care|Don’t care"],
+  [/^1 - political parties are necessary/, "Necessary, 2, 3, 4, Not needed"],
+  [/^federal politicians know/, "Politicians know|Know, 2, 3, 4, Politicians don’t know|Don’t know"],
+  [/^1 - (it makes|who people vote for can)/, "Makes a big difference|Big, 2, 3, 4, Makes no difference|None"],
+  [/^doing a very good job/, "A very good job|Very good, A good job|Good, Neither|Neither, A bad job|Bad, A very bad job|Very bad"],
+  [/^a very good job/, "A very good job|Very good, A good job|Good, A bad job|Bad, A very bad job|Very bad"],
+  [/^a good deal of difference/, "A good deal, Some, Not much, None"],
+  [/^followed a how to vote/, "Followed a card|Card, Own preferences|Own"],
+  [/^much better when government controls/, "Much better with both|Much better, Better with both|Better, Doesn’t matter|Neither, Better without both|Worse, Much better without both|Much worse"],
+  [/^usually look after/, "Usually can be trusted|Usually yes, Sometimes can be trusted|Some yes, Sometimes look after themselves|Some no, Usually look after themselves|Usually no"],
+  [/^entirely run for the big/, "Entirely for big interests|All big, Mostly for big interests|Mostly big, About half and half|Half, Mostly for all|Mostly all, Entirely for all|Everyone"],
+  [/^just about always/, "Just about always|Always, Most of the time|Mostly, Only some of the time|Sometimes, Never"],
+  [/^usually for strikers/, "For strikers|For, Depends, Against strikers|Against"],
+  [/^more employee control/, "More control|More, About the same|Same, Less control|Less"],
+  [/^strongly favour reducing taxes/, "Lower taxes· strongly|Tax· str., Lower taxes· mildly|Tax· mild, Depends, More spending· mildly|Spend· mild, More spending· strongly|Spend· str."],
+  [/^a lot better/, "A lot better|Lot better, A little better|Bit better, About the same|Same, A little worse|Bit worse, A lot worse|Lot worse"],
+  [/^a good effect/, "A good effect|Good, Not much difference|Little, A bad effect|Bad"],
+  [/^best years definitely behind/, "Definitely behind|Def. behind, Probably behind|Prob. behind, Probably to come|Prob. come, Definitely to come|Def. come"],
+  [/^women should be able/, "Readily available|Readily, Special circumstances|Special, Never allowed|Never"],
+  [/^strongly favour\|favour\|oppose/, "Strongly favour|Favour· str., Favour, Oppose, Strongly oppose|Oppose· str."], [/^strongly support/, "Strongly support|Support· str., Support, Oppose, Strongly oppose|Oppose· str."],
+  [/^strongly favour becoming/, "Republic· strongly|Republic· str., Republic, Monarch, Monarch· strongly|Monarch· str."],
+  [/^strongly favour election by voters/, "Voters· strongly|Voters· str., Voters, Parliament, Parliament· strongly|Parl.· str."],
+  [/^strongly favour flag/, "Change it· strongly|Change· str., Change it|Change, Keep it|Keep, Keep it· strongly|Keep· str."],
+  [/^very likely\|somewhat likely/, "Very likely, Somewhat likely|Likely, Somewhat unlikely|Unlikely, Very unlikely"],
+  [/^very easy\|somewhat easy\|somewhat difficult/, "Very easy, Somewhat easy|Easy, Somewhat difficult|Hard, Very difficult|Very hard"],
+  [/^very easy/, "Very easy, Somewhat easy|Easy, Somewhat hard|Hard, Very hard"],
+  [/^very worried\|somewhat/, "Very worried, Somewhat worried|Somewhat, Not at all worried|Not at all"], [/^very worried\|quite/, "Very worried, Quite worried, Not very worried|Not very, Not worried at all|Not at all"],
+];
+const PARTY = [[/coalition|liberal-national/i, "Coalition", "var(--lnp)"], [/liberal/i, "Liberal", "var(--lnp)"], [/^(yes, to )?(australian )?labor( party)?$/i, "Labor", "var(--alp)"], [/green/i, "Greens", "var(--grn)"], [/one nation/i, "One Nation", "var(--on)"], [/national party/i, "Nationals", "var(--a4)"], [/democratic labor/i, "Democratic Labor", "var(--a5)", "DLP"], [/democrat/i, "Democrats", "var(--a3)"]];
+const PAL = ["var(--a2)", "var(--a3)", "var(--a4)", "var(--a5)", "var(--a6)", "var(--a1)"];
+const cutName = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+/* the file's answers, as a reader would say them */
+const aesAnswer = (s) => (s === "Selected" ? "Yes" : s === "Not selected" ? "No" : s)
+  .replace(/\bag+ree\b/g, "agree").replace(/\bDont\b/g, "Don’t").replace(/\bdont\b/g, "don’t").replace(/\bdidnt\b/gi, "didn’t").replace(/\bdoesnt\b/g, "doesn’t").replace(/\bCant\b/g, "Can’t")
+  .replace(/^\d+ - /, "").replace(/^\d+ (?=[A-Z])/, "").replace(/^Yes - to (?=[A-Z])/, "Yes, to ").replace(/^Yes - /, "Yes, ").replace(/^Yes, (?!to )([A-Z])/, (m, c) => "Yes, " + c.toLowerCase()).replace(/\bHow to Vote card\b/g, "how-to-vote card").replace(/^Multiple response - /, "Several: ").replace(/^Labor ALP$/, "Labor").replace(/^Liberal National Coalition$/, "Coalition");
+/* the answer that is right, for the quiz on politics */
+const QUIZ = { qzaufed: "True", qzhor: "False", qzcnst: "False", qzsnt: "True", qzprl: "True" };
+/* what a reader needs told about one question */
+const ASIDE = { qzelcyr: "The answers moved some 25 points in 2025 after eight steady elections, so that year’s wording may have differed." };
+/* the longer answers, named to fit beside a line and on a phone */
+const BRIEF = Object.fromEntries(`
+Have access but didn’t use it for election information|Had access, did not use it|Not used
+Don’t have access to the internet|No internet access|No access
+Yes, once or twice|Once or twice|Once, twice
+Yes, on several occasions|Several times|Several
+Yes, many times|Many times|Many
+Very strong supporter|Very strong|Very
+Fairly strong supporter|Fairly strong|Fairly
+Not very strong supporter|Not very strong|Not very
+A long time ago|A long time ago|Long ago
+A few months ago before election day was announced|Before the election was called|Before call
+About the time the election was announced|When it was called|At the call
+In the first few weeks of the campaign|Early in the campaign|Early
+A few days before election day|In the last few days|Last days
+On election day|On election day|On the day
+Voted in person on election day|On election day|On the day
+Voted in person before election day|In person, early|Early
+Cast postal vote before election day|By post|By post
+Voted by phone before election day|By phone, early|Phone early
+Voted by phone on election day|By phone on the day|Phone, day
+Ticked a party box above the line|Above the line|Above
+Decided my own preferences below the line|Below the line|Below
+Other party or Independent|Other or independent|Other
+Yes, to Other party or Independent|Other or independent|Other
+The party leaders|Party leaders|Leaders
+The policy issues|Policy issues|Policies
+The candidates in your electorate|Local candidates|Candidates
+The parties taken as a whole|Parties as a whole|Parties
+Neither - doesn’t matter|Doesn’t matter|Neither
+Abortion should be allowed only in special circumstances|Special circumstances|Special
+Process and resettle offshore|Process and resettle offshore|Offshore
+Process and resettle onshore in Australia|Process and resettle onshore|Onshore
+Process offshore but resettle in Australia|Process offshore, resettle here|A mix
+None of these options|None of these|None
+Most people can be trusted|Can be trusted|Trusted
+Can’t be too careful|Can’t be too careful|Careful
+Maintain order in the nation|Keep order|Order
+Fight rising prices|Fight rising prices|Prices
+Protect freedom of speech|Protect free speech|Speech
+A stable economy|A stable economy|Economy
+The fight against crime|Fight crime|Crime
+The Greenhouse effect|Greenhouse effect|Greenhouse
+Destruction of wildlife|Loss of wildlife|Wildlife
+Logging of forests|Logging|Logging
+Waste disposal|Waste disposal|Waste
+Soil degradation|Soil degradation|Soil
+Overpopulation|Overpopulation|Population
+I am a member|Members|Members
+Have considered joining|Have considered joining|Considered
+Have not considered joining|Have not considered joining|Have not
+Would not join|Would not join|Would not
+Now married OR de facto|Married or de facto|Married
+Never married|Never married|Never
+Divorced OR separated|Divorced or separated|Divorced
+Government school|Government|Government
+Catholic school|Catholic|Catholic
+Other non government school|Other non-government|Other
+Other non government|Other non-government|Other
+No children|No children|None
+Working full time for pay|Full-time work|Full time
+Working part time for pay|Part-time work|Part time
+Retired from paid work|Retired|Retired
+A school or university student|Student|Student
+Neither a good nor bad job|Neither good nor bad|Neither
+Other parties|Other parties|Other
+Not sure or don’t know|Not sure|Not sure
+Unemployed - looking for full time work|Seeking full-time work|Seeking
+Family or caring responsibilities|Family or caring|Caring
+Worked for pay|Worked for pay|Worked
+Never worked for pay|Never worked for pay|Never
+Clerical and Administrative Workers|Clerical and administrative|Clerical
+Technicians and Trades Workers|Technicians and trades|Trades
+Community and Personal Service Workers|Community and personal service|Community
+Sales Workers|Sales workers|Sales
+Machinery Operators and Drivers|Machine operators and drivers|Drivers
+Professionals|Professionals|Profess.
+Non-supervisory|Not a supervisor|Not superv.
+Supervisory|Supervisor|Supervisor
+Upper managerial|Upper manager|Upper
+Middle managerial|Middle manager|Middle
+Lower managerial|Lower manager|Lower
+Employee in private company or business|Private business|Private
+Employee of Federal/State/Local Government|Government|Government
+Employee in family business or farm|Family business or farm|Family
+Self-employed|Self-employed|Self
+Federal Government|Federal government|Federal
+State Government|State government|State
+Local Government|Local government|Local
+Western Catholic|Catholic|Catholic
+Uniting Church or Methodist|Uniting Church or Methodist|Uniting
+At least once a week|Weekly or more|Weekly
+At least once a month|Monthly or more|Monthly
+Several times a year|Several times a year|Some a year
+At least once a year|Once a year or more|Yearly
+Less than once a year|Less than once a year|Less
+A major city (over 100,000 people)|A major city|City
+A large town (over 25,000 people)|A large town|Large town
+A larger country town (over 10,000 people)|A larger country town|Larger ctry
+A small country town (under 10,000 people)|A small country town|Small ctry
+A rural area or village|A rural area or village|Rural
+Several times a day|Several times a day|Many a day
+About once a day|About once a day|Daily
+Three to five days a week|Three to five days a week|3–5 a week
+One to two days a week|One or two days a week|1–2 a week
+Every few weeks|Every few weeks|Few weeks
+Do not use the internet|Do not use it|Do not use
+More than three years ago|Over three years ago|Over 3 yrs
+Two or three years ago|Two or three years ago|2–3 yrs
+About a year ago|About a year ago|A year
+Within the last six months|In the last six months|6 months
+Middle class|Middle class|Middle
+Working class|Working class|Working
+Upper class|Upper class|Upper
+No religion|No religion|None
+The same as now|The same as now|Same
+Neither agree nor disagree|Neither|Neither
+Stayed the same|Stayed the same|Same
+About the same|About the same|Same
+About same as now|About the same|Same
+Stayed about the same|About the same|Same
+Remain about the same|About the same|Same
+Not much difference|Not much difference|Little
+About half and half|About half and half|Half
+Might or might not have voted|Might have voted|Might
+Quite important|Quite important|Quite
+Fairly urgent|Fairly urgent|Fairly
+About equal|About equal|Equal
+Not very satisfied|Not very satisfied|Not very
+Very satisfied|Very satisfied|Very
+Fairly satisfied|Fairly satisfied|Fairly
+Not at all satisfied|Not at all satisfied|Not at all
+Not too well|Not too well|Not too
+Not very likely|Not very likely|Not very
+Fairly likely|Fairly likely|Fairly
+Extremely well|Extremely well|Extremely
+Not well at all|Not well at all|Not at all
+Fairly important|Fairly important|Fairly
+Not at all important|Not at all important|Not at all
+Fairly serious|Fairly serious|Fairly
+Not very serious|Not very serious|Not very
+Not at all serious|Not at all serious|Not at all
+A great deal|A great deal|Great deal
+A fair amount|A fair amount|Fair amount
+Not very much|Not very much|Not much
+Very important|Very important|Very
+No difference|No difference|No diff.
+No difference between the parties|No difference|No diff.
+Strongly agree|Strongly agree|Agree, str.
+Strongly disagree|Strongly disagree|Disagr., str.
+Extremely important|Extremely important|Extremely
+Not very important|Not very important|Not very
+Not an important issue|Not an important issue|Not at all
+Gone much too far|Gone much too far|Much too far
+Gone too far|Gone too far|Too far
+About right|About right|Right
+Not gone far enough|Not far enough|Not enough
+Not gone nearly far enough|Not nearly far enough|Nowhere near
+Much more than now|Much more than now|Much more
+Somewhat more than now|Somewhat more than now|A bit more
+Somewhat less than now|Somewhat less than now|A bit less
+Much less than now|Much less than now|Much less
+Increased a lot|Increased a lot|Up a lot
+Increased a little|Increased a little|Up a little
+Fallen a little|Fallen a little|Down a little
+Fallen a lot|Fallen a lot|Down a lot
+Reduced a little|Reduced a little|Cut a little
+Reduced a lot|Reduced a lot|Cut a lot
+A great deal of confidence|A great deal|Great deal
+Quite a lot of confidence|Quite a lot|Quite a lot
+Not very much confidence|Not very much|Not much
+Don’t know|Don’t know|Don’t know`.trim().split("\n").map((l) => l.split("|")).map(([k, a, b]) => [k.toLowerCase(), [a, b]]));
+/* and those the file words too long to list whole, by how they start */
+const STARTS = [[/^have access but/i, "Had access, did not use it", "Not used"], [/^a few months ago/i, "Before the election was called", "Before call"], [/^voted in person before/i, "In person, early", "Early"], [/^give people more say/i, "Give people more say", "More say"], [/^maintain a high level of econ/i, "Economic growth", "Growth"], [/^make sure this country has strong/i, "Strong defence", "Defence"], [/^see that people have more/i, "More say for people", "More say"], [/^try to make our cities/i, "Better cities and countryside", "Cities"], [/^progress toward a less/i, "A more humane society", "Humane"], [/^progress toward a society/i, "Ideas over money", "Ideas"], [/^increase prices to/i, "Higher prices for it", "Higher"], [/^keep prices down/i, "Keep prices down", "Lower"], [/^higher taxes to/i, "Higher taxes for it", "Higher"], [/^lower taxes even/i, "Lower taxes", "Lower"], [/^ticked a party box/i, "Above the line", "Above"], [/^decided my own preferences below/i, "Below the line", "Below"]];
+const aesBrief = (n) => { const b = BRIEF[n.toLowerCase()] || (STARTS.find((s) => s[0].test(n)) || []).slice(-2); return b.length ? b : [cutName(n, 30), cutName(n, 12)]; };
+
+/* a question as a chart: one mode, as the lead charts have. Null for one with nothing to draw */
+function aesMode(v, D) {
+  if (D.kind !== "cat") return null;
+  const raw = D.names, used = D.codes.filter((k, i) => Object.values(D.waves).some((c) => c.all && c.all.d[i] > 0));
+  const nm = (k) => aesAnswer(raw[D.codes.indexOf(k)] || String(k)), isDk = (k) => /^(don’t know|not sure|not sure or don’t know|do not have a .+)$/i.test(nm(k)), key = D.codes.filter((k) => used.includes(k)).map((k) => raw[D.codes.indexOf(k)]).join("|").toLowerCase();
+  const fin = (m) => { m.qs.forEach((q) => { q.base = q.base || [...q.foot, ...(q.mid || []), ...q.top]; }); m.lines = m.lines.filter((l) => wavesOf(m, l, () => D).length > (m.lines.length > 1 || l.nominal ? 1 : 0)); return m.lines.length && modeWaves(m, () => D).length > 1 ? m : null; };
+  /* 0 to 10: the average */
+  if (used.includes(0) && used.includes(10) && used.length > 9) {
+    const lo = nm(0), hi = nm(10);
+    return fin({ qs: [{ v, mean: 1, base: used.filter((k) => k >= 0 && k <= 10), drop: used.filter((k) => k > 10) }], lines: [{ q: 0, name: "Average", color: S1, pick: 1 }], mean: 1, dek: `On a scale from 0 (${lo.toLowerCase()}) to 10 (${hi.toLowerCase()})` });
+  }
+  const sc = SCALES.find((s) => s[0].test(key));
+  if (sc && sc[1] === "TF") return fin({ qs: [{ v, foot: [1], top: [2], drop: [], base: used, names: ["True", "False"], abbr: ["True", "False"] }],
+    lines: [1, 2, 3].filter((k) => used.includes(k)).map((k) => { const right = nm(k) === QUIZ[v]; return { q: 0, on: [k], name: nm(k) + (right ? " (right)" : ""), abbr: right ? nm(k) + " ✓" : k === 3 ? "Not sure" : nm(k), color: right ? S1 : k === 3 ? "var(--mute)" : S2, thin: k === 3 ? 1 : 0, pick: 1, nominal: 1 }; }), flat: 1, dek: "% giving each answer" });
+  if (sc) {
+    const [foot, mid, top] = sc[1].split("/").map((s) => [...s].map(Number).filter((k) => used.includes(k)));
+    if (foot.length && top.length) {
+      const lead = /^(alp leader|prime minister)/.test(key), a = lead ? (/^alp/.test(key) ? "Labor leader" : "Prime minister") : sc[2], b = lead ? (/^alp/.test(key) ? "Liberal leader" : "Opposition leader") : sc[3];
+      const order = lead ? { foot: [1, 2], mid: [3], top: [5, 4] } : { foot, mid: mid.length ? mid : undefined, top }, all = [...order.foot, ...(order.mid || []), ...order.top];
+      const own = (STACKS.find((x) => x[0].test(key)) || [])[1], two = own ? own.split(", ").map((x) => { const [n, b] = x.replace(/·/g, ",").split("|"); return [n, b || n]; }) : all.map((k) => aesBrief(nm(k)));
+      const q = { v, ...order, drop: used.filter((k) => isDk(k)), names: two.map((x) => x[0]), abbr: two.map((x) => cutName(x[1], 14)) };
+      const lines = [{ q: 0, on: order.foot, name: a, abbr: cutName(lead ? a.split(" ")[0] : sc[4] || a, 13), color: S1, pick: 1 }];
+      if (order.mid) lines.push({ q: 0, on: order.mid, name: nm(order.mid[0]).length < 4 ? "In between" : aesBrief(nm(order.mid[0]))[0], abbr: nm(order.mid[0]).length < 4 ? "Between" : aesBrief(nm(order.mid[0]))[1], color: "var(--mute)", thin: 1 });
+      /* with no middle the second side is the first upside down, so it is not drawn */
+      if (order.mid) lines.push({ q: 0, on: order.top, name: b, abbr: cutName(lead ? b.split(" ")[0] : sc[5] || b, 13), color: S2, pick: 1 });
+      const m = fin({ qs: [q], lines, dek: "", dk: q.drop.length > 0 });
+      return m;
+    }
+  }
+  /* yes or no, and a "yes" that some elections split in two */
+  const yes = used.filter((k) => /^yes\b/i.test(nm(k)) && !/^yes, to /i.test(nm(k))), no = used.filter((k) => /^no\b/i.test(nm(k)) && !/^no (difference|qual|child|relig)/i.test(nm(k)));
+  if (yes.length && no.length && yes.length + no.length + used.filter(isDk).length === used.length)
+    return fin({ qs: [{ v, foot: yes, top: no, drop: used.filter(isDk) }], lines: [{ q: 0, on: yes, name: "Yes", color: S1, pick: 1 }], flat: 1, dek: "" });
+  /* no order to them: a line for each of the six most given */
+  const mean = (k) => { const i = D.codes.indexOf(k), c = Object.values(D.waves).filter((w) => w.all); return c.reduce((s, w) => s + w.all.d[i], 0) / c.length; };
+  if (used.length < 2) return null;
+  const top6 = used.slice().sort((a, b) => mean(b) - mean(a)).slice(0, used.length === 2 ? 1 : 6);
+  const partyish = used.filter((k) => PARTY.some((p) => p[0].test(nm(k)))).length > 1;
+  const lines = top6.map((k, i) => { const p = partyish && PARTY.find((x) => x[0].test(nm(k))), grey = isDk(k) || /^(no difference|none|no|neither)$/i.test(nm(k)); return { q: 0, on: [k], name: p ? p[1] : aesBrief(nm(k))[0], abbr: p ? p[3] || p[1] : aesBrief(nm(k))[1], color: p ? p[2] : grey ? "var(--mute)" : PAL[i % 6], thin: isDk(k) ? 1 : 0, pick: 1, nominal: 1 }; });
+  return fin({ qs: [{ v, base: used, foot: [], top: [] }], lines, flat: 1, dek: "", six: used.length > 6 });
+}
+/* what the explorer says of the question shown: the two ends of the line that moved most, or the groups at the latest election */
+function aesFinding(m, cut, pick, get, deff) {
+  const at = (l, w, key) => lineAt(m, l, w, key, get, deff), f = m.mean ? (v) => v.toFixed(1) : r0, said = (l) => (m.mean ? "Average" : "“" + l.name + "”");
+  if (cut === "all") {
+    const ends = m.lines.map((l) => { const ws = wavesOf(m, l, get); return { l, a: ws[0], b: ws[ws.length - 1] }; }).filter((o) => o.a !== o.b).map((o) => ({ ...o, x: at(o.l, o.a, "all"), y: at(o.l, o.b, "all") })).sort((p, q) => Math.abs(q.y.y - q.x.y) - Math.abs(p.y.y - p.x.y));
+    const o = ends[0]; if (!o) return "";
+    return said(o.l) + ": " + f(o.x.y) + " in " + o.a + ", " + f(o.y.y) + " in " + o.b + (Math.abs(zed(o.y, o.x)) > aesCrit(ends.length) ? "." : ", not a significant change.");
+  }
+  const l = m.lines[pick], ws = wavesOf(m, l, get), group = (w) => cutOf(cut).g.map((g) => ({ nm: g[3], s: at(l, w, g[0]) })).filter((g) => g.s && g.s.n >= HOLLOW), W = ws.slice().reverse().find((w) => group(w).length > 1);
+  if (!W) return said(l) + ".";
+  const gs = group(W).sort((a, b) => b.s.y - a.s.y), hi = gs[0], lo = gs[gs.length - 1], sig = zed(hi.s, lo.s) > aesCrit(gs.length * (gs.length - 1) / 2);
+  return said(l) + " in " + W + ": " + (sig ? inline(hi.nm) + " " + f(hi.s.y) + ", " + inline(lo.nm) + " " + f(lo.s.y) + "." : "no significant difference " + cutOf(cut).label.toLowerCase() + ".");
 }
 
 
-/* ---------- one chart for each topic ---------- */
-const AESX=w=>isoX(DATA.dates[w]);
-const f0=v=>Math.round(v)+'%';
-const cache={};
-const loadQ=v=>cache[v]||(cache[v]=fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(aesQuestion));
-const charts=[];
-function topic(t){
-  const sec=$('#'+t.id),qs=$('#'+t.id+'-q'),cs=$('#'+t.id+'-cut'),as=$('#'+t.id+'-ans'),fig=$('#'+t.id+'-fig'),svg=$('#'+t.id+'-svg');
-  const st={v:qs.value,cut:'all',ans:0,D:null,V:null,sig:''};
-  const opts=(sel,items,value)=>{sel.innerHTML=items.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('');sel.value=value;sel.dispatchEvent(new Event('input'))};
-  const mq=filterSelect({select:qs,label:'Question'}),mc=filterSelect({select:cs,label:'Compare'}),ma=filterSelect({select:as,label:'Answer'});
-  qs.addEventListener('input',()=>mq.refresh());cs.addEventListener('input',()=>mc.refresh());as.addEventListener('input',()=>ma.refresh());
-  function scene(){
-    const V=st.V,S={x0:0,x1:1,ys:10,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],events:[],fmt:f0};
-    const xs=V.ws.map(AESX);S.x0=xs[0];S.x1=xs[xs.length-1];
-    let top=0;V.lines.forEach(l=>l.pts.forEach(p=>{if(p.y>top)top=p.y}));
-    S.ys=top>60?20:top>30?10:top>12?5:2;S.y1=Math.ceil((top+.5)/S.ys)*S.ys;
-    V.lines.forEach(l=>{
-      /* a line breaks where a wave is missing for it */
-      const runs=[];let run=[],pj=-9;
-      l.pts.forEach(p=>{const j=V.ws.indexOf(p.w);if(run.length&&j!==pj+1){runs.push(run);run=[]}run.push({x:AESX(p.w),y:p.y});pj=j});
-      runs.push(run);runs.filter(r=>r.length>1).forEach(r=>S.lines.push({color:l.color,pts:r,w:2.25}));
-      const pts=l.pts.map(p=>({x:AESX(p.w),y:p.y}));
-      l.pts.forEach(p=>S.dots.push({x:AESX(p.w),y:p.y,color:l.color,r:3,poll:{who:l.name,when:p.w+' election',n:'n = '+p.n.toLocaleString('en-AU')},txt:f0(p.y)}));
-      const e=pts[pts.length-1];S.ends.push({name:l.short,abbr:l.abbr,color:l.color,y:e.y,v:e.y});
-    });
+/* ---------- the charts ---------- */
+const AESX=w=>isoX(DATA.dates[w]),DEFF=DATA.deff,LAST=2025;
+const cache={},files={};
+const pull=v=>fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+/* a dropped connection is tried once more before the chart says so */
+const loadQ=v=>files[v]||(files[v]=pull(v).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>pull(v))).then(D=>cache[v]=D).catch(e=>{delete files[v];throw e}));
+const get=v=>cache[v];
+/* one comparison for the whole page: SHARED, until it is set, leaves each chart on its own */
+let SHARED=null;const secs=[];
+/* consecutive elections under one leader */
+const stints=(m,ws)=>{const o=[];ws.forEach(w=>{const l=o[o.length-1];if(l&&l.n===m[w])l.ws.push(w);else o.push({n:m[w],ws:[w]})});return o};
+/* the leaders' names in one row over the plot, two where they crowd */
+function nameRow(list,L,color){
+  const {x,ML,MR,MT,W}=L,fs=W<560?11:12.5,e=[-1e9,-1e9];
+  return list.map(g=>{const cx=(x(AESX(g.ws[0]))+x(AESX(g.ws[g.ws.length-1])))/2,w=tw(g.n,'600 '+fs+'px'),l=Math.max(ML-6,Math.min(W-MR-w+6,cx-w/2)),r=l>e[0]+5?0:1;e[r]=l+w;
+    return `<text x="${P1(l)}" y="${MT-7-r*14}" class="gv" style="fill:${color};font-size:${fs}px;font-weight:600">${g.n}</text>`}).join('')}
+/* each leader's name once a stint, by its line and clear of every dot, line and other name */
+function lineNames(runs,L,last){
+  const {x,y,W,ML,MR,MT,PH}=L,fs=W<560?11:12.5,box=[],pts=[];let s='';
+  runs.forEach(r=>r.run.forEach((p,i)=>{const n=r.run[i+1];for(let k=0;k<(n?8:1);k++)pts.push([x(p.x+(n?(n.x-p.x)*k/8:0)),y(p.y+(n?(n.y-p.y)*k/8:0))]);if(!n)pts.push([x(p.x),y(p.lo)],[x(p.x),y(p.hi)])}));
+  runs.filter(r=>r.run[r.run.length-1].w!==last).sort((a,b)=>a.run.length-b.run.length).forEach(r=>{
+    const nm=r.s.lead[r.run[0].w],w=tw(nm,'600 '+fs+'px');let best=null;
+    r.run.forEach((p,j)=>{for(const dy of [-12,20,-26,34,-40,48])for(const dx of [0,-w*.3,w*.3,-w*.5,w*.5]){
+      const cx=Math.max(ML+w/2+2,Math.min(W-MR-w/2-2,x(p.x)+dx)),cy=y(p.y)+dy;if(cy<MT+12||cy>MT+PH-4)continue;
+      if(box.some(b=>Math.abs(b.cx-cx)<(b.w+w)/2+4&&Math.abs(b.cy-cy)<fs+1))continue;
+      const hit=pts.filter(([a,b])=>a>cx-w/2-3&&a<cx+w/2+3&&b>cy-fs-1&&b<cy+5).length,cost=hit*40+Math.abs(dy+4)+Math.abs(dx)*.4+j*.1;
+      if(!best||cost<best.cost)best={cx,cy,cost,w}}});
+    if(best){box.push(best);s+=`<text x="${P1(best.cx)}" y="${P1(best.cy)}" text-anchor="middle" class="gv" style="fill:${r.s.color};font-size:${fs}px;font-weight:600">${nm}</text>`}});
+  return s}
+
+/* c: {id, own, modes, link}. The explorer's one mode is set by the question chosen (load) */
+function section(c){
+  const id=c.id,E=s=>$('#'+id+'-'+s),ex=id==='explore',st={mode:0,view:'sum',line:-1,grp:null},fig=E('fig'),svg=E('svg');
+  const m=()=>c.modes[st.mode],want=()=>SHARED||c.own;
+  /* a question never put to these groups shows everyone */
+  const cut=()=>hasCut(m(),want(),get)?want():'all';
+  const menu=(k,label)=>{const s=E(k);return s&&s.tagName==='SELECT'?{s,m:filterSelect({select:s,label})}:null};
+  const fill=(o,items,v)=>{o.s.innerHTML=items.map(i=>`<option value="${esc(i[0])}">${esc(i[1])}</option>`).join('');o.s.value=v;o.m.refresh()};
+  const mc=menu('cut','Compare all charts'),ml=menu('line','Answer shown'),mg=menu('grp','Voters shown'),mm=menu('mode',c.modeLabel);
+  const hide=(o,h)=>{o.s.closest('.pick').hidden=h};
+  const radio=(box,items,on,go)=>{box.hidden=false;box.innerHTML=items.map((t,i)=>`<button type="button" role="radio" aria-checked="${i===on}" tabindex="${i===on?0:-1}">${esc(t)}</button>`).join('');
+    const bs=$$('button',box);bs.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const d=/Right|Down/.test(e.key)?1:/Left|Up/.test(e.key)?-1:0;if(!d)return;e.preventDefault();go((i+d+bs.length)%bs.length);$$('button',box)[(i+d+bs.length)%bs.length].focus()}})};
+  const picks=()=>m().lines.map((l,i)=>l.pick?i:-1).filter(i=>i>=0);
+  const at=(l,w,key)=>lineAt(m(),l,w,key,get,DEFF),fmt=v=>f1(v);
+
+  /* what a view draws: [{name, abbr, color, thin, lead, pts}], a point for each of the chart's elections or null */
+  function series(){
+    const c0=cut(),M=m(),ws=modeWaves(M,get),l0=M.lines[st.line],one=(l,key,o)=>{const own=new Set(wavesOf(M,l,get));return {...o,pts:ws.map(w=>{const r=own.has(w)&&at(l,w,key);return r?{w,x:AESX(w),...r}:null})}};
+    const ser=c0==='all'?M.lines.map(l=>one(l,'all',{name:l.name,abbr:l.abbr||l.name,color:l.color,thin:l.thin,lead:l.lead})):cutOf(c0).g.map(g=>one(l0,g[0],{name:g[1],abbr:g[4]||g[1],color:g[2]}));
+    return {ws:ws.filter(w=>ser.some(s=>s.pts[ws.indexOf(w)])),ser:ser.filter(s=>s.pts.some(Boolean)).map(s=>({...s,pts:s.pts.filter((p,i)=>ser.some(t=>t.pts[i]))}))};
+  }
+  function scene(narrow){
+    const c0=cut(),M=m(),S={ys:20,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],events:[],fmt};
+    if(st.view==='all')return stack(S,narrow);
+    const {ws,ser}=series(),last=ws[ws.length-1],unit=M.mean?'':'%';S.x0=AESX(ws[0]);S.x1=AESX(last);
+    let top=0,bottom=100;ser.forEach(s=>s.pts.forEach(p=>{if(p){top=Math.max(top,p.n<HOLLOW?p.y:p.hi);bottom=Math.min(bottom,p.n<HOLLOW?p.y:p.lo)}}));
+    if(M.mean){S.ys=2;S.y1=Math.min(10,Math.ceil(top/2)*2);S.y0=Math.floor(bottom/2)*2;S.tick=v=>String(v)}
+    else{S.ys=top>55?20:top>22?10:top>9?5:2;S.y1=Math.min(100,Math.ceil((top+.3)/S.ys)*S.ys);S.y0=top>55?Math.floor(bottom/20)*20:0;if(S.y0<=20&&S.y1<100)S.y0=0}
+    const bars=[],runs=[],one=c0!=='all'&&M.lines[st.line].lead;
+    ser.forEach(s=>{
+      /* a line stops where an election is missing, a sample is small, or the leader changes */
+      const who=s.lead||one;let run=[];const close=()=>{if(run.length){runs.push({s,run});if(run.length>1){S.bands.push({color:s.color,pts:run});S.lines.push({color:s.color,pts:run,w:s.thin?1.5:2.25})}else bars.push({p:run[0],color:s.color})}run=[]};
+      s.pts.forEach(p=>{
+        if(!p){close();return}
+        if(p.n<HOLLOW){close();S.rings.push({x:p.x,y:p.y,color:s.color,r:3.6});bars.push({p,color:s.color,small:1});return}
+        if(who&&run.length&&who[p.w]!==who[run[0].w])close();
+        run.push(p);S.dots.push({x:p.x,y:p.y,color:s.color,r:3,poll:{who:s.lead?s.lead[p.w]:s.name,when:p.w+' election',n:'95% interval '+f1(p.lo)+'–'+f1(p.hi)+unit+' · n = '+p.n.toLocaleString('en-AU')},txt:f1(p.y)})});
+      close();
+      /* a line that stops short of the last election says when */
+      const e=s.pts.filter(Boolean).pop(),nm=s.lead?s.lead[e.w]:s.name,early=e.w!==last?' ('+e.w+')':'';
+      S.ends.push({name:nm+early,abbr:s.lead?nm:s.abbr,color:s.thin?'var(--ink2)':s.color,y:e.y,v:e.y,dot:!early&&e.n>=HOLLOW})});
     S.ends.sort((a,b)=>b.v-a.v);S.endX=S.x1;
-    V.ws.forEach(w=>S.stops.push({x:AESX(w),label:String(w),sub:'Australian Election Study',items:V.lines.map(l=>{const p=l.pts.find(q=>q.w===w);return p&&{y:p.y,v:p.y,color:l.color,tc:l.color,txt:l.short+' '+f0(p.y)}}).filter(Boolean)}));
-    S.govs=govBlocks(S.x0,S.x1);S.govShade=1;
-    return S;
-  }
-  /* made when its figures arrive: the chart draws as soon as it exists */
+    ws.forEach((w,i)=>{const items=ser.map(s=>{const p=s.pts[i];return p&&{y:p.y,v:p.y,color:s.color,tc:s.thin?'var(--ink2)':s.color,txt:(s.lead?s.lead[w]:s.name)+' '+f1(p.y)}}).filter(Boolean);if(items.length)S.stops.push({x:AESX(w),label:w+' election',items})});
+    if(one)S.head=narrow?26:8;S.govs=govBlocks(S.x0,S.x1);S.govShade=1;if(id==='leaders')S.govs.forEach(g=>{g.pms=['']});
+    S.extra=L=>bars.map(({p,color,small})=>`<line x1="${P1(L.x(p.x))}" x2="${P1(L.x(p.x))}" y1="${P1(L.y(Math.min(S.y1,p.hi)))}" y2="${P1(L.y(Math.max(S.y0,p.lo)))}" style="stroke:${color}" stroke-width="1.5" stroke-opacity="${small?.45:.7}"/>`+(small?'':`<circle cx="${P1(L.x(p.x))}" cy="${P1(L.y(p.y))}" r="4" style="fill:${color}"/>`)).join('')
+      +(one?nameRow(stints(one,ws),L,M.lines[st.line].color):ser.some(s=>s.lead)?lineNames(runs,L,last):'');
+    return S}
+
+  /* every answer: a column an election, side one from the foot and side two from the top, so each reads off an edge */
+  function stack(S,narrow){
+    const M=m(),l=M.lines[st.line],q=M.qs[l.q],D=get(q.v),g=cut()==='all'?'all':st.grp,lead=l.lead,ord=aesStack(q);
+    const rows=aesWaves(D,q).map(w=>{const n=aesShare(D,w,g,q.base,q.base,DEFF);return n&&{w,n:n.n,v:ord.map(o=>aesShare(D,w,g,[o.k],q.base,DEFF).y)}}).filter(Boolean);
+    if(!rows.length)return {...S,x0:AESX(1987),x1:AESX(LAST)};
+    S.x0=AESX(rows[0].w);S.x1=AESX(rows[rows.length-1].w);const pad=(S.x1-S.x0)*.03||.5;
+    if(lead)S.head=narrow?26:8;S.x0-=pad;S.x1+=pad;S.ys=25;S.endX=S.x1;
+    rows.forEach(o=>{let a=0;o.s=o.v.map(v=>{const t={lo:a,hi:a+v,v};a+=v;return t});
+      S.stops.push({x:AESX(o.w),label:o.w+' election'+(lead?', '+lead[o.w]:''),sub:'n = '+o.n.toLocaleString('en-AU'),items:o.s.map((p,k)=>({y:(p.lo+p.hi)/2,v:p.v,color:ord[k].c,tc:'var(--ink)',txt:q.names[k]+' '+f1(p.v)}))})});
+    /* an answer nobody could give at the last election has no place beside it */
+    rows[rows.length-1].s.forEach((p,k)=>p.v>0&&S.ends.push({name:q.names[k],abbr:q.abbr[k],color:ord[k].t,y:(p.lo+p.hi)/2,v:p.v,dot:false}));
+    S.extra=L=>{const {x,y}=L,xs=rows.map(o=>x(AESX(o.w)));let gap=1e9;xs.forEach((v,i)=>{if(i)gap=Math.min(gap,v-xs[i-1])});const bw=Math.min(46,gap*.74);
+      return rows.map((o,i)=>o.s.map((p,k)=>{const h=y(p.lo)-y(p.hi);
+        return `<rect x="${P1(xs[i]-bw/2)}" y="${P1(y(p.hi)+.5)}" width="${P1(bw)}" height="${P1(Math.max(0,h-1))}" style="fill:${ord[k].c}"/>`
+          +(bw>=24&&h>=17?`<text x="${P1(xs[i])}" y="${P1((y(p.lo)+y(p.hi))/2)}" dy=".35em" text-anchor="middle" style="font-size:12px;font-weight:500;stroke:none;fill:${ord[k].full?'var(--bg)':'var(--ink)'}">${Math.round(p.v)}</text>`:'')}).join('')).join('')
+        +(lead?nameRow(stints(lead,rows.map(o=>o.w)),L,'var(--ink2)'):'')};
+    return S}
+
   let ch=null;
-  const make=()=>{ch=chart({fig,svg,scene,words:()=>({head:st.D.label,sub:'Australian Election Study'}),use:()=>{WIN={kind:'all'};HIST.terms[0].a=(st.V&&st.V.ws.length?AESX(st.V.ws[0]):ELX)-.01}});charts.push(ch)};
   function show(){
-    const D=st.D,avail=CUTS.filter(c=>aesHasCut(D,c)),sig=avail.map(c=>c.id).join();
-    if(!avail.some(c=>c.id===st.cut))st.cut='all';
-    if(sig!==st.sig){st.sig=sig;opts(cs,avail.map(c=>[c.id,c.label]),st.cut)}else{cs.value=st.cut;cs.dispatchEvent(new Event('input'))}
-    as.closest('.pick').hidden=st.cut==='all';
-    if(st.ans>=D.codes.length)st.ans=0;
-    opts(as,D.names.map((n,i)=>[String(i),n||'Answer '+D.codes[i]]),String(st.ans));
-    st.V=aesSeries(D,st.cut,st.ans);
-    $('#'+t.id+'-dek').textContent=aesFinding(D,st.V,st.cut,st.ans);
-    const ws=st.V.ws;
-    $('#'+t.id+'-src').innerHTML=(ws.length?'Asked at '+ws.length+' federal elections, '+ws[0]+' to '+ws[ws.length-1]+'. ':'')
-      +(st.cut==='all'?'Each line is the share of voters giving that answer'+(D.codes.length>6?' (the six most chosen)':'')+'. ':'Each line is the share of that group giving the answer shown. ')
-      +(st.cut==='vote'?'Vote is the House first preference reported at that election. ':'')
-      +(st.V.trimmed?'A line breaks where an election’s survey did not offer or code that answer. ':'')
-      +(st.V.ticked.length?'In '+st.V.ticked.join(' and ')+' only those who ticked an answer were recorded, so '+(st.V.ticked.length>1?'those elections are':'that election is')+' left out. ':'')
-      +'Shares are of valid answers, weighted; a point rests on at least 30 respondents. Source: <a href="https://ada.edu.au/australian-election-study/">Australian Election Study</a>, integrated file 1967–2025.';
-    const lines=st.V.lines;
-    $('#'+t.id+'-table').innerHTML='<caption>'+esc(D.label)+', percent of valid answers</caption><tr><th>Election</th>'+lines.map(l=>'<th>'+esc(l.name)+'</th>').join('')+'</tr>'+ws.map(w=>'<tr><td>'+w+'</td>'+lines.map(l=>{const p=l.pts.find(q=>q.w===w);return '<td>'+(p?p.y.toFixed(1):'')+'</td>'}).join('')+'</tr>').join('');
-    svg.setAttribute('aria-label',D.label+'. '+aesFinding(D,st.V,st.cut,st.ans)+' Use the left and right arrow keys to read each election.');
-    if(!ch)make();else{ch.clear();ch.draw()}
+    const M=m(),c0=cut(),set=cutOf(c0),g=set.g,ps=picks(),/* with two answers, one line already says both */
+      flat=!!(M.flat||M.mean||M.qs.every(q=>q.base.length<3));
+    if(!ps.includes(st.line))st.line=ps[0];if(flat)st.view='sum';
+    const all=st.view==='all',l=M.lines[st.line],q=M.qs[l.q];
+    mc.s.value=want();mc.m.refresh();
+    if(mm)fill(mm,c.modes.map((o,i)=>[String(i),o.label]),String(st.mode));else if(E('mode'))radio(E('mode'),c.modes.map(o=>o.label),st.mode,i=>{st.mode=i;st.line=-1;st.view='sum';go()});
+    if(g){if(!g.some(o=>o[0]===st.grp))st.grp=g[0][0];fill(mg,g.map(o=>[o[0],o[3]]),st.grp)}
+    hide(mg,!(all&&g));
+    /* a comparison of groups draws one line at a time, and every answer one question at a time: which, where there is a choice */
+    const need=ps.length>1&&(all?M.qs.length>1:!!g),opts=ps.map(i=>[String(i),M.lines[i].name]);
+    E('side').hidden=true;hide(ml,true);
+    if(need){if(ps.length<3)radio(E('side'),opts.map(o=>o[1]),ps.indexOf(st.line),i=>{st.line=ps[i];show()});else{fill(ml,opts,String(st.line));hide(ml,false)}}
+    if(flat)E('view').hidden=true;else radio(E('view'),['Combined','All answers'],all?1:0,i=>{st.view=i?'all':'sum';show()});
+    E('reset').hidden=!SHARED;
+    E('h').innerHTML=aesHeadHtml(ex?c.title:aesHead(id,M,c0,st.line,get,DEFF,all));
+    E('dek').textContent=ex?(M.mean?M.dek+'. ':'')+aesFinding(M,c0,st.line,get,DEFF):aesDek(id,M,c0,st.line,all,get,DEFF);
+    const {ws,ser}=series(),small=!all&&ser.some(s=>s.pts.some(p=>p&&p.n<HOLLOW));
+    E('src').innerHTML=(all?'':'Bands are 95% intervals. ')+(small?'A hollow dot rests on fewer than 100 respondents. ':'')
+      +(want()!==c0?'This question has no figures '+cutOf(want()).label.toLowerCase()+'. ':'')
+      +(ex&&M.six?'Shown are the six most common answers. ':'')+(ex&&M.dk?'“Don’t know” is left out. ':'')+(ex&&ASIDE[q.v]?esc(ASIDE[q.v])+' ':'')
+      +(M.note?esc(M.note)+' ':'')+'Source: <a href="https://ada.edu.au/australian-election-study/">Australian Election Study</a>, '+ws[0]+'–'+ws[ws.length-1]+'.'
+      +(c.link?' See also <a href="'+esc(c.link[1])+'">'+esc(c.link[0][0].toLowerCase()+c.link[0].slice(1))+'</a>.':'');
+    E('table').innerHTML='<caption>'+esc(E('h').textContent)+'</caption><tr><th>Election</th>'+ser.map(s=>'<th>'+esc(s.name)+'</th>').join('')+'</tr>'+ws.map((w,i)=>'<tr><td>'+w+'</td>'+ser.map(s=>'<td>'+(s.pts[i]?f1(s.pts[i].y):'')+'</td>').join('')+'</tr>').join('');
+    svg.setAttribute('aria-label',E('h').textContent+'. Use the left and right arrow keys to read each election.');
+    if(ch){ch.clear();ch.draw()}
+    else ch=chart({fig,svg,scene,/* only what the menus over it don't already say */
+      words:()=>({head:cut()==='vote'&&st.view!=='all'?'By House first preference at each election':''}),use:()=>{WIN={kind:'all'};HIST.terms[0].a=AESX(modeWaves(m(),get)[0]||1987)-.01}});
   }
-  function pick(v,keep){
-    st.v=v;
-    return loadQ(v).then(D=>{if(st.v!==v)return;st.D=D;if(!keep)st.ans=aesBest(aesSeries(D,'all',0)).i;show()})
-      .catch(e=>{$('#'+t.id+'-src').textContent='That question didn’t load ('+(e&&e.message||e)+'). Try again in a moment.'});
-  }
-  qs.addEventListener('change',()=>{st.cut='all';pick(qs.value)});
-  cs.addEventListener('change',()=>{st.cut=cs.value;if(st.D)show()});
-  as.addEventListener('change',()=>{st.ans=+as.value;if(st.D)show()});
+  /* the figures a mode needs, then the chart */
+  let turn=0;
+  function go(){const t=++turn;return Promise.all(m().qs.map(q=>loadQ(q.v))).then(()=>{if(t===turn)show()}).catch(e=>{if(t===turn)E('src').textContent='These figures didn’t load ('+(e&&e.message||e)+'). Reload the page to try again.'})}
+  mc.s.addEventListener('change',()=>{SHARED=mc.s.value;secs.forEach(s=>s.again())});
+  ml.s.addEventListener('change',()=>{st.line=+ml.s.value;show()});
+  mg.s.addEventListener('change',()=>{st.grp=mg.s.value;show()});
+  if(mm)mm.s.addEventListener('change',()=>{st.mode=+mm.s.value;go()});
+  E('reset').onclick=()=>{SHARED=null;secs.forEach(s=>s.again())};
   /* a chart reads its figures as it nears the screen */
   let started=false;
-  const go=()=>{if(started)return;started=true;pick(st.v)};
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'150% 0px'});io.observe(sec)}else go();
-  return {go,pick,qs,sec,id:t.id};
+  const start=()=>{if(started)return;started=true;if(ex)c.load(c.v);else go()};
+  const T={id,start,again:()=>{if(ch)show()},
+    /* the explorer's question */
+    set(v,title){const t=++turn;started=true;return loadQ(v).then(D=>{if(t!==turn)return;const M=aesMode(v,D);if(!M)return;c.modes=[M];c.title=title;st.mode=0;st.line=-1;st.view='sum';show()}).catch(e=>{if(t===turn)E('src').textContent='That question didn’t load ('+(e&&e.message||e)+'). Try again in a moment.'})}};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'150% 0px'});io.observe($('#'+id))}else start();
+  secs.push(T);return T;
 }
-const tops=DATA.topics.map(topic);
-/* a link to #variable opens that question's chart */
-{const h=decodeURIComponent((location.hash||'').slice(1));
- for(const T of tops){const o=[...T.qs.options].find(o=>o.value===h);if(o){T.qs.value=h;T.qs.dispatchEvent(new Event('input'));T.go();T.pick(h);requestAnimationFrame(()=>T.sec.scrollIntoView());break}}}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>charts.forEach(c=>c.draw()));
+LEADS.forEach(section);
+
+/* ---------- any question: a box to search them all ---------- */
+{
+  const key=s=>s.toLowerCase().replace(/[’']/g,'');
+  const QS=DATA.topics.flatMap(t=>t.qs.map(([v,title])=>({v,title,topic:t.label,own:key(title),hay:key(title+' '+t.label)}))),of=v=>QS.find(q=>q.v===v);
+  const box=$('#aq'),inp=$('#aq-in'),pop=$('#aq-pop'),C={id:'explore',own:'all',modes:[],v:DATA.opens};
+  let hits=[],on=-1;
+  C.load=v=>X.set(v,of(v).title);
+  const X=section(C);
+  const mark=i=>{on=i;$$('.fd-opt',pop).forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',String(k===i))});const b=$$('.fd-opt',pop)[i];if(b){inp.setAttribute('aria-activedescendant',b.id);const r=b.offsetTop;if(r<pop.scrollTop+24)pop.scrollTop=Math.max(0,r-30);else if(r+b.offsetHeight>pop.scrollTop+pop.clientHeight)pop.scrollTop=r+b.offsetHeight-pop.clientHeight+8}else inp.removeAttribute('aria-activedescendant')};
+  const shut=()=>{pop.hidden=true;on=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')};
+  function list(){
+    /* the questions that use the words, then the rest of a topic named by them */
+    const words=key(inp.value).split(/\s+/).filter(Boolean),own=q=>words.every(w=>q.own.includes(w));
+    hits=QS.filter(q=>words.every(w=>q.hay.includes(w)));hits=[...hits.filter(own),...hits.filter(q=>!own(q))];let t='';
+    pop.innerHTML=hits.map((q,i)=>(q.topic!==t?`<div class="fd-group" aria-hidden="true">${esc(t=q.topic)}</div>`:'')+`<button type="button" class="fd-opt" role="option" tabindex="-1" id="aq-${i}" data-i="${i}" aria-selected="false">${esc(q.title)}</button>`).join('')||'<div class="aq-none">No question matches.</div>';
+    pop.hidden=false;pop.scrollTop=0;inp.setAttribute('aria-expanded','true');mark(words.length&&hits.length?0:-1);
+  }
+  const pick=q=>{C.v=q.v;inp.value='';shut();inp.blur();try{history.replaceState(history.state,'','#'+q.v)}catch(e){}X.set(q.v,q.title)};
+  inp.addEventListener('input',list);inp.addEventListener('focus',list);inp.addEventListener('click',()=>{if(pop.hidden)list()});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(pop.hidden)list();if(hits.length)mark((on+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length)}
+    else if(e.key==='Enter'){if(hits[on]){e.preventDefault();pick(hits[on])}}
+    else if(e.key==='Escape'){e.preventDefault();shut()}else if(e.key==='Tab')shut()});
+  pop.addEventListener('mousedown',e=>e.preventDefault());
+  pop.addEventListener('click',e=>{const b=e.target.closest('.fd-opt');if(b)pick(hits[+b.dataset.i])});
+  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!box.contains(e.target))shut()});
+  /* a link to #variable opens that question */
+  const open=()=>{const q=of(decodeURIComponent((location.hash||'').slice(1)));if(q&&q.v!==C.v){C.v=q.v;X.set(q.v,q.title)}if(q)requestAnimationFrame(()=>$('#explore').scrollIntoView())};
+  open();addEventListener('hashchange',open);
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>secs.forEach(s=>s.again()));
+}
 
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
