@@ -12,10 +12,10 @@
    Lives in the PLAIN layer for the reason np-project.js does: there is
    EXACTLY ONE implementation. The page runs it from here, and build.mjs
    runs this same file in node, after the dataset and the engine
-   (ed2260de), to write the lines into auspol-now.json, where site-shell.js
+   (engine.js), to write the lines into auspol-now.json, where site-shell.js
    fills them into the satellites' menu. So it may call only what the plain
    layer defines - window.AUSPOL, the engine's window.AP and the helpers at
-   the foot of ed2260de - never a component's. Top-level consts here land in
+   the foot of engine.js - never a component's. Top-level consts here land in
    the shared global lexical scope like np-project.js's (FF_COHORTS and
    flFig are the flows page's too); never re-declare them in a later script.
 

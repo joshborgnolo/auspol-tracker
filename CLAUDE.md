@@ -3,9 +3,12 @@
 `README.md` is the map: what each folder is, where each dataset lives and what writes it, and
 the commonest jobs. Read it first.
 
-- The live site is `.build/dawn/`. `.build/newtracker/` makes the data for it, and draws the
-  previous design (`old/`) and `vic/`. Most of `MATILDA.md` and `.matilda/skills/` is about the
-  previous design, so check which build a note means before you follow it.
+- The live site is `.build/dawn/`. `.build/data-step/` works out its figures, one file a topic,
+  and `.build/newtracker/gen-data.mjs` runs those files in order: each may import only from ones
+  above it in that list. `.build/newtracker/` also draws the previous design (`old/`) and `vic/`.
+  A note that gives a `gen-data.mjs` line or section means one of those files: search for the name.
+  Most of `MATILDA.md` and `.matilda/skills/` is about the previous design, so check which build
+  a note means before you follow it.
 - Never edit a page or a hashed file that a build writes. Change the source and rebuild.
 - Commit everything a build changes, deletions included. The builds write figures at nine
   significant digits (`.build/steady-json.mjs`), so an unchanged input gives unchanged files on

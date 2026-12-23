@@ -297,6 +297,7 @@ test-favicon.mjs
 newtracker/test-allpolls-url.mjs
 
 [repo]  # the deploy, the updaters' plumbing, links and this runner
+test-data-step.mjs
 check-asset-refs.mjs
 check-asset-refs.mjs --tree HEAD
 test-asset-refs.mjs

@@ -83,8 +83,8 @@ const LINE = {
   first: ["Asked once", "var(--dec-once)"], leaner: ["After a follow-up", "var(--dec-leaner)"], tpp: ["After preferences", "var(--dec-pref)"],
   soft: ["Resolve: soft", "var(--dec-resolve)"], softRB: ["RedBridge: soft or very soft", "var(--dec-redbridge)"],
 };
-export function decidedData(assets, source, { keys = new Set(), key = () => "" } = {}) {
-  const { D } = engine(assets, source), U = D.undecided, F = D.firmness, DH = D.decidednessHistory;
+export function decidedData(assets, { keys = new Set(), key = () => "" } = {}) {
+  const { D } = engine(assets), U = D.undecided, F = D.firmness, DH = D.decidednessHistory;
   const by = Object.fromEntries(U.series.map((s) => [s.id, s]));
   const poll = (q) => { const k = key(q.pollster, q.released); return [q.x, q.v, q.pollster, q.dateLabel, ...(keys.has(k) ? [k] : [])]; };
   const line = (id) => {

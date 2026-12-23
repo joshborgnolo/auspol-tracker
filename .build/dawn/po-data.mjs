@@ -2,7 +2,7 @@
 
    The catalogue under the sunrise is the site's own code, not a copy of it:
    rd-public-opinion.jsx is compiled here with the vendored Babel, its styles
-   are lifted from newtracker/template.html by selector, and it reads the
+   are .build/shared/public-opinion.css, and it reads the
    sidecar gen-data writes (oneoffs-source.json, public-opinion.mjs's
    figures and margin rules). A new question, chart kind or rule on the
    site's page reaches this one on the next build. The one piece swapped out
@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { declaration, readShared } from "../shared/read.mjs";
 
 const require = createRequire(import.meta.url);
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -62,11 +63,11 @@ export function newestPublished(src) {
   return best || null;
 }
 
-/* the style rules the site's page wears: every rule of template.html's sheets
+/* the style rules the page wears: every rule of .build/shared/public-opinion.css
    whose selector names .pubop (the static article's .pubop-ss aside), with
    its @media or @supports wrapper kept round it */
-export function pubopCss(templateHtml) {
-  const sheets = [...templateHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+export function pubopCss(css) {
+  const sheets = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const wanted = (sel) => /\.pubop(?!-ss)/.test(sel);
   const walk = (css) => {
     let out = "", at = 0;
@@ -85,20 +86,13 @@ export function pubopCss(templateHtml) {
   return walk(sheets);
 }
 
-/* React, the two row helpers the component borrows from rd.jsx, and the
-   component itself, as one script */
-export function pubopApp(newtracker) {
-  const Babel = require(path.join(newtracker, "vendor", "babel-standalone.js"));
-  const read = (...f) => fs.readFileSync(path.join(newtracker, ...f), "utf8");
-  const jsx = Babel.transform(read("assets", "rd-public-opinion.jsx"), { presets: [["react", { runtime: "classic" }]], babelrc: false, configFile: false, comments: false, compact: false }).code;
-  const rd = read("assets", "rd.jsx");
-  const helper = (name) => {
-    const m = rd.match(new RegExp("\\nfunction " + name + "\\([\\s\\S]*?\\n}\\n"));
-    if (!m) throw new Error("dawn: rd.jsx no longer defines " + name);
-    return m[0].trim();
-  };
+/* React, the two row helpers the component borrows, and the component itself, as one script */
+export function pubopApp(vendor) {
+  const Babel = require(path.join(vendor, "babel-standalone.js"));
+  const lib = (f) => fs.readFileSync(path.join(vendor, f), "utf8");
+  const jsx = Babel.transform(readShared("rd-public-opinion.jsx"), { presets: [["react", { runtime: "classic" }]], babelrc: false, configFile: false, comments: false, compact: false }).code;
   /* the component is wrapped so its names stay its own: the page's script
      and Dawn's chart share the page's globals */
-  return [read("vendor", "react.production.min.js"), read("vendor", "react-dom.production.min.js"),
-    "(function(){\n" + helper("rdTabFocus") + "\n" + helper("rdTabsKey") + "\n" + jsx + "\n})();"].join("\n;\n") + "\n";
+  return [lib("react.production.min.js"), lib("react-dom.production.min.js"),
+    "(function(){\n" + declaration("row-tabs", "rdTabFocus") + "\n" + declaration("row-tabs", "rdTabsKey") + "\n" + jsx + "\n})();"].join("\n;\n") + "\n";
 }

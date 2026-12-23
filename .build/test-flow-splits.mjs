@@ -228,7 +228,7 @@ const cssRd = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", 
 const app = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
 /* the battery and the section's head and dek live in menu-lines.js since
    2026-10-18 (the More menu quotes the same finding); RdFlows reads them */
-const ml = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "menu-lines.js"), "utf8");
+const ml = fs.readFileSync(path.join(ROOT, ".build", "shared", "menu-lines.js"), "utf8");
 assert.ok(/function RdFlows\(\{ measure \}\)/.test(ap), "RdFlows takes the page's two-party contest");
 assert.ok(app.includes("<RdFlows measure={measure} />"), "the All-polls view hands RdFlows the page's contest");
 assert.ok(/function RdFlowSpark\(/.test(ap), "the ledger's per-group line component exists");

@@ -7,10 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { dataStepText } from "../../shared/read.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..", "..");
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
-const GEN = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const GEN = dataStepText();
 const { HOUSE_RENAMES } = await import(path.join(ROOT, ".build", "newtracker", "house-renames.mjs"));
 const canonHouse = (h) => HOUSE_RENAMES[h] || h;
 

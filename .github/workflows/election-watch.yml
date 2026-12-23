@@ -2,7 +2,7 @@
 # still counts to the latest legal date? (shipped 2026-12-07)
 #
 # The date is one manual setting, NEXT_ELECTION_FED in
-# .build/newtracker/gen-data.mjs, so a wrong automatic flip can never put a
+# .build/data-step/polls.mjs, so a wrong automatic flip can never put a
 # false date on the masthead. This daily check reads the AEC's federal
 # elections list (.build/check-election-called.mjs). If the AEC lists a newer
 # election than the last one held and the setting doesn't match it, the check

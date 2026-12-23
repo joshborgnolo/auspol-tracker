@@ -1,4 +1,4 @@
-/* Pins .build/newtracker/assets/menu-lines.js, the menu pages' findings: the
+/* Pins .build/shared/menu-lines.js, the menu pages' findings: the
    More menu's figure rules on every branch of each finding (mutated
    payloads, so a branch today's data doesn't reach is still held to its
    rule), and the satellites' copy of the lines in assets/auspol-now.json
@@ -13,7 +13,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const A = (f) => path.join(ROOT, ".build", "newtracker", "assets", f);
+const A = (f) => path.join(ROOT, ".build", ["engine.js", "menu-lines.js"].includes(f) ? "shared" : "newtracker/assets", f);
 /* objects made inside the vm carry its own prototypes; compare their JSON */
 const J = (o) => JSON.parse(JSON.stringify(o));
 const fresh = (mutate) => {
@@ -22,7 +22,7 @@ const fresh = (mutate) => {
   win.window = win;
   vm.runInContext(fs.readFileSync(A("9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
   if (mutate) mutate(win.AUSPOL, win);
-  for (const f of ["ed2260de-5b11-4bd5-8a8d-a391156c05ee.js", "menu-lines.js"]) vm.runInContext(fs.readFileSync(A(f), "utf8"), ctx);
+  for (const f of ["engine.js", "menu-lines.js"]) vm.runInContext(fs.readFileSync(A(f), "utf8"), ctx);
   return win.AP;
 };
 

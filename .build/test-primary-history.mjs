@@ -53,6 +53,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FPV = path.join(ROOT, ".build", "aec-flow-src", "fpv");
 
@@ -615,7 +616,7 @@ allViews.forEach((v) => {
 });
 
 // ---- gen-data wiring + the template tokens ----------------------------------
-const gen = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const gen = dataStepText();
 assert.ok(/const primaryHistory = \$\{/.test(gen), "gen-data emits primaryHistory into the data asset");
 assert.ok(/if \(primaryHistory && !JUR\)/.test(gen) && /primaryHistory\.stateElections = ste/.test(gen),
   "stateElections is gen-data's build-time derivation, federal-only like the flow history's (the Vic build's JUR path skips it)");

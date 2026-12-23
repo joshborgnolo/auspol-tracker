@@ -45,6 +45,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, ".build", "aec-informal-src");
 const FLOWSRC = path.join(ROOT, ".build", "aec-flow-src");
@@ -419,7 +420,7 @@ assert.equal(APH_SENATE[1977].nat, AEC_SEN[1977].nat,
 assert.equal(cell(SEN.states.nsw, 2022), AEC_SEN[2022].nsw, "Senate NSW 2022: the page's 3.9");
 
 // ---- gen-data wiring + the built page ---------------------------------------
-const gen = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const gen = dataStepText();
 assert.ok(/const informalHistory = \(\(\) => \{/.test(gen), "gen-data's guarded read");
 assert.ok(/const informalHistory = \$\{/.test(gen), "gen-data emits informalHistory into the data asset");
 const val = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "validate.mjs"), "utf8");

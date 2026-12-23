@@ -72,7 +72,7 @@ const assets = new URL("./newtracker/assets/", import.meta.url);
 global.window = {};
 eval(readFileSync(new URL("9f09dca2-bd46-49a8-8ae1-51847608cf92.js", assets), "utf8"));
 window.AP = { D: window.AUSPOL };
-eval(readFileSync(new URL("np-project.js", assets), "utf8"));
+eval(readFileSync(new URL("./shared/np-project.js", import.meta.url), "utf8"));
 const civilNow = sydMs(now);
 const day = Math.floor(civilNow / DAY) * DAY;
 const row = window.AP.nextPolls({ day, mins: (civilNow - day) / 60000 }).rows

@@ -94,6 +94,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const YEARS = [1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025];
@@ -340,7 +341,7 @@ assert.equal(thin[0] + thin[1], 1508, "the 1,508-ballot inner-metro 2013 One Nat
 /* gen-data types the region carriers from .build/aec-2025-region-tpp-flows.mjs
    over the SAME source csv (there cross-checked seat-by-seat against the
    vendored distribution of preferences); the class series must round to them */
-const genSrc = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const genSrc = dataStepText();
 const counted = (label, cov) => {
   const re = new RegExp('counted\\("' + label + '"[\\s\\S]*?"' + cov + '", ([\\d.]+), ([\\d.]+), ([\\d.]+)\\)');
   const m = genSrc.match(re);

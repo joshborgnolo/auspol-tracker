@@ -45,6 +45,7 @@ import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "
 import { emapChapeau, emapHead, opinionLede, closestHead, closestSeats } from "./dawn/copy.mjs";
 import { decidedData, decidedStory, partyStory, ageStory, ofHundred, oneIn, oneInShare } from "./dawn/decided-data.mjs";
 import { buildDawn, flowTotals, readScore, sharedBlock, PAGE_DESC } from "./dawn/build.mjs";
+import { dataStepText } from "./shared/read.mjs";
 const indexed = (h) => /<link rel="canonical" href="https:\/\/auspoltracker\.com\/(?:[a-z-]+\/)?">/.test(h) && !/<meta name="robots"/.test(h);
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
@@ -61,7 +62,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 /* Dawn is the required root build, not an optional alternate view */
 {
   const coordinator = fs.readFileSync(path.join(HERE, "newtracker", "build.mjs"), "utf8");
-  const generator = fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8");
+  const generator = dataStepText();
   const required = [["dawn-data", "front-page and poll"], ["dawn-hist", "front-page and poll"], ["dawn-groups", "front-page and poll"], ["dawn-polls", "front-page and poll"],
                     ["dawn-leaders", "leadership"], ["dawn-mood", "mood"], ["dawn-cycles", "past-cycles"], ["dawn-next", "next-poll"], ["dawn-switching", "vote-switching"], ["dawn-group-gaps", "group-gap"]];
   for (const [name, section] of required) {
@@ -1311,7 +1312,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const ctx = vm.createContext({ Intl, console });
   ctx.window = ctx;
   ctx.AP = { D: { pollCadence: ND.pollCadence, subCadence: ND.subCadence } };
-  vm.runInContext(fs.readFileSync(path.join(A, "np-project.js"), "utf8"), ctx, { filename: "np-project.js" });
+  vm.runInContext(fs.readFileSync(path.join(HERE, "shared", "np-project.js"), "utf8"), ctx, { filename: "np-project.js" });
   vm.runInContext(fs.readFileSync(path.join(HERE, "dawn", "next-copy.js"), "utf8"), ctx, { filename: "next-copy.js" });
   const W = ctx.AP.nextWords, DAY = 86400000;
   const score = readScore(path.join(ROOT, "data", "np-report.md"));
@@ -1927,7 +1928,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 }
 /* poll disagreement */
 {
-  const P = disagreeData(A, A), E = engine(A, A);
+  const P = disagreeData(A), E = engine(A);
   /* the figures are the main site's own: its engine, read straight */
   const last = (rows) => rows[rows.length - 1];
   for (const s of P.spread.primary.concat(P.spread.twopp).filter((x) => x.id !== "split")) {
@@ -2547,7 +2548,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 {
   const rows = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((p) => p.k));
   const K = (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released;
-  const P = decidedData(A, A, { keys: rows, key: K }), D = engine(A, A).D, U = D.undecided;
+  const P = decidedData(A, { keys: rows, key: K }), D = engine(A).D, U = D.undecided;
   const by = Object.fromEntries(U.series.map((x) => [x.id, x]));
   for (const x of P.und.concat(P.soft)) { eq(x.now, by[x.id].now.v, `${x.name}: today's figure is the site's`); eq(x.m.length, by[x.id].monthly.length, `${x.name}: every month`); }
   /* of every 100, the site's arithmetic */
@@ -2713,7 +2714,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
     if (sl.kind === "pairs") eq(sl.rows.length + sl.more, b.kind === "tracker" ? b.panels.length : b.rows.length, `opinion: ${t.id} counts the polls it leaves below`);
   }
-  const tcss = pubopCss(fs.readFileSync(path.join(HERE, "newtracker", "template.html"), "utf8"));
+  const tcss = pubopCss(fs.readFileSync(path.join(HERE, "shared", "public-opinion.css"), "utf8"));
   ok(/\.pubop-bar\s*\{/.test(tcss) && /@media[^{]*\{[^@]*\.pubop-row\s*\{/.test(tcss) && !tcss.includes(".pubop-ss"), "opinion: the site's rules come across, media queries kept, the static article's left out");
   eq((tcss.match(/\{/g) || []).length, (tcss.match(/\}/g) || []).length, "opinion: the lifted rules are whole");
   const file = path.join(ROOT, "public-opinion", "index.html");
@@ -2741,7 +2742,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     { const { aesSeries } = await import("./dawn/aes-lib.mjs"); eq(new Set(aesSeries(inc, "all", 0).lines.map((l) => l.abbr)).size, 5, "aes-trends: on a phone its five answers have five different names"); }
     ok(aes.every((r) => r.key === (+r.label < 2019 ? "aes-paper" : "aes-online")), "immigration: the Election Study's paper-first and online-first waves are separate methods");
     ok(Math.floor(im.trend[0].x) === 1990 && im.sources.aes.startsWith("https://australianelectionstudy.org/"), "immigration: the line starts with the 1990 election, its source named");
-    const jsx = fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8");
+    const jsx = fs.readFileSync(path.join(HERE, "shared", "rd-public-opinion.jsx"), "utf8");
     ok(jsx.includes("Should be reduced (Election Study), not in the line") && jsx.includes("marks.map("), "immigration: the policy dots are named over the chart, where a phone shows it");
   }
   ok(im.scores.filter(r => r.house === "scanlon" && r.label === "2025").every(r => r.v === 51), "immigration: the backtest scores 2025 as first printed, and never a figure published a year late");
@@ -2759,7 +2760,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(accuracyNote({ n: 23, model: 6.9, last: 5.2, t: 2.1 }).includes("did worse than repeating"), "immigration: and worse when it is");
     eq(leanNote({ all: 54.47, without: { scanlon: 55.29, secnewgate: 57.44, resolve: 54.52 } }), "Today’s figure leans most on SEC Newgate: without its readings it would be 57.4%, not 54.5%.");
     eq(leanNote({ all: 54.47, without: { scanlon: 55.29, secnewgate: 53.9 } }), "Leaving out any one survey moves today’s figure by less than a point.");
-    ok(/model\.notes\.map\(\(s\) => <p key=\{s\}>/.test(fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8")), "immigration: both verdicts are printed under Surveys and method");
+    ok(/model\.notes\.map\(\(s\) => <p key=\{s\}>/.test(fs.readFileSync(path.join(HERE, "shared", "rd-public-opinion.jsx"), "utf8")), "immigration: both verdicts are printed under Surveys and method");
   }
   {
     const { ANCHOR, SETTINGS, leanNote, trumpModel } = await import("./dawn/trump-model.mjs");
@@ -2790,7 +2791,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(code); n++;
   ok(code.includes("PublicOpinionBody") && code.includes("function rdTabsKey("), "opinion: its script is the site's component and the helpers it borrows");
   /* every global the component takes from the app it was written for, the page provides */
-  const jsx = fs.readFileSync(path.join(A, "rd-public-opinion.jsx"), "utf8");
+  const jsx = fs.readFileSync(path.join(HERE, "shared", "rd-public-opinion.jsx"), "utf8");
   for (const g of ["TrendChart", "useNarrow", "MQ_PHONE"]) ok(!jsx.includes(g) || built.includes(`window.${g}=`), `opinion: the page provides ${g}`);
   const polls = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((p) => p.k));
   ok(data.rows.length > 0 && data.rows.every((k) => polls.has(k)), "opinion: a chart's dot links only a poll the polls page has");
@@ -3491,7 +3492,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 
   /* preference flows */
   const P = await import("./dawn/prefs-data.mjs");
-  const PF = P.prefsData(A, A, D0);
+  const PF = P.prefsData(A, D0);
   const co = PF.contests.find((c) => c.id === "co"), on = PF.contests.find((c) => c.id === "on");
   eq(on.cohorts.find((k) => k.id === "coal").assume, r1(M.flowTables.onp.lnp * 100), "prefs: the assumption is the site's table");
   eq(co.cohorts.find((k) => k.id === "grn").rb.at(-1).v, M.flowForced.vsCoal.at(-1).grn, "prefs: the newest RedBridge answer as printed");

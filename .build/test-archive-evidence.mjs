@@ -4,12 +4,13 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { dataStepText } from "./shared/read.mjs";
 
 const require = (await import("node:module")).createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
-const generator = fs.readFileSync(path.join(ROOT, ".build/newtracker/gen-data.mjs"), "utf8");
+const generator = dataStepText();
 const source = readJson(".build/newtracker/assets/cycle-source.json");
 const dawn = readJson(".build/newtracker/assets/dawn-polls.json");
 const rawWaves = readJson("data/group-history-waves.json");

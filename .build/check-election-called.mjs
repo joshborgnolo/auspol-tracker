@@ -2,7 +2,7 @@
 /* check-election-called.mjs – has the next federal election been called while
    the site still counts to the latest legal date?
 
-   The site's one setting is NEXT_ELECTION_FED in .build/newtracker/gen-data.mjs
+   The site's one setting is NEXT_ELECTION_FED in .build/data-step/polls.mjs
    ({ date, announced }). Setting it is a manual edit, made once a term, so a
    wrong automatic flip can never put a false date on the masthead. This check
    is the reminder: the AEC adds each federal election to its list,
@@ -22,6 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FETCH_TRIES, fetchText } from "./extract-common.mjs";
+import { dataStepText } from "./shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const AEC = "https://www.aec.gov.au/Elections/federal_elections/";
@@ -29,7 +30,7 @@ const MONTHS = ["january", "february", "march", "april", "may", "june", "july", 
 
 export function readSetting(src) {
   const m = /const NEXT_ELECTION_FED = \{\s*date:\s*"(\d{4}-\d{2}-\d{2})",\s*announced:\s*(true|false)\s*\}/.exec(src);
-  if (!m) throw new Error("gen-data.mjs: NEXT_ELECTION_FED not found in its expected form");
+  if (!m) throw new Error("data-step/polls.mjs: NEXT_ELECTION_FED not found in its expected form");
   return { date: m[1], announced: m[2] === "true" };
 }
 
@@ -52,7 +53,7 @@ export function verdict(setting, listed, lastHeld) {
   const next = listed.filter((e) => e.date > lastHeld).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
   if (!next) return { code: 0, msg: setting.announced ? `set as announced for ${setting.date}, but the AEC lists no election after ${lastHeld} yet` : `not called: the AEC lists no election after ${lastHeld}` };
   if (setting.announced && setting.date === next.date) return { code: 0, msg: `called for ${next.date}, and the site counts down to it` };
-  return { code: 2, next, msg: `the AEC lists the ${next.year} federal election for ${next.date}, but NEXT_ELECTION_FED says ${JSON.stringify(setting)}. Set it to { date: "${next.date}", announced: true } in .build/newtracker/gen-data.mjs and rebuild.` };
+  return { code: 2, next, msg: `the AEC lists the ${next.year} federal election for ${next.date}, but NEXT_ELECTION_FED says ${JSON.stringify(setting)}. Set it to { date: "${next.date}", announced: true } in .build/data-step/polls.mjs and rebuild.` };
 }
 
 export async function officialElectionList(lastHeld, { tries = FETCH_TRIES } = {}) {
@@ -79,7 +80,7 @@ async function main() {
     listed = arg > 0 ? listedElections(fs.readFileSync(process.argv[arg + 1], "utf8"))
       : await officialElectionList(lastHeld);
   } catch (e) { console.log(`blind: could not read ${AEC}: ${e.message}`); process.exit(1); }
-  const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
+  const setting = readSetting(dataStepText());
   const v = verdict(setting, listed, lastHeld);
   console.log(v.msg);
   process.exit(v.code);

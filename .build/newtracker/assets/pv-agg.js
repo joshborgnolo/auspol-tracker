@@ -4,7 +4,7 @@
    The primary-vote panel's pollster menu answers "what do the primary
    figures say if ONLY these houses' polls exist?" by re-running §2's
    estimator in the browser over the selected subset. Lives in the PLAIN
-   layer (after ed2260de sets window.AP, before any component) so there is
+   layer (after engine.js sets window.AP, before any component) so there is
    ONE implementation in the client: the panel calls it from rd-panels.jsx,
    the parity test (test-pv-recompute.mjs) evals this same file in a vm
    context against the data bundle. It is a MIRROR of gen-data.mjs's

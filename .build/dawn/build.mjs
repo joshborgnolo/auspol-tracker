@@ -42,6 +42,9 @@ import { themeHeadScript } from "./theme-toggle.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
 import { steady } from "../steady-json.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
+import { DIRECTION_HOUSE_NOTES, TRUST_HOUSE_NOTES } from "../shared/mood-questions.mjs";
+import { CYC_EVENTS } from "../shared/past-events.mjs";
+import { readShared, sharedFile } from "../shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -68,12 +71,9 @@ export function sharedBlock(template, name) {
 }
 
 /* the past terms' events, the list the main site's charts mark on a past term (Past cycles'
-   CYC_EVENTS), read from its script so the two pages can't differ */
-export function pastEvents(file) {
-  const src = fs.readFileSync(file, "utf8"), at = src.indexOf("const CYC_EVENTS = {"), end = src.indexOf("\n};", at);
-  if (at < 0 || end < 0) throw new Error("dawn: CYC_EVENTS not found in " + file);
-  const table = vm.runInNewContext("(" + src.slice(src.indexOf("{", at), end + 2) + ")");
-  return Object.values(table).flat().map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })).sort((x, y) => (x.d < y.d ? -1 : 1));
+   CYC_EVENTS), from the one list in .build/shared/past-events.mjs */
+export function pastEvents() {
+  return Object.values(CYC_EVENTS).flat().map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })).sort((x, y) => (x.d < y.d ? -1 : 1));
 }
 
 /* np-score's record of the projection, read from the report it regenerates every day
@@ -138,32 +138,20 @@ export function lifeGuide(main, history) {
   })];
 }
 
-/* each direction house's published question, from the National mood guide (rd-panels.jsx), for an opened
+/* each direction house's published question, from .build/shared/mood-questions.mjs, for an opened
    poll on the polls page; a span the guide calls unverified carries no wording there (owner, 20 Dec 2026:
    leave it out rather than guess) */
 const DIRECTION_UNVERIFIED = { "Spectre Strategy": ["2025-01-01", "2025-12-31"], Freshwater: ["2023-01-01", "2024-12-31"] };
 function directionQuestions() {
-  const src = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
-  const start = src.indexOf("const DIRECTION_HOUSE_NOTES = {"), end = src.indexOf("\n};", start);
-  if (start < 0 || end < 0) throw new Error("Missing Mood question guide: DIRECTION_HOUSE_NOTES");
-  const notes = vm.runInNewContext("(" + src.slice(src.indexOf("{", start), end + 2) + ")");
-  return { q: Object.fromEntries(Object.entries(notes).map(([house, n]) => [house, n.question])), unverified: DIRECTION_UNVERIFIED };
+  return { q: Object.fromEntries(Object.entries(DIRECTION_HOUSE_NOTES).map(([house, n]) => [house, n.question])), unverified: DIRECTION_UNVERIFIED };
 }
 
 function moodQuestionPanels() {
-  const panelSource = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
-  // These are the same literal question guides rendered by National mood.
-  const notes = name => {
-    const start = panelSource.indexOf("const " + name + " = {");
-    const end = panelSource.indexOf("\n};", start);
-    if (start < 0 || end < 0) throw new Error("Missing Mood question guide: " + name);
-    return vm.runInNewContext("(" + panelSource.slice(panelSource.indexOf("{", start), end + 2) + ")");
-  };
   const read = file => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", file), "utf8"));
-  const trustNotes = notes("TRUST_HOUSE_NOTES");
+  const trustNotes = TRUST_HOUSE_NOTES;
   const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
   const groups = {
-    direction: Object.entries(notes("DIRECTION_HOUSE_NOTES")).map(([house, q]) => ({ house, ...q })),
+    direction: Object.entries(DIRECTION_HOUSE_NOTES).map(([house, q]) => ({ house, ...q })),
     trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
       .map(s => ({ ...s, url: s.source, ...trustNotes[s.id] })),
     life: lifeGuide(read("life-satisfaction.json"), read("life-satisfaction-history.json")),
@@ -298,7 +286,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
   const mainData = modelContext.window.AUSPOL;
   /* the bar's next-polls countdown, one script for every page (next-ticker.js) */
-  const nextData = path.join(assets, "dawn-next.json"), projPath = path.join(assets, "np-project.js");
+  const nextData = path.join(assets, "dawn-next.json"), projPath = sharedFile("np-project.js");
   if (fs.existsSync(nextData) && fs.existsSync(projPath)) {
     /* the polls' cadence, with the confidence surveys' for the economy page: the poll roll leaves
        tracked series out, so the other pages are as before */
@@ -357,7 +345,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
   html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
   html = html.replace("{{FLOWNOTES}}", () => steady(notes).replace(/</g, "\\u003c"));
-  const past = pastEvents(path.join(HERE, "..", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"));
+  const past = pastEvents();
   html = html.replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"));
   html = html.replace("{{DATA}}", () => json);
   html = html.replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
@@ -408,7 +396,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   /* the next-polls page (template-next.html): the site's projection, np-project.js, runs in the
      page on the reader's own Sydney clock and next-copy.js words it; the page carries the cadence
      table, the houses' release dates and np-score's record of how the dates have done */
-  const nextPath = path.join(assets, "dawn-next.json"), npPath = path.join(assets, "np-project.js");
+  const nextPath = path.join(assets, "dawn-next.json"), npPath = sharedFile("np-project.js");
   let nextFile = null;
   if (fs.existsSync(nextPath) && fs.existsSync(npPath)) {
     const ND = JSON.parse(fs.readFileSync(nextPath, "utf8"));
@@ -566,7 +554,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long, spendHead: (E) => E.spend.head.federal || E.spend.head.long } });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
-  const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);
+  const PF = prefsData(assets, D);
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
     fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
       countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
@@ -574,7 +562,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
      each entry's first line cut the way the main site's menu cuts it */
   const logPath = path.resolve(HERE, "../../data/changelog.json");
   const CL = changelogData(fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : null,
-    siteEngine(assets, path.join(HERE, "..", "newtracker", "assets")).AP.changelogGist);
+    siteEngine(assets).AP.changelogGist);
   const changelogFile = sunPage({ data: () => ({ asOf: D.asOf }), dir: "changelog", template: "template-changelog.html",
     markup: { filters: () => CL.filters, log: () => CL.markup }, fill: { lede: () => CL.lede } });
   const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
@@ -621,9 +609,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
      poll where the polls page has a row for it */
   let decidedFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
-    const source = path.join(HERE, "..", "newtracker", "assets");
     const rows = pollsPath && fs.existsSync(pollsPath) ? new Set(JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k)) : new Set();
-    const DC = decidedData(assets, source, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
+    const DC = decidedData(assets, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
     DC.terms = (JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8")).terms);
     DC.events = D.events;
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(DC.asOf)), latestPoll: esc(latestPollLine(DC)),
@@ -648,8 +635,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   /* the poll disagreement page: the main site's own figures, its engine run here (disagree-data.mjs) */
   let disagreeFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
-    const source = path.join(HERE, "..", "newtracker", "assets");
-    const PD = disagreeData(assets, source);
+    const PD = disagreeData(assets);
     const tmpl = fs.readFileSync(path.join(HERE, "template-disagree.html"), "utf8");
     const words = { FONT: "/assets/fonts/" + font, chapeau: esc(splitChapeau(PD)), splitHead: esc(splitHead(PD)), splitDek: esc(splitDek(PD)), spreadHead: esc(spreadHead(PD)), spreadDek: esc(spreadDek(PD)),
                     leansHead: esc(PD.leans["tpp-lnp-imp"].head), leansDek: esc(PD.leans["tpp-lnp-imp"].dek) };
@@ -712,7 +698,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       return name;
     };
     const poJson = hashed("po", "json", fs.readFileSync(oneOffsPath, "utf8"));
-    const poApp = hashed("po-app", "js", pubopApp(newtracker));
+    const poApp = hashed("po-app", "js", pubopApp(path.join(newtracker, "vendor")));
     const rows = fs.existsSync(pollsPath) ? JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k) : [];
     const linked = new Set(src.topics.flatMap((t) => t.blocks.flatMap((b) => (b.panels || []).flatMap((p) => p.points.filter((q) => q.rk)
       .map((q) => rowKey(q.rk))))));
@@ -722,7 +708,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const words = { FONT: "/assets/fonts/" + font, lede: esc(opinionLede(src, newestPublished(src))), POJSON: poJson, POAPP: poApp };
     let h = fs.readFileSync(path.join(HERE, "template-public-opinion.html"), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "")
-      .replace("/*{{PUBOPCSS}}*/", () => pubopCss(fs.readFileSync(path.join(newtracker, "template.html"), "utf8")));
+      .replace("/*{{PUBOPCSS}}*/", () => pubopCss(readShared("public-opinion.css")));
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{DATA}}", () => steady(PO).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())

@@ -68,7 +68,7 @@ if (!c || !c.calMonth) {
 
 // The slot month under test is the next UNVERIFIED one: the house's own
 // month-after-last projection, stepped past months already confirmed absent.
-// Mirrors the calMonth branch of .build/newtracker/assets/np-project.js.
+// Mirrors the calMonth branch of .build/shared/np-project.js.
 const ld = new Date(Date.parse(c.last));
 let sm = (ld.getUTCMonth() + 1) % 12;
 let sy = ld.getUTCFullYear() + (ld.getUTCMonth() === 11 ? 1 : 0);

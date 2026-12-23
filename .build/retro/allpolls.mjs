@@ -516,7 +516,7 @@ ${read("select.client.js")}
 <script>
 (function () {
   window.AP = window.AP || {};
-${read("../newtracker/assets/np-project.js")}
+${read("../shared/np-project.js")}
 })();
 </script>
 <script>

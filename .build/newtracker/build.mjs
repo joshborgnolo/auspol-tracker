@@ -74,7 +74,8 @@ const writePage = (file, document) => writeAtomic(file, ensureGoogleTag(document
 const SITE_URL = (process.env.SITE_URL || "https://auspoltracker.com/")
   .replace(/\/*$/, "/");
 const PAGE_URL = SITE_URL + (VIC ? "vic/" : "old/");
-const A = (f) => path.join(HERE, "assets", f);
+/* a script lives here, or in .build/shared/ when the live site uses it too */
+const A = (f) => fs.existsSync(sharedFile(f)) ? sharedFile(f) : path.join(HERE, "assets", f);
 /* gen-data's two outputs: beside the components federally, in .build/vic/out
    (gitignored) for /vic/ so the two builds never overwrite each other */
 const GEN_OUT = VIC ? path.join(ROOT, ".build", "vic", "out") : path.join(HERE, "assets");
@@ -140,7 +141,7 @@ for (const rel of ["9f09dca2-bd46-49a8-8ae1-51847608cf92.js", "cycle-source.json
 // plain scripts first (they define the window aliases every component needs)
 const PLAIN = [
   "9f09dca2-bd46-49a8-8ae1-51847608cf92.js",
-  "ed2260de-5b11-4bd5-8a8d-a391156c05ee.js",
+  "engine.js", // aggregates, the disagreement measure and the leans, worked out in the page
   "np-project.js", // the next-polls projection (needs window.AP; the sim evals this same file)
   "pv-agg.js", // the Primary tab's pollster-subset recompute (needs window.AP; the parity test evals this same file)
   "menu-lines.js", // the menu pages' findings: their heads, the More menu's lines (build.mjs runs it in node too)
@@ -448,6 +449,7 @@ html = html.replace("/*FONTFACES*/", () => faceCss);
    use it. Every rule in it is scoped to body.rd, so the design it replaced
    (the tagline's "last" switches between them) renders exactly as before. */
 if (!html.includes("/*RDCSS*/")) throw new Error("RDCSS marker not found in template");
+html = html.replace("/*PUBOPCSS*/", () => readShared("public-opinion.css").trimEnd());
 html = html.replace("/*RDCSS*/", () => fs.readFileSync(A("rd.css"), "utf8"));
 
 /* The body-start script dresses the page in App's theme classes before its
@@ -782,7 +784,7 @@ try {
   const win = {};
   const ctx = vm.createContext({ window: win, React: {}, console });
   win.window = win;
-  for (const f of [DA(DATASET), A("ed2260de-5b11-4bd5-8a8d-a391156c05ee.js"), A("menu-lines.js")]) {
+  for (const f of [DA(DATASET), A("engine.js"), A("menu-lines.js")]) {
     vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: path.basename(f) });
   }
   shellMenu = win.AP.menuLines();
@@ -1967,7 +1969,7 @@ for (const f of PLAIN) {
 const LATE_SPLIT = /\n\/\* @late-split\b[\s\S]*?\*\/\n/;
 for (const f of JSX) {
   const base = f.replace(/\.jsx?$/, "");
-  const code = fs.readFileSync(A(f), "utf8");
+  const code = spliceShared(fs.readFileSync(A(f), "utf8"));
   const cut = code.match(LATE_SPLIT);
   if (!cut) { parts.push(emitJs(base, transpile(code, f))); continue; }
   parts.push(emitJs(base, transpile(code.slice(0, cut.index), f)));
@@ -2591,6 +2593,7 @@ if (!process.env.BUILD_OUT && !VIC) {
 
 /* ---- 6. report --------------------------------------------------------- */
 import zlib from "node:zlib";
+import { readShared, sharedFile, spliceShared } from "../shared/read.mjs";
 const size = fs.statSync(OUT).size;
 /* wire-size estimate from the in-memory page: level 6 is what static hosts
    roughly serve, and re-reading + level 9 cost a quarter-second for a log

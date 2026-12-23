@@ -178,7 +178,7 @@ for (const c of A.cycles) {
    trim the returned array in place; the pin is on the plain-layer source:
    a handed-out array is sliced, never length-trimmed. */
 {
-  const np = read(path.join(".build", "newtracker", "assets", "np-project.js"));
+  const np = read(path.join(".build", "shared", "np-project.js"));
   assert.ok(!/rows\.length\s*=\s*Math\.min/.test(np),
     "np-project.js never trims a handed-out rows array in place");
   assert.ok(np.includes(".slice("),

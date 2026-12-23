@@ -832,7 +832,7 @@ window.RT_SELECT = { enhance, enhanceAll, close };
    pollCadence in gen-data for how cadence and publication lag are measured.
 
    Lives in the PLAIN layer (ahead of every component that consumes it, and
-   after ed2260de sets window.AP) so there is EXACTLY ONE implementation:
+   after engine.js sets window.AP) so there is EXACTLY ONE implementation:
    the page runs it from here, and .build/newtracker/sim-next-polls.mjs
    evals this same file against mocked Sydney clocks instead of mirroring
    it. Top-level consts of a classic script land in the shared global

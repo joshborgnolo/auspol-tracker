@@ -1,5 +1,5 @@
 /* The poll disagreement page's figures (/dawn/poll-disagreement/), the main site's own: its data
-   asset, its engine (ed2260de) and its menu pages' findings (menu-lines.js) run here in node, as
+   asset, its engine (shared/engine.js) and its menu pages' findings (menu-lines.js) run here in node, as
    newtracker/build.mjs runs them for the More menu. So the spread against chance is the Poll
    disagreement page's (AP.discord), each pollster's lean and its head the Pollster leans page's
    (AP.leanRows, AP.leanStory).
@@ -16,17 +16,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { sharedFile } from "../shared/read.mjs";
 
-const ENGINE = ["9f09dca2-bd46-49a8-8ae1-51847608cf92.js", "ed2260de-5b11-4bd5-8a8d-a391156c05ee.js", "menu-lines.js"];
-export function engine(assets, source) {
+const DATA = "9f09dca2-bd46-49a8-8ae1-51847608cf92.js";
+/* the data from the given folder (a test may pass its own), the scripts from .build/shared */
+export function engine(assets) {
   const win = {}, ctx = vm.createContext({ window: win, React: {}, console: { log() {}, warn() {} } });
   win.window = win;
-  for (const f of ENGINE) {
-    /* the menu's findings are source beside this build, not data: read from the repo where the
-       given assets folder (a test's) has only the data */
-    const here = path.join(assets, f), file = fs.existsSync(here) ? here : path.join(source, f);
-    vm.runInContext(fs.readFileSync(file, "utf8"), ctx, { filename: f });
-  }
+  for (const file of [path.join(assets, DATA), sharedFile("engine.js"), sharedFile("menu-lines.js")])
+    vm.runInContext(fs.readFileSync(file, "utf8"), ctx, { filename: path.basename(file) });
   return { AP: win.AP, D: win.AUSPOL, run: (code) => vm.runInContext(code, ctx) };
 }
 
@@ -37,9 +35,9 @@ const TWOPP = [["rd_on_imp", "Labor v One Nation", "var(--on)"], ["tpp_alpon", "
   ["rd_lnp_imp", "Labor v Coalition", "var(--lnp)"], ["tpp_alp", "Labor v Coalition, as published", "var(--lnp)", 1]];
 export const PARTIES = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens", oth: "Others" };
 
-export function disagreeData(assets, source) {
-  const E = engine(assets, source), { AP, D } = E;
-  const S = engine(assets, source);
+export function disagreeData(assets) {
+  const E = engine(assets), { AP, D } = E;
+  const S = engine(assets);
   S.D.flowTables = { ...S.D.flowTables, lnp: { onp: 1, lnp: -1, alp: 0, grn: 0, oth: 0, cnr: 0 } };
   S.AP.discordFacet("rd").find((m) => m.id === "rd_lnp_imp").val = (p) => (p.p && p.p.onp != null && p.p.lnp != null ? p.p.onp - p.p.lnp : null);
   const months = (rows) => rows.filter((d) => d.sigma != null).map((d) => [d.ym, r2(d.sigma), r2(d.floor)]);

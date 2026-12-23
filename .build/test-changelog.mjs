@@ -388,7 +388,7 @@ assert.equal(diff(W(), W()).appended.length, 0);
 {
   const win = { AP: {}, AUSPOL: {} };
   win.window = win;
-  vm.runInNewContext(fs.readFileSync(new URL("./newtracker/assets/menu-lines.js", import.meta.url), "utf8"), { window: win });
+  vm.runInNewContext(fs.readFileSync(new URL("./shared/menu-lines.js", import.meta.url), "utf8"), { window: win });
   const gist = (prev, next, info) => diff(prev, next, info).appended.map((e) => win.AP.changelogGist(e.text));
   assert.deepEqual(gist(S({ polls: ["2026-10-08|Newspoll"], lead: { pair: "alp_on", basis: "imp", alp: 52.2 } }), S(),
     { "2026-10-10|Resolve": { name: "Resolve", fw: "8–10 Oct", sample: 1136, url: null } }),

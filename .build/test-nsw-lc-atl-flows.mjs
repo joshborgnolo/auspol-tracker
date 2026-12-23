@@ -29,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const YEARS = [2011, 2015, 2019, 2023];
@@ -153,7 +154,7 @@ assert.ok(!Object.keys(FH).includes("nswlc"), "the LC nests under nsw, never a c
    never carries it — pinned positionally here, pinned built by the vic-output
    diff in the ship checks. It must ALSO sit after the JURIS loop that
    rebuilds h.nsw from the estimate CSV, or the attach is clobbered. */
-const genSrc = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const genSrc = dataStepText();
 const jurAt = genSrc.indexOf("if (JUR) return h;");
 const jurisAt = genSrc.indexOf("Object.entries(JURIS)");
 const nswSenAt = genSrc.indexOf("h.nsw.sen = NSW_SEN;");

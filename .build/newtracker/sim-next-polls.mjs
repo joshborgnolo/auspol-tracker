@@ -64,7 +64,7 @@ const D = window.AUSPOL;
 // It reads window.AP.D at call time, so scenarios pass a mutated cadence
 // table by reassigning window.AP.D for the duration of each projection.
 window.AP = { D };
-eval(readFileSync(new URL("./assets/np-project.js", import.meta.url), "utf8"));
+eval(readFileSync(new URL("../shared/np-project.js", import.meta.url), "utf8"));
 
 const DAY = 86400000;
 const NP_MAX_ROWS = 14;

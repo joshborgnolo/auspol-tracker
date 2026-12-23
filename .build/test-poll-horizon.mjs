@@ -14,6 +14,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { pollHorizon, pOfR } from "./dawn/poll-horizon.mjs";
 import { readSetting, listedElections, officialElectionList, verdict } from "./check-election-called.mjs";
+import { dataStepText } from "./shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
 let n = 0;
@@ -115,7 +116,7 @@ eq(verdict({ date: "2028-05-20", announced: false }, listedElections("<p>redesig
     globalThis.setTimeout = realTimeout;
   }
 }
-const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
+const setting = readSetting(dataStepText());
 ok(/^\d{4}-\d{2}-\d{2}$/.test(setting.date) && typeof setting.announced === "boolean", "the setting reads from gen-data");
 
 /* 5. the built page */

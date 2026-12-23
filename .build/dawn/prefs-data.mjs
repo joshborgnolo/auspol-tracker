@@ -173,8 +173,8 @@ export function historyViewAfterHouse(views, id, house) {
   return "fed";
 }
 
-export function prefsData(assets, source, base) {
-  const { AP, D } = engine(assets, source);
+export function prefsData(assets, base) {
+  const { AP, D } = engine(assets);
   const FF = D.flowForced, T = D.flowTables, story = AP.flowStory();
   if (!FF || !story) return null;
   const x = (w) => r4(w.xm / 12);

@@ -13,14 +13,14 @@ import { fileURLToPath } from "node:url";
 import { steady } from "./steady-json.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const A = (f) => path.join(ROOT, ".build", "newtracker", "assets", f);
+const A = (f) => path.join(ROOT, ".build", ["engine.js", "menu-lines.js"].includes(f) ? "shared" : "newtracker/assets", f);
 const KEYS = ["alp", "lnp", "grn", "onp", "oth"];
 const fresh = (mutate, data = A("9f09dca2-bd46-49a8-8ae1-51847608cf92.js")) => {
   const win = {};
   const ctx = vm.createContext({ window: win, React: {}, console });
   win.window = win;
   vm.runInContext(fs.readFileSync(data, "utf8"), ctx);
-  vm.runInContext(fs.readFileSync(A("ed2260de-5b11-4bd5-8a8d-a391156c05ee.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(A("engine.js"), "utf8"), ctx);
   if (mutate) mutate(win.AP.D, win);
   vm.runInContext(fs.readFileSync(A("pm-engine.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(A("pv-agg.js"), "utf8"), ctx);

@@ -95,7 +95,7 @@ global.window = {};
 eval(assetSrc);
 const D = window.AUSPOL;
 window.AP = { D };
-eval(readFileSync(new URL("./assets/np-project.js", import.meta.url), "utf8"));
+eval(readFileSync(new URL("../shared/np-project.js", import.meta.url), "utf8"));
 
 const sydNow = () => {
   try {

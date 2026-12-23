@@ -61,6 +61,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, ".build", "aec-flow-src");
 
@@ -504,7 +505,7 @@ assert.equal(LO, 25, `the band's floor (${(50 - DEV).toFixed(2)} floored to the 
 assert.equal(100 - LO, 75, "mirrored at the half");
 
 // ---- gen-data + validate wiring --------------------------------------------
-const gen = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const gen = dataStepText();
 assert.ok(/const twoPPHistory = \$\{/.test(gen), "gen-data emits twoPPHistory into the data asset");
 assert.ok(/primaryHistory, twoPPHistory/.test(gen), "twoPPHistory joins the consumer export list");
 assert.ok(/validate2ppHistory\(\)/.test(fs.readFileSync(

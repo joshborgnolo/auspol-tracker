@@ -51,7 +51,7 @@ export function runProjection(D, now) {
   vm.createContext(ctx);
   vm.runInContext(readFileSync(path.join(TMP, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
   ctx.window.AP = { D: ctx.window.AUSPOL };
-  vm.runInContext(readFileSync(path.join(HERE, "assets", "np-project.js"), "utf8"), ctx);
+  vm.runInContext(readFileSync(path.join(HERE, "../shared/np-project.js"), "utf8"), ctx);
   return { cad: ctx.window.AUSPOL.pollCadence || [], rows: now ? ctx.window.AP.nextPolls(now).rows : [] };
 }
 

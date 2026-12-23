@@ -16,7 +16,7 @@ artifacts — never hand-edit any of them.
 - `.build/dawn/` — the required root-site renderer. `build.mjs` writes the
   root `index.html`, its `PAGE_DESC` page family, and the `noindex` 404 page
   (not in the sitemap or the old shell's `SHELL_PAGES`); `copy.mjs` writes the
-  data-derived heads; `gen-data.mjs` §13 supplies its required assets. The
+  data-derived heads; `.build/data-step/write-live.mjs` supplies its required assets. The
   shared `site-card.json` supplies share-card metadata, so Dawn never scrapes
   `/old/` to build its own head. A Dawn data or render failure stops the
   normal federal build rather than retaining a stale primary site.
@@ -25,8 +25,10 @@ artifacts — never hand-edit any of them.
 - `.build/newtracker/` — the shared data pipeline and legacy `/old/` renderer:
   - `template.html` — legacy page shell (CSS, copy, `<!--STATIC_SUMMARY-->` /
     `<!--SCRIPTS-->` markers)
-  - `gen-data.mjs` — data pipeline shared by both federal renderers:
-    aggregation estimator lives inline (~lines 100–300)
+  - `gen-data.mjs` — runs the data pipeline shared by both federal renderers,
+    `.build/data-step/*.mjs`, one file a topic, in order. The aggregation
+    estimator is in `averages.mjs`. "gen-data §N" and line numbers in notes
+    written before 23 Dec 2026 mean the one file those were cut from
   - `build.mjs` — builder; rebuild with `node .build/newtracker/build.mjs`.
     It generates the shared data, writes `/old/` and shared site outputs, then
     requires the Dawn root build. Its `.transpile-cache/` (babel transform

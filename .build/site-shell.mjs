@@ -1177,7 +1177,7 @@ ${shellCopy("exbody")}
 /* np-project.js, the main page's own next-poll projection and roll, run
    here as it is there (inside site-shell.js's function scope, so none of
    its top-level names can meet a page's own). */
-const npProjectSrc = () => fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "np-project.js"), "utf8");
+const npProjectSrc = () => fs.readFileSync(path.join(ROOT, ".build", "shared", "np-project.js"), "utf8");
 
 export function shellJs() {
   return `/* site-shell.js – written by .build/newtracker/build.mjs from

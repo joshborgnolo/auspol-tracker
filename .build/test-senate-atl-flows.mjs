@@ -20,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const YEARS = [2016, 2019, 2022, 2025];
@@ -140,7 +141,7 @@ assert.ok(!Object.keys(FH).includes("sen"), "sen nests under fed, never a chip k
    `if (JUR) return h;` in the flowHistory block, so the Vic bundle (JUR=vic)
    never carries it — pinned positionally here, pinned built by the vic-output
    grep in the ship checks */
-const genSrc = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const genSrc = dataStepText();
 const jurAt = genSrc.indexOf("if (JUR) return h;");
 const senAt = genSrc.indexOf("h.fed.sen");
 assert.ok(jurAt > 0, "the flowHistory JUR return is present");

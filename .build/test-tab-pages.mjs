@@ -19,6 +19,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -116,7 +117,7 @@ assert.ok(build.includes("window.AP_INITIAL_TAB="), "build.mjs stamps the per-ta
 assert.ok(build.includes("one document per tab"), "the emission pass logs its outputs");
 assert.ok(build.includes("rd-public-opinion.jsx") && build.includes("oneoffs-source.json"),
   "the Public opinion page's view layer and its data sidecar ride the build");
-const genData = read(path.join(".build", "newtracker", "gen-data.mjs"));
+const genData = dataStepText();
 assert.ok(genData.includes("oneoffs-source.json") && genData.includes("loadOneOffs") && genData.includes("buildPublicOpinion(readOneOffStores(ROOT)"),
   "gen-data emits the Public opinion sidecar (public-opinion.mjs) and its lazy loader");
 
@@ -218,7 +219,7 @@ assert.ok(views.includes('id === "changelog"') && views.includes("function RdCha
 assert.ok(views.includes('{id === "public-opinion" && <RdPublicOpinion />}') && views.includes('{id === "public-opinion" && <PublicOpinionBody />}'),
   "the menu-page view knows Public opinion in both designs");
 {
-  const pubop = read(path.join(".build", "newtracker", "assets", "rd-public-opinion.jsx"));
+  const pubop = read(path.join(".build", "shared", "rd-public-opinion.jsx"));
   assert.ok(pubop.includes("function RdPublicOpinion(") && pubop.includes("function PublicOpinionBody(")
     && pubop.includes("Object.assign(window, { RdPublicOpinion: RdPublicOpinionM, PublicOpinionBody: PublicOpinionBodyM })"),
     "rd-public-opinion.jsx renders the page and exports both mount points");

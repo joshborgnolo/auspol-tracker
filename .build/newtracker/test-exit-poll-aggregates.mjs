@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { dataStepText } from "../shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..", "..");
@@ -23,7 +24,7 @@ for (const [src, year, date, sourceFirm, displayFirm] of expected) {
 }
 assert(history["2016"].notes["YouGov Galaxy (exit)"], "the 2019 poll keeps its primary-sum note beside its display label");
 
-const generator = fs.readFileSync(path.join(HERE, "gen-data.mjs"), "utf8");
+const generator = dataStepText();
 const cycleDefs = generator.slice(generator.indexOf("const CYCLE_DEFS = "), generator.indexOf("/* The sitting term's latest point", generator.indexOf("const CYCLE_DEFS = ")));
 const historicalRows = cycleDefs.match(/const ps = \(cyclePolls\[c\.src\] \|\| \[\]\)[^\n]+/);
 assert(historicalRows, "the historical term-series input is identifiable");

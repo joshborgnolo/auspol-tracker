@@ -509,7 +509,7 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
 // ---- automatic placement and search: exercise the actual client helpers ------------------
 {
   const Babel = createRequire(import.meta.url)("./newtracker/vendor/babel-standalone.js");
-  const source = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-public-opinion.jsx"), "utf8");
+  const source = fs.readFileSync(path.join(ROOT, ".build/shared/rd-public-opinion.jsx"), "utf8");
   const ctx = vm.createContext({ window: {}, React: { memo: (f) => f, createElement: () => null } });
   vm.runInContext(Babel.transform(source + "\n;window.__pubopSearchTest = { pubopBlockW, pubopMoreW };", { presets: ["react"] }).code, ctx);
   const { pubopDated: dated, pubopSplitKinds: split, pubopByMonth: months, pubopByPollster: pollsters } = ctx;

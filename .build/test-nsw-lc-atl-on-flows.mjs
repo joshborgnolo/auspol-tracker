@@ -42,6 +42,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { dataStepText } from "./shared/read.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const YEARS = [2011, 2015, 2019, 2023];
@@ -172,7 +173,7 @@ assert.ok(!Object.keys(FH).includes("nswlc"), "the LC banks nest under nsw, neve
    emits share one attach line so they always ride together (the explainer's
    lcView gates on the co bank; its ON and CON siblings must exist whenever
    nswlc stays selected across a contest flip). */
-const genSrc = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "gen-data.mjs"), "utf8");
+const genSrc = dataStepText();
 const jurAt = genSrc.indexOf("if (JUR) return h;");
 const jurisAt = genSrc.indexOf("Object.entries(JURIS)");
 const nswSenOnAt = genSrc.indexOf("h.nsw.senOn = NSW_SEN_ON;");

@@ -21,7 +21,9 @@ Never edit a page the build writes: the next build replaces it.
 | Folder | What it is |
 |---|---|
 | `.build/dawn/` | The live site's pages: `index.html`, `404.html`, `polls/`, `next/`, `leadership-ratings/`, `mood/`, `public-opinion/`, `issues/`, `demographics/`, `vote-switching/`, `past-cycles/`, `poll-disagreement/`, `polls-vs-results/`, `decidedness/`, `preference-flows/`, `economy/`, `electoral-map/`, `aes-trends/`, `downloads/`, `contact/`, `changelog/` |
-| `.build/newtracker/` | The data step both designs use (`validate.mjs`, `gen-data.mjs`), and the previous design at `old/` and `vic/` |
+| `.build/data-step/` | The figures both designs use, one file a topic: averages, leaders, direction, groups, issues, past terms and so on. `.build/newtracker/gen-data.mjs` runs them in order and says what each one does |
+| `.build/shared/` | What both designs draw from: question wording, past events, the menu's lines, and the scripts that work figures out in the page |
+| `.build/newtracker/` | The full build, the data check (`validate.mjs`), the statistical models, and the previous design at `old/` and `vic/` |
 | `.build/map/`, `.build/model/`, `.build/model2/` | The electoral map (`map/`) and the two election models (`model/`, `model2/`) |
 | `.build/*-updater.sh` | One updater per pollster: fetch, check, rebuild, push. Run by `.github/workflows/` and by the Mac (`.build/launchd/`) |
 | `.build/extract-*.mjs` | What each updater reads a pollster's release with |

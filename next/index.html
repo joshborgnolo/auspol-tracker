@@ -285,7 +285,7 @@ a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
    pollCadence in gen-data for how cadence and publication lag are measured.
 
    Lives in the PLAIN layer (ahead of every component that consumes it, and
-   after ed2260de sets window.AP) so there is EXACTLY ONE implementation:
+   after engine.js sets window.AP) so there is EXACTLY ONE implementation:
    the page runs it from here, and .build/newtracker/sim-next-polls.mjs
    evals this same file against mocked Sydney clocks instead of mirroring
    it. Top-level consts of a classic script land in the shared global
@@ -1444,7 +1444,7 @@ burger.addEventListener('click',()=>setMenu(menu.hidden));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
 </script>
-<script defer src="../ticker.7be9e03c.js"></script>
+<script defer src="../ticker.0c288612.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */
