@@ -276,6 +276,7 @@ test-poll-filter-labels.mjs
 test-poll-headings.mjs
 test-poll-search-samples.mjs
 test-aes-archive-row.mjs
+test-aes-answers.mjs
 
 [old]  # the previous design at /old/, its retro twin, and /vic/
 newtracker/test-allpolls-und.mjs
