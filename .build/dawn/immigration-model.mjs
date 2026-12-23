@@ -43,11 +43,11 @@ const METHOD={telephone:'telephone',lia:'LiA',blended:'current',panel:'panel'};
    and 133 of the source report. Fieldwork follows polling day, so a reading
    sits a month after it, where the site's one-off store dates it too */
 const AES={source:'https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf',
-  tooFar:['numimmig',['Gone much too far','Gone too far']],reduce:['imginc',[4,5]]};
+  tooFar:['numimmig',['Gone much too far','Gone too far']],reduce:['imginc',['Reduced a little','Reduced a lot']]};
 const DEFF=1.6;   // the site's design effect where a survey prints none
 function aesRows([question,answers]){
   const q=JSON.parse(fs.readFileSync(new URL(`../../data/aes-all/${question}.json`,import.meta.url)));
-  const at=answers.map(a=>typeof a==='number'?q.codes.indexOf(a):q.names.indexOf(a));
+  const at=answers.map(a=>q.names.indexOf(a));
   if(at.includes(-1))throw new Error('immigration: '+question+' has lost an answer');
   return Object.entries(q.waves).map(([year,{all}])=>{
     const v=+at.reduce((s,i)=>s+all.d[i],0).toFixed(1),x=yearOf(AES_DATES[year])+1/12;

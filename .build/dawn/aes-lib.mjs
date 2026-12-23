@@ -68,7 +68,7 @@ export function aesSeries(D, cutId, ans) {
         if (pts.length < before) trimmed = true;
       }
       const name = D.names[i] || "Answer " + D.codes[i];
-      return { i, name, short: short(name, 30), abbr: short(name, 11), color: PAL[k % PAL.length], pts };
+      return { i, name, short: short(name, 30), abbr: (D.short && D.short[i]) || short(name, 11), color: PAL[k % PAL.length], pts };
     });
   } else {
     const set = CUTS.filter((c) => c.id === cutId)[0];
