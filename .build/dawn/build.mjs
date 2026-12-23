@@ -70,6 +70,13 @@ export function sharedBlock(template, name) {
   return template.slice(a + open.length, b).replace(/^\n|\n$/g, "");
 }
 
+/* a run of template.html from one phrase up to the next, each found once, for a page that shares less than a block */
+function cut(html, from, to) {
+  const a = html.indexOf(from), b = html.indexOf(to, a);
+  if (a < 0 || b < 0 || html.indexOf(from, a + 1) >= 0) throw new Error(`dawn: template.html must have "${from}" once, before "${to}"`);
+  return html.slice(a, b);
+}
+
 /* the past terms' events, the list the main site's charts mark on a past term (Past cycles'
    CYC_EVENTS), from the one list in .build/shared/past-events.mjs */
 export function pastEvents() {
@@ -402,7 +409,11 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const ND = JSON.parse(fs.readFileSync(nextPath, "utf8"));
     ND.score = readScore(path.join(root, "data", "np-report.md"));
     const js = (f) => fs.readFileSync(f, "utf8").replace(/<\/script/gi, "<\\/script");
+    /* its panels are the votes page's: the snap, the toolbar's allowance, and the last panel's pull on an iPhone */
+    const votes = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
     let nh = fs.readFileSync(path.join(HERE, "template-next.html"), "utf8")
+      .replace("/*{{PANELCSS}}*/", () => [["@supports (height:100dvh){:root{--tbd", ".hero{position:relative"], ["/* only a panel's top edge snaps.", ".tbd{position:absolute"], [".sec{position:relative;", ".wrap{width:100%"]].map(([a, b]) => cut(votes, a, b)).join(""))
+      .replace("/*{{PANELPULL}}*/", () => cut(votes, "/* the last panel's pull:", "/* ?debug=scroll:"))
       .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font)
       .replace("{{NEXT}}", () => steady(ND).replace(/</g, "\\u003c"));
     const leftN = nh.replace("/*{{NPPROJECT}}*/", "").replace("/*{{NEXTCOPY}}*/", "").match(/\{\{[A-Za-z]+\}\}/);

@@ -249,6 +249,7 @@ newtracker/test-slot-rhythm.mjs
 newtracker/sim-oppr-labels.mjs
 test-poll-horizon.mjs
 test-staleness.mjs
+test-snap-panels-browser.mjs
 
 [front]  # the front page, and behaviour every live page shares
 test-hero-subpopulation.mjs

@@ -13,18 +13,20 @@
    PICTURE the weeks ahead day by day; each pollster's releases either side of today, dots out, rings to come
    COLOUR warm white ground, indigo ink; red only for a date that has passed with no poll
    TYPE Georgia for the head and the sections, Commissioner for names, dates and hours
-   LAYOUT phone: one column, the strips full width; laptop: name, rhythm, strip and next date in one row */
+   LAYOUT one screen to a panel, and it snaps: the weeks ahead, the calendars, the record, the method. A list longer
+   than its panel runs on into another; phone: one column; laptop: two for the weeks, one row a pollster */
 @font-face{font-family:"Commissioner";font-style:normal;font-weight:400 700;font-display:swap;src:url("{{FONT}}") format("woff2")}
-:root{color-scheme:light;--bg:#fbf6f1;--ink:#1d1b33;--ink2:#4a4660;--mute:#686477;--rule:#e8e0d7;--rule2:#c9bfb4;--alp:#cf3a2f;--lnp:#2a5cb4;--on:#dc6a16;--grn:#1d7a52;--oth:#8d8799;--pos:#1f7a78;--neg:#7a5340;--hi:#fff1d6;--navh:52px;--g:max(18px,env(safe-area-inset-left));--col:max(var(--g),calc((100vw - 1180px)/2));--serif:Georgia,"Times New Roman",serif;--sans:"Commissioner","Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light;--bg:#fbf6f1;--ink:#1d1b33;--ink2:#4a4660;--mute:#686477;--rule:#e8e0d7;--rule2:#c9bfb4;--alp:#cf3a2f;--lnp:#2a5cb4;--on:#dc6a16;--grn:#1d7a52;--oth:#8d8799;--pos:#1f7a78;--neg:#7a5340;--hi:#fff1d6;--tbd:0px;--tbs:0px;--ext:0px;--navh:52px;--g:max(18px,env(safe-area-inset-left));--col:max(var(--g),calc((100vw - 1180px)/2));--serif:Georgia,"Times New Roman",serif;--sans:"Commissioner","Helvetica Neue",Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--pos:#3aa7a4;--neg:#b7836a;--hi:#2c2a4a}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--pos:#3aa7a4;--neg:#b7836a;--hi:#2c2a4a}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--navh) + 70px)}
+html{height:100%;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
+@media (min-width:900px) and (pointer:fine){html{scroll-snap-type:y proximity}}
 body{margin:0;touch-action:manipulation;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* nav, as the votes pages' */
-.nav{position:sticky;top:0;z-index:20;height:calc(var(--navh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right),calc((100vw - 1180px)/2 - 12px)) 0 var(--col);display:flex;align-items:center;gap:4px;background:var(--bg);box-shadow:0 1px 0 var(--rule)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;height:calc(var(--navh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right),calc((100vw - 1180px)/2 - 12px)) 0 var(--col);display:flex;align-items:center;gap:4px;background:var(--bg);box-shadow:0 1px 0 var(--rule)}
 .links{display:flex;gap:20px;margin:0 6px 0 auto}
 .links a,.mark{color:inherit;text-decoration:none}
 .links a{font-size:15px;opacity:.7;padding:12px 0;position:relative}
@@ -50,32 +52,45 @@ body{margin:0;touch-action:manipulation;background:var(--bg);color:var(--ink);fo
 .menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:#a9b1d3}
 @media(min-width:960px){.menu-shortcut-hint{display:block}}
 .nav.open{color:#f3f0ff;background:transparent;box-shadow:none}
-/* the page */
-main{padding:0 max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) var(--g)}
-.wrap{max-width:1180px;margin:0 auto}
-.hd{padding:clamp(22px,4vh,44px) 0 6px}
-h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
-.dek{margin:8px 0 0;font-size:clamp(15px,3.9vw,17px);line-height:1.45;color:var(--ink2);max-width:62ch;text-wrap:pretty}
+/* the panels, as the votes page has them: read out of template.html by build.mjs */
+/*{{PANELCSS}}*/
+.sec{padding-top:calc(var(--navh) + env(safe-area-inset-top) + clamp(10px,2svh,26px))}
+@media (min-width:900px){.sec{padding-bottom:24px}}
+/* a short window (a phone on its side), and a panel that still can't fit: it grows, and its whole box is the snap area,
+   so it is read by scrolling and nothing is cut off */
+.sec.tall{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible;scroll-snap-align:start;scroll-snap-stop:always}
+main>section.sec.tall:last-child{height:auto;overflow:visible}
+.sec.tall>.snap{display:none}
+.sec[hidden]{display:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.wrap>*{flex:none}
+h1{font:400 clamp(27px,min(7.3vw,4.8svh),46px)/1.06 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.dek{margin:7px 0 0;font-size:clamp(14.5px,min(3.9vw,2.2svh),17px);line-height:1.42;color:var(--ink2);max-width:62ch;text-wrap:pretty}
 .dek:empty{display:none}
 /* the polls pages' own switch: every poll on record, or the ones still to come */
 .sub{display:flex;gap:20px;margin:0 0 12px}
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-.blk{margin-top:clamp(28px,5vh,52px)}
-.hd + .blk{margin-top:clamp(16px,2vh,24px)}
-.blk>h2{font:400 clamp(22px,5.6vw,29px)/1.15 var(--serif);letter-spacing:-.005em;margin:0}
-.blk>.bd{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink2);max-width:66ch;text-wrap:pretty}
+h2{font:400 clamp(24px,min(6.6vw,4.2svh),40px)/1.1 var(--serif);letter-spacing:-.005em;margin:0;text-wrap:balance}
+.hd+h2{font-size:clamp(20px,min(5.6vw,3.3svh),29px);margin-top:clamp(10px,2.2svh,28px)}
+h2 .of{font:400 14px/1 var(--sans);letter-spacing:0;color:var(--mute);margin-left:8px;white-space:nowrap}
+.bd{margin:6px 0 0;font-size:14.5px;line-height:1.42;color:var(--ink2);max-width:66ch;text-wrap:pretty}
+/* a list takes what is left of its panel, in columns the script fills */
+.wrap>.cols{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:64px;align-items:start}
+.tall>.wrap>.cols{flex:none}
+@media(min-width:900px){.cols.c2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* the weeks ahead */
-.wk{margin-top:18px}
-.wk>h3{font:600 14.5px/1.2 var(--sans);margin:0;padding:0 0 8px;border-bottom:1px solid var(--rule2);display:flex;gap:10px;align-items:baseline}
+.wk{padding-top:clamp(9px,1.8svh,18px)}
+.wk>h3{font:600 14.5px/1.2 var(--sans);margin:0;padding:0 0 clamp(5px,.9svh,8px);border-bottom:1px solid var(--rule2);display:flex;gap:10px;align-items:baseline}
 .wk>h3 span{font-weight:400;font-size:13px;color:var(--mute)}
 .wk.late>h3{color:var(--alp)}
-.day{display:grid;grid-template-columns:8.4rem minmax(0,1fr);column-gap:16px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:6.6rem minmax(0,1fr);column-gap:12px;padding:clamp(6px,1.2svh,11px) 0;border-bottom:1px solid var(--rule)}
 .dl b{display:block;font-weight:600;font-size:15px}
 .dl span{font-size:13px;color:var(--mute)}
 .its{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.its.flat{padding:11px 0;border-bottom:1px solid var(--rule)}
+.its.one{padding:clamp(3px,.75svh,6px) 0}
+.its.one:first-child{padding-top:clamp(6px,1.2svh,11px)}
 .it{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:10px;align-items:baseline}
 .it .g{width:10px;height:10px;border-radius:50%;border:1.6px solid var(--ink);align-self:center;box-sizing:border-box}
 .it .g.tr{border-style:dotted}
@@ -83,18 +98,18 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .it .g.win{width:14px;height:9px;border:0;border-radius:5px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
 .it .nm{min-width:0}
 .it .nm b{font-weight:600}
-.it .nm small{font-size:13px;color:var(--mute);margin-left:7px}
+.it .nm small{font-size:13px;color:var(--mute);margin-left:7px;white-space:nowrap}
 .it .wh{font-size:14px;color:var(--ink2);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.it .sb{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:1px}
+.it .sb{grid-column:2/4;font-size:13px;line-height:1.35;color:var(--mute)}
+.it .nm,.it .wh{line-height:1.35}
 .empty{color:var(--mute);font-size:15px;padding:16px 0}
-#agenda{max-width:780px}
-@media (max-width:560px){.day{grid-template-columns:1fr;row-gap:7px}.dl{display:flex;gap:8px;align-items:baseline}.dl b{display:inline}}
+@media (max-width:560px){.day{grid-template-columns:5.7rem minmax(0,1fr);column-gap:8px}.dl b{font-size:14.5px;line-height:1.35}.dl span{display:block;line-height:1.35}}
 /* each pollster's rhythm */
-.grp{font:600 14.5px/1.2 var(--sans);margin:26px 0 0;padding:0 0 8px;border-bottom:1px solid var(--rule2)}
+.grp{font:600 14.5px/1.2 var(--sans);margin:0;padding:clamp(9px,1.8svh,20px) 0 clamp(5px,.9svh,8px);border-bottom:1px solid var(--rule2)}
 .rws{list-style:none;margin:0;padding:0}
-.axis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"st";padding:14px 4px 2px;color:var(--mute)}
+.axis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"st";padding:clamp(6px,1.1svh,12px) 4px 0;color:var(--mute)}
 .rw{border-bottom:1px solid var(--rule)}
-.rw>.hit{position:relative;box-sizing:border-box;padding:12px 4px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nx" "rh rh" "st st";column-gap:12px;row-gap:5px}
+.rw>.hit{position:relative;box-sizing:border-box;padding:clamp(5px,1.05svh,11px) 4px clamp(3px,.6svh,8px);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nx" "rh nx" "st st";column-gap:9px;line-height:1.35}
 .rw>.hit:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .rw .tg{all:unset;cursor:pointer}
 .rw .tg::after{content:"";position:absolute;inset:0;border-radius:8px}
@@ -106,8 +121,8 @@ a.pn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-t
 a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .rw .nm{grid-area:nm;min-width:0}
 .rw .nm b{font-weight:600}
-.rw .nm small{display:block;font-size:13px;color:var(--mute)}
-.rw .rh{grid-area:rh;font-size:13.5px;color:var(--ink2)}
+.rw .nm small{font-size:12.5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rw .rh{grid-area:rh;font-size:13px;color:var(--ink2);text-wrap:pretty}
 .rw .nx{grid-area:nx;text-align:right}
 .rw .nx b{font-weight:600;white-space:nowrap}
 .rw .nx small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
@@ -115,34 +130,51 @@ a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .rw.subr>.hit{padding-left:22px}
 .rw.subr .nm b{font-weight:500}
 .st{grid-area:st;display:block;min-width:0;height:26px}
+@media(max-width:899px){.rw .st{margin:-3px 0 -2px}}
 .st svg{display:block;width:100%;height:26px;overflow:visible}
 .axis .st,.axis .st svg{height:16px}
 .st text{font:400 11.5px var(--sans);fill:var(--mute)}
-.key{font-size:12.5px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0}
+.key{font-size:12.5px;line-height:1.4;color:var(--mute);display:flex;gap:2px 14px;flex-wrap:wrap;margin:6px 0 0}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
 .key .k-out{background:var(--ink2)}
 .key .k-due{border:1.5px solid var(--ink)}
 .key .k-late{background:var(--alp)}
 .key .k-win{width:16px;height:9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
-/* a pollster opened: its working */
-.det{padding:2px 4px 18px;display:grid;gap:10px;font-size:14px;color:var(--ink2);max-width:72ch}
-.det[hidden]{display:none}
+/* a pollster opened: its working, on a sheet over the panel, so opening one moves nothing */
+.pd{box-sizing:border-box;width:min(34rem,calc(100% - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid var(--rule2);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 12px 64px rgb(0 0 0/.3);overflow:auto;overscroll-behavior:contain}
+.pd::backdrop{background:rgb(10 14 36/.45)}
+.pd h2{font-size:24px;padding-right:44px}
+.pd .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink2);cursor:pointer;display:grid;place-items:center;padding:0;border-radius:10px}
+.pd .x svg{width:14px;height:14px}
+.det{position:relative;padding:18px 18px 20px;display:grid;gap:9px;font-size:14px;color:var(--ink2)}
+.det h2{color:var(--ink)}
 .det p{margin:0;line-height:1.45}
 .det h3{font:600 13px/1.2 var(--sans);color:var(--ink);margin:6px 0 0}
 .det a{color:var(--ink);text-underline-offset:2px}
 .rl{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-variant-numeric:tabular-nums}
 .rl span{color:var(--mute)}
 /* the record */
-.tb{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:12px}
-.tb th,.tb td{padding:6px 18px 6px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
+.tb{border-collapse:collapse;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums;margin-top:clamp(8px,1.6svh,20px)}
+.tb th,.tb td{padding:clamp(4px,.95svh,11px) 18px clamp(4px,.95svh,11px) 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
 .tb th:first-child,.tb td:first-child{text-align:left}
 .tb thead th{font-weight:500;color:var(--mute);font-size:12.5px;border-bottom-color:var(--rule2)}
 .tb td small{color:var(--mute)}
 .scroll{overflow-x:auto}
-.note{font-size:13.5px;color:var(--mute);margin:32px 0 0;line-height:1.5;max-width:72ch}
+/* the method */
+.prose{display:grid;gap:clamp(10px,2.2svh,24px) 48px;margin-top:clamp(10px,2.4svh,30px)}
+.prose h3{margin:0;font:600 16px/1.3 var(--sans)}
+.prose p{margin:4px 0 0;font-size:15px;line-height:1.46;color:var(--ink2);text-wrap:pretty}
+@media(min-width:900px){.prose{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* a big screen's words and tables are set larger, so a panel of them doesn't sit in a corner of it */
+@media(min-width:768px) and (min-height:700px){
+.bd{font-size:16.5px}.tb{font-size:16.5px}.tb thead th{font-size:14px}.tb th,.tb td{padding-right:44px}
+.prose h3{font-size:19px}.prose p{font-size:18px;line-height:1.5;margin-top:8px}
+}
+@media(max-width:599px){.tb th,.tb td{padding-right:12px}.tb th:last-child,.tb td:last-child{padding-right:0}.tb{width:100%}.tb thead th{white-space:normal;vertical-align:bottom}}
 @media (min-width:900px){
-.rw>.hit,.axis{grid-template-columns:minmax(140px,1.05fr) minmax(170px,1.25fr) minmax(0,3fr) 11.5rem;grid-template-areas:"nm rh st nx";align-items:center;column-gap:16px}
+.rw>.hit{padding-top:clamp(2px,.65svh,10px);padding-bottom:clamp(2px,.65svh,10px)}
+.rw>.hit,.axis{grid-template-columns:minmax(230px,1.3fr) minmax(170px,1.25fr) minmax(0,3fr) 11.5rem;grid-template-areas:"nm rh st nx";align-items:center;column-gap:16px}
 .axis{grid-template-areas:". . st ."}
 .rw.subr>.hit{padding-left:4px}
 .rw.subr .nm{padding-left:16px}
@@ -190,38 +222,62 @@ a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
   </ul>
 </div>
 <main>
+<section class="sec" id="weeks" aria-labelledby="head">
+  <i class="snap" aria-hidden="true"></i>
   <div class="wrap">
     <header class="hd">
       <nav class="sub" aria-label="Polls"><a href="../polls/">All polls</a><a href="./" aria-current="page">Next expected</a></nav>
       <h1 id="head">Next expected polls</h1>
       <p class="dek" id="dek">Each pollster’s next date, worked out from its own record when the page loads.</p>
     </header>
-    <section class="blk" aria-labelledby="ag-h">
-      <h2 id="ag-h">The next four weeks</h2>
-      <div id="agenda"><noscript><p class="empty">The dates are worked out in the browser, so this page needs JavaScript.</p></noscript></div>
-    </section>
-    <section class="blk" aria-labelledby="rh-h">
-      <h2 id="rh-h">Pollster calendars</h2>
-      <p class="bd">Seven weeks either side of today. Open a pollster for how its date is worked out.</p>
-      <div class="key" aria-hidden="true"><span><i class="k-out"></i>out</span><span><i class="k-due"></i>expected</span><span><i class="k-win"></i>a window</span><span><i class="k-late"></i>passed, no poll yet</span></div>
-      <div id="rows"></div>
-    </section>
-    <section class="blk" id="rec" aria-labelledby="rec-h">
-      <h2 id="rec-h">How these dates have done</h2>
-      <p class="bd" id="rec-d"></p>
-      <div class="scroll"><table class="tb" id="rec-t"></table></div>
-      <p class="bd" id="rec-n"></p>
-    </section>
-    <p class="note">Each date comes from the pollster’s own record: the median gap between its last releases, the weekday it keeps, and the hours its releases have come out, all Sydney time. A date that passes with no poll on record shows as late for two days, then counts as skipped and the next date takes over; a skip the pollster confirms moves it on at once. A monthly pollster with no fixed day gets the span of days it has used. Nobody publishes between 23 December and 8 January, so a date there gives way to the window pollsters returned across last summer, 9 January to 1 February. Direction and issues surveys are listed, never counted as polls. The dates are the site’s, the same ones its Latest and next polls table shows.</p>
+    <h2 id="ag-h">The next four weeks</h2>
+    <div class="cols c2" id="agenda"><noscript><p class="empty">The dates are worked out in the browser, so this page needs JavaScript.</p></noscript></div>
   </div>
+</section>
+
+<section class="sec" id="calendars" aria-labelledby="rh-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="rh-h">Pollster calendars</h2>
+    <p class="bd">Seven weeks either side of today. Open a pollster for how its date is worked out.</p>
+    <div class="key" aria-hidden="true"><span><i class="k-out"></i>out</span><span><i class="k-due"></i>expected</span><span><i class="k-win"></i>a window</span><span><i class="k-late"></i>passed, no poll yet</span></div>
+    <div class="axis" aria-hidden="true"><span class="st"></span></div>
+    <div class="cols" id="rows"></div>
+  </div>
+</section>
+
+<section class="sec" id="rec" aria-labelledby="rec-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="rec-h">How these dates have done</h2>
+    <p class="bd" id="rec-d"></p>
+    <div class="scroll"><table class="tb" id="rec-t"></table></div>
+    <p class="bd" id="rec-n"></p>
+  </div>
+</section>
+
+<section class="sec" id="method" aria-labelledby="method-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="method-h">How a date is worked out</h2>
+    <div class="prose">
+      <section><h3>From its own record</h3><p>Each date comes from the pollster’s own record: the median gap between its last releases, the weekday it keeps, and the hours its releases have come out, all Sydney time. A monthly pollster with no fixed day gets the span of days it has used.</p></section>
+      <section><h3>Late and skipped</h3><p>A date that passes with no poll on record shows as late for two days, then counts as skipped and the next date takes over; a skip the pollster confirms moves it on at once.</p></section>
+      <section><h3>Summer, and other surveys</h3><p>Nobody publishes between 23 December and 8 January, so a date there gives way to the window pollsters returned across last summer, 9 January to 1 February. Direction and issues surveys are listed, never counted as polls. The dates are the site’s, the same ones its Latest and next polls table shows.</p></section>
+    </div>
+  </div>
+</section>
 </main>
+
+<dialog class="pd" id="pd" aria-labelledby="pd-h"><div class="det" id="pd-b"></div></dialog>
+
 <script id="next-data" type="application/json">{{NEXT}}</script>
 <script>window.AP=window.AP||{};(function(){var d=JSON.parse(document.getElementById('next-data').textContent);window.AP.D={pollCadence:d.pollCadence||[],subCadence:d.subCadence||[]};})();</script>
 <script>/*{{NPPROJECT}}*/</script>
 <script>/*{{NEXTCOPY}}*/</script>
 <script>
 {
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const ND=JSON.parse($('#next-data').textContent),W=window.AP.nextWords,DAY=W.DAY;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* the mark's sky follows the votes pages': sunrise by day, sunset in the evening, or the reader's choice */
@@ -232,7 +288,7 @@ const SUB_RE=/^(.*\S)\s+\((MRP|pooled)\)$/;
 const CAD=new Map([...(ND.pollCadence||[]),...(ND.subCadence||[])].map(c=>[c.pollster,c]));
 const relN=h=>(ND.rel[h]||[]).length;
 const AHEAD=28,BACK=49,FWD=49;
-let OPEN=null,SW=0,PR=null;
+let SW=0,PR=null;
 /* the site's projection on the reader's Sydney clock: polls and the two monitors, then the MRP and pooled series */
 function project(){
   const P=window.AP.nextPolls(null,{horizonDays:FWD,includeTracked:true});
@@ -263,7 +319,8 @@ function item(r,ctx,pr){
   const tag=tagOf(r);
   return `<li class="it"><i class="g ${g}${r.tracked?' tr':''}" aria-hidden="true"></i><span class="nm"><b>${named(r.pollster)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="wh">${esc(wh)}</span>${sb?`<span class="sb">${esc(sb)}</span>`:''}</li>`;
 }
-const flat=(h,items,cls)=>`<div class="wk${cls?' '+cls:''}"><h3>${h}</h3><ul class="its flat">${items.join('')}</ul></div>`;
+/* a list comes as groups of rows: open is what a group starts with, wherever in the panels it is or picks up again */
+const flat=(h,items,cls)=>({open:`<div class="wk${cls?' '+cls:''}"><h3>${h}</h3></div>`,rows:items.map(i=>`<ul class="its one">${i}</ul>`)});
 function agenda(pr){
   const {t0}=pr,all=[...pr.P.rows,...pr.S.rows];
   const late=all.filter(isLate);
@@ -271,20 +328,20 @@ function agenda(pr){
   const wins=all.filter(r=>r.loose&&!r.missed&&r.opensIn<=AHEAD);
   const shown=new Set([...late,...dated,...wins].map(r=>r.pollster));
   const further=all.filter(r=>r.ahead===0&&!shown.has(r.pollster));
-  let s='';
-  if(late.length)s+=flat('Late',late.map(r=>item(r,'late',pr)),'late');
+  const s=[];
+  if(late.length)s.push(flat('Late',late.map(r=>item(r,'late',pr)),'late'));
   const wkOf=ms=>ms-((new Date(ms).getUTCDay()+6)%7)*DAY,w0=wkOf(t0),weeks=new Map();
   dated.sort((a,b)=>a.release-b.release||(a.releaseMins??1440)-(b.releaseMins??1440));
   for(const r of dated){const w=wkOf(r.release);if(!weeks.has(w))weeks.set(w,new Map());const days=weeks.get(w);if(!days.has(r.release))days.set(r.release,[]);days.get(r.release).push(r)}
   for(const [w,days] of weeks){
-    let d='';
+    const d=[];
     for(const [day,rs] of days){const n=Math.round((day-t0)/DAY);
-      d+=`<div class="day"><div class="dl"><b>${n===0?'Today':n===1?'Tomorrow':W.WDF[new Date(day).getUTCDay()]}</b><span>${n<=1?W.wdm(day):W.dm(day)}</span></div><ul class="its">${rs.map(r=>item(r,'d',pr)).join('')}</ul></div>`}
-    s+=`<div class="wk"><h3>${w===w0?'This week':w===w0+7*DAY?'Next week':'Week of '+W.dm(w)}<span>${W.span(w,w+6*DAY)}</span></h3>${d}</div>`;
+      d.push(`<div class="day"><div class="dl"><b>${n===0?'Today':n===1?'Tomorrow':W.WDF[new Date(day).getUTCDay()]}</b><span>${n<=1?W.wdm(day):W.dm(day)}</span></div><ul class="its">${rs.map(r=>item(r,'d',pr)).join('')}</ul></div>`)}
+    s.push({open:`<div class="wk"><h3>${w===w0?'This week':w===w0+7*DAY?'Next week':'Week of '+W.dm(w)}<span>${W.span(w,w+6*DAY)}</span></h3></div>`,rows:d});
   }
-  if(wins.length)s+=flat('In a window',wins.map(r=>item(r,'w',pr)));
-  if(further.length)s+=flat('Further out',further.map(r=>item(r,'f',pr)));
-  return s||'<p class="empty">Nothing is on the schedule.</p>';
+  if(wins.length)s.push(flat('In a window',wins.map(r=>item(r,'w',pr))));
+  if(further.length)s.push(flat('Further out',further.map(r=>item(r,'f',pr))));
+  return s.length?s:[{open:'<div></div>',rows:['<p class="empty">Nothing is on the schedule.</p>']}];
 }
 
 /* ---- each pollster's rhythm: its strip seven weeks either side of today, and its next date ---- */
@@ -328,13 +385,13 @@ function axis(pr){
     if(lx<tx+20&&lx+lab.length*6.4>tx-20){if(mx>=tx-20)lx=tx+22;else continue}
     if(lx+lab.length*6.4<=SW)s+=`<text x="${f(lx)}" y="12">${lab}</text>`}
   s+=`<text x="${f(tx)}" y="12" text-anchor="middle" style="fill:var(--ink)">today</text>`;
-  return `<div class="axis" aria-hidden="true"><span class="st">${s}</svg></span></div>`;
+  return s+'</svg>';
 }
 const idOf=h=>'r-'+h.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function row(h,rows,pr,sub){
-  const c=CAD.get(h)||rows[0],next=rows.find(r=>r.ahead===0)||rows[0],nw=W.nextWords(next,pr.now,sub),id=idOf(h),on=OPEN===h;
+  const c=CAD.get(h)||rows[0],next=rows.find(r=>r.ahead===0)||rows[0],nw=W.nextWords(next,pr.now,sub),id=idOf(h);
   const tag=sub?'':tagOf(next);
-  return `<li class="rw${sub?' subr':''}" id="${id}"><div class="hit"><span class="nm"><b>${named(h)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><button type="button" class="tg nx${nw.missed||isLate(next)?' miss':''}" aria-expanded="${on}" aria-controls="${id}-d" data-h="${esc(h)}" aria-label="${esc(h+': '+nw.date+', '+nw.sub+'. How this date is worked out')}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></button></div><div class="det" id="${id}-d"${on?'':' hidden'}>${on?detail(h,rows,c,pr,sub):''}</div></li>`;
+  return `<li class="rw${sub?' subr':''}" id="${id}"><div class="hit"><span class="nm"><b>${named(h)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><button type="button" class="tg nx${nw.missed||isLate(next)?' miss':''}" aria-haspopup="dialog" data-h="${esc(h)}" aria-label="${esc(h+': '+nw.date+', '+nw.sub+'. How this date is worked out')}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></button></div></li>`;
 }
 function rhythms(pr){
   const by=new Map(),subBy=new Map();
@@ -344,8 +401,8 @@ function rhythms(pr){
   for(const h of subBy.keys()){const m=SUB_RE.exec(h);if(m&&by.has(m[1])){if(!subsOf.has(m[1]))subsOf.set(m[1],[]);subsOf.get(m[1]).push(h)}else orphans.push(h)}
   const lateFirst=(x,y)=>(isLate(by.get(y)[0])?1:0)-(isLate(by.get(x)[0])?1:0);
   const hs=[...by.keys()].sort(lateFirst),polls=hs.filter(h=>!by.get(h)[0].tracked),tracked=hs.filter(h=>by.get(h)[0].tracked);
-  let s=axis(pr)+'<ol class="rws">'+polls.map(h=>row(h,by.get(h),pr,false)+(subsOf.get(h)||[]).map(x=>row(x,subBy.get(x),pr,true)).join('')).join('')+orphans.map(x=>row(x,subBy.get(x),pr,true)).join('')+'</ol>';
-  if(tracked.length)s+='<h3 class="grp">Direction and issues surveys</h3><ol class="rws">'+tracked.map(h=>row(h,by.get(h),pr,false)).join('')+'</ol>';
+  const s=[{open:'<ol class="rws"></ol>',rows:[...polls.flatMap(h=>[row(h,by.get(h),pr,false),...(subsOf.get(h)||[]).map(x=>row(x,subBy.get(x),pr,true))]),...orphans.map(x=>row(x,subBy.get(x),pr,true))]}];
+  if(tracked.length)s.push({open:'<div><h3 class="grp">Direction and issues surveys</h3><ol class="rws"></ol></div>',rows:tracked.map(h=>row(h,by.get(h),pr,false))});
   return s;
 }
 /* a pollster opened: how its date is worked out, its last releases, its skips, and how its dates have done */
@@ -394,25 +451,71 @@ function record(){
   $('#rec-n').textContent='A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
 }
 
-/* ---- drawing, and redrawing as the clock and the width move ---- */
-function measure(){const st=$('#rows .rw .st')||$('#rows .axis .st');return st?Math.round(st.getBoundingClientRect().width):0}
+/* ---- the panels. A list fills its panel's columns, and what doesn't fit goes on to another panel like it, headed the
+   same. On a short window (a phone on its side) a list is one tall panel instead, read by scrolling ---- */
+const short=matchMedia('(max-height:600px)'),wide=matchMedia('(min-width:900px)');
+const make=html=>{const t=document.createElement('template');t.innerHTML=html;return t.content.firstElementChild};
+function flow(id,groups,cap=Infinity){
+  const base=document.getElementById(id),h=$('h2',base),name=h.dataset.name||(h.dataset.name=h.textContent);
+  $$('main>section').forEach(s=>{if(s.dataset.of===id)s.remove()});
+  const list=$('.cols',base);list.innerHTML='';h.textContent=name;
+  const many=list.classList.contains('c2')&&wide.matches?2:1,blank=base.cloneNode(true),panels=[base];
+  blank.dataset.of=id;$('.hd',blank)?.remove();$('.bd',blank)?.remove();
+  blank.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  let into=list,col=null,free=0;
+  const column=()=>{
+    if(col&&into.children.length>=many){const s=blank.cloneNode(true),n=panels.length+1;s.id=id+'-'+n;$('h2',s).id=id+'-h'+n;s.setAttribute('aria-labelledby',id+'-h'+n);panels[panels.length-1].after(s);panels.push(s);into=$('.cols',s)}
+    col=document.createElement('div');into.append(col);free=short.matches?Infinity:Math.min(cap,into.clientHeight)};
+  column();
+  for(const g of groups){let box=null;
+    const start=()=>{const e=make(g.open);col.append(e);box=e;return e.matches('ol')?e:$('ol',e)||e};
+    let to=start();
+    for(const r of g.rows){const e=make(r);to.append(e);
+      if(col.offsetHeight>free&&col.querySelectorAll('.rw,.day,.its.one').length>1){e.remove();if(!box.querySelector('.rw,.day,.its.one'))box.remove();column();to=start();to.append(e)}}}
+  if(panels.length>1)panels.forEach((s,i)=>$('h2',s).insertAdjacentHTML('beforeend',` <span class="of">${i+1} of ${panels.length}</span>`));
+  return panels;
+}
+/* a list shared evenly among the columns and panels it takes, so none is left with a row on its own */
+function even(id,groups){
+  const columns=panels=>panels.flatMap(s=>[...$('.cols',s).children]),first=columns(flow(id,groups)),n=first.length;if(n<2)return;
+  const all=first.reduce((h,e)=>h+e.offsetHeight,0);
+  for(let cap=Math.ceil(all/n);;cap+=24)if(columns(flow(id,groups,cap)).length<=n)return;
+}
+/* the panel being read, kept through a redraw and a turn of the phone */
+const here=()=>{const m=innerHeight/2;return $$('main>section').find(s=>{const b=s.getBoundingClientRect();return b.top<=m&&b.bottom>m})};
+let at='weeks',size='',last='';
+addEventListener('scroll',()=>{if(innerWidth+'×'+short.matches===size)at=(here()||{}).id||at},{passive:true});
 function render(){
   PR=project();
-  const c=W.copy(PR.P,ND.score);
+  const c=W.copy(PR.P,ND.score),st=$('#calendars .axis .st'),days=agenda(PR);
+  SW=Math.round(st.getBoundingClientRect().width)||600;
+  const rows=rhythms(PR),ax=axis(PR),now=JSON.stringify([c.head,c.dek,days,rows,ax,innerWidth,short.matches,short.matches||$('#weeks').offsetHeight,document.fonts?document.fonts.status:'']);
+  if(now===last)return;
+  const first=!last;last=now;
   $('#head').textContent=c.head;$('#dek').textContent=c.dek;
-  $('#agenda').innerHTML=agenda(PR);
-  if(!SW)SW=600;
-  $('#rows').innerHTML=rhythms(PR);
-  const w=measure();if(w&&Math.abs(w-SW)>1){SW=w;$('#rows').innerHTML=rhythms(PR)}
+  $$('main>section').forEach(s=>s.classList.remove('tall'));
+  st.innerHTML=ax;
+  even('weeks',days);even('calendars',rows);
+  $$('main>section').forEach(s=>{const w=$('.wrap',s);if(short.matches||w.scrollHeight>w.clientHeight+1)s.classList.add('tall')});
+  size=innerWidth+'×'+short.matches;
+  if(first)return;
+  const keep=document.getElementById(at)||document.getElementById(at.replace(/-\d+$/,''));
+  if(keep){const t=keep.getBoundingClientRect().top;if(Math.abs(t)>1)scrollTo({top:t+scrollY,behavior:'instant'})}
 }
-$('#rows').addEventListener('click',e=>{const b=e.target.closest('.rw .tg');if(!b)return;const h=b.dataset.h,on=OPEN!==h;
-  if(OPEN&&OPEN!==h){const o=document.getElementById(idOf(OPEN));if(o){o.querySelector('button').setAttribute('aria-expanded','false');const d=o.querySelector('.det');d.hidden=true;d.innerHTML=''}}
-  OPEN=on?h:null;const li=b.closest('.rw'),d=li.querySelector('.det');b.setAttribute('aria-expanded',String(on));
-  if(on){const sub=li.classList.contains('subr'),rows=[...PR.P.rows,...PR.S.rows].filter(r=>r.pollster===h);d.innerHTML=detail(h,rows,CAD.get(h)||rows[0],PR,sub);d.hidden=false}else{d.hidden=true;d.innerHTML=''}});
-let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=measure();if(w&&Math.abs(w-SW)>1){SW=w;$('#rows').innerHTML=rhythms(PR)}},80)}).observe($('#rows'));
+/* a pollster's working opens on a sheet; a tap outside it, the cross or Escape closes it */
+const pd=$('#pd');
+$('main').addEventListener('click',e=>{const b=e.target.closest('.rw .tg');if(!b)return;const h=b.dataset.h,sub=b.closest('.rw').classList.contains('subr'),rows=[...PR.P.rows,...PR.S.rows].filter(r=>r.pollster===h);
+  $('#pd-b').innerHTML=`<h2 id="pd-h">${esc(h)}</h2><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`+detail(h,rows,CAD.get(h)||rows[0],PR,sub);
+  pd.showModal();pd.scrollTop=0;document.documentElement.style.overflow='hidden'});
+pd.addEventListener('click',e=>{if(e.target===pd||e.target.closest('.x'))pd.close()});
+pd.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+let rt=0;const soon=()=>{clearTimeout(rt);rt=setTimeout(render,90)};
 record();render();
-setInterval(render,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+addEventListener('resize',soon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)(e.closest('main>section')||e).scrollIntoView()}
+setInterval(()=>{if(!pd.open)render()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pd.open)render()});
+/*{{PANELPULL}}*/
 /* the menu */
 const burger=$('#burger'),menu=$('#menu'),nav=$('#nav');
 const setMenu=o=>{clearPageNumber();menu.hidden=!o;burger.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':''};

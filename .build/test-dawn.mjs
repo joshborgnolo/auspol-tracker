@@ -1240,7 +1240,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!r.next && fs.existsSync(r.next), "the next-polls page is built");
   const nh = fs.readFileSync(r.next, "utf8");
   ok(!/\{\{[A-Za-z]+\}\}/.test(nh), "every next-page placeholder filled");
-  ok(nh.includes(".dek:empty{display:none}") && nh.includes(".hd + .blk{margin-top:clamp(16px,2vh,24px)}"), "the next-polls heading gap is tightened when the summary is empty");
+  ok(nh.includes(".dek:empty{display:none}"), "next: an empty summary takes no room");
+  ok((nh.match(/<section class="sec" /g) || []).length === 4 && (nh.match(/<i class="snap" /g) || []).length === 4 && nh.includes("scroll-snap-type:y mandatory") && nh.includes(".snap{position:absolute;") && nh.includes("the last panel's pull:"), "next: four panels that snap as the votes page's do (test-snap-panels-browser.mjs looks at them drawn)");
   ok(/window\.AP\.nextPolls\s*=\s*npProject/.test(nh) && /AP\.nextWords\s*=/.test(nh), "the site's projection and its words, inlined");
   const NX = JSON.parse(nh.match(/<script id="next-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   ok(NX.pollCadence.length >= 5 && NX.pollCadence.every((c) => c.tracked !== "confidence"), "every house on a pattern, the confidence gauges left out");
