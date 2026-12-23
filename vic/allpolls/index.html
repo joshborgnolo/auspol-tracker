@@ -52,14 +52,14 @@
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js" as="script">
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js" as="script">
   <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js" as="script">
-  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.cdcbd3ff.js" as="script">
+  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.5d23c508.js" as="script">
   <link rel="preload" href="../../assets/js/wm-story.63f19861.js" as="script">
   <link rel="preload" href="../../assets/js/rd.a0430ee7.js" as="script">
   <link rel="preload" href="../../assets/js/rd-hero.3a8d8d04.js" as="script">
   <link rel="preload" href="../../assets/js/rd-panels.20f4ca10.js" as="script">
   <link rel="preload" href="../../assets/js/rd-polls.5e26564e.js" as="script">
   <link rel="preload" href="../../assets/js/rd-cycles.628fcb42.js" as="script">
-  <link rel="preload" href="../../assets/js/rd-allpolls.c8039c74.js" as="script">
+  <link rel="preload" href="../../assets/js/rd-allpolls.751342ba.js" as="script">
   <link rel="preload" href="../../assets/js/rd-public-opinion.876cdb54.js" as="script">
   <link rel="preload" href="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js" as="script">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"vicpol tracker – All polls","url":"https://auspoltracker.com/vic/allpolls/","description":"Every published Victorian opinion poll since the 2022 Victorian election – primary votes, two-party preferred and leadership ratings, with fieldwork dates and samples, month by month.","inLanguage":"en-AU","isPartOf":{"@type":"WebSite","name":"auspol tracker","url":"https://auspoltracker.com/"},"publisher":{"@type":"Organization","name":"auspol tracker","url":"https://auspoltracker.com/"}}</script>
@@ -6747,6 +6747,15 @@ body.rd .rd-ldg-lead { grid-area: lead; min-width: 0; align-self: start; }
 body.rd .rd-ldg-side { grid-area: side; min-width: 0; align-self: start; }
 body.rd .rd-ldg-also { grid-area: also; min-width: 0; align-self: start; }
 body.rd .rd-ldg-lead .rd-apd-demwrap { padding-bottom: 0; border-bottom: 0; }
+body.rd .rd-apd-aes > section + section { margin-top: 24px; }
+body.rd .rd-apd-aes .rd-apd-nat { margin-top: 10px; }
+body.rd .rd-apd-aes .rd-apd-demr.rd-apd-isr { grid-template-columns: minmax(0, 1fr) repeat(var(--nat-n), minmax(0, 1fr)); }
+body.rd .rd-apd-aes .rd-apd-isr > span:first-child { white-space: normal; overflow: visible; }
+@media (max-width: 760px) {
+  body.rd .rd-apd-aes .rd-apd-isr > span:first-child { grid-column: 1 / -1; color: var(--ink); }
+  body.rd .rd-apd-aes .rd-apd-isr.rd-apd-demh > span:first-child { display: none; }
+  body.rd .rd-apd-aes .rd-apd-isr:not(.rd-apd-demh) + .rd-apd-isr { border-top: 1px solid var(--line-2); }
+}
 body.rd .rd-apd-on25 { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-2); }
 body.rd .rd-apd-on25-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 12px; }
 body.rd .rd-apd-on25-t { table-layout: fixed; font-size: 13px; }
@@ -7130,14 +7139,14 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js"></script>
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js"></script>
   <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js"></script>
-  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.cdcbd3ff.js"></script>
+  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.5d23c508.js"></script>
   <script src="../../assets/js/wm-story.63f19861.js"></script>
   <script src="../../assets/js/rd.a0430ee7.js"></script>
   <script src="../../assets/js/rd-hero.3a8d8d04.js"></script>
   <script src="../../assets/js/rd-panels.20f4ca10.js"></script>
   <script src="../../assets/js/rd-polls.5e26564e.js"></script>
   <script src="../../assets/js/rd-cycles.628fcb42.js"></script>
-  <script src="../../assets/js/rd-allpolls.c8039c74.js"></script>
+  <script src="../../assets/js/rd-allpolls.751342ba.js"></script>
   <script src="../../assets/js/rd-public-opinion.876cdb54.js"></script>
   <script src="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js"></script>
 
