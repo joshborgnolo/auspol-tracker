@@ -588,7 +588,7 @@ try {
   const allHouses = await page.$$eval("#house option", (os) => Object.fromEntries(os.map((o) => [o.value, o.textContent])));
   for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
-  assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to November 2007\)$/, "a renamed house shows its years and its former name");
+  assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–; published as Morgan Gallup to April 1992)", "a currently releasing house has no end year, and Roy Morgan's names its poll's earlier title");
   assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
   assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");

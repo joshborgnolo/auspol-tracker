@@ -22,8 +22,8 @@ const out = stamp => {
      as 15 June 1973 is a Morgan Gallup Poll (The Bulletin, 21 July 1973).
    - Three McNair Anderson polls keep the firm's name, as no report on file calls them Gallup.
    - A firm that changed its name goes by the name it had when it took the poll (owner's call, 23 Dec 2026), whichever
-     spelling the row is stored under. ACNielsen took its last poll under that name in November 2007; its next, in May
-     2008, came out as Nielsen's (the firm's own table of 19 May 2008). YouGov bought Galaxy on 11 December 2017 and
+     spelling the row is stored under. The Sydney Morning Herald ran its "Herald/ACNielsen poll" on
+     13 August 2007 and its "Herald/Nielsen poll" from the next, on 10 September 2007. YouGov bought Galaxy on 11 December 2017 and
      ran it as YouGov Galaxy (YouGov's stock exchange notice). With no date, each goes by its later name.
    - AGB McNair keeps the name its polls were printed under.
    Self-contained, because the downloads page carries a copy of this function's text. */
@@ -35,7 +35,7 @@ export function pollsterLabel(house, date) {
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
   if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
-  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2008-01-01" ? "ACNielsen" : "Nielsen";
+  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2007-09-01" ? "ACNielsen" : "Nielsen";
   if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
   return house;
 }

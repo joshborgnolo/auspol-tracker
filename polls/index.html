@@ -1595,8 +1595,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
      one, whose rows say how each poll was taken.
    - Galaxy Research was bought by YouGov in December 2017 and traded as YouGov Galaxy (Research Live, 12 Dec 2017).
      YouGov's own online polls (Fifty Acres 2017, self-published from 2023) are another method: their own entry.
-   - ACNielsen and Nielsen are one company: ACNielsen to its November 2007 poll, Nielsen from its next, in May 2008
-     (the logo and wording of its own table of 19 May 2008).
+   - ACNielsen and Nielsen are one company: ACNielsen to its August 2007 poll, Nielsen from its next, in September
+     (Sydney Morning Herald, 13 August and 10 September 2007, p. 1).
    - AGB took 60% of McNair Anderson in 1980; the polls not called Gallup carry McNair Anderson to 1987 and AGB
      McNair from 1990.
    - RedBridge's own polls and its polls with Accent Research are one house (the current term already merges
@@ -1612,7 +1612,7 @@ const SERIES=[
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
   {name:'YouGov Galaxy exit poll',of:['YouGov Galaxy Exit']},
   {name:'Dynata exit poll',of:['Dynata Exit']},
-  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','November 2007']},
+  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','August 2007']},
   {name:'AGB McNair',of:['McNair Anderson','AGB McNair'],was:['McNair Anderson','July 1987']},
   {name:'RedBridge/Accent',of:['RedBridge Group','RedBridge','Redbridge','RedBridge/Accent'],was:['RedBridge Group','February–March 2025']},
   {name:'Resolve',of:['Resolve Strategic','Resolve']},
@@ -2092,8 +2092,8 @@ const out = stamp => {
      as 15 June 1973 is a Morgan Gallup Poll (The Bulletin, 21 July 1973).
    - Three McNair Anderson polls keep the firm's name, as no report on file calls them Gallup.
    - A firm that changed its name goes by the name it had when it took the poll (owner's call, 23 Dec 2026), whichever
-     spelling the row is stored under. ACNielsen took its last poll under that name in November 2007; its next, in May
-     2008, came out as Nielsen's (the firm's own table of 19 May 2008). YouGov bought Galaxy on 11 December 2017 and
+     spelling the row is stored under. The Sydney Morning Herald ran its "Herald/ACNielsen poll" on
+     13 August 2007 and its "Herald/Nielsen poll" from the next, on 10 September 2007. YouGov bought Galaxy on 11 December 2017 and
      ran it as YouGov Galaxy (YouGov's stock exchange notice). With no date, each goes by its later name.
    - AGB McNair keeps the name its polls were printed under.
    Self-contained, because the downloads page carries a copy of this function's text. */
@@ -2105,7 +2105,7 @@ function pollsterLabel(house, date) {
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
   if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
-  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2008-01-01" ? "ACNielsen" : "Nielsen";
+  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2007-09-01" ? "ACNielsen" : "Nielsen";
   if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
   return house;
 }

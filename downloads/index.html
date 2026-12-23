@@ -1087,7 +1087,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
   if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
-  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2008-01-01" ? "ACNielsen" : "Nielsen";
+  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2007-09-01" ? "ACNielsen" : "Nielsen";
   if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
   return house;
 }
