@@ -64,11 +64,24 @@ const expectedNames = {
   economy: "auspol_economy.csv",
 };
 for (const [key, name] of Object.entries(expectedNames)) assert.equal(FILES[key].name, name, `${key} uses its underscore filename`);
-const displayed = [...source.matchAll(/<div class="fl">([^<]+)<\/div>/g)].map((m) => m[1]);
-assert.ok(displayed.length >= 20, "every download has a displayed filename");
+const displayed = [...source.matchAll(/class="fl">([^<]+)</g)].map((m) => m[1]);
+assert.equal(displayed.length, 26, "six poll files, nineteen archive files and the archives' zip show their filenames");
 for (const name of displayed) assert.ok(!name.includes("-"), `displayed filename uses underscores: ${name}`);
-for (const m of source.matchAll(/<div class="fl">([^<]+)<\/div><\/div><a\b[^>]*\bdownload="([^"]+)"/g))
-  assert.equal(m[2], m[1], `direct download keeps its displayed filename: ${m[1]}`);
+const direct = [...source.matchAll(/<a class="row" href="([^"]+)" download="([^"]+)">.*?class="fl">([^<]+)</g)];
+assert.equal(direct.length, 19, "every archive file has its own link");
+for (const [, href, saved, shown] of direct) {
+  assert.equal(saved, shown, `direct download keeps its displayed filename: ${shown}`);
+  assert.ok(fs.existsSync(path.join(ROOT, href)), `the linked file exists: ${href}`);
+}
+const zipped = [...source.slice(source.indexOf("var ARCHIVE = ["), source.indexOf("];", source.indexOf("var ARCHIVE = ["))).matchAll(/"([^"]+)"/g)].map((m) => "/data/" + m[1]);
+assert.deepEqual(zipped, direct.map((m) => m[1]), "the archives' zip holds the files listed under it");
+/* the page gives each poll file's first year beside its name */
+for (const key of Object.keys(expectedNames)) {
+  const shown = source.match(new RegExp(`data-dl="${key}">.*?class="yr">since (\\d{4})<`));
+  assert.ok(shown, `${key} is a row on the panel with its first year`);
+  const first = csvRows(await FILES[key].build()).map((row) => row.end || row.date || row.month).filter((d) => /^\d{4}-/.test(d)).sort()[0];
+  assert.equal(shown[1], first.slice(0, 4), `${key} starts in the year the page says`);
+}
 
 const modelRows = csvRows(await FILES.model.build());
 const currentModelRows = modelRows.filter((row) => row.term_start === modelData.weeks[0]);

@@ -11,43 +11,59 @@
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
 <style>
 /*{{SHARED:css}}*/
-/* a short sunrise, then the form on paper: the other pages' hero fills the screen and snaps, which would
-   put the form a swipe away and could pull a reader typing in it back to the top. The band takes the small
-   viewport's height, so neither Safari's toolbar nor the keyboard resizes it, and it needs no allowance
-   for the toolbar under it */
-:root{scroll-snap-type:none;--ext:0px;--tbd:0px;--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34vh,330px))}
-@supports (height:100svh){:root{--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34svh,330px))}}
-.hero.band,.band .tsky,.tsky{height:var(--fbh)}
-.sun{--d:clamp(140px,min(40vw,27vh),250px)}
-.now{top:calc(var(--navh) + env(safe-area-inset-top) + clamp(6px,2vh,28px))}
+/* one sunrise panel, as the contact page is: the six poll files in a thin frame on the sky, and the archive files and
+   the notes on the columns each a tap away. .hero, .now and the frame are the contact page's own */
+.hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+/* right:auto: a relative box with right set and left auto is pulled left by it, which put the copy on the screen edge */
+.hero .now{position:relative;top:auto;left:auto;right:auto;margin-left:var(--col);padding-top:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px));padding-bottom:16px}
 @media (min-width:900px){.now-d{max-width:46ch}}
-/* the mark emerges as this shorter band leaves */
-@supports (animation-timeline:scroll()){
-  .logo,.mark .mk{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 98px) calc(var(--fbh) - env(safe-area-inset-top) - 8px)}
-  .mk>span{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 40px) calc(var(--fbh) - env(safe-area-inset-top) - 12px)}
-}
-/* the files, on paper: a screen tall so the band always scrolls right off and the bar lands in its paper state */
-.fbk{position:relative;background:var(--bg);padding:clamp(22px,4vh,40px) max(18px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) var(--g);min-height:100vh;min-height:100lvh}
-.fbk .wrap{display:block}
-.dl{max-width:40rem}
-.dl h3{font:400 clamp(22px,5.6vw,29px)/1.15 var(--serif);margin:34px 0 6px}
-.dl h3:first-child{margin-top:0}
-.dl p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
-.dl .gr{margin:20px 0 4px;font:600 14.5px/1.3 var(--sans);color:var(--ink)}
-.dl ul{list-style:none;margin:0 0 8px;padding:0;border-top:1px solid var(--rule)}
-.dl li{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule)}
-.dl .tx{min-width:0}
-.dl .nm{font:600 15px/1.3 var(--sans);color:var(--ink)}
-.dl .ds{margin-top:2px;font-size:14px;line-height:1.45;color:var(--ink2)}
-.dl .fl{margin-top:3px;font-size:12.5px;color:var(--mute)}
-.dl .btn{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 17px;border:1px solid var(--rule2);border-radius:999px;background:none;color:var(--ink);font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
-.dl .btn:hover{border-color:var(--mute)}
-.dl .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.dl .btn:disabled{opacity:.5;cursor:progress}
-.dl .err{min-height:1.4em;margin:10px 0 0;color:var(--alp);font-weight:500}
-.dl .notes{border:0;margin:0}
-.dl .notes li{display:list-item;list-style:disc;margin:0 0 6px 18px;padding:0;border:0;font-size:14px;line-height:1.5;color:var(--ink2)}
-@media (max-width:479px){.dl li{flex-direction:column;align-items:flex-start;gap:10px}}
+.dl{max-width:34rem;margin-top:clamp(18px,3vh,30px)}
+.dl .lab{margin:0 0 7px;font:500 13.5px/1.3 var(--sans);color:rgb(238 238 255/.82)}
+.dl .lab small{font:400 13px/1.3 var(--sans);color:rgb(238 238 255/.6);margin-left:7px}
+/* a row is the button: 44px, the whole width of the frame */
+.files{list-style:none;margin:0;padding:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);overflow:hidden}
+.files li+li{border-top:1px solid rgb(255 255 255/.11)}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 14px;border:0;background:none;color:#f6f4ff;font:400 15px/1.3 var(--sans);text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgb(255 255 255/.12)}
+.files li+li .row{min-height:43px}
+.row:hover{background:rgb(255 255 255/.07)}
+.row:focus-visible{outline:2px solid #f6f4ff;outline-offset:-3px;border-radius:14px}
+.row:disabled{cursor:progress}
+.row .tx{flex:1 1 auto;min-width:0}
+.row .yr{flex:none;font-size:13px;color:rgb(238 238 255/.95)}
+.row .fl,.row .ds{display:block;font-size:12.5px;line-height:1.4;color:rgb(238 238 255/.66);overflow-wrap:anywhere}
+.row::after{content:"";flex:none;width:14px;height:14px;background:currentColor;opacity:.8;-webkit-mask:var(--dn) center/contain no-repeat;mask:var(--dn) center/contain no-repeat;
+  --dn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1.5v7.5M3.8 6 7 9.2 10.2 6M2 12.5h10'/%3E%3C/svg%3E")}
+.go{display:flex;align-items:center;flex-wrap:wrap;gap:12px 8px;margin-top:14px}
+/* the contact page's Send, with a thumb's 44px around its 32 */
+.pill{position:relative;font:500 13.5px/1 var(--sans);min-height:32px;padding:0 14px;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.34);background:none;color:#f6f4ff;cursor:pointer;white-space:nowrap}
+.pill::before{content:"";position:absolute;inset:-6px 0}
+.pill:hover{box-shadow:inset 0 0 0 1px rgb(255 255 255/.62)}
+.pill:focus-visible{outline:2px solid #f6f4ff;outline-offset:3px}
+.pill:disabled{opacity:.55;cursor:progress}
+.said{margin:0;flex:1 1 100%;font-size:13px;line-height:1.4;color:#ffc2b8;font-weight:500}
+.said:empty{display:none}
+@media (max-width:359px){.dl .pill{padding:0 11px}.lg{display:none}.go{gap:12px 6px}}
+/* the smallest phones: rows a little lower, so the pills keep clear of the sun */
+@media (max-height:640px){.dl .files .row{min-height:40px}.dl{margin-top:14px}.go{margin-top:12px}}
+/* the archive files and the notes: a sheet over the panel in the menu's navy, shaped as the mood page's question sheets */
+.sheet{box-sizing:border-box;width:min(39rem,calc(100% - 2rem));max-height:80vh;max-height:80dvh;margin:auto;padding:0;border:1px solid rgb(255 255 255/.18);border-radius:16px;color:#f3f0ff;background:#0b1433;box-shadow:0 12px 64px rgb(0 0 0/.35);overflow:auto;overscroll-behavior:contain;text-shadow:none}
+.sheet::backdrop{background:rgb(5 8 26/.6)}
+html:has(.sheet[open]){overflow:hidden}
+.sheet header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#0b1433;border-bottom:1px solid rgb(255 255 255/.14)}
+.sheet h2{margin:0;font:400 clamp(21px,4vw,28px)/1.12 var(--serif)}
+.sheet h2:focus{outline:none}
+.sheet .in{padding:14px 18px 24px}
+.sheet p{margin:0 0 12px;font-size:14px;line-height:1.5;color:rgb(238 238 255/.8);text-wrap:pretty}
+.sheet h3{margin:22px 0 8px;font:500 13.5px/1.3 var(--sans);color:rgb(238 238 255/.82)}
+.sheet .row{min-height:52px;padding:7px 14px}
+.what{margin:0}
+.what dt{font:500 15px/1.35 var(--sans)}
+.what dd{margin:2px 0 14px;font-size:14px;line-height:1.5;color:rgb(238 238 255/.8)}
+.what .fl{margin-top:2px;font-size:12.5px;color:rgb(238 238 255/.66);overflow-wrap:anywhere}
+.notes{margin:0;padding:0 0 0 17px;font-size:14px;line-height:1.5;color:rgb(238 238 255/.8)}
+.notes li{margin:0 0 9px}
+.notes a{color:#f6f4ff;text-underline-offset:3px}
+/*{{BOUNCECSS}}*/
 </style>
 </head>
 <body>
@@ -86,12 +102,17 @@
 </div>
 
 <main>
-<section class="hero band" id="top" aria-label="Downloads">
+<section class="hero" id="top" aria-label="Downloads">
+  <i class="snap" aria-hidden="true"></i>
   <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
-    <div class="stars" id="stars"></div>
-    <div class="wash rise"></div>
-    <div class="wash set"></div>
-    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <i class="edge"></i><div class="backing" aria-hidden="true"></div>
+    <div class="paint" id="paint">
+      <div class="stars" id="stars"></div>
+      <div class="wash rise"></div>
+      <div class="wash set"></div>
+      <i class="haze"></i>
+      <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    </div>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
@@ -99,153 +120,111 @@
     <h1 class="sr">auspol tracker: downloads</h1>
     <h2>Downloads</h2>
     <p class="now-d">All live datasets used in this site!</p>
+    <div class="dl">
+      <p class="lab" id="dl-lab">Poll data <small>CSV, as up to date as the site</small></p>
+      <ul class="files" aria-labelledby="dl-lab">
+        <li><button type="button" class="row" data-dl="vote"><span class="tx">Voting intention polls</span><span class="yr">since 1943</span></button></li>
+        <li><button type="button" class="row" data-dl="model"><span class="tx">Voting intention model</span><span class="yr">since 1943</span></button></li>
+        <li><button type="button" class="row" data-dl="altTpp"><span class="tx">Labor v One Nation</span><span class="yr">since 2026</span></button></li>
+        <li><button type="button" class="row" data-dl="direction"><span class="tx">National direction</span><span class="yr">since 2007</span></button></li>
+        <li><button type="button" class="row" data-dl="leadership"><span class="tx">Leadership</span><span class="yr">since 1971</span></button></li>
+        <li><button type="button" class="row" data-dl="economy"><span class="tx">Economy</span><span class="yr">since 1947</span></button></li>
+      </ul>
+      <div class="go">
+        <button type="button" class="pill" data-dl="zip-polls">All six in a zip</button>
+        <button type="button" class="pill" aria-haspopup="dialog" aria-controls="archive">Archives</button>
+        <button type="button" class="pill" aria-haspopup="dialog" aria-controls="about">About<span class="lg"> the files</span></button>
+        <p class="said" id="dl-err" role="alert"></p>
+        <noscript><p class="said">The poll files are built in your browser, so they need JavaScript turned on.</p></noscript>
+      </div>
+    </div>
   </div>
+  <noscript><style>.hero .sky{background:linear-gradient(#0a1640,#23498f)}[data-dl],[aria-haspopup=dialog],.sheet form{display:none!important}.sheet{display:block;position:static;max-height:none}</style></noscript>
 </section>
 
-<div class="fbk">
-  <div class="wrap">
-    <div class="dl">
-    <h3>Poll data</h3>
-
-    <p class="gr">By vote</p>
-    <ul>
-      <li>
-        <div class="tx">
-          <div class="nm">Primary vote and two-party preferred</div>
-          <div class="ds">Labor, Coalition, Greens, One Nation and others, with two-party preferred where published. Polls from this term, the 2004&ndash;2025 history, and every past cycle back to 1946.</div>
-          <div class="fl">auspol_voting_intention.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="vote">Download CSV</button>
-      </li>
-      <li>
-        <div class="tx">
-          <div class="nm">Modelled voting intention</div>
-          <div class="ds">The site&rsquo;s primary-vote and two-party-preferred estimates for every modelled term since 1940, with 95% credible intervals. Weekly for this term, monthly for past terms.</div>
-          <div class="fl">auspol_voting_intention_model.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="model">Download CSV</button>
-      </li>
-      <li>
-        <div class="tx">
-          <div class="nm">Labor v One Nation two-party preferred</div>
-          <div class="ds">The head-to-head questions pollsters have asked since One Nation&rsquo;s rise.</div>
-          <div class="fl">auspol_labor_v_one_nation.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="altTpp">Download CSV</button>
-      </li>
-    </ul>
-
-    <p class="gr">By topic</p>
-    <ul>
-      <li>
-        <div class="tx">
-          <div class="nm">National direction</div>
-          <div class="ds">Right direction, wrong direction and unsure, from this term&rsquo;s polls and the back-history to 2007.</div>
-          <div class="fl">auspol_national_direction.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="direction">Download CSV</button>
-      </li>
-      <li>
-        <div class="tx">
-          <div class="nm">Leadership</div>
-          <div class="ds">Leader approval and net satisfaction, preferred prime minister and head-to-head contests, one row per leader per poll, back to 1943.</div>
-          <div class="fl">auspol_leadership.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="leadership">Download CSV</button>
-      </li>
-      <li>
-        <div class="tx">
-          <div class="nm">Economic data</div>
-          <div class="ds">Inflation, growth, incomes, unemployment, inequality and the OECD comparisons, plus consumer and business confidence and the economic mood.</div>
-          <div class="fl">auspol_economy.csv</div>
-        </div>
-        <button type="button" class="btn" data-dl="economy">Download CSV</button>
-      </li>
-    </ul>
-
-    <ul>
-      <li>
-        <div class="tx">
-          <div class="nm">All poll data</div>
-          <div class="ds">The six poll files above in one zip.</div>
-          <div class="fl">auspol_poll_data.zip</div>
-        </div>
-        <button type="button" class="btn" data-dl="zip-polls">Download zip</button>
-      </li>
-    </ul>
-    <p class="err" id="dl-err" role="alert"></p>
-    <noscript><p class="err">The poll files are built in your browser, so they need JavaScript turned on.</p></noscript>
-
-    <h3>Archive files</h3>
-    <p>The CSVs and text files behind the archives, copied as published.</p>
-
-    <p class="gr">Morgan Poll archive</p>
-    <ul>
-      <li><div class="tx"><div class="nm">Primary vote, weekly</div><div class="fl">roymorgan_primary_weekly.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-primary-weekly.csv" download="roymorgan_primary_weekly.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Primary vote, weekly 2013&ndash;2022</div><div class="fl">roymorgan_primary_weekly_2013_2022.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-primary-weekly-2013-2022.csv" download="roymorgan_primary_weekly_2013_2022.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Primary vote, long-term trend</div><div class="fl">roymorgan_primary_long_term.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-primary-long-term.csv" download="roymorgan_primary_long_term.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Primary vote, election results by year</div><div class="fl">roymorgan_primary_elections_by_year.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-primary-elections-by-year.csv" download="roymorgan_primary_elections_by_year.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Primary vote, election results</div><div class="fl">roymorgan_primary_election_results.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-primary-election-results.csv" download="roymorgan_primary_election_results.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Two-party preferred, weekly</div><div class="fl">roymorgan_2pp_weekly.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-2pp-weekly.csv" download="roymorgan_2pp_weekly.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Two-party preferred, weekly 2018&ndash;2022</div><div class="fl">roymorgan_2pp_weekly_2018_2022.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-2pp-weekly-2018-2022.csv" download="roymorgan_2pp_weekly_2018_2022.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Two-party preferred, weekly 2022&ndash;2024</div><div class="fl">roymorgan_2pp_weekly_2022_2024.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-2pp-weekly-2022-2024.csv" download="roymorgan_2pp_weekly_2022_2024.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Two-party preferred, long-term trend</div><div class="fl">roymorgan_2pp_long_term.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-2pp-long-term.csv" download="roymorgan_2pp_long_term.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Two-party preferred, election results</div><div class="fl">roymorgan_2pp_election_results.csv</div></div><a class="btn" href="/data/roymorgan/roymorgan-2pp-election-results.csv" download="roymorgan_2pp_election_results.csv">Download CSV</a></li>
-    </ul>
-
-    <p class="gr">AC Nielsen poll archive</p>
-    <ul>
-      <li><div class="tx"><div class="nm">AC Nielsen polls, 1996&ndash;2012</div><div class="fl">acnielsen_polls.csv</div></div><a class="btn" href="/data/acnielsen-polls.csv" download="acnielsen_polls.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">AGB McNair figures</div><div class="fl">agb_mcnair_figures.csv</div></div><a class="btn" href="/data/agb-mcnair-figures.csv" download="agb_mcnair_figures.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">AGB McNair mentions</div><div class="fl">agb_mcnair_mentions.csv</div></div><a class="btn" href="/data/agb-mcnair-mentions.csv" download="agb_mcnair_mentions.csv">Download CSV</a></li>
-    </ul>
-
-    <p class="gr">Galaxy Research poll archive</p>
-    <ul>
-      <li><div class="tx"><div class="nm">Federal polls before 2012</div><div class="fl">galaxy_federal_pre2012.csv</div></div><a class="btn" href="/data/galaxy-federal-pre2012.csv" download="galaxy_federal_pre2012.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Release index</div><div class="fl">galaxy_release_index.csv</div></div><a class="btn" href="/data/galaxy-release-index.csv" download="galaxy_release_index.csv">Download CSV</a></li>
-    </ul>
-
-    <p class="gr">AE Forecasts poll database</p>
-    <ul>
-      <li><div class="tx"><div class="nm">Additional polls, 1943 to today</div><div class="fl">bonham_additional_aeforecasts.csv</div></div><a class="btn" href="/data/bonham-additional-aeforecasts.csv" download="bonham_additional_aeforecasts.csv">Download CSV</a></li>
-    </ul>
-
-    <p class="gr">Trove newspaper poll archive</p>
-    <ul>
-      <li><div class="tx"><div class="nm">Poll articles</div><div class="fl">trove_poll_articles.csv</div></div><a class="btn" href="/data/trove-poll-articles.csv" download="trove_poll_articles.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Poll mentions by month</div><div class="fl">trove_mentions_monthly.csv</div></div><a class="btn" href="/data/trove-mentions-monthly.csv" download="trove_mentions_monthly.csv">Download CSV</a></li>
-      <li><div class="tx"><div class="nm">Article text</div><div class="ds">One article per line, as JSON lines rather than CSV. About 8&nbsp;MB.</div><div class="fl">trove_text.jsonl</div></div><a class="btn" href="/data/trove-text.jsonl" download="trove_text.jsonl">Download file</a></li>
-    </ul>
-
-    <ul>
-      <li>
-        <div class="tx">
-          <div class="nm">All archive files</div>
-          <div class="ds">Every file above in one zip. About 10&nbsp;MB.</div>
-          <div class="fl">auspol_archives.zip</div>
-        </div>
-        <button type="button" class="btn" data-dl="zip-archives">Download zip</button>
-      </li>
-    </ul>
-
-    <h2>About the files</h2>
-    <ul class="notes">
-      <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
-      <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
-      <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
-      <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
-      <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
-      <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
-      <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
-      <li>Essential reports a two-party preferred that includes undecided voters, so its two figures add to less than 100.</li>
-      <li>The leadership file is long: one row per leader per poll per measure, with approve and disapprove shares where the pollster published them.</li>
-      <li>How each figure is built is in <a href="/info/">Info</a>, and where the data comes from is in <a href="/provenance/">Provenance</a>.</li>
-    </ul>
-    </div>
-    <noscript><style>.hero.band .sky{background:linear-gradient(#0a1640,#23498f)}</style></noscript>
+<dialog class="sheet" id="archive" aria-labelledby="archive-h">
+  <header><h2 id="archive-h" tabindex="-1" autofocus>Archive files</h2><form method="dialog"><button class="pill">Close</button></form></header>
+  <div class="in">
+      <p>The CSVs and text files behind the archives, copied as published.</p>
+      <ul class="files">
+        <li><button type="button" class="row" data-dl="zip-archives"><span class="tx">All archive files in a zip<span class="ds">About 12&nbsp;MB.</span><span class="fl">auspol_archives.zip</span></span><span class="yr"></span></button></li>
+      </ul>
+      <p class="said" id="arc-err" role="alert"></p>
+      <h3>Morgan Poll archive</h3>
+      <ul class="files">
+        <li><a class="row" href="/data/roymorgan/roymorgan-primary-weekly.csv" download="roymorgan_primary_weekly.csv"><span class="tx">Primary vote, weekly<span class="fl">roymorgan_primary_weekly.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-primary-weekly-2013-2022.csv" download="roymorgan_primary_weekly_2013_2022.csv"><span class="tx">Primary vote, weekly 2013&ndash;2022<span class="fl">roymorgan_primary_weekly_2013_2022.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-primary-long-term.csv" download="roymorgan_primary_long_term.csv"><span class="tx">Primary vote, long-term trend<span class="fl">roymorgan_primary_long_term.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-primary-elections-by-year.csv" download="roymorgan_primary_elections_by_year.csv"><span class="tx">Primary vote, election results by year<span class="fl">roymorgan_primary_elections_by_year.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-primary-election-results.csv" download="roymorgan_primary_election_results.csv"><span class="tx">Primary vote, election results<span class="fl">roymorgan_primary_election_results.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-2pp-weekly.csv" download="roymorgan_2pp_weekly.csv"><span class="tx">Two-party preferred, weekly<span class="fl">roymorgan_2pp_weekly.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-2pp-weekly-2018-2022.csv" download="roymorgan_2pp_weekly_2018_2022.csv"><span class="tx">Two-party preferred, weekly 2018&ndash;2022<span class="fl">roymorgan_2pp_weekly_2018_2022.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-2pp-weekly-2022-2024.csv" download="roymorgan_2pp_weekly_2022_2024.csv"><span class="tx">Two-party preferred, weekly 2022&ndash;2024<span class="fl">roymorgan_2pp_weekly_2022_2024.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-2pp-long-term.csv" download="roymorgan_2pp_long_term.csv"><span class="tx">Two-party preferred, long-term trend<span class="fl">roymorgan_2pp_long_term.csv</span></span></a></li>
+        <li><a class="row" href="/data/roymorgan/roymorgan-2pp-election-results.csv" download="roymorgan_2pp_election_results.csv"><span class="tx">Two-party preferred, election results<span class="fl">roymorgan_2pp_election_results.csv</span></span></a></li>
+      </ul>
+      <h3>AC Nielsen poll archive</h3>
+      <ul class="files">
+        <li><a class="row" href="/data/acnielsen-polls.csv" download="acnielsen_polls.csv"><span class="tx">AC Nielsen polls, 1996&ndash;2012<span class="fl">acnielsen_polls.csv</span></span></a></li>
+        <li><a class="row" href="/data/agb-mcnair-figures.csv" download="agb_mcnair_figures.csv"><span class="tx">AGB McNair figures<span class="fl">agb_mcnair_figures.csv</span></span></a></li>
+        <li><a class="row" href="/data/agb-mcnair-mentions.csv" download="agb_mcnair_mentions.csv"><span class="tx">AGB McNair mentions<span class="fl">agb_mcnair_mentions.csv</span></span></a></li>
+      </ul>
+      <h3>Galaxy Research poll archive</h3>
+      <ul class="files">
+        <li><a class="row" href="/data/galaxy-federal-pre2012.csv" download="galaxy_federal_pre2012.csv"><span class="tx">Federal polls before 2012<span class="fl">galaxy_federal_pre2012.csv</span></span></a></li>
+        <li><a class="row" href="/data/galaxy-release-index.csv" download="galaxy_release_index.csv"><span class="tx">Release index<span class="fl">galaxy_release_index.csv</span></span></a></li>
+      </ul>
+      <h3>AE Forecasts poll database</h3>
+      <ul class="files">
+        <li><a class="row" href="/data/bonham-additional-aeforecasts.csv" download="bonham_additional_aeforecasts.csv"><span class="tx">Additional polls, 1943 to today<span class="fl">bonham_additional_aeforecasts.csv</span></span></a></li>
+      </ul>
+      <h3>Trove newspaper poll archive</h3>
+      <ul class="files">
+        <li><a class="row" href="/data/trove-poll-articles.csv" download="trove_poll_articles.csv"><span class="tx">Poll articles<span class="ds">About 3.5&nbsp;MB.</span><span class="fl">trove_poll_articles.csv</span></span></a></li>
+        <li><a class="row" href="/data/trove-mentions-monthly.csv" download="trove_mentions_monthly.csv"><span class="tx">Poll mentions by month<span class="fl">trove_mentions_monthly.csv</span></span></a></li>
+        <li><a class="row" href="/data/trove-text.jsonl" download="trove_text.jsonl"><span class="tx">Article text<span class="ds">One article per line, as JSON lines rather than CSV. About 8&nbsp;MB.</span><span class="fl">trove_text.jsonl</span></span></a></li>
+      </ul>
   </div>
-</div>
+</dialog>
+
+<dialog class="sheet" id="about" aria-labelledby="about-h">
+  <header><h2 id="about-h" tabindex="-1" autofocus>About the files</h2><form method="dialog"><button class="pill">Close</button></form></header>
+  <div class="in">
+      <dl class="what">
+        <dt>Voting intention polls</dt>
+        <dd>Labor, Coalition, Greens, One Nation and others, with two-party preferred where published. Polls from this term, the 2004&ndash;2025 history, and every past cycle back to 1943.
+          <div class="fl">auspol_voting_intention.csv</div></dd>
+        <dt>Voting intention model</dt>
+        <dd>The site&rsquo;s primary-vote and two-party-preferred estimates for every modelled term since 1940, with 95% credible intervals. Weekly for this term, monthly for past terms.
+          <div class="fl">auspol_voting_intention_model.csv</div></dd>
+        <dt>Labor v One Nation</dt>
+        <dd>The head-to-head questions pollsters have asked since One Nation&rsquo;s rise.
+          <div class="fl">auspol_labor_v_one_nation.csv</div></dd>
+        <dt>National direction</dt>
+        <dd>Right direction, wrong direction and unsure, from this term&rsquo;s polls and the back-history to 2007.
+          <div class="fl">auspol_national_direction.csv</div></dd>
+        <dt>Leadership</dt>
+        <dd>Leader approval and net satisfaction, preferred prime minister and head-to-head contests, one row per leader per poll, back to 1971.
+          <div class="fl">auspol_leadership.csv</div></dd>
+        <dt>Economy</dt>
+        <dd>Inflation, growth, incomes, unemployment, inequality and the OECD comparisons, plus consumer and business confidence and the economic mood.
+          <div class="fl">auspol_economy.csv</div></dd>
+      </dl>
+      <h3>Reading the columns</h3>
+      <ul class="notes">
+        <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
+        <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
+        <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
+        <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
+        <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
+        <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
+        <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
+        <li>Essential reports a two-party preferred that includes undecided voters, so its two figures add to less than 100.</li>
+        <li>The leadership file is long: one row per leader per poll per measure, with approve and disapprove shares where the pollster published them.</li>
+        <li>How each figure is built is in <a href="/info/">Info</a>, and where the data comes from is in <a href="/provenance/">Provenance</a>.</li>
+      </ul>
+  </div>
+</dialog>
 </main>
 <script id="dawn-data" type="application/json">{{DATA}}</script>
 <script>
@@ -256,8 +235,23 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /*{{SHARED:sky}}*/
+/*{{BOUNCEJS}}*/
 
 /*{{SHARED:nav}}*/
+
+/* ---------- the sheets ---------- */
+for(const open of $$('[aria-haspopup="dialog"]')){
+  const sheet=document.getElementById(open.getAttribute('aria-controls'));
+  open.addEventListener('click',()=>{sheet.showModal();sheet.scrollTop=0});
+  /* a tap on the panel behind closes it */
+  sheet.addEventListener('click',e=>{
+    if(e.target!==sheet)return;
+    const r=sheet.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
+  });
+  /* bounce.js takes a swipe for the panel's pull; one in a sheet scrolls the sheet */
+  sheet.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+}
 
 /* ---------- the downloads ---------- */
 (function () {
@@ -719,18 +713,19 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
     }
   };
 
-  var err = document.getElementById("dl-err");
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("button[data-dl]");
     if (!b || b.disabled) return;
-    var k = b.getAttribute("data-dl"), label = b.textContent, job;
+    /* a row says so where its year stands, and a pill in its own words; an open sheet has its own line for errors */
+    var k = b.getAttribute("data-dl"), says = b.querySelector(".yr") || b, label = says.textContent, job;
+    var err = document.getElementById(b.closest(".sheet") ? "arc-err" : "dl-err");
     err.textContent = "";
     if (FILES[k]) job = FILES[k].build().then(function (t) { return { blob: csvBlob(t), name: FILES[k].name }; });
     else job = JOBS[k]();
-    b.disabled = true; b.textContent = "Preparing…";
+    b.disabled = true; says.textContent = "Preparing…";
     job.then(function (o) { save(o.blob, o.name); }).catch(function (e) {
       err.textContent = "That download didn’t work: " + (e && e.message || e) + ". Try again in a moment.";
-    }).then(function () { b.disabled = false; b.textContent = label; });
+    }).then(function () { b.disabled = false; says.textContent = label; });
   });
   window.__downloads = { FILES: FILES, JOBS: JOBS, zip: zip };
 })();

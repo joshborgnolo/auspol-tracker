@@ -1027,7 +1027,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       "contact: one sunrise panel, the form inside it");
     ok(page.includes("get('msg')") && ['name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)) && !page.includes('name="kind"'), "contact: one message box, no topic chooser, and ?msg= fills the box");
     ok(!page.includes("Nothing is published") && !page.includes("checked against the pollster"), "contact: no notes under the form");
-    for (const [name, html] of [["contact", page], ["404", fs.readFileSync(path.join(path.dirname(r.contact), "..", "404.html"), "utf8")]])
+    const downloads = fs.readFileSync(path.join(path.dirname(r.contact), "..", "downloads", "index.html"), "utf8");
+    ok(!downloads.includes('class="fbk"') && (downloads.match(/<section /g) || []).length === 1 && /<section class="hero" id="top"[^>]*>\s*<i class="snap"/.test(downloads), "downloads: one sunrise panel, as contact is");
+    for (const [name, html] of [["contact", page], ["downloads", downloads], ["404", fs.readFileSync(path.join(path.dirname(r.contact), "..", "404.html"), "utf8")]])
       ok(/<div class="sky" id="sky"[^>]*>\s*<i class="edge"><\/i><div class="backing" aria-hidden="true"><\/div>/.test(html) && html.includes('<i class="haze"></i>')
         && /\.edge\{position:fixed;top:0;[^}]*background-clip:content-box\}/.test(html) && html.includes("tintTo=(top)=>{") && !html.includes("BOUNCE") && !html.includes("overscroll-behavior-y"),
         `${name}: body takes the sky's foot colour for Safari's bounce, and a top-edge strip holds the status bar's`);
