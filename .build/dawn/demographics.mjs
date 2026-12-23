@@ -483,9 +483,13 @@ function stateFigure(chart, label) {
   return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>`;
 }
 
+/* The replay's words name where it starts. Every chart begins in the election month but one whose
+   groups were first polled later (income, from August 2025), which names its own first month. */
+export const replayLabel = (chart, opening) => chart.frames[0].ym > opening
+  ? `Replay since ${monthWords(chart.frames[0].ym).replace(/^([A-Z][a-z]{2})[a-z]*/, "$1")}` : "Replay since the election";
 /* the replay button: as the votes page's, with its words beside it, and the month it has reached */
 export const replayControl = (label = "Replay since the election") => `<div class="rpl"><button type="button" class="rp-d" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span class="rp-t">${label}</span></button><span class="rp-date" aria-hidden="true"></span></div>`;
-function panel(chart, { month, top }) {
+function panel(chart, { month, top, opening }) {
   const { id, label, labels: groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
@@ -525,7 +529,7 @@ function panel(chart, { month, top }) {
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC demographic classification.</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl() : ""}</header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC demographic classification.</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl(replayLabel(chart, opening)) : ""}</header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
@@ -555,10 +559,11 @@ export function demographicsMarkup(demographics, asOf, shares = null, income = n
   const reach = Math.max(...charts.flatMap(c => c.votes.flatMap((v, p) => v.map((x, i) => x + c.halfWidths[p][i]))));
   const top = Math.max(65, Math.ceil(reach / 10) * 10 + 5);
   const month = monthWords(asOf);
+  const opening = charts.flatMap((c) => c.frames?.[0].ym ?? []).sort()[0]; // the month the term's estimates begin
   return {
     buttons: () => charts.map(({id, label}, i) => `<button type="button" aria-pressed="${i === 0}" aria-controls="finding-${id}">${label}</button>`).join(""),
     findings: () => charts.map((c, i) => finding(c, i, scaleMax)).join("\n"),
-    panels: () => charts.map((c) => panel(c, { month, top })).join("\n"),
+    panels: () => charts.map((c) => panel(c, { month, top, opening })).join("\n"),
     demoMonth: () => month,
   };
 }

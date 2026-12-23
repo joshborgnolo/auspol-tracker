@@ -108,6 +108,17 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(housing.reference && housing.frames?.length > 1, "housing tenure has the interactive line chart and election replay");
   const income = demographicCharts(demo, pop, ctx.window.AUSPOL.demoIncome).find((c) => c.id === "income");
   eq(income.labels.join(","), "lower-income earners (bottom 50%),higher-income earners (top 15%)", "income labels come from the full primaries IDs rather than their shorter bare aliases");
+  /* each replay says when it starts: the election, unless its groups were first polled later */
+  const monthOf = (ym) => new Date(ym + "-01T00:00Z").toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  const starts = new Map(demographicCharts(demo, pop, ctx.window.AUSPOL.demoIncome).map((c) => [c.id, c.frames[0].ym]));
+  const page = markupOf(demo, D0.asOf, pop, ctx.window.AUSPOL.demoIncome).panels();
+  const replays = [...page.matchAll(/<section id="([^"]+)"[\s\S]*?<button type="button" class="rp-d"([^>]*)>[\s\S]*?<span class="rp-t">([^<]*)<\/span>/g)];
+  eq(replays.length, starts.size, "every demographic chart has a replay button");
+  for (const [, id, attrs, words] of replays) {
+    eq(words, starts.get(id) === "2025-05" ? "Replay since the election" : "Replay since " + monthOf(starts.get(id)), `${id}: the replay button names the month its replay starts from`);
+    ok(!/aria-label/.test(attrs), `${id}: a screen reader hears the replay button's visible words`);
+  }
+  eq(replays.find(([, id]) => id === "income")[3], "Replay since Aug 2025", "income's replay starts from its first estimate, not the election");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row"><span class="gm-full">Queenslanders</span><span class="gm-short">Queensland</span></th>'), "demographics' tables use the primaries menu's names and responsive state labels");
