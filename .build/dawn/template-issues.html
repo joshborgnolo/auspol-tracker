@@ -132,6 +132,11 @@
   .own-shares{flex-wrap:nowrap;gap:0 3px;font-size:10px;letter-spacing:0}
   .own-shares>span{white-space:nowrap}
 }
+/* a short phone: a heading that names three parties still leaves the tiles, key, and note one screen */
+@media(max-width:679px) and (max-height:700px){
+  #ownership h2{font-size:min(25px,7.3vw)}
+  .own-tile{padding:5px 8px}
+}
 @media (prefers-reduced-motion:reduce){.own-tile{transition:none}}
 </style>
 </head>
