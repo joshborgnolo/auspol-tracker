@@ -527,6 +527,13 @@ function PubOpCuts({ cuts, when }) {
 
 /* who asked, when, how many, where it was published, and the exact wording
    a tap away */
+function PubOpSourceLinks({ src }) {
+  return <>
+    {src.url ? <a href={src.url} target="_blank" rel="noopener">Source ↗</a> : null}
+    {src.ancillaryUrl ? <a href={src.ancillaryUrl} target="_blank" rel="noopener">{src.ancillaryLabel || "Related report"} ↗</a> : null}
+    {src.pub && src.house === "aes" ? <span>Published {pubopDay(src.pub)}</span> : null}
+  </>;
+}
 function PubOpSource({ src, houses, question }) {
   return (
     <div className="pubop-src">
@@ -534,7 +541,7 @@ function PubOpSource({ src, houses, question }) {
         <b>{pubopHouse(src, houses, true)}</b>
         <span>{pubopSpan(src.field)}</span>
         {src.n ? <span>{src.n.toLocaleString("en-AU")} people</span> : null}
-        {src.url ? <a href={src.url} target="_blank" rel="noopener">Source ↗</a> : null}
+        <PubOpSourceLinks src={src} />
       </span>
       {question ? (
         <details className="pubop-wd">
@@ -572,7 +579,7 @@ function PubOpWaves({ q, houses }) {
           <li key={i}>
             <span>{pubopSpan(s.field)}</span>
             {s.n ? <span>{s.n.toLocaleString("en-AU")} people</span> : null}
-            {s.url ? <a href={s.url} target="_blank" rel="noopener">Source ↗</a> : null}
+            <PubOpSourceLinks src={s} />
           </li>
         ))}
       </ul>
@@ -862,7 +869,7 @@ function PubOpPollsTracker({ c, houses, topic }) {
                   <td>{q.n ? q.n.toLocaleString("en-AU") : "–"}</td>
                   <td>{pubopN(q.a)}</td>{c.cols[1] ? <td>{q.m == null ? "–" : pubopN(q.m)}</td> : null}<td>{q.b == null ? "–" : pubopN(q.b)}</td>
                   {net ? <td><b>{pubopSigned(q.v)}</b></td> : null}
-                  <td>{q.url ? <a href={q.url} target="_blank" rel="noopener">Source ↗</a> : null}</td>
+                  <td><PubOpSourceLinks src={q} /></td>
                 </tr>
               ))}
             </tbody>
@@ -943,7 +950,8 @@ function PubOpLongRun({ c, topic }) {
   const narrow = useNarrow(MQ_PHONE);
   const multi = c.charts.length > 1;
   const first = c.elections[0], last = c.elections[c.elections.length - 1];
-  const url = (c.panels.flatMap((p) => p.points).find((q) => q.url) || {}).url;
+  const points = c.panels.flatMap((p) => p.points);
+  const src = points.find((q) => q.ancillaryUrl) || points.find((q) => q.url) || {};
   const ns = c.panels.flatMap((p) => p.points.map((q) => q.n)).filter(Boolean);
   const nLo = Math.min(...ns), nHi = Math.max(...ns);
   const rnd = (v) => (Math.round(v / 100) * 100).toLocaleString("en-AU");
@@ -953,8 +961,7 @@ function PubOpLongRun({ c, topic }) {
       <p className="pubop-tlab">{c.title}</p>
       <p className="pubop-tdek">{c.dek}</p>
       <p className="pubop-lrsrc">
-        Australian Election Study, after each federal election {first}–{last} · {c.elections.length} elections · {rnd(nLo)} to {rnd(nHi)} voters each
-        {url ? <> · <a href={url} target="_blank" rel="noopener">Source ↗</a></> : null}
+        Australian Election Study, after each federal election {first}–{last} · {c.elections.length} elections · {rnd(nLo)} to {rnd(nHi)} voters each · <PubOpSourceLinks src={src} />
       </p>
       <div className="pubop-lrg">
         {c.charts.map((ch, i) => <PubOpLongChart key={i} c={c} ch={ch} multi={multi} narrow={narrow} />)}
@@ -987,7 +994,7 @@ function PubOpLongRun({ c, topic }) {
                         {lines.map((p) => { const q = pt(p, y); return <td key={p.key}>{q ? pubopN(q.v) : "–"}</td>; })}
                         {ch.mid && oneQ ? <td>{p0 && p0.mid != null ? pubopN(p0.mid) : "–"}</td> : null}
                         {oneQ ? <td>{p0 && p0.n ? p0.n.toLocaleString("en-AU") : "–"}</td> : null}
-                        <td>{p0 && p0.url ? <a href={p0.url} target="_blank" rel="noopener">Source ↗</a> : null}</td>
+                        <td>{p0 ? <PubOpSourceLinks src={p0} /> : null}</td>
                       </tr>
                     );
                   })}

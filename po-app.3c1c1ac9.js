@@ -1081,6 +1081,19 @@ function PubOpCuts({
     c: c
   })));
 }
+function PubOpSourceLinks({
+  src
+}) {
+  return React.createElement(React.Fragment, null, src.url ? React.createElement("a", {
+    href: src.url,
+    target: "_blank",
+    rel: "noopener"
+  }, "Source \u2197") : null, src.ancillaryUrl ? React.createElement("a", {
+    href: src.ancillaryUrl,
+    target: "_blank",
+    rel: "noopener"
+  }, src.ancillaryLabel || "Related report", " \u2197") : null, src.pub && src.house === "aes" ? React.createElement("span", null, "Published ", pubopDay(src.pub)) : null);
+}
 function PubOpSource({
   src,
   houses,
@@ -1090,11 +1103,9 @@ function PubOpSource({
     className: "pubop-src"
   }, React.createElement("span", {
     className: "pubop-src-l"
-  }, React.createElement("b", null, pubopHouse(src, houses, true)), React.createElement("span", null, pubopSpan(src.field)), src.n ? React.createElement("span", null, src.n.toLocaleString("en-AU"), " people") : null, src.url ? React.createElement("a", {
-    href: src.url,
-    target: "_blank",
-    rel: "noopener"
-  }, "Source \u2197") : null), question ? React.createElement("details", {
+  }, React.createElement("b", null, pubopHouse(src, houses, true)), React.createElement("span", null, pubopSpan(src.field)), src.n ? React.createElement("span", null, src.n.toLocaleString("en-AU"), " people") : null, React.createElement(PubOpSourceLinks, {
+    src: src
+  })), question ? React.createElement("details", {
     className: "pubop-wd"
   }, React.createElement("summary", null, "The question as asked"), React.createElement("p", null, question)) : null);
 }
@@ -1130,11 +1141,9 @@ function PubOpWaves({
     className: "pubop-srcw"
   }, q.srcs.map((s, i) => React.createElement("li", {
     key: i
-  }, React.createElement("span", null, pubopSpan(s.field)), s.n ? React.createElement("span", null, s.n.toLocaleString("en-AU"), " people") : null, s.url ? React.createElement("a", {
-    href: s.url,
-    target: "_blank",
-    rel: "noopener"
-  }, "Source \u2197") : null))), asked.length ? React.createElement("details", {
+  }, React.createElement("span", null, pubopSpan(s.field)), s.n ? React.createElement("span", null, s.n.toLocaleString("en-AU"), " people") : null, React.createElement(PubOpSourceLinks, {
+    src: s
+  })))), asked.length ? React.createElement("details", {
     className: "pubop-wd"
   }, React.createElement("summary", null, asked.length > 1 ? "The questions as asked" : "The question as asked"), asked.map((x, i) => React.createElement("p", {
     key: i
@@ -1777,11 +1786,9 @@ function PubOpPollsTracker({
     className: "pubop-l"
   }, pubopHouse(q, houses)), React.createElement("td", {
     className: "pubop-l"
-  }, pubopSpan(q.field)), React.createElement("td", null, q.n ? q.n.toLocaleString("en-AU") : "–"), React.createElement("td", null, pubopN(q.a)), c.cols[1] ? React.createElement("td", null, q.m == null ? "–" : pubopN(q.m)) : null, React.createElement("td", null, q.b == null ? "–" : pubopN(q.b)), net ? React.createElement("td", null, React.createElement("b", null, pubopSigned(q.v))) : null, React.createElement("td", null, q.url ? React.createElement("a", {
-    href: q.url,
-    target: "_blank",
-    rel: "noopener"
-  }, "Source \u2197") : null))))))));
+  }, pubopSpan(q.field)), React.createElement("td", null, q.n ? q.n.toLocaleString("en-AU") : "–"), React.createElement("td", null, pubopN(q.a)), c.cols[1] ? React.createElement("td", null, q.m == null ? "–" : pubopN(q.m)) : null, React.createElement("td", null, q.b == null ? "–" : pubopN(q.b)), net ? React.createElement("td", null, React.createElement("b", null, pubopSigned(q.v))) : null, React.createElement("td", null, React.createElement(PubOpSourceLinks, {
+    src: q
+  })))))))));
 }
 const PUBOP_LR_INK = {
   a: "var(--mood-pos)",
@@ -1913,7 +1920,8 @@ function PubOpLongRun({
   const multi = c.charts.length > 1;
   const first = c.elections[0],
     last = c.elections[c.elections.length - 1];
-  const url = (c.panels.flatMap(p => p.points).find(q => q.url) || {}).url;
+  const points = c.panels.flatMap(p => p.points);
+  const src = points.find(q => q.ancillaryUrl) || points.find(q => q.url) || {};
   const ns = c.panels.flatMap(p => p.points.map(q => q.n)).filter(Boolean);
   const nLo = Math.min(...ns),
     nHi = Math.max(...ns);
@@ -1928,11 +1936,9 @@ function PubOpLongRun({
     className: "pubop-tdek"
   }, c.dek), React.createElement("p", {
     className: "pubop-lrsrc"
-  }, "Australian Election Study, after each federal election ", first, "\u2013", last, " \xB7 ", c.elections.length, " elections \xB7 ", rnd(nLo), " to ", rnd(nHi), " voters each", url ? React.createElement(React.Fragment, null, " \xB7 ", React.createElement("a", {
-    href: url,
-    target: "_blank",
-    rel: "noopener"
-  }, "Source \u2197")) : null), React.createElement("div", {
+  }, "Australian Election Study, after each federal election ", first, "\u2013", last, " \xB7 ", c.elections.length, " elections \xB7 ", rnd(nLo), " to ", rnd(nHi), " voters each \xB7 ", React.createElement(PubOpSourceLinks, {
+    src: src
+  })), React.createElement("div", {
     className: "pubop-lrg"
   }, c.charts.map((ch, i) => React.createElement(PubOpLongChart, {
     key: i,
@@ -1971,11 +1977,9 @@ function PubOpLongRun({
         return React.createElement("td", {
           key: p.key
         }, q ? pubopN(q.v) : "–");
-      }), ch.mid && oneQ ? React.createElement("td", null, p0 && p0.mid != null ? pubopN(p0.mid) : "–") : null, oneQ ? React.createElement("td", null, p0 && p0.n ? p0.n.toLocaleString("en-AU") : "–") : null, React.createElement("td", null, p0 && p0.url ? React.createElement("a", {
-        href: p0.url,
-        target: "_blank",
-        rel: "noopener"
-      }, "Source \u2197") : null));
+      }), ch.mid && oneQ ? React.createElement("td", null, p0 && p0.mid != null ? pubopN(p0.mid) : "–") : null, oneQ ? React.createElement("td", null, p0 && p0.n ? p0.n.toLocaleString("en-AU") : "–") : null, React.createElement("td", null, p0 ? React.createElement(PubOpSourceLinks, {
+        src: p0
+      }) : null));
     }))));
   })));
 }

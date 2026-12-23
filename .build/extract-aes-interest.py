@@ -135,7 +135,9 @@ MEASURES = [
         "trendNote": "The official comparable trend starts in 2001; the integrated file's 1996 and 1998 codes are deliberately not used. ",
     },
 ]
-REPORT = "https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf"
+ELECTION_REPORT = "https://australianelectionstudy.org/wp-content/uploads/The-2025-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf"
+TRENDS_REPORT = "https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf"
+PUBLISHED = "2025-11"
 DATA = "https://doi.org/10.26193/HJ3KT1"
 
 
@@ -177,7 +179,9 @@ def main(filename):
                          + ("Weighted to the national electorate; " if weighted else "Unweighted in the integrated release; ")
                          + "shares are of valid answers, with missing, skipped and zero-weight rows excluded. "
                        + "SampleEff is Kish's effective sample from the release weight. Wave dated to the month after polling day.",
-                "url": REPORT,
+                "published": PUBLISHED,
+                "url": ELECTION_REPORT if year == 2025 else TRENDS_REPORT,
+                **({"ancillaryUrl": TRENDS_REPORT, "ancillaryLabel": "Trends report"} if year == 2025 else {}),
                 "tables": [{
                     "title": None,
                     "source": DATA,

@@ -86,6 +86,7 @@ export function readStores(root) {
       entries.push({ house, id: e.id, waveDate: e.waveDate, dateStart: e.dateStart || null, dateEnd: e.dateEnd || null,
         sample: e.sample ?? null, sampleEff: e.sampleEff ?? null, published: e.published || null,
         question: e.question, note: e.notes || null, url: e.url || null,
+        ancillaryUrl: e.ancillaryUrl || null, ancillaryLabel: e.ancillaryLabel || null,
         tables: (e.tables || []).map((t) => ({ title: t.title || null, headers: t.headers || null, rows: t.rows || [] })),
         prose: e.prose || [] });
     }
@@ -236,7 +237,8 @@ const fieldOf = (e) => ({ start: e.dateStart || null, end: e.dateEnd || e.waveDa
    (pollster, fieldwork end) OR, where the fieldwork window is on both
    sides, (pollster, fieldwork span). */
 const sourceOf = (e) => ({ house: e.house, wave: e.waveDate, field: fieldOf(e), ds: e.dateStart || (e.fieldwork && e.fieldwork.start) || null,
-  n: e.sample ?? null, neff: e.sampleEff ?? null, url: e.url || null, pub: pubOf(e) });
+  n: e.sample ?? null, neff: e.sampleEff ?? null, url: e.url || null,
+  ancillaryUrl: e.ancillaryUrl || null, ancillaryLabel: e.ancillaryLabel || null, pub: pubOf(e) });
 /* a store wave's publication stamp, cut to its date: the More menu's
    "Latest entry" figure names the day a reading reached the page, which can
    sit a day or more after the fieldwork end `wave`/`last` carry */
@@ -584,7 +586,8 @@ function buildLongRun(spec, ix, deff) {
         const v = sumRows(e, ln.rx), neff = neffOf(e, deff);
         return { house: "aes", wave: e.waveDate, field: { start: null, end: day }, year: +day.slice(0, 4),
           x: Math.round(dx(day) * 1e4) / 1e4, v, a: v, n: e.sample ?? null, neff: e.sampleEff ?? null,
-          se: neff ? r1(seShare(v, neff)) : null, mid: ch.mid ? sumRows(e, ch.mid.rx) : null, url: e.url || null, pub: pubOf(e) };
+          se: neff ? r1(seShare(v, neff)) : null, mid: ch.mid ? sumRows(e, ch.mid.rx) : null, url: e.url || null,
+          ancillaryUrl: e.ancillaryUrl || null, ancillaryLabel: e.ancillaryLabel || null, pub: pubOf(e) };
       }).sort((p, q) => p.x - q.x);
       if (!pts.length) throw new Error("public-opinion: " + spec.key + " / " + ln.id + " has no AES waves");
       panels.push({ house: "aes", id: ln.id, key: ln.key, label: ln.label, name: ln.name || ln.label.toLowerCase(), tone: ln.tone, chart: ci,

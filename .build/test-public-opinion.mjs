@@ -315,12 +315,17 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
   /* AES: the full response distributions survive, with the published trend
      bases and each question's effective sample carried through the charts. */
   const aes = entries.filter((e) => e.house === "aes");
+  const electionReport = "https://australianelectionstudy.org/wp-content/uploads/The-2025-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf";
+  const trendsReport = "https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf";
   assert.equal(aes.length, 135, "135 response distributions across the 11 recurring AES questions");
   for (const e of aes) {
     const total = e.tables[0].rows.reduce((s, r) => s + r[1], 0);
     assert.ok(Math.abs(total - 100) <= 0.2 + 1e-9, `${e.id} ${e.waveDate}: the response scale renormalises to 100 after rounding`);
     assert.ok(e.sampleEff > 0 && e.sampleEff <= e.sample, `${e.id} ${e.waveDate}: a real Kish effective sample`);
     assert.match(e.waveDate, /^\d{4}-\d{2}$/, "the rounded AES wave never invents a fieldwork day");
+    assert.equal(e.published, "2025-11", `${e.id} ${e.waveDate}: the linked reports' publication month`);
+    assert.equal(e.url, e.waveDate === "2025-06" ? electionReport : trendsReport, `${e.id} ${e.waveDate}: the primary source`);
+    assert.equal(e.ancillaryUrl || null, e.waveDate === "2025-06" ? trendsReport : null, `${e.id} ${e.waveDate}: the trends monograph stays ancillary to the 2025 report`);
   }
   assert.deepEqual(waves("political-interest", "aes")[0], "1987-08");
   assert.deepEqual(aes.find((e) => e.id === "campaign-interest" && e.waveDate === "1993-04").tables[0].rows,
@@ -356,6 +361,11 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
   assert.equal(line(econ, "natWorse").points.at(-1).field.end, "2025-05-03");
   assert.deepEqual(interest.elections.slice(0, 2), [1987, 1990]);
   /* both sides of a two-sided question, the middle in mid */
+  const latestPolitics = line(interest, "politics").points.at(-1);
+  assert.equal(latestPolitics.url, electionReport, "the 2025 long-run point links to its election report");
+  assert.equal(latestPolitics.ancillaryUrl, trendsReport, "the trends PDF stays beside the 2025 election report");
+  assert.equal(latestPolitics.pub, "2025-11", "the 2025 report's publication month reaches the table");
+  assert.equal(line(interest, "politics").points[0].url, trendsReport, "earlier studies retain the trends monograph");
   const nw = line(econ, "natWorse").points.at(-1), nb = line(econ, "natBetter").points.at(-1);
   assert.deepEqual([nb.v, nw.mid, nw.v], [13.2, 27.4, 59.4]);
   const hw = line(econ, "hhWorse").points.at(-1), hb = line(econ, "hhBetter").points.at(-1);
