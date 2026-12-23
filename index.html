@@ -1691,7 +1691,8 @@ let HIST=null,histP=null,GROUPS=null,groupsP=null,GHIST=null,ghistP=null,CMP=nul
 let GRP='',PVSEL=new Set(),MEASURED=false,SMOOTH=true,SUBW=null;
 const linkOf=sel=>($(sel)||{}).href;
 const getJson=u=>u&&!/%7B%7B|\{\{/.test(u)?fetch(u).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
-const loadGroups=()=>groupsP||(groupsP=getJson(linkOf('link[data-groups]')).then(g=>{GROUPS=g;if(!g)groupsP=null;return g}));
+/* indexed as they land, whoever asked: opening a menu fetches them before anything is picked */
+const loadGroups=()=>groupsP||(groupsP=getJson(linkOf('link[data-groups]')).then(g=>{GROUPS=g;if(g)indexGroups();else groupsP=null;return g}));
 const loadGHist=()=>ghistP||(ghistP=getJson(linkOf('link[data-ghist]')).then(g=>{GHIST=g;return g}));
 /* the past terms: a sidecar the page prefetches, read when a window first reaches behind this term */
 const HIST_URL=($('link[data-hist]')||{}).href;
@@ -3090,7 +3091,7 @@ function afterGrp(){
   if(fitWin())return;
   paintWinBars();paintMeasured();votesSrc();votes.clear();votes.draw();
 }
-grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
+grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(afterGrp);afterGrp()});
 /* the groups' figures are fetched the first time the menu opens. Picked before they land, a population's name would
    stand over all voters' figures, so those dim until its own arrive; if they never do, the menu goes back to all voters */
 let heroWait=false;
@@ -3100,7 +3101,7 @@ grpHeroSel.addEventListener('change',()=>{
   if(!heroGroup||GROUPS){heroBusy(false);showGroup();return}
   heroBusy(true);if(heroWait)return;heroWait=true;
   loadGroups().then(()=>{
-    heroWait=false;indexGroups();if(!heroGroup)return;
+    heroWait=false;if(!heroGroup)return;
     if(!GROUPS){grpHeroSel.value='';grpHeroSel.dispatchEvent(new Event('change',{bubbles:true}));return}
     heroBusy(false);showGroup();
   });

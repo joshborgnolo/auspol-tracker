@@ -185,6 +185,42 @@ async function slowOrFailedFetch() {
   await page.close();
 }
 
+/* the way a person does it: open the menu, wait as long as they like, tap a name. Every other part here sets the
+   select directly, which on 23 Dec 2026 let through a menu whose early fetch left every pick on all voters' figures */
+async function throughTheMenu() {
+  for (const wait of [0, 700]) {
+    const page = await open();
+    const choose = async (v) => {
+      await page.click(".hero-voters .fd-trigger"); await sleep(wait);
+      await page.evaluate((v) => [...document.querySelectorAll("#hero-grp-sel-pop [data-value]")].find((b) => b.dataset.value === v).click(), v);
+    };
+    for (const g of ["Women", "Gen Z", "ACT/NT/Tas", ""]) {
+      await choose(g); await page.waitForFunction(() => !look().busy); await sleep(900);
+      const s = await look(page);
+      ok(s.group === g && shows(s, g, LAST), `picked from the menu, ${g || "all voters"} shows its own figures: ${JSON.stringify(s.figures)}`);
+      if (g) ok(!shows(s, "", LAST), `${g}: not all voters'`);
+    }
+    /* and in a run the lines move to the new population's shape, passing through what lies between */
+    await choose("Women"); await sleep(900); await tap(page); await sleep(4200); await tap(page); await sleep(300);
+    const ys = (s) => s.path.split("|")[2].split(/[ML]/).slice(1).map((q) => +q.split(" ")[1]);
+    const a = ys(await look(page)); await choose("Gen Z");
+    const seen = await page.evaluate(() => new Promise((r) => { const out = [], t0 = performance.now(), f = () => { out.push(look().path); performance.now() - t0 < 900 ? requestAnimationFrame(f) : r(out); }; f(); }));
+    const b = ys(await look(page)), at = Math.floor(a.length / 2), way = seen.map((path) => ys({ path })[at]).map((y) => (y - a[at]) / (b[at] - a[at]));
+    ok(Math.abs(b[at] - a[at]) > 10 && b.length === a.length, `paused, the Greens' line takes Gen Z's shape: ${a[at]} to ${b[at]}`);
+    ok(way.filter((v) => v > 0.05 && v < 0.95).length >= 4 && way.every((v, i) => !i || v >= way[i - 1] - 0.02), `gliding, not jumping: ${way.map((v) => v.toFixed(2)).join(" ")}`);
+    await page.close();
+  }
+  /* the primaries chart below shares the fetch */
+  const page = await open({ width: 1280, height: 900 });
+  await page.click(".hero-voters .fd-trigger"); await sleep(600); await page.keyboard.press("Escape");
+  const line = () => page.evaluate(() => document.querySelector("#votes-svg").innerHTML);
+  const all_ = await line();
+  await page.evaluate(() => { const s = document.querySelector("#grp-sel"); s.value = "Gen Z"; s.dispatchEvent(new Event("change", { bubbles: true })); }); await sleep(900);
+  const drawn = await page.evaluate(() => [...document.querySelectorAll("#votes-svg path")].filter((p) => (p.getAttribute("d") || "").length > 200).length);
+  ok(await line() !== all_ && drawn >= 5, `and the primaries chart draws a group after the hero's menu has been opened: ${drawn} long paths`);
+  await page.close();
+}
+
 async function interruptions() {
   let page = await open({ clock: true });
   /* a pause on the way back to the election rests on the election's figures, not a mixture under its date */
@@ -227,7 +263,7 @@ async function interruptions() {
 }
 
 try {
-  await all(everyWeek, quickSwitches, slowOrFailedFetch, interruptions);
+  await all(everyWeek, quickSwitches, slowOrFailedFetch, throughTheMenu, interruptions);
   assert.deepEqual(errors, [], "no page errors");
   console.log(`PASS: the primaries hero's replay, ${n} checks`);
 } finally {
