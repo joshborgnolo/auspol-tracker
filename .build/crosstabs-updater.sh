@@ -6,6 +6,7 @@
 # rate + real weekly earnings, and the OECD aggregates and member medians
 # via their data APIs and the OECD's monthly inflation release PDFs, for
 # that panel's "Inflation & growth" view)
+# + bulk-billing.mjs (AIHW's national monthly GP bulk-billing rate, for Dawn's economy page)
 # + abs-releases.mjs (when the ABS next publishes each series on
 # /dawn/economy/, for that page's countdown)
 # + population.mjs (ABS quarterly population, natural increase and net
@@ -145,13 +146,13 @@ case "$SCANLAST" in
     UNFINISHED="$UNFINISHED scanlon-cohesion"
     ;;
 esac
-for b in vote-switching demographics issues confidence macro population homes-peers house-prices tax-burden public-debt gov-spending abs-releases; do
+for b in vote-switching demographics issues confidence macro bulk-billing population homes-peers house-prices tax-burden public-debt gov-spending abs-releases; do
   OUT="$(node ".build/$b.mjs" 2>&1)"
   CODE=$?
   LAST="$(echo "$OUT" | tail -1)"
   echo "$OUT" | grep '^\(pending\|dropped\|reminder\|warning\) ' | while IFS= read -r l; do log "$b: $l"; done
   case "$LAST" in
-    VS_STATUS*|DEMO_STATUS*|ISSUES_STATUS*|CONFIDENCE_STATUS*|MACRO_STATUS*|POPULATION_STATUS*|HOMESPEERS_STATUS*|HOUSEPRICES_STATUS*|TAXBURDEN_STATUS*|PUBLICDEBT_STATUS*|GOVSPEND_STATUS*|ABSREL_STATUS*) ;;
+    VS_STATUS*|DEMO_STATUS*|ISSUES_STATUS*|CONFIDENCE_STATUS*|MACRO_STATUS*|BULKBILLING_STATUS*|POPULATION_STATUS*|HOMESPEERS_STATUS*|HOUSEPRICES_STATUS*|TAXBURDEN_STATUS*|PUBLICDEBT_STATUS*|GOVSPEND_STATUS*|ABSREL_STATUS*) ;;
     *) [ $CODE -eq 0 ] && CODE=1 ;;
   esac
   if [ $CODE -ne 0 ]; then
@@ -198,7 +199,7 @@ if $CHANGED; then
     log "FAIL build; no commit made"
     exit 1
   fi
-  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/population.json data/nom-outlook.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
+  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/bulk-billing.json data/population.json data/nom-outlook.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
   git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
   MSG="Update crosstab tables $(date '+%Y-%m-%d')"
   if ! git commit -m "$MSG" >> "$LOG" 2>&1; then

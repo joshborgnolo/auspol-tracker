@@ -107,7 +107,28 @@ try {
     assert.match(treasuryDollars.note, /printed AUD \$m|shown here in \$ billions/);
     assert.ok(treasuryDollars.width <= width, `Treasury dollar debt causes horizontal overflow at ${width}`); checks += 3;
 
-    const legends = await page.evaluate(() => ['consumers', 'inflation', 'living', 'jobs', 'businesses', 'population', 'prices', 'housing', 'tax', 'spend', 'debt'].map(id => {
+    const billing = await page.evaluate(() => {
+      const data = JSON.parse(document.querySelector('#dawn-data').textContent).bulkBilling;
+      return {
+        head: document.querySelector('#bulk-billing-h').textContent,
+        expectedHead: data.head,
+        note: document.querySelector('#bulk-billing-src').textContent,
+        table: document.querySelector('#bulk-billing-table').textContent,
+        latest: data.lanes[0].line.at(-1)[1],
+        events: [...document.querySelectorAll('#bulk-billing-table + ul li')].map(el => el.textContent),
+        paths: document.querySelectorAll('#bulk-billing-svg path').length,
+        width: document.documentElement.scrollWidth,
+      };
+    });
+    assert.equal(billing.head, billing.expectedHead);
+    assert.match(billing.head, /GP attendances were bulk billed in [A-Z][a-z]+ \d{4}$/);
+    assert.match(billing.note, /attendances, not patients or practices/);
+    assert.ok(billing.table.includes(billing.latest.toFixed(1) + '%'));
+    assert.equal(billing.events.length, 3);
+    assert.ok(billing.paths > 0);
+    assert.ok(billing.width <= width, `bulk billing causes horizontal overflow at ${width}`); checks += 7;
+
+    const legends = await page.evaluate(() => ['consumers', 'inflation', 'living', 'bulk-billing', 'jobs', 'businesses', 'population', 'prices', 'housing', 'tax', 'spend', 'debt'].map(id => {
       const key = document.querySelector(`#${id}-reads`), fig = document.querySelector(`#${id}-fig`);
       return {
         id, below: key.getBoundingClientRect().top >= fig.getBoundingClientRect().bottom,

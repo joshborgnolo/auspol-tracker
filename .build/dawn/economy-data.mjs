@@ -1204,7 +1204,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers, prices, tax, debt, spend, nomOutlook = null) {
+export function economyData(D, base, population, history, peers, prices, tax, debt, spend, nomOutlook = null, bulkBilling = null) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -1365,6 +1365,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   }
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
+  const bulk = bulkBilling?.rate?.rows?.at(-1);
   return {
     livingActual, livingSplit,
     population: populationData(population, history, nomOutlook),
@@ -1373,6 +1374,11 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     tax: taxData(tax),
     debt: debtData(debt, spend.fiscal),
     spend: spendData(spend, SPEND_BREAK),
+    bulkBilling: bulk ? {
+      lanes: [lane(bulkBilling.rate.rows, { id: "gpRate", name: "GP attendances", abbr: "GP rate", color: "var(--kb)" })],
+      head: f1(bulk.v) + "% of GP attendances were bulk billed in " + monthYear(bulk.date.slice(0, 7)),
+      note: "AIHW’s Medicare bulk billing of GP attendances: monthly data. A bulk-billed attendance is billed directly to Medicare at no cost to the patient. These national monthly rates use the date of service and may be revised as claims arrive, are updated or are cancelled. They count attendances, not patients or practices. AIHW updates the workbook quarterly.",
+    } : null,
     asOf, election, nextElection: base.nextElection, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

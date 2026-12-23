@@ -137,6 +137,7 @@ test-ipsos-direction.mjs
 test-nom-outlook.mjs
 test-macro.mjs
 test-myefo-fiscal.mjs
+test-bulk-billing.mjs
 test-economy-views.mjs
 test-abs-releases.mjs
 test-economy-missing-canvas.mjs

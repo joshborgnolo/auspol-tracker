@@ -46,7 +46,8 @@ export const ECON_EVENTS = [
   { d: "1982-07-01", s: "1982–83 recession", l: "The 1982–83 recession", t: "Recession, with drought.", on: { homes: 1, jobs: 1, consumers: 1, hhdi: 1, gdppc: 1, housing: 2 },
     for: { homes: { t: "Completions fell to about 110,000 in 1983, or 7.1 per 1,000 residents." }, jobs: { t: "Unemployment passed 10% in 1983." },
       housing: { t: "Net migration more than halved between 1982 and 1984." } } },
-  { d: "1984-02-01", s: "Medicare", l: "Medicare begins", t: "Much health spending left the consumer price index, which lowered measured inflation for a year.", on: { inflation: 2 } },
+  { d: "1984-02-01", s: "Medicare", l: "Medicare begins", t: "Much health spending left the consumer price index, which lowered measured inflation for a year.", on: { inflation: 2, bulkBilling: 2 },
+    for: { bulkBilling: { t: "Medicare began; AIHW’s GP bulk-billing series starts in this month." } } },
   { d: "1987-07-01", s: "Late-80s boom", l: "The late-1980s price boom", t: "Real house prices rose about a third from March 1987 to June 1989.", on: { hpReal: 2 } },
   { d: "1987-10-20", s: "1987 crash", l: "October 1987 sharemarket crash", t: "Share prices collapsed worldwide.", on: { consumers: 2 } },
   { d: "1988-03-01", s: "Migration peak", l: "The late-1980s migration peak", t: "Net migration passed 170,000 in 1988 as completions dipped, lifting people added per new home above two.", on: { housing: 2 } },
@@ -130,7 +131,9 @@ export const ECON_EVENTS = [
       hhdi: { t: "Higher mortgage interest, with high inflation, cut real income per person." },
       earn: { s: "Inflation surge", l: "Prices outrun pay", t: "Inflation ran well ahead of wage rises, so real earnings fell." } } },
   { d: "2023-03-31", s: "Builder failures", l: "Builders fail as costs jump", t: "Porter Davis and other builders collapsed after costs surged; completions stayed near 175,000.", on: { homes: 1, housing: 2 }, for: { homes: { t: "Porter Davis and other builders collapsed after costs surged. Completions stayed near 175,000 as the population grew, and by 2025 were at a record low per person, 6.2 per 1,000." } } },
+  { d: "2023-11-01", s: "Incentives rise", l: "Bulk-billing incentives increase", t: "GP bulk-billing incentives increased for children under 16 and Commonwealth concession card holders.", on: { bulkBilling: 1 } },
   { d: "2024-07-01", s: "Power rebates", l: "Electricity rebates", t: "Government energy bill rebates held down measured inflation for a time.", on: { inflation: 2 } },
+  { d: "2025-11-01", s: "Incentives expand", l: "Bulk-billing incentives expand", t: "GP bulk-billing incentives became available for all Medicare-eligible patients, and the Bulk Billing Practice Incentive Program began.", on: { bulkBilling: 1 } },
   { d: "2026-05-12", s: "CGT changes", l: "The 2026 Budget changes the discount", t: "The Budget set out replacing the 50% capital gains discount with an allowance for inflation and a 30% minimum tax, from July 2027. Investors in new homes may choose either.", on: { hpIncomes: 2, hpReal: 2 } },
 ];
 
@@ -143,7 +146,7 @@ export const SITE_EVENTS = {
 };
 
 /* one list per chart: [{ d, s, l, t, rank }], oldest first */
-export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries", "taxShare", "taxKinds", "taxAbroad", "taxWedge", "taxWedgeAbroad", "spendLong", "spendRecent", "spendAbroad", "spendFederal", "debtLong", "debtRecent", "debtAbroad", "debtNetAbroad"];
+export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries", "taxShare", "taxKinds", "taxAbroad", "taxWedge", "taxWedgeAbroad", "spendLong", "spendRecent", "spendAbroad", "spendFederal", "debtLong", "debtRecent", "debtAbroad", "debtNetAbroad", "bulkBilling"];
 export function econEvents(site) {
   const own = Object.entries(SITE_EVENTS).map(([d, on]) => {
     const e = site.find((q) => q.d === d);
