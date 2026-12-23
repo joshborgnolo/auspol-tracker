@@ -34,7 +34,7 @@ try {
     const subtitle = await page.$eval("#seat-type header.hd > p.src", (el) => ({
       text: el.textContent, display: getComputedStyle(el).display, fontSize: getComputedStyle(el).fontSize,
     }));
-    assert.deepEqual(subtitle, { text: "Following the AEC’s demographic classification.", display: "block", fontSize: width <= 720 ? "12px" : "13px" },
+    assert.deepEqual(subtitle, { text: "Following the AEC’s demographic classification", display: "block", fontSize: width <= 720 ? "12px" : "13px" },
       `${width}px: the AEC classification is a visible, small subtitle under the title`);
     const ruralityText = await page.$eval("#seat-type", (el) => el.textContent);
     assert.ok(!ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: the footer does not duplicate the heading attribution`);

@@ -564,7 +564,7 @@ function panel(chart, { month, top, opening }) {
   };
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC’s demographic classification.</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl(replayLabel(chart, opening)) : ""}</header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC’s demographic classification</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl(replayLabel(chart, opening)) : ""}</header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     <div class="foot"><p class="src">${note()}</p><div class="read" aria-live="polite"></div></div>
