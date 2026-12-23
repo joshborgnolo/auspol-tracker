@@ -1,6 +1,6 @@
 // Simulation of the "an unrecorded release holds its slot" rule, over the
 // REAL pollCadence from the built data asset. Runs the SHIPPED projection
-// itself - .build/newtracker/assets/np-project.js, eval'd below, is the same
+// itself - .build/shared/np-project.js, eval'd below, is the same
 // window.AP.nextPolls the page runs - and mirrors the nav countdown's item
 // derivation and the panel's label rules (d1a1d215 NextPollTicker and the
 // a11e1559 labels - both unbaked JSX, not eval-safe) against mocked Sydney
