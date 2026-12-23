@@ -91,6 +91,29 @@ try {
   await page.waitForFunction((value) => document.querySelector("#pv .pr .pval .rl-t").textContent !== value, {}, expected.value);
   await page.click("#replay");
   await page.waitForFunction(() => document.querySelector("#replay").getAttribute("aria-pressed") === "false" && document.querySelectorAll("#pv .rv.rest").length === 10);
+  /* the primaries' replay names what a tap does, beside its icon, without growing the hero on a phone */
+  for (const v of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
+    await page.setViewport(v);
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#pv .pr .rv.rest .rl-t");
+    await page.evaluate(() => document.fonts?.ready);
+    const look = () => page.evaluate(() => {
+      const b = document.querySelector("#replay"), r = b.getBoundingClientRect(), row = document.querySelector(".pv-f").getBoundingClientRect(), now = document.querySelector("#now").getBoundingClientRect();
+      return { text: b.textContent.trim(), name: b.getAttribute("aria-label"), pressed: b.getAttribute("aria-pressed"), h: r.height, right: r.right, left: r.left, row: row.height, now: Math.round(now.bottom + scrollY), vw: innerWidth, vh: innerHeight };
+    });
+    const states = [];
+    states.push(await look());
+    await page.click("#replay");
+    states.push(await look());
+    await page.click("#replay");
+    states.push(await look());
+    assert.equal(states.map((s) => s.text).join(" / "), "Replay this term / Pause the replay / Resume the replay", `${v.width}×${v.height}: the replay's words follow its state`);
+    assert.ok(states.every((s) => s.name === null) && states[1].pressed === "true" && states[2].pressed === "false", `${v.width}×${v.height}: its words are its name`);
+    assert.ok(states.every((s) => s.h <= 19 && s.row <= 19 && s.right <= s.vw && s.left >= 0), `${v.width}×${v.height}: one line, in the row's old 18px, inside the screen: ${JSON.stringify(states)}`);
+    /* the hero itself can grow a line while the replay plays (its dated lines change); the button's row never does */
+    console.log(`${v.width}×${v.height}: hero ends ${states.map((s) => s.now).join(" / ")} of ${v.height}px (idle / playing / paused); replay row ${states.map((s) => s.row).join(" / ")}px`);
+  }
+  await page.setViewport({ width: 1280, height: 900 });
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
   const isSvgLifetimeError = (error) => [

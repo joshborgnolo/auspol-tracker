@@ -181,11 +181,13 @@ main>section.sec:last-child{--ext:0px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
 .rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* the primaries' replay: its icon with its words beside it, as the Issues tiles' and demographics charts' replay buttons */
+.rp.rp-l{width:auto;display:inline-flex;align-items:center;gap:7px;margin-right:0;font:500 13px var(--sans);white-space:nowrap}
 /* a 44px tap target round the small icon */
 .rp::before{content:"";position:absolute;inset:-13px}
 @media (hover:hover){.rp:hover{color:#fff}}
 .rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
-.rp svg{width:12px;height:12px;display:none}
+.rp svg{width:12px;height:12px;display:none}.rp-l svg{flex:none}
 /* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
 .rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
 .pv{position:relative}
