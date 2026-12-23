@@ -634,7 +634,7 @@ main{overflow:clip}
       <span class="nf-line">How small, of all that human hearts endure,</span>
       <span class="nf-line">That part which laws or kings can cause or cure!</span>
       <span class="nf-line">Still to ourselves in every place consign’d,</span>
-      <span class="nf-line">Our own felicity we make or find</span>
+      <span class="nf-line">Our own felicity we make or find…</span>
     </blockquote>
     <figcaption class="nf-credit">– Samuel Johnson, for Oliver Goldsmith’s <cite>The Traveler; or, a Prospect of Society</cite> (1764), 429–32.</figcaption>
   </figure>
@@ -941,7 +941,7 @@ const position404Verse=()=>{
   const poem=$('.nf-verse-anchor');
   if(innerWidth<900){
     const heroTop=$('#paint').getBoundingClientRect().top;
-    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(156,Math.max(112,innerHeight*.18)),innerHeight-16);
+    const bottom=Math.min(sun.getBoundingClientRect().top-heroTop-Math.min(128,Math.max(88,innerHeight*.15)),innerHeight-16);
     poem.style.bottom="auto";
     poem.style.top=Math.max(nowEl.offsetTop+nowEl.offsetHeight+8,bottom-poem.offsetHeight)+'px';
     return;
