@@ -261,15 +261,16 @@ const POLLS_HREF="../polls/";
       gap.style.setProperty('--gap-c',getComputedStyle(tile).backgroundColor);
       gap.hidden=false;gap.scrollTop=0;for(const u of under)u.inert=true;
       gap.querySelector('.own-gap-i:not([hidden]) .own-close')?.focus({preventScroll:true});
+      stage._shown&&stage._shown();
     };
     for(const t of tiles)t.addEventListener('click',()=>show(t));
-    stage._close=close;
     for(const b of $$('.own-close',gap))b.addEventListener('click',()=>close());
     gap.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
     /* a tap anywhere outside the open pane goes back too, without moving focus; the tap that opened it
-       lands on a tile, which the pane then covers, so it is never taken for one */
+       lands on a tile, which the pane then covers, so it is never taken for one; starting or stopping the
+       replay leaves the pane open, as it follows the replay's months */
     document.addEventListener('click',e=>{
-      if(!open||!e.target.isConnected||gap.contains(e.target)||e.target.closest('.own-tile'))return;
+      if(!open||!e.target.isConnected||gap.contains(e.target)||e.target.closest('.own-tile,.rpl'))return;
       close(false);
     });
     /* "How it has moved" opens the issue in the chart of best party over time */
@@ -281,16 +282,20 @@ const POLLS_HREF="../polls/";
   }
 }
 /*{{REPLAYJS}}*/
+/*{{SIGTRIISSUES}}*/
 /* "Replay this term" (issues.mjs ownershipReplay): each tile's fill, verdict, clear loser and shares month by
    month, by the static tiles' own rules (tri-colour.mjs, issues.mjs ownershipTile), then today's tiles exactly.
-   It closes an open gaps triangle first, as that shows only today's tests; tapping a tile stops it. */
+   An open gaps pane follows it: the same triangle or square, redrawn for the month on show, and tiles open,
+   switch and close panes as usual without disturbing the run. */
 {
-  const stage=$('.own-stage'),R=stage&&stage.dataset.rpl?JSON.parse(stage.dataset.rpl):null;
+  const stage=$('.own-stage'),gapEl=$('#own-gap'),R=stage&&stage.dataset.rpl?JSON.parse(stage.dataset.rpl):null;
   if(R){
-    const tiles=$$('.own-tile',stage),P=Object.keys(R.triad.light),num=x=>x==null?NaN:x;
+    const tiles=$$('.own-tile',stage),P=Object.keys(R.triad.light),T3=['alp','lnp','onp'],NP=P.length,num=x=>x==null?NaN:x;
     const fr=R.frames.map(f=>({ym:f.ym,v:f.v.map(r=>r.map(num)),ci:f.ci.map(r=>r.map(num))})),now=fr[fr.length-1];
-    const targets=P.map((_,p)=>({p,v:now.v[p].slice(),ci:now.ci[p].slice()}));
+    const targets=now.v.map((_,p)=>({p,v:now.v[p].slice(),ci:now.ci[p].slice()}));
     const saved=tiles.map(t=>({html:t.innerHTML,cls:t.className,style:t.getAttribute('style')}));
+    const paneOf=n=>gapEl&&gapEl.querySelector(`.own-gap-i[data-issue="${R.panes[n].id}"]`);
+    const savedPanes=R.panes.map((_,n)=>{const b=paneOf(n)?.firstElementChild;return b?b.outerHTML:''});
     const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*Math.max(c,0)**(1/2.4)-.055;
     const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
     const lab=h=>{const[r,g,b]=rgb(h).map(lin),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
@@ -300,15 +305,40 @@ const POLLS_HREF="../polls/";
     const mix=(a,b,t)=>{const p=lab(a),q=lab(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))};
     const lum=h=>rgb(h).map(lin).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),con=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>p-q);return(y+.05)/(x+.05)};
     const textOn=f=>con(f,'#ffffff')>=con(f,'#000000')?'#ffffff':'#000000';
-    const clear=(n,a,b,v,ci)=>{const k=R.k[n][[a,b].sort((x,y)=>P.indexOf(x)-P.indexOf(y)).join('|')]??1;return Math.abs(v[a]-v[b])>k*Math.hypot(ci[a],ci[b])};
+    const key=(a,b)=>[a,b].sort((x,y)=>P.indexOf(x)-P.indexOf(y)).join('|');
+    /* a pair's margin that month: its interval scale times today's ratio of the model's margin to it */
+    const margin=(ks,a,b,ci)=>(ks[key(a,b)]??1)*Math.hypot(ci[a],ci[b]);
+    const clear=(n,a,b,v,ci)=>Math.abs(v[a]-v[b])>margin(R.k[n],a,b,ci);
     const paint=(t,light,dark)=>t.setAttribute('style',`--tl:${light};--tli:${textOn(light)};--td:${dark};--tdi:${textOn(dark)}`);
+    const read=(n,base,list)=>{const v={},ci={};list.forEach((k,q)=>{v[k]=targets[base+q].v[n];ci[k]=targets[base+q].ci[n]});return{v,ci,keys:list.filter(k=>Number.isFinite(v[k])&&ci[k]>0)}};
+    const month=()=>$('#ownership .rp-date')?.textContent||'';
+    /* the open pane's drawing for the month on show: the same triangle or square as today's, or a line saying the issue wasn't asked yet */
+    const paneBody=n=>{
+      const p=R.panes[n],uid=(p.square?'sq-':'tri-')+p.id,head=`${p.name}: which gaps are real`;
+      const none=`<section class="sigw" aria-labelledby="${uid}-h"><h3 id="${uid}-h">${head}</h3><p class="sig-say">No poll had asked who is best on ${p.what} by ${month()}.</p></section>`;
+      if(p.square){
+        const {v,ci,keys}=read(n,0,P);if(T3.some(k=>!keys.includes(k)))return none;
+        const order=keys.slice().sort((a,b)=>v[b]-v[a]),tests=[];
+        order.forEach((a,i)=>order.slice(i+1).forEach(b=>{const m=margin(R.k[n],a,b,ci),gap=v[a]-v[b];tests.push({a,b,gap,m,sig:Math.abs(gap)>m})}));
+        return SIG.sigSquare(order.map(k=>({id:k,name:R.names[k],v:v[k],fill:`var(--own-${k})`,text:`var(--own-${k}-t)`})),tests,uid,{head,notes:R.notes.square});
+      }
+      const {v,ci,keys}=read(n,NP,T3);if(keys.length<3)return none;
+      const tests=[['alp','lnp'],['alp','onp'],['lnp','onp']].map(([a,b])=>{const m=margin(R.k3[n],a,b,ci);return{a,b,m,sig:Math.abs(v[a]-v[b])>m}});
+      const T=SIG.sigEstimate(v,ci,tests);if(!T)return none;
+      return SIG.sigDraw(T,uid,{head,where:`on ${p.what}`,margin:'margin of error',fill:k=>`var(--own-${k})`,label:()=>'',
+        dot:`of every 100 voters naming one of the three as best on ${p.what}`,notes:()=>R.notes.tri+(p.without?R.notes.triGreens:'')});
+    };
+    const putPane=(n,html)=>{const b=paneOf(n)?.firstElementChild;if(b&&b.outerHTML!==html)b.outerHTML=html};
     const draw=()=>{
-      if(!stage.classList.contains('rpl-on')){tiles.forEach((t,n)=>{t.innerHTML=saved[n].html;t.className=saved[n].cls;t.setAttribute('style',saved[n].style)});return}
+      const open=gapEl&&!gapEl.hidden?R.panes.findIndex((_,n)=>paneOf(n)&&!paneOf(n).hidden):-1;
+      if(!stage.classList.contains('rpl-on')){
+        tiles.forEach((t,n)=>{t.innerHTML=saved[n].html;t.className=saved[n].cls;t.setAttribute('style',saved[n].style)});
+        R.panes.forEach((_,n)=>putPane(n,savedPanes[n]));
+        if(open>=0)gapEl.style.setProperty('--gap-c',getComputedStyle(tiles[open]).backgroundColor);return}
       tiles.forEach((t,n)=>{
-        const v={},ci={};P.forEach((k,p)=>{v[k]=targets[p].v[n];ci[k]=targets[p].ci[n]});
-        const keys=P.filter(k=>Number.isFinite(v[k])&&ci[k]>0),mid=$('.own-mid',t),sh=$('.own-shares',t);
+        const {v,ci,keys}=read(n,0,P),mid=$('.own-mid',t),sh=$('.own-shares',t);
         if(!mid||!sh)return;
-        if(['alp','lnp','onp'].some(k=>!keys.includes(k))){
+        if(T3.some(k=>!keys.includes(k))){
           paint(t,R.neutral.light,R.neutral.dark);t.classList.remove('own-clear');
           mid.innerHTML='<strong class="own-verdict">Not yet asked</strong>';sh.innerHTML='';return}
         const order=keys.sort((a,b)=>v[b]-v[a]),gap=v[order[0]]-v[order[1]],d=Math.min(1,Math.max(0,gap/R.full));
@@ -320,10 +350,12 @@ const POLLS_HREF="../polls/";
           ?`<span class="own-loser"><span class="own-full">${R.names[loser]}</span><span class="own-abbr">${R.short[loser]}</span> is the clear loser</span>`
           :'<span class="own-loser">No clear loser either</span>');
         sh.innerHTML=order.map(k=>{const f=`${R.short[k]} ${Math.round(v[k])}`;return`<span>${k==='grn'&&order[order.length-1]===k?`(${f})`:f}</span>`}).join('');
-      })};
-    replayInit(stage,fr,targets,draw,()=>stage._close&&stage._close(false),()=>{});
-    const btn=$('#ownership .rp-d');
-    for(const t of tiles)t.addEventListener('click',()=>{if(btn&&btn.getAttribute('aria-pressed')==='true')btn.click()},true);
+      });
+      if(open>=0){putPane(open,paneBody(open));gapEl.style.setProperty('--gap-c',getComputedStyle(tiles[open]).backgroundColor)}
+    };
+    /* a pane opened mid-run shows the month on show at once */
+    stage._shown=()=>{if(stage.classList.contains('rpl-on'))draw()};
+    replayInit(stage,fr,targets,draw,()=>{},()=>{});
   }
 }
 /*{{SHARED:nav}}*/

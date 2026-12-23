@@ -731,7 +731,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       const R = JSON.parse(html.match(/data-rpl="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&"));
       eq(R.frames.map(f => f.ym).join(), "2026-10,2026-11", "issues replay: a frame for every month any issue has");
       eq(R.frames[0].v[PARTIES.indexOf("alp")].join(), "35,", "issues replay: an issue with no estimate yet that month carries none");
-      eq(R.frames.at(-1).v.map(r => r[0]).join(), "30,40,20,10", "issues replay: the last frame is today's figures exactly");
+      eq(R.frames.at(-1).v.slice(0, 4).map(r => r[0]).join(), "30,40,20,10", "issues replay: the last frame is today's figures exactly");
+      eq(R.frames.at(-1).v.slice(4).map(r => r[0]).join(), "25,40,48", "issues replay: and the triangle's three-way shares too");
+      eq(R.panes.map(p => `${p.square}/${p.without}`).join(), "false/true,false/true", "issues replay: each pane keeps today's drawing (the Greens, clearly last, left out)");
       ok(Math.abs(R.k[0]["alp|lnp"] - 6 / 5) < 1e-3, "issues replay: each pair's margin scales from the model's own margin today");
       ok(m.trustReplay().includes('<span class="rp-t">Replay this term</span>') && m.trustReplay().includes('class="rp-d"'), "issues replay: the demographics charts' button, named Replay this term");
       eq(issuesMarkup({ list: [{ ...item, monthly4: [item.monthly4[1]] }] }).trustReplay(), "", "issues replay: no button with under two months");

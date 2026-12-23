@@ -91,36 +91,52 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
   return `<div class="own-gap-i" data-issue="${id}" hidden>${body}<p class="own-gap-act"><button type="button" class="own-close">All issues</button><a href="#ownership-history" class="own-hist" data-issue="${id}">How it has moved</a></p></div>`;
 }
 /* "Replay this term": the tiles run month by month through the model's monthly estimates, then settle on
-   today's (the page's replay.js, as the demographics charts use). A frame is { ym, v, ci }, each [party][issue]
-   in PARTIES order, null where an issue has no estimate that month (it shows as not yet asked) or offers no
-   Greens. The last frame is today's figures exactly. Each pair's margin in a past month is its interval
-   scale (√(ci_a² + ci_b²)) times today's ratio of the model's own margin to that scale, k, so the replay's
-   "clear" calls end on the model's and drift with the intervals in between. null under two months. */
+   today's (the page's replay.js, as the demographics charts use). A frame is { ym, v, ci }, each [row][issue]:
+   rows 0–3 the four-way shares in PARTIES order (from monthly4, or monthly where an issue offers no Greens),
+   rows 4–6 the three-way Labor, Coalition and One Nation shares (from monthly) that the gaps triangle reads.
+   null where an issue has no estimate that month (it shows as not yet asked). The last frame is today's
+   figures exactly. Each pair's margin in a past month is its interval scale (√(ci_a² + ci_b²)) times today's
+   ratio of the model's own margin to that scale (k four-way, k3 three-way), so the replay's "clear" calls
+   end on the model's and drift with the intervals in between. An open gaps pane follows the replay: panes
+   says which drawing each issue's pane makes today (it keeps it all the way through). null under two months. */
+const TRI = ["alp", "lnp", "onp"];
+const NOTE3R = "<p>The dot is the model’s estimate for that month, the blob its 95% credible region. Gaps are judged by that month’s intervals, scaled as the model’s tests are today.</p>";
+const NOTE4R = "<p>Each line joins two parties: solid where the gap clears that month’s intervals, scaled as the model’s tests are today; dashed (≈) where it doesn’t.</p>";
 function ownershipReplay(owned) {
-  const rowsOf = i => (i.own4 ? i.monthly4 : i.monthly) || [];
-  const keysOf = i => i.own4 ? ["alp", "lnp", "onp", "grn"] : ["alp", "lnp", "onp"];
-  const months = [...new Set(owned.flatMap(i => rowsOf(i).map(r => r[0])))].sort();
+  const rows4 = i => (i.own4 ? i.monthly4 : i.monthly) || [];
+  const keys4 = i => i.own4 ? ["alp", "lnp", "onp", "grn"] : TRI;
+  const months = [...new Set(owned.flatMap(i => [...rows4(i), ...(i.monthly || [])].map(r => r[0])))].sort();
   if (months.length < 2) return null;
-  const frame = ym => ({ ym, v: PARTIES.map(() => []), ci: PARTIES.map(() => []) });
-  const frames = months.map(frame);
-  owned.forEach((item, n) => {
-    const keys = keysOf(item), K = keys.length, rows = new Map(rowsOf(item).map(r => [r[0], r]));
+  const R = PARTIES.length + TRI.length;
+  const frames = months.map(ym => ({ ym, v: Array.from({ length: R }, () => []), ci: Array.from({ length: R }, () => []) }));
+  const fill = (n, rowsOf, keys, base, list) => {
+    const K = keys.length, rows = new Map(rowsOf.map(r => [r[0], r]));
     frames.forEach(f => {
       const r = rows.get(f.ym);
-      PARTIES.forEach((k, p) => { const j = keys.indexOf(k); f.v[p][n] = r && j >= 0 ? r[1 + j] : null; f.ci[p][n] = r && j >= 0 ? r[1 + K + j] : null; });
+      list.forEach((k, q) => { const j = keys.indexOf(k); f.v[base + q][n] = r && j >= 0 ? r[1 + j] : null; f.ci[base + q][n] = r && j >= 0 ? r[1 + K + j] : null; });
     });
+  };
+  owned.forEach((item, n) => {
+    fill(n, rows4(item), keys4(item), 0, PARTIES);
+    fill(n, item.monthly || [], TRI, PARTIES.length, TRI);
     const cur = item.own4 || item.own, last = frames.at(-1);
     PARTIES.forEach((k, p) => { last.v[p][n] = cur.v[k] ?? null; last.ci[p][n] = cur.ci?.[k] ?? null; });
+    TRI.forEach((k, q) => { last.v[PARTIES.length + q][n] = item.own.v[k] ?? null; last.ci[PARTIES.length + q][n] = item.own.ci?.[k] ?? null; });
   });
-  const k = owned.map(item => {
-    const cur = item.own4 || item.own, out = {};
-    for (const [a, b, , m] of cur.tests || []) {
-      const scale = Math.hypot(cur.ci[a], cur.ci[b]);
+  const ratios = o => {
+    const out = {};
+    for (const [a, b, , m] of o?.tests || []) {
+      const scale = Math.hypot(o.ci[a], o.ci[b]);
       if (scale > 0 && Number.isFinite(m)) out[[a, b].sort((x, y) => PARTIES.indexOf(x) - PARTIES.indexOf(y)).join("|")] = +(m / scale).toFixed(4);
     }
     return out;
+  };
+  const panes = owned.map(({ id, label, name = label, own4 }) => {
+    const without = !!own4 && greensLast(own4);
+    return { id, name, what: lower(name), square: !!own4 && !without, without };
   });
-  return { frames, k, triad: TRIAD, neutral: NEUTRAL, full: FULL, names: parties, short: SHORT };
+  return { frames, k: owned.map(i => ratios(i.own4 || i.own)), k3: owned.map(i => ratios(i.own)), panes,
+    notes: { tri: NOTE3R, triGreens: NOTE3G, square: NOTE4R }, triad: TRIAD, neutral: NEUTRAL, full: FULL, names: parties, short: SHORT };
 }
 /* the key: each party's ramp from a tie to a lead of FULL points or more */
 function ownershipKey() {

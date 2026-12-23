@@ -146,9 +146,9 @@ try {
   await tap('.own-gap-i[data-issue="immigration"] .own-hist');
   ok(await page.$eval("#ownership-history-issue", (s) => s.value) === "immigration", "How it has moved opens Immigration in the best-party history");
   ok(!(await page.$eval("#own-gap", (e) => e.hidden)), "and following that link, inside the pane, leaves it open");
-  /* "Replay this term": the demographics charts' button under the subtitle; it closes an open triangle, runs
-     the tiles back through the term with the month beside it, keeps the panel to one phone screen, and
-     ends on today's tiles exactly; a tap on a tile stops it */
+  /* "Replay this term": the demographics charts' button under the subtitle. It leaves an open pane open and
+     redraws it for the month on show; tiles open, switch and close panes mid-run without disturbing it; the
+     panel stays one phone screen; it ends on today's tiles and panes exactly */
   for (const v of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
     for (const theme of ["light", "dark"]) {
       const at = `${v.width}×${v.height} ${theme} replay`;
@@ -157,43 +157,58 @@ try {
       await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
       await page.evaluate(() => document.fonts?.ready);
       const snap = () => page.evaluate(() => {
-        const sec = document.querySelector("#ownership"), top = sec.getBoundingClientRect().top;
+        const sec = document.querySelector("#ownership"), top = sec.getBoundingClientRect().top, gap = document.querySelector("#own-gap");
         const note = Math.max(...[...sec.querySelectorAll(".src")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().bottom)) - top;
-        const tiles = [...sec.querySelectorAll(".own-tile")].map((t) => ({ id: t.dataset.issue, html: t.innerHTML, style: t.getAttribute("style"), cls: t.className, bg: getComputedStyle(t).backgroundColor,
+        const tiles = [...sec.querySelectorAll(".own-tile")].map((t) => ({ id: t.dataset.issue, html: t.innerHTML, style: t.getAttribute("style"), cls: t.className,
           spill: [...t.children].some((c) => c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().bottom > t.getBoundingClientRect().bottom + 0.5) }));
-        const btn = sec.querySelector(".hd .rpl .rp-d");
-        return { note, vh: innerHeight, tiles, label: btn?.textContent.trim(), pressed: btn?.getAttribute("aria-pressed"), date: sec.querySelector(".rp-date")?.textContent, gapHidden: document.querySelector("#own-gap").hidden };
+        const btn = sec.querySelector(".hd .rpl .rp-d"), pane = gap.querySelector(".own-gap-i:not([hidden])");
+        return { note, vh: innerHeight, tiles, label: btn?.textContent.trim(), pressed: btn?.getAttribute("aria-pressed"), date: sec.querySelector(".rp-date")?.textContent,
+          gapHidden: gap.hidden, pane: pane?.dataset.issue, body: pane?.firstElementChild.outerHTML, say: pane?.querySelector(".sig-say")?.textContent, scroll: gap.scrollHeight - gap.clientHeight,
+          panes: [...gap.querySelectorAll(".own-gap-i")].map((p) => p.firstElementChild.outerHTML) };
       });
       const before = await snap();
       ok(before.label === "Replay this term" && before.pressed === "false", `${at}: the button sits under the subtitle (${before.label})`);
       ok(before.note <= before.vh, `${at}: with the button, the panel still fits one screen (${Math.round(before.note)} of ${before.vh}px)`);
       await tap('.own-tile[data-issue="health"]');
-      ok(!(await snap()).gapHidden, `${at}: a triangle is open`);
+      const healthToday = (await snap()).body;
       await tap("#ownership .rp-d");
       await new Promise((r) => setTimeout(r, 700));
       const mid = await snap();
-      ok(mid.gapHidden, `${at}: starting the replay closes the open triangle`);
+      ok(!mid.gapHidden && mid.pane === "health", `${at}: starting the replay leaves the open pane open`);
       ok(mid.pressed === "true" && /^[A-Z][a-z]{2} 20\d\d$/.test(mid.date) && mid.label === "Stop the replay", `${at}: it runs, naming the month (${mid.date})`);
+      ok(mid.body !== healthToday, `${at}: the open pane is redrawn for the month on show (${mid.say})`);
+      ok(mid.scroll <= 1, `${at}: the redrawn pane fits its room without scrolling (${mid.scroll}px over)`);
       ok(mid.tiles.some((t, i) => t.style !== before.tiles[i].style), `${at}: the tiles' colours move with the months`);
       ok(mid.tiles.every((t) => !t.spill), `${at}: every tile keeps its text inside while replaying`);
-      ok(mid.note <= mid.vh, `${at}: replaying, the panel fits one screen (${Math.round(mid.note)} of ${mid.vh}px)`);
-      if (theme === "light" && v.width === 390) {
-        /* a tile tap mid-run stops it, then it settles on today's tiles exactly */
-        await tap('.own-tile[data-issue="crime"]');
-        await new Promise((r) => setTimeout(r, 900));
-        const stopped = await snap();
-        ok(stopped.pressed === "false" && stopped.date === "", "a tap on a tile stops the replay");
-        ok(stopped.tiles.every((t, i) => t.html === before.tiles[i].html && t.style === before.tiles[i].style && t.cls === before.tiles[i].cls), "and the tiles return to today's exactly");
-        await page.keyboard.press("Escape");
-        continue;
-      }
+      ok(mid.note <= mid.vh, `${at}: replaying with a pane open, the panel fits one screen (${Math.round(mid.note)} of ${mid.vh}px)`);
+      /* close it, open another mid-run: the run goes on, the new pane shows the month on show */
+      await tap('.own-gap-i[data-issue="health"] .own-close');
+      ok((await snap()).pressed === "true", `${at}: closing the pane mid-run leaves the replay running`);
+      await tap('.own-tile[data-issue="climate"]');
+      const other = await snap();
+      ok(other.pressed === "true" && other.pane === "climate", `${at}: a tile opens its pane mid-run, and the replay runs on (${other.date})`);
+      ok(other.scroll <= 1, `${at}: climate's pane fits mid-run (${other.scroll}px over)`);
+      await tap("#ownership-heading");
+      ok((await snap()).gapHidden && (await snap()).pressed === "true", `${at}: a tap outside closes the pane, not the replay`);
+      await tap('.own-tile[data-issue="economy"]');
       await page.waitForFunction(() => document.querySelector("#ownership .rp-d").getAttribute("aria-pressed") === "false", { timeout: 20000 });
       await new Promise((r) => setTimeout(r, 200));
       const after = await snap();
       ok(after.tiles.every((t, i) => t.html === before.tiles[i].html && t.style === before.tiles[i].style && t.cls === before.tiles[i].cls), `${at}: it ends on today's tiles exactly`);
+      ok(after.panes.every((p, i) => p === before.panes[i]) && after.pane === "economy", `${at}: and every pane on today's drawing, the open one still open`);
       ok(after.date === "" && after.label === "Replay this term", `${at}: and the button reads as before`);
     }
   }
+  /* a month before an issue was first asked: its pane says so */
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
+  await page.setViewport({ width: 390, height: 844 });
+  await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
+  await tap('.own-tile[data-issue="crime"]');
+  await tap("#ownership .rp-d");
+  await new Promise((r) => setTimeout(r, 250));
+  const early = await page.evaluate(() => ({ say: document.querySelector('.own-gap-i[data-issue="crime"] .sig-say')?.textContent, tile: document.querySelector('.own-tile[data-issue="crime"] .own-verdict')?.textContent }));
+  ok(/^No poll had asked who is best on crime by [A-Z][a-z]{2} 20\d\d\.$/.test(early.say) && early.tile === "Not yet asked", `before crime was first asked, its pane and tile say so (${early.say})`);
+  await tap("#ownership .rp-d");
   ok(!errors.length, `no page errors (${errors.join(" | ")})`);
 } finally {
   await browser.close();
