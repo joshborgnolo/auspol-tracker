@@ -35,6 +35,9 @@ Time before 1996, and the Gallup Poll's newspapers from 1955 to the 1990s, excep
 The Sun-Herald was an authorised first printing of the Gallup Poll. To open one date in Google's scans, use
 `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19661120&printsec=frontpage`; a 404 means it lacks that issue.
 Its list of issues shows only some of each month.
+`data/sun-herald-gallup.json` holds the thirty voting reports of 1958–73 already read, each with its page link and
+figures. Pages 1–9 of about 430 of the 654 Sundays held have been searched; the rest, mostly months with no poll on the
+site, have not. Google refuses a fast reader: about one page image every three seconds was let through.
 
 ## Working in a library's databases
 

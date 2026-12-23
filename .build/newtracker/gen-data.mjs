@@ -11942,6 +11942,12 @@ const CYC_REPORT_LINKS = (() => {
         add(r.cycle, r.firm, r.fieldworkEnd, r.newsBankUrl, r.newsBankLabel, "NewsBank");
       }
     } catch {}
+    // The Sun-Herald's Gallup reports, 1958-73: each poll's own report, on Google News Archive's scan of the page
+    const SH = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sun-herald-gallup.json"), "utf8"));
+    for (const w of [...SH.polls, ...SH.links]) for (const d of w.reports) {
+      const r = SH.reports[d];
+      for (const x of [r, ...(r.also || [])]) add(w.cycle, w.firm || "Morgan", w.date, x.url, `${x.label} (scan)`, "The Sun-Herald");
+    }
   }
   return out;
 })();

@@ -54,7 +54,8 @@ for (const [cycle, rows] of Object.entries(D.cyclePolls)) {
 for (const w of E.waves) {
   const p = D.cyclePolls[w.cycle].find((r) => r.sourceId === `early-gallup:${w.id}`);
   assert(p, `${w.id}: filed with its evidence identity`);
-  assert.equal(p.tpp_alp, Math.round(impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p) * 10) / 10, `${w.id}: implied opening-era 2PP`);
+  const undIn = w.raw?.und != null && w.raw.alp === w.alp && w.raw.lnp === w.lnp ? w.raw.und : 0;
+  assert.equal(p.tpp_alp, Math.round(impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p) / (1 - undIn / 100) * 10) / 10, `${w.id}: implied opening-era 2PP, any undecided left in the shares taken out`);
   if (w.raw?.und != null) assert.equal(p.undBasis, "raw", `${w.id}: raw undecided never masquerades as a residual of allocated primaries`);
 }
 for (const [cycle, sourceId] of [["1943", "Mackerras_Julia2010_ch26.pdf"], ["1946", "26357517"], ["1949", "230739836"], ["1951", "50096714"], ["1954", "27211202"], ["1955", "266354012"], ["1969", "107897499"]]) {

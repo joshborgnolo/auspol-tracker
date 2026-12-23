@@ -44,8 +44,8 @@ for (const t of M.terms) {
     const u = undInBase(p, decl, R.get(p));
     if (u != null && decl == null) got.push(`${p.firm} ${p.date} ${u}`);
   }
-  assert.deepEqual(got, ["Morgan 1951-03-15 6", "Morgan 1954-05-23 5", "Morgan 1969-10-05 5", "Spectrum 1983-02-07 17", "Spectrum 1983-02-10 15", "AGB McNair 1990-02-17 11"],
-    "the lines rebase the six polls whose undecided sit in their printed figures, as the dots do");
+  assert.deepEqual(got, ["Morgan 1951-03-15 6", "Morgan 1954-05-23 5", "Morgan 1960-02-15 13", "Morgan 1969-10-05 5", "Spectrum 1983-02-07 17", "Spectrum 1983-02-10 15", "AGB McNair 1990-02-17 11"],
+    "the lines rebase the seven polls whose undecided sit in their printed figures, as the dots do");
   const mar51 = M.terms.find((t) => t.year === 1949).series.oth.find((r) => Math.abs(r[0] - 1951.21) < 0.02);
   assert.ok(mar51 && mar51[1] < 4, "March 1951's others no longer carry the 6% undecided of Gallup's raw table");
 }

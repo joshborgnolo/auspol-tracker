@@ -1,0 +1,1490 @@
+{
+ "_note": "The Gallup Poll's federal voting reports in The Sun-Herald, October 1958 to July 1973, read by eye from Google News Archive's scans on 23 December 2026. reports: the page each figure was read from, with its link (the scans are not copied here: they are the newspaper's). polls: printed = the shares as the paper printed them, with non-answers divided or left out; asked = the answers before that, with the undecided share; add = a poll the site had no row for; swap = a row whose upstream source had Labor and the Coalition the wrong way round; was = the row's date before; month = only the month is known. Put on data/polls.json by .build/bootstrap-gallup-sun-herald-1958-73.mjs; the links reach each poll's details through gen-data.",
+ "reports": {
+  "1958-10-19": {
+   "page": 1,
+   "headline": "D.L.P. vital to Menzies",
+   "url": "https://news.google.com/newspapers?id=-H9WAAAAIBAJ&sjid=4eQDAAAAIBAJ&pg=800,4434778",
+   "label": "The Sun-Herald, 19 October 1958, page 1"
+  },
+  "1958-11-09": {
+   "page": 1,
+   "headline": "Gallup poll says Menzies likely to win",
+   "url": "https://news.google.com/newspapers?id=6XdWAAAAIBAJ&sjid=9uQDAAAAIBAJ&pg=640,6255782",
+   "label": "The Sun-Herald, 9 November 1958, page 1"
+  },
+  "1961-10-22": {
+   "page": 3,
+   "headline": "Menzies picks up",
+   "url": "https://news.google.com/newspapers?id=cHxWAAAAIBAJ&sjid=8uUDAAAAIBAJ&pg=672,5129454",
+   "label": "The Sun-Herald, 22 October 1961, page 3"
+  },
+  "1961-11-26": {
+   "page": 3,
+   "headline": "Liberals still in lead",
+   "url": "https://news.google.com/newspapers?id=1oVWAAAAIBAJ&sjid=RuYDAAAAIBAJ&pg=672,1344348",
+   "label": "The Sun-Herald, 26 November 1961, page 3"
+  },
+  "1962-03-11": {
+   "page": 3,
+   "headline": "Holding ground",
+   "url": "https://news.google.com/newspapers?id=p_hjAAAAIBAJ&sjid=8-UDAAAAIBAJ&pg=736,2561999",
+   "label": "The Sun-Herald, 11 March 1962, page 3"
+  },
+  "1962-09-09": {
+   "page": 7,
+   "headline": "Labour gains",
+   "url": "https://news.google.com/newspapers?id=cNBYAAAAIBAJ&sjid=EeYDAAAAIBAJ&pg=448,2677116",
+   "label": "The Sun-Herald, 9 September 1962, page 7"
+  },
+  "1963-05-12": {
+   "page": 3,
+   "headline": "Poll says Govt. gaining ground",
+   "url": "https://news.google.com/newspapers?id=ETBWAAAAIBAJ&sjid=UOYDAAAAIBAJ&pg=576,3038452",
+   "label": "The Sun-Herald, 12 May 1963, page 3"
+  },
+  "1963-07-21": {
+   "page": 3,
+   "headline": "Vote drift to Federal Govt.",
+   "url": "https://news.google.com/newspapers?id=w3tWAAAAIBAJ&sjid=MeYDAAAAIBAJ&pg=352,5530814",
+   "label": "The Sun-Herald, 21 July 1963, page 3"
+  },
+  "1963-09-08": {
+   "page": 5,
+   "headline": "Voters ignore last Budget",
+   "url": "https://news.google.com/newspapers?id=hqApAAAAIBAJ&sjid=VuYDAAAAIBAJ&pg=512,2841408",
+   "label": "The Sun-Herald, 8 September 1963, page 5"
+  },
+  "1963-10-27": {
+   "page": 1,
+   "headline": "Parties now 'level'",
+   "url": "https://news.google.com/newspapers?id=0INWAAAAIBAJ&sjid=wuUDAAAAIBAJ&pg=320,8250058",
+   "label": "The Sun-Herald, 27 October 1963, page 1",
+   "also": [
+    {
+     "page": 4,
+     "url": "https://news.google.com/newspapers?id=0INWAAAAIBAJ&sjid=wuUDAAAAIBAJ&pg=320,8267786",
+     "label": "The Sun-Herald, 27 October 1963, page 4"
+    }
+   ]
+  },
+  "1963-11-17": {
+   "page": 1,
+   "headline": "Back to Libs",
+   "url": "https://news.google.com/newspapers?id=oIVWAAAAIBAJ&sjid=B-YDAAAAIBAJ&pg=384,5582894",
+   "label": "The Sun-Herald, 17 November 1963, page 1",
+   "also": [
+    {
+     "page": 4,
+     "url": "https://news.google.com/newspapers?id=oIVWAAAAIBAJ&sjid=B-YDAAAAIBAJ&pg=384,5599886",
+     "label": "The Sun-Herald, 17 November 1963, page 4"
+    }
+   ]
+  },
+  "1966-11-20": {
+   "page": 2,
+   "headline": "Gallup Poll favours Govt.",
+   "url": "https://news.google.com/newspapers?id=XoFWAAAAIBAJ&sjid=UeYDAAAAIBAJ&pg=448,6190036",
+   "label": "The Sun-Herald, 20 November 1966, page 2"
+  },
+  "1968-03-31": {
+   "page": 9,
+   "headline": "Fed. Govt. has more support, poll finds",
+   "url": "https://news.google.com/newspapers?id=evlXAAAAIBAJ&sjid=uOcDAAAAIBAJ&pg=288,10013497",
+   "label": "The Sun-Herald, 31 March 1968, page 9"
+  },
+  "1969-05-25": {
+   "page": 2,
+   "headline": "Govt. holds place, poll finds",
+   "url": "https://news.google.com/newspapers?id=HP9jAAAAIBAJ&sjid=9-YDAAAAIBAJ&pg=480,8300392",
+   "label": "The Sun-Herald, 25 May 1969, page 2"
+  },
+  "1970-09-06": {
+   "page": 5,
+   "headline": "Poll finds",
+   "url": "https://news.google.com/newspapers?id=moRWAAAAIBAJ&sjid=suUDAAAAIBAJ&pg=768,1521172",
+   "label": "The Sun-Herald, 6 September 1970, page 5"
+  },
+  "1971-04-25": {
+   "page": 5,
+   "headline": "Election today? Libs would win – Gallup",
+   "url": "https://news.google.com/newspapers?id=9fljAAAAIBAJ&sjid=ceUDAAAAIBAJ&pg=864,8617364",
+   "label": "The Sun-Herald, 25 April 1971, page 5"
+  },
+  "1971-06-27": {
+   "page": 3,
+   "headline": "Libs hold support in poll",
+   "url": "https://news.google.com/newspapers?id=RvljAAAAIBAJ&sjid=I-UDAAAAIBAJ&pg=768,9169654",
+   "label": "The Sun-Herald, 27 June 1971, page 3"
+  },
+  "1971-08-29": {
+   "page": 3,
+   "headline": "Gallup Polls",
+   "url": "https://news.google.com/newspapers?id=AAlFAAAAIBAJ&sjid=fuUDAAAAIBAJ&pg=768,10378666",
+   "label": "The Sun-Herald, 29 August 1971, page 3"
+  },
+  "1971-09-26": {
+   "page": 5,
+   "headline": "Poll shows",
+   "url": "https://news.google.com/newspapers?id=IQRkAAAAIBAJ&sjid=KuUDAAAAIBAJ&pg=864,9425056",
+   "label": "The Sun-Herald, 26 September 1971, page 5"
+  },
+  "1971-11-28": {
+   "page": 3,
+   "headline": "Changed few votes",
+   "url": "https://news.google.com/newspapers?id=cvdjAAAAIBAJ&sjid=-eQDAAAAIBAJ&pg=576,9950886",
+   "label": "The Sun-Herald, 28 November 1971, page 3"
+  },
+  "1972-02-27": {
+   "page": 1,
+   "headline": "Gallup Poll shock to Govt.",
+   "url": "https://news.google.com/newspapers?id=bwpiAAAAIBAJ&sjid=YOUDAAAAIBAJ&pg=640,8854064",
+   "label": "The Sun-Herald, 27 February 1972, page 1",
+   "also": [
+    {
+     "page": 3,
+     "url": "https://news.google.com/newspapers?id=bwpiAAAAIBAJ&sjid=YOUDAAAAIBAJ&pg=640,8859550",
+     "label": "The Sun-Herald, 27 February 1972, page 3"
+    }
+   ]
+  },
+  "1972-05-07": {
+   "page": 2,
+   "headline": "Latest poll reveals more gains for Labor",
+   "url": "https://news.google.com/newspapers?id=0XlWAAAAIBAJ&sjid=fOUDAAAAIBAJ&pg=544,1226144",
+   "label": "The Sun-Herald, 7 May 1972, page 2"
+  },
+  "1972-07-02": {
+   "page": 4,
+   "headline": "Libs gain strength: latest Gallup Poll",
+   "url": "https://news.google.com/newspapers?id=5gtkAAAAIBAJ&sjid=COUDAAAAIBAJ&pg=320,680196",
+   "label": "The Sun-Herald, 2 July 1972, page 4"
+  },
+  "1972-07-30": {
+   "page": 4,
+   "headline": "More would vote for ALP",
+   "url": "https://news.google.com/newspapers?id=AQxkAAAAIBAJ&sjid=COUDAAAAIBAJ&pg=288,10945868",
+   "label": "The Sun-Herald, 30 July 1972, page 4"
+  },
+  "1972-10-08": {
+   "page": 5,
+   "headline": "Poll claims",
+   "url": "https://news.google.com/newspapers?id=q7IyAAAAIBAJ&sjid=reUDAAAAIBAJ&pg=544,2477048",
+   "label": "The Sun-Herald, 8 October 1972, page 5"
+  },
+  "1972-11-05": {
+   "page": 5,
+   "headline": "Gallup Poll shows a slight majority for ALP",
+   "url": "https://news.google.com/newspapers?id=eCVZAAAAIBAJ&sjid=s-UDAAAAIBAJ&pg=480,1383593",
+   "label": "The Sun-Herald, 5 November 1972, page 5",
+   "also": [
+    {
+     "page": 1,
+     "url": "https://news.google.com/newspapers?id=eCVZAAAAIBAJ&sjid=s-UDAAAAIBAJ&pg=480,1365161",
+     "label": "The Sun-Herald, 5 November 1972, page 1"
+    }
+   ]
+  },
+  "1972-11-26": {
+   "page": 2,
+   "headline": "Small majority for ALP, latest poll shows",
+   "url": "https://news.google.com/newspapers?id=jSVZAAAAIBAJ&sjid=s-UDAAAAIBAJ&pg=480,10363918",
+   "label": "The Sun-Herald, 26 November 1972, page 2",
+   "also": [
+    {
+     "page": 1,
+     "url": "https://news.google.com/newspapers?id=jSVZAAAAIBAJ&sjid=s-UDAAAAIBAJ&pg=480,10357819",
+     "label": "The Sun-Herald, 26 November 1972, page 1"
+    }
+   ]
+  },
+  "1973-02-18": {
+   "page": 2,
+   "headline": "By Labor in Gallup Poll",
+   "url": "https://news.google.com/newspapers?id=-LIpAAAAIBAJ&sjid=W-UDAAAAIBAJ&pg=512,6155352",
+   "label": "The Sun-Herald, 18 February 1973, page 2"
+  },
+  "1973-04-01": {
+   "page": 3,
+   "headline": "For Labor today",
+   "url": "https://news.google.com/newspapers?id=Wp8pAAAAIBAJ&sjid=HeUDAAAAIBAJ&pg=768,10276714",
+   "label": "The Sun-Herald, 1 April 1973, page 3"
+  },
+  "1973-07-29": {
+   "page": 2,
+   "headline": "Election-day lead back – poll",
+   "url": "https://news.google.com/newspapers?id=zLIpAAAAIBAJ&sjid=JuUDAAAAIBAJ&pg=288,10241687",
+   "label": "The Sun-Herald, 29 July 1973, page 2"
+  }
+ },
+ "polls": [
+  {
+   "cycle": "1958",
+   "era": "1955",
+   "date": "1958-04-15",
+   "month": 1,
+   "printed": {
+    "lnp": 50,
+    "alp": 43,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1958-10-19"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 38,
+    "dlp": 5,
+    "oth": 1,
+    "und": 13
+   },
+   "undBasis": "raw",
+   "note": "April 1958, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 38, DLP 5, others 1, undecided 13; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1958",
+   "era": "1955",
+   "date": "1958-08-15",
+   "month": 1,
+   "printed": {
+    "lnp": 50,
+    "alp": 40,
+    "dlp": 9,
+    "oth": 1
+   },
+   "reports": [
+    "1958-10-19"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 35,
+    "dlp": 7,
+    "oth": 1,
+    "und": 14
+   },
+   "undBasis": "raw",
+   "note": "August 1958, soon after the Budget, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1958",
+   "era": "1955",
+   "date": "1958-10-15",
+   "was": "1958-09-15",
+   "month": 1,
+   "published": "1958-10-19",
+   "sample": 2000,
+   "printed": {
+    "lnp": 47,
+    "alp": 44,
+    "dlp": 8,
+    "oth": 1
+   },
+   "reports": [
+    "1958-10-19",
+    "1958-11-09"
+   ],
+   "asked": {
+    "lnp": 42,
+    "alp": 39,
+    "dlp": 7,
+    "oth": 1,
+    "und": 11
+   },
+   "undBasis": "raw",
+   "note": "Taken in the fortnight before 19 October 1958 among nearly 2,000 people. That report calls it the October poll; later tables call it September. As answered: Liberal-Country 42, Labor 39, DLP 7, others 1, undecided 11; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1958",
+   "era": "1955",
+   "date": "1958-11-02",
+   "start": "1958-11-01",
+   "add": 1,
+   "published": "1958-11-09",
+   "printed": {
+    "lnp": 46,
+    "alp": 44,
+    "dlp": 9,
+    "oth": 1
+   },
+   "reports": [
+    "1958-11-09",
+    "1961-11-26"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 1,
+    "und": 9
+   },
+   "undBasis": "raw",
+   "note": "Taken over the weekend of 1–2 November 1958, three weeks before the election. As answered: Liberal-Country 43, Labor 40, DLP 7, others 1, undecided 9; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1960-02-15",
+   "month": 1,
+   "add": 1,
+   "printed": {
+    "lnp": 43,
+    "alp": 40,
+    "dlp": 3,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 40,
+    "dlp": 3,
+    "oth": 1,
+    "und": 13
+   },
+   "undBasis": "raw",
+   "note": "February 1960, from the table in The Sun-Herald of 22 October 1961, which gives this poll only with its 13% undecided left in. The two-party figure is read from the shares with the undecided taken out."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1960-06-15",
+   "month": 1,
+   "printed": {
+    "lnp": 46,
+    "alp": 48,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 39,
+    "alp": 41,
+    "dlp": 4,
+    "oth": 1,
+    "und": 15
+   },
+   "undBasis": "raw",
+   "note": "June 1960; the answers are from the table in The Sun-Herald of 22 October 1961. As answered: Liberal-Country 39, Labor 41, DLP 4, others 1, undecided 15; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1960-12-15",
+   "month": 1,
+   "printed": {
+    "lnp": 44,
+    "alp": 49,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 39,
+    "alp": 44,
+    "dlp": 5,
+    "oth": 1,
+    "und": 11
+   },
+   "undBasis": "raw",
+   "note": "December 1960; the answers are from the table in The Sun-Herald of 22 October 1961. As answered: Liberal-Country 39, Labor 44, DLP 5, others 1, undecided 11; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1961-06-15",
+   "month": 1,
+   "printed": {
+    "lnp": 45,
+    "alp": 49,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 40,
+    "alp": 43,
+    "dlp": 4,
+    "oth": 1,
+    "und": 12
+   },
+   "undBasis": "raw",
+   "note": "June 1961; the answers are from the table in The Sun-Herald of 22 October 1961. As answered: Liberal-Country 40, Labor 43, DLP 4, others 1, undecided 12; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1961-08-15",
+   "month": 1,
+   "printed": {
+    "lnp": 51,
+    "alp": 44,
+    "dlp": 4,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 44,
+    "alp": 38,
+    "dlp": 3,
+    "oth": 1,
+    "und": 14
+   },
+   "undBasis": "raw",
+   "note": "August 1961, just before the Budget; the answers are from the table in The Sun-Herald of 22 October 1961. As answered: Liberal-Country 44, Labor 38, DLP 3, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1961-10-15",
+   "month": 1,
+   "published": "1961-10-22",
+   "printed": {
+    "lnp": 48,
+    "alp": 46,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1961-10-22"
+   ],
+   "asked": {
+    "lnp": 42,
+    "alp": 40,
+    "dlp": 4,
+    "oth": 1,
+    "und": 13
+   },
+   "undBasis": "raw",
+   "note": "October 1961. As answered: Liberal-Country 42, Labor 40, DLP 4, others 1, undecided 13; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1961",
+   "era": "1958",
+   "date": "1961-11-12",
+   "add": 1,
+   "published": "1961-11-26",
+   "sample": 1700,
+   "printed": {
+    "lnp": 48,
+    "alp": 45,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1961-11-26"
+   ],
+   "asked": {
+    "lnp": 42,
+    "alp": 40,
+    "dlp": 5,
+    "oth": 1,
+    "und": 12
+   },
+   "undBasis": "raw",
+   "note": "Taken two weeks before 26 November 1961, after the DLP’s policy speech and before the Liberal and Labor ones; 1,700 people. The day is counted back from the report. As answered: Liberal-Country 42, Labor 40, DLP 5, others 1, undecided 12; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1962-02-15",
+   "month": 1,
+   "published": "1962-03-11",
+   "sample": 1600,
+   "printed": {
+    "lnp": 44,
+    "alp": 52,
+    "dlp": 4,
+    "oth": 0
+   },
+   "reports": [
+    "1962-03-11"
+   ],
+   "asked": {
+    "lnp": 41,
+    "alp": 48,
+    "dlp": 3,
+    "oth": 0,
+    "und": 8
+   },
+   "undBasis": "raw",
+   "note": "February 1962, the first poll after the 1961 election. As answered: Liberal-Country 41, Labor 48, DLP 3, others 0, undecided 8; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1962-06-15",
+   "month": 1,
+   "printed": {
+    "lnp": 43,
+    "alp": 51,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1962-09-09"
+   ],
+   "asked": {
+    "lnp": 39,
+    "alp": 47,
+    "dlp": 4,
+    "oth": 1,
+    "und": 9
+   },
+   "undBasis": "raw",
+   "note": "June 1962; the answers are from the table in The Sun-Herald of 9 September 1962. As answered: Liberal-Country 39, Labor 47, DLP 4, others 1, undecided 9; Gallup gave the undecided to the party each said they voted for last time. The paper printed Liberal-Country 43, Labor 51, DLP 5, others 1; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1962-08-15",
+   "month": 1,
+   "published": "1962-09-09",
+   "sample": 2000,
+   "printed": {
+    "lnp": 42,
+    "alp": 52,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1962-09-09"
+   ],
+   "asked": {
+    "lnp": 38,
+    "alp": 47,
+    "dlp": 4,
+    "oth": 1,
+    "und": 10
+   },
+   "undBasis": "raw",
+   "note": "Taken while Parliament was debating the August 1962 Budget; more than 2,000 people. As answered: Liberal-Country 38, Labor 47, DLP 4, others 1, undecided 10; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1962-11-15",
+   "month": 1,
+   "printed": {
+    "lnp": 44,
+    "alp": 50,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1963-05-12",
+    "1963-11-17"
+   ],
+   "note": "Listed as November 1962 in The Sun-Herald of 12 May 1963, and as October in its table of 17 November 1963."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-03-15",
+   "month": 1,
+   "printed": {
+    "lnp": 45,
+    "alp": 49,
+    "dlp": 5,
+    "oth": 1
+   },
+   "reports": [
+    "1963-05-12",
+    "1963-07-21"
+   ],
+   "asked": {
+    "lnp": 40,
+    "alp": 45,
+    "dlp": 4,
+    "oth": 1,
+    "und": 10
+   },
+   "undBasis": "raw",
+   "note": "The Sun-Herald prints these shares as the February 1963 poll and lists no March poll. As answered: Liberal-Country 40, Labor 45, DLP 4, others 1, undecided 10; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-04-15",
+   "month": 1,
+   "published": "1963-05-12",
+   "sample": 1900,
+   "printed": {
+    "lnp": 46,
+    "alp": 47,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1963-05-12"
+   ],
+   "asked": {
+    "lnp": 42,
+    "alp": 42,
+    "dlp": 5,
+    "oth": 1,
+    "und": 10
+   },
+   "undBasis": "raw",
+   "note": "April 1963; nearly 1,900 people in all six states. As answered: Liberal-Country 42, Labor 42, DLP 5, others 1, undecided 10; Gallup gave the undecided to the party each said they voted for last time. The paper printed Liberal-Country 46, Labor 47, DLP 6, others 1; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-06-15",
+   "month": 1,
+   "published": "1963-07-21",
+   "printed": {
+    "lnp": 47,
+    "alp": 46,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1963-07-21",
+    "1963-09-08"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 42,
+    "dlp": 5,
+    "oth": 1,
+    "und": 9
+   },
+   "undBasis": "raw",
+   "note": "June 1963, the first poll since the 1961 election to put the Coalition ahead. As answered: Liberal-Country 43, Labor 42, DLP 5, others 1, undecided 9; Gallup gave the undecided to the party each said they voted for last time."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-08-15",
+   "month": 1,
+   "published": "1963-09-08",
+   "printed": {
+    "lnp": 47,
+    "alp": 46,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1963-09-08"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 42,
+    "dlp": 4,
+    "oth": 1,
+    "und": 10
+   },
+   "undBasis": "raw",
+   "note": "Taken after the August 1963 Budget, in the fortnight before the report. As answered: Liberal-Country 43, Labor 42, DLP 4, others 1, undecided 10; Gallup gave the undecided to the party each said they voted for last time. The paper printed Liberal-Country 47, Labor 46, DLP 6, others 1; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-10-15",
+   "month": 1,
+   "published": "1963-10-27",
+   "printed": {
+    "lnp": 43,
+    "alp": 50,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1963-10-27",
+    "1963-11-17"
+   ],
+   "note": "Interviewing was almost finished on 15 October 1963, when the election was called."
+  },
+  {
+   "cycle": "1963",
+   "era": "1961",
+   "date": "1963-11-10",
+   "start": "1963-11-09",
+   "add": 1,
+   "published": "1963-11-17",
+   "printed": {
+    "lnp": 45,
+    "alp": 47,
+    "dlp": 7,
+    "oth": 1
+   },
+   "reports": [
+    "1963-11-17"
+   ],
+   "asked": {
+    "lnp": 43,
+    "alp": 45,
+    "dlp": 7,
+    "oth": 1,
+    "und": 4
+   },
+   "undBasis": "raw",
+   "note": "Taken over the weekend of 9–10 November 1963, before Menzies’ policy speech; the first national Gallup Poll on voting to give everyone a ballot paper. As marked: Liberal-Country 43, Labor 45, DLP 7, others 1, undecided 4."
+  },
+  {
+   "cycle": "1966",
+   "era": "1963",
+   "date": "1966-02-15",
+   "month": 1,
+   "printed": {
+    "lnp": 54,
+    "alp": 39,
+    "dlp": 6,
+    "oth": 1
+   },
+   "reports": [
+    "1966-11-20"
+   ],
+   "note": "February 1966. The paper printed Liberal-Country 54, Labor 39, DLP 6, others 1; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1966",
+   "era": "1963",
+   "date": "1966-04-15",
+   "month": 1,
+   "printed": {
+    "lnp": 52,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 1
+   },
+   "reports": [
+    "1966-11-20"
+   ],
+   "note": "April 1966, also in the table in The Sun-Herald of 20 November 1966."
+  },
+  {
+   "cycle": "1966",
+   "era": "1963",
+   "date": "1966-07-15",
+   "month": 1,
+   "add": 1,
+   "printed": {
+    "lnp": 51,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1966-11-20"
+   ],
+   "note": "July 1966, from the table in The Sun-Herald of 20 November 1966."
+  },
+  {
+   "cycle": "1966",
+   "era": "1963",
+   "date": "1966-09-15",
+   "month": 1,
+   "printed": {
+    "lnp": 51,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1966-11-20"
+   ],
+   "note": "September 1966. The paper printed Liberal-Country 51, Labor 40, DLP 7, others 2; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1966",
+   "era": "1963",
+   "date": "1966-11-12",
+   "add": 1,
+   "published": "1966-11-20",
+   "sample": 2000,
+   "printed": {
+    "lnp": 51,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1966-11-20"
+   ],
+   "asked": {
+    "lnp": 49,
+    "alp": 37,
+    "dlp": 6,
+    "oth": 2,
+    "und": 6
+   },
+   "undBasis": "decided",
+   "und": 6,
+   "note": "Dated 12 November 1966 in The Sun-Herald’s table; more than 2,000 people in all six states. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1969",
+   "era": "1966",
+   "date": "1968-02-15",
+   "month": 1,
+   "published": "1968-03-31",
+   "sample": 2000,
+   "printed": {
+    "lnp": 53,
+    "alp": 39,
+    "dlp": 7,
+    "oth": 1
+   },
+   "reports": [
+    "1968-03-31"
+   ],
+   "asked": {
+    "lnp": 50,
+    "alp": 37,
+    "dlp": 7,
+    "oth": 1,
+    "und": 5
+   },
+   "undBasis": "decided",
+   "und": 5,
+   "note": "February 1968, the first after Gorton became prime minister. 5% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1969",
+   "era": "1966",
+   "date": "1968-08-15",
+   "month": 1,
+   "printed": {
+    "lnp": 50,
+    "alp": 41,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1969-05-25"
+   ],
+   "note": "August 1968, also in the table in The Sun-Herald of 25 May 1969."
+  },
+  {
+   "cycle": "1969",
+   "era": "1966",
+   "date": "1968-10-15",
+   "month": 1,
+   "printed": {
+    "lnp": 48,
+    "alp": 43,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1969-05-25"
+   ],
+   "asked": {
+    "lnp": 47,
+    "alp": 41,
+    "dlp": 7,
+    "oth": 2,
+    "und": 3
+   },
+   "undBasis": "decided",
+   "und": 3,
+   "note": "October 1968. 3% did not mark a ballot; the party shares already total 100 without them. The paper printed Liberal-Country 48, Labor 43, DLP 7, others 2; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1969",
+   "era": "1966",
+   "date": "1969-02-15",
+   "month": 1,
+   "printed": {
+    "lnp": 51,
+    "alp": 39,
+    "dlp": 8,
+    "oth": 2
+   },
+   "reports": [
+    "1969-05-25"
+   ],
+   "asked": {
+    "lnp": 48,
+    "alp": 37,
+    "dlp": 7,
+    "oth": 2,
+    "und": 6
+   },
+   "undBasis": "decided",
+   "und": 6,
+   "note": "February 1969, also in the table in The Sun-Herald of 25 May 1969. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1969",
+   "era": "1966",
+   "date": "1969-04-15",
+   "month": 1,
+   "published": "1969-05-25",
+   "sample": 2192,
+   "printed": {
+    "lnp": 51,
+    "alp": 40,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1969-05-25"
+   ],
+   "asked": {
+    "lnp": 49,
+    "alp": 38,
+    "dlp": 7,
+    "oth": 2,
+    "und": 4
+   },
+   "undBasis": "decided",
+   "und": 4,
+   "note": "April 1969. 4% did not mark a ballot; the party shares already total 100 without them. The paper printed Liberal-Country 51, Labor 40, DLP 7, others 2; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1970-04-15",
+   "month": 1,
+   "add": 1,
+   "printed": {
+    "lnp": 48,
+    "alp": 44,
+    "dlp": 5,
+    "oth": 3
+   },
+   "reports": [
+    "1970-09-06"
+   ],
+   "note": "April 1970, from the table in The Sun-Herald of 6 September 1970."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1970-06-15",
+   "month": 1,
+   "printed": {
+    "lnp": 47,
+    "alp": 45,
+    "dlp": 6,
+    "oth": 2
+   },
+   "reports": [
+    "1970-09-06"
+   ],
+   "note": "June 1970, also in the table in The Sun-Herald of 6 September 1970."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1970-08-15",
+   "was": "1970-08-31",
+   "month": 1,
+   "published": "1970-09-06",
+   "sample": 2100,
+   "printed": {
+    "lnp": 44,
+    "alp": 47,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1970-09-06"
+   ],
+   "asked": {
+    "lnp": 42,
+    "alp": 44,
+    "dlp": 7,
+    "oth": 2,
+    "und": 5
+   },
+   "undBasis": "decided",
+   "und": 5,
+   "note": "August 1970, before the Budget; 2,100 electors. 5% did not mark a ballot; the party shares already total 100 without them. The paper printed Liberal-Country 44, Labor 47, DLP 7, others 2; the shares here are from Morgan’s later series, which treats the undecided a little differently."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-03-07",
+   "was": "1971-03-10",
+   "start": "1971-03-06",
+   "printed": {
+    "lnp": 43,
+    "alp": 44,
+    "dlp": 10,
+    "oth": 3
+   },
+   "reports": [
+    "1971-08-29",
+    "1971-06-27"
+   ],
+   "note": "Taken over the weekend of 6–7 March 1971, just before McMahon replaced Gorton as prime minister."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-03-14",
+   "was": "1971-03-20",
+   "start": "1971-03-13",
+   "printed": {
+    "lnp": 47,
+    "alp": 43,
+    "dlp": 6,
+    "oth": 4
+   },
+   "reports": [
+    "1971-08-29",
+    "1971-06-27"
+   ],
+   "note": "Taken over the weekend of 13–14 March 1971, just after McMahon became prime minister."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-04-15",
+   "month": 1,
+   "add": 1,
+   "published": "1971-04-25",
+   "printed": {
+    "lnp": 45,
+    "alp": 44,
+    "dlp": 8,
+    "oth": 3
+   },
+   "reports": [
+    "1971-04-25",
+    "1971-08-29"
+   ],
+   "note": "Early April 1971, about four weeks after McMahon became prime minister. The shares are of those who marked a ballot."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-06-15",
+   "month": 1,
+   "published": "1971-06-27",
+   "sample": 1760,
+   "printed": {
+    "lnp": 45,
+    "alp": 44,
+    "dlp": 8,
+    "oth": 3
+   },
+   "reports": [
+    "1971-06-27"
+   ],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "June 1971; 1,760 electors. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-08-08",
+   "was": "1971-08-10",
+   "start": "1971-08-07",
+   "published": "1971-08-29",
+   "sample": 754,
+   "printed": {
+    "lnp": 46,
+    "alp": 41,
+    "dlp": 8,
+    "oth": 5
+   },
+   "reports": [
+    "1971-08-29"
+   ],
+   "note": "754 electors, 7–8 August 1971. Gallup reported this weekend and the next as two polls."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-08-15",
+   "was": "1971-08-20",
+   "start": "1971-08-14",
+   "published": "1971-08-29",
+   "sample": 1102,
+   "printed": {
+    "lnp": 42,
+    "alp": 45,
+    "dlp": 10,
+    "oth": 3
+   },
+   "reports": [
+    "1971-08-29"
+   ],
+   "note": "1,102 electors, 14–15 August 1971. Gallup reported this weekend and the one before as two polls."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-09-11",
+   "was": "1971-09-15",
+   "start": "1971-09-04",
+   "published": "1971-09-26",
+   "sample": 2062,
+   "printed": {
+    "lnp": 45,
+    "alp": 46,
+    "dlp": 7,
+    "oth": 2
+   },
+   "reports": [
+    "1971-09-26"
+   ],
+   "undBasis": "decided",
+   "und": 8,
+   "note": "2,062 electors, 4–11 September 1971; 1,903 of them marked a ballot. 8% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1971-11-13",
+   "was": "1971-11-15",
+   "published": "1971-11-28",
+   "sample": 1856,
+   "printed": {
+    "lnp": 45,
+    "alp": 45,
+    "dlp": 7,
+    "oth": 3
+   },
+   "reports": [
+    "1971-11-28"
+   ],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "Interviewing finished on 13 November 1971. The sample is the 1,856 electors who gave a voting intention. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-02-12",
+   "was": "1972-02-15",
+   "published": "1972-02-27",
+   "sample": 1671,
+   "printed": {
+    "lnp": 40,
+    "alp": 49,
+    "dlp": 7,
+    "oth": 4
+   },
+   "reports": [
+    "1972-02-27"
+   ],
+   "undBasis": "decided",
+   "und": 8,
+   "note": "Interviewing finished on 12 February 1972. The sample is the 1,671 electors who gave a voting intention. 8% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-04-08",
+   "was": "1972-04-10",
+   "published": "1972-05-07",
+   "sample": 1796,
+   "printed": {
+    "lnp": 37,
+    "alp": 50,
+    "dlp": 7,
+    "oth": 6
+   },
+   "reports": [
+    "1972-05-07"
+   ],
+   "undBasis": "decided",
+   "und": 7,
+   "note": "Interviewing finished on 8 April 1972, a few days before the mini-budget. The sample is the 1,796 electors who gave a voting intention. 7% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-04-29",
+   "was": "1972-04-20",
+   "printed": {
+    "lnp": 40,
+    "alp": 48,
+    "dlp": 7,
+    "oth": 5
+   },
+   "reports": [
+    "1972-07-02"
+   ],
+   "note": "Interviewing finished on 29 April 1972, after the mini-budget."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-06-10",
+   "was": "1972-06-15",
+   "published": "1972-07-02",
+   "sample": 1816,
+   "printed": {
+    "lnp": 42,
+    "alp": 46,
+    "dlp": 7,
+    "oth": 5
+   },
+   "reports": [
+    "1972-07-02"
+   ],
+   "undBasis": "decided",
+   "und": 5,
+   "note": "Interviewing finished on 10 June 1972. The sample is the 1,816 electors who gave a voting intention. 5% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-07-09",
+   "was": "1972-07-15",
+   "start": "1972-07-01",
+   "swap": 1,
+   "published": "1972-07-30",
+   "sample": 2062,
+   "printed": {
+    "lnp": 42,
+    "alp": 47,
+    "dlp": 5,
+    "oth": 6
+   },
+   "reports": [
+    "1972-07-30",
+    "1972-10-08"
+   ],
+   "undBasis": "decided",
+   "und": 5,
+   "note": "2,062 electors, 1–9 July 1972. 5% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-08-26",
+   "was": "1972-08-15",
+   "start": "1972-08-19",
+   "swap": 1,
+   "published": "1972-09-08",
+   "sample": 1885,
+   "printed": {
+    "lnp": 43,
+    "alp": 46,
+    "dlp": 6,
+    "oth": 5
+   },
+   "reports": [
+    "1972-10-08",
+    "1972-11-26"
+   ],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "1,885 electors, 19–26 August 1972, after the Budget, as The Canberra Times of 8 September reported. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-09-15",
+   "month": 1,
+   "swap": 1,
+   "published": "1972-10-08",
+   "printed": {
+    "lnp": 45,
+    "alp": 46,
+    "dlp": 5,
+    "oth": 4
+   },
+   "reports": [
+    "1972-10-08"
+   ],
+   "undBasis": "decided",
+   "und": 5,
+   "note": "Late September 1972. 5% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-10-29",
+   "was": "1972-10-15",
+   "start": "1972-10-21",
+   "published": "1972-11-05",
+   "sample": 1830,
+   "printed": {
+    "lnp": 42,
+    "alp": 47,
+    "dlp": 5,
+    "oth": 6
+   },
+   "reports": [
+    "1972-11-05"
+   ],
+   "undBasis": "decided",
+   "und": 4,
+   "note": "1,830 electors over two weekends, 21–22 and 28–29 October 1972 (counted back from the report). 4% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-11-19",
+   "was": "1972-11-15",
+   "start": "1972-11-11",
+   "published": "1972-11-26",
+   "sample": 2046,
+   "printed": {
+    "lnp": 41,
+    "alp": 49,
+    "dlp": 5,
+    "oth": 5
+   },
+   "reports": [
+    "1972-11-26"
+   ],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "2,046 electors over two weekends, 11–12 and 18–19 November 1972 (counted back from the report). 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1972",
+   "era": "1969",
+   "date": "1972-11-26",
+   "was": "1972-11-25",
+   "start": "1972-11-25",
+   "published": "1972-12-02",
+   "sample": 2836,
+   "url": "https://trove.nla.gov.au/newspaper/article/110623427",
+   "printed": {
+    "lnp": 42,
+    "alp": 50,
+    "dlp": 5,
+    "oth": 3
+   },
+   "reports": [],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "2,836 electors, 25–26 November 1972, the weekend before the election, as The Canberra Times of 2 December reported. 6% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-02-15",
+   "month": 1,
+   "published": "1973-02-18",
+   "sample": 1770,
+   "printed": {
+    "lnp": 40,
+    "alp": 51,
+    "dlp": 4,
+    "oth": 5
+   },
+   "reports": [
+    "1973-02-18"
+   ],
+   "undBasis": "decided",
+   "und": 4,
+   "note": "February 1973; 1,770 electors among 2,073 people aged 16 and over. 4% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-03-08",
+   "published": "1973-04-01",
+   "sample": 1896,
+   "printed": {
+    "lnp": 40,
+    "alp": 53,
+    "dlp": 3,
+    "oth": 4
+   },
+   "reports": [
+    "1973-04-01"
+   ],
+   "undBasis": "decided",
+   "und": 4,
+   "note": "March 1973; 1,896 electors among 2,225 people aged 16 and over. 4% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-04-08",
+   "printed": {
+    "lnp": 38,
+    "alp": 53,
+    "dlp": 4,
+    "oth": 5
+   },
+   "reports": [
+    "1973-07-29"
+   ],
+   "note": "Dated 7 April 1973 in The Sun-Herald’s table of 29 July; others include the Australia Party on 4."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-04-21",
+   "was": "1973-04-22",
+   "start": "1973-04-14",
+   "published": "1973-05-07",
+   "printed": {
+    "lnp": 41,
+    "alp": 48,
+    "dlp": 5,
+    "oth": 6
+   },
+   "reports": [
+    "1973-07-29"
+   ],
+   "undBasis": "decided",
+   "und": 5,
+   "note": "14–21 April 1973; others include the Australia Party on 4. 5% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-05-12",
+   "was": "1973-05-15",
+   "published": "1973-06-04",
+   "sample": 1971,
+   "printed": {
+    "lnp": 44,
+    "alp": 44,
+    "dlp": 4,
+    "oth": 8
+   },
+   "reports": [
+    "1973-07-29"
+   ],
+   "undBasis": "decided",
+   "und": 7,
+   "note": "Interviewing finished on 12 May 1973; 1,971 electors among 2,258 people, as The Canberra Times of 4 June reported. Others include the Australia Party on 6. 7% did not mark a ballot; the party shares already total 100 without them."
+  },
+  {
+   "cycle": "1974",
+   "era": "1972",
+   "date": "1973-06-05",
+   "published": "1973-06-30",
+   "sample": 1822,
+   "printed": {
+    "lnp": 45,
+    "alp": 46,
+    "dlp": 4,
+    "oth": 5
+   },
+   "reports": [
+    "1973-07-29"
+   ],
+   "undBasis": "decided",
+   "und": 6,
+   "note": "Early June 1973; 1,822 electors among 2,045 people aged 16 and over, as The Canberra Times of 30 June reported. Others include the Australia Party on 3. 6% did not mark a ballot; the party shares already total 100 without them."
+  }
+ ],
+ "links": [
+  {
+   "cycle": "1974",
+   "firm": "McNair Anderson",
+   "date": "1973-07-15",
+   "reports": [
+    "1973-07-29"
+   ]
+  }
+ ]
+}

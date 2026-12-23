@@ -27,7 +27,9 @@ const NOTE_EDITS = {
 function pollFor(w, sources) {
   const era = ERA[w.cycle];
   if (!era || !FLOW_ERAS[era]) throw new Error(`${w.id}: no opening-era flow set`);
-  const alp2pp = impliedEraAlp2pp(FLOW_ERAS[era], { alp: w.alp, dlp: w.dlp, oth: w.oth });
+  // shares filed with their undecided still in are read with them taken out, or every undecided voter would count for the Coalition
+  const undIn = w.raw?.und != null && w.raw.alp === w.alp && w.raw.lnp === w.lnp ? w.raw.und : 0;
+  const alp2pp = impliedEraAlp2pp(FLOW_ERAS[era], { alp: w.alp, dlp: w.dlp, oth: w.oth }) / (1 - undIn / 100);
   return {
     firm: w.firm, date: w.date,
     ...(w.dateApprox ? { dateApprox: w.dateApprox } : {}),

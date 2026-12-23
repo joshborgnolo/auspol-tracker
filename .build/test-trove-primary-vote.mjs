@@ -70,7 +70,7 @@ for (const phrase of [
 ]) assert.ok(source.includes(phrase), `ASRB source evidence: ${phrase}`);
 
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
-assert.ok(!polls.cyclePolls["1972"].some((r) => r.date === "1972-11-26"), "scoped ASRB wave never enters the national cycle aggregate");
+assert.ok(!polls.cyclePolls["1972"].some((r) => r.date === "1972-11-26" && r.firm !== "Morgan"), "scoped ASRB wave never enters the national cycle aggregate");
 
 const byArticle = (id) => records.filter((r) => r.article_id === id);
 const one = (id) => {
