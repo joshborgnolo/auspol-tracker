@@ -2734,6 +2734,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     assert.deepEqual(round(aes), { 1990: 58, 1993: 70, 1996: 63, 1998: 44, 2001: 35, 2004: 31, 2007: 40, 2010: 52, 2013: 42, 2016: 40, 2019: 45, 2022: 26 }, "immigration: the Election Study's too-far shares are chart 132's"); n++;
     assert.deepEqual(round(im.policy), { 1996: 63, 1998: 48, 2001: 37, 2004: 35, 2007: 46, 2010: 52, 2013: 41, 2016: 42, 2019: 49, 2022: 30, 2025: 53 }, "immigration: its should-be-reduced shares are chart 133's"); n++;
     ok(im.policy.every((r) => r.key === "aes-reduce") && !im.rows.some((r) => r.key === "aes-reduce"), "immigration: one sample is never counted twice: the policy question stays out of the line");
+    /* the integrated file labels this question's answers agree/disagree; the extractor corrects them, so a re-extract keeps the correction */
+    const inc = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "aes-all", "imginc.json"), "utf8")), fixes = fs.readFileSync(path.join(HERE, "analysis", "aes-all", "extract-all.py"), "utf8");
+    assert.deepEqual(inc.names, ["Increased a lot", "Increased a little", "Remain about the same", "Reduced a little", "Reduced a lot"], "aes-trends: the immigration numbers question carries its own answers"); n++;
+    ok([inc.label, ...inc.names, ...inc.short].every((s) => fixes.includes(JSON.stringify(s))), "aes-trends: and the extractor writes the same ones");
+    { const { aesSeries } = await import("./dawn/aes-lib.mjs"); eq(new Set(aesSeries(inc, "all", 0).lines.map((l) => l.abbr)).size, 5, "aes-trends: on a phone its five answers have five different names"); }
     ok(aes.every((r) => r.key === (+r.label < 2019 ? "aes-paper" : "aes-online")), "immigration: the Election Study's paper-first and online-first waves are separate methods");
     ok(Math.floor(im.trend[0].x) === 1990 && im.sources.aes.startsWith("https://australianelectionstudy.org/"), "immigration: the line starts with the 1990 election, its source named");
     const jsx = fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8");

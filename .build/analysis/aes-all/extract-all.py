@@ -66,6 +66,19 @@ cut["state:Non-NSW/Vic/Qld"] = st.isin(["SA", "WA", "ACT/NT/Tas"]).values
 # 1996 has no state, 1967–79 have no education/housing/working/state: those cuts are empty there, dropped below.
 CUTS = list(cut)
 
+# The file's value labels are wrong for some questions: they repeat a neighbour's.
+# inventory.json stays the record of what the file says; the correction is here.
+# imginc is filed as agree/disagree, but the questionnaire asks "Do you think the
+# number of immigrants allowed into Australia nowadays should be reduced or
+# increased?", and only the answers below give the AES's own increase, same and
+# reduce totals (Trends in Australian Political Opinion 1987-2025, chart 133).
+FIXES = {
+    "imginc": {"label": "Increase or reduce the number of immigrants",
+               "values": {1: "Increased a lot", 2: "Increased a little", 3: "Remain about the same", 4: "Reduced a little", 5: "Reduced a lot"},
+               # the names a phone's chart has room for: cut to 11 letters, both reductions read "Reduced a…"
+               "short": ["Up a lot", "Up a little", "The same", "Cut a little", "Cut a lot"]},
+}
+
 SKIP = {"ID", "aeswave", "weight", "wtcdvdbt"}
 W = df.weight.values.astype(float)
 WAVES = sorted(df.aeswave.unique())
@@ -81,6 +94,8 @@ def wq(v, w, q):
 for name, meta in inv["vars"].items():
     if name in SKIP:
         continue
+    if name in FIXES:
+        meta = {**meta, **FIXES[name]}
     vals = pd.to_numeric(df[name], errors="coerce").values
     labels = {float(k): v for k, v in meta["values"].items() if float(k) > 0}
     valid = vals > 0
@@ -93,6 +108,8 @@ for name, meta in inv["vars"].items():
     if not continuous:
         out["codes"] = [int(c) if c == int(c) else c for c in codes]
         out["names"] = [labels.get(c, "") for c in codes]
+        if "short" in meta:
+            out["short"] = meta["short"]
     for w in WAVES:
         ii = idx[w]
         if not valid[ii].any():
