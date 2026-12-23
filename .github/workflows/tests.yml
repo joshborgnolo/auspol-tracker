@@ -3,13 +3,15 @@
 # email, not a merge gate.
 #
 # `npm test` runs every line of .build/tests.txt, the single home for the suite
-# list, to the end and then lists what failed (run-tests.mjs): the data check,
-# the build, then the tests that read what it built. One of them, deff-backtest,
-# holds the A0 parity gate: the estimator replica must still reproduce the
-# committed headline from the committed data.
+# list, to the end and then lists what failed (run-tests.mjs). Here the areas of
+# that list run side by side: each job checks the data, builds the site, then runs
+# its own areas on what it built. One of the tests, deff-backtest, holds the A0
+# parity gate: the estimator replica must still reproduce the committed headline
+# from the committed data.
 #
-# On a branch: dispatch this workflow there, with `only` set to a few words to
-# run just the matching tests (`issues dawn`). Branches queue apart from main.
+# On a branch: dispatch this workflow there, with `only` set to areas or words from
+# test names to run just those in one job, without a build (`issues map`).
+# Branches queue apart from main.
 #
 # Node comes from .nvmrc, puppeteer-core from package-lock.json — every
 # workflow draws the same runtime, so a GitHub image bump can't fail all
@@ -35,12 +37,12 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Words from test names, to run just those (blank: everything)"
+        description: "Areas, or words from test names, to run just those (blank: everything)"
         default: ""
 
 # Read-only: races no writer and needs no write perms.
 # A new run waits for the one in progress rather than cancelling it: main takes
-# commits minutes apart, a run takes ~20, and cancelling meant no run finished
+# commits minutes apart, a run then took ~20, and cancelling meant no run finished
 # for hours (21 Dec 2026). GitHub keeps only the newest waiting run, so commits
 # in between are skipped but the latest is always tested.
 concurrency:
@@ -52,9 +54,17 @@ permissions:
 
 jobs:
   test:
+    name: ${{ matrix.areas }}
     runs-on: ubuntu-24.04
-    # A full run took 19m57s on 22 Dec 2026; 30 leaves room for the next suites.
-    timeout-minutes: 30
+    # Grouped so each job has about the same work: two to three minutes of tests on
+    # top of two and a half of setup and build. test-run-tests.mjs checks that every
+    # area is here once. Seven jobs, not one an area: the account runs 20 at a time,
+    # and the pollster updaters need some of those.
+    strategy:
+      fail-fast: false
+      matrix:
+        areas: ${{ fromJSON(inputs.only && '["only"]' || '["polls history results models", "issues repo", "groups next", "economy mood", "map old", "front", "pages"]') }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -73,11 +83,14 @@ jobs:
       - name: Install PDF text tooling (poppler)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - name: Validate, build, run every suite
+      - name: Validate, build, run the tests
         # test-map-marital drives headless Chrome; without CHROME it falls back
         # to the Mac app path, and from 2026-11-11 that failed every run there,
         # so no suite after it ran. The image's Chrome, as every workflow uses.
         env:
           CHROME: /usr/bin/google-chrome
           ONLY: ${{ inputs.only }}
-        run: npm test -- $ONLY
+          AREAS: ${{ matrix.areas }}
+        run: |
+          if [ -n "$ONLY" ]; then npm test -- $ONLY; exit; fi
+          npm test -- area:build $(printf 'area:%s ' $AREAS)

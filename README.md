@@ -11,7 +11,7 @@ Plain static files on GitHub Pages: no server, and nothing to install to build i
 | Add or fix a poll | The updaters normally write `data/polls.json`. Edit it by hand only for a poll no updater can reach or a figure that is wrong, following [polls.md](.build/docs/polls.md), then rebuild |
 | Change a live page's look or words | Edit `.build/dawn/`, then `node .build/dawn/build.mjs` (seconds; uses the data from the last full build) |
 | Rebuild everything | `node .build/newtracker/build.mjs` (about 3 minutes: checks the data, works out the averages, writes the live site and `/old/`), then `npm run build:vic` if `/vic/` is affected |
-| Test | `npm test` runs every test and lists what failed at the end. `npm test -- issues map` runs only the tests with those words in their names. Browser tests need `puppeteer-core` and Chrome, so on a machine without them run the `tests` workflow on your branch |
+| Test | `npm test` runs every test and lists what failed at the end. `npm test -- issues map` runs just those areas, and any test with either word in its name; `.build/tests.txt` lists the areas. Browser tests need `puppeteer-core` and Chrome, so on a machine without them run the `tests` workflow on your branch |
 | Publish | Push to `main`. `pages-deploy.yml` publishes it, leaving out evidence files nothing links to (`.build/stage-site.mjs`) |
 
 Never edit a page the build writes: the next build replaces it.
@@ -28,7 +28,7 @@ Never edit a page the build writes: the next build replaces it.
 | `.build/bootstrap-*`, `admit-*`, `assimilate-*`, `backfill-*` | Imports of old polls, nearly all one-offs already run and kept as the record of where the figures came from. The updaters still call `assimilate-essential-vi`, `assimilate-resolve-vi` and a few others |
 | `.build/*-src/` | Saved copies of what the extractors read |
 | `.build/analysis/` | Research behind the models |
-| `.build/test-*.mjs`, `.build/tests.txt` | The tests, and the list `npm test` runs. A new test must be added to the list |
+| `.build/test-*.mjs`, `.build/tests.txt` | The tests, and the list `npm test` runs. A new test must be added to the list, under its area |
 | `data/` | Every dataset (below) and the evidence for old polls (`historical-polls/`, `early-gallup/`, the PDFs) |
 | `archives/`, `provenance/` | Past Newspoll, AC Nielsen, Morgan, Galaxy, AE Forecasts and Trove records: [archives.md](.build/docs/archives.md) |
 | `prediction/`, `atlas/`, `lef-success/` | Pages outside the main build. `prediction/` is written by `.build/refresh-prediction.mjs`; the other two are edited directly |

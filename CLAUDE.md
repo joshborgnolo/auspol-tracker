@@ -15,7 +15,8 @@ the commonest jobs. Read it first.
   reach or a figure that is wrong; follow `.build/docs/polls.md`, then run
   `node .build/newtracker/validate.mjs`.
 - Before looking for a poll's original report, read `.claude/skills/pollster-sources/SKILL.md`.
-- Run `npm test -- <words>` for what you touched. A new test goes in `.build/tests.txt`.
+- Run `npm test -- <words>` for what you touched. A new test goes in `.build/tests.txt`, under
+  its area.
 - `main` publishes itself, and updaters push to it all day: fetch and rebase before each push,
   and never force-push it.
 - Evidence for old polls goes under `data/historical-polls/`. It is public in the repo, and it is

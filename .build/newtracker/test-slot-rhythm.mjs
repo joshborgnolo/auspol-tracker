@@ -9,7 +9,9 @@
      - a third makes it fortnightly outright (14, dated), measured from the
        first gap of the run
      - back to weekly after one skip run stays weekly
-   ~2s per scenario. */
+   Each scenario is a full gen-data run (a minute on GitHub), so the three run
+   at once, a process each. */
+import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,24 +47,31 @@ function rm(pubs) {
   return { c, next: r && iso(r.release), win: r && r.winHalf };
 }
 
-try {
-  let s = rm(["2026-10-26"]);
+const SCENARIOS = { skips() {
+  const s = rm(["2026-10-26"]);
   eq("two skips in a row: weekly, dated, ±1", [s.c.cadence, s.c.loose, s.c.spread], [7, false, 1]);
   eq("…both skips counted", s.c.slotsSkipped, 2);
   eq("…next is the Monday a week on", [s.next, s.win], ["2026-11-02", 0]);
   eq("…no rhythm change claimed", s.c.rhythmFrom, undefined);
-
-  s = rm(["2026-10-26", "2026-11-09"]);
+}, fortnights() {
+  const s = rm(["2026-10-26", "2026-11-09"]);
   eq("three fortnights: every 14 days, dated", [s.c.cadence, s.c.loose], [14, false]);
   eq("…moved from 7, measured from the run's first gap", [s.c.rhythmFrom, s.c.rhythmSince], [7, "2026-09-29"]);
   eq("…next is the Monday a fortnight on", s.next, "2026-11-23");
-
-  s = rm(["2026-10-26", "2026-11-02"]);
+}, back() {
+  const s = rm(["2026-10-26", "2026-11-02"]);
   eq("back to weekly after the skips: weekly, dated", [s.c.cadence, s.c.loose, s.c.spread], [7, false, 1]);
   eq("…next is the Monday a week on", s.next, "2026-11-09");
-} finally {
-  cleanup();
-}
+} };
 
-console.log(fails ? `\n${fails} FAILED` : "\nslot-rhythm expectations held");
+const mine = process.argv[2];
+if (mine) {
+  try { SCENARIOS[mine](); } finally { cleanup(); }
+  process.exit(fails ? 1 : 0);
+}
+const codes = await Promise.all(Object.keys(SCENARIOS).map((name) => new Promise((done) =>
+  spawn(process.execPath, [fileURLToPath(import.meta.url), name], { stdio: "inherit" }).on("close", done))));
+fails = codes.filter((c) => c !== 0).length;
+
+console.log(fails ? `\n${fails} scenario(s) FAILED` : "\nslot-rhythm expectations held");
 process.exit(fails ? 1 : 0);

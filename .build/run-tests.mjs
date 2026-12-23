@@ -6,7 +6,8 @@
    tests, and two sessions adding a test each always conflicted on that line.
 
      npm test                   the whole list
-     npm test -- issues map     only lines containing one of the words */
+     npm test -- issues map     the issues and map areas, and tests with either word in their names
+     npm test -- area:map       the map area alone */
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -16,22 +17,29 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(H
 const LIMIT_MIN = Number(process.env.TEST_LIMIT_MIN) || 8;   // one hung browser must not take the whole run with it
 
 export function parseList(text) {
-  const run = [], skip = [];
+  const run = [], skip = [], areas = [];
   for (const line of text.split("\n")) {
     const [body, ...why] = line.split("#"), words = body.trim().split(/\s+/).filter(Boolean);
     if (!words.length) continue;
+    const head = /^\[([a-z]+)\]$/.exec(words[0]);
+    if (head) { areas.push(head[1]); continue; }
     if (words[0] === "skip") skip.push({ file: words[1], why: why.join("#").trim() });
-    else run.push({ file: words[0], args: words.slice(1), name: words.join(" ") });
+    else run.push({ file: words[0], args: words.slice(1), name: words.join(" "), area: areas.at(-1) || "" });
   }
-  return { run, skip };
+  return { run, skip, areas };
 }
 
+/* a bare word is an area or part of a test's name; area:map is the area and nothing else */
+export const pick = (run, words) => !words.length ? run : run.filter((t) => words.some((w) => w.startsWith("area:") ? t.area === w.slice(5) : t.area === w || t.name.includes(w)));
+
 /* a list that has drifted from the folder: tests in neither part, lines with no file, repeats, skips with no reason */
-export function listProblems({ run, skip }, files) {
+export function listProblems({ run, skip, areas = [] }, files) {
   const listed = new Set([...run, ...skip].map((t) => t.file)), have = new Set(files), names = run.map((t) => t.name);
   return [
     ...files.filter((f) => /(?:^|\/)test-[^/]*\.mjs$/.test(f) && !listed.has(f)).map((f) => `${f} is not in .build/tests.txt: add it, or a "skip" line saying why`),
     ...[...listed].filter((f) => !have.has(f)).map((f) => `.build/tests.txt names ${f}, which doesn't exist`),
+    ...areas.filter((a, i) => areas.indexOf(a) !== i || !run.some((t) => t.area === a)).map((a) => `.build/tests.txt has [${a}] twice, or with nothing under it`),
+    ...(areas.length ? run.filter((t) => !t.area) : []).map((t) => `.build/tests.txt runs ${t.name} above the first [area]`),
     ...names.filter((n, i) => names.indexOf(n) !== i).map((n) => `.build/tests.txt runs ${n} twice`),
     ...skip.filter((t) => !t.why || run.some((r) => r.file === t.file)).map((t) => `.build/tests.txt skips ${t.file} without a reason, or runs it too`),
   ];
@@ -79,7 +87,9 @@ function report(done, planned, stopped) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const listFile = process.env.TEST_LIST || path.join(HERE, "tests.txt"), dir = path.dirname(listFile);
   const list = parseList(fs.readFileSync(listFile, "utf8")), words = process.argv.slice(2);
-  const todo = list.run.filter((t) => !words.length || words.some((w) => t.name.includes(w))), done = [];
+  const todo = pick(list.run, words), done = [];
+  const lost = words.filter((w) => w.startsWith("area:") && !list.areas.includes(w.slice(5)));
+  if (lost.length) { console.error(`tests.txt has no ${lost.join(", ")}; its areas are ${list.areas.join(", ")}`); process.exit(1); }
   if (!todo.length) { console.error(`no test in tests.txt matches ${words.join(" ")}`); process.exit(1); }
   for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { current?.(); report(done, todo.length, "the run was stopped"); process.exit(1); });
   const drift = words.length ? [] : listProblems(list, scripts(dir));
