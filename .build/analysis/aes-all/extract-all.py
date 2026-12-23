@@ -77,6 +77,28 @@ FIXES = {
                "values": {1: "Increased a lot", 2: "Increased a little", 3: "Remain about the same", 4: "Reduced a little", 5: "Reduced a lot"},
                # the names a phone's chart has room for: cut to 11 letters, both reductions read "Reduced a…"
                "short": ["Up a lot", "Up a little", "The same", "Cut a little", "Cut a lot"]},
+    # The next four are checked against the Australian Data Archive's codebook for each wave
+    # (its Dataverse page, Export Metadata, DDI HTML Codebook): the codes, and the means.
+    # 1993 f5, 1996 e11. Filed with the prices-or-environment scale of the question before it.
+    "worenvp5": {"values": {1: "More worried", 2: "Less worried", 3: "About the same"},
+                 "short": ["More", "Less", "The same"]},
+    # 2004 and 2007 f7. Filed with the approve/disapprove scale of f6.
+    "iraqcost": {"values": {1: "Worth it", 2: "Not worth it"}, "short": ["Worth it", "Not worth"]},
+    # 2004 and 2007 f8, "Threat of terrorism against Australia increased". Here the answers are right and
+    # the file's question is wrong: it says f6, approval of Howard's handling of the war, which has four
+    # answers (17, 35, 18 and 30% in 2004) and is not in the file. These figures are f8's: 68, 31 and 1%
+    # (Gibson and McAllister, "Defence, security and the Iraq war", 2007, note 7).
+    "apphiraq": {"label": "Effect of the Iraq war on the terrorist threat to Australia",
+                 "values": {1: "Increased", 2: "Stayed about the same", 3: "Decreased"},
+                 "short": ["Increased", "The same", "Decreased"]},
+    # 2013 e4, 2016 E5: "What do you think is the best way to handle the processing and resettlement of
+    # asylum seekers who come by boat and manage to reach Australian waters?" Filed with the
+    # favour/oppose scale of the same-sex marriage question before it. The 2019 wave has no codebook
+    # to read online; its answers split by vote and group as 2013's do in this order and in no other.
+    "hdlbtrfg": {"label": "Best way of handling asylum seekers who come by boat",
+                 "values": {1: "Process and resettle offshore", 2: "Process offshore but resettle in Australia",
+                            3: "Process and resettle onshore in Australia", 4: "None of these options"},
+                 "short": ["Offshore", "A mix", "Onshore", "None"]},
 }
 
 SKIP = {"ID", "aeswave", "weight", "wtcdvdbt"}
