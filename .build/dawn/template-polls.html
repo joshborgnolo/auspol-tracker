@@ -1148,7 +1148,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
    then Ipsos, then Nine's Resolve); the same firm with a new method is a new entry. On All, each entry carries the
    years it polled and, where it renamed, the name it went by until when.
    `of` is every name string the rows file the series under, spellings included; `was` says the former name and the
-   last month it was used. `brand` marks a brand run by several firms in turn: its name strings are not searched as
+   last month it was used; `printed` the name its poll was printed under (printedAs) and the note where the list holds
+   such polls. `brand` marks a brand run by several firms in turn: its name strings are not searched as
    aliases, since "Newspoll-YouGov" on a Pyxis wave would make a search for YouGov find it. Lineage checked 20 Dec 2026 (task notes in the project's files):
    - Gallup was the newspapers' poll: Roy Morgan ran it to June 1973 and McNair Anderson from July. One brand, so one
      entry, and the firm is always named with it. Which rows are Gallup's goes by date (houseName, poll-heading.mjs).
@@ -1165,7 +1166,7 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
    - Ipsos: the Fairfax Ipsos poll was a telephone poll (2014–19); the 2022 AFR and 2025 Daily Mail polls mixed
      online and telephone interviews; the poll Ipsos publishes itself since the 2025 election is online only. */
 const SERIES=[
-  {name:'Roy Morgan',of:['Morgan','Roy Morgan','Morgan Gallup','Morgan (second series)']},
+  {name:'Roy Morgan',of:['Morgan','Roy Morgan','Morgan Gallup','Morgan (second series)'],printed:['Morgan Gallup Poll','published as Morgan Gallup to April 1992']},
   {name:'Newspoll',of:['Newspoll','Newspoll-YouGov'],brand:true},
   {name:'YouGov Galaxy',of:['Galaxy','YouGov-Galaxy'],was:['Galaxy','December 2017, then owned by YouGov']},
   {name:'YouGov',of:['YouGov']},
@@ -1220,13 +1221,14 @@ function houses(rows){
   rows.forEach(p=>{
     const s=seriesOf(p),e=c.get(s.name)||{s,n:0,years:[],names:new Set(),shown:new Set(),latest:''};
     e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);e.shown.add(houseName(p.h,p.d));(e.by||(e.by=new Set())).add(runBy(p)||'');
+    if(s.printed&&printedAs(p)===s.printed[0])e.printed=s.printed[1];
     const release=String(p.pub||p.d||'').slice(0,10);if(release>e.latest)e.latest=release;c.set(s.name,e)
   });
   return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
     const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
-    const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was,e.s.note||''].filter(Boolean).join('; ');
+    const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
   });
