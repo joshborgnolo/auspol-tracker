@@ -71,6 +71,10 @@
 #ownership .src .own-grn{display:inline-block;vertical-align:1px;margin-right:1px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .own-tile{background:var(--td);color:var(--tdi)}:root:not([data-theme=light]) .own-ramp-l{display:none}:root:not([data-theme=light]) .own-ramp-d{display:flex}}
 :root[data-theme=dark] .own-tile{background:var(--td);color:var(--tdi)}:root[data-theme=dark] .own-ramp-l{display:none}:root[data-theme=dark] .own-ramp-d{display:flex}
+/* the gaps panel's party fills follow the theme too (tri-colour.mjs partyVars) */
+.own-stage{--own-alp:var(--own-alp-l);--own-alp-t:var(--own-alp-lt);--own-lnp:var(--own-lnp-l);--own-lnp-t:var(--own-lnp-lt);--own-onp:var(--own-onp-l);--own-onp-t:var(--own-onp-lt);--own-grn:var(--own-grn-l);--own-grn-t:var(--own-grn-lt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .own-stage{--own-alp:var(--own-alp-d);--own-alp-t:var(--own-alp-dt);--own-lnp:var(--own-lnp-d);--own-lnp-t:var(--own-lnp-dt);--own-onp:var(--own-onp-d);--own-onp-t:var(--own-onp-dt);--own-grn:var(--own-grn-d);--own-grn-t:var(--own-grn-dt)}}
+:root[data-theme=dark] .own-stage{--own-alp:var(--own-alp-d);--own-alp-t:var(--own-alp-dt);--own-lnp:var(--own-lnp-d);--own-lnp-t:var(--own-lnp-dt);--own-onp:var(--own-onp-d);--own-onp-t:var(--own-onp-dt);--own-grn:var(--own-grn-d);--own-grn-t:var(--own-grn-dt)}
 /* the open triangle: over the tiles and key, never past them */
 .own-gap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;background:var(--bg);border-top:4px solid var(--gap-c,var(--rule2));border-radius:4px 4px 0 0;padding:8px 0 0;overflow:auto;overscroll-behavior:contain}
 .own-gap[hidden],.own-gap-i[hidden]{display:none}

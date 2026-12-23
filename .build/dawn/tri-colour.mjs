@@ -1,19 +1,40 @@
-/* The issues tiles' party colours and the spectrum between them.
+/* The issues tiles' party colours, one set for each theme.
 
-   The original triad was searched in OKLab for the largest equal distance between all three pairs, with each
-   colour held to its name (red 18–32°, blue 245–268°, orange 48–66° in OKLCH hue, enough chroma to read
-   as itself) and with white or black text at 4.5:1 or better on it. Equal distance leaves red and
-   orange apart in lightness as well as hue: a dark crimson, a mid blue, a light amber.
-   ΔE OK, normal vision: 0.383 / 0.382 / 0.382; protanopia 0.401 / 0.420 / 0.327; deuteranopia
-   0.331 / 0.365 / 0.397 (Machado 2009, full severity). The site-wide party colours sit 0.31 / 0.10 /
-   0.34 apart, red and orange nearly touching.
+   A tile is the leader's colour mixed in OKLab with the theme's neutral by the lead over the runner-up,
+   full at FULL points, so a tile's distance from the neutral is (lead / FULL) times the distance of that
+   party's full colour from it. Depth means the same lead for every party only if all four full colours
+   sit the same distance from the neutral, and the neutral is a different colour in each theme, so each
+   theme has its own set. The first triad (one set for both themes, #9b0013 / #3e83fc / #fea741) was
+   spaced equally from each other but not from either neutral: at a full lead it sat 0.52 / 0.36 / 0.19
+   from the light neutral and 0.22 / 0.34 / 0.51 from the dark one (ALP / L/NP / ON), so a full Labor lead
+   read weaker in dark mode than an 8-point One Nation lead, and the reverse in light mode.
 
-   A tile is the leader's colour mixed in OKLab with a neutral by the lead over the runner-up, full at
-   FULL points. A blend of all three colours by share would run red into blue as purple and a near tie
-   into grey-brown, neither of which says who leads; this keeps the hue the leader's and lets depth
-   carry the margin, with the figure printed on the tile. */
-export const TRIAD = { alp: "#9b0013", lnp: "#3e83fc", onp: "#fea741", grn: "#137c4b" };
-export const NEUTRAL = { light: "#ebe4dc", dark: "#34314e" };
+   Each set was searched in OKLab: all four colours exactly the same distance from the neutral (to 0.0002),
+   each held to its name in OKLCH hue (red 18–32°, blue 245–268°, orange 48–72°, green 140–170°, with
+   chroma enough to read as itself), maximising the smallest gap between the three main parties in normal
+   vision while keeping protanopia and deuteranopia gaps at least half that (Machado 2009, full severity).
+   The neutrals are near-grey (OKLCH chroma 0.006 light, 0.004 dark); the old dark neutral's navy tint
+   (0.051) had leant every faint tile towards L/NP.
+
+   Something had to give. Equal distance from a light neutral holds every colour to mid lightness, and
+   from a dark one too, so red and orange, near in hue, can no longer differ much in lightness: the
+   ALP–ON gap falls from 0.38 to about 0.2, and under deuteranopia to about 0.08, where the two read
+   mostly by lightness. Each tile prints its leader's name, so nobody depends on hue alone. Allowing the
+   distances to differ by 15% bought almost nothing in light mode. ΔE OK (ALP–L/NP / ALP–ON / L/NP–ON):
+     light, from the neutral 0.318 each: normal 0.351 / 0.190 / 0.311; protanopia 0.226 / 0.093 / 0.299;
+       deuteranopia 0.274 / 0.079 / 0.307. Greens to ALP / L/NP / ON 0.353 / 0.262 / 0.188.
+     dark, from the neutral 0.326 each: normal 0.337 / 0.217 / 0.295; protanopia 0.287 / 0.199 / 0.285;
+       deuteranopia 0.249 / 0.085 / 0.298. Greens 0.378 / 0.219 / 0.207.
+   The site-wide party colours are unchanged: these are the tiles' and the gaps panel's only. A blend of
+   all three colours by share would run red into blue as purple and a near tie into grey-brown, neither of
+   which says who leads; mixing keeps the hue the leader's and lets depth carry the margin, with the
+   figure printed on the tile. */
+export const TRIAD = {
+  light: { alp: "#fe4462", lnp: "#328cf7", onp: "#b17307", grn: "#0ea158" },
+  dark: { alp: "#f4014e", lnp: "#7196f9", onp: "#d18a08", grn: "#20b78c" },
+};
+export const PARTIES = Object.keys(TRIAD.light);
+export const NEUTRAL = { light: "#e1ddda", dark: "#47474a" };
 export const FULL = 15;
 /* black, not the page ink, is the dark text: ink falls to 4.1:1 on some crimson and amber mixes */
 const TEXT = { light: "#ffffff", dark: "#000000" };
@@ -55,9 +76,13 @@ export const textOn = fill => contrast(fill, TEXT.light) >= contrast(fill, TEXT.
 export const depth = gap => Math.min(1, Math.max(0, gap / FULL));
 /* a tile's fill and text in each theme */
 export function tile(party, gap) {
-  const t = depth(gap), light = mix(NEUTRAL.light, TRIAD[party], t), dark = mix(NEUTRAL.dark, TRIAD[party], t);
+  const t = depth(gap), light = mix(NEUTRAL.light, TRIAD.light[party], t), dark = mix(NEUTRAL.dark, TRIAD.dark[party], t);
   return { light, lightText: textOn(light), dark, darkText: textOn(dark) };
 }
 /* the key's ramps, stepped so no browser's gradient space bends them */
 export const ramp = (party, theme, steps = 6) =>
-  Array.from({ length: steps }, (_, i) => mix(NEUTRAL[theme], TRIAD[party], i / (steps - 1)));
+  Array.from({ length: steps }, (_, i) => mix(NEUTRAL[theme], TRIAD[theme][party], i / (steps - 1)));
+/* the gaps panel's party fills and their text in both themes, as custom properties (--own-alp-l, its
+   text --own-alp-lt; -d and -dt dark); the issues page's CSS picks the theme's into --own-alp, --own-alp-t */
+export const partyVars = () => ["light", "dark"].flatMap(th => PARTIES.map(k =>
+  `--own-${k}-${th[0]}:${TRIAD[th][k]};--own-${k}-${th[0]}t:${textOn(TRIAD[th][k])}`)).join(";");

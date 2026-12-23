@@ -1,6 +1,6 @@
 // All shares and intervals are the main site's fitted estimates.
 import { combinedHead, endToday, issueHistoryMonths } from "./issue-charts.mjs";
-import { TRIAD, FULL, tile, ramp, textOn } from "./tri-colour.mjs";
+import { PARTIES, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
 import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
 // one decimal throughout, as the votes charts print their figures
@@ -73,7 +73,7 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
   const without = own4 && greensLast(own4);
   if (own4 && !without) {
     const order = Object.keys(own4.v).sort((a, b) => own4.v[b] - own4.v[a]);
-    body = sigSquare(order.map(k => ({ id: k, name: parties[k], v: own4.v[k], fill: TRIAD[k], text: textOn(TRIAD[k]) })), testsOf(own4), `sq-${id}`,
+    body = sigSquare(order.map(k => ({ id: k, name: parties[k], v: own4.v[k], fill: `var(--own-${k})`, text: `var(--own-${k}-t)` })), testsOf(own4), `sq-${id}`,
       { head: `${name}: which gaps are real`, notes: NOTE4 });
   } else {
     const given = testsOf(own);
@@ -83,7 +83,7 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
     if (!T) return "";
     body = sigDraw(T, `tri-${id}`, {
       head: `${name}: which gaps are real`, where: `on ${what}`, margin: "margin of error",
-      fill: k => TRIAD[k], label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`, notes: () => NOTE3 + (without ? NOTE3G : ""),
+      fill: k => `var(--own-${k})`, label: () => "", dot: `of every 100 voters naming one of the three as best on ${what}`, notes: () => NOTE3 + (without ? NOTE3G : ""),
     });
   }
   if (!body) return "";
@@ -92,7 +92,7 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
 /* the key: each party's ramp from a tie to a lead of FULL points or more */
 function ownershipKey() {
   const stops = (k, theme) => ramp(k, theme).map(c => `<i style="background:${c}"></i>`).join("");
-  return `<div class="own-key" aria-hidden="true">${Object.keys(TRIAD).map(k =>
+  return `<div class="own-key" aria-hidden="true">${PARTIES.map(k =>
     `<span class="own-key-p"><b>${parties[k]}</b><span class="own-ramp own-ramp-l">${stops(k, "light")}</span><span class="own-ramp own-ramp-d">${stops(k, "dark")}</span></span>`).join("")}
     <p class="own-key-t">Shade: runner-up lead, full colour at ${FULL}+ points</p></div>`;
 }
@@ -173,7 +173,7 @@ export function issuesMarkup(data) {
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
-    trust: () => owned.length ? `<div class="own-stage"><div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>${owned.map(ownershipGap).join("")}</div></div>` : "<p>No estimates are available.</p>",
+    trust: () => owned.length ? `<div class="own-stage" style="${partyVars()}"><div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>${owned.map(ownershipGap).join("")}</div></div>` : "<p>No estimates are available.</p>",
     trustNote: () => ownershipGreens(owned),
   };
 }

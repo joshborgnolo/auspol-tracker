@@ -31,7 +31,7 @@ import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, 
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } from "./dawn/issues.mjs";
-import { TRIAD, NEUTRAL, FULL, tile, deltaE, contrast } from "./dawn/tri-colour.mjs";
+import { TRIAD, PARTIES, NEUTRAL, FULL, tile, ramp, deltaE, contrast, oklab } from "./dawn/tri-colour.mjs";
 import { sigEstimate } from "./dawn/sig-triangle.mjs";
 import { shiftsData } from "./dawn/demographics.mjs";
 import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
@@ -670,7 +670,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(!trust.includes("own-loser"), "issues: a clear leader gets no second line");
     ok(trust.includes("One Nation 48.0% (95% credible interval 44.0%–52.4%)"), "issues: the tile's label keeps the figures and their intervals");
     ok(trust.includes('class="own-key"') && trust.includes(`full colour at ${FULL}+ points`), "issues: the key names what the shade measures");
-    ok(/<div class="own-stage"><div class="own-grid">[\s\S]*<div class="own-key"[\s\S]*<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>/.test(trust), "issues: the gaps panel shares the tiles' and key's stage");
+    ok(/<div class="own-stage" style="--own-alp-l:[^"]+"><div class="own-grid">[\s\S]*<div class="own-key"[\s\S]*<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>/.test(trust), "issues: the gaps panel shares the tiles' and key's stage");
     ok(trust.includes('<div class="own-gap-i" data-issue="economic-management" hidden>') && trust.includes("Economic management: which gaps are real"), "issues: one triangle an issue, named in full");
     ok(trust.includes("One Nation is ahead of both, beyond the margin of error") && trust.includes('<button type="button" class="own-close">All issues</button>'), "issues: it reads off the tests, with a way back");
     const noLeader = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership, leadSig: false, lead: "onp", runner: "lnp", third: "alp", gapCi: 9 } }] }).trust();
@@ -691,15 +691,31 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ok(notLost.includes('<span class="own-loser">No clear loser either</span>') && notLost.includes("; no clear loser either."), "issues: last but not clearly behind the runner-up: no clear loser either");
       ok(tileFor({ ...ownership, leadSig: false, lead: "onp", runner: "lnp", third: "alp", pairSig: true }).includes("is the clear loser"), "issues: without the full tests, the runner-up–third test stands in");
     }
-    /* the triad: three colours equally far apart in OKLab, as far as their names allow */
+    /* the party colours: in each theme, every party's full colour the same distance from that theme's
+       neutral, so a given lead is the same depth whoever holds it; the three main parties as far apart as
+       their names and that rule allow */
     {
-      const d = [["alp", "lnp"], ["alp", "onp"], ["lnp", "onp"]].map(([a, b]) => deltaE(TRIAD[a], TRIAD[b]));
-      ok(Math.max(...d) - Math.min(...d) < 0.002 && Math.min(...d) > 0.38, `issues: the three party colours sit equally far apart (${d.map(x => x.toFixed(3)).join(", ")})`);
+      for (const th of ["light", "dark"]) {
+        const R = PARTIES.map(k => deltaE(TRIAD[th][k], NEUTRAL[th]));
+        ok(Math.max(...R) - Math.min(...R) < 0.001 && Math.min(...R) > 0.3, `issues: ${th}, all four parties sit equally far from the neutral (${R.map(x => x.toFixed(3)).join(", ")})`);
+        const d = [["alp", "lnp"], ["alp", "onp"], ["lnp", "onp"]].map(([a, b]) => deltaE(TRIAD[th][a], TRIAD[th][b]));
+        ok(Math.min(...d) > 0.18, `issues: ${th}, the three main parties stay well apart (${d.map(x => x.toFixed(3)).join(", ")})`);
+        /* at any lead the four tiles are equally deep, and a bigger lead is always deeper */
+        for (const gap of [3, 8]) {
+          const at = PARTIES.map(k => deltaE(tile(k, gap)[th], NEUTRAL[th]));
+          ok(Math.max(...at) - Math.min(...at) < 0.002, `issues: ${th}, a ${gap}-point lead is the same depth for every party`);
+        }
+        ok(Math.min(...PARTIES.map(k => deltaE(tile(k, FULL)[th], NEUTRAL[th]))) > Math.max(...PARTIES.map(k => deltaE(tile(k, FULL - 2)[th], NEUTRAL[th]))), `issues: ${th}, any party's full lead reads deeper than any party's lead two points short`);
+        eq(ramp("onp", th).at(-1), TRIAD[th].onp, `issues: ${th}, the key's ramp ends on the theme's full colour`);
+      }
+      for (const th of ["light", "dark"]) { const [, a, b] = oklab(NEUTRAL[th]); ok(Math.hypot(a, b) < 0.01, `issues: the ${th} neutral is near-grey, leaning to no party (${Math.hypot(a, b).toFixed(3)})`); }
       ok(deltaE("#cf3a2f", "#dc6a16") < 0.11, "issues: where the site's own red and orange nearly touch");
       eq(tile("alp", 0).light, NEUTRAL.light, "issues: a tie is the neutral");
-      eq(tile("lnp", FULL + 5).dark, TRIAD.lnp, "issues: a lead of FULL points or more is the party's full colour");
+      eq(tile("lnp", 0).dark, NEUTRAL.dark, "issues: in both themes");
+      eq(tile("lnp", FULL + 5).dark, TRIAD.dark.lnp, "issues: a lead of FULL points or more is the party's full colour");
+      eq(tile("onp", FULL + 5).light, TRIAD.light.onp, "issues: in its theme");
       let worst = 99;
-      for (const k of Object.keys(TRIAD)) for (let i = 0; i <= 100; i++) for (const th of ["light", "dark"]) {
+      for (const k of PARTIES) for (let i = 0; i <= 100; i++) for (const th of ["light", "dark"]) {
         const c = tile(k, FULL * i / 100); worst = Math.min(worst, contrast(c[th], c[th + "Text"]));
       }
       ok(worst >= 4.5, `issues: tile text reads at 4.5:1 or better at every depth (${worst.toFixed(2)})`);
