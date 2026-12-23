@@ -46,6 +46,36 @@
 .pickend:focus-visible rect{stroke:var(--ink);stroke-width:1.5}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}
+/* what matters to whom: a row an issue, a dot a group, drawn by issue-groups-chart.js. The four group
+   colours are no party's, apart for colour-blind readers in both themes; the vote view takes the parties'.
+   The key carries the figures of the issue picked out, so it never changes size. */
+:root{--wg0:#b27a12;--wg1:#10998d;--wg2:#7e52a8;--wg3:#1d1b33}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wg0:#e6b44a;--wg1:#2bb3a6;--wg2:#a07ccb;--wg3:#f3eee8}}
+:root[data-theme=dark]{--wg0:#e6b44a;--wg1:#2bb3a6;--wg2:#a07ccb;--wg3:#f3eee8}
+.wg-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin-top:12px;font-size:13px;line-height:1.25;color:var(--ink2)}
+.wg-key>div{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.wg-key b{font:400 18px/1.08 var(--serif);color:var(--ink)}
+.wg-key span{white-space:nowrap}
+.wg-key span>i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}
+.wg-key span>i.all{width:2px;height:12px;border-radius:0;background:var(--mute);vertical-align:-1px;margin:0 6px 0 1px}
+.wg-key strong{display:block;font-weight:600;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;padding-left:15px}
+.wg-key div strong{display:inline;font-size:13px;padding:0}
+@media(max-width:350px){.wg-key{grid-template-columns:1.12fr 1.1fr .9fr;font-size:12px;gap:6px}.wg-key b{font-size:16px}.wg-key div strong{font-size:12px}}
+.wg-row{cursor:pointer}
+.wg-row .hit{fill:transparent}
+.wg-row.on .hit{fill:var(--ink);fill-opacity:.05}
+.wg-row .rail{stroke:var(--rule);stroke-width:1}
+.wg-row .join{stroke:var(--ink2);stroke-opacity:.28;stroke-width:4;stroke-linecap:round}
+.wg-row .whole{stroke:var(--mute);stroke-width:2}
+.wg-row .dot{stroke:var(--bg);stroke-width:2;fill:var(--c)}
+.wg-row.none .dot{fill:color-mix(in srgb,var(--c) 45%,var(--bg))}
+.wg-row .nmv{fill:var(--ink);font-weight:500}
+.wg-row .end{fill:var(--ink2);font-variant-numeric:tabular-nums}
+.wg-row .end tspan{fill:var(--ink);font-weight:600}
+.wg-grid{stroke:var(--rule);stroke-width:1}
+@media(min-width:720px){.wg-key{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-size:14px}.wg-key>div{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:14px;flex-basis:100%}.wg-key b{font-size:20px}.wg-key strong,.wg-key div strong{display:inline;font-size:14px;padding-left:5px}}
+@media(min-width:1000px){.wg-key>div{flex-basis:350px}}
+@media(prefers-reduced-motion:no-preference){.wg-row .dot,.wg-row .join{transition:cx .35s ease,x1 .35s ease,x2 .35s ease}}
 /* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each the leader's colour
    at a depth set by its lead (tri-colour.mjs); the panel takes what the heading, key and note leave.
    A tile's "Which gaps are real" triangle opens over the tiles and key, in their room, so opening it
@@ -199,6 +229,16 @@
     <p class="src">The model puts pollsters’ different questions on the average scale of RedBridge’s and Ipsos’s top-three questions. Whiskers show 95% credible intervals.</p>
   </div>
 </section>
+<section class="sec" id="by-group" aria-labelledby="by-group-heading"{{whomHidden}}>
+  <i class="snap" aria-hidden="true"></i><div class="wrap votes">
+    <header class="hd"><h2 id="by-group-heading">{{whomHead}}</h2><p class="dek" id="by-group-dek">{{whomDek}}</p></header>
+    <div class="ctl"><div class="opts"><div class="pick"><span class="pl">By&nbsp;</span><select id="by-group-pick" aria-label="Compare voters by">{{whomOptions}}</select></div></div></div>
+    <div class="wg-key" id="by-group-key" aria-live="polite"></div>
+    <div class="fig" id="by-group-fig"><svg id="by-group-svg" tabindex="0" role="img" aria-label="How many voters in each group name each issue among their three most important. Use the up and down arrow keys to read the issues one by one."></svg></div>
+    <p class="src" id="by-group-src">{{whomNote}}</p>
+    <div class="sr"><table id="by-group-table">{{whomTable}}</table></div>
+  </div>
+</section>
 <section class="sec issue-section" id="ownership" aria-labelledby="ownership-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">Each issue in the colour of the party voters rate best on it, deeper the wider its lead</p>{{trustReplay}}</header>
@@ -248,6 +288,7 @@ const POLLS_HREF="../polls/";
 /*{{SHARED:smoothing}}*/
 /*{{SHARED:events}}*/
 /*{{ISSUECHARTJS}}*/
+/*{{ISSUEGROUPSJS}}*/
 /* a tile opens its issue's "Which gaps are real" triangle over the tiles; All issues, Escape or a tap outside goes back */
 {
   const stage=$('.own-stage'),gap=$('#own-gap');

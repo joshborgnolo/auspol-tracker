@@ -104,6 +104,7 @@ test-jws-issues.mjs
 test-freshwater-issues.mjs
 test-vote-compass-issues.mjs
 test-lowy-issues.mjs
+test-issue-groups.mjs
 test-issues-tiles-browser.mjs
 test-issue-ownership-browser.mjs
 test-trove-issues.mjs

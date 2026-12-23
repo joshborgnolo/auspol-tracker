@@ -4,6 +4,7 @@ import {
   ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN,
 } from "../newtracker/issue-model.mjs";
 import { buildReadings as buildIssueReadings } from "../newtracker/issue-readings.mjs";
+import { fitIssueGroups } from "../newtracker/issue-groups.mjs";
 import { DEMO_SHARE } from "../newtracker/demo-groups.mjs";
 import { ROOT, POLLS, dx, ymOf, r1, r2, ELECTION, LATEST_ISO, refNow, fwLabel } from "./polls.mjs";
 import { rowN, midMs, ddays, SPARSE_K, weightedWithSe, nowcastPts, currentReading } from "./averages.mjs";
@@ -79,6 +80,43 @@ const issueGroupShare = (set, g, p) => {
   if (set === "housing") return { "Own outright": 0.32, Mortgage: 0.36, "Renting and other": 0.32 }[g] || null;
   return DEMO_SHARE[g] || null;
 };
+/* What matters to whom on the live site (issue-groups.mjs says how): every
+   RedBridge table by group since the election, set about today's estimate for
+   all voters. The previous design's table, further down, keeps its own six
+   weeks of RedBridge's figures. Its Liberal and Nationals voters, printed
+   apart until November 2026, are one Coalition group here, at the split
+   above; its Others and Undecided, under a tenth of a poll each, are left
+   out. */
+const WHOM_SETS = [
+  { id: "generation", groups: ["Gen Z", "Millennials", "Gen X", "Boomers"] },
+  { id: "gender", groups: ["Women", "Men"] },
+  { id: "education", groups: ["Below Year 12", "Year 12", "TAFE or trade", "University"] },
+  { id: "housing", groups: ["Own outright", "Mortgage", "Renting and other"] },
+  { id: "location", groups: ["Inner metro", "Outer metro", "Provincial", "Rural"] },
+  { id: "vote", groups: ["Labor", "Coalition", "One Nation", "Greens"] },
+];
+function issuesByGroup(F, pollOf, list) {
+  const base = Object.fromEntries(list.filter((it) => it.imp).map((it) => [it.id, it.imp]));
+  const waves = (F.salienceGroups || []).filter((w) => w.date > ELECTION.date).flatMap((w) => {
+    const p = pollOf(w), whole = F.salience.find((s) => s.pollster === w.pollster && s.date === w.date);
+    if (!p || !whole) return [];
+    const sets = {};
+    for (const [issue, dims] of Object.entries(w.issues)) for (const { id: set, groups } of WHOM_SETS) for (const g of groups) {
+      const t = dims[set] || {}, top = (k) => (t[k] ? 100 - t[k].not : null);
+      let x = top(g);
+      if (x == null && g === "Coalition" && t.Liberal && t["Nationals, LNP and CLP"]) x = 0.65 * top("Liberal") + 0.35 * top("Nationals, LNP and CLP");
+      const share = issueGroupShare(set, g, p);
+      if (x == null || !share) continue;
+      ((sets[set] ||= {})[g] ||= { share, issues: {} }).issues[issue] = x;
+    }
+    return [{ date: w.date, dateStart: w.dateStart, house: w.pollster, n: w.sampleEff || 0.78 * w.sample, sets,
+              all: Object.fromEntries(Object.entries(whole.issues).map(([k, v]) => [k, v.top3])) }];
+  }).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const sets = fitIssueGroups({ waves, base, sets: WHOM_SETS }).filter((s) => s.rows.length)
+    .map(({ phi, ...s }) => ({ ...s, rows: s.rows.map((r) => ({ ...r, cells: r.cells.map((c) => ({ v: r1(c.v), lo: r1(c.lo), hi: r1(c.hi) })),
+      pairs: r.pairs.map((t) => ({ hi: t.hi, lo: t.lo, gap: r1(t.gap), padj: +t.padj.toPrecision(2) })) })) }));
+  return sets.length ? { house: waves.at(-1).house.replace("/Accent", ""), polls: waves.length, from: waves[0].dateStart, to: waves.at(-1).date, sets } : null;
+}
 /* ---- 7hm. the issues model (issue-model.mjs; readings from every issue
    store by issue-readings.mjs) -------------------------------------------
    What matters: one line per issue, the share who would put it in their top
@@ -530,6 +568,7 @@ export const issues = (() => {
     })),
     groups: groupTabs.length ? { tabs: groupTabs, house: houseName(gHouse), all: gAll,
                                  newest: gNewest, window: SPARSE_K.label } : null,
+    whom: issuesByGroup(F, pollOf, list),
   };
 })();
 /* The issues' long view (build.mjs's issues-history sidecar, fetched when a
