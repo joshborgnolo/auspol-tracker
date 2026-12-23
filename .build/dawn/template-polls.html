@@ -1283,14 +1283,11 @@ function yearRangeHit(term,p){
   return overlaps(start,end)||overlaps(p.pub,p.pub);
 }
 function cycleForYearQuery(value){
-  const range=searchTerms(value).map(yearRangeOf).find(Boolean);
-  if(!range||range.lo>range.hi)return null;
+  const range=searchTerms(value).map(term=>/^\d{4}(?:-\d{1,2}){0,2}$/.test(term)?{lo:term.slice(0,4),hi:term.slice(0,4)}:yearRangeOf(term)).find(Boolean);
+  if(!range||range.lo>range.hi||CYCLE==='all')return null;
   const lo=Number(range.lo),hi=Number(range.hi),current=Number(CYCLE_TERMS.find(c=>c.current)?.year||DATA.nextElectionYear-3);
-  const fits=cycleOptions().filter(o=>o.id!=='all').map(o=>({...o,from:o.id==='current'?current:Number(o.id),to:o.id==='current'?DATA.nextElectionYear:Number(o.label)}))
-    .filter(o=>lo>=o.from&&hi<=o.to);
-  /* where an election-year boundary fits two terms, prefer the term ending in the requested year */
-  const match=fits.find(o=>o.to===hi)||fits[0];
-  return match?match.id:'all';
+  const selected=cycleOptions().find(o=>o.id===CYCLE),from=CYCLE==='current'?current:Number(CYCLE),to=CYCLE==='current'?DATA.nextElectionYear:Number(selected?.label);
+  return lo>=from&&hi<=to?null:'all';
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
 function undecided(p){

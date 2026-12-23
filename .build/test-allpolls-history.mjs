@@ -170,6 +170,25 @@ houses`);
 const aesOption = houses([1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025].map((year) => ({ h: "AES", d: year + "-07-01", pub: year + "-11" })))[0];
 assert.equal(aesOption[2], "AES (1987–)", "AES always reads as one open series from its first study, not as publication-gap ranges");
 assert.equal(aesOption[3], "AES", "its compact dropdown alias stays the house name");
+const cycleQuerySource = dawnPolls.slice(dawnPolls.indexOf("function cycleOptions("), dawnPolls.indexOf("function cycleWording("))
+  + dawnPolls.slice(dawnPolls.indexOf("function searchTerms("), dawnPolls.indexOf("function sampleHit("))
+  + dawnPolls.slice(dawnPolls.indexOf("function yearRangeOf("), dawnPolls.indexOf("const termHit="));
+const cycleQuery = (value, cycle = "current") => vm.runInNewContext(`const CYCLE_TERMS = [{ year: 2022 }, { year: 2025, current: true }], DATA = { nextElectionYear: 2028 };
+let CYCLE = ${JSON.stringify(cycle)};
+${cycleQuerySource}
+cycleForYearQuery(${JSON.stringify(value)})`, {});
+assert.equal(cycleQuery("2010"), "all", "a bare historical year takes the current view to all terms");
+assert.equal(cycleQuery("1998–4"), "all", "a year range goes to all terms too, not to one historical cycle");
+assert.equal(cycleQuery("2024-05"), "all", "an out-of-view month goes to all terms");
+assert.equal(cycleQuery("2010-05-03"), "all", "an out-of-view full date goes to all terms");
+assert.equal(cycleQuery("2026"), null, "the current term's year stays in the current view");
+assert.equal(cycleQuery("2026-05-03"), null, "a full date in the current term stays in the current view");
+assert.equal(cycleQuery("2010", "all"), null, "all terms stays put on a historical year");
+assert.equal(cycleQuery("2026", "all"), null, "all terms also stays put on a current year");
+assert.equal(cycleQuery("2024", "2022"), null, "a year within the selected historical term leaves that term selected");
+assert.equal(cycleQuery("2026", "2022"), "all", "a year outside the selected historical term goes to all terms");
+assert.equal(cycleQuery("2024-2026", "2022"), "all", "a range spanning beyond the selected historical term goes to all terms");
+assert.equal(cycleQuery("pollster"), null, "a non-date query never changes the term");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("const WAVE_META="), dawnPolls.indexOf("const archiveRows="));
 const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
 ${rawMapper}
@@ -538,6 +557,14 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election");
   assert.deepEqual(await page.evaluate(() => ({ house: document.querySelector("#house").value, sort: document.querySelector("#sort").value, query: document.querySelector("#q").value })), { house: "YouGov", sort: "fieldwork", query: "YouGov" }, "returning to the current cycle keeps the other filters");
   await page.select("#house", "");
+  await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForFunction(() => !document.querySelector("#q").value);
+  await page.$eval("#q", (el) => { el.value = "2010"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForFunction(() => document.querySelector("#cycle").value === "all" && document.querySelector("#q").value === "2010" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "all federal elections (since 1943)", "typing a historical year opens all terms with the query intact");
+  await page.$eval("#q", (el) => { el.value = "2026"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 250)));
+  assert.equal(await page.$eval("#cycle", (e) => e.value), "all", "a later current-year search does not bounce the reader out of all terms");
   await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction(() => !document.querySelector("#q").value);
   /* the pollster filter lists series, not name strings (owner's call, 20 Dec 2026): Newspoll is one brand
