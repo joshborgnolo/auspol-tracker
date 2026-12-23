@@ -580,6 +580,9 @@ relevant one before touching an area. Most load-bearing:
 - `auto-skill-launchd-scheduled-data-pipeline` — scheduled-job conventions
 - `auto-skill-shared-repo-concurrency` — multiple sessions share this repo;
   verify git state before staging/committing
+- `.claude/skills/pollster-sources/SKILL.md` — who published each pollster's
+  polls and where to read them (`data/pollster-sources.csv`); check it before
+  looking for a poll's original report
 
 ## Rules
 

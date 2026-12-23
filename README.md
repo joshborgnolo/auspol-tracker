@@ -193,6 +193,9 @@ assets/cycle-source.*.json  past-cycle source rows (generated; hashed, fetched
                          by the Past cycles tab alone – see Payload)
 data/polls.json          canonical dataset (edit this)
 data/polls.schema.json   field documentation
+data/pollster-sources.csv  who published each pollster's polls, period by period, and
+                         where to read them (edit by hand; checked by
+                         .build/test-pollster-sources.mjs)
 .build/newtracker/
   build.mjs              validate -> derive -> transpile -> inline -> build/
   validate.mjs           integrity gate
