@@ -317,15 +317,33 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
   const aes = entries.filter((e) => e.house === "aes");
   const electionReport = "https://australianelectionstudy.org/wp-content/uploads/The-2025-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf";
   const trendsReport = "https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf";
+  const aesSources = {
+    "1987-08": ["1987-11", "https://doi.org/10.4225/87/PQFNYM"],
+    "1990-04": ["1990-11", "https://doi.org/10.4225/87/KPVA0F"],
+    "1993-04": ["1993-08", "https://doi.org/10.4225/87/ZZ3NOB"],
+    "1996-04": ["1996-06", "https://doi.org/10.4225/87/NSDHWM"],
+    "1998-11": ["1999-01", "https://doi.org/10.4225/87/FFBWUU"],
+    "2001-12": ["2002-04", "https://doi.org/10.4225/87/CALXMK"],
+    "2004-11": ["2005-03", "https://doi.org/10.4225/87/G9ITIO"],
+    "2007-12": ["2008-05", "https://doi.org/10.4225/87/ZBUOW0"],
+    "2010-09": ["2011-05", "https://doi.org/10.4225/87/CYJNSM"],
+    "2013-10": ["2014-01", "https://doi.org/10.4225/87/WDBBAS"],
+    "2016-08": ["2017-02", "https://doi.org/10.4225/87/7OZCZA"],
+    "2019-06": ["2019-12", "https://australianelectionstudy.org/wp-content/uploads/The-2019-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf"],
+    "2022-06": ["2022-12", "https://australianelectionstudy.org/wp-content/uploads/The-2022-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf"],
+    "2025-06": ["2025-11", electionReport],
+  };
   assert.equal(aes.length, 135, "135 response distributions across the 11 recurring AES questions");
   for (const e of aes) {
     const total = e.tables[0].rows.reduce((s, r) => s + r[1], 0);
     assert.ok(Math.abs(total - 100) <= 0.2 + 1e-9, `${e.id} ${e.waveDate}: the response scale renormalises to 100 after rounding`);
     assert.ok(e.sampleEff > 0 && e.sampleEff <= e.sample, `${e.id} ${e.waveDate}: a real Kish effective sample`);
     assert.match(e.waveDate, /^\d{4}-\d{2}$/, "the rounded AES wave never invents a fieldwork day");
-    assert.equal(e.published, "2025-11", `${e.id} ${e.waveDate}: the linked reports' publication month`);
-    assert.equal(e.url, e.waveDate === "2025-06" ? electionReport : trendsReport, `${e.id} ${e.waveDate}: the primary source`);
-    assert.equal(e.ancillaryUrl || null, e.waveDate === "2025-06" ? trendsReport : null, `${e.id} ${e.waveDate}: the trends monograph stays ancillary to the 2025 report`);
+    const [published, url] = aesSources[e.waveDate];
+    assert.ok(published, `${e.id} ${e.waveDate}: a study-specific publication and source`);
+    assert.equal(e.published, published, `${e.id} ${e.waveDate}: this study's own publication month`);
+    assert.equal(e.url, url, `${e.id} ${e.waveDate}: this study's own source`);
+    assert.equal(e.ancillaryUrl || null, e.waveDate === "2025-06" ? trendsReport : null, `${e.id} ${e.waveDate}: only 2025 needs the trends monograph beside its election report`);
   }
   assert.deepEqual(waves("political-interest", "aes")[0], "1987-08");
   assert.deepEqual(aes.find((e) => e.id === "campaign-interest" && e.waveDate === "1993-04").tables[0].rows,
@@ -365,7 +383,8 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
   assert.equal(latestPolitics.url, electionReport, "the 2025 long-run point links to its election report");
   assert.equal(latestPolitics.ancillaryUrl, trendsReport, "the trends PDF stays beside the 2025 election report");
   assert.equal(latestPolitics.pub, "2025-11", "the 2025 report's publication month reaches the table");
-  assert.equal(line(interest, "politics").points[0].url, trendsReport, "earlier studies retain the trends monograph");
+  assert.equal(line(interest, "politics").points[0].url, aesSources["1987-08"][1], "the 1987 study uses its own catalogue record");
+  assert.equal(line(interest, "politics").points[0].pub, aesSources["1987-08"][0], "the 1987 study carries November 1987, not the monograph's date");
   const nw = line(econ, "natWorse").points.at(-1), nb = line(econ, "natBetter").points.at(-1);
   assert.deepEqual([nb.v, nw.mid, nw.v], [13.2, 27.4, 59.4]);
   const hw = line(econ, "hhWorse").points.at(-1), hb = line(econ, "hhBetter").points.at(-1);

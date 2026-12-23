@@ -135,9 +135,29 @@ MEASURES = [
         "trendNote": "The official comparable trend starts in 2001; the integrated file's 1996 and 1998 codes are deliberately not used. ",
     },
 ]
-ELECTION_REPORT = "https://australianelectionstudy.org/wp-content/uploads/The-2025-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf"
+STUDY_SOURCES = {
+    1987: "https://doi.org/10.4225/87/PQFNYM",
+    1990: "https://doi.org/10.4225/87/KPVA0F",
+    1993: "https://doi.org/10.4225/87/ZZ3NOB",
+    1996: "https://doi.org/10.4225/87/NSDHWM",
+    1998: "https://doi.org/10.4225/87/FFBWUU",
+    2001: "https://doi.org/10.4225/87/CALXMK",
+    2004: "https://doi.org/10.4225/87/G9ITIO",
+    2007: "https://doi.org/10.4225/87/ZBUOW0",
+    2010: "https://doi.org/10.4225/87/CYJNSM",
+    2013: "https://doi.org/10.4225/87/WDBBAS",
+    2016: "https://doi.org/10.4225/87/7OZCZA",
+    2019: "https://australianelectionstudy.org/wp-content/uploads/The-2019-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf",
+    2022: "https://australianelectionstudy.org/wp-content/uploads/The-2022-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf",
+    2025: "https://australianelectionstudy.org/wp-content/uploads/The-2025-Australian-Federal-Election-Results-from-the-Australian-Election-Study.pdf",
+}
 TRENDS_REPORT = "https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf"
-PUBLISHED = "2025-11"
+PUBLISHED = {
+    1987: "1987-11", 1990: "1990-11", 1993: "1993-08", 1996: "1996-06",
+    1998: "1999-01", 2001: "2002-04", 2004: "2005-03", 2007: "2008-05",
+    2010: "2011-05", 2013: "2014-01", 2016: "2017-02", 2019: "2019-12",
+    2022: "2022-12", 2025: "2025-11",
+}
 DATA = "https://doi.org/10.26193/HJ3KT1"
 
 
@@ -170,6 +190,9 @@ def main(filename):
             entries.append({
                 "id": measure["id"],
                 "waveDate": wave,
+                "published": PUBLISHED[year],
+                "url": STUDY_SOURCES[year],
+                **({"ancillaryUrl": TRENDS_REPORT, "ancillaryLabel": "Trends report"} if year == 2025 else {}),
                 "dateStart": None,
                 "sample": int(len(answered)),
                 "sampleEff": round(float(total ** 2 / (w ** 2).sum()), 1),
@@ -179,9 +202,6 @@ def main(filename):
                          + ("Weighted to the national electorate; " if weighted else "Unweighted in the integrated release; ")
                          + "shares are of valid answers, with missing, skipped and zero-weight rows excluded. "
                        + "SampleEff is Kish's effective sample from the release weight. Wave dated to the month after polling day.",
-                "published": PUBLISHED,
-                "url": ELECTION_REPORT if year == 2025 else TRENDS_REPORT,
-                **({"ancillaryUrl": TRENDS_REPORT, "ancillaryLabel": "Trends report"} if year == 2025 else {}),
                 "tables": [{
                     "title": None,
                     "source": DATA,
@@ -200,7 +220,10 @@ def main(filename):
                    "Who the government is run for, p104; Politicians know what ordinary people think, p107. "
                    "The 1993 and 2010–2025 waves are weighted to the national electorate; 1987/1990 and 1996–2007 are unweighted in this release. "
                    "Percentages are weighted response distributions at one decimal, not reverse-engineered from the report's rounded charts. "
-                   "Wave dates use the month after polling day, matching data/trust-government.json's AES convention.",
+                   "Wave dates use the month after polling day, matching data/trust-government.json's AES convention. Publication months come from the "
+                   "AES's official citation table and the linked election reports; they are not the wave dates or the trends monograph's shared date. "
+                   "Studies before 2019 link to their official DOI records; 2019, 2022 and 2025 link to their election reports. The 2025 trends "
+                   "monograph remains ancillary to the 2025 election report.",
         "entries": entries,
     }
     dest = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aes-one-offs.json")
