@@ -633,8 +633,9 @@ function PubOpTracker(props) {
    as Dawn's votes charts are – its two-way switch, the y unit on the top tick
    alone, the figure at the line's end – with each pollster's own readings one
    press away. */
-function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, band, domain, yTicks, yNote, xTicks, when, fmt, scatter, caption, shares, children }) {
-  /* `shares` adds a second model view, each side drawn by its own chart */
+function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, band, domain, yTicks, yNote, xTicks, when, fmt, scatter, marks, caption, shares, children }) {
+  /* `shares` adds a second model view, each side drawn by its own chart;
+     `marks` names the dots over the chart where they answer different questions */
   const [view, setView] = React.useState(0);
   const narrow = useNarrow(MQ_PHONE);
   const views = [[0, shares ? "Net" : "Model estimate"], ...(shares ? [[1, shares.label]] : []), [2, "By pollster"]];
@@ -670,6 +671,7 @@ function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, b
     </> : <>
       <p className="pubop-tlab">{title}</p>
       <p className="pubop-tdek">{lede(latest)}</p>
+      {marks ? <p className="pubop-fams">{marks.map(([color, label]) => <span key={label}><i className="pubop-dot" style={{ background: color }} aria-hidden="true" />{label}</span>)}</p> : null}
       <div className="pubop-chart"><TrendChart heightPx={narrow ? 260 : 330} series={[{ label: "Estimate", color: colour, points }]}
         smooth credibleBand={band} spine={points} xDomain={domain.x} yDomain={domain.y} yTicks={yTicks} xTicks={xTicks}
         notes={yTicks.map((y) => ({ y, text: yNote(y) }))} fmt={fmt} tooltipTitle={(i) => when(points[i].x)}
@@ -683,29 +685,36 @@ function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, b
 }
 function PubOpImmigration({ c, houses, topic, model }) {
   const narrow = useNarrow(MQ_PHONE);
-  const { trend, rows, sources } = model, latest = trend[trend.length - 1];
+  const { trend, rows, policy, sources } = model, latest = trend[trend.length - 1];
   const fmt = (v) => v.toFixed(1) + "%";
   const points = trend.map((q) => ({ x: q.x, y: q.v })), first = points[0].x;
   const yearTicks = [];
   for (let y = Math.ceil(first / 2) * 2; y <= latest.x; y += narrow ? 4 : 2) yearTicks.push({ x: y, label: String(y) });
-  const lo = Math.floor(Math.min(...trend.map((q) => q.lo), ...rows.map((q) => q.v)) / 10) * 10;
-  const hi = Math.ceil(Math.max(...trend.map((q) => q.hi), ...rows.map((q) => q.v)) / 10) * 10;
+  const shown = [...rows, ...policy].map((q) => q.v);
+  const lo = Math.floor(Math.min(...trend.map((q) => q.lo), ...shown) / 10) * 10;
+  const hi = Math.ceil(Math.max(...trend.map((q) => q.hi), ...shown) / 10) * 10;
   const yTicks = Array.from({ length: (hi - lo) / 10 + 1 }, (_, i) => lo + 10 * i);
   const month = (x) => new Date(Date.UTC(Math.floor(x), Math.min(11, Math.floor((x % 1) * 12)), 15)).toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
-  const name = (r) => (r.house === "lowy" ? "Lowy" : pubopHouse(r, houses));
+  const name = (r) => (r.house === "lowy" ? "Lowy" : r.house === "aes" ? "Australian Election Study" : pubopHouse(r, houses));
   const METHOD = { telephone: "telephone", lia: "Life in Australia", blended: "blended sample" };
   const survey = (r) => name(r) + (r.house === "scanlon" && METHOD[r.method] ? ", " + METHOD[r.method] : "");
+  /* the two Election Study answers of one wave share a readout: same survey, same year */
+  const dot = (r, label, color) => ({ x: r.x, y: r.v, label, color, meta: { pollster: survey(r), dateLabel: r.label } });
   return <PubOpModelled c={c} houses={houses} topic={topic} name="Immigration" summary="Surveys and method" title="Share saying immigration is too high"
     lede={(q) => <>An estimated <b>{fmt(q.v)}</b> in {month(q.x)} (95% interval {fmt(q.lo)}–{fmt(q.hi)}), as Scanlon’s current survey would read it.</>}
-    points={points} band={trend} domain={{ x: [first - .15, latest.x + .15], y: [lo, hi] }} yTicks={yTicks}
+    points={points} band={trend} domain={{ x: [Math.floor(first), latest.x + .15], y: [lo, hi] }} yTicks={yTicks}
     yNote={(y) => (y === hi ? y + "%" : String(y))} xTicks={yearTicks} when={month} fmt={fmt}
-    scatter={rows.map((r) => ({ x: r.x, y: r.v, label: "Published", color: "var(--mute)", meta: { pollster: survey(r), dateLabel: r.label } }))}
+    scatter={[...policy.map((r) => dot(r, "Should be reduced", "var(--pubop-w1)")), ...rows.map((r) => dot(r, r.house === "aes" ? "Gone too far" : "Published", "var(--mute)"))]}
+    marks={[["var(--mute)", "Too high, or gone too far"], ["var(--pubop-w1)", "Should be reduced (Election Study), not in the line"]]}
     caption="Dots are published readings, each on its own survey’s terms. The line is the model’s estimate of what Scanlon’s current survey would find, with its 95% interval.">
-    <p>The model lets opinion move over time and lets each survey method read higher or lower than Scanlon’s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today’s. Lowy’s methods to 2018 and from 2019 are measured separately. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy). How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves.</p>
+    <p>The model lets opinion move over time and lets each survey method read higher or lower than Scanlon’s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today’s. Lowy’s methods to 2018 and from 2019 are measured separately, and so are the Australian Election Study’s, on paper first to 2016 and online first from 2019. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy), and the Election Study’s a month after each federal election. How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves.</p>
     {model.notes.map((s) => <p key={s}>{s}</p>)}
-    <p>{model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. Polls asking whether numbers should fall are in the view by pollster."}</p>
-    <p><a href={sources.scanlon}>Scanlon, figure 17</a> · <a href={sources.lowy}>Lowy, immigration rate</a></p>
+    <p>{model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. This term’s polls asking whether numbers should fall are in the view by pollster."}</p>
+    <p>The Election Study asks two questions of the same people. Whether the number of migrants allowed into Australia “at the present time” has gone too far (1990 to 2022) is close to asking if it is too high, and counts. Whether the number allowed in “nowadays” should be reduced or increased (1996 to 2025) is about policy. It is drawn in gold, and counting it too would count each sample twice.</p>
+    <p><a href={sources.scanlon}>Scanlon, figure 17</a> · <a href={sources.lowy}>Lowy, immigration rate</a> · <a href={sources.aes}>Australian Election Study, charts 132 and 133</a></p>
     <table><thead><tr><th>Survey</th><th>Wave</th><th>Published share</th></tr></thead><tbody>{rows.slice().reverse().map((r) => <tr key={r.key + r.x}><td>{survey(r)}</td><td>{r.label}</td><td>{r.v}%</td></tr>)}</tbody></table>
+    <p>Should be reduced, Australian Election Study (not in the line)</p>
+    <table><thead><tr><th>Survey</th><th>Wave</th><th>Published share</th></tr></thead><tbody>{policy.slice().reverse().map((r) => <tr key={r.x}><td>{survey(r)}</td><td>{r.label}</td><td>{r.v}%</td></tr>)}</tbody></table>
   </PubOpModelled>;
 }
 function PubOpTrump({ c, houses, topic, model }) {

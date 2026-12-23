@@ -2727,6 +2727,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const at = (year, method) => im.rows.find(r => r.house === "scanlon" && r.label === year && r.method === method)?.v;
   assert.deepEqual([at("2018", "telephone"), at("2018", "lia"), at("2025", "lia"), at("2025", "blended"), at("2026", "blended")], [44, 44, 50, 52, 59], "immigration: both side-by-side surveys, each filed under its own method (Scanlon 2026, figure 17)"); n++;
   ok(im.rows.filter(r => r.key === "scanlon-current").every(r => r.method === "blended"), "immigration: the line's terms are the blended survey's alone");
+  {
+    /* the Australian Election Study: "gone too far" is in the line, "should be reduced" beside it and never in it.
+       Both as the study prints them (Trends in Australian Political Opinion 1987-2025, charts 132 and 133) */
+    const round = (rows) => Object.fromEntries(rows.map((r) => [r.label, Math.round(r.v)])), aes = im.rows.filter((r) => r.house === "aes");
+    assert.deepEqual(round(aes), { 1990: 58, 1993: 70, 1996: 63, 1998: 44, 2001: 35, 2004: 31, 2007: 40, 2010: 52, 2013: 42, 2016: 40, 2019: 45, 2022: 26 }, "immigration: the Election Study's too-far shares are chart 132's"); n++;
+    assert.deepEqual(round(im.policy), { 1996: 63, 1998: 48, 2001: 37, 2004: 35, 2007: 46, 2010: 52, 2013: 41, 2016: 42, 2019: 49, 2022: 30, 2025: 53 }, "immigration: its should-be-reduced shares are chart 133's"); n++;
+    ok(im.policy.every((r) => r.key === "aes-reduce") && !im.rows.some((r) => r.key === "aes-reduce"), "immigration: one sample is never counted twice: the policy question stays out of the line");
+    ok(aes.every((r) => r.key === (+r.label < 2019 ? "aes-paper" : "aes-online")), "immigration: the Election Study's paper-first and online-first waves are separate methods");
+    ok(Math.floor(im.trend[0].x) === 1990 && im.sources.aes.startsWith("https://australianelectionstudy.org/"), "immigration: the line starts with the 1990 election, its source named");
+    const jsx = fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8");
+    ok(jsx.includes("Should be reduced (Election Study), not in the line") && jsx.includes("marks.map("), "immigration: the policy dots are named over the chart, where a phone shows it");
+  }
   ok(im.scores.filter(r => r.house === "scanlon" && r.label === "2025").every(r => r.v === 51), "immigration: the backtest scores 2025 as first printed, and never a figure published a year late");
   ok(im.trend.every((r,i) => (!i || r.x > im.trend[i-1].x) && 0 < r.lo && r.lo < r.v && r.v < r.hi && r.hi < 100), "immigration: chronological estimates within their probability intervals");
   ok(im.scores.some(r => r.last != null) && im.scores.every(r => Number.isFinite(r.expanded.v) && Number.isFinite(r.direct.v)), "immigration: both models tested on the same targets");
