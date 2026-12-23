@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { writeAtomic } from "../atomic-write.mjs";
+import { steady } from "../steady-json.mjs";
 import zlibVic from "node:zlib";
 import { validate } from "./validate.mjs";
 import { rewriteTideArt } from "./tide-art.mjs";
@@ -110,7 +111,7 @@ let generated;
 try { generated = await import("./gen-data.mjs"); }
 finally { console.log = _mutelog; console.warn = _mutewarn; }
 if (!VIC && !process.env.BUILD_OUT && generated.DEMOGRAPHIC_LOSS_RANKINGS) {
-  const rankings = generated.DEMOGRAPHIC_LOSS_RANKINGS;
+  const rankings = JSON.parse(steady(generated.DEMOGRAPHIC_LOSS_RANKINGS));   // the table is written from the same figures as the file
   writeAtomic(path.join(ROOT, "data", "demographic-loss-rankings.json"), JSON.stringify(rankings, null, 2) + "\n");
   writeAtomic(path.join(ROOT, "data", "demographic-loss-rankings.md"), demographicLossRankingsMarkdown(rankings));
 }

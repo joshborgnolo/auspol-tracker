@@ -99,7 +99,7 @@ for (const { id } of DEMO_LOSS_PARTIES) {
       assert.equal(r.rank, i + 1, `${id}/${which}: ranks are consecutive`);
       assert(Number.isFinite(r.baseline) && r.baseline > 0, `${id}/${which}/${r.group}: a real baseline`);
       assert(Number.isFinite(r.current) && r.current >= 0, `${id}/${which}/${r.group}: a real current reading`);
-      assert(Math.abs(r.changePct - 100 * (r.current / r.baseline - 1)) < 1e-8, `${id}/${which}/${r.group}: the figure matches its levels`);
+      assert(Math.abs(r.changePct - 100 * (r.current / r.baseline - 1)) < 1e-8 * Math.max(100, 100 * r.current / r.baseline), `${id}/${which}/${r.group}: the figure matches its levels`);   // levels are stored to nine digits (steady-json.mjs), so the slack grows with the ratio
       if (i) assert(r.changePct > rows[i - 1].changePct || (r.changePct === rows[i - 1].changePct &&
         (r.set < rows[i - 1].set || (r.set === rows[i - 1].set && r.group > rows[i - 1].group))), `${id}/${which}: deterministic order`);
       assert(!r.group.startsWith("Lower earners") && !r.group.startsWith("Higher earners"), `${id}: income stays out`);
@@ -113,10 +113,10 @@ for (const { id } of DEMO_LOSS_PARTIES) {
   for (const which of ["recent", "term"]) {
     const n = p.national[which], m = p.moving[which], natPts = n.current - n.baseline;
     assert(m, `${id}/${which}: a comparison against the nation`);
-    assert(Math.abs(m.national.changePts - natPts) < 1e-9);
+    assert(Math.abs(m.national.changePts - natPts) < 1e-6);
     for (const r of p[which]) {
-      assert(Math.abs(r.changePts - (r.current - r.baseline)) < 1e-9, `${id}/${which}/${r.group}: points change`);
-      assert(Math.abs(r.gapPts - (r.changePts - natPts)) < 1e-9, `${id}/${which}/${r.group}: gap against the nation`);
+      assert(Math.abs(r.changePts - (r.current - r.baseline)) < 1e-6, `${id}/${which}/${r.group}: points change`);
+      assert(Math.abs(r.gapPts - (r.changePts - natPts)) < 1e-6, `${id}/${which}/${r.group}: gap against the nation`);
       assert(Number.isFinite(r.gapHalfWidth) && r.gapHalfWidth > 0, `${id}/${which}/${r.group}: an uncertainty for the gap`);
       assert.equal(r.notable, Math.abs(r.gapPts) > r.gapHalfWidth, `${id}/${which}/${r.group}: marked only beyond its uncertainty`);
     }

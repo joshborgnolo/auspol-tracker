@@ -22,6 +22,7 @@ import { outOfNationalScope } from "../cycle-scope.mjs";
 import { impliedAlp2pp as impliedAlp2ppFed, makeImpliedAlp2pp, FLOW as FLOW_FED, FLOW_3CNR, FLOW_TABLE as FLOW_TABLE_FED, FLOW_LEF, FLOW_ERAS, impliedLefAlp2pp, FP_ON, FP_ON_BAND, FLOW_HISTORY, FLOW_HISTORY_SENATE, FLOW_HISTORY_SENATE_ON, FLOW_HISTORY_SENATE_CON, FLOW_HISTORY_NSW_LC, FLOW_HISTORY_NSW_LC_ON, FLOW_HISTORY_NSW_LC_CON } from "./flows.mjs";
 import { bonhamReplica } from "./bonham-replica.mjs";
 import { kalmanRun, kalmanFit } from "./kalman.mjs";
+import { steady } from "../steady-json.mjs";
 import { fitDirection, FORMAT as DIR_FORMAT, leanHouse as dirLeanHouse, mean as dmean, quant as dquant } from "./direction-model.mjs";
 import { fitTrust, mean as tmean, quant as tquant, toTerms as trustTerms } from "./trust-model.mjs";
 import { fitLife, REF as LIFE_REF } from "./life-model.mjs";
@@ -12748,14 +12749,14 @@ window.AUSPOL = (function () {
     onp: { id: "onp", name: "One Nation", short: "ON", color: "var(--onp)" },
     oth: { id: "oth", name: "Others / Ind.", short: "OTH", color: "var(--oth)" },
   };
-  const MONTHS = ${JSON.stringify(MONTHS)};
-  const MN = ${JSON.stringify(MN)};
-  const MNF = ${JSON.stringify(MNF)};
+  const MONTHS = ${steady(MONTHS)};
+  const MN = ${steady(MN)};
+  const MNF = ${steady(MNF)};
   function mx(ym) { const [y, m] = ym.split("-").map(Number); return y + (m - 1 + 0.5) / 12; }
   const monthName = (m) => MN[m - 1];
   const monthNameFull = (m) => MNF[m - 1];
 
-  const LEADERS = ${JUR ? JSON.stringify([
+  const LEADERS = ${JUR ? steady([
     ["alb", "alb", "ALP", "var(--alp)"], ["taylor", "opp", "L/NP", "var(--lnp)"], ["hanson", "han", "ON", "var(--onp)"],
   ].map(([id, slot, party, color]) => { const e = JUR.eras[slot][JUR.eras[slot].length - 1]; return { id, name: e.name, short: e.name, party, color }; })) : `[
     { id: "alb", name: "Albanese", short: "Albanese", party: "ALP", color: "var(--alp)" },
@@ -12763,11 +12764,11 @@ window.AUSPOL = (function () {
     { id: "hanson", name: "Hanson", short: "Hanson", party: "ON", color: "var(--onp)" },
   ]`};
 
-  const agg2pp = ${JSON.stringify(agg2pp)};
-  const aggPrimary = ${JSON.stringify(aggPrimary)};
-  const alt2pp = ${JSON.stringify(alt2pp)};
+  const agg2pp = ${steady(agg2pp)};
+  const aggPrimary = ${steady(aggPrimary)};
+  const alt2pp = ${steady(alt2pp)};
   // nowcast per alternative matchup – null where the series is too thin
-  const altLatest = ${JSON.stringify(altLatest)};
+  const altLatest = ${steady(altLatest)};
   /* Implied 2PP: the polls' primaries read through the single AEC-2025 flow
      table in flows.mjs, on the SAME estimator (house effects, window,
      half-life) as the published series above. This is the site's DEFAULT
@@ -12780,8 +12781,8 @@ window.AUSPOL = (function () {
      election anchor is likewise a consistency check, not a forecast
      agreement (the TPP table was built FROM that count, so it reproduces
      55.2 by construction – §1b). */
-  const synth2pp = ${JSON.stringify(agg2ppSynth)};
-  const synthLatest = ${JSON.stringify(synthNow ? { ...synthNow, ...synthChg, lnp: r1(100 - synthNow.alp), prev: synth1mo ? synth1mo.alp : null } : null)};
+  const synth2pp = ${steady(agg2ppSynth)};
+  const synthLatest = ${steady(synthNow ? { ...synthNow, ...synthChg, lnp: r1(100 - synthNow.alp), prev: synth1mo ? synth1mo.alp : null } : null)};
   /* Implied ALP–ON monthly series (gen-data §1d): every poll's primaries
      read through the ALP-v-ON frozen flow set (FP_ON, first-principles –
      no election count of the pairing exists) on the same estimator. This
@@ -12790,22 +12791,22 @@ window.AUSPOL = (function () {
      (alt2pp.alp_on/altLatest). It has no election anchor. ci95 is the
      month's MARGIN: its 95% sampling interval (cs) and the flow table's own
      range (cf) added in quadrature - a margin, never a "95% interval". */
-  const synthOn = ${JSON.stringify(agg2ppSynthOn)};
+  const synthOn = ${steady(agg2ppSynthOn)};
   /* What an opened poll is held against (gen-data §3c): the headline's
      estimator read along the term with its window open both ways, every 4
      days to the newest poll, per series (lnp, imp, onimp, onp) and for the
      national-direction net (dir). The poll's own comparison (its yd) leaves
      the poll out. */
-  const yardLine = ${JSON.stringify({ ...yardLine, dir: dirYard.line })};
+  const yardLine = ${steady({ ...yardLine, dir: dirYard.line })};
   /* the published pairs' model lines once more, in the dataset's FIRST half
      (yardLine is a late table): Poll disagreement measures each poll's
      distance from them, and the More menu reads it before the late half can
      land. The implied lines it derives from tppLin and the flow table */
-  const pubLine = ${JSON.stringify(TPM ? { lnp: yardLine.lnp, onp: yardLine.onp } : null)};
+  const pubLine = ${steady(TPM ? { lnp: yardLine.lnp, onp: yardLine.onp } : null)};
   // the leader-gap lines the same way (§4c), keyed rival|question
-  const ldYardLine = ${JSON.stringify(ldYard.line)};
+  const ldYardLine = ${steady(ldYard.line)};
   // the first day under new office-holders on each of those lines: they break there
-  const ldYardBreaks = ${JSON.stringify(ldYard.breaks)};
+  const ldYardBreaks = ${steady(ldYard.breaks)};
   /* Flow-sensitivity bracket for the implied series above (gen-data §1c):
      each month's {lo, hi} = implied ALP 2PP with the ONP→ALP share at its
      last two COUNTED election tables (2022 and 2025, TPP cut). A
@@ -12813,12 +12814,12 @@ window.AUSPOL = (function () {
      Nation conversion is worth at that month's ONP primary. Only
      meaningful beside the implied line; the hero draws it with the
      basis comparison. */
-  const flowSens = ${JSON.stringify(synthBand)};
+  const flowSens = ${steady(synthBand)};
   /* The rival ruling month by month (§8's rivalWalk): Labor's main rival
      each month, margin-gated (2PP first, first preferences on a tie), with
      the test that decided it (why). Past cycles draws the
      sitting term's 2PP – line and dots – against this month's rival. */
-  const rivalWalk = ${JSON.stringify(rivalWalk)};
+  const rivalWalk = ${steady(rivalWalk)};
   /* The flow tables Past cycles reads each term through (flows.mjs FLOW_LEF,
      plus the sitting term's FLOW), for Info's show-the-working table: ALP
      shares per bucket, the one lumped flow where no split was published, and
@@ -12827,7 +12828,7 @@ window.AUSPOL = (function () {
      missed the official 2PP, against how far its Labor primary missed: the
      conversion through a flow table is the small error inside the poll's
      own (Info's "How well it works") */
-  const lefPollMiss = ${JSON.stringify((() => {
+  const lefPollMiss = ${steady((() => {
     const miss = (lo, hi) => {
       const v = Object.entries(cyclePolls).map(([cy, ps]) => {
         const e = ELECTIONS["e" + cy];
@@ -12842,7 +12843,7 @@ window.AUSPOL = (function () {
     };
     return { pre: miss(0, 1984), post: miss(1985, 9999) };
   })())};
-  const lefTables = ${JSON.stringify([
+  const lefTables = ${steady([
     /* fit: the one flow each era election solved, the rest fixed (user
        review 2026-10-21) - "others" to 1954 (no headline minor yet), none
        in 1955 (the pooled DLP 27%: the solved 0.2% misread 1957-58), the
@@ -12859,7 +12860,7 @@ window.AUSPOL = (function () {
      Nation the built one (flows.mjs FP_ON) with its ± range. One home, so
      All polls' implied sampling floors and Info's working read the numbers
      the estimator reads. */
-  const flowTables = ${JSON.stringify({
+  const flowTables = ${steady({
     lnp: { alp: 1, lnp: 0, grn: FLOW.grn, onp: FLOW.onp, oth: FLOW.oth },
     onp: { alp: 1, lnp: FP_ON.lnp, grn: FP_ON.grn, onp: 0, oth: FP_ON.oth },
     onBand: FP_ON_BAND,
@@ -12878,12 +12879,12 @@ window.AUSPOL = (function () {
      day its rows land, and the Info glossary chart reads the same home. srcAs
      folds Nationals into others (a jurisdiction that counts them apart sets
      it false and names the columns instead). */
-  const flowHistory = ${JSON.stringify(flowHistory)};
+  const flowHistory = ${steady(flowHistory)};
   /* The primary-vote history behind the explainer chart's View: Primary
      votes flip – each party family's share of the formal first-preference
      vote at each federal election, national and per state, House and
      Senate; nulls are below the 4% fold, never zeros. */
-  const primaryHistory = ${JSON.stringify(primaryHistory)};
+  const primaryHistory = ${steady(primaryHistory)};
   /* The two-party-preferred history behind the explainer chart's View: 2PP
      flip – Labor's and the Coalition's 2PP shares at each federal election,
      national since 1972, per state and per seat class 1996–2025; the pair
@@ -12891,16 +12892,16 @@ window.AUSPOL = (function () {
      (no official one exists – the AEC counts no 2PP in the Senate): ATL
      tallies only, the four post-GVT events 2016–2025, national plus the
      eight states, no classes, implied: true. */
-  const twoPPHistory = ${JSON.stringify(twoPPHistory)};
+  const twoPPHistory = ${steady(twoPPHistory)};
   /* The informal-vote history behind the explainer chart's View: Informal
      votes flip – informal ballots as a share of ballots cast (informal ÷
      formal+informal), per cent, per federal election. House national
      1901–2025 and per state; Senate 1903–2022 (no AEC machine-readable
      2025 Senate informal product yet); federal House by AEC seat class
      1996–2025 and by IRSAD and IEO quintile 2001–2025. */
-  const informalHistory = ${JSON.stringify(informalHistory)};
+  const informalHistory = ${steady(informalHistory)};
   // which measures carry a house-effect adjustment (drives the method labels)
-  const adjusted = ${JSON.stringify({ tpp: true, primary: true, alp_on: altAON.adjusted, lnp_on: altLON.adjusted, ppm: false, appr: true, synth: synthEffect.estimable })};
+  const adjusted = ${steady({ tpp: true, primary: true, alp_on: altAON.adjusted, lnp_on: altLON.adjusted, ppm: false, appr: true, synth: synthEffect.estimable })};
   /* Per-measure house effects, {firm: {v, n}} – snapshots read at t=Infinity,
      i.e. each firm's lean pooled over its whole history (the adjustment the
      estimator applies is read at each figure's own reference time instead;
@@ -12908,7 +12909,7 @@ window.AUSPOL = (function () {
      consensus on THAT measure; n = readings behind the estimate.
      A firm absent from a map has too few readings to estimate – which the UI
      must show as "—", never as 0. */
-  const houseEffects = ${JSON.stringify({
+  const houseEffects = ${steady({
     tpp: houseEffectM.snapshot(Infinity),
     /* federal: each house's lean today from the model, n its polls this term */
     primary: PRIMM ? Object.fromEntries(PRIMARY_KEYS.map((k) => [k, Object.fromEntries(Object.entries(PRIMM.leanNow)
@@ -12923,177 +12924,177 @@ window.AUSPOL = (function () {
        instead of reading the classic pair whatever the page is showing */
     synthOn: synthOnEffectM.snapshot(Infinity),
   })};
-  const houseLean = ${JSON.stringify(houseLean)};
+  const houseLean = ${steady(houseLean)};
   /* Flow-drift residual tracker (gen-data §7c): each poll's published 2PP
      minus what its primaries imply under the flow table in flows.mjs, with
      every house's method offset removed against its own election-anchored
      baseline and the anomalies pooled monthly + nowcast. DIAGNOSTIC ONLY –
      see the Flow-drift panel's note; it adjusts no other figure. */
-  const flowDrift = ${JSON.stringify(flowDrift)};
+  const flowDrift = ${steady(flowDrift)};
   /* the same diagnostic for the ALP-v-ON head-to-head (§7d) – null when the
      published per-cohort splits that anchor its implied table are absent */
-  const flowDriftOn = ${JSON.stringify(flowDriftOn)};
+  const flowDriftOn = ${steady(flowDriftOn)};
   /* RedBridge/Accent's monthly "forced to choose" respondent splits, per
      contest, for the All-polls flow-drift section's two forced-choice line
      charts (gen-data §7db) – display data only */
-  const flowForced = ${JSON.stringify(flowForced)};
-  const leaderMonths = ${JSON.stringify(leaderMonths)};
-  const direction = ${JSON.stringify(direction)};
+  const flowForced = ${steady(flowForced)};
+  const leaderMonths = ${steady(leaderMonths)};
+  const direction = ${steady(direction)};
   /* The direction panel's GROUP views (§5): SEC Newgate's per-State
      state-direction series, the subgroup views as headline-anchored
      pooled group gaps (each poll differenced against its own wave
      first, so house lean never enters the pool), and Roy Morgan's
      latest printed state extremes note. */
-  const directionStates = ${JSON.stringify(directionStates)};
-  const directionGroups = ${JSON.stringify(directionGroups)};
-  const directionStateNote = ${JSON.stringify(directionStateNote)};
+  const directionStates = ${steady(directionStates)};
+  const directionGroups = ${steady(directionGroups)};
+  const directionStateNote = ${steady(directionStateNote)};
   /* §5t: trust in the federal government, hand-filed, never pooled */
-  const trustGov = ${JSON.stringify(trustGov)};
-  const lifeSat = ${JSON.stringify(lifeSat)};
-  const directionHouseEffects = ${JSON.stringify(DIRM ? DIRM.houseEffects : { right: dirHe.right.snapshot(Infinity), wrong: dirHe.wrong.snapshot(Infinity), net: dirHeNet.snapshot(Infinity) })};
+  const trustGov = ${steady(trustGov)};
+  const lifeSat = ${steady(lifeSat)};
+  const directionHouseEffects = ${steady(DIRM ? DIRM.houseEffects : { right: dirHe.right.snapshot(Infinity), wrong: dirHe.wrong.snapshot(Infinity), net: dirHeNet.snapshot(Infinity) })};
   /* Ipsos' Global Average moved onto the panel's terms by Ipsos's lean on
      each wave's day (§5m), the main chart's dashed reference; null on /vic/ */
-  const directionWorldAdj = ${JSON.stringify(DIRM ? DIRM.worldAdj : null)};
-  const directionHouses = ${JSON.stringify(directionHouses)};
+  const directionWorldAdj = ${steady(DIRM ? DIRM.worldAdj : null)};
+  const directionHouses = ${steady(directionHouses)};
   /* name-list for the direction card's caption: the active houses plus any
      STOPPED contributor, listed last, labelled "(inactive)". Keep counting
      active houses off directionHouses (the How-to-read line). */
-  const directionHousesAll = ${JSON.stringify(directionHousesAll)};
+  const directionHousesAll = ${steady(directionHousesAll)};
   /* per stopped house, the month it went quiet on the direction question
      ("YYYY-MM", one past its last reading) – the caption's "became inactive
      in <Month YYYY>" date */
-  const directionStoppedSince = ${JSON.stringify(directionStoppedSince)};
+  const directionStoppedSince = ${steady(directionStoppedSince)};
   /* the net-FAVOURABILITY houses in the approval series, active first, a
      stopped house last as "Name (inactive)" – the approval card's fav-mode
      subtitle names them, so it can't drop a house that started (Spectre) */
-  const favHouses = ${JSON.stringify(favHouses)};
+  const favHouses = ${steady(favHouses)};
   /* the complement roster, net-APPROVAL houses of the same series, same
      window and "(inactive)" tail – the approval card's net-mode subtitle,
      the redesign leadership captions and its section meta name them, so
      none of those can fall behind a house that started or stopped */
-  const apprHouses = ${JSON.stringify(apprHouses)};
-  const directionPolls = ${JSON.stringify(directionPolls)};
+  const apprHouses = ${steady(apprHouses)};
+  const directionPolls = ${steady(directionPolls)};
   /* the direction question's back history (§5dh): per house, monthly means
      of its OWN printed waves — Roy Morgan from the GCR tables and archived
      releases, the live direction[] rows from where each house starts. The
      direction panel's history window and government strip read this; the
      pooled model above never covers these years. */
-  const dirHistory = ${JSON.stringify(dirHistory)};
-  const directionPre = ${JSON.stringify(directionPre)};
-  const directionWorld = ${JSON.stringify(directionWorld)};
-  const directionLowy = ${JSON.stringify(directionLowy)};
+  const dirHistory = ${steady(dirHistory)};
+  const directionPre = ${steady(directionPre)};
+  const directionWorld = ${steady(directionWorld)};
+  const directionLowy = ${steady(directionLowy)};
   /* direction readings with no voting-intention poll to join onto (SEC
      Newgate asks only this question), shaped as archive-table rows – the
      All-polls table's direction facet lists these beside the joined ones */
-  const directionOnlyPolls = ${JSON.stringify(directionOnlyPolls)};
+  const directionOnlyPolls = ${steady(directionOnlyPolls)};
   /* Ipsos's issues waves (§5i): the one house on the page with no voting-
      intention or direction row for its issue questions to ride on, so they
      are rows of their own for the All-polls table's issues facet – every
      other house's issues data hangs off its poll/direction rows via iss */
-  const issuesOnlyPolls = ${JSON.stringify(issuesOnlyPolls)};
+  const issuesOnlyPolls = ${steady(issuesOnlyPolls)};
   /* The confidence gauges' term releases (§5j) as rows of their own for the
      All-polls table's confidence facet – releases, not polls, so they
      never join the other facets' rows or the poll count */
-  const confidenceOnlyPolls = ${JSON.stringify(confidenceOnlyPolls)};
+  const confidenceOnlyPolls = ${steady(confidenceOnlyPolls)};
   const directionAvailable = ${direction.length > 0};
-  const undecided = ${JSON.stringify(undecided)};
+  const undecided = ${steady(undecided)};
   /* The confidence gauges (§5j): the consumer- and business-confidence
      series, 100 = neutral (NAB its own 0-neutral net balance), one
      publisher apiece – the published line, not an aggregate. */
-  const confidence = ${JSON.stringify(confidence)};
+  const confidence = ${steady(confidence)};
   /* The gauges' past-term context (§5k): per view-primary lane, each term
      aligned to its election month and the pooled middle-half / middle-80%
      band – what the "past terms" ribbon and draw-a-term lines read. */
-  const confHistory = ${JSON.stringify(confHistory)};
+  const confHistory = ${steady(confHistory)};
   /* the vote charts' history (§8v): each past term's lines drawn through its
      two counts, with the polls' own figures beside them - null off the
      federal page */
-  const voteHistory = ${JSON.stringify(voteHistory)};
+  const voteHistory = ${steady(voteHistory)};
   /* The history file as a calendar series (§5l): one {ym, v} point per
      survey month per lane, what the confidence panel's complete-history
      window draws behind the live lines. */
-  const confDeep = ${JSON.stringify(confDeep)};
+  const confDeep = ${steady(confDeep)};
   /* The ABS/OECD price and output series (§5m): the Economic sentiment
      panel's Inflation & growth view — published (or index-derived) annual
      changes, raw {date, v} rows. */
-  const macro = ${JSON.stringify(macro)};
+  const macro = ${steady(macro)};
   /* How firm each party's vote is (§5c2): RedBridge's vote-softness table,
      the share of each party's voters certain of their vote. */
-  const firmness = ${JSON.stringify(firmness)};
+  const firmness = ${steady(firmness)};
   /* The completed terms' decidedness readings: national soft share, Resolve
      age bands and RedBridge party cohorts, kept outside the current-term
      pools above. */
-  const decidednessHistory = ${JSON.stringify(decidednessHistory)};
+  const decidednessHistory = ${steady(decidednessHistory)};
   /* Where One Nation's gains came from (§5b): per wave, each 2025-vote
      group's part of what One Nation drew from outside its own 2025 vote,
      from DemosAU's and YouGov's vote-switching tables. */
-  const onSources = ${JSON.stringify(onSources)};
+  const onSources = ${steady(onSources)};
   /* The whole vote-switching table, pooled (§5b): points of the 2025 vote
      each party now holds from each 2025 group - the proportions the
      masthead dial's replay trades its bars' mass in. */
-  const switchFlows = ${JSON.stringify(switchFlows)};
+  const switchFlows = ${steady(switchFlows)};
   /* Current readings (gen-data currentReading): the leaders' nets and
      preferred PM, and the national direction – nowcasts, as the headline. */
-  const leaderNow = ${JSON.stringify(leaderNow)};
-  const leaderLead = ${JSON.stringify(leaderLead)};
+  const leaderNow = ${steady(leaderNow)};
+  const leaderLead = ${steady(leaderLead)};
   /* the leadership model (§4m): every series' monthly line back to 1971 –
      ratings per leader per office, preferred PM per pairing (the PM's lead
      among those who chose) – with this term's preferred-PM readouts; null
      off the federal page */
-  const leaderModel = ${JSON.stringify(leaderModel)};
-  const directionNow = ${JSON.stringify(directionNow)};
+  const leaderModel = ${steady(leaderModel)};
+  const directionNow = ${steady(directionNow)};
   /* The vote by group (§7g): per tab, each common group's
      pooled figure per party, with its margin, beside the current primaries. */
-  const demographics = ${JSON.stringify(demographics)};
+  const demographics = ${steady(demographics)};
   /* The income cut of the vote (§7g): its OWN payload, beside (never
      inside) demographics – the classic design's data-driven panel would
      draw any tab it found there. Each house's lowest and highest income
      bracket join as the pooled gaps from its own total. */
-  const demoIncome = ${JSON.stringify(demoIncome)};
+  const demoIncome = ${steady(demoIncome)};
   /* Composition trend (§7gb): per party, the groups that have moved toward
      or away from it out of proportion to the all-voters line. */
-  const demoTrend = ${JSON.stringify(demoTrend)};
+  const demoTrend = ${steady(demoTrend)};
   /* Gaps between groups (§7gb): per set, the pairs whose relative gap has
      moved since the election, Holm-adjusted across the set's pairs and
      parties, and how many were tested. */
-  const demoGaps = ${JSON.stringify(demoGaps)};
+  const demoGaps = ${steady(demoGaps)};
   /* The By-state panels' 2025 election marks (§7g): each group's result per
      party, in order, with the election's mid-month x. */
-  const demoStateElection = ${JSON.stringify(DEMO_STATE_ELECTION)};
+  const demoStateElection = ${steady(DEMO_STATE_ELECTION)};
   /* The By-location chart's 2025 election marks (§7g), same shape: one ring
      per classification line at May 2025. */
-  const demoLocElection = ${JSON.stringify(DEMO_LOC_ELECTION)};
+  const demoLocElection = ${steady(DEMO_LOC_ELECTION)};
   /* The Australian Election Study 2025's vote by group (§7g DEMO_AES,
      from its respondent file): election-time marks, never pooled. */
-  const demoAes = ${JSON.stringify(DEMO_AES)};
+  const demoAes = ${steady(DEMO_AES)};
   /* The polls at the 2025 election (§7g DEMO_ELECTION): each group's figure
      over the six weeks before polling day, pooled as the current figures
      are - the baseline "since the election" reads from. */
-  const demoElection = ${JSON.stringify(DEMO_ELECTION)};
+  const demoElection = ${steady(DEMO_ELECTION)};
   /* The vote by group at the 2025 election (§7g DEMO_VOTE): the polls then
      and the AES in one estimate, the mark the charts draw at the election */
-  const demoVote = ${JSON.stringify(DEMO_VOTE)};
+  const demoVote = ${steady(DEMO_VOTE)};
   /* The issues (§7h): per issue, who voters think is best (three-way,
      pooled) and how many put it in their top three, plus the top three by
      group. */
-  const issues = ${JSON.stringify(issues)};
+  const issues = ${steady(issues)};
   // the common groups, in the order a poll row's grp.v follows (the export's columns)
-  const demoGroups = ${JSON.stringify(DEMO_GROUPS)};
-  const accuracy = ${JSON.stringify(accuracy)};
+  const demoGroups = ${steady(DEMO_GROUPS)};
+  const accuracy = ${steady(accuracy)};
   // each pollster's final polls against the count, per party (§ electionLean)
-  const electionLean = ${JSON.stringify(electionLean)};
+  const electionLean = ${steady(electionLean)};
   /* The external aggregates the hero can overlay (§6b): BludgerTrack's
      machine trend, and Kevin Bonham's line as a RECONSTRUCTION of his
      published method with his as-published sidebar stamps beside it –
      the One Nation shadow estimate rides AS PUBLISHED. */
-  const extAgg = ${JSON.stringify(extAgg)};
-  const individualPolls = ${JSON.stringify(individualPolls)};
+  const extAgg = ${steady(extAgg)};
+  const individualPolls = ${steady(individualPolls)};
   // what each house's primary shares are of: D / D+L / A (POLL_BASES)
-  const pollBases = ${JSON.stringify(pollBases)};
+  const pollBases = ${steady(pollBases)};
   /* samples the release didn't state, filed at the house's usual count
      (polls.json sampleNotStated): "date|pollster" keys; the tables print
      "~" before them and "sample undisclosed" beside them (user call 2026-12-07) */
-  const sampleNotStated = new Set(${JSON.stringify([...SAMPLE_NOT_STATED])});
+  const sampleNotStated = new Set(${steady([...SAMPLE_NOT_STATED])});
   const notStated = (p) => !!p && (p.sampleNotStated || sampleNotStated.has((p.released ?? p.date) + "|" + p.pollster));
   /* a sample as the tables print it: "1,500 D" - the count, then what the
      house's primary shares are of (pollBases); a house with no declared
@@ -13123,29 +13124,29 @@ window.AUSPOL = (function () {
     const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "The release discloses no sample: " + p.pollster + "’s usual count" }, " sample undisclosed") : null;
     return b || ns ? R.createElement(R.Fragment, null, n, b ? "\u00a0" : null, b ? R.createElement("span", { className: "rd-smc" }, b) : null, ns) : n;
   };
-  const pollsterTable = ${JSON.stringify(pollsterTable)};
+  const pollsterTable = ${steady(pollsterTable)};
   // where each eff-filing house posts its APC statements (the "eff. TBC"
   // link's targets; derived from PENDING_AT's method landings, gen-data-side)
-  const effTbcUrls = ${JSON.stringify(effTbcUrls)};
-  const latest = ${JSON.stringify(latest)};
+  const effTbcUrls = ${steady(effTbcUrls)};
+  const latest = ${steady(latest)};
   /* the Primary tab's in-browser pollster-subset recompute (pv-agg.js):
      the estimator constants it runs on (the source lines carry the drift
      rule: change a constant there, it tracks here) and the canonical
      house roster the menu lists (aggregable houses, first-seen order) */
-  const aggSpec = ${JSON.stringify(aggSpec)};
-  const primModel = ${JSON.stringify(primModel)};
-  const pvHouses = ${JSON.stringify(pvHouses)};
-  const showWorking = ${JSON.stringify(showWorking)};
+  const aggSpec = ${steady(aggSpec)};
+  const primModel = ${steady(primModel)};
+  const pvHouses = ${steady(pvHouses)};
+  const showWorking = ${steady(showWorking)};
   /* the implied two-party figures' linear summary of the primary model (§2t),
      for the flow editor */
-  const tppLin = ${JSON.stringify(tppLin)};
-  const events = ${JSON.stringify(events)};
+  const tppLin = ${steady(tppLin)};
+  const events = ${steady(events)};
   /* The Info tab's change log (gen-data §8d): poll additions, preference-
      flow assumption changes and significance findings, appended on each
      site refresh; null on a jurisdiction page. */
-  const changelog = ${JSON.stringify(changelog)};
+  const changelog = ${steady(changelog)};
 
-  const CYCLE_DEFS = ${JSON.stringify(CYCLE_DEFS)};
+  const CYCLE_DEFS = ${steady(CYCLE_DEFS)};
   /* Individual readings behind each past cycle's lines – its dots, and the
      Past-cycles download that makes the charts checkable rather than just
      assertions.
@@ -13232,22 +13233,22 @@ window.AUSPOL = (function () {
   /* Measured publication rhythm per house – drives "Next expected polls".
      The dates themselves are computed in the browser against the real current
      date, so the panel stays honest as the page ages. */
-  const pollCadence = ${JSON.stringify(pollCadence)};
+  const pollCadence = ${steady(pollCadence)};
   /* the same measure for each house's MRP or pooled series (subCadence,
      §cadence) - read only by the Latest-and-next table's compact sub-rows */
-  const subCadence = ${JSON.stringify(subCadence)};
+  const subCadence = ${steady(subCadence)};
   /* the /public-opinion/ page's count of topics (§8e) - null off the federal page */
-  const publicOpinionTopics = ${JSON.stringify(publicOpinionTopics)};
+  const publicOpinionTopics = ${steady(publicOpinionTopics)};
   /* its catalogue's newest wave (same contract) - the menu's "Latest entry" */
-  const publicOpinionLatest = ${JSON.stringify(publicOpinionLatest)};
+  const publicOpinionLatest = ${steady(publicOpinionLatest)};
   /* the House as it stands (/map/'s data) - the menu's Election map line; null off the federal page */
-  const house = ${JSON.stringify(house)};
+  const house = ${steady(house)};
   /* the seat model's latest run (/model/) - the menu's Election model line; null off the federal page */
-  const seatModel = ${JSON.stringify(seatModel)};
+  const seatModel = ${steady(seatModel)};
   /* which All-polls rows a public-opinion wave pairs to (§8e): rk → { h:
      the pollster's store key, n: questions, t: topic shorts }. The poll
      ledger's "Public opinion" line reads it - null off the federal page */
-  const publicOpinionByRow = ${JSON.stringify(oneOffsSource ? oneOffsSource.byRow : null)};
+  const publicOpinionByRow = ${steady(oneOffsSource ? oneOffsSource.byRow : null)};
   const cycles = CYCLE_DEFS.map((c) => ({
     year: c.year, gov: c.gov, opp: c.opp, pm: c.pm, lead: c.lead, oppLead: c.oppLead, current: c.current, ...(c.voteModel ? { voteModel: true } : {}),
     eDate: c.eDate,
@@ -13318,22 +13319,22 @@ window.AUSPOL = (function () {
     pollCadence, subCadence,
     domain: { x0: mx(MONTHS[0]) - 0.06, x1: mx(MONTHS[MONTHS.length - 1]) + 0.04 },${JUR ? `
     // the jurisdiction this page covers (absent on the federal page)
-    jur: ${JSON.stringify(JUR)},` : ""}
+    jur: ${steady(JUR)},` : ""}
   };
 })();
 `;
 writeAtomic(DATA_ASSET, out);
 /* Sidecar, inlined by build.mjs as an application/json block. Kept out of the
    JS module on purpose – see the note beside loadCycleSource above. */
-writeAtomic(CYCLE_SOURCE_ASSET, JSON.stringify(cycleSource));
+writeAtomic(CYCLE_SOURCE_ASSET, steady(cycleSource));
 /* The /public-opinion/ page's sidecar (§8e); federal-only – the Vic build's
    client never mounts the page, and its AP_ONEOFF_SRC is null. */
-if (!JUR) writeAtomic(ONEOFFS_ASSET, JSON.stringify(oneOffsSource));
+if (!JUR) writeAtomic(ONEOFFS_ASSET, steady(oneOffsSource));
 /* the past terms by group (§7gm GROUP_HIST): build.mjs ships it as the
    lazily fetched group-history sidecar; "null" when the model couldn't run */
-if (!JUR) writeAtomic(GROUP_HIST_ASSET, JSON.stringify(GROUP_HIST));
+if (!JUR) writeAtomic(GROUP_HIST_ASSET, steady(GROUP_HIST));
 /* the issues' long view (§7hm ISSUES_HIST): the lazily fetched issues-history sidecar */
-if (!JUR) writeAtomic(ISSUES_HIST_ASSET, JSON.stringify(ISSUES_HIST));
+if (!JUR) writeAtomic(ISSUES_HIST_ASSET, steady(ISSUES_HIST));
 
 /* ---- 13. Dawn's canonical front-page data (federal) --------------------
    The root site's renderer (.build/dawn/) reads the models week by week:
@@ -13545,9 +13546,9 @@ if (!JUR && PRIMM && TPM) {
       }
       histPolls[t.year] = rows;
     }
-    writeAtomic(DAWN_ASSET, JSON.stringify(dawn));
-    writeAtomic(DAWN_HIST_ASSET, JSON.stringify({ terms: voteHistory.terms, rms: voteHistory.rms, polls: histPolls }));
-    writeAtomic(DAWN_GROUPS_ASSET, JSON.stringify(groupsOut));
+    writeAtomic(DAWN_ASSET, steady(dawn));
+    writeAtomic(DAWN_HIST_ASSET, steady({ terms: voteHistory.terms, rms: voteHistory.rms, polls: histPolls }));
+    writeAtomic(DAWN_GROUPS_ASSET, steady(groupsOut));
     /* the polls page (the site's All polls, redrawn): every poll this term
        with the direction-only and issues-only waves, newest first, each as
        printed, with what each facet reads off it – primaries, two-party
@@ -13673,7 +13674,7 @@ if (!JUR && PRIMM && TPM) {
     }).sort((x, y) => (x.d === y.d ? (x.h < y.h ? -1 : 1) : x.d < y.d ? 1 : -1));
     const pollMethods = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "poll-methods.json"), "utf8"));
     const pollsPage = { polls: all, conf: confRel, groups: DEMO_GROUPS, kappa: primModel ? primModel.kappa : {}, deff: HL_DEFF, asOf: isoD(t1), methods: pollMethods.houses, methodWaves: pollMethods.waves || {} };
-    writeAtomic(DAWN_POLLS_ASSET, JSON.stringify(pollsPage));
+    writeAtomic(DAWN_POLLS_ASSET, steady(pollsPage));
     console.log(`dawn: ${weeks.length} weeks, ${polls.length} polls in ${((Date.now() - tW) / 1000).toFixed(1)}s`);
   } catch (e) {
     throw new Error("Dawn front-page and poll data failed: " + (e && e.message ? e.message : e));
@@ -13862,7 +13863,7 @@ if (!JUR && LDM && leaderModel) {
     }
     const ppmHistory = leaderModel.ppm.filter((s) => s.contest === "pm-opp").map((s) => ({ pm: s.pm, opp: s.opp, pmParty: s.pmParty, oppParty: s.oppParty,
       m: s.m.filter((m) => m[0] < dx(ELECTION.date)).map((m) => [m[0], r1(50 + m[1] / 2), r1(50 + m[2] / 2), r1(50 + m[3] / 2)]) })).filter((s) => s.m.length);
-    writeAtomic(DAWN_LEAD_ASSET, JSON.stringify({
+    writeAtomic(DAWN_LEAD_ASSET, steady({
       v: 1, asOf: isoD(t1), latestPoll: newest ? { h: newest.pollster, ...(newest.published ? { pub: newest.published } : {}) } : null,
       election: { date: ELECTION.date }, weeks: weeks.map(isoD), series: series.map((s) => s.out), rank,
       polls, history, people: people.map(({ key, ...p }) => p), past: past.sort(byDay), firstX: Math.floor(firstX * 100) / 100,
@@ -13937,7 +13938,7 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
     const asPrinted = (id) => (LS[id] ? LS[id].readings.map((r) => ({ x: r2(r.x), v: r.v, date: r.date })) : []);
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.dir);
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
-    writeAtomic(DAWN_MOOD_ASSET, JSON.stringify({
+    writeAtomic(DAWN_MOOD_ASSET, steady({
       v: 1, asOf: DIR_ISO(t1), latestPoll: newest ? { h: newest.pollster, ...(newest.published ? { pub: newest.published } : {}) } : null,
       election: { date: ELECTION.date }, weeks: weeks.map(DIR_ISO), ...wk, since, polls, past, pastPolls,
       trust: {
@@ -14091,7 +14092,7 @@ if (!JUR && LDM && PRIMM && TPM) {
       tail.terms[t.year] = own;
     }
     for (const t of terms) for (const k of ["tpp", "primary", "oppr", "net", "ppmm", "oppnet"]) t[k] = t[k].slice(0, at.length);
-    writeAtomic(DAWN_CYCLES_ASSET, JSON.stringify({ v: 2, asOf: LATEST_ISO, election: { date: ELECTION.date }, months: monthsIn, days: at, tppRival: rivalNow === "alp_on" ? "onp" : "lnp", terms, tail }));
+    writeAtomic(DAWN_CYCLES_ASSET, steady({ v: 2, asOf: LATEST_ISO, election: { date: ELECTION.date }, months: monthsIn, days: at, tppRival: rivalNow === "alp_on" ? "onp" : "lnp", terms, tail }));
     console.log(`dawn cycles: ${terms.length} terms, ${NOWD} days in (${monthsIn} months), ${at.length} weekly points${WK ? "" : ", past votes read from monthly figures"}`);
   } catch (e) {
     throw new Error("Dawn past-cycles data failed: " + (e && e.message ? e.message : e));
@@ -14117,7 +14118,7 @@ if (!JUR) {
       rel: Object.fromEntries(Object.entries(rel).map(([h, set]) => [h, [...set].sort()])),
       clients,
     };
-    writeAtomic(DAWN_NEXT_ASSET, JSON.stringify(nextPage));
+    writeAtomic(DAWN_NEXT_ASSET, steady(nextPage));
     console.log(`dawn next: ${nextPage.pollCadence.length} houses on a pattern, ${subCadence.length} sub-series`);
   } catch (e) {
     throw new Error("Dawn next-poll data failed: " + (e && e.message ? e.message : e));
@@ -14214,7 +14215,7 @@ if (!JUR && SWM && onSources) {
     });
     const newest = polls.reduce((a, b) => (!a || b.end > a.end ? b : a), null);
     const NP = newest && POLL_BY_KEY.get(newest.end + "|" + newest.h);
-    writeAtomic(DAWN_SWITCH_ASSET, JSON.stringify({
+    writeAtomic(DAWN_SWITCH_ASSET, steady({
       v: 1, asOf: isoD(SWM.t1), latestPoll: newest ? { h: newest.h, ...(NP && NP.published ? { pub: NP.published } : {}) } : null,
       election: { date: ELECTION.date }, shares: SW_SHARE25, since: SWM.firstYm, months, tables: SW_TABLES.length,
       houses: [...new Set(onSourceWaves.map((w) => w.pollster))],

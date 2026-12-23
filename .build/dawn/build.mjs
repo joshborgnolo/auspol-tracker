@@ -40,6 +40,8 @@ import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp }
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 import { themeHeadScript } from "./theme-toggle.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
+import { steady } from "../steady-json.mjs";
+import { referencedAssets } from "../asset-refs.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -195,9 +197,9 @@ export function tickerSource(projection, pollCadence, tickerJs, abs = []) {
 (function (doc, home, kind) {
 (function (window) {
 ${projection}
-const abs = ${JSON.stringify(abs)};
+const abs = ${steady(abs)};
 ${tickerJs}
-})({ AP: { D: { pollCadence: ${JSON.stringify(pollCadence)} } } });
+})({ AP: { D: { pollCadence: ${steady(pollCadence)} } } });
 })(document, new URL(".", document.currentScript.src).href, document.currentScript.getAttribute("data-ticker"));
 `;
 }
@@ -286,7 +288,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
      group is first picked) */
   const side = (src, stem, edit) => {
     const raw = fs.readFileSync(path.join(assets, src));
-    const buf = edit ? Buffer.from(JSON.stringify(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
+    const buf = edit ? Buffer.from(steady(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
     if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
     for (const f of fs.readdirSync(out))
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
@@ -335,7 +337,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const C = copyFor(D), T = flowTotals(D);
   const notes = { lnp: flowNote(D, "lnp", T.lnp), on: flowNote(D, "on", T.on) };
   D.groupMenu = subpopulationMenu(mainData.demographics, popShares(), mainData.demoIncome);
-  const json = JSON.stringify(D).replace(/</g, "\\u003c");
+  const json = steady(D).replace(/</g, "\\u003c");
   let html = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
   const fill = { HIST: histName, GROUPS: groupsName, GHIST: ghUrl, FONT: "/assets/fonts/" + font, asOf: esc(C.asOf), latestPoll: esc(latestPollLine(D)), votesHead: esc(C.votesHead), votesDek: esc(C.votesDek),
                  tppHead: esc(C.tppHead), tppDek: esc(C.tppDek), flowsHead: esc(C.flowsHead) };
@@ -354,9 +356,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
   html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));
   html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
   html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
-  html = html.replace("{{FLOWNOTES}}", () => JSON.stringify(notes).replace(/</g, "\\u003c"));
+  html = html.replace("{{FLOWNOTES}}", () => steady(notes).replace(/</g, "\\u003c"));
   const past = pastEvents(path.join(HERE, "..", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"));
-  html = html.replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"));
+  html = html.replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"));
   html = html.replace("{{DATA}}", () => json);
   html = html.replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
   const left = html.match(/\{\{[A-Za-z]+\}\}/);
@@ -389,8 +391,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const fillP = { FONT: "/assets/fonts/" + font, pollsHead: "Federal opinion polls",
                     pollsDek: '<span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.' };
     let ph = fs.readFileSync(path.join(HERE, "template-polls.html"), "utf8");
-    ph = ph.replace(/\{\{(FONT|pollsHead|pollsDek)\}\}/g, (m, k) => fillP[k]).replace("{{ORDER}}", () => JSON.stringify(order))
-      .replace("{{POLLS}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
+    ph = ph.replace(/\{\{(FONT|pollsHead|pollsDek)\}\}/g, (m, k) => fillP[k]).replace("{{ORDER}}", () => steady(order))
+      .replace("{{POLLS}}", () => steady(PD).replace(/</g, "\\u003c"))
       .replace("/*{{SIGTRIANGLE}}*/", () => fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,hidePreApcEffective}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replace(/^export /gm, "") + "return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,hidePreApcEffective};})();")
@@ -414,7 +416,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     const js = (f) => fs.readFileSync(f, "utf8").replace(/<\/script/gi, "<\\/script");
     let nh = fs.readFileSync(path.join(HERE, "template-next.html"), "utf8")
       .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font)
-      .replace("{{NEXT}}", () => JSON.stringify(ND).replace(/</g, "\\u003c"));
+      .replace("{{NEXT}}", () => steady(ND).replace(/</g, "\\u003c"));
     const leftN = nh.replace("/*{{NPPROJECT}}*/", "").replace("/*{{NEXTCOPY}}*/", "").match(/\{\{[A-Za-z]+\}\}/);
     if (leftN) throw new Error("dawn: next template placeholder left unfilled: " + leftN[0]);
     nh = nh.replace("/*{{NPPROJECT}}*/", () => js(npPath)).replace("/*{{NEXTCOPY}}*/", () => js(path.join(HERE, "next-copy.js")));
@@ -446,8 +448,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLSTERLABEL}}*/", () => pollsterLabel.toString())
-      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
-      .replace("{{DATA}}", () => JSON.stringify(PG).replace(/</g, "\\u003c"))
+      .replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => steady(PG).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: " + template + " placeholder left unfilled: " + unfilled[0]);
@@ -471,7 +473,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome),
       ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "", moveSince: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
-      shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
+      shiftData: (D0) => steady({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the contact page (template-contact.html): one sunrise panel with the form on its sky; it prints no data */
   const contact = sunPage({ asset: "dawn-data.json", dir: "contact", template: "template-contact.html", fill: {} });
   /* /feedback/ was the contact page's address until 21 Dec 2026: a stub there sends links on, ?msg= and all */
@@ -506,15 +508,15 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
-    markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
+    markup: { ...issuesMarkup(mainData.issues), issueData: () => steady(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
   const named = (rows) => rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r]);
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     extra: (L) => ({ past: named(L.past), ppm: { ...L.ppm, past: named(L.ppm.past) } }),
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek },
-    markup: { viewHeads: (L) => JSON.stringify({
+    markup: { viewHeads: (L) => steady({
       ratings: Object.fromEntries(["net", "approval", "disapproval"].map((m) => [m, leadersHead(L, m).head])),
       fav: Object.fromEntries(["net", "favourability", "unfavourability"].map((m) => [m, favHead(L, m).head])),
-    }).replace(/</g, "\\u003c"), viewDeks: (L) => JSON.stringify({
+    }).replace(/</g, "\\u003c"), viewDeks: (L) => steady({
       ratings: { net: leadersDek(L), approval: leadersDek(L, "approval"), disapproval: leadersDek(L, "disapproval") },
       fav: { net: favDek(L), favourability: favDek(L, "favourability"), unfavourability: favDek(L, "unfavourability") },
     }).replace(/</g, "\\u003c") } });
@@ -607,7 +609,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{PASTEVENTS}}", () => "[]")
-      .replace("{{DATA}}", () => JSON.stringify(EM).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => steady(EM).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: template-emap.html placeholder left unfilled: " + unfilled[0]);
@@ -633,8 +635,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
-      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
-      .replace("{{DATA}}", () => JSON.stringify(DC).replace(/</g, "\\u003c"))
+      .replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => steady(DC).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
@@ -653,8 +655,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
                     leansHead: esc(PD.leans["tpp-lnp-imp"].head), leansDek: esc(PD.leans["tpp-lnp-imp"].dek) };
     let h = tmpl.replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "");
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
-      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
-      .replace("{{DATA}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
+      .replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => steady(PD).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
@@ -722,7 +724,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "")
       .replace("/*{{PUBOPCSS}}*/", () => pubopCss(fs.readFileSync(path.join(newtracker, "template.html"), "utf8")));
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
-      .replace("{{DATA}}", () => JSON.stringify(PO).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => steady(PO).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
@@ -735,6 +737,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const r = buildDawn();
+  /* the shared build's guard (its sweepKeep): never delete a sidecar the committed pages still name */
+  let named = null;
+  try { named = referencedAssets("HEAD", path.resolve(HERE, "..", "..")); } catch { /* no git: keep every sidecar */ }
+  const r = buildDawn({ keep: (rel) => named === null || named.has(rel) });
   console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks · ${r.hist}`);
 }

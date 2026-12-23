@@ -1,3 +1,4 @@
+import { steady } from "../steady-json.mjs";
 import { GRP_HEADS, GRP_WORDS, grpName } from "./group-labels.mjs";
 
 // The comparison bars and the five-and-one ggplot panels, drawn from the group model's figures for
@@ -426,7 +427,7 @@ function clearNote(chart) {
 
 function lineFigure(chart, label) {
   const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.labels.map((g, i) => `${g} ${chart.whole ? Math.round(chart.votes[p][i]) : chart.votes[p][i].toFixed(1)}%`).join(", ")}`).join(". ");
-  const data = JSON.stringify(lineData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const data = steady(lineData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between ${label.toLowerCase()} groups."></svg></figure>`;
 }
 
@@ -441,7 +442,7 @@ export function dumbbellData(chart) {
 function dumbbellFigure(chart, label) {
   const d = dumbbellData(chart), [a, b] = chart.labels, sw = (v) => (v == null || chart.id === "income" ? "" : ` (${shareWords(v)})`);
   const said = d.rows.map((r) => `${r.name}: ${a} ${r.v[0].toFixed(1)}%, ${b} ${r.v[1].toFixed(1)}%`).join(". ");
-  const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const data = steady(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}${sw(chart.share[0])}</span><span><i></i>${b}${sw(chart.share[1])}</span></div>
     <figure class="db" data-db="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, one row a party, widest gap first. ${said}. Use the up and down arrow keys to move between parties."></svg></figure>`;
 }
@@ -462,7 +463,7 @@ export function dotData(chart) {
 function dotFigure(chart, label) {
   const d = dotData(chart);
   const said = d.blocks.map((b) => `${b.name}: ${chart.labels.map((g, i) => `${g} ${b.v[i].toFixed(1)}%`).join(", ")}`).join(". ");
-  const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const data = steady(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<figure class="dp" data-dp="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to move between rows."></svg></figure>`;
 }
 
@@ -479,7 +480,7 @@ export function stateData(chart) {
 const stateStart = (chart) => Math.max(0, Math.floor((Math.min(...chart.votes.flatMap((v, p) => v.map((x, i) => x - chart.halfWidths[p][i]))) - 1) / 5) * 5);
 function stateFigure(chart, label) {
   const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.labels.map((g, i) => `${g} ${Math.round(chart.votes[p][i])}%`).join(", ")}`).join(". ");
-  const data = JSON.stringify(stateData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const data = steady(stateData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>`;
 }
 
