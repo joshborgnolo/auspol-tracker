@@ -10,9 +10,9 @@ import { writeAtomic } from "../atomic-write.mjs";
 const apply = process.argv.includes("--apply");
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 const raw = read(".build/historical-poll-src/newspoll-native-audit.json");
-const imported = new Map(raw.imported.map(row => [row.end, row.receipt]));
-const auditedNotes = new Map(raw.waves.map(row => [row.end, row.report?.sourceNote || null]));
-const nativeSourceNote = article => auditedNotes.get(article.end) || null;
+const imported = new Map([...raw.imported, ...raw.waves].map(row => [row.end, row.receipt || row.source?.receipt]));
+const auditedNotes = new Map(raw.waves.map(row => [`${row.kind}|${row.docref || row.docId}`, row.report?.sourceNote || null]));
+const nativeSourceNote = article => auditedNotes.get(`${article.kind}|${article.docref || article.docId}`) || null;
 const articles = collectSources();
 const encodedCsvRow = value => value == null ? "" : /[",\r\n]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value);
 
@@ -196,6 +196,24 @@ const manifest = {
   totalWaves: 318,
   waves: manifestInput.waves.map(row => {
     const candidate = evidenceFor(row);
+    const companions = (articles.companions?.get(row.fieldworkEnd.value) || []).map(document => {
+      const retained = receiptPath(document);
+      return {
+        kind: document.kind,
+        title: document.title,
+        sourcePublication: document.sourcePublication,
+        fieldworkEnd: { value: document.end },
+        published: { value: document.published },
+        ...(document.kind === "newsbank"
+          ? { docref: document.docref, newsBankUrl: docrefUrl(document.docref) }
+          : { docId: document.docId, proquestUrl: document.proquestUrl }),
+        pdf: retained.data.pdf,
+        text: retained.data.bodyTextFile,
+        receipt: retained.path,
+        pdfSha256: retained.data.pdfSha256,
+      };
+    });
+    if (companions.length) candidate.companions = companions;
     candidate.status = complete(candidate);
     return candidate;
   }),
@@ -203,10 +221,16 @@ const manifest = {
 manifest.counts = Object.fromEntries(["retrieved", "metadata-supplemented", "metadata-incomplete", "unresolved"].map(status => [status, manifest.waves.filter(row => row.status === status).length]));
 assert.equal(manifest.waves.length, 318);
 assert.equal(new Set(manifest.waves.map(row => row.fieldworkEnd.value)).size, 318);
-assert.equal(manifest.counts.unresolved, 4);
+const unresolvedAllowed = new Set(["1998-11-15", "1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"]);
 const unsupportedDates = manifest.waves.filter(row => row.status === "unresolved").map(row => row.fieldworkEnd.value);
-assert.deepEqual(unsupportedDates, ["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"]);
-const waveformManifest = { candidates: articles.collected.size ? [...articles.collected.values()].map(nativeCandidate) : [] };
+for (const date of unsupportedDates) assert(unresolvedAllowed.has(date), `new unresolved wave without reviewed source coverage: ${date}`);
+const documents = new Map();
+for (const document of [...articles.collected.values(), ...(articles.companions?.values() || []).flatMap(entries => [...entries])]) {
+  const id = document.docref || document.docId;
+  assert(id, `${document.end}: source document has no provider id`);
+  documents.set(`${document.kind}|${id}`, document);
+}
+const waveformManifest = { candidates: [...documents.values()].map(nativeCandidate) };
 const csvFields = ["cycle", "firm", "fieldworkEnd", "fieldworkStart", "published", "sample", "status", "title", "docref", "newsBankUrl", "pdf", "text", "receipt", "pdfSha256", "unresolvedReason"];
 const csv = [csvFields.join(","), ...manifest.waves.map(row => [
   row.cycle, row.firm, row.fieldworkEnd.value, row.fieldworkStart.value, row.published.value, row.sample.value,

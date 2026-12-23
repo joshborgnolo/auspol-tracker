@@ -6,18 +6,15 @@
     "excludedPublicationDate": "2010-10-26"
   },
   "sourceCounts": {
-    "newsbank": 313,
+    "newsbank": 317,
     "proquest": 1,
-    "allDocuments": 314,
-    "fieldworkStarts": 265,
+    "allDocuments": 318,
+    "fieldworkStarts": 266,
     "printedSampleCounts": 12,
-    "publishedDates": 314
+    "publishedDates": 318
   },
   "unsupported": [
-    "1998-11-29",
-    "1998-12-13",
-    "2000-07-30",
-    "2007-05-24"
+    "1998-12-13"
   ],
   "conflicts": [],
   "sampleDiscrepancies": [
@@ -1476,6 +1473,59 @@
             "expected": 5,
             "printed": 5,
             "quote": "day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One Nation at the last election but only 5 per cent told Newspoll that they could imagine voting for her in that day's imaginary election. This poll showed Mr Howard maintaining hi"
+          }
+        },
+        "publishedTwoParty": {}
+      },
+      "mismatches": []
+    },
+    {
+      "kind": "newsbank",
+      "end": "1998-11-29",
+      "title": "FED: Newspoll shows coalition still ahead of Labor",
+      "sourcePublication": "Australian Associated Press",
+      "publication": "1998-12-01",
+      "fields": {
+        "published": "1998-12-01",
+        "dateStart": null,
+        "dateStartSource": null,
+        "dateStartQuote": null,
+        "date": null,
+        "sample": null
+      },
+      "docref": "news/182F7182842658F0",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0",
+      "source": {
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.pdf",
+        "sha256": "828e833f3f7dbf67342d21ed6f1282b09cddd4cbefdccb23b147e746d906b01d",
+        "publisher": "Australian Associated Press",
+        "title": "FED: Newspoll shows coalition still ahead of Labor",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0"
+      },
+      "report": {
+        "sourceMetadata": {
+          "title": "FED: Newspoll shows coalition still ahead of Labor",
+          "published": "1998-12-01",
+          "publisher": "Australian Associated Press"
+        },
+        "dates": {
+          "printed": false
+        },
+        "sample": null,
+        "quote": null,
+        "sourceNote": "Australian Associated Press, 1998-12-01 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+        "verified": {
+          "lnp": {
+            "expected": 45,
+            "printed": 45,
+            "quote": "lition has consolidated its lead over the Labor party since the October 3 federal election, a new pollhas found. The latest Newspoll, published in The Australian today, givesthe coalition a lead of four points over Labor, at 45 per cent to 41 per cent of support. In the category of \"better Prime Minister\", John Howard has anine-point lead, 44 per cent to"
+          },
+          "alp": {
+            "expected": 41,
+            "printed": 41,
+            "quote": "the Labor party since the October 3 federal election, a new pollhas found. The latest Newspoll, published in The Australian today, givesthe coalition a lead of four points over Labor, at 45 per cent to 41 per cent of support. In the category of \"better Prime Minister\", John Howard has anine-point lead, 44 per cent to 35 per cent, over opposition leader"
           }
         },
         "publishedTwoParty": {}
@@ -3459,6 +3509,48 @@
             "quote": "en as a crucial test for Mr Beazley's leadership on policy, strategy and party organisation. The latest Newspoll survey, taken exclusively for The Australian last weekend, shows Labor at 44 per cent, down from 47 per cent before the introduction of the GST on July1. During that period, in which the Prime Minister received much adverse publicity over his"
           }
         },
+        "publishedTwoParty": {}
+      },
+      "mismatches": []
+    },
+    {
+      "kind": "newsbank",
+      "end": "2000-07-30",
+      "title": "Fed: Beazley's popularity slips - poll",
+      "sourcePublication": "Australian Associated Press",
+      "publication": "2000-07-31",
+      "fields": {
+        "published": "2000-07-31",
+        "dateStart": null,
+        "dateStartSource": null,
+        "dateStartQuote": null,
+        "date": null,
+        "sample": null
+      },
+      "docref": "news/182ECBCC81D97320",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182ECBCC81D97320",
+      "source": {
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.pdf",
+        "sha256": "3eb83355698bdb126a202bc0285e1ac81565e9e28ec50a9e1516e3f5d204fd9c",
+        "publisher": "Australian Associated Press",
+        "title": "Fed: Beazley's popularity slips - poll",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182ECBCC81D97320"
+      },
+      "report": {
+        "sourceMetadata": {
+          "title": "Fed: Beazley's popularity slips - poll",
+          "published": "2000-07-31",
+          "publisher": "Australian Associated Press"
+        },
+        "dates": {
+          "printed": false
+        },
+        "sample": null,
+        "quote": null,
+        "sourceNote": "Australian Associated Press, 2000-07-31 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+        "verified": {},
         "publishedTwoParty": {}
       },
       "mismatches": []
@@ -13495,6 +13587,67 @@
     },
     {
       "kind": "newsbank",
+      "end": "2007-05-24",
+      "title": "Poll confirms PM's `annihilation' fears",
+      "sourcePublication": "Weekend Australian",
+      "publication": "2007-05-26",
+      "fields": {
+        "published": "2007-05-26",
+        "dateStart": "2007-05-21",
+        "dateStartSource": "data/poll-wave-facts.json",
+        "dateStartQuote": null,
+        "date": null,
+        "sample": null
+      },
+      "docref": "news/1195BF8842859D58",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1195BF8842859D58",
+      "source": {
+        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
+        "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.pdf",
+        "sha256": "664a6cc527dc21294fbdc2ba9f2a5f3a04a138896daca052561493a0b4437597",
+        "publisher": "Weekend Australian",
+        "title": "Poll confirms PM's `annihilation' fears",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1195BF8842859D58"
+      },
+      "report": {
+        "sourceMetadata": {
+          "title": "Poll confirms PM's `annihilation' fears",
+          "published": "2007-05-26",
+          "publisher": "Weekend Australian"
+        },
+        "dates": {
+          "start": "2007-05-21",
+          "end": null,
+          "printed": false
+        },
+        "sample": null,
+        "quote": null,
+        "sourceNote": "Weekend Australian, 2007-05-26 Native NewsBank PDF and record linked below. Recorded fieldwork start: 2007-05-21. No fieldwork end printed in this document. No whole-sample size stated in this document.",
+        "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+        "verified": {
+          "lnp": {
+            "expected": 39,
+            "printed": 39,
+            "quote": "ding in the last three Newspoll surveys since the end of April, the ALP still has a dominant two-party preferred lead of 55 to 45per cent. According to this week's Newspoll, the Coalition's primary vote is unchanged on 39 per cent and the ALP's has dropped from 49 to 47 per cent. This is the closest the Coalition has been to the ALP on primary vote since"
+          },
+          "alp": {
+            "expected": 47,
+            "printed": 47,
+            "quote": "l, the ALP still has a dominant two-party preferred lead of 55 to 45per cent. According to this week's Newspoll, the Coalition's primary vote is unchanged on 39 per cent and the ALP's has dropped from 49 to 47 per cent. This is the closest the Coalition has been to the ALP on primary vote since mid-February. But despite the small lift in the Coalition's"
+          }
+        },
+        "publishedTwoParty": {
+          "lnp": {
+            "expected": 45,
+            "printed": 45,
+            "quote": "by both Mr Rudd and Mr Howard as preferred prime minister. Despite a slight improvement in the Coalition's primary vote standing in the last three Newspoll surveys since the end of April, the ALP still has a dominant two-party preferred lead of 55 to 45per cent. According"
+          }
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "kind": "newsbank",
       "end": "2007-05-27",
       "title": "Still surging, but Rudd will warn his troops it can't last forever",
       "sourcePublication": "The Australian",
@@ -18693,6 +18846,64 @@
             "quote": "allegiances have barely moved since the August 21 election delivered a hung parliament. A Newspoll conducted exclusively for The Australian over the weekend found Labor and the Coalition at 50 per cent each in two-party-preferred terms. The only big shift was a nine-percentage-point plunge in voter satisfaction with Tony Abbott -- from 48 per cent to 39"
           }
         }
+      },
+      "mismatches": []
+    },
+    {
+      "kind": "newsbank",
+      "end": "1998-11-15",
+      "title": "Monica And Clinton . . . Enough Already!",
+      "sourcePublication": "The Canberra Times",
+      "publication": "1998-11-21",
+      "fields": {
+        "published": "1998-11-21",
+        "dateStart": null,
+        "dateStartSource": null,
+        "dateStartQuote": null,
+        "date": null,
+        "sample": null
+      },
+      "docref": "news/148A8CA5575EDD48",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48",
+      "source": {
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.pdf",
+        "sha256": "e87baac3891d3b71b7dfdc9580a622648589a47471bb2f0898dc14890c369ad5",
+        "publisher": "The Canberra Times",
+        "title": "Monica And Clinton . . . Enough Already!",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48"
+      },
+      "report": {
+        "sourceMetadata": {
+          "title": "Monica And Clinton . . . Enough Already!",
+          "published": "1998-11-21",
+          "publisher": "The Canberra Times"
+        },
+        "dates": {
+          "printed": false
+        },
+        "sample": null,
+        "quote": null,
+        "sourceNote": "The Canberra Times, 1998-11-21 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "directFigures": "Canonical primary figures and explicitly published two-party values checked exactly where present.",
+        "verified": {
+          "lnp": {
+            "expected": 45,
+            "printed": 45,
+            "quote": "not be another federal election for ages, Newspoll asked people who they would vote for in a federal election for the House of Representatives if that election was held that day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One N"
+          },
+          "alp": {
+            "expected": 40,
+            "printed": 40,
+            "quote": "they would vote for in a federal election for the House of Representatives if that election was held that day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One Nation at the last election but only 5 per cent told Newspoll that th"
+          },
+          "onp": {
+            "expected": 5,
+            "printed": 5,
+            "quote": "day. Forty-five per cent said that they would vote for the Coalition and 40 per cent said they would vote for Labor. More than 8 per cent of Australians voted for Pauline Hanson's One Nation at the last election but only 5 per cent told Newspoll that they could imagine voting for her in that day's imaginary election. This poll showed Mr Howard maintaining hi"
+          }
+        },
+        "publishedTwoParty": {}
       },
       "mismatches": []
     }

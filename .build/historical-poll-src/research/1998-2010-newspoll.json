@@ -452,6 +452,24 @@
     },
     {
       "cycle": "2001",
+      "date": "1998-11-29",
+      "firm": "Newspoll",
+      "published": "1998-12-01",
+      "dateStart": null,
+      "sample": null,
+      "sourceNote": "Australian Associated Press, 1998-12-01; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
+      "source": {
+        "articleId": "news/182F7182842658F0",
+        "title": "FED: Newspoll shows coalition still ahead of Labor",
+        "pdfLabel": "Self-hosted article PDF",
+        "publisher": "Australian Associated Press",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.receipt.json",
+        "publication": "Australian Associated Press",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "1999-01-17",
       "firm": "Newspoll",
       "published": "1999-01-19",
@@ -1114,6 +1132,24 @@
         "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F59141272C37"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-07-30",
+      "firm": "Newspoll",
+      "published": "2000-07-31",
+      "dateStart": null,
+      "sample": null,
+      "sourceNote": "Australian Associated Press, 2000-07-31; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
+      "source": {
+        "articleId": "news/182ECBCC81D97320",
+        "title": "Fed: Beazley's popularity slips - poll",
+        "pdfLabel": "Self-hosted article PDF",
+        "publisher": "Australian Associated Press",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.receipt.json",
+        "publication": "Australian Associated Press",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182ECBCC81D97320"
       }
     },
     {
@@ -4160,6 +4196,24 @@
     },
     {
       "cycle": "2007",
+      "date": "2007-05-24",
+      "firm": "Newspoll",
+      "published": "2007-05-26",
+      "dateStart": "2007-05-21",
+      "sample": 1145,
+      "sourceNote": "Weekend Australian, 2007-05-26; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
+      "source": {
+        "articleId": "news/1195BF8842859D58",
+        "title": "Poll confirms PM's `annihilation' fears",
+        "pdfLabel": "Self-hosted article PDF",
+        "publisher": "Weekend Australian",
+        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
+        "publication": "Weekend Australian",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1195BF8842859D58"
+      }
+    },
+    {
+      "cycle": "2007",
       "date": "2007-05-27",
       "firm": "Newspoll",
       "published": "2007-05-29",
@@ -5650,6 +5704,24 @@
         "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-12_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F132CC43B16CDFF58"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "1998-11-15",
+      "firm": "Newspoll",
+      "published": "1998-11-21",
+      "dateStart": null,
+      "sample": null,
+      "sourceNote": "The Canberra Times, 1998-11-21; native NewsBank source, with primary and explicitly published two-party values checked against the retained source before linking.",
+      "source": {
+        "articleId": "news/148A8CA5575EDD48",
+        "title": "Monica And Clinton . . . Enough Already!",
+        "pdfLabel": "Self-hosted article PDF",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+        "publication": "The Canberra Times",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48"
       }
     }
   ]

@@ -4489,5 +4489,29 @@
   "sourceArticle": "Monica And Clinton . . . Enough Already!, The Canberra Times, 1998-11-21",
   "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902",
   "sourceReceipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json"
+ },
+ "2001|Newspoll|1998-11-29": {
+  "cycle": "2001",
+  "firm": "Newspoll",
+  "date": "1998-11-29",
+  "published": "1998-12-01",
+  "sourceReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.receipt.json"
+ },
+ "2001|Newspoll|2000-07-30": {
+  "cycle": "2001",
+  "firm": "Newspoll",
+  "date": "2000-07-30",
+  "published": "2000-07-31",
+  "sourceReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.receipt.json"
+ },
+ "2007|Newspoll|2007-05-24": {
+  "cycle": "2007",
+  "firm": "Newspoll",
+  "date": "2007-05-24",
+  "dateStart": "2007-05-21",
+  "published": "2007-05-26",
+  "sample": 1145,
+  "sourceReceipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
+  "fieldworkQuote": null
  }
 }

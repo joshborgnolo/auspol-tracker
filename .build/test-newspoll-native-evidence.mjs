@@ -3,17 +3,17 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, sampleCandidates, weekendStartOfPoll,
+  ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, publication, sampleCandidates, weekendStartOfPoll,
 } from "./imports/newspoll-native-evidence.mjs";
 
 const content = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 const json = file => JSON.parse(content(file));
 const { collected, waves } = collectSources();
-assert.equal(collected.size, 314, "all retained native sources, including the ProQuest article");
-assert.equal([...collected.values()].filter(article => article.kind === "newsbank").length, 313);
+assert.equal(collected.size, 317, "all retained primary native sources, including the ProQuest article");
+assert.equal([...collected.values()].filter(article => article.kind === "newsbank").length, 316);
 assert.equal([...collected.values()].filter(article => article.kind === "proquest").length, 1);
 const unsupported = [...["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"].filter(end => !collected.has(end))];
-assert.deepEqual(unsupported, ["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"]);
+assert.deepEqual(unsupported, ["1998-12-13"]);
 for (const article of collected.values()) {
   assert.equal(article.published.length, 10, `${article.end}: exact ISO publication day`);
   if (article.kind === "newsbank") assert.match(article.extracted || "", /Newspoll/i, `${article.end}: article mentions Newspoll`);
@@ -23,7 +23,10 @@ for (const article of collected.values()) {
 
 const dated = collected.get("2007-05-27");
 assert.deepEqual([dated.fields.dateStart, dated.fields.date, dated.fields.published], ["2007-05-25", "2007-05-27", "2007-05-29"], "the actual printed window and publication date of this already-real wave are attached");
-assert.equal(collected.has("2007-05-24"), false, "that 29 May document is never falsely used to supply the separate May 24 row");
+const may24 = collected.get("2007-05-24");
+assert.equal(may24.published, "2007-05-26", "the separate May 24 row uses its own retained report");
+assert.equal(may24.docref, "news/1195BF8842859D58");
+assert.notEqual(may24.fields.dateStart, "2007-05-25", "the following wave's fieldwork is never borrowed");
 assert.equal(dated.primaries.alp.printed, 52);
 assert.equal(dated.primaries.lnp, undefined, "no unprinted coalition primary is inferred from the canonical table");
 assert.equal(dated.publishedTwoParty.alp.printed, 60);
@@ -96,12 +99,20 @@ assert.equal(printedFigure("Thirty-seven per cent chose Labor.", "alp", 37).prin
 const explicitPair = "Labor's two-party preferred support was 55 per cent, to the Coalition's 45 per cent.";
 assert.equal(printedTwoParty(explicitPair, { tpp_alp: 55, tpp_lnp: 45 }).alp.printed, 55);
 assert.equal(printedTwoParty(explicitPair, { tpp_lnp: 45 }).lnp.printed, 45);
+assert.equal(publication("Source: Australian, The (Australia)"), "The Australian");
+assert.equal(publication("Source: Canberra Times, The (Australia)"), "The Canberra Times");
+assert.equal(publication("Source: Australian Associated Press (Australia)"), "Australian Associated Press");
+assert.equal(collected.get("1998-11-29").sourcePublication, "Australian Associated Press");
+assert.equal(collected.get("2000-07-30").sourcePublication, "Australian Associated Press");
+assert.equal(collected.get("2007-05-24").sourcePublication, "Weekend Australian");
+assert.match(collected.get("1998-11-15").sourcePublication, /The Canberra Times/);
 
 const audit = json(".build/historical-poll-src/newspoll-native-audit.json");
-assert.equal(audit.sourceCounts.newsbank, 313);
+assert.equal(audit.sourceCounts.newsbank, 317);
 assert.equal(audit.sourceCounts.proquest, 1);
-assert.equal(audit.sourceCounts.allDocuments, 314);
-assert.equal(audit.sourceCounts.fieldworkStarts, 265);
+assert.equal(audit.sourceCounts.allDocuments, 318);
+assert.equal(audit.sourceCounts.fieldworkStarts, 266);
+assert.deepEqual(audit.unsupported, ["1998-12-13"], "the missing NewsBank document is reported, not manufactured");
 assert.equal([...collected.values()].filter(article => article.weekendStart).length, 75, "only previously unknown starts can receive the two-day weekend inference");
 assert.equal(audit.sampleDiscrepancies.length, 3);
 assert.equal(audit.conflicts.length, 0);
@@ -117,7 +128,7 @@ for (const file of ["data/polls.json"]) {
   }
 }
 const ledger = json(".build/historical-poll-src/research/1998-2010-newspoll.json");
-assert.equal(ledger.candidates.length, 314);
+assert.equal(ledger.candidates.length, 318);
 for (const candidate of ledger.candidates) {
   assert.equal(candidate.firm, "Newspoll");
   assert.equal(candidate.cycle, waves.get(candidate.date).cycle, `${candidate.date}: the ledger carries the exact cycle needed by the renderer`);
@@ -127,6 +138,17 @@ const cycleSourceRef = content("polls/index.html").match(/"cycleSource":"\/(cycl
 assert(cycleSourceRef, "Dawn's polls page names its actual cycle payload");
 const cycleSourceFile = cycleSourceRef[1];
 const emitted = Object.values(json(cycleSourceFile)).flatMap(cycle => cycle.polls).filter(row => row.firm === "Newspoll" && row.date <= "2010-10-20");
+for (const [end, published] of Object.entries({
+  "1998-11-15": "1998-11-21",
+  "1998-11-29": "1998-12-01",
+  "2000-07-30": "2000-07-31",
+  "2007-05-24": "2007-05-26",
+})) {
+  assert.equal(emitted.find(row => row.date === end)?.published, published, `${end}: the publication date reaches the actual table payload`);
+}
+const unverifiedEmission = emitted.find(row => row.date === "1998-12-13");
+assert(unverifiedEmission && unverifiedEmission.published == null, "the unsupported December wave never gains a publication date in the table payload");
+assert(!(unverifiedEmission.sources || []).some(source => source.label === "Self-hosted article PDF"), "the unsupported wave has no placeholder PDF");
 for (const row of emitted) assert.doesNotMatch(row.sourceNote || "", /–null\b/, `${row.date}: a partial fieldwork window never prints a null end`);
 const october2004 = emitted.find(row => row.date === "2004-10-03");
 assert.match(october2004.sourceNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./, "the ledger carries the audited window, not an OCR clipping");
@@ -134,8 +156,13 @@ assert.doesNotMatch(october2004.sourceNote, /just as much chance|TWO-PARTY PREFE
 assert.match(october2004.sourceNote, /No whole-sample size stated in this document\./);
 assert.equal(october2004.sampleUnreported, true, "the source's affirmative no-sample state survives into the table payload");
 assert.equal(october2004.sample, undefined, "the unreported marker never invents a sample");
-const emittedWithPdfs = emitted.filter(row => row.sources?.some(source => source.label === "Self-hosted article PDF"));
-assert.equal(emittedWithPdfs.length, 314, "all 314 retained PDFs reach the actual history payload");
+const emittedWithPdfs = ledger.candidates.map(candidate => {
+  const row = emitted.find(row => row.date === candidate.date && row.firm === candidate.firm);
+  const pdfUrl = `https://auspoltracker.com/${candidate.source.receipt.replace(/\.receipt\.json$/, ".pdf")}`;
+  assert(row.sources?.some(source => source.url === pdfUrl), `${candidate.date}: the retained receipt's PDF reaches its matching wave`);
+  return row;
+});
+assert.equal(emittedWithPdfs.length, 318, "all retained source PDFs, including both 15 November 1998 providers, reach the actual history payload");
 for (const row of emittedWithPdfs) {
   if (row.date === "1998-11-15") continue;
   const labels = row.sources.map(source => source.label);
@@ -146,11 +173,14 @@ const emittedProquest = emitted.find(row => row.date === "1998-11-15");
 assert(emittedProquest.sources.some(source => source.label === "ProQuest record" && source.url.includes("1012309911")), "the original ProQuest record remains linked");
 const hostedProquest = emittedProquest.sources.find(source => source.label === "Self-hosted article PDF");
 assert.equal(hostedProquest?.url, "https://auspoltracker.com/data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
+assert(emittedProquest.sources.some(source => source.label === "NewsBank record" && source.url.includes("infoweb-newsbank-com.ezproxy.sl.nsw.gov.au")), "the companion NewsBank record is linked beside ProQuest");
+assert.equal(emittedProquest.sources.filter(source => source.label === "Self-hosted article PDF" && source.url.includes("/newsbank/australian/")).length, 1, "the NewsBank self-hosted PDF links separately from ProQuest");
 assert.equal(new Set(emittedProquest.sources.map(source => source.url)).size, emittedProquest.sources.length);
 for (const date of unsupported) assert(!emitted.find(row => row.date === date)?.sources?.some(source => source.label === "Self-hosted article PDF"), `${date}: missing evidence is never given a placeholder PDF`);
 const manifest = json("data/newspoll-newsbank-1998-2010.json");
 assert.equal(manifest.waves.length, 318);
-assert.equal(manifest.counts.unresolved, 4);
+assert.equal(manifest.counts.unresolved, 1);
+assert.equal(manifest.waves.find(row => row.fieldworkEnd.value === "1998-12-13").published.value, null);
 const proquestManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1998-11-15");
 assert.equal(proquestManifest.published.value, "1998-11-21");
 assert.equal(proquestManifest.fieldworkStart.value, null);
@@ -166,9 +196,23 @@ for (const row of manifest.waves) {
   assert.equal(!!row.published.value, sourced, `${row.fieldworkEnd.value}: every sourced article carries its own publication date`);
   if (sourced) assert(!/^\d{4}-\d{2}-\d{2}$/.test(row.sourcePublication), `${row.fieldworkEnd.value}: sourcePublication is the outlet, not the publication date`);
 }
-const privatePoll = Object.values(json("data/polls.json").cyclePolls).flat().find(row => row.firm === "Newspoll" && row.date === "1998-11-15");
+const cyclePolls = Object.values(json("data/polls.json").cyclePolls).flat().filter(row => row.firm === "Newspoll");
+for (const [end, published] of Object.entries({
+  "1998-11-15": "1998-11-21",
+  "1998-11-29": "1998-12-01",
+  "2000-07-30": "2000-07-31",
+  "2007-05-24": "2007-05-26",
+})) {
+  assert.equal(cyclePolls.find(row => row.date === end)?.published, published, `${end}: the verified publication reaches the canonical polls table`);
+}
+const privatePoll = cyclePolls.find(row => row.date === "1998-11-15");
 assert(privatePoll, "the ProQuest citation matches its exact historical wave");
 assert.equal(privatePoll.published, "1998-11-21");
+assert.match(privatePoll.sourceNote, /^The Canberra Times, 1998-11-21 Native ProQuest PDF/, "the primary note cannot borrow the NewsBank companion's masthead or provider");
+assert(cyclePolls.find(row => row.date === "1998-11-29").sourceNote.startsWith("Australian Associated Press, 1998-12-01 Native NewsBank PDF"));
+assert(cyclePolls.find(row => row.date === "2000-07-30").sourceNote.startsWith("Australian Associated Press, 2000-07-31 Native NewsBank PDF"));
+const unresolvedPoll = cyclePolls.find(row => row.date === "1998-12-13");
+assert(unresolvedPoll && unresolvedPoll.published == null, "an unverified publication date stays absent");
 const weekendManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1999-02-28");
 assert.equal(weekendManifest.fieldworkStart.value, "1999-02-27");
 assert.equal(weekendManifest.fieldworkStart.basis, "two-day-weekend", "the derived weekend is not misrepresented as a literally printed day range");
@@ -183,4 +227,4 @@ assert.equal(sampleManifest.published.value, "2010-08-21");
 assert.equal(sampleManifest.sample.value, 2507);
 const csv = content("data/newspoll-newsbank-1998-2010.csv").trimEnd().split("\n");
 assert.equal(csv.length, 319, "the manifest CSV has one header and all 318 waves");
-console.log("PASS: 318-wave identity, 314 retained sources with verified PDFs, publication dates and primary/two-party figures, with discrepancies preserved without false exact values");
+console.log("PASS: 318-wave identity, 318 retained source documents with verified PDFs and publication dates; the unsupported 1998-12-13 publication remains null");

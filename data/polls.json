@@ -32292,7 +32292,10 @@
         "onp": 5,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1998-12-01",
+        "sourceNote": "Australian Associated Press, 1998-12-01 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "sampleUnreported": true
       },
       {
         "date": "1998-12-04",
@@ -33484,7 +33487,10 @@
         "onp": 1,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "2000-07-31",
+        "sourceNote": "Australian Associated Press, 2000-07-31 Native NewsBank PDF and record linked below. No exact fieldwork start printed in this document. No whole-sample size stated in this document.",
+        "sampleUnreported": true
       },
       {
         "date": "2000-08-13",
@@ -38902,7 +38908,11 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2007-05-26",
+        "dateStart": "2007-05-21",
+        "sample": 1145,
+        "sourceNote": "Weekend Australian, 2007-05-26 Native NewsBank PDF and record linked below. Recorded fieldwork start: 2007-05-21. No fieldwork end printed in this document. No whole-sample size stated in this document."
       },
       {
         "date": "2007-05-27",

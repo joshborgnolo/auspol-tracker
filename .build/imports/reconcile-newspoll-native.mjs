@@ -9,9 +9,17 @@ import {
 import { writeAtomic } from "../atomic-write.mjs";
 
 export const apply = process.argv.includes("--apply");
-const { polls, collected, waves } = collectSources();
-const records = [...collected.values()];
-assert.equal(records.length, 314);
+const { collected, companions } = collectSources();
+const documents = new Map();
+for (const document of [...collected.values(), ...(companions?.values() || []).flatMap(entries => [...entries])]) {
+  const id = document.docref || document.docId;
+  assert(id, `${document.end}: source document has no provider id`);
+  documents.set(`${document.kind}|${id}`, document);
+}
+const records = [...documents.values()];
+assert.equal(records.length, 318);
+const unsupported = ["1998-11-15", "1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"].filter(end => !records.some(row => row.end === end && row.kind === "newsbank"));
+assert.deepEqual(unsupported, ["1998-12-13"]);
 const conflicts = records.filter(row => row.mismatches.length);
 assert.deepEqual(conflicts, [], "no source figure conflicts may enter canonical provenance");
 
@@ -84,7 +92,9 @@ function writeReceipt(row) {
 
 const imported = [];
 for (const row of records.filter(row => !row.existingReceipt && row.kind === "newsbank")) {
-  imported.push({ end: row.end, ...writeReceipt(row) });
+  const retained = writeReceipt(row);
+  row.relativeReceipt = retained.relativeReceipt;
+  imported.push({ end: row.end, ...retained, receipt: retained.relativeReceipt });
 }
 
 function sourceNote(row) {
@@ -143,15 +153,14 @@ const out = {
     printedSampleCounts: records.filter(row => row.fields.sample).length,
     publishedDates: records.filter(row => row.fields.published).length,
   },
-  unsupported: ["1998-11-29", "1998-12-13", "2000-07-30", "2007-05-24"],
+  unsupported,
   conflicts,
   sampleDiscrepancies: records.flatMap(row => row.sampleVariance),
   imported: imported.map(row => ({ end: row.end, receipt: row.receipt, pdfSha256: row.pdfSha256 })),
   waves: report(),
 };
-assert.equal(out.unsupported.length, 4);
 assert(out.sampleDiscrepancies.every(row => row.quote), "every sample disagreement retains its direct article quote");
-assert.equal(out.sourceCounts.allDocuments, 314);
+assert.equal(out.sourceCounts.allDocuments, 318);
 if (apply) {
   const file = path.join(ROOT, ".build/historical-poll-src/newspoll-native-audit.json");
   writeAtomic(file, JSON.stringify(out, null, 2) + "\n");

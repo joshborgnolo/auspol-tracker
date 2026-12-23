@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T03:42:07.775Z",
+  "generatedAt": "2026-12-23T13:13:26.080Z",
   "cutoff": "2010-10-20",
   "scope": "National federal Newspoll waves with direct primary-source publication dates through 20 October 2010; the retained ProQuest PDF, extracted text and original record are all linked.",
   "metadataPolicy": "NewsBank-printed evidence first; gaps filled from existing canonical tracker metadata with per-value source labels; unknown values remain null. No vote figures or canonical poll stores are modified.",
   "totalWaves": 318,
   "counts": {
     "retrieved": 7,
-    "metadata-supplemented": 138,
-    "metadata-incomplete": 169,
-    "unresolved": 4
+    "metadata-supplemented": 139,
+    "metadata-incomplete": 171,
+    "unresolved": 1
   },
   "waves": [
     {
@@ -899,15 +899,34 @@
       "receipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json",
       "pdfSha256": "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3",
       "conflicts": [],
-      "unresolvedReason": null
+      "unresolvedReason": null,
+      "companions": [
+        {
+          "kind": "newsbank",
+          "title": "Monica And Clinton . . . Enough Already!",
+          "sourcePublication": "The Canberra Times",
+          "fieldworkEnd": {
+            "value": "1998-11-15"
+          },
+          "published": {
+            "value": "1998-11-21"
+          },
+          "docref": "news/148A8CA5575EDD48",
+          "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48",
+          "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.pdf",
+          "text": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.txt",
+          "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+          "pdfSha256": "e87baac3891d3b71b7dfdc9580a622648589a47471bb2f0898dc14890c369ad5"
+        }
+      ]
     },
     {
       "cycle": "2001",
       "firm": "Newspoll",
       "published": {
-        "value": null,
-        "source": null,
-        "quote": null
+        "value": "1998-12-01",
+        "source": "newsbank",
+        "quote": "Date: 1998-12-01"
       },
       "fieldworkStart": {
         "value": null,
@@ -924,17 +943,17 @@
         "source": null,
         "quote": null
       },
-      "status": "unresolved",
-      "title": null,
-      "sourcePublication": null,
-      "docref": null,
-      "newsBankUrl": null,
-      "pdf": null,
-      "text": null,
-      "receipt": null,
-      "pdfSha256": null,
+      "status": "metadata-incomplete",
+      "title": "FED: Newspoll shows coalition still ahead of Labor",
+      "sourcePublication": "Australian Associated Press",
+      "docref": "news/182F7182842658F0",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0",
+      "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.pdf",
+      "text": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.txt",
+      "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.receipt.json",
+      "pdfSha256": "828e833f3f7dbf67342d21ed6f1282b09cddd4cbefdccb23b147e746d906b01d",
       "conflicts": [],
-      "unresolvedReason": "No unique national-wave primary document among 0 release-window candidates"
+      "unresolvedReason": null
     },
     {
       "cycle": "2001",
@@ -969,7 +988,7 @@
       "receipt": null,
       "pdfSha256": null,
       "conflicts": [],
-      "unresolvedReason": "No unique national-wave primary document among 0 release-window candidates"
+      "unresolvedReason": "news/111669127F7AA0D8: Waiting failed: 45000ms exceeded"
     },
     {
       "cycle": "2001",
@@ -2293,9 +2312,9 @@
       "cycle": "2001",
       "firm": "Newspoll",
       "published": {
-        "value": null,
-        "source": null,
-        "quote": null
+        "value": "2000-07-31",
+        "source": "newsbank",
+        "quote": "Date: 2000-07-31"
       },
       "fieldworkStart": {
         "value": null,
@@ -2312,17 +2331,17 @@
         "source": null,
         "quote": null
       },
-      "status": "unresolved",
-      "title": null,
-      "sourcePublication": null,
-      "docref": null,
-      "newsBankUrl": null,
-      "pdf": null,
-      "text": null,
-      "receipt": null,
-      "pdfSha256": null,
+      "status": "metadata-incomplete",
+      "title": "Fed: Beazley's popularity slips - poll",
+      "sourcePublication": "Australian Associated Press",
+      "docref": "news/182ECBCC81D97320",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182ECBCC81D97320",
+      "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.pdf",
+      "text": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.txt",
+      "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.receipt.json",
+      "pdfSha256": "3eb83355698bdb126a202bc0285e1ac81565e9e28ec50a9e1516e3f5d204fd9c",
       "conflicts": [],
-      "unresolvedReason": "No unique national-wave primary document among 5 release-window candidates"
+      "unresolvedReason": null
     },
     {
       "cycle": "2001",
@@ -8282,13 +8301,13 @@
       "cycle": "2007",
       "firm": "Newspoll",
       "published": {
-        "value": null,
-        "source": null,
-        "quote": null
+        "value": "2007-05-26",
+        "source": "newsbank",
+        "quote": "Date: 2007-05-26"
       },
       "fieldworkStart": {
         "value": "2007-05-21",
-        "source": "data/history-polls-2004-2025.json",
+        "source": "data/poll-wave-facts.json",
         "quote": null
       },
       "fieldworkEnd": {
@@ -8301,17 +8320,17 @@
         "source": "data/history-polls-2004-2025.json",
         "quote": null
       },
-      "status": "unresolved",
-      "title": null,
-      "sourcePublication": null,
-      "docref": null,
-      "newsBankUrl": null,
-      "pdf": null,
-      "text": null,
-      "receipt": null,
-      "pdfSha256": null,
+      "status": "metadata-supplemented",
+      "title": "Poll confirms PM's `annihilation' fears",
+      "sourcePublication": "Weekend Australian",
+      "docref": "news/1195BF8842859D58",
+      "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1195BF8842859D58",
+      "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.pdf",
+      "text": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.txt",
+      "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
+      "pdfSha256": "664a6cc527dc21294fbdc2ba9f2a5f3a04a138896daca052561493a0b4437597",
       "conflicts": [],
-      "unresolvedReason": "news/1198149376CE22D8: invalid date 2007-2-29"
+      "unresolvedReason": null
     },
     {
       "cycle": "2007",

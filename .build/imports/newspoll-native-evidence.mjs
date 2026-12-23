@@ -35,8 +35,10 @@ export function metaOf(text, name) {
   return text.match(new RegExp(`^${name}(?:\\(s\\))?:\\s+(.+)$`, "m"))?.[1]?.trim() || null;
 }
 export function publication(text) {
-  const source = metaOf(text, "Source") || "";
-  return /^weekend australian/i.test(source) ? "Weekend Australian" : "The Australian";
+  const source = metaOf(text, "Source") || "Australian, The (Australia)";
+  if (/^weekend australian/i.test(source)) return "Weekend Australian";
+  const name = source.replace(/\s*\([^)]*\)\s*$/, "");
+  return /,\s*The$/.test(name) ? `The ${name.slice(0, -5)}` : name;
 }
 export function articleTitle(text) {
   const end = text.search(/^Date:/m);
@@ -108,6 +110,8 @@ function finalizeExisting(row) {
     kind: "newsbank",
     docref: receipt.docref,
     title: articleTitle(text) || receipt.title,
+    published: publicationDate(text),
+    publishedSource: "printed-NewsBank",
     publication: receipt.published,
     sourcePublication: publication(text),
     newsBankUrl: docrefUrl(receipt.docref),
@@ -157,7 +161,7 @@ function inputSources() {
   const originals = manifest.waves.filter(row => row.fieldworkStart).map(finalizeExisting);
   const supplied = suppliedLinks();
   const additions = supplied.map(row => ({ kind: "newsbank", end: row.fieldwork_end, csvPublished: row.published, docref: new URL(row.newsbank_link).searchParams.get("docref"), file: row.file }));
-  additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
+  if (!originals.some(row => row.end === "2007-05-24")) additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
   const before = new Set(originals.map(row => row.docref));
   for (const candidate of additions) assert(!before.has(candidate.docref), `duplicate docref ${candidate.docref}`);
   return [...originals, ...additions.map(finalizeSupplied)];
@@ -369,33 +373,82 @@ function integrateSources(polls) {
   const collected = new Map();
   const originals = [];
   const manifest = readJson("data/newspoll-newsbank-1998-2010.json");
-  for (const row of manifest.waves) if (row.pdf || row.proquestUrl) {
-    const item = finalizeExisting(row);
-    if (item.kind === "newsbank") {
-      item.published = publicationDate(item.extracted);
-      item.publishedSource = "printed-NewsBank";
+  for (const row of manifest.waves) {
+    if (row.pdf || row.proquestUrl) {
+      const item = finalizeExisting(row);
+      if (item.kind === "newsbank") {
+        item.published = publicationDate(item.extracted);
+        item.publishedSource = "printed-NewsBank";
+      }
+      originals.push(item);
     }
-    originals.push(item);
+    for (const companion of row.companions || []) {
+      assert.equal(companion.fieldworkEnd.value, row.fieldworkEnd.value, "companion document must belong to the same wave");
+      const item = finalizeExisting(companion);
+      assert.equal(item.kind, companion.kind, "companion provider must match the retained receipt");
+      if (item.kind === "newsbank") {
+        item.published = publicationDate(item.extracted);
+        item.publishedSource = "printed-NewsBank";
+      }
+      originals.push(item);
+    }
   }
+  if (!originals.some(row => row.kind === "newsbank" && row.end === "1998-11-15")) {
+    const companion = readJson("data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json");
+    originals.push(finalizeExisting({
+      pdf: companion.pdf,
+      text: companion.bodyTextFile,
+      receipt: "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+      newsBankUrl: companion.newsBankUrl,
+      published: { value: companion.published },
+      fieldworkEnd: { value: "1998-11-15" },
+    }));
+  }
+  if (!originals.some(row => row.kind === "proquest" && row.end === "1998-11-15")) {
+    const proquest = readJson("data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json");
+    originals.push(finalizeExisting({ proquestUrl: proquest.proquestUrl, published: { value: proquest.published }, fieldworkEnd: { value: "1998-11-15" } }));
+  }
+  const uniqueDocuments = new Map();
+  for (const item of originals) {
+    const key = `${item.end}|${item.kind}|${item.docref || item.docId}`;
+    const previous = uniqueDocuments.get(key);
+    if (previous) {
+      assert.equal(previous.sha, item.sha, `${key}: duplicate document has different PDF bytes`);
+      assert.equal(hash(previous.extracted), hash(item.extracted), `${key}: duplicate document has different text`);
+      continue;
+    }
+    uniqueDocuments.set(key, item);
+  }
+  originals.splice(0, originals.length, ...uniqueDocuments.values());
   const newsbankOriginals = originals.filter(row => row.kind === "newsbank");
   const supplied = suppliedLinks();
   const additions = supplied.map(row => ({ kind: "newsbank", end: row.fieldwork_end, csvPublished: row.published, docref: new URL(row.newsbank_link).searchParams.get("docref"), file: row.file }));
-  additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
+  if (!originals.some(row => row.end === "2007-05-24")) additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
   const previous = new Set(newsbankOriginals.map(row => row.docref));
-  assert.equal(newsbankOriginals.length + additions.filter(candidate => !previous.has(candidate.docref)).length, 313, "first import and reruns retain each document exactly once");
+  assert.equal(previous.size, newsbankOriginals.length, "every retained NewsBank candidate has a distinct docref");
+  const companions = new Map();
   for (const candidate of additions) {
     if (candidate.docref === "news/1196BE54E4365AF0") continue;
     const alreadyRetained = originals.find(row => row.docref === candidate.docref);
     if (alreadyRetained) assert.equal(alreadyRetained.end, candidate.end, `docref ${candidate.docref} belongs to ${alreadyRetained.end}, not ${candidate.end}`);
   }
+  const kindsByWave = new Map();
   for (const item of [...originals, ...additions.filter(candidate => !previous.has(candidate.docref)).map(finalizeSupplied)]) {
+    assert(item.published, `${item.end}: missing publication for ${JSON.stringify({ kind: item.kind, id: item.docref || item.docId, file: item.file, receipt: item.receiptPath })}`);
     const wave = waves.get(item.end);
     assert(wave, `${item.end}: candidate does not map onto a canonical Newspoll wave`);
-    assert(!collected.has(item.end), `multiple candidates mapped onto ${item.end}`);
-    collected.set(item.end, { ...item, ...reconcileArticle(item, wave) });
+    const key = `${item.end}|${item.kind}`;
+    assert(!kindsByWave.has(key), `multiple ${item.kind} candidates mapped onto ${item.end}`);
+    kindsByWave.set(key, true);
+    const candidate = { ...item, ...reconcileArticle(item, wave) };
+    const previous = collected.get(item.end);
+    if (previous && previous.kind !== item.kind) {
+      companions.set(item.end, [previous.kind === "proquest" ? candidate : previous]);
+    }
+    if (!previous || item.kind === "proquest") collected.set(item.end, candidate);
   }
   assert.deepEqual(collected.get("1998-11-15")?.fields.published, "1998-11-21", "the retained ProQuest export supplies its printed publication day");
   assert.equal(collected.get("1998-11-15")?.kind, "proquest", "the ProQuest wave remains distinct from NewsBank");
-  return { polls, collected, waves };
+  return { polls, collected, companions, waves };
 }
 export const finalIso = value => { assert(isoCheck(value), `invalid date ${value}`); return value; };
