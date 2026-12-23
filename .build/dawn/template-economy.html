@@ -24,6 +24,18 @@
 .ec-reads.keys-row{gap:6px 16px;align-items:center}
 /* three views in one row on a narrow phone */
 @media(max-width:420px){#price-view button{padding-left:9px;padding-right:9px;font-size:12.5px}}
+/* where the federal dollar goes: the same fills in both themes, every one carrying white figures */
+#budget-fig{--fd0:#2a5cb4;--fd1:#1f8a50;--fd2:#7e52a8;--fd3:#a86f08;--fd4:#0e8cab;--fd5:#c8372d;--fd6:#646c7f;min-height:430px}
+#budget{--fd0:#2a5cb4;--fd1:#1f8a50;--fd2:#7e52a8;--fd3:#a86f08;--fd4:#0e8cab;--fd5:#c8372d;--fd6:#646c7f}
+#budget-svg text{font-family:var(--sans);font-variant-numeric:tabular-nums;stroke:none}
+#budget-svg .in{fill:#fff;text-anchor:middle}
+#budget-svg .side{fill:var(--mute)}
+#budget-svg .yr{fill:var(--ink);font-weight:600}
+#budget-svg .hl{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+#budget-reads i{width:10px;height:10px;border-radius:3px}
+#budget .tip span{display:flex;align-items:center;gap:6px}
+#budget .tip span i{width:9px;height:9px;border-radius:2px;background:var(--c);flex:none}
+#budget .tip span b{margin-left:auto;padding-left:14px}
 /* the public sector's own colour, on the housing chart */
 :root{--pub:#c2417f}
 /* the hero: six figures, three across, two on a phone */
@@ -259,6 +271,16 @@
     <div class="fig" id="spend-fig"><div class="tip" aria-live="polite"></div><svg id="spend-svg" tabindex="0" aria-label="Line chart of government spending as a share of GDP, year by year. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="spend-src"></p>
     <div class="sr"><table id="spend-table"></table></div>
+  </div>
+</section>
+<section class="sec" id="budget" data-sec="economy" aria-labelledby="budget-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="budget-h">{{budgetHead}}</h2><p class="dek" id="budget-dek">Share of Australian Government spending by what it pays for, by financial year; the total is on the right</p></header>
+    <div class="ec-reads" id="budget-reads"></div>
+    <div class="fig" id="budget-fig"><div class="tip evw" aria-live="polite" hidden></div><svg id="budget-svg" tabindex="0" role="img" aria-label="Federal spending shares by purpose, a row every five years. Use the up and down arrow keys to read a year."></svg></div>
+    <p class="src" id="budget-src"></p>
+    <div class="sr"><table id="budget-table"></table></div>
   </div>
 </section>
 <section class="sec" id="debt" data-sec="economy" aria-labelledby="debt-h">
@@ -617,6 +639,55 @@ const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],b
 const paintExtra=id=>{if(id==='spend')$('#spend-reads').classList.toggle('keys-row',spendAbroadOn());if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt'||id==='spend');
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
   el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
+/* where the federal dollar goes: each year a row, each part a band whose width is its share; the
+   edges run smoothly from row to row. A name or figure is printed only where its band holds it. */
+{const B=DATA.budget,fig=$('#budget-fig'),svg=$('#budget-svg'),tip=$('.tip',fig),n=B.rows.length;
+  const money=v=>'$'+(v>=1000?(v/1000).toFixed(1)+'t':v.toFixed(1)+'b'),pc=v=>v.toFixed(1)+'%';
+  const ctx=document.createElement('canvas').getContext('2d');
+  const wide=(s,px,wt=400)=>{if(!ctx)return s.length*px*.56;ctx.font=wt+' '+px+'px '+getComputedStyle(svg).getPropertyValue('--sans');/* the figures are tabular, which a canvas doesn't set: each digit is measured as the widest */return ctx.measureText(s.replace(/\d/g,'0')).width};
+  let geo=null,at=null;
+  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const small=W<560,fs=small?11:12.5,top=16,rh=(H-top)/n;
+    /* the side columns are as wide as their longest entry */
+    const L=Math.ceil(Math.max(...B.rows.map(r=>wide(r.fy,fs,600))))+(small?5:14),R=Math.ceil(Math.max(...B.rows.map(r=>wide(money(r.total),fs))))+(small?5:14),w=W-L-R;
+    const cum=B.rows.map(r=>{let s=0;const c=[0,...r.v.map(v=>s+=v)];return c.map(v=>L+w*v/s)});
+    const yc=i=>top+rh*(i+.5),f=v=>v.toFixed(1);
+    /* one edge, top to bottom (dir 1) or back up (-1) */
+    const edge=(k,dir)=>{let d='';for(let s=1;s<n;s++){const i=dir>0?s-1:n-s,j=i+dir,m=(yc(i)+yc(j))/2;d+='C'+f(cum[i][k])+' '+f(m)+' '+f(cum[j][k])+' '+f(m)+' '+f(cum[j][k])+' '+f(yc(j))}return d};
+    let out='';
+    B.parts.forEach((p,k)=>{out+='<path style="fill:var(--fd'+k+')" d="M'+f(cum[0][k])+' '+top+'V'+f(yc(0))+edge(k,1)+'V'+H+'H'+f(cum[n-1][k+1])+'V'+f(yc(n-1))+edge(k+1,-1)+'V'+top+'Z"/>'});
+    const named=new Set(),two=!small&&rh>=2*fs+4;
+    B.rows.forEach((r,i)=>{const y=yc(i);
+      out+='<text class="yr" x="0" y="'+f(y+fs*.35)+'" font-size="'+fs+'">'+r.fy+'</text>';
+      out+='<text class="side" x="'+W+'" style="text-anchor:end" y="'+f(y+fs*.35)+'" font-size="'+fs+'">'+money(r.total)+'</text>';
+      r.v.forEach((v,k)=>{const x=(cum[i][k]+cum[i][k+1])/2,room=cum[i][k+1]-cum[i][k]-4,name=B.parts[k].short,num=pc(v);
+        /* a narrow band's figure gives up its sign, then its size, before it goes */
+        const t=[num,v.toFixed(1)].find(s=>wide(s,fs)<=room),tiny=t?'':wide(v.toFixed(1),9.5)<=room+3?v.toFixed(1):'';
+        if(two&&t&&wide(name,fs,600)<=room){named.add(k);out+='<text class="in" x="'+f(x)+'" y="'+f(y-2)+'" font-size="'+fs+'" font-weight="600">'+name+'</text><text class="in" x="'+f(x)+'" y="'+f(y+fs)+'" font-size="'+fs+'">'+num+'</text>'}
+        else if(t||tiny)out+='<text class="in" x="'+f(x)+'" y="'+f(y+(t?fs:9.5)*.35)+'" font-size="'+(t?fs:9.5)+'">'+(t||tiny)+'</text>'})});
+    out+='<text class="side" x="0" y="10" font-size="11.5">Year</text><text class="side" x="'+W+'" style="text-anchor:end" y="10" font-size="11.5">Total</text><rect class="hl" x="'+L+'" width="'+w+'" height="'+f(rh)+'" rx="3" visibility="hidden"/>';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=out;geo={top,rh,H};
+    /* a part no band names is named in the key */
+    const keys=B.parts.map((p,k)=>named.has(k)&&!small?'':'<span style="--c:var(--fd'+k+')"><i></i><em>'+esc(p.short)+'</em></span>').join(''),reads=$('#budget-reads');
+    if(reads.innerHTML!==keys)reads.innerHTML=keys;
+    if(at!=null)show(at)};
+  const show=i=>{at=i;const hl=$('.hl',svg);
+    if(i==null||!geo){tip.hidden=true;if(hl)hl.setAttribute('visibility','hidden');return}
+    const r=B.rows[i];hl.setAttribute('y',geo.top+geo.rh*i);hl.setAttribute('visibility','visible');
+    tip.innerHTML='<b>'+r.fy+', '+money(r.total)+'</b>'+B.parts.map((p,k)=>'<span style="--c:var(--fd'+k+')"><i></i>'+esc(p.name)+' <b>'+pc(r.v[k])+'</b></span>').join('');
+    tip.hidden=false;const y=geo.top+geo.rh*(i+1)+6,h=tip.offsetHeight;
+    tip.style.top=(y+h<=geo.H?y:Math.max(0,geo.top+geo.rh*i-h-6))+'px';tip.style.left=Math.max(0,(fig.clientWidth-tip.offsetWidth)/2)+'px'};
+  const rowAt=e=>{const b=svg.getBoundingClientRect(),i=Math.floor((e.clientY-b.top-geo.top)/geo.rh);return i>=0&&i<n?i:null};
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&geo)show(rowAt(e))});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(null)});
+  svg.addEventListener('click',e=>{if(!geo)return;const i=rowAt(e);show(i===at&&e.pointerType==='touch'?null:i)});
+  document.addEventListener('pointerdown',e=>{if(at!=null&&!svg.contains(e.target))show(null)});
+  svg.addEventListener('keydown',e=>{if(e.key==='Escape')show(null);const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||!geo)return;e.preventDefault();show(at==null?(d>0?0:n-1):Math.max(0,Math.min(n-1,at+d)))});
+  svg.addEventListener('blur',()=>show(null));
+  $('#budget-src').textContent=B.note;
+  $('#budget-table').innerHTML='<caption>Australian Government spending by purpose, share of the total</caption><thead><tr><th scope="col">Year</th>'+B.parts.map(p=>'<th scope="col">'+esc(p.name)+'</th>').join('')+'<th scope="col">Total</th></tr></thead><tbody>'+B.rows.map(r=>'<tr><th scope="row">'+r.fy+'</th>'+r.v.map(v=>'<td>'+pc(v)+'</td>').join('')+'<td>'+money(r.total)+'</td></tr>').join('')+'</tbody>';
+  new ResizeObserver(draw).observe(fig);if(document.fonts)document.fonts.ready.then(draw);
+}
 $$('.ecp .src:not(.caption-short)').forEach(src=>{
   const b=document.createElement('button');b.type='button';b.className='ec-about';b.textContent='About these figures';
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',src.id);src.after(b);

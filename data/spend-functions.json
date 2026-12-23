@@ -1,0 +1,366 @@
+{
+ "_about": "Behind the 'where the federal dollar goes' chart on Dawn's economy page: Australian Government spending by function, $m, by financial year named by its end. 1965-1995 are cash outlays (Reserve Bank Occasional Paper 8, Table 2.16, from the Budget papers; classifications before 1985-86 may differ from later ones). 2000 on are accrual expenses (Treasury Final Budget Outcomes). states: general purpose inter-government transactions (untied payments to the states, and local government). gst: GST paid to the states where Treasury's accounts left it out (2000-01 to 2007-08), added to states and total on the chart. Filed from those tables; .build/spend-functions.mjs adds each new Final Budget Outcome.",
+ "sources": {
+  "rba": "https://www.rba.gov.au/statistics/xls/op8/2-16.xls",
+  "fbo2000": "https://archive.budget.gov.au/1999-00/fbo/fbo_1999-00.pdf",
+  "fbo2005": "https://archive.budget.gov.au/2004-05/fbo/fbo_2004-05.pdf",
+  "fbo2010": "https://archive.budget.gov.au/2009-10/fbo/2009_10_FBO.pdf",
+  "fbo2015": "https://archive.budget.gov.au/2014-15/fbo/FBO-2014-15-Consolidated.pdf",
+  "fbo2020": "https://archive.budget.gov.au/2019-20/fbo/download/FBO-2019-20.pdf",
+  "newest": "https://archive.budget.gov.au/2025-26/fbo/download/05_appendix_a.docx"
+ },
+ "years": {
+  "1965": {
+   "defence": 583,
+   "welfare": 885,
+   "health": 276,
+   "education": 105,
+   "interest": 390,
+   "states": 1145,
+   "total": 4530
+  },
+  "1966": {
+   "defence": 711,
+   "welfare": 933,
+   "health": 310,
+   "education": 117,
+   "interest": 409,
+   "states": 1259,
+   "total": 5030
+  },
+  "1967": {
+   "defence": 912,
+   "welfare": 1003,
+   "health": 338,
+   "education": 141,
+   "interest": 432,
+   "states": 1370,
+   "total": 5639
+  },
+  "1968": {
+   "defence": 1065,
+   "welfare": 1039,
+   "health": 360,
+   "education": 172,
+   "interest": 476,
+   "states": 1481,
+   "total": 6226
+  },
+  "1969": {
+   "defence": 1100,
+   "welfare": 1128,
+   "health": 396,
+   "education": 189,
+   "interest": 502,
+   "states": 1590,
+   "total": 6615
+  },
+  "1970": {
+   "defence": 1044,
+   "welfare": 1269,
+   "health": 462,
+   "education": 244,
+   "interest": 546,
+   "states": 1757,
+   "total": 7348
+  },
+  "1971": {
+   "defence": 1091,
+   "welfare": 1379,
+   "health": 559,
+   "education": 298,
+   "interest": 576,
+   "states": 2113,
+   "total": 8103
+  },
+  "1972": {
+   "defence": 1157,
+   "welfare": 1597,
+   "health": 687,
+   "education": 349,
+   "interest": 616,
+   "states": 2373,
+   "total": 9047
+  },
+  "1973": {
+   "defence": 1225,
+   "welfare": 2094,
+   "health": 786,
+   "education": 442,
+   "interest": 674,
+   "states": 2623,
+   "total": 10133
+  },
+  "1974": {
+   "defence": 1304,
+   "welfare": 2482,
+   "health": 949,
+   "education": 859,
+   "interest": 712,
+   "states": 2763,
+   "total": 12192
+  },
+  "1975": {
+   "defence": 1599,
+   "welfare": 3708,
+   "health": 1286,
+   "education": 1664,
+   "interest": 887,
+   "states": 3700,
+   "total": 17808
+  },
+  "1976": {
+   "defence": 1821,
+   "welfare": 5026,
+   "health": 2959,
+   "education": 1860,
+   "interest": 967,
+   "states": 4436,
+   "total": 21787
+  },
+  "1977": {
+   "defence": 2149,
+   "welfare": 6362,
+   "health": 2544,
+   "education": 2169,
+   "interest": 1411,
+   "states": 5123,
+   "total": 24015
+  },
+  "1978": {
+   "defence": 2340,
+   "welfare": 7413,
+   "health": 2701,
+   "education": 2359,
+   "interest": 1649,
+   "states": 5915,
+   "total": 26665
+  },
+  "1979": {
+   "defence": 2568,
+   "welfare": 8076,
+   "health": 2901,
+   "education": 2482,
+   "interest": 1936,
+   "states": 6573,
+   "total": 29171
+  },
+  "1980": {
+   "defence": 2965,
+   "welfare": 8783,
+   "health": 3169,
+   "education": 2556,
+   "interest": 2229,
+   "states": 7100,
+   "total": 31758
+  },
+  "1981": {
+   "defence": 3490,
+   "welfare": 10046,
+   "health": 3622,
+   "education": 2863,
+   "interest": 2503,
+   "states": 7971,
+   "total": 36304
+  },
+  "1982": {
+   "defence": 4054,
+   "welfare": 11571,
+   "health": 2889,
+   "education": 3261,
+   "interest": 2852,
+   "states": 9908,
+   "total": 41515
+  },
+  "1983": {
+   "defence": 4701,
+   "welfare": 14179,
+   "health": 3399,
+   "education": 3702,
+   "interest": 3444,
+   "states": 11049,
+   "total": 49390
+  },
+  "1984": {
+   "defence": 5056,
+   "welfare": 16547,
+   "health": 4381,
+   "education": 4070,
+   "interest": 4389,
+   "states": 12427,
+   "total": 57292
+  },
+  "1985": {
+   "defence": 5657,
+   "welfare": 17989,
+   "health": 7481,
+   "education": 4503,
+   "interest": 5644,
+   "states": 11483,
+   "total": 64686
+  },
+  "1986": {
+   "defence": 6333,
+   "welfare": 19354,
+   "health": 8341,
+   "education": 4900,
+   "interest": 7003,
+   "states": 12318,
+   "total": 70914
+  },
+  "1987": {
+   "defence": 6823,
+   "welfare": 20751,
+   "health": 9125,
+   "education": 5201,
+   "interest": 7867,
+   "states": 12934,
+   "total": 76169
+  },
+  "1988": {
+   "defence": 6967,
+   "welfare": 22751,
+   "health": 10050,
+   "education": 5683,
+   "interest": 7857,
+   "states": 13211,
+   "total": 79489
+  },
+  "1989": {
+   "defence": 7295,
+   "welfare": 23997,
+   "health": 10762,
+   "education": 6021,
+   "interest": 7397,
+   "states": 13670,
+   "total": 82892
+  },
+  "1990": {
+   "defence": 7913,
+   "welfare": 26396,
+   "health": 11901,
+   "education": 6576,
+   "interest": 7276,
+   "states": 14254,
+   "total": 87960
+  },
+  "1991": {
+   "defence": 8480,
+   "welfare": 30656,
+   "health": 12935,
+   "education": 7475,
+   "interest": 6063,
+   "states": 13828,
+   "total": 96187
+  },
+  "1992": {
+   "defence": 8731,
+   "welfare": 35504,
+   "health": 13838,
+   "education": 8365,
+   "interest": 5626,
+   "states": 13088,
+   "total": 102851
+  },
+  "1993": {
+   "defence": 9703,
+   "welfare": 38628,
+   "health": 14828,
+   "education": 9130,
+   "interest": 5288,
+   "states": 14174,
+   "total": 109625
+  },
+  "1994": {
+   "defence": 9746,
+   "welfare": 42028,
+   "health": 16109,
+   "education": 9752,
+   "interest": 6465,
+   "states": 15427,
+   "total": 114409
+  },
+  "1995": {
+   "defence": 9731,
+   "welfare": 43607,
+   "health": 17144,
+   "education": 10134,
+   "interest": 7994,
+   "states": 15068,
+   "total": 122042
+  },
+  "1996": {
+   "defence": 10011,
+   "welfare": 46699,
+   "health": 18634,
+   "education": 10644,
+   "interest": 9126,
+   "states": 13798,
+   "total": 126705
+  },
+  "2000": {
+   "defence": 9476,
+   "welfare": 57083,
+   "health": 23489,
+   "education": 10298,
+   "interest": 6446,
+   "states": 19195,
+   "total": 153217
+  },
+  "2005": {
+   "defence": 14346,
+   "welfare": 82962,
+   "health": 35561,
+   "education": 14362,
+   "interest": 3880,
+   "states": 3003,
+   "total": 195293,
+   "gst": 35323
+  },
+  "2010": {
+   "defence": 20150,
+   "welfare": 109197,
+   "health": 51426,
+   "education": 34889,
+   "interest": 6303,
+   "states": 47157,
+   "total": 339239
+  },
+  "2015": {
+   "defence": 23790,
+   "welfare": 147787,
+   "health": 65696,
+   "education": 31101,
+   "interest": 14491,
+   "states": 58859,
+   "total": 417898
+  },
+  "2020": {
+   "defence": 33187,
+   "welfare": 196119,
+   "health": 87023,
+   "education": 39885,
+   "interest": 16923,
+   "states": 64603,
+   "total": 578549
+  },
+  "2025": {
+   "defence": 47785,
+   "education": 50901,
+   "health": 132249,
+   "welfare": 285479,
+   "interest": 23868,
+   "states": 99937,
+   "total": 770071
+  },
+  "2026": {
+   "defence": 54130,
+   "education": 64584,
+   "health": 128037,
+   "welfare": 294383,
+   "interest": 27716,
+   "states": 107717,
+   "total": 812117
+  }
+ }
+}

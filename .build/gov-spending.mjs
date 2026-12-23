@@ -254,12 +254,12 @@ export function appendixERows(xml) {
   return { from: a.from, v: fiscal.payments.pct, est: a.est, fiscal };
 }
 
-const docXml = (buf) => {
+export const docXml = (buf) => {
   const p = `${tmpdir()}/gov-spending-${process.pid}.docx`;
   writeFileSync(p, buf);
   try { return execFileSync("unzip", ["-p", p, "word/document.xml"], { encoding: "utf8", maxBuffer: 64 << 20 }); } finally { try { unlinkSync(p); } catch { /* best effort */ } }
 };
-async function get(url) {
+export async function get(url) {
   let last;
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
@@ -314,7 +314,7 @@ export function mergeFederal(docs) {
   }
   return out;
 }
-const isDocx = (buf) => buf.subarray(0, 2).equals(Buffer.from("PK"));
+export const isDocx = (buf) => buf.subarray(0, 2).equals(Buffer.from("PK"));
 const docNum = (u) => +(/\/(?:bp1_bs-)?(\d+)[^/]*\.docx$/.exec(u)?.[1] ?? -1);
 /* a set of Word documents, the highest-numbered first (the historical data close each one), until one
    holds the table; null when none does is an error, as the table moved */
@@ -327,7 +327,7 @@ async function tableFrom(kind, urls) {
   }
   throw new Error(kind + ": no document holds the payments table");
 }
-const linked = (html, base, re) => [...new Set([...html.matchAll(re)].map((m) => new URL(m[1], base).href))];
+export const linked = (html, base, re) => [...new Set([...html.matchAll(re)].map((m) => new URL(m[1], base).href))];
 export const PAGES = { budget: BUDGET, fbo: "https://budget.gov.au/content/fbo/index.htm", myefo: "https://budget.gov.au/content/myefo/index.htm" };
 /* The FBO and MYEFO pages link their documents directly while they are current and point to the
    Budget archive (archive.budget.gov.au/YYYY-YY/) once filed: both places are read, the archive's

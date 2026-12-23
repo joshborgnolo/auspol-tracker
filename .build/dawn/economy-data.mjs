@@ -1204,7 +1204,37 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers, prices, tax, debt, spend, nomOutlook = null, bulkBilling = null) {
+/* ---------- where the federal dollar goes ---------- */
+/* data/spend-functions.json (spend-functions.mjs) as shares: a row every five years from 1964–65 and
+   one for the newest year, a five-year row within three years of it left out. GST paid to the states
+   where Treasury's accounts left it out is added back, to the states' part and the total. The head
+   sets the newest year's largest named part against its share in 1964–65. */
+export const BUDGET_PARTS = [
+  ["defence", "Defence", "Defence"], ["welfare", "Social security and welfare", "Social security"], ["health", "Health", "Health"],
+  ["education", "Education", "Education"], ["states", "General payments to the states", "To the states"],
+  ["interest", "Interest on the debt", "Interest"], ["other", "Everything else", "Everything else"]];
+export function budgetData(store) {
+  const ys = Object.keys(store.years).map(Number).sort((a, b) => a - b), newest = ys.at(-1);
+  const rows = ys.filter((y) => y === newest || (y % 5 === 0 && newest - y >= 3)).map((y) => {
+    const r = store.years[y], gst = r.gst || 0, total = r.total + gst;
+    const part = { ...r, states: r.states + gst };
+    part.other = total - BUDGET_PARTS.filter(([k]) => k !== "other").reduce((s, [k]) => s + part[k], 0);
+    return { y, fy: fyName(y), total: r4(total / 1000), v: BUDGET_PARTS.map(([k]) => r4(100 * part[k] / total)) };
+  });
+  const a = rows[0], b = rows.at(-1);
+  let k = 0;
+  for (let i = 1; i < BUDGET_PARTS.length - 1; i++) if (b.v[i] > b.v[k]) k = i;
+  const gap = r1(b.v[k] - a.v[k]);
+  const then = Math.abs(gap) < TAX_GAP ? "about the same as in " + a.fy : (gap > 0 ? "up" : "down") + " from " + f1(a.v[k]) + "% in " + a.fy;
+  return {
+    parts: BUDGET_PARTS.map(([id, name, short]) => ({ id, name, short })),
+    rows,
+    head: BUDGET_PARTS[k][1] + " took " + f1(b.v[k]) + "% of federal spending in " + b.fy + ", " + then,
+    note: "To " + fyName(1995) + " cash outlays (Reserve Bank, from the Budget papers); from " + fyName(2000) + " accrual expenses (Treasury’s Final Budget Outcomes), so compare across that change with care. “To the states” is money with no set purpose (the GST since 2000, general grants before), including local government’s; money tied to schools or hospitals counts under education or health. The GST is added back in " + fyName(2005) + ", when Treasury left it out. Totals are in the dollars of the day.",
+  };
+}
+
+export function economyData(D, base, population, history, peers, prices, tax, debt, spend, nomOutlook = null, bulkBilling = null, functions = null) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -1374,6 +1404,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     tax: taxData(tax),
     debt: debtData(debt, spend.fiscal),
     spend: spendData(spend, SPEND_BREAK),
+    budget: budgetData(functions),
     bulkBilling: bulk ? {
       lanes: [lane(bulkBilling.rate.rows, { id: "gpRate", name: "GP attendances", abbr: "GP rate", color: "var(--kb)" })],
       head: f1(bulk.v) + "% of GP attendances were bulk billed in " + monthYear(bulk.date.slice(0, 7)),

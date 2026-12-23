@@ -2907,7 +2907,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const DEBTDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "public-debt.json"), "utf8"));
   const SPENDDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gov-spending.json"), "utf8"));
   const NOMLOOK = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "nom-outlook.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA, NOMLOOK);
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA, NOMLOOK, null, JSON.parse(fs.readFileSync(path.join(ROOT, "data", "spend-functions.json"), "utf8")));
+  /* where the federal dollar goes: every row's parts make the whole, and the newest year on file is the last row */
+  if (!EC.budget.rows.every((r) => Math.abs(r.v.reduce((s, v) => s + v, 0) - 100) < 0.01 && r.v.every((v) => v >= 0))) throw new Error("budget chart: a row's parts don't make 100%");
+  if (EC.budget.rows[0].y !== 1965 || EC.budget.rows.at(-1).y < 2026) throw new Error("budget chart: the rows' span");
   const jobYouth = EC.jobs.lanes.find((l) => l.id === "youth");
   ok(jobYouth && jobYouth.dates.at(-1) === M.macro.youthUnemp.rows.at(-1).date && jobYouth.line.at(-1)[1] === M.macro.youthUnemp.rows.at(-1).v, "economy: youth unemployment is its own 15–24 labour-force lane");
   const cash = EC.inflation.rate.find((l) => l.id === "cashRate");
