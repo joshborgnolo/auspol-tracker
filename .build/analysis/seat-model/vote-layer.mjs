@@ -36,8 +36,7 @@
    counts); Resolve waves carry no n at all → the matching polls.json row
    (±14d) else the house's median sample, flagged sampleInferred.
 
-   Output: data/seat-vote-layer.json + a console report. Invariants pinned by
-   test-vote-layer.mjs. Read-only w.r.t. every input; the only write is the
+   Output: data/seat-vote-layer.json + a console report. Read-only w.r.t. every input; the only write is the
    output JSON. Stage-1: no site files, no validate.mjs changes. */
 
 import { execFileSync } from "node:child_process";

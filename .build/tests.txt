@@ -297,15 +297,3 @@ test-map-surface-browser.mjs
 skip analysis/seat-model/test-booth-demo-1991.mjs  # expects the 1991 census lanes; the 1993 and 1996 stores were later rebuilt from another census
 skip analysis/seat-model/test-booth-demo-2011.mjs  # expects the 2007 and 2010 stores to match the 2013 one; they were rebuilt since
 skip analysis/seat-model/test-homeless-alloc.mjs  # reads a census cache that only the Mac holds
-skip analysis/seat-model/test-swing-simulate.mjs  # pinned to seat engine v2.2, which has been replaced
-skip analysis/seat-model/test-vote-layer.mjs  # pinned to the checksums of an old polls.json
-skip newtracker/test-cycles-url.mjs  # looks for CYC_META, which gen-data.mjs no longer has
-skip test-later-newsbank-admissions.mjs  # one-off import check; reads scratch files outside the repo
-skip test-newsbank-2000-2004.mjs  # one-off import check; a later import changed which receipt it cites
-skip test-newsbank-2017-2018.mjs  # one-off import check; reads scratch files outside the repo
-skip test-newsbank-2021-followups.mjs  # one-off import check; reads scratch files outside the repo
-skip test-newsbank-2025-2026-admissions.mjs  # one-off import check; reads scratch files outside the repo
-skip test-newsbank-followup-admissions.mjs  # one-off import check; its committed proof is marked as not applied
-skip test-trove-remaining-a.mjs  # one-off import check; reads scratch files that only the Mac holds
-skip test-trove-remaining-b.mjs  # one-off import check; reads scratch files that only the Mac holds
-skip test-trove-residue.mjs  # one-off import check; pinned to 1,468 undecided readings, and there are now more

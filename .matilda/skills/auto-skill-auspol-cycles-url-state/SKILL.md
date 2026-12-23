@@ -98,7 +98,7 @@ param, take a fresh letter — do NOT reclaim an archive key.
 
 ## Testing technique (reusable pattern for this repo)
 
-`.build/newtracker/test-cycles-url.mjs` — the fns only exist inside a
+`.build/newtracker/test-cycles-url.mjs` (deleted 23 Dec 2026; in git history) — the fns only exist inside a
 React layer closure, so no import works. The test:
 1. Finds the asset by CONTENT (`const cycBits =` marker) not filename —
    hash names in the layer path are stable but content-search survives
