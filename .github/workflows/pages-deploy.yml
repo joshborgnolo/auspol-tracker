@@ -9,6 +9,8 @@
 #   * data/ stays, minus the analysis-only stores the site never fetches
 #     (booth-*, division-seifa-indexes, the Essential/Resolve source CSVs —
 #     gen-data bakes what the page shows into assets/);
+#   * .build/stage-site.mjs then drops the evidence files no page links to and
+#     the map's duplicate outlines, and fails if a page links to a dropped file;
 #   * a size gate fails loudly long before the next silent limit trip.
 #
 # A new path must be EXCLUDED consciously here, not found later on Pages'
@@ -57,10 +59,15 @@ jobs:
             --exclude=/data/essential-report.csv \
             --exclude=/data/resolve-political-monitor.csv \
             ./ pagesite/
+      # newspaper scans and article text no page links to, and the map's
+      # duplicate files: worked out from the stage each time (stage-site.mjs)
+      - name: Leave out what nothing links to
+        run: node .build/stage-site.mjs pagesite
       - name: Size gate (Pages publishes 1 GB max)
         run: |
           mb=$(du -sm pagesite | cut -f1)
           echo "published set: ${mb} MB, $(find pagesite -type f | wc -l) files"
+          if [ "$mb" -ge 800 ]; then echo "::warning::the published site is ${mb} MB; deploys stop at 900"; fi
           test "$mb" -lt 900
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
