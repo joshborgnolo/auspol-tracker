@@ -1761,6 +1761,7 @@ function paintWhiskMode(){
   wsw.title=ciMode?'Switch to '+change:'Switch to 95% credible intervals';
   whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark '+from;
   pv.setAttribute('aria-label','Estimated primary vote, %, and '+(ciMode?'95% credible interval half-width':'change since '+from));
+  if(!rpOn)holdLine();
 }
 wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true);if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)))}});
 const nowDate=$('#now-date'),nowLine=nowDate.closest('.now-d');
@@ -1769,9 +1770,17 @@ const nowDate=$('#now-date'),nowLine=nowDate.closest('.now-d');
    that never needs another: day and month, else month alone */
 const elName='the 2025 election',monthOf=j=>fdate(G[j]).replace(/^\d+ /,'');
 let dateEl=elName,dateOf=j=>fdate(G[j]);
+/* and a population measured from a later month has a shorter note than "the 2025 election", which could take the
+   sentence down a line and lift the figures as it is picked: the space it takes at rest is always the longer note's */
+function restHeight(){
+  const date=nowDate.textContent,note=whiskNote.textContent;
+  nowLine.style.minHeight='';nowDate.textContent=fdate(G[LAST]);if(heroSince&&!ciMode)whiskNote.textContent='Whiskers mark '+elName;
+  const h=nowLine.getBoundingClientRect().height;nowDate.textContent=date;whiskNote.textContent=note;return h;
+}
+function holdLine(){nowLine.style.minHeight=heroSince&&!ciMode?restHeight()+'px':''}
 function fitDates(){
   const was=nowDate.textContent,h=t=>{nowDate.textContent=t;return nowLine.getBoundingClientRect().height};
-  nowLine.style.minHeight='';const rest=h(fdate(G[LAST])),fits=t=>h(t)<rest+1,all=f=>G.every((d,j)=>fits(f(j)));
+  const rest=restHeight(),fits=t=>h(t)<rest+1,all=f=>G.every((d,j)=>fits(f(j)));
   const full=j=>fdate(G[j]);dateOf=all(full)?full:monthOf;
   dateEl=[elName,dateOf(0)].find(fits)||monthOf(0);
   nowDate.textContent=was;nowLine.style.minHeight=rest+'px';
@@ -1790,7 +1799,7 @@ function setWeek(j,instant,W){
 }
 function settle(j){pv.classList.add('still');const order=setWeek(j,true);order.forEach(k=>{pv.appendChild(rowOf[k]);rowOf[k].style.transform=''});pv.offsetHeight;pv.classList.remove('still')}
 PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{PK.forEach(k=>{RV[k]._wm=DV[k]._wm=null});renderW(true)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{PK.forEach(k=>{RV[k]._wm=DV[k]._wm=null});renderW(true);if(!rpOn)holdLine()});
 const rpBtn=$('#replay'),STEP=reduce?120:200;
 /* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
 const BGL=$('#bgl'),SVGNS='http://www.w3.org/2000/svg',bgP={},bgC={},bgB={};let bgX=0,bgW=0,bgH=0,bgT=0,bgLo=0,bgHi=1;
@@ -1864,7 +1873,7 @@ function tick(ts){
   else if(!rpOn)rest();
 }
 function run(){pv.classList.add('live');if(!rpRaf){rpLast=null;rpRaf=requestAnimationFrame(tick)}}
-function rest(){pv.classList.remove('live');settle(LAST);renderW(true);shown='';nowLine.style.minHeight=''}
+function rest(){pv.classList.remove('live');settle(LAST);renderW(true);shown='';holdLine()}
 /* its words say what a tap does: start, pause where it stands, or resume; the icon and words change on the tap itself */
 function rpState(st){rpBtn.dataset.st=st;rpBtn.setAttribute('aria-pressed',st==='play'?'true':'false');$('#rp-t').textContent=st==='play'?'Pause the replay':st==='pause'?'Resume the replay':'Replay this term'}
 function finish(){rpOn=rpPaused=false;bgEnd();rpState('idle');paintNow()}
@@ -1887,7 +1896,7 @@ function showGroup(){
 /* rotating the phone or resizing the window: the lines, the sun and the date's fit are all measured from the page */
 addEventListener('resize',()=>{
   bgSize();
-  if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)));paintCycle(rpF0+rpDay)}
+  if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)));paintCycle(rpF0+rpDay)}else holdLine();
   if(bgUp&&!rpIntro)bgDraw(rpOn?rpWk:LAST);
 });
 

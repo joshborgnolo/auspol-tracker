@@ -191,6 +191,27 @@ async function changeSince() {
     ok(s.spoken.every((t) => t.endsWith(since ? ` since ${since}` : " since 2025")) && s.names[1].endsWith(`change since ${since || "the 2025 election"}`) && (!since || s.names[0].includes(`change since ${since}`)), `${at}: and what a screen reader hears: ${JSON.stringify([s.spoken[0], s.names])}`);
     ok(s.fits && s.height === plain.height, `${at}: on one line, moving nothing at 390px`);
   }
+  /* the note shares a sentence with the latest poll, whose words change with the day: whatever they are, picking such a
+     population must not take the sentence down a line and lift the figures (it did, on the day this was written) */
+  for (const width of [375, 390, 430]) {
+    await page.setViewport({ width, height: 844 }); await sleep(100);
+    const moved = await page.evaluate(async (label) => {
+      const line = document.querySelector(".now-d"), latest = document.querySelector("#now-latest"), out = [];
+      const after = async (v) => { window.pick(v); await new Promise((r) => setTimeout(r, 40)); return line.offsetHeight; };
+      let natural = 0;
+      for (let len = 20; len <= 90; len += 5) {
+        latest.textContent = "Latest poll is by a pollster whose name and method run on and on, published ninety-nine days ago, or more.".slice(0, len);
+        const all = await after(""), own = await after(label);
+        line.style.minHeight = ""; if (line.offsetHeight !== all) natural++;
+        if (own !== all) out.push(`${len} letters: ${all} to ${own}px`);
+      }
+      await after(label); await new Promise((r) => setTimeout(r, 900));
+      const held = line.offsetHeight; await after(""); if (line.offsetHeight !== held) out.push(`at rest: ${held} to ${line.offsetHeight}px`);
+      return { out, natural };
+    }, late[0]);
+    ok(!moved.out.length, `${late[0]} at ${width}px: picking it moves nothing, however long the latest poll's line is: ${moved.out.join("; ")}`);
+    ok(moved.natural > 0, `${width}px: and some of those lines would have moved it`);
+  }
   await page.close();
 }
 
