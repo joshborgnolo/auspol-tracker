@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { auditCaptured, sourceText } from "./audit-historical-poll-evidence.mjs";
-import { sourceId, CAPTURE_DRAFT } from "./prepare-historical-poll-evidence.mjs";
-import { normaliseEvidence } from "./verify-early-gallup-evidence.mjs";
+import { auditCaptured, sourceText } from "./imports/audit-historical-poll-evidence.mjs";
+import { sourceId, CAPTURE_DRAFT } from "./imports/prepare-historical-poll-evidence.mjs";
+import { normaliseEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 
 function splitCsv(line) {
   const cells = [];

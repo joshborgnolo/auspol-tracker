@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { troveHtmlText, normaliseEvidence } from "./verify-early-gallup-evidence.mjs";
+import { troveHtmlText, normaliseEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 
 const root = path.resolve("data/historical-polls/newsbank");
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { applyNewsBankEvidence, isoDate } from "./apply-newspoll-2013-newsbank.mjs";
+import { applyNewsBankEvidence, isoDate } from "./imports/apply-newspoll-2013-newsbank.mjs";
 
 assert.equal(isoDate("February 27, 2012"), "2012-02-27");
 assert.throws(() => isoDate("February 30, 2012"));

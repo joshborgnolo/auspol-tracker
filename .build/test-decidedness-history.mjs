@@ -79,7 +79,7 @@ for (const p of red) {
 }
 
 for (const [script, marker] of [
-  [".build/assimilate-resolve-soft.mjs", "(0 gain or change a value)"],
+  [".build/imports/assimilate-resolve-soft.mjs", "(0 gain or change a value)"],
   [".build/assimilate-redbridge-firmness.mjs", "filled 0"],
 ]) {
   const out = execFileSync(process.execPath, [script], { encoding: "utf8" });

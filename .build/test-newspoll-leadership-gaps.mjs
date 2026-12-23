@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { applyRecoveries, MANIFEST, ROOT } from "./backfill-newspoll-leadership-gaps.mjs";
+import { applyRecoveries, MANIFEST, ROOT } from "./imports/backfill-newspoll-leadership-gaps.mjs";
 
 const file = `${ROOT}/data/polls.json`;
 const original = JSON.parse(fs.readFileSync(file, "utf8"));

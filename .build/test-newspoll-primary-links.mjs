@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { applyNewspoll2013PrimaryLinks, PRIMARY_LINKS, COMMENTARY, UNRESOLVED_ORIGINALS } from "./backfill-newspoll-2013-primary-links.mjs";
+import { applyNewspoll2013PrimaryLinks, PRIMARY_LINKS, COMMENTARY, UNRESOLVED_ORIGINALS } from "./imports/backfill-newspoll-2013-primary-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

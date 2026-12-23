@@ -20,7 +20,7 @@ extracted_at: '2026-09-05T12:15:21.588Z'
   (1993–2025), `nonclassic_2CP_divisions.csv`.
 - `atlas/data/aec-2025/` — verbatim FinalResults downloads (5 CSVs) the 2025 append was
   built from; `aec-<year>/` is the provenance-dir convention for future elections.
-- `.build/update-atlas-2025.mjs` — the 2025 append script (idempotent; pattern for
+- `.build/imports/update-atlas-2025.mjs` — the 2025 append script (idempotent; pattern for
   future elections — see "Appending a new federal election" below).
 - `.build/refresh-atlas-data.mjs` — the generator (no deps; tiny CSV parser; `num()` maps
   non-finite → null, so the CSV's literal `NaN` strings become null).
@@ -55,7 +55,7 @@ extracted_at: '2026-09-05T12:15:21.588Z'
    are dead; for `aec.gov.au/<cycle>/files/downloads/…` links prepend `files/downloads/`
    and send a browser UA header (`curl -A "Mozilla/5.0 … AppleWebKit/537.36 …"`) or the
    CDN 403s.
-2. Run/clone `.build/update-atlas-2025.mjs` (idempotent — aborts if the year is already
+2. Run/clone `.build/imports/update-atlas-2025.mjs` (idempotent — aborts if the year is already
    present; appends division +150, state +8, nc rows sorted by Division). Its header
    comment documents the CSV conventions it replicates:
    - div/state CSVs: `Swing` column is COALITION-direction, `New_swing` is

@@ -447,7 +447,7 @@ leadName`, dot-cloud `nameAt()` — are per-READING eras or first-lead
 labels and were deliberately NOT changed with this commit; only the
 board row shows the full pair.
 
-## CSV assimilation (`.build/assimilate-2007-cycle-csv.mjs`, commit 7fef6c1)
+## CSV assimilation (`.build/imports/assimilate-2007-cycle-csv.mjs`, commit 7fef6c1)
 
 Backfills Newspoll + Roy Morgan historical-CSV waves into `cyclePolls.2010`
 (the one part of the 2007-cycle add `8c8e15c` deferred). Voting-intention
@@ -484,7 +484,7 @@ following the essential-vi-assimilator house style:
 
 ## Per-era quirk differences (the drill generalises, the quirks don't)
 
-2001 drill: `.build/assimilate-2001-cycle-csv.mjs`, commit `dfb7ca6`
+2001 drill: `.build/imports/assimilate-2001-cycle-csv.mjs`, commit `dfb7ca6`
 (2026-09-03), cloned from `assimilate-2004-cycle-csv.mjs`.
 `TERM 2001-11-10..2004-10-09` → `cyclePolls.2004` + `cycleApproval.2001` +
 `elections.e2001`.
@@ -531,7 +531,7 @@ following the essential-vi-assimilator house style:
 
 ## Per-era quirk differences — 1998 drill
 
-`.build/assimilate-1998-cycle-csv.mjs`, commit `6bb3c7b` (2026-09-03).
+`.build/imports/assimilate-1998-cycle-csv.mjs`, commit `6bb3c7b` (2026-09-03).
 `TERM 1998-10-03..2001-11-10` → `cyclePolls.2001` + `cycleApproval.1998` +
 `elections.e1998`.
 
@@ -553,7 +553,7 @@ following the essential-vi-assimilator house style:
 
 ## Per-era quirk differences — 1996 drill
 
-`.build/assimilate-1996-cycle-csv.mjs`, commit `152ed1b` (2026-09-03).
+`.build/imports/assimilate-1996-cycle-csv.mjs`, commit `152ed1b` (2026-09-03).
 `TERM 1996-03-02..1998-10-03` → `cyclePolls.1998` + `cycleApproval.1996` +
 `elections.e1996`.
 
@@ -585,7 +585,7 @@ following the essential-vi-assimilator house style:
 
 ## Per-era quirk differences — 1993 drill
 
-`.build/assimilate-1993-cycle-csv.mjs`, commit `5e48136` (2026-09-03).
+`.build/imports/assimilate-1993-cycle-csv.mjs`, commit `5e48136` (2026-09-03).
 `TERM 1993-03-13..1996-03-02` → `cyclePolls.1996` + `cycleApproval.1993` +
 `elections.e1993`. This is the FLOOR of the archives — the 1996-drill
 prediction ("will hit source-coverage limits") came true on both
@@ -666,10 +666,10 @@ after the two approval charts.
   approval as favourability but its ppm readings stand independently).
 - **2022-term backfill**: the ppm hole (pmPpm/oppPpm keys absent, not
   null) was mined from Wikipedia's 2025-election opinion-polling page —
-  `.build/extract-2022-ppm-wiki.mjs` (MediaWiki wikitext sectional fetch;
+  `.build/imports/extract-2022-ppm-wiki.mjs` (MediaWiki wikitext sectional fetch;
   Resolve date-alias table, Δ+1d publication-Sunday convention) →
   `data/wiki-2025-election-ppm.csv` (128 rows) →
-  `.build/assimilate-2022-ppm-wiki.mjs` (dry-run default, `--apply` writes,
+  `.build/imports/assimilate-2022-ppm-wiki.mjs` (dry-run default, `--apply` writes,
   re-run is a no-op) into `cycleApproval.2022` (169 rows incl.
   leadership-only). End-to-end verified per-term (non-null/grid): 1987
   1/33, 1990 21/37, 1993 37/37, 1996 31/32, 1998 37/37, 2001 35/36, 2004

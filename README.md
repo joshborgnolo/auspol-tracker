@@ -25,7 +25,7 @@ Never edit a page the build writes: the next build replaces it.
 | `.build/map/`, `.build/model/`, `.build/model2/` | The electoral map (`map/`) and the two election models (`model/`, `model2/`) |
 | `.build/*-updater.sh` | One updater per pollster: fetch, check, rebuild, push. Run by `.github/workflows/` and by the Mac (`.build/launchd/`) |
 | `.build/extract-*.mjs` | What each updater reads a pollster's release with |
-| `.build/bootstrap-*`, `admit-*`, `assimilate-*`, `backfill-*` | Imports of old polls, nearly all one-offs already run and kept as the record of where the figures came from. The updaters still call `assimilate-essential-vi`, `assimilate-resolve-vi` and a few others |
+| `.build/imports/` | Imports of old polls that have been run, kept as the record of where the figures came from ([what each is](.build/imports/README.md)). The few that an updater or the build still uses stay in `.build/` |
 | `.build/*-src/` | Saved copies of what the extractors read |
 | `.build/analysis/` | Research behind the models |
 | `.build/test-*.mjs`, `.build/tests.txt` | The tests, and the list `npm test` runs. A new test must be added to the list, under its area |

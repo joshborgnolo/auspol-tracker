@@ -10,7 +10,7 @@ import {
   buildStore, buildDecemberOcrProof, renderStore, parseDelimited, parsePrintedNumber, parseFieldwork,
   modernWorkbookData,
 } from "./extract-freshwater-issues.mjs";
-import { backfillLeadership } from "./assimilate-freshwater-workbooks.mjs";
+import { backfillLeadership } from "./imports/assimilate-freshwater-workbooks.mjs";
 import { buildReadings } from "./newtracker/issue-readings.mjs";
 
 let checks = 0;
@@ -312,7 +312,7 @@ for (const kind of ["importance", "management", "firstPriority"]) {
   const expected = /han net 10 != workbook's rounded 11/;
   throws(() => backfillLeadership(pristine, drift), expected, "rounded-cell arithmetic may never overwrite the printed NET reading");
   const before = fs.statSync(path.join(ROOT, "data", "polls.json")).mtimeMs;
-  const exe = path.join(ROOT, ".build", "assimilate-freshwater-workbooks.mjs");
+  const exe = path.join(ROOT, ".build/imports", "assimilate-freshwater-workbooks.mjs");
   for (const args of [[], ["--check"]]) {
     const result = spawnSync(process.execPath, [exe, ...args], { cwd: ROOT, encoding: "utf8" });
     equal(result.status, 0, `assimilator ${args.join(" ") || "run"} is stable: ${result.stderr}`);

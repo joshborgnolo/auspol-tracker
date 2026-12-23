@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, sampleCandidates, weekendStartOfPoll,
-} from "./newspoll-native-evidence.mjs";
+} from "./imports/newspoll-native-evidence.mjs";
 
 const content = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 const json = file => JSON.parse(content(file));

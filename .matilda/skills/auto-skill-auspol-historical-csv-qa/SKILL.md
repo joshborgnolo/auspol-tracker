@@ -54,7 +54,7 @@ they paste an external table and ask "is this consistent with what's on file".
   Tidied 2026-11-23 in the extractor (`.build/extract-roymorgan-archive.mjs`,
   re-run; .build/analysis/primary-bayes/history/GAPS.md §3 found them):
   the `(SMS)` / `(SMS - 4pm)` labels now file as `sms` (2010-08-21's
-  unlabelled row – the one `.build/assimilate-2007-cycle-csv.mjs` dropped on
+  unlabelled row – the one `.build/imports/assimilate-2007-cycle-csv.mjs` dropped on
   purpose – is Morgan's 4pm election-day SMS poll; 2010-08-23 and 2010-09-09
   are SMS polls too); Morgan's "August 18/29, 2018" label typo files as
   2018-08-19; and 63 unlabelled reprints of the 2014–16 multi-mode waves
@@ -70,7 +70,7 @@ they paste an external table and ask "is this consistent with what's on file".
   treat the CSV's alp/coalition pair as canonical (it sums to 100); nobody
   has documented the curated cut's basis.
 - `roymorgan-two-party-preferred.csv` — `date,election,alp,coalition,flow_alp,flow_coalition,mode`.
-- `acnielsen-polls.csv` (added 8295c6e by `.build/extract-acnielsen-archive.mjs` from
+- `acnielsen-polls.csv` (added 8295c6e by `.build/imports/extract-acnielsen-archive.mjs` from
   the yearly `ACNielsenPoll*.pdf` stashed in `.build/acnielsen-src/`; extended
   2026-09-03 with the 2007–2012 yearly tables and the Sep-2008 FedVote cross-tab
   special, pinned from later wayback snapshots of au.acnielsen.com) — ONE wide

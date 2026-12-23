@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
-import { applyEarlyGallup, applyEarlyGallupFinalSources, applyEarlyGallupFinalMethods } from "./assimilate-early-gallup.mjs";
-import { verifyEarlyGallupEvidence } from "./verify-early-gallup-evidence.mjs";
-import { bootstrap1940Cycle } from "./bootstrap-1940-cycle.mjs";
+import { applyEarlyGallup, applyEarlyGallupFinalSources, applyEarlyGallupFinalMethods } from "./imports/assimilate-early-gallup.mjs";
+import { verifyEarlyGallupEvidence } from "./imports/verify-early-gallup-evidence.mjs";
+import { bootstrap1940Cycle } from "./imports/bootstrap-1940-cycle.mjs";
 import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
 
 const originalD = JSON.parse(readFileSync("data/polls.json", "utf8"));

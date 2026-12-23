@@ -46,7 +46,7 @@ fs.writeFileSync(path.join(fixture, ".build", "trove-coverage-review-1992.json")
 ));
 
 function audit(...args) {
-  return execFileSync(process.execPath, [path.join(ROOT, ".build", "audit-trove-coverage.mjs"), ...args], {
+  return execFileSync(process.execPath, [path.join(ROOT, ".build/imports", "audit-trove-coverage.mjs"), ...args], {
     cwd: ROOT,
     env: { ...process.env, TROVE_COVERAGE_ROOT: fixture },
     encoding: "utf8",

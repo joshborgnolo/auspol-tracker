@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildSourceLedger } from "./export-trove-source-ledger.mjs";
+import { buildSourceLedger } from "./imports/export-trove-source-ledger.mjs";
 
 const { rows, counts, text } = buildSourceLedger();
 assert.equal(counts.selectedMetadataRows, 20160);

@@ -5,9 +5,9 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { extractPublicationDate, getSource, primaryFromEvidence, localDate, backfillNewspoll2013 } from "./backfill-newspoll-2013-cycle.mjs";
-import { normaliseNewspollPrimaryLinks } from "./normalise-newspoll-primary-links.mjs";
-import { PRIMARY_LINKS } from "./backfill-newspoll-2013-primary-links.mjs";
+import { extractPublicationDate, getSource, primaryFromEvidence, localDate, backfillNewspoll2013 } from "./imports/backfill-newspoll-2013-cycle.mjs";
+import { normaliseNewspollPrimaryLinks } from "./imports/normalise-newspoll-primary-links.mjs";
+import { PRIMARY_LINKS } from "./imports/backfill-newspoll-2013-primary-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

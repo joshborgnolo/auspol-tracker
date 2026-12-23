@@ -1,5 +1,5 @@
 /* Pins the 1972–2004 undecided readings (data/undecided-gap-readings.json,
-   merged by .build/assimilate-undecided-gap.mjs): every one quotes the
+   merged by .build/imports/assimilate-undecided-gap.mjs): every one quotes the
    figure it records, links its source, and is in the history; the merge is
    a no-op when re-run; and the terms they fill are modelled.
    Run: node .build/test-undecided-gap.mjs */
@@ -33,7 +33,7 @@ for (const r of R) {
   const w = W.find((x) => x.house === r.house && x.end === r.end);
   assert.ok(w && w.und === r.und && w.basis === r.basis && w.quote === r.quote, `${id}: merged into the history`);
 }
-const out = execFileSync(process.execPath, [".build/assimilate-undecided-gap.mjs"], { encoding: "utf8" });
+const out = execFileSync(process.execPath, [".build/imports/assimilate-undecided-gap.mjs"], { encoding: "utf8" });
 assert.ok(out.includes(`${R.length} readings, 0 new, ${R.length} already present`), "re-running the merge is a no-op");
 const term = (y) => M.terms.find((t) => t.year === y);
 for (const y of [1974, 1975, 1977, 1980, 1983, 1984]) {

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { alignNewspollPeriods, NEWSPOLL_END_CORRECTIONS, UNVERIFIED_PUBLICATION_DATES } from "./align-newspoll-periods.mjs";
-import { repairFebruary2026Dates } from "./repair-newspoll-feb-2026-dates.mjs";
-import { isAustralianSource as actualHost, NEWSPOLL_SUPPLIED_PRIMARY_URLS } from "./normalise-newspoll-primary-links.mjs";
+import { alignNewspollPeriods, NEWSPOLL_END_CORRECTIONS, UNVERIFIED_PUBLICATION_DATES } from "./imports/align-newspoll-periods.mjs";
+import { repairFebruary2026Dates } from "./imports/repair-newspoll-feb-2026-dates.mjs";
+import { isAustralianSource as actualHost, NEWSPOLL_SUPPLIED_PRIMARY_URLS } from "./imports/normalise-newspoll-primary-links.mjs";
 
 const data = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", "utf8"));
@@ -74,7 +74,7 @@ assert.deepEqual(repairFebruary2026Dates(data), [], "the documented February 202
 for (const key of ["polls", "approval", "ppm", "ppmHeadToHead"]) {
   for (const p of data[key].filter((r) => (r.pollster || r.firm) === "Newspoll" && r.date === "2026-02-08")) throw new Error(`${key}: stale live February endpoint`);
 }
-const preview = JSON.parse(execFileSync(process.execPath, [".build/backfill-newspoll-2016-cycle.mjs"], { encoding: "utf8" }));
+const preview = JSON.parse(execFileSync(process.execPath, [".build/imports/backfill-newspoll-2016-cycle.mjs"], { encoding: "utf8" }));
 assert.equal(preview.changes.length, 0, "the 2016-cycle backfill reproduces no changes when rerun offline");
 assert.deepEqual(preview.unresolved, [], "no publication candidates remain unresolved by their automatic date gate");
 assert.equal(UNVERIFIED_PUBLICATION_DATES.size, 0, "all three user-supplied publication dates are recorded");

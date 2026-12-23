@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { NEWSPOLL_METHOD_SOURCES } from "./newspoll-method-sources.mjs";
-import { fieldPeriodOf, sampleEvidenceOf } from "./cycle-sample-evidence.mjs";
-import { backfillNewspollMethodologies } from "./backfill-newspoll-methodologies.mjs";
+import { NEWSPOLL_METHOD_SOURCES } from "./imports/newspoll-method-sources.mjs";
+import { fieldPeriodOf, sampleEvidenceOf } from "./imports/cycle-sample-evidence.mjs";
+import { backfillNewspollMethodologies } from "./imports/backfill-newspoll-methodologies.mjs";
 
 const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", "utf8"));
 const facts = JSON.parse(fs.readFileSync("data/poll-wave-facts.json", "utf8"));

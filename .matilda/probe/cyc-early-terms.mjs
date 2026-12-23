@@ -6,7 +6,7 @@
      (the one free constant solved), 1955 carries the pooled DLP 0.27 and
      lands 1958 exactly, and every era row's stored tpp is its set's figure;
    - the Trove corpus' final waves put 1946, 1951 and 1954 back into the
-     accuracy record (.build/bootstrap-trove-final-waves.mjs: firm "Morgan",
+     accuracy record (.build/imports/bootstrap-trove-final-waves.mjs: firm "Morgan",
      tppEra-tagged, no dateApprox; exact-day Morgan waves now include
      1966 and 1969, while dates known only by month remain ineligible)
      at err 1946 +0.7 / 1951 −1.5 / 1954 −1.9, 1949 scores on

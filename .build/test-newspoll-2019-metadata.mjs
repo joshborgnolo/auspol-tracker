@@ -7,7 +7,7 @@ import {
   NEWSPOLL_2019_FIELDWORK_FIXES,
   NEWSPOLL_2019_PUBLICATIONS,
   NEWSPOLL_2019_SAMPLE_FIXES,
-} from "./backfill-newspoll-2019-metadata.mjs";
+} from "./imports/backfill-newspoll-2019-metadata.mjs";
 
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const current = { polls: read("data/polls.json"), history: read("data/history-polls-2004-2025.json"), finalLinks: read("data/final-poll-links.json") };
@@ -74,7 +74,7 @@ for (const [end, fix] of Object.entries(NEWSPOLL_2019_SAMPLE_FIXES)) {
 assert.equal(staleFinal.fieldEnd, "2019-05-16");
 assert.equal(staleFinal.published, "2019-05-17");
 assert(read("data/final-poll-sizes.json").polls.some((p) => p.year === 2019 && p.firm === "Newspoll" && p.n === 3008));
-const { NEWSPOLL_2019_PRIMARY_SOURCES } = await import("./backfill-newspoll-2019-metadata.mjs");
+const { NEWSPOLL_2019_PRIMARY_SOURCES } = await import("./imports/backfill-newspoll-2019-metadata.mjs");
 assert.equal(Object.keys(NEWSPOLL_2019_PRIMARY_SOURCES).length, 8);
 for (const [end, url] of Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES)) {
   const row = national.find((p) => p.date === end);

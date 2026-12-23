@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { applyNewspollLeadership } from "./backfill-newspoll-supplied-leadership.mjs";
+import { applyNewspollLeadership } from "./imports/backfill-newspoll-supplied-leadership.mjs";
 import EVIDENCE from "./newspoll-leadership-evidence.json" with { type: "json" };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

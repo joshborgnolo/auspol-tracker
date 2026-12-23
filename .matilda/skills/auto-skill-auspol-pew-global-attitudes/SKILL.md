@@ -109,7 +109,7 @@ phone series keyed per row as `series`), gated by `validatePewSentiment` in
 .build/newtracker/validate.mjs (split↔totals reconciliation, chg ↔
 same-series-predecessor, methodology required unless the wave is one of the
 four KNOWN_METHOD_GAPS — panel June-2020/March-2021, phone 2008/2013).
-pew.txt (repo root) is the human-readable compilation of the same
+.build/pew-src/pew.txt is the human-readable compilation of the same
 record. Hand-curated, NOT wired to gen-data or the confidence panel — the
 Snapshot renders data/confidence.json and data/confidence-history.json only;
 do not merge this file into them (different basis: share-bad, annual, and

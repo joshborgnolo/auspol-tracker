@@ -7,19 +7,19 @@ import {
   verifyEvidence,
   verifyRecord,
   expectedStore,
-} from "./build-trove-demographics.mjs";
+} from "./imports/build-trove-demographics.mjs";
 import {
   supplementEvidence,
 } from "./trove-demographics-src/supplement-expanded-census.mjs";
 import {
   CAPTURE_DRAFT,
   sourceId,
-} from "./prepare-historical-poll-evidence.mjs";
+} from "./imports/prepare-historical-poll-evidence.mjs";
 import {
   auditCaptured,
   sourceText,
-} from "./audit-historical-poll-evidence.mjs";
-import { normaliseEvidence } from "./verify-early-gallup-evidence.mjs";
+} from "./imports/audit-historical-poll-evidence.mjs";
+import { normaliseEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 
 const READ_ONLY_FILES = [
   "data/polls.json",

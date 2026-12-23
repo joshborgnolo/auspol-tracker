@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, STORE, UNRESOLVED, verifyEvidence, verifyRecord, expectedStore } from "./build-trove-demographics.mjs";
+import { ROOT, STORE, UNRESOLVED, verifyEvidence, verifyRecord, expectedStore } from "./imports/build-trove-demographics.mjs";
 import { extensionVotingTables, extensionLeaderTables } from "./trove-demographics-src/extension-2026-12-15.mjs";
 import { switchTables } from "./trove-demographics-src/switching-2026-12-15.mjs";
 import { censusVotingTables } from "./trove-demographics-src/census-2026-12-15.mjs";

@@ -1,5 +1,5 @@
 {
- "_about": "Printed undecided shares of national federal voting-intention polls, 1972–2004, gathered 2026-11-24: each quotes the source's words (quote) and links it (url). und is a share of all respondents (Newspoll: uncommitted plus refused, its later convention). Merged into data/undecided-history.json by .build/assimilate-undecided-gap.mjs.",
+ "_about": "Printed undecided shares of national federal voting-intention polls, 1972–2004, gathered 2026-11-24: each quotes the source's words (quote) and links it (url). und is a share of all respondents (Newspoll: uncommitted plus refused, its later convention). Merged into data/undecided-history.json by .build/imports/assimilate-undecided-gap.mjs.",
  "readings": [
   {
    "house": "Morgan Gallup",

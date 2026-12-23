@@ -10,7 +10,7 @@ other pages' `<nav class="tabs">`.
 
 - **Newspoll**, **AC Nielsen** – hand-maintained; the AC Nielsen PDFs are
   mirrored under `data/acnielsen/` and transcribed by
-  `.build/extract-acnielsen-archive.mjs`.
+  `.build/imports/extract-acnielsen-archive.mjs`.
 - **Morgan** – `node .build/refresh-morgan-archive.mjs` re-fetches roymorgan.com's
   reference tables into `data/roymorgan/*.csv` and regenerates the page.
 - **Galaxy** – the house's site is gone entirely, so the archive is a
@@ -74,9 +74,9 @@ other pages' `<nav class="tabs">`.
   digitised The Bulletin through 1984 as a Trove magazine. The pipeline:
 
   ```
-  node .build/harvest-bulletin-gallup.mjs        # Trove magazine search → issue OCR (scratch)
-  node .build/extract-bulletin-gallup.mjs        # tables → data/bulletin-leader-approval.csv
-  node .build/assimilate-bulletin-gallup.mjs --apply   # → cycleApproval.1972…1983 (+ Newspoll for 1984)
+  node .build/imports/harvest-bulletin-gallup.mjs        # Trove magazine search → issue OCR (scratch)
+  node .build/imports/extract-bulletin-gallup.mjs        # tables → data/bulletin-leader-approval.csv
+  node .build/imports/assimilate-bulletin-gallup.mjs --apply   # → cycleApproval.1972…1983 (+ Newspoll for 1984)
   ```
 
   Each wave is majority-voted across the three to six issues that reprinted

@@ -139,7 +139,7 @@ assert.equal(youGov2017.dateStart, "2017-12-07");
 assert.equal(youGov2017.published, "2017-12-12");
 assert.equal(youGov2017.sampleEff ?? null, null, "no effective n was printed in that report");
 assert(youGov2017.methodUrl.includes("50AcresResults_171211_Wave17_w.pdf"));
-const { sampleEvidenceOf, fieldPeriodOf } = await import("./cycle-sample-evidence.mjs");
+const { sampleEvidenceOf, fieldPeriodOf } = await import("./imports/cycle-sample-evidence.mjs");
 const wave17Evidence = sampleEvidenceOf("Sample Size: 1032 Australian Adults\nFieldwork: 7th - 10th December 2017");
 assert.equal(wave17Evidence.sample, 1032);
 assert(!("sampleEff" in wave17Evidence), "raw n and effective n stay independent");
@@ -147,9 +147,9 @@ assert.deepEqual(fieldPeriodOf("Fieldwork: 7th - 10th December 2017"), { start: 
 const regionalBoost = sampleEvidenceOf("Fieldwork dates 15-18 September 2021\n\n2144. Extra interviews were conducted in NSW (604), VIC (604), QLD (604)\nSample size\nLong Methodology Statement\nEffective sample size after weighting\n1325\napplied");
 assert.equal(regionalBoost.sample, 2144, "regional-boost layout reads raw n before its state sample variants");
 assert.equal(regionalBoost.sampleEff, 1325, "effective n comes from its own statement cell, not from raw n");
-const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").slice(
-  fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
-  fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),
+const sampleReader = fs.readFileSync(path.join(ROOT, ".build/imports/enrich-final-sampleeff.mjs"), "utf8").slice(
+  fs.readFileSync(path.join(ROOT, ".build/imports/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
+  fs.readFileSync(path.join(ROOT, ".build/imports/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),
 );
 const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).replace(/\\s+/g, " ").trim(); ${sampleReader}; effectiveOf("Effective sample size after weighting\\n 1505\\n applied")`);
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");

@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { parseUndecidedHandling } from "./apc-undecided.mjs";
-import { READINGS, readingWave } from "./backfill-yougov-undecided-history.mjs";
+import { READINGS, readingWave } from "./imports/backfill-yougov-undecided-history.mjs";
 
 const SRC = ".build/sampleeff-src";
 const read = (f) => readFileSync(path.join(SRC, f), "utf8");

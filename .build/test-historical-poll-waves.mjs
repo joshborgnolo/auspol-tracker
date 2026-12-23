@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { insertHistoricalManifest, generateHistoricalManifest, CYCLES } from "./assimilate-historical-poll-waves.mjs";
+import { insertHistoricalManifest, generateHistoricalManifest, CYCLES } from "./imports/assimilate-historical-poll-waves.mjs";
 import { validate } from "./newtracker/validate.mjs";
-import { curateCandidate } from "./historical-curation.mjs";
+import { curateCandidate } from "./imports/historical-curation.mjs";
 
 const base = () => {
   const out = { cyclePolls: { 1969: [{ date: "1969-10-25", firm: "Election" }] } };

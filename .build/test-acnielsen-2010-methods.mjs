@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { runAdmission } from "./admit-acnielsen-2010-methods.mjs";
+import { runAdmission } from "./imports/admit-acnielsen-2010-methods.mjs";
 
 const { proof, updates } = runAdmission({ apply: false });
 assert.equal(proof.applied, false);

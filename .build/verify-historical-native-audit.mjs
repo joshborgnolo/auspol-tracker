@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { troveHtmlText } from "./verify-early-gallup-evidence.mjs";
+import { troveHtmlText } from "./imports/verify-early-gallup-evidence.mjs";
 
 const root = process.cwd();
 const inputPath = (file) => path.join(root, file.startsWith("data/") ? file : path.join(".build/historical-poll-src/native-input", file));

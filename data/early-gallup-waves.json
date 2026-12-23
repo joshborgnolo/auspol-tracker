@@ -1,5 +1,5 @@
 {
-  "_note": "Source-audited House voting-intention additions/rekeys for the 1940–70 historical-cycle pass. Rows are filed by .build/assimilate-early-gallup.mjs after every quotation and figure is re-read from self-hosted Trove evidence. Senate-only waves and unresolved mirror conflicts stay out.",
+  "_note": "Source-audited House voting-intention additions/rekeys for the 1940–70 historical-cycle pass. Rows are filed by .build/imports/assimilate-early-gallup.mjs after every quotation and figure is re-read from self-hosted Trove evidence. Senate-only waves and unresolved mirror conflicts stay out.",
   "audit": {
     "newsBank": "AWGLNB via the SLNSW proxy was checked in the user's Chrome on 2026-12-10. Its Sydney Morning Herald text source starts 1986 (Sun Herald 1987), so it cannot adjudicate these 1943–70 waves; a zero-result historical search is a coverage limitation, not absence.",
     "aeforecasts": "The live upstream poll-data-fed.csv was compared on 2026-12-10. Its 1943–70 block is identical to data/bonham-additional-aeforecasts.csv; later-cycle differences were deliberately not imported.",

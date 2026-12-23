@@ -38,7 +38,7 @@ for (const t of troveTerms) {
   assert.deepEqual(t.series.first.houses, ["APOP Gallup"]);
   assert.ok(!t.series.leaner, "raw first-preference readings are not relabelled as after-leaner values");
 }
-const out = execFileSync(process.execPath, [".build/assimilate-trove-undecided.mjs"], { encoding: "utf8" });
+const out = execFileSync(process.execPath, [".build/imports/assimilate-trove-undecided.mjs"], { encoding: "utf8" });
 assert.ok(out.includes("39 verified Trove undecided waves, 0 new, 39 already present"), "rerunning the importer is an idempotent no-op");
 const renderer = readFileSync(".build/newtracker/assets/rd-panels.jsx", "utf8");
 assert.ok(renderer.includes(".concat(H ? H.polls.map((p) => p.x) : [])"),

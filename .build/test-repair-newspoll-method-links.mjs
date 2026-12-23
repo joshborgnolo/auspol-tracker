@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { repairMethodLinks, NEWSPOLL_METHOD_LINKS } from "./repair-newspoll-method-links.mjs";
+import { repairMethodLinks, NEWSPOLL_METHOD_LINKS } from "./imports/repair-newspoll-method-links.mjs";
 
 const data = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 const targets = Object.keys(NEWSPOLL_METHOD_LINKS);

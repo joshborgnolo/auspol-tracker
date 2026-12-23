@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyAdmissions, assertAdmissionReceipts, csvRows, PATHS, ROOT } from "./admit-2005-2010-newsbank.mjs";
+import { applyAdmissions, assertAdmissionReceipts, csvRows, PATHS, ROOT } from "./imports/admit-2005-2010-newsbank.mjs";
 import { outOfNationalScope } from "./cycle-scope.mjs";
 
 // Source receipts are local only. This test must fail if a cited article is

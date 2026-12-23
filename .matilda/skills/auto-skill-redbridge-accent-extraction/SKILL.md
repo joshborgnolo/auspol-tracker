@@ -255,7 +255,7 @@ and fills already-committed rows lacking the field (reported as `status.releaseF
 write gate includes fills even with no new waves). Mirrored fill logic now lives in
 extract-news24.mjs too (see news24-extraction skill).
 
-- 2026-09-01: extractor filled 7 waves; `.build/backfill-redbridge-releaseurls.mjs`
+- 2026-09-01: extractor filled 7 waves; `.build/imports/backfill-redbridge-releaseurls.mjs`
   (assertion-guarded, no fetch) set the two pages sitemap discovery can NEVER reach:
   `federal-political-snapshot---october-2025` (2025-10-07) and `a-fragmented-electorate`
   (the 2026-05-14 MRP wave).
