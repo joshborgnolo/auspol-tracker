@@ -287,8 +287,8 @@ async function interruptions() {
   let s = await look(page);
   ok(s.state === "pause" && shows(s, "", 0), `paused at once, it rests on the election: ${JSON.stringify(s.figures)}`);
   await tap(page); await step(page, 10, 47); await tap(page); await step(page, 5); s = await look(page);
-  const wk = WEEKS.findIndex((w) => dates(w).includes(s.date));
-  ok(wk > 0 && shows(s, "", wk), `paused between weeks, it rests on ${s.date}'s own figures: ${JSON.stringify(s.figures)}`);
+  /* a narrow phone prints the month alone, which 20 and 27 May share: any week under that date will do */
+  ok(WEEKS.some((w, i) => i > 0 && dates(w).includes(s.date) && shows(s, "", i)), `paused between weeks, it rests on ${s.date}'s own figures: ${JSON.stringify(s.figures)}`);
   eq(await step(page, 1), 0, "a paused run asks for no frames");
   /* a long pause, then a locked phone */
   await step(page, 1, 60000); await tap(page); await step(page, 1); await step(page, 4); eq((await look(page)).points, s.points + 1, "resumed after a minute, it goes on from there");
