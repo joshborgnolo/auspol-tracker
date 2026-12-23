@@ -1,0 +1,158 @@
+# Adding a poll, and each pollster's conventions
+
+Moved from the README on 23 December 2026, unchanged but for the note on who writes
+`data/polls.json`.
+
+## Adding a poll
+
+The pollster updaters write `data/polls.json`. Do this by hand only for a poll no
+updater can reach, or to correct a figure.
+
+1. Edit **`data/polls.json`** – the canonical dataset. Field meanings are in
+   `data/polls.schema.json`.
+   - the poll itself → `polls[]` (`date` = fieldwork END, `dateStart` = start)
+   - an ALP-v-One-Nation 2PP → `altTpp[]`
+   - leader ratings → `approval[]` / `ppm[]`
+   - right-direction / wrong-track → `direction[]`
+2. Rebuild:
+
+   ```
+   node .build/newtracker/build.mjs
+   ```
+
+The build validates before it builds and refuses to produce a page from data
+that fails a check. A clean run means clean: known-good oddities (Essential's
+undecided-inclusive 2PP, two polls whose published shares don't total 100) are
+recorded in the data as `pollsterRules` / `sumNote`, so anything it reports is
+new and worth looking at.
+
+### Pollster conventions worth knowing
+
+- **Roy Morgan** publishes two ALP-v-L/NP 2PPs. The **respondent-allocated** one is
+  the headline `tpp_alp`/`tpp_lnp`; the one **allocated on 2025-election preference
+  flows** is stored beside it as `tpp_flows` (ALP share only). A release whose prose
+  prints no flows pair simply leaves it off — absent, not zero, like `undecided`.
+  Its combined "Independents/Other" goes in `ind` with `oth: null`.
+- **Newspoll** and **Resolve** often publish no headline 2PP – leave `tpp_*` null
+  rather than deriving one.
+- **EMRS (Tas)** files `sample` as its federal vote-preference base (968 in August
+  2026), distinct from the methodology's overall `sampleTotal` (1,000). The
+  extractor derives `undecidedLeaner` from those printed counts and the
+  rejected remainder is excluded from the reported primaries; it never borrows
+  the 2PP section's different unsure share for that field.
+- **RedBridge/Accent** rows cite the AFR write-up in `url`; the wave's own
+  release page on accent-research.com goes beside it in `releaseUrl` (the
+  extractor fills it for new waves, and the expanded poll shows it as
+  "Pollster's release"). Absent, not zero: some waves never got an Accent page.
+  Its respondent-allocated 2PP is the headline `tpp_alp`/`tpp_lnp` (the
+  2025-flows pair goes in `tpp_flows`, as with Roy Morgan), and the allocation
+  behind it — each first-preference cohort's share to Labor, printed as the
+  report's Table 1 — is stored on the row as `tpp_split` (`grn`/`onp`/`oth`,
+  ALP shares only), parsed from the PDF by the extractor along with the rest.
+  Absent, not zero: reports from Jan 2026 and earlier print no Table 1.
+  Table 1's other printed contest — "Labor vs. One Nation" — lands the same
+  way on `tpp_split_on` (`lnp`/`grn`/`oth`, ALP shares only). Where a report
+  splits the Coalition cohort into CLP/LNP/Nat + Liberal rows (Feb–Jun 2026),
+  the extractor combines the two published sub-flows with the wave's own
+  printed Coalition sub-primaries; a wave whose report never prints those
+  sub-primaries (Jun 2026) omits the field.
+- **YouGov / News24** rows work the same way: `url` cites the media write-up;
+  a wave YouGov self-released on yougov.com carries that release in
+  `releaseUrl` (the extractor fills it when one surfaces). Absent, not zero:
+  YouGov releases only a few waves per series.
+- **Essential** rows cite the Guardian write-up (or the reports landing page)
+  in `url`; the wave's own dated release page on essentialreport.com.au goes
+  in `releaseUrl` (the extractor persists a publish-date → link index to
+  `.build/essential-src/report-index.json`, and the VI assimilator stamps new
+  rows from it). Absent, not zero: the curated row whose `url` already IS the
+  wave's release page carries no `releaseUrl`. The house's rolling report
+  collection page (Federal Political Insights) rides in
+  `pollsterRules.Essential.releaseHub`; gen-data stamps it onto every
+  Essential wave beside `releaseUrl`, the expanded poll shows both
+  addresses under the one "Pollster's release" pointer, and the redesign's
+  poll links list it as a "Running data series" link beside the dated
+  release. Resolve carries one too — SMH's Resolve Political Monitor page
+  in `pollsterRules.Resolve.releaseHub`; any house with a living
+  collection page gets the same link the same way.
+- **Provisional rows.** When a house's own extractor has not landed a wave
+  within 18 hours of it appearing on Poll Bludger's poll-data feed, the
+  fallback agent (`.build/extract-pollbludger.mjs`) files it into
+  `fallbackPolls` — a separate array, same row shape, with a `provisional`
+  stamp, no `published` clock, and the Independents/Other remainder in `ind`
+  (`oth: null`). The page merges such a row only while no `polls[]` row of
+  that house sits within a few days of it, and labels it provisional; the
+  house's real row replaces it automatically. Never hand-edit the array.
+  Leader satisfaction works the same way through `fallbackApproval`
+  (`approval[]` shape), filed on its own whenever a wave has voting figures
+  but no approval row — so a cloud-landed YouGov wave still shows its
+  ratings until the laptop's Chrome run lands the real ones.
+- Leadership rows must key to **fieldwork end**, matching their poll. An
+  unexplained "leadership-only" row in the build output usually means a date has
+  drifted off its poll, not that the firm skipped voting intention.
+- **Per-wave MRP overlap override.** `includeAgg: true` admits a particular
+  MRP to the aggregates even when its fieldwork contains its house's regular
+  waves. It is a deliberate editorial exception (the December 2026
+  RedBridge/Accent MRP, by user call 2026-12-16), not the default: every other
+  MRP keeps its usual overlap exclusion, and it cannot coexist with `noAgg`.
+- **Effective sample size** travels per poll as `sampleEff`, filled from the
+  house's own Australian Polling Council methodology statement by
+  `.build/extract-sampleeff.mjs` (Newspoll via Pyxis, YouGov's Sky/News24/Public
+  Data series, Essential's disclosure table, DemosAU). Absent, not zero: Resolve
+  files no per-poll figure, MRP statements print "n/a for MRP", and pollsters
+  prune older statement PDFs — rows without one stay on the standing
+  sample ÷ 1.6 convention. Where present it replaces the derived figure in the
+  aggregate's weights (gen-data's `rowN`).
+- **APC methodology statement** travels per poll as `methodUrl`, stamped by
+  the same extractor: YouGov rows link the wave's statement PDF on YouGov's
+  document host, Newspoll rows the wave's pyxispolling.com statement page
+  (waves through Jan 2026 — the old CMS keeps those pages online) or the
+  statement PDF on the new CMS (Feb 2026 on — no statement pages there; the
+  extractor enumerates Pyxis's live collection JSON API, not the
+  sitemap.xml that froze in the migration), and RedBridge/Accent rows the
+  wave's methodology-report PDF on usrfiles.com (re-read from the RedBridge
+  extractor's own caches — an Accent project page only yields that URL to a
+  clicked document widget; the May 2026 MRP wave included), and DemosAU
+  rows the statement PDF off the house's own methodology-statements
+  index (demosau.com — plain HTML, no rendering; the two filed MRP
+  statements link too, though they print "n/a for MRP" for effective
+  sample). Essential's waves carry ONE shared link — the disclosure-
+  statement PDF on essentialreport.com.au, a living document the house
+  appends each wave to and re-uploads (the extractor re-reads the href
+  off /methodology weekly and refreshes every covered wave's link, so
+  the newest wave stays unlinked until the PDF adds it). Absent, not
+  zero: only YouGov, Newspoll, RedBridge/Accent, DemosAU and Essential
+  have a statement source to link, commissioned YouGov waves
+  file none, Accent waves with no Accent project page (the 2025 AFR-only
+  releases, Mar + Aug 2026) stay unlinked, and so do DemosAU waves with
+  no statement on the index (2025-07-06, Jan/Feb/Jul-08 2026, and the
+  Jul 2026 MRP — never filed). The polls tables render it beside
+  the pollster name as "APC methodology".
+- **Voting consideration** travels per poll as `consideration` — a wave's
+  "which parties would you consider voting for" figures, keyed
+  `alp`/`lnp`/`grn`/`onp`/`oth`/`none` (plus `ind` on YouGov (MRP)'s
+  Blueprint Institute wave, the only one that offered an Independent
+  option); a multi-select, so the shares sum past 100 and carry no base
+  discipline. Four sources: YouGov's News24/serious waves, Essential's
+  consideration module, YouGov (MRP)'s Climate Council and Blueprint
+  Institute waves, and RedBridge/Accent's April 2026 0–10 propensity
+  battery ("how likely are you to vote for each party", asked only of
+  non-voters of that party). Two houses file banded questions tiered, the
+  sanctioned derivations in this field: the RedBridge row's
+  `consideration` is the share rating 7–10 of 10 (the serious end), with
+  three extra tier maps — `considerationLoose` (4 or more of 10),
+  `considerationNot` (3 or fewer of 10, the would-not-consider end) and
+  `considerationNever` (0 of 10) — every share rebased to all voters as
+  `primary + (100 − primary) × share_among_asked`; Essential's Feb and
+  June 2026 waves banded every voter definitely/open-to/never, so their
+  `consideration` is the "would definitely vote" band, `considerationLoose`
+  the definitely + open sum and `considerationNever` the "would never
+  vote" band (already over all voters, no rebase). Every row also carries
+  `consBasis`, the short basis label printed by the figures (under them
+  on a wide screen, at the phone card's top right): "Would consider",
+  "Would seriously consider", "Would definitely vote", "Would ever
+  support", the RedBridge tiers' range brackets.
+  The Blueprint wave published consideration only — no voting intention —
+  so its row's primary fields are null. Absent, not zero: a wave that
+  asked no consideration question omits it. The All polls table's Primary
+  facet can switch into it, and the expanded poll lists it under "Also in
+  this poll"; the aggregate never sees any of it.

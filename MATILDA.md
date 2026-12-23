@@ -1,5 +1,10 @@
 # auspol-tracker — repo orientation for Matilda
 
+`README.md` is the short map of the repo: folders, datasets and what writes
+each, and the commonest jobs. These are the long notes. Most of them, and most
+of `.matilda/skills/`, describe the previous design (now `/old/`, drawn by
+`.build/newtracker/`); the live site is `.build/dawn/`.
+
 Australian federal polling tracker PLUS its Victorian-jurisdiction sibling
 `/vic/`. Dawn (`.build/dawn/`) is the canonical root site; the React tracker
 under `/old/` is the legacy view. `index.html`, `404.html`, Dawn's generated
@@ -64,7 +69,9 @@ artifacts — never hand-edit any of them.
   641–700px (rd.css), where the desktop range-tabs + both check boxes
   were ~5px wider than the card. Sweep recipe: scrollWidth ≤ viewport at
   561/570/590/600/620/636/640/641/660/700 across all four tab documents.
-- `data/polls.json` — canonical poll rows (never hand-edit; extractors write it)
+- `data/polls.json` — canonical poll rows. The extractors write it; hand-edit
+  only a poll no extractor can reach or a wrong figure, by the steps in
+  `.build/docs/polls.md`, then run `node .build/newtracker/validate.mjs`
 - THE SECOND JURISDICTION — `/vic/` (wordmark "vicpol tracker", Victorian
   state election 28 Nov 2026) is the SAME BUILD on Victorian data, not a
   hand-rolled satellite: `BUILD_JUR=vic` (`npm run build:vic`) makes
