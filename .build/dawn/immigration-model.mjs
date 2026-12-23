@@ -18,7 +18,19 @@
 // under the method that took it, never guessed from its year: until 2026-11-29
 // the model took the 2025 Life in Australia figure (50) for a blended one and
 // left out both side-by-side pairs.
+//
+// The Australian Election Study takes the line back to 1990. Of its two
+// questions, "the number of migrants allowed into Australia at the present time
+// has gone too far" (1990-2022) asks what the others here ask, and enters. The
+// other, whether the number "should be reduced or increased" (1996-2025), asks
+// about policy, of the same people in the same sitting: counting both would
+// count each sample twice. It is handed to the page apart (`policy`), to be
+// drawn beside the line and never in it. Paper-first waves (to 2016) and
+// online-first ones (from 2019) are separate methods, as Lowy's two are; the
+// readings cannot tell that from one method throughout (it moves today's
+// figure by 0.01).
 import fs from 'node:fs';
+import {AES_DATES} from './aes-trends-data.mjs';
 const history=JSON.parse(fs.readFileSync(new URL('../../data/immigration-history.json',import.meta.url)));
 const pct=z=>100/(1+Math.exp(-z));
 const logit=v=>Math.log(v/(100-v));
@@ -26,6 +38,23 @@ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const yearOf=iso=>Number(iso.slice(0,4))+(Date.parse(iso.slice(0,10))-Date.UTC(+iso.slice(0,4),0,1))/31557600000;
 // Scanlon's methods, keyed as the offsets are
 const METHOD={telephone:'telephone',lia:'LiA',blended:'current',panel:'panel'};
+/* the Australian Election Study, from the integrated file's weighted shares
+   (data/aes-all): [question, the answers counted]. Checked against charts 132
+   and 133 of the source report. Fieldwork follows polling day, so a reading
+   sits a month after it, where the site's one-off store dates it too */
+const AES={source:'https://australianelectionstudy.org/wp-content/uploads/Trends-in-Australian-Political-Opinion-1987-2025.pdf',
+  tooFar:['numimmig',['Gone much too far','Gone too far']],reduce:['imginc',[4,5]]};
+const DEFF=1.6;   // the site's design effect where a survey prints none
+function aesRows([question,answers]){
+  const q=JSON.parse(fs.readFileSync(new URL(`../../data/aes-all/${question}.json`,import.meta.url)));
+  const at=answers.map(a=>typeof a==='number'?q.codes.indexOf(a):q.names.indexOf(a));
+  if(at.includes(-1))throw new Error('immigration: '+question+' has lost an answer');
+  return Object.entries(q.waves).map(([year,{all}])=>{
+    const v=+at.reduce((s,i)=>s+all.d[i],0).toFixed(1),x=yearOf(AES_DATES[year])+1/12;
+    return {x,label:year,v,n:all.n,house:'aes',method:+year<2019?'paper':'online',se:Math.sqrt(DEFF*v*(100-v)/all.n),available:x+.45};
+  });
+}
+
 // the 2026 report: it first printed the blended 2025 figure and revised the Life in Australia one
 const REPORT_2026=yearOf('2026-11-05');
 
@@ -51,11 +80,12 @@ function observations(block){
       rows.push({x:q.x,label:q.wave,v:q.v,house:panel.house,key:panel.house==='scanlon'?'scanlon-current':panel.house,se:q.se||1.8,available:release,direct:panel.fam===0});
     }
   }
+  for(const r of aesRows(AES.tooFar))rows.push({...r,key:'aes-'+r.method,direct:true});
   return rows.sort((a,b)=>a.x-b.x);
 }
 
 const anchor='scanlon-current';
-const baseYear=2007;
+const baseYear=1990;
 // the grid, each setting roughly log-spaced and every point equally likely beforehand (all on log odds)
 export const SETTINGS={
   speed:[.08,.12,.18,.24,.32,.40,.55,.75],     // sd of the walk over a year
@@ -117,7 +147,7 @@ export const cdf=x=>{
   return x>=0?1-tail:tail;
 };
 
-const HOUSE={scanlon:'Scanlon',lowy:'Lowy',resolve:'Resolve',secnewgate:'SEC Newgate'};
+const HOUSE={aes:'the Australian Election Study',scanlon:'Scanlon',lowy:'Lowy',resolve:'Resolve',secnewgate:'SEC Newgate'};
 const houseName=h=>HOUSE[h]||h;
 /* each reading predicted from the ones published before it, beside that survey's own last figure.
    `t` is the paired difference in misses over its standard error */
@@ -173,6 +203,7 @@ export function immigrationModel(block){
   const today=trend.at(-1);
   const without=Object.fromEntries([...new Set(rows.map(r=>r.house))].map(h=>[h,fit(rows.filter(r=>r.house!==h))({x:today.x,key:anchor}).v]));
   const check={accuracy:accuracy(all.filter(r=>r.direct)),lean:{all:today.v,without}};
-  return {trend,check,notes:[accuracyNote(check.accuracy),leanNote(check.lean)],rows:rows.map(({x,label,v,house,key,method})=>({x,label,v,house,key,...(method?{method}:{})})),pooled,scores,
-    sources:Object.fromEntries(Object.entries(history).map(([k,v])=>[k,v.source]))};
+  return {trend,check,notes:[accuracyNote(check.accuracy),leanNote(check.lean)],rows:rows.map(({x,label,v,house,key,method})=>({x,label,v,house,key,...(method?{method}:{})})),
+    policy:aesRows(AES.reduce).map(({x,label,v,house})=>({x,label,v,house,key:'aes-reduce'})),pooled,scores,
+    sources:{...Object.fromEntries(Object.entries(history).map(([k,v])=>[k,v.source])),aes:AES.source}};
 }

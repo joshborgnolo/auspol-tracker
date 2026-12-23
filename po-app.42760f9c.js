@@ -1216,6 +1216,7 @@ function PubOpModelled({
   when,
   fmt,
   scatter,
+  marks,
   caption,
   shares,
   children
@@ -1298,7 +1299,17 @@ function PubOpModelled({
     className: "pubop-tlab"
   }, title), React.createElement("p", {
     className: "pubop-tdek"
-  }, lede(latest)), React.createElement("div", {
+  }, lede(latest)), marks ? React.createElement("p", {
+    className: "pubop-fams"
+  }, marks.map(([color, label]) => React.createElement("span", {
+    key: label
+  }, React.createElement("i", {
+    className: "pubop-dot",
+    style: {
+      background: color
+    },
+    "aria-hidden": "true"
+  }), label))) : null, React.createElement("div", {
     className: "pubop-chart"
   }, React.createElement(TrendChart, {
     heightPx: narrow ? 260 : 330,
@@ -1346,6 +1357,7 @@ function PubOpImmigration({
   const {
       trend,
       rows,
+      policy,
       sources
     } = model,
     latest = trend[trend.length - 1];
@@ -1360,8 +1372,9 @@ function PubOpImmigration({
     x: y,
     label: String(y)
   });
-  const lo = Math.floor(Math.min(...trend.map(q => q.lo), ...rows.map(q => q.v)) / 10) * 10;
-  const hi = Math.ceil(Math.max(...trend.map(q => q.hi), ...rows.map(q => q.v)) / 10) * 10;
+  const shown = [...rows, ...policy].map(q => q.v);
+  const lo = Math.floor(Math.min(...trend.map(q => q.lo), ...shown) / 10) * 10;
+  const hi = Math.ceil(Math.max(...trend.map(q => q.hi), ...shown) / 10) * 10;
   const yTicks = Array.from({
     length: (hi - lo) / 10 + 1
   }, (_, i) => lo + 10 * i);
@@ -1370,13 +1383,23 @@ function PubOpImmigration({
     year: "numeric",
     timeZone: "UTC"
   });
-  const name = r => r.house === "lowy" ? "Lowy" : pubopHouse(r, houses);
+  const name = r => r.house === "lowy" ? "Lowy" : r.house === "aes" ? "Australian Election Study" : pubopHouse(r, houses);
   const METHOD = {
     telephone: "telephone",
     lia: "Life in Australia",
     blended: "blended sample"
   };
   const survey = r => name(r) + (r.house === "scanlon" && METHOD[r.method] ? ", " + METHOD[r.method] : "");
+  const dot = (r, label, color) => ({
+    x: r.x,
+    y: r.v,
+    label,
+    color,
+    meta: {
+      pollster: survey(r),
+      dateLabel: r.label
+    }
+  });
   return React.createElement(PubOpModelled, {
     c: c,
     houses: houses,
@@ -1388,7 +1411,7 @@ function PubOpImmigration({
     points: points,
     band: trend,
     domain: {
-      x: [first - .15, latest.x + .15],
+      x: [Math.floor(first), latest.x + .15],
       y: [lo, hi]
     },
     yTicks: yTicks,
@@ -1396,25 +1419,21 @@ function PubOpImmigration({
     xTicks: yearTicks,
     when: month,
     fmt: fmt,
-    scatter: rows.map(r => ({
-      x: r.x,
-      y: r.v,
-      label: "Published",
-      color: "var(--mute)",
-      meta: {
-        pollster: survey(r),
-        dateLabel: r.label
-      }
-    })),
+    scatter: [...policy.map(r => dot(r, "Should be reduced", "var(--pubop-w1)")), ...rows.map(r => dot(r, r.house === "aes" ? "Gone too far" : "Published", "var(--mute)"))],
+    marks: [["var(--mute)", "Too high, or gone too far"], ["var(--pubop-w1)", "Should be reduced (Election Study), not in the line"]],
     caption: "Dots are published readings, each on its own survey\u2019s terms. The line is the model\u2019s estimate of what Scanlon\u2019s current survey would find, with its 95% interval."
-  }, React.createElement("p", null, "The model lets opinion move over time and lets each survey method read higher or lower than Scanlon\u2019s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today\u2019s. Lowy\u2019s methods to 2018 and from 2019 are measured separately. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy). How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves."), model.notes.map(s => React.createElement("p", {
+  }, React.createElement("p", null, "The model lets opinion move over time and lets each survey method read higher or lower than Scanlon\u2019s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today\u2019s. Lowy\u2019s methods to 2018 and from 2019 are measured separately, and so are the Australian Election Study\u2019s, on paper first to 2016 and online first from 2019. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy), and the Election Study\u2019s a month after each federal election. How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves."), model.notes.map(s => React.createElement("p", {
     key: s
-  }, s)), React.createElement("p", null, model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. Polls asking whether numbers should fall are in the view by pollster."), React.createElement("p", null, React.createElement("a", {
+  }, s)), React.createElement("p", null, model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. This term’s polls asking whether numbers should fall are in the view by pollster."), React.createElement("p", null, "The Election Study asks two questions of the same people. Whether the number of migrants allowed into Australia \u201Cat the present time\u201D has gone too far (1990 to 2022) is close to asking if it is too high, and counts. Whether the number allowed in \u201Cnowadays\u201D should be reduced or increased (1996 to 2025) is about policy. It is drawn in gold, and counting it too would count each sample twice."), React.createElement("p", null, React.createElement("a", {
     href: sources.scanlon
   }, "Scanlon, figure 17"), " \xB7 ", React.createElement("a", {
     href: sources.lowy
-  }, "Lowy, immigration rate")), React.createElement("table", null, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Survey"), React.createElement("th", null, "Wave"), React.createElement("th", null, "Published share"))), React.createElement("tbody", null, rows.slice().reverse().map(r => React.createElement("tr", {
+  }, "Lowy, immigration rate"), " \xB7 ", React.createElement("a", {
+    href: sources.aes
+  }, "Australian Election Study, charts 132 and 133")), React.createElement("table", null, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Survey"), React.createElement("th", null, "Wave"), React.createElement("th", null, "Published share"))), React.createElement("tbody", null, rows.slice().reverse().map(r => React.createElement("tr", {
     key: r.key + r.x
+  }, React.createElement("td", null, survey(r)), React.createElement("td", null, r.label), React.createElement("td", null, r.v, "%"))))), React.createElement("p", null, "Should be reduced, Australian Election Study (not in the line)"), React.createElement("table", null, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Survey"), React.createElement("th", null, "Wave"), React.createElement("th", null, "Published share"))), React.createElement("tbody", null, policy.slice().reverse().map(r => React.createElement("tr", {
+    key: r.x
   }, React.createElement("td", null, survey(r)), React.createElement("td", null, r.label), React.createElement("td", null, r.v, "%"))))));
 }
 function PubOpTrump({
