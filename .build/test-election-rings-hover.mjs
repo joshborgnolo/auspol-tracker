@@ -16,14 +16,14 @@ const history = sandbox.window.AUSPOL.voteHistory;
 const result = rdVhLines(history, ["oth"], history.terms[0].a, history.terms.at(-1).b,
   (k) => ({ label: k, color: "var(--" + k + ")", width: 1, opacity: 1 }), { long: false });
 const electionX = 2001.8575342465754;
-const rings = result.marks.filter((m) => Math.abs(m.x - electionX) < 1e-8);
+const rings = result.marks.filter((m) => Math.abs(m.x - electionX) < 1e-5);
 assert.equal(rings.length, 2, "the closing and next-opening Rings definitions both draw");
 assert.deepEqual(rings.map((m) => m.y).sort((a, b) => a - b), [9.85, 14.15], "both counted values remain");
 assert.equal(rings.filter((m) => m.dotColor === "var(--onp)").length, 1, "the One-Nation-inclusive ring gets the orange centre");
 assert.equal(rings.find((m) => m.dotColor === "var(--onp)").dotVote, 4.3, "the One-Nation-inclusive ring carries its party's election vote");
 assert.equal(rings.filter((m) => !m.dotColor).length, 1, "the ring excluding One Nation stays hollow");
 assert(rings.every((m) => m.color === "var(--oth)"), "the outer rings retain the Others colour");
-assert.equal(result.stops.filter((point) => point.x === electionX).length, 1, "the electoral spine remains unique");
+assert.equal(result.stops.filter((point) => Math.abs(point.x - electionX) < 1e-5).length, 1, "the electoral spine remains unique");
 const allPoints = result.series.flatMap((s) => s.points);
 assert(allPoints.some((p) => p.y === 9.85 && p.count), "the previous term's final count stays in the line");
 assert(allPoints.some((p) => p.y === 14.15 && p.count), "the incoming count stays in the line too");

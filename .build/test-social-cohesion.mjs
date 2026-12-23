@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { cohesionData, cohesionModel, cohesionMonths } from './dawn/cohesion-model.mjs';
 import { cohesionHead, cohesionIndexHead } from './dawn/copy.mjs';
+import { steady } from "./steady-json.mjs";
 
 const page = fs.readFileSync(new URL('../mood/index.html', import.meta.url), 'utf8');
 assert.ok(page.indexOf('id="cohesion"') > page.indexOf('id="life"'));
@@ -40,8 +41,8 @@ const waves = sec.map(([d,g,b]) => {
   const p = polls.find(r => r.pollster === 'SEC Newgate' && r.date.startsWith(d));
   return [d,g,b,p?.sampleEff || (p?.sample || 1500)/1.6];
 });
-assert.deepEqual(cohesionModel(waves), trend);
-assert.deepEqual(cohesionMonths(waves), months);
+assert.deepEqual(JSON.parse(steady(cohesionModel(waves))), trend);
+assert.deepEqual(JSON.parse(steady(cohesionMonths(waves))), months);
 for (const r of trend) {
   for (const q of [r.good, r.poor]) assert.ok(0 < q.lo && q.lo <= q.v && q.v <= q.hi && q.hi < 100);
   assert.ok(r.good.v + r.poor.v < 100);
@@ -62,7 +63,7 @@ assert.equal(heads.sec, cohesionHead(months, E));
 assert.ok(page.includes('>' + heads.sec + '</h2>'));
 assert.equal(heads.index.length, domains.length);
 const prefix = cohesionModel(waves.slice(0, 4));
-assert.deepEqual(prefix[3].forecast, trend[3].forecast, 'future waves cannot affect a forecast');
+assert.deepEqual(JSON.parse(steady(prefix[3].forecast)), trend[3].forecast, 'future waves cannot affect a forecast');
 const mae = previous => trend.slice(1).reduce((sum,r,i) => {
   const f = previous ? [trend[i].g, trend[i].b] : r.forecast;
   return sum + Math.abs(f[0]-r.g) + Math.abs(f[1]-r.b);

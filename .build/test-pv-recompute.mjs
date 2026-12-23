@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { steady } from "./steady-json.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const A = (f) => path.join(ROOT, ".build", "newtracker", "assets", f);
@@ -144,7 +145,7 @@ const fresh = (mutate, data = A("9f09dca2-bd46-49a8-8ae1-51847608cf92.js")) => {
    precisely what was built */
 {
   const AP = fresh();
-  const D = AP.D, J = JSON.stringify;
+  const D = AP.D, J = steady;   // the build files figures at nine significant digits
   const o = AP.flowAgg(D.flowTables);
   assert.equal(J(o.synth2pp), J(D.synth2pp), "synth2pp (§1b) reproduced");
   assert.equal(J(o.synthLatest), J(D.synthLatest), "synthLatest (§7b) reproduced");
