@@ -2,7 +2,7 @@
    Run after any build: node .build/test-nom-outlook.mjs */
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { makeNomOutlook, parseAbsNomOutlook, parseTreasuryNomOutlook, treasuryNomRecords } from "./population.mjs";
+import { makeNomOutlook, parseAbsNomOutlook, parseTreasuryNomOutlook, treasuryNomRecords, populationOutageStatus, absOutageError, ABS_NOM_URL, TREASURY_NOM_URL } from "./population.mjs";
 import { populationData, nomOutlookLanes, isoX } from "./dawn/economy-data.mjs";
 
 let n = 0;
@@ -79,6 +79,16 @@ const population = JSON.parse(fs.readFileSync("data/population.json", "utf8"));
 const history = JSON.parse(fs.readFileSync("data/population-history.json", "utf8"));
 const generated = JSON.parse(fs.readFileSync("data/nom-outlook.json", "utf8"));
 eq(generated, made, "the committed generated outlook is exactly the deterministic parse of these verified inputs");
+const heldAt = Date.parse(population.rows.at(-1)[0] + "T00:00:00Z");
+const held = populationOutageStatus(population, generated, heldAt);
+eq(held.changed, false, "an ABS outage never claims new population figures");
+eq(held.blocked, ["abs"], "a preserved outage response is visible in the status");
+eq(held.newest.population, population.rows.at(-1)[0], "the outage status describes the filed rows");
+ok(!held.stale.includes("population"), "a fresh filed series is not marked stale by an outage");
+ok(populationOutageStatus(population, generated, heldAt + 291 * 864e5).stale.includes("population"), "the normal 290-day stale alarm survives the outage path");
+ok(absOutageError({ httpStatus: 503, sourceUrl: ABS_NOM_URL }), "the ABS website's outage qualifies for the held-data path");
+ok(absOutageError({ httpStatus: 503, sourceUrl: "https://data.api.abs.gov.au/rest/data/ABS,CPI" }), "the ABS data API's outage qualifies too");
+ok(!absOutageError({ httpStatus: 503, sourceUrl: TREASURY_NOM_URL }) && !absOutageError({ httpStatus: 404, sourceUrl: ABS_NOM_URL }), "other hosts and other failures never take the ABS outage path");
 const plain = populationData(population, history), overlaid = populationData(population, history, made);
 eq(overlaid.sums, plain.sums, "no forecast amount is folded into observed population totals");
 eq(overlaid.lanes.slice(0, 3), plain.lanes, "observed total, natural-increase and NOM year series remain byte-for-byte unchanged");

@@ -808,7 +808,7 @@ async function fetchCsv(url, accept) {
         } else if (!/^DATAFLOW,/m.test(body)) throw Object.assign(new Error(`not an SDMX CSV: ${url.slice(0, 110)}… (${body.slice(0, 60).trim()})`), { fatal: true });
         return body;
       }
-      err = new Error(`fetch ${url.slice(0, 110)}… → HTTP ${status}`);
+      err = Object.assign(new Error(`fetch ${url.slice(0, 110)}… → HTTP ${status}`), { httpStatus: status });
       if (status === 429) {
         if (t429 >= SLACK_429.length) break;
         await sleep(Math.max(retryAfter || 0, SLACK_429[t429++]) * 1000);
@@ -1667,7 +1667,27 @@ function guard(msg) {
 }
 
 // ------------------------------------------------------------------- main
-export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, quarterMeans, financialYearGrowthRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, spliceAweLevels, realWpiLevels, eurostatRows, blsRows, sectorProductivity, MARKET_IND, NON_MARKET_IND, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS };
+const MACRO_KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+function macroLaneState(doc, now = Date.now()) {
+  const daysAgo = (d) => (now - Date.parse(d + "T00:00:00Z")) / 864e5;
+  const rows = Object.fromEntries(MACRO_KEYS.map((k) => [k, doc[k].rows.length]));
+  const newest = Object.fromEntries(MACRO_KEYS.map((k) => [k, doc[k].rows.at(-1)?.date ?? null]));
+  const stale = MACRO_KEYS.filter((k) => {
+    const lane = doc[k].rows;
+    return lane.length && daysAgo(doc[k].asOf || lane.at(-1).date) > STALE_DAYS[k];
+  });
+  return { rows, newest, stale };
+}
+function macroOutageStatus(doc, now = Date.now()) {
+  return {
+    changed: false,
+    added: Object.fromEntries(MACRO_KEYS.map((k) => [k, []])),
+    ...macroLaneState(doc, now),
+    blocked: ["abs"],
+  };
+}
+
+export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, quarterMeans, financialYearGrowthRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, spliceAweLevels, realWpiLevels, eurostatRows, blsRows, sectorProductivity, MARKET_IND, NON_MARKET_IND, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS, macroOutageStatus };
 
 if (!process.env.MACRO_LIB) {
   // Serial, with a breath between hosts: the OECD's NSI gates parallel
@@ -1675,7 +1695,15 @@ if (!process.env.MACRO_LIB) {
   // 2026-10-31), and six small CSVs don't earn fetch fan-out.
   const texts = {};
   for (const [k, spec] of Object.entries(SOURCES)) {
-    texts[k] = await readSource(spec);
+    try { texts[k] = await readSource(spec); }
+    catch (e) {
+      // A blocked feed is not a new reading. Keep the verified file; its
+      // ordinary stale alarms still fire if the outage lasts too long.
+      if (FIXTURE_DIR || e.httpStatus !== 503 || !spec.url.startsWith(`${ABS_BF}/`) || !existsSync(OUT)) throw e;
+      console.log(`warning ABS API: ${e.message}; the filed macro rows are kept`);
+      console.log("MACRO_STATUS " + JSON.stringify(macroOutageStatus(JSON.parse(readFileSync(OUT, "utf8")))));
+      process.exit(0);
+    }
     await sleep(400);
   }
   /* the workbook rides the ABS website, not the data API: a failed read
@@ -1933,21 +1961,14 @@ if (!process.env.MACRO_LIB) {
   };
   const next = JSON.stringify(doc, null, 1) + "\n";
   const changed = !prev || readFileSync(OUT, "utf8") !== next;
-  const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+  const KEYS = MACRO_KEYS;
   const prevByKey = new Map(KEYS.flatMap((k) => (((prev || {})[k] || {}).rows || []).map((x) => [k + "|" + x.date, true])));
   const added = {};
   for (const k of KEYS) added[k] = doc[k].rows.filter((x) => !prevByKey.has(k + "|" + x.date)).map((x) => x.date);
   if (changed && !CHECK) writeAtomic(OUT, next);
-  const daysAgo = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;
-  const stale = KEYS.filter((k) => {
-    const rows = doc[k].rows;
-    return rows.length && daysAgo(doc[k].asOf || rows[rows.length - 1].date) > STALE_DAYS[k];
-  });
   console.log("MACRO_STATUS " + JSON.stringify({
     changed, added,
-    rows: Object.fromEntries(KEYS.map((k) => [k, doc[k].rows.length])),
-    newest: Object.fromEntries(KEYS.map((k) => [k, doc[k].rows.at(-1)?.date ?? null])),
-    stale,
+    ...macroLaneState(doc),
     cpiHandoffDrift: drift,
     medParsed,
     medHandoffDrift: medSplice.handoff,

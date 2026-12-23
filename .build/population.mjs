@@ -178,11 +178,11 @@ async function pull(id) {
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
       const res = await fetch(URLS[id] || STOCK_URL, { headers: { "user-agent": TRACKER_UA, accept: "application/vnd.sdmx.data+csv" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw Object.assign(new Error("HTTP " + res.status), { httpStatus: res.status, sourceUrl: URLS[id] || STOCK_URL });
       return await res.text();
     } catch (e) { last = e; }
   }
-  throw new Error("ABS " + id + ": " + last.message);
+  throw Object.assign(new Error("ABS " + id + ": " + last.message), { httpStatus: last?.httpStatus, sourceUrl: last?.sourceUrl });
 }
 
 /* ---- NOM outlook: sourced model/forecast records, never observed rows ---- */
@@ -340,11 +340,11 @@ async function pullOutlookUrl(url, binary = false) {
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
       const res = await fetch(url, { headers: { "user-agent": TRACKER_UA }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw Object.assign(new Error("HTTP " + res.status), { httpStatus: res.status, sourceUrl: url });
       return binary ? Buffer.from(await res.arrayBuffer()) : await res.text();
     } catch (e) { last = e; }
   }
-  throw new Error("NOM outlook source " + url + ": " + last.message);
+  throw Object.assign(new Error("NOM outlook source " + url + ": " + last.message), { httpStatus: last?.httpStatus, sourceUrl: last?.sourceUrl });
 }
 async function pullNomOutlook() {
   const i = process.argv.indexOf("--fixture-dir");
@@ -358,6 +358,27 @@ async function pullNomOutlook() {
 }
 
 const block = (key, rows) => ' "' + key + '": [\n  ' + rows.map((r) => JSON.stringify(r)).join(",\n  ") + "\n ]";
+
+export function absOutageError(e) {
+  if (e?.httpStatus !== 503 || !e.sourceUrl) return false;
+  const host = new URL(e.sourceUrl).hostname;
+  return host === "data.api.abs.gov.au" || host === "www.abs.gov.au";
+}
+function populationLaneState(series, now = Date.now()) {
+  return {
+    newest: Object.fromEntries(Object.entries(series).map(([k, [nowRows]]) => [k, nowRows.at(-1)[0]])),
+    stale: Object.entries(series).filter(([, [nowRows, days]]) => (now - Date.parse(nowRows.at(-1)[0])) / 864e5 > days).map(([k]) => k),
+  };
+}
+export function populationOutageStatus(old, oldOutlook, now = Date.now()) {
+  const series = { population: [old.rows, STALE_DAYS], stock: [old.stock, STOCK.stale], ...Object.fromEntries(Object.keys(HOMES).map((id) => [id, [old[id], HOMES[id].stale]])) };
+  return {
+    changed: false,
+    ...populationLaneState(series, now),
+    outlook: { annual: oldOutlook.abs.annual.date, quarterly: oldOutlook.abs.quarterly.date, treasuryThrough: oldOutlook.treasury.forecasts.at(-1).date },
+    blocked: ["abs"],
+  };
+}
 
 async function main() {
   const rows = populationRows(await pull("population"));
@@ -385,8 +406,16 @@ async function main() {
     if (outlookChanged) writeAtomic(NOM_OUTLOOK_OUT, outlookText);
   }
   console.log("POPULATION_STATUS " + JSON.stringify({ changed,
-    newest: Object.fromEntries(Object.entries(series).map(([k, [now]]) => [k, now.at(-1)[0]])),
-    stale: Object.entries(series).filter(([, [now, days]]) => (Date.now() - Date.parse(now.at(-1)[0])) / 864e5 > days).map(([k]) => k),
+    ...populationLaneState(series),
     outlook: { annual: nomOutlook.abs.annual.date, quarterly: nomOutlook.abs.quarterly.date, treasuryThrough: nomOutlook.treasury.forecasts.at(-1).date } }));
 }
-if (process.argv[1] && process.argv[1].endsWith("population.mjs")) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] && process.argv[1].endsWith("population.mjs")) main().catch((e) => {
+  if (absOutageError(e) && !process.argv.includes("--fixture-dir") && existsSync(OUT) && existsSync(NOM_OUTLOOK_OUT)) {
+    console.log(`warning ABS: ${e.message}; the filed population rows and migration outlook are kept`);
+    const old = JSON.parse(readFileSync(OUT, "utf8")), oldOutlook = JSON.parse(readFileSync(NOM_OUTLOOK_OUT, "utf8"));
+    console.log("POPULATION_STATUS " + JSON.stringify(populationOutageStatus(old, oldOutlook)));
+    return;
+  }
+  console.error(e.message);
+  process.exit(1);
+});

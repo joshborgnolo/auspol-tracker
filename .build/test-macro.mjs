@@ -21,9 +21,21 @@ process.env.MACRO_LIB = "1";
 const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, quarterMeans, financialYearGrowthRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane,
         parseReleaseTable1, spliceMedianLane, spliceAweLevels, sectorProductivity, monthAdd, absFiltered, ausGapLane,
         OECD_MEMBERS, MEMBER_NAMES, MED_MIN, targetOf, medianGapFor, spliceGapLane, DEV_MIN,
-        MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS } = await import("./macro.mjs");
+        MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS, macroOutageStatus } = await import("./macro.mjs");
 
 /* ---------------------------------------------------------------- 1. pure */
+{
+  const doc = Object.fromEntries(Object.keys(STALE_DAYS).map((k) => [k, { rows: [{ date: "2026-12-01", v: 1 }] }]));
+  const held = macroOutageStatus(doc, Date.parse("2026-12-23T00:00:00Z"));
+  assert.equal(held.changed, false);
+  assert.deepEqual(held.added.cpi, []);
+  assert.deepEqual(held.blocked, ["abs"]);
+  assert.equal(held.rows.cpi, 1);
+  assert.equal(held.newest.cpi, "2026-12-01");
+  assert.ok(!held.stale.includes("cpi"), "a short upstream outage does not invent a stale reading");
+  const aged = macroOutageStatus(doc, Date.parse("2026-12-01T00:00:00Z") + (STALE_DAYS.cpi + 1) * 864e5);
+  assert.ok(aged.stale.includes("cpi"), "the outage path keeps the ordinary stale-data alarm");
+}
 assert.deepEqual(quarterMeans([
   { date: "1978-02-28", v: 100 },
   { date: "1978-04-30", v: 180 },
