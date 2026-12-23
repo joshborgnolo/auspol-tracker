@@ -1157,7 +1157,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
      one, whose rows say how each poll was taken.
    - Galaxy Research was bought by YouGov in December 2017 and traded as YouGov Galaxy (Research Live, 12 Dec 2017).
      YouGov's own online polls (Fifty Acres 2017, self-published from 2023) are another method: their own entry.
-   - ACNielsen and Nielsen are one company; the Fairfax poll was still titled ACNielsen in its August 2010 tables.
+   - ACNielsen and Nielsen are one company: ACNielsen to its November 2007 poll, Nielsen from its next, in May 2008
+     (the logo and wording of its own table of 19 May 2008).
    - AGB took 60% of McNair Anderson in 1980; the polls not called Gallup carry McNair Anderson to 1987 and AGB
      McNair from 1990.
    - RedBridge's own polls and its polls with Accent Research are one house (the current term already merges
@@ -1173,7 +1174,7 @@ const SERIES=[
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
   {name:'YouGov Galaxy exit poll',of:['YouGov Galaxy Exit']},
   {name:'Dynata exit poll',of:['Dynata Exit']},
-  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','August 2010']},
+  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','November 2007']},
   {name:'AGB McNair',of:['McNair Anderson','AGB McNair'],was:['McNair Anderson','July 1987']},
   {name:'RedBridge/Accent',of:['RedBridge Group','RedBridge','Redbridge','RedBridge/Accent'],was:['RedBridge Group','February–March 2025']},
   {name:'Resolve',of:['Resolve Strategic','Resolve']},
@@ -1227,7 +1228,7 @@ function houses(rows){
   return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
-    const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
+    const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.shown.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
     const note=[CYCLE==='all'?(e.s.name==='AES'?'1987–':yearSpans(e.years,e.latest)):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];

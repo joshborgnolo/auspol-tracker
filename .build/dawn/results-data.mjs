@@ -17,7 +17,8 @@ export function finalLabel(h, houses) {
 /* the name a sentence or a record over several elections uses: the firm that ran the poll. ACNielsen and Nielsen
    are one company */
 const sayFirm = (firm) => pollsterLabel(firm, null);
-const said = (r) => (/^Roy Morgan \(/.test(r.label || "") ? r.label : sayFirm(r.firm));
+/* one election's poll takes the name it had then */
+const said = (r) => (/^Roy Morgan \(|Nielsen|Galaxy/.test(r.label || r.firm) ? r.label || r.firm : sayFirm(r.firm));
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];

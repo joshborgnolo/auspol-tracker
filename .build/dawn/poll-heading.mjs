@@ -21,7 +21,11 @@ const out = stamp => {
    - Roy Morgan takes in that poll and the second series Morgan ran beside its main one in 1996-98. The poll stored
      as 15 June 1973 is a Morgan Gallup Poll (The Bulletin, 21 July 1973).
    - Three McNair Anderson polls keep the firm's name, as no report on file calls them Gallup.
-   - ACNielsen and Nielsen are one company renamed. AGB McNair keeps the name its polls were printed under.
+   - A firm that changed its name goes by the name it had when it took the poll (owner's call, 23 Dec 2026), whichever
+     spelling the row is stored under. ACNielsen took its last poll under that name in November 2007; its next, in May
+     2008, came out as Nielsen's (the firm's own table of 19 May 2008). YouGov bought Galaxy on 11 December 2017 and
+     ran it as YouGov Galaxy (YouGov's stock exchange notice). With no date, each goes by its later name.
+   - AGB McNair keeps the name its polls were printed under.
    Self-contained, because the downloads page carries a copy of this function's text. */
 export function pollsterLabel(house, date) {
   const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
@@ -31,7 +35,9 @@ export function pollsterLabel(house, date) {
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
   if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
-  return house === "ACNielsen" ? "Nielsen" : house;
+  if (/^(AC)?Nielsen$/.test(house)) return day && day < "2008-01-01" ? "ACNielsen" : "Nielsen";
+  if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
+  return house;
 }
 /* why McNair Anderson's poll, and not Roy Morgan's, is called Gallup after June 1973 */
 export const GALLUP_NOTE = "From July 1973 two polls used the Gallup name: McNair Anderson’s, for the newspapers that owned the original, and Roy Morgan’s, in The Bulletin. By convention, only McNair Anderson’s is called Gallup here.";

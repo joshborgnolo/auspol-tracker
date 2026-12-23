@@ -472,7 +472,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   for (const [stored, date, shown] of [["Morgan", "1943-08-15", "Gallup (Roy Morgan)"], ["Morgan", "1973-06-30", "Gallup (Roy Morgan)"], ["Morgan", "1973-06-15", "Roy Morgan"], ["Morgan", "1973-07-15", "Roy Morgan"],
     ["APOP Gallup", "1946-09-15", "Gallup (Roy Morgan)"], ["Morgan Gallup", "1971-04-15", "Gallup (Roy Morgan)"], ["Morgan Gallup", "1980-01-12", "Roy Morgan"], ["Gallup", "1962-09-15", "Gallup (Roy Morgan)"], ["Gallup", "1980-09-14", "Gallup (McNair Anderson)"],
     ["McNair Anderson", "1973-07-15", "Gallup (McNair Anderson)"], ["McNair Anderson", "1985-12-15", "Gallup (McNair Anderson)"], ["McNair Anderson", "1975-11-27", "McNair Anderson"], ["McNair Anderson", "1987-07-01", "McNair Anderson"], ["McNair Anderson", "1987-07-09", "McNair Anderson"],
-    ["AGB McNair", "1990-02-17", "AGB McNair"], ["ACNielsen", "1998-10-01", "Nielsen"], ["Nielsen", "2013-09-05", "Nielsen"], ["Morgan (second series)", "1998-09-27", "Roy Morgan"], ["ANOP", "1974-05-05", "ANOP"], ["Roy Morgan", "2026-12-13", "Roy Morgan"]])
+    ["AGB McNair", "1990-02-17", "AGB McNair"], ["ACNielsen", "1998-10-01", "ACNielsen"], ["Nielsen", "2007-11-21", "ACNielsen"], ["ACNielsen", "2008-05-17", "Nielsen"], ["ACNielsen", null, "Nielsen"], ["Galaxy", "2017-12-10", "Galaxy"], ["Galaxy", "2019-03-28", "YouGov Galaxy"], ["YouGov-Galaxy", "2019-05-15", "YouGov Galaxy"], ["Nielsen", "2013-09-05", "Nielsen"], ["Morgan (second series)", "1998-09-27", "Roy Morgan"], ["ANOP", "1974-05-05", "ANOP"], ["Roy Morgan", "2026-12-13", "Roy Morgan"]])
     eq(pollsterLabel(stored, date), shown, `names: ${stored}, ${date}`);
   eq([houseName("Newspoll-YouGov"), houseName("EMRS (Tas)"), houseName("Roy Morgan"), houseName("Gallup")].join("|"), "Newspoll|EMRS|Roy Morgan|Gallup", "names: a name with no date is left whole, and the brand names still shorten");
 }
@@ -2315,7 +2315,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(!names.some((n) => /Gallup|ACNielsen|second series/.test(n)), "records: a record over many elections goes by the firm");
     ok(R2.cycles.every((c) => c.houses.every((h) => h.label !== h.firm)), "readings: a label is set only where it differs");
   }
-  for (const c of PR) ok(![c.head, c.errHead].some((h) => /Gallup|ACNielsen|second series/.test(h)), `heads: ${c.year} names firms, not stored names`);
+  /* and by the name of its day: ACNielsen to 2007, Nielsen after (23 Dec 2026) */
+  for (const c of PR) ok(![c.head, c.errHead].some((h) => (c.year <= 2007 ? /Gallup|\bNielsen|second series/ : /Gallup|ACNielsen|second series/).test(h)), `heads: ${c.year} names firms by the name of the day, not stored names`);
   eq(["Newspoll", "McNair Anderson", "Saulwick"].map((f) => fieldOf(1987, f).n).join(","), "1884,1882,1586", "fieldwork: the Herald's 13 July table supplies every 1987 house's final wave and sample");
   eq(fieldOf(1996, "Roy Morgan").n, 1535, "fieldwork: Morgan 1996's actual final-wave sample");
   eq(fieldOf(1996, "Roy Morgan").field, "1 Mar", "fieldwork: Morgan 1996's later pre-election phone wave, with the selected year omitted");

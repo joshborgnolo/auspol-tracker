@@ -561,7 +561,7 @@ try {
   const allHouses = await page.$$eval("#house option", (os) => Object.fromEntries(os.map((o) => [o.value, o.textContent])));
   for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
-  assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to August 2010\)$/, "a renamed house shows its years and its former name");
+  assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to November 2007\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–; published as Morgan Gallup to April 1992)", "a currently releasing house has no end year, and Roy Morgan's names its poll's earlier title");
   assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
   assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
@@ -579,13 +579,13 @@ try {
     assert.equal(await page.$eval(`#house-pop [data-value="${house}"]`, (o) => o.textContent.trim()), allHouses[house], `${house}'s menu entry keeps its firm description`);
     await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());
   }
-  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["Nielsen"], "the Nielsen entry takes in the ACNielsen rows, and all are named Nielsen");
+  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["ACNielsen", "Nielsen"], "the Nielsen entry takes in both names, each row under the name of its day");
   await page.select("#house", "");
   await page.$eval("#q", (el) => { el.value = "ACNielsen"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   /* the table redraws a moment after typing: wait for the names a search should leave, and say what was there if they never come */
   const names = () => page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort());
   const settles = async (want, why) => { await page.waitForFunction((w) => JSON.stringify([...new Set([...document.querySelectorAll("tr.poll .expand")].map((e) => e.textContent))].sort()) === w, { timeout: 5000 }, JSON.stringify(want)).catch(() => {}); assert.deepEqual(await names(), want, why); };
-  await settles(["Nielsen"], "searching the former name finds the series, and only it");
+  await settles(["ACNielsen", "Nielsen"], "searching the former name finds the series, and only it");
   /* Gallup (owner's call, 20 Dec 2026): never named without the firm that ran it, and Roy Morgan's rival poll is Roy Morgan's */
   const search = (q) => page.$eval("#q", (el, value) => { el.value = value; el.dispatchEvent(new Event("input", { bubbles: true })); }, q);
   await search("");
