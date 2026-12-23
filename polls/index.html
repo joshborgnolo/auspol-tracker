@@ -1666,7 +1666,7 @@ function houses(rows){
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
     const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.names.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
-    const note=[CYCLE==='all'?yearSpans(e.years,e.latest):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
+    const note=[CYCLE==='all'?(e.s.name==='AES'?'1987–':yearSpans(e.years,e.latest)):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
   });

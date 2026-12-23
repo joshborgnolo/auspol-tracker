@@ -162,6 +162,14 @@ assert.equal(yearSpans(morganYears, "2026-08-20", spanNow), "1973–2026", "a re
 assert.equal(yearSpans(saulwickYears, "1994-06-30", spanNow), "1973–94", "an inactive historical house keeps its abbreviated end year");
 assert.equal(yearSpans([2010, 2012, 2017, 2019, 2023, 2026], "2026-12-20", spanNow), "2010–12, 2017–19, 2023–", "only the newest span opens");
 assert.equal(yearSpans([2026], "2026-12-20", spanNow), "2026–", "a newly active house gets an open first-year span");
+const houses = vm.runInNewContext(`const CYCLE = "all", GALLUP = { name: "Gallup" }, GALLUP_BOTH = "";
+const seriesOf = p => ({ name: p.h, of: [p.h] }), houseName = h => h, runBy = () => null, newspollFirms = () => "", printedAs = () => "";
+${yearSpanSource}
+${dawnPolls.slice(dawnPolls.indexOf("function houses("), dawnPolls.indexOf("function fillHouses("))}
+houses`);
+const aesOption = houses([1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025].map((year) => ({ h: "AES", d: year + "-07-01", pub: year + "-11" })))[0];
+assert.equal(aesOption[2], "AES (1987–)", "AES always reads as one open series from its first study, not as publication-gap ranges");
+assert.equal(aesOption[3], "AES", "its compact dropdown alias stays the house name");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("const WAVE_META="), dawnPolls.indexOf("const archiveRows="));
 const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
 ${rawMapper}
