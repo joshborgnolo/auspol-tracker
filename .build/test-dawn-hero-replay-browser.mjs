@@ -165,6 +165,35 @@ async function quickSwitches() {
   await page.close();
 }
 
+/* the change column, and every place it is named: from the 2025 election, or for a population with no estimate that far
+   back, from its own first one (Josh, 23 Dec 2026), never from all voters' result under its name */
+async function changeSince() {
+  const late = Object.keys(ALL).filter((g) => !ALL[g].el && !GROUPS.counted[g]);
+  ok(late.length > 0, "some populations have no estimate for the election");
+  const page = await open();
+  const read = () => page.evaluate(() => ({
+    change: Object.fromEntries([...document.querySelectorAll("#pv .pr")].map((r) => [r.dataset.k, parseFloat(r.querySelector(".pd .rl-t").textContent.trim().replace("\u2212", "-") || 0)])),
+    /* where each whisker's far end stands, as a multiple of the party's bar */
+    whisker: Object.fromEntries([...document.querySelectorAll("#pv .pr")].map((r) => { const bar = r.querySelector(".pb i").getBoundingClientRect(), s = r.querySelector(".pb s"), w = s.getBoundingClientRect(); return [r.dataset.k, ((s.className === "up" ? w.left : w.right) - bar.left) / bar.width]; })),
+    spoken: [...document.querySelectorAll("#pv .pd .sr")].map((e) => e.textContent), head: document.querySelector("#wsw-t").textContent, note: document.querySelector("#whisk-note").textContent,
+    names: [document.querySelector("#whisk-sw").getAttribute("aria-label"), document.querySelector("#pv").getAttribute("aria-label")], height: document.querySelector(".now-d").offsetHeight,
+    fits: (() => { const b = document.querySelector("#whisk-sw").getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth && b.height < 30; })() }));
+  const plain = await read();
+  for (const label of [...late, "Women", "NSW", ""]) {
+    await pick(page, label); await page.waitForFunction(() => !look().busy); await sleep(1000);
+    const s = await read(), g = ALL[label], own = late.includes(label), at = label || "all voters";
+    const base = own ? Object.fromEntries(GROUPS.order.map((k, j) => [k, g.monthly[0][1 + j]])) : model(label, 0);
+    const [y, m] = own ? g.monthly[0][0].split("-") : [], since = own ? `${MON[m - 1]} ${y}` : null, now = model(label, LAST);
+    for (const k of DATA.parties) ok(Math.abs(s.change[k] - (now[k] - base[k])) <= 0.101, `${at}: ${k} changed ${s.change[k]}, the model has ${(now[k] - base[k]).toFixed(2)} from ${since || "the election"}`);
+    for (const k of DATA.parties) ok(Math.abs(s.whisker[k] * now[k] - base[k]) < 0.25, `${at}: ${k}'s whisker stands at ${(s.whisker[k] * now[k]).toFixed(1)}, the model had ${base[k].toFixed(1)} at ${since || "the election"}`);
+    eq(s.head, since ? `Change since ${since}` : "Change this term", `${at}: the column says from when`);
+    eq(s.note, `Whiskers mark ${since || "the 2025 election"}`, `${at}: so does the note`);
+    ok(s.spoken.every((t) => t.endsWith(since ? ` since ${since}` : " since 2025")) && s.names[1].endsWith(`change since ${since || "the 2025 election"}`) && (!since || s.names[0].includes(`change since ${since}`)), `${at}: and what a screen reader hears: ${JSON.stringify([s.spoken[0], s.names])}`);
+    ok(s.fits && s.height === plain.height, `${at}: on one line, moving nothing at 390px`);
+  }
+  await page.close();
+}
+
 async function slowOrFailedFetch() {
   groupsWait = 900;
   let page = await open();
@@ -210,15 +239,24 @@ async function throughTheMenu() {
     ok(way.filter((v) => v > 0.05 && v < 0.95).length >= 4 && way.every((v, i) => !i || v >= way[i - 1] - 0.02), `gliding, not jumping: ${way.map((v) => v.toFixed(2)).join(" ")}`);
     await page.close();
   }
-  /* the primaries chart below shares the fetch */
-  const page = await open({ width: 1280, height: 900 });
-  await page.click(".hero-voters .fd-trigger"); await sleep(600); await page.keyboard.press("Escape");
-  const line = () => page.evaluate(() => document.querySelector("#votes-svg").innerHTML);
-  const all_ = await line();
-  await page.evaluate(() => { const s = document.querySelector("#grp-sel"); s.value = "Gen Z"; s.dispatchEvent(new Event("change", { bubbles: true })); }); await sleep(900);
-  const drawn = await page.evaluate(() => [...document.querySelectorAll("#votes-svg path")].filter((p) => (p.getAttribute("d") || "").length > 200).length);
-  ok(await line() !== all_ && drawn >= 5, `and the primaries chart draws a group after the hero's menu has been opened: ${drawn} long paths`);
-  await page.close();
+  /* the primaries chart below shares the fetch: from its own menu, with the hero's opened before it or not, every
+     party's line ends on the chosen population's latest figure, read off the drawing against its own axis */
+  for (const heroFirst of [true, false]) {
+    const page = await open();
+    if (heroFirst) { await page.click(".hero-voters .fd-trigger"); await sleep(600); await page.keyboard.press("Escape"); }
+    for (const g of ["Gen Z", "Lower earners (bottom 50%)", "NSW", ""]) {
+      await page.evaluate((g) => { document.querySelector("#grp-sel").closest(".pick").querySelector(".fd-trigger").click(); [...document.querySelectorAll("#grp-sel-pop [data-value]")].find((b) => b.dataset.value === g).click(); }, g);
+      await sleep(900);
+      const ends = await page.evaluate(() => {
+        const ticks = [...document.querySelectorAll("#votes-svg text")].filter((t) => /^\d+%?$/.test(t.textContent)).slice(0, 5).map((t) => [parseFloat(t.textContent), +t.getAttribute("y") || t.getBBox().y]);
+        const [[v0, y0], [v1, y1]] = [ticks[0], ticks.at(-1)];
+        return Object.fromEntries([...document.querySelectorAll("#votes-svg path.series")].filter((p) => /--/.test(p.style.stroke)).map((p) => [p.style.stroke.match(/--(\w+)/)[1], v0 + (+p.getAttribute("d").trim().split(/[ ,]/).at(-1) + 4.5 - y0) * (v1 - v0) / (y1 - y0)]));
+      });
+      const want = g ? Object.fromEntries(GROUPS.order.map((k, j) => [k, ALL[g].monthly.at(-1)[1 + j]])) : model("", LAST), at = `the primaries chart${heroFirst ? ", after the hero's menu," : ""} for ${g || "all voters"}`;
+      for (const k of DATA.parties) ok(Math.abs(ends[k === "onp" ? "on" : k] - want[k]) < 0.6, `${at} ends ${k} on ${ends[k === "onp" ? "on" : k]?.toFixed(1)}, the model has ${want[k].toFixed(1)}`);
+    }
+    await page.close();
+  }
 }
 
 async function interruptions() {
@@ -263,7 +301,7 @@ async function interruptions() {
 }
 
 try {
-  await all(everyWeek, quickSwitches, slowOrFailedFetch, throughTheMenu, interruptions);
+  await all(everyWeek, quickSwitches, changeSince, slowOrFailedFetch, throughTheMenu, interruptions);
   assert.deepEqual(errors, [], "no page errors");
   console.log(`PASS: the primaries hero's replay, ${n} checks`);
 } finally {

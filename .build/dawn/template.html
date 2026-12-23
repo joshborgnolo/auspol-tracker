@@ -1704,6 +1704,9 @@ let TEN,LOW,HIGH,THEN,HALF;
 /* the first week the chosen population has an estimate for: income was first asked months into the term, and before
    it applyGroupEstimates holds all voters' figures, which the replay must not show under the population's name */
 let heroFrom=0;
+/* what the change is measured from: the 2025 election, or, for a population nobody had estimated by then (the income
+   groups), the month of its first estimate, 'Aug 2025'. Read off the data, and said wherever the change shows */
+let heroSince='';
 function syncHeroEstimates(){
   TEN=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>Math.round(q.m*10))]));
   LOW=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>Math.round(q.lo*10))]));
@@ -1716,7 +1719,7 @@ function applyGroupEstimates(label=heroGroup){
   EST=Object.fromEntries(PK.map(k=>[k,NATIONAL_EST[k].map(q=>({...q}))]));
   ANCH={...NATIONAL_ANCH};
   const g=label&&GIDX[label];
-  heroFrom=0;
+  heroFrom=0;heroSince='';
   if(g){
     let from=-1;
     for(let i=0;i<=LAST;i++) {
@@ -1730,6 +1733,10 @@ function applyGroupEstimates(label=heroGroup){
     const gated=GROUPS.counted[label],oi=GROUPS.order;
     if(gated)PK.forEach(k=>{ANCH[k]=gated[oi.indexOf(k)]??0});
     heroFrom=Math.max(0,from);
+    if(!gated&&!g.el){
+      const first=(g.monthly||[]).find(r=>ymX2(r[0])>ELX);
+      if(first){const [y,m]=first[0].split('-');heroSince=MON[m-1]+' '+y;PK.forEach(k=>{const v=first[1+oi.indexOf(k)];if(v!=null)ANCH[k]=v})}
+    }
   }
   syncHeroEstimates();
 }
@@ -1739,7 +1746,7 @@ function renderW(snap=false){
   PK.forEach(k=>{const w=curW[k],th=curTh[k],lo=curLo[k],hi=curHi[k],half=snap?Math.round(curHalf[k]):curHalf[k],r=rowOf[k];
     const left=ciMode?lo:Math.min(w,th),width=ciMode?hi-lo:Math.abs(w-th);
     odoSet(RV[k],w);odoSet(DV[k],ciMode?half:w-th,ciMode);
-    DS[k].textContent=ciMode?`±${f1(half/10)} percentage points, 95% credible interval`:sgn((w-th)/10)+' since 2025';
+    DS[k].textContent=ciMode?`±${f1(half/10)} percentage points, 95% credible interval`:sgn((w-th)/10)+' since '+(heroSince||'2025');
     r.style.setProperty('--w',pc(w/10));r.style.setProperty('--l',pc(left/10));r.style.setProperty('--d',pc(width/10));
     SB[k].className=ciMode?'ci':th<w?'up':'dn';
     /* the estimate's tick sits on the figure in both readings, so it grows in place rather than sliding in */
@@ -1748,11 +1755,12 @@ function renderW(snap=false){
 }
 const wsw=$('#whisk-sw'),wswT=$('#wsw-t'),whiskNote=$('#whisk-note');
 function paintWhiskMode(){
-  wswT.textContent=ciMode?'95% credible interval':'Change this term';
-  wsw.setAttribute('aria-label',ciMode?'Whiskers show 95% credible intervals. Show change this term instead':'Whiskers show change this term. Show 95% credible intervals instead');
-  wsw.title=ciMode?'Switch to change this term':'Switch to 95% credible intervals';
-  whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark the 2025 election';
-  pv.setAttribute('aria-label',ciMode?'Estimated primary vote, %, and 95% credible interval half-width':'Estimated primary vote, %, and change since the 2025 election');
+  const from=heroSince||'the 2025 election',change=heroSince?'change since '+heroSince:'change this term';
+  wswT.textContent=ciMode?'95% credible interval':'C'+change.slice(1);
+  wsw.setAttribute('aria-label',ciMode?'Whiskers show 95% credible intervals. Show '+change+' instead':'Whiskers show '+change+'. Show 95% credible intervals instead');
+  wsw.title=ciMode?'Switch to '+change:'Switch to 95% credible intervals';
+  whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark '+from;
+  pv.setAttribute('aria-label','Estimated primary vote, %, and '+(ciMode?'95% credible interval half-width':'change since '+from));
 }
 wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true);if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)))}});
 const nowDate=$('#now-date'),nowLine=nowDate.closest('.now-d');
@@ -1871,8 +1879,8 @@ rpBtn.addEventListener('click',e=>{
 /* the population changes under whatever is happening: a replay keeps its week (or takes up the first one the new
    population has), a paused one stays paused, and finished lines still in the sky become the new population's */
 function showGroup(){
-  const from=SHOW;applyGroupEstimates();const to=aim();
-  if(rpOn)rpWk=Math.max(rpWk,heroFrom);
+  const from=SHOW;applyGroupEstimates();const to=aim();paintWhiskMode();
+  if(rpOn){rpWk=Math.max(rpWk,heroFrom);fitDates()}
   if(reduce){SHOW=to;glide=null;bgDone=null}else glide={t:0,from,to};
   run();
 }
