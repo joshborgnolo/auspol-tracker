@@ -208,7 +208,6 @@ try {
         treasury: lanes.find(lane => lane.id === 'nomTreasuryForecast'),
         latestActualMigration: lanes.find(lane => lane.id === 'nom').dates.at(-1),
         popTotalsEnd: data.population.sums[0].dates.at(-1),
-        hero: document.querySelector('a[href="#population"] b').textContent,
         width: document.documentElement.scrollWidth,
       };
     });
@@ -227,9 +226,8 @@ try {
     assert.match(population.aria, /ABS leading migration indicator and Treasury Budget migration forecasts/);
     assert.match(population.table, /ABS leading indicator \(derived rate\)/);
     assert.ok(population.dashes.length >= 2, 'NOM outlook has rendered dashed line styles');
-    assert.equal(population.hero, '286,000');
     assert.match(population.head, /^Population growth is/);
-    assert.ok(population.width <= width, `NOM outlook causes horizontal overflow at ${width}`); checks += 19;
+    assert.ok(population.width <= width, `NOM outlook causes horizontal overflow at ${width}`); checks += 18;
     if (width <= 720) {
       await page.click('#population .ec-about');
       assert.equal(await page.$eval('#population-src', el => getComputedStyle(el).display), 'block');
@@ -249,4 +247,6 @@ try {
 } finally {
   if (browser) await browser.close();
   server.close();
+  /* a connection the browser left open would keep the finished test running */
+  server.closeAllConnections();
 }

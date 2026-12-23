@@ -1127,7 +1127,8 @@ let captionSerial = 0, captionFrame = 0;
 /* innerText is empty under the boot veil, but the caption's layout must be final before it lifts. */
 const captionPlain = (el) => (el.innerText || (document.documentElement.classList.contains("wait") ? el.textContent : "")).replace(/\s+/g, " ").trim();
 function captionSentences(text) {
-  const bits = text.match(/[^.!?]+[.!?]+(?:"|”|’|'|\))?|[^.!?]+$/gu) || [];
+  /* a stop ends a sentence only before a space, so 2.5% stays whole */
+  const bits = text.match(/\S.*?[.!?]+["”’')]?(?=\s|$)|\S.*$/gu) || [];
   return bits.map(s => s.trim()).filter(Boolean);
 }
 function captionLines(el) {

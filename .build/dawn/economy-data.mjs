@@ -25,16 +25,12 @@
      same year.
    - An average is over the calendar years on file, one reading each, and is the chart's dashed line.
 
-   The opening screen is six figures, each beside what to judge it by:
+   The opening screen is three figures, each beside what to judge it by; the tiles below it
+   (econ-tiles.mjs) take the rest:
    - Inflation and unemployment: the median OECD country in the newest month the OECD has, beside
      Australia in that same month. Unemployment also says its change over a year, past the head's
      0.4 points.
    - Real income per person: the average of every year-on-year change on file.
-   - Net overseas migration: the 2007–2019 calendar-year average (the count changed in 2006).
-   - Homes completed per 1,000 residents (a bare count rises with the population): a record where it
-     is one, and the long-run average.
-   - Consumer confidence, ANZ–Roy Morgan: the consumer head's rule against its record, and that
-     every survey is below neutral, only while all are.
 
    The heads, by rule:
    - Population and housing are headed by the long run (longHead), the strongest claim that is true
@@ -47,6 +43,7 @@
 
 import { readFileSync } from "node:fs";
 import { econEvents } from "./econ-events.mjs";
+import { econTiles, tilesMarkup, monthAt } from "./econ-tiles.mjs";
 import { EUROPE, euPer1000 } from "../homes-peers.mjs";
 import { AREAS, rowsOf } from "../house-prices.mjs";
 import { AREAS as AREAS_TAX } from "../tax-burden.mjs";
@@ -1179,31 +1176,6 @@ export function unempMoveLine(rows) {
 }
 /* the usual rise: the average of every year-on-year change on file */
 export const usualLine = (rows) => "Average since " + rows[0].date.slice(0, 4) + ": " + signed(r1(rows.reduce((s, r) => s + r.v, 0) / rows.length));
-/* net overseas migration beside its calendar years from the first full one under the 2006 count
-   (NOM_RULE) to the last before the pandemic */
-export const NOM_BASE = [2007, 2019];
-export function nomBase(years) {
-  const set = years.filter((q) => q.date.slice(5) === "12-31"
-    && +q.date.slice(0, 4) >= NOM_BASE[0] && +q.date.slice(0, 4) <= NOM_BASE[1]);
-  if (set.length !== NOM_BASE[1] - NOM_BASE[0] + 1) throw new Error("migration baseline: " + set.length + " years");
-  return set.reduce((s, q) => s + q.nom, 0) / set.length;
-}
-/* series: homes per 1,000 residents, [[date, value]], the latest last */
-export function homesLine(series) {
-  const v = series.at(-1)[1], before = series.slice(0, -1).map((q) => q[1]);
-  const since = series[0][0].slice(0, 4) + ": " + f1(longAverage(series));
-  if (v < Math.min(...before)) return ["A record low", "Average since " + since];
-  if (v > Math.max(...before)) return ["A record high", "Average since " + since];
-  return ["Average since " + since];
-}
-export function moodLines(standing, allBelow, count) {
-  const { is, when } = standing;
-  const own = { lowest: "At its lowest on record", near: "Near " + when + "’s record low", since: "Weakest since " + when,
-    below: "Below 100: pessimists lead", above: "Above 100: optimists lead" }[is];
-  /* the other surveys have no line here, so their agreement is said, and only when whole */
-  return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
-}
-
 /* ---------- where the federal dollar goes ---------- */
 /* data/spend-functions.json (spend-functions.mjs) as shares: a row every five years from 1964–65 and
    one for the newest year, a five-year row within three years of it left out. GST paid to the states
@@ -1251,27 +1223,35 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const asOf = [base.asOf, newest ? newest.r.released : ""].sort().at(-1);
 
   const cpiLatest = X.cpiMonthly.rows.at(-1), unemp = X.unemp.rows.at(-1), hh = X.hhdi.rows.at(-1);
-  /* every survey's latest, as points from its own neutral on the shared 100 scale */
-  const gauges = CONF_LANES.filter((s) => M[s.k] && M[s.k].latest)
-    .map((s) => ({ k: s.k, off: r1(M[s.k].latest.v * s.scale + s.shift - 100) }));
-  const mood = M.consumer.latest;
-  const migrant = popYears(population, history).at(-1);
-  const homes = housingData(population, history, peers).person[0];
-  const perThousand = homes.dates.map((d, i) => [d, homes.line[i][1]]);
   const stats = [
     { to: "inflation", v: f1(cpiLatest.v) + "%", label: "inflation", when: "year to " + MON_YEAR(cpiLatest.date),
       said: [oecdLine(X.cpiMonthly.rows, X.oecdCpiMed && X.oecdCpiMed.rows)] },
     { to: "jobs", v: f1(unemp.v) + "%", label: "unemployment", when: MON_YEAR(unemp.date),
       said: [oecdLine(X.unemp.rows, X.oecdUnempMed && X.oecdUnempMed.rows), unempMoveLine(X.unemp.rows)] },
     { to: "living", v: signed(hh.v), label: "real income per person", when: "year to " + MON_YEAR(hh.date), said: [usualLine(X.hhdi.rows)] },
-    { to: "population", v: people(migrant.nom), label: "net overseas migration", when: "year to " + MON_YEAR(migrant.date),
-      said: [NOM_BASE.join("–") + " average: " + people(nomBase(popYears(population, history))) + " a year"] },
-    { to: "housing", view: "person", v: f1(perThousand.at(-1)[1]), label: "homes completed per 1,000 people",
-      when: "year to " + MON_YEAR(perThousand.at(-1)[0]), said: homesLine(perThousand) },
-    { to: "consumers", v: mood.v.toFixed(1), label: "consumer confidence", when: "ANZ–Roy Morgan, " + dayWords(mood.released).replace(" " + asOf.slice(0, 4), ""),
-      said: moodLines(consumerStanding(M.consumer.polls, D.confDeep.consumer, asOf), gauges.every((g) => g.off < 0), gauges.length) },
   ].map((q) => ({ ...q, said: q.said.filter(Boolean) }));
   const hero = { stats };
+  /* the tiles (econ-tiles.mjs) read the same series the charts do */
+  const housing = housingData(population, history, peers);
+  const monthly = (q) => (q && q.rows ? q.rows.map((r) => ({ ym: r.date.slice(0, 7), v: r.v })) : []);
+  const drawn = (l) => (l ? l.line.map((p, i) => ({ ym: l.dates ? l.dates[i].slice(0, 7) : monthAt(p[0]), v: p[1] })) : []);
+  const gauge = (view, id) => drawn(lanes(view).find((l) => l.id === id));
+  const cpiFirst = X.cpiMonthly.rows[0].date;
+  const tiles = econTiles({
+    inflation: { rows: [...monthly({ rows: X.cpi.rows.filter((r) => r.date < cpiFirst) }), ...monthly(X.cpiMonthly)], oecd: monthly(X.oecdCpiMed) },
+    unemployment: { rows: monthly(X.unemp), oecd: monthly(X.oecdUnempMed) },
+    youth: { rows: monthly(X.youthUnemp) },
+    employment: { rows: monthly(X.employmentGrowth) },
+    ...Object.fromEntries([["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"], ["productivity", "prod"]].map(([id, m]) => {
+      const L = LIVING.find((q) => q.id === m);
+      return [id, { rows: monthly(X[L.k]), oecd: L.oecd.length ? monthly(X[L.oecd[0][0]]) : null }];
+    })),
+    homes: { rows: drawn(housing.person.find((l) => l.id === "capCompleted")),
+      built: drawn(housing.counts.find((l) => l.id === "completed")).map((r) => ({ ym: r.ym, v: r.v * 1000 })) },
+    bulk: { rows: bulkBilling ? monthly(bulkBilling.rate) : [] },
+    consumers: { rows: gauge("consumer", "consumer") },
+    businesses: { rows: gauge("business", "nabBusiness") },
+  }, election.date, asOf);
 
   /* the RBA's band, shaded from the target's adoption in August 1996 */
   const RBA_FROM = 1996 + 7 / 12;
@@ -1399,7 +1379,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   return {
     livingActual, livingSplit,
     population: populationData(population, history, nomOutlook),
-    housing: housingData(population, history, peers),
+    housing,
     prices: priceData(prices),
     tax: taxData(tax),
     debt: debtData(debt, spend.fiscal),
@@ -1412,7 +1392,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     } : null,
     asOf, election, nextElection: base.nextElection, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
-    hero,
+    hero, tiles,
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },
     business: { lanes: lanes("business"), band: band("business"), bandTerms: bandTerms("business"), head: businessHead(M.business.latest.v, M.nabBusiness.latest.v) },
     inflation: { ...inflation, head: inflationHead(cpiLatest.v),
@@ -1434,11 +1414,10 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   };
 }
 
-/* the opening screen: six figures, each with what to set it against, each a link to its chart (view:
-   the chart's measure to open, where its first one doesn't print the figure) */
+/* the opening screen: three figures, each with what to set it against, each a link to its chart */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 export function economyMarkup(E) {
-  const stats = E.hero.stats.map((s) => '<a href="#' + s.to + '"' + (s.view ? ' data-view="' + s.view + '"' : "") + "><b>" + esc(s.v) + "</b><span>" + esc(s.label) + "</span><small>" + esc(s.when) + "</small>"
+  const stats = E.hero.stats.map((s) => '<a href="#' + s.to + '"><b>' + esc(s.v) + "</b><span>" + esc(s.label) + "</span><small>" + esc(s.when) + "</small>"
     + s.said.map((t) => "<em>" + esc(t) + "</em>").join("") + "</a>").join("");
-  return { stats };
+  return { stats, tiles: tilesMarkup(E.tiles) };
 }

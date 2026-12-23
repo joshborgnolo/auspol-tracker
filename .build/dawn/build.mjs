@@ -1,5 +1,5 @@
 import { issuesMarkup, issueHeads, withEarlierTwoWay } from "./issues.mjs";
-import { demographicsMarkup, movingMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
+import { demographicsMarkup, movingMarkup, replayControl, shiftsData, subpopulationMenu } from "./demographics.mjs";
 import { GRP_HEADS, grpName } from "./group-labels.mjs";
 /* The canonical site's front pages, written at the root (the owner's
    "auspol.html" mock-up, Nov 2026: trialled as /dawn/, the main site since
@@ -559,8 +559,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"), dataFile("tax-burden.json"), dataFile("public-debt.json"), dataFile("gov-spending.json"), dataFile("nom-outlook.json"), dataFile("bulk-billing.json"), dataFile("spend-functions.json"));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
-    markup: { stats: () => ecMarkup.stats },
-    fill: { consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
+    markup: { stats: () => ecMarkup.stats, tiles: () => ecMarkup.tiles, tilesReplay: () => replayControl("Replay the term") },
+    fill: { tilesHead: (E) => E.tiles.head.own, tilesDek: (E) => E.tiles.dek.own, consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, bulkBillingHead: (E) => E.bulkBilling.head, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
       populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
       taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long, spendHead: (E) => E.spend.head.federal || E.spend.head.long, budgetHead: (E) => E.budget.head } });
