@@ -1,4 +1,4 @@
-import { issuesMarkup, issueHeads } from "./issues.mjs";
+import { issuesMarkup, issueHeads, withEarlierTwoWay } from "./issues.mjs";
 import { demographicsMarkup, movingMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
 import { GRP_HEADS, grpName } from "./group-labels.mjs";
 /* The canonical site's front pages, written at the root (the owner's
@@ -505,9 +505,10 @@ menuThemeSwitch(document.getElementById("menu"));})();
     fill: { aesFirst: (P) => P.first, aesCount: (P) => P.n },
     markup: { stats: () => AESM.stats, sections: () => AESM.sections, aesLib: () => AESM.lib } });
   const issueHist = side("issues-history.json", "issueshist");
+  const issueData = withEarlierTwoWay(mainData.issues, JSON.parse(fs.readFileSync(path.join(assets, "issues-history.json"), "utf8")), D.terms.find((t) => t.current).e);
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
-    markup: { ...issuesMarkup(mainData.issues), issueData: () => steady(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
+    markup: { ...issuesMarkup(mainData.issues), issueData: () => steady(issueHeads(issueData)).replace(/</g, "\\u003c") } });
   const named = (rows) => rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r]);
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     extra: (L) => ({ past: named(L.past), ppm: { ...L.ppm, past: named(L.ppm.past) } }),

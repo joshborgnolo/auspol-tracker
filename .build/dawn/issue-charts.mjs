@@ -62,6 +62,28 @@ function smoothShareRun(byParty, sm) {
   return fits;
 }
 
+/* This term's part of the two-way record, from the polls taken before one offered every party by
+   name: { months, dots } in the long history's layout, or null. The issues page carries it, so this
+   term's view never waits for the history. It starts in the month of the term's first poll: the
+   weeks between the election and that poll stay empty. */
+export function earlierTwoWay(item, history, election) {
+  const all = history?.own, start = modernStart(item);
+  const dots = (all?.dots || []).filter(d => d[2] > election && d[0] < start.split);
+  if (!dots.length) return null;
+  const first = dots.map(d => d[2].slice(0, 7)).sort()[0];
+  const months = all.months.filter(m => m[0] >= first && m[0] < start.ym);
+  return months.length > 1 ? { months, dots } : null;
+}
+/* Where the basis changes: ym is the first month with an estimate for every party, split the moment
+   just before the first poll that offered them all (or that month, if it comes first), and said the
+   month of that poll. */
+export function modernStart(item) {
+  const four = issueOwnParties(item).length === 4, rows = four ? item?.monthly4 : item?.monthly;
+  if (!rows?.length) return { ym: "9999-12", x: Infinity, split: Infinity, said: null };
+  const poll = ((four ? item.dots4 : item.dots) || []).reduce((a, d) => !a || d[0] < a[0] ? d : a, null);
+  const x = mx(rows[0][0]);
+  return { ym: rows[0][0], x, split: Math.min(x, poll ? poll[0] : x) - .01, said: poll && poll[0] < x + .05 ? poll[2].slice(0, 7) : rows[0][0] };
+}
 /* A window reaching into the modern ownership basis keeps Labor v Coalition before it: three ways
    where One Nation was offered, and four where the Greens were offered separately. */
 export function joinedMonths(item, history, now) {
@@ -95,6 +117,16 @@ export function pastOwnHead(label, months, w) {
   const once = sides.find(k => k);
   if (once) return `${upFirst(who(once))} was ahead of ${rival(once)} on ${what} for part of ${w.name || w.span}, but not at the end`;
   return `Neither Labor nor the Coalition was clearly ahead on ${what} ${w.over}`;
+}
+/* a window that ends among the months offering every party: who was ahead at its end, on those shares
+   alone. Nothing is said of the two-way months before them, which are shares of something else. A
+   party is ahead when its 95% interval clears every other's. */
+export function modernOwnHead(item, months, w) {
+  const what = lowFirst(item.label), last = months[months.length - 1], parties = issueOwnParties(item);
+  const at = last.ys.map((_, i) => i).sort((a, b) => last.ys[b] - last.ys[a])[0];
+  const clear = last.lo.every((_, i) => i === at || last.lo[at] > last.hi[i]), k = parties[at];
+  const name = { alp: "Labor", lnp: "The Coalition", onp: "One Nation", grn: "The Greens" }[k];
+  return clear ? `${name} ${k === "grn" ? "were" : "was"} ahead on ${what} by ${w.to}` : `No party was clearly ahead on ${what} by ${w.to}`;
 }
 /* one issue's share: a rise or fall is named only when the two ends' 95% intervals don't overlap */
 export function pastSalHead(label, months, w) {
@@ -143,6 +175,14 @@ export function combinedHead(series, w) {
   return w.endsNow ? `How voters’ concerns have shifted since ${w.from}` : `How voters’ concerns shifted ${w.over}`;
 }
 
+/* caption-fit.js asks for a note's shorter wordings, longest first */
+function chartNoteCandidates(el) {
+  if (!el.shortNotes) return [];
+  const { keep, list } = el.shortNotes, said = captionSentences(el.dataset.fullNote || el.textContent), trims = [];
+  for (let i = said.length - 1; i >= keep; i--) trims.push(said.slice(0, i).join(" "));
+  return [...trims, ...list];
+}
+
 function initIssueCharts() {
   const ISSUES = JSON.parse($("#issue-data").textContent);
   const ISSUE_ASOF = DATA.asOf, TODAY = { x: NOWX, ym: DATA.asOf.slice(0, 7) };
@@ -167,24 +207,26 @@ function initIssueCharts() {
   function windowData(c, id) {
     const [a, b] = winRange(c.w.win), previous = a < CUR.a - 1e-6, endsNow = b >= NOWX - 1 / 24;
     const item = ISSUES.list.find(i => i.id === id), history = previous ? HISTORY?.issues?.[id] : null;
-    const parties = issueOwnParties(item), modernRows = parties.length === 4 ? item.monthly4 : item.monthly;
-    const onStart = modernRows?.length ? mx(modernRows[0][0]) : Infinity;
-    const joined = c.metric === "own" && previous && !!history && b > onStart + .05;
+    const parties = issueOwnParties(item), start = modernStart(item), reaches = b > start.x + .05;
+    /* the two-way record behind the window: the long history's, or this term's own part of it */
+    const earlier = c.metric !== "own" ? null : previous ? history : item.own2 && { own: item.own2 };
+    const before = !!earlier && (previous || !reaches || earlier.own.months.some(m => mx(m[0]) >= a - 1e-6));
+    const joined = before && reaches, two = c.metric === "own" && !joined && (previous || before);
     const currentDots = parties.length === 4 ? item.dots4 : item.dots;
     let months, dots;
     if (joined) {
-      months = joinedMonths(item, history, TODAY);
-      dots = [...(history.own?.dots || []).filter(d => d[0] < onStart - .04).map(d => ({ d, two: true })), ...(currentDots || []).map(d => ({ d }))];
-    } else if (previous) {
-      months = issueHistoryMonths(item, history, c.metric, true);
+      months = joinedMonths(item, earlier, TODAY);
+      dots = [...(earlier.own?.dots || []).filter(d => d[0] < start.split).map(d => ({ d, two: true })), ...(currentDots || []).map(d => ({ d }))];
+    } else if (previous || two) {
+      months = issueHistoryMonths(item, two ? earlier : history, c.metric, true);
       if (c.metric === "sal" && endsNow) months = endToday(months, item, "sal", TODAY);
-      dots = (history?.[c.metric]?.dots || []).map(d => ({ d, two: c.metric === "own" }));
+      dots = ((two ? earlier : history)?.[c.metric]?.dots || []).map(d => ({ d, two }));
     } else {
       months = endToday(issueHistoryMonths(item, null, c.metric, false), item, c.metric, TODAY);
       dots = ((c.metric === "own" ? currentDots : item.salDots) || []).map(d => ({ d }));
     }
     const inside = months.filter(m => m.x >= a - 1e-6 && m.x <= b + 1e-6);
-    return { a, b, previous, endsNow, item, parties, joined, onStart, months, inside, dots, readings: dots.map(r => r.d[0]), two: c.metric === "own" && previous && !joined };
+    return { a, b, previous, endsNow, item, parties, joined, start, months, inside, dots, readings: dots.map(r => r.d[0]), two };
   }
   function headWords(c, d) {
     const w = c.w.win, term = w.kind === "term", year = term ? (TERMS.find(t => t.year === w.year) || CUR) : null;
@@ -240,9 +282,8 @@ function initIssueCharts() {
   }
   function sceneFor(c, W = 600) {
     if (c.issue === ALL) return allScene(c, W);
-    const d = windowData(c, c.issue), { a, b, previous, joined, months } = d, span = b - a, curOnly = !previous, sm = previous ? smoothSpan(span, W) : 0;
+    const d = windowData(c, c.issue), { a, b, previous, joined, two: basis, months } = d, span = b - a, curOnly = !previous, sm = previous ? smoothSpan(span, W) : 0;
     const x0 = curOnly && c.w.win.kind === "term" ? CUR.a - .01 : a, x1 = b;
-    const basis = previous && !joined;
     const colours = coloursFor(c.metric, basis, d.item), names = namesFor(c.metric, basis, d.item), short = d.parties.map(p => ISSUE_SHORT[p]);
     const S = { x0, x1, ys: 5, lines: [], bands: [], dots: [], rings: [], stops: [], refs: [], ends: [], direct: true };
     const inView = months.filter(m => m.x >= x0 - .06 && m.x <= x1 + .05);
@@ -266,7 +307,7 @@ function initIssueCharts() {
         if (has.length >= 2 && span <= 12) S.bands.push({ color, pts: has.map(m => ({ x: m.x, lo: m.lo[i], hi: m.hi[i] })), smooth: true });
       });
     }
-    if (joined) S.split = { x: d.onStart - 1 / 24, s: d.parties.length === 4 ? "One Nation + Greens offered" : "One Nation offered" };
+    if (joined) S.split = { x: d.start.split, s: d.parties.length === 4 ? "One Nation + Greens offered" : "One Nation offered", abbr: d.parties.length === 4 ? "ON + Greens offered" : "ON offered" };
     const last = d.inside[d.inside.length - 1];
     if (last) {
       S.endX = last.x;
@@ -334,35 +375,42 @@ function initIssueCharts() {
     c.w.use();
     paintSmooth(c);
     if (c.issue === ALL) return allNote(c);
-    const d = windowData(c, c.issue), { item, previous, joined, endsNow } = d, span = d.b - d.a, what = item.label.toLowerCase();
+    const d = windowData(c, c.issue), { item, previous, joined, two, endsNow } = d, span = d.b - d.a, what = item.label.toLowerCase();
     const bands = span <= 12 ? ", shaded with their 95% intervals" : "", dots = span <= 4.6 ? " Dots are individual polls." : "";
     const salDots = span <= 4.6 ? " Dots are polls, moved onto the line’s terms." : "";
-    const ends = endsNow ? ", ending on today’s" : "", onWords = Number.isFinite(d.onStart) ? xMonth(d.onStart) : "";
+    const ends = endsNow ? ", ending on today’s" : "", onWords = d.start.said ? ymWords(d.start.said) : "";
     const loading = previous && !HISTORY, four = d.parties.length === 4;
     const currentSet = four ? "Labor, the Coalition, One Nation or the Greens" : "Labor, the Coalition or One Nation";
     let text = c.metric === "sal" ? `Model estimate of voters naming ${what} among their three most important issues; the line is monthly${endsNow ? ", ending on today’s estimate" : ""}${span <= 12 ? ", with its 95% band" : ""}.${salDots}` :
       joined ? `${four ? "One Nation and the Greens" : "One Nation"} join in ${onWords}, when a poll on this issue first offered all ${countWord(d.parties.length)} by name. Labor and the Coalition step down at the dashed line only because voters are then split ${countWord(d.parties.length)} ways. Lines are monthly model estimates${ends}${bands}.${dots}` :
-      previous ? `One Nation was not offered before late 2025, so this window compares Labor with the Coalition among voters naming one of those two. Lines are monthly model estimates${bands}.${dots}` :
-      `Each party’s share of voters naming ${currentSet} as best on ${what}; lines are monthly model estimates${ends}${bands}.${dots} They start when pollsters first offered all ${countWord(d.parties.length)} by name.`;
+      two ? `${d.b > REDBRIDGE_X - .05 ? `No poll on this issue offered all ${countWord(d.parties.length)} by name before ${onWords}` : "One Nation was not offered before late 2025"}, so this window compares Labor with the Coalition among voters naming one of those two. Lines are monthly model estimates${bands}.${dots}` :
+      `Each party’s share of voters naming ${currentSet} as best on ${what}; lines are monthly model estimates${ends}${bands}.${dots}${d.a < d.start.split ? ` They start when pollsters first offered all ${countWord(d.parties.length)} by name.` : ""}`;
     if (!loading && bridged(d)) text += " Dotted where no poll asked for months.";
     if (c.metric === "sal" && c.issue === "climate" && d.a < REDBRIDGE_X) text += " Before December 2025 the line follows Ipsos’s question about the environment, which doesn’t name climate change.";
-    if (four && c.metric === "own") text += " The Greens lane uses only waves that offered the party, with RedBridge its regular source.";
+    if (c.metric === "own" && !previous && (joined || two) && d.inside.length && d.a < d.inside[0].x - .1) text += ` No poll asked between the election and ${xMonth(d.inside[0].x)}.`;
+    if (four && c.metric === "own" && !two) text += " The Greens lane uses only waves that offered the party, with RedBridge its regular source.";
     const grn = item.grnTop;
-    if (c.metric === "own" && !previous && grn && !item.own4) text += ` ${grn.house} also offers the Greens, who come first: ${Math.round(grn.grn)}% of all voters to ${ISSUE_NAMES[grn.next]}’s ${Math.round(grn.nextV)}%.`;
+    if (c.metric === "own" && !previous && !two && grn && !item.own4) text += ` ${grn.house} also offers the Greens, who come first: ${Math.round(grn.grn)}% of all voters to ${ISSUE_NAMES[grn.next]}’s ${Math.round(grn.nextV)}%.`;
     text += smoothSaid(previous);
     if (loading) text = waiting();
+    /* where the full note runs past three lines (caption-fit.js): as many of its sentences as still
+       reach the reason for the drop, else that reason alone */
+    const why = joined ? `Labor and the Coalition drop at the dashed line only because voters are then split ${countWord(d.parties.length)} ways, not two.`
+      : two && !loading ? `This window compares Labor with the Coalition only: One Nation ${d.b > d.start.split ? `joins in ${onWords}` : "was not yet offered"}.` : "";
+    $(`#${c.sectionId}-src`).shortNotes = why ? { keep: joined ? 2 : 1, list: [`${why} Lines are monthly model estimates${dots ? "; dots are polls" : ""}.`, why] } : null;
     $(`#${c.sectionId}-src`).textContent = text;
     /* the head: today's finding when the window ends today, else the window's own */
     if (!loading) {
       const w = headWords(c, d), p = polledMonths(d);
       $(`#${c.sectionId}-heading`).textContent = endsNow ? item.heads[c.metric]
+        : c.metric === "own" && !two && d.inside.length ? modernOwnHead(item, d.inside, w)
         : (c.metric === "own" ? pastOwnHead : pastSalHead)(item.label, p.months, { ...w, partial: p.partial });
     }
     $(`#${c.sectionId}-dek`).textContent = c.metric === "sal" ? `% naming ${what} among their three most important issues`
       : joined ? `% naming each party best on ${what}: split two ways before ${onWords}, ${countWord(d.parties.length)} ways since`
-      : previous ? `% naming Labor or the Coalition best on ${what}, of those naming either`
+      : two ? `% naming Labor or the Coalition best on ${what}, of those naming either`
       : `% naming each party best on ${what}, of those naming one of the ${countWord(d.parties.length)}`;
-    const names = namesFor(c.metric, previous && !joined, item);
+    const names = namesFor(c.metric, two, item);
     table(c, `${item.label}: monthly estimates in this window`, names, d.inside.map(m => ({ ym: m.ym, cells: m.ys })));
   }
   const specs = [

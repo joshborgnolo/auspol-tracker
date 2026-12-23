@@ -1,6 +1,6 @@
 // All shares and intervals are the main site's fitted estimates.
 import { steady } from "../steady-json.mjs";
-import { combinedHead, endToday, issueHistoryMonths } from "./issue-charts.mjs";
+import { combinedHead, earlierTwoWay, endToday, issueHistoryMonths } from "./issue-charts.mjs";
 import { PARTIES, TRIAD, NEUTRAL, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
 import { replayControl } from "./demographics.mjs";
 import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
@@ -201,6 +201,11 @@ export function salienceHead(item) {
   const moved = m.changeSig ? `, ${m.chg > 0 ? "up" : "down"} ${Math.abs(m.chg).toFixed(1)} points in a month` : "";
   return `${Math.round(m.v)}% of voters put ${what} among their top three concerns${moved}`;
 }
+/* each issue with this term's Labor v Coalition months, from before a poll offered every party (own2) */
+export const withEarlierTwoWay = (data, history, election) => ({ ...data, list: (data?.list || []).map(i => {
+  const own2 = earlierTwoWay(i, history?.issues?.[i.id], election);
+  return own2 ? { ...i, own2 } : i;
+}) });
 export const issueHeads = data => ({ ...data, list: (data?.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
 
 export function issuesMarkup(data) {

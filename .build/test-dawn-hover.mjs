@@ -279,7 +279,7 @@ try {
   const costIssue = await issueState();
   assert.match(costIssue["ownership-history"].table, /Greens/, "cost of living names the fourth party in its accessible series");
   assert.match(costIssue["ownership-history"].ends, /Greens/, "cost of living draws the Greens' end label");
-  assert.match(await page.$eval("#ownership-history-dek", el => el.textContent), /of those naming one of the four/, "cost of living's basis is four-party, not the old three-party denominator");
+  assert.match(await page.$eval("#ownership-history-dek", el => el.textContent), /split two ways before \w{3} \d{4}, four ways since/, "cost of living's basis is four-party, not the old three-party denominator, and two-party before it");
   assert.match(costIssue["ownership-history"].source, /The Greens lane uses only waves that offered the party/, "cost of living explains why Resolve is absent from its Greens series");
   await page.click("#trust-col");
   await page.waitForFunction(() => document.querySelector("#trust-col").getAttribute("aria-expanded") === "true" && !document.querySelector("#own-gap").hidden);

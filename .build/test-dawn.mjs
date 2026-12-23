@@ -34,7 +34,7 @@ import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } 
 import { TRIAD, PARTIES, NEUTRAL, FULL, tile, ramp, deltaE, contrast, oklab } from "./dawn/tri-colour.mjs";
 import { sigEstimate } from "./dawn/sig-triangle.mjs";
 import { shiftsData } from "./dawn/demographics.mjs";
-import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
+import { issueHistoryMonths, endToday, joinedMonths, earlierTwoWay, modernStart, modernOwnHead, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading, houseName, pollsterLabel, hidePreApcEffective } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -864,6 +864,20 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       assert.deepEqual(out.map(m => [m.ym, m.ys, !!m.modern]), [["2025-10", [54.8, 45.2, null], false], ["2025-11", [43, 37, 20], true], ["2026-11", [32, 36, 32], true]],
         "issues: two parties up to the first One Nation month, then all three, ending on today's figures"); n++;
     }
+    /* this term's own part of the two-way record, and where the parties' basis changes */
+    {
+      const it = { own4: {}, monthly4: [["2026-04", 29, 31, 32, 8, 2, 2, 2, 1]], dots4: [[2026.23, "RedBridge/Accent", "2026-03-27", 30, 30, 32, 8]], dots: [] };
+      eq(JSON.stringify([modernStart(it).ym, modernStart(it).split.toFixed(2), modernStart(it).said]), '["2026-04","2026.22","2026-03"]', "issues: the rule stands just before the first poll offering all four, which is named, not the model's first month");
+      const h = { own: { months: [["2025-05", 45, 41, 49], ["2025-07", 50, 46, 54], ["2026-03", 48, 45, 51], ["2026-04", 48, 45, 51]],
+        dots: [[2025.32, "Resolve", "2025-04-28", 39.7], [2025.54, "Resolve", "2025-07-18", 51], [2026.2, "Resolve", "2026-03-14", 44], [2026.24, "Ipsos", "2026-03-30", 50]] } };
+      const own2 = earlierTwoWay(it, h, "2025-05-03");
+      assert.deepEqual([own2.months.map(m => m[0]), own2.dots.map(d => d[2])], [["2025-07", "2026-03"], ["2025-07-18", "2026-03-14"]],
+        "issues: from the month of the term's first poll up to the change, never back to polling day and never past the change"); n++;
+      eq(earlierTwoWay(it, { own: { months: h.own.months, dots: h.own.dots.slice(0, 1) } }, "2025-05-03"), null, "issues: no poll this term, no two-way lines");
+      const end = (lo, hi) => [{ ys: lo.map((v, i) => (v + hi[i]) / 2), lo, hi }], label = { ...it, label: "Crime" };
+      eq(modernOwnHead(label, end([25, 26, 33, 6], [30, 31, 38, 9]), { to: "Jun 2026" }), "One Nation was ahead on crime by Jun 2026", "issues: a window ending among the four-way months names who was clear of every other");
+      eq(modernOwnHead(label, end([25, 26, 30, 6], [30, 31, 35, 9]), { to: "Jun 2026" }), "No party was clearly ahead on crime by Jun 2026", "issues: and nobody where the intervals meet");
+    }
     /* the history heads for windows that end before today */
     {
       const w = { over: "in the 2022 term", through: "throughout the 2022 term", name: "the 2022 term", span: "May 2022–May 2025", from: "May 2022", to: "May 2025", partial: false };
@@ -918,6 +932,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
         ok(Math.abs(m.slice(1, 5).reduce((a, v) => a + v, 0) - 100) <= 0.4, `issues: ${item.id} ${m[0]} four-party shares sum to 100`);
       }
       ok(item.dots4.every(d => d.length === 7 && Math.abs(d.slice(3).reduce((a, v) => a + v, 0) - 100) <= 0.4), `issues: every ${item.id} published Greens dot has all four shares on one denominator`);
+    }
+    for (const item of currentOwned) {
+      const start = modernStart(item);
+      ok(item.own2?.months.length > 1 && item.own2.months.every(m => m[0] < start.ym) && item.own2.dots.every(d => d[0] < start.split && d[2] > "2025-05-03"),
+        `issues: ${item.id} carries this term's Labor v Coalition months from before every party was offered`);
     }
     const cost = currentOwned.find(i => i.id === "col");
     ok(cost && cost.own4.tests.some(([a, b]) => [a, b].includes("grn") && [a, b].includes("lnp")), "issues: cost of living tests the Coalition–Greens gap too");

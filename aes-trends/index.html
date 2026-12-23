@@ -1617,8 +1617,10 @@ function chart(o){
       for(const d of [-9,17,-23,31,-37,45,-51,59]){cy=py+d;if(cy>MT+4&&cy<MT+PH-3&&!tagged.some(q=>Math.abs(q.cy-cy)<13&&cx-w<q.cx+4&&q.cx-q.w<cx+4))break}
       tagged.push({cx,cy,w});eg+=`<text x="${P1(cx)}" y="${P1(cy)}" text-anchor="end" class="ab" style="fill:${t.color}">${esc(t.s)}</text>`}
     /* a change in what the lines measure: a dashed rule through the plot, named at its top */
-    if(S.split&&S.split.x>S.x0&&S.split.x<S.x1){const sx=x(S.split.x),w=tw(S.split.s,'12px'),left=sx+6+w>W-MR;
-      s+=`<line class="split" x1="${P1(sx)}" x2="${P1(sx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${P1(sx+(left?-6:6))}" y="${MT+12}" text-anchor="${left?'end':'start'}" class="el">${esc(S.split.s)}</text>`}
+    if(S.split&&S.split.x>S.x0&&S.split.x<S.x1){const sx=x(S.split.x),right=t=>sx+6+tw(t,'12px')<=W-MR,
+        /* its shorter name, where it has one, when the full one would run over the scale's figures */
+        name=S.split.abbr&&!right(S.split.s)&&sx-6-tw(S.split.s,'12px')<ML?S.split.abbr:S.split.s,left=!right(name);
+      s+=`<line class="split" x1="${P1(sx)}" x2="${P1(sx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${P1(sx+(left?-6:6))}" y="${MT+12}" text-anchor="${left?'end':'start'}" class="el">${esc(name)}</text>`}
     s+=`<g class="ends">${eg}</g><g class="scrub"></g>`;
     svg.innerHTML=s;
     settleOutcomeLabels(svg, Math.round(y(S.y1)) + 18, Math.round(y(S.y0)) - 18);
