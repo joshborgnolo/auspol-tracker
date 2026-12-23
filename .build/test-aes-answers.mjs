@@ -103,7 +103,13 @@ const at = (v, w, cut, name) => { const Q = read(v); return Q.waves[w][cut].d[Q.
 assert.deepEqual(["Increased", "Stayed about the same", "Decreased"].map((n) => Math.round(at("apphiraq", 2004, "all", n))), [68, 31, 1], "the 2004 terrorist-threat figures are those published (Gibson and McAllister 2007, note 7)");
 assert.equal(Math.round(at("iraqcost", 2004, "all", "Worth it")), 39, "39% thought the war worth it in 2004 (the same chapter)");
 for (const w of [2004, 2007]) assert.ok(at("iraqcost", w, "vote:lnp", "Worth it") > 4 * at("iraqcost", w, "vote:grn", "Worth it"), `${w}: Coalition voters far likelier than Greens voters to think it worth it`);
-for (const w of [2013, 2016, 2019]) {
+/* 2019's asylum answers are not confirmed by that wave's own questionnaire: held in the file, on no page */
+{
+  const Q = read("hdlbtrfg");
+  assert.deepEqual([Object.keys(Q.waves), index.hdlbtrfg.waves, Object.keys(Q.held)], [["2013", "2016"], [2013, 2016], ["2019"]], "hdlbtrfg: 2019 is held back");
+  assert.ok(/"hold": \[2019\]/.test(fixes), "hdlbtrfg: and the extractor holds it back too");
+}
+for (const w of [2013, 2016]) {
   assert.ok(at("hdlbtrfg", w, "vote:grn", "Process and resettle onshore in Australia") > 50 && at("hdlbtrfg", w, "vote:lnp", "Process and resettle onshore in Australia") < 15, `${w}: onshore is the Greens voters' answer`);
   assert.ok(at("hdlbtrfg", w, "vote:lnp", "Process and resettle offshore") > 50 && at("hdlbtrfg", w, "vote:grn", "Process and resettle offshore") < 15, `${w}: offshore is the Coalition voters'`);
 }

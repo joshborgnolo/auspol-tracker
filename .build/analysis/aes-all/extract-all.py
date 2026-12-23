@@ -68,6 +68,8 @@ CUTS = list(cut)
 
 # The file's value labels are wrong for some questions: they repeat a neighbour's.
 # inventory.json stays the record of what the file says; the correction is here.
+# "hold" lists waves whose answers are not confirmed: their figures go in the question's
+# file under "held", which no page reads, and the index leaves the wave out.
 # imginc is filed as agree/disagree, but the questionnaire asks "Do you think the
 # number of immigrants allowed into Australia nowadays should be reduced or
 # increased?", and only the answers below give the AES's own increase, same and
@@ -93,12 +95,14 @@ FIXES = {
                  "short": ["Increased", "The same", "Decreased"]},
     # 2013 e4, 2016 E5: "What do you think is the best way to handle the processing and resettlement of
     # asylum seekers who come by boat and manage to reach Australian waters?" Filed with the
-    # favour/oppose scale of the same-sex marriage question before it. The 2019 wave has no codebook
-    # to read online; its answers split by vote and group as 2013's do in this order and in no other.
+    # favour/oppose scale of the same-sex marriage question before it. 2019 is held back: that wave has
+    # no codebook to read online and its questionnaire has not been read, so its answers are not
+    # confirmed, though they split by vote as 2013's do in this order and in no other.
     "hdlbtrfg": {"label": "Best way of handling asylum seekers who come by boat",
                  "values": {1: "Process and resettle offshore", 2: "Process offshore but resettle in Australia",
                             3: "Process and resettle onshore in Australia", 4: "None of these options"},
-                 "short": ["Offshore", "A mix", "Onshore", "None"]},
+                 "short": ["Offshore", "A mix", "Onshore", "None"],
+                 "hold": [2019]},
 }
 
 SKIP = {"ID", "aeswave", "weight", "wtcdvdbt"}
@@ -150,7 +154,7 @@ for name, meta in inv["vars"].items():
                 tot = ww.sum()
                 cell["d"] = [round(100 * float(ww[vv == c].sum() / tot), 1) for c in codes]
             wb[cn] = cell
-        out["waves"][str(w)] = wb
+        (out.setdefault("held", {}) if w in meta.get("hold", []) else out["waves"])[str(w)] = wb
     json.dump(out, open(os.path.join(REPO, "data/aes-all", name + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
     index[name] = {"label": meta["label"], "kind": out["kind"], "waves": [int(k) for k in out["waves"]]}
 json.dump({"_about": "Every question in the Australian Election Study integrated file 1967–2025 (v1 general release): weighted distributions by wave, vote and standard group. See .build/analysis/aes-all/extract-all.py for the rules.", "cuts": CUTS, "waves": [int(w) for w in WAVES], "vars": index}, open(os.path.join(REPO, "data/aes-all/index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
