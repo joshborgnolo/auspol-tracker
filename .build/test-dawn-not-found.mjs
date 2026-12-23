@@ -149,10 +149,10 @@ try {
       assert.ok(actual.heroHeight >= actual.visibleHeight + 120 - 0.75, `${width}px: the panel runs past the foot of the screen, as the votes hero does (${actual.heroHeight}px versus ${actual.visibleHeight}px)`);
       assert.ok(Math.abs(actual.skyBottom - actual.heroBottom) < 0.75, `${width}px: the sky fills the whole panel, strip included`);
       assert.ok(actual.creditBottom <= actual.visibleHeight - 16, `${width}px: the credit remains on screen (${actual.creditBottom}px versus ${actual.visibleHeight}px)`);
-      const phoneGap = Math.min(240, Math.max(184, height * 0.27));
+      const phoneGap = Math.min(156, Math.max(112, height * 0.18));
       /* the smallest screen has no room for the whole gap at noon: the verse then stops 8px under the subtitle */
       const clearance = actual.visibleSunTop - actual.creditBottom, noRoom = actual.verseBlock.top - actual.subtitle.bottom < 8.75;
-      assert.ok(Math.abs(clearance - phoneGap) < 0.75 || (noRoom && clearance >= 40), `${width}px: the lifted phone verse keeps its larger sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
+      assert.ok(Math.abs(clearance - phoneGap) < 0.75 || (noRoom && clearance >= 40), `${width}px: the phone verse keeps its restored sun clearance (${actual.visibleSunTop - actual.creditBottom}px versus ${phoneGap}px)`);
       assert.ok(actual.verse.every((line) => line.top >= 0 && line.top < actual.visibleHeight), `${width}px: all four verse lines remain visible`);
       assert.ok(Math.abs(actual.verseBlock.left - actual.h1Left) < 0.5, `${width}px: the phone verse keeps its existing left edge`);
     }
