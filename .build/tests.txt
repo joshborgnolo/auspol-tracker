@@ -188,6 +188,7 @@ test-senate-atl-con-flows.mjs
 test-election-ref-rows.mjs
 test-election-ref-layout.mjs
 test-state-results.mjs
+test-results-misses.mjs
 test-flow-custom.mjs
 test-sankey-type.mjs
 analysis/seat-model/test-booth-demo-1996.mjs
