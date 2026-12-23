@@ -1,6 +1,7 @@
 // All shares and intervals are the main site's fitted estimates.
 import { combinedHead, endToday, issueHistoryMonths } from "./issue-charts.mjs";
-import { PARTIES, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
+import { PARTIES, TRIAD, NEUTRAL, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
+import { replayControl } from "./demographics.mjs";
 import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
 // one decimal throughout, as the votes charts print their figures
@@ -89,6 +90,38 @@ function ownershipGap({ id, label, name = label, own, own4 }) {
   if (!body) return "";
   return `<div class="own-gap-i" data-issue="${id}" hidden>${body}<p class="own-gap-act"><button type="button" class="own-close">All issues</button><a href="#ownership-history" class="own-hist" data-issue="${id}">How it has moved</a></p></div>`;
 }
+/* "Replay this term": the tiles run month by month through the model's monthly estimates, then settle on
+   today's (the page's replay.js, as the demographics charts use). A frame is { ym, v, ci }, each [party][issue]
+   in PARTIES order, null where an issue has no estimate that month (it shows as not yet asked) or offers no
+   Greens. The last frame is today's figures exactly. Each pair's margin in a past month is its interval
+   scale (√(ci_a² + ci_b²)) times today's ratio of the model's own margin to that scale, k, so the replay's
+   "clear" calls end on the model's and drift with the intervals in between. null under two months. */
+function ownershipReplay(owned) {
+  const rowsOf = i => (i.own4 ? i.monthly4 : i.monthly) || [];
+  const keysOf = i => i.own4 ? ["alp", "lnp", "onp", "grn"] : ["alp", "lnp", "onp"];
+  const months = [...new Set(owned.flatMap(i => rowsOf(i).map(r => r[0])))].sort();
+  if (months.length < 2) return null;
+  const frame = ym => ({ ym, v: PARTIES.map(() => []), ci: PARTIES.map(() => []) });
+  const frames = months.map(frame);
+  owned.forEach((item, n) => {
+    const keys = keysOf(item), K = keys.length, rows = new Map(rowsOf(item).map(r => [r[0], r]));
+    frames.forEach(f => {
+      const r = rows.get(f.ym);
+      PARTIES.forEach((k, p) => { const j = keys.indexOf(k); f.v[p][n] = r && j >= 0 ? r[1 + j] : null; f.ci[p][n] = r && j >= 0 ? r[1 + K + j] : null; });
+    });
+    const cur = item.own4 || item.own, last = frames.at(-1);
+    PARTIES.forEach((k, p) => { last.v[p][n] = cur.v[k] ?? null; last.ci[p][n] = cur.ci?.[k] ?? null; });
+  });
+  const k = owned.map(item => {
+    const cur = item.own4 || item.own, out = {};
+    for (const [a, b, , m] of cur.tests || []) {
+      const scale = Math.hypot(cur.ci[a], cur.ci[b]);
+      if (scale > 0 && Number.isFinite(m)) out[[a, b].sort((x, y) => PARTIES.indexOf(x) - PARTIES.indexOf(y)).join("|")] = +(m / scale).toFixed(4);
+    }
+    return out;
+  });
+  return { frames, k, triad: TRIAD, neutral: NEUTRAL, full: FULL, names: parties, short: SHORT };
+}
 /* the key: each party's ramp from a tie to a lead of FULL points or more */
 function ownershipKey() {
   const stops = (k, theme) => ramp(k, theme).map(c => `<i style="background:${c}"></i>`).join("");
@@ -159,6 +192,7 @@ export function issuesMarkup(data) {
   const top = ranked[0], next = ranked[1];
   const owned = items.filter(i => i.own).map(i => ({...i, name: i.label, label: i.label === "Economic management" ? "Economic mgmt" : i.label}));
   const first = key => items.find(i => (key === "own" ? i.monthly : i.salMonthly)?.length > 1);
+  const replay = ownershipReplay(owned);
   /* the importance chart opens on every issue, over this term: its head before the script runs */
   const together = items.filter(i => i.salMonthly?.length > 1).map(i => {
     const ym = i.salMonthly.at(-1)[0], [y, m] = ym.split("-").map(Number);
@@ -173,7 +207,8 @@ export function issuesMarkup(data) {
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
-    trust: () => owned.length ? `<div class="own-stage" style="${partyVars()}"><div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>${owned.map(ownershipGap).join("")}</div></div>` : "<p>No estimates are available.</p>",
+    trust: () => owned.length ? `<div class="own-stage" style="${partyVars()}"${replay ? ` data-rpl="${tidy(JSON.stringify(replay))}"` : ""}><div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>${owned.map(ownershipGap).join("")}</div></div>` : "<p>No estimates are available.</p>",
     trustNote: () => ownershipGreens(owned),
+    trustReplay: () => (owned.length && replay ? replayControl("Replay this term") : ""),
   };
 }

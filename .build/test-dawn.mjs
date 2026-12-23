@@ -720,6 +720,25 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       }
       ok(worst >= 4.5, `issues: tile text reads at 4.5:1 or better at every depth (${worst.toFixed(2)})`);
     }
+    /* "Replay this term": the tiles' frames, month by month, ending on today's figures exactly */
+    {
+      const own4 = { v: { alp: 30, lnp: 40, onp: 20, grn: 10 }, ci: { alp: 3, lnp: 4, onp: 3, grn: 2 }, leadSig: true, lead: "lnp", runner: "alp", third: "onp",
+        tests: [["lnp", "alp", 10, 6, true], ["lnp", "onp", 20, 6, true], ["lnp", "grn", 30, 5, true], ["alp", "onp", 10, 5, true], ["alp", "grn", 20, 4, true], ["onp", "grn", 10, 4, true]] };
+      const item = { id: "housing", label: "Housing", own: { ...ownership, leadSig: true, lead: "onp", runner: "lnp", third: "alp" }, own4,
+        monthly4: [["2026-10", 35, 35, 20, 10, 3, 3, 3, 2], ["2026-11", 31, 39, 20, 10, 3, 4, 3, 2]] };
+      const late = { id: "crime", label: "Crime", own: { ...ownership, leadSig: false, lead: "onp", runner: "lnp", third: "alp" }, own4, monthly4: [["2026-11", 31, 39, 20, 10, 3, 4, 3, 2]] };
+      const m = issuesMarkup({ list: [item, late] }), html = m.trust();
+      const R = JSON.parse(html.match(/data-rpl="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&"));
+      eq(R.frames.map(f => f.ym).join(), "2026-10,2026-11", "issues replay: a frame for every month any issue has");
+      eq(R.frames[0].v[PARTIES.indexOf("alp")].join(), "35,", "issues replay: an issue with no estimate yet that month carries none");
+      eq(R.frames.at(-1).v.map(r => r[0]).join(), "30,40,20,10", "issues replay: the last frame is today's figures exactly");
+      ok(Math.abs(R.k[0]["alp|lnp"] - 6 / 5) < 1e-3, "issues replay: each pair's margin scales from the model's own margin today");
+      ok(m.trustReplay().includes('<span class="rp-t">Replay this term</span>') && m.trustReplay().includes('class="rp-d"'), "issues replay: the demographics charts' button, named Replay this term");
+      eq(issuesMarkup({ list: [{ ...item, monthly4: [item.monthly4[1]] }] }).trustReplay(), "", "issues replay: no button with under two months");
+      const tmpl = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
+      ok(tmpl.includes("{{trustReplay}}</header>") && tmpl.includes("/*{{REPLAYJS}}*/"), "issues replay: the button under the subtitle, run by the shared replay code");
+      ok(fs.readFileSync(path.join(HERE, "dawn", "template-demographics.html"), "utf8").includes("/*{{REPLAYJS}}*/"), "demographics: the same replay code");
+    }
     /* the gaps triangle from a model estimate: covariance from the intervals, the model's tests first */
     {
       const T = sigEstimate({ alp: 39.3, lnp: 32.9, onp: 27.9 }, { alp: 2.8, lnp: 2.9, onp: 2.8 }, [{ a: "alp", b: "lnp", m: 5.1, sig: true }]);

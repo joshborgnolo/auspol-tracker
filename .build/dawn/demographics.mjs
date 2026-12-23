@@ -484,7 +484,7 @@ function stateFigure(chart, label) {
 }
 
 /* the replay button: as the votes page's, with its words beside it, and the month it has reached */
-const replayControl = () => `<div class="rpl"><button type="button" class="rp-d" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span class="rp-t">Replay since the election</span></button><span class="rp-date" aria-hidden="true"></span></div>`;
+export const replayControl = (label = "Replay since the election") => `<div class="rpl"><button type="button" class="rp-d" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span class="rp-t">${label}</span></button><span class="rp-date" aria-hidden="true"></span></div>`;
 function panel(chart, { month, top }) {
   const { id, label, labels: groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);

@@ -2041,13 +2041,15 @@ if(sec){
   show();
 }
 }
+/* The replay button's run (demographics and the Issues tiles; built into each page as REPLAYJS). It finds its
+   button and month in the nearest chart panel or, failing that, the section. */
 /* ---------- the replay: every chart's figures run month by month from polling day, then settle on today's ---------- */
 /* targets: [{p, v, ci}], arrays the chart reads and this writes in place; redraw repaints; before/after bracket a run */
 /* while a replay runs the axis follows the figures on show, and glides back to the static chart's as it ends */
 const liveTop=(fig,s)=>{if(!fig._hi||!fig.classList.contains('rpl-on'))return s;const h=Math.max(10,fig._hi()+3);return h+(s-h)*(fig._k||0)};
 const liveStart=(fig,s)=>{if(!fig._lo||!fig.classList.contains('rpl-on'))return s;const l=Math.max(0,fig._lo()-2);return l+(s-l)*(fig._k||0)};
 function replayInit(fig,frames,targets,redraw,before,after){
-  const btn=$('.rp-d',fig.closest('.chart-panel')),date=$('.rp-date',fig.closest('.chart-panel'));
+  const root=fig.closest('.chart-panel,.sec'),btn=$('.rp-d',root),date=$('.rp-date',root);
   if(!btn||!frames||frames.length<2)return;
   fig._hi=()=>Math.max(...targets.flatMap(t=>t.v.map((v,i)=>v+t.ci[i])));fig._lo=()=>Math.min(...targets.flatMap(t=>t.v.map((v,i)=>v-t.ci[i])));
   const txt=$('.rp-t',btn),idle=txt.textContent;
@@ -2075,6 +2077,7 @@ function replayInit(fig,frames,targets,redraw,before,after){
       if(u<1)raf=requestAnimationFrame(step);else{raf=setTimeout(()=>{if(on){on=false;stop()}},900)}};
     raf=requestAnimationFrame(step)});
 }
+
 function clearList(labels){
   if(labels.length<2)return labels.join('');
   const words=labels.map(label=>label.split(' '));
