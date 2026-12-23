@@ -40,7 +40,7 @@ import "../data-step/accuracy.mjs";              // How final polls have done ag
 import "../data-step/next-polls.mjs";            // Each pollster's publishing rhythm, for the next expected polls
 import "../data-step/past-terms.mjs";            // The source rows of past terms, their newspaper coverage, and the vote charts' history
 import "../data-step/public-opinion.mjs";        // The change log and the public opinion questions
-import "../data-step/write-old.mjs";             // Writes the data the previous design reads, and the change log
+import "../data-step/write-bundle.mjs";          // Writes the figures as one script the live build and the tests read, and the change log
 import "../data-step/write-live.mjs";            // Writes the data the live site reads (assets/dawn-*.json)
 import "../data-step/summary.mjs";               // Prints what the run made of the data
 

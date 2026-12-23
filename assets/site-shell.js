@@ -1105,6 +1105,7 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
      own. Runs BEFORE fillHead, whose value pass writes into the fresh
      spans. */
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  var TAB_HREFS = {"now":"/","cycles":"/past-cycles/","allpolls":"/polls/","disagreement":"/poll-disagreement/","leans":"/poll-disagreement/","flows":"/preference-flows/","flows-explained":"/old/flows-explained/","map":"/map/","model":"/model/","public-opinion":"/public-opinion/","changelog":"/changelog/","info":"/old/info/"};
   var TAB_EXTRAS = {"cycles":{"short":"Cycles"}};
   var fillCopy = function (cp) {
     /* the tab list, rebuilt in the main page's order with its labels (the
@@ -1127,7 +1128,8 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
           if (mi) mi.textContent = t.label;
           continue;
         }
-        var h = t.id === "now" ? "/old/" : "/old/" + t.id + "/";
+        var h = TAB_HREFS[t.id];
+        if (!h) continue;
         a.className = "sh-tab" + (t.pinHide ? " sh-tab-pinhide" : "");
         a.setAttribute("href", h);
         if (act === h) { a.className += " active"; a.setAttribute("aria-current", "page"); }
@@ -1203,7 +1205,7 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
       var fbp = document.querySelector(".sh-fb");
       if (fbp) {
         fbp.innerHTML = esc(F.infoLead) + '<a href="/old/info/">' + esc(F.infoWord) + "</a>."
-          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/old/feedback/">' + esc(F.linkWord) + "</a>." : "");
+          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/contact/">' + esc(F.linkWord) + "</a>." : "");
       }
       var arch = document.querySelector(".sh-arch");
       if (arch) arch.innerHTML = esc(F.archLead) + '<a href="' + F.archHref + '">' + esc(F.archWord) + "</a>" + esc(F.archTail);

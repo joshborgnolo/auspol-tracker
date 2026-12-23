@@ -1,28 +1,17 @@
-/* site-shell.mjs – the chrome every page outside the main build shares with
-   the main page, so a reader moving between them never feels they have left
-   the site: the masthead, the tab bar (the main page's four views), the
-   colour-theme switch, the live two-party figure, and the main page's
-   colophon and tide band.
+/* site-shell.mjs – the header, footer and theme switch of the pages outside
+   the main build (SHELL_PAGES: the maps, the models, the archives, Provenance
+   and so on), so that a reader moving between them never feels they have left
+   the site: the masthead, the tab bar, the colour theme, the live two-party
+   figure, and the colophon and tide band.
 
-   The masthead is not a copy of the main page's lockup: it IS the lockup.
-   Its rules live between shell-copy markers in newtracker/template.html and
-   shellCss() lifts them verbatim; its dial is the same instrument build.mjs
-   decides the favicon's contest with, shipped per-build as
+   The words, tabs and links are in shared/site-header.mjs, and the masthead's
+   styles between shell-copy markers in shared/site-header.css. The dial is
+   the instrument the favicon's contest is decided with, shipped per build as
    /assets/masthead-dial.svg (the no-JS stand-in) and as a spec in
-   auspol-now.json that site-shell.js draws inline (so the mark follows the
-   page's theme); clicking it does what the main page's does – replays the
-   term – by landing on /#story, which the main page opens its dial story
-   for. The navbar carries only the views: the archives and the other
-   satellites are linked from the colophon and their own strips, not the tab
-   bar (the user, 2026-09-24). And the colophon's words lift the same way,
-   out of the main page's MethodNote by the same parse – a strap-line or
-   disclaimer edit lands here like a masthead rename (the colophon's "read
-   as plain text" row is main-page only and stays home).
-
-   Before this the satellites opened on a bare article with no masthead or
-   way round the site, and left by a floating "Back to the interactive
-   tracker" pill that sat over the text on a phone and said, in as many
-   words, that the page was not part of the tracker.
+   auspol-now.json that site-shell.js draws inline, so the mark follows the
+   page's theme. The bar carries only the site's views: the archives and other
+   outlying pages are linked from the colophon and their own strips (the user,
+   2026-09-24).
 
    Where each part lives, and why:
    - assets/site-shell.css and assets/site-shell.js – the styles, and the
@@ -43,14 +32,11 @@
      markers by applyShell: here (node .build/site-shell.mjs) for the
      hand-maintained pages, and by each generator that writes a satellite
      (refresh-prediction, refresh-morgan-archive, refresh-galaxy-archive,
-     refresh-trove-archive) for its own. The changelog is no longer in this
-     list either: since 2026-10-15 it is a tab page of the main build
-     (/changelog/, the ☰ menu's fifth page), not a site-shell satellite.
-     build.mjs checks every page against it and warns on drift – rerun this
-     script and commit the pages.
+     refresh-trove-archive) for its own. build.mjs checks
+     every page against it and warns on drift – rerun this script and commit
+     the pages.
 
-   The theme follows the reader's choice on the main page: the main page
-   keeps its tweaks in localStorage "auspol.tweaks" (same origin), and the
+   The theme is kept in localStorage "auspol.tweaks" (same origin), and the
    early script turns {theme, accent} into classes on <html> before first
    paint. "auto" leaves each page's own prefers-color-scheme rules in
    charge, exactly as before; an explicit "light" switches those rules off
@@ -59,10 +45,8 @@
    the same key, so a choice made on any page holds on every page.
 
    /prediction/ and /atlas/ carry the shell but no page links to them – the
-   user wants them left unlisted – so no tab is theirs. /vic/ is unlisted
-   too, but carries no shell: since 2026-10-05 it is the main page's own
-   build on Victorian data (BUILD_JUR=vic node .build/newtracker/build.mjs),
-   masthead and colophon included.
+   user wants them left unlisted – so no tab is theirs. /old/ and /vic/ are
+   frozen and carry their own header (docs/frozen-pages.md).
 
    Usage: node .build/site-shell.mjs            apply to every page listed below
           node .build/site-shell.mjs --check    list pages out of step (exit 1 if any) */
@@ -71,6 +55,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { ensureGoogleTag } from "./google-tag.mjs";
+import { TABS, HEADER } from "./shared/site-header.mjs";
+import { readShared } from "./shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
@@ -96,7 +82,6 @@ export const SHELL_PAGES = [
   { file: "lef-success/index.html" },                       // hand-maintained: bonham-lef-track-record.mjs written up (renamed from /LEF-performance/ 2026-10-23; a redirect stub sits at the old path)
   { file: "model/index.html", menu: "model" },              // the Election model: built by .build/model/assemble.mjs (+ export.mjs), a ☰ menu page outside the main build (TABS' ext entry "model")
   { file: "map/index.html", menu: "map" },                  // Electoral map: built by .build/map/assemble.mjs, a ☰ menu page outside the main build (TABS' ext entry); /maps/ is a redirect stub (2026-11-07, from the same-day /map/ → /maps/ → /map/ rename dance)
-  { file: "old/feedback/index.html", page: "feedback" },
   { file: "provenance/index.html", page: "archives" },        // hand-maintained: the Provenance hub (moved from /archives/ 2026-10-24, which reverted to a redirect stub)
   { file: "archives/newspoll/index.html", page: "archives" },
   { file: "archives/acnielsen/index.html", page: "archives" },
@@ -124,168 +109,14 @@ export const ARCHIVE_TABS = [
 ];
 export const shellOptsFor = (file) => SHELL_PAGES.find((p) => p.file === file) || {};
 
-/* The main page's tabs, LIFTED from its own list rather than copied: the
-   const TABS in the newtracker's 73de0c58 tab-views asset is the one source
-   of truth, and the shell derives { id, label, href } from it at apply
-   time, so a label edit on the main page (the 2026-10-03 Snapshot → Now
-   rename that froze the old hand copy below) reaches every satellite with
-   the next apply. href is the main page's own per-tab path ("/" for Now,
-   "/<id>/" for the rest) – the tabs became real pages 2026-10-10. The views only – the archives and
-   the other satellites keep out of it here, exactly as they do on the main
-   page. pinHide comes down with the list; the pinned phone bar's SHORT
-   label is the shell's one extra (SHELL_TAB_EXTRAS, baked into shellJs so
-   the runtime tab reconcile draws the bar identically). Throws like
-   shellCopy() when the mark vanishes, never a silent fallback: a main-page
-   TABS change the parser can't read must stop the apply, not ship a lie. */
-const SHELL_TAB_EXTRAS = { cycles: { short: "Cycles" } };
-const mainTabs = (() => {
-  let cache = null;
-  return () => {
-    if (cache) return cache;
-    const dir = path.join(ROOT, ".build", "newtracker", "assets");
-    const file = fs.readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).sort().find((f) => {
-      const s = fs.readFileSync(path.join(dir, f), "utf8");
-      return /const TABS = \[/.test(s) && /id: "now", label: "/.test(s);
-    });
-    if (!file) throw new Error("site-shell: no asset in .build/newtracker/assets defines the main page's TABS");
-    const body = fs.readFileSync(path.join(dir, file), "utf8").match(/const TABS = \[([\s\S]*?)\n\s*\];/);
-    if (!body) throw new Error("site-shell: TABS array in " + file + " did not parse");
-    const tabs = [...body[1].matchAll(/\{ id: "([^"]+)", label: "([^"]+)"([\s\S]*?)\}/g)]
-      .map((m) => ({ id: m[1], label: m[2], href: /ext:\s*true/.test(m[3]) ? "/" + m[1] + "/" : m[1] === "now" ? "/old/" : "/old/" + m[1] + "/",
-                     ...(/pinHide:\s*true/.test(m[3]) ? { pinHide: true } : {}),
-                     ...(/menu:\s*true/.test(m[3]) ? { menu: true } : {}),
-                     ...((m[3].match(/tip: "([^"]+)"/) || [])[1] && /menu:\s*true/.test(m[3]) ? { tip: m[3].match(/tip: "([^"]+)"/)[1] } : {}),
-                     ...SHELL_TAB_EXTRAS[m[1]] }));
-    if (!tabs.length || tabs[0].id !== "now") {
-      throw new Error("site-shell: TABS parse in " + file + " produced no now tab");
-    }
-    return (cache = tabs);
-  };
-})();
-const TABS = mainTabs();
+/* The bar's tabs and the More menu's pages, and every word in the header and footer, are in
+   .build/shared/site-header.mjs. mainChrome() is that file as the `copy` block of auspol-now.json, which
+   site-shell.js applies over the baked header when a page loads: a change of words there reaches every
+   outlying page with the next build, with no page to commit. */
 const NOW_LABEL = TABS.find((t) => t.id === "now").label;
-
-/* The header's TEXT and the colophon's words, lifted from the main page's
-   own asset rather than copied: the satellites must never say words the
-   main page moved on from (the 2026-10-03 Snapshot → Now rename sat in a
-   hand copy here for a day; the colophon then lurked as literals in
-   shellFooter until the same lift covered it). parseChrome picks the words
-   out of the compiled newtracker asset — wordmark, status-block
-   labels, phone compact, theme switch (svg artwork included), score
-   eyebrow, dial and skip-link titles, and MethodNote's colophon sentences —
-   and mainChrome() feeds them to THREE consumers of one contract:
-   shellHeader/shellFooter bake them into each page at apply time, build.mjs
-   ships them in auspol-now.json's copy block, and site-shell.js re-applies
-   that block on load so the satellites follow every build with no page
-   commits. Throws on any miss, shellCopy's posture: a main-page refactor
-   the parser can't read must stop the apply, not ship yesterday's words.
-   build.mjs is the one soft consumer (warn + keep the previous JSON block),
-   so a cosmetic main edit can never hold the poll-data pipeline hostage. */
-const unesc = (s) => s.replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
-const jsxSvg = (s) => s.replace(/strokeWidth=/g, "stroke-width=")
-  .replace(/strokeLinecap=/g, "stroke-linecap=").replace(/strokeLinejoin=/g, "stroke-linejoin=")
-  .replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
-export function parseChrome(headSrc, scoreSrc, tabs) {
-  const miss = (what, where) => { throw new Error(`site-shell: main masthead copy "${what}" not found in ${where}`); };
-  const one = (re, what, where = "the header asset") => {
-    const m = re.exec(headSrc);
-    if (!m) miss(what, where);
-    return unesc(m[1]);
-  };
-  /* the federal wordmark is plain text in the span: lift the span's whole
-     inner source and reduce it back to the word the satellites bake */
-  const word = one(/className="wm-name"[^>]*>([\s\S]*?)<\/span>/, "wordmark name")
-    .replace(/<[^>]+>/g, "").replace(/\s+/g, "");
-  const track = one(/className="wm-track"[^>]*>([^<]+)</, "wordmark track");
-  const sr = one(/className="wm-sr">([^<]+)</, "wordmark screen-reader suffix");
-  const compI = headSrc.indexOf('rd-head-compact');
-  if (compI < 0) miss("phone compact", "the header asset");
-  const comp = headSrc.slice(compI, compI + 1600);
-  const cB = (r, what) => { const m = r.exec(comp); if (!m) miss(what, "the phone compact"); return unesc(m[1]); };
-  const metaI = headSrc.indexOf('head-meta rd-head-meta');
-  if (metaI < 0) miss("status block", "the header asset");
-  const meta = headSrc.slice(metaI, metaI + 3200);
-  const ks = [...meta.matchAll(/className="meta-k">([^<]+)</g)].map((m) => unesc(m[1]));
-  if (ks.length < 3) miss("status-block labels", "the status block");
-  const cM = (r, what) => { const m = r.exec(meta); if (!m) miss(what, "the status block"); return unesc(m[1]); };
-  const lightM = headSrc.match(/aria-label="(Light mode)" title="Light mode">\s*(<svg[\s\S]*?<\/svg>)/);
-  const darkM = headSrc.match(/aria-label="(Dark mode)" title="Dark mode">\s*(<svg[\s\S]*?<\/svg>)/);
-  if (!lightM || !darkM) miss("theme switch", "the header asset");
-  const scM = scoreSrc && scoreSrc.match(/ts-eyebrow">([^<]+)</);
-  if (!scM) miss("score eyebrow", "the score asset");
-  /* The colophon's words, lifted from MethodNote like the masthead's: the
-     satellite footer is its shape, never its copy – a strap-line or
-     disclaimer edit on the main page flows to every satellite with the apply
-     (and, over the copy block, with the build alone). JSX text only; the
-     {" "} spacing literals and line-wraps collapse to one space run. */
-  const phrase = (s) => unesc(s.replace(/\{" "\}/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
-  const coloBlock = (name, what) => {
-    const m = headSrc.match(new RegExp('className="' + name + '">\\s*([\\s\\S]*?)\\s*</p>'));
-    if (!m) miss(what, "the header asset");
-    return phrase(m[1]);
-  };
-  const lede = coloBlock("colo-lede", "colophon lede");
-  const disc = coloBlock("disclaimer", "colophon disclaimer");
-  const fbM = headSrc.match(/className="fb-lede">([\s\S]*?)<\/p>/);
-  if (!fbM) miss("colophon feedback line", "the header asset");
-  const infoM = fbM[1].match(/\{onInfo && \(\s*<>\s*([\s\S]*?)\{" "\}\s*<(?:button|a)\b[^>]*>([^<]+)<\/(?:button|a)>\.\{" "\}\s*<\/>\s*\)\}/);
-  if (!infoM) miss("colophon Info signpost", "the colophon feedback line");
-  const spotM = fbM[1].match(/\)\}\s*([\s\S]*?)\{" "\}\s*<a className="fb-link"[^>]*>([^<]+)<\/a>\./);
-  if (!spotM) miss("colophon feedback clause", "the colophon feedback line");
-  /* the FIRST colo-arch block (the archives line); the second is the main
-     page's own "read as plain text" switch, which has no satellite row */
-  const archM = headSrc.match(/className="colo-arch">\s*([\s\S]*?)\{" "\}\s*<a className="colo-link" href="([^"]+)">([\s\S]*?)<\/a>\{" "\}\s*([\s\S]*?)\s*<\/p>/);
-  if (!archM) miss("colophon archives line", "the header asset");
-  return {
-    tabs: tabs.map(({ id, label, pinHide, menu }) => ({ id, label, ...(pinHide ? { pinHide: true } : {}), ...(menu ? { menu: true } : {}) })),
-    skip: one(/className="skip-link"[\s\S]*?>\s*([^{}<>]+?)\s*<\/a>/, "skip link"),
-    wm: { name: word, track, sr },
-    meta: { k1: ks[0], k2: ks[1], k3: ks[2],
-            published: cM(/className="meta-s">(\w+) \{fresh/, "published prefix"),
-            polls: cM(/pollsTracked\} (\w+)</, "polls word"),
-            pollsters: cM(/housesTracked\} (\w+)</, "pollsters word"),
-            monthsAtMost: (() => { const m = headSrc.match(/" (\w+ at most)"/); if (!m) miss("months-at-most", "the header asset"); return m[1]; })() },
-    compact: { b: cB(/<b>([^<]+)<\/b>/, "compact head"), sep: cB(/\}([^{}]*)\{fresh/, "compact separator") },
-    theme: { light: { label: lightM[1], svg: jsxSvg(lightM[2]) }, dark: { label: darkM[1], svg: jsxSvg(darkM[2]) } },
-    score: { eyebrow: unesc(scM[1]) },
-    dial: { title: one(/className="wm-glyph"[\s\S]*?title="([^"]+)"/, "dial title"),
-            action: one(/<span id="wm-action" hidden>([^<]+)</, "dial action") },
-    footer: { lede, disc,
-              infoLead: phrase(infoM[1]) + " ", infoWord: phrase(infoM[2]),
-              spot: phrase(spotM[1]), linkWord: phrase(spotM[2]),
-              archLead: phrase(archM[1]) + " ",
-              archWord: phrase(archM[3].replace(/<span[\s\S]*?<\/span>/g, "")),
-              archHref: archM[2], archTail: " " + phrase(archM[4]) },
-  };
-}
-/* Memoised like mainTabs(): scans the compiled newtracker assets once per
-   process and parses the root masthead's words and artwork out of them.
-   build.mjs re-emits this as the auspol-now.json `copy` block, so one parse
-   contract feeds the baked header, the shellCopy string swaps and the
-   runtime overlay alike. */
-export const mainChrome = (() => {
-  let cache = null;
-  return () => {
-    if (cache) return cache;
-    const dir = path.join(ROOT, ".build", "newtracker", "assets");
-    let head = null, score = null;
-    for (const f of fs.readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).sort()) {
-      const s = fs.readFileSync(path.join(dir, f), "utf8");
-      if (!head && /className="wm-name"/.test(s) && /className="rd-head-compact"/.test(s)) head = { f, s };
-      if (!score && /ts-eyebrow/.test(s)) score = { f, s };
-    }
-    if (!head) throw new Error("site-shell: no asset in .build/newtracker/assets carries the main page's masthead");
-    if (!score) throw new Error("site-shell: no asset in .build/newtracker/assets carries the main page's score chip");
-    return (cache = parseChrome(head.s, score.s, TABS));
-  };
-})();
-/* Lazy, like SHELL_V below: build.mjs imports this module and must NOT
-   inherit the parse's throw posture – a masthead refactor the parser can't
-   read warns + keeps the previous auspol-now.json copy block there (never
-   blocks the poll-data pipeline), while every shell consumer computes on
-   call and stops the apply, shellCopy's posture. */
-let CHROME_CACHE = null;
-const CHROME = () => (CHROME_CACHE ||= mainChrome());
+const CHROME_WORDS = { tabs: TABS.map(({ id, label, pinHide, menu }) => ({ id, label, ...(pinHide ? { pinHide: true } : {}), ...(menu ? { menu: true } : {}) })), ...HEADER };
+export const mainChrome = () => CHROME_WORDS;
+const CHROME = mainChrome;
 
 /* The css/js links carry ?v=<content hash>: a page and its pair of shell
    assets must always travel as one generation. The files ship at the stable
@@ -375,7 +206,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
   <header class="sh-head">
     <div class="sh-brand">
     <div class="sh-lockup">
-      <a class="wordmark stacked" href="/old/" title="The interactive tracker">
+      <a class="wordmark stacked" href="/" title="The front page">
         <span class="wm-textcol">
           <span class="wm-name">${C.wm.name}</span>
           <span class="sr-only"> </span>
@@ -383,7 +214,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
         </span>
         <span class="wm-sr">${C.wm.sr}</span>
       </a>
-      <a class="wm-glyph" href="/old/#story" title="${C.dial.title}" aria-label="${C.dial.title}" aria-describedby="wm-action">
+      <a class="wm-glyph" href="/" title="${C.dial.title}" aria-label="${C.dial.title}" aria-describedby="wm-action">
         <img class="wm-dial-img" src="/assets/masthead-dial.svg" alt="" width="57" height="39.7">
       </a>
       <span id="wm-action" hidden>${C.dial.action}</span>
@@ -413,7 +244,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
         <button type="button" class="sh-tab sh-menu-btn${menu ? " active" : ""}" aria-haspopup="menu" aria-expanded="false" aria-controls="sh-menu" aria-label="${menuPage ? `More pages – on ${menuPage.label}` : "More pages"}" title="More pages"><span class="sh-menu-paper" aria-hidden="true"></span>${SHELL_MENU_ICON}<span class="sh-menu-lab">${menuPage ? menuPage.label : "More"}</span>${SHELL_MENU_CHEV}</button>
       </div>
       <div class="sh-next" hidden title="Projected from each house’s recent publication intervals – the earliest each wave could land, not the likeliest. A dated slot that passes unrecorded counts up as overdue for two days, then the expectation moves on to the house’s next plausible date"><span class="sh-tn-lab">Next</span></div>
-      <a class="sh-score" href="/old/" hidden title="The latest two-party preferred – go to ${NOW_LABEL}"><span class="sh-eyebrow">${C.score.eyebrow}</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
+      <a class="sh-score" href="/" hidden title="The latest two-party preferred – go to ${NOW_LABEL}"><span class="sh-eyebrow">${C.score.eyebrow}</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
     </div>
   </div>
   ${shellMenu(menu)}
@@ -433,7 +264,7 @@ export function shellFooter({ page } = {}) {
   const F = CHROME().footer;
   const fb = page === "feedback"
     ? `${F.infoLead}<a href="/old/info/">${F.infoWord}</a>.`
-    : `${F.infoLead}<a href="/old/info/">${F.infoWord}</a>. ${F.spot} <a class="sh-fb-link" href="/old/feedback/">${F.linkWord}</a>.`;
+    : `${F.infoLead}<a href="/old/info/">${F.infoWord}</a>. ${F.spot} <a class="sh-fb-link" href="/contact/">${F.linkWord}</a>.`;
   const arch = page === "archives" ? ""
     : `\n        <p class="sh-arch">${F.archLead}<a href="${F.archHref}">${F.archWord}</a>${F.archTail}</p>`;
   return `<div class="sh-frame">
@@ -546,15 +377,12 @@ const fontUrl = (prefix) => {
   return f ? `/assets/fonts/${f}` : null;
 };
 
-/* Every shell-copy:<name> block in newtracker/template.html, verbatim and in
-   document order – the masthead's styling has ONE home (the main page's
-   template) and reaches every satellite from here. A missing or renamed
-   marker fails the build loudly rather than shipping a naked lockup. */
+/* a named block of .build/shared/site-header.css, or all of that name in order; a missing name stops the build
+   rather than shipping a header with no styles */
 export const shellCopy = (name) => {
-  const src = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "template.html"), "utf8");
-  const parts = [...src.matchAll(new RegExp("/\\* shell-copy:" + name + " \\*/([\\s\\S]*?)/\\* /shell-copy \\*/", "g"))]
+  const parts = [...readShared("site-header.css").matchAll(new RegExp("/\\* shell-copy:" + name + " \\*/([\\s\\S]*?)/\\* /shell-copy \\*/", "g"))]
     .map((m) => m[1].trim());
-  if (!parts.length) throw new Error("newtracker/template.html lost its shell-copy:" + name + " markers");
+  if (!parts.length) throw new Error("shared/site-header.css has no shell-copy:" + name + " block");
   return parts.join("\n");
 };
 
@@ -1537,7 +1365,8 @@ ${npProjectSrc()}
      own. Runs BEFORE fillHead, whose value pass writes into the fresh
      spans. */
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-  var TAB_EXTRAS = ${JSON.stringify(SHELL_TAB_EXTRAS)};
+  var TAB_HREFS = ${JSON.stringify(Object.fromEntries(TABS.map((t) => [t.id, t.href])))};
+  var TAB_EXTRAS = ${JSON.stringify(Object.fromEntries(TABS.filter((t) => t.short).map((t) => [t.id, { short: t.short }])))};
   var fillCopy = function (cp) {
     /* the tab list, rebuilt in the main page's order with its labels (the
        short label is the shell's own extra, baked in above). The contract
@@ -1559,7 +1388,8 @@ ${npProjectSrc()}
           if (mi) mi.textContent = t.label;
           continue;
         }
-        var h = t.id === "now" ? "/old/" : "/old/" + t.id + "/";
+        var h = TAB_HREFS[t.id];
+        if (!h) continue;
         a.className = "sh-tab" + (t.pinHide ? " sh-tab-pinhide" : "");
         a.setAttribute("href", h);
         if (act === h) { a.className += " active"; a.setAttribute("aria-current", "page"); }
@@ -1635,7 +1465,7 @@ ${npProjectSrc()}
       var fbp = document.querySelector(".sh-fb");
       if (fbp) {
         fbp.innerHTML = esc(F.infoLead) + '<a href="/old/info/">' + esc(F.infoWord) + "</a>."
-          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/old/feedback/">' + esc(F.linkWord) + "</a>." : "");
+          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/contact/">' + esc(F.linkWord) + "</a>." : "");
       }
       var arch = document.querySelector(".sh-arch");
       if (arch) arch.innerHTML = esc(F.archLead) + '<a href="' + F.archHref + '">' + esc(F.archWord) + "</a>" + esc(F.archTail);

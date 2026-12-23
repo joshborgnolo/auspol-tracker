@@ -103,11 +103,4 @@ for (const t of H.firmness.terms[0].waves.slice(0, 3)) assert.equal(t.solid.all,
 for (const t of H.softAge.terms.flatMap((t) => t.waves)) {
   for (const v of Object.values(t.soft)) assert.ok(Number.isFinite(v), "age lines never receive an absent/NaN share");
 }
-const src = readFileSync(".build/newtracker/assets/rd-panels.jsx", "utf8");
-const view = src.slice(src.indexOf("function RdUndecided"), src.indexOf("/* ------------------------------------------------ Economic confidence"));
-assert.ok(view.indexOf("<RdConfWinBar") < view.indexOf("<RdCrossfade"), "one shared window control reaches all views");
-assert.equal((view.match(/<RdConfWinBar/g) || []).length, 1);
-for (const token of ["histSoftLines", "DH.softAge.terms", "DH.firmness.terms", "poolValues", "Number.isFinite(w.solid[k])"])
-  assert.ok(view.includes(token), `renderer carries ${token}`);
-
 console.log(`test-decidedness-history: OK (${resolve.length} Resolve historical waves, ${red.length} RedBridge historical waves, current payload separate)`);

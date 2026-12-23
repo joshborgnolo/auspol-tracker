@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, SHELL_PAGES, applyShell, shellDrift, shellCss, shellJs, shellHeader, shellFooter, parseChrome, mainChrome } from "./site-shell.mjs";
+import { ROOT, SHELL_PAGES, applyShell, shellDrift, shellCss, shellJs, shellHeader, shellFooter, mainChrome } from "./site-shell.mjs";
 
 // ---- every listed page is current, and carries each part once --------------------------
 assert.deepEqual(shellDrift(), [], "a satellite is out of step with its shell – run node .build/site-shell.mjs and commit the pages");
@@ -24,8 +24,7 @@ for (const p of SHELL_PAGES) {
 }
 
 // ---- the markup's variants ----------------------------------------------------------
-assert.ok(!/href="\/old\/feedback\/"/.test(shellFooter({ page: "feedback" })), "the feedback page doesn't invite feedback on itself");
-assert.ok(/href="\/old\/feedback\/"/.test(shellFooter({})), "every other page does");
+assert.ok(/href="\/contact\/"/.test(shellFooter({})), "the footer opens the contact page");
 assert.ok(!/stored <a href="\/(archives|provenance)\/">here<\/a>/.test(shellFooter({ page: "archives" })), "an archive page doesn't point at the archives/provenance hub");
 assert.ok(/estimates only\./.test(shellFooter({})), "the disclaimer rides the colophon");
 assert.equal((shellHeader({}).match(/<a class="sh-tab[" ]/g) || []).length, 4, "the four views on the bar, and nothing else");
@@ -35,7 +34,7 @@ assert.equal((shellHeader({}).match(/<a class="sh-tab[" ]/g) || []).length, 4, "
 {
   const h = shellHeader({});
   assert.ok(h.includes('class="sh-tab sh-menu-btn" aria-haspopup="menu"'), "the bar ends in the ☰ button");
-  for (const href of ["/old/disagreement/", "/old/leans/", "/old/flows/", "/old/flows-explained/", "/old/public-opinion/", "/old/changelog/", "/old/info/"])
+  for (const href of ["/poll-disagreement/", "/preference-flows/", "/old/flows-explained/", "/public-opinion/", "/changelog/", "/old/info/"])
     assert.ok(new RegExp(`<a role="menuitem"[^>]*href="${href}"`).test(h), `the menu links ${href}`);
   assert.ok(!/sh-menu-sep/.test(h + shellCss()), "the menu's explainer separator is retired");
   assert.ok(/class="sh-menu-item sh-menu-info"/.test(h), "Info rides the menu for the pinned phone bar");
@@ -53,9 +52,7 @@ assert.equal((shellHeader({}).match(/<a class="sh-tab[" ]/g) || []).length, 4, "
 // compiled views (a page's own canonical <link> and og:url are not links)
 const unlisted = /(?:<a\b[^>]*\bhref=|\bhref:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|atlas|vic)\//;
 assert.ok(!unlisted.test(shellHeader({}) + shellFooter({})), "the shell links neither /prediction/, /atlas/ nor /vic/");
-// (vic/ is the main page's own build on Victorian data, shell-less, and
-// unlisted all the same)
-for (const f of ["index.html", "old/index.html", "vic/index.html", ...SHELL_PAGES.map((p) => p.file)])
+for (const f of ["index.html", ...SHELL_PAGES.map((p) => p.file)])
   assert.ok(!unlisted.test(fs.readFileSync(path.join(ROOT, f), "utf8")), `${f} links /prediction/ or /atlas/ or /vic/`);
 
 // ---- applyShell on a page it has never seen ------------------------------------------------
@@ -104,8 +101,7 @@ assert.ok(/<!--\/shell:head-->\n<\/head>/.test(once), "the head part closes the 
 const font = (shellCss().match(/url\("(\/assets\/fonts\/[^"]+)"\)/) || [])[1];
 assert.ok(font && fs.existsSync(path.join(ROOT, font)), `the wordmark's face is on disk (${font})`);
 
-// ---- the chrome contract: one parse, lifted three ways --------------------------------
-assert.equal(mainChrome(), mainChrome(), "mainChrome is memoised");
+// ---- the header's words: one copy (shared/site-header.mjs), used three ways --------------------------------
 const chrome = mainChrome();
 assert.equal(chrome.tabs[0].id, "now", "the parse carries the main page's tabs");
 for (const [what, v] of [["wordmark name", chrome.wm.name], ["wordmark track", chrome.wm.track],
@@ -147,98 +143,22 @@ assert.ok(shellJs().includes('querySelector(".sh-lede")') && shellJs().includes(
   "site-shell.js re-applies the colophon from the copy block");
 // the runtime overlay shipped in the emitted js
 assert.ok(shellJs().includes("var fillCopy = function (cp)"), "site-shell.js carries the copy overlay");
-// …and its tab rebuild can never re-ship 2026-10-03's live bug: the contract carries
-// words only, so href comes from the id ("/" for Now, "/<id>/" for the rest – the
-// tabs became real pages 2026-10-10), never t.href ("undefined" – a
-// click went to <satellite>/undefined)
+// …and its tab rebuild never reads an href from auspol-now.json, which carries words only
 assert.ok(!shellJs().includes('setAttribute("href", t.href)'), "the runtime tab reconcile never writes t.href");
-assert.ok(shellJs().includes('t.id === "now" ? "/old/" : "/old/" + t.id + "/"'), "the runtime tab href derives from the tab id");
-// the baked header routes each tab to its real page
-assert.ok(head.includes('class="sh-tab" href="/old/"'), "shellHeader's Now tab links to /old/");
-assert.ok(head.includes('href="/old/allpolls/"') && head.includes('href="/old/cycles/"') && head.includes('href="/old/info/"'),
-  "shellHeader's other tabs link to their per-tab pages");
+assert.ok(shellJs().includes("var h = TAB_HREFS[t.id];"), "the runtime tab href is the one the header was baked with");
+// the baked header opens the live pages
+for (const href of ["/", "/past-cycles/", "/polls/"]) assert.ok(head.includes(`class="sh-tab" href="${href}"`), `shellHeader's tab opens ${href}`);
+// every page the header and footer open is there, and only two of them are the frozen design's
+{
+  const hrefs = [...new Set([...(head + shellFooter({})).matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((h) => h.endsWith("/"));
+  for (const h of hrefs) assert.ok(fs.existsSync(path.join(ROOT, h, "index.html")), `${h} is a page`);
+  assert.deepEqual(hrefs.filter((h) => h.startsWith("/old/")).sort(), ["/old/flows-explained/", "/old/info/"], "the live site has no page of its own for these two yet");
+}
 // auspol-now.json (emitted by the build that precedes this test) carries the SAME parse
 const now = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "auspol-now.json"), "utf8"));
 assert.deepEqual(now.copy, chrome, "auspol-now.json's copy block is the chrome contract verbatim");
 
-// ---- parseChrome says no aloud when the main page moves an anchor ----------------------
-const assetDir = path.join(ROOT, ".build", "newtracker", "assets");
-let headSrc = null, scoreSrc = null;
-for (const f of fs.readdirSync(assetDir).filter((f) => /\.jsx?$/.test(f)).sort()) {
-  const s = fs.readFileSync(path.join(assetDir, f), "utf8");
-  if (!headSrc && /className="wm-name"/.test(s) && /className="rd-head-compact"/.test(s)) headSrc = s;
-  if (!scoreSrc && /ts-eyebrow/.test(s)) scoreSrc = s;
-}
-assert.ok(headSrc && scoreSrc, "the masthead and score assets resolve (mainChrome's own anchor check)");
-assert.deepEqual(parseChrome(headSrc, scoreSrc, chrome.tabs).wm, chrome.wm, "a direct parse of the same assets agrees");
-assert.throws(() => parseChrome(headSrc.replace('className="wm-name"', 'className="wm-gone"'), scoreSrc, chrome.tabs),
-  /wordmark name/, "a moved wordmark anchor throws");
-assert.throws(() => parseChrome(headSrc, "", chrome.tabs), /score eyebrow/, "a missing score asset throws");
-const noMeta = headSrc.replace("head-meta rd-head-meta", "head-meta rd-head-gone");
-assert.throws(() => parseChrome(noMeta, scoreSrc, chrome.tabs), /status block/, "a moved status-block anchor throws");
-const noLede = headSrc.replace('className="colo-lede"', 'className="colo-gone"');
-assert.throws(() => parseChrome(noLede, scoreSrc, chrome.tabs), /colophon lede/, "a moved colophon anchor throws");
-
-// ---- changelog/index.html: the change log as a main-build tab page (the ☰ menu's fifth,
-// since 2026-10-15 – it was a shell satellite console page before that, and the Info about
-// block's three-entry list before that again)
-const hesc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const clEntries = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "changelog.json"), "utf8")).entries || [];
-const clPage = fs.readFileSync(path.join(ROOT, "old", "changelog", "index.html"), "utf8");
-assert.ok(clPage.includes("<title>auspol tracker – Changelog</title>"), "changelog page: the title");
-assert.ok(/<link rel="canonical" href="https:\/\/auspoltracker\.com\/old\/changelog\/">/.test(clPage), "changelog page: the canonical");
-assert.ok(clPage.includes("<h1>Changelog</h1>"), "changelog page: the h1");
-assert.ok(!/shell:(?:head|header|footer)/.test(clPage), "changelog page: a main-build tab page, not a shell satellite");
-assert.ok(clPage.includes('window.AP_INITIAL_TAB="changelog";'), "changelog page: opens straight into the changelog tab");
-// the static article lists every entry, newest first, as the retired satellite
-// page's console (ISO dates, [kind] tags, figures lit like syntax) – restored
-// 2026-10-15 after the tab-page conversion had restated them as quiet prose
-// (user: keep the old code-like chunk). A no-JS reader or crawler gets the
-// whole run; the live tab renders the same console from D.changelog.
-const clTimes = [...clPage.matchAll(/<time class="cl-date(?: cl-rep)?" datetime="([^"]+)">([^<]+)<\/time>/g)];
-assert.deepEqual(clTimes.map((m) => [m[1], m[2]]), [...clEntries].reverse().map((e) => [e.date, e.date]),
-  "changelog page lists every entry of data/changelog.json as ISO-date console rows, newest first");
-/* the static console lights figures and arrows like syntax (build.mjs's
-   lit), so an entry's text matches its lit form, not the bare text */
-const clLit = (s) => hesc(s)
-  .replace(/(\d[\d,]*(?:\.\d+)?%?)/g, '<span class="cl-n">$1</span>')
-  .replace(/→/g, '<span class="cl-ar">→</span>');
-for (const e of clEntries) assert.ok(clPage.includes(clLit(e.text)), `changelog page carries the ${e.date} entry's text`);
-for (const e of clEntries.filter((e) => e.kind === "lead" && e.party)) {
-  assert.ok(clPage.includes(`<strong class="cl-big" data-party="${e.party}">${hesc(e.text)}</strong>`),
-    `changelog page's ${e.date} headline carries the gaining party's colour`);
-}
-assert.ok(clPage.includes('.cl-big[data-party="lnp"] { color: var(--lnp-text); }'), "the Coalition lead headline uses the party text token");
-const clTags = [...clPage.matchAll(/<span class="cl-tag">([^<]+)<\/span>/g)].map((m) => m[1]);
-assert.deepEqual(clTags, [...clEntries].reverse().map((e) =>
-  ({ poll: "poll", flows: "flows", finding: "finding", meta: "headline", seed: "start", conf: "conf", lead: "lead" })[e.kind] || "headline"),
-  "every console row carries its kind tag");
-assert.ok(clPage.includes('class="cl-term"') && clPage.includes('class="cl-log"'),
-  "the static article renders the console block");
-assert.ok(clPage.includes("body.dark .cl-term"), "the console carries its dark-terminal palette");
-assert.ok(clPage.includes("IBM Plex Mono"), "IBM Plex Mono is registered for the console");
-// a refresh commit carries it (2026-10-12: joined SITE_FILES with data/changelog.json)
-const siteFiles = (fs.readFileSync(path.join(ROOT, ".build", "git-push-main.sh"), "utf8").match(/SITE_FILES=\(([\s\S]*?)\)/) || [])[1] || "";
-assert.ok(/(^|\s)old\/changelog\/index\.html(\s|$)/.test(siteFiles), "SITE_FILES commits changelog/index.html");
 assert.ok(/<loc>https:\/\/auspoltracker\.com\/changelog\/<\/loc>/.test(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8")),
   "the sitemap lists /changelog/");
 
-// ---- the feed link is absolute everywhere (the relative href="feed.xml" 404'd from /info/) --
-assert.ok(clPage.includes('href="/feed.xml"'), "the changelog page points at the feed");
-const rootDocs = ["old/index.html", "old/cycles/index.html", "old/allpolls/index.html", "old/info/index.html",
-  "old/disagreement/index.html", "old/leans/index.html", "old/flows/index.html", "old/flows-explained/index.html",
-  "old/changelog/index.html", "index.html",
-  "vic/index.html", "vic/allpolls/index.html", "vic/info/index.html",
-  "vic/disagreement/index.html", "vic/leans/index.html", "vic/flows/index.html"];
-for (const f of rootDocs) {
-  const doc = fs.readFileSync(path.join(ROOT, f), "utf8");
-  assert.ok(!/href[:=]\s*"feed\.xml"/.test(doc), `${f}: no relative feed.xml link`);
-}
-// the app's Info copy links /feed.xml from the views chunk (since the JS was
-// externalised the docs no longer carry the JSX – assert the asset does)
-const jsDir = path.join(ROOT, "assets", "js");
-const feedHit = fs.readdirSync(jsDir).some((f) =>
-  /^d1a1d215-.*\.js$/.test(f) && fs.readFileSync(path.join(jsDir, f), "utf8").includes('href: "/feed.xml"'));
-assert.ok(feedHit, "the served d1a1d215 views chunk links /feed.xml");
-
-console.log(`PASS: site shell – ${SHELL_PAGES.length} satellites current, idempotent, theme scoping, the unlisted pages unlisted, the chrome contract lifted, changelog page ${clEntries.length} entries, feed links absolute`);
+console.log(`PASS: site shell, ${SHELL_PAGES.length} pages current, idempotent, theme scoping, the unlisted pages unlisted, the header's words and links in one place`);

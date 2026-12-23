@@ -1725,7 +1725,7 @@ html.mp-retro .rt-combo:disabled .rt-combo-a::after { border-top-color: var(--rt
    in the era's clothes, with no pretend browser or desktop around it. The
    page's own elements are only restyled; app-8-retro.js adds the banner and
    the tab row (hidden outside this view). The navbar, the banner, the tab
-   buttons and the menus are dressed by .build/retro/chrome.css, which the
+   buttons and the menus are dressed by .build/map/retro/chrome.css, which the
    retro All polls page wears too; this file is the map's own panels. */
 .rt-only { display: none; }
 html.mp-retro .rt-only { display: revert; }

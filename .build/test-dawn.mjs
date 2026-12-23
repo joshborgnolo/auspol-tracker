@@ -69,7 +69,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(coordinator.includes(`"${name}.json"`), `${name} is checked after data generation`);
     ok(generator.includes(`throw new Error("Dawn ${section} data failed: `), `${section} data fails the build instead of staying stale`);
   }
-  ok(coordinator.includes("card: { url: cardUrl, alt: cardAlt }"), "the shared card reaches Dawn directly, not through the legacy document");
+  ok(coordinator.includes("card: { url: cardUrl, alt: cardAlt }"), "the shared card reaches Dawn directly");
 }
 
 /* demographics' comparison sentences name every party in its Dawn colour */
@@ -386,21 +386,22 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--alp)">Curtin</b>') && label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--lnp)">Menzies</b>'), "a term that changed hands still colours each prime minister by their own party");
 }
 
-/* which gaps are real: Dawn's ternary calculation against the ledger's own */
+/* which gaps are real: the ternary calculation, pinned where it matched the previous design's own copy */
 {
-  const source = fs.readFileSync(path.join(A, "rd-allpolls.jsx"), "utf8");
-  const fn = source.slice(source.indexOf("function rdSigTri("), source.indexOf("let rdSigSeq"));
-  const reference = (p, n) => vm.runInNewContext(fn + ";rdSigTri", { RD_SIG_TRI: ["alp", "lnp", "onp"], rdIsMrp: (r) => / \(MRP\)$/.test(r.h || ""), rdNEff: () => n, window: { AUSPOL: { undecidedCellOf: (r) => r.u } } })(p);
-  for (const u of [null, { label: "excluded", v: 10 }, { label: "included", v: 10 }]) {
-    const p = { h: "Essential", k: "verify", p: { alp: 37, lnp: 31, onp: 11.5, grn: 7 }, u };
-    const t = sigTriangle(p, 1000), r = reference(p, 1000), label = "with " + (u ? u.label : "no undecided share");
-    ok(!!t && !!r, label);
-    eq(t.s, r.s, "the three-way combined share " + label);
-    t.pr.forEach((v, i) => eq(v, r.pr[i], "renormalised share " + i + " " + label));
-    t.cov.forEach((row, i) => row.forEach((v, j) => eq(v, r.cov(i, j), "covariance " + i + j + " " + label)));
-    t.pairs.forEach((x, i) => { eq(x.m, r.pairs[i].m, "pairwise margin " + i + " " + label); eq(x.sig, r.pairs[i].sig, "its significance " + label); });
-    eq(t.lo, r.lo, "the same zoom " + label);
-    eq(t.of100.join(","), r.of100.join(","), "three whole shares still add to 100 " + label);
+  const PINS = [
+    [null, {"s":79.5,"pr":[0.46540881,0.38993711,0.14465409],"m":[0.06407558,0.04950548,0.04788036],"sig":"111","lo":5,"of100":"47,39,14"}],
+    [{ label: "excluded", v: 10 }, {"s":79.5,"pr":[0.46540881,0.38993711,0.14465409],"m":[0.06754159,0.05218336,0.05047033],"sig":"111","lo":5,"of100":"47,39,14"}],
+    [{ label: "included", v: 10 }, {"s":79.5,"pr":[0.46540881,0.38993711,0.14465409],"m":[0.06407558,0.04950548,0.04788036],"sig":"111","lo":5,"of100":"47,39,14"}],
+  ];
+  const near3 = (a, b, m) => a.forEach((v, i) => near(v, b[i], 1e-6, m + " " + i));
+  for (const [u, want] of PINS) {
+    const t = sigTriangle({ h: "Essential", k: "verify", p: { alp: 37, lnp: 31, onp: 11.5, grn: 7 }, u }, 1000), label = "with " + (u ? u.label : "no undecided share");
+    near(t.s, want.s, 1e-6, "the three-way combined share " + label);
+    near3(t.pr, want.pr, "renormalised share " + label);
+    near3(t.pairs.map((x) => x.m), want.m, "pairwise margin " + label);
+    eq(t.pairs.map((x) => (x.sig ? 1 : 0)).join(""), want.sig, "which margins are significant " + label);
+    near(t.lo, want.lo, 1e-6, "the zoom " + label);
+    eq(t.of100.join(","), want.of100, "three whole shares " + label);
     eq(t.of100.reduce((a, v) => a + v, 0), 100, "the rounded shares sum to exactly 100");
   }
   for (const p of [{}, { alp: 34, lnp: 33 }, { alp: 0, lnp: 33, onp: 22 }]) eq(sigTriangle({ h: "Essential", p }, 1000), null, "no triangle without all three positive shares");
@@ -1041,7 +1042,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   {
     const page = fs.readFileSync(r.contact, "utf8");
     const inbox = /https:\/\/formspree\.io\/f\/\w+/;
-    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "old", "feedback", "index.html"), "utf8").match(inbox)[0], "contact: the same inbox as /old/feedback/");
+    eq(page.match(inbox)[0], "https://formspree.io/f/myzkjdnp", "contact: the site's own inbox");
     ok(indexed(page), "contact: indexed under its own address");
     ok(!page.includes(":root{scroll-snap-type:none;") && !page.includes('class="fbk"') && /<section class="hero" id="top"[^>]*>\s*<i class="snap"/.test(page) && /<div class="now" id="now">[\s\S]*<form class="fb"[\s\S]*<\/form>[\s\S]*<\/section>/.test(page),
       "contact: one sunrise panel, the form inside it");

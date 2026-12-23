@@ -2,6 +2,7 @@
 // build: the producer reads PDFs; the build derives monthly waves and quantiles.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { dataBundle } from "./shared/read.mjs";
 
 const raw = JSON.parse(fs.readFileSync("data/ipsos-direction.json", "utf8"));
 assert.ok(raw.waves.length > 0, "what-worries corpus is on file");
@@ -12,13 +13,7 @@ assert.deepEqual([input.globalAverage.right, input.globalAverage.wrong], [37, 63
 assert.ok(input.countries.every((c) => c.code !== "WORLD" && !/^(?:World|Global.*Average)$/i.test(c.name)),
   "global average is not a country-distribution observation");
 
-const html = fs.readFileSync("old/index.html", "utf8");
-const match = html.match(/assets\/js\/data\.[a-z0-9]+\.js/);
-assert.ok(match, "built site has a data asset");
-const js = fs.readFileSync(match[0], "utf8");
-const encoded = js.match(/const directionWorld = JSON.parse\(("(?:\\[\s\S]|[^"\\])*")\);/);
-assert.ok(encoded, "world direction payload is emitted");
-const payload = JSON.parse(JSON.parse(encoded[1]));
+const payload = dataBundle().directionWorld;
 assert.ok(payload.waves.every((w, i) => w.ym > (payload.waves[i - 1]?.ym || "")),
   "months are sorted and no month is duplicated");
 assert.equal(input.australia.sample, 1000);
@@ -43,11 +38,4 @@ for (const w of payload.waves) {
   if (!w.fieldwork) assert.equal(w.start, null, `${w.ym}: an unprinted fieldwork window stays null`);
   if (!w.fieldwork) assert.equal(w.end, null, `${w.ym}: no fieldwork end is inferred`);
 }
-const panelMatch = html.match(/assets\/js\/rd-panels\.[a-z0-9]+\.js/);
-assert.ok(panelMatch, "the panels asset is emitted");
-const panel = fs.readFileSync(panelMatch[0], "utf8");
-assert.ok(panel.includes("Ipsos") && panel.includes("Global Average"),
-  "the Global Average remains labelled on the main national-direction chart");
-assert.ok(!panel.includes("RdIpsosDirectionWorld"), "the redundant separate chart renderer is removed");
-
 console.log(`test-direction-world: OK (${payload.waves.length} waves; October AU 36/64, world 37/63)`);

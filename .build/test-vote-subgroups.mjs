@@ -110,9 +110,4 @@ assert.equal(ctx.subgroupMarkup({ grp: { d: {} } }), "", "a poll without crossed
 const tpl = read(".build/dawn/template-polls.html");
 assert.ok(/s\+=subgroupMarkup\(p\);\s*sec\.push\(\['demographics',s\]\)/.test(tpl), "the subgroup tables sit inside the vote by group section, after its table");
 
-// ---- the legacy drawer mirrors it -------------------------------------------
-const jsx = read(".build/newtracker/assets/rd-allpolls.jsx");
-assert.ok(jsx.includes("function RdApSubgroups(") && jsx.includes('<span className="rd-apd-h">The vote by subgroup</span>'));
-assert.ok(jsx.indexOf("<RdApSubgroups sg={p.grp.sg}") < jsx.indexOf("<RdApOnp2025 data={p.grp.onp2025} />"), "the drawer's subgroup tables follow the vote by group table");
-
-console.log("PASS: the vote by subgroup – RedBridge/Accent's 26 Nov 2025 generation × gender, housing tenure and financial stress, gated and rendered under The vote by group on both ledgers");
+console.log("PASS: the vote by subgroup – RedBridge/Accent's 26 Nov 2025 generation × gender, housing tenure and financial stress, gated and rendered under The vote by group");

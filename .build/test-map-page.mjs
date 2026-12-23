@@ -22,29 +22,7 @@ import { coreText } from "./map/core-split.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const sum2 = (p) => (p ? p[0] + p[1] : 0);
-const app = R(".build/newtracker/assets/73de0c58-f11f-4793-9f90-77e583ab051b.js");
-const views = R(".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js");
-
-// ---- TABS: a menu page with ext, never a view of the main page
-assert.ok(app.includes('{ id: "map", label: "Electoral map", menu: true, ext: true,'), "TABS lists the map as an ext menu page");
-assert.ok(app.includes("const TAB_IDS = TABS.filter((t) => !t.ext).map((t) => t.id);"), "no path of the main page is the map's");
-assert.ok(app.includes("TABS.filter((t) => t.menu && !t.ext)"), "no menu-page view for the map");
-assert.equal((app.match(/const ids = TAB_IDS;/g) || []).length, 2, "the swipe and the arrow keys turn only the main page's own pages");
-assert.ok(app.includes('if (window.JUR) TABS.splice(TABS.findIndex((t) => t.id === "map"), 1);'), "/vic/'s menu never holds the map");
-const build = R(".build/newtracker/build.mjs");
-assert.ok(!/\{ id: "map", label:/.test(build), "build.mjs emits no tab document for the map");
-
-// ---- the menu: an ext row is a plain link to /map/, in both designs
-assert.ok(views.includes('const menuHref = (t) => (t.ext ? t.href || "/" + t.id + "/"'), "the menu's href for an ext row is its own path (or its href: /vic/'s Election model row opens /model/#j=vic)");
-assert.ok(!/id: "map"[^}]*href:/.test(app), "the map row needs no href override: its id derives /map/ already (the /maps/ habitation is a redirect stub)");
-// three: both designs' rows, and the redesign's flows-explainer row once its numbers are fields (its link sits beside them)
-assert.equal((views.match(/href=\{menuHref\(t\)\}/g) || []).length, 3, "both designs' menus link through menuHref");
-assert.ok(views.includes("if ((tabs.find((t) => t.id === id) || {}).ext) { setMenuOpen(false); return; }"), "a click on the map's row follows its link");
-
-// ---- two column sheets from 1060px, main page and shell alike
-assert.ok(views.includes("const two = vw >= 1060;") && views.includes('className="tab-menu-col"'), "the main page's menu splits from 1060px");
-const rd = R(".build/newtracker/assets/rd.css");
-assert.ok(/body\.rd \.tab-menu-pop\.tab-menu-two \{ background: none; border: 0; box-shadow: none; \}/.test(rd) && rd.includes("body.rd .tab-menu-col {"), "each column a sheet of its own (rd.css)");
+// ---- the menu: two column sheets from 1060px
 assert.ok(shellJs().includes("var two = vw >= 1060") && shellJs().includes('"sh-menu-col"'), "the shell's menu splits from 1060px");
 assert.ok(shellCss().includes(".sh-menu.sh-menu-two { background: none; border: 0; box-shadow: none; }") && shellCss().includes(".sh-menu-col {"), "each column a sheet of its own (shell)");
 
@@ -84,7 +62,7 @@ assert.ok(/const ixFor = \(m\) => IX\.filter\(\(k\) => !m\.hasIx \|\| m\.hasIx\[
 assert.ok(js.includes("famEraOpts = (m) => FAMS.filter") && js.includes("FAM_FORMED = { onp: 1998 }"), "the family menu drops One Nation before its first possible federal votes");
 assert.ok(js.includes('if (S.party === "onp" && !famEraOpts(b).includes("onp")) S.party = "lnp";'), "a year swap onto an era before One Nation drops S.party to the Coalition family");
 // the script carries every tracked data file's hash, so a release never reads a cached older copy (data-stamp.mjs)
-assert.equal(R("map/map.js"), stampMeta(stampData(`/* the Electoral map – assembled from .build/map/app by .build/map/assemble.mjs; edit the parts, not this file */\n(() => {\n${js}\n})();\n${R(".build/retro/select.client.js")}\n${R(".build/retro/next.client.js")}`, dataStamps(ROOT)), metaFacts(ROOT)), "map/map.js is current (the app, then the retro pages' shared drop-downs and next polls), its data stamps too (node .build/map/assemble.mjs after rebuilding any map/data file)");
+assert.equal(R("map/map.js"), stampMeta(stampData(`/* the Electoral map – assembled from .build/map/app by .build/map/assemble.mjs; edit the parts, not this file */\n(() => {\n${js}\n})();\n${R(".build/map/retro/select.client.js")}\n${R(".build/map/retro/next.client.js")}`, dataStamps(ROOT)), metaFacts(ROOT)), "map/map.js is current (the app, then the retro pages' shared drop-downs and next polls), its data stamps too (node .build/map/assemble.mjs after rebuilding any map/data file)");
 // the eyebrow's floor measures every election's real meta line from the facts stamped in (data-stamp.mjs);
 // a year the stamp lacks would be left out of the floor, and walking to it would move the map
 {
@@ -115,7 +93,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "map/data")).sort()) {
 }
 assert.ok(js.includes("getJSON(`/map/data/core-${ry}.json`, bg).catch(() => getJSON(fullU, bg))") && js.includes("function loadPpl(y)") && js.includes("for (const k of m.pplLanes) if (F[k]) B[k] = F[k];"), "a frame loads its core file, the census lanes from its res file when first wanted");
 assert.ok(/var b=\(\/\[#&\]l=seifa\(&\|\$\)\/\.test\(location\.hash\)\|\|!V\["core-"\+ry\+"\.json"\]\?"res-":"core-"\)/.test(R("map/index.html")), "the page's warmup asks for the landing frame's core file (its res file on a Census landing)");
-assert.equal(R("map/map.css"), part("page.css") + "\n" + R(".build/retro/chrome.css") + "\n" + part("retro.css"), "map/map.css is current: page.css, the retro pages' shared chrome, then the retro view's retro.css (node .build/map/assemble.mjs)");
+assert.equal(R("map/map.css"), part("page.css") + "\n" + R(".build/map/retro/chrome.css") + "\n" + part("retro.css"), "map/map.css is current: page.css, the retro pages' shared chrome, then the retro view's retro.css (node .build/map/assemble.mjs)");
 // how votes were cast: each seat's Labor and Coalition votes by pile (build_vote_piles.py, re-run after anything that
 // rewrites a res file) add up to its final count; every seat from 2016, before that the Labor v Coalition pairs, none in 1993
 {
@@ -3168,10 +3146,10 @@ for (const y of ["sa22", "sa26"]) {
   assert.ok(rt.includes('const RT_KEY = "auspol.map.retro", RT_FAV_KEY = "auspol.map.favs";') && rt.includes("location.reload();") && rt.includes('!/^(retro|fs)=/.test(kv)'), "Favorites are views saved in this browser, their links without the look; a pick reloads on that view");
   assert.ok(ui.includes('if (typeof rtIsOn === "function" && rtIsOn()) p.set("retro", "1");'), "the look rides the link");
   assert.ok(base.includes('if (r.classList.contains("mp-retro")) return false;') && base.includes("if (typeof retroTheme === \"function\" && typeof rtIsOn === \"function\" && rtIsOn()) retroTheme(T);"), "the canvases take the flat palette, light whatever the device's theme");
-  assert.ok(R(".build/retro/chrome.css").includes("html:root.mp-retro {"), "the look's tokens (the retro pages' shared chrome) outrank the page's dark ones (:root.sh-dark)");
+  assert.ok(R(".build/map/retro/chrome.css").includes("html:root.mp-retro {"), "the look's tokens (the retro pages' shared chrome) outrank the page's dark ones (:root.sh-dark)");
   // the retro All polls, Past cycles and Now pages are this view's twins: the navbar opens them (Now is Home), and they share Favorites
-  assert.ok(rt.includes('const RT_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };') && rt.includes("href: twin(a.getAttribute(\"href\"))"), "the navbar's All polls and Past cycles open their retro twins");
-  assert.ok(rt.includes('<a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page">') && rt.includes('<a class="rt-kicker" href="/old/retro/">') && rt.includes('filter((a) => a.getAttribute("href") !== "/old/")'), "Home and the banner open the retro Now page, and Now leaves the page list (it is Home)");
+  assert.ok(rt.includes('const RT_TWIN = { "/": "/old/retro/", "/past-cycles/": "/old/cycles/retro/", "/polls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };') && rt.includes("href: twin(a.getAttribute(\"href\"))"), "the navbar's All polls and Past cycles open their retro twins");
+  assert.ok(rt.includes('<a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page">') && rt.includes('<a class="rt-kicker" href="/old/retro/">') && rt.includes('filter((a) => a.getAttribute("href") !== "/")'), "Home and the banner open the retro Now page, and Now leaves the page list (it is Home)");
   assert.ok(rt.includes('const rtFavPage = (f) => (typeof f.p === "string" ? f.p : "/map/");') && rt.includes('if (!rtFavHere(f)) { location.href = rtFavPage(f) + (f.h ? "#" + f.h : ""); return; }'), "a Favorite saved on the retro All polls page opens that page");
   assert.ok(rt.includes('if (e.key === "ArrowDown" || e.key === "ArrowUp") {') && rt.includes("e.preventDefault(); e.stopPropagation();"), "an open menu keeps the arrows from the map's year and lane walks");
 }

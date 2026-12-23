@@ -3,6 +3,7 @@
 // the build (npm test does) so assets/js/data.*.js carries dirHistory.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { dataBundle } from "./shared/read.mjs";
 import { fieldDates, parseRows, parseReleaseRows } from "./backfill-direction-history.mjs";
 import { secDirectionSeries, secHistoryWaves, redbridgeDirectionRows, redbridgeHistoryWaves } from "./direction-history-aux.mjs";
 
@@ -157,13 +158,7 @@ assert.equal(waves.find((w) => w.end === "2011-12-18").sample, 1950);
 
 // gen-data's monthly means, read from the built payload, verified by an
 // independent regrouping of the wave file for its opening month.
-const dataMatch = fs.readFileSync("old/index.html", "utf8").match(/assets\/js\/data\.[a-z0-9]+\.js/);
-assert.ok(dataMatch, "the built index references its data asset");
-const dataFile = dataMatch[0];
-const js = fs.readFileSync(dataFile, "utf8");
-const m = js.match(/const dirHistory = JSON.parse\(("(?:\\[\s\S]|[^"\\])*")\);/);
-assert.ok(m, "dirHistory is present in the payload");
-const payload = JSON.parse(JSON.parse(m[1]));
+const { dirHistory: payload, directionPre: pre } = dataBundle();
 assert.ok(payload && payload.houses && payload.houses["Roy Morgan"], "Roy Morgan's run is on the page");
 assert.ok(payload.houses.Essential, "Essential's national-mood run comes from the live rows");
 assert.equal(payload.houses["SEC Newgate"]?.length, 28, "all 28 SEC waves reach the monthly payload, including November 2026");
@@ -214,9 +209,6 @@ assert.ok(payload.from < "2025-05", "history reaches behind the pooled series");
 assert.ok(!payload.houses["Roy Morgan"].some((p) => p.ym < "2012-01" && p.n === 0),
   "no month is ever filled without a wave");
 
-const preMatch = js.match(/const directionPre = JSON.parse\(("(?:\\[\s\S]|[^"\\])*")\);/);
-assert.ok(preMatch, "the historical pooled series is emitted");
-const pre = JSON.parse(JSON.parse(preMatch[1]));
 assert.equal(pre.polls.find((p) => p.pollster === "Roy Morgan" && p.dateLabel === "May 26/27").sample, 818,
   "the recovered historical sample reaches its chart dot's tooltip");
 assert.equal(pre.from, "2022-03", "the pre-term series opens when SEC Newgate joins Roy Morgan");

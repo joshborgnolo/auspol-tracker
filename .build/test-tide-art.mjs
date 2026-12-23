@@ -1,7 +1,6 @@
 /* test-tide-art.mjs — pins for the tide band's weekly vote-weighted
    recolour (.build/newtracker/tide-art.mjs + its build.mjs wiring).
-   Run by npm test, AFTER the federal build — the built-file assertions read
-   index.html and assets/tile-art*.svg as the build just wrote them.
+   Run by npm test, AFTER the build, whose assets/tile-art*.svg section 5 reads.
 
    Semantics under test (user call 2026-10-25): the COLOUR SHUFFLE re-rolls
    weekly (Sydney ISO week seed; the first build after Monday 12am picks up
@@ -18,7 +17,7 @@ import { extractTide, isoWeekSeed, assignLines, rewriteTideArt } from "./newtrac
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
-const TEMPLATE = read(".build/newtracker/template.html");
+const TEMPLATE = read(".build/shared/site-header.css");
 
 /* today's live primary shares, as build.mjs reads them off latest.primary */
 const W = { alp: 26.7, lnp: 22.4, grn: 13.6, onp: 26.0, oth: 11.2 };
@@ -103,24 +102,14 @@ assert.ok(new Set(assignLines({ lnp: 100, grn: Infinity, onp: NaN, oth: null }, 
   assert.equal(rewriteTideArt(TEMPLATE, null).svgLight, null);
 }
 
-/* ---- 5. the build carried it — fresh index.html + satellite files --------
-   (npm test runs build.mjs before this file.) */
+/* ---- 5. the build carried it: the two files the outlying pages' header draws */
 {
-  const built = read("old/index.html");
-  const grab = (html, v) => decodeURIComponent(html.match(
-    new RegExp(v.replace(/-/g, "\\$&") + ": url\\(\"data:image/svg\\+xml,(.*?)\"\\);"),
-  )[1]);
-  const inlineLight = grab(built, "--tile-art"), inlineDark = grab(built, "--tile-art-dark");
-  assert.equal((inlineLight.match(/<path/g) || []).length, 30, "built index.html: 30 light traces");
-  assert.equal((inlineDark.match(/<path/g) || []).length, 30, "built index.html: 30 dark traces");
-  const lightFile = read("assets/tile-art.svg").trim(), darkFile = read("assets/tile-art-dark.svg").trim();
-  assert.equal(inlineLight, lightFile, "the satellite /assets/tile-art.svg carries the same art as the page");
-  assert.equal(inlineDark, darkFile, "the satellite /assets/tile-art-dark.svg carries the same art as the page");
-  const expected = rewriteTideArt(TEMPLATE, null); // geometry oracle: the template's own traces
-  assert.ok(expected.svgLight == null);            // documents the null-draw fallback
-  const t = extractTide(TEMPLATE);
-  const ds = (svg) => [...svg.matchAll(/<path d='([^']+)'/g)].map((m) => m[1]).join("");
-  assert.equal(ds(inlineLight), t.ds.join(""), "the built art still draws the committed wave geometry");
+  const drawn = extractTide(TEMPLATE).ds.join("");
+  for (const f of ["assets/tile-art.svg", "assets/tile-art-dark.svg"]) {
+    const svg = read(f).trim();
+    assert.equal((svg.match(/<path/g) || []).length, 30, `${f}: 30 traces`);
+    assert.equal([...svg.matchAll(/<path d='([^']+)'/g)].map((m) => m[1]).join(""), drawn, `${f} still draws the committed wave geometry`);
+  }
 }
 
-console.log("PASS: tide-art — extraction guards, Sydney ISO-week seed (Monday-12am roll), null/zero/non-finite weight rules, golden draw, within-week determinism, built page + satellite files share the one art");
+console.log("PASS: tide-art — extraction guards, Sydney ISO-week seed (Monday-12am roll), null/zero/non-finite weight rules, golden draw, within-week determinism, both files current");

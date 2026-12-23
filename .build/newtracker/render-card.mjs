@@ -1,17 +1,11 @@
 /* render-card.mjs – run make-card.js for real, so the share card stops being
    a hand step.
 
-   make-card.js has to execute inside the built page: it reads window.AUSPOL,
-   which is what keeps the card from contradicting the page it previews. That
-   made regeneration manual – serve the repo, open the page, paste the file
-   into the console, save the image – and the card fell behind twice over: it
-   kept a github.io footer through a whole domain move, and its figures
-   drifted while build.mjs's date check still reported it current.
-
-   So this drives the same file in real Chrome instead of a person doing it. It
-   serves the repo on an ephemeral port, opens index.html headless, evaluates
-   make-card.js, and photographs the card it builds: one 1200x630 element
-   pinned over the page's corner, at a device scale of 1. Nothing about the
+   make-card.js draws the card in a browser from window.AUSPOL, the figures
+   every page is built from, so the card can't contradict them. This serves the
+   repo on a spare port, opens a blank page that has loaded those figures in
+   headless Chrome, runs make-card.js there, and photographs the card it
+   builds: one 1200x630 element, at a device scale of 1. Nothing about the
    card lives here – make-card.js is still the only place it is designed, and
    it loads and checks its own face (Doto, from .build/newtracker/fonts/).
 
@@ -72,8 +66,7 @@ let puppeteer = null;
 for (const r of [require_, requireHome]) {
   try { puppeteer = r("puppeteer-core"); break; } catch { /* keep looking */ }
 }
-if (!puppeteer) die("puppeteer-core not found (npm i -g puppeteer-core, or draw\n"
-  + "  the card by hand – see the TO REGENERATE note in make-card.js).");
+if (!puppeteer) die("puppeteer-core not found (npm i -g puppeteer-core).");
 if (!fs.existsSync(CHROME)) die("no Chrome at " + CHROME + "\n  (set CHROME=/path/to/chrome).");
 
 const src = fs.readFileSync(path.join(HERE, "make-card.js"), "utf8");
@@ -81,13 +74,15 @@ const src = fs.readFileSync(path.join(HERE, "make-card.js"), "utf8");
    block in the stamp. Without it a change to how the card looks left the
    figures – and so the staleness gate and the og:image ?v= key – where they
    were: no redraw, and scrapers serving the old design from cache.
-   Mirror: build.mjs's CARD_DESIGN hashes the same two files. */
+   Mirror: share-card.mjs's CARD_DESIGN hashes the same two files. */
 const DESIGN = crypto.createHash("sha1")
   .update(fs.readFileSync(path.join(HERE, "make-card.js")))
   .update(fs.readFileSync(path.join(HERE, "fonts", "doto-card.woff2")))
   .digest("hex").slice(0, 8);
-if (!fs.existsSync(path.join(ROOT, "old", "index.html")))
-  die("no old/index.html – run build.mjs first; the card is drawn from the built page.");
+/* the card is drawn on a blank page that has loaded the figures every page is built from */
+const DATASET = "/.build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js";
+if (!fs.existsSync(path.join(ROOT, DATASET))) die("no dataset – run build.mjs first; the card is drawn from it.");
+const BLANK = `<!doctype html><meta charset="utf-8"><title>share card</title><script src="${DATASET}"></script>`;
 
 /* Same static server as .claude/serve.js, minus the preview niceties, on an
    ephemeral port so it never collides with one the user has running. */
@@ -99,7 +94,7 @@ const TYPES = {
 };
 const server = http.createServer((req, res) => {
   let rel = decodeURIComponent(req.url.split("?")[0]);
-  if (rel.endsWith("/")) rel += "index.html";
+  if (rel === "/") { res.writeHead(200, { "Content-Type": TYPES[".html"] }); res.end(BLANK); return; }
   const file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT)) { res.writeHead(403); res.end("Forbidden"); return; }
   fs.readFile(file, (err, buf) => {
@@ -121,7 +116,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.error("  [page] " + e.message));
 
-  await page.goto(origin + "old/", { waitUntil: "networkidle0", timeout: 60000 });
+  await page.goto(origin, { waitUntil: "networkidle0", timeout: 60000 });
   await page.waitForFunction("!!(window.AUSPOL && window.AUSPOL.latest)", { timeout: 60000 });
   await page.evaluate("document.fonts.ready.then(() => 0)");
 

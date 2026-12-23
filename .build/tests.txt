@@ -23,7 +23,6 @@ test-redbridge-afr.mjs
 test-spectre.mjs
 test-leaner-details.mjs
 test-yougov-undecided.mjs
-test-ledger-changes.mjs
 newtracker/test-leaner-series.mjs
 test-newspoll-read.mjs
 test-demosau-read.mjs
@@ -42,10 +41,10 @@ test-news24-wiki.mjs
 newtracker/test-primary-order.mjs
 newtracker/test-acc-basis.mjs
 newtracker/deff-backtest.mjs
-test-pv-recompute.mjs
 test-disagreement-sampling.mjs
 test-essential-oneoffs-adjudicate.mjs
 test-adjudicate.mjs
+newtracker/test-allpolls-und.mjs
 
 [history]  # polls of past terms: Trove, NewsBank, Newspoll and the archives
 test-newspoll-quarterly.mjs
@@ -118,7 +117,6 @@ test-direction-world.mjs
 test-lowy-direction.mjs
 test-anupoll-direction.mjs
 test-ipsos-worries.mjs
-test-conf-term-dates.mjs
 test-confidence.mjs
 test-trust-gov.mjs
 test-life-satisfaction.mjs
@@ -211,7 +209,6 @@ analysis/seat-model/test-candidate-set.mjs
 analysis/seat-model/test-fed-model.mjs
 test-latest-mrp-seats.mjs
 test-seat-chart.mjs
-test-seat-chart-rd.mjs
 test-external-seat-models.mjs
 analysis/seat-model/test-2025-baseline.mjs
 analysis/seat-model/test-2025-seat-flows.mjs
@@ -278,27 +275,17 @@ test-dawn-downloads.mjs
 test-poll-filter-labels.mjs
 test-poll-headings.mjs
 test-poll-search-samples.mjs
+test-lean-poll-cells.mjs
+test-allpolls-history.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs
 
-[old]  # the previous design at /old/, its retro twin, and /vic/
-newtracker/test-allpolls-und.mjs
+[shell]  # the header and footer the outlying pages share, the site's artwork, and the frozen /old/ and /vic/
 test-site-shell.mjs
 test-menu-lines.mjs
-test-tab-pages.mjs
-test-allpolls-history.mjs
-test-retro-allpolls.mjs
-test-retro-pages.mjs
-test-retro-info.mjs
-test-election-rings-hover.mjs
-test-ss-heights.mjs
 test-tide-art.mjs
-test-tooltip-intervals.mjs
-test-lean-poll-cells.mjs
-test-vic-watch.mjs
-test-vic-build.mjs
 test-favicon.mjs
-newtracker/test-allpolls-url.mjs
+test-frozen-pages.mjs
 
 [repo]  # the deploy, the updaters' plumbing, links and this runner
 test-data-step.mjs
@@ -325,8 +312,6 @@ test-healer.mjs
 test-pool.mjs
 test-invariants.mjs
 test-worktree-sweep.mjs
-test-standalone-surfaces.mjs
-test-transpile-cache-cap.mjs
 test-google-tag.mjs
 test-downloads.mjs
 test-chrome-article.mjs

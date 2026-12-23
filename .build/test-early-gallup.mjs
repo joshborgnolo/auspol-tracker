@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import vm from "node:vm";
 import { applyEarlyGallup, applyEarlyGallupFinalSources, applyEarlyGallupFinalMethods } from "./imports/assimilate-early-gallup.mjs";
 import { verifyEarlyGallupEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 import { bootstrap1940Cycle } from "./imports/bootstrap-1940-cycle.mjs";
@@ -119,23 +118,6 @@ const cycleSource = JSON.parse(readFileSync(sidecar, "utf8"));
 assert.equal(cycleSource["1940"].polls.find((p) => p.date === "1943-08-14").alp, 46, "the new term exports its penultimate wave");
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").und, 10, "the raw October 1955 undecided share reaches the source payload");
 assert.equal(cycleSource["1966"].polls.find((p) => p.date === "1969-10-05").und, 5);
-const renderer = readFileSync(".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js", "utf8");
-const begin = renderer.indexOf("function cycleSourceRows");
-assert.ok(begin >= 0, "the real cycle source-CSV exporter is evaluated");
-const end = renderer.indexOf("\nfunction ", begin + 1);
-const exported = vm.runInNewContext(renderer.slice(begin, end) + "\ncycleSourceRows(cycles, D);", {
-  cycles: Object.keys(cycleSource).map((year) => ({ year: +year })),
-  D: { cycleSource, individualPolls: [] },
-});
-assert.ok(Array.isArray(exported), "source rows use the renderer's established cell-array return");
-assert.equal(exported[0].slice(0, 2).join("|"), "cycle|series", "source CSV keeps the established header order");
-assert.ok(exported[0].includes("source_note"));
-assert.ok(exported[0].includes("source_url"));
-assert.ok(exported[0].includes("und_basis"));
-assert.ok(exported.some((row) => row.includes("https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf")));
-assert.ok(exported.some((row) => row.includes("https://auspoltracker.com/data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf")));
-assert.ok(exported.some((row) => row.some((cell) => typeof cell === "string" && cell.includes("raw intentions carry five undecided"))));
-
 const bad = clone(originalE);
 bad.waves[0].evidence[0].quote = "not an actual quote in the source";
 assert.throws(() => verifyEarlyGallupEvidence(bad), /verbatim quotation/, "an edited fabricated quote cannot file");

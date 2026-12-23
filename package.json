@@ -4,8 +4,7 @@
   "description": "Single-file Australian federal polling tracker. Exists to pin puppeteer-core (share-card redraw) and the map build's d3/topojson/polylabel, and give CI one Node version; the toolchain itself is plain node.",
   "scripts": {
     "test": "node .build/run-tests.mjs",
-    "test:historical-browser": "node .build/probe-historical-cycles.mjs",
-    "build:vic": "BUILD_JUR=vic node .build/newtracker/build.mjs"
+    "test:historical-browser": "node .build/probe-historical-cycles.mjs"
   },
   "devDependencies": {
     "d3": "7.9.0",

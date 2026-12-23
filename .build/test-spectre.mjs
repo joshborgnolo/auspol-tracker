@@ -74,13 +74,4 @@ for (const [date, value] of [["2025-07-01", 7], ["2026-04-08", 7], ["2026-07-23"
 const nov2025 = D.polls.find((p) => p.pollster === "Spectre Strategy" && p.date === "2025-11-17");
 assert.ok(nov2025 && nov2025.undecided == null, "November 2025 is not published, not zero");
 
-const ledger = readFileSync(".build/newtracker/assets/rd-allpolls.jsx", "utf8");
-const decidedStart = ledger.indexOf("function rdLgDecided(p) {");
-assert.ok(decidedStart >= 0, "ledger decidedness renderer exists");
-const decided = new Function(`return (${ledger.slice(decidedStart, ledger.indexOf("\nconst RD_LG_CK", decidedStart))});`)();
-assert.deepEqual(decided({ pollster: "Spectre Strategy", firmAll: [57, 43], undecided: 6 }), {
-  h: "Primary-vote shares are decideds’. 6%", w: "undecided, excluded", uv: 6, d: null,
-  s: "57% firm, 43% soft (soft includes undecided respondents)",
-});
-
-console.log("PASS: Spectre figures reconcile and the firmness ledger uses undecided-excluded wording");
+console.log("PASS: Spectre figures reconcile");

@@ -11,58 +11,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // normal npm-test invocations continue to read the built asset by default.
 const source = fs.readFileSync(process.env.CYCLE_SOURCE_JSON || path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8");
 const cycleSource = JSON.parse(source);
-const jsx = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-allpolls.jsx"), "utf8");
-const between = (name, next) => {
-  const a = jsx.indexOf(`function ${name}(`), b = jsx.indexOf(`function ${next}(`, a);
-  assert(a >= 0 && b > a, `${name} remains extractable`);
-  return jsx.slice(a, b);
-};
-const helpers = vm.runInNewContext(`${between("rdApCycleOptions", "RdApCycleSelect")}\n${between("rdApHistoryRows", "rdApHistoryCsv")}\n${between("rdApHistoryCsv", "RdAllPollsHistory")}\n({ rdApCycleOptions, rdApHistoryRows, rdAesHistoryRows, rdApHistoryCsv })`, {});
-
-const options = helpers.rdApCycleOptions({ cycles: [
-  { year: 1940 }, { year: 1943 }, { year: 2022 }, { year: 2025, current: true },
-] });
-assert.equal(JSON.stringify(options.map((o) => [o.id, o.label])), JSON.stringify([
-  ["current", "This term (2025–)"], ["2022", "2022–25"], ["1943", "1943–22"], ["1940", "1940–43"], ["all", "All past terms"],
-]));
-const fixture = {
-  1940: { polls: [
-    { firm: "Morgan", date: "1943-05-15", dlp: 8, imp_alp: 55 },
-    { firm: "Election", date: "1943-08-21", alp: 50 },
-  ], notes: { Morgan: "Month only" } },
-  2022: { polls: [{ firm: "Newspoll", date: "2022-06-01", sample: 1500, tpp_alp: 52, imp_alp: 53 }] },
-};
-const all = helpers.rdApHistoryRows(fixture, "all");
-assert.equal(all.length, 2, "election counts never become poll rows");
-assert.equal(all[0].termNote, "Month only", "the term's source note rides its row");
-assert.equal(helpers.rdApHistoryRows(fixture, "2022").length, 1, "a single term selects only its rows");
-const csv = helpers.rdApHistoryCsv(all);
-assert.equal(csv.length, 3);
-for (const label of ["Primary DLP", "Primary undecided", "Published 2PP ALP", "Implied 2PP ALP", "Source URL"])
-  assert(csv[0].includes(label), `historical CSV carries ${label}`);
-const emitted = helpers.rdApHistoryRows(cycleSource, "all");
-assert(emitted.length > 3000, "the full historical record reaches the adapter");
-assert(emitted.every((p) => p.firm !== "Election"));
+const emitted = Object.values(cycleSource).flatMap((src) => src.polls || []).filter((p) => p.firm !== "Election");
+assert(emitted.length > 3000, "the full historical record is on file");
 assert(emitted.filter((p) => p.sample != null).length > 1000, "metadata joins supply samples");
 assert(emitted.filter((p) => p.dateStart != null).length > 1000, "metadata joins supply fieldwork starts");
 assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null), "historic minor-party lanes survive");
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
-const legacyAesRows = helpers.rdAesHistoryRows(cycleSource, "all");
-assert.equal(legacyAesRows.length, 14, "the legacy historical adapter shares every 1987–2025 AES record once");
-assert.equal(legacyAesRows.filter((p) => p.iss?.batteries?.length).length, 13, "1990–2025 supplies legacy Issues rows, including selected 2025 election cycle");
-assert.equal(legacyAesRows.filter((p) => Object.keys(p.grp?.d || {}).length).length, 14, "1987–2025 supplies legacy Demographics rows");
-assert.equal(legacyAesRows.filter((p) => p.alp != null && p.imp_alp != null).length, 14, "every historical AES record also joins Primary and implied 2PP once");
-assert.equal(legacyAesRows.filter((p) => p.tppAlt || p.alpOnImp).length, 0, "no published or ALP–One Nation contest enters the legacy history");
-assert.equal(legacyAesRows.find((p) => p.period.year === 1987).grn, null, "1987 missing Greens stay null");
-assert.equal(legacyAesRows.find((p) => p.period.year === 1990).flowYear, 1990);
-assert.equal(legacyAesRows.find((p) => p.period.year === 2025).cycle, 2022, "2025 AES belongs in the selected 2025 federal election view, not only the next-election row");
-assert.equal(legacyAesRows.find((p) => p.period.year === 2025).studyKey, "aes|2025", "shared 2025 identity matches current and historical records");
-assert.equal(new Set(legacyAesRows.map((p) => p.key)).size, 14, "one legacy key per study, never a second facet row");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
 const suppliedNewspoll = emitted.find((p) => p.date === "2023-05-13" && p.firm === "Newspoll");
-const suppliedCsv = helpers.rdApHistoryCsv([suppliedNewspoll]);
-assert(suppliedCsv[1][suppliedCsv[0].indexOf("Source URL")].includes("36fdc118056b6b0ca8f4ea0006501752"), "the historical CSV uses the supplied publisher article, not the Poll Bludger fallback");
+assert(suppliedNewspoll.url.includes("36fdc118056b6b0ca8f4ea0006501752"), "the row carries the supplied publisher article, not the Poll Bludger fallback");
 
 // Reviewed 2005–2010 source admissions: both published 2PP constructions,
 // partial sex splits and a selected-seat row that is preserved outside the
@@ -398,9 +356,6 @@ assert.equal(undecidedFromPdfText("This week 6.5% (unchanged) of those surveyed 
 const latestMorgan = JSON.parse(fs.readFileSync(path.join(ROOT, "data/polls.json"), "utf8")).polls.find((p) => p.pollster === "Roy Morgan" && p.date === "2026-12-13");
 assert.equal(latestMorgan.undecided, 6.5, "the latest Roy Morgan row carries the PDF's undecided share");
 
-const rdAsset = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
-assert(rdAsset.includes('case "und":'), "the current table has an undecided sort key");
-assert(jsx.includes('th("Und", "und"'), "the current Und heading is clickable");
 assert(dawnPolls.includes("root:$('#cycle-pick'),summary:cyclePhrase"), "the term filter reads as a phrase in the dek, not a control-row pill");
 assert(dawnPolls.includes("current.textContent='next'"), "the menu names the current term next");
 assert(dawnPolls.includes("data-sort=\"${key}\""), "Dawn table headers sort on click");
@@ -426,106 +381,6 @@ try {
   page.setDefaultTimeout(45000);
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewport({ width: 1280, height: 850 });
-  await page.goto(`http://127.0.0.1:${port}/old/allpolls/`, { waitUntil: "networkidle0", timeout: 90000 });
-  await page.waitForSelector('select[aria-label="Election cycle"]');
-  assert.equal(await page.$eval('select[aria-label="Election cycle"]', (e) => e.value), "current");
-
-  await page.select('select[aria-label="Election cycle"]', "2022");
-  await page.waitForSelector(".rd-ap-hist-table tbody tr");
-  assert.match(await page.$eval(".rd-ap-hist-table caption", (e) => e.textContent), /2022–25/);
-  assert.equal(await page.$$eval(".rd-ap-tabs button", (bs) => bs.map((b) => b.textContent)).then((a) => a.includes("Direction")), false);
-  const headers = () => page.$$eval(".rd-ap-hist-table thead th", (hs) => hs.map((h) => h.textContent));
-  for (const h of ["Pollster", "Fieldwork", "Published", "Sample", "Coalition", "One Nation", "Labor", "Greens", "Others", "Undecided"])
-    assert((await headers()).some((x) => x.startsWith(h)), `${h} is a historical column`);
-
-  const numericRows = (name) => page.$$eval(".rd-ap-hist-table tbody tr:not(.rd-ap-hist-month):not(.rd-ap-hist-detail)", (rs) => rs.map((r) => {
-    const v = r.children[4].textContent.trim();
-    return v === "—" ? null : Number(v);
-  }));
-  await page.$$eval(".rd-ap-hist-table thead th button", (bs) => bs.find((b) => b.textContent.startsWith("Coalition")).click());
-  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table thead th:nth-child(5)").getAttribute("aria-sort") === "descending");
-  const coalition = await numericRows();
-  const knownCoalition = coalition.filter((v) => v != null);
-  assert(knownCoalition.length > 10 && knownCoalition.every((v, i, a) => i === 0 || a[i - 1] >= v), "Coalition sorts descending by its printed figure");
-  assert.equal(coalition.findIndex((v) => v == null) < 0 || coalition.every((v, i, a) => i <= coalition.findIndex((x) => x == null) || v == null), true, "missing figures sink");
-  await page.$$eval(".rd-ap-hist-table thead th button", (bs) => bs.find((b) => b.textContent.startsWith("Undecided")).click());
-  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("Undecided") && h.getAttribute("aria-sort") === "descending"));
-
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "2PP").click());
-  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("ALP 2PP")));
-  assert((await headers()).some((h) => h.startsWith("Coalition 2PP")));
-  assert.equal(await page.$("th[aria-sort]") != null, true);
-  const basis0 = await page.$eval(".rd-ap-hist-basis button", (e) => e.textContent);
-  await page.click(".rd-ap-hist-basis button");
-  assert.notEqual(await page.$eval(".rd-ap-hist-basis button", (e) => e.textContent), basis0, "the historical 2PP basis switch works");
-  await page.click(".rd-ap-hist-open");
-  await page.waitForSelector(".rd-ap-hist-detail");
-
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Primary").click());
-  for (const [term, firm] of [["2016", "YouGov Galaxy (exit)"], ["2019", "Dynata (exit)"]]) {
-    await page.select('select[aria-label="Election cycle"]', term);
-    await page.waitForFunction((name) => [...document.querySelectorAll(".rd-ap-hist-open")].some((b) => b.textContent === name), {}, firm);
-    await page.$$eval(".rd-ap-hist-open", (bs, name) => {
-      const b = bs.find((x) => x.textContent === name);
-      if (!b) throw new Error("missing historical exit poll: " + name);
-      b.click();
-    }, firm);
-    await page.waitForFunction((name) => {
-      const d = document.querySelector(".rd-ap-hist-detail");
-      return d && d.textContent.includes(name) && d.textContent.includes("Outside the aggregates.");
-    }, {}, firm);
-    const detail = await page.$eval(".rd-ap-hist-detail", (d) => d.textContent);
-    assert(detail.includes("exit polls measure voters leaving a booth"), `${firm} explains why it is excluded`);
-    assert.equal(await page.$(".rd-ap-hist-detail .rd-ldg-noagg") != null, true, `${firm} uses the existing no-aggregate notation`);
-    if (firm === "YouGov Galaxy (exit)") assert(detail.includes("Printed primary shares total 97"), "the display label keeps its primary-sum source note");
-  }
-  await page.select('select[aria-label="Election cycle"]', "2022");
-  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("2022–25"));
-  await page.$eval('input[aria-label="Search historical polls"]', (el) => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, "2023-05-13");
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  });
-  await page.waitForFunction(() => {
-    const rows = [...document.querySelectorAll(".rd-ap-hist-open")];
-    return rows.length === 1 && rows[0].textContent === "Newspoll";
-  }).catch(async (error) => {
-    const state = await page.evaluate(() => ({
-      cycle: document.querySelector('select[aria-label="Election cycle"]').value,
-      caption: document.querySelector(".rd-ap-hist-table caption").textContent,
-      q: document.querySelector('input[aria-label="Search historical polls"]').value,
-      count: document.querySelector(".rd-ap-count")?.textContent,
-      rows: [...document.querySelectorAll(".rd-ap-hist-open")].map((b) => b.textContent),
-    }));
-    throw new Error("Newspoll filter state: " + JSON.stringify(state), { cause: error });
-  });
-  await page.click(".rd-ap-hist-open");
-  await page.waitForSelector(".rd-ap-hist-detail");
-  assert.equal(await page.$eval(".rd-ap-hist-detail a", (a) => a.href), "https://www.theaustralian.com.au/nation/politics/deflated-voters-arent-buying-treasurers-spin-on-budget/news-story/36fdc118056b6b0ca8f4ea0006501752", "the 11–13 May 2023 Newspoll prefers its publisher's article over Poll Bludger");
-
-  await page.select('select[aria-label="Election cycle"]', "all");
-  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("All past electoral cycles"));
-  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("Undecided")));
-  const allHeaders = await headers();
-  assert(allHeaders.some((h) => h.startsWith("Democrats")) && allHeaders.some((h) => h.startsWith("DLP")), "all-history preserves the Democrats and DLP columns");
-  await page.select('select[aria-label="Election cycle"]', "1940");
-  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("1940–43"));
-  assert(await page.$eval(".rd-ap-hist-table tbody", (e) => !e.textContent.includes("Election count")));
-  await page.waitForFunction(() => location.search.includes("cy=1940"));
-  await page.reload({ waitUntil: "networkidle0" });
-  await page.waitForSelector(".rd-ap-hist-table caption");
-  assert.match(await page.$eval(".rd-ap-hist-table caption", (e) => e.textContent), /1940–43/);
-  for (const w of [320, 390, 561, 640, 900, 1440]) {
-    await page.setViewport({ width: w, height: 850 });
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no document overflow at ${w}px in historical mode`);
-  }
-  await page.setViewport({ width: 1280, height: 850 });
-  await page.select('select[aria-label="Election cycle"]', "current");
-  await page.waitForSelector(".rd-ap-table .rd-ap-hrow");
-  assert.equal(await page.$(".rd-ap-hist-table"), null, "returning to This term restores the live table");
-  assert.equal(await page.evaluate(() => new URLSearchParams(location.search).has("cy")), false);
-  await page.$$eval(".rd-ap-hrow button", (bs) => bs.find((b) => b.textContent.startsWith("Und")).click());
-  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hrow button")].some((b) => b.textContent.startsWith("Und") && b.getAttribute("aria-sort") === "descending"));
-
   await page.goto(`http://127.0.0.1:${port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
   await page.waitForSelector("#cycle-pick .fd-text");
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "next federal election", "the current term reads as the next federal election");
@@ -1269,7 +1124,7 @@ try {
   assert.equal(hashLanding.expanded, "true", "a direct poll link still opens the requested row");
   assert(hashLanding.visible && hashLanding.centreGap < 140, "a direct poll link overrides the saved refresh position");
   assert.deepEqual(errors, [], "no page errors during cycle switches, sorting, details or the refresh restore");
-  console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, inline term phrase on both layouts, and sortable figures on both sites`);
+  console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, inline term phrase on both layouts, and sortable figures`);
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

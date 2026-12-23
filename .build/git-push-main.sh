@@ -43,11 +43,9 @@
 # Generated paths a rebase may resolve blindly (rung 1), as gitattributes
 # lines. prediction/ is NOT here: refresh-prediction.mjs, not build.mjs,
 # writes it, so a conflict there takes rung 3 and the re-run regenerates it.
-# vic/index.html IS here: BUILD_JUR=vic build.mjs writes it and refresh_site
-# regenerates it on rung 2 like the rest.
 push_main_regen_attrs() {
   printf '%s merge=auspol-regen\n' index.html feed.xml sitemap.xml robots.txt \
-    old/index.html vic/index.html 'assets/**' '.build/newtracker/assets/**'
+    'assets/**' '.build/newtracker/assets/**'
 }
 
 # The wrapper that sourced this file, and its arguments, for rung 3. Only a
@@ -94,7 +92,7 @@ push_main() {
   log "push rejected; rebasing onto origin/main (generated files are rebuilt, not merged)"
   local f rebuild=false
   for f in "$@"; do
-    case "$f" in index.html|old/index.html|feed.xml|sitemap.xml|robots.txt|vic/index.html|assets|assets/*) rebuild=true ;; esac
+    case "$f" in index.html|feed.xml|sitemap.xml|robots.txt|assets|assets/*) rebuild=true ;; esac
   done
   # rung 1 — the attributes live in a scratch file inside .git, named by -c
   # for this one command, so no human merge ever inherits the blind driver
@@ -304,83 +302,31 @@ freshness_sync() {
 # instead of the same ten paths twice in each of eleven wrappers: when the
 # favicon PNG joined the build (2026-09-19) its three files had to be added
 # to all twenty-two copies by hand. stage_dataset also stages assets/ whole
-# (hashed fonts and cycle-source rename themselves), so a file under assets/
-# can't be left behind even if it's missing here. vic/index.html joined the
-# list when refresh_site began regenerating /vic/ too (2026-10-09); the
-# per-tab pages joined when the tabs became real pages (2026-10-10) — Vic's
-# allpolls/info pair too (it has no cycles page until a term closes).
+# (hashed files rename themselves), so a file under assets/ can't be left
+# behind even if it's missing here. The pages themselves are staged by
+# stage_dataset. old/ and vic/ are frozen (.build/docs/frozen-pages.md):
+# nothing writes them, so no commit carries them.
 # shellcheck disable=SC2034 # read by the wrappers that source this file
-# data/changelog.json joined when the Info-tab change log learned to append
-# itself on every federal refresh (2026-10-12): gen-data writes it under
-# AUSPOL_SITE_REFRESH, which only the two federal builds below set, so every
-# data commit has to carry it or the tree stays dirty for the next slot.
-# changelog/index.html joined the same day, when the change log became a
-# page of its own – and stays on the list after 2026-10-15, when the change
-# log moved out of Info into the ☰ menu as a tab page of the 5a block (the
-# 5c satellite console page is gone; a quiet refresh writes the same
-# bytes). flows-explained/index.html (the explainer as a main-build tab
-# page) and its preference-flows/ redirect stub joined 2026-10-15 too.
-# data/income-dist.json joined 2026-10-16 with the Who-votes Income tab's
-# standardised pooling: gen-data reads it every build, so a data commit
-# must carry it alongside the other generated files or a fresh clone's
-# build emits the roster without the income tab. ad-hocs/index.html joined
-# 2026-10-17 with the ☰ menu's Ad hocs catalogue page; hidden for part of
-# its first day (user call), it rejoined when the page was re-shown. On
-# 2026-10-18 the page became beyond-the-vote/index.html (curated and
-# renamed) and ad-hocs/index.html a hand-kept redirect stub, which stays on
-# the list like preference-flows/ (a quiet refresh writes the same bytes).
-# On 2026-10-21 the URL moved to public-opinion/index.html and
-# beyond-the-vote/index.html became a hand-kept redirect stub in its turn.
-# assets/tile-art*.svg joined 2026-10-25: the tide band's recolour is
-# computed at build time (build.mjs + tide-art.mjs, weekly vote-weighted
-# draw) and the federal build rewrites both files, so a refresh commit that
-# carried the rebuilt index.html but not them would split the two copies
-# of the art (main page inline, satellites via these files).
-# allpolls/retro/index.html joined 2026-11-08: the retro All polls page
-# (.build/retro/allpolls.mjs), which the federal build writes from the same
-# dataset, so every refresh rewrites it with the new poll's row.
-# retro/index.html and cycles/retro/index.html joined 2026-11-09: the retro
-# Now and Past cycles pages (.build/retro/now.mjs, cycles.mjs), read off the
-# modern pages this build writes, so every refresh rewrites them too.
-# info/retro/index.html joined the same day (.build/retro/info.mjs): Info's
-# entries quote the live interval and final-poll record, so it moves too.
-# Since 1 Dec 2026 the root index.html is the new site's front page (its other
-# pages are staged by stage_dataset), and the tracker as it was lives in old/.
-# The stubs at the addresses it left (allpolls/ and the rest) never move.
-# 404.html joined the generated root-site files with Dawn's not-found page.
-SITE_FILES=(index.html 404.html feed.xml sitemap.xml robots.txt vic/index.html
-  old/index.html old/cycles/index.html old/allpolls/index.html old/allpolls/retro/index.html old/info/index.html
-  old/retro/index.html old/cycles/retro/index.html old/info/retro/index.html
-  old/disagreement/index.html old/leans/index.html old/flows/index.html
-  old/flows-explained/index.html
-  old/public-opinion/index.html beyond-the-vote/index.html ad-hocs/index.html
-  vic/allpolls/index.html vic/info/index.html
-  vic/disagreement/index.html vic/leans/index.html vic/flows/index.html
-  old/changelog/index.html
+# - data/changelog.json: gen-data appends to it under AUSPOL_SITE_REFRESH,
+#   which only the two builds below set. A commit without it leaves the tree
+#   dirty for the next slot.
+# - data/income-dist.json: gen-data reads it, and a fresh clone's build has no
+#   income groups without it.
+# - assets/tile-art*.svg: coloured again each week from the primary vote.
+SITE_FILES=(index.html 404.html feed.xml sitemap.xml robots.txt
   data/changelog.json data/demographic-loss-rankings.json data/demographic-loss-rankings.md
   data/income-dist.json data/vote-history-model.json data/vote-history-weekly.json
   assets/auspol-card.png assets/auspol-card.json assets/auspol-latest.json
   assets/favicon.svg assets/favicon-192.png assets/favicon-192.json favicon.ico
   assets/tile-art.svg assets/tile-art-dark.svg)
-# vic/cycles/index.html joins the list only once it EXISTS: the vic build
-# (build.mjs's 5a block) emits the page as soon as the Vic data records a
-# past term, and the sitemap's VIC_TAB_IDS lists it from the same day — so a
-# refresh commit must carry it or the live sitemap links a 404. The path is
-# absent until then, and a plain member above would break every wrapper:
-# `git add` errors on a pathspec with no match. Wrappers cd to $REPO before
-# sourcing this file, so the -f test scopes exactly like SITE_FILES itself.
-if [[ -f vic/cycles/index.html ]]; then
-  SITE_FILES+=(vic/cycles/index.html)
-fi
 
 # ---------------------------------------------------------------------------
 # refresh_site — the shared validate-then-write half of every data wrapper:
-# build → gated share-card redraw → gated favicon redraw → restamp build →
-# vic build.
+# build → gated share-card redraw → gated favicon redraw → restamp build.
 #
 # Why the builds and renders interleave this way: render-card draws from the
-# BUILT page, so the build has to run first or the card previews yesterday's
-# figures and gets committed a wave stale (the pre-2026-09-07 render-then-
+# figures a build writes, so the build has to run first or the card previews
+# yesterday's and gets committed a wave stale (the pre-2026-09-07 render-then-
 # build order did exactly that — the stamp it committed was one wave behind
 # the data). And og:image is stamped with the card's date at build time, so
 # a redraw must be followed by a restamp build. render-card gates itself on
@@ -394,7 +340,7 @@ fi
 refresh_site() {
   # AUSPOL_SITE_REFRESH marks the two true federal refresh builds: gen-data
   # appends to data/changelog.json only under it (see §8d there) - never in
-  # the vic build, never in push_main's rebase rebuild, never in tests.
+  # push_main's rebase rebuild, never in tests.
   if ! AUSPOL_SITE_REFRESH=1 node .build/newtracker/build.mjs >> "$LOG" 2>&1; then
     log "FAIL build (pre-card)"; return 1
   fi
@@ -408,18 +354,6 @@ refresh_site() {
   fi
   if ! AUSPOL_SITE_REFRESH=1 node .build/newtracker/build.mjs >> "$LOG" 2>&1; then
     log "FAIL build (card restamp)"; return 1
-  fi
-  # /vic/ is this same build on Victorian data (BUILD_JUR=vic), and nothing
-  # else writes vic/index.html – regenerate it on every refresh or the page
-  # rots against the shared templates, assets and fonts. The worked failure
-  # is the 2026-10-09 site-check red train: a federal font-list change swept
-  # the italic-600 woff2 the five-day-old vic @font-face still pointed at,
-  # and site-check failed class 2 on all fifteen pushes that day. Warn-only,
-  # like the card and favicon renders: a vic break must never block a
-  # federal data commit – test-vic-build (npm test) is the red surface.
-  if ! BUILD_JUR=vic node .build/newtracker/build.mjs >> "$LOG" 2>&1; then
-    log "WARN vic build failed; vic/index.html left stale"
-    echo "::warning::vic build failed; vic/index.html left stale"
   fi
   # The last word before anything stages: every page's local asset refs must
   # resolve to tracked files. The 2026-10-28 seven-hour outage was a torn
@@ -464,12 +398,12 @@ stage_dataset() {
   # 1 Dec 2026): every federal build writes them (.build/dawn/build.mjs) from
   # the dawn-*.json gen-data rewrites, so a commit that missed them would
   # leave the tree dirty for the next launchd slot. Stage each page's folder
-  # whole, each hashed sidecar's adds and deletions, old/ and the
+  # whole, each hashed sidecar's adds and deletions and the
   # intermediates, each in its own add: a pathspec that matched nothing must
   # never cost the dataset above its staging.
   local p
   for p in $SITE_PAGE_DIRS 'hist.*.json' 'ghist.*.json' 'groups.*.json' 'issueshist.*.json' \
-           'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' old/ '.build/newtracker/assets/dawn-*.json'; do
+           'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' '.build/newtracker/assets/dawn-*.json'; do
     git add -A -- "$p" >> "$LOG" 2>&1 || true
   done
 }

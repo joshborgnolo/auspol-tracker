@@ -23,3 +23,10 @@ export function dataStepText() {
   if (!files.length) throw new Error("gen-data.mjs lists no topic files");
   return files.map((f) => fs.readFileSync(f, "utf8").replace(/^export (?=const|let|function|async|class)/gm, "")).join("\n");
 }
+
+// the figures the build wrote for the pages, as a browser loads them: AUSPOL, whole
+export function dataBundle() {
+  const dir = path.join(SHARED, "..", "newtracker", "assets"), win = {};
+  new Function("window", fs.readFileSync(path.join(dir, fs.readdirSync(dir).find((f) => /^9f09dca2-.*\.js$/.test(f))), "utf8"))(win);
+  return win.AUSPOL;
+}

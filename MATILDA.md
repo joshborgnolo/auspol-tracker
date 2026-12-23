@@ -1,113 +1,43 @@
 # auspol-tracker — repo orientation for Matilda
 
 `README.md` is the short map of the repo: folders, datasets and what writes
-each, and the commonest jobs. These are the long notes. Most of them, and most
-of `.matilda/skills/`, describe the previous design (now `/old/`, drawn by
-`.build/newtracker/`); the live site is `.build/dawn/`.
-
-Australian federal polling tracker PLUS its Victorian-jurisdiction sibling
-`/vic/`. Dawn (`.build/dawn/`) is the canonical root site; the React tracker
-under `/old/` is the legacy view. `index.html`, `404.html`, Dawn's generated
-page directories, `old/index.html` and its tab pages are GENERATED build
-artifacts — never hand-edit any of them.
+each, and the commonest jobs. These are the long notes. Much of what follows,
+and most of `.matilda/skills/`, was written for the previous design at `/old/`
+and the Victorian edition at `/vic/`. Both were frozen on 23 Dec 2026 and
+their code removed: see `.build/docs/frozen-pages.md`. A note that names
+`template.html`, an `rd-*.jsx` file, `rd.css`, `.build/retro/`, `vic-watch` or
+a hashed asset (`73de0c58`, `d1a1d215`, `a11e1559`, `08b413e7`) means that
+code. The live site is `.build/dawn/`.
 
 ## Layout
 
-- `.build/dawn/` — the required root-site renderer. `build.mjs` writes the
-  root `index.html`, its `PAGE_DESC` page family, and the `noindex` 404 page
-  (not in the sitemap or the old shell's `SHELL_PAGES`); `copy.mjs` writes the
-  data-derived heads; `.build/data-step/write-live.mjs` supplies its required assets. The
-  shared `site-card.json` supplies share-card metadata, so Dawn never scrapes
-  `/old/` to build its own head. A Dawn data or render failure stops the
-  normal federal build rather than retaining a stale primary site.
+- `.build/dawn/` — the site's renderer. `build.mjs` writes the root
+  `index.html`, its `PAGE_DESC` page family, and the `noindex` 404 page (not
+  in the sitemap or `SHELL_PAGES`); `copy.mjs` writes the data-derived heads;
+  `.build/data-step/write-live.mjs` supplies its required assets. The shared
+  `site-card.json` supplies share-card metadata. A data or render failure
+  stops the build rather than retaining a stale site. All of its pages are
+  GENERATED: never hand-edit one.
   Page design default: panels that snap, one screen each (see PRODUCT.md,
   Design Defaults).
-- `.build/newtracker/` — the shared data pipeline and legacy `/old/` renderer:
-  - `template.html` — legacy page shell (CSS, copy, `<!--STATIC_SUMMARY-->` /
-    `<!--SCRIPTS-->` markers)
-  - `gen-data.mjs` — runs the data pipeline shared by both federal renderers,
-    `.build/data-step/*.mjs`, one file a topic, in order. The aggregation
-    estimator is in `averages.mjs`. "gen-data §N" and line numbers in notes
-    written before 23 Dec 2026 mean the one file those were cut from
+- `.build/newtracker/` — the full build and the data pipeline:
+  - `gen-data.mjs` — runs `.build/data-step/*.mjs`, one file a topic, in
+    order. The aggregation estimator is in `averages.mjs`. "gen-data §N" and
+    line numbers in notes written before 23 Dec 2026 mean the one file those
+    were cut from
   - `build.mjs` — builder; rebuild with `node .build/newtracker/build.mjs`.
-    It generates the shared data, writes `/old/` and shared site outputs, then
-    requires the Dawn root build. Its `.transpile-cache/` (babel transform
-    cache, gitignored) is pruned at init by age (14d) AND by a 64 MiB byte cap
-    (LRU) — added 2026-10-15 after ~60MB/day churn took it to 307MB in five
-    days; steady state is the cap plus a single build's fresh writes
-    (test-transpile-cache-cap.mjs)
+    It checks the data, works out the figures, writes the shared site files
+    (header, favicon, share card, feed, sitemap), then runs the Dawn build
   - `validate.mjs` — validation: `node .build/newtracker/validate.mjs`
     (errors are repeated after the documented-exceptions block — CI keeps
     log tails, where ~270 exception lines had pushed ERRORS out of view)
   - `render-card.mjs` — og:share card redraw (needs `puppeteer-core` +
     `CHROME` env)
-- THE FOUR TAB PAGES — the legacy `/old/` view's tabs are real documents, not
-  just views: build.mjs "5a tab pages" block emits `old/cycles/index.html`,
-  `old/allpolls/index.html`, `old/info/index.html` beside `old/index.html`
-  (Now stays that view's root), each with its own title, meta description,
-  og:url, canonical and static `buildTabSummary` article plus
-  `window.AP_INITIAL_TAB` so the client opens straight into the named tab;
-  tab clicks are instant client-side swaps (no fetch). Client routing
-  lives in the 73de0c58 asset (TAB_BASE / tabToPath / pathToTab /
-  TAB_HASH aliases — old `/#cycles`-style hashes still land on the right
-  tab; `snapshot→now` too). Vic gets the same treatment (`vic/allpolls/`,
-  `vic/info/`); `vic/cycles/` only appears once the Vic data records an
-  election older than its baseline. Every history write carries
-  `+ window.location.search` (query params survive a tab swap) and goes
-  through the module-scope `urlWrite(verb, to)` try/catch helper: a path
-  change throws SecurityError under `file://`, and unwrapped it killed the
-  whole app render there. The URL is a nicety over the tab state — it
-  must never veto the state itself. Consequences: file:// probes can
-  assert landing state but NOT the post-navigation pathname (writes are
-  swallowed by design — gate URL assertions on served-vs-file like
-  dem-facet.mjs's SERVED flag); served probes' tiny http servers must map
-  `p.endsWith("/") → p += "index.html"`. Pinned by
-  `.build/test-tab-pages.mjs` (in npm test), incl. "zero bare
-  history.pushState/replaceState remain in the asset".
-- RESPONSIVE 561–640 HEAD BAND — the masthead's phone arrangement
-  (meta hidden, `.head-right` display:contents, theme toggle pinned)
-  starts at `@media (max-width: 640px)` in template.html, NOT the 560px
-  rung the rest of the phone design uses: the un-wrapped head-meta line's
-  min-content overflows the document from 561 to ~636px. Same era's
-  companion fix: `.rd-tpp-chart .rd-tabs` gets `flex-wrap: wrap` at
-  641–700px (rd.css), where the desktop range-tabs + both check boxes
-  were ~5px wider than the card. Sweep recipe: scrollWidth ≤ viewport at
-  561/570/590/600/620/636/640/641/660/700 across all four tab documents.
 - `data/polls.json` — canonical poll rows. The extractors write it; hand-edit
   only a poll no extractor can reach or a wrong figure, by the steps in
   `.build/docs/polls.md`, then run `node .build/newtracker/validate.mjs`
-- THE SECOND JURISDICTION — `/vic/` (wordmark "vicpol tracker", Victorian
-  state election 28 Nov 2026) is the SAME BUILD on Victorian data, not a
-  hand-rolled satellite: `BUILD_JUR=vic` (`npm run build:vic`) makes
-  `build.mjs`/`gen-data.mjs`/the rd-* views read
-  `.build/vic/to-main-schema.mjs`, the jurisdiction switchboard that maps
-  `data/vic-polls.json` onto the polls.json shape and carries what a
-  federal dataset differs in — baseline election (2022 VEC finals),
-  leader-eras by slot (Andrews→Allan→Carroll; Pesutto→Battin→Wilson;
-  Pickering), preference flows measured from the VEC's 87 district counts,
-  office/jurisdiction wording. `data/vic-polls.json` is hand-curated via
-  `.build/vic-watch.mjs` (watch/backfill module; nothing auto-commits poll
-  rows — the locked satellite design). The watchdog IS wired now
-  (2026-10-30): `vic-watch.yml` runs the cross-check (Wikipedia +
-  electiontracker.au witnesses) daily, files a ci-alert and goes red on a
-  missing wave, and runs the release-page/RM-feed discovery lane, pushing
-  its seen-state through push_main; it's email-only, not in agent-repair's
-  watch list, and retires after 28 Nov. Roy Morgan: since 2026-10-30 it
-  files plain "Roy Morgan" and JOINS the aggregates (user call: full
-  inclusion — all Vic RM waves are SMS, with no non-SMS series to
-  distinguish; was "Roy Morgan (SMS)"+noAgg before). `vic/index.html` is
-  a generated file — rule 1
-  covers it too — committed by SITE_FILES and regenerated by refresh_site
-  on every data refresh, warn-only like render-card, so a Vic break never
-  blocks a federal push (`.build/git-push-main.sh`). `npm test` ends with
-  `.build/test-vic-build.mjs`: builds to a scratch OUT and pins the
-  contract (own title/canonical/brand and no share-card or feed, shared
-  assets unpinned, VIC_ERAS names current, Roy Morgan in the
-  aggregates, pre-2026 One Nation folded into others, and NOTHING of the
-  federal page's files written). This replaced the standalone
-  `refresh-vic.mjs` page and the vic-polish supervised agent loop on
-  2026-10-05 (`af72596`); both were deleted and live in git history-only —
-  do not resurrect them (the vic-polish-loop skill records why).
+- `data/vic-polls.json` — the Victorian polls to the election of 28 Nov 2026,
+  which the seat models read through `.build/vic/to-main-schema.mjs`.
 - `.build/extract-*.mjs` + `.build/*-updater.sh` — pollster extractors and
   their scheduled pipelines. GitHub Actions runs them: `poll-agent.yml`
   (reusable) driven by fifteen caller workflows (eleven houses — Roy
@@ -597,19 +527,14 @@ relevant one before touching an area. Most load-bearing:
 
 ## Rules
 
-1. Never hand-edit the canonical Dawn root, the `/old/` view, or their
-   generated page directories — edit sources, rebuild, review the diff.
+1. Never hand-edit the Dawn root or its generated page directories — edit
+   sources, rebuild, review the diff. `old/` and `vic/` are frozen: leave them.
 2. Run `node .build/newtracker/validate.mjs` before committing data changes.
 3. Never weaken extractor guard checks.
 4. Pollster copy/methodology text often lives in 2–4 places that must move
    together — check the relevant skill before editing copy.
-5. The classic design (`?design=old`, the `rd === false` branches gated in
-   the `73de0c58` asset ~:2108) is ARCHIVED — frozen 2026-10-08, kept
-   reachable for comparison only. Make no copy, layout, or data-display
-   updates to it: changes land in the redesign paths alone, and the
-   rule-4 "move together" conventions never include the old design. (The
-   hashed assets still serve the redesign — archived is the `rd ===
-   false` branches, not those files.)
+5. The previous design is frozen and its code removed
+   (`.build/docs/frozen-pages.md`): make no copy, layout or data change to it.
 6. An LLM may LOCATE evidence but never supply a figure on the filing
    path: every number it touches is re-read from the cited text and
    verified deterministically before it can land (see LLM READERS);

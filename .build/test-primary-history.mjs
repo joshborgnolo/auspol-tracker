@@ -615,21 +615,13 @@ allViews.forEach((v) => {
   });
 });
 
-// ---- gen-data wiring + the template tokens ----------------------------------
+// ---- gen-data wiring ----------------------------------
 const gen = dataStepText();
 assert.ok(/const primaryHistory = \$\{/.test(gen), "gen-data emits primaryHistory into the data asset");
 assert.ok(/if \(primaryHistory && !JUR\)/.test(gen) && /primaryHistory\.stateElections = ste/.test(gen),
   "stateElections is gen-data's build-time derivation, federal-only like the flow history's (the Vic build's JUR path skips it)");
 assert.ok(/validatePrimaryHistory\(\)/.test(fs.readFileSync(
   path.join(ROOT, ".build", "newtracker", "validate.mjs"), "utf8")), "validate.mjs checks primaryHistory");
-const tmpl = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "template.html"), "utf8");
-["dem", "uap", "xnt", "jln", "dlp", "ind"].forEach((k) => {
-  const marks = tmpl.match(new RegExp(`--${k}:\\s`, "g")) || [];
-  assert.ok(marks.length >= 2, `template.html: --${k} token in light AND dark themes`);
-  const texts = tmpl.match(new RegExp(`--${k}-text:`, "g")) || [];
-  assert.ok(texts.length >= 2, `template.html: --${k}-text alias in light AND dark themes`);
-});
-
 // ---- what the chart is handed ----------------------------------------------
 const assetDir = path.join(ROOT, ".build", "newtracker", "assets");
 const bundle = fs.readdirSync(assetDir).find((f) => /^9f09dca2-.*\.js$/.test(f));
@@ -791,17 +783,5 @@ assert.equal(cellLc("wa", "onp", 2005), null, "wa LC 2005 onp: One Nation (WA)'s
 assert.equal(cellLc("wa", "onp", 2025), null, "wa LC 2025 onp folds (3.82%)");
 assert.equal(cellLc("wa", "alp", 2021), 60.34, "wa LC 2021 alp: the McGowan landslide");
 assert.equal(cellLc("wa", "lnp", 2013), 52.51, "wa LC 2013 lnp: Liberal + Nationals");
-
-// ---- the View flip's renderer wiring shipped in the served chunks ---------
-/* build.mjs externalises the app as hashed chunks under assets/js (inlined
-   before 059c2621); the wiring is asserted on the chunks the page actually
-   loads – the uuid-named rd-allpolls renderer carries both the flip label
-   and the component wiring */
-const jsChunksDir = path.join(ROOT, "assets", "js");
-const jsChunks = fs.readdirSync(jsChunksDir)
-  .filter((f) => f.endsWith(".js"))
-  .map((f) => fs.readFileSync(path.join(jsChunksDir, f), "utf8"));
-assert.ok(jsChunks.some((s) => s.includes("Primary votes") && s.includes("ExplainedPrimaryChart") && s.includes("primaryHistory")),
-  "the primary-history view wiring (flip label, ExplainedPrimaryChart) is built into a served js chunk");
 
 console.log("test-primary-history: all assertions passed");

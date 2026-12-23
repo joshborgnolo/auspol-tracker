@@ -82,16 +82,4 @@ assert.equal(leanHouse({ house: "ANUpoll", panel: "emss" }), "ANUpoll");
 assert.equal(leanHouse({ house: "ANUpoll", panel: "oru" }), "ANUpoll");
 assert.equal(isCore({ house: "ANUpoll", panel: "oru", fmt: FORMAT.ANUpoll }, "balance"), false, "ANUpoll never anchors the standard-question level");
 
-const { modernRunner, findAll, words } = await import("./retro/harvest.mjs");
-const runner = modernRunner({ root: process.cwd(), doc: "old/cycles/index.html" });
-const main = runner.mount("RdDirectionView", {});
-const note = findAll(main.tree, (n) => n.tag === "section" && n.props.className === "rd-dirq-house").find((n) => words(n).startsWith("ANUpoll"));
-assert.ok(note, "ANUpoll has its own source-linked wording note");
-assert.ok(words(note).includes("Very satisfied, satisfied, dissatisfied and very dissatisfied"));
-assert.ok(words(note).includes("two panel eras"));
-const chart = findAll(main.tree, (n) => n.tag === "$chart").find((n) => ["right", "wrong"].every((id) => (n.props.series || []).some((s) => s.id === id)));
-const latest = chart.props.scatter.filter((d) => d.meta.pollster === "ANUpoll" && d.meta.released === "2026-11-25");
-assert.deepEqual(latest.map((d) => [d.label, d.y]), [["Satisfied", 44], ["Dissatisfied", 56]]);
-assert.ok(latest.every((d) => d.meta.sample === 3574 && d.meta.unsure == null));
-assert.equal(latest[0].meta.dateLabel, "26 October – 25 November 2026");
-console.log("test-anupoll-direction: OK (29 chart readings, report append/idempotence, exact fieldwork, derived complement, panel eras, rendered dots and question notes)");
+console.log("test-anupoll-direction: OK (29 chart readings, report append/idempotence, exact fieldwork, derived complement, panel eras)");

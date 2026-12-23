@@ -19,7 +19,7 @@
    device's theme, as the era's did. One of the site's pages has a retro
    twin, the All polls page at /allpolls/retro/ (.build/retro/allpolls.mjs):
    the navbar opens it in place of the modern page, it shares this view's
-   chrome (.build/retro/chrome.css) and its Favorites list, and its links
+   chrome (.build/map/retro/chrome.css) and its Favorites list, and its links
    back here carry retro=1. */
 const RT_KEY = "auspol.map.retro", RT_FAV_KEY = "auspol.map.favs";
 // (a function, so code anywhere in the closure can ask before this part has run)
@@ -74,13 +74,13 @@ function rtHouseSVG() {
    Past cycles at /cycles/retro/ and the front page at /retro/, the navbar's
    Home, built by .build/retro/cycles.mjs and now.mjs; Info at /info/retro/,
    info.mjs), each linking back
-   here with retro=1 */
-const RT_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };
+   here with retro=1. Those four were frozen with the design they are drawn from on 23 Dec 2026 */
+const RT_TWIN = { "/": "/old/retro/", "/past-cycles/": "/old/cycles/retro/", "/polls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };
 // the site's pages, read off the shell's own tabs and More menu (so they never drift from it); the home page is the navbar's Home
 function rtPages() {
   const twin = (h) => RT_TWIN[h] || h;
   // (Now is the navbar's Home, so it leaves the list before its link turns into the twin's)
-  const tabs = $$(".sh-tabs-set a.sh-tab").filter((a) => a.getAttribute("href") !== "/old/").map((a) => ({ label: (a.querySelector(".sh-tab-long") || a).textContent.replace(/\s+/g, " ").trim(), href: twin(a.getAttribute("href")) }));
+  const tabs = $$(".sh-tabs-set a.sh-tab").filter((a) => a.getAttribute("href") !== "/").map((a) => ({ label: (a.querySelector(".sh-tab-long") || a).textContent.replace(/\s+/g, " ").trim(), href: twin(a.getAttribute("href")) }));
   const more = $$("#sh-menu a.sh-menu-item").filter((a) => !tabs.some((t) => t.href === twin(a.getAttribute("href")))).map((a) => ({ label: (a.querySelector(".sh-menu-t") || a).textContent.trim(), href: twin(a.getAttribute("href")), on: a.dataset.id === "map" }));
   return { tabs, more };
 }
@@ -121,7 +121,7 @@ function rtBuild() {
   if (meta) new MutationObserver(() => rtSync()).observe(meta, { childList: true, characterData: true, subtree: true });
   const mv = $(".mp-views");
   if (mv) new MutationObserver(() => rtSync()).observe(mv, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
-  // the next polls at the row's left, in the grey the tabs leave (.build/retro/next.client.js, appended after the app; at boot it finds the row itself)
+  // the next polls at the row's left, in the grey the tabs leave (.build/map/retro/next.client.js, appended after the app; at boot it finds the row itself)
   if (window.rtNextMount) window.rtNextMount(row);
   // the left panel's caption keeps its shade button through every story render
   const story = $("#story");
@@ -211,7 +211,7 @@ function rtMenuItems(k) {
     }
     case "help": return [
       { label: "How the map is built", act: () => { const n = $(".mp-notes"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); } },
-      { label: "Send feedback…", href: "/old/feedback/" },
+      { label: "Send feedback…", href: "/contact/" },
     ];
     case "more": return rtPages().more.map((p) => ({ label: p.label, href: p.href, check: p.on }));
     case "pages": { const { tabs, more } = rtPages(); return [...tabs.map((p) => ({ label: p.label, href: p.href })), { sep: true }, ...more.map((p) => ({ label: p.label, href: p.href, check: p.on }))]; }

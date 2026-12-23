@@ -18,7 +18,7 @@
      app-9-dawn.js     the same map on the Dawn page (/dawn/electoral-map/)
      page.css          the page's own styles (its palette is inline in the page)
      retro.css         the retro view's look (html.mp-retro), after page.css and
-                       the retro pages' shared chrome, .build/retro/chrome.css
+                       the retro pages' shared chrome, .build/map/retro/chrome.css
                        (navbar, banner, tab buttons, menus: the retro All polls
                        page wears the same file)
    This writes map/map.js (one closure, so nothing leaks to window but the
@@ -49,12 +49,12 @@ const part = (f) => fs.readFileSync(path.join(HERE, "app", f), "utf8");
 const app = ["app-1-base.js", "app-2-map.js", "app-2b-draw.js", "app-2c-chart.js", "app-2d-near.js", "app-3-chamber.js", "app-3b-senate.js", "app-3c-sa.js", "app-4-story.js", "app-5-list.js", "app-6-ui.js", "app-7-full.js", "app-8-retro.js", "app-9-dawn.js"].map(part).join("\n");
 // each data file's hash goes into the script, so it fetches the data it shipped with (data-stamp.mjs)
 // and each election's eyebrow facts, so the eyebrow's floor reads every year's real line (data-stamp.mjs)
-// the retro pages' shared drop-downs ride after the app (.build/retro/select.client.js: the era's combo box in the retro view)
-const retroSelect = fs.readFileSync(path.join(HERE, "..", "retro", "select.client.js"), "utf8");
-// and the next polls in the retro tab row (.build/retro/next.client.js: here it copies the shell's own countdown)
-const retroNext = fs.readFileSync(path.join(HERE, "..", "retro", "next.client.js"), "utf8");
+// the retro pages' shared drop-downs ride after the app (.build/map/retro/select.client.js: the era's combo box in the retro view)
+const retroSelect = fs.readFileSync(path.join(HERE, "retro", "select.client.js"), "utf8");
+// and the next polls in the retro tab row (.build/map/retro/next.client.js: here it copies the shell's own countdown)
+const retroNext = fs.readFileSync(path.join(HERE, "retro", "next.client.js"), "utf8");
 const js = stampMeta(stampData(`/* the Electoral map – assembled from .build/map/app by .build/map/assemble.mjs; edit the parts, not this file */\n(() => {\n${app}\n})();\n${retroSelect}\n${retroNext}`, dataStamps(ROOT)), metaFacts(ROOT));
-const css = part("page.css") + "\n" + fs.readFileSync(path.join(HERE, "..", "retro", "chrome.css"), "utf8") + "\n" + part("retro.css");
+const css = part("page.css") + "\n" + fs.readFileSync(path.join(HERE, "retro", "chrome.css"), "utf8") + "\n" + part("retro.css");
 const write = (rel, body) => {
   const p = path.join(ROOT, rel);
   if (fs.existsSync(p) && fs.readFileSync(p, "utf8") === body) return console.log(rel, "unchanged");

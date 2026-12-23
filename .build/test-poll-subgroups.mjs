@@ -40,53 +40,6 @@ function checkTables(tables, renderer) {
 
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
-  const legacy = await browser.newPage();
-  const legacyErrors = [];
-  legacy.on("pageerror", (e) => legacyErrors.push(String(e)));
-  await legacy.setViewport({ width: 1440, height: 1000 });
-  await legacy.goto(`${base}/old/allpolls/`, { waitUntil: "networkidle0", timeout: 90000 });
-  await legacy.waitForSelector(".rd-ap-table", { timeout: 30000 });
-  await legacy.evaluate(() => window.AP.openPoll("RedBridge/Accent|2025-11-26", "demographics", "the subgroup test"));
-  await legacy.waitForSelector(".rd-ap-open .rd-apd-sg", { timeout: 10000 });
-  const readLegacy = () => legacy.evaluate(() => {
-    const section = document.querySelector(".rd-ap-open .rd-apd-sg");
-    if (!section) return null;
-    const tables = [...section.querySelectorAll(".rd-apd-on25-set table")].map((table) => {
-      const headers = [...table.querySelectorAll("thead th")].slice(1).map((n) => n.textContent.trim());
-      const rows = [];
-      let cohort = "";
-      for (const tr of table.querySelectorAll("tbody tr")) {
-        if (tr.classList.contains("rd-apd-on25-loc")) { cohort = tr.textContent.trim(); continue; }
-        const label = tr.querySelector("th[scope=row]")?.textContent.trim();
-        if (!label) continue;
-        const cells = [...tr.querySelectorAll("td")].map((n) => n.textContent.trim());
-        rows.push({ cohort, label, values: Object.fromEntries(headers.map((h, i) => [h, cells[i]])) });
-      }
-      return { title: table.querySelector("caption").textContent.trim(), rows };
-    });
-    const text = section.parentElement.textContent;
-    return { tables, order: [text.indexOf("The vote by group"), text.indexOf("The vote by subgroup")] };
-  });
-  const legacyReading = await readLegacy();
-  checkTables(legacyReading.tables, "legacy");
-  assert.ok(legacyReading.order[0] >= 0 && legacyReading.order[0] < legacyReading.order[1], "legacy: subgroup follows the pre-existing group block");
-  assert.ok(await overflow(legacy), "legacy: desktop ledger adds no document-level horizontal overflow");
-  for (const width of [390, 320]) {
-    await legacy.setViewport({ width, height: 900 });
-    await settle(250);
-    assert.ok(await readLegacy(), `legacy: subgroup remains available at ${width}px`);
-    assert.ok(await overflow(legacy), `legacy: no document-level horizontal overflow at ${width}px`);
-  }
-  await legacy.setViewport({ width: 1440, height: 1000 });
-  await legacy.evaluate(() => {
-    const p = window.AUSPOL.individualPolls.find((q) => q.grp && q.grp.d && !q.grp.sg);
-    window.AP.openPoll(p.pollster + "|" + p.released, "demographics", "the subgroup test");
-  });
-  await settle(700);
-  assert.equal(await legacy.$(".rd-ap-open .rd-apd-sg"), null, "legacy: polls without joint cuts do not gain the subsection");
-  assert.deepEqual(legacyErrors, [], "legacy: no page errors");
-  await legacy.close();
-
   const dawn = await browser.newPage();
   const dawnErrors = [];
   dawn.on("pageerror", (e) => dawnErrors.push(String(e)));

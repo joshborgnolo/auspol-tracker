@@ -1,54 +1,15 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const Babel = createRequire(import.meta.url)("./newtracker/vendor/babel-standalone.js");
-let source = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-polls.jsx"), "utf8");
-const seatBody = source.split("  const seatLine = (e) => {")[1].split("  /* the Next column:")[0];
-source += "\n;window.__rdPollRow = rdPollRow;";
-const ctx = vm.createContext({
-  console,
-  React: { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) },
-  inkOf: (x) => x,
-  plParties: [["alp", "ALP"], ["lnp", "L/NP"], ["grn", "GRN"], ["onp", "ON"], ["oth", "OTH"]],
-  window: { AUSPOL: { monthName: () => "Dec" } },
-});
-ctx.rdLgPrims = () => ctx.plParties.map(([id, lab]) => ({ id, lab }));
-ctx.RD_AP_PRIM_META = {};
-const component = sourceOfSeat => sourceOfSeat.split("function RdMRPSeatChart({ seats, heading })")[1].split("\nfunction rdLgLines(")[0];
-const componentSource = component(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-allpolls.jsx"), "utf8"));
-vm.runInContext(Babel.transform("function RdMRPSeatChart({ seats, heading })" + componentSource + "\nglobalThis.RdMRPSeatChart=RdMRPSeatChart;", { presets: ["react"] }).code, ctx);
-vm.runInContext(Babel.transform(source, { presets: ["react"] }).code, ctx);
-vm.runInContext(Babel.transform("window.__rdSeatLine = function(e) {" + seatBody, { presets: ["react"] }).code, ctx);
 const dataFile = fs.readdirSync(path.join(ROOT, ".build/newtracker/assets")).find((f) => /^9f09dca2-.*\.js$/.test(f));
 const w = {};
 new Function("window", fs.readFileSync(path.join(ROOT, ".build/newtracker/assets", dataFile), "utf8"))(w);
 const rows = w.AUSPOL.individualPolls.filter((p) => / \(MRP\)$/.test(p.pollster) && p.seats);
 assert.ok(rows.length > 2, "several houses' MRPs are covered");
-const text = (node) => {
-  if (node == null || typeof node === "boolean") return "";
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(text).join(" ");
-  return text(node.props?.children);
-};
-for (const p of rows) {
-  const row = ctx.window.__rdPollRow(p);
-  assert.deepEqual(row.seats, p.seats, `${p.pollster}: rdPollRow forwards the projection`);
-  const display = ctx.window.__rdSeatLine({ poll: row });
-  assert.equal(display.props.children?.[0]?.props?.className, "rd-mrp-chart", `${p.pollster}: takes the shared composition-chart branch`);
-  const out = text(display);
-  assert.ok(out.includes("Seats"), `${p.pollster}: the Latest seats heading remains`);
-  for (const [id, s] of Object.entries(p.seats.p)) {
-    const val = s.est != null ? s.est : s.lo + "–" + s.hi;
-    assert.ok(out.includes(String(val)), `${p.pollster}: ${id} seat figure is visible`);
-  }
-}
-assert.equal(ctx.window.__rdSeatLine({ poll: { pollster: "Essential", seats: undefined } }), null,
-  "ordinary polls get no seat line");
 const dawnTemplate = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 assert.ok(dawnTemplate.includes(".poll-col{width:17%}"), "the pollster column has the requested laptop width");
 assert.ok(dawnTemplate.includes("class=\"seat-proj\"") && dawnTemplate.includes("<strong>Seats:"), "the projection renders prominently");
@@ -66,4 +27,6 @@ for (const p of dawnPolls.filter((p) => / \(MRP\)$/.test(p.h))) {
     if (s.lo != null && s.hi != null) assert.ok(out.includes(`(${s.lo}–${s.hi})`), `${p.h}: /polls/ keeps the range for ${id}`);
   }
 }
-console.log(`PASS: Latest polls carries and renders all ${rows.length} MRP seat projections; /polls/ carries the same rows and wider pollster column`);
+const nov2025 = dawnPolls.find((p) => p.h === "DemosAU (MRP)" && p.d === "2025-11-11");
+assert.equal(Object.values(nov2025.seats.p).reduce((sum, p) => sum + p.est, 0), 150, "November 2025's projection seats all 150, Others included");
+console.log(`PASS: /polls/ carries all ${rows.length} MRP seat projections and the wider pollster column`);

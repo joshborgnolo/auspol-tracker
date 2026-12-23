@@ -1,4 +1,4 @@
-/* write-old.mjs: Writes the data the previous design reads, and the change log. */
+/* write-bundle.mjs: Writes the figures as one script (window.AUSPOL, assets/9f09dca2-….js), which the later steps, the live build and the tests read, and the change log. */
 import { writeAtomic } from "../atomic-write.mjs";
 import { FLOW_3CNR, FLOW_LEF, FLOW_ERAS, FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
 import { steady } from "../steady-json.mjs";

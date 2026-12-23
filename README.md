@@ -1,7 +1,7 @@
 # auspol tracker
 
 Every published Australian federal voting-intention poll in one place, at
-[auspoltracker.com](https://auspoltracker.com/). The Victorian edition is at `/vic/`.
+[auspoltracker.com](https://auspoltracker.com/).
 Plain static files on GitHub Pages: no server, and nothing to install to build it.
 
 ## The five commonest jobs
@@ -10,7 +10,7 @@ Plain static files on GitHub Pages: no server, and nothing to install to build i
 |---|---|
 | Add or fix a poll | The updaters normally write `data/polls.json`. Edit it by hand only for a poll no updater can reach or a figure that is wrong, following [polls.md](.build/docs/polls.md), then rebuild |
 | Change a live page's look or words | Edit `.build/dawn/`, then `node .build/dawn/build.mjs` (seconds; uses the data from the last full build) |
-| Rebuild everything | `node .build/newtracker/build.mjs` (about 3 minutes: checks the data, works out the averages, writes the live site and `/old/`), then `npm run build:vic` if `/vic/` is affected |
+| Rebuild everything | `node .build/newtracker/build.mjs` (about 3 minutes: checks the data, works out the averages, writes the live site) |
 | Test | `npm test` runs every test and lists what failed at the end. `npm test -- issues map` runs just those areas, and any test with either word in its name; `.build/tests.txt` lists the areas. Browser tests need `puppeteer-core` and Chrome, so on a machine without them run the `tests` workflow on your branch |
 | Publish | Push to `main`. `pages-deploy.yml` publishes it, leaving out evidence files nothing links to (`.build/stage-site.mjs`) |
 
@@ -21,9 +21,10 @@ Never edit a page the build writes: the next build replaces it.
 | Folder | What it is |
 |---|---|
 | `.build/dawn/` | The live site's pages: `index.html`, `404.html`, `polls/`, `next/`, `leadership-ratings/`, `mood/`, `public-opinion/`, `issues/`, `demographics/`, `vote-switching/`, `past-cycles/`, `poll-disagreement/`, `polls-vs-results/`, `decidedness/`, `preference-flows/`, `economy/`, `electoral-map/`, `aes-trends/`, `downloads/`, `contact/`, `changelog/` |
-| `.build/data-step/` | The figures both designs use, one file a topic: averages, leaders, direction, groups, issues, past terms and so on. `.build/newtracker/gen-data.mjs` runs them in order and says what each one does |
-| `.build/shared/` | What both designs draw from: question wording, past events, the menu's lines, and the scripts that work figures out in the page |
-| `.build/newtracker/` | The full build, the data check (`validate.mjs`), the statistical models, and the previous design at `old/` and `vic/` |
+| `.build/data-step/` | The site's figures, one file a topic: averages, leaders, direction, groups, issues, past terms and so on. `.build/newtracker/gen-data.mjs` runs them in order and says what each one does |
+| `.build/shared/` | What more than one page draws from: question wording, past events, the outlying pages' header, and the scripts that work figures out in the page |
+| `.build/newtracker/` | The full build, the data check (`validate.mjs`), the statistical models and the share card |
+| `old/`, `vic/` | The previous design and the Victorian edition, frozen on 23 December 2026. Nothing rebuilds them: [frozen-pages.md](.build/docs/frozen-pages.md) says what went and how to bring it back |
 | `.build/map/`, `.build/model/`, `.build/model2/` | The electoral map (`map/`) and the two election models (`model/`, `model2/`) |
 | `.build/*-updater.sh` | One updater per pollster: fetch, check, rebuild, push. Run by `.github/workflows/` and by the Mac (`.build/launchd/`) |
 | `.build/extract-*.mjs` | What each updater reads a pollster's release with |
@@ -42,7 +43,7 @@ Never edit a page the build writes: the next build replaces it.
 | Data | File in `data/` | Written by |
 |---|---|---|
 | Polls, leader ratings, direction | `polls.json` (fields: `polls.schema.json`) | the pollster updaters; by hand as above |
-| Victorian polls | `vic-polls.json` | by hand, prompted by `.build/vic-watch.mjs` |
+| Victorian polls | `vic-polls.json` | by hand; final since the November 2026 election |
 | Who published each pollster, and where to read it | `data/pollster-sources.csv` | by hand |
 | Vote by group | `demographics.json` | `.build/demographics.mjs` |
 | Issues | `issues.json`, `<pollster>-issues.json` | `.build/issues.mjs`; each pollster's extractor |
@@ -58,5 +59,6 @@ Never edit a page the build writes: the next build replaces it.
 - [polls.md](.build/docs/polls.md): adding a poll, and each pollster's conventions
 - [archives.md](.build/docs/archives.md): the archive pages and old polls
 - [build-notes.md](.build/docs/build-notes.md): page weight, share card, fonts and method
+- [frozen-pages.md](.build/docs/frozen-pages.md): `/old/` and `/vic/`
 - [MATILDA.md](MATILDA.md): long working notes for coding agents, mostly on the previous design
 - [PRODUCT.md](PRODUCT.md): who the site is for and what it promises

@@ -1,10 +1,9 @@
-/* The browser's copy of the primary model's filter and smoother: the Primary
-   tab's pollster menu (pv-agg.js) re-runs the model on the ticked houses at
-   the build's settings. Generated from primary-model.mjs – the named
+/* The browser's copy of the primary model's filter and smoother: the front
+   page's pollster menu re-runs the model on the ticked houses at the build's
+   settings. Generated from primary-model.mjs – the named
    top-level declarations, "export" dropped, in one IIFE that sets
    window.AP.pmEngine – so the two can't drift. build.mjs writes
-   assets/pm-engine.js from it and ships it in the pv-agg module;
-   test-pv-recompute.mjs checks the committed file is current. */
+   assets/pm-engine.js from it, and the Dawn build ships that. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

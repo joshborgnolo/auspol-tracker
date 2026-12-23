@@ -246,16 +246,6 @@ CLASS_IDS.forEach((k) => BUCKETS.forEach((b) => data.classes[k][b].forEach((v, y
    the small-base caveat, computed from the record's own thinnest base */
 const thin = data.classes.inner.votes.onp[6];
 assert.equal(thin[0] + thin[1], 1508, "the 1,508-ballot inner-metro 2013 One Nation classic base");
-/* the One Nation caveats are composed from the record shown (2026-10-25:
-   the static sentence named the wrong end of the SEIFA ladder) */
-{
-  const jsxSrc = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "rd-allpolls.jsx"), "utf8");
-  assert.ok(jsxSrc.includes("const onpGapYears = S.fedClass ? YEARS.filter((y, i) => y >= 1998 && (S.onp || [])[i] == null) : [];")
-      && jsxSrc.includes("+ onpGapNote + thinNote")
-      && !jsxSrc.includes("stood in hardly any of the most-disadvantaged seats"),
-    "the class captions read One Nation's gaps and thinnest base off the record");
-}
-
 // ---- the 1996–2001 columns recombine to flow-lef.json's own national votes --
 /* the four classes' counted ballots must sum to exactly the national classic
    totals the chart's national line draws: FLOW_HISTORY ships FLOW_LEF's own
@@ -962,9 +952,7 @@ assert.equal(census.filter(([, , ks]) => ks.length === 1).length, 26, "26 single
 // ---- the Grayndler 2022 tppdiv oracle ---------------------------------------
 assert.deepEqual(tppdivTotals(2022).get("Grayndler").map(Math.round), [20002, 74571], "Grayndler 2022: ALP 74,571 v Coalition 20,002 in the TPP-by-division table");
 
-// ---- the view reaches the elections menu ------------------------------------
-const jsx = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "rd-allpolls.jsx"), "utf8");
-assert.ok(/"fedcl:" \+ k/.test(jsx), "the elections menu emits the fedcl:<class> options");
+// ---- the classes' names
 assert.deepEqual(Object.values(CLASS_SHORTS).sort(), ["inner metro", "outer metro", "provincial", "rural"].sort(),
   'the four "Federal, …" class faces');
 

@@ -197,38 +197,14 @@ assert.ok(B.grn.model <= 1.5, `the Greens estimate stays within 1.5 points of th
 assert.ok(B.nsw && B.nsw.exh != null && B.nsw.exh > 0 && B.nsw.exh <= 5, `NSW exhausted shares within 5 points (${B.nsw && B.nsw.exh})`);
 assert.ok(B.qld != null && B.qld <= 2, `Queensland's counted flows within 2 points (${B.qld})`);
 
-// ---- the renderer and the Info entry ---------------------------------------
-const ap = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "rd-allpolls.jsx"), "utf8");
-assert.ok(ap.includes("\"Estimated from \" + S.srcAs"), "a state's caption calls it an estimate");
-// a state is captioned "Counted" only in the branch the counted flag guards (NSW)
-assert.ok(ap.includes("const cnt = !!S.counted;") && ap.includes("? \"Counted from \" + S.srcAs"),
-  "only a counted state is captioned as counted");
-assert.equal(ap.split("\"Counted from \" + S.srcAs").length, 2, "one counted caption, in the cnt branch");
-assert.ok(ap.includes("<RdFoot how={{ term: \"flow-history\""), "the chart's How it's built opens its Info entry");
-const info = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
-assert.ok(info.includes("{ id: \"flow-history\", term: \"Counted and estimated flows\""), "the Info entry exists");
-
-// ---- SA 2026's Labor v One Nation row in the explainer is the estimator's ----
+// ---- SA 2026's Labor v One Nation finals ----
 const C = bt.contests && bt.contests["sa-2026-alp-onp"];
 assert.ok(C && C.seats === 25, "SA 2026's 25 Labor v One Nation finals are estimated");
-const art = fs.readFileSync(path.join(ROOT, ".build", "newtracker", "explained-article.html"), "utf8");
-const want = `this site&rsquo;s estimate, ${C.seats} seats, with its 90% error)</td><td>${C.model.lib.toFixed(1)} &plusmn;${C.err90.lib.toFixed(1)}</td><td>${C.model.grn.toFixed(1)} &plusmn;${C.err90.grn.toFixed(1)}</td><td>${C.model.oth.toFixed(1)} &plusmn;${C.err90.oth.toFixed(1)}</td>`;
-assert.ok(art.includes(want), `the explainer's SA 2026 row quotes the estimator, with its 90% errors (${want})`);
-assert.ok(art.includes(`the site&rsquo;s figure for them: ${C.model.ind.toFixed(1)}`), "the independents-only comparison with Bonham quotes the estimator");
-// the prose's "differ by up to X, inside the range" is the estimator's
-const gap = Math.max(Math.abs(C.model.lib - 33.9), Math.abs(C.model.grn - 84.8), Math.abs(C.model.ind - 55.9));
-const inside = Math.abs(C.model.lib - 33.9) <= C.err90.lib && Math.abs(C.model.grn - 84.8) <= C.err90.grn && Math.abs(C.model.ind - 55.9) <= C.err90.oth;
-assert.ok(art.includes(`The two differ by up to ${gap.toFixed(1)} points, ${inside ? "inside" : "outside"} the site&rsquo;s range`), "the SA comparison sentence matches the numbers");
 // the SA bars' sources: the 25-seat contest calibration and the Coalition-cell check
 assert.deepEqual([...bt.settings.contest_n], [C.seats], "the contest calibration runs at the contest's own seat count");
 assert.equal(Object.keys(bt.noncoal_check).length, 10, "the Coalition cell is checked on the ten counted federal elections");
 const libMiss = Math.max(...Object.values(bt.noncoal_check).filter((d) => d.coal).map((d) => Math.abs(d.coal.model - d.coal.counted)));
 assert.ok(Math.abs(C.err90.lib - libMiss) < 0.006, "the Liberal bar is the check's largest miss");
-assert.ok(art.includes(`at ${C.model.minor.toFixed(1)}%, below independents`), "the minor-party figure in the prose is the estimator's");
-const dl = C.model.lib - 33.9;
-assert.ok(art.includes("The site puts Liberal voters " + (Math.abs(dl) < 0.3 ? "about where Bonham does" : dl > 0 ? "a little more Labor&rsquo;s way than Bonham does" : "a little less Labor&rsquo;s way than Bonham does")),
-  "the Liberal comparison with Bonham follows the estimate");
-
 // FH.nsw's drawn figures equal the all-seats store's, 2007 included
 {
   const all = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "state-flows-nsw-allseats.json"), "utf8"));

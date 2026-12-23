@@ -240,9 +240,6 @@ for (const c of A.cycles) {
     }
   }
   assert.ok(rows > 3000 && und > 50 && dem > 50 && dlp > 50, `the past rows carry their lanes (${rows} rows, ${und} undecided, ${dem} Democrats, ${dlp} DLP)`);
-  const tabs = read(path.join(".build", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"));
-  assert.ok(tabs.includes('"primary_dlp", "primary_dem", "primary_undecided", "primary_note",'), "the source-polls header ends with the four base columns");
-  assert.ok(tabs.includes("p.dlp ?? null, p.dem ?? null, p.und ?? null, pastNote(p, src),"), "each past voting-intention row fills them");
 }
 
 // ---- Newspoll's publisher overview rides beside every wave's report --------------------
@@ -287,11 +284,6 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
     assert.deepEqual([three?.alb, three?.taylor, three?.hanson], w.threeWay, `${label} ${w.date} keeps the distinct three-way result`);
   }
 }
-{
-  const src = read(path.join(".build", "newtracker", "assets", "rd-allpolls.jsx"));
-  assert.ok(src.includes("if (s.label) return s.label;"), "the expanded leadership table honours the 2PMP label");
-}
-
 // ---- DemosAU's interactive releases name their running data series ---------------------
 for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", A.pollsterTable]]) {
   const oct = rows.find((p) => p.pollster === "DemosAU" && p.released === "2026-10-26");

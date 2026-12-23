@@ -8,7 +8,6 @@ import puppeteer from "puppeteer-core";
 import { buildAesArchiveRow } from "./newtracker/aes-archive-row.mjs";
 import { adaptIssueSources } from "./newtracker/issue-source-waves.mjs";
 import { impliedAlp2pp, impliedLefAlp2pp, FLOW_LEF } from "./newtracker/flows.mjs";
-import { facetRules } from "./retro/allpolls.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
@@ -169,11 +168,6 @@ assert.equal(shared[0].tppAlt, undefined);
 assert.equal(shared[0].alpOnImp, undefined);
 assert.deepEqual(shared[0].iss, row.iss);
 assert.deepEqual(shared[0].grp, row.grp);
-const rules = facetRules(A.demoGroups);
-for (const split of ["age", "gender", "education", "home"]) assert.ok(rules.demPairOf(shared[0], split), `AES has a valid ${split} pair`);
-assert.ok(rules.demPairOf(shared[0], "country", "working"));
-assert.ok(A.issuesOnlyPolls.filter((p) => p.pollster !== "AES").every((p) => !rules.demPairOf(p, "age") && !rules.demPairOf(p, "gender") && !rules.demPairOf(p, "education") && !rules.demPairOf(p, "home") && !rules.demPairOf(p, "country", "working")));
-assert.deepEqual(rules.issOwnOf(shared[0], "economy"), row.iss.own.economy);
 const cycleSource = readJson(".build/newtracker/assets/cycle-source.json");
 const historyRows = Object.entries(cycleSource).flatMap(([term, src]) => (src.issues || []).filter((p) => p.family === "aes").map((p) => ({ term: Number(term), ...p })));
 assert.equal(historyRows.length, 14, "every AES native wave appears in its studied election cycle, 1987–2022 plus demographic-only 1987");
@@ -307,20 +301,6 @@ const dawnCycle = async (term, facet) => {
     const rows = [...document.querySelectorAll("tr.poll")];
     return rows.length > 0 && (!year || (rows.length === 1 && rows[0].textContent.includes(`${year} post-election study`)));
   }, {}, wanted);
-};
-const legacyCycle = async (term, facet) => {
-  const filter = ["Primary", "2PP"].includes(facet) ? "&q=aes" : "";
-  await page.goto(`http://127.0.0.1:${port}/old/?cy=${term}${filter}#allpolls`, { waitUntil: "networkidle0" });
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length > 0);
-  await page.$$eval(".rd-ap-tabs button", (bs, wanted) => bs.find((b) => b.textContent === wanted).click(), facet);
-  if (filter) await page.$eval(".rd-ap-search input", (input) => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "aes");
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-  });
-  await page.waitForFunction((wanted) => {
-    const rows = [...document.querySelectorAll(".rd-ap-hist-open")];
-    return rows.length > 0 && (["Primary", "2PP"].includes(wanted) ? rows.some((r) => r.textContent === "AES") : rows.every((r) => r.textContent === "AES"));
-  }, {}, facet);
 };
 try {
   await page.setViewport({ width: 1280, height: 900 });
@@ -463,139 +443,8 @@ try {
     await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 0 && document.querySelector("#list .empty"));
   }
 
-  await go("/old/?f=i&q=aes#allpolls", ".rd-ap-row");
-  const legacyIssue = await openAndRead(".rd-ap-row");
-  assert.match(legacyIssue, /The published issue batteries/);
-  assert.match(legacyIssue, /Most important economic election issues/);
-  assert.match(legacyIssue, /Preferred party policy on health/);
-  assert.match(legacyIssue, /Importance of management of the economy in vote decision/);
-  assert.match(legacyIssue, /35.7/);
-  assert.match(legacyIssue, /49.5/);
-  assert.match(legacyIssue, /2025 post-election study/);
-  assert.match(legacyIssue, /response-base n or effective sample/);
-  for (const width of [1440, 390]) {
-    await page.setViewport({ width, height: 900 });
-    await go("/old/?f=i&q=aes#allpolls", width < 640 ? ".rd-ap-card" : ".rd-ap-row");
-    await openAndRead(width < 640 ? ".rd-ap-card" : ".rd-ap-row");
-    const layout = await page.$eval(".rd-ap-open .rd-ldg", (ledger) => {
-      const native = ledger.querySelector(".rd-apd-aes");
-      const firstRow = native.querySelector(".rd-apd-nat .rd-apd-isr:not(.rd-apd-demh)");
-      const cells = [...firstRow.children].map((cell) => cell.getBoundingClientRect().top);
-      return {
-        wide: ledger.classList.contains("wide"),
-        outer: native.clientWidth,
-        scroll: native.scrollWidth,
-        rawTables: native.querySelectorAll("table.rd-ldg-t").length,
-        responsiveTables: native.querySelectorAll(".rd-apd-nat[role=table]").length,
-        rowNameOwnLine: cells.length > 1 && cells[1] > cells[0] + 1,
-        pageOverflow: document.documentElement.scrollWidth - innerWidth,
-      };
-    });
-    assert.ok(layout.wide, `${width}px: native issue batteries take the wide ledger lead`);
-    assert.equal(layout.rawTables, 0, `${width}px: no fixed desktop-only tables remain`);
-    assert.equal(layout.responsiveTables, 16, `${width}px: all native batteries use the responsive issue table`);
-    assert.ok(layout.scroll <= layout.outer + 1, `${width}px: the batteries fit (${layout.scroll} ≤ ${layout.outer})`);
-    assert.equal(layout.pageOverflow, 0, `${width}px: no document overflow`);
-    if (width === 390) assert.ok(layout.rowNameOwnLine, "phone: the issue name sits above its response figures");
-  }
-
-  await page.setViewport({ width: 1280, height: 900 });
-  await go("/old/?f=g&q=aes#allpolls", ".rd-ap-row");
-  const legacyDem = await openAndRead(".rd-ap-row");
-  assert.match(legacyDem, /recalled 2025 formal House first preferences/i);
-  assert.match(legacyDem, /18–34 \(n = 366; eff. n = 264.5\)/);
-  assert.match(legacyDem, /Men \(n = 940; eff. n = 539.7\)/);
-  assert.match(legacyDem, /GREG weight/);
-  assert.match(legacyDem, /None of its groups joins the pooled figures/);
-
-  await go("/old/?f=p&q=aes#allpolls", ".rd-ap-row");
-  const legacyPrimary = await openAndRead(".rd-ap-row");
-  assert.match(legacyPrimary, /Primary vote, %/);
-  for (const cell of ["ON6.5", "L/NP32.1", "ALP33.5", "GRN12.4", "OTH15.5"]) assert.ok(legacyPrimary.includes(cell), `legacy primary carries ${cell}`);
-  assert.match(legacyPrimary, /post-election recalled-vote study/);
-  await go("/old/?f=2&q=aes#allpolls", ".rd-ap-row");
-  const legacyTpp = await openAndRead(".rd-ap-row");
-  assert.match(legacyTpp, /Implied, on 2025 flows/);
-  assert.match(legacyTpp, /54.6/);
-  assert.match(legacyTpp, /published no two-party figure/);
-  assert.doesNotMatch(legacyTpp, /Published against One Nation/);
-
-  await legacyCycle("1987", "Issues");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyOldIssue = await openAndRead(".rd-ap-hist-open");
-  assert.match(legacyOldIssue, /Australian Election Study 1990 post-election study/);
-  assert.match(legacyOldIssue, /Preferred party policy on education/);
-  assert.match(legacyOldIssue, /Education5.1/);
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Demographics").click());
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyOldDem = await openAndRead(".rd-ap-hist-open");
-  assert.match(legacyOldDem, /recalled 1990 formal House first preferences/);
-  assert.match(legacyOldDem, /Men \(n = 952; eff. n = 952\)/);
-  assert.match(legacyOldDem, /unweighted in the AES release/);
-
-  await legacyCycle("2013", "Issues");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyMidIssue = await openAndRead(".rd-ap-hist-open");
-  assert.match(legacyMidIssue, /Australian Election Study 2016 post-election study/);
-  assert.match(legacyMidIssue, /Importance of immigration in vote decision/);
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Demographics").click());
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyMidDem = await openAndRead(".rd-ap-hist-open");
-  assert.match(legacyMidDem, /Men \(n = 1,207; eff. n = 870.2\)/);
-  assert.match(legacyMidDem, /weighted by the AES release weight/);
-
-  await legacyCycle("1987", "Primary");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyOldPrimary = await openAndRead(".rd-ap-hist-open");
-  assert.match(legacyOldPrimary, /Implied ALP 2PP at the opening election’s flows: 50.7/);
-  assert.match(legacyOldPrimary, /post-election recalled-vote study/);
-  await legacyCycle("1987", "2PP");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyOldTpp = await page.$eval(".rd-ap-hist-open", (button) => button.closest("tr").textContent);
-  assert.match(legacyOldTpp, /50.7/);
-  assert.match(legacyOldTpp, /1,979/);
-  assert.match(await openAndRead(".rd-ap-hist-open"), /post-election recalled-vote study/);
-  await legacyCycle("2013", "2PP");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 1);
-  const legacyMidTpp = await page.$eval(".rd-ap-hist-open", (button) => button.closest("tr").textContent);
-  assert.match(legacyMidTpp, /49.6/);
-  assert.match(legacyMidTpp, /2,501/);
-  assert.doesNotMatch(legacyMidTpp, /Published against One Nation/);
-
-  await legacyCycle("2022", "Primary");
-  assert.match(await page.$eval("select[aria-label='Election cycle']", (s) => s.selectedOptions[0].textContent), /^2022/);
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length !== 0);
-  assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, "legacy selected-2022 Primary has the 2025 AES study");
-  const selectedLegacyPrimary = await openAndRead(".rd-ap-hist-open");
-  assert.match(selectedLegacyPrimary, /Implied ALP 2PP at the opening election’s flows: 54.6/);
-  assert.match(await page.$eval(".rd-ap-hist-open", (b) => b.closest("tr").textContent), /1,957/);
-  await legacyCycle("2022", "2PP");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length !== 0);
-  const selectedLegacyTpp = await page.$eval(".rd-ap-hist-open", (button) => button.closest("tr").textContent);
-  assert.match(selectedLegacyTpp, /54.6/);
-  assert.match(selectedLegacyTpp, /1,957/);
-  await legacyCycle("2022", "Issues");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length > 0);
-  assert.match(await openAndRead(".rd-ap-hist-open"), /Preferred party policy on health/);
-  assert.match(await page.$eval(".rd-ap-hist-open", (b) => b.closest("tr").textContent), /2,070/);
-  await legacyCycle("2022", "Demographics");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length > 0);
-  const selectedLegacyDem = await openAndRead(".rd-ap-hist-open");
-  assert.match(selectedLegacyDem, /Recalled formal House first preferences at the 2025 election/);
-  assert.match(selectedLegacyDem, /eff. 1,143.2/);
-
-  await legacyCycle("all", "Issues");
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 13);
-  assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, "All has exactly one 2025 issue study");
-  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "Demographics").click());
-  await page.waitForFunction(() => document.querySelectorAll(".rd-ap-hist-open").length === 14);
-  for (const facet of ["Primary", "2PP"]) {
-    await legacyCycle("all", facet);
-    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.length), 14, `${facet}: legacy history has all 14 AES primary records once`);
-    assert.equal(await page.$$eval(".rd-ap-hist-open", (rs) => rs.filter((r) => /2025 post-election study/.test(r.closest("tr").textContent)).length), 1, `${facet}: historical 2025 appears once, not duplicated with the current row`);
-  }
   assert.deepEqual(errors, [], `no page errors: ${errors.join("; ")}`);
-  console.log("AES old/mid/2025 Dawn and legacy facet rows and expanded details: OK");
+  console.log("AES old/mid/2025 facet rows and expanded details: OK");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
