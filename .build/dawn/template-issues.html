@@ -309,24 +309,47 @@ const POLLS_HREF="../polls/";
     /* a pair's margin that month: its interval scale times today's ratio of the model's margin to it */
     const margin=(ks,a,b,ci)=>(ks[key(a,b)]??1)*Math.hypot(ci[a],ci[b]);
     const clear=(n,a,b,v,ci)=>Math.abs(v[a]-v[b])>margin(R.k[n],a,b,ci);
-    const paint=(t,light,dark)=>t.setAttribute('style',`--tl:${light};--tli:${textOn(light)};--td:${dark};--tdi:${textOn(dark)}`);
+    /* while it runs each tile keeps the height it had when the run began, so the panel, and an open pane over
+       it, never change size; where a month's verdict needs its clear-loser line and the tile has no room for it
+       as well as the shares (a small phone's row of clear leads), the shares give way for that month */
+    const lockH=[];
+    const paint=(t,light,dark)=>{const h=lockH[tiles.indexOf(t)];t.setAttribute('style',`--tl:${light};--tli:${textOn(light)};--td:${dark};--tdi:${textOn(dark)}`+(h?`;height:${h}px;box-sizing:border-box`:''))};
     const read=(n,base,list)=>{const v={},ci={};list.forEach((k,q)=>{v[k]=targets[base+q].v[n];ci[k]=targets[base+q].ci[n]});return{v,ci,keys:list.filter(k=>Number.isFinite(v[k])&&ci[k]>0)}};
     const month=()=>$('#ownership .rp-date')?.textContent||'';
-    /* the open pane's drawing for the month on show: the same triangle or square as today's, or a line saying the issue wasn't asked yet */
+    /* during the replay the pane's line is the tile's own verdict in words (lineOf), and the space held for it
+       is the tallest any line can take this run, today's own words included, so the drawing below never moves */
+    const CAPN={lnp:'The Coalition',grn:'The Greens'},LOWN={lnp:'the Coalition',grn:'the Greens'},cap=k=>CAPN[k]||R.names[k],low=k=>LOWN[k]||R.names[k],pl=k=>k==='grn';
+    const lineOf=(lead,loser)=>lead?`${cap(lead)} clearly ${pl(lead)?'lead':'leads'}.`:loser?`No party clearly leads; ${low(loser)} ${pl(loser)?'are':'is'} clearly losing.`:'No party clearly leads.';
+    const noneLine=(n,when)=>`No poll had asked who is best on ${R.panes[n].what} by ${when}.`;
+    const said=[],held={},today=savedPanes.map(h=>{const d=document.createElement('div');d.innerHTML=h;return{say:d.querySelector('.sig-say')?.innerHTML||'',text:d.querySelector('.sig-text')?.innerHTML||''}});
+    /* the notes under the drawing get the same hold, today's notes against the replay's, so the drawing keeps its size too */
+    const noteOf=n=>R.panes[n].square?R.notes.square:R.notes.tri+(R.panes[n].without?R.notes.triGreens:'');
+    const tallest=(el,list)=>{if(!el)return 0;const keep=el.innerHTML,prev=el.style.minHeight;el.style.minHeight='';let h=0;
+      for(const t of list){el.innerHTML=t;h=Math.max(h,el.getBoundingClientRect().height)}el.innerHTML=keep;el.style.minHeight=prev;return h};
+    const holdFor=n=>{
+      const w=gapEl.clientWidth;if(held[n]&&held[n].w===w)return held[n];
+      const pane=paneOf(n);if(!pane)return{say:0,text:0};
+      const say=tallest(pane.querySelector('.sig-say'),[today[n].say,...P.map(k=>lineOf(k,null)),...T3.map(k=>lineOf(null,k)),lineOf(null,null),...fr.map(f=>noneLine(n,MON[+f.ym.slice(5)-1]+' '+f.ym.slice(0,4)))]);
+      const text=tallest(pane.querySelector('.sig-text'),[today[n].text,noteOf(n)]);
+      return held[n]={w,say,text}};
+    const withLine=(n,html,text)=>{const h=holdFor(n);
+      return html.replace(/<p class="sig-say">[\s\S]*?<\/p>/,`<p class="sig-say" style="min-height:${h.say.toFixed(2)}px">${text}</p>`)
+        .replace('<div class="sig-text">',`<div class="sig-text" style="min-height:${h.text.toFixed(2)}px">`)};
     const paneBody=n=>{
       const p=R.panes[n],uid=(p.square?'sq-':'tri-')+p.id,head=`${p.name}: which gaps are real`;
-      const none=`<section class="sigw" aria-labelledby="${uid}-h"><h3 id="${uid}-h">${head}</h3><p class="sig-say">No poll had asked who is best on ${p.what} by ${month()}.</p></section>`;
+      const none=withLine(n,`<section class="sigw" aria-labelledby="${uid}-h"><h3 id="${uid}-h">${head}</h3><p class="sig-say"></p></section>`,noneLine(n,month()));
+      if(said[n]==null)return none;
       if(p.square){
         const {v,ci,keys}=read(n,0,P);if(T3.some(k=>!keys.includes(k)))return none;
         const order=keys.slice().sort((a,b)=>v[b]-v[a]),tests=[];
         order.forEach((a,i)=>order.slice(i+1).forEach(b=>{const m=margin(R.k[n],a,b,ci),gap=v[a]-v[b];tests.push({a,b,gap,m,sig:Math.abs(gap)>m})}));
-        return SIG.sigSquare(order.map(k=>({id:k,name:R.names[k],v:v[k],fill:`var(--own-${k})`,text:`var(--own-${k}-t)`})),tests,uid,{head,notes:R.notes.square});
+        return withLine(n,SIG.sigSquare(order.map(k=>({id:k,name:R.names[k],v:v[k],fill:`var(--own-${k})`,text:`var(--own-${k}-t)`})),tests,uid,{head,notes:R.notes.square}),said[n]);
       }
       const {v,ci,keys}=read(n,NP,T3);if(keys.length<3)return none;
       const tests=[['alp','lnp'],['alp','onp'],['lnp','onp']].map(([a,b])=>{const m=margin(R.k3[n],a,b,ci);return{a,b,m,sig:Math.abs(v[a]-v[b])>m}});
       const T=SIG.sigEstimate(v,ci,tests);if(!T)return none;
-      return SIG.sigDraw(T,uid,{head,where:`on ${p.what}`,margin:'margin of error',fill:k=>`var(--own-${k})`,label:()=>'',
-        dot:`of every 100 voters naming one of the three as best on ${p.what}`,notes:()=>R.notes.tri+(p.without?R.notes.triGreens:'')});
+      return withLine(n,SIG.sigDraw(T,uid,{head,where:`on ${p.what}`,margin:'margin of error',fill:k=>`var(--own-${k})`,label:()=>'',
+        dot:`of every 100 voters naming one of the three as best on ${p.what}`,notes:()=>R.notes.tri+(p.without?R.notes.triGreens:'')}),said[n]);
     };
     const putPane=(n,html)=>{const b=paneOf(n)?.firstElementChild;if(b&&b.outerHTML!==html)b.outerHTML=html};
     const draw=()=>{
@@ -340,22 +363,24 @@ const POLLS_HREF="../polls/";
         if(!mid||!sh)return;
         if(T3.some(k=>!keys.includes(k))){
           paint(t,R.neutral.light,R.neutral.dark);t.classList.remove('own-clear');
-          mid.innerHTML='<strong class="own-verdict">Not yet asked</strong>';sh.innerHTML='';return}
+          mid.innerHTML='<strong class="own-verdict">Not yet asked</strong>';sh.innerHTML='';said[n]=null;return}
         const order=keys.sort((a,b)=>v[b]-v[a]),gap=v[order[0]]-v[order[1]],d=Math.min(1,Math.max(0,gap/R.full));
         paint(t,mix(R.neutral.light,R.triad.light[order[0]],d),mix(R.neutral.dark,R.triad.dark[order[0]],d));
         const lead=clear(n,order[0],order[1],v,ci);t.classList.toggle('own-clear',lead);
         const cands=order.filter(k=>k!=='grn'),last=cands[cands.length-1];
         const loser=!lead&&cands.slice(0,-1).every(k=>clear(n,k,last,v,ci))?last:null;
+        said[n]=lineOf(lead?order[0]:null,loser);
         mid.innerHTML=`<strong class="own-verdict">${lead?`${R.names[order[0]]} +${gap.toFixed(1)}`:'No clear leader'}</strong>`+(lead?'':loser
           ?`<span class="own-loser"><span class="own-full">${R.names[loser]}</span><span class="own-abbr">${R.short[loser]}</span> is the clear loser</span>`
           :'<span class="own-loser">No clear loser either</span>');
         sh.innerHTML=order.map(k=>{const f=`${R.short[k]} ${Math.round(v[k])}`;return`<span>${k==='grn'&&order[order.length-1]===k?`(${f})`:f}</span>`}).join('');
+        if(t.scrollHeight>t.clientHeight+1)sh.innerHTML='';
       });
       if(open>=0){putPane(open,paneBody(open));gapEl.style.setProperty('--gap-c',getComputedStyle(tiles[open]).backgroundColor)}
     };
     /* a pane opened mid-run shows the month on show at once */
     stage._shown=()=>{if(stage.classList.contains('rpl-on'))draw()};
-    replayInit(stage,fr,targets,draw,()=>{},()=>{});
+    replayInit(stage,fr,targets,draw,()=>{tiles.forEach((t,n)=>{lockH[n]=+t.getBoundingClientRect().height.toFixed(2)})},()=>{lockH.length=0});
   }
 }
 /*{{SHARED:nav}}*/

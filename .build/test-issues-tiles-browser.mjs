@@ -209,6 +209,50 @@ try {
   const early = await page.evaluate(() => ({ say: document.querySelector('.own-gap-i[data-issue="crime"] .sig-say')?.textContent, tile: document.querySelector('.own-tile[data-issue="crime"] .own-verdict')?.textContent }));
   ok(/^No poll had asked who is best on crime by [A-Z][a-z]{2} 20\d\d\.$/.test(early.say) && early.tile === "Not yet asked", `before crime was first asked, its pane and tile say so (${early.say})`);
   await tap("#ownership .rp-d");
+  /* during the replay an open pane's line is its tile's verdict in words, and the drawing never moves: the same
+     top and size in every frame, for every issue, at 390 and 375 wide, and as the replay starts and ends */
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }, { name: "prefers-reduced-motion", value: "reduce" }]);
+  for (const width of [390, 375]) {
+    await page.setViewport({ width, height: width === 390 ? 844 : 667 });
+    await page.goto(`http://127.0.0.1:${port}/issues/`, { waitUntil: "networkidle0" });
+    await page.evaluate(() => document.fonts?.ready);
+    const ids = await page.$$eval(".own-tile", (ts) => ts.map((t) => t.dataset.issue));
+    for (const id of ids) {
+      await tap(`.own-tile[data-issue="${id}"]`);
+      const run = await page.evaluate((id) => new Promise((done) => {
+        const gap = document.querySelector("#own-gap"), btn = document.querySelector("#ownership .rp-d"), tile = document.querySelector(`.own-tile[data-issue="${id}"]`), out = [];
+        const rec = (phase) => {
+          const pane = gap.querySelector(".own-gap-i:not([hidden])"), g = gap.getBoundingClientRect(), svg = pane.querySelector(".sig-tri"), say = pane.querySelector(".sig-say");
+          const r = svg?.getBoundingClientRect(), s = say.getBoundingClientRect();
+          out.push({ phase, svg: r ? [r.top - g.top, r.left - g.left, r.width, r.height].map((x) => x.toFixed(1)).join(",") : null, say: [s.top - g.top, s.height].map((x) => x.toFixed(1)).join(","),
+            stage: document.querySelector(".own-stage").getBoundingClientRect().height.toFixed(1), line: say.textContent, verdict: tile.querySelector(".own-verdict")?.textContent, loser: tile.querySelector(".own-loser .own-full")?.textContent || null, pane: pane.dataset.issue });
+        };
+        rec("before"); btn.click();
+        const loop = () => { if (btn.getAttribute("aria-pressed") === "true") { rec("replay"); requestAnimationFrame(loop); } else requestAnimationFrame(() => { rec("after"); done(out); }); };
+        requestAnimationFrame(loop);
+      }), id);
+      const at = `${width}px ${id}`, frames = run.filter((f) => f.phase === "replay" && f.pane === id);
+      const live = frames.filter((f) => f.verdict !== "Not yet asked" && f.svg && /clearly/.test(f.line));
+      const svgs = [...new Set(live.map((f) => f.svg))], says = [...new Set(frames.map((f) => f.say))];
+      ok(live.length > 3 && svgs.length === 1, `${at}: the drawing keeps one top and size through the replay (${svgs.join(" | ")})`);
+      ok(says.length === 1, `${at}: the pane's line holds one space through the replay (${says.join(" | ")})`);
+      const stages = [...new Set(run.map((f) => f.stage))];
+      ok(stages.length === 1, `${at}: the tiles keep the panel one height before, during and after the replay (${stages.join(" | ")})`);
+      const before = run[0], after = run.at(-1);
+      console.log(`${at}: drawing ${before.svg} before, ${svgs[0]} replaying, ${after.svg} after; line ${before.say} / ${says[0]} / ${after.say}`);
+      ok(before.svg === svgs[0] && after.svg === svgs[0], `${at}: the drawing doesn't jump as the replay starts or ends (${before.svg} / ${svgs[0]} / ${after.svg})`);
+      const named = { Labor: "Labor", Coalition: "The Coalition", "One Nation": "One Nation", Greens: "The Greens" }, lower = { Labor: "Labor", Coalition: "the Coalition", "One Nation": "One Nation", Greens: "the Greens" };
+      for (const f of frames) {
+        const want = f.verdict === "Not yet asked" ? /^No poll had asked who is best on .+ by [A-Z][a-z]{2} 20\d\d\.$/
+          : f.verdict === "No clear leader" ? new RegExp(`^No party clearly leads${f.loser ? `; ${lower[f.loser]} (is|are) clearly losing` : ""}\\.$`)
+          : new RegExp(`^${named[f.verdict.replace(/ \+[\d.]+$/, "")]} clearly leads?\\.$`);
+        if (!want.test(f.line)) { ok(false, `${at}: the pane's line agrees with the tile (tile "${f.verdict}${f.loser ? `, ${f.loser} the clear loser` : ""}", pane "${f.line}")`); break; }
+      }
+      ok(true, `${at}: every frame's line agrees with its tile`);
+      await tap(`.own-gap-i[data-issue="${id}"] .own-close`);
+    }
+  }
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
   ok(!errors.length, `no page errors (${errors.join(" | ")})`);
 } finally {
   await browser.close();
