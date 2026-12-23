@@ -30,19 +30,6 @@ try {
     await page.goto(`http://127.0.0.1:${port}/demographics/`, { waitUntil: "domcontentloaded" });
     await page.$eval("#generation .gl", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
     await page.waitForFunction(() => document.querySelectorAll('#generation .gl polyline[stroke-width="2.25"]').length === 5);
-    const compactLists = await page.evaluate(() => ({
-      geography: clearList(["outer-metro voters", "provincial voters", "rural voters"]),
-      working: clearList(["part-time workers", "full-time workers"]),
-      unmatched: clearList(["university graduates", "men"]),
-    }));
-    assert.deepEqual(compactLists, {
-      geography: "outer-metro, provincial, and rural voters",
-      working: "part- and full-time workers",
-      unmatched: "university graduates and men",
-    }, `${width}px: comparison lists share repeated suffixes and leave unmatched labels intact`);
-    await page.hover("#seat-type .gl rect[data-i='0']");
-    const geographyTip = await page.$eval("#seat-type .gl .tip", (el) => el.textContent);
-    assert.ok(geographyTip.includes("Clearly differs from outer-metro, provincial, and rural voters"), `${width}px: geography hover compacts its shared voter suffix: ${geographyTip}`);
     assert.equal(await page.$eval("#heading-seat-type", (el) => el.textContent), "Rurality", `${width}px: Rurality's heading has no source-note parenthetical`);
     const subtitle = await page.$eval("#seat-type header.hd > p.src", (el) => ({
       text: el.textContent, display: getComputedStyle(el).display, fontSize: getComputedStyle(el).fontSize,
@@ -53,18 +40,6 @@ try {
     assert.ok(!ruralityText.includes("The classes are the AEC demographic classification."), `${width}px: the footer does not duplicate the heading attribution`);
     assert.ok(await page.$eval("#seat-type header.hd", (hd) => hd.querySelector(".dek").getBoundingClientRect().top >= hd.querySelector("p.src").getBoundingClientRect().bottom - 1),
       `${width}px: the subtitle stays above the deck without overlap`);
-    await page.hover("#working .gl rect[data-i='2']");
-    const workingTip = await page.$eval("#working .gl .tip", (el) => el.textContent);
-    assert.ok(workingTip.includes("Clearly differs from full- and part-time workers"), `${width}px: work-status hover keeps the suspended hyphen: ${workingTip}`);
-    const educationCase = await page.$eval("#education .dp", (fig) => {
-      const D = JSON.parse(fig.dataset.dp);
-      const rows = D.blocks.flatMap((b, k) => b.clear.flatMap((clear, i) => clear.length ? [{ k, i, list: clearList(clear.map((j) => D.groups[j])), count: clear.length }] : []));
-      return rows.find((row) => row.count > 1) || rows[0];
-    });
-    assert.ok(educationCase, `${width}px: education has a comparison to exercise`);
-    await page.hover(`#education .dp rect[data-k='${educationCase.k}'][data-i='${educationCase.i}']`);
-    const educationTip = await page.$eval("#education .dp .tip", (el) => el.textContent);
-    assert.ok(educationTip.includes("Clearly differs from " + educationCase.list), `${width}px: education hover uses the shared list formatter: ${educationTip}`);
     const lanes = await page.$$eval('#generation .gl polyline[stroke-width="2.25"]', (lines) => ["--grn", "--alp", "--oth", "--lnp", "--on"].map((token) => {
       const line = lines.find((el) => el.getAttribute("stroke") === `var(${token})`);
       return line && { key: token, x: Number(line.getAttribute("points").split(" ")[0].split(",")[0]) };

@@ -63,7 +63,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const coordinator = fs.readFileSync(path.join(HERE, "newtracker", "build.mjs"), "utf8");
   const generator = fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8");
   const required = [["dawn-data", "front-page and poll"], ["dawn-hist", "front-page and poll"], ["dawn-groups", "front-page and poll"], ["dawn-polls", "front-page and poll"],
-                    ["dawn-leaders", "leadership"], ["dawn-mood", "mood"], ["dawn-cycles", "past-cycles"], ["dawn-next", "next-poll"], ["dawn-switching", "vote-switching"]];
+                    ["dawn-leaders", "leadership"], ["dawn-mood", "mood"], ["dawn-cycles", "past-cycles"], ["dawn-next", "next-poll"], ["dawn-switching", "vote-switching"], ["dawn-group-gaps", "group-gap"]];
   for (const [name, section] of required) {
     ok(coordinator.includes(`"${name}.json"`), `${name} is checked after data generation`);
     ok(generator.includes(`throw new Error("Dawn ${section} data failed: `), `${section} data fails the build instead of staying stale`);

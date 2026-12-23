@@ -35,6 +35,7 @@ import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS,
 import { buildIssueSourceWaves, issueCycleFor } from "./issue-source-waves.mjs";
 import { buildAesArchiveRow } from "./aes-archive-row.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
+import { gapMargins, partCorr } from "./group-gaps.mjs";
 import { fitSpan, gapReading, countReading, nestCats, nestCoords, nestShares, drawMix, makeRng as gsRng } from "./group-span.mjs";
 import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "./primary-model.mjs";
 import { stateOf, flowsOf, initChangelog, diffChangelog } from "../changelog.mjs";
@@ -7562,11 +7563,20 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
     return r2(ahead / cols[a].length);
   });
   const NG = 600;
-  const cur = new Map(), hist = new Map(), settings = {}, predErr = [];
+  const cur = new Map(), hist = new Map(), settings = {}, predErr = [], gapSets = {};
   for (const setId of [...new Set(raw.map((r) => r.set))]) {
     const useMu = setId === "state" || setId === "location";
     const fit = fitSpan(raw.filter((r) => r.set === setId), { days, pair: [t0E, t1], useMu, predFrom: t0E });
     settings[setId] = fit.settings[0];
+    /* the margin on the gap between each two groups, today and by month
+       (group-gaps.mjs; the pooled smaller states overlap the rest, so pair with none): [month, …points in DEMO_KEYS order], the last row today's */
+    const inSet = [...fit.groups.keys()].filter((g) => g !== "Non-NSW/Vic/Qld"), pairs = gapSets[setId] = {};
+    for (const [x, a] of inSet.entries()) for (const b of inSet.slice(x + 1)) {
+      const on = (d) => { const A = fit.groups.get(a).at.get(d), B = fit.groups.get(b).at.get(d); return A && B ? gapMargins(A, B, natNest.get(d), partCorr(DEMO_SHARE[a], DEMO_SHARE[b]), { seed: d * 31 + x * 7919 + inSet.indexOf(b) * 104729 }) : null; };
+      const row = (ym, m) => [ym, ...DEMO_KEYS.map((k) => r2(m[PM_PARTIES.indexOf(k)]))];
+      const now = on(t1);
+      if (now) pairs[a + "|" + b] = [...months.map((m) => [m.ym, on(m.day)]).filter(([, m]) => m).map(([ym, m]) => row(ym, m)), row("now", now)];
+    }
     for (const [group, g] of fit.groups) {
       for (const e of g.pred) predErr.push(...e);
       const rng = gsRng(20261125 + group.length * 7919 + setId.length);
@@ -7701,7 +7711,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
     term: Object.fromEntries(PM_PARTIES.map((k, q) => [k, 100 * resSh[q]])),
     current: nationalMeans(natNest.get(t1)),
   };
-  return { cur, hist, vhTerms, aesYears, dotRaw, lossNational };
+  return { gapSets, cur, hist, vhTerms, aesYears, dotRaw, lossNational };
 })();
 const DEMOGRAPHIC_LOSS_RANKINGS = GROUP_SPAN ? buildDemographicLossRankings({
   cur: GROUP_SPAN.cur, sets: DEMO_SETS,
@@ -14178,6 +14188,13 @@ console.log("subCadence:", subCadence.map((c) => `${c.pollster} ${c.cadence}d±$
 console.log("events:", events.length, "(major:", events.filter((e) => e.major).length + ")");
 console.log("cycles:", CYCLE_DEFS.map((c) => `${c.year} m0..${c.months.at(-1)} tpp ${c.tpp[0]}→${c.tpp.at(-1)} prim ${c.primary[0]}→${c.primary.at(-1)} net ${c.net[0]}→${c.net.at(-1)} opp ${c.oppnet[0]}→${c.oppnet.at(-1)}`).join("\n        "));
 console.log("cycle ranges: tpp", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.tpp); return [Math.min(...v), Math.max(...v)]; })(), "| prim", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.primary); return [Math.min(...v), Math.max(...v)]; })(), "| net", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.net); return [Math.min(...v), Math.max(...v)]; })(), "| oppnet", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.oppnet); return [Math.min(...v), Math.max(...v)]; })());
+/* The demographics page's gaps: the 95% margin on the gap between each two
+   groups of a set (§7gm, group-gaps.mjs), by month and today. Beside the
+   group figures rather than inside them: only the Dawn page reads it. */
+if (!JUR) {
+  if (!GROUP_SPAN) throw new Error("Dawn group-gap data failed: the group model did not run");
+  writeAtomic(path.join(OUT_DIR, "dawn-group-gaps.json"), steady({ v: 1, order: DEMO_KEYS, sets: GROUP_SPAN.gapSets }));
+}
 /* The vote switching page (/dawn/vote-switching/): the switching model
    (§5bm) as the page draws it – each 2025 group's row by month (One
    Nation's own 2025 voters too, which the main panel keeps only as the

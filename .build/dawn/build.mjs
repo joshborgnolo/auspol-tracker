@@ -470,7 +470,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
-    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome),
+    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome, JSON.parse(fs.readFileSync(path.join(assets, "dawn-group-gaps.json"), "utf8"))),
       ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "", moveSince: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => steady({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });

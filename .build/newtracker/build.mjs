@@ -121,7 +121,7 @@ if (!VIC && !process.env.BUILD_OUT && generated.DEMOGRAPHIC_LOSS_RANKINGS) {
 for (const rel of ["9f09dca2-bd46-49a8-8ae1-51847608cf92.js", "cycle-source.json",
                    ...(VIC ? [] : ["oneoffs-source.json", "group-history.json", "issues-history.json",
                                    "dawn-data.json", "dawn-hist.json", "dawn-groups.json", "dawn-polls.json",
-                                   "dawn-leaders.json", "dawn-mood.json", "dawn-cycles.json", "dawn-next.json", "dawn-switching.json"])]) {
+                                   "dawn-leaders.json", "dawn-mood.json", "dawn-cycles.json", "dawn-next.json", "dawn-switching.json", "dawn-group-gaps.json"])]) {
   const exists = fs.existsSync(DA(rel));
   if (!exists || fs.statSync(DA(rel)).size === 0) {
     console.error(`\n.build/newtracker/${"assets/" + rel} is ${exists ? "empty" : "missing"} after gen-data – build stopped`);

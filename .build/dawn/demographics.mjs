@@ -16,49 +16,49 @@ const FACETS_SHOWN = [
     subject: "Boomers", baseline: "Gen Z voters",
     groups: ["Gen Z", "Millennials", "Gen X", "Boomers"],
     where: ["among Gen Z", "among Millennials", "among Gen X", "among Boomers"],
-    sub: { kind: "steady" }, prefers: [{ kind: "even" }, { kind: "varies" }] },
+    sub: { kind: "steady" }, tapNoun: "a generation", prefers: [{ kind: "even" }, { kind: "varies" }] },
   { id: "age", set: "age", label: "Age group", noun: "age", appeal: "appeal across age groups",
     subject: "voters aged 55+", baseline: "18–34-year-olds",
     groups: ["18–34", "35–54", "55+"],
     where: ["among 18–34s", "among 35–54s", "among over-55s"],
     sub: { kind: "shift", who: "Older voters", target: "55+", form: "moreless" },
-    reference: true, tapNoun: "an age group", unit: "age group", prefers: [{ kind: "varies" }] },
+    reference: true, tapNoun: "an age group", prefers: [{ kind: "varies" }] },
   { id: "gender", set: "gender", label: "Gender", noun: "gender", appeal: "appeal across genders",
     subject: "women", baseline: "men",
     groups: ["Women", "Men"],
     where: ["among women", "among men"],
     sub: { kind: "steady" },
-    reference: true, tapNoun: "a gender", unit: "gender", prefers: [] },
+    reference: true, tapNoun: "a gender", prefers: [] },
   { id: "education", set: "education", label: "Education", noun: "education", appeal: "appeal across levels of education",
     subject: "university graduates", baseline: "voters without post-school education",
     groups: ["Year 12 or less", "TAFE or trade", "University"],
     where: ["among voters with Year 12 or less", "among TAFE- or trade-trained voters", "among university graduates"],
     sub: { kind: "shift", who: "Graduates", target: "University", form: "moreless" },
-    prefers: [{ kind: "lowest", party: "onp", group: "University" }] },
+    tapNoun: "a group", prefers: [{ kind: "lowest", party: "onp", group: "University" }] },
   { id: "housing", set: "housing", label: "Housing tenure", noun: "housing tenure", appeal: "appeal across housing tenures",
     subject: "renters", baseline: "outright homeowners",
     groups: ["Own outright", "Mortgage", "Renting"],
     where: ["among outright homeowners", "among mortgage holders", "among renters"],
     sub: { kind: "shift", who: "Renters", target: "Renting", form: "moreless" },
-    reference: true, tapNoun: "a tenure group", unit: "tenure group", prefers: [] },
+    reference: true, tapNoun: "a tenure group", prefers: [] },
   { id: "working", set: "working", label: "Work status", noun: "work-status group", appeal: "appeal across work statuses",
     subject: "retirees", baseline: "full-time workers",
     groups: ["Full time", "Part time", "Retired"],
     where: ["among full-time workers", "among part-time workers", "among retirees"],
     sub: { kind: "steady" },
-    reference: true, tapNoun: "a work-status group", unit: "work-status group", prefers: [] },
+    reference: true, tapNoun: "a work-status group", prefers: [] },
   { id: "state-territory", set: "state", label: "State/territory", noun: "state", appeal: "appeal across the states",
     subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
     groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
     sub: { kind: "leaders", pooled: "ACT/NT/Tas" },
     where: ["in New South Wales", "in Victoria", "in Queensland", "in South Australia", "in Western Australia", "in the ACT, NT and Tasmania"],
-    prefers: [{ kind: "highest", party: "onp", group: "Qld" }] },
+    tapNoun: "a state", prefers: [{ kind: "highest", party: "onp", group: "Qld" }] },
   { id: "seat-type", set: "location", label: "Seat type", noun: "seat type", appeal: "appeal across seat types",
     subject: "voters in rural seats", baseline: "inner metro voters",
     groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
     where: ["in inner metro seats", "in outer metro seats", "in provincial seats", "in rural seats"],
     sub: { kind: "shift", who: "Rural seats", target: "Rural", form: "updown" },
-    whole: true, reference: true, tapNoun: "a seat type", unit: "seat type", prefers: [{ kind: "range", party: "onp" }] },
+    whole: true, reference: true, tapNoun: "a seat type", prefers: [{ kind: "range", party: "onp" }] },
   { id: "language", set: "language", label: "Language at home", noun: "language spoken at home", appeal: "appeal across languages",
     subject: "those who speak another language", baseline: "voters who speak only English at home",
     sub: { kind: "shift", who: "Other languages at home", target: "Other language", form: "moreless" },
@@ -73,10 +73,29 @@ const FACETS_SHOWN = [
     prefers: [] },
 ];
 
-/* Two groups differ for a party when the gap between their figures is wider than its 95% margin,
-   the two intervals combined as independent: the shifts chart's rule, and read off the whiskers */
+/* Two groups differ for a party when the gap between their figures is wider than the gap's own 95%
+   margin, which the model draws for the pair (gen-data's dawn-group-gaps.json): the figure and the
+   margin a second tap prints, so no head, dot or join can disagree with the reading. A chart built
+   without margins (a test's made-up figures) combines the two groups' intervals as independent. */
 export function apart(chart, p, i, j) {
-  return Math.abs(chart.votes[p][i] - chart.votes[p][j]) > Math.hypot(chart.halfWidths[p][i], chart.halfWidths[p][j]);
+  const margin = chart.gaps ? chart.gaps[p][pairAt(chart.groups.length, i, j)] : Math.hypot(chart.halfWidths[p][i], chart.halfWidths[p][j]);
+  return Math.abs(chart.votes[p][i] - chart.votes[p][j]) > margin;
+}
+/* where a pair sits among a chart's pairs: 0–1, 0–2 … 1–2 … (the page's reader counts the same way) */
+export const pairAt = (n, i, j) => { const a = Math.min(i, j), b = Math.max(i, j); return a * n - (a * (a + 1)) / 2 + b - a - 1; };
+/* a facet's margins as the charts read them, [party][pair]: today's, and each month's by its name */
+function gapMargins(gaps, facet) {
+  const set = gaps.sets[facet.set], n = facet.groups.length, rows = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const row = set?.[facet.groups[i] + "|" + facet.groups[j]] || set?.[facet.groups[j] + "|" + facet.groups[i]];
+    if (!row) throw new Error(`dawn demographics: no margin on the gap between ${facet.groups[i]} and ${facet.groups[j]}`);
+    rows.push(new Map(row.map(([ym, ...m]) => [ym, m])));
+  }
+  return (ym) => partyKeys.map((k) => rows.map((r) => {
+    const m = r.get(ym)?.[gaps.order.indexOf(k)];
+    if (!(m > 0)) throw new Error(`dawn demographics: ${facet.id} has no gap margin for ${k} in ${ym}`);
+    return m;
+  }));
 }
 /* a party's curves: its differing pairs, nearest groups first, skipping any two already joined
    through others, so each panel shows who differs without drawing every pair */
@@ -218,22 +237,22 @@ const shareWords = (v) => (v == null ? "" : `${Math.round(v)}% of voters`);
    [party][group] shape as votes and halfWidths), from the model's monthly lines. The last frame is
    today's figures exactly, so the replay ends on what the chart shows. null if the groups share fewer
    than two months. */
-function replayFrames(groups, order, chart) {
+function replayFrames(groups, order, chart, margins) {
   const sets = groups.map((g) => new Set((g.monthly || []).map((m) => m[0])));
   const months = [...(sets[0] || [])].filter((ym) => sets.every((s) => s.has(ym))).sort();
   if (months.length < 2) return null;
   const K = order.length, at = (g, ym) => g.monthly.find((m) => m[0] === ym);
   const frames = months.map((ym) => ({ ym,
     v: partyKeys.map((k) => groups.map((g) => at(g, ym)[1 + order.indexOf(k)])),
-    ci: partyKeys.map((k) => groups.map((g) => at(g, ym)[1 + K + order.indexOf(k)])) }));
-  frames[frames.length - 1] = { ym: months.at(-1), v: chart.votes.map((r) => r.slice()), ci: chart.halfWidths.map((r) => r.slice()) };
+    ci: partyKeys.map((k) => groups.map((g) => at(g, ym)[1 + K + order.indexOf(k)])), ...(margins ? { gap: margins(ym) } : {}) }));
+  frames[frames.length - 1] = { ym: months.at(-1), v: chart.votes.map((r) => r.slice()), ci: chart.halfWidths.map((r) => r.slice()), ...(margins ? { gap: chart.gaps } : {}) };
   return frames;
 }
 /* the scale the static chart keeps: the top of the highest interval end today (the replay's axis glides from and back to it) */
 const scaleTop = (chart) => Math.ceil(Math.max(...chart.votes.flatMap((r, p) => r.map((x, i) => x + chart.halfWidths[p][i]))) / 10) * 10;
 
 /* the model's figures for each facet, strongest determinant of voting intention first */
-export function demographicCharts(demographics, shares = null, income = null) {
+export function demographicCharts(demographics, shares = null, income = null, gaps = null) {
   const sets = new Map([...demographics.tabs, ...(income ? [income] : [])].flatMap((tab) => tab.sets.map((st) => [st.id, st])));
   const facetGroups = [];
   const charts = FACETS_SHOWN.filter((facet) => facet.id !== "income" || income).map((facet) => {
@@ -252,7 +271,9 @@ export function demographicCharts(demographics, shares = null, income = null) {
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
       halfWidths: partyKeys.map((k) => groups.map((g) => g.ci[k])) };
-    chart.frames = replayFrames(groups, demographics.order, chart);
+    const margins = gaps && gapMargins(gaps, facet);
+    if (margins) chart.gaps = margins("now");
+    chart.frames = replayFrames(groups, demographics.order, chart, margins);
     chart.top = scaleTop(chart);
     chart.pairs = partyKeys.map((_, p) => curves(chart, p));
     chart.headline = panelHead(chart);
@@ -394,6 +415,11 @@ function phoneGrid({ label, labels: groups, votes, halfWidths, pairs }, top) {
 }
 
 
+/* What the page's reader needs beside a chart's own figures: the names its one line has room for, and
+   today's margins on the gaps (each frame carries its month's) */
+const readNames = (chart) => { const f = FACETS_SHOWN.find((q) => q.id === chart.id); return f.groups.map((g, i) => (GRP_WORDS[g]?.[1] || chart.labels[i]).split("|").at(-1)); };
+const readData = (chart) => ({ read: readNames(chart), gap: chart.gaps });
+
 /* The generation panel's line chart (drawn in the page by template-demographics.html's .gl script):
    one line per party across the generations, a translucent 95% bar at each point, labelled at both
    ends. What the page needs is data: the figures and which interior peaks are worth a label. A peak
@@ -404,10 +430,8 @@ export function lineData(chart) {
     const v = chart.votes[p], i = v.indexOf(Math.max(...v));
     return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
   });
-  /* clear[i]: the groups a point's party differs from clearly, for the hover */
-  return { groups: chart.labels, share: chart.share, top: chart.top, frames: chart.frames, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
-    parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
-      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
+  return { groups: chart.labels, ...readData(chart), share: chart.share, top: chart.top, frames: chart.frames, peaks, whole: !!chart.whole,
+    parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p] })) };
 }
 /* the line charts' note on the clear differences, by rule: each party's differing pairs (apart) */
 function clearNote(chart) {
@@ -428,7 +452,7 @@ function clearNote(chart) {
 function lineFigure(chart, label) {
   const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.labels.map((g, i) => `${g} ${chart.whole ? Math.round(chart.votes[p][i]) : chart.votes[p][i].toFixed(1)}%`).join(", ")}`).join(". ");
   const data = steady(lineData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between ${label.toLowerCase()} groups."></svg></figure>`;
+  return `<figure class="gl" data-line="${data}"><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to read a group, Enter to hold it and read the gap to another, Escape to clear."></svg></figure>`;
 }
 
 /* The two-group panels' dumbbell (drawn by the .db script in template-demographics.html): a row per
@@ -437,14 +461,14 @@ function lineFigure(chart, label) {
 export function dumbbellData(chart) {
   const rows = partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
     joined: apart(chart, p, 0, 1), p })).sort((a, b) => Math.abs(b.v[1] - b.v[0]) - Math.abs(a.v[1] - a.v[0]));
-  return { groups: chart.labels, share: chart.share, top: chart.top, frames: chart.frames, rows };
+  return { groups: chart.labels, ...readData(chart), share: chart.share, top: chart.top, frames: chart.frames, rows };
 }
 function dumbbellFigure(chart, label) {
   const d = dumbbellData(chart), [a, b] = chart.labels, sw = (v) => (v == null || chart.id === "income" ? "" : ` (${shareWords(v)})`);
   const said = d.rows.map((r) => `${r.name}: ${a} ${r.v[0].toFixed(1)}%, ${b} ${r.v[1].toFixed(1)}%`).join(". ");
   const data = steady(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}${sw(chart.share[0])}</span><span><i></i>${b}${sw(chart.share[1])}</span></div>
-    <figure class="db" data-db="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, one row a party, widest gap first. ${said}. Use the up and down arrow keys to move between parties."></svg></figure>`;
+    <figure class="db" data-db="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, one row a party, widest gap first. ${said}. Press Enter to read the gaps with their margins, Escape to clear."></svg></figure>`;
 }
 
 /* The education panel's dot-and-interval blocks (drawn by the .dp script in template-demographics.html):
@@ -456,15 +480,14 @@ export function dotData(chart) {
   const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
   const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
   const shortGroups = chart.labels.map((label, i) => GRP_WORDS[chart.groups[i]]?.[1] || label);
-  return { groups: chart.labels, shortGroups, share: chart.share, top: chart.top, frames: chart.frames, story,
-    blocks: ord.map((p) => ({ p, key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
-      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
+  return { groups: chart.labels, shortGroups, ...readData(chart), share: chart.share, top: chart.top, frames: chart.frames, story,
+    blocks: ord.map((p) => ({ p, key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p] })) };
 }
 function dotFigure(chart, label) {
   const d = dotData(chart);
   const said = d.blocks.map((b) => `${b.name}: ${chart.labels.map((g, i) => `${g} ${b.v[i].toFixed(1)}%`).join(", ")}`).join(". ");
   const data = steady(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<figure class="dp" data-dp="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to move between rows."></svg></figure>`;
+  return `<figure class="dp" data-dp="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to read a group, Enter to hold it and read the gap to another, Escape to clear."></svg></figure>`;
 }
 
 /* The state panel's five dot-and-interval panels (drawn by the .st script in template-demographics.html).
@@ -472,16 +495,15 @@ function dotFigure(chart, label) {
    (the model's rule: the gap against its 95% margin, never interval overlap). */
 export function stateData(chart) {
   const shortGroups = chart.labels.map((label, i) => GRP_WORDS[chart.groups[i]]?.[1] || label);
-  return { groups: chart.labels, shortGroups, share: chart.share, top: chart.top, start: stateStart(chart), frames: chart.frames,
-    panels: partyKeys.map((key, p) => ({ p, key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
-      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
+  return { groups: chart.labels, shortGroups, ...readData(chart), share: chart.share, top: chart.top, start: stateStart(chart), frames: chart.frames,
+    panels: partyKeys.map((key, p) => ({ p, key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p] })) };
 }
 /* where the state panels' shared scale starts: the lowest interval end, down to a multiple of 5 (the page's script does the same) */
 const stateStart = (chart) => Math.max(0, Math.floor((Math.min(...chart.votes.flatMap((v, p) => v.map((x, i) => x - chart.halfWidths[p][i]))) - 1) / 5) * 5);
 function stateFigure(chart, label) {
   const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.labels.map((g, i) => `${g} ${Math.round(chart.votes[p][i])}%`).join(", ")}`).join(". ");
   const data = steady(stateData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>`;
+  return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to read a state, Enter to hold it and read the gap to another, Escape to clear."></svg></figure>`;
 }
 
 /* The replay's words name where it starts. Every chart begins in the election month but one whose
@@ -497,7 +519,7 @@ function panel(chart, { month, top, opening }) {
   const basisNote = chart.shareBasis ? ` ${chart.shareBasis}` : "";
   const rankNote = basisNote + ` ${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.`;
   const dumbbell = id === "language" || id === "income", dots = id === "education", states = id === "state-territory";
-  const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
+  const lines = id === "generation" || chart.reference;
   // Coordinates in the original ggplot panels, relative to each party heading.
   const axis = 237, track = 458, step = 61;
   const scale = value => value * track / top;
@@ -528,19 +550,24 @@ function panel(chart, { month, top, opening }) {
   }).join("");
   const table = groups.map((g, i) => `<tr><th scope="row">${states ? `<span class="gm-full">${g}</span><span class="gm-short">${GRP_WORDS[chart.groups[i]]?.[1] || chart.labels[i]}</span>` : g}</th>${votes.map(v => `<td>${v[i].toFixed(1)}%</td>`).join("")}</tr>`).join("");
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
+  /* the note under a chart. A phone shows as many of its sentences as fit three lines, so what every reader needs comes first */
+  const recent = `ecent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}`;
+  const note = () => {
+    const lead = `Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. `;
+    const open = " A dot is open where a gap is within its 95% margin.";
+    if (dumbbell) return `${lead}Tap for the gaps. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference. R${recent}.${rankNote}`;
+    const tap = `Tap ${chart.tapNoun} to read it, another for the gap.`;
+    if (states) return `${lead}${tap}${open} The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly. R${recent}.${rankNote}`;
+    if (dots || id === "seat-type") return `${lead}${tap}${open} ${clearNote(chart)} R${recent}.${rankNote}`;
+    if (id === "generation") return `Estimated first preferences, ${month}. Bars are 95% intervals. ${tap} Generations are as they are today, not as they age.${open} From the group model: ${chart.polls} r${recent}, ${chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU")} respondents.${rankNote}`;
+    return `${lead}${tap}${open} R${recent}.${rankNote}`;
+  };
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2>${id === "seat-type" ? '<p class="src">Following the AEC demographic classification.</p>' : ""}<p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl(replayLabel(chart, opening)) : ""}</header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
-    ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
-    <p class="src">The reference is ringed in every panel. Another state’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid. Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly. Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
-    : dots ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. ${clearNote(chart)} Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
-    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference. Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
-    : lines && chart.reference ? `<p class="src st-key" aria-live="polite">Tap ${chart.tapNoun} to compare the others with it.</p>
-    <p class="src">The reference is ringed on every line. Another ${chart.unit}’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid. Estimated first preferences, ${month}, from the group model. Bars are 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""} Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
-    : lines ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. Generations are compared as they are today, not as they age. ${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents.${rankNote}</p>`
-    : `<p class="src">Estimated first preferences, ${month}. Whiskers are 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span> Group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`}
+    <div class="foot"><p class="src">${note()}</p><div class="read" aria-live="polite"></div></div>
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${parties.map(p => `<th scope="col">${p.replace(/^the /, "")}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
@@ -552,8 +579,8 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);
 
-export function demographicsMarkup(demographics, asOf, shares = null, income = null) {
-  const charts = demographicCharts(demographics, shares, income);
+export function demographicsMarkup(demographics, asOf, shares = null, income = null, gaps = null) {
+  const charts = demographicCharts(demographics, shares, income, gaps);
   /* Both bars start at zero, on one scale for every comparison; the panels' axis runs to 65 unless
      a whisker needs more */
   const scaleMax = Math.ceil(Math.max(...charts.flatMap(chart => chart.votes.flat())) / 10) * 10;

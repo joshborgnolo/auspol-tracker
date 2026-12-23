@@ -70,19 +70,29 @@
 .gl svg .gl-x{font-size:13px;fill:var(--ink)}
 .gl svg .gl-y{font-size:11px}
 .gl svg .gl-sh{font-size:11px;fill:var(--ink2)}
-.gl .tip{z-index:2;white-space:normal;width:max-content;max-width:min(320px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
-/* the chart readings (hover or tap): a heading, then rows on a grid so names, values and intervals line up */
-.gl .tip,.db .tip,.dp .tip{font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
-.tip .th{display:block;margin-bottom:5px;font-weight:700;color:var(--ink)}
-.tip .tg{display:grid;grid-template-columns:auto auto auto auto;column-gap:8px;row-gap:2px;align-items:center;justify-items:start;white-space:nowrap}
-.tip .tr{display:contents}
-.tip .tr i{width:9px;height:9px;border-radius:50%;box-sizing:border-box}
-.tip .tr i.hollow{background:none!important;border:2px solid}
-.tip strong{justify-self:end;font-weight:700;color:var(--ink)}
-.tip em{font-style:normal;color:var(--ink2)}
-.tip small{grid-column:2/-1;margin:-1px 0 3px;font-size:11.5px;line-height:1.3;color:var(--ink2);white-space:normal}
-.tip small.all{grid-column:1/-1;margin:4px 0 0}
-.dp .tip .tv{display:block}
+/* the reading under a chart: one group's shares, or the gap between two. It shares the caption's own space (one grid
+   cell, whichever shows), so nothing covers the chart and nothing moves when a group is tapped */
+.foot{display:grid;min-height:50px;margin:3px 0}
+.chart-panel .foot>.src,.foot>.read{grid-area:1/1;align-self:start;margin:0}
+.foot.on>.src,.foot:not(.on)>.read{visibility:hidden}
+.read{color:var(--ink);font-variant-numeric:tabular-nums}
+.read .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 13px/16px var(--sans);white-space:nowrap}
+.read .rk{font:400 12px/16px var(--sans);color:var(--ink2)}
+.read .rh u{text-decoration:none}
+.read .tight .rk u,.read .tighter u{display:none}
+.read .rk i,.read .gq i{display:inline-block;width:8px;height:8px;box-sizing:border-box;border-radius:50%;margin-right:4px;border:2px solid currentColor}
+.read .gq i{background:currentColor}
+.read .gq.open i{background:none}
+.read .rg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2px}
+.read .gq{font:600 12px/15px var(--sans);white-space:nowrap}
+.read .gq b{display:block;font:700 15px/17px var(--sans);color:var(--ink)}
+.read .gq.open b{font-weight:500;color:var(--ink2)}
+.read .gq small{margin-left:3px;font:400 11px/14px var(--sans);color:var(--ink2)}
+@media(min-width:721px){.read .rh,.read .rg{max-width:600px}}
+@media(max-width:389px){.read .rh{font-size:12px}.read .rk{font-size:11.5px}.read .gq b{font-size:14.5px}.read .gq small{margin-left:2px;font-size:10.5px}}
+@media(max-width:350px){.read .rk{font-size:11px}.read .rk u{display:none}.read .gq b{font-size:12.5px}.read .gq small{margin-left:1px;font-size:9.5px}}
+.gl svg,.db svg,.dp svg,.st svg{-webkit-tap-highlight-color:transparent}
+.gl svg .gl-x.sel,.dp svg .dp-g.sel{font-weight:700;fill:var(--ink)}
 @media(max-width:720px){.gl{flex:1 1 0;height:auto;min-height:300px;margin:8px 0 6px}}
 /* the language panel's dumbbell (drawn by the .db script below) */
 .db-key{display:flex;gap:18px;margin:12px 0 0;font:500 13px var(--sans);color:var(--ink2)}
@@ -96,7 +106,6 @@
 .db .db-val{font-weight:600;fill:var(--ink)}
 .db .db-grid{stroke:var(--rule);stroke-width:1}
 .db .db-row{fill:var(--ink);fill-opacity:.05}
-.db .tip{z-index:2;white-space:normal;width:max-content;max-width:min(280px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
 @media(max-width:720px){.db{flex:1 1 0;height:auto;min-height:260px}}
 /* the education panel's dot-and-interval blocks (drawn by the .dp script below) */
 .dp{position:relative;margin:12px 0 6px;height:clamp(340px,calc(100svh - 360px),520px)}
@@ -108,7 +117,6 @@
 .dp .dp-val.dp-solid{font-weight:700;fill:var(--ink)}
 .dp .dp-grid{stroke:var(--rule);stroke-width:1}
 .dp .dp-row{fill:var(--ink);fill-opacity:.05}
-.dp .tip{z-index:2;white-space:normal;width:max-content;max-width:min(300px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
 @media(max-width:720px){.dp{flex:1 1 0;height:auto;min-height:340px}}
 /* the state panel: four dot-and-interval panels sharing one scale (drawn by the .st script below) */
 .st{position:relative;margin:12px 0 4px;height:clamp(380px,calc(100svh - 400px),560px)}
@@ -123,9 +131,8 @@
 .st .st-val.st-solid{font-weight:700;fill:var(--ink)}
 .st .st-grid{stroke:var(--rule);stroke-width:1}
 .st .st-row{fill:var(--ink);fill-opacity:.06}
-.st-key{margin:2px 0 0;min-height:1.4em}
-@media(max-width:720px){.st-key{min-height:2.75em}}
 @media(max-width:720px){.st{flex:1 1 0;height:auto;min-height:380px}}
+@media(max-width:720px) and (max-height:660px){.st{min-height:356px}}
 /* the replay button, after each panel's subtitle: the votes page's glyph, with its words */
 .rpl{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:26px}
 .rp-d{display:inline-flex;align-items:center;gap:7px;padding:3px 0;border:0;background:none;color:var(--ink2);font:500 13px var(--sans);cursor:pointer}
@@ -387,26 +394,68 @@ if(sec){
 }
 }
 /*{{REPLAYJS}}*/
-function clearList(labels){
-  if(labels.length<2)return labels.join('');
-  const words=labels.map(label=>label.split(' '));
-  let shared=0;
-  while(words.every(parts=>parts.length>shared+1&&parts.at(-shared-1)===words[0].at(-shared-1)))shared++;
-  let suffix=shared?words[0].slice(-shared).join(' '):'';
-  const ending=(words[0][words[0].length-shared-1]||'').match(/-([^-]+)$/);
-  if(ending&&words.every(parts=>(parts[parts.length-shared-1]||'').endsWith(ending[0])))suffix=ending[1]+(suffix?' '+suffix:'');
-  const stems=labels.map(label=>suffix?label.slice(0,label.length-suffix.length).trimEnd():label);
-  const list=stems.length===2?stems.join(' and '):stems.slice(0,-1).join(', ')+', and '+stems.at(-1);
-  return list+(suffix?(stems.at(-1).endsWith('-')?'':' ')+suffix:'');
+/* ---------- the reading: a tap holds a group and prints its shares, a second tap on another prints the gap ---------- */
+/* The first group stays held while others are tapped against it; tapped again it lets go, and the second tapped again goes
+   back to one group. A mouse or the arrow keys preview what a tap would hold. The verdict is the site's own (demographics.mjs
+   apart): a gap wider than its 95% margin. A replay leaves the reading up and moves it on month by month.
+   lanes: the chart's series [{p, key, v, ci}]; two: a chart of two groups, read whole by one tap */
+function groupReader(fig,D,lanes,redraw,two){
+  const foot=$('.foot',fig.parentNode),out=$('.read',foot),svg=$('svg',fig),N=D.groups.length;
+  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},ABBR={alp:'ALP',lnp:'L/NP',onp:'ON',grn:'GRN',oth:'OTH'};
+  const by=lanes.slice().sort((x,y)=>x.p-y.p),now={v:by.map(l=>l.v.slice()),ci:by.map(l=>l.ci.slice()),gap:D.gap};
+  let frame=now,held=-1,other=-1,peek=-1;
+  const A=()=>two?(held>=0||peek>=0?1:-1):held>=0?held:peek,B=()=>two?(A()<0?-1:0):other>=0?other:held>=0&&peek!==held?peek:-1;
+  const margin=(p,i,j)=>{const a=Math.min(i,j),b=Math.max(i,j);return frame.gap[p][a*N-a*(a+1)/2+b-a-1]};
+  const gap=(p,i,j)=>frame.v[p][i]-frame.v[p][j],apart=(p,i,j)=>Math.abs(gap(p,i,j))>margin(p,i,j);
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),signed=v=>{const r=r1(v);return (r>0?'+':r<0?'−':'')+Math.abs(r).toFixed(1)};
+  function say(){
+    const a=A(),b=B();
+    foot.classList.toggle('on',a>=0);if(a<0)return;
+    out.innerHTML=`<div class="rh"><span>${esc(cap(D.read[a])+(b<0?', %':' minus '+D.read[b]))}${b<0?'':'<u>, points</u>'}</span><span class="rk">${two?'Bold: clear<u> gap</u>':'<i></i>too close<u> to call</u>'}</span></div><div class="rg">`+
+      by.map((l,p)=>{const open=b>=0&&!apart(p,a,b);
+        return `<div class="gq${open?' open':''}" style="color:var(${VAR[l.key]})">${two?'':'<i></i>'}${ABBR[l.key]}<b>${b<0?f1(frame.v[p][a]):signed(gap(p,a,b))}<small>±${f1(b<0?frame.ci[p][a]:margin(p,a,b))}</small></b></div>`}).join('')+'</div>';
+    /* two long names: the key gives up its last words, then the names their unit */
+    const head=out.firstChild;for(const c of ['tight','tighter'])if(head.scrollWidth>head.clientWidth)head.classList.add(c);
+  }
+  const show=()=>{say();redraw()};
+  function tap(i){
+    if(two)held=held>=0?-1:1;
+    else if(i===held)held=other=-1;
+    else if(held<0)held=i;
+    else other=i===other?-1:i;
+    peek=-1;show();
+  }
+  const at=e=>{const r=e.target.closest('[data-i]');return r?+r.dataset.i:-1};
+  const look=i=>{if(i!==peek){peek=i;show()}};
+  svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')look(at(e))});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')look(-1)});
+  svg.addEventListener('click',e=>{const i=at(e);if(i>=0)tap(i)});
+  svg.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+    if(d&&!two){e.preventDefault();const from=peek>=0?peek:other>=0?other:held;other=-1;look(from<0?(d>0?0:N-1):Math.max(0,Math.min(N-1,from+d)))}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(two)tap(0);else if(peek>=0)tap(peek)}
+    else if(e.key==='Escape'){held=other=peek=-1;show()}
+  });
+  svg.addEventListener('blur',()=>look(-1));
+  /* the replay's month (none once it settles on today); the figures are not read aloud twenty times over */
+  fig._month=m=>{frame=m==null?now:D.frames[m];out.setAttribute('aria-live',m==null?'polite':'off');say()};
+  return {
+    on:i=>i===A()||i===B(),
+    /* an open dot: too close to call against the group held */
+    open:(i,p)=>{const a=A(),b=B();return a>=0&&(b>=0?(i===a||i===b)&&!apart(p,a,b):i!==a&&!apart(p,a,i))},
+    faded:i=>B()>=0&&i!==A()&&i!==B(),
+    ringed:i=>i===A()&&B()<0,
+    apart
+  };
 }
 /* ---------- the generation panel: one line per party, a 95% bar at each point ---------- */
 for(const fig of $$('.gl')){
-  const D=JSON.parse(fig.dataset.line),svg=$('svg',fig),tip=$('.tip',fig);
+  const D=JSON.parse(fig.dataset.line),svg=$('svg',fig);
   const N=D.groups.length,VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'};
   const ABBR={alp:'ALP',lnp:'L/NP',onp:'ON',grn:'GRN',oth:'OTH'};
   let top=D.top;
   const F=v=>D.whole?String(Math.round(v)):f1(v);
-  let sel=-1,ref=-1,W=0,H=0,X=[],off=[],PB=40;const key=D.reference?fig.parentNode.querySelector('.st-key'):null;
+  let W=0,H=0,X=[],off=[],PB=40;
   /* labels that would overlap are pushed apart, keeping their order, then held inside the plot */
   function spread(items,gap,lo,hi){
     items.sort((a,b)=>a.y-b.y);
@@ -429,17 +478,17 @@ for(const fig of $$('.gl')){
       const sh=D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(pw/(N-1)<78?'':' of voters'):'';
       let y=H-6;
       if(sh){s+=`<text class="gl-sh" x="${X[i]}" y="${y}" text-anchor="middle">${sh}</text>`;y-=14}
-      w.slice().reverse().forEach(line=>{s+=`<text class="gl-x" x="${X[i]}" y="${y}" text-anchor="middle">${esc(line)}</text>`;y-=14})});
-    if(sel>=0)s+=`<line class="gl-col" x1="${X[sel]}" x2="${X[sel]}" y1="${T}" y2="${T+ph}"/>`;
+      w.slice().reverse().forEach(line=>{s+=`<text class="gl-x${reader.on(i)?' sel':''}" x="${X[i]}" y="${y}" text-anchor="middle">${esc(line)}</text>`;y-=14})});
+    X.forEach((gx,i)=>{if(reader.on(i))s+=`<line class="gl-col" x1="${gx}" x2="${gx}" y1="${T}" y2="${T+ph}"/>`});
     /* the bars first, under the lines and markers */
     D.parties.forEach((p,pi)=>{const c=`var(${VAR[p.key]})`;
       p.v.forEach((v,i)=>{const hi=Y(Math.min(top,v+p.ci[i])),lo=Y(Math.max(0,v-p.ci[i]));
-        s+=`<rect x="${(X[i]+off[pi]-step*.42).toFixed(1)}" y="${hi.toFixed(1)}" width="${(step*.84).toFixed(1)}" height="${(lo-hi).toFixed(1)}" rx="1.5" fill="${c}" fill-opacity=".24"/>`})});
+        s+=`<rect x="${(X[i]+off[pi]-step*.42).toFixed(1)}" y="${hi.toFixed(1)}" width="${(step*.84).toFixed(1)}" height="${(lo-hi).toFixed(1)}" rx="1.5" fill="${c}" fill-opacity="${reader.faded(i)?.1:.24}"/>`})});
     D.parties.forEach((p,pi)=>{const c=`var(${VAR[p.key]})`;
       s+=`<polyline points="${p.v.map((v,i)=>`${(X[i]+off[pi]).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
-      p.v.forEach((v,i)=>{const cx=(X[i]+off[pi]).toFixed(1),cy=Y(v).toFixed(1),open=ref>=0&&i!==ref&&!p.clear[ref].includes(i);
-        if(i===ref)s+=`<circle cx="${cx}" cy="${cy}" r="7.4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
-        s+=open?`<circle cx="${cx}" cy="${cy}" r="3.6" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`:`<circle cx="${cx}" cy="${cy}" r="${i===sel?4.6:3.4}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`})});
+      p.v.forEach((v,i)=>{const cx=(X[i]+off[pi]).toFixed(1),cy=Y(v).toFixed(1),on=reader.on(i);
+        s+=`<g opacity="${reader.faded(i)?.3:1}">`+(reader.open(i,pi)?`<circle cx="${cx}" cy="${cy}" r="${on?4.4:3.6}" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`
+          :`<circle cx="${cx}" cy="${cy}" r="${on?4.8:3.4}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`)+'</g>'})});
     /* the right end names the party, as on the votes page: a name over a figure on desktop, initials on a phone */
     const gap=phone?15:32,ends=D.parties.map((p,pi)=>({p,pi,y:Y(p.v[N-1])}));
     spread(ends,gap,phone?T+6:T+10,phone?T+ph-4:T+ph-14);
@@ -463,43 +512,19 @@ for(const fig of $$('.gl')){
     const w=N>1?pw/(N-1):pw;
     D.groups.forEach((g,i)=>{s+=`<rect data-i="${i}" x="${(X[i]-w/2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${ph}" fill="transparent"/>`});
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
-    if(sel>=0)place();
-    if(key)key.textContent=ref<0?'Tap '+(D.tap||'a group')+' to compare the others with it.':D.groups[ref]+' is the reference. Solid dots clearly differ from it for that party; open dots don’t. Tap it again to clear.';
   }
-  function place(){
-    const tw=tip.offsetWidth,th=tip.offsetHeight;
-    /* a column in the right half puts the reading over the left, clear of the end labels */
-    tip.style.left=(W<520&&X[sel]>W*.5?0:Math.max(0,Math.min(W-tw,X[sel]-tw/2)))+'px';
-    tip.style.top=Math.max(0,H-PB-th-4)+'px';
-  }
-  function show(i){
-    if(sel===i)return;sel=i;
-    tip.innerHTML=`<b class="th">${esc(D.groups[i])}</b><div class="tg">`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span class="tr"><i style="background:var(${VAR[p.key]})"></i><span>${esc(p.name)}</span><strong>${F(p.v[i])}%</strong><em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)</em>${ref===i||!p.clear[i].length?'':`<small>Clearly differs from ${esc(clearList(p.clear[i].map(j=>D.groups[j])))}</small>`}</span>`).join('')+'</div>';
-    tip.style.display='block';draw();
-  }
-  function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
-  function tap(i){if(ref===i){ref=-1;sel=-1;tip.style.display='none';draw()}else{ref=i;sel=-1;show(i)}}
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
-  svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;D.reference?tap(i):i===sel&&e.pointerType==='touch'?hide():show(i)});
-  svg.addEventListener('keydown',e=>{
-    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
-    if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if((e.key==='Enter'||e.key===' ')&&D.reference&&sel>=0){e.preventDefault();tap(sel)}else if(e.key==='Escape'){ref=-1;hide();draw()}
-  });
-  svg.addEventListener('blur',hide);
-  document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
-  tip.style.display='none';
+  const reader=groupReader(fig,D,D.parties.map((p,k)=>({p:k,key:p.key,v:p.v,ci:p.ci})),draw);
   const peaks0=D.peaks;
-  replayInit(fig,D.frames,D.parties.map((p,k)=>({p:k,v:p.v,ci:p.ci})),draw,()=>{ref=-1;sel=-1;tip.style.display='none';D.peaks=[]},()=>{D.peaks=peaks0});
+  replayInit(fig,D.frames,D.parties.map((p,k)=>({p:k,v:p.v,ci:p.ci})),draw,()=>{D.peaks=[]},()=>{D.peaks=peaks0});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 /* ---------- the two-group panels: a row a party, two dots on one scale ---------- */
 for(const fig of $$('.db')){
-  const D=JSON.parse(fig.dataset.db),svg=$('svg',fig),tip=$('.tip',fig);
+  const D=JSON.parse(fig.dataset.db),svg=$('svg',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},N=D.rows.length;
   let top=D.top;
-  let sel=-1,W=0,H=0,RH=0,T=0;
+  let W=0,H=0,RH=0,T=0;
   function draw(){
     W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
     const phone=W<520,L=phone?10:96,R=phone?44:52,B=22,pw=W-L-R;T=4;RH=(H-T-B)/N;
@@ -508,14 +533,13 @@ for(const fig of $$('.db')){
     for(let v=0;v<=top;v+=10)s+=`<line class="db-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
     D.rows.forEach((row,k)=>{
       const c=`var(${VAR[row.key]})`,y0=T+RH*k,cy=y0+(phone?RH/2+9:RH/2);
-      if(k===sel)s+=`<rect class="db-row" x="0" y="${y0+2}" width="${W}" height="${RH-4}" rx="6"/>`;
       s+=phone?`<text class="db-name" x="${L}" y="${cy-20}">${esc(row.name)}</text>`:`<text class="db-name" x="0" y="${cy+5}">${esc(row.name)}</text>`;
       const px=row.v.map(x);
       /* dots that would touch sit on either side of the row's middle */
       const close=Math.abs(px[0]-px[1])<2*r+3,dy=close?[-(r*.75),r*.75]:[0,0];
       /* the intervals first, then the join, then the dots */
       row.v.forEach((v,i)=>{s+=`<rect x="${x(Math.max(0,v-row.ci[i])).toFixed(1)}" y="${(cy+dy[i]-6).toFixed(1)}" width="${(x(v+row.ci[i])-x(Math.max(0,v-row.ci[i]))).toFixed(1)}" height="12" rx="6" fill="${c}" fill-opacity=".2"/>`});
-      if(fig.classList.contains('rpl-on')?Math.abs(row.v[0]-row.v[1])>Math.hypot(row.ci[0],row.ci[1]):row.joined)s+=`<line x1="${px[0].toFixed(1)}" y1="${cy+dy[0]}" x2="${px[1].toFixed(1)}" y2="${cy+dy[1]}" stroke="${c}" stroke-width="2.5"/>`;
+      if(reader.apart(row.p,0,1))s+=`<line x1="${px[0].toFixed(1)}" y1="${cy+dy[0]}" x2="${px[1].toFixed(1)}" y2="${cy+dy[1]}" stroke="${c}" stroke-width="2.5"/>`;
       row.v.forEach((v,i)=>{s+=i===0
         ?`<circle cx="${px[i].toFixed(1)}" cy="${cy+dy[i]}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2.5"/>`
         :`<circle cx="${px[i].toFixed(1)}" cy="${cy+dy[i]}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`});
@@ -526,101 +550,56 @@ for(const fig of $$('.db')){
       s+=`<rect data-i="${k}" x="0" y="${y0}" width="${W}" height="${RH}" fill="transparent"/>`;
     });
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
-    if(sel>=0)place();
   }
-  function place(){
-    const tw=tip.offsetWidth,th=tip.offsetHeight,y0=T+RH*sel;
-    tip.style.left=Math.max(0,Math.min(W-tw,W/2-tw/2))+'px';
-    tip.style.top=Math.max(0,Math.min(H-th,y0+RH-4>H-th?y0-th-2:y0+RH-4))+'px';
-  }
-  function show(k){
-    if(sel===k)return;sel=k;const row=D.rows[k];
-    const gap=row.v[1]-row.v[0];
-    tip.innerHTML=`<b class="th">${esc(row.name)}</b><div class="tg">`+D.groups.map((g,i)=>`<span class="tr"><i class="${i?'':'hollow'}" style="background:var(${VAR[row.key]});color:var(${VAR[row.key]})"></i><span>${esc(g)}</span><strong>${f1(row.v[i])}%</strong><em>(${f1(row.v[i]-row.ci[i])}–${f1(row.v[i]+row.ci[i])}%)</em></span>`).join('')+`<small class="all">${row.joined?'Clear difference':'No clear difference'}: ${gap>=0?'+':'−'}${f1(Math.abs(gap))} points</small></div>`;
-    tip.style.display='block';draw();
-  }
-  function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
-  svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(!r)return;const k=+r.dataset.i;k===sel&&e.pointerType==='touch'?hide():show(k)});
-  svg.addEventListener('keydown',e=>{
-    const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
-    if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if(e.key==='Escape')hide();
-  });
-  svg.addEventListener('blur',hide);
-  document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
-  tip.style.display='none';
-  replayInit(fig,D.frames,D.rows.map(r=>({p:r.p,v:r.v,ci:r.ci})),draw,()=>{sel=-1;tip.style.display='none'},()=>{});
+  const reader=groupReader(fig,D,D.rows,draw,true);
+  replayInit(fig,D.frames,D.rows.map(r=>({p:r.p,v:r.v,ci:r.ci})),draw,()=>{},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 /* ---------- the education panel: a block a party, a row a group, dots on one scale ---------- */
 for(const fig of $$('.dp')){
-  const D=JSON.parse(fig.dataset.dp),svg=$('svg',fig),tip=$('.tip',fig);
+  const D=JSON.parse(fig.dataset.dp),svg=$('svg',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},NB=D.blocks.length,NG=D.groups.length;
   let top=D.top;
-  let sel=null,W=0,H=0,geo=null;
+  let W=0,H=0;
   function draw(){
     W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
     const phone=W<520,LW=phone?132:214,VW=phone?42:54,B=22,T=2,pw=W-LW-VW-8;
     const unit=(H-B-T)/(NB*(NG+1.05)),HR=unit,RW=unit;   /* a block's title takes about one row */
     const x=v=>LW+pw*v/top,r=Math.max(4,Math.min(6,RW*.3));
-    geo=[];let s='';
+    let s='';
     for(let v=0;v<=top;v+=10)s+=`<line class="dp-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
     D.blocks.forEach((b,k)=>{
       const c=`var(${VAR[b.key]})`,y0=T+k*unit*(NG+1.05);
       s+=`<text class="dp-name" x="0" y="${y0+HR*.7}">${esc(b.name)}</text>`;
       b.v.forEach((v,i)=>{
-        const cy=y0+HR*(1.05+i)+RW/2,y1=cy-RW/2;geo.push({k,i,y:y1,h:RW});
-        const on=sel&&sel.k===k&&sel.i===i;
+        const cy=y0+HR*(1.05+i)+RW/2,y1=cy-RW/2;
+        const on=reader.on(i),o=reader.faded(i)?.35:1;
         if(on)s+=`<rect class="dp-row" x="0" y="${y1}" width="${W}" height="${RW}" rx="5"/>`;
         const sh=b.key==='grn'&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(phone?'':' of voters'):'';
-        s+=`<text class="dp-g" x="0" y="${cy+4}">${esc(phone ? D.shortGroups[i] : D.groups[i])}${sh?`<tspan class="dp-sh"> (${sh})</tspan>`:''}</text>`;
+        s+=`<text class="dp-g${on?' sel':''}" x="0" y="${cy+4}">${esc(phone ? D.shortGroups[i] : D.groups[i])}${sh?`<tspan class="dp-sh"> (${sh})</tspan>`:''}</text>`;
         const lo=Math.max(0,v-b.ci[i]);
-        s+=`<rect x="${x(lo).toFixed(1)}" y="${(cy-5).toFixed(1)}" width="${(x(v+b.ci[i])-x(lo)).toFixed(1)}" height="10" rx="5" fill="${c}" fill-opacity=".2"/>`;
-        const solid=!D.story||i===D.story;
-        s+=solid?`<circle cx="${x(v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`
-          :`<circle cx="${x(v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2.25"/>`;
-        s+=`<text class="dp-val${solid?' dp-solid':''}" x="${W}" y="${cy+4}" text-anchor="end">${f1(v)}%</text>`;
-        s+=`<rect data-k="${k}" data-i="${i}" x="0" y="${y1}" width="${W}" height="${RW}" fill="transparent"/>`;
+        s+=`<g opacity="${o}"><rect x="${x(lo).toFixed(1)}" y="${(cy-5).toFixed(1)}" width="${(x(v+b.ci[i])-x(lo)).toFixed(1)}" height="10" rx="5" fill="${c}" fill-opacity=".2"/>`;
+        /* the head's own claim, when it names a group, prints that group's figures heavier */
+        const strong=reader.open(i,b.p)?false:on||!D.story||i===D.story;
+        s+=reader.open(i,b.p)?`<circle cx="${x(v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2.25"/>`
+          :`<circle cx="${x(v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;
+        s+=`<text class="dp-val${strong?' dp-solid':''}" x="${W}" y="${cy+4}" text-anchor="end">${f1(v)}%</text></g>`;
+        s+=`<rect data-i="${i}" x="0" y="${y1}" width="${W}" height="${RW}" fill="transparent"/>`;
       });
     });
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
-    if(sel)place();
   }
-  function place(){
-    const g=geo.find(q=>q.k===sel.k&&q.i===sel.i);if(!g)return;
-    const tw=tip.offsetWidth,th=tip.offsetHeight;
-    tip.style.left=Math.max(0,Math.min(W-tw,W/2-tw/2))+'px';
-    tip.style.top=Math.max(0,Math.min(H-th,g.y+g.h+2>H-th?g.y-th-2:g.y+g.h+2))+'px';
-  }
-  function show(k,i){
-    if(sel&&sel.k===k&&sel.i===i)return;sel={k,i};const b=D.blocks[k];
-    tip.innerHTML=`<b class="th">${esc(b.name)} · ${esc(D.groups[i])}</b><span class="tv"><strong>${f1(b.v[i])}%</strong> <em>(${f1(b.v[i]-b.ci[i])}–${f1(b.v[i]+b.ci[i])}%)</em></span><div class="tg"><small class="all">${b.clear[i].length?'Clearly differs from '+esc(clearList(b.clear[i].map(j=>D.groups[j]))):'No clear difference from the others'}</small></div>`;
-    tip.style.display='block';draw();
-  }
-  function hide(){if(!sel)return;sel=null;tip.style.display='none';draw()}
-  const at=e=>{const r=e.target.closest('[data-k]');return r&&[+r.dataset.k,+r.dataset.i]};
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const a=at(e);a?show(...a):hide()});
-  svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const a=at(e);if(!a)return;sel&&sel.k===a[0]&&sel.i===a[1]&&e.pointerType==='touch'?hide():show(...a)});
-  svg.addEventListener('keydown',e=>{
-    const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
-    if(d){e.preventDefault();const n=sel?sel.k*NG+sel.i+d:d>0?0:NB*NG-1,m=Math.max(0,Math.min(NB*NG-1,n));show(Math.floor(m/NG),m%NG)}else if(e.key==='Escape')hide();
-  });
-  svg.addEventListener('blur',hide);
-  document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
-  tip.style.display='none';
-  replayInit(fig,D.frames,D.blocks.map(b=>({p:b.p,v:b.v,ci:b.ci})),draw,()=>{sel=null;tip.style.display='none'},()=>{});
+  const reader=groupReader(fig,D,D.blocks,draw);
+  replayInit(fig,D.frames,D.blocks.map(b=>({p:b.p,v:b.v,ci:b.ci})),draw,()=>{},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
-/* ---------- the state panel: four dot-and-interval panels, tap a state to make it the reference ---------- */
+/* ---------- the state panel: a dot-and-interval panel a party ---------- */
 for(const fig of $$('.st')){
-  const D=JSON.parse(fig.dataset.st),svg=$('svg',fig),key=$('.st-key',fig.parentNode);
+  const D=JSON.parse(fig.dataset.st),svg=$('svg',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},NG=D.groups.length;
   let start=D.start,top=D.top;
-  let sel=-1;
   function draw(){
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);start=liveStart(fig,D.start);
     const phone=W<520,NW=phone?74:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24,rows=Math.ceil(D.panels.length/2);
@@ -630,17 +609,17 @@ for(const fig of $$('.st')){
     for(let b=0;b<rows;b++){
       const y0=b*(HD+bandH+AX)+b*8,ty=y0+HD,by=ty+bandH;
       D.groups.forEach((g,i)=>{const y=ty+RW*i;
-        if(i===sel)s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
+        if(reader.on(i))s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
         const sh=!phone&&b===0&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'% of voters':'';
-        s+=`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(phone ? D.shortGroups[i] : g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
+        s+=`<text class="st-g${reader.on(i)?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(phone ? D.shortGroups[i] : g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
       for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi];if(!P)continue;const c=`var(${VAR[P.key]})`;
         s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
         for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
         P.v.forEach((v,i)=>{const cy=ty+RW*i+RW/2,l=Math.max(start,v-P.ci[i]);
-          const open=sel>=0&&i!==sel&&!P.clear[sel].includes(i);
-          s+=`<g><title>${esc(D.groups[i])} · ${esc(P.name)} ${Math.round(v)}% (95% interval ${Math.round(v-P.ci[i])}–${Math.round(v+P.ci[i])}%)</title>`;
+          const open=reader.open(i,P.p);
+          s+=`<g opacity="${reader.faded(i)?.35:1}"><title>${esc(D.groups[i])} · ${esc(P.name)} ${Math.round(v)}% (95% interval ${Math.round(v-P.ci[i])}–${Math.round(v+P.ci[i])}%)</title>`;
           s+=`<rect x="${x(k,l).toFixed(1)}" y="${(cy-4).toFixed(1)}" width="${(x(k,v+P.ci[i])-x(k,l)).toFixed(1)}" height="8" rx="4" fill="${c}" fill-opacity=".2"/>`;
-          if(i===sel)s+=`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r+3.2}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+          if(reader.ringed(i))s+=`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r+3.2}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
           s+=open?`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`
             :`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`;
           s+=`<text class="st-val${open?'':' st-solid'}" x="${x(k,top)+VW+4}" y="${cy+4}" text-anchor="end">${Math.round(v)}</text></g>`});
@@ -648,17 +627,9 @@ for(const fig of $$('.st')){
       D.groups.forEach((g,i)=>{s+=`<rect data-i="${i}" x="0" y="${ty+RW*i}" width="${W}" height="${RW}" fill="transparent" style="cursor:pointer"/>`});
     }
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
-    if(key)key.textContent=sel<0?'Tap a state to compare the others with it.':D.groups[sel]+' is the reference. Solid dots clearly differ from it for that party; open dots don’t. Tap it again to clear.';
   }
-  function pick(i){sel=i===sel?-1:i;draw()}
-  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
-  svg.addEventListener('keydown',e=>{
-    const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
-    if(d){e.preventDefault();sel=Math.max(0,Math.min(NG-1,sel<0?(d>0?0:NG-1):sel+d));draw()}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(sel>=0){sel=-1;draw()}}
-    else if(e.key==='Escape'&&sel>=0){sel=-1;draw()}
-  });
-  replayInit(fig,D.frames,D.panels.map(p=>({p:p.p,v:p.v,ci:p.ci})),draw,()=>{sel=-1},()=>{});
+  const reader=groupReader(fig,D,D.panels,draw);
+  replayInit(fig,D.frames,D.panels.map(p=>({p:p.p,v:p.v,ci:p.ci})),draw,()=>{},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }

@@ -95,7 +95,7 @@ const routes = [
   ["/leadership-ratings/", "#ratings-src,#ppm-src,#fav-src", "#ratings-src"],
   ["/mood/", "#direction > .wrap > .src:not(.caption-short),#trust > .wrap > .src:not(.caption-short),#life > .wrap > .src:not(.caption-short),#cohesion > .wrap > .src:not(.caption-short)", "#direction .src"],
   ["/issues/", "#priorities > .wrap > .src:not(.caption-short),#ownership > .wrap > .src:not(.caption-short),#ownership-history-src,#over-time-src", "#priorities .src"],
-  ["/demographics/", "section.chart-panel > .wrap > .src:not(.caption-short):not(.st-key),#shifts-src", "#shifts-src"],
+  ["/demographics/", "section.chart-panel > .wrap > .foot > .src:not(.caption-short),#shifts-src", "#shifts-src"],
   ["/aes-trends/", "section[data-sec=aes] .src:not(.caption-short)", "section[data-sec=aes] .src"],
   ["/poll-disagreement/", "#split-src,#spread-src,#leans-src", "#split-src"],
   ["/polls-vs-results/", "#elections-src", "#elections-src"],

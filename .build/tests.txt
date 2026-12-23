@@ -233,6 +233,8 @@ test-downloads.mjs
 test-dawn.mjs
 test-state-results.mjs
 test-demographic-lanes.mjs
+test-group-gaps.mjs
+test-group-reader-browser.mjs
 test-dawn-offcuts.mjs
 test-dawn-not-found.mjs
 test-dawn-contact.mjs
