@@ -51,6 +51,7 @@ assert.equal(hit("yougov", poll, "yougov 28 jul"), true, "words search as before
 assert.equal(hit("1,000", { n: "1000" }), true, "a sample stored as text still compares as a number");
 
 // In the page, against the built data
+assert.match(template, /function cycleForYearQuery\(value\)\{[^]*?\(\?:19\|20\)\\d\{2\}/, "only a 19xx or 20xx number is read as a year, so a bare sample keeps the term in view");
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const hasPrimary = (p) => p.p && Object.keys(p.p).length;
 const target = D.polls.find((p) => hasPrimary(p) && p.se >= 1000) || D.polls.find((p) => hasPrimary(p) && p.n >= 1000);

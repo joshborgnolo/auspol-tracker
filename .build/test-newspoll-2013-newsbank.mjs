@@ -36,6 +36,7 @@ assert.equal(primary.length, 69);
 const hist = history.polls.filter((p) => p.house === "Newspoll" && p.start >= "2010-09-01" && p.end <= "2013-09-05");
 assert.equal(hist.length, 69);
 const baseline = JSON.parse(fs.readFileSync(".build/newspoll-2013-src/pre-recovery-metadata.json", "utf8"));
+const nativeAudit = JSON.parse(fs.readFileSync(".build/historical-poll-src/newspoll-native-audit.json", "utf8"));
 const nativeLedger = JSON.parse(fs.readFileSync(".build/historical-poll-src/research/1998-2010-newspoll.json", "utf8"));
 assert.equal(baseline.cyclePolls.filter((p) => !p.published).length, 41);
 for (const poll of primary) {
@@ -60,6 +61,11 @@ for (const poll of primary) {
   if (poll.dateStart != null) {
     assert.equal(poll.dateStart, h.start, `${poll.date}: fieldwork start mirrors the retained sourced range`);
     old.dateStart = h.start;
+  }
+  if (poll.sourceNote != null && before.sourceNote == null) {
+    const audited = nativeAudit.waves.find((row) => row.end === poll.date)?.report?.sourceNote;
+    assert.equal(poll.sourceNote, audited, `${poll.date}: the added source note is the native audit's own`);
+    old.sourceNote = audited;
   }
   assert.deepEqual(copy, old, `cycle poll ${poll.date}: only sourced publication, fieldwork and sample metadata changed`);
 }

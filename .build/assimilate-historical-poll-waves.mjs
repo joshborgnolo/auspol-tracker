@@ -129,7 +129,8 @@ export function insertHistoricalManifest(D, manifest) {
       const duplicate = rows.filter(r => (r.date === p.date && r.firm === p.firm) || RE_IDENTIFIED_WAVES.get(r.sourceId) === sourceId);
       if (duplicate.length) {
         assert.equal(duplicate.length, 1, `${year} ${rowKey(p)}: existing house/date duplicates need adjudication`);
-        const prior = duplicate[0];
+        // the "report prints no sample" mark is the row's own, not the manifest's (apply-newspoll-native-updates.mjs)
+        const { sampleUnreported, ...prior } = duplicate[0];
         if (SOURCE_UPGRADES.has(sourceId)) {
           if (isDeepStrictEqual(prior, p)) {
             identical.push(sourceId);

@@ -121,7 +121,10 @@ for (const wave of actualManifest.waves) {
     assert(recoveredWaveIds.has(p.sourceId), `${p.sourceId}: only the source-verified recovered wave may await insertion`);
     continue;
   }
-  assert.deepStrictEqual(row, p, `${p.sourceId}: canonical row differs from its verified manifest`);
+  // "the report prints no sample" is marked on the row alone (apply-newspoll-native-updates.mjs)
+  const { sampleUnreported, ...published } = row;
+  if (sampleUnreported) assert.equal(p.sample ?? null, null, `${p.sourceId}: marked unreported, yet its manifest has a sample`);
+  assert.deepStrictEqual(published, p, `${p.sourceId}: canonical row differs from its verified manifest`);
   if (p.raw?.und != null) assert.equal(p.und, p.raw.und, `${p.sourceId}: raw undecided lost`);
   if (p.dateApprox) {
     assert.equal(p.dateApprox, "month");
