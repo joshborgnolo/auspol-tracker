@@ -137,13 +137,25 @@ function finalizeSupplied(candidate) {
     sha: fileHash(file),
   };
 }
+/* The 33 later articles came as a CSV of links in the owner's Downloads folder.
+   Their documents have been retained since, so the manifest alone supplies every
+   source and a machine without that folder reads the same 314. Where the CSV is
+   to hand it must still agree; an article it names that isn't retained yet is
+   read from the same folder (finalizeSupplied, which fails if it is missing). */
+function suppliedLinks() {
+  const file = path.join(DOWNLOADS, "newsbank-links.csv");
+  if (!fs.existsSync(file)) return [];
+  const supplied = csvObjects(file);
+  assert.equal(supplied.length, 33);
+  return supplied;
+}
+
 function inputSources() {
   const manifest = readJson("data/newspoll-newsbank-1998-2010.json");
   assert.equal(manifest.totalWaves, 318);
   assert.equal(manifest.waves.length, 318);
   const originals = manifest.waves.filter(row => row.fieldworkStart).map(finalizeExisting);
-  const supplied = csvObjects(path.join(DOWNLOADS, "newsbank-links.csv"));
-  assert.equal(supplied.length, 33);
+  const supplied = suppliedLinks();
   const additions = supplied.map(row => ({ kind: "newsbank", end: row.fieldwork_end, csvPublished: row.published, docref: new URL(row.newsbank_link).searchParams.get("docref"), file: row.file }));
   additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
   const before = new Set(originals.map(row => row.docref));
@@ -366,8 +378,7 @@ function integrateSources(polls) {
     originals.push(item);
   }
   const newsbankOriginals = originals.filter(row => row.kind === "newsbank");
-  const supplied = csvObjects(path.join(DOWNLOADS, "newsbank-links.csv"));
-  assert.equal(supplied.length, 33);
+  const supplied = suppliedLinks();
   const additions = supplied.map(row => ({ kind: "newsbank", end: row.fieldwork_end, csvPublished: row.published, docref: new URL(row.newsbank_link).searchParams.get("docref"), file: row.file }));
   additions.push({ kind: "newsbank", end: "2007-05-24", csvPublished: "2007-05-29", docref: "news/1196BE54E4365AF0", file: "Still surging, but Rudd will warn his troops it can't last forever.pdf" });
   const previous = new Set(newsbankOriginals.map(row => row.docref));

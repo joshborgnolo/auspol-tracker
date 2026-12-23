@@ -102,7 +102,7 @@ const close = (got, want, label) => assert.ok(Math.abs(got - want) < 1e-9, `${la
   }
   assert.ok(waves.every((w) => w.australia.sampleApprox && w.australia.sample != null),
     "every accepted wave has a printed approximate Australia n, never an invented exact n");
-  assert.equal(waves.filter((w) => w.globalAverage.sample != null).length, 61, "61 exact global totals are printed");
+  assert.ok(waves.filter((w) => w.globalAverage.sample != null).length >= 61, "the exact global totals printed to October 2026 are all read; each new monthly file adds its own");
   console.log("4. Nulls for unproven dates/exactness and total-sample coverage: OK");
 }
 
@@ -165,7 +165,7 @@ Base: Representative sample of 2,000 adults aged 16-74 in 3 participating countr
     assert.equal(au(w).length, 1); assert.equal(new Set(w.countries.map((c) => c.code)).size, w.countries.length);
     assert.ok(!w.countries.some((c) => /world|global average|global country average/i.test(c.name)));
   }
-  assert.equal(waves.reduce((n, w) => n + w.countries.length, 0), 2546);
+  assert.ok(waves.reduce((n, w) => n + w.countries.length, 0) >= 2546, "no country row is lost as new months join");
   console.log("8. Store schema, unique rows, omissions and deterministic regeneration: OK");
 }
 

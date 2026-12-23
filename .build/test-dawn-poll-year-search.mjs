@@ -74,9 +74,10 @@ function expectedRange(lo, hi, cycle = null) {
 }
 const expected2010 = expectedRange("2010", "2013", 2010);
 const expected2013 = expectedRange("2013", "2013", 2010);
+const expectedAll2010 = expectedRange("2010", "2013");
 const expectedMultiTerm = expectedRange("1985", "1999");
 const expectedRecentMultiTerm = expectedRange("2020", "2025");
-const expectedOneDigit = expectedRange("2004", "2005", 2004);
+const expectedOneDigit = expectedRange("2004", "2005");
 assert(expected2010 > 10 && expected2013 > 0 && expected2013 < expected2010, "the 2010–13 fixture has both full-range and single-year counts");
 assert(expectedMultiTerm > 100 && expectedRecentMultiTerm > 100, "the arbitrary-range fixtures cover substantial multi-term archives");
 assert(expectedOneDigit > 10, "2004-5 has a single-term browser fixture");
@@ -119,14 +120,22 @@ try {
     assert.equal(await page.$$eval("tr.poll", (rows) => rows.length), expected, `${query} returns its exact date-derived row count`);
   };
 
+  /* the owner's rule since 23 Dec 2026 (cycleForYearQuery): years outside the term in view open all terms,
+     years inside it stay in it, and all terms stays put */
+  const pickCycle = async (id, wording) => {
+    await page.select("#cycle", id);
+    await page.waitForFunction((w) => document.querySelector("#cycle-pick .fd-text").textContent === w && !document.querySelector("#list").textContent.includes("Loading historical"), {}, wording);
+  };
   try {
-    await searchCount("2010-13", expected2010, "2010");
-    await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2013 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"), { timeout: 5000 });
+    await searchCount("2010-13", expectedAll2010, "all");
+    await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && !document.querySelector("#list").textContent.includes("Loading historical"), { timeout: 5000 });
   } catch (error) {
     console.log("cycle-load state", await page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, wording: document.querySelector("#cycle-pick").textContent, count: document.querySelector("#count").textContent, list: document.querySelector("#list").textContent.slice(0, 300) })), errors);
     throw error;
   }
-  await searchCount("2010-2013", expected2010);
+  await pickCycle("2010", "2013 federal election");
+  await searchCount("2010-13", expected2010, "2010");
+  await searchCount("2010-2013", expected2010, "2010");
   await searchCount("2013-2013", expected2013);
   await page.$eval("#q", (input) => { input.value = "2010-2013 newspoll"; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 0 && [...document.querySelectorAll("tr.poll .expand")].every((el) => el.textContent.includes("Newspoll")));
@@ -135,16 +144,17 @@ try {
 
   await page.$eval("#q", (input) => { input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForFunction((n) => !document.querySelector("#q").value && document.querySelectorAll("tr.poll").length === n, {}, expected2010);
+  assert.equal(await page.$eval("#cycle", (el) => el.value), "2010", "a range inside the term in view leaves that term selected");
   await searchCount("1985–99", expectedMultiTerm, "all");
   const allState = await page.evaluate(() => ({ wording: document.querySelector("#cycle-pick .fd-text").textContent, loading: document.querySelector("#list").textContent.includes("Loading historical") }));
   assert.deepEqual(allState, { wording: "all federal elections (since 1943)", loading: false });
   const cycles = await page.$$eval("tr.poll", (rows) => [...new Set(rows.map((row) => row.dataset.poll.split("|")[0]))]);
   assert(cycles.includes("1984") && cycles.includes("1996") && cycles.length >= 5, "1985–1999 spans multiple parliamentary terms rather than looking up one term");
-  await searchCount("2010-13", expected2010, "2010");
+  await searchCount("2010-13", expectedAll2010, "all");
   await searchCount("2020-5", expectedRecentMultiTerm, "all");
-  await searchCount("2004-5", expectedOneDigit, "2004");
+  await searchCount("2004-5", expectedOneDigit, "all");
   assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
-  console.log(`PASS: Dawn year-range search – 2010–13 (${expected2010}), 2013 (${expected2013}), multi-term 1985–99 (${expectedMultiTerm}), 2020-5 (${expectedRecentMultiTerm}), and 2004-5 (${expectedOneDigit})`);
+  console.log(`PASS: Dawn year-range search – 2010–13 (${expectedAll2010}, ${expected2010} in its term), 2013 (${expected2013}), multi-term 1985–99 (${expectedMultiTerm}), 2020-5 (${expectedRecentMultiTerm}), and 2004-5 (${expectedOneDigit})`);
 } finally {
   await browser.close();
   server.close();

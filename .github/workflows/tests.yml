@@ -2,12 +2,14 @@
 # Advisory by design: writers push straight to main, so a red run here is an
 # email, not a merge gate.
 #
-# `npm test` is the single home for the suite list (package.json): validate ->
-# build (test-np-score and both sims read the freshly built assets) -> the six
-# fixture suites (their caches under .build/*-src are tracked) -> sim-next-polls
-# and sim-oppr-labels -> deff-backtest, whose A0 parity gate asserts the
-# estimator replica still reproduces the committed headline from the committed
-# data. That gate is what turns an estimator regression into a red run.
+# `npm test` runs every line of .build/tests.txt, the single home for the suite
+# list, to the end and then lists what failed (run-tests.mjs): the data check,
+# the build, then the tests that read what it built. One of them, deff-backtest,
+# holds the A0 parity gate: the estimator replica must still reproduce the
+# committed headline from the committed data.
+#
+# On a branch: dispatch this workflow there, with `only` set to a few words to
+# run just the matching tests (`issues dawn`). Branches queue apart from main.
 #
 # Node comes from .nvmrc, puppeteer-core from package-lock.json — every
 # workflow draws the same runtime, so a GitHub image bump can't fail all
@@ -31,6 +33,10 @@ on:
   schedule:
     - cron: '30 15 * * *' # 01:30 AEST daily
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Words from test names, to run just those (blank: everything)"
+        default: ""
 
 # Read-only: races no writer and needs no write perms.
 # A new run waits for the one in progress rather than cancelling it: main takes
@@ -38,7 +44,7 @@ on:
 # for hours (21 Dec 2026). GitHub keeps only the newest waiting run, so commits
 # in between are skipped but the latest is always tested.
 concurrency:
-  group: tests
+  group: tests-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -73,4 +79,5 @@ jobs:
         # so no suite after it ran. The image's Chrome, as every workflow uses.
         env:
           CHROME: /usr/bin/google-chrome
-        run: npm test
+          ONLY: ${{ inputs.only }}
+        run: npm test -- $ONLY

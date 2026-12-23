@@ -16,7 +16,7 @@ Separate source archives, not inputs to the live Now-page aggregates:
 | `data/lowy-issues.json` | `extract-lowy-issues.mjs` | Four waves, 2013/2016/2019/2025: 14 issue labels, 50 split positions, seven response options; 1,496 populated category rows and 700 preserved blank cells. No row-order or availability assumptions. |
 
 Run a single source's tests with `node .build/test-<source>-issues.mjs`.
-The `package.json` test chain runs all ten. Generation defaults to cached
+`.build/tests.txt` lists all ten. Generation defaults to cached
 inputs so these checks do not network.
 
 ## Non-negotiable contracts

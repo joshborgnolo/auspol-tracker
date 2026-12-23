@@ -44,7 +44,7 @@ const build = R(".build/newtracker/build.mjs");
 assert.ok(build.includes('const { retroNow } = await import("../retro/now.mjs");') && build.includes('const { retroCycles } = await import("../retro/cycles.mjs");'), "build.mjs writes both pages (block 5a'')");
 assert.ok(build.indexOf("5a''. the retro Now, Past cycles and Info pages") > build.indexOf("for (const t of tabs) {"), "after the tab documents the harvest reads");
 assert.ok(/SITE_FILES=\([\s\S]*?old\/retro\/index\.html old\/cycles\/retro\/index\.html[\s\S]*?\)/.test(R(".build/git-push-main.sh")), "SITE_FILES commits both pages");
-assert.ok(R("package.json").includes("node .build/test-retro-pages.mjs"), "npm test runs this test");
+assert.ok(R(".build/tests.txt").split("\n").includes("test-retro-pages.mjs"), "npm test runs this test");
 
 // ---- the figures are the modern page's, which are the dataset's -------------------------------
 const P = (pages, id) => pages.panels.find((p) => p.id === id);
