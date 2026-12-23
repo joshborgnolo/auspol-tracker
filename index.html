@@ -541,6 +541,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .hz{transition:opacity .6s ease}
 .hero:has(.bgl.on) .hz{opacity:0;pointer-events:none}
 }
+/* a population picked before its figures have landed: the ones still up are all voters' */
+.pv.wait{opacity:.45;transition:opacity .3s ease .15s}
 .fig.cmp-on>svg,.fig.cmp-on>.tip{opacity:0;pointer-events:none}
 .cmp{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--bg)}
 .cmp[hidden]{display:none}
@@ -1689,7 +1691,7 @@ let HIST=null,histP=null,GROUPS=null,groupsP=null,GHIST=null,ghistP=null,CMP=nul
 let GRP='',PVSEL=new Set(),MEASURED=false,SMOOTH=true,SUBW=null;
 const linkOf=sel=>($(sel)||{}).href;
 const getJson=u=>u&&!/%7B%7B|\{\{/.test(u)?fetch(u).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
-const loadGroups=()=>groupsP||(groupsP=getJson(linkOf('link[data-groups]')).then(g=>{GROUPS=g;return g}));
+const loadGroups=()=>groupsP||(groupsP=getJson(linkOf('link[data-groups]')).then(g=>{GROUPS=g;if(!g)groupsP=null;return g}));
 const loadGHist=()=>ghistP||(ghistP=getJson(linkOf('link[data-ghist]')).then(g=>{GHIST=g;return g}));
 /* the past terms: a sidecar the page prefetches, read when a window first reaches behind this term */
 const HIST_URL=($('link[data-hist]')||{}).href;
@@ -2634,7 +2636,9 @@ function odoSet(el,w,pm=false){
   el._t.textContent=sign+(a/10).toFixed(1);restText(el);
 }
 /*@end odometer*/
-const pv=$('#pv'),HMAX=Math.ceil(Math.max(...PK.flatMap(k=>EST[k].map(q=>q.m)))/10)*10,pc=v=>(v/HMAX*100).toFixed(2)+'%';
+const pv=$('#pv'),HMAX=Math.ceil(Math.max(...PK.flatMap(k=>EST[k].map(q=>q.m)))/10)*10,pc=v=>(v/trackTop*100).toFixed(2)+'%';
+/* what a full-width bar stands for: all voters' figures set it, and a population whose figures or intervals run past it stretches it, so no bar leaves the screen */
+let trackTop=HMAX;
 pv.innerHTML=PK.map(k=>`<div class="pr" role="row" data-k="${k}" style="--c:var(--h-${CV[k]})"><span class="pn" role="rowheader"><span class="rk" aria-hidden="true"></span><span class="sr"></span>${NAME[k]}</span><span class="pval" role="cell"><span class="sr"></span><b class="rv" aria-hidden="true"></b><small aria-hidden="true">%</small></span><span class="pd" role="cell"><span class="sr"></span><b class="rv" aria-hidden="true" style="font-weight:inherit"></b></span><span class="pb" aria-hidden="true"><i></i><s><b></b></s></span></div>`).join('');
 const rowOf=Object.fromEntries($$('.pr',pv).map(r=>[r.dataset.k,r]));
 const RV={},DV={},DS={},SB={},RK={};
@@ -2661,6 +2665,9 @@ function ranks(i){
   return Object.fromEntries(PK.map((k,j)=>[k,{r:Math.abs(signed[j]),eq:signed[j]<0}]));
 }
 let TEN,LOW,HIGH,THEN,HALF;
+/* the first week the chosen population has an estimate for: income was first asked months into the term, and before
+   it applyGroupEstimates holds all voters' figures, which the replay must not show under the population's name */
+let heroFrom=0;
 function syncHeroEstimates(){
   TEN=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>Math.round(q.m*10))]));
   LOW=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>Math.round(q.lo*10))]));
@@ -2673,9 +2680,12 @@ function applyGroupEstimates(label=heroGroup){
   EST=Object.fromEntries(PK.map(k=>[k,NATIONAL_EST[k].map(q=>({...q}))]));
   ANCH={...NATIONAL_ANCH};
   const g=label&&GIDX[label];
+  heroFrom=0;
   if(g){
+    let from=-1;
     for(let i=0;i<=LAST;i++) {
       const selected=readingAt(label,GX[i]);
+      if(selected&&from<0)from=i;
       if(selected)PK.forEach(k=>{
         const v=selected.val[k],ci=selected.ci[k]||0;
         if(v!=null){EST[k][i]={m:v,lo:Math.max(0,v-ci),hi:v+ci};if(i===0)ANCH[k]=v}
@@ -2683,6 +2693,7 @@ function applyGroupEstimates(label=heroGroup){
     }
     const gated=GROUPS.counted[label],oi=GROUPS.order;
     if(gated)PK.forEach(k=>{ANCH[k]=gated[oi.indexOf(k)]??0});
+    heroFrom=Math.max(0,from);
   }
   syncHeroEstimates();
 }
@@ -2707,9 +2718,21 @@ function paintWhiskMode(){
   whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark the 2025 election';
   pv.setAttribute('aria-label',ciMode?'Estimated primary vote, %, and 95% credible interval half-width':'Estimated primary vote, %, and change since the 2025 election');
 }
-wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true)});
-const nowDate=$('#now-date');
-function setDate(j){nowDate.textContent=j===0?'the 2025 election':fdate(G[j])}
+wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true);if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)))}});
+const nowDate=$('#now-date'),nowLine=nowDate.closest('.now-d');
+/* the date sits mid-sentence, so a longer one could wrap the sentence to a further line and push the figures
+   down. fitDates holds the sentence to the lines it has at rest, setting the replay's dates in the fullest form
+   that never needs another: day and month, else month alone */
+const elName='the 2025 election',monthOf=j=>fdate(G[j]).replace(/^\d+ /,'');
+let dateEl=elName,dateOf=j=>fdate(G[j]);
+function fitDates(){
+  const was=nowDate.textContent,h=t=>{nowDate.textContent=t;return nowLine.getBoundingClientRect().height};
+  nowLine.style.minHeight='';const rest=h(fdate(G[LAST])),fits=t=>h(t)<rest+1,all=f=>G.every((d,j)=>fits(f(j)));
+  const full=j=>fdate(G[j]);dateOf=all(full)?full:monthOf;
+  dateEl=[elName,dateOf(0)].find(fits)||monthOf(0);
+  nowDate.textContent=was;nowLine.style.minHeight=rest+'px';
+}
+function setDate(j){nowDate.textContent=!rpOn?fdate(G[j]):j===0?dateEl:dateOf(j)}
 /* rows in the order of the figures they show: mid-glide, two rows swap as their figures cross */
 const orderOf=(j,W)=>[...PK].sort((a,b)=>(W?W[b]-W[a]:TEN[b][j]-TEN[a][j])||EST[b][j].m-EST[a][j].m);
 function placeRows(order){const dom=[...pv.children],rh=dom[0].offsetHeight;PK.forEach(k=>{rowOf[k].style.transform=`translateY(${(order.indexOf(k)-dom.indexOf(rowOf[k]))*rh}px)`})}
@@ -2724,62 +2747,104 @@ function setWeek(j,instant,W){
 function settle(j){pv.classList.add('still');const order=setWeek(j,true);order.forEach(k=>{pv.appendChild(rowOf[k]);rowOf[k].style.transform=''});pv.offsetHeight;pv.classList.remove('still')}
 PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{PK.forEach(k=>{RV[k]._wm=DV[k]._wm=null});renderW(true)});
-const rpBtn=$('#replay'),STEP=reduce?120:200;let rpRaf=0;
-function tweenTo(j,ms,then){
-  const fromW={...curW},fromLo={...curLo},fromHi={...curHi},fromHalf={...curHalf},fromTh={...curTh},e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
-  setWeek(j,false,ms?curW:null);let ord=orderOf(j,curW).join();
-  if(!ms){PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][j];curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]});renderW(true);then&&then();return}
-  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curTh[k]=fromTh[k]+(THEN[k]-fromTh[k])*e;curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();const o=orderOf(j,t<1?curW:null);if(o.join()!==ord){ord=o.join();placeRows(o)}if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
-  rpRaf=requestAnimationFrame(f);
-}
+const rpBtn=$('#replay'),STEP=reduce?120:200;
 /* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
 const BGL=$('#bgl'),SVGNS='http://www.w3.org/2000/svg',bgP={},bgC={},bgB={};let bgX=0,bgW=0,bgH=0,bgT=0,bgLo=0,bgHi=1;
 PK.forEach(k=>{const b=document.createElementNS(SVGNS,'path'),p=document.createElementNS(SVGNS,'path'),c=document.createElementNS(SVGNS,'circle');b.setAttribute('class','bd');b.style.fill='var(--h-'+CV[k]+')';p.style.stroke=c.style.fill='var(--h-'+CV[k]+')';c.setAttribute('r','3.4');c.style.display='none';BGL.append(b,p,c);bgB[k]=b;bgP[k]=p;bgC[k]=c});
 {const all=PK.flatMap(k=>[...LOW[k],...HIGH[k]]);bgLo=Math.min(...all)/10-.5;bgHi=Math.max(...all)/10+.5}
 /* with room beside the figures the lines keep to the open sky on their right; on a phone they cross the whole sky */
-function bgSize(){const W=sky.clientWidth,r=nowEl.getBoundingClientRect().right;bgX=W>=900?Math.min(W*.6,r+48):0;bgW=W-bgX-(bgX?48:0);bgH=sky.clientHeight}
-addEventListener('resize',bgSize);
+function bgSize(){const W=sky.clientWidth,r=nowEl.getBoundingClientRect().right;bgX=W>=900?Math.min(W*.6,r+48):0;bgW=W-bgX-(bgX?48:0);bgH=sky.clientHeight;bgDone=null}
 const bgY=v=>(bgH*(.66-.46*(v-bgLo)/(bgHi-bgLo))).toFixed(1);
+/* bgUp: the lines are in the sky, fading ones included. bgDone keeps the weeks already drawn, so a frame adds only
+   what is new; a resize or a change of population clears it and the next frame draws them all again */
+let bgUp=false,bgDone=null;
 function bgDraw(fi){
-  const i0=Math.min(LAST,Math.floor(fi)),sx=bgW/LAST;
+  const i0=Math.min(LAST,Math.floor(fi)),x=i=>(bgX+Math.min(LAST,i)*bgW/LAST).toFixed(1),hx=x(fi);
+  if(!bgDone||bgDone.n>i0||bgDone.from!==heroFrom)bgDone={from:heroFrom,n:heroFrom-1,d:{},up:{},dn:{}};
+  const D=bgDone;
   PK.forEach(k=>{
-    let d='';for(let i=0;i<=i0;i++)d+=(i?'L':'M')+(bgX+i*sx).toFixed(1)+' '+bgY(TEN[k][i]/10);
-    const hx=(bgX+Math.min(LAST,fi)*sx).toFixed(1),hy=bgY(curW[k]/10);
-    if(fi>i0)d+='L'+hx+' '+hy;
-    /* each line's 95% credible interval, drawn whichever reading the whiskers show */
-    let up='',dn='';for(let i=0;i<=i0;i++){const x=(bgX+i*sx).toFixed(1);up+=(i?'L':'M')+x+' '+bgY(HIGH[k][i]/10);dn='L'+x+' '+bgY(LOW[k][i]/10)+dn}
-    if(fi>i0){up+='L'+hx+' '+bgY(curHi[k]/10);dn='L'+hx+' '+bgY(curLo[k]/10)+dn}
-    bgB[k].setAttribute('d',up+dn+'Z');
-    bgP[k].setAttribute('d',d);bgC[k].setAttribute('cx',hx);bgC[k].setAttribute('cy',hy);bgC[k].style.display='';
+    /* each line, and its 95% credible interval, drawn whichever reading the whiskers show */
+    let d=D.d[k]||'',up=D.up[k]||'',dn=D.dn[k]||'';
+    for(let i=D.n+1;i<=i0;i++){const c=(i>heroFrom?'L':'M')+x(i)+' ';d+=c+bgY(SHOW.W[k][i]/10);up+=c+bgY(SHOW.Hi[k][i]/10);dn='L'+x(i)+' '+bgY(SHOW.Lo[k][i]/10)+dn}
+    D.d[k]=d;D.up[k]=up;D.dn[k]=dn;
+    const hy=bgY(curW[k]/10),on=fi>i0;
+    bgP[k].setAttribute('d',d+(on?'L'+hx+' '+hy:''));
+    bgB[k].setAttribute('d',up+(on?'L'+hx+' '+bgY(curHi[k]/10)+'L'+hx+' '+bgY(curLo[k]/10):'')+dn+'Z');
+    bgC[k].setAttribute('cx',hx);bgC[k].setAttribute('cy',hy);bgC[k].style.display='';
   });
+  D.n=Math.max(D.n,i0);
 }
-function bgStart(){clearTimeout(bgT);bgSize();PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'});BGL.classList.add('on')}
+function bgClear(){bgUp=false;bgDone=null;PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'})}
+function bgStart(){clearTimeout(bgT);bgSize();bgClear();bgUp=true;BGL.classList.add('on')}
 /* the finished lines hold a moment, then fade into the sky */
-function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(()=>PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'}),1400)},1800)}
-/* the replay plays, pauses on a tap where it stands (mid-week included) and resumes from there; the icon
-   swaps on the tap itself. rpPos is how far through the weeks it has played (0 to 1). */
-let rpPaused=false,rpIntro=false,rpPos=0,rpF0=0;
-/* its words say what a tap does: start, pause where it stands, or resume */
-function rpState(st){rpBtn.dataset.st=st;rpBtn.setAttribute('aria-pressed',st==='play'?'true':'false');$('#rp-t').textContent=st==='play'?'Pause the replay':st==='pause'?'Resume the replay':'Replay this term'}
-function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;rpPaused=false;rpIntro=false;rpPos=0;bgEnd();rpState('idle');paintNow()}
-function rpRun(){
-  const T=LAST*STEP;let t0=null,last=-1;
-  const step=ts=>{
-    if(t0===null)t0=ts-rpPos*T;const t=Math.min(1,(ts-t0)/T),fi=t*LAST,i0=Math.min(LAST,Math.floor(fi)),u=reduce?0:fi-i0;rpPos=t;
-    PK.forEach(k=>{for(const [dest,src] of [[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]){const A=src[k],q=n=>A[Math.max(0,Math.min(LAST,n))],p0=q(i0-1),p1=q(i0),p2=q(i0+1),p3=q(i0+2);dest[k]=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)))}});renderW();
-    const j=Math.min(LAST,Math.round(fi));if(j!==last){setWeek(j);last=j}
-    bgDraw(fi);
-    if(!reduce)paintCycle(rpF0+4*t);
-    if(t<1)rpRaf=requestAnimationFrame(step);else finish();
-  };
-  rpRaf=requestAnimationFrame(step);
+function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(bgClear,1400)},1800)}
+
+/* ---------- the hero's one animation ----------
+   The replay and a change of population can overlap in any order, so one loop (tick) moves everything and no tap or
+   pick ever starts a second. It holds two things apart:
+   - SHOW, the series on show. A change of population glides it to the new one's, from wherever it stands (glide).
+   - the week they are read at: today at rest; in a replay rpWk, which plays on through a change of population.
+   Time is counted frame by frame and a gap counts for at most FRAME ms, so a locked phone or a tab left in the
+   background picks up where it stopped instead of leaping ahead. */
+const GLIDE_MS=650,INTRO_MS=700,FRAME=100,e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const KEYS=[['W',curW],['Lo',curLo],['Hi',curHi],['Half',curHalf]];
+const aim=()=>({W:TEN,Lo:LOW,Hi:HIGH,Half:HALF,Th:THEN,top:Math.max(HMAX,...PK.map(k=>Math.max(THEN[k],...HIGH[k].slice(heroFrom))/10))});
+let SHOW=aim(),glide=null,rpRaf=0,rpLast=null,rpPaused=false,rpIntro=null,rpWk=0,rpDay=0,rpF0=0,shown='',ord='';
+const mix=(a,b,e)=>({...Object.fromEntries(KEYS.map(([n])=>[n,Object.fromEntries(PK.map(k=>[k,b[n][k].map((v,i)=>a[n][k][i]+(v-a[n][k][i])*e)]))])),Th:Object.fromEntries(PK.map(k=>[k,a.Th[k]+(b.Th[k]-a.Th[k])*e])),top:a.top+(b.top-a.top)*e});
+/* a series between its weeks: a curve through them, exact on each */
+function readAt(A,wk){
+  const i=Math.min(LAST,Math.floor(wk)),u=reduce?0:wk-i,q=n=>A[Math.max(heroFrom,Math.min(LAST,n))],p0=q(i-1),p1=q(i),p2=q(i+1),p3=q(i+2);
+  return p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));
 }
-const rpIntroRun=()=>{rpIntro=true;tweenTo(0,reduce?0:700,()=>{rpIntro=false;rpRun()})};
+function paintHero(){
+  const wk=rpOn?rpWk:LAST,j=Math.min(LAST,Math.round(wk)),e=rpIntro?e3(Math.min(1,rpIntro.t/INTRO_MS)):1;
+  PK.forEach(k=>{for(const [n,cur] of KEYS){const v=readAt(SHOW[n][k],wk),a=rpIntro?rpIntro.from[n][k]:v;cur[k]=a+(v-a)*e}curTh[k]=SHOW.Th[k]});
+  trackTop=SHOW.top;renderW();
+  /* between two populations, or on the way back to the election, two rows swap as their figures cross */
+  const W=glide||rpIntro?curW:null,o=orderOf(j,W).join(),s=j+' '+heroGroup;
+  if(s!==shown){shown=s;ord=setWeek(j,false,W).join()}else if(o!==ord){ord=o;placeRows(o.split(','))}
+  if(bgUp&&!rpIntro)bgDraw(wk);
+  if(rpOn&&!reduce)paintCycle(rpF0+rpDay);
+}
+function tick(ts){
+  rpRaf=0;const dt=rpLast===null?0:Math.min(FRAME,Math.max(0,ts-rpLast));rpLast=ts;
+  if(glide){glide.t+=dt;bgDone=null;if(glide.t<GLIDE_MS)SHOW=mix(glide.from,glide.to,e3(glide.t/GLIDE_MS));else{SHOW=glide.to;glide=null;if(!rpOn&&bgUp&&BGL.classList.contains('on'))bgEnd()}}
+  if(rpIntro){rpIntro.t+=dt;if(rpIntro.t>=INTRO_MS)rpIntro=null}
+  /* a pause runs on to the nearest week, so the figures it rests on are that week's own */
+  else if(rpOn&&rpPaused){const to=Math.round(rpWk),d=to-rpWk;rpWk=Math.abs(d)<=dt/STEP?to:rpWk+Math.sign(d)*dt/STEP}
+  /* the sky turns through four days, however far through the term the replay began */
+  else if(rpOn){const left=LAST-rpWk,go=Math.min(left,dt/STEP);rpDay+=left>0?(4-rpDay)*go/left:0;rpWk+=go}
+  paintHero();
+  if(rpOn&&!rpPaused&&!rpIntro&&rpWk>=LAST)finish();
+  if(glide||rpIntro||(rpOn&&(!rpPaused||rpWk!==Math.round(rpWk))))rpRaf=requestAnimationFrame(tick);
+  else if(!rpOn)rest();
+}
+function run(){pv.classList.add('live');if(!rpRaf){rpLast=null;rpRaf=requestAnimationFrame(tick)}}
+function rest(){pv.classList.remove('live');settle(LAST);renderW(true);shown='';nowLine.style.minHeight=''}
+/* its words say what a tap does: start, pause where it stands, or resume; the icon and words change on the tap itself */
+function rpState(st){rpBtn.dataset.st=st;rpBtn.setAttribute('aria-pressed',st==='play'?'true':'false');$('#rp-t').textContent=st==='play'?'Pause the replay':st==='pause'?'Resume the replay':'Replay this term'}
+function finish(){rpOn=rpPaused=false;bgEnd();rpState('idle');paintNow()}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();
-  if(!rpOn){rpOn=true;rpPos=0;rpState('play');pv.classList.add('live');bgStart();rpF0=dayFrac();rpIntroRun();return}
-  if(!rpPaused){cancelAnimationFrame(rpRaf);rpPaused=true;rpState('pause');return}
-  rpPaused=false;rpState('play');if(rpIntro)rpIntroRun();else rpRun();
+  if(!rpOn){
+    rpOn=true;rpPaused=false;rpWk=heroFrom;rpDay=0;rpF0=dayFrac();rpIntro=reduce?null:{t:0,from:Object.fromEntries(KEYS.map(([n,cur])=>[n,{...cur}]))};
+    fitDates();bgStart();rpState('play');
+  }else{rpPaused=!rpPaused;rpState(rpPaused?'pause':'play')}
+  run();
+});
+/* the population changes under whatever is happening: a replay keeps its week (or takes up the first one the new
+   population has), a paused one stays paused, and finished lines still in the sky become the new population's */
+function showGroup(){
+  const from=SHOW;applyGroupEstimates();const to=aim();
+  if(rpOn)rpWk=Math.max(rpWk,heroFrom);
+  if(reduce){SHOW=to;glide=null;bgDone=null}else glide={t:0,from,to};
+  run();
+}
+/* rotating the phone or resizing the window: the lines, the sun and the date's fit are all measured from the page */
+addEventListener('resize',()=>{
+  bgSize();
+  if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)));paintCycle(rpF0+rpDay)}
+  if(bgUp&&!rpIntro)bgDraw(rpOn?rpWk:LAST);
 });
 
 /* ---------- section 2: the primary vote, week by week ---------- */
@@ -3026,13 +3091,22 @@ function afterGrp(){
   paintWinBars();paintMeasured();votesSrc();votes.clear();votes.draw();
 }
 grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
+/* the groups' figures are fetched the first time the menu opens. Picked before they land, a population's name would
+   stand over all voters' figures, so those dim until its own arrive; if they never do, the menu goes back to all voters */
+let heroWait=false;
+const heroBusy=on=>{pv.classList.toggle('wait',on);pv.setAttribute('aria-busy',String(on))};
 grpHeroSel.addEventListener('change',()=>{
   heroGroup=grpHeroSel.value;
-  const paint=()=>{cancelAnimationFrame(rpRaf);pv.classList.add('live');applyGroupEstimates();tweenTo(LAST,reduce?0:650,finish)};
-  if(heroGroup&&!GROUPS)loadGroups().then(()=>{indexGroups();paint()});paint();
+  if(!heroGroup||GROUPS){heroBusy(false);showGroup();return}
+  heroBusy(true);if(heroWait)return;heroWait=true;
+  loadGroups().then(()=>{
+    heroWait=false;indexGroups();if(!heroGroup)return;
+    if(!GROUPS){grpHeroSel.value='';grpHeroSel.dispatchEvent(new Event('change',{bubbles:true}));return}
+    heroBusy(false);showGroup();
+  });
 });
 filterSelect({select:grpSel,label:"Subpopulation"});
-filterSelect({select:grpHeroSel,label:"Subpopulation",fixedToViewport:true});
+filterSelect({select:grpHeroSel,label:"Subpopulation",fixedToViewport:true,beforeOpen:()=>{loadGroups()}});
 /* the hero list's sky: kept on the list's box, offset by it so the copy lines up with the hero's sky, and fed
    the sky's colours and sun as they turn */
 {const pop=$('#hero-grp-sel-pop'),bd=$('#hv-twin'),off=$('.hv-off',bd);

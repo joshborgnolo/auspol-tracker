@@ -110,7 +110,7 @@ try {
     assert.equal(states.map((s) => s.text).join(" / "), "Replay this term / Pause the replay / Resume the replay", `${v.width}×${v.height}: the replay's words follow its state`);
     assert.ok(states.every((s) => s.name === null) && states[1].pressed === "true" && states[2].pressed === "false", `${v.width}×${v.height}: its words are its name`);
     assert.ok(states.every((s) => s.h <= 19 && s.row <= 19 && s.right <= s.vw && s.left >= 0), `${v.width}×${v.height}: one line, in the row's old 18px, inside the screen: ${JSON.stringify(states)}`);
-    /* the hero itself can grow a line while the replay plays (its dated lines change); the button's row never does */
+    assert.ok(states.every((s) => s.now === states[0].now), `${v.width}×${v.height}: and the hero keeps its height while it plays: ${states.map((s) => s.now)}`);
     console.log(`${v.width}×${v.height}: hero ends ${states.map((s) => s.now).join(" / ")} of ${v.height}px (idle / playing / paused); replay row ${states.map((s) => s.row).join(" / ")}px`);
   }
   await page.setViewport({ width: 1280, height: 900 });
