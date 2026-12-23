@@ -4102,7 +4102,6 @@
       "kind": "same-wave-enrichment",
       "dateBasis": "existing-month-key",
       "changes": {
-        "sample": 1770,
         "und": 4,
         "undBasis": "decided"
       },

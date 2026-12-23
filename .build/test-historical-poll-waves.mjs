@@ -207,7 +207,9 @@ const enrichmentAt = (date, firm = "Morgan") => {
 };
 assert.deepEqual(enrichmentAt("1971-11-15").responseBasis, { answeredBallots: 94, unansweredBallots: 6, undecidedFiled: false, note: "94% of ballots were answered; the unanswered residue is not relabelled as a printed undecided share" });
 assert.equal(enrichmentAt("1972-02-15").responseBasis.answeredBallots, 92);
-assert.deepEqual(enrichmentAt("1973-02-15").changes, { sample: 1770, und: 4, undBasis: "decided" });
+// The Sun-Herald's report has since filed the same 1,770 sample on the row, so the enrichment no longer adds it
+assert.deepEqual(enrichmentAt("1973-02-15").changes, { und: 4, undBasis: "decided" });
+assert.equal(currentPolls.cyclePolls["1974"].find(p => p.date === "1973-02-15" && p.firm === "Morgan").sample, 1770);
 assert.deepEqual(enrichmentAt("1973-02-15").sampleScope, { interviewedPeople: 2073, electors: 1770 });
 assert.equal(enrichmentAt("1989-08-06").changes.sample, 1144);
 assert.deepEqual(enrichmentAt("1989-08-06").fieldwork, { start: "1989-08-05", end: "1989-08-06", basis: "printed 5–6 August single weekend" });

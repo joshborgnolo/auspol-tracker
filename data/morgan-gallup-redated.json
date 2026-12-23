@@ -3,6 +3,18 @@
   "house": "Morgan",
   "moves": [
     {
+      "old": "1971-11-15",
+      "new": "1971-11-13",
+      "label": "November 1971",
+      "how": "end of interviewing, from The Sun-Herald (data/sun-herald-gallup.json)"
+    },
+    {
+      "old": "1972-02-15",
+      "new": "1972-02-12",
+      "label": "February 1972",
+      "how": "end of interviewing, from The Sun-Herald (data/sun-herald-gallup.json)"
+    },
+    {
       "old": "1975-02-19",
       "new": "1975-02-22",
       "start": "1975-02-15",
