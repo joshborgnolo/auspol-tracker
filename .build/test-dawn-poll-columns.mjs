@@ -124,7 +124,7 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
     await page.select("#cycle", "all");
-    await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 0);
+    await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 0 && !document.querySelector("#list").textContent.includes("Loading historical"));
     if (facet !== "seats") {
       await page.select("#house", "Essential");
       await page.waitForFunction(() => {
