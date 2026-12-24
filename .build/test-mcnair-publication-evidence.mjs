@@ -14,9 +14,10 @@ const factsBefore = read("data/poll-wave-facts.json");
 const VOTE_KEYS = ["firm", "date", "alp", "lnp", "grn", "onp", "dem", "dlp", "oth", "tpp_alp", "tpp_lnp", "dateStart", "sample", "raw", "primaryOnly", "und", "undBasis"];
 const run = (root = ROOT, args = []) => JSON.parse(execFileSync(process.execPath, [SCRIPT, ...args], { cwd: root, encoding: "utf8", maxBuffer: 2 * 1024 * 1024 }));
 const dry = run();
-assert.equal(dry.sourceDocuments, 15);
+assert.equal(dry.sourceDocuments, 16);
 assert.equal(dry.applied, false);
-assert.equal(dry.admitted.length, 15);
+assert.equal(dry.admitted.length, 16);
+assert(dry.admitted.some(row => row.date === "1992-03-11" && row.published === "1992-03-24" && row.mode === "newsbank"));
 assert(dry.admitted.some(row => row.date === "1995-07-01" && row.published === "1995-07-04"));
 assert(dry.admitted.some(row => row.date === "1994-06-08" && row.published === "1994-06-20"));
 assert(dry.admitted.some(row => row.date === "1996-01-26" && row.published === "1996-01-29"));
@@ -27,14 +28,14 @@ assert(dry.admitted.some(row => row.date === "1992-05-06" && row.published === "
 assert(dry.admitted.some(row => row.date === "1993-01-16" && row.published === "1993-02-01" && row.mode === "trove"));
 assert(dry.admitted.some(row => row.date === "1993-02-27" && row.published === "1993-03-02" && row.mode === "trove"));
 assert(dry.admitted.some(row => row.date === "1993-04-05" && row.published === "1993-04-17" && row.mode === "trove"));
-assert.equal(dry.admitted.filter(row => row.mode === "newsbank").length, 9);
+assert.equal(dry.admitted.filter(row => row.mode === "newsbank").length, 10);
 assert.equal(dry.admitted.filter(row => row.mode === "newspapers").length, 2);
 assert.equal(dry.admitted.filter(row => row.mode === "trove").length, 4);
 assert(dry.held.some(row => row.startsWith("1995-09-23") && row.includes("1995-09-27")));
 assert(!dry.admitted.some(row => row.date === "1996-02-27"), "separate 26–27 February overnight figures must not take the cumulative 29 February source");
 const byWave = new Map(dry.admitted.map(row => [row.date, row]));
 const bottomOfTerm = Object.entries(canonicalBefore.cyclePolls).flatMap(([cycle, rows]) => rows.filter(row => row.firm === "AGB McNair" && byWave.has(row.date)).map(row => [row, cycle]));
-assert.equal(bottomOfTerm.length, 15);
+assert.equal(bottomOfTerm.length, 16);
 const PROVIDERS = { newsbank: "newsbank", newspapers: "newspapers.com", trove: "trove" };
 for (const [row, cycle] of bottomOfTerm) {
   const candidate = byWave.get(row.date);
@@ -55,7 +56,7 @@ for (const [row, cycle] of bottomOfTerm) {
 const updated = run(ROOT, ["--apply"]);
 assert.equal(updated.applied, true);
 const applied = read("data/polls.json"), facts = read("data/poll-wave-facts.json"), ledger = read(ledgerPath);
-assert.equal(ledger.candidates.length, 15);
+assert.equal(ledger.candidates.length, 16);
 assert.deepEqual(facts.waves.map(w => `${w.house}|${w.end}|${w.field}`), [...facts.waves].sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field)).map(w => `${w.house}|${w.end}|${w.field}`));
 for (const cycle of Object.keys(applied.cyclePolls)) {
   assert.equal(applied.cyclePolls[cycle].length, canonicalBefore.cyclePolls[cycle].length, "no new wave rows");
@@ -86,7 +87,8 @@ for (const row of Object.values(applied.cyclePolls).flat().filter(row => row.fir
     assert.equal(row.sources.find(link => link.label === "Newspapers.com page").url, `https://www.newspapers.com/image/${expected.id.slice("newspapers/".length)}/`);
     assert.equal(row.sources.find(link => link.label === "Newspapers.com page").url, document.source.sourceUrl);
   }
-  assert.equal(row.sources.length, 2, `${row.date}: original record and retained PDF, no duplicate links`);
+  const linkCount = expected.id === "news/11BCB6B68689DFB8" ? 1 : 2;
+  assert.equal(row.sources.length, linkCount, `${row.date}: original record and a publicly permitted PDF only when one is available`);
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/undefined|hitDocref|val-base-0|session|cookie|token/.test(link.url)));
   assert(row.sourceNote && !row.sourceNote.includes("undefined"));
   const factPublished = facts.waves.find(f => f.house === "AGB McNair" && f.end === row.date && f.field === "published");
@@ -97,7 +99,7 @@ assert(novemberNote.includes("31% weakly committed"), "preserve the existing com
 assert(novemberNote.includes("news/11BCA771AA5FBB88") === false, "the note is prose, not a token-carrying URL");
 const januaryNote = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1996-01-26").sourceNote;
 assert(januaryNote.includes("Herald-AGB McNair 26–28 Jan 1996 as printed in the SMH of 5 Feb 1996 (p6)"), "preserve the retained fieldwork note");
-assert.equal(run(ROOT, ["--apply"]).admitted.length, 15);
+assert.equal(run(ROOT, ["--apply"]).admitted.length, 16);
 const firstHash = sha(fs.readFileSync(path.join(ROOT, "data/polls.json")));
 run(ROOT, ["--apply"]);
 assert.equal(sha(fs.readFileSync(path.join(ROOT, "data/polls.json"))), firstHash, "repeat admission is byte-stable");
@@ -113,6 +115,8 @@ try {
   for (const file of ["polls.json", "poll-wave-facts.json", "newspapers-group-tables.json"]) fs.copyFileSync(path.join(ROOT, "data", file), path.join(negativeRoot, "data", file));
   fs.symlinkSync(path.join(ROOT, "data/historical-polls"), path.join(negativeRoot, "data/historical-polls"), "dir");
   fs.symlinkSync(path.join(ROOT, "data/historical-polls/trove"), path.join(negativeRoot, "data/trove"), "dir");
+  fs.mkdirSync(path.join(negativeRoot, ".matilda"), { recursive: true });
+  fs.symlinkSync(path.join(ROOT, ".matilda/protected-source-evidence"), path.join(negativeRoot, ".matilda/protected-source-evidence"), "dir");
   for (const file of ["Polls_SMH_1996-02-05_page-6.pdf", "Polls_SMH_1996-02-12_page-7.pdf"]) {
     fs.symlinkSync(path.join(ROOT, "data", file), path.join(negativeRoot, "data", file), "file");
   }
@@ -123,17 +127,50 @@ try {
 } finally {
   fs.rmSync(negativeRoot, { recursive: true, force: true });
 }
-console.log("PASS: 15 McNair publication admissions, nine NewsBank and two Newspapers.com records, four Trove records, retained vote/date identities, source documents, conflict preservation and idempotent replay");
+const citationOnlyRoot = fs.mkdtempSync("/tmp/mcnair-citation-only-");
+try {
+  fs.mkdirSync(path.join(citationOnlyRoot, "data"), { recursive: true });
+  fs.mkdirSync(path.join(citationOnlyRoot, path.dirname(ledgerPath)), { recursive: true });
+  for (const file of ["polls.json", "poll-wave-facts.json", "newspapers-group-tables.json"]) fs.copyFileSync(path.join(ROOT, "data", file), path.join(citationOnlyRoot, "data", file));
+  fs.symlinkSync(path.join(ROOT, "data/historical-polls"), path.join(citationOnlyRoot, "data/historical-polls"), "dir");
+  fs.symlinkSync(path.join(ROOT, "data/historical-polls/trove"), path.join(citationOnlyRoot, "data/trove"), "dir");
+  for (const file of ["Polls_SMH_1996-02-05_page-6.pdf", "Polls_SMH_1996-02-12_page-7.pdf"]) fs.symlinkSync(path.join(ROOT, "data", file), path.join(citationOnlyRoot, "data", file), "file");
+  assert.equal(run(citationOnlyRoot, ["--apply"]).admitted.length, 16);
+  const record = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, "data/polls.json"), "utf8")).cyclePolls["1993"].find(row => row.firm === "AGB McNair" && row.date === "1992-03-11");
+  assert.equal(record.published, "1992-03-24");
+  assert.equal(record.sources.length, 1);
+  assert.equal(record.sources[0].label, "NewsBank record");
+  const ledgerSource = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, ledgerPath), "utf8")).candidates.find(row => row.date === "1992-03-11").source;
+  assert.equal(ledgerSource.pdf, null);
+  assert.equal(ledgerSource.receipt, null);
+} finally {
+  fs.rmSync(citationOnlyRoot, { recursive: true, force: true });
+}
+console.log("PASS: 16 McNair publication admissions, ten NewsBank and two Newspapers.com records, four Trove records, retained vote/date identities, all-source document handling, conflict preservation, citation-only clean checkout and idempotent replay");
 
 function assert_equal_document(document) {
   const kind = document.source.kind;
-  assert(["newsbank-text-rendition", "trove-text-rendition"].includes(kind), document.source.sourceUrl);
-  assert(fs.existsSync(path.join(ROOT, document.source.pdf)));
-  assert(fs.existsSync(path.join(ROOT, document.source.receipt)));
+  assert(["newsbank-text-rendition", "newsbank-original-pdf", "trove-text-rendition"].includes(kind), document.source.sourceUrl);
+  if (document.source.privateDocument) {
+    assert.equal(document.source.pdf, null, "the restricted document must not become a public download");
+    assert.equal(document.source.receipt, null, "a local private file path must not enter the committed source registry");
+    const privatePdf = path.join(ROOT, ".matilda/protected-source-evidence/mcnair", `${document.source.articleId.split("/")[1]}.pdf`);
+    if (fs.existsSync(privatePdf)) {
+      const receipt = JSON.parse(fs.readFileSync(privatePdf.replace(/\.pdf$/, ".receipt.json"), "utf8"));
+      assert.equal(receipt.kind, "newsbank-original-pdf");
+      assert.equal(receipt.docref, document.source.articleId);
+      assert.equal(receipt.title, document.source.title);
+      assert.equal(sha(fs.readFileSync(privatePdf)), receipt.pdfSha256);
+      assert.equal(receipt.captureSha256, receipt.pdfSha256);
+    }
+    return;
+  }
   const receipt = read(document.source.receipt);
   assert.equal(receipt.docref, kind === "trove-text-rendition" ? `nla.news-article${document.source.articleId}` : document.source.articleId);
   assert.equal(receipt.title, document.source.title);
   assert.equal(receipt.kind, kind);
+  assert(fs.existsSync(path.join(ROOT, document.source.pdf)), "publicly retained PDF path is required for a provided PDF link");
+  assert(fs.existsSync(path.join(ROOT, document.source.receipt)), "receipt is retained for every evidence-supported publication");
   assert.equal(sha(fs.readFileSync(path.join(ROOT, document.source.pdf))), receipt.pdfSha256);
   if (kind === "trove-text-rendition") {
     assert.equal(document.source.receipt, receipt.pdf.replace(/\.pdf$/, ".receipt.json"));

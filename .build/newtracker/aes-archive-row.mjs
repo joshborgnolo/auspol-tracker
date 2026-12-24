@@ -114,7 +114,7 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
     released: isoDay(electionDay),
     ...(release?.published ? { published: release.published } : {}),
     field: `${year} post-election study`, dateLabel: `${year} post-election study`,
-    client: `Post-election study · recalled ${year} vote`,
+    client: null,
     sample: groups.respondents ?? null,
     sampleBases: {
       ...(native ? { issues: { sample: groups.respondents ?? null, sampleEff: null, note: issueSampleNote } } : {}),

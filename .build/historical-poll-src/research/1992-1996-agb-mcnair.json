@@ -2,11 +2,30 @@
   "candidates": [
     {
       "cycle": "1993",
+      "date": "1992-03-11",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "news/11BCB6B68689DFB8",
+        "provider": "newsbank",
+        "privateDocument": true,
+        "kind": "newsbank-original-pdf",
+        "title": "THE PRIME MINISTER IS INNOCENT, AND OUT OF JAIL",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "receipt": null,
+        "pdf": null,
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
+        "pdfLabel": null
+      }
+    },
+    {
+      "cycle": "1993",
       "date": "1992-05-06",
       "firm": "AGB McNair",
       "source": {
         "articleId": "132380600",
         "provider": "trove",
+        "privateDocument": false,
         "kind": "trove-text-rendition",
         "title": "Govt and Opposition 'run neck and neck'",
         "publisher": "The Canberra Times",
@@ -24,6 +43,7 @@
       "source": {
         "articleId": "126973231",
         "provider": "trove",
+        "privateDocument": false,
         "kind": "trove-text-rendition",
         "title": "ALP stretches lead and people choose Keating",
         "publisher": "The Canberra Times",
@@ -41,6 +61,7 @@
       "source": {
         "articleId": "127199003",
         "provider": "trove",
+        "privateDocument": false,
         "kind": "trove-text-rendition",
         "title": "Full employment and no spending commitments in Liberal launch Hewson takes up GST fight",
         "publisher": "The Canberra Times",
@@ -58,6 +79,7 @@
       "source": {
         "articleId": "126982731",
         "provider": "trove",
+        "privateDocument": false,
         "kind": "trove-text-rendition",
         "title": "Labor keeps top spot in the polls",
         "publisher": "The Canberra Times",
@@ -75,6 +97,7 @@
       "source": {
         "articleId": "news/11BCAC5A5FD2F900",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "DOWNER'S STILL ON HONEYMOON, POLLS SHOW",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -92,6 +115,7 @@
       "source": {
         "articleId": "news/11BCA966C6B57010",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Howard soars: He's now Mr - 57%",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -109,6 +133,7 @@
       "source": {
         "articleId": "news/11BCA88A00304B48",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Huge revival sees Labor closing on Libs - HERALD AGB McNAIR",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -126,6 +151,7 @@
       "source": {
         "articleId": "news/11BCA8557891D3A8",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Poll shows Coalition soaring - HERALD AGB McNAIR POLL",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -143,6 +169,7 @@
       "source": {
         "articleId": "news/11BCA83740E2F590",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "PM more popular, Labor still behind",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -160,6 +187,7 @@
       "source": {
         "articleId": "news/11BCA7FFB580A3D8",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Coalition lead dashes Labor hopes - Resurgent Keating fails to halt Government's loss of support",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -177,6 +205,7 @@
       "source": {
         "articleId": "news/11BCA771AA5FBB88",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Paul overtakes John in PM stakes for first time",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -194,6 +223,7 @@
       "source": {
         "articleId": "news/11BCA5920ECB0490",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "First poll: It's Howard - Labor trails badly as campaign begins",
         "publisher": "Sydney Morning Herald, The (Australia)",
@@ -211,6 +241,7 @@
       "source": {
         "articleId": "newspapers/120906871",
         "provider": "newspapers.com",
+        "privateDocument": false,
         "kind": "newspapers-image-scan",
         "title": "Herald-AGB McNair poll, 2-4 February 1996",
         "publisher": "The Sydney Morning Herald",
@@ -228,6 +259,7 @@
       "source": {
         "articleId": "newspapers/120396440",
         "provider": "newspapers.com",
+        "privateDocument": false,
         "kind": "newspapers-image-scan",
         "title": "Herald-AGB McNair poll, 9-11 February 1996",
         "publisher": "The Sydney Morning Herald",
@@ -245,6 +277,7 @@
       "source": {
         "articleId": "news/11BCA54D80358B08",
         "provider": "newsbank",
+        "privateDocument": false,
         "kind": "newsbank-text-rendition",
         "title": "Letters affair helps push Coalition ahead by 6% - ELECTION '96",
         "publisher": "Sydney Morning Herald, The (Australia)",

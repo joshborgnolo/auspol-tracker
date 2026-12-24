@@ -585,6 +585,18 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1992-03-11",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-03-11",
+      "field": "published",
+      "value": "1992-03-24"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1992-03-25",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/122409275"

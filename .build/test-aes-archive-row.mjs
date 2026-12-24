@@ -35,7 +35,7 @@ for (const [year, aes] of rows) {
   assert.equal(aes.period.year, year);
   assert.equal(aes.released, new Date(Date.parse(history.elections[year].date + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10));
   assert.match(aes.field, new RegExp(`^${year} post-election study$`));
-  assert.match(aes.client, new RegExp(`recalled ${year} vote`));
+  assert.equal(aes.client, null, `${year}: no redundant client strapline under the AES name`);
   assert.equal(aes.dir, undefined);
   assert.equal(aes.ppm, undefined);
   assert.equal(aes.ppmSets, undefined);
@@ -267,6 +267,8 @@ const go = async (url, rowSelector) => {
   });
 };
 const openAndRead = async (selector, contains = null) => {
+  /* Search changes debounce for 120 ms, then queue a render that can replace an opened row. */
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 160)));
   const alreadyOpen = await page.evaluate((wanted) => {
     const row = document.querySelector(wanted)?.closest("tr") || document.querySelector(wanted);
     const expanded = row?.matches("tr.poll") ? row.querySelector(".expand")?.getAttribute("aria-expanded") : (document.querySelector(wanted)?.getAttribute("aria-expanded") ?? row?.getAttribute("aria-expanded"));
@@ -389,7 +391,8 @@ try {
   await go("/polls/?facet=primary&q=AES", "tr.poll");
   const collapsedAes = await page.$eval("tr.poll", (e) => e.textContent);
   assert.doesNotMatch(collapsedAes, /undefined|NaN/, "month-only publication dates never reach the collapsed row formatter");
-  assert.match(collapsedAes, /November 2025/);
+  assert.match(collapsedAes, /Published November 2025/);
+  assert.doesNotMatch(collapsedAes, /Later printing/);
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
   const currentPrimary = await openAndRead("tr.poll");
   assert.match(currentPrimary, /First preferences/);
@@ -428,6 +431,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
   assert.equal(await page.$eval("#cycle", (s) => s.value), "2022", "selected cycle 2022 is labelled by its closing 2025 election");
   assert.match(await page.$eval("#cycle", (s) => s.selectedOptions[0].textContent), /^2025(?:\b| federal election)/);
+  assert.doesNotMatch(await page.$eval("tr.poll", (r) => r.textContent), /Post-election study · recalled 2025 vote/);
   for (const facet of ["primary", "twopp", "issues", "demographics"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.$eval("#q", (input) => { input.value = "AES"; input.dispatchEvent(new Event("input", { bubbles: true })); });

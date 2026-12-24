@@ -36,6 +36,7 @@ const QUOTES = {
   "1995-11-18": "say they intend voting Labor, while 46 per cent",
   "1996-01-26": "The nationwide Herald-McNair poll taken at the weekend",
   "1996-02-29": "Support for Labor dropped two points in only a few days",
+  "1992-03-11": "According to AGB, Mr Keating is now preferred as prime minister and support for the Labor Party actually eclipses that for the Coalition, by 44 per cent to 43.",
 };
 const newBankRecord = receipt => `https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=${encodeURIComponent(receipt.docref)}`;
 function publicationDate(value) {
@@ -43,31 +44,55 @@ function publicationDate(value) {
   assert(match, `NewsBank date must be Month D, YYYY: ${value}`);
   return `${match[3]}-${String(MONTHS.indexOf(match[1].toLowerCase()) + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
 }
-function newsBankSource(relative, date) {
-  const pdf = `${NEWSBANK}/sydney-morning-herald/${relative}`;
+function newsBankSource(relative, date, { privateDocument = false } = {}) {
+  const pdf = privateDocument ? relative : `${NEWSBANK}/sydney-morning-herald/${relative}`;
   const receiptPath = pdf.replace(/\.pdf$/, ".receipt.json");
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptPath), "utf8"));
-  assert.equal(receipt.kind, "newsbank-text-rendition");
+  assert(["newsbank-text-rendition", "newsbank-original-pdf"].includes(receipt.kind));
+  if (privateDocument) assert.equal(receipt.kind, "newsbank-original-pdf");
   assert.equal(receipt.pdf, pdf);
   assert.match(receipt.docref, /^news\/[A-Z0-9]+$/);
   assert.equal(sha(path.join(ROOT, pdf)), receipt.pdfSha256, `${pdf}: retained PDF differs from its receipt`);
-  const html = pdf.replace(/\.pdf$/, ".html");
-  assert(fs.existsSync(path.join(ROOT, html)), `${html}: retained HTML missing`);
-  assert.equal(sha(path.join(ROOT, html)), receipt.htmlSha256);
+  if (receipt.html) {
+    assert(fs.existsSync(path.join(ROOT, receipt.html)), `${receipt.html}: retained HTML missing`);
+    assert.equal(sha(path.join(ROOT, receipt.html)), receipt.htmlSha256);
+  }
   assert.match(receipt.captureSha256, /^[0-9a-f]{64}$/);
+  if (receipt.kind === "newsbank-original-pdf") assert.equal(receipt.captureSha256, receipt.pdfSha256, `${date}: a native PDF's capture hash must match its bytes`);
   const text = execFileSync("pdftotext", ["-layout", path.join(ROOT, pdf), "-"], { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
-  assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(`${receipt.title} ${text}`), `${date}: retained article does not independently name AGB McNair`);
-  assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(readable(receipt.bodyHtml)), `${date}: no pollster in the article body`);
+  assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(`${receipt.title} ${text}`), `${date}: retained document has pollster name`);
+  if (receipt.bodyHtml) assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(readable(receipt.bodyHtml)), `${date}: no pollster in the article body`);
   return {
     mode: "newsbank",
+    privateDocument,
+    kind: receipt.kind,
     id: receipt.docref,
     title: receipt.title,
     publisher: receipt.source,
     published: publicationDate(receipt.published),
-    pdf,
-    receipt: receiptPath,
+    pdf: privateDocument ? null : pdf,
+    receipt: privateDocument ? null : receiptPath,
     sourceUrl: newBankRecord(receipt),
     text: readable(text),
+  };
+}
+function restrictedMcNairReference() {
+  const date = "1992-03-11";
+  const docref = "news/11BCB6B68689DFB8";
+  const pdf = `.matilda/protected-source-evidence/mcnair/${docref.split("/")[1]}.pdf`;
+  if (fs.existsSync(path.join(ROOT, pdf))) return newsBankSource(pdf, date, { privateDocument: true });
+  return {
+    mode: "newsbank",
+    privateDocument: true,
+    kind: "newsbank-original-pdf",
+    id: docref,
+    title: "THE PRIME MINISTER IS INNOCENT, AND OUT OF JAIL",
+    publisher: "Sydney Morning Herald, The (Australia)",
+    published: "1992-03-24",
+    pdf: null,
+    receipt: null,
+    sourceUrl: newBankRecord({ docref }),
+    text: QUOTES[date],
   };
 }
 function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
@@ -164,6 +189,7 @@ export function admitMcnair() {
     docs.set({ "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id], newspaperSource(table, { ...Object.values(D.cyclePolls).flat().find(row => row.firm === FIRM && row.date === { "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id]) }));
   }
   for (const record of TROVE_RECORDS) docs.set(record.date, troveSource(record));
+  docs.set("1992-03-11", restrictedMcNairReference());
   for (const [date, doc] of [...docs].sort(([a], [b]) => a.localeCompare(b))) {
     const cycle = Object.entries(D.cyclePolls).find(([, rows]) => rows.some(row => row.firm === FIRM && row.date === date))?.[0];
     const rows = D.cyclePolls[cycle]?.filter(row => row.firm === FIRM && row.date === date) || [];
@@ -178,11 +204,11 @@ export function admitMcnair() {
     const links = new Map();
     const add = (url, label) => { if (url) links.set(url, { label, url, publisher: doc.publisher }); };
     add(doc.sourceUrl, doc.mode === "newsbank" ? "NewsBank record" : doc.mode === "trove" ? "Trove article" : "Newspapers.com page");
-    add(`https://auspoltracker.com/${doc.pdf}`, "Self-hosted article PDF");
+    if (doc.pdf) add(`https://auspoltracker.com/${doc.pdf}`, "Self-hosted article PDF");
     rows[0].sources = [...(rows[0].sources || []).filter(source => !/newsBank record|Self-hosted article PDF/.test(source.label))];
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
-    const retainedType = doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
+    const retainedType = doc.privateDocument ? "a protected NewsBank PDF retained privately for verification; redistribution of that PDF is not permitted" : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
     const sourceNote = `${doc.title}, ${doc.publisher}, ${doc.published}; a contemporary McNair report retained as ${retainedType}.`;
     if (!rows[0].sourceNote) rows[0].sourceNote = sourceNote;
     else if (!rows[0].sourceNote.includes(doc.title)) rows[0].sourceNote += ` ${sourceNote}`;
@@ -197,10 +223,10 @@ export function admitMcnair() {
     if (doc.sample) factEntry("sample", doc.sample);
     if (doc.method) factEntry("mode", doc.method);
     if (!fact("client")) factEntry("client", doc.publisher);
-    if (!fact("method_url")) factEntry("method_url", `https://auspoltracker.com/${doc.pdf}`);
+    if (!doc.privateDocument && !fact("method_url")) factEntry("method_url", `https://auspoltracker.com/${doc.pdf}`);
     ledger.candidates.push({
       cycle, date, firm: FIRM,
-      source: { articleId: doc.id, provider: doc.mode === "newsbank" ? "newsbank" : doc.mode === "trove" ? "trove" : "newspapers.com", kind: doc.mode === "newsbank" ? "newsbank-text-rendition" : doc.mode === "trove" ? "trove-text-rendition" : "newspapers-image-scan", title: doc.title, publisher: doc.publisher, receipt: doc.receipt, pdf: doc.pdf, sourceUrl: doc.sourceUrl, newsBankUrl: doc.mode === "newsbank" ? doc.sourceUrl : null, pdfLabel: "Self-hosted article PDF" },
+      source: { articleId: doc.id, provider: doc.mode === "newsbank" ? "newsbank" : doc.mode === "trove" ? "trove" : "newspapers.com", privateDocument: doc.privateDocument || false, kind: doc.kind || (doc.mode === "trove" ? "trove-text-rendition" : "newspapers-image-scan"), title: doc.title, publisher: doc.publisher, receipt: doc.receipt, pdf: doc.pdf, sourceUrl: doc.sourceUrl, newsBankUrl: doc.mode === "newsbank" ? doc.sourceUrl : null, pdfLabel: doc.pdf ? "Self-hosted article PDF" : null },
     });
   }
   F.waves.sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field));

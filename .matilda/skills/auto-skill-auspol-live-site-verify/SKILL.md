@@ -77,7 +77,7 @@ with a published-set allowlist"):
   stores (`data/booth-demo-*`, `booth-seifa-*`, `booth-locations-history`,
   `division-seifa-indexes`, `essential-report.csv`,
   `resolve-political-monitor.csv` — ~480 MB the web never fetches) stay
-  OUT) → 900 MB size gate → configure-pages → upload-pages-artifact →
+  OUT) → 950 MB size gate → configure-pages → upload-pages-artifact →
   deploy-pages. There is no `POST /pages/builds` retry any more (legacy-
   only endpoint) — retry with `gh run rerun` on the pages-deploy run.
 - Debug recipe: `gh run list --workflow pages-deploy --limit 5` for the
@@ -85,7 +85,7 @@ with a published-set allowlist"):
   (e.g. `map.js?v=<hash>` in the served `/map/` == `git show
   origin/main:map/index.html`'s stamp). `site-check.yml` fires on
   pages-deploy completions.
-- The failure class to expect next: the 900 MB gate fails deploy runs
+- The failure class to expect next: the 950 MB gate fails deploy runs
   when map/data growth brings the published set back toward 1 GB. Fix by
   extending the exclusions CONSCIOUSLY (each exclusion is a page/asset
   that stops publishing), never by raising the gate past the limit; a
