@@ -1,0 +1,25 @@
+/* poll-term-files.mjs – the past terms' polls as the polls table reads them: a file for each term, so
+   choosing one downloads that term and not all 32 (6.5 MB in one file until 24 Dec 2026). The terms
+   before 1987 are a few kilobytes each and share one.
+
+   The table never reads what is dropped here: the monthly lines behind the past terms' vote by group,
+   and the issue records' working notes. The full record stays in .build/newtracker/assets/cycle-source.json. */
+const EARLY = 1987;
+const UNREAD = ["adjudications", "sourceRefs", "sourceResolution", "canonicalElectionWaveId"];
+
+export function tableTerm({ trove, demographics, issues, ...term }) {
+  return {
+    ...term,
+    ...(issues ? { issues: issues.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !UNREAD.includes(k)))) } : {}),
+    ...(demographics?.sets ? { demographics: { sets: Object.fromEntries(Object.entries(demographics.sets).map(([dim, groups]) =>
+      [dim, Object.fromEntries(Object.entries(groups).map(([group, series]) => [group, { dots: series.dots }]))])) } } : {}),
+  };
+}
+
+/* [file stem, { year: term }], oldest first */
+export function pollTermFiles(source) {
+  const years = Object.keys(source).sort((a, b) => a - b), early = years.filter((y) => y < EARLY);
+  const pick = (ys) => Object.fromEntries(ys.map((y) => [y, tableTerm(source[y])]));
+  return [...(early.length ? [[`cycle-source.${early[0]}-${early.at(-1)}`, pick(early)]] : []),
+    ...years.filter((y) => y >= EARLY).map((y) => [`cycle-source.${y}`, pick([y])])];
+}

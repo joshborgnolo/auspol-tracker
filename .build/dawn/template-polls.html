@@ -232,7 +232,10 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .offcut-head h2{margin:0;font:400 26px/1.2 var(--serif);letter-spacing:-.02em}
 .offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
-.ledger+.ledger{margin-top:18px}
+.ledger+.ledger,.ledger+.mo,.mo+.mo{margin-top:18px}
+/* a past term's months: one well off the screen is in the page (find finds it) but isn't laid out until it nears it */
+.mo.far{content-visibility:auto;overflow-clip-margin:12px}
+#list>.loading{margin:22px 0}
 .apc-era{margin:10px 0 18px;display:grid;gap:8px}
 .apc-era-label{display:flex;flex-wrap:wrap;gap:2px 10px;font:500 12.5px/1.4 var(--sans);color:var(--ink2)}
 .apc-era-label time{color:var(--mute);font-weight:400}
@@ -550,16 +553,17 @@ const NEAR_WAVES={"wave":{"Roy Morgan":{"lead":"1991-11-24>1991-11-23 1991-12-01
 const PART_WAVES={'Roy Morgan':{lead:'1990-11-17'}};
 function coupleWaves(rows,alias={},span=null){
   const isVi=r=>!!(r.p&&Object.values(r.p).some(v=>v!=null)),startOf=r=>r.start||r.fieldStart||null,
-    houseOf=h=>alias[h]||h,byHouse=new Map(),coupled=new Map(),apart=[],differ=[],nearMode=new Map(),
+    houseOf=h=>alias[h]||h,byHouse=new Map(),coupled=new Map(),joined=new Set(),apart=[],differ=[],nearMode=new Map(),
     facetOf=r=>r.dir?'dir':r.ap||r.ppms?.length?'lead':r.dem?'dem':null;
   for(const r of rows){if(r.conf||!r.h||r.iss?.batteries?.length)continue;const h=houseOf(r.h);if(!byHouse.has(h))byHouse.set(h,[]);byHouse.get(h).push(r)}
-  const join=(r,a)=>{if(!coupled.has(a))coupled.set(a,[a]);if(r!==a&&!coupled.get(a).includes(r))coupled.get(a).push(r)};
+  const join=(r,a)=>{joined.add(a).add(r);if(!coupled.has(a))coupled.set(a,[a]);if(r!==a&&!coupled.get(a).includes(r))coupled.get(a).push(r)};
   for(const rs of byHouse.values()){
-    const vi=rs.filter(isVi),lone=new Map();
+    const vi=rs.filter(isVi),votes=new Set(vi),endingOn=new Map(),lone=new Map();
+    for(const v of vi)endingOn.set(v.d,[...(endingOn.get(v.d)||[]),v]);
     for(const r of rs){
-      if(isVi(r))continue;
+      if(votes.has(r))continue;
       if((PART_WAVES[houseOf(r.h)]?.[facetOf(r)]||'').split(' ').includes(r.d))continue;
-      let m=vi.filter(v=>v.d===r.d);
+      let m=endingOn.get(r.d)||[];
       /* otherwise the fieldworks must overlap with nothing stated against it: a date-only row dated inside one
          fieldwork, a fieldwork that holds a date-only poll's date, or two stating the same start whose ends are
          recorded up to two days apart (listed on rows.differ). Two stated, different starts are two surveys. */
@@ -587,8 +591,8 @@ function coupleWaves(rows,alias={},span=null){
   for(const [mode,houses] of Object.entries(NEAR_WAVES))for(const [house,facets] of Object.entries(houses)){
     const rs=byHouse.get(house)||[];
     for(const [facet,pairs] of Object.entries(facets))for(const pair of pairs.split(' ')){
-      const [d,vd]=pair.split('>'),r=rs.filter(x=>!isVi(x)&&x.d===d&&facetOf(x)===facet),a=rs.filter(x=>isVi(x)&&x.d===vd);
-      if(r.length!==1||a.length!==1||[...coupled.values()].some(m=>m.includes(r[0])))continue;
+      const [d,vd]=pair.split('>'),r=rs.filter(x=>x.d===d&&!isVi(x)&&facetOf(x)===facet),a=rs.filter(x=>x.d===vd&&isVi(x));
+      if(r.length!==1||a.length!==1||joined.has(r[0]))continue;
       nearMode.set(r[0],mode);join(r[0],a[0]);
     }
   }
@@ -765,12 +769,15 @@ function mapHistory(source,cycle){
   for(const r of rows)if(r.h==='YouGov MRP')r.h='YouGov (MRP)';
   return coupleWaves(rows,houseAlias,fieldSpan);
 }
+let allRows=null,allRowsOf=null;   // every term's rows, worked out once for each load: a row's cells ask for them
 const archiveRows=()=>{
   if(CYCLE==='current')return POLLS;
   if(CYCLE!=='all')return HISTORY;
+  if(allRowsOf===HISTORY)return allRows;
+  allRowsOf=HISTORY;
   const seenStudies=new Set(POLLS.map(p=>p.studyKey).filter(Boolean));
   /* Current and cycle transports differ; the study/year identity is canonical. */
-  return POLLS.concat(HISTORY.filter(p=>{
+  return allRows=POLLS.concat(HISTORY.filter(p=>{
     if(!p.studyKey)return true;
     if(seenStudies.has(p.studyKey))return false;
     seenStudies.add(p.studyKey);
@@ -1127,7 +1134,7 @@ const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'s
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
-  if(CYCLE!=='current'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
+  if(CYCLE!=='current'&&CYCLE!=='all'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
   const hasOwnership=archiveRows().some(p=>hasIssueData(p,'ownership')),hasPriorities=archiveRows().some(p=>hasIssueData(p,'priorities'));
   if(hasOwnership!==hasPriorities)ISSUE_MODE=hasOwnership?'ownership':'priorities';
   tabs.innerHTML=Object.entries(FACETS).filter(([,f])=>f.rows().length).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
@@ -1575,7 +1582,8 @@ function render(){
   };
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
-  $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
+  const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError;
+  $('#count').textContent=waiting?'Loading…':count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
@@ -1599,18 +1607,66 @@ function render(){
           sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
-      tables.push(`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.at(-1).rows=list.length;
       if(ym==='2021-06'&&months.has('2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
   }
-  $('#list').innerHTML=refHtml+(tables.join('')||'<p class="empty">No matches. Try another pollster or search term.</p>');
+  drawTables(waiting&&CYCLE!=='all'?'':refHtml,tables,CYCLE!=='current'&&!byFamily&&!columnSort&&rows.length>FIRST_ROWS,waiting);
+}
+/* The tables go in at once where they are few. A long past term, or every term's 4,000-odd polls, goes in month by
+   month: enough to fill the screen now, the rest in short turns that leave the page free to scroll and tap. The
+   months past the first screens are drawn only as they come near it (.far), and the closing line stays until the last is in. */
+const FIRST_ROWS=40,TURN=24;
+const LOADING='<p class="empty loading">Loading historical polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
+let drawing=null;   // the tables still to go in, while there are some
+function drawTables(head,tables,long,waiting){
+  const list=$('#list'),html=t=>typeof t==='function'?t():t;
+  /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
+  const seen=long&&list.getBoundingClientRect().top<0?$$('tr.poll',list).filter(r=>r.getBoundingClientRect().top<innerHeight).length:0,
+    tail=historyError?RETRY:waiting?LOADING:'';
+  clearTimeout(drawing?.timer);drawing=null;
+  farMonths.disconnect();nearMonths.clear();
+  if(!long){
+    list.innerHTML=head+(tables.map(html).join('')||(tail?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+  }else{
+    let first='',n=0,i=0;
+    while(i<tables.length&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
+    list.innerHTML=head+first+LOADING;
+    /* a month out of sight keeps the room its rows will take: these rows' own average */
+    const mean=a=>a.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)/a.length;
+    drawing={tables,i,row:mean($$('tr.poll',list)),head:mean($$('.mo thead',list)),tail:list.lastElementChild,after:tail};
+    if(document.hidden)finishTables();else drawing.timer=setTimeout(drawMore,0);
+  }
+  if(historyError)$('#history-retry')?.addEventListener('click',()=>chooseCycle(CYCLE));
   fitPublishedLabels();
 }
+function drawMore(until=performance.now()+TURN){
+  const d=drawing;if(!d)return;
+  let html='';
+  while(d.i<d.tables.length){
+    const t=d.tables[d.i++];
+    html+=t.rows?`<div class="mo far" style="contain-intrinsic-size:auto 1px auto ${Math.round(d.head+t.rows*d.row)}px">${t()}</div>`:t;
+    if(performance.now()>until)break;
+  }
+  const last=d.tail.previousElementSibling;
+  d.tail.insertAdjacentHTML('beforebegin',html);
+  for(let m=last.nextElementSibling;m!==d.tail;m=m.nextElementSibling)if(m.classList.contains('far'))farMonths.observe(m);
+  if(d.i<d.tables.length)d.timer=setTimeout(drawMore,0);
+  else{d.tail.outerHTML=d.after;drawing=null}
+}
+function finishTables(){if(drawing){clearTimeout(drawing.timer);drawMore(Infinity)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishTables()});
+/* far months have their 2PP labels fitted as they near the screen, and again if the list changes while they are there */
+const nearMonths=new Set(),farMonths=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){nearMonths.add(e.target);fitLabels(e.target)}else nearMonths.delete(e.target)}},{rootMargin:'800px 0px'});
 /* Only the word is shortened when its allocated track cannot hold the full
    published pair; the en dash keeps its shared grid column and centre line. */
 function fitPublishedLabels(){
-  $$('#list .lab.tp-left').forEach(left=>{
+  for(const part of $('#list').children)if(!part.classList.contains('far')||nearMonths.has(part))fitLabels(part);
+}
+function fitLabels(part){
+  $$('.lab.tp-left',part).forEach(left=>{
     const full=left.querySelector('.pub-long'),short=left.querySelector('.pub-short');
     if(!full||!short)return;
     full.hidden=false;short.hidden=true;
@@ -1918,31 +1974,50 @@ $('#basis-toggle').addEventListener('click',e=>{
   button.querySelector('[data-basis-name]').textContent=pub?'Published 2PP':'Implied 2PP';
   fillHouses();render();
 });
+/* the parties the table has columns for: a past term's own, and this term's until those polls are in */
+function setOrder(){
+  ORDER=CYCLE==='current'||!HISTORY.length?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
+  document.body.style.setProperty('--partyN',ORDER.length);
+}
 async function chooseCycle(id){
   const token=++historyToken;
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;ISSUE_MODE='ownership';
-  ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
-  document.body.style.setProperty('--partyN',ORDER.length);
+  setOrder();
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
   cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
   if(CYCLE==='current'||HISTORY.length)return;
-  $('#list').innerHTML='<p class="empty">Loading historical polls…</p>';
   try{
-    const response=await fetch(DATA.cycleSource,{cache:'force-cache'});
-    if(!response.ok)throw new Error('cycle source HTTP '+response.status);
-    const rows=mapHistory(await response.json(),id);HISTORY_CACHE.set(id,rows);
+    const rows=mapHistory(await termSources(id),id);HISTORY_CACHE.set(id,rows);
     if(token!==historyToken)return;
     HISTORY=rows;
-    ORDER=ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
-    document.body.style.setProperty('--partyN',ORDER.length);
+    setOrder();
+    /* "all" shows this term's polls while the rest arrive: one the reader has opened meanwhile stays open, and a
+       list they have scrolled into stays where it was */
+    const open=$$('#list tr.poll.open').map(r=>r.id),
+      at=$('#list').getBoundingClientRect().top<0?$$('#list tr.poll').find(r=>r.getBoundingClientRect().bottom>0):null,atId=at?.id,atY=at?.getBoundingClientRect().top;
     drawTabs();fillHouses();render();
+    if(open.length){finishTables();for(const id of open){const row=document.getElementById(id);if(row)toggle(row,true)}}
+    if(at){const row=document.getElementById(atId);if(row)scrollBy({top:row.getBoundingClientRect().top-atY,behavior:'instant'})}
   }catch(e){
     if(token!==historyToken)throw e;
     console.error('Historical facet load failed',e.stack||e);
     historyError=true;
-    $('#list').innerHTML='<p class="empty">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
-    $('#history-retry').addEventListener('click',()=>chooseCycle(id));
+    render();
   }
+}
+/* each past term's polls are their own file (the short early terms share one), so a term is read without the others;
+   a file once read is kept, and "all" asks only for the rest */
+const SOURCE_FILES=new Map();
+async function termSources(id){
+  const files=[...new Set(id==='all'?Object.values(DATA.cycleSources):[DATA.cycleSources[id]])];
+  const read=file=>{
+    if(!SOURCE_FILES.has(file))SOURCE_FILES.set(file,fetch(file,{cache:'force-cache'}).then(response=>{
+      if(!response.ok)throw new Error('cycle source HTTP '+response.status);
+      return response.json();
+    }).catch(e=>{SOURCE_FILES.delete(file);throw e}));
+    return SOURCE_FILES.get(file);
+  };
+  return Object.assign({},...await Promise.all(files.map(read)));
 }
 const touchPointer=matchMedia('(pointer: coarse)');
 function pollActionLabel(){ $('#poll-action').textContent=touchPointer.matches?'Tap':'Click'; }
@@ -1950,6 +2025,7 @@ touchPointer.addEventListener('change',pollActionLabel);pollActionLabel();
 /* arriving from a chart's dot: open that poll, bring it into view, and mark it a moment */
 function arrive(){
   const id=decodeURIComponent(location.hash.slice(1));if(!id.startsWith('p-'))return;
+  finishTables();
   let li=document.getElementById(id);
   if(!li&&(sel.value||q.value||F!=='primary')){sel.value='';q.value='';if(F!=='primary'){F='primary';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='primary')));fillHouses()}render();li=document.getElementById(id)}
   if(!li){F='twopp';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='twopp')));fillHouses();render();li=document.getElementById(id)}
