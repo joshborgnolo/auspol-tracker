@@ -160,7 +160,7 @@ HISTORY = {
         1980: {"alp": 45.15, "lnp": 46.40, "dem": 6.57, "dlp": 0.31, "ind": 0.70},
         1983: {"alp": 49.48, "lnp": 43.61, "dem": 5.03, "dlp": 0.20, "grn": 0.10, "ind": 0.59},
         1984: {"alp": 47.55, "lnp": 45.01, "dem": 5.45, "dlp": 0.57, "ind": 1.04},
-        1987: {"alp": 45.90, "lnp": 45.90, "dem": 6.00, "dlp": 0.04, "ind": 1.66},
+        1987: {"alp": 45.83, "lnp": 46.08, "dem": 6.03, "dlp": 0.04, "ind": 1.66},
         1990: {"alp": 39.44, "lnp": 43.46, "dem": 11.26, "dlp": 0.03, "grn": 1.37, "ind": 2.60},
         1993: {"alp": 44.92, "lnp": 44.27, "dem": 3.75, "grn": 1.85, "ind": 3.11},
         1996: {"alp": 38.75, "lnp": 47.25, "dem": 6.76, "grn": 2.92, "ind": 2.41},
@@ -523,14 +523,18 @@ def build():
     #   1977 L/NP 48.20 -> 48.11   (3,811,340 / 7,922,854  = 48.105)
     #   1983 L/NP 43.57 -> 43.61   (3,787,151 / 8,684,862  = 43.607 - 43.57 is
     #     the Coalition-article table, whose own component sum contradicts it)
-    #   1987 ALP 45.76 -> 45.90    (4,238,663 / 9,235,086  = 45.898 - the
-    #     summary-table trap the skill's trap-1 documents, on the ALP row too)
+    #   1987 ALP 45.76 -> 45.83, L/NP 45.90 -> 46.08   (4,232,563 and 4,255,289
+    #     / 9,235,086, corrected 2026-12-24: Psephos's 148 seat counts add up to
+    #     the Parliamentary Library's table to the vote. The 45.90 typed until
+    #     then came from a results table that gives Labor 6,100 votes too many
+    #     and the Nationals 5,708 too few, and the Coalition's left out the NT
+    #     Nationals' 10,273, which the Library counts as Nationals, as 1987S does)
     #   1996 ALP 38.69 -> 38.75    (4,217,765 / 10,883,852 = 38.752 - 38.69 is
     #     the Liberal row's own share, transposed)
     #   1998 L/NP 39.52 -> 39.51   (4,388,809 / 11,109,063 = 39.5052)
     HISTORY_CANON = {1972: (49.59, 41.48), 1974: (49.30, 45.73), 1975: (42.84, 53.05),
                      1977: (39.65, 48.11), 1980: (45.15, 46.40), 1983: (49.48, 43.61),
-                     1984: (47.55, 45.01), 1987: (45.90, 45.90), 1990: (39.44, 43.46),
+                     1984: (47.55, 45.01), 1987: (45.83, 46.08), 1990: (39.44, 43.46),
                      1993: (44.92, 44.27), 1996: (38.75, 47.25), 1998: (40.10, 39.51),
                      2001: (37.84, 43.01)}
     for y, (a, l) in HISTORY_CANON.items():

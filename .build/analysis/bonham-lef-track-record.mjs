@@ -392,8 +392,8 @@ for (const r of testable) {
 }
 {
   const overall = mae(inWindow(1990, 2025).map(errOf));
-  if (Math.abs(overall - 0.42) > 0.01) {
-    console.log(`\nFAIL: post-1987 mean |error| ${overall.toFixed(3)} drifts the documented 0.42 (flows.mjs FLOW_LEF)`);
+  if (Math.abs(overall - 0.41) > 0.01) {
+    console.log(`\nFAIL: post-1987 mean |error| ${overall.toFixed(3)} drifts the documented 0.41 (flows.mjs FLOW_LEF)`);
     fails++;
   }
   const last12 = mae(inWindow(1983, 2013).map(errOf));

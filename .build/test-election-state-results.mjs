@@ -71,7 +71,7 @@ for (const y of [1993, 1996, 1998, 2001]) {
 const data = build(), ph = read("data/primary-history.json").fed, tpp = read("data/2pp-history.json").fed;
 const cycles = Object.values(JSON.parse(fs.readFileSync(path.join(HERE, "newtracker", "assets", "cycle-source.json"), "utf8")));
 const record = Object.fromEntries(cycles.flatMap((c) => c.polls.filter((p) => p.firm === "Election")).map((p) => [p.date.slice(0, 4), p]));
-const DIFFERS = { house: { 1943: 0.51, 1954: 0.51, 1980: 0.12, 1987: 0.19 }, senate: { 1980: 0.11 } };
+const DIFFERS = { house: { 1943: 0.51, 1980: 0.12 }, senate: { 1980: 0.11 } };
 for (const [y, e] of Object.entries(data.elections)) {
   for (const k of ["alp", "lnp"]) {
     assert.ok(Math.abs(e.house.views.Aust[k] - record[y][k]) < (DIFFERS.house[y] || 0.061), `House ${y} ${k}: ${e.house.views.Aust[k]} v the site's ${record[y][k]}`);

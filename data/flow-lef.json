@@ -4,17 +4,17 @@
   "tpp": 50.8,
   "anchor": 0.0,
   "f": {
-   "minor": 0.6043
+   "minor": 0.6143
   },
-  "fMinor": 0.6043,
+  "fMinor": 0.6143,
   "share": {
-   "alp": 45.76,
-   "lnp": 45.9,
-   "minor": 8.34
+   "alp": 45.83,
+   "lnp": 46.08,
+   "minor": 8.09
   },
   "backtest": {
    "next": 1990,
-   "err": -0.13
+   "err": 0.05
   }
  },
  "1990": {

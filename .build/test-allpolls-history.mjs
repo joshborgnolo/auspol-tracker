@@ -218,7 +218,7 @@ assert.equal(aesHistory.find((w) => w.period.year === 1990).grp.sampleEff, 1979,
 assert.equal(aesHistory.find((w) => w.period.year === 1993).grp.sampleEff, 2304.6, "weighted 1993 uses its source Kish effective n");
 assert.equal(aesHistory.find((w) => w.period.year === 2010).grp.sampleEff, 1463.8);
 assert.equal(aesHistory.find((w) => w.period.year === 2013).iss.batteries.length, 18, "a mid-series wave retains every native battery");
-assert.equal(aesHistory.find((w) => w.period.year === 1987).alpImp, 54.8);
+assert.equal(aesHistory.find((w) => w.period.year === 1987).alpImp, 54.9);
 assert.equal(aesHistory.find((w) => w.period.year === 1990).alpImp, 50.7);
 assert.equal(aesHistory.find((w) => w.period.year === 2022).alpImp, 53.2);
 assert(aesHistory.every((w) => w.tppFlowYear === w.period.year && w.sampleBases.primary.sample === w.grp.sample && w.sampleBases.twopp.sampleEff === w.grp.sampleEff), "recalled-vote n/effective-n stays on Primary and 2PP beside the election's flow year");

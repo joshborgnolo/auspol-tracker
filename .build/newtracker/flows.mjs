@@ -197,8 +197,8 @@ export const FLOW_ERAS = Object.freeze({
   1943: { oth: 0.4213, bt: -1.59 },
   1946: { oth: 0.6611, bt: -0.53 },
   1949: { oth: 0.8032, bt: -0.04 },
-  1951: { oth: 0.8227, bt: 1.31 },
-  1954: { oth: 0.2669, bt: -0.48 },
+  1951: { oth: 0.8227, bt: 1.72 },
+  1954: { oth: 0.2310, bt: -0.57 },
   1955: { dlp: 0.27, oth: 0.45, bt: 0 },
   1958: { dlp: 0.2698, oth: 0.45, bt: 0.33 },
   1961: { dlp: 0.2319, oth: 0.45, bt: 0.27 },
@@ -211,7 +211,7 @@ export const FLOW_ERAS = Object.freeze({
   1977: { dlp: 0.27, dem: 0.5033, oth: 0.45, bt: -0.35 },
   1980: { dlp: 0.27, dem: 0.5571, oth: 0.45, bt: -0.14 },
   1983: { dlp: 0.27, dem: 0.584, oth: 0.45, bt: -0.24 },
-  1984: { dlp: 0.27, dem: 0.6287, oth: 0.45, bt: -0.24 },
+  1984: { dlp: 0.27, dem: 0.6287, oth: 0.45, bt: -0.29 },
 });
 
 /* Implied ALP 2PP from an ERA row's primaries. Era rows itemise the
@@ -260,21 +260,22 @@ export const impliedEraAlp2pp = (era, p) => {
    three-cornered leak in the TPP cut, like FLOW_3CNR; non-classic seats in
    the classic cut); added back so month 0 of every term is the count.
    Right-edge backtest – each table on the NEXT election's primaries against
-   its official 2PP, ALP points (the test Bonham runs): 1990 −0.13,
+   its official 2PP, ALP points (the test Bonham runs): 1990 +0.05,
    1993 +0.13, 1996 +0.77, 1998 +0.05, 2001 −0.14, 2004 +0.40, 2007 +0.02,
    2010 +0.31, 2013 −1.04, 2016 −0.23, 2019 +0.83, 2022 −0.97, 2025 −0.38;
-   mean |error| 0.42. Every row is aec-flow-history.py's output, recorded in
+   mean |error| 0.41. Every row is aec-flow-history.py's output, recorded in
    data/flow-lef.json and held to it by test-flow-lef.mjs (until 2026-10-21
    the 1987-93 rows still carried rates from the elections table's earlier
-   one-decimal primaries: 1987 0.5882 for 0.6043). These are NOT Bonham's
+   one-decimal primaries, and until 2026-12-24 the 1987 row read Labor 45.76
+   and the Coalition 45.90 for 45.83 and 46.08). These are NOT Bonham's
    figures: he applied
    party-by-party flows estimated from each seat's distribution, where the
    1987-93 tables here are one lumped rate (the site's 1990-93 poll rows
    carry no Democrats/Greens split to apply party flows to). Where both
    are known they agree in sign; 2013's size matches (1.0), 1990's does
-   not (0.13 here, 1.1 his). */
+   not (0.05 here, 1.1 his). */
 export const FLOW_LEF = Object.freeze({
-  1987: { minor: 0.6043, anchor: 0, bt: -0.13 },
+  1987: { minor: 0.6143, anchor: 0, bt: 0.05 },
   1990: { minor: 0.6117, anchor: 0, bt: 0.13 },
   1993: { minor: 0.5994, anchor: 0, bt: 0.77 },
   1996: { grn: 0.6710, oth: 0.5088, anchor: 0.213, bt: 0.05, share: { grn: 1.74, onp: 0.00, oth: 12.27 } },
