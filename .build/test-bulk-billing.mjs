@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nationalRateRows, validateRateRows } from "./bulk-billing.mjs";
+import { aihwOutageError, nationalRateRows, validateRateRows } from "./bulk-billing.mjs";
 
 const TITLE = "Table 1: Medicare bulk-billing rates and bulk billed benefits for GP attendances for Australia";
 const EPOCH = Date.UTC(1899, 11, 30);
@@ -30,6 +30,12 @@ function fixture({ title = TITLE, missingMonth = null, missingRate = null } = {}
     </sheetData></worksheet>`,
   };
 }
+
+const aihwUrl = "https://www.aihw.gov.au/api/search/all-downloadable-resources";
+assert.ok(aihwOutageError({ httpStatus: 403, sourceUrl: aihwUrl }));
+assert.ok(aihwOutageError({ httpStatus: 503, sourceUrl: aihwUrl }));
+assert.ok(!aihwOutageError({ httpStatus: 404, sourceUrl: aihwUrl }));
+assert.ok(!aihwOutageError({ httpStatus: 503, sourceUrl: "https://example.com/data" }));
 
 const parsed = nationalRateRows(fixture());
 assert.equal(parsed.length, 513);

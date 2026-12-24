@@ -11,10 +11,10 @@
 
    Run by the daily crosstabs pass (.build/crosstabs-updater.sh). Both series are revised, so every
    run reads them whole and writes only on a change.
+   - Either server fails at times: the figures on file stand (incomes may be null before their first
+     read, leaving that chart view out), with a `warning` line. Stale fails the daily pass, so a
+     series never yet read isn't stale until FIRST_READ_BY.
    - exit 0 success; last line `HOUSEPRICES_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
-   - The OECD's server fails at times: the figures on file stand (none yet: `incomes` is null and the
-     chart leaves that view out), with a `warning` line, and the BIS's still file. Stale
-     fails the daily pass, so a series never yet read isn't stale until FIRST_READ_BY.
    - --check never writes; --fixture-dir <dir> reads oecd.xml and bis.csv there instead */
 import { readFileSync, existsSync } from "node:fs";
 import { TRACKER_UA, FETCH_TRIES, writeAtomic } from "./extract-common.mjs";
@@ -127,11 +127,15 @@ async function pull(id) {
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
       const res = await fetch(URLS[id], { headers: { "user-agent": TRACKER_UA }, signal: AbortSignal.timeout(90000) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw Object.assign(new Error("HTTP " + res.status), { httpStatus: res.status, sourceUrl: URLS[id] });
       return await res.text();
     } catch (e) { last = e; }
   }
-  throw new Error(id + ": " + last.message);
+  throw Object.assign(new Error(id + ": " + last.message), { httpStatus: last?.httpStatus, sourceUrl: last?.sourceUrl });
+}
+
+export function bisOutageError(e) {
+  return e?.sourceUrl === URLS.bis && e.httpStatus >= 500 && e.httpStatus < 600;
 }
 
 async function main() {
@@ -155,4 +159,15 @@ async function main() {
   console.log("HOUSEPRICES_STATUS " + JSON.stringify({ changed, newest, unknown,
     stale: staleSeries(newest) }));
 }
-if (process.argv[1] && process.argv[1].endsWith("house-prices.mjs")) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] && process.argv[1].endsWith("house-prices.mjs")) main().catch((e) => {
+  if (bisOutageError(e) && existsSync(OUT)) {
+    const old = JSON.parse(readFileSync(OUT, "utf8"));
+    const end = (s) => (s ? quarterEnd(s.from, s.v.length - 1) : null);
+    const newest = { incomes: end(old.incomes), real: end(old.real.AU) };
+    console.log(`warning BIS: ${e.message}; the filed house-price rows stand`);
+    console.log("HOUSEPRICES_STATUS " + JSON.stringify({ changed: false, newest, unknown: [], stale: staleSeries(newest), blocked: ["bis"] }));
+    return;
+  }
+  console.error(e.message);
+  process.exit(1);
+});

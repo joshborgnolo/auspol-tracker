@@ -31,8 +31,14 @@ async function request(url, options = {}) {
     headers: { "user-agent": TRACKER_UA, ...(options.headers || {}) },
     signal: AbortSignal.timeout(options.body ? 30_000 : 120_000),
   });
-  if (!res.ok) throw new Error(`${options.method || "GET"} ${url} → HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`${options.method || "GET"} ${url} → HTTP ${res.status}`), { httpStatus: res.status, sourceUrl: url });
   return res;
+}
+
+export function aihwOutageError(e) {
+  const status = e?.httpStatus;
+  return !!e?.sourceUrl && new URL(e.sourceUrl).hostname === "www.aihw.gov.au"
+    && (status === 403 || (status >= 500 && status < 600));
 }
 
 async function workbookResource() {
@@ -191,4 +197,12 @@ async function main() {
   return finish(next, !old || JSON.stringify(old) !== JSON.stringify(next));
 }
 
-if (/(?:^|\/)bulk-billing\.mjs$/.test(process.argv[1] || "")) main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
+if (/(?:^|\/)bulk-billing\.mjs$/.test(process.argv[1] || "")) main().catch((e) => {
+  if (aihwOutageError(e) && existsSync(OUT)) {
+    console.log(`warning AIHW: ${e.message}; the filed bulk-billing rows stand`);
+    finish(JSON.parse(readFileSync(OUT, "utf8")), false);
+    return;
+  }
+  console.error(e.stack || e.message);
+  process.exit(1);
+});

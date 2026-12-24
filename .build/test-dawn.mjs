@@ -3150,6 +3150,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(HP.staleSeries(unread, Date.parse("2026-12-20")).join(), "incomes", "prices: after it they do");
     eq(HP.staleSeries({ incomes: "2025-06-30", real: "2026-06-30" }, Date.parse("2026-12-01")).join(), "incomes", "prices: an old series is stale");
     eq(HP.quarterEnd("2000-12-31", 5), "2002-03-31", "prices: quarters count across years");
+    ok(HP.bisOutageError({ httpStatus: 503, sourceUrl: HP.URLS.bis }), "prices: a BIS server outage keeps the filed rows");
+    ok(!HP.bisOutageError({ httpStatus: 404, sourceUrl: HP.URLS.bis }) && !HP.bisOutageError({ httpStatus: 503, sourceUrl: HP.URLS.oecd }), "prices: URL changes and other hosts stay fatal");
     eq(P.first, PRICEDATA.incomes ? "incomes" : "real", "prices: the chart opens on incomes once they are on file");
     eq(P.real[0].line[0][1], 100, "prices: Australia starts at 100");
     eq(P.countries.length, Object.keys(PRICEDATA.real).length, "prices: every economy is sent");
