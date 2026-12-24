@@ -8518,7 +8518,18 @@
       "alp": 34,
       "lnp": 43,
       "grn": 14,
-      "oth": 8
+      "oth": 8,
+      "published": "2010-10-25",
+      "sourceNote": "Labor fails to stop slide to Greens - COMMENT, Sydney Morning Herald, The (Australia), 2010-10-25; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968"
     },
     {
       "house": "Essential",
@@ -8641,7 +8652,17 @@
       "alp": 35,
       "lnp": 43,
       "grn": 13,
-      "oth": 8
+      "oth": 8,
+      "sourceNote": "Gillard would lose poll held now - Most voters support same-sex marriages, Sydney Morning Herald, The (Australia), 2010-11-22; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560"
     },
     {
       "house": "Essential",
@@ -9103,7 +9124,18 @@
       "alp": 33,
       "lnp": 45,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-03-14",
+      "sourceNote": "Gillard slumps as Rudd's star rises, Age, The (Melbourne, Australia), 2011-03-14; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68"
     },
     {
       "house": "Essential",
@@ -9291,7 +9323,18 @@
       "alp": 31,
       "lnp": 47,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-04-18",
+      "sourceNote": "Labor slips, would fall in landslide - Voters prefer Rudd and Turnbull, Age, The (Melbourne, Australia), 2011-04-18; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48"
     },
     {
       "house": "Essential",
@@ -9425,7 +9468,18 @@
       "alp": 31,
       "lnp": 47,
       "grn": 10,
-      "oth": 13
+      "oth": 13,
+      "published": "2011-05-16",
+      "sourceNote": "Gillard's support slumps as Malaysia deal gets the thumbs-down, Age, The (Melbourne, Australia), 2011-05-16; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40"
     },
     {
       "house": "Essential",
@@ -9601,7 +9655,18 @@
       "alp": 27,
       "lnp": 49,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-06-18",
+      "sourceNote": "Rudd on the rise a year after his demise, Age, The (Melbourne, Australia), 2011-06-18; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0"
     },
     {
       "house": "Essential",
@@ -9749,7 +9814,18 @@
       "alp": 26,
       "lnp": 51,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-07-18",
+      "sourceNote": "Gillard down for count - EXCLUSIVE POLL, Sydney Morning Herald, The (Australia), 2011-07-18; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0"
     },
     {
       "house": "Essential",
@@ -9897,7 +9973,18 @@
       "alp": 28,
       "lnp": 48,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-08-15",
+      "sourceNote": "Labor freefall stops as Abbott loses ground, Age, The (Melbourne, Australia), 2011-08-15; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888"
     },
     {
       "house": "Essential",
@@ -10019,7 +10106,18 @@
       "alp": 27,
       "lnp": 48,
       "grn": 13,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-09-12",
+      "sourceNote": "Rudd surges as the people's choice - Poll pain for Gillard - Change could save Labor, Sydney Morning Herald, The (Australia), 2011-09-12; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0"
     },
     {
       "house": "Essential",
@@ -10169,7 +10267,18 @@
       "alp": 30,
       "lnp": 48,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2011-10-17",
+      "sourceNote": "Labor lifts, but more voters reject carbon tax, Age, The (Melbourne, Australia), 2011-10-17; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868"
     },
     {
       "house": "Essential",
@@ -10344,7 +10453,18 @@
       "alp": 30,
       "lnp": 45,
       "grn": 14,
-      "oth": 12
+      "oth": 12,
+      "published": "2011-11-14",
+      "sourceNote": "PM surges in poll, but Labor still trails badly, Age, The (Melbourne, Australia), 2011-11-14; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360"
     },
     {
       "house": "Essential",
@@ -10479,7 +10599,18 @@
       "alp": 29,
       "lnp": 49,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "published": "2011-12-12",
+      "sourceNote": "Poll blow as Gillard reshuffles - Cabinet revamp to reward Shorten, Age, The (Melbourne, Australia), 2011-12-12; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508"
     },
     {
       "house": "Essential",
@@ -11318,7 +11449,17 @@
       "alp": 26,
       "lnp": 48,
       "grn": 14,
-      "oth": 12
+      "oth": 12,
+      "sourceNote": "ALP primary vote sinks to 26 per cent, Age, The (Melbourne, Australia), 2012-06-04; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60"
     },
     {
       "house": "Essential",
@@ -11592,7 +11733,17 @@
       "alp": 30,
       "lnp": 47,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Less fear of carbon tax little help to PM, Sydney Morning Herald, The (Australia), 2012-07-30; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168"
     },
     {
       "house": "Essential",
@@ -12294,7 +12445,18 @@
       "alp": 35,
       "lnp": 43,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "published": "2012-12-17",
+      "sourceNote": "Abbott's attacks fail with voters - EXCLUSIVE, Age, The (Melbourne, Australia), 2012-12-17; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38"
     },
     {
       "house": "Essential",
@@ -12648,7 +12810,17 @@
       "alp": 31,
       "lnp": 47,
       "grn": 10,
-      "oth": 12
+      "oth": 12,
+      "sourceNote": "Gillard faces challenging week as voters desert her - Age/Nielsen Poll, Age, The (Melbourne, Australia), 2013-03-18; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0"
     },
     {
       "house": "Essential",
@@ -13068,7 +13240,17 @@
       "alp": 32,
       "lnp": 44,
       "grn": 11,
-      "oth": 13
+      "oth": 13,
+      "sourceNote": "Poll bounce puts Gillard and Abbott level - Fairfax exclusive, Australian Financial Review, The (Australia), 2013-05-20; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+          "publisher": "Australian Financial Review, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8"
     },
     {
       "house": "Essential",
@@ -14383,7 +14565,17 @@
       "alp": 37,
       "lnp": 41,
       "grn": 11,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Labor storms ahead - Poll shock Strong showing by Shorten as Coalition falters, Age, The (Melbourne, Australia), 2013-11-25; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78"
     },
     {
       "house": "Essential",
@@ -14807,7 +14999,17 @@
       "alp": 35,
       "lnp": 44,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "sourceNote": "Abbott now in a solid position despite the rocky start - Analysis, Sydney Morning Herald, The (Australia), 2014-03-17; a contemporary Nielsen report held in NewsBank.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0"
     },
     {
       "house": "Essential",
