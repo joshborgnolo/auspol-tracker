@@ -1411,7 +1411,7 @@ function dateCells(p){
       label=asPub?'Fieldwork date unknown':periodText(raw),yr=(stamp||'').slice(0,4);
     const hy=String(sortDate(p)||p.period.sort||'').slice(0,4),sort=String(p.period.sort||''),start=Date.parse(sort.length===4?sort+'-12-31':sort.length===7?sort+'-28':sort.slice(0,10));
     /* a printing more than 60 days after the period closed is a later table, not the release */
-    const later=stamp&&start&&(Date.parse(stamp.slice(0,10))-start)/864e5>60;
+    const later=p.h!=='AES'&&stamp&&start&&(Date.parse(stamp.slice(0,10))-start)/864e5>60;
     const release=stamp?(later?'Later printing ':'Published ')+(stamp.length===7?monthLabel(stamp):yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
     return {main:label,sub:release,mobile:label};
   }
@@ -1420,7 +1420,7 @@ function dateCells(p){
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
   const release=stamp?(stamp.length===7?monthLabel(stamp):yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
   /* a printing more than 60 days after fieldwork is a later table, not the poll's release: say so rather than call it published */
-  const later=stamp&&field&&(Date.parse(stamp.slice(0,10))-Date.parse(field.slice(0,10)))/864e5>60,pubWord=later?'Later printing ':'Published ';
+  const later=p.h!=='AES'&&stamp&&field&&(Date.parse(stamp.slice(0,10))-Date.parse(field.slice(0,10)))/864e5>60,pubWord=later?'Later printing ':'Published ';
   const fieldwork=field?(p.f||fday(field))+(yearNeeded(field)&&!(p.f||'').includes(field.slice(0,4))?' '+field.slice(0,4):''):'Unknown';
   const withYear=(text,iso)=>{
     if(!columnSort||!/^\d{4}$/.test(String(iso||'').slice(0,4)))return text;
