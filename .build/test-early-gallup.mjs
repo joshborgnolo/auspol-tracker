@@ -31,13 +31,12 @@ assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").alp, 46, ".row uses allocated Labor 46");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").raw.alp, 43, "raw Labor43 survives distinctly");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").und, 5);
-assert.equal(D.cyclePolls["1954"].filter((p) => ["1953-10-15", "1954-01-15"].includes(p.date) && p.alp === 52 && p.lnp === 47).length, 2, "October and January are distinct waves, not raw/allocated repeats");
-assert.equal(D.cyclePolls["1954"].filter((p) => p.alp === 51 && p.date === "1954-01-15").length, 0);
-assert.equal(D.cyclePolls["1955"].filter((p) => ["1955-02-15", "1955-10-15"].includes(p.date)).length, 2, "identical Feb/Oct figures do not collapse separate surveys");
+assert.equal(D.cyclePolls["1954"].filter((p) => p.firm === "Morgan" && p.date > "1953-12-15" && p.date < "1954-03-01").length, 1, "the survey some printings call January and the Herald calls February is filed once");
+assert.deepEqual(["1955-02-15", "1955-10-15"].map((d) => D.cyclePolls["1955"].find((p) => p.date === d).alp), [44, 46], "February and October 1955 are separate surveys with their own figures");
 assert.equal(D.cyclePolls["1955"].find((p) => p.date === "1955-10-15").dlp, null, "ALP + Anti-Communist Labour is not an invented DLP split");
 const dec = D.cyclePolls["1955"].find((p) => p.date === "1955-12-09");
 assert.deepEqual({ alp: dec.alp, lnp: dec.lnp, dlp: dec.dlp, oth: dec.oth, sample: dec.sample, und: dec.und, tppEra: dec.tppEra }, { alp: 45, lnp: 50, dlp: null, oth: 5, sample: 2160, und: 7, tppEra: "1954" }, "December rekeys and folds the pre-DLP-era printed anti-Communist Labor into OTH, never a zero flow");
-assert.equal(dec.tpp_alp, 46.3, "OTH5 is measured by the 1954-era constant");
+assert.equal(dec.tpp_alp, 46.2, "OTH5 is measured by the 1954-era constant");
 assert.deepEqual(dec.raw, { alp: 41, lnp: 47, dlp: 4, oth: 1 }, "the printed lane split survives raw evidence");
 assert.equal(D.cyclePolls["1955"].every((p) => !(p.sourceId === "early-gallup:1955-12-09Morgan" && p.dlp != null && FLOW_ERAS[p.tppEra].dlp == null)), true, "no row gives a silent zero coefficient to a printed minor-party lane");
 assert.equal(D.cyclePolls["1958"].some((p) => p.date === "1955-12-15"), false, "December placeholder is not duplicated in the next term");

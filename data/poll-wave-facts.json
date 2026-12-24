@@ -603,6 +603,30 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "published",
+      "value": "1992-05-20"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "sample",
+      "value": 1264
+    },
+    {
+      "house": "AGB McNair",
       "end": "1992-07-15",
       "field": "sample",
       "value": 2029
@@ -627,9 +651,45 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "published",
+      "value": "1993-02-01"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1993-01-23",
       "field": "sample",
       "value": 2078
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "published",
+      "value": "1993-03-02"
     },
     {
       "house": "AGB McNair",
@@ -640,8 +700,26 @@
     {
       "house": "AGB McNair",
       "end": "1993-04-05",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/126982731"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
+      "field": "mode",
+      "value": "Face-to-face"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
+      "field": "published",
+      "value": "1993-04-17"
     },
     {
       "house": "AGB McNair",
@@ -747,6 +825,24 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1994-06-08",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-06-08",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-06-08",
+      "field": "published",
+      "value": "1994-06-20"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1995-03-11",
       "field": "client",
       "value": "Sydney Morning Herald"
@@ -780,6 +876,24 @@
       "end": "1995-03-11",
       "field": "start",
       "value": "1995-03-10"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "published",
+      "value": "1995-07-04"
     },
     {
       "house": "AGB McNair",
@@ -996,6 +1110,60 @@
       "end": "1996-01-26",
       "field": "start",
       "value": "1996-01-26"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
+      "field": "client",
+      "value": "The Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
+      "field": "published",
+      "value": "1996-02-05"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
+      "field": "client",
+      "value": "The Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
+      "field": "published",
+      "value": "1996-02-12"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "published",
+      "value": "1996-03-01"
     },
     {
       "house": "AMR",
@@ -27081,9 +27249,21 @@
     },
     {
       "house": "Nielsen",
+      "end": "2010-10-23",
+      "field": "published",
+      "value": "2010-10-25"
+    },
+    {
+      "house": "Nielsen",
       "end": "2010-11-20",
       "field": "published",
       "value": "2010-11-22"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2010-11-20",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",
@@ -27105,6 +27285,90 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-03-12",
+      "field": "published",
+      "value": "2011-03-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-04-16",
+      "field": "published",
+      "value": "2011-04-18"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-05-14",
+      "field": "published",
+      "value": "2011-05-16"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-05-14",
+      "field": "start",
+      "value": "2011-05-12"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-06-16",
+      "field": "published",
+      "value": "2011-06-18"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-07-16",
+      "field": "published",
+      "value": "2011-07-18"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-07-16",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-08-13",
+      "field": "published",
+      "value": "2011-08-15"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-08-13",
+      "field": "start",
+      "value": "2011-08-11"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-09-10",
+      "field": "published",
+      "value": "2011-09-12"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-09-10",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-10-15",
+      "field": "published",
+      "value": "2011-10-17"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-11-12",
+      "field": "published",
+      "value": "2011-11-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-12-10",
+      "field": "published",
+      "value": "2011-12-12"
+    },
+    {
+      "house": "Nielsen",
       "end": "2012-05-10",
       "field": "method_url",
       "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf"
@@ -27114,6 +27378,30 @@
       "end": "2012-05-10",
       "field": "published",
       "value": "2012-05-12"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-06-02",
+      "field": "published",
+      "value": "2012-06-04"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-06-02",
+      "field": "start",
+      "value": "2012-05-31"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-07-28",
+      "field": "published",
+      "value": "2012-07-30"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-07-28",
+      "field": "start",
+      "value": "2012-07-26"
     },
     {
       "house": "Nielsen",
@@ -27183,6 +27471,24 @@
     },
     {
       "house": "Nielsen",
+      "end": "2012-12-15",
+      "field": "published",
+      "value": "2012-12-17"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-12-15",
+      "field": "start",
+      "value": "2012-12-13"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-03-16",
+      "field": "published",
+      "value": "2013-03-18"
+    },
+    {
+      "house": "Nielsen",
       "end": "2013-04-13",
       "field": "method_url",
       "value": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf"
@@ -27198,6 +27504,30 @@
       "end": "2013-04-14",
       "field": "client",
       "value": "The Age / Fairfax"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-05-18",
+      "field": "published",
+      "value": "2013-05-20"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-05-18",
+      "field": "start",
+      "value": "2013-05-16"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-11-23",
+      "field": "published",
+      "value": "2013-11-25"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-11-23",
+      "field": "start",
+      "value": "2013-11-21"
     },
     {
       "house": "Nielsen",

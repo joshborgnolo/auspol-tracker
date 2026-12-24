@@ -232,7 +232,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .offcut-head h2{margin:0;font:400 26px/1.2 var(--serif);letter-spacing:-.02em}
 .offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
-.ledger+.ledger,.ledger+.mo,.mo+.mo{margin-top:18px}
+.ledger+.ledger,.ledger+.mo,.mo+.ledger,.mo+.mo{margin-top:18px}
 /* a past term's months: one well off the screen is in the page (find finds it) but isn't laid out until it nears it.
    It arrives shut, holding its room and nothing more, and is opened as it nears or once the page is idle */
 .far{content-visibility:auto;overflow-clip-margin:12px}
@@ -363,7 +363,8 @@ body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row),body:is([data-f=pri
 body:is([data-f=primary],[data-f=seats]) .headings,body[data-f=demographics] .headings{border-bottom:1px solid var(--rule2)}
 body:is([data-f=primary],[data-f=seats]) .headings th{display:none}
 body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
-.measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span{display:none}
+/* Demographics' heads are the party codes already, so the code that stands in for a long name is left out there */
+body:not([data-f=demographics]) .measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span:not(.sort-arr){display:none}
 :is(.poll,.ref-row)>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
@@ -395,6 +396,13 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
   .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
   .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
+/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone the date sits across from the pollster and the way it runs across from the count, both at the right edge (owner, 24 Dec 2026) */
+.sort-pick{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px}
+.sort-date{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sort-date .pl{color:var(--mute);font-weight:500;font-size:13.5px}
+#sort-by{width:9em}#sort-dir{min-width:7em}
+/* there the rows are spaced by the controls' own margins, so the break after the date, which keeps the next control off its line, takes no room */
+@media(max-width:40em){.ctl{row-gap:0;margin-top:9px}.ctl>*,.sort-date,#sort-dir{margin-block:3px}.sort-pick{display:contents}.sort-pick::after{content:"";flex:0 0 100%}.sort-date{margin-left:auto}#sort-by{width:auto}.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:3px 0 0;text-align:left;line-height:1.25}#sort-dir{order:2;margin:3px 0 0 auto;justify-content:flex-end}.basis-pick:has(+.rival-pick[hidden]){flex:1 0 100%}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
@@ -457,7 +465,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
     <div class="ctl">
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
-      <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
+      <div class="sort-pick"><span class="sort-date"><span class="pl">Sort by</span><button type="button" class="vote-flip" id="sort-by" aria-label="Sort by fieldwork date; switch to publication date"><span class="vote-label">fieldwork date</span> <span aria-hidden="true">⇄</span></button></span><button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label">newest first</span> <span aria-hidden="true">↓</span></button></div>
       <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span><span id="basis-comma" aria-hidden="true" hidden>,</span></button></div>
       <div class="rival-pick fopt" data-for="twopp" hidden><span id="rival-prefix">Labor v</span> <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
@@ -684,12 +692,14 @@ function mapHistory(source,cycle){
     }
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
-        rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null;
+        rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
+        links=[...(meta?.links||[]),...(p.sources||[]).map(s=>({k:'archive',t:s.label||'Source report',href:s.url}))]
+          .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
         k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
         h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
         pub:p.published??meta?.pub??null,
-        ...(p.sources?.length?{sources:p.sources}:{}),
+        ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
         ap:{pm:rating(p.pmNet,p.pmSplit),opp:rating(p.oppNet,p.oppSplit)},
         apMetric:p.metric||'approval',
         ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
@@ -1289,19 +1299,24 @@ function searchTerms(v){return v.trim().toLowerCase().replace(/[–—]/g,'-').r
 /* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
    sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
    sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
-   of the haystack, so "2025" keeps finding the year. A blank sample matches no number. */
+   of the haystack. A number that is a year is only ever the year (yearRangeOf): "1996" was also finding a 2022
+   poll of 1,996 people, and listing it first (owner's report, 24 Dec 2026). A blank sample matches no number. */
 function sampleHit(term,p){
   if(!/^(\d+|\d{1,3}(,\d{3})+)$/.test(term))return null;
   const v=Number(term.replace(/,/g,''));
   return [p.n,p.se].some(x=>x!=null&&x!==''&&Number(x)===v)||(term.includes(',')?false:null);
 }
+/* the years a term names: "1996" (1900 to the next election; any other number is a sample) or a range, "2010-13" */
 function yearRangeOf(term){
-  const match=/^(\d{4})-(\d{1,2}|\d{4})$/.exec(term);
+  const match=/^(\d{4})(?:-(\d{1,2}|\d{4}))?$/.exec(term);
   if(!match)return null;
   const lo=Number(match[1]);
+  if(!match[2])return lo>=1900&&lo<=DATA.nextElectionYear?{lo:term,hi:term}:null;
   let hi=Number(match[2]);
   /* one digit rolls forward within a decade, two within a century: 1998–4 = 1998–2004 */
   if(match[2].length<=2){const digits=match[2].length;hi=Number(String(lo).slice(0,4-digits)+match[2]);if(hi<lo)hi+=10**digits}
+  /* "2012-06" is June 2012, as the dates are filed, not 2012 to 2106 */
+  if(match[2].length===2&&Number(match[2])<=12&&hi>DATA.nextElectionYear)return null;
   return {lo:String(lo),hi:String(hi)};
 }
 function yearRangeHit(term,p){
@@ -1313,15 +1328,19 @@ function yearRangeHit(term,p){
   const overlaps=(a,b)=>!!(a&&b&&a.slice(0,4)<=hi&&b.slice(0,4)>=lo);
   return overlaps(start,end)||overlaps(p.pub,p.pub);
 }
+/* the view a search for a year belongs in: the term in view while the years fall inside it, every term otherwise. An
+   election's year is in two terms, so "june 2010" in the term that began that August is outside it after all. */
 function cycleForYearQuery(value){
-  /* a year starts 19 or 20: "1101" is a sample, and stays in the term in view */
-  const range=searchTerms(value).map(term=>/^(?:19|20)\d{2}(?:-\d{1,2}){0,2}$/.test(term)?{lo:term.slice(0,4),hi:term.slice(0,4)}:yearRangeOf(term)).find(Boolean);
+  const range=searchTerms(value).map(term=>yearRangeOf(term)||yearRangeOf(/^(\d{4})(?:-\d{2}){1,2}$/.exec(term)?.[1]||'')).find(Boolean);
   if(!range||range.lo>range.hi||CYCLE==='all')return null;
   const lo=Number(range.lo),hi=Number(range.hi),current=Number(CYCLE_TERMS.find(c=>c.current)?.year||DATA.nextElectionYear-3);
   const selected=cycleOptions().find(o=>o.id===CYCLE),from=CYCLE==='current'?current:Number(CYCLE),to=CYCLE==='current'?DATA.nextElectionYear:Number(selected?.label);
-  return lo>=from&&hi<=to?null:'all';
+  if(lo<from||hi>to)return 'all';
+  const shared=lo===from||hi===to&&CYCLE!=='current';
+  return shared&&(CYCLE==='current'||HISTORY.length)&&!searched(FACETS[F].rows(),searchTerms(value)).length?'all':null;
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
+const searched=(rows,terms)=>rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
@@ -1364,11 +1383,12 @@ function setIntervals(){
   document.body.classList.toggle('intervals-on',intervalSwitch.checked);
 }
 
-const sortSelect=$('#sort');
+let published=false;   // the dates are the polls' publication, not their fieldwork
+let newest=true;   // which end of the dates the list starts from
 function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
-function sortDate(p){return sortSelect.value==='publication'&&p.pub?p.pub:fieldDate(p)}
+function sortDate(p){return published&&p.pub?p.pub:fieldDate(p)}
 function monthLabel(ym){
-  if(!ym)return sortSelect.value==='publication'?'Publication date unknown':'Fieldwork date unknown';
+  if(!ym)return published?'Publication date unknown':'Fieldwork date unknown';
   if(/^\d{4}$/.test(ym))return ym;
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
@@ -1395,7 +1415,7 @@ function dateCells(p){
     const release=stamp?(later?'Later printing ':'Published ')+(yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
     return {main:label,sub:release,mobile:label};
   }
-  const published=sortSelect.value==='publication',ym=sortDate(p).slice(0,7);
+  const ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
   const release=stamp?(yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
@@ -1457,7 +1477,9 @@ function comparePollRows(a,b){
     const cmp=typeof av==='string'&&typeof bv==='string'?av.localeCompare(bv):av-bv;
     return cmp*columnSort.dir||a.k.localeCompare(b.k);
   }
-  return sortDate(b).localeCompare(sortDate(a))||b.d.localeCompare(a.d)||a.h.localeCompare(b.h);
+  /* a poll with no date is last whichever way the dates run */
+  const ad=sortDate(a),bd=sortDate(b);if(!ad!==!bd)return ad?-1:1;
+  return (newest?-1:1)*(ad.localeCompare(bd)||a.d.localeCompare(b.d))||a.h.localeCompare(b.h);
 }
 function sortHeader(key,label,inner){
   const on=columnSort&&columnSort.key===key,aria=on?(columnSort.dir<0?'descending':'ascending'):'none';
@@ -1507,13 +1529,13 @@ function rowMarkup(p,colCount,family,parties){
 function apcEraDivider(){
   return `<div class="apc-era" role="note"><div class="apc-era-label"><time datetime="2021-06-01">1 June 2021</time><span>Australian Polling Council Code of Conduct takes effect</span></div><div class="apc-era-stripe" aria-hidden="true">${'<i></i>'.repeat(10)}</div></div>`;
 }
-/* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
+/* on a past term, the election that closed it, above its polls in the Primary and 2PP facets, or after them where they run oldest first: the site's own
    election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
 const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup){
   const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
-    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+', state and Senate results')}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
+    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
   if(F==='primary'){
@@ -1541,25 +1563,33 @@ function refTable(e,labels,colCount,colgroup){
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns (a party under 4% of a view is "–" there and its share stays in Others); the open
-   facet's view first, the rest folded, as an opened poll reads */
-const DD_YEARS=[1974,1975,1983,1987,2016];
-function refShares(rows,note){
+   facet's view first, the rest folded, as an opened poll reads. The notes come with the figures (election-refs.mjs);
+   the page adds which parties Others holds, since that turns on the term's own columns */
+const REF_PLACE={ACT:'the ACT',NT:'the NT'},andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function refOthers(rows,named){
+  const inside=Object.keys(FOLD_NAME).filter(k=>!ORDER.includes(k)).map(k=>{
+    const held=rows.filter(r=>r.p[k]!=null);if(!held.length)return null;
+    return {party:FOLD_NAME[k],at:Object.fromEntries((held[0]===rows[0]?held.slice(0,1).map(r=>['Aust',r.p[k]]):held.map(r=>[r.lab,r.p[k]])))}}).filter(Boolean).concat(named||[]);
+  return inside.length?'Others include '+andList(inside.map(o=>o.party+' ('+(o.at.Aust!=null?f1(o.at.Aust)+'% nationally':andList(Object.entries(o.at).map(([s,v])=>f1(v)+'% in '+(REF_PLACE[s]||s))))+')')):'';
+}
+function refShares(rows,named,note){
   const cols=ORDER.filter(k=>k!=='oth').concat(ORDER.includes('oth')?['oth']:[]);let gap=false;
   const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
     let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
     if(v==null){gap=true;return '<td>–</td>'}
     return `<td>${f1(v)}</td>`}).join('')}</tr>`).join('');
   return `<div class="scroll"><table class="tb"><thead><tr><th></th>${cols.map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
-    +[gap?'– a party under 4% of that vote, counted in Others':'',note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+    +[gap?'– a party that did not stand, or had under 4% of that vote and is counted in Others':'',refOthers(rows,named),note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
 }
 function refDetail(e){
-  const L=e.ledger,y=e.year,sec=[];
-  if(L.house)sec.push(['primary','House primary vote by state (%)',refShares(L.house,'')]);
-  if(L.sen)sec.push(['senate','Senate primary vote (%)',refShares(L.sen,[DD_YEARS.includes(y)?'A double dissolution: the whole Senate was elected':'A half-Senate election, with the territories’ senators',L.sen.length<2?'State figures start at 2004 in the site’s records':'',y===2013?'WA’s 2013 Senate election was voided and held again in April 2014; these are the September 2013 figures':''].filter(Boolean).join('. '))]);
-  if(L.tpp)sec.push(['twopp','Two-party preferred by state (%)',`<div class="scroll"><table class="tb"><thead><tr><th></th><th>ALP</th><th>L/NP</th></tr></thead><tbody>${L.tpp.map(r=>`<tr><td>${esc(r.lab)}</td><td>${f1(r.alp)}</td><td>${f1(100-Math.round(r.alp*10)/10)}</td></tr>`).join('')}</tbody></table></div>`]);
+  const L=e.ledger,note=L.note||{},named=L.named||{},sec=[];
+  if(L.house)sec.push(['primary','House primary vote by state (%)',refShares(L.house,named.house,note.house)]);
+  if(L.sen)sec.push(['senate','Senate primary vote (%)',refShares(L.sen,named.sen,note.sen)]);
+  if(L.tpp)sec.push(['twopp','Two-party preferred by state (%)',`<div class="scroll"><table class="tb"><thead><tr><th></th><th>ALP</th><th>L/NP</th></tr></thead><tbody>${L.tpp.map(r=>`<tr><td>${esc(r.lab)}</td><td>${f1(r.alp)}</td><td>${f1(100-Math.round(r.alp*10)/10)}</td></tr>`).join('')}</tbody></table></div>${note.tpp?`<p>${esc(note.tpp)}</p>`:''}`]);
   sec.sort((a,b)=>(a[0]===F?-1:b[0]===F?1:0));
-  const missing=[!L.house?'House primaries by state start at 2004':'',!L.tpp?'two-party figures by state start at 1996':''].filter(Boolean);
-  const src=`<p>${esc((missing.length?missing.join('; ').replace(/^./,c=>c.toUpperCase())+' in the site’s records. ':'')+'From the AEC’s counts, parties grouped as the polls table groups them')}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
+  const from=L.src?`State figures from the Parliamentary Library’s <a href="${esc(L.src.url)}" target="_blank" rel="noopener">Federal election results 1901–2010 ↗︎</a>${L.src.tppAec?', two-party figures from the AEC’s counts':''}, parties grouped as the polls table groups them`
+    :'From the AEC’s counts, parties grouped as the polls table groups them';
+  const src=`<p>${L.missing?esc(L.missing+'. '):''}${from}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
   const [first,...rest]=sec;
   return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
 }
@@ -1578,6 +1608,10 @@ function drawOwed(){owed=null;fillHouses();drawList()}
 function drawControls(){
   const lane=LANES();
   markTab();$('.ctl').dataset.f=F;
+  const flip=(id,now,other,lead)=>{const b=$(id),full=lead+now;b.firstElementChild.textContent=now;b.title='Switch to '+other;b.setAttribute('aria-label',full[0].toUpperCase()+full.slice(1)+'; switch to '+other)},
+    dates=['fieldwork date','publication date'],ways=['newest first','oldest first'];
+  flip('#sort-by',dates[+published],dates[+!published],'sort by ');flip('#sort-dir',ways[+!newest],ways[+newest],'');
+  $('#sort-dir').lastElementChild.textContent=newest?'↓':'↑';
   $$('#measure-pick button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===MEASURE)));
   $('#rival-prefix').textContent=compact.matches?'Labor versus':'Labor v';
   const rivalName=CONTEST==='lnp'?(compact.matches?'the Coalition':'Coalition'):'One Nation';
@@ -1612,18 +1646,19 @@ function drawControls(){
     if(BASIS==='pub')return LANES()?'Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows':(CONTEST==='on'?'Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows':'Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows');
     return LANES()?'Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see <em>votes</em>))':CONTEST==='on'?'Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see <em>votes</em>)':'Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election';
   };
-  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
   if(CYCLE!=='current'&&!HISTORY.length&&!historyError)$('#count').textContent='Loading…';
 }
 function drawList(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
-  const rows=confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
+  /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
+  const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)),terms);
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
-  const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError;
-  if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
-  const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
+  if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
+  const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
@@ -1642,22 +1677,28 @@ function drawList(){
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
         parties=partyColumns?ORDER.filter(k=>list.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)):ORDER,
         labels=fa.cols(parties),colCount=3+labels.length;
+      /* the table's name for a screen reader: its month or, once a column sorts it, that column */
+      let name=columnSort?({pollster:'pollster name',date:published?'publication date':'fieldwork date',sample:'sample size'})[columnSort.key]:month;
       const headers=labels.map((label,i)=>{
         const abbr=partyColumns&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:'',
-          sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
+          sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail')
+            /* a table that leaves a party out still sorts each column by its own party, not by its place */
+            :'m'+(partyColumns?(i<parties.length?ORDER.indexOf(parties[i]):ORDER.length+i-parties.length):i);
+        if(columnSort&&columnSort.key===sortKey)name=label;
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
       /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
       const runs=[list];
       if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
-      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
       tables.at(-1).rows=runs[0].length;
       for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
-      if(ym==='2021-06'&&months.has('2021-05'))tables.push(apcEraDivider());
+      if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
   }
-  drawTables(waiting&&CYCLE!=='all'?'':refHtml,tables,long,waiting);
+  const refLast=forward&&rows.length>0;if(refLast&&refHtml)tables.push(refHtml);
+  drawTables(waiting&&CYCLE!=='all'||refLast?'':refHtml,tables,long,waiting,forward);
 }
 /* The tables go in at once where they are few. A long past term, or every term's 4,000-odd polls, goes in month by
    month: enough to fill the screen now, the rest in short turns that leave the page free to scroll and tap. The
@@ -1666,21 +1707,25 @@ function drawList(){
 const FIRST_ROWS=40,RUN=20,TURN=16;
 let started=false;   // the page's first table goes in whole, so a reload can go back to where the reader was
 const LOADING='<p class="empty loading">Loading historical polls…</p>',LOADING_NOW='<p class="empty loading">Loading polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
+/* a term picked while the search still names a year outside it */
+const ELSEWHERE='<p class="empty">No matches in this term. <button type="button" class="vote-flip" id="search-all">Search all terms</button></p>';
 let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
-function drawTables(head,tables,long,waiting){
+function drawTables(head,tables,long,waiting,forward){
   const list=$('#list'),html=t=>typeof t==='function'?t():t;
   /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
   let seen=0;
   if(long&&list.getBoundingClientRect().top<0)for(const part of parts()){if(part.getBoundingClientRect().top>=innerHeight)break;seen+=$$('tr.poll',part).length}
-  const tail=historyError?RETRY:waiting?LOADING:'';
+  const missing=historyError?RETRY:waiting?LOADING:'',tail=forward?'':missing;   // said where the missing polls would go
+  if(forward)head=missing+head;
   stopDrawing();farMonths.disconnect();nearMonths.clear();shut.clear();farAll=[];
   /* the old table goes before the page's own styles change, or every one of its rows would be styled again on the way out */
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(tail?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    $('#search-all')?.addEventListener('click',followSearch);
   }else{
     let first='',n=0,i=0;
     while(i<tables.length&&!tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
@@ -2031,7 +2076,8 @@ $('#conf-pick').addEventListener('click',()=>{
 $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;respond()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
-sortSelect.addEventListener('change',()=>{columnSort=null;respond()});
+$('#sort-by').addEventListener('click',()=>{published=!published;columnSort=null;respond()});
+$('#sort-dir').addEventListener('click',()=>{newest=!newest;columnSort=null;respond()});
 $('#vote-mode').addEventListener('click',e=>{
   consideration=!consideration;
   e.currentTarget.title=consideration?'Switch to voting intention':'Switch to voting consideration';
@@ -2048,10 +2094,18 @@ $('#rival').addEventListener('click',e=>{
   button.setAttribute('aria-checked',String(CONTEST==='on'));
   respond();
 });
-let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{
+let qt=0;
+function followSearch(){
+  clearTimeout(qt);
   const cycle=cycleForYearQuery(q.value);
   if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else respond();
+}
+/* "2010-2" may be on its way to "2010-2013", so a range that would leave the term in view waits for a pause in the typing */
+q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{
+  if(/^\d{4}-\d{1,2}$/.test(searchTerms(q.value).at(-1)||'')&&cycleForYearQuery(q.value))qt=setTimeout(followSearch,700);else followSearch();
 },120)});
+/* the return key searches at once, and on a phone puts away the keyboard, which covers the table */
+q.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;followSearch();if(touchPointer.matches)q.blur()});
 offcutSel.addEventListener('change',respond);
 splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();respond()});
 $('#basis-toggle').addEventListener('click',e=>{
@@ -2136,12 +2190,7 @@ function pollsterPhrase(shown){
   return (o.label||'').replace(/; [^)]*(?=\))/g,'');
 }
 const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
-/* where the "Sort by" label is hidden (phones), the closed menu reads "sorted by …"; the open menu keeps the bare choices */
-const sortCompact=matchMedia('(max-width:40em)');
-const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','sorted by '+t);return sortCompact.matches?'sorted by '+t:t};
-let sortFilter=null;sortFilter=filterSelect({select:sortSelect,label:"Sort by",summary:sortPhrase});sortFilter.refresh();
-sortCompact.addEventListener('change',()=>sortFilter.refresh());
-const menus=[cycleFilter,houseFilter,sortFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
+const menus=[cycleFilter,houseFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
 /* an iPhone sends no click for a tap on plain page, so an open menu would stay over the controls below it: close it as
    the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
 document.addEventListener('pointerup',e=>{for(const m of menus)if(!m.popup.hidden&&!m.popup.contains(e.target)&&!m.trigger.contains(e.target))m.close(false)});

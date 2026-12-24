@@ -470,76 +470,6 @@
       ]
     },
     {
-      "id": "1954-01-15Morgan",
-      "cycle": "1954",
-      "date": "1954-01-15",
-      "dateApprox": "month",
-      "firm": "Morgan",
-      "alp": 52,
-      "lnp": 47,
-      "dlp": null,
-      "oth": 1,
-      "basis": "January's own allocated observation, with 52 Labor corroborated by two independent table reprints. February is a separate raw survey.",
-      "source": "27211202",
-      "evidence": [
-        {
-          "quote": "GALLUP POLLS. Sept. ... .. .. 45 54 1 Oct.. 47 52 1 Dec. 48 51 1 Jan. 47 52 1",
-          "check": {
-            "alp": 52,
-            "lnp": 47,
-            "oth": 1
-          }
-        },
-        {
-          "quote": "In February, just before the Arbitration Court deferred the margins case",
-          "check": {}
-        }
-      ]
-    },
-    {
-      "id": "1955-02-15Morgan",
-      "cycle": "1955",
-      "date": "1955-02-15",
-      "firm": "Morgan",
-      "alp": 46,
-      "lnp": 53,
-      "dlp": null,
-      "oth": 1,
-      "raw": {
-        "alp": 41,
-        "lnp": 48,
-        "dlp": null,
-        "oth": 1,
-        "und": 10
-      },
-      "basis": "Publication-day report; canonical figures are the contemporaneous 46/53/1 allocation. Later 56/44 retrospectives remain a noted conflict, not a silent replacement.",
-      "source": "266300910",
-      "evidence": [
-        {
-          "quote": "People were asked;1 which party they would;! probably vote for at a <! Federal election now. Liberal-CP, said . 48 p.c. ! Labour 4Ip.c.!; Independent . .. lp.e.j! Undecided .. .. 10 p.c.",
-          "basis": "raw",
-          "tokens": {
-            "alp": "4I",
-            "oth": "lp.e."
-          },
-          "check": {
-            "alp": 41,
-            "lnp": 48,
-            "oth": 1,
-            "und": 10
-          }
-        },
-        {
-          "quote": "That makes present ! ! party support: . I; Liberal-CP 53 per cent. J ; Labour . . . . 46 per cent. ; ! Independents 1 per cent.. 1",
-          "check": {
-            "alp": 46,
-            "lnp": 53,
-            "oth": 1
-          }
-        }
-      ]
-    },
-    {
       "id": "1955-10-15Morgan",
       "cycle": "1955",
       "date": "1955-10-15",
@@ -707,7 +637,7 @@
         "oth": 3,
         "und": 8
       },
-      "basis": "The canonical series retains the pollster's later adjusted November 1947 estimate: Labor 46, Liberal-Country 50, Independents 4. The January 1948 retrospective explicitly says July and November were adjusted to comply with latest statistics. The contemporaneous 10 November source instead prints raw 44/45/3 with eight uncertain and an original recall allocation of 49/48/3; those bases are separately retained, not added as another aggregate wave. The later Mercury table keeps November and December as distinct observations. Month approximation only: the contemporaneous source says the survey covered the last fortnight, without exact fieldwork dates or a sample size.",
+      "basis": "Gallup's adjusted estimate, printed in its January 1948 report. The survey was taken in the fortnight before 10 November 1947; the first answers were Labor 44, Coalition 45, others 3 and 8% uncertain.",
       "source": "103713636",
       "evidence": [
         {
@@ -772,11 +702,19 @@
   "exclusions": [
     {
       "id": "1947-10-15",
-      "reason": "Contemporaneous October/November allocation and later retrospective month labels conflict. No additional October row is inserted or existing mirror row silently rekeyed."
+      "reason": "One survey, not two (settled 24 December 2026). The report of 10 November 1947 covers a survey \"taken in the last fortnight\", the first since July; the January 1948 report calls its own the third in six months, after July and November. The mirror's October row (49/48/3) was that November survey under its first allocation, so it was removed; November keeps Gallup's adjusted 46/50/4."
     },
     {
       "id": "1948-01-15",
       "reason": "Later retrospective places the identical allocated result in December 1947, with a separately described first-week-of-February survey. Not a corroborated January wave."
+    },
+    {
+      "id": "1954-01-15",
+      "reason": "Not a separate survey (settled 24 December 2026). The Mercury, Advertiser and Daily News printings of the March 1954 report end their table \"Jan. 47 52 1\"; the Herald's printing of the same report (Trove 245132663, 6 March 1954) labels that line \"Feb.\", and the April 1954 table goes from December to February. It is the February survey."
+    },
+    {
+      "id": "1955-02-15-as-46/53/1",
+      "reason": "The report published 15 February 1955 (46/53/1) is the December 1954 survey: its table ends \"Dec. 53 46 1\", and a Sydney weekly carried the finding on 21 January. February 1955 was 44/56, printed in May, June, August and November 1955, and is filed from those."
     },
     {
       "id": "1953-04/05",
@@ -805,7 +743,7 @@
     {
       "id": "1947-11-conflict-230560271",
       "source": "230560271",
-      "reason": "Contemporaneous nationwide all-State report, published 10 November 1947, gives an allocated 49/48/3 and separately raw 44/45/3 with eight uncertain. The existing month-approximate mirror row for 1947-11-15 is 46/50/4. Same-month identity and the allocation bases have not been proved, so no existing canonical value has been overwritten and no second aggregate wave has been inserted. Raw and allocated source readings remain separately represented in data/trove-primary-vote.csv. Further corroboration or chronology must resolve the identity conflict before a canonical change.",
+      "reason": "Contemporaneous nationwide all-State report, published 10 November 1947, gives an allocated 49/48/3 and separately raw 44/45/3 with eight uncertain. The existing month-approximate mirror row for 1947-11-15 is 46/50/4. Same-month identity and the allocation bases have not been proved, so no existing canonical value has been overwritten and no second aggregate wave has been inserted. Raw and allocated source readings remain separately represented in data/trove-primary-vote.csv. Further corroboration or chronology must resolve the identity conflict before a canonical change. Settled 24 December 2026: the same survey; see 1947-10-15.",
       "candidate": {
         "id": "1947-11Morgan",
         "cycle": "1949",

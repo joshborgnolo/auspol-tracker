@@ -161,11 +161,11 @@
     },
     "e2010": {
       "date": "2010-08-21",
-      "lnp": 43.32,
+      "lnp": 43.61,
       "alp": 37.99,
       "grn": 11.76,
       "onp": null,
-      "oth": 6.93,
+      "oth": 6.6,
       "tpp_lnp": 49.9,
       "tpp_alp": 50.1
     },
@@ -241,11 +241,11 @@
     },
     "e1987": {
       "date": "1987-07-11",
-      "lnp": 45.9,
-      "alp": 45.9,
+      "lnp": 46.08,
+      "alp": 45.83,
       "grn": 0,
       "onp": 0,
-      "oth": 8.2,
+      "oth": 8.09,
       "tpp_lnp": 49.2,
       "tpp_alp": 50.8
     },
@@ -381,11 +381,11 @@
     },
     "e1954": {
       "date": "1954-05-29",
-      "lnp": 47.57,
-      "alp": 50.07,
+      "lnp": 47.07,
+      "alp": 50.03,
       "grn": 0,
       "onp": 0,
-      "oth": 2.36,
+      "oth": 2.9,
       "tpp_lnp": 49.3,
       "tpp_alp": 50.7
     },
@@ -11360,22 +11360,7 @@
         "dateApprox": "month"
       },
       {
-        "date": "1946-03-15",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 53,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 4,
-        "tpp_lnp": 45.3,
-        "tpp_alp": 54.7,
-        "tppEra": "1943",
-        "dateApprox": "month"
-      },
-      {
-        "date": "1946-04-15",
+        "date": "1946-03-31",
         "firm": "Morgan",
         "lnp": 43,
         "alp": 53,
@@ -11452,7 +11437,7 @@
         "sourceNote": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero."
       },
       {
-        "date": "1946-09-27",
+        "date": "1946-09-21",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 54,
@@ -11494,21 +11479,6 @@
         "dateApprox": "month"
       },
       {
-        "date": "1947-10-15",
-        "firm": "Morgan",
-        "lnp": 48,
-        "alp": 49,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 3,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "tppEra": "1946",
-        "dateApprox": "month"
-      },
-      {
         "firm": "Morgan",
         "date": "1947-11-15",
         "dateApprox": "month",
@@ -11526,7 +11496,7 @@
         "tpp_lnp": 51.4,
         "url": "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf",
         "sourceId": "early-gallup:1947-11Morgan",
-        "sourceNote": "The canonical series retains the pollster's later adjusted November 1947 estimate: Labor 46, Liberal-Country 50, Independents 4. The January 1948 retrospective explicitly says July and November were adjusted to comply with latest statistics. The contemporaneous 10 November source instead prints raw 44/45/3 with eight uncertain and an original recall allocation of 49/48/3; those bases are separately retained, not added as another aggregate wave. The later Mercury table keeps November and December as distinct observations. Month approximation only: the contemporaneous source says the survey covered the last fortnight, without exact fieldwork dates or a sample size.",
+        "sourceNote": "Gallup's adjusted estimate, printed in its January 1948 report. The survey was taken in the fortnight before 10 November 1947; the first answers were Labor 44, Coalition 45, others 3 and 8% uncertain.",
         "raw": {
           "alp": 44,
           "lnp": 45,
@@ -11573,9 +11543,9 @@
         "onp": null,
         "dem": null,
         "dlp": null,
-        "oth": 4,
-        "tpp_lnp": 50.4,
-        "tpp_alp": 49.6,
+        "oth": 2,
+        "tpp_lnp": 51.7,
+        "tpp_alp": 48.3,
         "tppEra": "1946",
         "dateApprox": "month"
       },
@@ -11695,7 +11665,7 @@
         }
       },
       {
-        "date": "1949-12-03",
+        "date": "1949-12-04",
         "firm": "Morgan",
         "lnp": 50,
         "alp": 48,
@@ -11737,7 +11707,7 @@
         "dateApprox": "month"
       },
       {
-        "date": "1950-04-01",
+        "date": "1950-03-24",
         "firm": "Morgan",
         "lnp": 54,
         "alp": 46,
@@ -11748,11 +11718,10 @@
         "oth": 0,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "tppEra": "1949",
-        "dateApprox": "month"
+        "tppEra": "1949"
       },
       {
-        "date": "1950-05-15",
+        "date": "1950-05-05",
         "firm": "Morgan",
         "lnp": 54,
         "alp": 45,
@@ -11763,8 +11732,7 @@
         "oth": 1,
         "tpp_lnp": 54.2,
         "tpp_alp": 45.8,
-        "tppEra": "1949",
-        "dateApprox": "month"
+        "tppEra": "1949"
       },
       {
         "date": "1950-08-15",
@@ -12018,24 +11986,6 @@
         "dateApprox": "month"
       },
       {
-        "firm": "Morgan",
-        "date": "1954-01-15",
-        "dateApprox": "month",
-        "alp": 52,
-        "lnp": 47,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 1,
-        "tppEra": "1951",
-        "tpp_alp": 52.8,
-        "tpp_lnp": 47.2,
-        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
-        "sourceId": "early-gallup:1954-01-15Morgan",
-        "sourceNote": "January's own allocated observation, with 52 Labor corroborated by two independent table reprints. February is a separate raw survey."
-      },
-      {
         "date": "1954-02-15",
         "firm": "Morgan",
         "lnp": 47,
@@ -12066,43 +12016,41 @@
         "dateApprox": "month"
       },
       {
-        "date": "1954-05-15",
+        "date": "1954-05-01",
         "firm": "Morgan",
-        "lnp": 51,
-        "alp": 48,
+        "lnp": 49,
+        "alp": 50,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 51.2,
-        "tpp_alp": 48.8,
-        "tppEra": "1951",
-        "dateApprox": "month"
+        "tpp_lnp": 49.2,
+        "tpp_alp": 50.8,
+        "tppEra": "1951"
       },
       {
         "date": "1954-05-23",
         "firm": "Morgan",
-        "lnp": 46,
-        "alp": 48,
+        "lnp": 48,
+        "alp": 51,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 48.6,
-        "tpp_alp": 51.4,
-        "tppEra": "1951",
-        "sourceNote": "Labor 48, Liberal-Country 46, others 1 and 5% undecided (The Sun, 27 May 1954). The two-party figure leaves the undecided out."
+        "tpp_lnp": 48.2,
+        "tpp_alp": 51.8,
+        "tppEra": "1951"
       },
       {
         "date": "1954-05-29",
         "firm": "Election",
-        "lnp": 47.57,
-        "alp": 50.07,
+        "lnp": 47.07,
+        "alp": 50.03,
         "grn": 0,
         "onp": 0,
-        "oth": 2.36,
+        "oth": 2.9,
         "tpp_lnp": 49.3,
         "tpp_alp": 50.7
       }
@@ -12148,35 +12096,25 @@
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 53.7,
-        "tpp_alp": 46.3,
+        "tpp_lnp": 53.8,
+        "tpp_alp": 46.2,
         "tppEra": "1954",
         "dateApprox": "month"
       },
       {
         "firm": "Morgan",
         "date": "1955-02-15",
-        "alp": 46,
-        "lnp": 53,
+        "alp": 44,
+        "lnp": 56,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
-        "oth": 1,
-        "und": 10,
-        "undBasis": "raw",
+        "oth": 0,
         "tppEra": "1954",
-        "tpp_alp": 46.3,
-        "tpp_lnp": 53.7,
-        "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
-        "sourceId": "early-gallup:1955-02-15Morgan",
-        "sourceNote": "Publication-day report; canonical figures are the contemporaneous 46/53/1 allocation. Later 56/44 retrospectives remain a noted conflict, not a silent replacement.",
-        "raw": {
-          "alp": 41,
-          "lnp": 48,
-          "dlp": null,
-          "oth": 1
-        }
+        "tpp_alp": 44,
+        "tpp_lnp": 56,
+        "dateApprox": "month"
       },
       {
         "date": "1955-04-15",
@@ -12203,8 +12141,8 @@
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 56.7,
-        "tpp_alp": 43.3,
+        "tpp_lnp": 56.8,
+        "tpp_alp": 43.2,
         "tppEra": "1954",
         "dateApprox": "month"
       },
@@ -12218,8 +12156,8 @@
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 57.7,
-        "tpp_alp": 42.3,
+        "tpp_lnp": 57.8,
+        "tpp_alp": 42.2,
         "tppEra": "1954",
         "dateApprox": "month"
       },
@@ -12233,8 +12171,8 @@
         "dem": null,
         "dlp": null,
         "oth": 1,
-        "tpp_lnp": 52.7,
-        "tpp_alp": 47.3,
+        "tpp_lnp": 52.8,
+        "tpp_alp": 47.2,
         "tppEra": "1954",
         "dateApprox": "month"
       },
@@ -12251,8 +12189,8 @@
         "und": 10,
         "undBasis": "raw",
         "tppEra": "1954",
-        "tpp_alp": 46.3,
-        "tpp_lnp": 53.7,
+        "tpp_alp": 46.2,
+        "tpp_lnp": 53.8,
         "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
         "sourceId": "early-gallup:1955-10-15Morgan",
         "sourceNote": "A new survey whose interviewers began 15 October, before the election announcement—not a February duplicate. DLP is null because ALP and Anti-Communist Labour were combined.",
@@ -12277,8 +12215,8 @@
         "und": 7,
         "undBasis": "raw",
         "tppEra": "1954",
-        "tpp_alp": 46.3,
-        "tpp_lnp": 53.7,
+        "tpp_alp": 46.2,
+        "tpp_lnp": 53.8,
         "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
         "sourceId": "early-gallup:1955-12-09Morgan",
         "sourceNote": "Final pre-election House estimate, taken in the days before 9 December's report. Pollster-allocated 45/50/4/1 and N=2160; raw carried seven undecided. For the opening-1954 flow model, Anti-Communist Labor's 4 stays in OTH5 because FLOW_ERAS[1954] has no DLP lane; its printed 4/1 split survives in the raw fields. Rekeys rather than duplicating the inherited 15 December mirror placeholder.",
@@ -22007,11 +21945,11 @@
       {
         "date": "1987-07-11",
         "firm": "Election",
-        "lnp": 45.9,
-        "alp": 45.9,
+        "lnp": 46.08,
+        "alp": 45.83,
         "grn": 0,
         "onp": 0,
-        "oth": 8.2,
+        "oth": 8.09,
         "tpp_lnp": 49.2,
         "tpp_alp": 50.8
       }
@@ -25324,7 +25262,23 @@
         "onp": null,
         "oth": 20,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1992-05-20",
+        "sample": 1264,
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/132380600",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/132380600",
+        "sourceNote": "Govt and Opposition 'run neck and neck', The Canberra Times, 1992-05-20; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1992-05-09",
@@ -26070,7 +26024,22 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1993-02-01",
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/126973231",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/126973231",
+        "sourceNote": "ALP stretches lead and people choose Keating, The Canberra Times, 1993-02-01; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-01-18",
@@ -26260,7 +26229,22 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "1993-03-02",
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/127199003",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/127199003",
+        "sourceNote": "Full employment and no spending commitments in Liberal launch Hewson takes up GST fight, The Canberra Times, 1993-03-02; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-02-27",
@@ -26495,7 +26479,24 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1993-04-17",
+        "dateStart": "1993-03-26",
+        "sample": 2078,
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/126982731",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-04-17_doc-126982731.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/126982731",
+        "sourceNote": "Labor keeps top spot in the polls, The Canberra Times, 1993-04-17; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-04-10",
@@ -27695,7 +27696,22 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1994-06-20",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC5A5FD2F900",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC5A5FD2F900",
+        "sourceNote": "DOWNER'S STILL ON HONEYMOON, POLLS SHOW, Sydney Morning Herald, The (Australia), 1994-06-20; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1994-06-11",
@@ -28420,7 +28436,22 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 56,
-        "tpp_alp": 44
+        "tpp_alp": 44,
+        "published": "1995-03-16",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA966C6B57010",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA966C6B57010",
+        "sourceNote": "Howard soars: He's now Mr - 57%, Sydney Morning Herald, The (Australia), 1995-03-16; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1995-03-12",
@@ -28695,7 +28726,22 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "published": "1995-07-04",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA88A00304B48",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA88A00304B48",
+        "sourceNote": "Huge revival sees Labor closing on Libs - HERALD AGB McNAIR, Sydney Morning Herald, The (Australia), 1995-07-04; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1995-07-02",
@@ -28761,7 +28807,22 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 57,
-        "tpp_alp": 43
+        "tpp_alp": 43,
+        "published": "1995-08-01",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8557891D3A8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8557891D3A8",
+        "sourceNote": "Poll shows Coalition soaring - HERALD AGB McNAIR POLL, Sydney Morning Herald, The (Australia), 1995-08-01; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1995-07-30",
@@ -28794,7 +28855,22 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "1995-08-16",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA83740E2F590",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA83740E2F590",
+        "sourceNote": "PM more popular, Labor still behind, Sydney Morning Herald, The (Australia), 1995-08-16; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1995-08-13",
@@ -28860,7 +28936,22 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "published": "1995-09-12",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7FFB580A3D8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7FFB580A3D8",
+        "sourceNote": "Coalition lead dashes Labor hopes - Resurgent Keating fails to halt Government's loss of support, Sydney Morning Herald, The (Australia), 1995-09-12; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1995-09-10",
@@ -29028,7 +29119,21 @@
         "tpp_lnp": 53,
         "tpp_alp": 47,
         "soft": 31,
-        "sourceNote": "Commitment wording printed separately in the 21 Nov 1995 Herald article: 7% were uncommitted to any party and 31% weakly committed. These are question-specific und/soft measures, not an invented undecided-allocation basis or a Newspoll-equivalent soft split."
+        "sourceNote": "Commitment wording printed separately in the 21 Nov 1995 Herald article: 7% were uncommitted to any party and 31% weakly committed. These are question-specific und/soft measures, not an invented undecided-allocation basis or a Newspoll-equivalent soft split. Paul overtakes John in PM stakes for first time, Sydney Morning Herald, The (Australia), 1995-11-21; a contemporary McNair report retained as a NewsBank full-text document.",
+        "published": "1995-11-21",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA771AA5FBB88",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA771AA5FBB88"
       },
       {
         "date": "1995-11-19",
@@ -29150,7 +29255,21 @@
         "oth": 10,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "sourceNote": "Herald-AGB McNair 26–28 Jan 1996 as printed in the SMH of 5 Feb 1996 (p6): Labor 36, Coalition 50, Democrats 5, Greens 4, Independents 4, Other 1; two-party 43/57. Others = Democrats + Independents + Other."
+        "sourceNote": "Herald-AGB McNair 26–28 Jan 1996 as printed in the SMH of 5 Feb 1996 (p6): Labor 36, Coalition 50, Democrats 5, Greens 4, Independents 4, Other 1; two-party 43/57. Others = Democrats + Independents + Other. First poll: It's Howard - Labor trails badly as campaign begins, Sydney Morning Herald, The (Australia), 1996-01-29; a contemporary McNair report retained as a NewsBank full-text document.",
+        "published": "1996-01-29",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5920ECB0490",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5920ECB0490"
       },
       {
         "date": "1996-01-27",
@@ -29185,7 +29304,22 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "published": "1996-02-05",
+        "sources": [
+          {
+            "label": "Newspapers.com page",
+            "url": "https://www.newspapers.com/image/120906871/",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "releaseUrl": "https://www.newspapers.com/image/120906871/",
+        "sourceNote": "Herald-AGB McNair poll, 2-4 February 1996, The Sydney Morning Herald, 1996-02-05; a contemporary McNair table retained as a Newspapers.com image scan."
       },
       {
         "date": "1996-02-03",
@@ -29218,7 +29352,22 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 56,
-        "tpp_alp": 44
+        "tpp_alp": 44,
+        "published": "1996-02-12",
+        "sources": [
+          {
+            "label": "Newspapers.com page",
+            "url": "https://www.newspapers.com/image/120396440/",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "releaseUrl": "https://www.newspapers.com/image/120396440/",
+        "sourceNote": "Herald-AGB McNair poll, 9-11 February 1996, The Sydney Morning Herald, 1996-02-12; a contemporary McNair table retained as a Newspapers.com image scan."
       },
       {
         "date": "1996-02-10",
@@ -29331,7 +29480,22 @@
         "dlp": null,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "published": "1996-03-01",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA54D80358B08",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA54D80358B08",
+        "sourceNote": "Letters affair helps push Coalition ahead by 6% - ELECTION '96, Sydney Morning Herald, The (Australia), 1996-03-01; a contemporary McNair report retained as a NewsBank full-text document."
       },
       {
         "date": "1996-02-29",
@@ -44396,11 +44560,11 @@
       {
         "date": "2010-08-21",
         "firm": "Election",
-        "lnp": 43.3,
+        "lnp": 43.6,
         "alp": 38,
         "grn": 11.76,
         "onp": null,
-        "oth": 6.93,
+        "oth": 6.6,
         "tpp_lnp": 49.9,
         "tpp_alp": 50.1,
         "url": "https://results.aec.gov.au/15508/Website/HouseStateFirstPrefsByParty-15508-NAT.htm"
@@ -44649,7 +44813,17 @@
         "oth": 8,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.theage.com.au/national/pms-message-misses-mark-20101024-16z6u.html"
+        "url": "https://www.theage.com.au/national/pms-message-misses-mark-20101024-16z6u.html",
+        "published": "2010-10-25",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968",
+        "sourceNote": "Labor fails to stop slide to Greens - COMMENT, Sydney Morning Herald, The (Australia), 2010-10-25; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2010-10-24",
@@ -44765,7 +44939,18 @@
         "oth": 8,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2010/11/21/nielsen-51-49-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2010/11/21/nielsen-51-49-to-coalition-2/",
+        "published": "2010-11-22",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560",
+        "sample": 1400,
+        "sourceNote": "Gillard would lose poll held now - Most voters support same-sex marriages, Sydney Morning Herald, The (Australia), 2010-11-22; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2010-11-21",
@@ -45148,7 +45333,17 @@
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.pollbludger.net/2011/03/13/nielsen-54-46-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2011/03/13/nielsen-54-46-to-coalition-2/",
+        "published": "2011-03-14",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68",
+        "sourceNote": "Gillard slumps as Rudd's star rises, Age, The (Melbourne, Australia), 2011-03-14; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-03-13",
@@ -45298,7 +45493,17 @@
         "oth": 11,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": "https://www.theage.com.au/national/labor-slips-would-fall-in-landslide-20110417-1djte.html"
+        "url": "https://www.theage.com.au/national/labor-slips-would-fall-in-landslide-20110417-1djte.html",
+        "published": "2011-04-18",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48",
+        "sourceNote": "Labor slips, would fall in landslide - Voters prefer Rudd and Turnbull, Age, The (Melbourne, Australia), 2011-04-18; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-04-17",
@@ -45424,7 +45629,18 @@
         "oth": 13,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": "https://www.pollbludger.net/2011/05/15/newspoll-54-46-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2011/05/15/newspoll-54-46-to-coalition-2/",
+        "published": "2011-05-16",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40",
+        "dateStart": "2011-05-12",
+        "sourceNote": "Gillard's support slumps as Malaysia deal gets the thumbs-down, Age, The (Melbourne, Australia), 2011-05-16; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-05-15",
@@ -45591,7 +45807,17 @@
         "oth": 12,
         "tpp_lnp": 59,
         "tpp_alp": 41,
-        "url": "https://www.smh.com.au/national/year-of-living-dangerously-20110617-1g7xq.html"
+        "url": "https://www.smh.com.au/national/year-of-living-dangerously-20110617-1g7xq.html",
+        "published": "2011-06-18",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0",
+        "sourceNote": "Rudd on the rise a year after his demise, Age, The (Melbourne, Australia), 2011-06-18; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-06-19",
@@ -45731,7 +45957,18 @@
         "oth": 13,
         "tpp_lnp": 61,
         "tpp_alp": 39,
-        "url": "https://www.smh.com.au/national/labor-plumbs-new-depths-as-carbon-tax-bites-20110717-1hkbr.html"
+        "url": "https://www.smh.com.au/national/labor-plumbs-new-depths-as-carbon-tax-bites-20110717-1hkbr.html",
+        "published": "2011-07-18",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0",
+        "sample": 1400,
+        "sourceNote": "Gillard down for count - EXCLUSIVE POLL, Sydney Morning Herald, The (Australia), 2011-07-18; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2011-07-17",
@@ -45871,7 +46108,18 @@
         "oth": 11,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": "https://www.pollbludger.net/2011/08/14/nielsen-58-42-to-coalition/"
+        "url": "https://www.pollbludger.net/2011/08/14/nielsen-58-42-to-coalition/",
+        "published": "2011-08-15",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888",
+        "dateStart": "2011-08-11",
+        "sourceNote": "Labor freefall stops as Abbott loses ground, Age, The (Melbourne, Australia), 2011-08-15; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-08-14",
@@ -45987,7 +46235,18 @@
         "oth": 12,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": "https://www.pollbludger.net/2011/09/12/nielsen-58-42-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2011/09/12/nielsen-58-42-to-coalition-2/",
+        "published": "2011-09-12",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0",
+        "sample": 1400,
+        "sourceNote": "Rudd surges as the people's choice - Poll pain for Gillard - Change could save Labor, Sydney Morning Herald, The (Australia), 2011-09-12; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2011-09-11",
@@ -46127,7 +46386,17 @@
         "oth": 10,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2011/10/17/nielsen-57-43-to-coalition-galaxy-58-42/"
+        "url": "https://www.pollbludger.net/2011/10/17/nielsen-57-43-to-coalition-galaxy-58-42/",
+        "published": "2011-10-17",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868",
+        "sourceNote": "Labor lifts, but more voters reject carbon tax, Age, The (Melbourne, Australia), 2011-10-17; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-10-16",
@@ -46291,7 +46560,17 @@
         "oth": 12,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": "https://www.pollbludger.net/2011/11/13/nielsen-55-45-to-coalition/"
+        "url": "https://www.pollbludger.net/2011/11/13/nielsen-55-45-to-coalition/",
+        "published": "2011-11-14",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360",
+        "sourceNote": "PM surges in poll, but Labor still trails badly, Age, The (Melbourne, Australia), 2011-11-14; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-11-13",
@@ -46418,7 +46697,17 @@
         "oth": 11,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2011/12/11/nielsen-57-43-to-coalition/"
+        "url": "https://www.pollbludger.net/2011/12/11/nielsen-57-43-to-coalition/",
+        "published": "2011-12-12",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+        "sourceNote": "Poll blow as Gillard reshuffles - Cabinet revamp to reward Shorten, Age, The (Melbourne, Australia), 2011-12-12; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-12-11",
@@ -47191,7 +47480,18 @@
         "oth": 12,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2012/06/03/nielsen-57-43-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2012/06/03/nielsen-57-43-to-coalition-3/",
+        "published": "2012-06-04",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60",
+        "dateStart": "2012-05-31",
+        "sourceNote": "ALP primary vote sinks to 26 per cent, Age, The (Melbourne, Australia), 2012-06-04; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2012-06-03",
@@ -47435,7 +47735,18 @@
         "oth": 11,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": "https://www.pollbludger.net/2012/07/29/nielsen-56-44-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2012/07/29/nielsen-56-44-to-coalition-2/",
+        "published": "2012-07-30",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168",
+        "dateStart": "2012-07-26",
+        "sourceNote": "Less fear of carbon tax little help to PM, Sydney Morning Herald, The (Australia), 2012-07-30; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-07-29",
@@ -48086,7 +48397,18 @@
         "oth": 12,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2012/12/17/nielsen-52-48-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2012/12/17/nielsen-52-48-to-coalition-3/",
+        "published": "2012-12-17",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38",
+        "dateStart": "2012-12-13",
+        "sourceNote": "Abbott's attacks fail with voters - EXCLUSIVE, Age, The (Melbourne, Australia), 2012-12-17; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2012-12-16",
@@ -48415,7 +48737,17 @@
         "oth": 12,
         "tpp_lnp": 56,
         "tpp_alp": 44,
-        "url": "https://www.pollbludger.net/2013/03/17/nielsen-56-44-to-coalition-4/"
+        "url": "https://www.pollbludger.net/2013/03/17/nielsen-56-44-to-coalition-4/",
+        "published": "2013-03-18",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0",
+        "sourceNote": "Gillard faces challenging week as voters desert her - Age/Nielsen Poll, Age, The (Melbourne, Australia), 2013-03-18; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2013-03-17",
@@ -48806,7 +49138,18 @@
         "oth": 13,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.pollbludger.net/2013/05/19/nielsen-54-46-to-coalition-4/"
+        "url": "https://www.pollbludger.net/2013/05/19/nielsen-54-46-to-coalition-4/",
+        "published": "2013-05-20",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+        "dateStart": "2013-05-16",
+        "sourceNote": "Poll bounce puts Gillard and Abbott level - Fairfax exclusive, Australian Financial Review, The (Australia), 2013-05-20; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+            "publisher": "Australian Financial Review, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2013-05-19",
@@ -50039,7 +50382,18 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.smh.com.au/federal-politics/political-news/labor-storms-ahead-20131124-2y43r.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/labor-storms-ahead-20131124-2y43r.html",
+        "published": "2013-11-25",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78",
+        "dateStart": "2013-11-21",
+        "sourceNote": "Labor storms ahead - Poll shock Strong showing by Shorten as Coalition falters, Age, The (Melbourne, Australia), 2013-11-25; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2013-11-24",
@@ -50418,7 +50772,17 @@
         "oth": 10,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2014/03/16/nielsen-51-49-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2014/03/16/nielsen-51-49-to-coalition-3/",
+        "published": "2014-03-17",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+        "sourceNote": "Abbott now in a solid position despite the rocky start - Analysis, Sydney Morning Herald, The (Australia), 2014-03-17; a contemporary Nielsen report held in NewsBank.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2014-03-17",
@@ -63392,7 +63756,32 @@
     ]
   },
   "cycleApproval": {
-    "1940": [],
+    "1940": [
+      {
+        "date": "1942-08-01",
+        "firm": "APOP Gallup",
+        "pmNet": 60,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1942-12-15",
+        "firm": "APOP Gallup",
+        "pmNet": 63,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1943-08-15",
+        "firm": "APOP Gallup",
+        "pmNet": 44,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      }
+    ],
     "1943": [],
     "1946": [],
     "1949": [],
@@ -80758,11 +81147,11 @@
     "1963|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1961 election's calibrated constants (FLOW_ERAS[1961] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.27 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1966|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1963 election's calibrated constants (FLOW_ERAS[1963] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.47 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18–20 November 1966 comes from the 26 November Canberra Times (Trove article 106948605), contemporaneously reporting n=2,100, L-CP 52, ALP 37, DLP 9 and Others 2, with the ADA archive's collected period 18–20 November (doi:10.26193/1c8ptu) and Morgan's 1985 retrospective confirming those primary shares. The exact-day evidence replaces neither the month placeholder nor its vote lines; it supplies a distinct later national wave. The undecided share and treatment are unstated.",
     "1969|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1966 election's calibrated constants (FLOW_ERAS[1966] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.02 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18 October 1969 comes from the 25 October Canberra Times (Trove article 107899871), reporting ALP 46 and Government 44, and Australian United Press's full table in the Sunraysia Daily (Trove article 293607209), supplying DLP 7 and Others 3. Morgan's 1985 retrospective confirms those primary shares. The series summary gives at least 2,000 personal in-home interviews, not an exact wave n. The undecided share and treatment are unstated. The 13 Oct Canberra Times source (Trove 107897499) establishes a distinct 4–5 Oct raw House wave before the existing 15 Oct retrospective placeholder and 18 Oct final: ALP45/L-CP42/DLP5, No State Aid1 + Independent2 = OTH3, No answer5 recorded as und, never as OTH.",
-    "1946|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1943 election's calibrated constants (FLOW_ERAS[1943] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −1.59 vs the closing election's estimated 2PP, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections against an estimated close itself). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The election-eve wave of 1946-09-27 (decided voters only) files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; the publication week is real, so no dateApprox. The self-hosted 14 Sep Mercury source (Trove 26357517) files the distinct 7 Sep penultimate wave at 54/43/3; its small non-response share is not quantified. It is not the 21 Sep final.",
-    "1949|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1946 election's calibrated constants (FLOW_ERAS[1946] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −0.53 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The self-hosted 9 Dec Sun source (Trove 230739836) adds fieldwork 11–13 Nov at allocated 46/52/2; its raw 43/50/2 and five undecided remain on that row and are not a second poll.",
+    "1946|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1943 election's calibrated constants (FLOW_ERAS[1943] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −1.59 vs the closing election's estimated 2PP, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections against an estimated close itself). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The final wave of 1946-09-21, published 27 September (decided voters only), files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; its date is the one Gallup's own table prints. The self-hosted 14 Sep Mercury source (Trove 26357517) files the distinct 7 Sep penultimate wave at 54/43/3; its small non-response share is not quantified. It is not the 21 Sep final. The mirror's March and April rows were one survey, taken at the end of March (Trove 26182088) and called April in Gallup's later tables; it is filed once.",
+    "1949|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1946 election's calibrated constants (FLOW_ERAS[1946] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −0.53 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The self-hosted 9 Dec Sun source (Trove 230739836) adds fieldwork 11–13 Nov at allocated 46/52/2; its raw 43/50/2 and five undecided remain on that row and are not a second poll. The mirror's October 1947 row (49/48/3) was the November survey under its first allocation (Trove 230560271), so it is not filed: the January 1948 report (Trove 103713636) counts three surveys, July, November and its own.",
     "1951|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1949 election's calibrated constants (FLOW_ERAS[1949] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1951-04-22 files Gallup's allocated estimate (LCP 52, Lab 47, 1 independent; the raw 49/43 with 7 undecided stays in data/trove-primary-vote.csv), from the Trove corpus (Trove article 45695923); a real publication week, so no dateApprox. The 27 Apr Courier-Mail source (Trove 50096714) restores the late-March raw wave at 44/49/1 plus six undecided. Only April has a pollster allocation in that table.",
-    "1954|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1951 election's calibrated constants (FLOW_ERAS[1951] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +1.31 vs official, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1954-05-23 is contested seats only (114 of them; 5 uncommitted, so its primaries sum 95, not ~100), from the Trove corpus (Trove article 230779504); a real publication week, so no dateApprox. The 6 Mar Mercury table (Trove 27211202) supplies the distinct Oct-1953 and Jan-1954 allocated observations, both 52/47/1. October is retrospectively identified from a party-leader question, corroborated by Trove 279906591; January's 52 supersedes the 51 read from one ambiguous OCR printing, not a live poll row.",
-    "1955|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1954 election's calibrated constants (FLOW_ERAS[1954] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.48 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". Contemporaneous Feb and Oct surveys both file allocated 46/53/1 (raw 41/48/1 plus ten undecided); Oct's question combines Labour and Anti-Communist Labour, so DLP is null there. The 9 Dec final rekeys the mirror's 15 Dec NEXT-TERM placeholder to 1955-12-09 in THIS bucket, with Anti-Communist Labor4 retained in its raw fields and included in the canonical OTH5, since FLOW_ERAS[1954] has no distinct DLP coefficient; publication-report dating and N=2160 (Trove 266354012).",
+    "1954|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1951 election's calibrated constants (FLOW_ERAS[1951] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +1.72 vs official, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1954-05-23 covers the 114 contested seats and files Gallup's own forecast, Labor 51, L-CP 48, others 1 (raw 48/46/1 with 5 undecided; Trove 245573299, 132583702). The early-May wave files the allocation Gallup printed first, by recalled vote, 50/49/1. The 6 Mar Mercury table (Trove 27211202) supplies the Oct-1953 observation, 52/47/1, identified from a party-leader question and corroborated by Trove 279906591. Its last line, \"Jan. 47 52 1\", is the February survey it reports: the Herald's printing of the same report (Trove 245132663) labels that line Feb., so no January wave is filed.",
+    "1955|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1954 election's calibrated constants (FLOW_ERAS[1954] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.57 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The report of 15 Feb 1955 (46/53/1, raw 41/48/1 plus ten undecided) is the December 1954 survey, as its own table labels it; February's was 44/56, printed in four later reports (Trove 266320831, 266325253, 266335911, 266353697). Oct files allocated 46/53/1 (raw 41/48/1 plus ten undecided); its question combines Labour and Anti-Communist Labour, so DLP is null there. The 9 Dec final rekeys the mirror's 15 Dec NEXT-TERM placeholder to 1955-12-09 in THIS bucket, with Anti-Communist Labor4 retained in its raw fields and included in the canonical OTH5, since FLOW_ERAS[1954] has no distinct DLP coefficient; publication-report dating and N=2160 (Trove 266354012).",
     "1958|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1955 election's calibrated constants (FLOW_ERAS[1955] in flows.mjs, anchored to that election's official 2PP, except the new Anti-Communist Labor/DLP flow, which carries the pooled DLP-era 0.27 – solved against 1955 alone it is 0.002, which puts the 1957–58 waves 2–3 points too low for Labor – the Kevin Bonham Wonk Central method; right-edge backtest 0.00 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\".",
     "1961|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1958 election's calibrated constants (FLOW_ERAS[1958] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.33 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The scored final wave is the Gallup Poll taken the weekend of 2–3 December 1961 (SMH 8 Dec 1961, p1): n 1,700 in all States, first preferences with the undecided allocated as voters said they voted at the last election (LCP 47, DLP 6, ALP 47; raw LCP 45, DLP 5, ALP 44, undecided 6).",
     "1996|Morgan": "Morgan's face-to-face waves from May 1993 to mid-1994 (aeforecasts mirror) print no Greens column and fold the Democrats into others, so 13 of them add to only 91–97. The rest of 100 is not in the source: the mirror doesn't say whether it is the Greens and independents or undecideds left in the base.",

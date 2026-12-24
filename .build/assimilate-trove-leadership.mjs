@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Assimilate source-verified, national all-voter Trove leadership readings
-   into the 1987–96 cycleApproval series. Raw archives remain the provenance
+   into the 1940–96 cycleApproval series. Raw archives remain the provenance
    home; partial ratings, other measures and subgroup bases never assimilate. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,8 +8,8 @@ import { writeJsonAtomic } from "./atomic-write.mjs";
 import { buildLeadership, parseCsv, cycleExclusionKey } from "./build-trove-leadership.mjs";
 
 const OUT = "data/polls.json";
-const TERMS = ["1987", "1990", "1993", "1996"];
-const ELECTIONS = ["1984-12-01", "1987-07-11", "1990-03-24", "1993-03-13", "1996-03-02", "1998-10-03"];
+const TERMS = ["1940", "1987", "1990", "1993", "1996"];
+const ELECTIONS = ["1940-09-21", "1943-08-21", "1984-12-01", "1987-07-11", "1990-03-24", "1993-03-13", "1996-03-02", "1998-10-03"];
 const KEYS = ["pmNet", "oppNet", "pmPpm", "oppPpm"];
 const termOf = (date) => {
   for (let i = 0; i < ELECTIONS.length - 1; i++) if (date >= ELECTIONS[i] && date < ELECTIONS[i + 1]) return ELECTIONS[i].slice(0, 4);

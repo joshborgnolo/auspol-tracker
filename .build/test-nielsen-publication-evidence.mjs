@@ -117,6 +117,24 @@ assert.equal(conflicted1998.published, undefined);
 assert(!conflicted1998.sources?.some(source => source.url.includes("11BC9C596280A058")));
 assert.equal(facts.waves.find(row => row.house === "ACNielsen" && row.end === "1998-09-29" && row.field === "published").value, "1998-10-01");
 assert(firstRun.changes.some(change => change.includes("preserved existing publication 1998-10-01") && change.includes("1998-10-03")));
+// Link-only records: a NewsBank record link and no hosted copy of the article.
+const linkOnly = read(".build/historical-poll-src/research/nielsen-record-evidence.json").records;
+let admittedLinks = 0;
+for (const record of linkOnly) {
+  const key = `${record.firm} ${record.end}`;
+  const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === record.firm && row.date === record.end);
+  const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === record.firm && row.date === record.end);
+  for (const field of ["alp", "lnp", "grn", "onp", "oth", "tpp_alp", "tpp_lnp"]) assert.deepEqual(row[field], previous[field], `${key}/${field}: vote figures unchanged`);
+  if (firstRun.changes.some(change => change.startsWith(`${key}: `) && change.includes("did not accept"))) continue;
+  admittedLinks++;
+  assert.equal(row.published, new Date(`${record.published} UTC`).toISOString().slice(0, 10), key);
+  const link = row.sources.filter(source => source.url.includes(encodeURIComponent(record.docref)));
+  assert.equal(link.length, 1, `${key}: one record link`);
+  assert.equal(new URL(link[0].url).search, `?p=AWGLNB&docref=${encodeURIComponent(record.docref)}`);
+  assert(!row.sources.some(source => source.url.startsWith("https://auspoltracker.com/") && source.publisher === record.publisher), `${key}: no hosted copy`);
+  assert(sourceNotValid(row.sourceNote));
+}
+assert(admittedLinks > 0);
 execFileSync(process.execPath, [".build/newtracker/gen-data.mjs"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.[a-f0-9]+\.json$/.test(file))
   .sort((a, b) => fs.statSync(path.join(ROOT, b)).mtimeMs - fs.statSync(path.join(ROOT, a)).mtimeMs);
@@ -132,7 +150,7 @@ for (const document of printSourceDocs) {
   assert(row.sources.some(link => link.url === document.url && link.label === "Self-hosted article PDF"));
   assert(row.sources.some(link => link.url === document.documentUrl && link.label === "Newspapers.com page"));
 }
-console.log(`PASS: ${5 + registeredSources.candidates.length + 2} verified publications, no duplicate or conflicting candidates, preserved vote figures, immutable documents, and idempotent admission`);
+console.log(`PASS: ${5 + registeredSources.candidates.length + 2} verified publications, no duplicate or conflicting candidates, preserved vote figures, ${admittedLinks} link-only records, immutable documents, and idempotent admission`);
 
 function sourceNotValid(note) {
   return typeof note === "string" && note.length > 0 && !note.includes("undefined") && !/\[object Object\]/.test(note);

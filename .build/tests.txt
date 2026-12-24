@@ -67,6 +67,7 @@ test-undecided-gap.mjs
 test-decidedness-history.mjs
 test-vote-history-model.mjs
 test-early-gallup.mjs
+test-early-gallup-table-sources.mjs
 test-newspapers-group-tables.mjs
 test-archive-evidence.mjs
 test-publication-dates.mjs
@@ -84,6 +85,7 @@ test-newspoll-primary-links.mjs
 test-newspoll-supplied-leadership.mjs
 test-newspoll-leadership-gaps.mjs
 verify-historical-native-audit.mjs
+test-mcnair-publication-evidence.mjs
 test-nielsen-publication-evidence.mjs
 test-newsbank-receipts.mjs
 test-historical-poll-waves.mjs
@@ -187,6 +189,7 @@ test-nsw-lc-atl-on-flows.mjs
 test-nsw-lc-atl-con-flows.mjs
 test-senate-atl-on-flows.mjs
 test-senate-atl-con-flows.mjs
+test-election-state-results.mjs
 test-election-ref-rows.mjs
 test-election-ref-layout.mjs
 test-state-results.mjs
@@ -284,6 +287,7 @@ test-lean-poll-cells.mjs
 test-allpolls-history.mjs
 test-poll-history-loading.mjs
 test-poll-taps.mjs
+test-poll-sort-direction.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs
 

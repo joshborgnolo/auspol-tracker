@@ -195,7 +195,7 @@ assert.equal(final2025.weighting_basis, "era", "2025 final poll keeps weighting'
 assert.ok(final2025.method_url.includes("DemosAU-Report-Final-Poll"), "2025 final poll exports its method source");
 const history2025 = rows.find((r) => r.series === "history" && r.house === "DemosAU" && r.end === "2025-04-30");
 assert.ok(history2025 && history2025.survey_mode === "Online", "the overlapping history series gets the same final-poll method");
-const final1946 = rows.find((r) => r.series === "past cycle" && r.cycle === "1946" && r.end === "1946-09-27");
+const final1946 = rows.find((r) => r.series === "past cycle" && r.cycle === "1946" && r.end === "1946-09-21");
 assert.ok(final1946, "Morgan's 1946 final poll is present");
 assert.equal(final1946.survey_mode, "Face-to-face", "1946 final poll exports its interview mode");
 assert.equal(final1946.sampling_method, "Quota sample", "1946 final poll exports its sampling method");
@@ -226,7 +226,7 @@ assert.ok(nearTwin, "a past-cycle poll takes fieldwork and sample from its archi
 
 // pollsters go by the names the polls page gives them (owner's call, 20 Dec 2026)
 const count = (house) => rows.filter((r) => r.house === house).length;
-assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [153, 52, 3], "the papers' Gallup Poll under each firm, and the three McNair polls no report calls Gallup");
+assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [150, 52, 3], "the papers' Gallup Poll under each firm, and the three McNair polls no report calls Gallup");
 assert.ok(!rows.some((r) => ["Gallup", "Morgan", "Morgan Gallup", "APOP Gallup", "Morgan (second series)", "YouGov-Galaxy"].includes(r.house)), "no stored name is left in the file");
 assert.ok(rows.filter((r) => r.house.startsWith("Gallup (")).every((r) => (r.end < "1973-07-01") === (r.house === "Gallup (Roy Morgan)")), "Gallup changes hands on 1 July 1973");
 assert.equal(rows.find((r) => r.end === "1973-06-15").house, "Roy Morgan", "The Bulletin's first Morgan Gallup Poll is Roy Morgan's");

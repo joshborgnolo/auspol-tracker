@@ -113,6 +113,11 @@ export function primaryCandidates(source) {
 
 export function leadershipCandidates(source) {
   const rows = approvals(source), map = new Map(), articles = new Map(csvFile("data/trove-poll-articles.csv").map((r) => [r.id, r]));
+  const earlyGallupPdfs = {
+    "245198753": "downloads/APOP gallup articles/APOP-Gallup-245198753.pdf",
+    "230585805": "downloads/APOP gallup articles/APOP-Gallup-230585805.pdf",
+    "46768091": "downloads/APOP gallup articles/APOP-Gallup-46768091.pdf",
+  };
   for (const r of csvFile("data/bulletin-leader-approval.csv")) {
     if (!["pm", "opposition"].includes(r.role) || r.approve === "" || r.disapprove === "") continue;
     for (const p of rows.filter((p) => p.date === r.date)) {
@@ -131,6 +136,11 @@ export function leadershipCandidates(source) {
       if (!doc) continue;
       addCandidates(map, `${wave.firm}|${wave.date}|${role}`, {
         published: doc.date, publisher: doc.publication || doc.publisher, url: publication.url || doc.url,
+      });
+      const pdf = earlyGallupPdfs[publication.articleId];
+      if (pdf && fs.existsSync(path.join(ROOT, pdf))) addCandidates(map, `${wave.firm}|${wave.date}|${role}`, {
+        published: doc.date, publisher: doc.publication || doc.publisher,
+        url: `https://auspoltracker.com/${pdf}`, label: "Self-hosted PDF (Trove scan)",
       });
     }
   }

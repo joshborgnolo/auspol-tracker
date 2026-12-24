@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { normaliseNewsBankReceipt } from "./newsbank-pdf-receipt.mjs";
-import { printedFigure, printedTwoParty } from "./newspoll-native-evidence.mjs";
+import { printedTwoParty } from "./newspoll-native-evidence.mjs";
+import { nielsenPrimaryProof } from "./nielsen-vote-proof.mjs";
 import { loadNielsenNewspapers, newspaperVoteProof } from "./nielsen-newspapers.mjs";
 
 const APPLY = process.argv.includes("--apply");
@@ -160,13 +161,6 @@ function adjacentValue(row, key, value, where) {
   if (row[key] != null) assert.equal(row[key], value, `${where}: preserve ${key}, do not replace ${row[key]} with ${value}`);
   else row[key] = value;
 }
-function primaryVoteProof(text, field, value, equalMajors = false) {
-  const proof = printedFigure(text, field, value);
-  if (!proof || proof.printed !== value) return null;
-  if (/\bprimary(?:\s+vote(?:s)?|\s+support)\b|\bfirst[- ]preference|\bvoting intentions?\b|\bwould vote\b/i.test(proof.quote)) return proof;
-  if (equalMajors && /parties?[^.!?]{0,100}\b(?:even|tied)\b/i.test(proof.quote) && /Coalition|Labor/i.test(proof.quote) && !/two[- ]party/i.test(proof.quote)) return proof;
-  return null;
-}
 export function admitNielsen(row, doc, where) {
   assert.match(doc.title || "", /\S/, `${where}: report title is required`);
   assert(doc.text.includes("Nielsen"), `${where}: Nielsen is not identified in the report`);
@@ -180,7 +174,7 @@ export function admitNielsen(row, doc, where) {
     const isNewspaperTable = doc.receipt.kind === "newspapers-image-scan";
     const proof = isNewspaperTable
       ? newspaperVoteProof(doc, field, value)
-      : primaryVoteProof(doc.text, field, value, row.alp === row.lnp);
+      : nielsenPrimaryProof(doc.text, field, value, row.alp === row.lnp);
     assert(proof, `${where}: no clearly labelled primary-vote figure for ${field}=${value} in the retained article`);
   }
   const preferred = printedTwoParty(doc.text, { tpp_alp: row.tpp_alp, tpp_lnp: row.tpp_lnp });
@@ -197,13 +191,14 @@ export function admitNielsen(row, doc, where) {
   if (!row.releaseUrl || row.releaseUrl === doc.receipt.documentUrl) row.releaseUrl = doc.documentUrl;
   if (fieldwork) adjacentValue(row, "dateStart", fieldwork.start, where);
   if (sample) adjacentValue(row, "sample", sample, where);
-  const sourceNote = `${doc.title}, ${doc.publisher}, ${published}; ${isNewspaperTable ? "a contemporary Nielsen poll table retained as a Newspapers.com image scan" : `a contemporary Nielsen report retained as a NewsBank ${doc.receipt.kind === "newsbank-text-rendition" ? "full-text document" : "original PDF"}`}.`;
+  const linkOnlyRecord = doc.receipt.kind === "newsbank-record";
+  const sourceNote = `${doc.title}, ${doc.publisher}, ${published}; ${isNewspaperTable ? "a contemporary Nielsen poll table retained as a Newspapers.com image scan" : linkOnlyRecord ? "a contemporary Nielsen report held in NewsBank" : `a contemporary Nielsen report retained as a NewsBank ${doc.receipt.kind === "newsbank-text-rendition" ? "full-text document" : "original PDF"}`}.`;
   if (!row.sourceNote || row.sourceNote.startsWith("undefined, ")) row.sourceNote = sourceNote;
   else if (!row.sourceNote.includes(doc.title)) row.sourceNote += ` ${sourceNote}`;
   const links = new Map((row.sources || []).filter(source => !doc.receipt.documentUrl || source.url !== doc.receipt.documentUrl).map(source => [source.url, source]));
   for (const link of [
     { label: isNewspaperTable ? "Newspapers.com page" : "NewsBank record", url: doc.documentUrl, publisher: doc.publisher },
-    { label: "Self-hosted article PDF", url: doc.url, publisher: doc.publisher },
+    ...(linkOnlyRecord ? [] : [{ label: "Self-hosted article PDF", url: doc.url, publisher: doc.publisher }]),
   ]) links.set(link.url, link);
   row.sources = [...links.values()];
   return sample ? { published, sample } : { published };
@@ -230,6 +225,27 @@ for (const document of loadNielsenNewspapers(ROOT)) {
   sources.set(document.id, document);
   nielsenAdditional.push(["ACNielsen", document.fieldwork.end, sourceKey]);
 }
+// Link-only records: the article PDF stays on the researcher's machine. The
+// repository keeps the NewsBank record, the article's metadata, the PDF hash and
+// the short sentences that prove the wave.
+const recordFile = ".build/historical-poll-src/research/nielsen-record-evidence.json";
+const linkOnly = fs.existsSync(recordFile) ? JSON.parse(fs.readFileSync(recordFile, "utf8")).records : [];
+for (const record of linkOnly) {
+  assert(["Nielsen", "ACNielsen"].includes(record.firm));
+  assert.match(record.docref, /^news\/[A-Z0-9]+$/);
+  assert.match(record.pdfSha256, /^[0-9a-f]{64}$/);
+  assert(!sources.has(record.docref), `${record.end}: document already retained with a PDF`);
+  const documentUrl = `https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=${encodeURIComponent(record.docref)}`;
+  const document = {
+    id: record.docref, title: record.title, publisher: record.publisher, date: record.published,
+    text: record.quotes.join(" "), url: documentUrl, documentUrl,
+    receipt: { kind: "newsbank-record", documentUrl },
+  };
+  const sourceKey = `record:${record.firm}:${record.end}`;
+  evidence[sourceKey] = document;
+  sources.set(record.docref, document);
+  nielsenAdditional.push([record.firm, record.end, sourceKey]);
+}
 const nielsenRecords = { candidates: [] };
 for (const [firm, end, sourceKey] of [
   ["ACNielsen", "1998-09-29", "n1998"],
@@ -250,9 +266,15 @@ for (const [firm, end, sourceKey] of [
     changes.push(`${firm} ${end}: preserved existing publication ${existingPublication.value}; did not accept ${supplied.published} from ${document.id}`);
     continue;
   }
+  const recordedHistory = history.polls.find(row => row.house === firm && row.end === end);
+  if (recordedHistory?.published && recordedHistory.published !== supplied.published) {
+    changes.push(`${firm} ${end}: history records publication ${recordedHistory.published}; did not accept ${supplied.published} from ${document.id}`);
+    continue;
+  }
   Object.assign(matches[0], checkedRow);
   fact(firm, end, "published", supplied.published);
-  fact(firm, end, "method_url", document.url);
+  const linkRecord = sources.get(document.id).receipt.kind === "newsbank-record";
+  if (!linkRecord) fact(firm, end, "method_url", document.url);
   if (matches[0].dateStart) fact(firm, end, "start", matches[0].dateStart);
   if (supplied.sample) fact(firm, end, "sample", supplied.sample);
   const historyRow = history.polls.find(row => row.house === firm && row.end === end);
@@ -268,6 +290,10 @@ for (const [firm, end, sourceKey] of [
       url: historyCandidate.url,
       releaseUrl: historyCandidate.releaseUrl,
     });
+  }
+  if (linkRecord) {
+    changes.push(`${firm} ${end}: published ${supplied.published} (record link)`);
+    continue;
   }
   const cycle = Object.entries(D.cyclePolls).find(([, rows]) => rows.some(row => row.firm === firm && row.date === end))[0];
   nielsenRecords.candidates.push({

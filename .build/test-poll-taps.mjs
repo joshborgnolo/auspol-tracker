@@ -82,12 +82,12 @@ try {
   await tap("#vote-mode", text("#vote-mode"), "intention");
   await tap("#intervals", "document.querySelector('#intervals').checked", "intervals");
   assert.ok(await page.evaluate(() => document.body.classList.contains("intervals-on")), "the intervals follow their box");
-  await page.click("#sort ~ .fd-trigger");
-  await tap('#sort-pop .fd-opt[data-value="publication"]', text("#sort ~ .fd-trigger"), "sort");
+  for (const date of ["publication", "fieldwork"]) await tap("#sort-by", text("#sort-by"), date + " date");
+  for (const way of ["oldest", "newest"]) await tap("#sort-dir", text("#sort-dir"), way + " first");
   await page.click("#house ~ .fd-trigger");
   await tap('#house-pop .fd-opt[data-value="Essential"]', text("#house ~ .fd-trigger"), "pollster");
   assert.ok(await rows() > 100 && await page.$$eval("tr.poll .expand", (bs) => bs.every((b) => b.textContent.includes("Essential"))), "one pollster's polls alone");
-  await page.select("#house", ""); await page.select("#sort", "fieldwork");
+  await page.select("#house", "");
   await drawn();
 
   /* a list sorted by a column is still one table, whole and in order */

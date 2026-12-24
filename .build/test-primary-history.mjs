@@ -12,7 +12,7 @@
       correction – the aus-house-primary-history skill's 43.32 is a
       Wikipedia-propagated typo); the typed era's majors sit on the
       generator's HISTORY_CANON pins (five AEC-record corrections over the
-      skill's table: 1977 L/NP 48.11, 1983 L/NP 43.61, 1987 ALP 45.90,
+      skill's table: 1977 L/NP 48.11, 1983 L/NP 43.61, 1987 45.83/46.08,
       1996 ALP 38.75, 1998 L/NP 39.51);
    2. the fold's NULL MAP is pinned per named minor across both eras (the
       DLP crosses only in 1972; the Democrats' era is 1977–2001 nationally –
@@ -488,11 +488,12 @@ AEC_YEARS.forEach((y) => {
 
 // ---- typed 1972–2001 era: pinned majors ------------------------------------
 /* the generator's HISTORY_CANON: the aus-house-primary-history skill table
-   with five AEC-record corrections, votes-verified 2026-10-23 */
+   with five AEC-record corrections, votes-verified 2026-10-23; 1987 from its
+   148 seat counts, 2026-12-24 */
 const CANON_HOUSE_HISTORY = {
   1972: [49.59, 41.48], 1974: [49.3, 45.73], 1975: [42.84, 53.05],
   1977: [39.65, 48.11], 1980: [45.15, 46.4], 1983: [49.48, 43.61],
-  1984: [47.55, 45.01], 1987: [45.9, 45.9], 1990: [39.44, 43.46],
+  1984: [47.55, 45.01], 1987: [45.83, 46.08], 1990: [39.44, 43.46],
   1993: [44.92, 44.27], 1996: [38.75, 47.25], 1998: [40.1, 39.51],
   2001: [37.84, 43.01],
 };

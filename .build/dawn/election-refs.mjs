@@ -12,7 +12,7 @@
    effect or trend reads it. */
 const round1 = (v) => Math.round(v * 10) / 10;
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -41,7 +41,7 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
       tpp: e.tpp_alp ?? null,
       /* the House's informal share and turnout (data/election-turnout.json, the AEC's figures); absent, not guessed */
       ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
-      ...(() => { const l = ledger(primaryHistory?.fed, tppHistory?.fed, close); return l ? { ledger: l } : {}; })(),
+      ...(() => { const l = ledger(primaryHistory?.fed, tppHistory?.fed, close, stateResults); return l ? { ledger: l } : {}; })(),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     };
   }
@@ -49,39 +49,92 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
 }
 
 /* the result row, opened: the same election's House primaries by state, the Senate's primaries (nationally
-   and by state) and the two-party vote by state, each from the site's AEC-derived histories
-   (data/primary-history.json, data/2pp-history.json) and only where they hold that election (state
-   primaries from 2004, Senate nationally from 1974, state 2PP from 1996). A party a view folds into Others
+   and by state) and the two-party vote by state, only where a record holds them. From 2004 (two-party, 1996)
+   they are the site's AEC-derived histories (data/primary-history.json, data/2pp-history.json); before that,
+   data/election-state-results.json, from the Parliamentary Library's counts back to 1943. Where a history holds
+   an election's national line and not its states, that line stands above the older file's states. The two are
+   separate files because the histories also draw the preference-flows page. A party a view folds into Others
    (under 4% there) has no figure: the page shows it as "–" and leaves its share in Others. */
 const STATES = ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"];
+const SHORT = { nsw: "NSW", vic: "Vic", qld: "Qld", wa: "WA", sa: "SA", tas: "Tas", act: "ACT", nt: "NT" };
 const PARTIES = ["alp", "lnp", "grn", "onp", "dem", "dlp"];
+const restOf = (p) => Math.round((100 - Object.values(p).reduce((a, v) => a + v, 0)) * 100) / 100;
 function shareRow(blk, year, lab) {
   const i = blk?.years?.indexOf(year);
   if (i == null || i < 0) return null;
   const p = {};
-  let named = 0;
-  for (const k of PARTIES) { const v = blk[k]?.[i]; if (typeof v === "number") { p[k] = v; named += v; } }
+  for (const k of PARTIES) { const v = blk[k]?.[i]; if (typeof v === "number") p[k] = v; }
   if (p.alp == null || p.lnp == null) return null;
-  return { lab, p, rest: Math.round((100 - named) * 100) / 100 };
-}
-function table(blk, year, pick) {
-  const nat = pick(blk, year, "Australia");
-  if (!nat) return null;
-  const rows = [nat];
-  for (const st of STATES) { const r = pick(blk.states?.[st], year, blk.states?.[st]?.short || st.toUpperCase()); if (r) rows.push(r); }
-  return rows;
+  return { lab, p, rest: restOf(p) };
 }
 function tppRow(blk, year, lab) {
   const i = blk?.years?.indexOf(year);
   const v = i >= 0 ? blk.alp?.[i] : null;
   return typeof v === "number" ? { lab, alp: v } : null;
 }
-export function ledger(ph, tp, year) {
-  const house = ph ? table(ph, year, shareRow) : null, sen = ph?.sen ? table(ph.sen, year, shareRow) : null,
-    tpp = tp ? table(tp, year, tppRow) : null;
-  const out = {};
-  if (house && house.length > 1) out.house = house;   // the national line alone repeats the row itself
-  if (sen) out.sen = sen;
-  if (tpp && tpp.length > 1) out.tpp = tpp;
-  return Object.keys(out).length ? out : null;
+/* one table's rows: the national line, then each state's, from the history or else from the older file */
+function table(blk, year, pick, older, olderRow) {
+  const nat = pick(blk, year, "Australia") || (older?.Aust != null ? olderRow(older.Aust, "Australia") : null);
+  if (!nat) return null;
+  const rows = [nat];
+  let old = false;
+  for (const st of STATES) {
+    let r = pick(blk?.states?.[st], year, blk?.states?.[st]?.short || SHORT[st]);
+    if (!r && older?.[SHORT[st]] != null) { r = olderRow(older[SHORT[st]], SHORT[st]); old = true; }
+    if (r) rows.push(r);
+  }
+  return { rows, old };
+}
+
+/* what a reader needs beside each table */
+const DOUBLE_DISSOLUTIONS = new Set([1951, 1974, 1975, 1983, 1987, 2016]);
+const UNOPPOSED = { 1951: "Three", 1954: "Seven", 1955: "Ten" };
+function houseNotes(year) {
+  return [
+    year === 1943 ? "L/NP is the United Australia Party, the Country Party and their state allies. Sources differ on which independents to count with the Country Party, so L/NP is lower here than in the result above" : "",
+    year === 1955 ? "The DLP is the Anti-Communist Labor Party, as it was then called" : "",
+    year === 1958 || year === 1961 ? "The DLP includes the Queensland Labor Party" : "",
+    UNOPPOSED[year] ? `${UNOPPOSED[year]} seats had a single candidate, so no votes were cast in them` : "",
+    year === 1980 || year === 1983 ? "WA’s breakaway National Party is in L/NP nationally and in Others in the WA line" : "",
+    year <= 1963 ? "Australia leaves out the territories, whose members had no full vote in the House" : "",
+  ];
+}
+function senateNotes(year) {
+  return [
+    year === 1949 ? "An enlarged Senate: 42 of its 60 senators were elected"
+      : DOUBLE_DISSOLUTIONS.has(year) ? "A double dissolution: the whole Senate was elected"
+      : "A half-Senate election" + (year >= 1975 ? ", with the territories’ senators" : ""),
+    year < 1975 ? "The territories had no senators until 1975" : "",
+    year === 1955 ? "The DLP is the Anti-Communist Labor Party, as it was then called" : "",
+    year === 1958 || year === 1961 ? "The DLP includes the Queensland Labor Party" : "",
+    year === 1980 || year === 1983 ? "WA’s breakaway National Party is in L/NP nationally and in Others in the WA line" : "",
+    year === 2013 ? "WA’s 2013 Senate election was voided and held again in April 2014; these are the September 2013 figures" : "",
+  ];
+}
+const notes = (list) => list.filter(Boolean).join(". ");
+
+export function ledger(ph, tp, year, stateResults) {
+  const e = stateResults?.elections?.[String(year)], shares = (p, lab) => ({ lab, p, rest: restOf(p) });
+  const house = table(ph, year, shareRow, e?.house?.views, shares), sen = table(ph?.sen, year, shareRow, e?.senate?.views, shares),
+    tpp = table(tp, year, tppRow, e?.tpp?.alp, (alp, lab) => ({ lab, alp }));
+  const out = {}, note = {}, named = {};
+  if (house && house.rows.length > 1) {   // the national line alone repeats the row itself
+    out.house = house.rows; note.house = notes(houseNotes(year));
+    if (e?.house?.others) named.house = e.house.others;
+  }
+  if (sen) { out.sen = sen.rows; note.sen = notes(senateNotes(year)); if (e?.senate?.others) named.sen = e.senate.others; }
+  if (tpp && tpp.rows.length > 1) {
+    const labs = new Set(tpp.rows.map((r) => r.lab)), none = [!labs.has("ACT") && "ACT", !labs.has("NT") && "NT"].filter(Boolean);
+    out.tpp = tpp.rows;
+    note.tpp = notes([tpp.old && e.tpp.estimate ? "Estimates: preferences were not all counted until 1983" : "",
+      none.length ? `No figure for the ${none.join(" or the ")}` : ""]);
+  }
+  if (!Object.keys(out).length) return null;
+  for (const k of Object.keys(note)) if (!note[k]) delete note[k];
+  if (Object.keys(note).length) out.note = note;
+  if (Object.keys(named).length) out.named = named;   // parties inside Others with 4% or more somewhere
+  const missing = notes([!out.sen && "There was no general Senate election with this one", !out.tpp && "No two-party figures by state were found for this election"]);
+  if (missing) out.missing = missing;
+  if (house?.old || sen?.old || tpp?.old) out.src = { url: stateResults.source.url, tppAec: !!out.tpp && !tpp.old };
+  return out;
 }

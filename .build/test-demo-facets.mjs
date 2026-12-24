@@ -118,6 +118,8 @@ if (process.env.SKIP_BROWSER_TESTS) {
       assert.equal(headings.length, 5, `${width}px: the five party headers share one row, without a redundant Groups row`);
       assert.ok(!headings.some((text) => text.includes("Groups")), `${width}px: the duplicate phone Groups heading is not shown`);
       assert.ok(["ALP", "GRN", "L/NP"].every((label) => headings.some((text) => text.includes(label))), `${width}px: party headers visibly read ALP, GRN and L/NP, not blank cells`);
+      const codes = headings.map((text) => text.replace(/\s+/g, " ").trim());
+      assert.ok(codes.every((text) => /^(ALP|L\/NP|ON|GRN|IND\/OTH|OTH)$/.test(text)), `${width}px: each party head reads its code once: ${codes.join(" | ")}`);
       const headerStyle = await page.$eval("tr.poll", (row) => {
         const header = row.closest("table").querySelector(".headings");
         return { rowBorder: getComputedStyle(header).borderBottomWidth,
