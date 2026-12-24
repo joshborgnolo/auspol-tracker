@@ -82,4 +82,9 @@ assert.equal(current.field, "10 September – 5 November 2025");
 const repeat = await readLatestOecd(current.store, reader);
 assert.equal(repeat.changed, false, "a repeated wave does not write or duplicate the reading");
 assert.equal(JSON.stringify(current.store), JSON.stringify(repeat.store));
+{
+  const filed = JSON.parse(fs.readFileSync("data/trust-government.json", "utf8")), avg = filed.series.find((s) => s.id === "oecd-avg").readings.at(-1), au = filed.series.find((s) => s.id === "oecd-au").readings.at(-1);
+  const same = { year: avg.date.slice(0, 4), au: au.v, average: avg.v, countries: avg.countries };
+  assert.deepEqual(applyWave(filed, same, "https://data.example/raw.json", null), filed, "the wave on file, read again without its dates, changes nothing: not its source, its note or its fieldwork");
+}
 console.log("OECD trust: labelled cohort, exact AU 51/mean 40, fieldwork, REST fallback, future waves and idempotence ok");

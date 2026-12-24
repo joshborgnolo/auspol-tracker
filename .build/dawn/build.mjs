@@ -452,6 +452,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
       .replace("/*{{REPLAYJS}}*/", () => fs.readFileSync(path.join(HERE, "replay.js"), "utf8"))
       .replace("/*{{SIGTRIISSUES}}*/", () => "const SIG=(()=>{" + fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function") + "\nreturn { sigEstimate, sigDraw, sigSquare };})();")
+      .replace("/*{{ISSUEGROUPSJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-groups-chart.js"), "utf8"))
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLSTERLABEL}}*/", () => pollsterLabel.toString())

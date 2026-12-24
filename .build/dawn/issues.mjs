@@ -3,6 +3,7 @@ import { steady } from "../steady-json.mjs";
 import { combinedHead, earlierTwoWay, endToday, issueHistoryMonths } from "./issue-charts.mjs";
 import { PARTIES, TRIAD, NEUTRAL, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
 import { replayControl } from "./demographics.mjs";
+import { whomView, whomMarkup } from "./issue-groups.mjs";
 import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
 // one decimal throughout, as the votes charts print their figures
@@ -206,7 +207,8 @@ export const withEarlierTwoWay = (data, history, election) => ({ ...data, list: 
   const own2 = earlierTwoWay(i, history?.issues?.[i.id], election);
   return own2 ? { ...i, own2 } : i;
 }) });
-export const issueHeads = data => ({ ...data, list: (data?.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
+/* what the page carries: `groups` is the previous design's table, unread here */
+export const issueHeads = ({ groups, ...data } = {}) => ({ ...data, whom: whomView(data), list: (data.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
 
 export function issuesMarkup(data) {
   const items = data?.list || [];
@@ -229,6 +231,7 @@ export function issuesMarkup(data) {
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
+    ...whomMarkup(data),
     trust: () => owned.length ? `<div class="own-stage" style="${partyVars()}"${replay ? ` data-rpl="${tidy(steady(replay))}"` : ""}><div class="own-grid">${owned.map(ownershipTile).join("")}</div>${ownershipKey()}<div class="own-gap" id="own-gap" role="region" aria-label="Which gaps are real" hidden>${owned.map(ownershipGap).join("")}</div></div>` : "<p>No estimates are available.</p>",
     trustNote: () => ownershipGreens(owned),
     trustReplay: () => (owned.length && replay ? replayControl("Replay this term") : ""),
