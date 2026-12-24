@@ -36,6 +36,42 @@
  },
  "salience": [
   {
+   "pollster": "RedBridge/Accent",
+   "date": "2025-11-13",
+   "dateStart": "2025-11-07",
+   "sample": 1011,
+   "sampleEff": 855,
+   "source": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-november-2025-federal-poll",
+   "read": "tables by group",
+   "question": "rank top 3 of 14",
+   "issues": {
+    "col": {
+     "r1": 42,
+     "r2": 21,
+     "r3": 12,
+     "top3": 75
+    },
+    "health": {
+     "r1": 9,
+     "r2": 15,
+     "r3": 15,
+     "top3": 39
+    },
+    "housing": {
+     "r1": 8,
+     "r2": 15,
+     "r3": 12,
+     "top3": 35
+    },
+    "immigration": {
+     "r1": 8,
+     "r2": 10,
+     "r3": 8,
+     "top3": 26
+    }
+   }
+  },
+  {
    "pollster": "Ipsos",
    "date": "2025-12-07",
    "dateStart": "2025-12-02",
@@ -1745,6 +1781,680 @@
   }
  ],
  "salienceGroups": [
+  {
+   "pollster": "RedBridge/Accent",
+   "date": "2025-11-13",
+   "dateStart": "2025-11-07",
+   "sample": 1011,
+   "sampleEff": 855,
+   "source": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-november-2025-federal-poll",
+   "issues": {
+    "col": {
+     "vote": {
+      "Labor": {
+       "r1": 42,
+       "r2": 22,
+       "r3": 12,
+       "not": 24
+      },
+      "Coalition": {
+       "r1": 40,
+       "r2": 21,
+       "r3": 13,
+       "not": 26
+      },
+      "One Nation": {
+       "r1": 36,
+       "r2": 17,
+       "r3": 13,
+       "not": 34
+      },
+      "Greens": {
+       "r1": 50,
+       "r2": 22,
+       "r3": 9,
+       "not": 19
+      },
+      "Others": {
+       "r1": 46,
+       "r2": 24,
+       "r3": 8,
+       "not": 22
+      }
+     },
+     "softness": {
+      "Solid": {
+       "r1": 40,
+       "r2": 17,
+       "r3": 13,
+       "not": 30
+      },
+      "Soft": {
+       "r1": 42,
+       "r2": 25,
+       "r3": 11,
+       "not": 22
+      },
+      "Very soft": {
+       "r1": 47,
+       "r2": 24,
+       "r3": 10,
+       "not": 19
+      }
+     },
+     "housing": {
+      "Own outright": {
+       "r1": 33,
+       "r2": 17,
+       "r3": 11,
+       "not": 39
+      },
+      "Mortgage": {
+       "r1": 47,
+       "r2": 19,
+       "r3": 12,
+       "not": 22
+      },
+      "Renting and other": {
+       "r1": 45,
+       "r2": 27,
+       "r3": 14,
+       "not": 14
+      }
+     },
+     "generation": {
+      "Gen Z": {
+       "r1": 42,
+       "r2": 26,
+       "r3": 15,
+       "not": 17
+      },
+      "Millennials": {
+       "r1": 48,
+       "r2": 23,
+       "r3": 12,
+       "not": 17
+      },
+      "Gen X": {
+       "r1": 45,
+       "r2": 20,
+       "r3": 9,
+       "not": 26
+      },
+      "Boomers": {
+       "r1": 34,
+       "r2": 19,
+       "r3": 12,
+       "not": 35
+      }
+     },
+     "gender": {
+      "Women": {
+       "r1": 43,
+       "r2": 23,
+       "r3": 11,
+       "not": 23
+      },
+      "Men": {
+       "r1": 41,
+       "r2": 19,
+       "r3": 13,
+       "not": 27
+      }
+     },
+     "location": {
+      "Inner metro": {
+       "r1": 40,
+       "r2": 17,
+       "r3": 16,
+       "not": 27
+      },
+      "Outer metro": {
+       "r1": 41,
+       "r2": 23,
+       "r3": 12,
+       "not": 24
+      },
+      "Provincial": {
+       "r1": 47,
+       "r2": 26,
+       "r3": 9,
+       "not": 18
+      },
+      "Rural": {
+       "r1": 42,
+       "r2": 21,
+       "r3": 8,
+       "not": 29
+      }
+     },
+     "education": {
+      "Below Year 12": {
+       "r1": 44,
+       "r2": 27,
+       "r3": 11,
+       "not": 18
+      },
+      "Year 12": {
+       "r1": 46,
+       "r2": 20,
+       "r3": 15,
+       "not": 19
+      },
+      "TAFE or trade": {
+       "r1": 41,
+       "r2": 21,
+       "r3": 10,
+       "not": 28
+      },
+      "University": {
+       "r1": 38,
+       "r2": 20,
+       "r3": 13,
+       "not": 29
+      }
+     }
+    },
+    "health": {
+     "vote": {
+      "Labor": {
+       "r1": 12,
+       "r2": 13,
+       "r3": 18,
+       "not": 57
+      },
+      "Coalition": {
+       "r1": 7,
+       "r2": 19,
+       "r3": 13,
+       "not": 61
+      },
+      "One Nation": {
+       "r1": 5,
+       "r2": 10,
+       "r3": 10,
+       "not": 75
+      },
+      "Greens": {
+       "r1": 7,
+       "r2": 17,
+       "r3": 21,
+       "not": 55
+      },
+      "Others": {
+       "r1": 7,
+       "r2": 13,
+       "r3": 14,
+       "not": 66
+      }
+     },
+     "softness": {
+      "Solid": {
+       "r1": 9,
+       "r2": 13,
+       "r3": 15,
+       "not": 63
+      },
+      "Soft": {
+       "r1": 10,
+       "r2": 15,
+       "r3": 11,
+       "not": 64
+      },
+      "Very soft": {
+       "r1": 7,
+       "r2": 15,
+       "r3": 31,
+       "not": 47
+      }
+     },
+     "housing": {
+      "Own outright": {
+       "r1": 12,
+       "r2": 16,
+       "r3": 14,
+       "not": 58
+      },
+      "Mortgage": {
+       "r1": 8,
+       "r2": 15,
+       "r3": 16,
+       "not": 61
+      },
+      "Renting and other": {
+       "r1": 7,
+       "r2": 12,
+       "r3": 15,
+       "not": 66
+      }
+     },
+     "generation": {
+      "Gen Z": {
+       "r1": 10,
+       "r2": 9,
+       "r3": 12,
+       "not": 69
+      },
+      "Millennials": {
+       "r1": 7,
+       "r2": 14,
+       "r3": 20,
+       "not": 59
+      },
+      "Gen X": {
+       "r1": 6,
+       "r2": 16,
+       "r3": 15,
+       "not": 63
+      },
+      "Boomers": {
+       "r1": 12,
+       "r2": 16,
+       "r3": 14,
+       "not": 58
+      }
+     },
+     "gender": {
+      "Women": {
+       "r1": 10,
+       "r2": 16,
+       "r3": 19,
+       "not": 55
+      },
+      "Men": {
+       "r1": 8,
+       "r2": 13,
+       "r3": 11,
+       "not": 68
+      }
+     },
+     "location": {
+      "Inner metro": {
+       "r1": 7,
+       "r2": 12,
+       "r3": 11,
+       "not": 70
+      },
+      "Outer metro": {
+       "r1": 11,
+       "r2": 19,
+       "r3": 16,
+       "not": 54
+      },
+      "Provincial": {
+       "r1": 11,
+       "r2": 15,
+       "r3": 18,
+       "not": 56
+      },
+      "Rural": {
+       "r1": 7,
+       "r2": 12,
+       "r3": 17,
+       "not": 64
+      }
+     },
+     "education": {
+      "Below Year 12": {
+       "r1": 10,
+       "r2": 14,
+       "r3": 16,
+       "not": 60
+      },
+      "Year 12": {
+       "r1": 6,
+       "r2": 14,
+       "r3": 15,
+       "not": 65
+      },
+      "TAFE or trade": {
+       "r1": 10,
+       "r2": 15,
+       "r3": 16,
+       "not": 59
+      },
+      "University": {
+       "r1": 9,
+       "r2": 14,
+       "r3": 13,
+       "not": 64
+      }
+     }
+    },
+    "housing": {
+     "vote": {
+      "Labor": {
+       "r1": 13,
+       "r2": 17,
+       "r3": 13,
+       "not": 57
+      },
+      "Coalition": {
+       "r1": 3,
+       "r2": 4,
+       "r3": 10,
+       "not": 83
+      },
+      "One Nation": {
+       "r1": 4,
+       "r2": 14,
+       "r3": 8,
+       "not": 74
+      },
+      "Greens": {
+       "r1": 11,
+       "r2": 26,
+       "r3": 13,
+       "not": 50
+      },
+      "Others": {
+       "r1": 6,
+       "r2": 18,
+       "r3": 19,
+       "not": 57
+      }
+     },
+     "softness": {
+      "Solid": {
+       "r1": 6,
+       "r2": 14,
+       "r3": 12,
+       "not": 68
+      },
+      "Soft": {
+       "r1": 9,
+       "r2": 16,
+       "r3": 12,
+       "not": 63
+      },
+      "Very soft": {
+       "r1": 15,
+       "r2": 11,
+       "r3": 10,
+       "not": 64
+      }
+     },
+     "housing": {
+      "Own outright": {
+       "r1": 3,
+       "r2": 9,
+       "r3": 9,
+       "not": 79
+      },
+      "Mortgage": {
+       "r1": 5,
+       "r2": 12,
+       "r3": 13,
+       "not": 70
+      },
+      "Renting and other": {
+       "r1": 18,
+       "r2": 23,
+       "r3": 16,
+       "not": 43
+      }
+     },
+     "generation": {
+      "Gen Z": {
+       "r1": 16,
+       "r2": 25,
+       "r3": 21,
+       "not": 38
+      },
+      "Millennials": {
+       "r1": 10,
+       "r2": 17,
+       "r3": 12,
+       "not": 61
+      },
+      "Gen X": {
+       "r1": 9,
+       "r2": 12,
+       "r3": 11,
+       "not": 68
+      },
+      "Boomers": {
+       "r1": 3,
+       "r2": 9,
+       "r3": 8,
+       "not": 80
+      }
+     },
+     "gender": {
+      "Women": {
+       "r1": 9,
+       "r2": 14,
+       "r3": 13,
+       "not": 64
+      },
+      "Men": {
+       "r1": 7,
+       "r2": 16,
+       "r3": 11,
+       "not": 66
+      }
+     },
+     "location": {
+      "Inner metro": {
+       "r1": 12,
+       "r2": 15,
+       "r3": 12,
+       "not": 61
+      },
+      "Outer metro": {
+       "r1": 8,
+       "r2": 16,
+       "r3": 12,
+       "not": 64
+      },
+      "Provincial": {
+       "r1": 5,
+       "r2": 15,
+       "r3": 11,
+       "not": 69
+      },
+      "Rural": {
+       "r1": 7,
+       "r2": 12,
+       "r3": 13,
+       "not": 68
+      }
+     },
+     "education": {
+      "Below Year 12": {
+       "r1": 8,
+       "r2": 14,
+       "r3": 14,
+       "not": 64
+      },
+      "Year 12": {
+       "r1": 15,
+       "r2": 21,
+       "r3": 13,
+       "not": 51
+      },
+      "TAFE or trade": {
+       "r1": 5,
+       "r2": 14,
+       "r3": 12,
+       "not": 69
+      },
+      "University": {
+       "r1": 8,
+       "r2": 11,
+       "r3": 12,
+       "not": 69
+      }
+     }
+    },
+    "immigration": {
+     "vote": {
+      "Labor": {
+       "r1": 2,
+       "r2": 5,
+       "r3": 5,
+       "not": 88
+      },
+      "Coalition": {
+       "r1": 7,
+       "r2": 14,
+       "r3": 13,
+       "not": 66
+      },
+      "One Nation": {
+       "r1": 30,
+       "r2": 19,
+       "r3": 15,
+       "not": 36
+      },
+      "Greens": {
+       "r1": 1,
+       "r2": 0,
+       "r3": 1,
+       "not": 98
+      },
+      "Others": {
+       "r1": 5,
+       "r2": 11,
+       "r3": 6,
+       "not": 78
+      }
+     },
+     "softness": {
+      "Solid": {
+       "r1": 9,
+       "r2": 12,
+       "r3": 10,
+       "not": 69
+      },
+      "Soft": {
+       "r1": 8,
+       "r2": 8,
+       "r3": 8,
+       "not": 76
+      },
+      "Very soft": {
+       "r1": 5,
+       "r2": 11,
+       "r3": 7,
+       "not": 77
+      }
+     },
+     "housing": {
+      "Own outright": {
+       "r1": 12,
+       "r2": 13,
+       "r3": 8,
+       "not": 67
+      },
+      "Mortgage": {
+       "r1": 6,
+       "r2": 12,
+       "r3": 9,
+       "not": 73
+      },
+      "Renting and other": {
+       "r1": 7,
+       "r2": 4,
+       "r3": 8,
+       "not": 81
+      }
+     },
+     "generation": {
+      "Gen Z": {
+       "r1": 4,
+       "r2": 4,
+       "r3": 5,
+       "not": 87
+      },
+      "Millennials": {
+       "r1": 7,
+       "r2": 10,
+       "r3": 7,
+       "not": 76
+      },
+      "Gen X": {
+       "r1": 8,
+       "r2": 9,
+       "r3": 12,
+       "not": 71
+      },
+      "Boomers": {
+       "r1": 12,
+       "r2": 13,
+       "r3": 9,
+       "not": 66
+      }
+     },
+     "gender": {
+      "Women": {
+       "r1": 7,
+       "r2": 10,
+       "r3": 7,
+       "not": 76
+      },
+      "Men": {
+       "r1": 10,
+       "r2": 10,
+       "r3": 10,
+       "not": 70
+      }
+     },
+     "location": {
+      "Inner metro": {
+       "r1": 9,
+       "r2": 10,
+       "r3": 9,
+       "not": 72
+      },
+      "Outer metro": {
+       "r1": 9,
+       "r2": 9,
+       "r3": 8,
+       "not": 74
+      },
+      "Provincial": {
+       "r1": 7,
+       "r2": 7,
+       "r3": 8,
+       "not": 78
+      },
+      "Rural": {
+       "r1": 9,
+       "r2": 11,
+       "r3": 8,
+       "not": 72
+      }
+     },
+     "education": {
+      "Below Year 12": {
+       "r1": 9,
+       "r2": 9,
+       "r3": 9,
+       "not": 73
+      },
+      "Year 12": {
+       "r1": 6,
+       "r2": 9,
+       "r3": 9,
+       "not": 76
+      },
+      "TAFE or trade": {
+       "r1": 11,
+       "r2": 12,
+       "r3": 7,
+       "not": 70
+      },
+      "University": {
+       "r1": 7,
+       "r2": 7,
+       "r3": 9,
+       "not": 77
+      }
+     }
+    }
+   }
+  },
   {
    "pollster": "RedBridge/Accent",
    "date": "2025-12-12",

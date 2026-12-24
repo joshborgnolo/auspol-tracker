@@ -91,6 +91,15 @@ for (const [k, t] of Object.entries(nov.ownership)) assert.deepEqual(
 assert.deepEqual(nov.ownership.col.dims.housing["Own outright"], { alp: 29, lnp: 30, onp: 11, grn: 3, equal: 11, none: 8, unsure: 8 });
 assert.deepEqual(nov.ownership.col.dims.education.University, { alp: 30, lnp: 21, onp: 9, grn: 8, equal: 9, none: 13, unsure: 10 },
   "education is printed after religion, which is passed over");
+{
+  const store = JSON.parse(fs.readFileSync("data/issues.json", "utf8")), at = (a) => a.filter((w) => w.pollster === "RedBridge/Accent" && w.date === "2025-11-13");
+  const [all] = at(store.salience), [by] = at(store.salienceGroups);
+  assert.deepEqual([at(store.salience).length, at(store.salienceGroups).length], [1, 1], "November's priorities are filed once");
+  assert.deepEqual(all.issues, { col: { r1: 42, r2: 21, r3: 12, top3: 75 }, health: { r1: 9, r2: 15, r3: 15, top3: 39 },
+    housing: { r1: 8, r2: 15, r3: 12, top3: 35 }, immigration: { r1: 8, r2: 10, r3: 8, top3: 26 } });
+  assert.deepEqual(Object.keys(by.issues), Object.keys(all.issues));
+  assert.deepEqual(by.issues.col.vote["One Nation"], { r1: 36, r2: 17, r3: 13, not: 34 }, "vote is on the issue's other table");
+}
 
 // ---- the store: the best party by group, every wave with a report --------------------
 {

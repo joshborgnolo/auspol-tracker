@@ -235,7 +235,8 @@ for (const p of rbRows)
    were entered by hand, each column summing to 100 inside the ±3 gate. If
    the wave's poll row is ever absent (it is not now), drop nothing over it
    — the gate rowOf guards it. Accent's report, cached since, supplies the best
-   party by group; its all-voters rows must match the chart's. */
+   party by group, whose all-voters rows must match the chart's, and what
+   matters, for all voters and by group (four issues). */
 {
   const p = rowOf(RB, "2025-11-13");
   const row = p && base(p, { read: "published chart", question: "best able to deal with",
@@ -251,11 +252,20 @@ for (const p of rbRows)
   if (row) ownership.push(row);
   const f = path.join(rbDir, "afr-redbridge-group-and-accent-research-november-2025-federal-poll.txt");
   if (row && fs.existsSync(f)) {
-    const tabs = rbGroupTables(fs.readFileSync(f, "utf8")).ownership;
+    const { ownership: tabs, salience: sals } = rbGroupTables(fs.readFileSync(f, "utf8"));
     const off = Object.keys(row.issues).filter((k) => !tabs[k]?.total
       || Object.entries(row.issues[k]).some(([q, v]) => Math.abs(tabs[k].total[q] - v) > PRINT_TOL));
     if (off.length) pending.push(`${RB}|${p.date}: best party by group – all voters differ from the AFR's chart on ${off.map((k) => ISSUES[k]).join(", ")}`);
     else fileGroups(p, "own", Object.fromEntries(Object.entries(tabs).map(([k, t]) => [k, t.dims])));
+    // what matters: all voters off the same tables, since the report prints no summary
+    const all = Object.entries(sals).filter(([, t]) => t.total);
+    const bad = all.map(([k, { total }]) => salienceProblem(total) && `${ISSUES[k]}: ${salienceProblem(total)}`).filter(Boolean);
+    if (bad.length || !all.length) pending.push(`${RB}|${p.date}: salience – ${bad.join("; ") || "no table read"}`);
+    else {
+      salience.push(base(p, { read: "tables by group", question: "rank top 3 of 14",
+        issues: Object.fromEntries(all.map(([k, { total: { r1, r2, r3 } }]) => [k, { r1, r2, r3, top3: r1 + r2 + r3 }])) }));
+      fileGroups(p, "sal", Object.fromEntries(Object.entries(sals).map(([k, t]) => [k, t.dims])));
+    }
   }
 }
 
