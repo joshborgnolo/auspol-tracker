@@ -75,15 +75,17 @@ if (process.env.SKIP_BROWSER_TESTS) {
       for (const facet of ["primary", "demographics"]) {
         await page.$eval(`#tabs button[data-f='${facet}']`, (e) => e.click());
         for (const checked of [true, false]) {
-          const state = await page.evaluate((on) => {
+          await page.evaluate((on) => {
             const toggle = document.getElementById("intervals");
             toggle.checked = on;
             toggle.dispatchEvent(new Event("change", { bubbles: true }));
+          }, checked);
+          const state = await page.evaluate(() => {
             const em = document.querySelector("tr.poll td.value em");
             const ems = [...document.querySelectorAll("tr.poll td.value em")];
             return { labelHidden: document.querySelector(".interval-toggle").hidden, classOn: document.body.classList.contains("intervals-on"), emDisplay: em ? getComputedStyle(em).display : null,
               displays: ems.map((e) => getComputedStyle(e).display) };
-          }, checked);
+          });
           assert.equal(state.labelHidden, false, `${width}px: ${facet} exposes the interval toggle`);
           assert.equal(state.classOn, checked, `${width}px: ${facet} checkbox drives the shared interval state`);
           assert.ok(state.displays.length, `${width}px: ${facet} has at least one interval datum`);
