@@ -1748,19 +1748,24 @@ function searchTerms(v){return v.trim().toLowerCase().replace(/[–—]/g,'-').r
 /* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
    sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
    sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
-   of the haystack, so "2025" keeps finding the year. A blank sample matches no number. */
+   of the haystack. A number that is a year is only ever the year (yearRangeOf): "1996" was also finding a 2022
+   poll of 1,996 people, and listing it first (owner's report, 24 Dec 2026). A blank sample matches no number. */
 function sampleHit(term,p){
   if(!/^(\d+|\d{1,3}(,\d{3})+)$/.test(term))return null;
   const v=Number(term.replace(/,/g,''));
   return [p.n,p.se].some(x=>x!=null&&x!==''&&Number(x)===v)||(term.includes(',')?false:null);
 }
+/* the years a term names: "1996" (1900 to the next election; any other number is a sample) or a range, "2010-13" */
 function yearRangeOf(term){
-  const match=/^(\d{4})-(\d{1,2}|\d{4})$/.exec(term);
+  const match=/^(\d{4})(?:-(\d{1,2}|\d{4}))?$/.exec(term);
   if(!match)return null;
   const lo=Number(match[1]);
+  if(!match[2])return lo>=1900&&lo<=DATA.nextElectionYear?{lo:term,hi:term}:null;
   let hi=Number(match[2]);
   /* one digit rolls forward within a decade, two within a century: 1998–4 = 1998–2004 */
   if(match[2].length<=2){const digits=match[2].length;hi=Number(String(lo).slice(0,4-digits)+match[2]);if(hi<lo)hi+=10**digits}
+  /* "2012-06" is June 2012, as the dates are filed, not 2012 to 2106 */
+  if(match[2].length===2&&Number(match[2])<=12&&hi>DATA.nextElectionYear)return null;
   return {lo:String(lo),hi:String(hi)};
 }
 function yearRangeHit(term,p){
@@ -1772,15 +1777,19 @@ function yearRangeHit(term,p){
   const overlaps=(a,b)=>!!(a&&b&&a.slice(0,4)<=hi&&b.slice(0,4)>=lo);
   return overlaps(start,end)||overlaps(p.pub,p.pub);
 }
+/* the view a search for a year belongs in: the term in view while the years fall inside it, every term otherwise. An
+   election's year is in two terms, so "june 2010" in the term that began that August is outside it after all. */
 function cycleForYearQuery(value){
-  /* a year starts 19 or 20: "1101" is a sample, and stays in the term in view */
-  const range=searchTerms(value).map(term=>/^(?:19|20)\d{2}(?:-\d{1,2}){0,2}$/.test(term)?{lo:term.slice(0,4),hi:term.slice(0,4)}:yearRangeOf(term)).find(Boolean);
+  const range=searchTerms(value).map(term=>yearRangeOf(term)||yearRangeOf(/^(\d{4})(?:-\d{2}){1,2}$/.exec(term)?.[1]||'')).find(Boolean);
   if(!range||range.lo>range.hi||CYCLE==='all')return null;
   const lo=Number(range.lo),hi=Number(range.hi),current=Number(CYCLE_TERMS.find(c=>c.current)?.year||DATA.nextElectionYear-3);
   const selected=cycleOptions().find(o=>o.id===CYCLE),from=CYCLE==='current'?current:Number(CYCLE),to=CYCLE==='current'?DATA.nextElectionYear:Number(selected?.label);
-  return lo>=from&&hi<=to?null:'all';
+  if(lo<from||hi>to)return 'all';
+  const shared=lo===from||hi===to&&CYCLE!=='current';
+  return shared&&(CYCLE==='current'||HISTORY.length)&&!searched(FACETS[F].rows(),searchTerms(value)).length?'all':null;
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
+const searched=(rows,terms)=>rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
@@ -2094,7 +2103,7 @@ function drawList(){
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
   /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
-  const rows=waiting&&forward?[]:confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)),terms);
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
@@ -2142,6 +2151,8 @@ function drawList(){
 const FIRST_ROWS=40,RUN=20,TURN=16;
 let started=false;   // the page's first table goes in whole, so a reload can go back to where the reader was
 const LOADING='<p class="empty loading">Loading historical polls…</p>',LOADING_NOW='<p class="empty loading">Loading polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
+/* a term picked while the search still names a year outside it */
+const ELSEWHERE='<p class="empty">No matches in this term. <button type="button" class="vote-flip" id="search-all">Search all terms</button></p>';
 let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
@@ -2157,7 +2168,8 @@ function drawTables(head,tables,long,waiting,forward){
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(missing?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    $('#search-all')?.addEventListener('click',followSearch);
   }else{
     let first='',n=0,i=0;
     while(i<tables.length&&!tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
@@ -2626,10 +2638,18 @@ $('#rival').addEventListener('click',e=>{
   button.setAttribute('aria-checked',String(CONTEST==='on'));
   respond();
 });
-let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{
+let qt=0;
+function followSearch(){
+  clearTimeout(qt);
   const cycle=cycleForYearQuery(q.value);
   if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else respond();
+}
+/* "2010-2" may be on its way to "2010-2013", so a range that would leave the term in view waits for a pause in the typing */
+q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{
+  if(/^\d{4}-\d{1,2}$/.test(searchTerms(q.value).at(-1)||'')&&cycleForYearQuery(q.value))qt=setTimeout(followSearch,700);else followSearch();
 },120)});
+/* the return key searches at once, and on a phone puts away the keyboard, which covers the table */
+q.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;followSearch();if(touchPointer.matches)q.blur()});
 offcutSel.addEventListener('change',respond);
 splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();respond()});
 $('#basis-toggle').addEventListener('click',e=>{

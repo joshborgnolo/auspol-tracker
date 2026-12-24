@@ -19,7 +19,7 @@ const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.htm
 const start = template.indexOf("function sampleHit("), end = template.indexOf("\n", template.indexOf("const termHit=", start));
 assert.ok(start >= 0 && end > start, "the sample search helpers are findable");
 assert.ok(template.includes("terms.every(term=>termHit(term,p,()=>hayOf(p)))"), "the poll filter asks termHit of every term");
-const ctx = vm.createContext({});
+const ctx = vm.createContext({ DATA: { nextElectionYear: 2028 }, fieldDate: (p) => p.d });
 vm.runInContext(template.slice(start, end) + "\nthis.termHit = termHit;", ctx);
 const hit = (term, p, hay = "") => ctx.termHit(term, p, () => hay);
 const tStart = template.indexOf("function searchTerms("), tEnd = template.indexOf("\n", tStart);
@@ -41,8 +41,12 @@ assert.equal(hit("1519", poll), true, "a bare number finds the raw sample");
 assert.equal(hit("1,519", poll), true, "a grouped number finds the raw sample");
 assert.equal(hit("1,025", { n: 1519, se: 11025 }, "eff. 11,025"), false, "a grouped number is never a substring hit");
 assert.equal(hit("1025", { n: 10250 }, "10250"), true, "a bare number still reaches the haystack");
-assert.equal(hit("2025", { n: 1000 }, "2025-05-03 may 2025"), true, "a bare year still finds its polls");
-assert.equal(hit("2025", { n: 1000 }, "2026-05-03"), false);
+assert.equal(hit("2025", { n: 1000, d: "2025-05-03" }), true, "a bare year finds its polls");
+assert.equal(hit("2025", { n: 1000, d: "2026-05-03" }), false);
+/* owner's report, 24 Dec 2026: "1996" listed a 2022 poll of 1,996 people first */
+assert.equal(hit("1996", { n: 1996, se: 1996, d: "2022-05-18" }, "eff. 1996"), false, "a year is never read as a sample");
+assert.equal(hit("1,996", { n: 1996, d: "2022-05-18" }), true, "grouped, the same number is the sample");
+assert.equal(hit("2100", { n: 2100, d: "2022-05-18" }), true, "a number past the next election is a sample");
 assert.equal(hit("1,025", {}), false, "a poll with no sample matches no grouped number");
 assert.equal(hit("1,025", { n: null, se: "" }), false, "blank samples never equal a number");
 assert.equal(hit("1025", { n: null, se: null }, "yougov"), false, "blank samples fall through to the haystack");
@@ -52,7 +56,6 @@ assert.equal(hit("yougov", poll, "yougov 28 jul"), true, "words search as before
 assert.equal(hit("1,000", { n: "1000" }), true, "a sample stored as text still compares as a number");
 
 // In the page, against the built data
-assert.match(template, /function cycleForYearQuery\(value\)\{[^]*?\(\?:19\|20\)\\d\{2\}/, "only a 19xx or 20xx number is read as a year, so a bare sample keeps the term in view");
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const hasPrimary = (p) => p.p && Object.keys(p.p).length;
 const target = D.polls.find((p) => hasPrimary(p) && p.se >= 1000) || D.polls.find((p) => hasPrimary(p) && p.n >= 1000);
