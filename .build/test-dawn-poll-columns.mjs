@@ -149,8 +149,28 @@ try {
       const heads = await page.$$eval("#list table:not(.ref-ledger) .headings .measure-head", (ths) => ths.filter((th) => th.getBoundingClientRect().width).map((th) => th.innerText.replace(/\s+/g, "")));
       assert.equal(heads[0], "L/NP" + arrow, `390px ${facet}: the sorted column shows its arrow`);
       assert.ok(heads.slice(1).every((text) => !/[▾▴]/.test(text)), `390px ${facet}: no other column shows one`);
+      const name = await page.$eval("#list table:not(.ref-ledger)", (table) => table.getAttribute("aria-label"));
+      assert.match(name, /\S, sorted by (Coalition|L\/NP)$/, `390px ${facet}: a sorted table is named for its column, not a month it hasn't got: ${name}`);
     }
   }
+  /* Saulwick never measured One Nation, so its tables leave that column out: a tap on ALP still sorts by ALP */
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.select("#split", "gender");
+  await page.select("#house", "Saulwick");
+  await page.waitForFunction(() => { const rows = [...document.querySelectorAll("#list tr.poll")]; return rows.length > 10 && rows.every((row) => row.querySelector(".expand").textContent.includes("Saulwick")); });
+  await page.$$eval("#list table:not(.ref-ledger) .measure-head button", (all) => all.find((b) => b.getAttribute("aria-label") === "Sort by ALP").click());
+  await page.waitForSelector('#list .measure-head[aria-sort="descending"]');
+  const saulwick = await page.$eval("#list table:not(.ref-ledger)", (table) => ({ name: table.getAttribute("aria-label"),
+    head: table.querySelector('.measure-head[aria-sort="descending"] button').getAttribute("aria-label"),
+    values: [...table.querySelectorAll('td[data-party="ALP"] .number')].map((el) => el.textContent.trim()).filter((v) => v !== "–").map((v) => Number(v.replace("−", "-"))) }));
+  assert.equal(saulwick.head, "Sort by ALP", "the tapped column is the one marked as sorted");
+  assert.equal(saulwick.name, "Demographic gaps, sorted by ALP");
+  assert.ok(saulwick.values.length > 10 && saulwick.values.every((v, i) => !i || saulwick.values[i - 1] >= v), `Saulwick's ALP gaps run highest first: ${saulwick.values.slice(0, 8)}`);
+  console.log("PASS: a party left out of a table doesn't shift what the other columns sort by");
+
   await page.setViewport({ width: 1280, height: 900 });
   console.log("PASS: phones show which column Primary, Seats and Demographics are sorted by");
 
