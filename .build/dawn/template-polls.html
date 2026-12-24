@@ -1657,7 +1657,7 @@ function drawList(){
   const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)),terms);
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
-  if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
+  if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
