@@ -1593,7 +1593,8 @@ function tppScene(narrow,W=600){
     const mv=M.pts[M.pts.length-1].y,ov=O.pts[O.pts.length-1].y;
     const mc=curOnly?main:'lnp',oc=curOnly?OTH:'on',ab=c=>'v '+(c==='lnp'?'L/NP':'ON');
     /* a published or outside comparison is tied to its selected contest, so only that tag switches */
-    const tag=curOnly&&hasTppRival(),mk=(c,y)=>({color:RCOL[c],y,name:'v '+RNAME[c],abbr:ab(c),v:y,...(tag?{key:c,pressed:c===mc,pill:true,aria:'Show Labor v '+RNAME[c]}:{})});
+    /* while a comparison leaves one contest on the chart, its tag is the switch: ⇄, as on the Sankey */
+    const tag=curOnly&&hasTppRival(),flip=tag&&solo,mk=(c,y)=>({color:RCOL[c],y,name:'v '+RNAME[c]+(flip?' ⇄':''),abbr:ab(c)+(flip?' ⇄':''),v:y,...(tag?{key:c,pressed:c===mc,pill:true,aria:flip?'Switch to Labor v '+RNAME[oc]:'Show Labor v '+RNAME[c]}:{})});
     S.ends=[mk(mc,mv),...(solo?[]:[mk(oc,ov)])];
     if(tag)S.endGap=narrow?24:46;
     S.endX=NOWX;
@@ -2003,11 +2004,11 @@ new ResizeObserver(()=>{if(CMP)drawCompare()}).observe(cmpFig);
 
 /* ---------- section 3: Labor's two-party vote, week by week ---------- */
 /* the end tags pick the contest: both lines are drawn, the picked one with its band and dots, until a
-   published or outside comparison leaves the picked contest alone */
+   published or outside comparison leaves the picked contest alone, and its one tag (⇄) flips to the other */
 const tppTags=()=>{const [a]=winRange(WIN,'');return a>=CUR.a-1e-6&&hasTppRival()};
 const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,''),
-  pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)},
-  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+((CMP_PUB||CMP_EXT)?'':', tap the other tag to switch'):''});
+  pick:k=>{if(k!=='lnp'&&k!=='on')return;if(k!==RIV)setRiv(k);else if((CMP_PUB||CMP_EXT)&&tppTags())setRiv(RIV==='lnp'?'on':'lnp')},
+  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+((CMP_PUB||CMP_EXT)?', tap the tag to switch':', tap the other tag to switch'):''});
 const charts=[votes,tpp];
 paintWinBars();
 /* does the window reach into this term? a past term's window ends on the election that opened it */

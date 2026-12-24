@@ -70,6 +70,7 @@ try {
     /* Labor v Coalition, nothing compared: both contests, both tags, the ring */
     await pick("lnp");
     const plain = await state();
+    assert.doesNotMatch(await page.evaluate(() => document.querySelector("#tpp-svg").textContent), /⇄/, where + ": no switch mark while both contests are drawn");
     assert.deepEqual(plain.tags, ["lnp", "on"], where + ": both end tags with no comparison");
     assert.ok(plain.lnpLines >= 1 && plain.onLines >= 1, where + ": both contests are drawn with no comparison");
     assert.equal(plain.lnpRings, 1, where + ": the 2025 count's ring");
@@ -104,8 +105,15 @@ try {
     assert.ok(onExt.onLines >= 1 && onExt.outside >= 1, where + ": One Nation's line and Bonham's shadow estimate stay");
     const onRead = await readout();
     assert.ok(!onRead.some(([, fill]) => fill === "var(--lnp)"), where + ": no unnamed Coalition figure in the readout");
-    /* switching contest while comparing carries the comparison with it */
-    await pick("lnp");
+    /* the one tag is the switch while comparing (⇄, as on the Sankey), and the comparison goes with it */
+    const sole = await page.evaluate(() => { const g = document.querySelector("#tpp-svg .pickend"); return { text: g.textContent, aria: g.getAttribute("aria-label"), mode: document.querySelector("#tpp-fig .tip").textContent }; });
+    assert.match(sole.text, /⇄/, where + ": the sole tag shows the switch mark");
+    assert.equal(sole.aria, "Switch to Labor v Coalition", where + ": the sole tag says what it switches to");
+    assert.match(sole.mode, /Labor v One Nation, tap the tag to switch/, where + ": the readout says the tag switches");
+    await page.evaluate(() => document.querySelector("#tpp-svg .pickend").dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    await page.waitForFunction(() => document.querySelector("#tpp-svg .pickend[aria-pressed=true]")?.dataset.pick === "lnp");
+    assert.equal(await page.evaluate(() => document.querySelector("#cmp-ext").getAttribute("aria-checked")), "true", where + ": the comparison stays on through the switch");
+    assert.match(await page.evaluate(() => document.querySelector("#ext-key").textContent), /Bowe/, where + ": the key moves to the Coalition's outside estimates");
     const switched = await state();
     assert.equal(switched.onLines, 0, where + ": the switch keeps the chart to one contest");
     assert.ok(switched.lnpLines >= 1 && switched.lnpRings === 1, where + ": the Coalition line and its ring are back with its contest");
