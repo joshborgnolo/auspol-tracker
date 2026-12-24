@@ -61,6 +61,23 @@
 .wg-key strong{display:block;font-weight:600;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;padding-left:15px}
 .wg-key div strong{display:inline;font-size:13px;padding:0}
 @media(max-width:350px){.wg-key{grid-template-columns:1.12fr 1.1fr .9fr;font-size:12px;gap:6px}.wg-key b{font-size:16px}.wg-key div strong{font-size:12px}}
+/* the second view, who each group trusts: a lane a party, a ring at its vote and a dot at its trust */
+.wg-view{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px}
+.wg-view[hidden]{display:none}
+.wg-view button{font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;height:26px;padding:0 11px;cursor:pointer}
+.wg-view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wg-key.trust{display:flex;flex-wrap:wrap;gap:4px 16px}
+.wg-key.trust>div{display:flex;flex-direction:row;justify-content:flex-start;gap:16px;flex-basis:100%}
+.wg-key.trust i.ring{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink2)}
+.wg-key.trust i.full{background:var(--ink2)}
+.tg-lane .bar{stroke:var(--c);stroke-opacity:.4;stroke-width:4;stroke-linecap:round}
+.tg-lane .ring{fill:var(--bg);stroke:var(--c);stroke-width:2}
+.tg-lane .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.5}
+.tg-lane.none .dot{fill:color-mix(in srgb,var(--c) 60%,var(--bg))}
+.tg-lane.none .ring{stroke:color-mix(in srgb,var(--c) 60%,var(--bg))}
+.tg-lane text{fill:var(--ink2);font-variant-numeric:tabular-nums}
+.tg-lane text.t{fill:var(--ink);font-weight:600}
+.tg-name{fill:var(--ink);font-weight:500}
 .wg-row{cursor:pointer}
 .wg-row .hit{fill:transparent}
 .wg-row.on .hit{fill:var(--ink);fill-opacity:.05}
@@ -74,8 +91,8 @@
 .wg-row .end tspan{fill:var(--ink);font-weight:600}
 .wg-grid{stroke:var(--rule);stroke-width:1}
 @media(min-width:720px){.wg-key{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-size:14px}.wg-key>div{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:14px;flex-basis:100%}.wg-key b{font-size:20px}.wg-key strong,.wg-key div strong{display:inline;font-size:14px;padding-left:5px}}
-@media(min-width:1000px){.wg-key>div{flex-basis:350px}}
-@media(prefers-reduced-motion:no-preference){.wg-row .dot,.wg-row .join{transition:cx .35s ease,x1 .35s ease,x2 .35s ease}}
+@media(min-width:1000px){.wg-key>div{flex-basis:350px}.wg-key.trust>div{flex-basis:auto;margin-right:26px}}
+@media(prefers-reduced-motion:no-preference){.wg-row .dot,.wg-row .join,.tg-lane .dot,.tg-lane .ring,.tg-lane .bar{transition:cx .35s ease,x1 .35s ease,x2 .35s ease}}
 /* who is best on each issue: one panel of tiles, 2×4 on a phone and 4×2 wider, each the leader's colour
    at a depth set by its lead (tri-colour.mjs); the panel takes what the heading, key and note leave.
    A tile's "Which gaps are real" triangle opens over the tiles and key, in their room, so opening it
@@ -232,7 +249,7 @@
 <section class="sec" id="by-group" aria-labelledby="by-group-heading"{{whomHidden}}>
   <i class="snap" aria-hidden="true"></i><div class="wrap votes">
     <header class="hd"><h2 id="by-group-heading">{{whomHead}}</h2><p class="dek" id="by-group-dek">{{whomDek}}</p></header>
-    <div class="ctl"><div class="opts"><div class="pick"><span class="pl">By&nbsp;</span><select id="by-group-pick" aria-label="Compare voters by">{{whomOptions}}</select></div></div></div>
+    <div class="ctl"><div class="opts"><div class="wg-view" id="by-group-view" role="group" aria-label="What to compare" hidden><button type="button" data-v="top" aria-pressed="true">Priorities</button><button type="button" data-v="trust" aria-pressed="false">Trust</button></div><div class="pick"><span class="pl">By&nbsp;</span><select id="by-group-pick" aria-label="Compare voters by">{{whomOptions}}</select></div><div class="pick" id="by-group-on" hidden><span class="pl">On&nbsp;</span><select id="by-group-issue" aria-label="Issue"></select></div></div></div>
     <div class="wg-key" id="by-group-key" aria-live="polite"></div>
     <div class="fig" id="by-group-fig"><svg id="by-group-svg" tabindex="0" role="img" aria-label="How many voters in each group name each issue among their three most important. Use the up and down arrow keys to read the issues one by one."></svg></div>
     <p class="src" id="by-group-src">{{whomNote}}</p>

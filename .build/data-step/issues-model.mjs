@@ -4,11 +4,12 @@ import {
   ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN,
 } from "../newtracker/issue-model.mjs";
 import { buildReadings as buildIssueReadings } from "../newtracker/issue-readings.mjs";
-import { fitIssueGroups } from "../newtracker/issue-groups.mjs";
+import { fitIssueGroups, fitIssueTrust, TRUST_PARTIES } from "../newtracker/issue-groups.mjs";
 import { DEMO_SHARE } from "../newtracker/demo-groups.mjs";
 import { ROOT, POLLS, dx, ymOf, r1, r2, ELECTION, LATEST_ISO, refNow, fwLabel } from "./polls.mjs";
-import { rowN, midMs, ddays, SPARSE_K, weightedWithSe, nowcastPts, currentReading } from "./averages.mjs";
+import { PRIMM, rowN, midMs, ddays, SPARSE_K, weightedWithSe, nowcastPts, currentReading } from "./averages.mjs";
 import { creditHouses } from "./leaders.mjs";
+import { DEMOGRAPHICS } from "./group-tables.mjs";
 import { ISSUES_FILE, ISSUE_SHARED, ISS_BY } from "./issue-waves.mjs";
 
 /* ---- 7h. the issues: what matters, and who is trusted with it --------------
@@ -116,6 +117,35 @@ function issuesByGroup(F, pollOf, list) {
     .map(({ phi, ...s }) => ({ ...s, rows: s.rows.map((r) => ({ ...r, cells: r.cells.map((c) => ({ v: r1(c.v), lo: r1(c.lo), hi: r1(c.hi) })),
       pairs: r.pairs.map((t) => ({ hi: t.hi, lo: t.lo, gap: r1(t.gap), padj: +t.padj.toPrecision(2) })) })) }));
   return sets.length ? { house: waves.at(-1).house.replace("/Accent", ""), polls: waves.length, from: waves[0].dateStart, to: waves.at(-1).date, sets } : null;
+}
+/* Who each group trusts against how it votes (fitIssueTrust says how): the
+   best-party tables by group, and the same polls' vote by group. Vote groups
+   are left out: each would only be measured against its own party. */
+function trustByGroup(F, pollOf, list) {
+  if (!PRIMM || !DEMOGRAPHICS) return null;
+  const Q = TRUST_PARTIES, sum = Q.reduce((a, q) => a + PRIMM.now[q].v, 0);
+  const base = {
+    vote: Object.fromEntries(Q.map((q) => [q, Object.fromEntries(["v", "lo", "hi"].map((f) => [f, 100 * PRIMM.now[q][f] / sum]))])),
+    trust: Object.fromEntries(list.filter((it) => it.own4).map((it) => [it.id, Object.fromEntries(Q.map((q) => [q, { v: it.own4.v[q], lo: it.own4.lo[q], hi: it.own4.hi[q] }]))])),
+  };
+  const SETS = WHOM_SETS.filter((s) => s.id !== "vote");
+  const waves = (F.ownershipGroups || []).filter((w) => w.date > ELECTION.date).flatMap((w) => {
+    const p = pollOf(w), same = (o) => o.pollster === w.pollster && o.date === w.date;
+    const whole = F.ownership.find(same), votes = DEMOGRAPHICS.waves.find(same);
+    if (!p || !whole) return [];
+    const sets = {};
+    for (const { id: set, groups } of SETS) for (const g of groups) {
+      const share = issueGroupShare(set, g, p);
+      if (share) (sets[set] ||= {})[g] = { share, vote: votes?.dims?.[set]?.[g] || null,
+        trust: Object.fromEntries(Object.entries(w.issues).filter(([, d]) => d[set]?.[g]).map(([k, d]) => [k, d[set][g]])) };
+    }
+    return [{ date: w.date, dateStart: w.dateStart, house: w.pollster, n: w.sampleEff || 0.78 * w.sample, sets, all: { vote: votes?.total || null, trust: whole.issues } }];
+  });
+  const sets = fitIssueTrust({ waves, base, sets: SETS }).filter((s) => s.rows.length).map(({ phi, ...s }) => ({ ...s,
+    rows: s.rows.map((r) => ({ ...r, from: waves.find((w) => w.date === r.from).dateStart || r.from,
+      // each party's trust and its interval, its vote, and whether the two differ
+      groups: r.groups.map((g) => Q.map((q) => [r1(g[q].v), r1(g[q].lo), r1(g[q].hi), r1(g[q].vote), g[q].sig ? 1 : 0])) })) }));
+  return sets.length ? { house: waves.at(-1).house.replace("/Accent", ""), parties: Q, sets } : null;
 }
 /* ---- 7hm. the issues model (issue-model.mjs; readings from every issue
    store by issue-readings.mjs) -------------------------------------------
@@ -569,6 +599,7 @@ export const issues = (() => {
     groups: groupTabs.length ? { tabs: groupTabs, house: houseName(gHouse), all: gAll,
                                  newest: gNewest, window: SPARSE_K.label } : null,
     whom: issuesByGroup(F, pollOf, list),
+    trust: trustByGroup(F, pollOf, list),
   };
 })();
 /* The issues' long view (build.mjs's issues-history sidecar, fetched when a

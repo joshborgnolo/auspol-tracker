@@ -7,8 +7,8 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { fitIssueGroups, twoSided } from "./newtracker/issue-groups.mjs";
-import { whomView, whomHead, whomMarkup } from "./dawn/issue-groups.mjs";
+import { fitIssueGroups, fitIssueTrust, twoSided } from "./newtracker/issue-groups.mjs";
+import { whomView, whomHead, whomMarkup, trustView } from "./dawn/issue-groups.mjs";
 import { issueHeads } from "./dawn/issues.mjs";
 
 let n = 0;
@@ -48,7 +48,51 @@ eq(fitIssueGroups({ waves: polls(3, { A: 0.6, B: 0.3 }), base, sets: SET })[0].r
   ok(Number.isFinite(fitIssueGroups({ waves: w, base, sets: SET })[0].rows[0].cells[1].v), "a printed 0% is still a figure");
 }
 
+/* trust against the vote */
+const share4 = (alp, lnp, onp, grn, rest) => ({ alp, lnp, onp, grn, rest });
+const wide4 = (o) => { const t = o.alp + o.lnp + o.onp + o.grn; return Object.fromEntries(["alp", "lnp", "onp", "grn"].map((q) => { const v = 100 * o[q] / t; return [q, { v, lo: v - 2, hi: v + 2 }]; })); };
+const trustPolls = (count, A, B, voteA = share4(27, 27, 27, 9, 10), voteB = voteA) => Array.from({ length: count }, (_, i) => {
+  const mid = (a, b) => Object.fromEntries(Object.keys(a).map((q) => [q, (a[q] + b[q]) / 2]));
+  return { date: `2026-0${1 + i}-01`, n: 800, all: { vote: mid(voteA, voteB), trust: { x: mid(A, B) } },
+    sets: { s: { A: { share: 0.5, vote: voteA, trust: { x: A } }, B: { share: 0.5, vote: voteB, trust: { x: B } } } } };
+});
+const V4 = share4(27, 27, 27, 9, 10), same4 = share4(21, 21, 21, 7, 30);
+{ // the same split with more people naming nobody is no gap at all
+  const [r] = fitIssueTrust({ waves: trustPolls(8, same4, same4), base: { vote: wide4(V4), trust: { x: wide4(same4) } }, sets: SET })[0].rows;
+  ok(r.groups.every((g) => Object.values(g).every((c) => Math.abs(c.gap) < 1e-6 && !c.sig)), "more undecided on trust than on the vote makes no gap");
+}
+{
+  const up = share4(15, 15, 35, 5, 30), waves = trustPolls(8, up, same4), base4 = { vote: wide4(V4), trust: { x: wide4(waves[0].all.trust.x) } };
+  const [s] = fitIssueTrust({ waves, base: base4, sets: SET }), [r] = s.rows;
+  eq([s.tested, r.waves, r.from], [8, 8, "2026-01-01"], "two groups by four parties are eight tests");
+  ok(r.groups[0].onp.sig && r.groups[0].onp.gap > 0 && !r.groups[1].onp.sig, "the group whose trust departs from its vote is told from the one whose doesn't");
+  near(r.groups[0].onp.v, 50, 1, "at its true share of the four"); near(r.groups[0].onp.vote, 30, 0.5, "beside its vote");
+  for (const g of r.groups) for (const f of ["v", "vote"]) near(Object.values(g).reduce((a, c) => a + c[f], 0), 100, 1e-6, "each group's four make 100");
+  eq(fitIssueTrust({ waves: waves.slice(0, 3), base: base4, sets: SET })[0].rows, [], "fewer than four polls show nothing");
+  const noVote = waves.map((w, i) => (i ? w : { ...w, sets: { s: { A: { ...w.sets.s.A, vote: null }, B: w.sets.s.B } } }));
+  eq(fitIssueTrust({ waves: noVote, base: base4, sets: SET })[0].rows[0].waves, 8, "a poll with no vote by group still counts for trust");
+}
+{ // drawn at random with no true gap, a false one is named in about one view in twenty at most
+  const pick = (o, size) => { const c = share4(0, 0, 0, 0, 0), ks = Object.keys(c); for (let i = 0; i < size; i++) { let u = rand() * 100, k = 0; while (k < 4 && (u -= o[ks[k]]) > 0) k++; c[ks[k]]++; } return Object.fromEntries(ks.map((q) => [q, 100 * c[q] / size])); };
+  let named = 0;
+  for (let i = 0; i < 150; i++) {
+    const waves = Array.from({ length: 8 }, (_, d) => { const [w] = trustPolls(1, pick(same4, 300), pick(same4, 300), pick(V4, 300), pick(V4, 300)); return { ...w, n: 600, date: `2026-0${d + 1}-01` }; });
+    named += fitIssueTrust({ waves, base: { vote: wide4(V4), trust: { x: wide4(same4) } }, sets: SET })[0].rows[0].groups.some((g) => Object.values(g).some((c) => c.sig)) ? 1 : 0;
+  }
+  ok(named <= 15, `trust and vote alike are told apart in ${named} of 150 views`);
+}
+
 /* ---- the words ---- */
+{
+  const flat = [[30, 26, 34, 28, 0], [30, 26, 34, 30, 0], [30, 26, 34, 32, 0], [10, 8, 12, 10, 0]], on = flat.map((c, i) => (i === 2 ? [45, 40, 50, 26, 1] : i === 3 ? [2, 1, 3, 8, 1] : c));
+  const t = trustView({ list: [{ id: "col", label: "Cost of living" }, { id: "immigration", label: "Immigration" }], trust: { house: "RedBridge", parties: ["alp", "lnp", "onp", "grn"],
+    sets: [{ id: "generation", groups: ["Gen Z", "Boomers"], rows: [{ id: "immigration", waves: 11, from: "2025-11-07", groups: [flat, on] }, { id: "col", waves: 7, from: "2026-04-24", groups: [flat, flat] }] }] } }).sets[0];
+  eq(t.rows.map((r) => r.id), ["col", "immigration"], "issues stand in the page's order");
+  eq([t.open, t.rows[1].head], ["immigration", "Among Boomers, One Nation has 45% of trust on immigration, against 26% of the vote"], "the view opens on the widest gap that passes");
+  eq(t.rows[0].head, "On the cost of living, no party’s trust differs significantly from its vote in any generation", "none passes: the head says so");
+  ok(t.rows[0].note.includes("7 polls since April 2026") && t.rows[0].note.includes("No gap is significant") && t.rows[1].note.includes("A bar marks"), "each issue counts its own polls");
+  eq(trustView({ list: [] }), null, "no best-party tables: no second view");
+}
 const cell = (v) => ({ v, lo: v - 4, hi: v + 4 });
 const data = (pairs) => ({ list: [{ id: "economy", label: "Economic management" }, { id: "health", label: "Health" }],
   groups: { tabs: [] }, whom: { house: "RedBridge", polls: 11, from: "2025-12-05", to: "2026-12-04", sets: [{ id: "gender", groups: ["Women", "Men"],
@@ -119,6 +163,33 @@ try {
       eq(m.clash, [], `${at}: no text runs into another or off the screen`);
       ok(m.bottom <= m.vh && m.docW <= width, `${at}: the section fits one screen (${Math.round(m.bottom)} of ${m.vh})`);
     }
+    // the second view: who each group trusts, on every issue, by every set but the vote
+    await page.evaluate(() => document.querySelector("#by-group-view [data-v=trust]").click());
+    const T = await page.evaluate(() => JSON.parse(document.querySelector("#issue-data").textContent).trust);
+    eq(await page.$$eval("#by-group-pick option:not(:disabled)", (o) => o.map((x) => x.value)), T.sets.map((s) => s.id), `${width}px: parties' own voters are not offered`);
+    eq(await page.$eval("#by-group-pick", (e) => e.value), T.sets[0].id, `${width}px: leaving the vote view lands on the first set`);
+    for (const set of T.sets) for (const row of set.rows) {
+      const m = await page.evaluate((s, i) => {
+        const put = (q, v) => { const e = document.querySelector(q); e.value = v; e.dispatchEvent(new Event("change")); };
+        put("#by-group-pick", s); put("#by-group-issue", i);
+        const sec = document.querySelector("#by-group"), top = sec.getBoundingClientRect().top, shown = (e) => e.getClientRects().length;
+        const texts = [...sec.querySelectorAll("#by-group-svg text")].filter((t) => shown(t) && t.textContent).map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() })), clash = [];
+        texts.forEach((a, n) => { if (a.r.left < -0.5 || a.r.right > innerWidth + 0.5) clash.push(a.t + " off screen");
+          texts.slice(n + 1).forEach((b) => { if (a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 4 && b.r.top < a.r.bottom - 4) clash.push(a.t + " × " + b.t); }); });
+        return { head: sec.querySelector("h2").textContent, note: sec.querySelector(".src").textContent, clash, rows: [...sec.querySelectorAll(".wg-row")].filter(shown).length,
+          lanes: [...sec.querySelectorAll(".tg-lane")].filter(shown).map((g) => [g.querySelector(".t").textContent, g.querySelectorAll("text")[0].textContent, g.classList.contains("none") ? 0 : 1, Math.sign(g.querySelector(".dot").getAttribute("cx") - g.querySelector(".ring").getAttribute("cx"))]),
+          bottom: Math.max(...[...sec.querySelectorAll(".wrap > :not(.sr)")].filter(shown).map((e) => e.getBoundingClientRect().bottom)) - top, vh: innerHeight, docW: document.documentElement.scrollWidth };
+      }, set.id, row.id);
+      const at = `${width}px trust, ${set.id}, ${row.id}`;
+      eq([m.head, m.rows], [row.head, 0], `${at}: its own head, and no priorities row left behind`);
+      eq(m.lanes, row.v.flat().map(([t, , , v, sig]) => [t.toFixed(1) + "%", v.toFixed(1) + "%", sig, Math.sign(t - v)]), `${at}: a lane a party, its figures and its bar`);
+      eq(m.clash, [], `${at}: no text runs into another or off the screen`);
+      ok(m.bottom <= m.vh && m.docW <= width, `${at}: the section fits one screen (${Math.round(m.bottom)} of ${m.vh})`);
+    }
+    // an issue chosen here is the one picked out on the way back
+    await page.evaluate(() => { const e = document.querySelector("#by-group-issue"); e.value = "health"; e.dispatchEvent(new Event("change")); });
+    await page.evaluate(() => document.querySelector("#by-group-view [data-v=top]").click());
+    eq(await page.evaluate(() => [document.querySelector(".wg-key b").textContent, [...document.querySelectorAll(".tg-lane")].filter((e) => e.getClientRects().length).length, document.querySelector("#by-group-on").getClientRects().length]), ["Health", 0, 0], `${width}px: back to priorities on the same issue`);
     await page.bringToFront();
     await page.evaluate(() => document.querySelector("#by-group-svg").focus({ preventScroll: true }));
     for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowUp");
