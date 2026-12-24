@@ -257,7 +257,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .offcut-head h2{margin:0;font:400 26px/1.2 var(--serif);letter-spacing:-.02em}
 .offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
-.ledger+.ledger,.ledger+.mo,.mo+.mo{margin-top:18px}
+.ledger+.ledger,.ledger+.mo,.mo+.ledger,.mo+.mo{margin-top:18px}
 /* a past term's months: one well off the screen is in the page (find finds it) but isn't laid out until it nears it.
    It arrives shut, holding its room and nothing more, and is opened as it nears or once the page is idle */
 .far{content-visibility:auto;overflow-clip-margin:12px}
@@ -420,6 +420,9 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
   .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
   .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
+/* which way the dates run: beside their menu, or on a phone under it, at the end of the count's line. Its room is the same for either answer */
+#sort-dir .vote-label{min-width:5.8em;text-align:right}
+@media(max-width:40em){.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:0;text-align:left}#sort-dir{order:2;margin-left:auto}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
@@ -531,6 +534,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
       <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
+      <button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label" data-dir-name>newest first</span> <span aria-hidden="true">↓</span></button>
       <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span><span id="basis-comma" aria-hidden="true" hidden>,</span></button></div>
       <div class="rival-pick fopt" data-for="twopp" hidden><span id="rival-prefix">Labor v</span> <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
@@ -1817,6 +1821,7 @@ function setIntervals(){
 }
 
 const sortSelect=$('#sort');
+let newest=true;   // which end of the dates the list starts from
 function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
 function sortDate(p){return sortSelect.value==='publication'&&p.pub?p.pub:fieldDate(p)}
 function monthLabel(ym){
@@ -1909,7 +1914,9 @@ function comparePollRows(a,b){
     const cmp=typeof av==='string'&&typeof bv==='string'?av.localeCompare(bv):av-bv;
     return cmp*columnSort.dir||a.k.localeCompare(b.k);
   }
-  return sortDate(b).localeCompare(sortDate(a))||b.d.localeCompare(a.d)||a.h.localeCompare(b.h);
+  /* a poll with no date is last whichever way the dates run */
+  const ad=sortDate(a),bd=sortDate(b);if(!ad!==!bd)return ad?-1:1;
+  return (newest?-1:1)*(ad.localeCompare(bd)||a.d.localeCompare(b.d))||a.h.localeCompare(b.h);
 }
 function sortHeader(key,label,inner){
   const on=columnSort&&columnSort.key===key,aria=on?(columnSort.dir<0?'descending':'ascending'):'none';
@@ -1959,7 +1966,7 @@ function rowMarkup(p,colCount,family,parties){
 function apcEraDivider(){
   return `<div class="apc-era" role="note"><div class="apc-era-label"><time datetime="2021-06-01">1 June 2021</time><span>Australian Polling Council Code of Conduct takes effect</span></div><div class="apc-era-stripe" aria-hidden="true">${'<i></i>'.repeat(10)}</div></div>`;
 }
-/* on a past term, the election that closed it, above its polls in the Primary and 2PP facets: the site's own
+/* on a past term, the election that closed it, above its polls in the Primary and 2PP facets, or after them where they run oldest first: the site's own
    election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
 const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
@@ -2030,6 +2037,9 @@ function drawOwed(){owed=null;fillHouses();drawList()}
 function drawControls(){
   const lane=LANES();
   markTab();$('.ctl').dataset.f=F;
+  const dir=$('#sort-dir'),way=newest?'newest first':'oldest first';
+  dir.firstElementChild.textContent=way;dir.lastElementChild.textContent=newest?'↓':'↑';
+  dir.title='Switch to '+(newest?'oldest':'newest')+' first';dir.setAttribute('aria-label',(newest?'Newest':'Oldest')+' first; switch to '+(newest?'oldest':'newest')+' first');
   $$('#measure-pick button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===MEASURE)));
   $('#rival-prefix').textContent=compact.matches?'Labor versus':'Labor v';
   const rivalName=CONTEST==='lnp'?(compact.matches?'the Coalition':'Coalition'):'One Nation';
@@ -2070,10 +2080,11 @@ function drawControls(){
 function drawList(){
   const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
-  const rows=confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
+  /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
+  const rows=waiting&&forward?[]:confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
-  const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError;
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
@@ -2105,11 +2116,12 @@ function drawList(){
       tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
       tables.at(-1).rows=runs[0].length;
       for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
-      if(ym==='2021-06'&&months.has('2021-05'))tables.push(apcEraDivider());
+      if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
   }
-  drawTables(waiting&&CYCLE!=='all'?'':refHtml,tables,long,waiting);
+  const refLast=forward&&rows.length>0;if(refLast&&refHtml)tables.push(refHtml);
+  drawTables(waiting&&CYCLE!=='all'||refLast?'':refHtml,tables,long,waiting,forward);
 }
 /* The tables go in at once where they are few. A long past term, or every term's 4,000-odd polls, goes in month by
    month: enough to fill the screen now, the rest in short turns that leave the page free to scroll and tap. The
@@ -2121,18 +2133,19 @@ const LOADING='<p class="empty loading">Loading historical polls…</p>',LOADING
 let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
-function drawTables(head,tables,long,waiting){
+function drawTables(head,tables,long,waiting,forward){
   const list=$('#list'),html=t=>typeof t==='function'?t():t;
   /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
   let seen=0;
   if(long&&list.getBoundingClientRect().top<0)for(const part of parts()){if(part.getBoundingClientRect().top>=innerHeight)break;seen+=$$('tr.poll',part).length}
-  const tail=historyError?RETRY:waiting?LOADING:'';
+  const missing=historyError?RETRY:waiting?LOADING:'',tail=forward?'':missing;   // said where the missing polls would go
+  if(forward)head=missing+head;
   stopDrawing();farMonths.disconnect();nearMonths.clear();shut.clear();farAll=[];
   /* the old table goes before the page's own styles change, or every one of its rows would be styled again on the way out */
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(tail?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
   }else{
     let first='',n=0,i=0;
     while(i<tables.length&&!tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
@@ -2584,6 +2597,7 @@ $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
 sortSelect.addEventListener('change',()=>{columnSort=null;respond()});
+$('#sort-dir').addEventListener('click',()=>{newest=!newest;columnSort=null;respond()});
 $('#vote-mode').addEventListener('click',e=>{
   consideration=!consideration;
   e.currentTarget.title=consideration?'Switch to voting intention':'Switch to voting consideration';

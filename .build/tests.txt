@@ -283,6 +283,7 @@ test-lean-poll-cells.mjs
 test-allpolls-history.mjs
 test-poll-history-loading.mjs
 test-poll-taps.mjs
+test-poll-sort-direction.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs
 
