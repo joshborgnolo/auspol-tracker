@@ -71,7 +71,7 @@ const waves = [
   wave("1949", "1949-06-15", 50, 48, 2, "26638908", "slightly in the lead, with 50 p.c compared with 48 p.c. for Libera! CP., and Others 2 p.c.", CHECKS.a50c48o2, { relation: "allocated" }),
   wave("1949", "1949-07-15", 48, 50, 2, "49677307", "result was 50 per cent, for the Liberal and Country parties, 48 per cent, for Labour, and two per cent, for others", { alp: 48, lnp: 50, oth: 2 }, { relation: "allocated", evidence: [q("On this reckoning the result was 50 per cent, for the Liberal and Country parties, 48 per cent, for Labour, and two per cent, for others.", { alp: 48, lnp: 50, oth: 2 }, { tokens: { oth: "two" } })] }),
   wave("1949", "1949-09-15", 48, 50, 2, "279517740", "Dividing them (either proportionately or by their 1946 party vote) the prospective Labor vote on December 10 is 48 per cent.", { alp: 48, lnp: 50, oth: 2 }, { relation: "allocated", evidence: [q("Gallup Poll Sept. ... 50 48 2 These three points", { alp: 48, lnp: 50, oth: 2 })] }),
-  wave("1949", "1949-12-03", 48, 50, 2, "230739836", "Dec. 2-4 50 48 2 How a 6 per cent swing' to Liberal-CP", CHECKS.a48c50o2, { relation: "allocated" }),
+  wave("1949", "1949-12-04", 48, 50, 2, "230739836", "Dec. 2-4 50 48 2 How a 6 per cent swing' to Liberal-CP", CHECKS.a48c50o2, { relation: "allocated" }),
   wave("1951", "1950-02-15", 44, 56, 0, "244313917", "Gallup Poll Feb. . . 56 . 44 —", CHECKS.a44c56o0, { relation: "allocated", evidence: [q("Gallup Poll Feb. . . 56 . 44 —", CHECKS.a44c56o0, { tokens: { oth: "—" } })] }),
   wave("1951", "1950-03-24", 46, 54, 0, "49742878", "A pi. 54 46 —", CHECKS.a46c54o0, { relation: "allocated", evidence: [
     q("GALLUP POLLS. Feb. 5G 44 — A pi. 54 46 —", CHECKS.a46c54o0, { tokens: { oth: "—" } }),

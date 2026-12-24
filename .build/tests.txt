@@ -67,6 +67,7 @@ test-undecided-gap.mjs
 test-decidedness-history.mjs
 test-vote-history-model.mjs
 test-early-gallup.mjs
+test-early-gallup-table-sources.mjs
 test-newspapers-group-tables.mjs
 test-archive-evidence.mjs
 test-publication-dates.mjs
