@@ -475,6 +475,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
   await page.select("#house", "Gallup");
   await settles(["Gallup (McNair Anderson)", "Gallup (Roy Morgan)"], "the Gallup entry holds both firms' rows, each naming its firm");
+  await page.waitForFunction(() => !document.querySelector("#list .shut"));
   assert(await page.$$eval("tr.poll .expand", (els) => els.every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().height < 24)), "a Gallup name fits its column on one line at 1280px");
   assert.match(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), /^Gallup \(1943–8\d\)$/, "Gallup's closed filter keeps its years and leaves both firms' names to the opened menu");
   await page.select("#house", "Roy Morgan");
