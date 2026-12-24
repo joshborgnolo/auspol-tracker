@@ -205,9 +205,9 @@ for (const [end, published] of Object.entries({
 const privatePoll = cyclePolls.find(row => row.date === "1998-11-15");
 assert(privatePoll, "the ProQuest citation matches its exact historical wave");
 assert.equal(privatePoll.published, "1998-11-21");
-assert.match(privatePoll.sourceNote, /^The Canberra Times, 1998-11-21 Native ProQuest PDF/, "the primary note cannot borrow the NewsBank companion's masthead or provider");
-assert(cyclePolls.find(row => row.date === "1998-11-29").sourceNote.startsWith("Australian Associated Press, 1998-12-01 Native NewsBank PDF"));
-assert(cyclePolls.find(row => row.date === "2000-07-30").sourceNote.startsWith("Australian Associated Press, 2000-07-31 Native NewsBank PDF"));
+assert.match(privatePoll.sourceNote, /^The Canberra Times, 1998-11-21 ProQuest record/, "the primary note cannot borrow the NewsBank companion's masthead or provider");
+assert(cyclePolls.find(row => row.date === "1998-11-29").sourceNote.startsWith("Australian Associated Press, 1998-12-01 NewsBank record"));
+assert(cyclePolls.find(row => row.date === "2000-07-30").sourceNote.startsWith("Australian Associated Press, 2000-07-31 NewsBank record"));
 const unresolvedPoll = cyclePolls.find(row => row.date === "1998-12-13");
 assert(unresolvedPoll && unresolvedPoll.published == null, "an unverified publication date stays absent");
 const weekendManifest = manifest.waves.find(row => row.fieldworkEnd.value === "1999-02-28");

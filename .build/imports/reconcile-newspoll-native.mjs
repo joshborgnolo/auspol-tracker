@@ -100,7 +100,7 @@ for (const row of records.filter(row => !row.existingReceipt && row.kind === "ne
 function sourceNote(row) {
   const parts = [`${row.sourcePublication}, ${row.published}`];
   if (!row.existingReceipt) parts.push(row.title);
-  parts.push(`Native ${row.kind === "proquest" ? "ProQuest" : "NewsBank"} PDF and record linked below.`);
+  parts.push(`${row.kind === "proquest" ? "ProQuest" : "NewsBank"} record linked below.`);
   if (row.fields.sample?.n) parts.push(`Printed sample: ${row.fields.sample.n.toLocaleString("en-AU")} respondents.`);
   if (row.fields.dateStart && row.fields.date) parts.push(`Printed fieldwork window: ${row.fields.dateStart}–${row.fields.date}.`);
   if (row.fields.dateStart && !row.fields.date) parts.push(`Recorded fieldwork start: ${row.fields.dateStart}. No fieldwork end printed in this document.`);

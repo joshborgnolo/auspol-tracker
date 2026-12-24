@@ -142,7 +142,7 @@ function fillRow(row, article, where) {
   setOnlyMissing(row, "published", article.published, where);
   setOnlyMissing(row, "dateStart", article.fields.dateStart, where);
   setOnlyMissing(row, "sample", n, where);
-  if (article.kind === "proquest" || !row.sourceNote || row.sourceNote.includes(". Printed fieldwork: ") || row.sourceNote.includes(" Native NewsBank PDF and record linked below.")) row.sourceNote = note;
+  if (article.kind === "proquest" || !row.sourceNote || row.sourceNote.includes(". Printed fieldwork: ") || row.sourceNote.includes(" NewsBank record linked below.")) row.sourceNote = note;
   if (n == null && note.includes("No whole-sample size stated in this document.")) row.sampleUnreported = true;
   else delete row.sampleUnreported;
 }
