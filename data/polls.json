@@ -25098,7 +25098,17 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1992-03-24",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
+        "sourceNote": "THE PRIME MINISTER IS INNOCENT, AND OUT OF JAIL, Sydney Morning Herald, The (Australia), 1992-03-24; a contemporary McNair report retained as a protected NewsBank PDF retained privately for verification; redistribution of that PDF is not permitted."
       },
       {
         "date": "1992-03-14",

@@ -193,7 +193,7 @@ const CYC_REPORT_LINKS = (() => {
           const retainer = p.source?.receipt && JSON.parse(fs.readFileSync(path.join(ROOT, p.source.receipt), "utf8"));
           const sourceId = `historical:${p.cycle}:${p.date}:${p.firm === "Spectrum Research" ? "Spectrum" : p.firm}`;
           const pdf = p.source?.pdf || retainer?.pdf;
-          add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? `https://auspoltracker.com/${pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
+          if (!p.source?.privateDocument) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? `https://auspoltracker.com/${pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
           const recordUrl = p.source?.sourceUrl || p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
           const recordLabel = p.source?.provider === "trove" ? "Trove article" : p.source?.provider === "newspapers.com" ? "Newspapers.com page" : "NewsBank record";
           if (recordUrl) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, recordUrl, recordLabel, p.source?.publisher);
