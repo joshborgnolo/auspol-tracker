@@ -1,29 +1,43 @@
 ---
 name: auspol-trove-vi-mining
-description: auspol-tracker — mining actual voting-intention AND leadership readings from the Trove OCR corpus into data/trove-primary-vote.csv (51 rows, 1943–1985) plus trove-leader-approval.csv (120 rows, long format with measure+base columns — Gallup-era party-leader-choice is OWN-VOTERS base, never conflate with all-elector job-rating) and trove-preferred-pm.csv (12 waves, incumbent-first share_pm, cross-wired where printed table led with the opponent). Empirical recipe after three extractor iterations: narrative single-figure rows are hopeless (~40% noise); month-headered TREND TABLES are the precision route and print whole multi-month series in one article. Era-vocab map, OCR traps (decided→dec, per ccnt, US/state bleed, approval cross-tabs), wave-stitching rules (same series reprinted across mastheads with month-label drift), date conventions, and the hand-verify-every-row bar. Companion to auspol-trove-archive (which owns the corpus pipeline).
+description: auspol-tracker — mining actual voting-intention AND leadership readings from the Trove OCR corpus into data/trove-primary-vote.csv (112 rows, 1943–1995) plus trove-leader-approval.csv (753 rows, long format with measure+base columns — Gallup-era party-leader-choice is OWN-VOTERS base, never conflate with all-elector job-rating) and trove-preferred-pm.csv (155 waves, incumbent-first share_pm, cross-wired where printed table led with the opponent). Empirical recipe after three extractor iterations: narrative single-figure rows are hopeless (~40% noise); month-headered TREND TABLES are the precision route and print whole multi-month series in one article. Era-vocab map, OCR traps (decided→dec, per ccnt, US/state bleed, approval cross-tabs), wave-stitching rules (same series reprinted across mastheads with month-label drift), date conventions, and the hand-verify-every-row bar. Companion to auspol-trove-archive (which owns the corpus pipeline).
 source: auto-skill
 extracted_at: '2026-09-04T05:32:58.000Z'
 ---
 
 # auspol-tracker: mining voting-intention readings from Trove OCR
 
-`data/trove-primary-vote.csv` (committed dd88814→rebased bebc1ce, 2026-09-04)
-holds 51 rows of verified Gallup-era primary-vote readings mined from the
-Trove newspaper corpus: APOP Gallup 1943–1955 (~35 monthly-ish waves),
-Morgan Gallup Mar-1971→Mar-1973 (10 rows incl. DLP), Morgan Gallup and one
-Spectrum row 1984–85. It FILLS the gap before `newspoll-primary-vote.csv`
-(1985-11-17) and complements `roymorgan-primary-vote.csv` (only election=1
-rows pre-1976 — zero poll waves there to duplicate).
+`data/trove-primary-vote.csv` (begun dd88814→rebased bebc1ce, 2026-09-04;
+counts refreshed 2026-12-24) holds 112 rows of verified Gallup-era primary-vote
+readings mined from the Trove newspaper corpus, spanning 1943-05-15 →
+1995-07-24: APOP Gallup 1943–1955, Morgan Gallup Mar-1971→Mar-1973 (10 rows incl.
+DLP), later Morgan Gallup and Spectrum readings, and the occasional 1956–68
+Trove row. It FILLS the gap before `newspoll-primary-vote.csv` (1985-11-17)
+and complements `roymorgan-primary-vote.csv` (only election=1 rows pre-1976
+— zero poll waves there to duplicate).
 
 ## Corpus facts that bite (from auspol-trove-archive)
 
-- `data/trove-poll-articles.csv` (7,868 metadata rows) ∩
-  `.matilda/trove-harvest/text/<id>.txt` — ALL 6,914 pre-1985-11-17 texts are
-  ON DISK. `data/trove-text.jsonl` holds only 3,167 of them (8MB commit-cap
-  sample): never census from the jsonl, it silently skips 60% of texts.
+- `data/trove-poll-articles.csv` ∩
+  `.matilda/trove-harvest/text/<id>.txt` (where harvested locally);
+  `data/trove-text.jsonl` is an 8MB commit-cap SAMPLE, not a complete corpus.
+  Never census coverage from either the JSONL or the absence of local OCR files.
 - Pre-1985 volume: figure-dense articles cluster 1946–54 APOP Gallup across
   many mastheads (75–147/yr), then a thin gap 1956–68 (Trove copyright cliff),
-  then the Canberra Times Morgan Gallup seam from ~1971.
+  then the Canberra Times Morgan Gallup seam from ~1971. The current metadata
+  index has 509 poll articles across 1956–68 (mean 39.2/yr), 23 in 1957
+  (minimum), and only THREE usable vote readings; it has ZERO 1956–68
+  leadership-approval or preferred-PM readings.
+- Those three articles are **not** a complete census of Gallup voting in that
+  period. The site's 57 1956–68 voting-intention rows come predominantly from
+  Morgan's own later series and Sun-Herald reports outside the Trove newspaper
+  corpus. All 57 now link their exact attainable source/Morgan-series PDF under
+  `downloads/APOP gallup articles`, with contemporary-source and figure/date
+  conflicts explicitly noted rather than filled.
+- Counts refreshed 2026-12-24: trove-leader-approval.csv spans 1941-09-15 →
+  1995-03-13 (753 rows); trove-preferred-pm.csv spans 1953-05-03 → 2003-07-11
+  (155 waves). Gallup-labelled rows extend through Nov 1995. These are CURRENT
+  CSV coverage counts, not a claim of exhaustive historical discovery.
 
 ## Extraction recipe (empirical — trust the tables, distrust the sentences)
 
@@ -91,11 +105,11 @@ other,undecided,mode) + appended `dlp,pollster,date_basis,note,article_id,url`.
   trove-poll-articles.csv says 'Gallup' or 'Morgan' inconsistently, both
   mean the Morgan-directed Gallup series).
 
-## Leadership mining (second file pair, committed 73780ff, 2026-09-04)
+## Leadership mining (second file pair, begun 73780ff, 2026-09-04)
 
 The same corpus yields leadership readings: `data/trove-leader-approval.csv`
-(120 rows, 1942–1985) and `data/trove-preferred-pm.csv` (12 waves), generated
-by `.matilda/probe/trove-leadership-gen.py` from a hand-QA'd block dump
+(753 rows, 1941–1995) and `data/trove-preferred-pm.csv` (155 waves), begun
+from `.matilda/probe/trove-leadership-gen.py` from a hand-QA'd block dump
 (`.matilda/probe/trove-approval-qa.txt`, produced by `trove-approval-dump.py`
 — keyword-window dump over the on-disk OCR texts: approval/rating/"done a
 good job"/"first choice" + leader names, ~126 blocks). Targeted census was
@@ -135,7 +149,12 @@ silently resolved (1947 wave 'October' per Nov-1954 retrospective vs
   ONLY it; sibling sessions leave extract-*/template.html/assets dirty and
   `git commit` of a pre-staged index will sweep them (see
   shared-repo-session-race / git-prestaged-commit-sweep).
-- Growth path for MORE rows: 1956–68 gap is a corpus gap, not extraction
-  failure. Likely yield remains: 1976–1983 Canberra Times Morgan Gallup
-  seam (only spot-checked 1980/1982 hits so far — the 1982-06 hit was UK
-  Gallup, trap!), and Senate-vs-hoR interleaved waves (skip Senate-only).
+- Growth path for MORE rows: 1956–68 remains a corpus-access gap, not an
+  absence of polling. Morgan's own `roymorgan.com.au/polls/trend/vote60_72.html`
+  retrospective and Sun-Herald editions outside Trove supply most of the site's
+  57 rows; the Australian Data Archive's survey catalogue (off until 4 Jan 2027
+  at time of refresh) is an upper-bound lead (~85 surveys), not proof each survey
+  contains a national VI wave. Likely yield ALSO remains: 1976–1983 Canberra
+  Times Morgan Gallup seam (only spot-checked 1980/1982 hits so far — the
+  1982-06 hit was UK Gallup, trap!), and Senate-vs-House interleaved waves
+  like 1967's separate campaign polls (skip Senate-only).

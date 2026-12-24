@@ -6,6 +6,7 @@ import { applyHistoricalPublicationDates } from "../historical-publication-dates
 import { earlyGallupTableSource, migrateGallupPdfUrl } from "../early-gallup-table-sources.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
+import { gapGallupSource } from "../gap-gallup-sources.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
 import { ROOT, D, JUR, OUT_DIR, ELECTIONS, cyclePolls, cycleAppr, metricOf, mx, dx, ymOf, r1, r2, fillSeries } from "./polls.mjs";
@@ -440,7 +441,7 @@ for (const c of CYC_META) {
     const b = CYC_BASES[c.src + "|" + p.firm];
     const firm = cycFirmLabel(p.firm);
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
-    const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
+    const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || gapGallupSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
     const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || []), ...(earlyGallup?.sources || [])].map((s) => [s.url, s])).values()];
     const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
