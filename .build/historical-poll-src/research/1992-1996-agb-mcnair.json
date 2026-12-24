@@ -1,6 +1,74 @@
 {
   "candidates": [
     {
+      "cycle": "1993",
+      "date": "1992-05-06",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "132380600",
+        "provider": "trove",
+        "kind": "trove-text-rendition",
+        "title": "Govt and Opposition 'run neck and neck'",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.receipt.json",
+        "pdf": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf",
+        "sourceUrl": "https://trove.nla.gov.au/newspaper/article/132380600",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-01-16",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "126973231",
+        "provider": "trove",
+        "kind": "trove-text-rendition",
+        "title": "ALP stretches lead and people choose Keating",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.receipt.json",
+        "pdf": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf",
+        "sourceUrl": "https://trove.nla.gov.au/newspaper/article/126973231",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-02-27",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "127199003",
+        "provider": "trove",
+        "kind": "trove-text-rendition",
+        "title": "Full employment and no spending commitments in Liberal launch Hewson takes up GST fight",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.receipt.json",
+        "pdf": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf",
+        "sourceUrl": "https://trove.nla.gov.au/newspaper/article/127199003",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1996",
+      "date": "1993-04-05",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "126982731",
+        "provider": "trove",
+        "kind": "trove-text-rendition",
+        "title": "Labor keeps top spot in the polls",
+        "publisher": "The Canberra Times",
+        "receipt": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-04-17_doc-126982731.receipt.json",
+        "pdf": "data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-04-17_doc-126982731.pdf",
+        "sourceUrl": "https://trove.nla.gov.au/newspaper/article/126982731",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
       "cycle": "1996",
       "date": "1994-06-08",
       "firm": "AGB McNair",

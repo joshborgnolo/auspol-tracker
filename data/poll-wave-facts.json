@@ -603,6 +603,30 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "published",
+      "value": "1992-05-20"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-05-06",
+      "field": "sample",
+      "value": 1264
+    },
+    {
+      "house": "AGB McNair",
       "end": "1992-07-15",
       "field": "sample",
       "value": 2029
@@ -627,9 +651,45 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-01-16",
+      "field": "published",
+      "value": "1993-02-01"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1993-01-23",
       "field": "sample",
       "value": 2078
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-02-27",
+      "field": "published",
+      "value": "1993-03-02"
     },
     {
       "house": "AGB McNair",
@@ -640,8 +700,26 @@
     {
       "house": "AGB McNair",
       "end": "1993-04-05",
+      "field": "client",
+      "value": "The Canberra Times"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/126982731"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
+      "field": "mode",
+      "value": "Face-to-face"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-04-05",
+      "field": "published",
+      "value": "1993-04-17"
     },
     {
       "house": "AGB McNair",
@@ -748,6 +826,12 @@
     {
       "house": "AGB McNair",
       "end": "1994-06-08",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-06-08",
       "field": "method_url",
       "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf"
     },
@@ -792,6 +876,12 @@
       "end": "1995-03-11",
       "field": "start",
       "value": "1995-03-10"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
     },
     {
       "house": "AGB McNair",
@@ -1024,6 +1114,12 @@
     {
       "house": "AGB McNair",
       "end": "1996-02-02",
+      "field": "client",
+      "value": "The Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
       "field": "method_url",
       "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf"
     },
@@ -1036,6 +1132,12 @@
     {
       "house": "AGB McNair",
       "end": "1996-02-09",
+      "field": "client",
+      "value": "The Sydney Morning Herald"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
       "field": "method_url",
       "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf"
     },
@@ -1044,6 +1146,12 @@
       "end": "1996-02-09",
       "field": "published",
       "value": "1996-02-12"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "client",
+      "value": "Sydney Morning Herald, The (Australia)"
     },
     {
       "house": "AGB McNair",

@@ -70,9 +70,9 @@ function newsBankSource(relative, date) {
     text: readable(text),
   };
 }
-function primaryVoteProof(text, row, date) {
+function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
   const sentences = text.split(/(?<=[.!?])\s+/).map(readable).filter(Boolean);
-  const anchor = sentences.findIndex(sentence => sentence.includes(QUOTES[date]));
+  const anchor = sentences.findIndex(sentence => sentence.includes(proofAnchor));
   assert(anchor >= 0, `${date}: missing retained proof paragraph or table sentence`);
   const sentence = date === "1996-02-29" ? sentences.slice(Math.max(0, anchor - 1), anchor + 1).join(" ") : sentences[anchor];
   for (const [party, value] of [["ALP|Labor|Keating", row.alp], ["Coalition|Liberal and National", row.lnp]]) {
@@ -112,6 +112,44 @@ function newspaperSource(table, row) {
     text: `Herald-AGB McNair poll; ${table.fieldwork}; ${table.published}; original newspapers.com image scan retained at ${pdf}`,
   };
 }
+const TROVE_RECORDS = [
+  { id: "132380600", date: "1992-05-06", published: "1992-05-20", sample: 1264, anchor: "The AGB poll published in the Bulletin magazine" },
+  { id: "126973231", date: "1993-01-16", published: "1993-02-01", sample: null, anchor: "The poll, conducted nationally over the last three weekends in January" },
+  { id: "126982731", date: "1993-04-05", published: "1993-04-17", sample: 2078, start: "1993-03-26", method: "Face-to-face", anchor: "Support for the ALP decreased by one point" },
+  { id: "127199003", date: "1993-02-27", published: "1993-03-02", sample: null, anchor: "The Bulletin's AGB-McNair poll shows Labor" },
+];
+function troveSource(record) {
+  const pdf = `data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_${record.published}_doc-${record.id}.pdf`;
+  const receiptPath = pdf.replace(/\.pdf$/, ".receipt.json");
+  const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptPath), "utf8"));
+  assert.equal(receipt.kind, "trove-text-rendition");
+  assert.equal(receipt.docref, `nla.news-article${record.id}`);
+  assert.equal(receipt.published, record.published);
+  assert.equal(receipt.pdf, pdf);
+  assert.equal(sha(path.join(ROOT, pdf)), receipt.pdfSha256);
+  const html = path.join(ROOT, receipt.html);
+  assert.equal(sha(html), receipt.captureSha256);
+  assert(/AGB(?:[- ]McNair|[- ]McNairpolI| poll)/i.test(receipt.bodyHtml), `${record.date}: article identity is retained`);
+  const text = readable(receipt.bodyHtml);
+  if (record.sample) assert(new RegExp(`(?:survey of|with) ${record.sample} electors`, "i").test(text), `${record.date}: sample size comes from the printed report`);
+  if (record.method) assert(/face-to-facc/i.test(text), `${record.date}: the method is actually printed`);
+  if (record.start) assert(record.start === "1993-03-26" && /March 26 to 28/.test(text), `${record.date}: preserve the explicit printed date range`);
+  return {
+    mode: "trove",
+    id: record.id,
+    title: receipt.title,
+    publisher: receipt.publisher,
+    published: receipt.published,
+    pdf,
+    receipt: receiptPath,
+    sourceUrl: receipt.docUrl,
+    text,
+    sample: record.sample,
+    start: record.start,
+    method: record.method,
+    anchor: record.anchor,
+  };
+}
 
 export function admitMcnair() {
   const D = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
@@ -125,24 +163,27 @@ export function admitMcnair() {
     assert(table, `${id}: missing retained print-table source`);
     docs.set({ "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id], newspaperSource(table, { ...Object.values(D.cyclePolls).flat().find(row => row.firm === FIRM && row.date === { "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id]) }));
   }
+  for (const record of TROVE_RECORDS) docs.set(record.date, troveSource(record));
   for (const [date, doc] of [...docs].sort(([a], [b]) => a.localeCompare(b))) {
     const cycle = Object.entries(D.cyclePolls).find(([, rows]) => rows.some(row => row.firm === FIRM && row.date === date))?.[0];
     const rows = D.cyclePolls[cycle]?.filter(row => row.firm === FIRM && row.date === date) || [];
     const fact = (field) => F.waves.find(row => row.house === FIRM && row.end === date && row.field === field)?.value;
     if (rows.length !== 1) throw new Error(`${date}: exactly one ${FIRM} wave is required`);
     if (fact("published") && fact("published") !== doc.published) { held.push(`${date}: preserved ${fact("published")}, not ${doc.published} from ${doc.id}`); continue; }
-    if (doc.mode === "newsbank") primaryVoteProof(doc.text, rows[0], date);
-    for (const field of ["alp", "lnp", "grn", "onp", "tpp_alp", "tpp_lnp", "dateStart", "sample"]) assert.equal(rows[0][field], rows[0][field], `${date}: canonical ${field} must remain unchanged`);
+    if (["newsbank", "trove"].includes(doc.mode)) primaryVoteProof(doc.text, rows[0], date, doc.anchor);
     changes.push({ date, cycle, published: doc.published, mode: doc.mode, id: doc.id });
     if (!rows[0].published) rows[0].published = doc.published;
+    if (doc.start && !rows[0].dateStart) rows[0].dateStart = doc.start;
+    if (doc.sample && rows[0].sample == null) rows[0].sample = doc.sample;
     const links = new Map();
     const add = (url, label) => { if (url) links.set(url, { label, url, publisher: doc.publisher }); };
-    add(doc.sourceUrl, doc.mode === "newsbank" ? "NewsBank record" : "Newspapers.com page");
+    add(doc.sourceUrl, doc.mode === "newsbank" ? "NewsBank record" : doc.mode === "trove" ? "Trove article" : "Newspapers.com page");
     add(`https://auspoltracker.com/${doc.pdf}`, "Self-hosted article PDF");
     rows[0].sources = [...(rows[0].sources || []).filter(source => !/newsBank record|Self-hosted article PDF/.test(source.label))];
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
-    const sourceNote = `${doc.title}, ${doc.publisher}, ${doc.published}; ${doc.mode === "newsbank" ? "a contemporary McNair report retained as a NewsBank full-text document" : "a contemporary McNair table retained as a Newspapers.com image scan"}.`;
+    const retainedType = doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
+    const sourceNote = `${doc.title}, ${doc.publisher}, ${doc.published}; a contemporary McNair report retained as ${retainedType}.`;
     if (!rows[0].sourceNote) rows[0].sourceNote = sourceNote;
     else if (!rows[0].sourceNote.includes(doc.title)) rows[0].sourceNote += ` ${sourceNote}`;
     const factEntry = (field, value) => {
@@ -152,10 +193,14 @@ export function admitMcnair() {
       else F.waves.push({ house: FIRM, end: date, field, value });
     };
     factEntry("published", doc.published);
+    if (doc.start) factEntry("start", doc.start);
+    if (doc.sample) factEntry("sample", doc.sample);
+    if (doc.method) factEntry("mode", doc.method);
+    if (!fact("client")) factEntry("client", doc.publisher);
     if (!fact("method_url")) factEntry("method_url", `https://auspoltracker.com/${doc.pdf}`);
     ledger.candidates.push({
       cycle, date, firm: FIRM,
-      source: { articleId: doc.id, provider: doc.mode === "newsbank" ? "newsbank" : "newspapers.com", kind: doc.mode === "newsbank" ? "newsbank-text-rendition" : "newspapers-image-scan", title: doc.title, publisher: doc.publisher, receipt: doc.receipt, pdf: doc.pdf, sourceUrl: doc.sourceUrl, newsBankUrl: doc.mode === "newsbank" ? doc.sourceUrl : null, pdfLabel: "Self-hosted article PDF" },
+      source: { articleId: doc.id, provider: doc.mode === "newsbank" ? "newsbank" : doc.mode === "trove" ? "trove" : "newspapers.com", kind: doc.mode === "newsbank" ? "newsbank-text-rendition" : doc.mode === "trove" ? "trove-text-rendition" : "newspapers-image-scan", title: doc.title, publisher: doc.publisher, receipt: doc.receipt, pdf: doc.pdf, sourceUrl: doc.sourceUrl, newsBankUrl: doc.mode === "newsbank" ? doc.sourceUrl : null, pdfLabel: "Self-hosted article PDF" },
     });
   }
   F.waves.sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field));

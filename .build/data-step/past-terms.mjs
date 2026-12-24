@@ -191,7 +191,7 @@ const CYC_REPORT_LINKS = (() => {
           const pdf = p.source?.pdf || retainer?.pdf;
           add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? `https://auspoltracker.com/${pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
           const recordUrl = p.source?.sourceUrl || p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
-          const recordLabel = p.source?.provider === "newspapers.com" ? "Newspapers.com page" : "NewsBank record";
+          const recordLabel = p.source?.provider === "trove" ? "Trove article" : p.source?.provider === "newspapers.com" ? "Newspapers.com page" : "NewsBank record";
           if (recordUrl) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, recordUrl, recordLabel, p.source?.publisher);
           const proquest = p.source?.proquestUrl || retainer?.proquestUrl;
           if (proquest) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, proquest, "ProQuest record", p.source?.publisher);

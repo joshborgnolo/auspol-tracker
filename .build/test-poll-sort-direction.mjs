@@ -131,6 +131,8 @@ try {
       assert.equal(await page.$('#list th[aria-sort="descending"]'), null);
       assert.equal((await face()).text, "newest first ↓");
       await turn(page); await whole(page);
+      await page.bringToFront();
+      // Native typing follows the active tab when probes open several pages at once.
       await page.type("#q", "zzzz");
       await page.waitForFunction(() => document.querySelector("#list").textContent.includes("No matches"));
       assert.equal((await read(page)).filter((x) => x.said).length, 1);

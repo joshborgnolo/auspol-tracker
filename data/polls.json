@@ -25323,7 +25323,23 @@
         "onp": null,
         "oth": 20,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1992-05-20",
+        "sample": 1264,
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/132380600",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/132380600",
+        "sourceNote": "Govt and Opposition 'run neck and neck', The Canberra Times, 1992-05-20; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1992-05-09",
@@ -26069,7 +26085,22 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1993-02-01",
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/126973231",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/126973231",
+        "sourceNote": "ALP stretches lead and people choose Keating, The Canberra Times, 1993-02-01; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-01-18",
@@ -26259,7 +26290,22 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "published": "1993-03-02",
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/127199003",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/127199003",
+        "sourceNote": "Full employment and no spending commitments in Liberal launch Hewson takes up GST fight, The Canberra Times, 1993-03-02; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-02-27",
@@ -26494,7 +26540,24 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "published": "1993-04-17",
+        "dateStart": "1993-03-26",
+        "sample": 2078,
+        "sources": [
+          {
+            "label": "Trove article",
+            "url": "https://trove.nla.gov.au/newspaper/article/126982731",
+            "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-04-17_doc-126982731.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ],
+        "releaseUrl": "https://trove.nla.gov.au/newspaper/article/126982731",
+        "sourceNote": "Labor keeps top spot in the polls, The Canberra Times, 1993-04-17; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
       },
       {
         "date": "1993-04-10",
