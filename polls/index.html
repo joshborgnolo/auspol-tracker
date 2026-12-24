@@ -389,7 +389,7 @@ body:is([data-f=primary],[data-f=seats]) .headings,body[data-f=demographics] .he
 body:is([data-f=primary],[data-f=seats]) .headings th{display:none}
 body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
 /* Demographics' heads are the party codes already, so the code that stands in for a long name is left out there */
-body:not([data-f=demographics]) .measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span{display:none}
+body:not([data-f=demographics]) .measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span:not(.sort-arr){display:none}
 :is(.poll,.ref-row)>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}

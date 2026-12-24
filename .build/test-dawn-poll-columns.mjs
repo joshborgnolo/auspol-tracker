@@ -138,6 +138,22 @@ try {
     console.log(`PASS: ${facet} — All elections month table groups keep only the parties with readings`);
   }
 
+  /* on a phone the column a tap sorted by carries its arrow, beside a code that still reads once */
+  await page.setViewport({ width: 390, height: 900 });
+  for (const facet of ["primary", "seats", "demographics"]) {
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
+    for (const [aria, arrow] of [["descending", "▾"], ["ascending", "▴"]]) {
+      await page.$eval("#list table:not(.ref-ledger) .measure-head button", (e) => e.click());
+      await page.waitForSelector(`#list .measure-head[aria-sort="${aria}"]`);
+      const heads = await page.$$eval("#list table:not(.ref-ledger) .headings .measure-head", (ths) => ths.filter((th) => th.getBoundingClientRect().width).map((th) => th.innerText.replace(/\s+/g, "")));
+      assert.equal(heads[0], "L/NP" + arrow, `390px ${facet}: the sorted column shows its arrow`);
+      assert.ok(heads.slice(1).every((text) => !/[▾▴]/.test(text)), `390px ${facet}: no other column shows one`);
+    }
+  }
+  await page.setViewport({ width: 1280, height: 900 });
+  console.log("PASS: phones show which column Primary, Seats and Demographics are sorted by");
+
   /* November 2025 RedBridge, in the all-terms view: the whole-cycle roster
      names DEM and DLP, but this poll's printed demographic table does not. */
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "domcontentloaded" });
