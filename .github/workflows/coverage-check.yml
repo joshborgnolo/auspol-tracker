@@ -272,7 +272,12 @@ jobs:
           node .build/test-oecd-trust.mjs
           FILES=(data/life-satisfaction.json data/trust-government.json data/anupoll-direction.json .build/anupoll-trust-src .build/anupoll-direction-src "${SITE_FILES[@]}")
           refresh_site
-          push_main "Update life satisfaction, trust and national direction from official surveys" "${FILES[@]}"
+          git add "${FILES[@]}"
+          # push_main pushes commits, so this step has to make one: without it a
+          # quiet main took nothing and stayed green, and a moved one went red
+          # (20-23 Dec 2026)
+          git commit -m "Update life satisfaction, trust and national direction from official surveys"
+          push_main "Update life satisfaction, trust and national direction from official surveys" "${FILES[@]}" || exit 1
       - name: Report a life-satisfaction reader guard
         if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0' || steps.anu-trust.outputs.code != '0' || steps.anu-direction.outputs.code != '0' || steps.oecd-trust.outputs.code != '0'
         env:

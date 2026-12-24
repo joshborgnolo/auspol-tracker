@@ -290,6 +290,21 @@ const close = (server, ...dirs) => server.close(() => dirs.forEach((d) => rmSync
   rmSync(root, { recursive: true, force: true });
 }
 
+/* --- an asset answered 503: asked again, and missing only if it stays so -- */
+for (const [name, bad, code] of [["503 once", 1, 0], ["503 every time", Infinity, 2]]) {
+  let hits = 0;
+  const router = wholeSite();
+  const { server, url } = await serve((path, req) => {
+    if (path !== "assets/site-shell.css") return router(path, req);
+    return ++hits <= bad ? [503, "busy"] : router(path, req);
+  });
+  const root = rootWith();
+  const r = await run(url, root);
+  ok(`asset ${name}: exit ${code}`, r.code === code && hits === (code ? 3 : 2), `hits=${hits} code=${r.code}\n${r.stdout}`);
+  ok(`asset ${name}: failed[] agrees`, JSON.stringify(r.status?.assets?.failed) === (code ? '["assets/site-shell.css"]' : "[]"), JSON.stringify(r.status));
+  close(server, root);
+}
+
 /* --- grace flip: Pages finishes mid-check => retry then pass ------------ */
 {
   let hits = 0;

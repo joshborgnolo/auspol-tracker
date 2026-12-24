@@ -109,6 +109,7 @@ const UNREACHABLE_CLASS = EVENT === "schedule" ? 2 : 1;
 const FIXED_SLEEP = Number(process.env.SITE_CHECK_SLEEP_MS) || 0;
 const BACKOFF = [15_000, 20_000, 30_000, 45_000, 60_000];
 const FETCH_TIMEOUT_MS = 30_000;
+const ASSET_ROUNDS = 3; // times an asset the server doesn't answer for is asked for
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
@@ -314,20 +315,35 @@ async function main() {
       }
     }
   }
-  const assetList = [...assets].sort();
-  for (const a of assetList) {
-    assetsChecked++;
-    try {
-      const got = await fetchBuf(a);
-      if (got.status === 200 && got.buf.length > 0) {
-        console.log(`site-check: asset ok  ${a} (${got.buf.length} bytes)`);
+  assetsChecked = assets.size;
+  /* A 5xx or a dropped connection is the server failing to answer, not a file
+     that isn't there: Pages gave one asset in fifty a 503 just after a deploy
+     (18, 20 and twice on 21 Dec 2026), and each read as "missing". Ask again before
+     saying so. A 404 or an empty file is an answer, and fails at once. */
+  let ask = [...assets].sort();
+  for (let round = 1; ask.length; round++) {
+    const again = [];
+    for (const a of ask) {
+      let why, unanswered = true;
+      try {
+        const got = await fetchBuf(a);
+        if (got.status === 200 && got.buf.length > 0) {
+          console.log(`site-check: asset ok  ${a} (${got.buf.length} bytes)`);
+          continue;
+        }
+        why = `http ${got.status}${got.buf.length ? "" : ", empty"}`;
+        unanswered = got.status >= 500;
+      } catch (e) { why = e.message; }
+      if (unanswered && round < ASSET_ROUNDS) {
+        console.log(`site-check: asset unanswered ${a} (${why}) — asking again`);
+        again.push(a);
         continue;
       }
-      console.log(`site-check: asset MISSING ${a} (http ${got.status}${got.buf.length ? "" : ", empty"})`);
-    } catch (e) {
-      console.log(`site-check: asset MISSING ${a} (${e.message})`);
+      console.log(`site-check: asset MISSING ${a} (${why})`);
+      assetsFailed.push(a);
     }
-    assetsFailed.push(a);
+    ask = again;
+    if (ask.length) await sleep(FIXED_SLEEP || BACKOFF[round - 1]);
   }
   if (assetsFailed.length) {
     emit(2, { reason: "referenced asset(s) missing" });

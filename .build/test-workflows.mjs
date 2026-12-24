@@ -18,6 +18,10 @@
       tuner when it lands a wave (news24-update was missing until
       2026-09-25, so its block only moved weekly), unless the caller
       declares `# schedule-tune: weekly only`.
+   5. a step that calls push_main commits first: push_main pushes commits, and
+      coverage-check's step staged its files and never committed them, so a new
+      official reading was dropped on a green run or, when main had moved,
+      failed the run (20-23 Dec 2026).
    Run: node .build/test-workflows.mjs */
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -97,6 +101,19 @@ assert.ok(lifeJob.includes("contents: write") && lifeJob.includes("issues: write
 assert.ok(lifeJob.includes("Report a life-satisfaction reader guard") && lifeJob.includes("set +e")
   && lifeJob.includes("steps.abs-life.outputs.code != '0'") && lifeJob.includes("steps.anu-life.outputs.code != '0'"), "either reader's parse failure gets a report, never a publish");
 assert.ok(lifeJob.includes("steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0'"), "only a new, valid reading can publish");
+
+// ---- 5: commit before push_main ----------------------------------------------------
+let pushSteps = 0;
+for (const f of files)
+  for (const step of text[f].split(/\n(?=\s+- (?:name|uses|run|id):)/)) {
+    const code = step.replace(/^\s*#.*$/gm, "");
+    const push = code.search(/\bpush_main "/);
+    if (push < 0) continue;
+    pushSteps++;
+    const commit = code.search(/\bgit commit /);
+    assert.ok(commit >= 0 && commit < push, `${f}: a step calls push_main without a git commit before it, so nothing new is pushed`);
+  }
+assert.ok(pushSteps >= 5, `the steps that call push_main were found (${pushSteps})`);
 
 // ---- 4: the trigger lists ------------------------------------------------------------
 const names = new Set(files.map((f) => nameOf(text[f])));

@@ -113,6 +113,20 @@ const STRAGGLER_MARGIN_DAYS = 40;
 // 18–25 days every Christmas (2019–2025 dump: worst routine gap 25d), so the
 // alarm sits past that: four weeks silent is a genuinely stuck series.
 const STALE_DAYS = { consumer: 28, business: 45, westpacConsumer: 45, nabBusiness: 45, demosauConsumer: 45 };
+// A series with one reading has no rhythm to be late against. DemosAU's index
+// came out once, on 2 Nov 2026, and its release gives no schedule; held to 45
+// days it failed every crosstabs run from 17 Dec. Until a second reading lands
+// it gets the length of a quarterly series' first gap, with a week over.
+const FIRST_GAP_DAYS = 100;
+/* late: which series have gone too long without a release. unread: series whose
+   newest release was found but couldn't be read; those are late at once. */
+const staleSeries = (rowsByKey, now, unread = []) => Object.keys(rowsByKey).filter((k) => {
+  const rows = rowsByKey[k];
+  if (!rows.length) return false;
+  if (unread.includes(k)) return true;
+  const limit = STALE_DAYS[k] ?? 45;
+  return (now - Date.parse(rows.at(-1).date + "T00:00:00Z")) / 864e5 > (rows.length === 1 ? Math.max(limit, FIRST_GAP_DAYS) : limit);
+});
 
 const UP = "(?:up|upward|rises[^a-z]|rose|lift(?:ed|s)?|jump(?:ed|s)?|increas(?:ed|es|ing)|improv(?:ed|es|ing)|rebound(?:ed|s)?|recover(?:ed|s|ing)?|bounc(?:e[sd]|ing)|climb(?:ed|s)?|strengthen(?:ed|s)?|gained|gains|consolidat(?:e[sd]?|ing)|revers(?:e[sd]?|ing))";
 const DN = "(?:down|drop(?:ped|s)?|fell|fall(?:en|s|ing)?|slip(?:ped|s|ping)?|declin(?:ed|es|ing)?|decreas(?:ed|es)|plung(?:ed|es|ing)?|plummet(?:ed|s|ing)?|tumbl(?:ed|es|ing)|los(?:t|es|ing)|sinks?|sank|eas(?:e|ed|es|ing)|slumps?|slumped|falters?|dives?|losing|hits\\s+a\\s+new\\s+record\\s+low)";
@@ -956,8 +970,16 @@ async function daJson(url) {
   return JSON.parse(text);
 }
 
+/* national releases newer than the last one on file that didn't read */
+const daUnread = [];
 async function demosauConfidenceRows() {
   const out = [];
+  const filed = prev?.demosauConsumer?.rows?.at(-1)?.date ?? "";
+  const skip = (c, post, why) => {
+    const date = sydneyDayCsi(post.date_gmt || post.date);
+    if (date > filed) daUnread.push(c.id);
+    console.log(`${date > filed ? "warning " : ""}demosauConsumer ${c.id} (${date}): ${why}`);
+  };
   const search = await daJson(DA_CSI_SEARCH);
   const cand = search.filter((x) => DA_CSI_TITLE.test(x.title || "") && !DA_CSI_STATE.test(x.title || "")).slice(0, 6);
   for (const c of cand) {
@@ -969,16 +991,16 @@ async function demosauConfidenceRows() {
       html = (await daFetchBuffer(link[0])).toString("utf8");
     } catch { continue; }
     const d = csiParseBlock(html);
-    if (!d) { console.log(`demosauConsumer ${c.id}: the data page's block didn't read — skipped`); continue; }
+    if (!d) { skip(c, post, "the data page's block didn't read — skipped"); continue; }
     const meta = Array.isArray(d.index_meta) && d.index_meta[0];
     const sv = Array.isArray(d.survey) && d.survey[0];
     const tot = Array.isArray(d.index) && d.index.find((r) => r.group === "total");
-    if (!meta || !sv || !tot || !Number.isFinite(tot.index)) continue;
+    if (!meta || !sv || !tot || !Number.isFinite(tot.index)) { skip(c, post, "the data page has no national index — skipped"); continue; }
     if (DA_CSI_STATE.test(String(meta.index_name || "") + " " + String(meta.workbook_name || ""))) continue;
     const v = Math.round(tot.index * 10) / 10;
-    if (!(v >= 5 && v <= 95)) { console.log(`demosauConsumer ${c.id}: index ${v} out of band — skipped`); continue; }
+    if (!(v >= 5 && v <= 95)) { skip(c, post, `index ${v} out of band — skipped`); continue; }
     const prose = (post.content?.rendered || "").replace(/<[^>]+>/g, " ");
-    if (!prose.includes(parseFloat(v.toFixed(1)).toString())) { console.log(`demosauConsumer ${c.id}: page prints ${v} but the post never says it — two-witness disagreement, dropped`); continue; }
+    if (!prose.includes(parseFloat(v.toFixed(1)).toString())) { skip(c, post, `page prints ${v} but the post never says it — two-witness disagreement, dropped`); continue; }
     const fs = String(sv.start || "").slice(0, 10), fe = String(sv.end || "").slice(0, 10);
     out.push({
       date: sydneyDayCsi(post.date_gmt || post.date), v, chg: null, url: link[0], slug: post.slug,
@@ -1076,7 +1098,7 @@ async function rowsFor(name) {
 
 // -------------------------------------------------------------------- main
 export { parseText, SERIES, dmyToIso, parseWMDesc, parseNabPdf, nabMeasure, safeName, htmlToText,
-         resolveWinYear, parseRmConsumerPdf, parseRmBusinessPost, parseWestpacPdf, parseNabFw, surveyMonthOf, daJson };
+         resolveWinYear, parseRmConsumerPdf, parseRmBusinessPost, parseWestpacPdf, parseNabFw, surveyMonthOf, daJson, staleSeries };
 if (!process.env.CONFIDENCE_LIB) {
 /* One publisher refusing a fetch (Westpac IQ answered the CI runner HTTP 403
    on 24 Nov, 25 Nov and 1 Dec 2026) must not hold back the other four: that
@@ -1119,11 +1141,7 @@ const prevByKey = new Map(KEYS.flatMap((k) => (((prev || {})[k] || {}).rows || [
 const added = {};
 for (const k of KEYS) added[k] = doc[k].rows.filter((x) => !prevByKey.has(k + "|" + x.date)).map((x) => x.date);
 if (changed && !CHECK) writeAtomic(OUT, next);
-const daysAgo = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;
-const stale = KEYS.filter((k) => {
-  const rows = doc[k].rows;
-  return rows.length && daysAgo(rows[rows.length - 1].date) > (STALE_DAYS[k] ?? 45);
-});
+const stale = staleSeries(Object.fromEntries(KEYS.map((k) => [k, doc[k].rows])), Date.now(), daUnread.length ? ["demosauConsumer"] : []);
 console.log("CONFIDENCE_STATUS " + JSON.stringify({
   changed, added,
   rows: Object.fromEntries(KEYS.map((k) => [k, doc[k].rows.length])),

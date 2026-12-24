@@ -6,7 +6,7 @@
    ({ date, announced }). Setting it is a manual edit, made once a term, so a
    wrong automatic flip can never put a false date on the masthead. This check
    is the reminder: the AEC adds each federal election to its list,
-   https://www.aec.gov.au/Elections/federal_elections/, as
+   https://www.aec.gov.au/elections/federal_elections/, as
    "2028 federal election – Saturday 20 May 2028", once it is called.
 
    Exit 0  nothing to do: no election newer than the last one held is listed and
@@ -25,7 +25,10 @@ import { FETCH_TRIES, fetchText } from "./extract-common.mjs";
 import { dataStepText } from "./shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const AEC = "https://www.aec.gov.au/Elections/federal_elections/";
+/* The page's own links use the lower-case path and older ones the capital. Since
+   12 Dec 2026 the capital one has sometimes answered 404 while the page was up, so
+   each try reads the other address. */
+export const AEC = ["https://www.aec.gov.au/elections/federal_elections/", "https://www.aec.gov.au/Elections/federal_elections/"];
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
 export function readSetting(src) {
@@ -60,7 +63,7 @@ export async function officialElectionList(lastHeld, { tries = FETCH_TRIES } = {
   let last;
   for (let attempt = 1; attempt <= tries; attempt++) {
     try {
-      const { text } = await fetchText(AEC, { tries: 1, ua: "Mozilla/5.0 (auspol tracker election check)", fatalStatuses: [] });
+      const { text } = await fetchText(AEC[(attempt - 1) % AEC.length], { tries: 1, ua: "Mozilla/5.0 (auspol tracker election check)", fatalStatuses: [] });
       const listed = listedElections(text);
       // A 200 response can also be a denial page; only a trusted election anchor clears that read.
       if (listed.some((e) => e.date === lastHeld)) return listed;
@@ -79,7 +82,7 @@ async function main() {
   try {
     listed = arg > 0 ? listedElections(fs.readFileSync(process.argv[arg + 1], "utf8"))
       : await officialElectionList(lastHeld);
-  } catch (e) { console.log(`blind: could not read ${AEC}: ${e.message}`); process.exit(1); }
+  } catch (e) { console.log(`blind: could not read ${AEC[0]}: ${e.message}`); process.exit(1); }
   const setting = readSetting(dataStepText());
   const v = verdict(setting, listed, lastHeld);
   console.log(v.msg);

@@ -21,7 +21,7 @@ const CONFIDENCE = path.join(ROOT, ".build", "confidence.mjs");
 process.env.CONFIDENCE_LIB = "1";
 const { parseText, SERIES, dmyToIso, parseWMDesc, parseNabPdf, nabMeasure, safeName,
         resolveWinYear, parseRmConsumerPdf, parseRmBusinessPost, parseWestpacPdf, parseNabFw, surveyMonthOf,
-        daJson } = await import("./confidence.mjs");
+        daJson, staleSeries } = await import("./confidence.mjs");
 
 /* ---------------------------------------------------------------- 1. grammar */
 const C = { anchor: SERIES.consumer.anchor, band: SERIES.consumer.band };
@@ -348,6 +348,19 @@ console.log("1c. enrichment grammar: OK");
   }
 }
 console.log("1d. demosau wall recovery: OK");
+
+/* ------------------------------------------------- 1e. when a series is late */
+{
+  const at = (d) => Date.parse(d + "T00:00:00Z"), rows = (...ds) => ds.map((date) => ({ date }));
+  const one = { demosauConsumer: rows("2026-11-02") }, two = { demosauConsumer: rows("2026-11-02", "2026-12-02") };
+  assert.deepEqual(staleSeries(one, at("2026-12-24")), [], "one reading sets no rhythm: 52 days is not late");
+  assert.deepEqual(staleSeries(one, at("2027-02-11")), ["demosauConsumer"], "but 101 days is: the alarm still comes");
+  assert.deepEqual(staleSeries(one, at("2026-12-24"), ["demosauConsumer"]), ["demosauConsumer"], "a release found but not read is late at once");
+  assert.deepEqual(staleSeries(two, at("2027-01-16")), [], "from the second reading, 45 days");
+  assert.deepEqual(staleSeries(two, at("2027-01-17")), ["demosauConsumer"], "and no more");
+  assert.deepEqual(staleSeries({ consumer: rows("2026-11-20", "2026-11-26"), business: [] }, at("2026-12-25")), ["consumer"], "the weekly series keeps its 28 days; an empty one is no alarm");
+}
+console.log("1e. late series: OK");
 
 /* ------------------------------------------------------- 2. full pipeline */
 const tmp = fs.mkdtempSync(path.join(fs.realpathSync.native ? "/tmp/" : "/tmp/", "confidence-test-"));

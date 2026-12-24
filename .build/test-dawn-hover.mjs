@@ -116,11 +116,13 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
+  // Chrome ends its sentence with a full stop and Puppeteer's own messages have none,
+  // so an exact match missed the real error and the retry never ran (23 Dec 2026).
   const isSvgLifetimeError = (error) => [
     "Node is either not clickable or not an Element",
     "Node is detached from document",
     "Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'",
-  ].includes(error.message);
+  ].includes(error.message.replace(/\.$/, ""));
   const clickSvgControl = async (selector) => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try { await page.click(selector); return; }
@@ -647,7 +649,7 @@ try {
   try {
     page.click = async () => {
       forcedFailures++;
-      throw new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'");
+      throw new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.");
     };
     await clickSvgControl(forcedSelector);
     await page.waitForFunction((selector) => document.querySelector(selector).getAttribute("aria-pressed") === "true", {}, forcedSelector);
@@ -657,7 +659,7 @@ try {
   assert.equal(forcedFailures, 3, "three Puppeteer failures are enough: the delegated click takes over instead of failing the suite");
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
   assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
-  assert.equal(isSvgLifetimeError(new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'")), true, "Puppeteer's IntersectionObserver stale SVG handle retries too");
+  assert.equal(isSvgLifetimeError(new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.")), true, "Puppeteer's IntersectionObserver stale SVG handle retries too");
   assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top; the Sankey stays steady on refresh");
