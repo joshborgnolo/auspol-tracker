@@ -521,6 +521,12 @@ for (const k of D0.parties) {
 }
 eq(D0.weeks[L], latest.updatedISO, "the last week is the newest poll's day");
 eq(D0.tpp.imp.v.length, L, "two-party weeks start a week after polling day");
+{
+  /* outside lines end on data dates: Bonham's current figure is dated by his posting day, so it is drawn no
+     later than the newest poll's day (the same mid-month day convention as Bowe's), never past our own line */
+  const [y, m, d] = D0.weeks[L].split("-").map(Number), lastX = y + (m - 0.5) / 12 + (d - 15) / 365;
+  for (const k of ["kb", "kbsh", "bt"]) if (D0.ext[k]) ok(D0.ext[k].at(-1)[0] <= lastX + 1e-4, `${k}: the outside line ends no later than the newest poll's day (${D0.ext[k].at(-1)[0]} v ${lastX.toFixed(4)})`);
+}
 eq(r1(D0.tpp.imp.v[L - 1]), synth[synth.length - 1].alp, "implied v Coalition ends on the site's line");
 eq(r1(D0.tpp.on.v[L - 1]), synthOn[synthOn.length - 1].a, "implied v One Nation ends on the site's line");
 eq(D0.events.length, events.filter((e) => e.major || ["2026-02-12", "2025-12-08"].includes(e.date)).length, "the events the site's charts mark");

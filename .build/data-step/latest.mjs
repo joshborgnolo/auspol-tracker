@@ -80,7 +80,8 @@ const btMidMonth = (ym) => {
    four-week poll cycle into a zig-zag (eight changes of direction in ten
    months; six for monthly averages, his own rhythm). Each line starts at
    his first figure (the aggregate's launch, the shadow's introduction) and
-   ends on his current one, the figure the hero's key quotes. A month
+   ends on his current one, the figure the hero's key quotes, drawn no later
+   than the newest poll's fieldwork end. A month
    counts as complete once the data (the newest poll's release or his
    newest stamp) has reached its last day: data dates, never the wall
    clock, as everywhere else here. */
@@ -103,8 +104,13 @@ function publishedMonthly(rows) {
     if (n < new Date(Date.UTC(y, m, 0)).getUTCDate()) continue;   // the first month, or one still running
     pts.push({ x: mx(ym), y: r2(sum / n) });
   }
+  /* his current figure is dated by the day he posted it, which can run past every poll in it: the
+     line ends on the newest poll's fieldwork end (the instant our own line is read at) when his stamp
+     is later, so the three 2PP lines run on one clock. The date is ours, not one he publishes. */
   const [lastIso, lastAlp] = rows[rows.length - 1];
-  if (xOfIso(lastIso) > pts[pts.length - 1].x + 0.002) pts.push({ x: xOfIso(lastIso), y: lastAlp });
+  const tx = xOfIso(lastIso > LATEST_ISO ? LATEST_ISO : lastIso);
+  while (pts.length > 1 && pts[pts.length - 1].x > tx) pts.pop();
+  if (tx > pts[pts.length - 1].x + 0.002) pts.push({ x: tx, y: lastAlp });
   return pts;
 }
 export const extAgg = {
