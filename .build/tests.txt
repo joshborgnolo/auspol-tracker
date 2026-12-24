@@ -37,6 +37,7 @@ test-leader-splits.mjs
 test-secnewgate.mjs
 test-emrs.mjs
 test-pollbludger.mjs
+test-bonham-sidebar.mjs
 test-news24-wiki.mjs
 newtracker/test-primary-order.mjs
 newtracker/test-acc-basis.mjs

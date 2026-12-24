@@ -16,22 +16,25 @@ export const stripTags = (html) => html
   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ")
   .replace(/\s+/g, " ");
 
-/* Scan stripped page text for the classic-2PP widget. Returns
-   { alp, lnp, stamp: {day, mon, house}, shadow } or null when the widget
-   isn't there — the previous-term "Federal 2PP Aggregated Polling
+/* Scan stripped page text for the classic-2PP widget. Either party's share
+   may lead the printed pair, but the returned figures are always ALP shares.
+   Returns { alp, lnp, stamp: {day, mon, house}, shadow } or null when the
+   widget isn't there — the previous-term "Federal 2PP Aggregated Polling
    Estimate (By 2022 Election Preferences) … to ALP" widget deliberately
    misses the exact-case current title, and the months the site carried no
    aggregate widget at all (mid-2025) simply parse to null. */
 export function parseSidebar(text) {
-  const m = /Federal 2PP Polling Aggregate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO ALP/.exec(text);
+  const m = /Federal 2PP Polling Aggregate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO (ALP|COALITION)/.exec(text);
   if (!m) return null;
-  const alp = Number(m[1]), lnp = Number(m[2]);
+  const alp = Number(m[m[3] === "ALP" ? 1 : 2]);
+  const lnp = Number(m[m[3] === "COALITION" ? 1 : 2]);
   const stamp = /Last update\s+(\d{1,2})\s+([A-Za-z]+)\s*\(([^)]+)\)/.exec(text.slice(m.index));
-  const shadow = /One Nation Shadow-2PP Estimate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO ALP vs ON/.exec(text);
+  const shadow = /One Nation Shadow-2PP Estimate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO (ALP|ON) vs (ALP|ON)/.exec(text);
+  const shadowAlp = shadow && shadow[3] !== shadow[4] ? Number(shadow[shadow[3] === "ALP" ? 1 : 2]) : null;
   return {
     alp, lnp,
     stamp: stamp ? { day: +stamp[1], mon: MONTHS[stamp[2].slice(0, 3).toLowerCase()] || null, house: stamp[3].trim() } : null,
-    shadow: shadow ? Number(shadow[1]) : null,
+    shadow: shadowAlp,
   };
 }
 
