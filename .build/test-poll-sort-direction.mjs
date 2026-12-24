@@ -104,12 +104,24 @@ try {
         await page.setViewport({ width: w, height: 844, isMobile: true, hasTouch: true });
         for (const facet of ["primary", "twopp", "leaders", "demographics"]) {
           await page.$eval(`#tabs [data-f=${facet}]`, (b) => b.click());
-          const box = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), mid = (b) => b.y + b.height / 2, by = r("#sort-by"), dir = r("#sort-dir"), n = r("#count"), h = r("#house ~ .fd-trigger"); return { line: Math.abs(mid(by) - mid(dir)), gap: dir.left - by.right, count: Math.abs(mid(n) - mid(h)), clear: n.left - h.right, wide: document.documentElement.scrollWidth - innerWidth }; });
-          assert.ok(box.line < 2 && box.gap >= 8 && box.count < 2 && box.clear > 0 && box.wide <= 0, `${w}px ${facet}: the sort is one line, the count beside the pollster (${JSON.stringify(box)})`);
+          const lines = () => page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), mid = (b) => b.y + b.height / 2, by = r(".sort-date"), dir = r("#sort-dir"), n = r("#count"), h = r("#house ~ .fd-trigger"); return { beside: Math.abs(mid(by) - mid(h)) < 2 && by.left > h.right, under: by.top >= h.bottom, count: Math.abs(mid(n) - mid(dir)) < 2 && dir.left > n.right, last: n.top >= by.bottom && dir.right - r(".ctl").right, wide: document.documentElement.scrollWidth - innerWidth }; });
+          for (const date of ["publication", "fieldwork"]) {
+            await sortBy(page, date);
+            const at = await lines();
+            assert.ok(w < 360 ? at.under : at.beside, `${w}px ${facet}: the ${date} date is beside the pollster, or under it where there is no room (${JSON.stringify(at)})`);
+            assert.ok(at.count && Math.abs(at.last) < 1 && at.last !== false && at.wide <= 0, `${w}px ${facet}: the way it runs ends the count's line, below (${JSON.stringify(at)})`);
+          }
         }
       }
     }
     if (cycle === "2022") {
+      /* a past term's 2PP tab has one switch of its own, and the count still starts a new line */
+      await page.$eval("#tabs [data-f=twopp]", (b) => b.click());
+      for (const w of [360, 375, 390]) {
+        await page.setViewport({ width: w, height: 844, isMobile: true, hasTouch: true });
+        const off = await page.evaluate(() => { const mid = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return b.y + b.height / 2; }; return { dir: mid("#sort-dir") - mid("#count"), basis: mid("#count") - mid("#basis-toggle") }; });
+        assert.ok(Math.abs(off.dir) < 2 && off.basis > 20, `${w}px, 2022 two-party: the count and the way it runs share the last line (${JSON.stringify(off)})`);
+      }
       /* a column's order is its own: the count goes back above it, and turning the dates leaves the column */
       await page.$eval("#tabs [data-f=primary]", (b) => b.click());
       await turn(page); await whole(page);

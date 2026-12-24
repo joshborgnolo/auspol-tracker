@@ -1063,15 +1063,15 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election", "the compact current label is the same phrase");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
   assert(await page.$eval("#cycle-pick .fd-trigger", (b) => { const r = b.getBoundingClientRect(), a = getComputedStyle(b, "::before"); return parseFloat(a.height) >= 44 && r.width > 0; }), "the inline term filter keeps a 44px tap target");
-  const sortLine = () => page.$eval(".sort-pick", (e) => ({ text: e.innerText.replace(/\s+/g, " ").trim(), height: e.getBoundingClientRect().height }));
-  assert.equal((await sortLine()).text, "Sort by fieldwork date ⇄ newest first ↓", "on phones the sort reads as one phrase");
+  const sortText = () => page.$$eval(".sort-date,#sort-dir", (es) => es.map((e) => e.innerText.replace(/\s+/g, " ").trim()));
+  assert.deepEqual(await sortText(), ["Sort by fieldwork date ⇄", "newest first ↓"], "phones name the sort in full");
   await page.setViewport({ width: 360, height: 800 });
-  assert((await sortLine()).height < 40, "the phone sort fits on one line at 360px");
+  assert(await page.$eval(".sort-date", (e) => Math.abs(e.getBoundingClientRect().bottom - document.querySelector("#house ~ .fd-trigger").getBoundingClientRect().bottom) < 6), "the date switch fits beside the pollster at 360px");
   await page.setViewport({ width: 390, height: 850 });
   assert.equal(await page.$eval("#cycle", (s) => s.value), "current", "a resize keeps the cycle");
   assert.equal(await dateShown(), "fieldwork date", "a resize keeps the already-selected publication basis");
   await page.setViewport({ width: 1280, height: 850 });
-  assert.equal((await sortLine()).text, "Sort by fieldwork date ⇄ newest first ↓", "wide screens say the same");
+  assert.deepEqual(await sortText(), ["Sort by fieldwork date ⇄", "newest first ↓"], "wide screens say the same");
   const pointerMode = async (mode) => {
     await page.evaluateOnNewDocument((kind) => {
       const original = window.matchMedia;

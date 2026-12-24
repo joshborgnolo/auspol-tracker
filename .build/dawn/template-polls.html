@@ -396,11 +396,12 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
   .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
   .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
-/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone they have a line of their own, and the count sits beside the pollster */
+/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone the date sits beside the pollster, and the way it runs at the end of the count's line (owner, 24 Dec 2026) */
 .sort-pick{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px}
-.sort-pick .pl{color:var(--mute);font-weight:500;font-size:13.5px;margin-right:-9px}
+.sort-date{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sort-date .pl{color:var(--mute);font-weight:500;font-size:13.5px}
 #sort-by{min-width:8.7em}#sort-dir{min-width:7em}
-@media(max-width:40em){.ctl .search{order:-3}.ctl>label:has(#house){order:-2}.ctl .count,.ctl[data-f=twopp] .count{order:-1;flex:1 1 40%;margin:0;text-align:right;line-height:1.25}.sort-pick{flex:1 0 100%}}
+@media(max-width:40em){.sort-pick{display:contents}.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:0;text-align:left;line-height:1.25}#sort-dir{order:2;margin-left:auto;justify-content:flex-end}.basis-pick:has(+.rival-pick[hidden]){flex:1 0 100%}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
@@ -463,7 +464,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
     <div class="ctl">
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
-      <div class="sort-pick"><span class="pl">Sort by</span><button type="button" class="vote-flip" id="sort-by" aria-label="Sort by fieldwork date; switch to publication date"><span class="vote-label">fieldwork date</span> <span aria-hidden="true">⇄</span></button><button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label">newest first</span> <span aria-hidden="true">↓</span></button></div>
+      <div class="sort-pick"><span class="sort-date"><span class="pl">Sort by</span><button type="button" class="vote-flip" id="sort-by" aria-label="Sort by fieldwork date; switch to publication date"><span class="vote-label">fieldwork date</span> <span aria-hidden="true">⇄</span></button></span><button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label">newest first</span> <span aria-hidden="true">↓</span></button></div>
       <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span><span id="basis-comma" aria-hidden="true" hidden>,</span></button></div>
       <div class="rival-pick fopt" data-for="twopp" hidden><span id="rival-prefix">Labor v</span> <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
