@@ -18,9 +18,10 @@
                  and the one before – so March, whose report was never cached,
                  is read from April's. Before April the summaries are charts
                  only, and each issue's all-voters figure is read from its
-                 table by group instead (4 to 6 issues a wave). Salience by
-                 group (vote, generation, gender, place, education, home and
-                 how firm the vote is) comes from those tables too.
+                 table by group instead (4 to 6 issues a wave). Salience and
+                 the best party by group (vote, generation, gender, place,
+                 education, home and how firm the vote is) come from
+                 those tables too.
      Resolve   – "Which party you think would perform best in each of these
                  areas", every month since April 2021 (18 areas), from
                  data/resolve-political-monitor.csv (extract-resolve-rpm.mjs
@@ -140,7 +141,7 @@ const rbByMonth = (ym) => rbRows.filter((p) => p.date.slice(0, 7) === ym);
    "sal|col" → [{ v, from }], so a wave printed twice can be checked. */
 const seen = new Map();
 const note = (date, k, v, from) => { const m = seen.get(date) || new Map(); (m.get(k) || m.set(k, []).get(k)).push({ v, from }); seen.set(date, m); };
-const groups = new Map();               // date → { sal: { col: dims } }
+const groups = { sal: new Map(), own: new Map() };   // date → { col: dims }
 for (const r of reports) {
   for (const u of [...(r.s?.unknown || []), ...(r.o?.unknown || []), ...r.g.unknown]) unknown.add(`RedBridge ${r.date}: ${u}`);
   // the summaries: this report's wave and, by its month, the one before
@@ -159,14 +160,23 @@ for (const r of reports) {
   for (const [kind, tabs] of [["sal", r.g.salience], ["own", r.g.ownership]]) {
     for (const [k, t] of Object.entries(tabs)) {
       if (t.total) note(r.date, kind + "|" + k, kind === "sal" ? { ...t.total, top3: t.total.r1 + t.total.r2 + t.total.r3 } : t.total, `${r.date} table by group`);
-      if (kind === "sal" && Object.keys(t.dims).length) ((groups.get(r.date) || groups.set(r.date, {}).get(r.date))[k] = t.dims);
+      const at = groups[kind];
+      if (Object.keys(t.dims).length) ((at.get(r.date) || at.set(r.date, {}).get(r.date))[k] = t.dims);
     }
   }
 }
 /* One wave's figures: every printing of each issue must agree (±1 on every
    cell, the rounding of two tables); the summary's cells win, being the
    house's own figure for the issue. A disagreement leaves the WAVE pending. */
-const salience = [], ownership = [], salienceGroups = [];
+const salience = [], ownership = [], salienceGroups = [], ownershipGroups = [];
+/* a wave's tables by group are kept whole or not at all: one bad row leaves them pending */
+const fileGroups = (p, kind, g) => {
+  const [into, problem, what] = kind === "sal" ? [salienceGroups, salienceProblem, "salience"] : [ownershipGroups, ownershipProblem, "best party"];
+  const bad = Object.entries(g).flatMap(([k, dims]) => Object.values(dims).flatMap((gs) => Object.entries(gs)
+    .map(([name, v]) => [name, problem(v)]).filter(([, e]) => e).map(([name, e]) => `${ISSUES[k]} ${name}: ${e}`)));
+  if (bad.length) pending.push(`${RB}|${p.date}: ${what} by group – ${bad.slice(0, 3).join("; ")}`);
+  else into.push(base(p, { issues: g }));
+};
 const PRINT_TOL = 1;
 for (const [date, m] of [...seen.entries()].sort()) {
   const p = rowOf(RB, date);
@@ -188,15 +198,7 @@ for (const [date, m] of [...seen.entries()].sort()) {
   if (Object.keys(sal).length) salience.push(base(p, { read: read.join(" and "), question: "rank top 3 of 14", issues: sal }));
   if (Object.keys(own).length) ownership.push(base(p, { read: read.join(" and "), question: "best able to deal with",
     options: ["alp", "lnp", "onp", "grn", "equal", "none", "unsure"], issues: own }));
-  const g = groups.get(date);
-  if (g) {
-    const gbad = [];
-    for (const [k, dims] of Object.entries(g))
-      for (const [d, gs] of Object.entries(dims))
-        for (const [gname, v] of Object.entries(gs)) { const e = salienceProblem(v); if (e) gbad.push(`${ISSUES[k]} ${gname}: ${e}`); }
-    if (gbad.length) pending.push(`${RB}|${date}: salience by group – ${gbad.slice(0, 3).join("; ")}`);
-    else salienceGroups.push(base(p, { issues: g }));
-  }
+  for (const kind of ["sal", "own"]) if (groups[kind].has(date)) fileGroups(p, kind, groups[kind].get(date));
 }
 /* AFR's 6 December 2026 coverage also printed the top-three shares for the
    five issues on which it said the Coalition led. It named only those five
@@ -227,19 +229,16 @@ for (const p of rbRows)
   if (!seen.has(p.date) && !HAND_OWNERSHIP_DATES.has(p.date)) pending.push(`${RB}|${p.date}: no report cached for the wave and no later report reprints it`);
 
 /* RedBridge/Accent's November 2025 wave (fieldwork 7–13 Nov, AFR 16 Nov) –
-   older than FIRST_RB and the canonical Accent report for it was never
-   posted (the house's monthly project pages run October 2025 then December
-   2025; no afr…-november-2025-federal-poll slug ever existed, and the poll
-   row's releaseUrl is null). So the report-merge loop above — which pends
-   every post-FIRST_RB wave it hasn't cached — never sees it. But the AFR
+   older than FIRST_RB, so the report-merge loop above never sees it. The AFR
    piece printed a full "Party best able to handle key issues" chart (ffx
    image ef046c74…, a stacked bar per issue), and every issue's seven cells
    were entered by hand, each column summing to 100 inside the ±3 gate. If
    the wave's poll row is ever absent (it is not now), drop nothing over it
-   — the gate rowOf guards it. */
+   — the gate rowOf guards it. Accent's report, cached since, supplies the best
+   party by group; its all-voters rows must match the chart's. */
 {
   const p = rowOf(RB, "2025-11-13");
-  if (p) ownership.push(base(p, { read: "published chart", question: "best able to deal with",
+  const row = p && base(p, { read: "published chart", question: "best able to deal with",
     options: ["alp", "lnp", "onp", "grn", "equal", "none", "unsure"],
     issues: {
       col:         { alp: 30, lnp: 21, onp: 11, grn: 7,  equal: 9,  none: 11, unsure: 11 },
@@ -248,7 +247,16 @@ for (const p of rbRows)
       immigration: { alp: 20, lnp: 19, onp: 27, grn: 4,  equal: 8,  none: 10, unsure: 12 },
       climate:     { alp: 18, lnp: 11, onp: 9,  grn: 27, equal: 11, none: 12, unsure: 12 },
       security:    { alp: 27, lnp: 25, onp: 12, grn: 2,  equal: 12, none: 8,  unsure: 13 },
-    } }));
+    } });
+  if (row) ownership.push(row);
+  const f = path.join(rbDir, "afr-redbridge-group-and-accent-research-november-2025-federal-poll.txt");
+  if (row && fs.existsSync(f)) {
+    const tabs = rbGroupTables(fs.readFileSync(f, "utf8")).ownership;
+    const off = Object.keys(row.issues).filter((k) => !tabs[k]?.total
+      || Object.entries(row.issues[k]).some(([q, v]) => Math.abs(tabs[k].total[q] - v) > PRINT_TOL));
+    if (off.length) pending.push(`${RB}|${p.date}: best party by group – all voters differ from the AFR's chart on ${off.map((k) => ISSUES[k]).join(", ")}`);
+    else fileGroups(p, "own", Object.fromEntries(Object.entries(tabs).map(([k, t]) => [k, t.dims])));
+  }
 }
 
 /* The AFR's 6 Dec 2026 chart publishes all nine ownership rows before the
@@ -496,7 +504,7 @@ try {
 
 // ---- write -----------------------------------------------------------------------------
 const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.pollster.localeCompare(b.pollster));
-for (const arr of [salience, ownership, salienceGroups]) arr.sort(byDate);
+for (const arr of [salience, ownership, salienceGroups, ownershipGroups]) arr.sort(byDate);
 for (const w of [...salience, ...ownership]) if (!had.has(key(w)) && !added.includes(key(w))) added.push(key(w));
 const daysAgo = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;
 const onFile = new Set([...salience, ...ownership].map(key));
@@ -508,9 +516,9 @@ if (!ipNewest || daysAgo(ipNewest) > IP_QUIET_DAYS) {
   stale.push(`${IP}|quiet`);
 }
 const doc = {
-  _about: "What voters say matters, and which party they think is best on each issue, per poll wave, as each pollster asks it. salience[].issues[issue] = {r1, r2, r3, top3}: % ranking it first, second, third, and in their top three (RedBridge); {top3} alone where a house asks for three without ranking them (Ipsos). salienceGroups[].issues[issue][dim][group] = {r1, r2, r3, not}. ownership[].issues[issue] = % naming each option: alp, lnp (the Coalition; RedBridge's Liberal and National summed), onp, grn, oth (someone else), equal (all about equal), none, unsure – only the options that house offers. Issue keys in `issues`. Built by .build/issues.mjs – see its header for sources.",
+  _about: "What voters say matters, and which party they think is best on each issue, per poll wave, as each pollster asks it. salience[].issues[issue] = {r1, r2, r3, top3}: % ranking it first, second, third, and in their top three (RedBridge); {top3} alone where a house asks for three without ranking them (Ipsos). salienceGroups[].issues[issue][dim][group] = {r1, r2, r3, not}. ownership[].issues[issue] = % naming each option: alp, lnp (the Coalition; RedBridge's Liberal and National summed), onp, grn, oth (someone else), equal (all about equal), none, unsure – only the options that house offers. ownershipGroups[].issues[issue][dim][group] = the same shares within a group (RedBridge). Issue keys in `issues`. Built by .build/issues.mjs – see its header for sources.",
   issues: ISSUES,
-  salience, salienceGroups, ownership,
+  salience, salienceGroups, ownership, ownershipGroups,
   // items left out of a wave because they failed the gate (see the header)
   dropped,
 };
@@ -519,7 +527,7 @@ const changed = !fs.existsSync(OUT) || fs.readFileSync(OUT, "utf8") !== next;
 if (changed) { fs.writeFileSync(OUT + ".tmp", next); fs.renameSync(OUT + ".tmp", OUT); }
 for (const m of pending) console.log("pending", m);
 for (const u of unknown) console.log("unknown label", u, "– map it in issues-parse.mjs once checked");
-console.log(`salience ${salience.length} waves, by group ${salienceGroups.length}, ownership ${ownership.length} (${[...new Set(ownership.map((w) => w.pollster))].join(", ")})`);
+console.log(`salience ${salience.length} waves, by group ${salienceGroups.length}, ownership ${ownership.length}, by group ${ownershipGroups.length} (${[...new Set(ownership.map((w) => w.pollster))].join(", ")})`);
 console.log("ISSUES_STATUS " + JSON.stringify({ changed, added: added.filter((k) => !k.startsWith("Resolve|")).concat(
   added.some((k) => k.startsWith("Resolve|")) ? [`Resolve (${added.filter((k) => k.startsWith("Resolve|")).length} waves)`] : []),
   pending: pending.map((m) => m.split(":")[0]), stale: [...new Set(stale)], unknown: [...unknown] }));

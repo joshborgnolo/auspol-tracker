@@ -191,18 +191,26 @@ const MONTH_N = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, 
    } }, ownership: { … } }. Salience rows are {r1, r2, r3, not}; ownership
    rows are shares as rbOwnershipSummary keys them. The best-party header
    has printed the Coalition as one option (December 2025: "The Liberal
-   National Party Coalition", seven columns) and as its two parties (January
-   2026 on, eight) – read off the header, anything else is skipped. */
+   National Party Coalition", seven columns; November 2025 wraps the same
+   seven differently) and as its two parties (January 2026 on, eight) – read
+   off the header, anything else is skipped. November 2025 splits each issue's
+   groups over two tables, the second titled "by federal vote
+   intention and vote softness, …": both fill the issue's one entry. */
 const RB_VOTE = { labor: "Labor", coalition: "Coalition", liberal: "Liberal", "clp/lnp/nat": "Nationals, LNP and CLP",
                   "one nation": "One Nation", greens: "Greens", "other parties and candidates": "Others",
                   "undecided / will not vote": "Undecided" };
 const SECTIONS = { ...RB_SECTIONS, "Federal vote intention": "vote" };
+// sections the site has no groups for: their rows are passed over, and the table read on
+const UNSTORED = /^(Household income|Financial stress|Religion|Language spoken at home|Birthplace)$/;
+const BY = "by (?:demographic characteristics|federal vote intention and vote softness)";
+const SAL_TITLE = new RegExp(`Table \\d+: The salience of (.+?) as a federal political issue, ${BY}`);
+const OWN_TITLE = new RegExp(`Table \\d+: The party best (?:suited|able) to (?:deal|handle) with (.+?), ${BY}`);
 export function rbGroupTables(txt) {
   const ls = lines(txt);
   const out = { salience: {}, ownership: {}, unknown: [] };
   for (let i = 0; i < ls.length; i++) {
-    const sal = ls[i].match(/Table \d+: The salience of (.+?) as a federal political issue, by demographic characteristics/);
-    const own = ls[i].match(/Table \d+: The party best (?:suited|able) to (?:deal|handle) with (.+?), by demographic characteristics/);
+    const sal = ls[i].match(SAL_TITLE);
+    const own = ls[i].match(OWN_TITLE);
     if (!sal && !own) continue;
     const k = rbIssue((sal || own)[1]);
     if (!k) { out.unknown.push((sal || own)[1]); continue; }
@@ -211,7 +219,7 @@ export function rbGroupTables(txt) {
     else {
       const head = ls.slice(i + 1, i + 4).join(" ").replace(/\s+/g, " ");
       cols = /The Labor Party The Liberal Party The National/.test(head) ? 8
-        : /The Labor Party The Liberal National/.test(head) ? 7 : 0;
+        : /The Labor Party The Liberal (National|Pauline)/.test(head) ? 7 : 0;
       if (!cols) { out.unknown.push(`${(sal || own)[1]} (best-party header)`); continue; }
     }
     const t = groupRows(ls, i + 1, cols);
@@ -221,21 +229,24 @@ export function rbGroupTables(txt) {
       : (a) => ({ alp: a[0], lnp: a[1], onp: a[2], grn: a[3], equal: a[4], none: a[5], unsure: a[6] });
     const dims = Object.fromEntries(Object.entries(t.dims).map(([d, gs]) =>
       [d, Object.fromEntries(Object.entries(gs).map(([g, a]) => [g, shape(a)]))]));
-    (sal ? out.salience : out.ownership)[k] = { total: t.total ? shape(t.total) : null, dims };
+    const at = sal ? out.salience : out.ownership, had = at[k];
+    at[k] = { total: had?.total || (t.total ? shape(t.total) : null), dims: { ...had?.dims, ...dims } };
   }
   return out;
 }
 function groupRows(ls, from, cols) {
   const dims = {};
-  let cur = null, total = null;
+  let cur = null, total = null, passing = false;
   for (let j = from; j < Math.min(ls.length, from + 60); j++) {
     const t = ls[j].trim().replace(/^\d+\s+(?=[A-Z])/, "");
     if (!t) continue;
     if (/^(Table|Figure) \d+:/.test(t)) break;
     if (SECTIONS[t]) {
       if (dims[SECTIONS[t]]) break;               // a section seen again is the next table
-      cur = SECTIONS[t]; continue;
+      cur = SECTIONS[t]; passing = false; continue;
     }
+    if (UNSTORED.test(t)) { cur = null; passing = true; continue; }
+    if (passing && /\s{2,}\d+(\s+\d+)+$/.test(t)) continue;   // "Less than $1,000 per week  38  17 …"
     const m = t.match(ROW);
     if (!m) { if (Object.keys(dims).length && /^[A-Z][a-z]/.test(t) && !/^(Party|Nation|Hanson|equal|Coalition)/.test(t)) break; continue; }
     const nums = m[2].split(/\s+/).map(cell);
