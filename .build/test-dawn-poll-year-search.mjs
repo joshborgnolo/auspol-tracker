@@ -16,7 +16,7 @@ const searchDateSource = [
   template.slice(template.indexOf("function fieldDate("), template.indexOf("function sortDate(")),
   template.slice(template.indexOf("function searchTerms("), template.indexOf("function undecided(")),
 ].join("\n");
-const searchMatch = vm.runInNewContext(`${searchDateSource}\n(p, query) => termHit(searchTerms(query)[0], p, () => p.hay || "")`);
+const searchMatch = vm.runInNewContext(`${searchDateSource}\n(p, query) => termHit(searchTerms(query)[0], p, () => p.hay || "")`, { DATA: { nextElectionYear: 2028 } });
 assert.equal(searchMatch({ d: "2010-01-01" }, "2010-2013"), true, "the first day of the range is included");
 assert.equal(searchMatch({ d: "2013-12-31" }, "2010-2013"), true, "the last day of the range is included");
 assert.equal(searchMatch({ d: "2012-06-01" }, "2010-13"), true, "a two-digit end year expands within the century");
@@ -38,6 +38,9 @@ assert.equal(searchMatch({ conf: {}, month: "2012-05" }, "2010-2013"), true, "a 
 assert.equal(searchMatch({ conf: {}, start: "2013-12-15", fieldEnd: "2014-01-07" }, "2010-2013"), true, "confidence fieldwork uses the same overlap rule");
 assert.equal(searchMatch({}, "2010-2013"), false, "missing dates never manufacture a range match");
 assert.equal(searchMatch({ d: "2012-01-01" }, "2013-2010"), false, "a reversed year range matches nothing");
+assert.equal(searchMatch({ start: "2012-12-28", d: "2013-01-03" }, "2012"), true, "a year finds fieldwork that began in it");
+assert.equal(searchMatch({ d: "2014-03-02", hay: "2014-03-02" }, "2012-06"), false, "2012-06 is June 2012, not 2012 to 2106");
+assert.equal(searchMatch({ d: "2012-06-17", hay: "2012-06-17" }, "2012-06"), true, "a month typed as the dates are filed finds its polls");
 assert.equal(searchMatch({ hay: "roy morgan" }, "morgan"), true, "ordinary search still reads the haystack");
 
 const periodSource = [
@@ -154,6 +157,71 @@ try {
   await searchCount("2010-13", expectedAll2010, "all");
   await searchCount("2020-5", expectedRecentMultiTerm, "all");
   await searchCount("2004-5", expectedOneDigit, "all");
+
+  /* the owner's report of 24 Dec 2026, on his phone. Typed as a reader types it, one key at a time: this test used to
+     put the whole search in at once and count only ranges, so it saw neither the stray samples nor the wrong views */
+  await page.setViewport({ width: 390, height: 760, isMobile: true, hasTouch: true });
+  const type = async (query, { gap = 60, enter = false } = {}) => {
+    await page.$eval("#q", (input) => { input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); });
+    for (const key of query) { await page.keyboard.type(key); await new Promise((r) => setTimeout(r, gap)); }
+    if (enter) await page.keyboard.press("Enter");
+    else await new Promise((r) => setTimeout(r, 1000));
+    await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading") && !document.querySelector("#list").hasAttribute("aria-busy"));
+    return page.evaluate(() => ({ cycle: document.querySelector("#cycle").value, wording: document.querySelector("#cycle-pick .fd-text").textContent, focus: document.activeElement.id,
+      rows: document.querySelectorAll("tr.poll").length, years: [...new Set([...document.querySelectorAll("#list .ledger:not(.ref-ledger) .month-title h2")].map((h) => Number(h.textContent.slice(-4))))] }));
+  };
+  const onlyYear = (got, year) => {
+    assert(got.rows > 0, `${year} finds polls`);
+    /* a poll fielded or published across New Year is in both years */
+    assert(got.years.every((y) => Math.abs(y - year) <= 1) && got.years.includes(year), `${year} finds only that year's polls, not samples of that size: ${got.years}`);
+  };
+  for (const [from, wording] of [["current", "next federal election"], ["2010", "2013 federal election"]]) for (const year of [1943, 1996, 2004]) {
+    await pickCycle(from, wording);
+    const got = await type(String(year));
+    assert.deepEqual([got.cycle, got.wording], ["all", "all federal elections (since 1943)"], `${year} from ${wording} opens all terms`);
+    onlyYear(got, year);
+  }
+  /* the filter reads back its own figures on every tab with polls that year, both ways round and by either date */
+  for (const tab of ["twopp", "leaders", "direction", "demographics", "confidence", "primary"]) {
+    await page.$eval(`#tabs [data-f=${tab}]`, (b) => b.click());
+    onlyYear(await type("2012"), 2012);
+    for (const flip of ["#sort-dir", "#sort-by", "#sort-dir", "#sort-by"]) {
+      await page.$eval(flip, (b) => b.click());
+      assert((await page.$$eval("#list .month-title h2", (hs) => hs.map((h) => Number(h.textContent.slice(-4))))).every((y) => Math.abs(y - 2012) <= 1), `${tab}, ${flip}: still 2012`);
+    }
+  }
+  const view = async (id, wording, query, expected, note, how) => { await pickCycle(id, wording); const got = await type(query, how); assert.equal(got.cycle, expected, `${query} from the ${wording}: ${note}`); return got; };
+  await type("");
+  onlyYear(await view("2010", "2013 federal election", "2012", "2010", "a year inside the term stays in it"), 2012);
+  await view("2010", "2013 federal election", "2010-2013", "2010", "a range half typed does not leave the term it ends up inside", { gap: 200 });
+  const run = await view("2007", "2010 federal election", "2010-13", "all", "a range that starts in the term and ends outside it opens all terms");
+  assert(run.years.includes(2013), "2010-13 reaches 2013");
+  await view("2010", "2013 federal election", "2012-06", "2010", "a month inside the term stays in it");
+  const before = await view("2010", "2013 federal election", "june 2010", "all", "a month before the term's own election opens all terms");
+  assert(before.rows > 5, "june 2010 finds its polls");
+  await view("2010", "2013 federal election", "1101", "2010", "a sample stays in the term in view");
+  /* the return key goes at once, and puts the phone's keyboard away */
+  assert.equal((await view("current", "next federal election", "2010-13", "all", "the return key doesn't wait", { enter: true })).focus, "", "the return key puts the keyboard away");
+  /* a term picked while the search names a year outside it says so, and offers the way back */
+  await type("1996");
+  await pickCycle("2010", "2013 federal election");
+  assert.match(await page.$eval("#list .empty", (e) => e.textContent), /No matches in this term\. Search all terms/);
+  await page.$eval("#search-all", (b) => b.click());
+  await page.waitForFunction(() => document.querySelector("#cycle").value === "all" && document.querySelectorAll("tr.poll").length > 0);
+  await type("");
+  assert.equal(await page.$eval("#cycle", (el) => el.value), "all", "clearing the search leaves the view where it is");
+  /* the search made while past polls are still on their way */
+  const slow = settled(await browser.newPage());
+  slow.on("pageerror", (error) => errors.push(String(error)));
+  await slow.setCacheEnabled(false);
+  await slow.setRequestInterception(true);
+  slow.on("request", (r) => /polls\/term|cycle-source/.test(r.url()) ? setTimeout(() => r.continue(), 2500) : r.continue());
+  await slow.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "load" });
+  await slow.focus("#q");
+  await slow.keyboard.type("1996", { delay: 60 });
+  await slow.waitForFunction(() => document.querySelector("#cycle").value === "all" && document.querySelector("#list").textContent.includes("Loading historical polls"));
+  await slow.waitForFunction(() => document.querySelectorAll("tr.poll").length > 50);
+  assert((await slow.$$eval("#list .month-title h2", (hs) => hs.map((h) => h.textContent.slice(-4)))).every((y) => y === "1996"), "a year searched while past polls load finds them when they arrive");
   assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
   console.log(`PASS: Dawn year-range search – 2010–13 (${expectedAll2010}, ${expected2010} in its term), 2013 (${expected2013}), multi-term 1985–99 (${expectedMultiTerm}), 2020-5 (${expectedRecentMultiTerm}), and 2004-5 (${expectedOneDigit})`);
 } finally {
