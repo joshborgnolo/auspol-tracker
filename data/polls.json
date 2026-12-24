@@ -63800,7 +63800,32 @@
     ]
   },
   "cycleApproval": {
-    "1940": [],
+    "1940": [
+      {
+        "date": "1942-08-01",
+        "firm": "APOP Gallup",
+        "pmNet": 60,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1942-12-15",
+        "firm": "APOP Gallup",
+        "pmNet": 63,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1943-08-15",
+        "firm": "APOP Gallup",
+        "pmNet": 44,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      }
+    ],
     "1943": [],
     "1946": [],
     "1949": [],

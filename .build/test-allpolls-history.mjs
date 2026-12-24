@@ -195,6 +195,24 @@ assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.s
 const adaptHistory = (src, cycle = "2010") => vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], MONF = [], cycleSourceYear = id => id, fday = iso => Number(iso.slice(8,10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
 ${rawMapper}
 mapHistory(${JSON.stringify(src)}, ${JSON.stringify(cycle)})`, {});
+const earlyCurtin = adaptHistory({ 1940: cycleSource["1940"] }, "1940").filter((p) => p.h === "APOP Gallup");
+assert.deepEqual(Array.from(earlyCurtin, (p) => [p.d, p.ap.pm.net, p.pub]), [
+  ["1942-08-01", 60, "1942-08-10"],
+  ["1942-12-15", 63, "1942-12-28"],
+  ["1943-08-15", 44, "1943-09-03"],
+], "the historical polls adapter carries all three national Curtin readings with publication dates");
+assert.deepEqual(Array.from(earlyCurtin, (p) => Array.from(p.links || [], (l) => l.href)), [
+  ["https://trove.nla.gov.au/newspaper/article/245198753", "https://auspoltracker.com/data/historical-polls/reports/trove-demographics-245198753.pdf"],
+  ["https://trove.nla.gov.au/newspaper/article/230585805", "https://auspoltracker.com/data/historical-polls/reports/trove-The-Sun-1942-12-28-230585805.pdf"],
+  ["https://trove.nla.gov.au/newspaper/article/46768091", "https://auspoltracker.com/data/historical-polls/reports/trove-1943-09-03-46768091.pdf"],
+], "leadership-only historical rows expose both the original Trove article and its self-hosted PDF");
+for (const p of earlyCurtin) {
+  const local = p.links?.[1]?.href;
+  assert(local?.endsWith(".pdf"));
+  const file = path.join(ROOT, new URL(local).pathname.slice(1));
+  assert(fs.existsSync(file) && fs.readFileSync(file).subarray(0, 5).toString() === "%PDF-", `${p.d} has its declared self-hosted PDF`);
+}
+assert(!adaptHistory(cycleSource, "all").some((p) => p.d.startsWith("1941-")), "wartime government performance is not silently relabelled as Curtin approval");
 const aesDawn2025 = adaptHistory({ 2022: cycleSource["2022"] }, "2022").find((p) => p.studyKey === "aes|2025");
 assert(aesDawn2025, "Dawn selected-2022 carries the shared 2025 AES record");
 const nativeDawn2016 = adaptHistory({ 2013: cycleSource["2013"] }, "2013").find((p) => p.studyKey === "aes|2016");
@@ -394,6 +412,20 @@ try {
   assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
   assert.equal(await page.$eval("#house option[value=YouGov]", (o) => o.textContent), "YouGov", "YouGov's own polls are labelled simply YouGov");
+  await page.select("#cycle", "1940");
+  await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll('tr.poll[data-poll^="1940|leader|APOP Gallup"]').length === 3);
+  assert.deepEqual(await page.$$eval('tr.poll[data-poll^="1940|leader|APOP Gallup"]', (rows) => rows.map((r) => r.dataset.poll.split("|")[3]).sort()), ["1942-08-01", "1942-12-15", "1943-08-15"], "the earliest rendered polls are the three national Curtin waves");
+  await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"] .expand', (b) => b.click());
+  await page.waitForFunction(() => {
+    const row = document.querySelector('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]');
+    return row?.nextElementSibling?.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]');
+  });
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.includes("Source report")), "the August 1942 expanded poll links its exact Trove article");
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://auspoltracker.com/data/historical-polls/reports/trove-demographics-245198753.pdf"]')?.textContent.includes("Self-hosted PDF")), "the August 1942 expanded poll also links its self-hosted PDF");
+  await page.select("#cycle", "current");
+  await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");
   await page.select("#house", "YouGov");
   await sortBy(page, "publication");
   await page.$eval("#q", (el) => { el.value = "YouGov"; el.dispatchEvent(new Event("input", { bubbles: true })); });

@@ -692,12 +692,14 @@ function mapHistory(source,cycle){
     }
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
-        rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null;
+        rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
+        links=[...(meta?.links||[]),...(p.sources||[]).map(s=>({k:'archive',t:s.label||'Source report',href:s.url}))]
+          .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
         k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
         h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
         pub:p.published??meta?.pub??null,
-        ...(p.sources?.length?{sources:p.sources}:{}),
+        ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
         ap:{pm:rating(p.pmNet,p.pmSplit),opp:rating(p.oppNet,p.oppSplit)},
         apMetric:p.metric||'approval',
         ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
