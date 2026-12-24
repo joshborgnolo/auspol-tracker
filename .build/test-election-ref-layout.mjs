@@ -1,5 +1,5 @@
 /* the election reference row in the browser: on a past term it heads the Primary and 2PP lists, its
-   figures sit in the polls' columns on a laptop and a phone, it opens nothing, and the current term has none */
+   figures sit in the polls' columns on a laptop and a phone, a tap opens the state and Senate tables, an old election's included, and the current term has none */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -82,6 +82,22 @@ try {
       await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
       await page.waitForFunction(() => document.body.dataset.f === "leaders");
       assert.equal(await page.$(".ref-ledger"), null, `${width}px: no election row on Leaders`);
+    }
+    /* an election before the AEC's downloads opens too, in both facets, with its notes and its source */
+    await page.select("#cycle", "1958");
+    await page.waitForFunction(() => /^1961/.test(document.querySelector(".ref-ledger .month-title span")?.textContent || ""));
+    for (const [facet, head, count] of [["primary", "House primary vote by state (%)", 3], ["twopp", "Two-party preferred by state (%)", 3]]) {
+      await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
+      await page.waitForFunction((f) => document.body.dataset.f === f && document.querySelector(".ref-ledger"), {}, facet);
+      await page.click(".ref-row .expand");
+      const old = await page.$eval("#d-ref", (x) => { x.querySelectorAll("details").forEach((d) => { d.open = true; });
+        return { hidden: x.hidden, head: x.querySelector("h3")?.textContent, tables: x.querySelectorAll("table").length, text: x.textContent, link: x.querySelector("a")?.href,
+          fits: [...x.querySelectorAll("p,table")].every((n) => n.getBoundingClientRect().right <= innerWidth + 0.5) }; });
+      assert.ok(!old.hidden && old.fits, `${width}px ${facet}: 1961 opens inside the screen`);
+      assert.equal(old.head, head, `${width}px ${facet}: 1961 leads with the open facet's table`);
+      assert.equal(old.tables, count, `${width}px ${facet}: 1961 has House, Senate and two-party tables`);
+      assert.match(old.text, /Estimates: preferences were not all counted until 1983/, `${width}px ${facet}: 1961's two-party figures are called estimates`);
+      assert.match(old.link, /federal_elections_to_2010_parl_library\.pdf$/, `${width}px ${facet}: 1961 links its source`);
     }
     await page.close();
   }

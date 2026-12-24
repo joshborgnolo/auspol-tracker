@@ -188,6 +188,7 @@ test-nsw-lc-atl-on-flows.mjs
 test-nsw-lc-atl-con-flows.mjs
 test-senate-atl-on-flows.mjs
 test-senate-atl-con-flows.mjs
+test-election-state-results.mjs
 test-election-ref-rows.mjs
 test-election-ref-layout.mjs
 test-state-results.mjs

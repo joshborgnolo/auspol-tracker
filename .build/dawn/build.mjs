@@ -381,7 +381,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     PD.electionRefs = electionRefs(cycleSource, mainData.cycles,
       fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
-      fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null);
+      fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null,
+      fs.existsSync(path.join(root, "data", "election-state-results.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-state-results.json"), "utf8")) : null);
     PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */

@@ -15,7 +15,8 @@ vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51
 const cycles = ctx.window.AUSPOL.cycles, source = read(path.join(assets, "cycle-source.json"));
 const elections = read(path.join(ROOT, "data", "polls.json")).elections, ph = read(path.join(ROOT, "data", "primary-history.json"));
 const turnout = read(path.join(ROOT, "data", "election-turnout.json"));
-const refs = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")));
+const older = read(path.join(ROOT, "data", "election-state-results.json"));
+const refs = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")), older);
 const years = cycles.map((c) => c.year).sort((a, b) => a - b), current = cycles.find((c) => c.current).year;
 
 /* every past term gets the election that closed it, labelled as the cycle menu labels the term */
@@ -86,13 +87,24 @@ assert.match(page, /F==='primary'&&i===labels\.length-1\?'Informal':label/, "the
 assert.match(page, /esc\('\. Others include '\+folded\.join\(' and '\)\)/, "a later sentence follows a full stop and none ends the note, as the poll rows' notes end");
 for (const r of Object.values(refs)) assert.equal(String(r.year), r.date.slice(0, 4), `${r.year}: held in its labelled year, so the title line gives the day and month alone`);
 assert.match(page, /' federal election, held '\+\(String\(e\.year\)===e\.date\.slice\(0,4\)\?fday\(e\.date\):date\)/, "the title line's held date drops a year its label already gives");
-/* the opened row: state and Senate tables only where the histories hold the election */
-assert.deepEqual(Object.keys(refs[2022].ledger), ["house", "sen", "tpp"], "2025: House by state, Senate, 2PP by state");
+/* the opened row: every past election opens, to each table that a record holds */
+const tables = (r) => ["house", "sen", "tpp"].filter((k) => r.ledger[k]).join();
+for (const r of Object.values(refs)) {
+  assert.ok(r.ledger, `${r.year}: the row opens`);
+  const want = [1954, 1963, 1966, 1969, 1972].includes(r.year) ? "house,tpp" : r.year < 1949 ? "house,sen" : "house,sen,tpp";
+  assert.equal(tables(r), want, `${r.year}: House by state always, the Senate where it was elected that day, 2PP by state from 1949`);
+  assert.equal(!!r.ledger.src, r.year < 2004, `${r.year}: names the Parliamentary Library only where its figures are used`);
+  assert.equal(/no general Senate election/.test(r.ledger.missing || ""), !r.ledger.sen, `${r.year}: says so where there was no Senate election`);
+  assert.equal(/^Estimates/.test(r.ledger.note?.tpp || ""), !!r.ledger.tpp && r.year < 1983, `${r.year}: two-party estimates are called estimates`);
+  for (const row of [...r.ledger.house, ...(r.ledger.sen || [])]) assert.ok(Math.abs(Object.values(row.p).reduce((a, v) => a + v, 0) + row.rest - 100) < 0.011, `${r.year} ${row.lab}: named shares and the rest make 100`);
+  /* the national line reads as the result above it, but for 1943 and 1954, where the sources differ on the Coalition */
+  for (const k of ["alp", "lnp"]) if (!(k === "lnp" && [1943, 1954, 2010].includes(r.year)))
+    assert.ok(Math.abs(r.ledger.house[0].p[k] - r.p[k]) < 0.061, `${r.year} ${k}: ${r.ledger.house[0].p[k]} v ${r.p[k]}`);
+}
 assert.deepEqual(refs[2022].ledger.house.map((r) => r.lab), ["Australia", "NSW", "Vic", "Qld", "WA", "SA", "Tas", "ACT", "NT"], "2025: the national line, then each state and territory");
-for (const r of refs[2022].ledger.house.concat(refs[2022].ledger.sen)) assert.ok(Math.abs(Object.values(r.p).reduce((a, v) => a + v, 0) + r.rest - 100) < 0.011, `2025 ${r.lab}: named shares and the rest make 100`);
+assert.deepEqual(refs[1958].ledger.sen.map((r) => r.lab), ["Australia", "NSW", "Vic", "Qld", "WA", "SA", "Tas"], "1961: no territory senators yet");
 assert.equal(refs[2022].ledger.house[0].p.alp, ph.fed.alp[ph.fed.years.indexOf(2025)], "2025: the national House line is primary-history's");
-assert.deepEqual(Object.keys(refs[1993].ledger), ["sen", "tpp"], "1996: no state primaries before 2004, the Senate nationally, state 2PP from 1996");
-assert.equal(refs[1993].ledger.sen.length, 1, "1996: the Senate nationally only");
-assert.deepEqual(Object.keys(refs[1987].ledger), ["sen"], "1990: the Senate alone");
-assert.equal(refs[1969].ledger, undefined, "1972: no Senate election and no state figures, so the row stays closed");
+assert.equal(refs[1958].ledger.house[3].p.alp, 48.06, "1961: Labor's Queensland primary, 365,930 of 761,481");
+assert.match(refs[1949].ledger.note.sen, /^A double dissolution/, "1951: a double dissolution");
+assert.ok(refs[1980].ledger.src && !refs[1980].ledger.src.tppAec && refs[1993].ledger.src.tppAec, "1996: the two-party figures are the AEC's");
 console.log("election reference rows: ok");

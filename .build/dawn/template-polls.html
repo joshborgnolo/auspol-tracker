@@ -1523,7 +1523,7 @@ const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consid
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup){
   const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
-    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+', state and Senate results')}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
+    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
   if(F==='primary'){
@@ -1551,25 +1551,33 @@ function refTable(e,labels,colCount,colgroup){
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns (a party under 4% of a view is "–" there and its share stays in Others); the open
-   facet's view first, the rest folded, as an opened poll reads */
-const DD_YEARS=[1974,1975,1983,1987,2016];
-function refShares(rows,note){
+   facet's view first, the rest folded, as an opened poll reads. The notes come with the figures (election-refs.mjs);
+   the page adds which parties Others holds, since that turns on the term's own columns */
+const REF_PLACE={ACT:'the ACT',NT:'the NT'},andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function refOthers(rows,named){
+  const inside=Object.keys(FOLD_NAME).filter(k=>!ORDER.includes(k)).map(k=>{
+    const held=rows.filter(r=>r.p[k]!=null);if(!held.length)return null;
+    return {party:FOLD_NAME[k],at:Object.fromEntries((held[0]===rows[0]?held.slice(0,1).map(r=>['Aust',r.p[k]]):held.map(r=>[r.lab,r.p[k]])))}}).filter(Boolean).concat(named||[]);
+  return inside.length?'Others include '+andList(inside.map(o=>o.party+' ('+(o.at.Aust!=null?f1(o.at.Aust)+'% nationally':andList(Object.entries(o.at).map(([s,v])=>f1(v)+'% in '+(REF_PLACE[s]||s))))+')')):'';
+}
+function refShares(rows,named,note){
   const cols=ORDER.filter(k=>k!=='oth').concat(ORDER.includes('oth')?['oth']:[]);let gap=false;
   const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
     let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
     if(v==null){gap=true;return '<td>–</td>'}
     return `<td>${f1(v)}</td>`}).join('')}</tr>`).join('');
   return `<div class="scroll"><table class="tb"><thead><tr><th></th>${cols.map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
-    +[gap?'– a party under 4% of that vote, counted in Others':'',note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+    +[gap?'– a party that did not stand, or had under 4% of that vote and is counted in Others':'',refOthers(rows,named),note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
 }
 function refDetail(e){
-  const L=e.ledger,y=e.year,sec=[];
-  if(L.house)sec.push(['primary','House primary vote by state (%)',refShares(L.house,'')]);
-  if(L.sen)sec.push(['senate','Senate primary vote (%)',refShares(L.sen,[DD_YEARS.includes(y)?'A double dissolution: the whole Senate was elected':'A half-Senate election, with the territories’ senators',L.sen.length<2?'State figures start at 2004 in the site’s records':'',y===2013?'WA’s 2013 Senate election was voided and held again in April 2014; these are the September 2013 figures':''].filter(Boolean).join('. '))]);
-  if(L.tpp)sec.push(['twopp','Two-party preferred by state (%)',`<div class="scroll"><table class="tb"><thead><tr><th></th><th>ALP</th><th>L/NP</th></tr></thead><tbody>${L.tpp.map(r=>`<tr><td>${esc(r.lab)}</td><td>${f1(r.alp)}</td><td>${f1(100-Math.round(r.alp*10)/10)}</td></tr>`).join('')}</tbody></table></div>`]);
+  const L=e.ledger,note=L.note||{},named=L.named||{},sec=[];
+  if(L.house)sec.push(['primary','House primary vote by state (%)',refShares(L.house,named.house,note.house)]);
+  if(L.sen)sec.push(['senate','Senate primary vote (%)',refShares(L.sen,named.sen,note.sen)]);
+  if(L.tpp)sec.push(['twopp','Two-party preferred by state (%)',`<div class="scroll"><table class="tb"><thead><tr><th></th><th>ALP</th><th>L/NP</th></tr></thead><tbody>${L.tpp.map(r=>`<tr><td>${esc(r.lab)}</td><td>${f1(r.alp)}</td><td>${f1(100-Math.round(r.alp*10)/10)}</td></tr>`).join('')}</tbody></table></div>${note.tpp?`<p>${esc(note.tpp)}</p>`:''}`]);
   sec.sort((a,b)=>(a[0]===F?-1:b[0]===F?1:0));
-  const missing=[!L.house?'House primaries by state start at 2004':'',!L.tpp?'two-party figures by state start at 1996':''].filter(Boolean);
-  const src=`<p>${esc((missing.length?missing.join('; ').replace(/^./,c=>c.toUpperCase())+' in the site’s records. ':'')+'From the AEC’s counts, parties grouped as the polls table groups them')}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
+  const from=L.src?`State figures from the Parliamentary Library’s <a href="${esc(L.src.url)}" target="_blank" rel="noopener">Federal election results 1901–2010 ↗︎</a>${L.src.tppAec?', two-party figures from the AEC’s counts':''}, parties grouped as the polls table groups them`
+    :'From the AEC’s counts, parties grouped as the polls table groups them';
+  const src=`<p>${L.missing?esc(L.missing+'. '):''}${from}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
   const [first,...rest]=sec;
   return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
 }
