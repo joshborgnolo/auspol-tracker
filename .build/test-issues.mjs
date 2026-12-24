@@ -80,6 +80,40 @@ assert.deepEqual(gd.ownership.col.total, { alp: 29, lnp: 19, onp: 13, grn: 6, eq
   "the seven-column layout: 'The Liberal National Party Coalition' is one option");
 assert.ok(gd.salience.col.dims.vote.Coalition, "December's vote groups print the Coalition whole");
 
+// ---- RedBridge, November 2025: one issue's groups over two tables ------------------
+const nov = rbGroupTables(fs.readFileSync(path.join(RB, "afr-redbridge-group-and-accent-research-november-2025-federal-poll.txt"), "utf8"));
+assert.deepEqual(nov.unknown, [], "every November table reads");
+assert.deepEqual(Object.keys(nov.ownership).sort(), ["climate", "col", "health", "housing", "immigration", "security"]);
+for (const [k, t] of Object.entries(nov.ownership)) assert.deepEqual(
+  Object.fromEntries(Object.entries(t.dims).map(([d, gs]) => [d, Object.keys(gs).length])),
+  { vote: 5, softness: 3, housing: 3, generation: 4, gender: 2, location: 4, education: 4 },
+  `${k}: both tables, with no income, stress, religion, language, or birthplace row filed under another section`);
+assert.deepEqual(nov.ownership.col.dims.housing["Own outright"], { alp: 29, lnp: 30, onp: 11, grn: 3, equal: 11, none: 8, unsure: 8 });
+assert.deepEqual(nov.ownership.col.dims.education.University, { alp: 30, lnp: 21, onp: 9, grn: 8, equal: 9, none: 13, unsure: 10 },
+  "education is printed after religion, which is passed over");
+
+// ---- the store: the best party by group, every wave with a report --------------------
+{
+  const store = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
+  const og = store.ownershipGroups;
+  assert.ok(og.length >= 11 && og[0].date === "2025-11-13", "from November 2025");
+  for (const w of og) {
+    const all = store.ownership.find((o) => o.pollster === w.pollster && o.date === w.date);
+    assert.ok(all, `${w.date}: the wave's all-voters row is there too`);
+    for (const [k, dims] of Object.entries(w.issues)) {
+      assert.ok(all.issues[k], `${w.date} ${k}: all voters`);
+      for (const [d, gs] of Object.entries(dims)) for (const [name, sh] of Object.entries(gs)) {
+        assert.deepEqual(Object.keys(sh), ["alp", "lnp", "onp", "grn", "equal", "none", "unsure"]);
+        assert.equal(ownershipProblem(sh), null, `${w.date} ${k} ${d} ${name}`);
+      }
+      // two groups that make up every voter must straddle the all-voters figure
+      const { Women, Men } = dims.gender;
+      for (const [q, v] of Object.entries(all.issues[k]))
+        assert.ok(v >= Math.min(Women[q], Men[q]) - 2 && v <= Math.max(Women[q], Men[q]) + 2, `${w.date} ${k} ${q}: men and women straddle all voters`);
+    }
+  }
+}
+
 // ---- a wave printed twice agrees: each report's previous wave is the one before's own ----
 const byDate = fs.readdirSync(RB).filter((f) => f.endsWith(".json"))
   .filter((f) => fs.existsSync(path.join(RB, f.replace(/\.json$/, ".txt"))))
@@ -400,6 +434,7 @@ assert.equal(daOwnership(daRep("DemosAU_National_Poll_November_2026_Methodology_
     assert.equal(Object.keys(handOwn[0].issues).length, 9, "the salience excerpt does not alter the ownership chart");
     assert.equal(article.salienceGroups.filter((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date).length, 0,
       "an all-voters article excerpt files no demographic splits");
+    assert.equal(article.ownershipGroups.length, 0, "nor any best party by group");
 
     const november = report("2026-11-06").replaceAll("November 2026", "December 2026").replaceAll("October 2026", "November 2026");
     fs.writeFileSync(path.join(tmp, ".build", "redbridge-src", "december.json"), JSON.stringify({ date: poll.date }));
@@ -417,6 +452,7 @@ assert.equal(daOwnership(daRep("DemosAU_National_Poll_November_2026_Methodology_
     assert.notEqual(canonicalOwn[0].read, "published chart");
     assert.ok(canonical.salienceGroups.some((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date),
       "the report's demographic tables land after supersession");
+    assert.deepEqual(canonical.ownershipGroups.map((w) => w.date), [poll.date], "and its best party by group");
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
