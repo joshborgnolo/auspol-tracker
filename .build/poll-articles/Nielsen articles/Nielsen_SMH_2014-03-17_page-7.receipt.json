@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14C97346583D1BD0",
+  "title": "Abbott now in a solid position despite the rocky start - Analysis",
+  "published": "March 17, 2014",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.pdf",
+  "captureSha256": "a31605f14f89d5dd4bbd0006b03f589bbeebb274d6508a6a2b15027d43be94c9",
+  "pdfSha256": "a31605f14f89d5dd4bbd0006b03f589bbeebb274d6508a6a2b15027d43be94c9",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.txt",
+  "bodyTextSha256": "2fa9a896775432d2b628be2719eec584ce6371e29f8b8a369fabacf4bf3ca577"
+}

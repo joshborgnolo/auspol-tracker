@@ -1,6 +1,96 @@
 {
   "candidates": [
     {
+      "end": "2010-10-23",
+      "firm": "Nielsen",
+      "docref": "news/133114782E35D968",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-10-25_page-1.receipt.json"
+    },
+    {
+      "end": "2010-11-20",
+      "firm": "Nielsen",
+      "docref": "news/133A4CE481B9D560",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-11-22_page-1.receipt.json"
+    },
+    {
+      "end": "2011-03-12",
+      "firm": "Nielsen",
+      "docref": "news/135F3917ACD5CC68",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-03-14_page-7.receipt.json"
+    },
+    {
+      "end": "2011-04-16",
+      "firm": "Nielsen",
+      "docref": "news/136ACB085079BA48",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-04-18_page-1.receipt.json"
+    },
+    {
+      "end": "2011-05-14",
+      "firm": "Nielsen",
+      "docref": "news/137405960F54ED40",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-05-16_page-1.receipt.json"
+    },
+    {
+      "end": "2011-06-16",
+      "firm": "Nielsen",
+      "docref": "news/137EE4D63A2613F0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-06-18_page-1.receipt.json"
+    },
+    {
+      "end": "2011-07-16",
+      "firm": "Nielsen",
+      "docref": "news/1388C743933F17F0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-07-18_page-1.receipt.json"
+    },
+    {
+      "end": "2011-08-13",
+      "firm": "Nielsen",
+      "docref": "news/139201819A721888",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-08-15_page-1.receipt.json"
+    },
+    {
+      "end": "2011-09-10",
+      "firm": "Nielsen",
+      "docref": "news/139B59EA97862FB0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-09-12_page-1.receipt.json"
+    },
+    {
+      "end": "2011-10-15",
+      "firm": "Nielsen",
+      "docref": "news/13A6C2029D996868",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-10-17_page-1.receipt.json"
+    },
+    {
+      "end": "2011-11-12",
+      "firm": "Nielsen",
+      "docref": "news/13B01CD2651B7360",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-11-14_page-1.receipt.json"
+    },
+    {
+      "end": "2011-12-10",
+      "firm": "Nielsen",
+      "docref": "news/13B9378B53977508",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-12-12_page-1.receipt.json"
+    },
+    {
+      "end": "2012-06-02",
+      "firm": "Nielsen",
+      "docref": "news/13F3179AE53E1E60",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-06-04_page-1.receipt.json"
+    },
+    {
+      "end": "2012-07-28",
+      "firm": "Nielsen",
+      "docref": "news/14055A10025F3168",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-07-30_page-1.receipt.json"
+    },
+    {
+      "end": "2012-09-15",
+      "firm": "Nielsen",
+      "docref": "news/1415AA1F16383798",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.receipt.json"
+    },
+    {
       "end": "2012-10-20",
       "firm": "Nielsen",
       "docref": "news/142101F426E30848",
@@ -11,6 +101,66 @@
       "firm": "Nielsen",
       "docref": "news/142A3D9C5838C288",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-11-19_page-none.receipt.json"
+    },
+    {
+      "end": "2012-12-15",
+      "firm": "Nielsen",
+      "docref": "news/143371E2B5C56D38",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-12-17_page-1.receipt.json"
+    },
+    {
+      "end": "2013-02-16",
+      "firm": "Nielsen",
+      "docref": "news/14483B5F01873088",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.receipt.json"
+    },
+    {
+      "end": "2013-03-16",
+      "firm": "Nielsen",
+      "docref": "news/1451739C847BD3C0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-03-18_page-6.receipt.json"
+    },
+    {
+      "end": "2013-05-18",
+      "firm": "Nielsen",
+      "docref": "news/18BCA20E5A0433B8",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2013-05-20_page-1.receipt.json"
+    },
+    {
+      "end": "2013-06-15",
+      "firm": "Nielsen",
+      "docref": "news/146F734027A932C0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-06-17_page-1.receipt.json"
+    },
+    {
+      "end": "2013-07-13",
+      "firm": "Nielsen",
+      "docref": "news/1478AC9047978AE0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.receipt.json"
+    },
+    {
+      "end": "2013-08-08",
+      "firm": "Nielsen",
+      "docref": "news/14813EDAE8D83510",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.receipt.json"
+    },
+    {
+      "end": "2013-08-22",
+      "firm": "Nielsen",
+      "docref": "news/1485E0116EA23798",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.receipt.json"
+    },
+    {
+      "end": "2013-11-23",
+      "firm": "Nielsen",
+      "docref": "news/14A487F22649AE78",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-11-25_page-1.receipt.json"
+    },
+    {
+      "end": "2014-03-15",
+      "firm": "Nielsen",
+      "docref": "news/14C97346583D1BD0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.receipt.json"
     }
   ]
 }

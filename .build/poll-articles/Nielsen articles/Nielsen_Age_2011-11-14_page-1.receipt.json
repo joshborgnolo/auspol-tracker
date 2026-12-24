@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13B01CD2651B7360",
+  "title": "PM surges in poll, but Labor still trails badly",
+  "published": "November 14, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B01CD2651B7360",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-11-14_page-1.pdf",
+  "captureSha256": "56299bbba9d9d299c24744a730cec5b5565f5da63dd978798e8c8e61eb7992a6",
+  "pdfSha256": "56299bbba9d9d299c24744a730cec5b5565f5da63dd978798e8c8e61eb7992a6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-11-14_page-1.txt",
+  "bodyTextSha256": "b9434e7807862c1ecc9f4cdbd4cefd79e2f663c0b9c33cd8bec4f9c072952757"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/137405960F54ED40",
+  "title": "Gillard's support slumps as Malaysia deal gets the thumbs-down",
+  "published": "May 16, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-05-16_page-1.pdf",
+  "captureSha256": "d8e8ea2037ad0563113121b7cda961de42ca7ee60dec4280a8e4579f64a4d35c",
+  "pdfSha256": "d8e8ea2037ad0563113121b7cda961de42ca7ee60dec4280a8e4579f64a4d35c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-05-16_page-1.txt",
+  "bodyTextSha256": "62e9011c6e13d86454f4189d905681345d7168999aaa1015a53186d6fee81c10"
+}

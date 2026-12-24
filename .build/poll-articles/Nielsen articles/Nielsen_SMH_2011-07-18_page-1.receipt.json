@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1388C743933F17F0",
+  "title": "Gillard down for count - EXCLUSIVE POLL",
+  "published": "July 18, 2011",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-07-18_page-1.pdf",
+  "captureSha256": "5e0b9801fe7f0c623553a8cac29eb2d32405f1269774341a7400ba559e1c29b9",
+  "pdfSha256": "5e0b9801fe7f0c623553a8cac29eb2d32405f1269774341a7400ba559e1c29b9",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-07-18_page-1.txt",
+  "bodyTextSha256": "723956d53e5580289a3d630527d7a24f520254e13370cbb96b4677b256bbce62"
+}

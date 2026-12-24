@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/135F3917ACD5CC68",
+  "title": "Gillard slumps as Rudd's star rises",
+  "published": "March 14, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F135F3917ACD5CC68",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-03-14_page-7.pdf",
+  "captureSha256": "0c64ee3c739cce5b048b10b50f655bacd6d5d7df966dc0b9e3ba5527f6483f59",
+  "pdfSha256": "0c64ee3c739cce5b048b10b50f655bacd6d5d7df966dc0b9e3ba5527f6483f59",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-03-14_page-7.txt",
+  "bodyTextSha256": "35123c2e7e14a94a2cc809ebc2b836c63c2f5f03260b807c7ca27a82982fbb88"
+}

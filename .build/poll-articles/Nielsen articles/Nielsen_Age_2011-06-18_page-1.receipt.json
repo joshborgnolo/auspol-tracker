@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/137EE4D63A2613F0",
+  "title": "Rudd on the rise a year after his demise",
+  "published": "June 18, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137EE4D63A2613F0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-06-18_page-1.pdf",
+  "captureSha256": "a535957ca0b0428af9b07104a45a49fd67c608e4b3f6b029ffc9bd89cab35643",
+  "pdfSha256": "a535957ca0b0428af9b07104a45a49fd67c608e4b3f6b029ffc9bd89cab35643",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-06-18_page-1.txt",
+  "bodyTextSha256": "b4696d9f7c2651c91216c3c7fe724cc3180e2c763e6d9fbb415f1c279e816f2b"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14A487F22649AE78",
+  "title": "Labor storms ahead - Poll shock Strong showing by Shorten as Coalition falters",
+  "published": "November 25, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14A487F22649AE78",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-11-25_page-1.pdf",
+  "captureSha256": "4b4ca1a8e6842447df701a07de6ca0cd61b892964d9b5684c2f371c6f1f54272",
+  "pdfSha256": "4b4ca1a8e6842447df701a07de6ca0cd61b892964d9b5684c2f371c6f1f54272",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-11-25_page-1.txt",
+  "bodyTextSha256": "c6db2e2f7df19a796f38373b3c95f5411755ea052dd74037d8c21bcca037d8cb"
+}

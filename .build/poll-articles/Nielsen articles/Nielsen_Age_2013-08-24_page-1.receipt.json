@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1485E0116EA23798",
+  "title": "Labor's support dwindles",
+  "published": "August 24, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.pdf",
+  "captureSha256": "29ca5653e47db22889709c5af5c9459304c180780ae655848d6ef288a1806569",
+  "pdfSha256": "29ca5653e47db22889709c5af5c9459304c180780ae655848d6ef288a1806569",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.txt",
+  "bodyTextSha256": "df78fb6fa2acc6a09425500c73c07df144fce4f72e5a99407137c1abde1140eb"
+}

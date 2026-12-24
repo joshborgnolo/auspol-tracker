@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/139201819A721888",
+  "title": "Labor freefall stops as Abbott loses ground",
+  "published": "August 15, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-08-15_page-1.pdf",
+  "captureSha256": "4a19d164c8a1337bfcc57bba7c3c65768bd21a7ee896cbbf7a5cc30a16307b4e",
+  "pdfSha256": "4a19d164c8a1337bfcc57bba7c3c65768bd21a7ee896cbbf7a5cc30a16307b4e",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-08-15_page-1.txt",
+  "bodyTextSha256": "b0c88ffdcfaebe8f4413d38510c6325f9e00f74e9c4b96530fb10126c03ba92d"
+}

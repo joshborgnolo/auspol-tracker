@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/133A4CE481B9D560",
+  "title": "Gillard would lose poll held now - Most voters support same-sex marriages",
+  "published": "November 22, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-11-22_page-1.pdf",
+  "captureSha256": "f9c6e6ac138cd84251253922ec769bcddaa28ddea9f8f9bc7090371332033570",
+  "pdfSha256": "f9c6e6ac138cd84251253922ec769bcddaa28ddea9f8f9bc7090371332033570",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-11-22_page-1.txt",
+  "bodyTextSha256": "7a61da27eb8025d44a6ee8ee477ecfa4e1fa1ea18673cc71c346c502898cfde4"
+}

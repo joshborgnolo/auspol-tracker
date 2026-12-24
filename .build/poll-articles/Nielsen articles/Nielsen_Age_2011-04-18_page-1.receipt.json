@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/136ACB085079BA48",
+  "title": "Labor slips, would fall in landslide - Voters prefer Rudd and Turnbull",
+  "published": "April 18, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-04-18_page-1.pdf",
+  "captureSha256": "0e500498432de62440d8d6c4e1da0d27f80946a734fadbce7a48ff9cc043c100",
+  "pdfSha256": "0e500498432de62440d8d6c4e1da0d27f80946a734fadbce7a48ff9cc043c100",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-04-18_page-1.txt",
+  "bodyTextSha256": "8d62bdb5d18fb85d4873b38fce7593000054f394e0666c1731c8e16c7ed50b2d"
+}

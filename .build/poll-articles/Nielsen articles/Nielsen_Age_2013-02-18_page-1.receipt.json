@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14483B5F01873088",
+  "title": "LABOR VOTE PLUNGES - EXCLUSIVE AGE/NIELSEN POLL - Gillard support takes heavy blow - Rudd by far the preferred leader - Abbott poised for landslide victory",
+  "published": "February 18, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.pdf",
+  "captureSha256": "882f06c4752f28dc7da8502260a8c7862b598156b886ebcd80a9c385eeae5ad0",
+  "pdfSha256": "882f06c4752f28dc7da8502260a8c7862b598156b886ebcd80a9c385eeae5ad0",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.txt",
+  "bodyTextSha256": "5ac7c76e9fe25b5b4af71c3cbc0787d472a81251b2ce7fa83ecd88415ee99533"
+}

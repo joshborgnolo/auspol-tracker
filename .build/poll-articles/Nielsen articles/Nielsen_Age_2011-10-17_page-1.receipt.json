@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13A6C2029D996868",
+  "title": "Labor lifts, but more voters reject carbon tax",
+  "published": "October 17, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-10-17_page-1.pdf",
+  "captureSha256": "c2a234f932395ffeb76962e4cdd1a1f50c2ddc664f87a91b04ab2e9778c14317",
+  "pdfSha256": "c2a234f932395ffeb76962e4cdd1a1f50c2ddc664f87a91b04ab2e9778c14317",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-10-17_page-1.txt",
+  "bodyTextSha256": "98e50be29c4b89e25d326d912121050b912917fa9c4b4b5867cd3637eb3d62ea"
+}

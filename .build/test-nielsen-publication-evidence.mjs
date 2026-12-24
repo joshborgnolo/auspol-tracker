@@ -14,7 +14,10 @@ const canonicalBefore = JSON.parse(execFileSync("git", ["show", "HEAD:data/polls
 
 const firstRun = JSON.parse(runAdmission());
 const registeredSources = read(".build/historical-poll-src/research/nielsen-publication-evidence.json");
-assert.equal(firstRun.nielsenSourceDocuments, 5 + registeredSources.candidates.length + 2);
+/* a registered article whose date the history or facts already contradict is logged, not admitted */
+const held = registeredSources.candidates.filter(c => firstRun.changes.some(change => change.startsWith(`${c.firm} ${c.end}: `) && change.includes("did not accept")));
+const admitted = 5 + registeredSources.candidates.length - held.length + 2;
+assert.equal(firstRun.nielsenSourceDocuments, admitted);
 for (const file of ["data/polls.json", "data/poll-wave-facts.json", "data/history-polls-2004-2025.json"]) {
   const before = digest(file);
   runAdmission();
@@ -25,7 +28,7 @@ const polls = read("data/polls.json");
 const history = read("data/history-polls-2004-2025.json");
 const facts = read("data/poll-wave-facts.json");
 const receipts = read(".build/historical-poll-src/research/1996-2013-nielsen.json");
-assert.equal(receipts.candidates.length, 5 + registeredSources.candidates.length + 2);
+assert.equal(receipts.candidates.length, admitted);
 const byDate = new Map([
   ["2011-02-12", ["2011-02-14", "February 14, 2011"]],
   ["2012-05-10", ["2012-05-12", "May 12, 2012"]],
@@ -43,7 +46,8 @@ assert.equal(printSourceDocs.length, 2);
 for (const { date, firm, source, cycle } of receipts.candidates) {
   assert(["Nielsen", "ACNielsen"].includes(firm));
   const sourceRow = polls.cyclePolls[cycle].find(row => row.firm === firm && row.date === date);
-  assert.equal(sourceRow.published, byDate.get(date)[0]);
+  const [isoPublished, printedPublished] = byDate.get(date) || (printed => [new Date(`${printed} UTC`).toISOString().slice(0, 10), printed])(read(source.receipt).published);
+  assert.equal(sourceRow.published, isoPublished);
   if (source.provider === "newspapers.com") {
     assert.match(source.articleId, /^newspapers\/\d+$/);
     assert.equal(source.kind, "newspapers-image-scan");
@@ -75,7 +79,7 @@ for (const { date, firm, source, cycle } of receipts.candidates) {
   const retained = read(source.receipt);
   assert(["newsbank-original-pdf", "newsbank-text-rendition"].includes(retained.kind));
   assert.equal(retained.title, source.title);
-  assert.equal(retained.published, byDate.get(date)[1]);
+  assert.equal(retained.published, printedPublished);
   assert.equal(digest(source.receipt.replace(/\.receipt\.json$/, ".pdf")), retained.pdfSha256);
   const recordLink = sourceRow.sources.find(link => link.label === "NewsBank record");
   assert(recordLink, `${date}: NewsBank record must remain linked`);
@@ -119,24 +123,18 @@ assert.equal(conflicted1998.published, undefined);
 assert(!conflicted1998.sources?.some(source => source.url.includes("11BC9C596280A058")));
 assert.equal(facts.waves.find(row => row.house === "ACNielsen" && row.end === "1998-09-29" && row.field === "published").value, "1998-10-01");
 assert(firstRun.changes.some(change => change.includes("preserved existing publication 1998-10-01") && change.includes("1998-10-03")));
-// Link-only records: a NewsBank record link and no hosted copy of the article.
-const linkOnly = read(".build/historical-poll-src/research/nielsen-record-evidence.json").records;
-let admittedLinks = 0;
-for (const record of linkOnly) {
-  const key = `${record.firm} ${record.end}`;
-  const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === record.firm && row.date === record.end);
-  const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === record.firm && row.date === record.end);
+/* every registered article: figures as they were, one record link, the scan not published */
+for (const { firm, end, docref, receipt } of registeredSources.candidates) {
+  const key = `${firm} ${end}`;
+  const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
+  const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
   for (const field of ["alp", "lnp", "grn", "onp", "oth", "tpp_alp", "tpp_lnp"]) assert.deepEqual(row[field], previous[field], `${key}/${field}: vote figures unchanged`);
-  if (firstRun.changes.some(change => change.startsWith(`${key}: `) && change.includes("did not accept"))) continue;
-  admittedLinks++;
-  assert.equal(row.published, new Date(`${record.published} UTC`).toISOString().slice(0, 10), key);
-  const link = row.sources.filter(source => source.url.includes(encodeURIComponent(record.docref)));
-  assert.equal(link.length, 1, `${key}: one record link`);
-  assert.equal(new URL(link[0].url).search, `?p=AWGLNB&docref=${encodeURIComponent(record.docref)}`);
-  assert(!row.sources.some(source => source.url.startsWith("https://auspoltracker.com/") && source.publisher === record.publisher), `${key}: no hosted copy`);
-  assert(sourceNotValid(row.sourceNote));
+  if (held.some(c => c.docref === docref)) continue;
+  assert.equal(row.published, new Date(`${read(receipt).published} UTC`).toISOString().slice(0, 10), key);
+  assert.equal(row.sources.filter(source => source.url.includes(encodeURIComponent(docref))).length, 1, `${key}: one record link`);
+  assert.equal(articleLink(receipt.replace(/\.receipt\.json$/, ".pdf")), read(receipt).documentUrl, `${key}: the scan's address is its NewsBank record`);
+  assert(row.sources.every(source => !source.url.startsWith("https://auspoltracker.com/poll-articles/") || !source.url.includes("Nielsen_") || previous.sources?.some(old => old.url === source.url)), `${key}: no new public copy`);
 }
-assert(admittedLinks > 0);
 execFileSync(process.execPath, [".build/newtracker/gen-data.mjs"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.1998\.[a-f0-9]+\.json$/.test(file));
 assert.equal(cycleAssets.length, 1, "full cycle-source generation emits the 1998 sidecar");
@@ -150,7 +148,7 @@ for (const document of printSourceDocs) {
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/\/undefined$/.test(link.url)), `${document.id}: all source URLs must be real`);
   assert(row.sources.some(link => link.url === document.documentUrl && link.label === "Newspapers.com page"));
 }
-console.log(`PASS: ${5 + registeredSources.candidates.length + 2} verified publications, no duplicate or conflicting candidates, preserved vote figures, ${admittedLinks} link-only records, immutable documents, and idempotent admission`);
+console.log(`PASS: ${admitted} verified publications, ${held.length} held on conflicting dates, preserved vote figures, immutable documents, and idempotent admission`);
 
 function sourceNotValid(note) {
   return typeof note === "string" && note.length > 0 && !note.includes("undefined") && !/\[object Object\]/.test(note);

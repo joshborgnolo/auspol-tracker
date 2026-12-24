@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BCA20E5A0433B8",
+  "title": "Poll bounce puts Gillard and Abbott level - Fairfax exclusive",
+  "published": "May 20, 2013",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2013-05-20_page-1.pdf",
+  "captureSha256": "81d3e3d42b90629a31a4d09873f44c3dc4157d3e39767b007022aa5adfd104d1",
+  "pdfSha256": "81d3e3d42b90629a31a4d09873f44c3dc4157d3e39767b007022aa5adfd104d1",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2013-05-20_page-1.txt",
+  "bodyTextSha256": "37bd4b919ff699d5621d9470d27fb2672c16fc9304e751f2195e761c684e1800"
+}

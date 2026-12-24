@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13B9378B53977508",
+  "title": "Poll blow as Gillard reshuffles - Cabinet revamp to reward Shorten",
+  "published": "December 12, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-12-12_page-1.pdf",
+  "captureSha256": "99f80aae1d39323badd43fa7bc4469f2128cb9e3972ae574f49b39f7e75beea7",
+  "pdfSha256": "99f80aae1d39323badd43fa7bc4469f2128cb9e3972ae574f49b39f7e75beea7",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-12-12_page-1.txt",
+  "bodyTextSha256": "0b39eafab7077a148705afcfb0d882c4011aa25693d34745ff1073c35e5bafc6"
+}

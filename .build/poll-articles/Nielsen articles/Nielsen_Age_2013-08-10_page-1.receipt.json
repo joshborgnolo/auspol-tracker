@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14813EDAE8D83510",
+  "title": "Swing lifts Coalition hopes - EXCLUSIVE",
+  "published": "August 10, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.pdf",
+  "captureSha256": "2388aa76620de468829d4af0a2eac137c60df7b9f6608e15adfa46fe0874e9eb",
+  "pdfSha256": "2388aa76620de468829d4af0a2eac137c60df7b9f6608e15adfa46fe0874e9eb",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.txt",
+  "bodyTextSha256": "419e9ee8742f86618ffe3c0ed27e220677897cdae5f920d5430f2415651f1db6"
+}

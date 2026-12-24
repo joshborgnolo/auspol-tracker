@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/139B59EA97862FB0",
+  "title": "Rudd surges as the people's choice - Poll pain for Gillard - Change could save Labor",
+  "published": "September 12, 2011",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139B59EA97862FB0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-09-12_page-1.pdf",
+  "captureSha256": "cf4b2d306af4e2c4b70b08ea814afa31994233fdbe9d4a371008ad9606561a18",
+  "pdfSha256": "cf4b2d306af4e2c4b70b08ea814afa31994233fdbe9d4a371008ad9606561a18",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2011-09-12_page-1.txt",
+  "bodyTextSha256": "a662d7893535caabf859c2fec66ad675dba5c91d4888552dcd223d62b358c875"
+}

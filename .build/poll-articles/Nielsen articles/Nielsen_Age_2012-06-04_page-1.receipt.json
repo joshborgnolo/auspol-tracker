@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13F3179AE53E1E60",
+  "title": "ALP primary vote sinks to 26 per cent",
+  "published": "June 4, 2012",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13F3179AE53E1E60",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-06-04_page-1.pdf",
+  "captureSha256": "38b3ef69fa1d59b691ba49c860e10ef4ccb1ddf24784f51dcd4c8cfb388d9cdb",
+  "pdfSha256": "38b3ef69fa1d59b691ba49c860e10ef4ccb1ddf24784f51dcd4c8cfb388d9cdb",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-06-04_page-1.txt",
+  "bodyTextSha256": "f688ccd62240f48a15e765ffcaa556b209439041e40776e559675d8cefc067d3"
+}

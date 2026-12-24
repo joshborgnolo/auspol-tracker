@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14055A10025F3168",
+  "title": "Less fear of carbon tax little help to PM",
+  "published": "July 30, 2012",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14055A10025F3168",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-07-30_page-1.pdf",
+  "captureSha256": "6b47ba2045aa62c04578f046ddbfe1c8fab6c7a5a76ee6b4d64504645a6270d5",
+  "pdfSha256": "6b47ba2045aa62c04578f046ddbfe1c8fab6c7a5a76ee6b4d64504645a6270d5",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-07-30_page-1.txt",
+  "bodyTextSha256": "e850953204cd71158dd71f03fa11e08e5db678b58addb0663b511bbbcbca89f6"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1478AC9047978AE0",
+  "title": "Abbott on back foot - EXCLUSIVE - AGE/NIELSEN POLL - Rudd's return propels Labor to 50/50",
+  "published": "July 15, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.pdf",
+  "captureSha256": "8fac810b41e2b6676e5ee384d2fa1cffdb31cc8550a7917ef6aae61130f5a505",
+  "pdfSha256": "8fac810b41e2b6676e5ee384d2fa1cffdb31cc8550a7917ef6aae61130f5a505",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.txt",
+  "bodyTextSha256": "eb85bc0f7971be1394484a60f401fa92242a18be824ac651be339fa81f3514ba"
+}

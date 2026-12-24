@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1451739C847BD3C0",
+  "title": "Gillard faces challenging week as voters desert her - Age/Nielsen Poll",
+  "published": "March 18, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1451739C847BD3C0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-03-18_page-6.pdf",
+  "captureSha256": "02bec386ab87cd89c0d3e64033a7d6df0650d963dfce91bb583ea2b6106f1563",
+  "pdfSha256": "02bec386ab87cd89c0d3e64033a7d6df0650d963dfce91bb583ea2b6106f1563",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-03-18_page-6.txt",
+  "bodyTextSha256": "f3f209258850086df011e60ead39ccd0a21b2bba2d99045c1ac94a247c4b3376"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1415AA1F16383798",
+  "title": "Gillard continues her rise - But Rudd still offers best chance of election win",
+  "published": "September 17, 2012",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.pdf",
+  "captureSha256": "709adbf332475776d93678de09210f769031a8420645bda09b05a58cd5e14c6b",
+  "pdfSha256": "709adbf332475776d93678de09210f769031a8420645bda09b05a58cd5e14c6b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.txt",
+  "bodyTextSha256": "304320a552710639ea04358a77ee6271a60ea329e727f69ce23c98e9c833ad32"
+}

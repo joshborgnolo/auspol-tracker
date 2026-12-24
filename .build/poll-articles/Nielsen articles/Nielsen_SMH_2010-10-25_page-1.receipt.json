@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/133114782E35D968",
+  "title": "Labor fails to stop slide to Greens - COMMENT",
+  "published": "October 25, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133114782E35D968",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-10-25_page-1.pdf",
+  "captureSha256": "ece3ccd602c302a5af829ab68340583438cc83deece8a69310731d03377f999a",
+  "pdfSha256": "ece3ccd602c302a5af829ab68340583438cc83deece8a69310731d03377f999a",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2010-10-25_page-1.txt",
+  "bodyTextSha256": "76e20df235f3d5410a76de4f41390921a1e5adccecc645f89f99f8b2b0d9323e"
+}

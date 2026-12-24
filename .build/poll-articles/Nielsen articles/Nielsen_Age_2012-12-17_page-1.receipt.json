@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/143371E2B5C56D38",
+  "title": "Abbott's attacks fail with voters - EXCLUSIVE",
+  "published": "December 17, 2012",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F143371E2B5C56D38",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-12-17_page-1.pdf",
+  "captureSha256": "3477c9b30ba7909e653e075534a3348512fb65cbe8f57206a50a21e7b13d7bdf",
+  "pdfSha256": "3477c9b30ba7909e653e075534a3348512fb65cbe8f57206a50a21e7b13d7bdf",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-12-17_page-1.txt",
+  "bodyTextSha256": "954b895599481d67c4d9053e86f867cd3def4a6963638c446d8371820ee2761a"
+}
