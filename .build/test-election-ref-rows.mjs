@@ -30,7 +30,7 @@ for (let i = 0; i < years.length - 1; i++) {
     assert.equal(r.date, e.date, `${close}: the election's own date`);
     assert.ok(Math.abs(r.tpp - e.tpp_alp) < 0.051, `${close}: Labor's 2PP is the site's record (${r.tpp} v ${e.tpp_alp})`);
     /* the primaries are the past-cycle record's own (below); data/polls.json's elections block differs from it
-       for a few elections (1974, 1977, 1987, 1996, 1998, 2016), which is the data's to settle, not this row's */
+       for a few elections (1974, 1977, 1996, 1998, 2016), which is the data's to settle, not this row's */
   }
   /* the shares still sum as the record's do: a split party leaves Others by the same amount */
   const src = source[String(open)].polls.find((p) => p.firm === "Election" && p.date === r.date);
@@ -97,8 +97,8 @@ for (const r of Object.values(refs)) {
   assert.equal(/no general Senate election/.test(r.ledger.missing || ""), !r.ledger.sen, `${r.year}: says so where there was no Senate election`);
   assert.equal(/^Estimates/.test(r.ledger.note?.tpp || ""), !!r.ledger.tpp && r.year < 1983, `${r.year}: two-party estimates are called estimates`);
   for (const row of [...r.ledger.house, ...(r.ledger.sen || [])]) assert.ok(Math.abs(Object.values(row.p).reduce((a, v) => a + v, 0) + row.rest - 100) < 0.011, `${r.year} ${row.lab}: named shares and the rest make 100`);
-  /* the national line reads as the result above it, but for 1943 and 1954, where the sources differ on the Coalition */
-  for (const k of ["alp", "lnp"]) if (!(k === "lnp" && [1943, 1954, 2010].includes(r.year)))
+  /* the national line reads as the result above it, but for 1943, where the sources differ on the Coalition */
+  for (const k of ["alp", "lnp"]) if (!(k === "lnp" && r.year === 1943))
     assert.ok(Math.abs(r.ledger.house[0].p[k] - r.p[k]) < 0.061, `${r.year} ${k}: ${r.ledger.house[0].p[k]} v ${r.p[k]}`);
 }
 assert.deepEqual(refs[2022].ledger.house.map((r) => r.lab), ["Australia", "NSW", "Vic", "Qld", "WA", "SA", "Tas", "ACT", "NT"], "2025: the national line, then each state and territory");

@@ -45,8 +45,20 @@ where both sums give the same other figure:
   handbook and an earlier edition of the paper, so it is only partly independent. Twelve of the
   fourteen agree to the vote. Victoria 1943 gives the Country Party 26,479 more, votes the paper
   has in Others. WA 1980 gives the National Country Party 8,915 more, the breakaway National
-  Party's, which the paper has in Others. For 1954 nationally it prints the Liberals 11,000 lower.
+  Party's, which the paper has in Others. For 1954 nationally it prints the Liberals 11,000 lower, but its own six state tables
+  add up to the paper's 1,756,808.
 - Senate: national totals in Wikipedia's election tables, and its state tables for 1980 to 1990.
+
+## The site's national figures put right, 24 December 2026
+
+| Election | Was | Now | Why |
+|---|---|---|---|
+| 1954 | L/NP 47.57, ALP 50.07 | 47.07, 50.03 | The old pair came from a table whose votes add up to 4,527,651. The formal vote was 4,557,288, which is also what the AEC's votes cast less the recorded 1.35% informal gives. |
+| 1987 | L/NP 45.90, ALP 45.90 | 46.08, 45.83 | The old table gives Labor 6,100 votes too many and the Nationals 5,708 too few, against the 148 seat counts, and leaves out the NT Nationals' 10,273. |
+| 2010 | L/NP 43.32 | 43.61 | The old figure leaves out the WA Nationals' 43,101, which the site counts in every other year. The AEC's file gives 5,408,630 of 12,402,363. |
+
+L/NP takes in every party the AEC or the paper counts as Liberal, National or Country Liberal,
+whether or not it sat with the Coalition. Without the NT Nationals 1987 would be 45.97.
 
 ## Party groups
 
