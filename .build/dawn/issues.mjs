@@ -3,7 +3,7 @@ import { steady } from "../steady-json.mjs";
 import { combinedHead, earlierTwoWay, endToday, issueHistoryMonths } from "./issue-charts.mjs";
 import { PARTIES, TRIAD, NEUTRAL, FULL, tile, ramp, partyVars } from "./tri-colour.mjs";
 import { replayControl } from "./demographics.mjs";
-import { whomView, whomMarkup } from "./issue-groups.mjs";
+import { whomView, whomMarkup, trustView } from "./issue-groups.mjs";
 import { sigEstimate, sigDraw, sigSquare } from "./sig-triangle.mjs";
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens" };
 // one decimal throughout, as the votes charts print their figures
@@ -208,7 +208,7 @@ export const withEarlierTwoWay = (data, history, election) => ({ ...data, list: 
   return own2 ? { ...i, own2 } : i;
 }) });
 /* what the page carries: `groups` is the previous design's table, unread here */
-export const issueHeads = ({ groups, ...data } = {}) => ({ ...data, whom: whomView(data), list: (data.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
+export const issueHeads = ({ groups, ...data } = {}) => ({ ...data, whom: whomView(data), trust: trustView(data), list: (data.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
 
 export function issuesMarkup(data) {
   const items = data?.list || [];
