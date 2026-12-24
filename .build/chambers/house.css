@@ -1,0 +1,30 @@
+.hr{--shade:rgb(20 24 22/.34);--carpet:#8d9089;--pile1:#a3a59f;--pile2:#7a7e77;--timber:#8a3d14;--wood2:#a9521f;--stepc:#b9602a;--leather:#6d8b8a;--rib:#849894;--ribback:#7a908c;--fabric:#c0c8cb;--fabricback:#adb7bb;--band:#71908f;--inlay:#9bafae;--wall:#a4acaf;--door:#9eaf9f;--chair:#5c6b64;--brass:#c79a3e}
+.hr path,.hr rect,.hr circle,.hr ellipse{stroke:none}
+.hr .shade{fill:var(--shade)}
+.hr .carpet{fill:var(--carpet)}
+.hr .pile1{fill:var(--pile1);opacity:.42}.hr .pile2{fill:var(--pile2);opacity:.42}
+.hr .timber{fill:var(--timber)}
+.hr .wood2{fill:var(--wood2)}.hr .panel{fill:var(--wood2);stroke:#6b2c0d;stroke-width:.6}
+.hr .stepwood{fill:var(--stepc)}.hr .step{fill:var(--stepc)}.hr .floorboard{fill:var(--stepc);opacity:.82}
+.hr .grain{stroke:#7a3513;stroke-width:.7;fill:none}
+.hr .pit{fill:#5d5148}
+.hr .nosing{fill:none;stroke:var(--stepc);stroke-width:3}
+.hr .leather{fill:var(--leather)}.hr .rib{fill:var(--rib)}.hr .ribback{fill:var(--ribback)}
+.hr .ribs{fill:none;stroke:#b9c7c3;stroke-width:.35;opacity:.75}
+.hr .fabric{fill:var(--fabric)}.hr .fabricback{fill:var(--fabricback)}.hr .headband{fill:var(--band)}
+.hr .seam{fill:none;stroke:#47595a;stroke-width:.55;opacity:.75}
+.hr .arm{fill:#587473;stroke:#40585a;stroke-width:.35}
+.hr .inlay{fill:var(--inlay)}
+.hr .mic{fill:none;stroke:#1f2322;stroke-width:.7;stroke-linecap:round}
+.hr .moulding{fill:none;stroke:#c57a42;stroke-width:.7}
+.hr .chairseat{fill:var(--chair)}.hr .chairarm{fill:#1f2523}.hr .chairback{fill:#73857d;stroke:#3a4642;stroke-width:.4}
+.hr .wall{fill:var(--wall)}.hr .walljoint{fill:#7d878b}.hr .door{fill:var(--door);stroke:#6f7f73;stroke-width:.8}
+.hr .brass,.hr .rest{fill:var(--brass)}.hr .wattle{fill:none;stroke:#e6b75e;stroke-width:1.5}
+.hr .screenpc{fill:#1c2021}.hr .keys{fill:#3a4040}
+.hr .book{fill:#f2f0e8}.hr .bookedge{fill:none;stroke:#b3b2a8;stroke-width:.4}.hr .bookspine{fill:#3f574a}
+.hr .gilt{fill:#c08a35}.hr .giltedge{fill:#dcae5c}
+.hr .dbox{fill:#d99a35;stroke:#3a2412;stroke-width:.7}.hr .dboxlid{fill:#5b2f14;stroke:#f0d08a;stroke-width:.5}.hr .dboss{fill:#fff3cf}.hr .dhandle{fill:none;stroke:#f0dcae;stroke-width:1;stroke-linecap:round}
+.hr .glass{fill:#f7f4ea;stroke:#8a6a2e;stroke-width:.5}.hr .sand{fill:#d9b36a}
+.hr .maceshaft{fill:none;stroke:#e2b13c;stroke-width:2.2;stroke-linecap:round}.hr .macehead{fill:#f0c54f;stroke:#8c6416;stroke-width:.5}.hr .macering{fill:none;stroke:#8c6416;stroke-width:.8}
+.hr .who .sh{fill:var(--p);stroke:rgb(0 0 0/.45);stroke-width:.6}.hr .who .hd{fill:color-mix(in srgb,var(--p) 62%,#fff);stroke:rgb(0 0 0/.35);stroke-width:.5}
+.hr .alp{--p:#f7310a}.hr .lnp{--p:#1432d5}.hr .grn{--p:#14ad4a}.hr .on{--p:#ff8c00}.hr .ind{--p:#8f4fcb}.hr .csa{--p:#00a9c4}.hr .xen,.hr .kap{--p:#6b6b6b}
