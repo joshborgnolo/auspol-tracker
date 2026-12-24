@@ -144,6 +144,24 @@ git("commit", "-qm", "re-point and delete in one commit");
   assert.equal(r.status, 0, `deletion + re-point together is coherent:\n${r.stderr}\n${r.stdout}`);
 }
 
+/* archived source packets are evidence, not deployed site documents; the
+   downloads page itself remains part of the site and must stay guarded */
+write("downloads/APOP gallup articles/APOP-Gallup-evidence.html", `<img src="packet-image.png">`);
+git("add", "-A");
+git("commit", "-qm", "archived source evidence");
+{
+  const r = run(root, "--tree", "HEAD");
+  assert.equal(r.status, 0, `third-party source packets are outside the site audit:\n${r.stderr}\n${r.stdout}`);
+}
+write("downloads/index.html", `<script src="missing.js"></script>`);
+git("add", "-A");
+git("commit", "-qm", "downloads page with a missing asset");
+{
+  const r = run(root, "--tree", "HEAD");
+  assert.equal(r.status, 1, "the actual downloads page remains guarded");
+  assert.match(r.stderr, /downloads\/index\.html: downloads\/missing\.js/, "names the downloads page's missing ref");
+}
+
 /* ---- the live tripwire ------------------------------------------------------
    Every guard above aside, HEAD itself must be whole — red within minutes
    of anything torn landing. */
