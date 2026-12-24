@@ -134,10 +134,9 @@ for (const candidate of ledger.candidates) {
   assert.equal(candidate.cycle, waves.get(candidate.date).cycle, `${candidate.date}: the ledger carries the exact cycle needed by the renderer`);
   assert(candidate.source.receipt, `${candidate.date}: each evidence candidate has its retained receipt`);
 }
-const cycleSourceRef = content("polls/index.html").match(/"cycleSource":"\/(cycle-source\.[0-9a-f]+\.json)"/);
-assert(cycleSourceRef, "Dawn's polls page names its actual cycle payload");
-const cycleSourceFile = cycleSourceRef[1];
-const emitted = Object.values(json(cycleSourceFile)).flatMap(cycle => cycle.polls).filter(row => row.firm === "Newspoll" && row.date <= "2010-10-20");
+const termFiles = content("polls/index.html").match(/"cycleSources":(\{[^}]+\})/);
+assert(termFiles, "Dawn's polls page names the files its past terms are in");
+const emitted = [...new Set(Object.values(JSON.parse(termFiles[1])))].flatMap((file) => Object.values(json(file.slice(1)))).flatMap(cycle => cycle.polls).filter(row => row.firm === "Newspoll" && row.date <= "2010-10-20");
 for (const [end, published] of Object.entries({
   "1998-11-15": "1998-11-21",
   "1998-11-29": "1998-12-01",

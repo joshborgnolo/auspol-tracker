@@ -64,6 +64,12 @@ sweeps names nothing points at. The two faces that paint text on the way in are
 `<link rel=preload>`ed; the italic serif sets a handful of small labels and can
 arrive with the rest of the page.
 
+**The polls table's past terms** (`/polls/`) are a file each, `cycle-source.<year>.<hash>.json`, with
+1940–84 sharing one (`.build/dawn/poll-term-files.mjs`), so choosing a term downloads that term. They leave
+out the few fields the table never reads; `test-poll-history-loading.mjs` fails if it starts reading one.
+"All" keeps this term's polls on the page while the rest arrive. A long list goes into the page month by month
+(`drawTables` in `template-polls.html`), and months far off the screen are not laid out until they near it.
+
 **The past-cycle source rows** (~240KB) are read by the Past cycles tab alone —
 its dots, and its "Source polls" CSV. They were an inert
 `<script type="application/json">` block: cheap to parse, since the HTML parser

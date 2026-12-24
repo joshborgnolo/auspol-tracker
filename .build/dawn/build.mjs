@@ -41,6 +41,7 @@ import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 import { themeHeadScript } from "./theme-toggle.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
 import { steady } from "../steady-json.mjs";
+import { pollTermFiles } from "./poll-term-files.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
 import { DIRECTION_HOUSE_NOTES, TRUST_HOUSE_NOTES } from "../shared/mood-questions.mjs";
 import { CYC_EVENTS } from "../shared/past-events.mjs";
@@ -283,7 +284,10 @@ menuThemeSwitch(document.getElementById("menu"));})();
      group is first picked) */
   const side = (src, stem, edit) => {
     const raw = fs.readFileSync(path.join(assets, src));
-    const buf = edit ? Buffer.from(steady(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
+    return sideFile(edit ? Buffer.from(steady(edit(JSON.parse(raw)))) : raw, stem);
+  };
+  const sideFile = (buf, stem) => {
+    const name = `${stem}.${hash8(buf)}.json`;
     if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
     for (const f of fs.readdirSync(out))
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
@@ -363,14 +367,18 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const pollsPath = path.join(assets, "dawn-polls.json");
   let pollsFile = null;
   if (fs.existsSync(pollsPath)) {
-    const cycleSourceFile = side("cycle-source.json", "cycle-source");
+    const cycleSource = JSON.parse(fs.readFileSync(path.join(assets, "cycle-source.json"), "utf8"));
     const PD = JSON.parse(fs.readFileSync(pollsPath, "utf8")), PL = PD.polls, L = D.weeks.length - 1;
-    PD.cycleSource = "/" + cycleSourceFile;
+    PD.cycleSources = {};   // each past term, and the file its polls are in
+    for (const [stem, terms] of pollTermFiles(cycleSource)) {
+      const name = sideFile(Buffer.from(steady(terms)), stem);
+      for (const year of Object.keys(terms)) PD.cycleSources[year] = "/" + name;
+    }
     PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current, gov: c.gov, opp: c.opp }));
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     /* a past term's closing election, pinned above its polls (election-refs.mjs) */
     const phFile = path.join(root, "data", "primary-history.json");   // guarded as gen-data reads it: without it, no party is split out of Others
-    PD.electionRefs = electionRefs(JSON.parse(fs.readFileSync(path.join(assets, "cycle-source.json"), "utf8")), mainData.cycles,
+    PD.electionRefs = electionRefs(cycleSource, mainData.cycles,
       fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null);
