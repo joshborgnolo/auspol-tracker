@@ -81,6 +81,11 @@ const waves = [
   wave("1951", "1950-08-15", 42, 57, 1, "26725079", "prospective Liberal-C.P. vote in August reaches … 57 p.c.", CHECKS.a42c57o1, { relation: "conditional", evidence: [q("Aug. 57 42 1 Effect On Seats Labour's less of 6 p.c.", CHECKS.a42c57o1)], note: "Asked as if an election were called over the onus-of-proof clause in the Communist Party Dissolution Bill, not simply as an election held today. Gallup printed it in the same series as its other polls, and it counts here as one of them." }),
   wave("1951", "1950-11-15", 49, 50, 1, "244339502", "Nov. 50 49 1 It must be remembered, that Labor", CHECKS.a49c50o1, { relation: "allocated" }),
   wave("1951", "1950-12-15", 47, 52, 1, "248325083", "Dec., 1950 .52 47 1 Feb., 1951 .51 48 1", CHECKS.a47c52o1, { relation: "retrospective" }),
+  wave("1951", "1951-02-15", 48, 51, 1, "248325083", "", {}, { relation: "leader-question", also: ["27011651", "45697757"], evidence: [
+    q("In doing so, 51 per cent. Identified themselves with Liberal-CP and 48 per cent, with Labor. The other 1 per cent, said they were Independents.", CHECKS.a48c51o1),
+    q("Dec., 1950 .52 47 1 Feb., 1951 .51 48 1", CHECKS.a48c51o1),
+    q("seople were asked in February to name their choice for leader of their Party In Federal Parliament.", {}),
+  ], note: "Not a direct voting question. Gallup asked people in February whom they chose as their party's leader in Federal Parliament, and read party support from the answers. It printed the result, 48/51/1, in the same series as its other polls, as it did in October 1953 and July 1955." }),
   wave("1951", "1951-04-22", 47, 52, 1, "45695923", "Gallup Poll Apl. 22 52 47 1", CHECKS.a47c52o1, { relation: "allocated" }),
   wave("1954", "1951-08-15", 50, 49, 1, "230232412", "Gallup Poll Now 49 50 1 Because of the 1949", CHECKS.a50c49o1, { relation: "allocated" }),
   wave("1954", "1951-11-15", 54, 45, 1, "27054607", "Gallup Poll: Now ... 45 54 1", CHECKS.a54c45o1, { relation: "allocated" }),
