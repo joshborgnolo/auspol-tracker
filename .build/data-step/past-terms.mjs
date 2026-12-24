@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
 import { earlyGallupTableSource, migrateGallupPdfUrl } from "../early-gallup-table-sources.mjs";
+import { laterVotingSource } from "../later-voting-sources.mjs";
+import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
 import { ROOT, D, JUR, OUT_DIR, ELECTIONS, cyclePolls, cycleAppr, metricOf, mx, dx, ymOf, r1, r2, fillSeries } from "./polls.mjs";
@@ -438,7 +440,7 @@ for (const c of CYC_META) {
     const b = CYC_BASES[c.src + "|" + p.firm];
     const firm = cycFirmLabel(p.firm);
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
-    const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date);
+    const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
     const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || []), ...(earlyGallup?.sources || [])].map((s) => [s.url, s])).values()];
     const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
@@ -498,18 +500,22 @@ for (const c of CYC_META) {
     })(),
     approval: (cycleAppr[c.appr] || []).map((r) => {
       const pmSplit = historicalFreshwaterSplit(r, "pm"), oppSplit = historicalFreshwaterSplit(r, "opp");
+      const later = ["APOP Gallup", "Morgan Gallup"].includes(r.firm) && r.date >= "1942-01-01" && r.date <= "1985-12-31"
+        ? laterLeadershipSource(c.appr, r.firm, r.date, r.pmNet, r.oppNet) : null;
+      const sources = later ? [...new Map([...(r.sources || []), ...later.sources].map((s) => [s.url, s])).values()] : r.sources;
       return {
         date: r.date, firm: r.firm, m: mo(r.date),
         pmNet: r.pmNet ?? null, oppNet: r.oppNet ?? null,
         ...(pmSplit ? { pmSplit } : {}), ...(oppSplit ? { oppSplit } : {}),
         metric: r.metric || metricOf(r.firm, "alb"),
-        ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
+        ...(r.published || later?.published ? { published: r.published || later.published } : {}),
+        ...(sources?.length ? { sources } : {}),
+        ...(r.sourceNote || later?.sourceNote ? { sourceNote: [r.sourceNote, later?.sourceNote].filter(Boolean).join(" ") } : {}),
         ...(r.url ? { url: r.url } : {}),
         // preferred PM travels with the wave that asked it. Nothing charts it
         // for a past cycle yet; it rides out to the download so that when the
         // history is thick enough to plot, the data is already here.
         pmPpm: r.pmPpm ?? null, oppPpm: r.oppPpm ?? null,
-        ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
         ...(r.dateApprox ? { dateApprox: r.dateApprox } : {}),
       };
     }),

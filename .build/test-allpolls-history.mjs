@@ -421,7 +421,7 @@ try {
     const row = document.querySelector('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]');
     return row?.nextElementSibling?.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]');
   });
-  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.includes("Source report")), "the August 1942 expanded poll links its exact Trove article");
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.includes("AUSTRALIA SPEAKS")), "the August 1942 expanded poll links its exact Trove article");
   assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://auspoltracker.com/downloads/APOP gallup articles/APOP-Gallup-245198753.pdf"]')?.textContent.includes("Self-hosted PDF")), "the August 1942 expanded poll also links its self-hosted PDF");
   await page.select("#cycle", "current");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
