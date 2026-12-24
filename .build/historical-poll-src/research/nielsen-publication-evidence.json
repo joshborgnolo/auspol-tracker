@@ -88,7 +88,8 @@
       "end": "2012-09-15",
       "firm": "Nielsen",
       "docref": "news/1415AA1F16383798",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2012-10-20",
@@ -112,7 +113,8 @@
       "end": "2013-02-16",
       "firm": "Nielsen",
       "docref": "news/14483B5F01873088",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2013-03-16",
@@ -130,25 +132,29 @@
       "end": "2013-06-15",
       "firm": "Nielsen",
       "docref": "news/146F734027A932C0",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-06-17_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-06-17_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2013-07-13",
       "firm": "Nielsen",
       "docref": "news/1478AC9047978AE0",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2013-08-08",
       "firm": "Nielsen",
       "docref": "news/14813EDAE8D83510",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2013-08-22",
       "firm": "Nielsen",
       "docref": "news/1485E0116EA23798",
-      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.receipt.json",
+      "firstReport": true
     },
     {
       "end": "2013-11-23",

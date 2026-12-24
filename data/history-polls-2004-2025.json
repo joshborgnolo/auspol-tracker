@@ -11948,14 +11948,24 @@
       "method": "phone-live",
       "start": "2012-09-13",
       "end": "2012-09-15",
-      "published": "2012-10-12",
+      "published": "2012-09-17",
       "n": 1400,
       "base": "D",
       "und": 4,
       "alp": 34,
       "lnp": 45,
       "grn": 10,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Gillard continues her rise - But Rudd still offers best chance of election win, Age, The (Melbourne, Australia), 2012-09-17; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798"
     },
     {
       "house": "Essential",
@@ -12633,14 +12643,24 @@
       "method": "phone-live",
       "start": "2013-02-14",
       "end": "2013-02-16",
-      "published": "2013-03-18",
+      "published": "2013-02-18",
       "n": 1400,
       "base": "D",
       "und": 4,
       "alp": 30,
       "lnp": 47,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "sourceNote": "LABOR VOTE PLUNGES - EXCLUSIVE AGE/NIELSEN POLL - Gillard support takes heavy blow - Rudd by far the preferred leader - Abbott poised for landslide victory, Age, The (Melbourne, Australia), 2013-02-18; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088"
     },
     {
       "house": "Essential",
@@ -13412,14 +13432,24 @@
       "method": "phone-live",
       "start": "2013-06-13",
       "end": "2013-06-15",
-      "published": "2013-06-16",
+      "published": "2013-06-17",
       "n": 1400,
       "base": "D",
       "und": 5,
       "alp": 29,
       "lnp": 47,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "sourceNote": "Male voters desert PM - EXCLUSIVE, Age, The (Melbourne, Australia), 2013-06-17; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F146F734027A932C0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F146F734027A932C0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F146F734027A932C0"
     },
     {
       "house": "Essential",
@@ -13627,14 +13657,24 @@
       "method": "phone-live",
       "start": "2013-07-11",
       "end": "2013-07-13",
-      "published": "2013-07-14",
+      "published": "2013-07-15",
       "n": 1400,
       "base": "D",
       "und": 3,
       "alp": 39,
       "lnp": 44,
       "grn": 9,
-      "oth": 8
+      "oth": 8,
+      "sourceNote": "Abbott on back foot - EXCLUSIVE - AGE/NIELSEN POLL - Rudd's return propels Labor to 50/50, Age, The (Melbourne, Australia), 2013-07-15; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0"
     },
     {
       "house": "Essential",
@@ -13818,13 +13858,23 @@
       "method": "phone-live",
       "start": "2013-08-06",
       "end": "2013-08-08",
-      "published": "2013-08-08",
+      "published": "2013-08-10",
       "n": 1400,
       "base": "D",
       "alp": 37,
       "lnp": 46,
       "grn": 10,
-      "oth": 8
+      "oth": 8,
+      "sourceNote": "Swing lifts Coalition hopes - EXCLUSIVE, Age, The (Melbourne, Australia), 2013-08-10; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510"
     },
     {
       "house": "Galaxy",
@@ -13990,14 +14040,24 @@
       "method": "phone-live",
       "start": "2013-08-18",
       "end": "2013-08-22",
-      "published": "2013-08-23",
+      "published": "2013-08-24",
       "n": 2545,
       "base": "D",
       "und": 4,
       "alp": 35,
       "lnp": 47,
       "grn": 10,
-      "oth": 3
+      "oth": 3,
+      "sourceNote": "Labor's support dwindles, Age, The (Melbourne, Australia), 2013-08-24; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798"
     },
     {
       "house": "Essential",

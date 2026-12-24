@@ -325,6 +325,23 @@
     },
     {
       "cycle": "2013",
+      "date": "2012-09-15",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/1415AA1F16383798",
+        "title": "Gillard continues her rise - But Rudd still offers best chance of election win",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-09-17_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1415AA1F16383798",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
       "date": "2012-10-20",
       "firm": "Nielsen",
       "source": {
@@ -376,6 +393,23 @@
     },
     {
       "cycle": "2013",
+      "date": "2013-02-16",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/14483B5F01873088",
+        "title": "LABOR VOTE PLUNGES - EXCLUSIVE AGE/NIELSEN POLL - Gillard support takes heavy blow - Rudd by far the preferred leader - Abbott poised for landslide victory",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-02-18_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14483B5F01873088",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
       "date": "2013-03-16",
       "firm": "Nielsen",
       "source": {
@@ -405,6 +439,74 @@
         "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2013-05-20_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-06-15",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/146F734027A932C0",
+        "title": "Male voters desert PM - EXCLUSIVE",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-06-17_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-06-17_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F146F734027A932C0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F146F734027A932C0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-07-13",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/1478AC9047978AE0",
+        "title": "Abbott on back foot - EXCLUSIVE - AGE/NIELSEN POLL - Rudd's return propels Labor to 50/50",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-07-15_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1478AC9047978AE0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-08-08",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/14813EDAE8D83510",
+        "title": "Swing lifts Coalition hopes - EXCLUSIVE",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-10_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14813EDAE8D83510",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-08-22",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/1485E0116EA23798",
+        "title": "Labor's support dwindles",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

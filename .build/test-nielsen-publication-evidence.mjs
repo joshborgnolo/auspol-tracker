@@ -130,6 +130,8 @@ for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
   for (const field of ["alp", "lnp", "grn", "onp", "oth", "tpp_alp", "tpp_lnp"]) assert.deepEqual(row[field], previous[field], `${key}/${field}: vote figures unchanged`);
   if (held.some(c => c.docref === docref)) continue;
+  const historic = history.polls.find(row => row.house === firm && row.end === end);
+  if (historic) assert.equal(historic.published, row.published, `${key}: history gives the article's date`);
   assert.equal(row.published, new Date(`${read(receipt).published} UTC`).toISOString().slice(0, 10), key);
   assert.equal(row.sources.filter(source => source.url.includes(encodeURIComponent(docref))).length, 1, `${key}: one record link`);
   assert.equal(articleLink(receipt.replace(/\.receipt\.json$/, ".pdf")), read(receipt).documentUrl, `${key}: the scan's address is its NewsBank record`);

@@ -205,6 +205,9 @@ export function admitNielsen(row, doc, where) {
   return sample ? { published, sample } : { published };
 }
 const nielsenAdditional = [];
+/* Articles read and confirmed as the first report of their wave: the printed
+   date replaces a different one in the history file. */
+const firstReports = new Set();
 const registeredFile = ".build/historical-poll-src/research/nielsen-publication-evidence.json";
 if (fs.existsSync(registeredFile)) {
   const registry = JSON.parse(fs.readFileSync(registeredFile, "utf8"));
@@ -216,6 +219,7 @@ if (fs.existsSync(registeredFile)) {
     const sourceKey = `retained:${candidate.docref}`;
     evidence[sourceKey] = source(receipt.pdf, receipt.title, receipt.source, receipt.published);
     nielsenAdditional.push([candidate.firm, candidate.end, sourceKey]);
+    if (candidate.firstReport) firstReports.add(candidate.docref);
   }
 }
 for (const document of loadNielsenNewspapers(ROOT)) {
@@ -245,7 +249,7 @@ for (const [firm, end, sourceKey] of [
     continue;
   }
   const recordedHistory = history.polls.find(row => row.house === firm && row.end === end);
-  if (recordedHistory?.published && recordedHistory.published !== supplied.published) {
+  if (recordedHistory?.published && recordedHistory.published !== supplied.published && !firstReports.has(document.id)) {
     changes.push(`${firm} ${end}: history records publication ${recordedHistory.published}; did not accept ${supplied.published} from ${document.id}`);
     continue;
   }
@@ -257,6 +261,7 @@ for (const [firm, end, sourceKey] of [
   const historyRow = history.polls.find(row => row.house === firm && row.end === end);
   if (historyRow) {
     const historyCandidate = { ...historyRow, date: historyRow.end, dateStart: historyRow.start, sample: historyRow.n };
+    if (firstReports.has(document.id)) delete historyCandidate.published;
     const suppliedHistory = admitNielsen(historyCandidate, sources.get(document.id), `${firm}|${end}`);
     Object.assign(historyRow, {
       published: suppliedHistory.published,
