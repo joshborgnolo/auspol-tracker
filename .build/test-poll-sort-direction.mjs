@@ -61,7 +61,7 @@ try {
     await sortBy(page, "publication");
     const pub = await face("#sort-by");
     assert.deepEqual([pub.text, pub.label], ["publication date ⇄", "Sort by publication date; switch to fieldwork date"]);
-    assert.ok(Math.abs(pub.width - field.width) < .6, "either date takes the same room, so nothing beside it moves");
+    if (width > 640) assert.ok(Math.abs(pub.width - field.width) < .6, "either date takes the same room, so nothing beside it moves");
     await sortBy(page, "fieldwork");
     if (cycle !== "current") { await page.select("#cycle", cycle); await whole(page); }
     const dates = Object.fromEntries((await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).polls.map((p) => [p.k, { fieldwork: p.tbc ? "" : p.d, publication: p.pub || (p.tbc ? "" : p.d) }]))));
@@ -100,16 +100,24 @@ try {
       /* its room does not change with its words, so nothing beside it moves */
       await turn(page);
       assert.ok(Math.abs((await face()).width - first.width) < .6);
+      /* a pollster's name too long to share the line sends the date to its own, still at the edge */
+      for (const facet of ["primary", "twopp", "leaders", "demographics"]) {
+        await page.$eval(`#tabs [data-f=${facet}]`, (b) => b.click());
+        await page.$eval("#house ~ .fd-trigger .fd-text", (e) => { e.textContent = "RedBridge/Accent (MRP)"; });
+        const long = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { under: r(".sort-date").top >= r("#house ~ .fd-trigger").bottom, edge: r("#sort-by").right - r("#sort-dir").right }; });
+        assert.ok(long.under && Math.abs(long.edge) < 1, `${facet}: ${JSON.stringify(long)}`);
+      }
       for (const w of [320, 360, 390]) {
         await page.setViewport({ width: w, height: 844, isMobile: true, hasTouch: true });
         for (const facet of ["primary", "twopp", "leaders", "demographics"]) {
           await page.$eval(`#tabs [data-f=${facet}]`, (b) => b.click());
-          const lines = () => page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), mid = (b) => b.y + b.height / 2, by = r(".sort-date"), dir = r("#sort-dir"), n = r("#count"), h = r("#house ~ .fd-trigger"); return { beside: Math.abs(mid(by) - mid(h)) < 2 && by.left > h.right, under: by.top >= h.bottom, count: Math.abs(mid(n) - mid(dir)) < 2 && dir.left > n.right, last: n.top >= by.bottom && dir.right - r(".ctl").right, wide: document.documentElement.scrollWidth - innerWidth }; });
+          const lines = () => page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), mid = (b) => b.y + b.height / 2, by = r(".sort-date"), dir = r("#sort-dir"), n = r("#count"), h = r("#house ~ .fd-trigger"); return { beside: Math.abs(mid(by) - mid(h)) < 2 && by.left > h.right, under: by.top >= h.bottom, count: Math.abs(mid(n) - mid(dir)) < 2 && dir.left > n.right, last: n.top >= by.bottom && dir.right - r(".ctl").right, edge: r("#sort-by [aria-hidden]").right - dir.right, lead: r("#sort-by").left - r(".sort-date .pl").right, wide: document.documentElement.scrollWidth - innerWidth }; });
           for (const date of ["publication", "fieldwork"]) {
             await sortBy(page, date);
             const at = await lines();
             assert.ok(w < 360 ? at.under : at.beside, `${w}px ${facet}: the ${date} date is beside the pollster, or under it where there is no room (${JSON.stringify(at)})`);
             assert.ok(at.count && Math.abs(at.last) < 1 && at.last !== false && at.wide <= 0, `${w}px ${facet}: the way it runs ends the count's line, below (${JSON.stringify(at)})`);
+            assert.ok(Math.abs(at.edge) < 1 && at.lead < 8, `${w}px ${facet}: the ${date} date ends at the same edge, its lead word close (${JSON.stringify(at)})`);
           }
         }
       }

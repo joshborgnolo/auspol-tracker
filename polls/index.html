@@ -421,12 +421,13 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
   .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
   .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
-/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone the date sits beside the pollster, and the way it runs at the end of the count's line (owner, 24 Dec 2026) */
+/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone the date sits across from the pollster and the way it runs across from the count, both at the right edge (owner, 24 Dec 2026) */
 .sort-pick{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px}
 .sort-date{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sort-date .pl{color:var(--mute);font-weight:500;font-size:13.5px}
 #sort-by{width:9em}#sort-dir{min-width:7em}
-@media(max-width:40em){.sort-pick{display:contents}.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:0;text-align:left;line-height:1.25}#sort-dir{order:2;margin-left:auto;justify-content:flex-end}.basis-pick:has(+.rival-pick[hidden]){flex:1 0 100%}}
+/* there the rows are spaced by the controls' own margins, so the break after the date, which keeps the next control off its line, takes no room */
+@media(max-width:40em){.ctl{row-gap:0;margin-top:9px}.ctl>*,.sort-date,#sort-dir{margin-block:3px}.sort-pick{display:contents}.sort-pick::after{content:"";flex:0 0 100%}.sort-date{margin-left:auto}#sort-by{width:auto}.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:3px 0 0;text-align:left;line-height:1.25}#sort-dir{order:2;margin:3px 0 0 auto;justify-content:flex-end}.basis-pick:has(+.rival-pick[hidden]){flex:1 0 100%}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
