@@ -1033,7 +1033,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections (since 1943)" && document.querySelector("#cycle-for").textContent === "For" && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("Democrats")) && [...document.querySelectorAll("#list .headings")].some((h) => h.textContent.includes("DLP")) && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#cycle option[value=all]", (o) => o.textContent), "all", "the all-elections menu keeps its short label");
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
-  assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
+  assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls$/, "the all-view count uses thousands separators");
   await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "leaders");
   const mixedHistoryCells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
