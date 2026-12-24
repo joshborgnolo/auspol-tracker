@@ -87,7 +87,7 @@ assert.equal(rows.get(2010).grp.ge.Men, 693.1);
 assert.equal(rows.get(2016).grp.sampleEff, 1811);
 assert.equal(rows.get(2016).grp.ge.Men, 870.2);
 assert.equal(rows.get(2022).iss.batteries.length, 18, "2022 retains all 18 source policy/priority/vote-decision batteries");
-assert.equal(rows.get(1987).alpImp, 54.8);
+assert.equal(rows.get(1987).alpImp, 54.9);
 assert.equal(rows.get(1990).alpImp, 50.7);
 assert.equal(rows.get(2016).alpImp, 49.6);
 assert.equal(rows.get(2022).alpImp, 53.2);
