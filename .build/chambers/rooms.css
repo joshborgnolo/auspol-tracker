@@ -1,0 +1,31 @@
+.rm path,.rm rect,.rm circle,.rm ellipse{stroke:none}
+.rm .shade{fill:rgb(14 12 10/.3)}
+.rm .carpet{fill:var(--carpet)}.rm .carpet2{fill:var(--carpet2)}.rm .edging{fill:none;stroke:var(--edging);stroke-width:3}.rm .hairline{fill:none;stroke:var(--edging);stroke-width:1.1}
+.rm .motif{fill:var(--carpet2)}.rm .motifline{fill:none;stroke:var(--edging);stroke-width:1.2;stroke-linecap:round}
+.rm .timber,.sy .timber{fill:var(--timber)}.rm .wood2{fill:var(--wood2)}.rm .trim{fill:var(--trim)}.rm .step{fill:var(--wood2)}.rm .floorboard{fill:var(--wood2);opacity:.85}
+.rm .moulding{fill:none;stroke:var(--wood2);stroke-width:1}
+.rm .nosing{fill:none;stroke:var(--nosing);stroke-width:2}
+.rm .hide,.sy .hide{fill:var(--hide)}.rm .hide2,.sy .hide2{fill:var(--hide2)}.rm .hidearm,.sy .hidearm{fill:var(--hidearm)}
+.rm .crease,.sy .crease{fill:none;stroke:var(--crease);stroke-width:.6}
+.rm .dots,.sy .dots{fill:none;stroke:var(--crease);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:0 3.6}
+.sy .metal{fill:#23282a}.sy .shade{fill:rgb(14 12 10/.3)}.sy .gild{fill:none;stroke:#d9ab4b;stroke-width:1.1}
+.rm .inlay{fill:var(--inlay)}.rm .tabletop{fill:var(--tabletop,var(--inlay))}
+.rm .mic{fill:none;stroke:#191c1c;stroke-width:.8;stroke-linecap:round}
+.rm .wall{fill:var(--wall)}.rm .wall2{fill:var(--wall2)}.rm .walljoint{fill:none;stroke:var(--wall2);stroke-width:.8}.rm .door{fill:var(--door)}
+.rm .column{fill:#efe6cf;stroke:#b89a5c;stroke-width:1}.rm .canopy{fill:#efe2bd;stroke:#c79a3e;stroke-width:1.2}
+.rm .brass{fill:#c9a24a}.rm .rail{fill:none;stroke:#c9a24a;stroke-width:1.8}.rm .glasswall{fill:rgb(214 226 224/.55);stroke:#a9b7b5;stroke-width:.6}
+.rm .screenpc{fill:#1c2021}.rm .book{fill:#f2efe4}.rm .bookedge{fill:none;stroke:#aaa595;stroke-width:.4}.rm .bookspine{fill:var(--hide2)}
+.rm .dbox{fill:#c98a30;stroke:#3a2412;stroke-width:.6}.rm .dboxlid{fill:#4f2a14;stroke:#f0d08a;stroke-width:.5}
+.rm .glass{fill:#f7f4ea;stroke:#8a6a2e;stroke-width:.5}.rm .sand{fill:#d9b36a}
+.rm .maceshaft{fill:none;stroke:var(--mace,#e2b13c);stroke-width:2.4;stroke-linecap:round}.rm .macehead{fill:var(--mace,#f0c54f);stroke:#6d5420;stroke-width:.5}.rm .macering{fill:none;stroke:#6d5420;stroke-width:.8}
+.rm .shade[style]{stroke:rgb(14 12 10/.35)}
+.rm .rod{fill:none;stroke:#171312;stroke-width:2}.rm .rodgold{fill:none;stroke:#e2b13c;stroke-width:2.4}.rm .rodshade{fill:none;stroke:rgb(14 12 10/.35);stroke-width:2.2}
+.rm .swan{fill:#15181a}.rm .beak{fill:#c23a2c}.rm .gold{fill:#d9ab3f}.rm .silver{fill:#c9cdd0}.rm .blue{fill:#24407e}.rm .gild{fill:none;stroke:#d9ab3f;stroke-width:1.6}
+.rm .lab path{stroke:var(--labline,#fff);stroke-width:1.2;fill:none}.rm .lab circle{fill:var(--labline,#fff)}.rm .lab text{font:600 13px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgb(10 12 12/.82);stroke-width:4px;stroke-linejoin:round}
+.rm .rackin{fill:#2a120b}.rm .rackbar{fill:none;stroke:var(--wood2);stroke-width:1}.rm .rope{fill:none;stroke:var(--rope,#d9a94e);stroke-width:1.8}
+.rm .mot1{fill:var(--mot1)}.rm .mot2{fill:var(--mot2,var(--mot1))}.rm .motl{fill:none;stroke:var(--mot1);stroke-width:1.1;stroke-linecap:round}
+.rm .ledge{fill:none;stroke:var(--timber)}.rm .ledgeshade{fill:none;stroke:rgb(14 12 10/.3)}.rm .ledgein{fill:none;stroke:var(--ledgein,var(--wood2))}
+.rm .plinth{fill:var(--plinth,#d8cba4);stroke:#8c8255;stroke-width:.7}.rm .canopyarc{fill:none;stroke:#efe2bd;stroke-width:6}
+.rm .swanneck{fill:none;stroke:#15181a;stroke-width:2.6;stroke-linecap:round}.rm .feather{fill:none;stroke:#5c6468;stroke-width:.8}
+.rm .floral{fill:none;stroke:var(--border);stroke-width:4}.rm .floral2{fill:none;stroke:var(--border2);stroke-width:2.4;stroke-dasharray:2.4 3.4;stroke-linecap:round}
+.rm .armsbg{fill:#8b1c26}.rm .shieldred{fill:#b3202c}
