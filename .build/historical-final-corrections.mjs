@@ -38,9 +38,9 @@ const HISTORICAL_FINAL_ADDITIONS = [
     basis: "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such.",
     reason: "Use The Age's original Age Poll pages, with the printed 2,000 sample and 11–12 October base fieldwork plus 229 re-interviews on 15 October. The McNair Gallup poll is a separate wave with its own figures (49/43, 53/47) and is filed as its own record; the original SMH front page of 17 October prints it beside the Age Poll's 54.2. ANOP's 15 marginal-seat figures are not national and are not entered.",
     sources: [
-      "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
-      "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
-      "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+      "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
+      "https://nla.gov.au/nla.news-page13920314",
       "https://archives.library.unimelb.edu.au/nodes/view/327678",
       "https://doi.org/10.26193/cjrstr",
     ],
@@ -51,9 +51,9 @@ const HISTORICAL_FINAL_ADDITIONS = [
     basis: "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Sydney Morning Herald, 17 Oct 1980, p1 lists it with the ANOP marginal-seats poll as one of 'two other check-back polls published today', so it re-interviewed earlier respondents, and says the McNair Gallup poll has Labor 'holding its lead of 53 pc-47 pc', separately from the Age Poll's 54.2. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. These toplines equal the 10 October wave's; it is filed as its own wave because two papers report it, a week later, as a fresh check-back poll, though no report prints its fieldwork. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date.",
     reason: "The Canberra Times lists four separate polls on 18 October 1980: the Sun News-Pictorial's McNair Gallup (49/43, 53/47), the Age Poll (54.2), Morgan Gallup and ANOP's marginal seats. The SMH's own 17 October front page, now read in the original, prints McNair Gallup at 53-47 alongside the Age Poll's 54.2, so the McNair figures are not the Age Poll's repeated and the poll is a distinct wave. Goot (2021) counts three national final polls in 1980, only two with a 2PP; the third is not located here.",
     sources: [
-      "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
-      "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-      "https://auspoltracker.com/data/Polls_SMH_1980-10-10_page-1.pdf",
+      "https://www.newspapers.com/image/123917296/",
+      "https://nla.gov.au/nla.news-page13920314",
+      "https://www.newspapers.com/image/123916644/",
     ],
   },
 ];

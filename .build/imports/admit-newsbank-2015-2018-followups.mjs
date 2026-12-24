@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink, articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,12 +37,12 @@ const REC = {
 for (const key of ["essentialApr", "essentialMay", "essentialJun", "essentialSep"]) REC[key] = REC[key].replace(/\.pdf$/, "");
 const sources = {};
 for (const [key, leaf] of Object.entries(REC)) {
-  const file = path.join(ROOT, "data/historical-polls/newsbank", `${leaf}.receipt.json`);
+  const file = path.join(ROOT, articlePath(`${leaf}.receipt.json`));
   assert(fs.existsSync(file), `${key}: retained receipt required before admission (${file})`);
   const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
   assert(receipt.docref && receipt.bodyHtml && receipt.pdf.endsWith(".pdf"), `${key}: complete receipt`);
   const text = receipt.bodyHtml.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
-  sources[key] = { receipt, text, url: `https://auspoltracker.com/${receipt.pdf}`, receiptPath: path.relative(ROOT, file) };
+  sources[key] = { receipt, text, url: articleLink(receipt.pdf), receiptPath: path.relative(ROOT, file) };
 }
 function quote(key, fragments) {
   for (const fragment of fragments) assert(sources[key].text.includes(fragment), `${key}: quotation is not verbatim in the retained article: ${fragment}`);
@@ -119,12 +120,12 @@ const ppmRows = [
   { cycle: "2016", firm: "Morgan", date: "2016-07-05", candidate_pm: "malcolm_turnbull", candidate_opposition: "bill_shorten", share_pm: 51, share_opposition: 47, pollster: "Morgan", source: "morganJul", dateBasis: "printed Tuesday snap SMS poll", detail: "Snap SMS preferred-PM-only wave, n=3587, Turnbull 51 / Shorten 47. The unprinted 2-point remainder remains null, not recoded. No approval or national VI is inferred." },
 ];
 const juneIpsosReceipt = "australian-associated-press/Ipsos_AAP_2016-06-17_page-none";
-const juneFile = path.join(ROOT, "data/historical-polls/newsbank", `${juneIpsosReceipt}.receipt.json`);
+const juneFile = path.join(ROOT, articlePath(`${juneIpsosReceipt}.receipt.json`));
 assert(fs.existsSync(juneFile), "distinct June Ipsos AAP receipt required");
 const juneReceipt = JSON.parse(fs.readFileSync(juneFile, "utf8"));
 const juneText = juneReceipt.bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 assert(juneText.includes("preferred prime minister at 48 per cent to 34 for Labor leader Bill Shorten"));
-sources.ipsosJun = { receipt: juneReceipt, text: juneText, url: `https://auspoltracker.com/${juneReceipt.pdf}`, receiptPath: path.relative(ROOT, juneFile) };
+sources.ipsosJun = { receipt: juneReceipt, text: juneText, url: articleLink(juneReceipt.pdf), receiptPath: path.relative(ROOT, juneFile) };
 ppmRows.find((row) => row.firm === "Ipsos" && row.date === "2016-06-16").source = "ipsosJun";
 ppmRows.find((row) => row.firm === "Ipsos" && row.date === "2016-06-16").dateBasis = "printed 14–16 June fieldwork";
 ppmRows.find((row) => row.firm === "Ipsos" && row.date === "2016-06-16").detail = "Preferred PM Turnbull 48 / Shorten 34. No net approval is printed in the AAP body and nothing is inferred from another wave or repository version";

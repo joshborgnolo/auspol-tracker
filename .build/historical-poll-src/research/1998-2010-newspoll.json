@@ -13,7 +13,7 @@
         "title": "Parties stay neck and neck",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-01-20_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-01-20_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5122B760E7F"
       }
@@ -31,7 +31,7 @@
         "title": "Kernot gloss loses its shine",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-02-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A53706994E69"
       }
@@ -49,7 +49,7 @@
         "title": "Labor regains poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-02-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-02-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A562290D643A"
       }
@@ -67,7 +67,7 @@
         "title": "Cynicism on the decline?",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-05_page-11.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-03-05_page-11.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5986E1221A5"
       }
@@ -85,7 +85,7 @@
         "title": "War of words takes toll on leaders",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-03-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5BF2C693D96"
       }
@@ -103,7 +103,7 @@
         "title": "Telstra a good call by Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-03-31_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-03-31_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A5F6B45AC8A0"
       }
@@ -121,7 +121,7 @@
         "title": "Public supports Patrick",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-04-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-04-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A63513C72717"
       }
@@ -139,7 +139,7 @@
         "title": "PM and Patrick win poll favour",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-05_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-05-05_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A65F40BEAF55"
       }
@@ -157,7 +157,7 @@
         "title": "Budget restores Coalition pedestal",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-05-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-05-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D62F549B77E"
       }
@@ -175,7 +175,7 @@
         "title": "Taxing time for Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-02_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-06-02_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6BBCE595AA9"
       }
@@ -193,7 +193,7 @@
         "title": "Hanson's vote surges nationally / ONE NATION'S REVOLUTION",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-06-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A6EA087A09E7"
       }
@@ -211,7 +211,7 @@
         "title": "Push for Pauline boosts Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-06-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-06-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A71B2EA5E696"
       }
@@ -229,7 +229,7 @@
         "title": "Defiant Howard sticks to guns in poll fightback",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-07-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7469AFA7521"
       }
@@ -247,7 +247,7 @@
         "title": "Howard in Beazley's wake",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-07-28_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-07-28_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7736E0B1BFF"
       }
@@ -265,7 +265,7 @@
         "title": "GST gives Howard early edge",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-11_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-08-11_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A79FA0BE5417"
       }
@@ -283,7 +283,7 @@
         "title": "The tax verdict: Sceptical voters put PM in front",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-08-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-08-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7B545FC9A30"
       }
@@ -301,7 +301,7 @@
         "title": "Now it's neck and neck",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-09-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A7EE94F243A7"
       }
@@ -319,7 +319,7 @@
         "title": "Polls point to trouble for Prime Minister's GST and Hanson's survival / Howards appeals to gains tax fear / Howard starts scare campaign",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-08_page-1-0fc9a8154689cca6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-09-08_page-1-0fc9a8154689cca6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8154689CCA6"
       }
@@ -337,7 +337,7 @@
         "title": "Labor takes poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-09-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A83F2D06F1C5"
       }
@@ -355,7 +355,7 @@
         "title": "Down to the wire: PM claws back lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-09-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A860F791391C"
       }
@@ -373,7 +373,7 @@
         "title": "Coalition reverses ALP swing",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-09-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-09-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A87E6BE2C0C5"
       }
@@ -391,7 +391,7 @@
         "title": "LATE SURGE TO BEAZLEY / FINAL NEWSPOLL PUTS LABOR WITHIN SIGHT OF VICTORY",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1-0fc9a890a9b726b3.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-10-03_page-1-0fc9a890a9b726b3.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A890A9B726B3"
       }
@@ -409,7 +409,7 @@
         "title": "Coalition widens its election lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-21_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-10-21_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A8E10CA93FD4"
       }
@@ -427,7 +427,7 @@
         "title": "Labor bounces back in poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-03_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-03_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A920104FA8B9"
       }
@@ -445,7 +445,7 @@
         "title": "Monica And Clinton . . . Enough Already!",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Canberra Times",
-        "receipt": "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json",
         "publication": "The Canberra Times",
         "proquestUrl": "https://www.proquest.com/docview/1012309911/se-2?accountid=13902"
       }
@@ -463,7 +463,7 @@
         "title": "FED: Newspoll shows coalition still ahead of Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Australian Associated Press",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-12-01_page-none.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-12-01_page-none.receipt.json",
         "publication": "Australian Associated Press",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0"
       }
@@ -481,7 +481,7 @@
         "title": "Howard holds new year lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-01-19_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-01-19_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F7DCEB02C4E9"
       }
@@ -499,7 +499,7 @@
         "title": "Coalition solid as Labor lifts",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-02_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-02-02_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F804FB4FDE4B"
       }
@@ -517,7 +517,7 @@
         "title": "One Nation slumps after defections",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-02-16_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-02-16_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F84CA3EB782C"
       }
@@ -535,7 +535,7 @@
         "title": "Coalition still out in front",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-03-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F896E1FD856E"
       }
@@ -553,7 +553,7 @@
         "title": "Labor closes the gap",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-16_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-03-16_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8CF63C58921"
       }
@@ -571,7 +571,7 @@
         "title": "Lead a stretch for Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-03-30_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-03-30_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8F6D6367F6C"
       }
@@ -589,7 +589,7 @@
         "title": "Boosted Beazley still trails",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-04-13_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-04-13_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9379E2B7D2E"
       }
@@ -607,7 +607,7 @@
         "title": "Voter preferences put Beazley on level terms",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-05-04_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-05-04_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9A6233C8999"
       }
@@ -625,7 +625,7 @@
         "title": "Budget boosts backing for PM, Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-05-18_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-05-18_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9DAF20DD912"
       }
@@ -643,7 +643,7 @@
         "title": "Democrats score 7pc",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-01_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-06-01_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA144603ACF6"
       }
@@ -661,7 +661,7 @@
         "title": "GST deal fails to move voters",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-06-22_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-06-22_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FA6C1AE97A88"
       }
@@ -679,7 +679,7 @@
         "title": "Coalition gets a break on Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-06_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-07-06_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAA1997BEDB6"
       }
@@ -697,7 +697,7 @@
         "title": "ALP claws back Howard's lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-07-20_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-07-20_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FAD497F26256"
       }
@@ -715,7 +715,7 @@
         "title": "Poll position: a close race",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-04_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-08-04_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB1A95A0D0AF"
       }
@@ -733,7 +733,7 @@
         "title": "Democrats poll vault",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-08-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB4B2270934E"
       }
@@ -751,7 +751,7 @@
         "title": "Poll leaves ALP feeling sorry",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-08-31_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-08-31_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FB859D46CCB9"
       }
@@ -769,7 +769,7 @@
         "title": "Support for peacekeepers / East Timor: hope dawns",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-14_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-09-14_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FBC57128DDBC"
       }
@@ -787,7 +787,7 @@
         "title": "PM's Timor pay-off",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-09-28_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-09-28_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FDA3F0D097A8"
       }
@@ -805,7 +805,7 @@
         "title": "Beazley's fortunes dive / Keating's Timor outburst blamed",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-10-12_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-10-12_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FDCDABBF8092"
       }
@@ -823,7 +823,7 @@
         "title": "Labor moves into the lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-10-26_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-10-26_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE0BE9B2E6D0"
       }
@@ -841,7 +841,7 @@
         "title": "Howard's way leads him to new poll high - REFERENDUM '99: THE VERDICT",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-09_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-11-09_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE4A0072A8D5"
       }
@@ -859,7 +859,7 @@
         "title": "Coalition holding pattern",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-11-23_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-11-23_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FE7E263286C0"
       }
@@ -877,7 +877,7 @@
         "title": "Liberals keep the edge on Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-07_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-12-07_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FEDBABF0B191"
       }
@@ -895,7 +895,7 @@
         "title": "Beazley reels in Howard's poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1999-12-21_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-12-21_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9FF0D5865EC42"
       }
@@ -913,7 +913,7 @@
         "title": "Coalition gaffes give Labor the lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-01-25_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-01-25_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807AEEAE6111C"
       }
@@ -931,7 +931,7 @@
         "title": "Howard beaten around the bush",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-02-08_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-02-08_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F4418BA8DFC7"
       }
@@ -949,7 +949,7 @@
         "title": "Labor loses its lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-02-22_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-02-22_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC807E929DFEC4B"
       }
@@ -967,7 +967,7 @@
         "title": "Beazley, Labor in a slump",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-03-07_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-03-07_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC808066364E8F0"
       }
@@ -985,7 +985,7 @@
         "title": "Howard gets wrong number",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-03-21_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-03-21_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC8082319226F80"
       }
@@ -1003,7 +1003,7 @@
         "title": "Labor's go on seesaw",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-04_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-04-04_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC8083F5905359D"
       }
@@ -1021,7 +1021,7 @@
         "title": "Hiccup in Labor's lead over Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-04-18_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-04-18_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F4D40C24AACF"
       }
@@ -1039,7 +1039,7 @@
         "title": "Major parties feel sting of poll volatility",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-02_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-05-02_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F4F942619D8A"
       }
@@ -1057,7 +1057,7 @@
         "title": "Budget gives little cheer to voters: Newspoll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-16_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-05-16_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F51213E77C12"
       }
@@ -1075,7 +1075,7 @@
         "title": "ALP rides Coalition big dipper",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-05-30_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-05-30_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5307B442701"
       }
@@ -1093,7 +1093,7 @@
         "title": "Beazley takes lead over PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-06-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-06-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F55B792E762C"
       }
@@ -1111,7 +1111,7 @@
         "title": "Coalition closes gap in tax reform weekend",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-04_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-07-04_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F575BB5906E8"
       }
@@ -1129,7 +1129,7 @@
         "title": "Voters back PM on GST",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-07-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F59141272C37"
       }
@@ -1147,7 +1147,7 @@
         "title": "Fed: Beazley's popularity slips - poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Australian Associated Press",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-07-31_page-none.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-07-31_page-none.receipt.json",
         "publication": "Australian Associated Press",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182ECBCC81D97320"
       }
@@ -1165,7 +1165,7 @@
         "title": "Beazley softens ALP's fall",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-08-15_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-08-15_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9ECEF449C12F3"
       }
@@ -1183,7 +1183,7 @@
         "title": "Labor wins back some lost ground",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-08-29_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-08-29_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5DCDFCDB538"
       }
@@ -1201,7 +1201,7 @@
         "title": "Poll setback for Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-09-12_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-09-12_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F5F71AADE581"
       }
@@ -1219,7 +1219,7 @@
         "title": "Howard's gold watch ups rating",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-09-26_page-24.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-09-26_page-24.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F616A076C750"
       }
@@ -1237,7 +1237,7 @@
         "title": "Fuel prices put ALP in poll position",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-10_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-10-10_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E8AF727CBF8"
       }
@@ -1255,7 +1255,7 @@
         "title": "Voters not hung up on phone saga",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-10-24_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-10-24_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48E94F394DD50"
       }
@@ -1273,7 +1273,7 @@
         "title": "Telecard woes give Howard wrong number",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-07_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-11-07_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19AA6BBCAAC70CC0"
       }
@@ -1291,7 +1291,7 @@
         "title": "PM's surplus turnaround",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-11-21_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-11-21_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19B48EA8242937A8"
       }
@@ -1309,7 +1309,7 @@
         "title": "Democrats' influence up",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-05_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-12-05_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE2DE5FECD4A"
       }
@@ -1327,7 +1327,7 @@
         "title": "Labor's lead enough to win despite rorts ruckus",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2000-12-19_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-12-19_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9EE5276E8D32F"
       }
@@ -1345,7 +1345,7 @@
         "title": "Summer takes the heat off Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-01-23_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-01-23_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5143466C30519"
       }
@@ -1363,7 +1363,7 @@
         "title": "Coalition in fear of Hanson - `This is a wake-up call for all the major political parties' -- Pauline Hanson",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-13_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-02-13_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5145A653858CE"
       }
@@ -1381,7 +1381,7 @@
         "title": "Labor in poll position but minors gain",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-02-27_page-10.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-02-27_page-10.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514761D2D35B9"
       }
@@ -1399,7 +1399,7 @@
         "title": "Howard defies poll's grim reapings - HOWARD'S FIGHT FOR SURVIVAL",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-03-13_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-03-13_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514913961D32D"
       }
@@ -1417,7 +1417,7 @@
         "title": "ALP maintains momentum",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-03-27_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-03-27_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514ABF60A11CA"
       }
@@ -1435,7 +1435,7 @@
         "title": "Coalition narrows Labor's election-winning lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-10_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-04-10_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514C6EEE91E79"
       }
@@ -1453,7 +1453,7 @@
         "title": "Voters follow lead of Stott Despoja",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-04-24_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-04-24_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514DE12B212CE"
       }
@@ -1471,7 +1471,7 @@
         "title": "Coalition drops like Stone",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-08_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-05-08_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514F736AE6E54"
       }
@@ -1489,7 +1489,7 @@
         "title": "Handouts see voters swing to Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-05-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51510A8069308"
       }
@@ -1507,7 +1507,7 @@
         "title": "Budget puts PM back in the game",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-05-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-05-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5151DCF4E0D8C"
       }
@@ -1525,7 +1525,7 @@
         "title": "Labor recovers winning lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-05_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-06-05_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5152A82A01AE9"
       }
@@ -1543,7 +1543,7 @@
         "title": "Coalition has `winning lead' over Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-06-19_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-06-19_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515432A4E94C8"
       }
@@ -1561,7 +1561,7 @@
         "title": "Pendulum swings back to Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-07-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5155BA31961A6"
       }
@@ -1579,7 +1579,7 @@
         "title": "Labor's lead cut but still enough",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-07-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51574CE9FA8D9"
       }
@@ -1597,7 +1597,7 @@
         "title": "Coalition takes the lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-07-31_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-07-31_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5158DDFBB6ADE"
       }
@@ -1615,7 +1615,7 @@
         "title": "Labor seesaws back in front",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-14_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-08-14_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515A857EB787B"
       }
@@ -1633,7 +1633,7 @@
         "title": "Parties even as PM pulls ahead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-08-28_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-08-28_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515BF5713FAB1"
       }
@@ -1651,7 +1651,7 @@
         "title": "Poll backs PM's stand - The Tampa crisis: transfer to navy troop- carrier begins",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515CC0021D347"
       }
@@ -1669,7 +1669,7 @@
         "title": "Coalition continues to ride Tampa's wake",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-11_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-11_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515D8EF1C2DFA"
       }
@@ -1687,7 +1687,7 @@
         "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1-0fc515f1c655d130.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-25_page-1-0fc515f1c655d130.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F1C655D130"
       }
@@ -1705,7 +1705,7 @@
         "title": "Howard maintains commanding lead - Election 2001",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-09_page-8.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-10-09_page-8.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5160906AAED17"
       }
@@ -1723,7 +1723,7 @@
         "title": "ALP gains ground at Democrats' expense - Election 2001",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-16_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-10-16_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5161549A286FF"
       }
@@ -1741,7 +1741,7 @@
         "title": "Coalition still ahead but ... Beazley's rating on upswing",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-23_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-10-23_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516206CA0A485"
       }
@@ -1759,7 +1759,7 @@
         "title": "Labor in deep trouble - Campaign stalls at critical point",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-10-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-10-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5162DB60B856B"
       }
@@ -1777,7 +1777,7 @@
         "title": "Beazley narrows the gap on Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-11-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5163ACC4C5806"
       }
@@ -1795,7 +1795,7 @@
         "title": "Wildcard marginals hold the key in tight poll - HOWARD CLINGS TO LEAD",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Weekend Australian",
-        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2001-11-10_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2001-11-10_page-1.receipt.json",
         "publication": "Weekend Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC516419D9FC824"
       }
@@ -1813,7 +1813,7 @@
         "title": "New leader struggles to persuade sceptical voters",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-11-27_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-11-27_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC5165EB1F7309F"
       }
@@ -1831,7 +1831,7 @@
         "title": "Crean fails to turn Tampa tide in ominous end to year",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-12-18_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-12-18_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC51682325BF389"
       }
@@ -1849,7 +1849,7 @@
         "title": "Voters don't regret return of Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-01-22_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-01-22_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB7824410489"
       }
@@ -1867,7 +1867,7 @@
         "title": "Howard lets triumph show",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-12_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-02-12_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BB9C59183457"
       }
@@ -1885,7 +1885,7 @@
         "title": "Howard hit by fortnight of scandals",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-02-26_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-02-26_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBB4F84E9CF1"
       }
@@ -1903,7 +1903,7 @@
         "title": "Coalition regains buffer after setback",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-12_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-03-12_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBD0349B57E1"
       }
@@ -1921,7 +1921,7 @@
         "title": "Libs ahead of ALP, but scandals erode PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-03-27_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-03-27_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBEC736A34A1"
       }
@@ -1939,7 +1939,7 @@
         "title": "Howard resists Labor swing",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-04-09_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-04-09_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC00F8F742DE"
       }
@@ -1957,7 +1957,7 @@
         "title": "Leader still floundering despite ALP success",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-04-23_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-04-23_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC188DAC13CD"
       }
@@ -1975,7 +1975,7 @@
         "title": "Labor slides despite strife for Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-05-07_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-05-07_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC2FCB61D181"
       }
@@ -1993,7 +1993,7 @@
         "title": "Costello budget bucketed",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-05-21_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-05-21_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC4967BF9362"
       }
@@ -2011,7 +2011,7 @@
         "title": "Crean team loses `Budget bounce'",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-04_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-06-04_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC636B6D6058"
       }
@@ -2029,7 +2029,7 @@
         "title": "Labor and Crean back where they started from",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-06-25_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-06-25_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC882F0203EE"
       }
@@ -2047,7 +2047,7 @@
         "title": "Lees on Telstra line as Democrats slump",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-09_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-07-09_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCA045C16689"
       }
@@ -2065,7 +2065,7 @@
         "title": "Labor and Greens gain ground",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-07-23_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-07-23_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCB8317F0F9A"
       }
@@ -2083,7 +2083,7 @@
         "title": "Crean, ALP in support slump",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-08-06_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-08-06_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCD2F0FC8922"
       }
@@ -2101,7 +2101,7 @@
         "title": "Coalition trounces Crean's reforms",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-08-20_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-08-20_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BCEA2D8681E5"
       }
@@ -2119,7 +2119,7 @@
         "title": "Greens relish Democrat carcass",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-09-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD02D1D02046"
       }
@@ -2137,7 +2137,7 @@
         "title": "War talk boosts the Greens",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-09-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-09-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD1A4895929E"
       }
@@ -2155,7 +2155,7 @@
         "title": "Labor regains ground at minor parties' expense",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-01_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-10-01_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD33CE04E8A2"
       }
@@ -2173,7 +2173,7 @@
         "title": "PM soars in wake of terror",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-10-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-10-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD5860B2726D"
       }
@@ -2191,7 +2191,7 @@
         "title": "Labor voters want Beazley",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-11-05_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-11-05_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD714D3E0BBB"
       }
@@ -2209,7 +2209,7 @@
         "title": "Howard now four times more popular than Costello",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-11-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-11-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD8AA6F4C583"
       }
@@ -2227,7 +2227,7 @@
         "title": "PM favoured but Coalition support falls from Bali high",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-12-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDA3F3DE590D"
       }
@@ -2245,7 +2245,7 @@
         "title": "Crean ends year at all-time low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2002-12-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-12-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BDBE4D022E5E"
       }
@@ -2263,7 +2263,7 @@
         "title": "Howard slips but Crean stalled",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-01-21_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-01-21_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31325D67CD1BD"
       }
@@ -2281,7 +2281,7 @@
         "title": "Battlers turning to PM's war",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-02-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3133BC5368E54"
       }
@@ -2299,7 +2299,7 @@
         "title": "War damage gives Crean a dead cat bounce",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-02-18_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-02-18_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3135355610BF9"
       }
@@ -2317,7 +2317,7 @@
         "title": "Crean dissatisfaction at record high despite war",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-03-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC3136CB02F4ECB"
       }
@@ -2335,7 +2335,7 @@
         "title": "Howard winning own war at home",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-03-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC313865B98271B"
       }
@@ -2353,7 +2353,7 @@
         "title": "50pc now back PM's war - SPECIAL WAR EDITION: DAY FIVE",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-03-25_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-03-25_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC31393E5265B54"
       }
@@ -2371,7 +2371,7 @@
         "title": "Crean's approval rating hits record low - WAR ON IRAQ - DAY 12",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-04-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC599149E747A4"
       }
@@ -2389,7 +2389,7 @@
         "title": "Voters call for Beazley return",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-04-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC59C945E5535C"
       }
@@ -2407,7 +2407,7 @@
         "title": "Beazley ALP's best bet - Newspoll rates Howard's contenders",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-05-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FADA0D553EAA035"
       }
@@ -2425,7 +2425,7 @@
         "title": "No budget rebound for Crean",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-05-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-05-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB24D635076917A"
       }
@@ -2443,7 +2443,7 @@
         "title": "Liberal slump no help to Crean",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-03_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-06-03_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FB6F5412E502779"
       }
@@ -2461,7 +2461,7 @@
         "title": "Crean lifts but landslide lurks",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-06-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-06-24_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FBDC71C9D708092"
       }
@@ -2479,7 +2479,7 @@
         "title": "Crean rises from depths",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-08_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-07-08_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC264889A3A41C0"
       }
@@ -2497,7 +2497,7 @@
         "title": "`Misled' voters stay loyal to PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-07-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-07-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC7019606F9F404"
       }
@@ -2515,7 +2515,7 @@
         "title": "Solomons fillip for Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-08-05_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-08-05_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FCC517F8AB11598"
       }
@@ -2533,7 +2533,7 @@
         "title": "Crean makes no impact with ethanol attack",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-08-19_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-08-19_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD03CDDE2B231B0"
       }
@@ -2551,7 +2551,7 @@
         "title": "Howard takes a poll hit but Crean fails to land a punch",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-09-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD4DACC4E82A1C1"
       }
@@ -2569,7 +2569,7 @@
         "title": "Our truth hurts Labor leader",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-17_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-09-17_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDAC58E8C5E5540"
       }
@@ -2587,7 +2587,7 @@
         "title": "Labor climbs to 50-50 - HOWARD'S RESHUFFLE GAMBIT",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-09-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-09-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FDE14421846D2C8"
       }
@@ -2605,7 +2605,7 @@
         "title": "Labor in position to win next poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-10-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-10-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE500895E05B44F"
       }
@@ -2623,7 +2623,7 @@
         "title": "Howard surges on Bush and Hu",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-11-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-11-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FE9A1592494AF7A"
       }
@@ -2641,7 +2641,7 @@
         "title": "Coalition drops back to level pegging",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-11-18_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-11-18_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100EEAC88960A193"
       }
@@ -2659,7 +2659,7 @@
         "title": "PM surges after Crean's goodbye - Battle for Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-12-02_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-12-02_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FF2D54DF068D63B"
       }
@@ -2677,7 +2677,7 @@
         "title": "Voters embrace Latham gamble",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-12-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-12-09_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FF52559EA92E72B"
       }
@@ -2695,7 +2695,7 @@
         "title": "Latham stalks PM for Christmas",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2003-12-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-12-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FF770DBE879BD7E"
       }
@@ -2713,7 +2713,7 @@
         "title": "Latham gamble still winning votes",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-01-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-01-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1002FA6E40DCCBEE"
       }
@@ -2731,7 +2731,7 @@
         "title": "Latham strong enough to win election",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-10_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-02-10_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100FA9A72C2CD203"
       }
@@ -2749,7 +2749,7 @@
         "title": "Latham appeal a record but ...",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-02-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-02-24_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F100E8380DB454960"
       }
@@ -2767,7 +2767,7 @@
         "title": "ALP rides Latham to poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-03-09_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10132A52CAE14140"
       }
@@ -2785,7 +2785,7 @@
         "title": "Latham on equal footing with PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-03-23_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-03-23_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1017BE6BD293966A"
       }
@@ -2803,7 +2803,7 @@
         "title": "Latham's bubble bursts",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-04-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F101C6B5A760459F7"
       }
@@ -2821,7 +2821,7 @@
         "title": "Latham consolidates Labor edge",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-04-20_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-04-20_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1020FE222F597705"
       }
@@ -2839,7 +2839,7 @@
         "title": "Iraq isn't shifting votes",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-07_page-15.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-05-07_page-15.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1026A27BEFF7BFC3"
       }
@@ -2857,7 +2857,7 @@
         "title": "Latham steals budget bounce",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-05-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-05-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102A502FD5152257"
       }
@@ -2875,7 +2875,7 @@
         "title": "Big budget poll bounce for Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-06-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102EEF86277D235F"
       }
@@ -2893,7 +2893,7 @@
         "title": "Labor's comeback rattles hope of early poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-06-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-06-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1035C2094BB22EF3"
       }
@@ -2911,7 +2911,7 @@
         "title": "Leader back to where he started",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-07-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103A5F332BD7216D"
       }
@@ -2929,7 +2929,7 @@
         "title": "Labor gets no kick out of Kim",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-07-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-07-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103EFBA4D1224EB7"
       }
@@ -2947,7 +2947,7 @@
         "title": "Coalition builds poll momentum",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-03_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-08-03_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1043991DB6C17AB4"
       }
@@ -2965,7 +2965,7 @@
         "title": "Latham trades off FTA for poll-leading boost",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-08-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1048354ECD4C355C"
       }
@@ -2983,7 +2983,7 @@
         "title": "Howard bites into Labor lead - But preferences give his rival the edge",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-08-31_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-08-31_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104CD2509AE39CEE"
       }
@@ -3001,7 +3001,7 @@
         "title": "Faith in Howard, trust in Latham",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-07_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-09-07_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104F201402EC9F29"
       }
@@ -3019,7 +3019,7 @@
         "title": "Labor fails to get tax policy bounce",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-09-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10518B1FB02CC314"
       }
@@ -3037,7 +3037,7 @@
         "title": "Latham in gear for run to victory",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-09-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053BE4D07807635"
       }
@@ -3055,7 +3055,7 @@
         "title": "Preferences keep Labor nose in front - Election 2004",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-09-28_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-09-28_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10560F299E7497B6"
       }
@@ -3073,7 +3073,7 @@
         "title": "ALP has fallen into `fatal zone'",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-10-05_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-10-05_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10585C3160DC461B"
       }
@@ -3091,7 +3091,7 @@
         "title": "Latham within striking distance - Final Newspoll tightens to 50:50, but Coalition ahead in key marginals",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Weekend Australian",
-        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2004-10-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2004-10-09_page-1.receipt.json",
         "publication": "Weekend Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1059ACF7B50810C7"
       }
@@ -3109,7 +3109,7 @@
         "title": "ALP's search for lost souls - Post-election Newspoll confirms sharp Latham slump",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-11-23_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-11-23_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1068849E8C01BA67"
       }
@@ -3127,7 +3127,7 @@
         "title": "Latham sinks to lowest support",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-07_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-12-07_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F106D1B924491A15F"
       }
@@ -3145,7 +3145,7 @@
         "title": "Labor out of its slump, but Latham still in his rut",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2004-12-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2004-12-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1071B8070DEB7897"
       }
@@ -3163,7 +3163,7 @@
         "title": "Howard rides a wave of approval",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-01-25_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-01-25_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107D413E40696A9E"
       }
@@ -3181,7 +3181,7 @@
         "title": "Beazley factor fails to give Labor boost",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-02-08_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-02-08_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1081DE21D65C410D"
       }
@@ -3199,7 +3199,7 @@
         "title": "Born-again Beazley fails to bear Labor fruit",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-02-22_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-02-22_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10867BC92CFA1B61"
       }
@@ -3217,7 +3217,7 @@
         "title": "Voters stick with PM in wake of rate rise",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-03-08_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-03-08_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108B19CA325B2CF1"
       }
@@ -3235,7 +3235,7 @@
         "title": "Beazley-led Labor loses ground",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-03-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-03-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108FB7360D7C599A"
       }
@@ -3253,7 +3253,7 @@
         "title": "Beazley dents Howard's lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-05_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-04-05_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10945A9961DD55CD"
       }
@@ -3271,7 +3271,7 @@
         "title": "Broken promise dents PM's satisfaction rating",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-04-19_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-04-19_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1098F48339ED30D2"
       }
@@ -3289,7 +3289,7 @@
         "title": "Overseas adventure improves standing",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-03_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-05-03_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109D92101DDC6874"
       }
@@ -3307,7 +3307,7 @@
         "title": "Budget earns a record welcome",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-05-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A22F1ED12FA9FC"
       }
@@ -3325,7 +3325,7 @@
         "title": "Bid to block tax cuts backfires on Beazley",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-05-31_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-05-31_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A6C9018E740D1F"
       }
@@ -3343,7 +3343,7 @@
         "title": "Beazley bombs with the voters",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-06-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-06-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10ADB649DC03D10A"
       }
@@ -3361,7 +3361,7 @@
         "title": "Howard deserted over IR reforms - NEWSPOLL",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-05_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-07-05_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B2794845954E58"
       }
@@ -3379,7 +3379,7 @@
         "title": "Beazley's support crashes",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-07-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-07-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B6F3BB60021398"
       }
@@ -3397,7 +3397,7 @@
         "title": "ALP on top, but Beazley lags",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-02_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-08-02_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB8F930146B4B8"
       }
@@ -3415,7 +3415,7 @@
         "title": "Beazley hits record low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-16_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-08-16_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C03291A0136530"
       }
@@ -3433,7 +3433,7 @@
         "title": "Coalition rows put Labor in striking distance",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-08-30_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-08-30_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D405C1621488"
       }
@@ -3451,7 +3451,7 @@
         "title": "PM's poll rating slumps",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-13_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-09-13_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C966F36FB0F430"
       }
@@ -3469,7 +3469,7 @@
         "title": "Latham dirt hits Labor in poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-09-27_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-09-27_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE0DD90CD7C7E0"
       }
@@ -3487,7 +3487,7 @@
         "title": "Beazley's rating worst since 1996",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-11_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-10-11_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D2ACD0BA457B00"
       }
@@ -3505,7 +3505,7 @@
         "title": "IR, terror turn voters to Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-10-25_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-10-25_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D73FF05B241EC0"
       }
@@ -3523,7 +3523,7 @@
         "title": "PM's support lowest in 4 years - Howard satisfaction hit by IR, terror laws",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-08_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-11-08_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10DBD785A2829840"
       }
@@ -3541,7 +3541,7 @@
         "title": "IR puts Labor in front",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-11-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-11-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E078EFD3C6F148"
       }
@@ -3559,7 +3559,7 @@
         "title": "IR gives Beazley a boost",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-06_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-12-06_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E51515D12ABEB0"
       }
@@ -3577,7 +3577,7 @@
         "title": "PM back from workplace loss",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2005-12-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2005-12-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9B1545336CAF0"
       }
@@ -3595,7 +3595,7 @@
         "title": "Howard rebounds from IR poll mauling",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-01-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F2EB7D6EC10E20"
       }
@@ -3613,7 +3613,7 @@
         "title": "Nationals struggling but not with the voters",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-01-31_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-01-31_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F78C7E7542EEF8"
       }
@@ -3631,7 +3631,7 @@
         "title": "AWB inquiry boosts Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-02-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-02-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10FC25E443D1CC68"
       }
@@ -3649,7 +3649,7 @@
         "title": "Beazley fails to reap from wheat row: poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-02-28_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-02-28_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1100C21863474FA0"
       }
@@ -3667,7 +3667,7 @@
         "title": "ALP leader pledges to reform party after crisis talks with Crean - Beazley hits all-time low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-03-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11056124F4F22B30"
       }
@@ -3685,7 +3685,7 @@
         "title": "Labor bounces back with IR attack",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-03-28_page-8.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-03-28_page-8.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A038DB36ACFB0"
       }
@@ -3703,7 +3703,7 @@
         "title": "Howard's ratings slip on IR laws",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-04-11_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-04-11_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110E9EE13A880628"
       }
@@ -3721,7 +3721,7 @@
         "title": "Gillard, Rudd pip Beazley",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-05-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11158AE90AC7CFB8"
       }
@@ -3739,7 +3739,7 @@
         "title": "Voters cool on budget tax cuts - Beazley satisfaction up in polling boost",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-05-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111A2BBBCA58C9D8"
       }
@@ -3757,7 +3757,7 @@
         "title": "Howard at six-month low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-05-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-05-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111ECAC3AD3D4C80"
       }
@@ -3775,7 +3775,7 @@
         "title": "Beazley's gamble puts Labor behind",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-06-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-06-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1125AFBCCD728910"
       }
@@ -3793,7 +3793,7 @@
         "title": "IR delivers Labor big poll lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-07-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112A4DA0D4FDB010"
       }
@@ -3811,7 +3811,7 @@
         "title": "Voters tell PM to stay",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-07-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-07-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112EEFB859C50008"
       }
@@ -3829,7 +3829,7 @@
         "title": "Coalition draws level as leaders square off",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-01_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-08-01_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1133883531CF2110"
       }
@@ -3847,7 +3847,7 @@
         "title": "Howard escapes rate hit",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-08_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-08-08_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1135D793D3BF57F8"
       }
@@ -3865,7 +3865,7 @@
         "title": "Coalition clears hurdles to lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-08-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F113827D0E9D16220"
       }
@@ -3883,7 +3883,7 @@
         "title": "T3 row has ALP in front again",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-08-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-08-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F113CCAFC11A5E9F0"
       }
@@ -3901,7 +3901,7 @@
         "title": "PM takes hit over super",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-12_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-09-12_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114165AEECE25B40"
       }
@@ -3919,7 +3919,7 @@
         "title": "Citizenship test backed",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-09-26_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-09-26_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1145FE34E9425CD8"
       }
@@ -3937,7 +3937,7 @@
         "title": "Labor's lead unshaken",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-17_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-10-17_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114CE9E9D9FBDB00"
       }
@@ -3955,7 +3955,7 @@
         "title": "Big spend fails to buy votes for Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-10-31_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-10-31_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115183638E6695A0"
       }
@@ -3973,7 +3973,7 @@
         "title": "Scandals leave Howard unscathed by rising interest rates - State sleaze hits Beazley",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-11-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115625E5F3B15278"
       }
@@ -3991,7 +3991,7 @@
         "title": "Voters dumping Beazley for Rudd",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-11-28_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-11-28_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115AC2AE2B1A6898"
       }
@@ -4009,7 +4009,7 @@
         "title": "Rudd puts Labor in front - New leader reclaims health, education from Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2006-12-12_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2006-12-12_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115F59BE2E676118"
       }
@@ -4027,7 +4027,7 @@
         "title": "Rudd gains ground on Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-01-23_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-01-23_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F116D344EC238A638"
       }
@@ -4045,7 +4045,7 @@
         "title": "ALP in strongest position since '01",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-02-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1171D30041A109B8"
       }
@@ -4063,7 +4063,7 @@
         "title": "Rudd overtakes Howard for PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-02-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-02-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1176707E8E31AAC0"
       }
@@ -4081,7 +4081,7 @@
         "title": "Labor's lead hits record high - Opposition surges 14 points ahead despite slip in Rudd's popularity",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-03-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117B0F1AE1FED9B0"
       }
@@ -4099,7 +4099,7 @@
         "title": "Labor soars to 20-year high in polls",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-03-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-03-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F117FB1890880A2C0"
       }
@@ -4117,7 +4117,7 @@
         "title": "ALP's rise in the polls had to end",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-04-03_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-04-03_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F118449AFBABBA8E8"
       }
@@ -4135,7 +4135,7 @@
         "title": "Sun keeps rising for Rudd",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-04-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-04-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1188E8B1FB7F3B50"
       }
@@ -4153,7 +4153,7 @@
         "title": "Two-thirds want tax cut",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-05-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F118D86A1841E7D38"
       }
@@ -4171,7 +4171,7 @@
         "title": "Most popular budget on record, but no bounce",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-05-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11921FF069574080"
       }
@@ -4189,7 +4189,7 @@
         "title": "Howard fairness bid fails vote test",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-05-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119473694C8732F8"
       }
@@ -4207,7 +4207,7 @@
         "title": "Poll confirms PM's `annihilation' fears",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Weekend Australian",
-        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
         "publication": "Weekend Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1195BF8842859D58"
       }
@@ -4225,7 +4225,7 @@
         "title": "Still surging, but Rudd will warn his troops it can't last forever",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-05-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-05-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1196BE54E4365AF0"
       }
@@ -4243,7 +4243,7 @@
         "title": "Howard closes gap: Newspoll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-06-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-06-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119D57EEAC4BB4D8"
       }
@@ -4261,7 +4261,7 @@
         "title": "Howard checks Rudd's march - Labor holds election-winning lead but voters embrace indigenous plan",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-10_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-07-10_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A49686118E5AB0"
       }
@@ -4279,7 +4279,7 @@
         "title": "Costello can't save Coalition - Rudd's Labor retains election-winning lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-07-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-07-24_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A933D4F34E00B0"
       }
@@ -4297,7 +4297,7 @@
         "title": "Haneef case wins approval but terror suspect delivers no bounce for Howard",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-07_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-08-07_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11ADD21F144B7328"
       }
@@ -4315,7 +4315,7 @@
         "title": "Interest rate hike hurts Howard's economic credentials",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-08-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-08-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B271679268F3A0"
       }
@@ -4333,7 +4333,7 @@
         "title": "Howard humbled in polls as world leaders fly in for APEC summit - Rudd opens up crushing lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-09-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B70EC2C9588848"
       }
@@ -4351,7 +4351,7 @@
         "title": "Howard gets back in the fight - Government defies leadership turmoil to narrow Labor lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-09-18_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-09-18_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBABA405401DC0"
       }
@@ -4369,7 +4369,7 @@
         "title": "Labor retains its lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-10-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C0268CAA211860"
       }
@@ -4387,7 +4387,7 @@
         "title": "Coalition still faces poll `annihilation'",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-10-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C48F546A965800"
       }
@@ -4405,7 +4405,7 @@
         "title": "Howard loses edge on economy - Voters extend Rudd's crushing lead in polls",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-23_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-10-23_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C73068B4975548"
       }
@@ -4423,7 +4423,7 @@
         "title": "Support for PM strongest since Rudd took over",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-10-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-10-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C97B964CD36AB0"
       }
@@ -4441,7 +4441,7 @@
         "title": "ALP leads but green edge slips",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-11-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CBCAA6ABED0E60"
       }
@@ -4459,7 +4459,7 @@
         "title": "Howard's final pitch to families - Rates hike dents PM's polling",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-12_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-11-12_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CDC60D42BE4540"
       }
@@ -4477,7 +4477,7 @@
         "title": "ALP takes winning lead into final week",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2007-11-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2007-11-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D06BB676A1E2B8"
       }
@@ -4495,7 +4495,7 @@
         "title": "Rudd faces late Howard surge - Tight contest as Western Australia leads last-minute swing back to Coalition",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Weekend Australian",
-        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2007-11-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2007-11-24_page-1.receipt.json",
         "publication": "Weekend Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1BDD220C57EF0"
       }
@@ -4513,7 +4513,7 @@
         "title": "Support for Rudd on high for now",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-01-22_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-01-22_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11E53547790B5520"
       }
@@ -4531,7 +4531,7 @@
         "title": "Rudd sets record as Mr 70 per cent",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-02-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-02-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11EE666C8EF31E30"
       }
@@ -4549,7 +4549,7 @@
         "title": "Nelson and Coalition at all-time low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-03-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F3042B69103118"
       }
@@ -4567,7 +4567,7 @@
         "title": "Nelson, Liberals do better",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-03-18_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-03-18_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11F79CAD45EE6308"
       }
@@ -4585,7 +4585,7 @@
         "title": "Win for Rudd in battle of the trips",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-08_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-04-08_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11FE8B77A854A178"
       }
@@ -4603,7 +4603,7 @@
         "title": "Costello leads Lib dream team",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-04-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-04-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1203294A24101DE0"
       }
@@ -4621,7 +4621,7 @@
         "title": "Support for Coalition increases",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-05-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1207C9BC03C0E830"
       }
@@ -4639,7 +4639,7 @@
         "title": "Fears flatten budget bounce",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-05-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-05-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C62CD09A7CD40"
       }
@@ -4657,7 +4657,7 @@
         "title": "Rudd pays personal price for anger over petrol prices",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-03_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-06-03_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121101E7563F5BB8"
       }
@@ -4675,7 +4675,7 @@
         "title": "Coalition slips back as Nelson blows fuel edge",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-06-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-06-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12159F4155488C20"
       }
@@ -4693,7 +4693,7 @@
         "title": "Voters will wear tax on carbon",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-07-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-07-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121A3C5BE683E4D0"
       }
@@ -4711,7 +4711,7 @@
         "title": "Rudd's support remains solid",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-07-15_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-07-15_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F121ED7D50E3AF990"
       }
@@ -4729,7 +4729,7 @@
         "title": "Voters want Costello as leader",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-07-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-07-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122377189BDC1480"
       }
@@ -4747,7 +4747,7 @@
         "title": "Nelson under pressure as rating hits rock bottom",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-08-12_page-16.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-08-12_page-16.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1228146BB2E407C8"
       }
@@ -4765,7 +4765,7 @@
         "title": "No gain for Libs during Olympic events",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-08-26_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-08-26_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122CB309A91257E0"
       }
@@ -4783,7 +4783,7 @@
         "title": "Most back Rudd's emissions scheme",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-09-09_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123150B1DF85ABF0"
       }
@@ -4801,7 +4801,7 @@
         "title": "Turnbull puts life into the Libs",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-09-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-09-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123598B8E33CD7F0"
       }
@@ -4819,7 +4819,7 @@
         "title": "Crisis helps Rudd and Turnbull",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-14_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-10-14_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123CD3DFE6677F48"
       }
@@ -4837,7 +4837,7 @@
         "title": "Crisis puts ETS on back burner",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-10-28_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-10-28_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124170966950F338"
       }
@@ -4855,7 +4855,7 @@
         "title": "Voters keep faith in PM but support for Turnbull drops",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-11_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-11-11_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1246B9FFB201E528"
       }
@@ -4873,7 +4873,7 @@
         "title": "Rudd rises again, but don't mention D-word",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-11-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-11-24_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124A5911E6FD23E0"
       }
@@ -4891,7 +4891,7 @@
         "title": "Voters dump divided Coalition - Newspoll rewards Rudd as families and pensioners pocket $10bn bonus",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2008-12-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-12-09_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F124F48DF9AC48618"
       }
@@ -4909,7 +4909,7 @@
         "title": "Coalition reels in Labor lead as Rudd takes break",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-01-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-01-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F125D201006B71DC0"
       }
@@ -4927,7 +4927,7 @@
         "title": "Coalition fades in its fiscal standing",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-12_page-8.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-02-12_page-8.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1264B5F832ABB5D0"
       }
@@ -4945,7 +4945,7 @@
         "title": "Bligh runs ahead of downturn - Labor leads in Newspoll but LNP is closing as Premier calls early election",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-02-24_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-02-24_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1268A9798AB82BD0"
       }
@@ -4963,7 +4963,7 @@
         "title": "Reborn Costello strides ahead of Turnbull",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-10_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-03-10_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F126D46B6C42CA250"
       }
@@ -4981,7 +4981,7 @@
         "title": "Rudd tops as Turnbull hits new low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-03-24_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-03-24_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1271E4BF761EACE0"
       }
@@ -4999,7 +4999,7 @@
         "title": "Rudd still flying high as Turnbull hits new low rating",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-04-07_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-04-07_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127684CFB0A61230"
       }
@@ -5017,7 +5017,7 @@
         "title": "Turnbull misses boat on refugees - BOATPEOPLE CRISIS",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-04-21_page-6.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-04-21_page-6.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127B21F05F1997F8"
       }
@@ -5035,7 +5035,7 @@
         "title": "Deficit causes slight dip for ALP",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-05_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-05-05_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127FBF4E1304E968"
       }
@@ -5053,7 +5053,7 @@
         "title": "Labor solid but budget backlash trims Rudd lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-05-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-05-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12845E878F3EADF0"
       }
@@ -5071,7 +5071,7 @@
         "title": "PM weathers Turnbull attack",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-06-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1288F94C4180B078"
       }
@@ -5089,7 +5089,7 @@
         "title": "Newspoll boost for Coalition as Costello departure paves way for reshuffle -- Turnbull rebounds as rival quits",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-06-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F128D996DA927E380"
       }
@@ -5107,7 +5107,7 @@
         "title": "Turnbull smashed by polling",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-06-29_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-06-29_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DF76926682A0"
       }
@@ -5125,7 +5125,7 @@
         "title": "Turnbull starts to claw his way back",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-07-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1296D2D0169791C0"
       }
@@ -5143,7 +5143,7 @@
         "title": "Labor stretches lead amid Coalition infighting",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-07-28_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-07-28_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129B6FC0C613FC08"
       }
@@ -5161,7 +5161,7 @@
         "title": "Leader's approval takes a new hit",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-10_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-08-10_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F129FB80F933E21D8"
       }
@@ -5179,7 +5179,7 @@
         "title": "Newspoll lift despite ETS split -- Turnbull stems the bleeding",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-08-25_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-08-25_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A4AA90A88E7628"
       }
@@ -5197,7 +5197,7 @@
         "title": "Turnbull up but still far behind PM",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-09-08_page-4.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-09-08_page-4.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A946526A601178"
       }
@@ -5215,7 +5215,7 @@
         "title": "Voters back ETS but not early poll",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-09-22_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-09-22_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12ADE5521F5BD500"
       }
@@ -5233,7 +5233,7 @@
         "title": "Turnbull's economic, ETS woes slash voter support for Liberals",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-06_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-10-06_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B27EC9717D6B18"
       }
@@ -5251,7 +5251,7 @@
         "title": "Turnbull leadership boost -- Hockey's support falters after Costello withdraws from race",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-12_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-10-12_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B477AFB4AEC548"
       }
@@ -5269,7 +5269,7 @@
         "title": "Support for Libs slides to just 30pc",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-10-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-10-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B71C8AD23072C8"
       }
@@ -5287,7 +5287,7 @@
         "title": "Coalition level with Labor",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-03_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-11-03_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12BBB9DD1BDB9B68"
       }
@@ -5305,7 +5305,7 @@
         "title": "Rudd loses on Viking standoff",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-11-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C057A2D5455FA0"
       }
@@ -5323,7 +5323,7 @@
         "title": "Hockey set to take on Turnbull --- RUDDS HOPES OF ETS AGREEMENT BEFORE COPENHAGEN FADE",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-11-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-11-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C49E3F0B7D15F8"
       }
@@ -5341,7 +5341,7 @@
         "title": "Abbott gamble pays off for Libs - NEWSPOLL GIVES NEW LEADER A BIG MARGIN OVER TURNBULL, REINFORCING BRADFIELD AND HIGGINS BY-ELECTION WINS",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2009-12-07_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-12-07_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C6ECD2AEE124F8"
       }
@@ -5359,7 +5359,7 @@
         "title": "Support for PM softens as Liberal base swings to Abbott",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-01-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-01-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D519E9E53C5940"
       }
@@ -5377,7 +5377,7 @@
         "title": "Abbott keeps pulling back Labors lead",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-02-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12D9B66267180A98"
       }
@@ -5395,7 +5395,7 @@
         "title": "Newspoll: Rudd hits a new low",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-02-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-02-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DE5607E0307A80"
       }
@@ -5413,7 +5413,7 @@
         "title": "Personal vote for Abbott now close to Rudd's",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-03-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E2F27820A427C8"
       }
@@ -5431,7 +5431,7 @@
         "title": "Rudd hits new low with voters --- LABOR RETAINS LEAD BUT PRIME MINISTERS SATISFACTION WORST FOR THREE YEARS",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-03-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E78E7B51627468"
       }
@@ -5449,7 +5449,7 @@
         "title": "Rudd leaves Abbott in wake --- NEWSPOLL: PM BOUNCES BACK WITH RECORD VOTER SUPPORT FOR ECONOMIC MANAGEMENT AND BOOST FROM HEALTH",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-03-30_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-03-30_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12EC2E2404248818"
       }
@@ -5467,7 +5467,7 @@
         "title": "Labor whacked on boatpeople",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-04-20_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-04-20_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F31CA3C53A1AB0"
       }
@@ -5485,7 +5485,7 @@
         "title": "RECORD DROP IN SATISFACTION AFTER ETS BACKFLIP AS COALITION MOVES AHEAD --- Climate shifting against Rudd",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-04_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-05-04_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F7B75F0E2D9BB0"
       }
@@ -5503,7 +5503,7 @@
         "title": "Coalition holds edge on Labor - GILLARD CLOSES NEWSPOLL GAP ON RUDD",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-05-17_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-05-17_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12FC02C032CC70B8"
       }
@@ -5521,7 +5521,7 @@
         "title": "Voters drop main parties for Greens - LABOR PRIMARY SUPPORT PLUNGES TO 35",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-01_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-06-01_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1300F51E0D3C5DE0"
       }
@@ -5539,7 +5539,7 @@
         "title": "Abbott narrows gap on Rudd",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-06-21_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13078D296021EFD8"
       }
@@ -5557,7 +5557,7 @@
         "title": "New PM restores ALP vote",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-06-28_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-06-28_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1309DB3A039F1408"
       }
@@ -5575,7 +5575,7 @@
         "title": "Gillard poll gamble paying off --- NEWSPOLL LABOR GRABS 55-45 LEAD AS NEW PM BUILDS SUPPORT ON BOATS, CLIMATE",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-19_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-07-19_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1310C4FFCDE95EF0"
       }
@@ -5593,7 +5593,7 @@
         "title": "Coalition narrows the gap - NEWSPOLL GILLARD'S HONEYMOON WANES AS WOMEN SHIFT BACK TO ABBOTT",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-07-26_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-07-26_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131314784067CE38"
       }
@@ -5611,7 +5611,7 @@
         "title": "Abbott boost puts poll at 50-50 --- NEWSPOLL OPPOSITION LEADER GAINS GROUND ON ECONOMY, ASYLUM-SEEKERS",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-02_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-08-02_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1315643C85C40360"
       }
@@ -5629,7 +5629,7 @@
         "title": "ALP in front by a nose for last weeks",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-09_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-08-09_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1317AEC737FFE448"
       }
@@ -5647,7 +5647,7 @@
         "title": "Labor clings to narrow margin --- ELECTION 2010",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-16_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-08-16_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131A017E223CD8C8"
       }
@@ -5665,7 +5665,7 @@
         "title": "Gillard fights surge to fast-finishing Coalition - NEWSPOLL RACE LOCKED AT 50:50 BUT UP TO 19 LABOR SEATS COULD FALL",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "Weekend Australian",
-        "receipt": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-08-21_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2010-08-21_page-1.receipt.json",
         "publication": "Weekend Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131BA39831AD3D48"
       }
@@ -5683,7 +5683,7 @@
         "title": "Major parties deserted for independents",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-09-14_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-09-14_page-1.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13239011969599D8"
       }
@@ -5701,7 +5701,7 @@
         "title": "Voters still unable to split them",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Australian",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-12_page-2.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-10-12_page-2.receipt.json",
         "publication": "The Australian",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F132CC43B16CDFF58"
       }
@@ -5719,7 +5719,7 @@
         "title": "Monica And Clinton . . . Enough Already!",
         "pdfLabel": "Self-hosted article PDF",
         "publisher": "The Canberra Times",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-21_page-7.receipt.json",
         "publication": "The Canberra Times",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48"
       }

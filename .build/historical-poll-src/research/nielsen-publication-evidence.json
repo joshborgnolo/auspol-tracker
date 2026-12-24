@@ -4,13 +4,13 @@
       "end": "2012-10-20",
       "firm": "Nielsen",
       "docref": "news/142101F426E30848",
-      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-10-22_page-none.receipt.json"
     },
     {
       "end": "2012-11-17",
       "firm": "Nielsen",
       "docref": "news/142A3D9C5838C288",
-      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-11-19_page-none.receipt.json"
     }
   ]
 }

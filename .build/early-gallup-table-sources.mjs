@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import { parseCsv } from "./build-trove-leadership.mjs";
+import { articleLink, publicCopy } from "./poll-articles.mjs";
 
-export const GALLUP_DOWNLOAD_DIR = "downloads/APOP gallup articles";
-export const GALLUP_DOWNLOAD_URL = "https://auspoltracker.com/downloads/APOP gallup articles";
+export const GALLUP_DOWNLOAD_DIR = ".build/poll-articles/Morgan Gallup articles";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const articles = new Map(parseCsv(fs.readFileSync("data/trove-poll-articles.csv", "utf8")).slice(1).map((cells) => {
@@ -134,7 +134,7 @@ function sourceRecord(id) {
     ...(hashes[id] ? { htmlSha256: hashes[id].htmlSha256, pdfSha256: hashes[id].pdfSha256 } : {}),
     html: `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.html`,
     pdf: `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.pdf`,
-    url: `${GALLUP_DOWNLOAD_URL}/APOP-Gallup-${id}.pdf`,
+    url: gallupDownloadPdf(id),
     articleUrl: `https://trove.nla.gov.au/newspaper/article/${id}`,
   };
 }
@@ -145,9 +145,9 @@ const legacyPathById = Object.fromEntries(Object.entries(legacy.sources).map(([i
 const legacyLeadership = ["245198753", "230585805", "46768091"];
 export const GALLUP_LEGACY_PATHS = {
   ...legacyPathById,
-  "245198753": { html: "data/historical-polls/reports/trove-demographics-245198753.html", pdf: "data/historical-polls/reports/trove-demographics-245198753.pdf" },
-  "230585805": { html: "data/historical-polls/reports/trove-The-Sun-1942-12-28-230585805.html", pdf: "data/historical-polls/reports/trove-The-Sun-1942-12-28-230585805.pdf" },
-  "46768091": { html: "data/historical-polls/reports/trove-1943-09-03-46768091.html", pdf: "data/historical-polls/reports/trove-1943-09-03-46768091.pdf" },
+  "245198753": { html: ".build/poll-articles/Trove articles/trove-demographics-245198753.html", pdf: ".build/poll-articles/Trove articles/trove-demographics-245198753.pdf" },
+  "230585805": { html: ".build/poll-articles/Trove articles/trove-The-Sun-1942-12-28-230585805.html", pdf: ".build/poll-articles/Trove articles/trove-The-Sun-1942-12-28-230585805.pdf" },
+  "46768091": { html: ".build/poll-articles/Trove articles/trove-1943-09-03-46768091.html", pdf: ".build/poll-articles/Trove articles/trove-1943-09-03-46768091.pdf" },
 };
 export const GALLUP_DOWNLOAD_IDS = [...new Set([
   ...Object.keys(GALLUP_EVIDENCE.sources),
@@ -164,7 +164,7 @@ export function earlyGallupTableSource(cycle, firm, date) {
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}, ${s.published}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.articleUrl, label: s.title, publisher: s.publisher },
-      { url: s.url, label: "Self-hosted PDF (Trove scan)", publisher: s.publisher },
+      ...(publicCopy(s.pdf) ? [{ url: publicCopy(s.pdf), label: "Our copy of the scan", publisher: s.publisher }] : []),
       // the page's graph, where the figures are printed only on it, and other printings on Trove that settled a reading
       ...(w.graph ? [{ url: gallupGraph(w.graph), label: "The graph in that report (scan)", publisher: s.publisher }] : []),
       ...(w.also || []).map((id) => { const x = sourceRecord(id); return { url: x.articleUrl, label: x.title, publisher: x.publisher }; }),
@@ -172,17 +172,11 @@ export function earlyGallupTableSource(cycle, firm, date) {
   };
 }
 
-const legacyUrls = new Map();
-for (const source of Object.values(legacy.sources)) legacyUrls.set(source.url, source.articleId);
-for (const id of legacyLeadership) legacyUrls.set(`legacy-leadership:${id}`, id);
 /* a crop of the scanned page: Trove's text and PDF of an article leave its pictures out */
 export function gallupGraph(id) {
-  return `${GALLUP_DOWNLOAD_URL}/APOP-Gallup-${id}-graph.png`;
+  return articleLink(`APOP-Gallup-${id}-graph.png`);
 }
+/* the article itself, or our copy where that is the only one a reader can open */
 export function gallupDownloadPdf(id) {
-  return `${GALLUP_DOWNLOAD_URL}/APOP-Gallup-${id}.pdf`;
-}
-export function migrateGallupPdfUrl(value) {
-  const articleId = legacyUrls.get(value);
-  return articleId ? gallupDownloadPdf(articleId) : value;
+  return articleLink(`APOP-Gallup-${id}.pdf`) || `https://trove.nla.gov.au/newspaper/article/${id}`;
 }

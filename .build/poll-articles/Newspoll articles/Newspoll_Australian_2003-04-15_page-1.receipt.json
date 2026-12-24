@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voters call for Beazley return",
+  "published": "2003-04-15",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 568,
+  "docref": "news/0FAC59C945E5535C",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC59C945E5535C",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC59C945E5535C",
+  "retrievedAt": "2026-12-22T11:10:53.478Z",
+  "captureSha256": "716cfd0c3790e1a4ae34e14d67141e2d349e450f043b761230aea1fc7704eb6c",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-15_page-1.pdf",
+  "pdfSha256": "716cfd0c3790e1a4ae34e14d67141e2d349e450f043b761230aea1fc7704eb6c",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-15_page-1.txt",
+  "bodyTextSha256": "58175ffc3dc42f2cb7403636edef877eebcbe527fe0afa1ef88a9b5105aafd76",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

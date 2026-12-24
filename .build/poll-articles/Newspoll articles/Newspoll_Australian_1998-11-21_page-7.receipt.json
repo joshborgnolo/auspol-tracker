@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Monica And Clinton . . . Enough Already!",
+  "published": "1998-11-21",
+  "source": "Canberra Times, The (Australia)",
+  "page": "7",
+  "section": null,
+  "edition": null,
+  "author": null,
+  "wordCount": 608,
+  "docref": "news/148A8CA5575EDD48",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A8CA5575EDD48",
+  "retrievedAt": "2026-12-23T12:11:09.866Z",
+  "captureSha256": "e87baac3891d3b71b7dfdc9580a622648589a47471bb2f0898dc14890c369ad5",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-21_page-7.pdf",
+  "pdfSha256": "e87baac3891d3b71b7dfdc9580a622648589a47471bb2f0898dc14890c369ad5",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-21_page-7.txt",
+  "bodyTextSha256": "da44fcce1d2412dfe02e7483c79020db31d399def2266723ce9e3934705a1414",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

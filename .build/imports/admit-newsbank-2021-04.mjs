@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -7,8 +8,8 @@ import { writeAtomic } from "../atomic-write.mjs";
 
 const APPLY = process.argv.includes("--apply");
 const ROOT = process.cwd();
-const PDF = "data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf";
-const URL = `https://auspoltracker.com/${PDF}`;
+const PDF = ".build/poll-articles/Newspoll articles/Newspoll_Australian_2021-04-25_page-1.pdf";
+const URL = articleLink(PDF);
 const receipt = JSON.parse(fs.readFileSync(PDF.replace(/\.pdf$/, ".receipt.json"), "utf8"));
 const bytes = fs.readFileSync(receipt.bodyTextFile, "utf8");
 assert.equal(createHash("sha256").update(bytes).digest("hex"), receipt.bodyTextSha256);

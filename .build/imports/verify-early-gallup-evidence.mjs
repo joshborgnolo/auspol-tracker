@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { ARTICLES, articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -42,14 +43,14 @@ function hasToken(text, token) {
 }
 function sha256(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
 
-export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = "data/early-gallup/" } = {}) {
+export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = `${ARTICLES}/` } = {}) {
   assert(E?.sources && Array.isArray(E.waves), "evidence store has sources and waves");
   const sourceText = new Map();
   const hashes = {};
   for (const [id, s] of Object.entries(E.sources)) {
     assert.equal(s.articleId, id, `${id}: articleId agrees with its key`);
     for (const kind of ["html", "pdf"]) {
-      assert(s[kind]?.startsWith(evidencePrefix), `${id}: ${kind} is inside the self-hosted evidence directory`);
+      assert(s[kind]?.startsWith(evidencePrefix), `${id}: ${kind} is inside the saved articles`);
       const bytes = readFileSync(s[kind]);
       assert(bytes.length > 20, `${id}: ${kind} is not empty`);
       if (kind === "pdf") assert.equal(bytes.subarray(0, 5).toString(), "%PDF-", `${id}: self-hosted PDF signature`);
@@ -62,7 +63,7 @@ export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = 
     }
     const html = readFileSync(s.html, "utf8");
     assert(troveHeadersMatch(sourceHeader(html), s.header), `${id}: masthead/date/page header`);
-    assert.strictEqual(s.url, `https://auspoltracker.com/${s.pdf}`, `${id}: public PDF URL`);
+    assert.strictEqual(s.url, articleLink(s.pdf), `${id}: the address a page links to`);
     assert.strictEqual(s.articleUrl, `https://trove.nla.gov.au/newspaper/article/${id}`, `${id}: Trove article URL`);
     sourceText.set(id, troveHtmlText(html));
   }

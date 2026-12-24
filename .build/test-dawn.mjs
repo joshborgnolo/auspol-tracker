@@ -18,6 +18,7 @@
   12. the public opinion page: a slide a finding off the site's sidecar, the
       site's styles and component carried whole, and the built page.
    Run: node .build/test-dawn.mjs */
+import { articlePath } from "./poll-articles.mjs";
 import fs from "node:fs";
 import { build as popBuild, tenureShares } from "./extract-group-pop-shares.mjs";
 import { splitsTable } from "./extract-leader-splits.mjs";
@@ -2083,7 +2084,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
      the other three finals are primaries only, and none is given one from flows */
   ok(primary90.rows.filter((r) => r.firm !== "Saulwick").every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: no published or implied 2PP is invented for the three primary-only finals");
   eq(primary90.rows.find((r) => r.firm === "Saulwick").tpp.pub[0], 53.6, "1990 Saulwick: the printed two-party figure is carried");
-  ok(primary90.rows.every((r) => r.und === null && (/19900701-1\.pdf$/.test(r.url) || (r.firm === "Saulwick" && r.url === "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf"))), "1990: no invented undecided share; the source table or Saulwick's verified self-hosted report is linked");
+  ok(primary90.rows.every((r) => r.und === null && (/19900701-1\.pdf$/.test(r.url) || (r.firm === "Saulwick" && r.url === "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf"))), "1990: no invented undecided share; the source table or Saulwick's verified self-hosted report is linked");
   ok(primary90.rows.every((r) => r.modeTier === (r.firm === "Saulwick" ? "stated" : "era")), "1990: sources support Saulwick's exact mode while the others remain era-only");
   eq(primary90.rows.find((r) => r.firm === "Roy Morgan").mode, "Face-to-face and telephone", "1990 Morgan: preserve the nearby wave's mixed mode rather than claim telephone only");
   for (const [firm, alp, lnp, oth, field] of [
@@ -2209,10 +2210,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const templateSrc = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8"), methodScript = templateSrc.slice(templateSrc.indexOf("const pvIndex={}"), templateSrc.indexOf("function primaryTable("));
   const methodCtx = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]) };
   const run = (fn, row, year) => vm.runInNewContext(`${methodScript}\n${fn}(ROW, YEAR)`, { ...methodCtx, ROW: row, YEAR: year });
-  for (const [year, filename] of [[1998, "Newspoll_TheAustralian_1998-10-03_page-1.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_page-1.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf"], [2001, "Newspoll_TheAustralian_2002-07-02_page-2.pdf"], [2004, "Newspoll_WeekendAustralian_2004-10-09_page-1.pdf"], [2007, "Newspoll_WeekendAustralian_2007-11-24_page-1.pdf"], [2010, "Newspoll_WeekendAustralian_2010-08-21_page-1.pdf"]]) {
+  for (const [year, filename] of [[1998, "Newspoll_TheAustralian_1998-10-03_page-1.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_page-1_text.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf"], [2001, "Newspoll_TheAustralian_2002-07-02_page-2.pdf"], [2004, "Newspoll_WeekendAustralian_2004-10-09_page-1_text.pdf"], [2007, "Newspoll_WeekendAustralian_2007-11-24_page-1_text.pdf"], [2010, "Newspoll_WeekendAustralian_2010-08-21_page-1_text.pdf"]]) {
     const r = methodOf(year, "Newspoll"), panel = run("methodPanel", r, year);
-    ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 5).toString("ascii") === "%PDF-", `sources: Newspoll ${year}'s ${filename} is a real saved PDF`);
-    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`)) && panel.includes(filename), `sources: Newspoll ${year}'s self-hosted PDF ${filename} reaches its Details-panel links`);
+    ok(fs.readFileSync(path.join(ROOT, articlePath(filename))).subarray(0, 5).toString("ascii") === "%PDF-", `sources: Newspoll ${year}'s ${filename} is a real saved PDF`);
+    ok(r.methodLinks.some((q) => q.url.endsWith(`/poll-articles/${filename}`)) && panel.includes(filename), `sources: Newspoll ${year}'s self-hosted PDF ${filename} reaches its Details-panel links`);
     ok(r.methodLinks.every((q) => q.label.includes("NewsBank text PDF")), `sources: Newspoll ${year}'s text exports are distinguished from photographic page scans`);
   }
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
@@ -2236,8 +2237,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(spectrum83.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("2 Mar Spectrum")), "1983 Spectrum: the Bulletin evidence is explicitly linked in its Details panel");
   eq(spectrum83.und, 7, "1983 Spectrum: the Herald's seven percent undecided is not overwritten by the separate Bulletin wave report");
   ok(methodOf(1983, "ANOP").methodEvidence.includes("51.5") && methodOf(1983, "McNair Anderson").methodEvidence.includes("ALP 51, L-NCP 43"), "1983: the other houses' distinct Bulletin primaries are also preserved, not averaged with the SMH figures");
-  const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/data/${smhFile}`;
-  ok(fs.readFileSync(path.join(ROOT, "data", smhFile)).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
+  const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/poll-articles/${smhFile}`;
+  ok(fs.readFileSync(path.join(ROOT, articlePath(smhFile))).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
   const saul90 = methodOf(1990, "Saulwick"), saulPanel = run("methodPanel", saul90, 1990);
   eq(saul90.n, 2000, "sources: Saulwick 1990 records the report's exact 2,000, not a rounded or prior-wave sample");
   eq(saul90.mode, "Telephone", "sources: Saulwick 1990's exact-wave report establishes telephone");
@@ -2257,13 +2258,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const ageFile93 = "RoyMorgan_TheAge_1993-03-13_page-1.pdf";
   for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"], [1998, "Quadrant", "Quadrant_CourierMail_1998-10-01_page-1.pdf"]]) {
     const r = methodOf(year, firm), panel = run("methodPanel", r, year);
-    ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 5).toString("ascii") === "%PDF-", `sources: ${firm} ${year}'s local newspaper text PDF is a real saved PDF`);
-    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`) && q.label.includes("NewsBank text PDF")) && panel.includes(filename), `sources: ${firm} ${year}'s saved newspaper text PDF reaches its details panel`);
+    ok(fs.readFileSync(path.join(ROOT, articlePath(filename))).subarray(0, 5).toString("ascii") === "%PDF-", `sources: ${firm} ${year}'s local newspaper text PDF is a real saved PDF`);
+    ok(r.methodLinks.some((q) => q.url.endsWith(`/poll-articles/${filename}`) && q.label.includes("NewsBank text PDF")) && panel.includes(filename), `sources: ${firm} ${year}'s saved newspaper text PDF reaches its details panel`);
   }
   const morgan93 = methodOf(1993, "Roy Morgan");
   eq(morgan93.field, "10–11 Mar", "sources: the 1993 Age front page dates Morgan's final wave to 10–11 March");
   eq(morgan93.n, null, "sources: the 1993 fieldwork evidence does not invent Morgan's sample size");
-  ok(morgan93.methodEvidence.includes("10–11 March") && morgan93.methodLinks.some((q) => q.url.endsWith(`/data/${ageFile93}`) && q.label.includes("final-wave dates")), "sources: Morgan's contemporaneous date evidence and link agree");
+  ok(morgan93.methodEvidence.includes("10–11 March") && morgan93.methodLinks.some((q) => q.url.endsWith(`/poll-articles/${ageFile93}`) && q.label.includes("final-wave dates")), "sources: Morgan's contemporaneous date evidence and link agree");
   const saul93 = methodOf(1993, "Saulwick");
   eq(saul93.field, "12 Mar", "sources: the additional Saulwick source does not shift its stated final-day fieldwork");
   eq(saul93.n, 1000, "sources: the distinct Age report does not replace the SMH sample of 1,000");
@@ -2339,7 +2340,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(linked.length, 100, "links: every final poll has a source, including closing 1943 and 1955");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
-  eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
+  eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/poll-articles/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
   eq(LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").corroboration, "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz", "links: AGB's AFR corroboration stays with the archived source");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
@@ -2391,7 +2392,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const g61 = fieldOf(1961, "Roy Morgan");
   eq([g61.field, g61.n, g61.v.alp, g61.v.lnp, g61.base, g61.und].join("|"), "2–3 Dec|1700|47|47|R|6", "fieldwork: the 1961 Gallup final (Herald, 8 Dec) is the 2–3 December wave, n 1,700, allocated 47/47/6 with 6% undecided");
   const m77 = fieldOf(1977, "Roy Morgan");
-  eq([m77.field, m77.v.alp, m77.v.lnp, m77.url].join("|"), "3–4 Dec|43|46|https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf", "fieldwork: Morgan 1977's scored row is the final wave the Age (12 Dec) reports, sampled 3–4 December");
+  eq([m77.field, m77.v.alp, m77.v.lnp, m77.url].join("|"), "3–4 Dec|43|46|https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf", "fieldwork: Morgan 1977's scored row is the final wave the Age (12 Dec) reports, sampled 3–4 December");
   eq(fieldOf(1946, "Roy Morgan").label, "Gallup (Roy Morgan)", "labels: Morgan's 1946 row was the papers' Gallup Poll");
   eq(fieldOf(1996, "Roy Morgan").label, null, "labels: later rows keep the house name");
   eq([fieldOf(1998, "Roy Morgan").label, fieldOf(1998, "Roy Morgan (second series)").label].join("|"), "Roy Morgan (telephone)|Roy Morgan (face-to-face)", "labels: Morgan's two 1998 finals are told apart by how they were taken");

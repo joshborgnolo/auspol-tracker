@@ -96,8 +96,8 @@ function evidenceScopes(record) {
   return numericLeaves(Object.fromEntries(scopes.filter((key) => record[key] !== undefined).map((key) => [key, record[key]])), "");
 }
 function sourceText(id) {
-  const captured = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}.html`);
-  const remainingB = path.join(ROOT, "data", "historical-polls", "reports", `trove-remaining-b-${id}.html`);
+  const captured = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}.html`);
+  const remainingB = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-remaining-b-${id}.html`);
   const cached = path.join(cacheDir, `${id}.txt`);
   const file = fs.existsSync(remainingB) ? remainingB : fs.existsSync(captured) ? captured : cached;
   assert.ok(fs.existsSync(file), `${id}: cached source exists at ${cached}`);
@@ -210,7 +210,7 @@ async function capture(records) {
     for (const quote of record.sourceQuotes) ids.add(quote.troveId);
   }
   for (const id of [...ids].sort()) {
-    const outputBase = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}`);
+    const outputBase = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}`);
     const result = await fetchTroveSource(id, outputBase);
     console.log(`captured ${id}: ${path.relative(ROOT, result.html)}, ${path.relative(ROOT, result.pdf)} (${result.pdfKind || "existing"})`);
   }

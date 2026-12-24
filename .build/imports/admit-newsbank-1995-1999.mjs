@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink, articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -9,7 +10,7 @@ export const APPLY = process.argv.includes("--apply");
 let canWrite = APPLY;
 const ROOT = process.cwd();
 const abs = (relative) => `${ROOT}/${relative}`;
-const hosted = (relative) => `https://auspoltracker.com/${relative}`;
+const hosted = (relative) => articleLink(relative);
 const sources = new Map();
 export function source(relative) {
   const receipt = JSON.parse(fs.readFileSync(abs(receiptPath(relative)), "utf8"));
@@ -30,36 +31,36 @@ function quote(relative, fragment) {
 const receiptPath = (file) => file.replace(/\.pdf$/, ".receipt.json");
 const NEWS = "data/historical-polls/newsbank";
 const R = {
-  mar95: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf`,
-  jul95: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf`,
-  aug95: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf`,
-  aug16: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf`,
-  sep95: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf`,
-  sep26: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-09-26_page-1.pdf`,
-  lawrence: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.pdf`,
-  nov95: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf`,
-  ageJan: `${NEWS}/age/AGB-McNair_Age_1996-01-29_page-1.pdf`,
-  smhJan: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-2.pdf`,
-  frontJan: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-1.pdf`,
-  qJan: `${NEWS}/australian-associated-press/Quadrant_AAP_1996-01-28_page-none.pdf`,
-  qFeb: `${NEWS}/australian-associated-press/Quadrant_AAP_1996-02-29_page-none.pdf`,
-  qMar: `${NEWS}/australian-associated-press/Quadrant_AAP_1996-03-01_page-none.pdf`,
-  pollFeb: `${NEWS}/sydney-morning-herald/Polls_SMH_1996-02-03_page-13.pdf`,
-  morganSep: `${NEWS}/australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf`,
-  morganAmbiguous: `${NEWS}/australian-associated-press/Morgan_AAP_1995-09-16_page-none.pdf`,
-  morganFeb: `${NEWS}/australian-associated-press/Morgan_AAP_1996-02-26_page-none.pdf`,
-  newspaperFeb: `${NEWS}/australian-associated-press/Newspoll_AAP_1996-02-26_page-none.pdf`,
-  finalSmh: `${NEWS}/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf`,
-  finalMar: `${NEWS}/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf`,
-  finalAge: `${NEWS}/age/Polls_Age_1996-03-04_page-10.pdf`,
-  finalAfr: `${NEWS}/australian-financial-review/Polls_AFR_1996-03-05_page-19.pdf`,
-  nielsen98: `${NEWS}/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf`,
-  q98: `${NEWS}/advertiser/Quadrant_Advertiser_1998-10-01_page-1.pdf`,
-  morgan98: `${NEWS}/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf`,
-  newspoll98: `${NEWS}/australian/Newspoll_Australian_1998-10-03_page-1.pdf`,
-  age98: `${NEWS}/age/Polls_Age_1998-10-05_page-4.pdf`,
-  ars98: `${NEWS}/age/ARS_Age_1998-10-01_page-12.pdf`,
-  morganReview: `${NEWS}/australian/Morgan_Australian_1998-10-05_page-11.pdf`,
+  mar95: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf`),
+  jul95: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf`),
+  aug95: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf`),
+  aug16: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf`),
+  sep95: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf`),
+  sep26: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-09-26_page-1.pdf`),
+  lawrence: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.pdf`),
+  nov95: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf`),
+  ageJan: articlePath(`age/AGB-McNair_Age_1996-01-29_page-1.pdf`),
+  smhJan: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-2.pdf`),
+  frontJan: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-1.pdf`),
+  qJan: articlePath(`australian-associated-press/Quadrant_AAP_1996-01-28_page-none.pdf`),
+  qFeb: articlePath(`australian-associated-press/Quadrant_AAP_1996-02-29_page-none.pdf`),
+  qMar: articlePath(`australian-associated-press/Quadrant_AAP_1996-03-01_page-none.pdf`),
+  pollFeb: articlePath(`sydney-morning-herald/Polls_SMH_1996-02-03_page-13.pdf`),
+  morganSep: articlePath(`australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf`),
+  morganAmbiguous: articlePath(`australian-associated-press/Morgan_AAP_1995-09-16_page-none.pdf`),
+  morganFeb: articlePath(`australian-associated-press/Morgan_AAP_1996-02-26_page-none.pdf`),
+  newspaperFeb: articlePath(`australian-associated-press/Newspoll_AAP_1996-02-26_page-none.pdf`),
+  finalSmh: articlePath(`sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf`),
+  finalMar: articlePath(`sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf`),
+  finalAge: articlePath(`age/Polls_Age_1996-03-04_page-10.pdf`),
+  finalAfr: articlePath(`australian-financial-review/Polls_AFR_1996-03-05_page-19.pdf`),
+  nielsen98: articlePath(`sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf`),
+  q98: articlePath(`advertiser/Quadrant_Advertiser_1998-10-01_page-1.pdf`),
+  morgan98: articlePath(`courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf`),
+  newspoll98: articlePath(`australian/Newspoll_Australian_1998-10-03_page-1.pdf`),
+  age98: articlePath(`age/Polls_Age_1998-10-05_page-4.pdf`),
+  ars98: articlePath(`age/ARS_Age_1998-10-01_page-12.pdf`),
+  morganReview: articlePath(`australian/Morgan_Australian_1998-10-05_page-11.pdf`),
 };
 for (const [name, relative] of Object.entries(R)) {
   assert(fs.existsSync(abs(relative)), `${name}: PDF missing`);

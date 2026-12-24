@@ -32,7 +32,7 @@ and complements `roymorgan-primary-vote.csv` (only election=1 rows pre-1976
   period. The site's 57 1956–68 voting-intention rows come predominantly from
   Morgan's own later series and Sun-Herald reports outside the Trove newspaper
   corpus. All 57 now link their exact attainable source/Morgan-series PDF under
-  `downloads/APOP gallup articles`, with contemporary-source and figure/date
+  `.build/poll-articles/Morgan Gallup articles`, with contemporary-source and figure/date
   conflicts explicitly noted rather than filled.
 - Counts refreshed 2026-12-24: trove-leader-approval.csv spans 1941-09-15 →
   1995-03-13 (753 rows); trove-preferred-pm.csv spans 1953-05-03 → 2003-07-11

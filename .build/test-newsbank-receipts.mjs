@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { troveHtmlText, normaliseEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 
-const root = path.resolve("data/historical-polls/newsbank");
+const root = path.resolve(".build/poll-articles");
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const articleText = (html) => normaliseEvidence(troveHtmlText(html).replace(/­/g, "").replace(/\s+/g, ""));
 function receipts(dir) {
@@ -18,6 +18,7 @@ assert(files.length > 0, "NewsBank receipts exist");
 const receiptIdentities = new Set();
 for (const file of files) {
   const receipt = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!/^newsbank-/.test(receipt.kind)) continue;   // Trove's and ProQuest's receipts have their own tests
   assert.equal(receipt.schema, 1, `${file}: schema`);
   assert(["newsbank-text-rendition", "newsbank-original-pdf"].includes(receipt.kind), `${file}: kind`);
   const originalPdf = receipt.kind === "newsbank-original-pdf";

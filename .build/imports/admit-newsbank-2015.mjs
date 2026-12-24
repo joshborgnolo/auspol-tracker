@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink, articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -13,10 +14,10 @@ const ACCOUNTS = {
   morgan: "illawarra-mercury/Morgan_IllawarraMercury_2015-04-29_page-10",
 };
 for (const [key, path] of Object.entries(ACCOUNTS)) {
-  const receipt = JSON.parse(fs.readFileSync(`data/historical-polls/newsbank/${path}.receipt.json`, "utf8"));
+  const receipt = JSON.parse(fs.readFileSync(articlePath(`${path}.receipt.json`), "utf8"));
   assert(receipt.docref && receipt.bodyHtml && receipt.pdf.endsWith(".pdf"));
   textFor[key] = receipt.bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  ACCOUNTS[key] = { receipt, url: `https://auspoltracker.com/${receipt.pdf}` };
+  ACCOUNTS[key] = { receipt, url: articleLink(receipt.pdf) };
 }
 const clauses = (key, parts) => { for (const part of parts) assert(textFor[key].includes(part), `${key}: article quotation is not verbatim`); };
 clauses("galaxy", [

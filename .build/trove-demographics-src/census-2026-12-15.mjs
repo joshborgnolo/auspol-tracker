@@ -1,6 +1,6 @@
 import { q } from "./voting.mjs";
 
-const era = (id, published, page, fieldwork, pollster = "APOP Gallup") => ({ troveId: id, pollster, paper: id < 110000000 ? (id === 125627356 || id === 125635324 ? "The Canberra Times" : "The Canberra Times") : "The Canberra Times", published, page, fieldwork, sample: null, method: "saved official OCR; mode as stated in the article, otherwise not restated", pdf: `historical-polls/reports/trove-demographics-${id}.pdf`, html: `historical-polls/reports/trove-demographics-${id}.html` });
+const era = (id, published, page, fieldwork, pollster = "APOP Gallup") => ({ troveId: id, pollster, paper: id < 110000000 ? (id === 125627356 || id === 125635324 ? "The Canberra Times" : "The Canberra Times") : "The Canberra Times", published, page, fieldwork, sample: null, method: "saved official OCR; mode as stated in the article, otherwise not restated", pdf: `../.build/poll-articles/Trove articles/trove-demographics-${id}.pdf`, html: `../.build/poll-articles/Trove articles/trove-demographics-${id}.html` });
 const semantics = (id, quote, base, question) => ({ troveId: id, quote, semanticAnchors: { base: { record: base[0], quote: base[1] }, question: { record: question[0], quote: question[1] } } });
 const nullOverall = (parties) => Object.fromEntries(parties.map((party) => [party, null]));
 const vote = (id, published, page, fieldwork, question, base, dims, parties, groups, sourceQuotes, extra = {}) => ({

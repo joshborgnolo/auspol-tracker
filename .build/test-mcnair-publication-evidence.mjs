@@ -87,8 +87,8 @@ for (const row of Object.values(applied.cyclePolls).flat().filter(row => row.fir
     assert.equal(row.sources.find(link => link.label === "Newspapers.com page").url, `https://www.newspapers.com/image/${expected.id.slice("newspapers/".length)}/`);
     assert.equal(row.sources.find(link => link.label === "Newspapers.com page").url, document.source.sourceUrl);
   }
-  const linkCount = expected.id === "news/11BCB6B68689DFB8" ? 1 : 2;
-  assert.equal(row.sources.length, linkCount, `${row.date}: original record and a publicly permitted PDF only when one is available`);
+  assert.equal(new Set(row.sources.map(link => link.url)).size, row.sources.length, `${row.date}: the original record, and our copy only where it is public; no duplicate links`);
+  if (expected.id === "news/11BCB6B68689DFB8") assert.equal(row.sources.length, 1, `${row.date}: a protected document is cited by its record alone`);
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/undefined|hitDocref|val-base-0|session|cookie|token/.test(link.url)));
   assert(row.sourceNote && !row.sourceNote.includes("undefined"));
   const factPublished = facts.waves.find(f => f.house === "AGB McNair" && f.end === row.date && f.field === "published");
@@ -113,13 +113,10 @@ const negativeRoot = path.join(ROOT, ".matilda", "mcnair-negative-fixture");
 try {
   fs.mkdirSync(path.join(negativeRoot, "data"), { recursive: true });
   for (const file of ["polls.json", "poll-wave-facts.json", "newspapers-group-tables.json"]) fs.copyFileSync(path.join(ROOT, "data", file), path.join(negativeRoot, "data", file));
-  fs.symlinkSync(path.join(ROOT, "data/historical-polls"), path.join(negativeRoot, "data/historical-polls"), "dir");
-  fs.symlinkSync(path.join(ROOT, "data/historical-polls/trove"), path.join(negativeRoot, "data/trove"), "dir");
+  fs.mkdirSync(path.join(negativeRoot, ".build"));
+  fs.symlinkSync(path.join(ROOT, ".build/poll-articles"), path.join(negativeRoot, ".build/poll-articles"), "dir");
   fs.mkdirSync(path.join(negativeRoot, ".matilda"), { recursive: true });
   fs.symlinkSync(path.join(ROOT, ".matilda/protected-source-evidence"), path.join(negativeRoot, ".matilda/protected-source-evidence"), "dir");
-  for (const file of ["Polls_SMH_1996-02-05_page-6.pdf", "Polls_SMH_1996-02-12_page-7.pdf"]) {
-    fs.symlinkSync(path.join(ROOT, "data", file), path.join(negativeRoot, "data", file), "file");
-  }
   const badPolls = JSON.parse(fs.readFileSync(path.join(negativeRoot, "data/polls.json"), "utf8"));
   badPolls.cyclePolls["1996"].find(row => row.firm === "AGB McNair" && row.date === "1994-06-08").alp++;
   fs.writeFileSync(path.join(negativeRoot, "data/polls.json"), JSON.stringify(badPolls, null, 2) + "\n");
@@ -132,9 +129,8 @@ try {
   fs.mkdirSync(path.join(citationOnlyRoot, "data"), { recursive: true });
   fs.mkdirSync(path.join(citationOnlyRoot, path.dirname(ledgerPath)), { recursive: true });
   for (const file of ["polls.json", "poll-wave-facts.json", "newspapers-group-tables.json"]) fs.copyFileSync(path.join(ROOT, "data", file), path.join(citationOnlyRoot, "data", file));
-  fs.symlinkSync(path.join(ROOT, "data/historical-polls"), path.join(citationOnlyRoot, "data/historical-polls"), "dir");
-  fs.symlinkSync(path.join(ROOT, "data/historical-polls/trove"), path.join(citationOnlyRoot, "data/trove"), "dir");
-  for (const file of ["Polls_SMH_1996-02-05_page-6.pdf", "Polls_SMH_1996-02-12_page-7.pdf"]) fs.symlinkSync(path.join(ROOT, "data", file), path.join(citationOnlyRoot, "data", file), "file");
+  fs.mkdirSync(path.join(citationOnlyRoot, ".build"), { recursive: true });
+  fs.symlinkSync(path.join(ROOT, ".build/poll-articles"), path.join(citationOnlyRoot, ".build/poll-articles"), "dir");
   assert.equal(run(citationOnlyRoot, ["--apply"]).admitted.length, 16);
   const record = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, "data/polls.json"), "utf8")).cyclePolls["1993"].find(row => row.firm === "AGB McNair" && row.date === "1992-03-11");
   assert.equal(record.published, "1992-03-24");

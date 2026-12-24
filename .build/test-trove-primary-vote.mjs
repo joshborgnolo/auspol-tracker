@@ -44,7 +44,7 @@ const july1943 = records.find(r => r.article_id === "231739920");
 assert.ok(july1943, "July 1943 restricted three-party wave present");
 assert.deepEqual([july1943.alp, july1943.coalition, july1943.other, july1943.undecided], ["51", "49", "", ""]);
 assert.match(july1943.note, /restricted to the three major parties/);
-const julySource = fs.readFileSync("data/historical-polls/reports/trove-The-Sun-1943-07-04-231739920.html", "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const julySource = fs.readFileSync(".build/poll-articles/Trove articles/trove-The-Sun-1943-07-04-231739920.html", "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 assert.ok(julySource.includes("IF a Federal election had been held a week ago, and only the three major parties (Labor, UAP and Country) had been in the field, civilian electors would have cast 51 votes for Labor against each 49 for UAP/CP."), "restricted-contest quotation retained");
 
 const asrb = records.find((r) => r.article_id === "110623133");
@@ -57,7 +57,7 @@ assert.match(asrb.note, /25 marginal electorates/);
 assert.match(asrb.note, /n=2,500/);
 assert.match(asrb.note, /not admitted to national aggregates/);
 
-const source = fs.readFileSync("data/historical-polls/reports/trove-The-Canberra-Times-1972-11-30-110623133.html", "utf8")
+const source = fs.readFileSync(".build/poll-articles/Trove articles/trove-The-Canberra-Times-1972-11-30-110623133.html", "utf8")
   .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 for (const phrase of [
   "25 marginal electorates drawn from all States",
@@ -86,7 +86,7 @@ assert.equal(imageProof.kind, "native-image-transcription", "the fact source is 
 assert.equal(imageProof.articleId, "118164139");
 assert.equal(imageWave.url, "https://trove.nla.gov.au/newspaper/article/118164139");
 assert.match(imageWave.note, /No sample size, undecided or disapproval is printed/);
-const imageTranscript = fs.readFileSync("data/historical-polls/reports/trove-118164139-voter-intents-transcript.html", "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const imageTranscript = fs.readFileSync(".build/poll-articles/Trove articles/trove-118164139-voter-intents-transcript.html", "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 for (const phrase of ["taken Jan. 3-5", "Approval Rating", "Prime Minister Paul Keating 25%", "Opposition Leader John Hewson 62%", "ALP 35%", "Lib/Nat 49%", "Dem 7%", "Other 9%"]) assert.ok(imageTranscript.includes(phrase), `native-image transcript: ${phrase}`);
 assert.deepEqual(cells(one("230354385"), ["alp", "coalition", "independents", "undecided", "pollster", "date_basis"]), ["49", "40", "1", "10", "APOP Gallup", "printed-month"]);
 assert.match(one("230354385").note, /n=1,700/);

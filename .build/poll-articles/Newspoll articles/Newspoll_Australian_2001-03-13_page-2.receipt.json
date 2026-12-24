@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard defies poll's grim reapings - HOWARD'S FIGHT FOR SURVIVAL",
+  "published": "2001-03-13",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Ian Henderson",
+  "wordCount": 520,
+  "docref": "news/0FC514913961D32D",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514913961D32D",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC514913961D32D",
+  "retrievedAt": "2026-12-22T11:10:53.404Z",
+  "captureSha256": "fe380c59aab74df08b4743899054b8cbb7e08ef1d02bb5351ec6863bd84678fc",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-03-13_page-2.pdf",
+  "pdfSha256": "fe380c59aab74df08b4743899054b8cbb7e08ef1d02bb5351ec6863bd84678fc",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-03-13_page-2.txt",
+  "bodyTextSha256": "e06c2cff7615dbe953d79d3507e3a83824c081f6fb7e26f900e34f483f3aaad9",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

@@ -12,7 +12,7 @@ assert.equal(new Set(ledger.waves.map((row) => `${row.cycle}|${row.firm}|${row.f
 for (const row of ledger.waves) {
   assert.equal(row.cycle, "2013");
   assert.equal(row.firm, "Newspoll");
-  assert.match(row.pdf, /^data\/historical-polls\/newsbank\/australian\/.+\.pdf$/);
+  assert.match(row.pdf, /^\.build\/poll-articles\/Newspoll articles\/.+\.pdf$/);
   const pdf = fs.readFileSync(row.pdf);
   assert.equal(pdf.toString("utf8", 0, 5), "%PDF-");
   const receipt = JSON.parse(fs.readFileSync(row.evidenceReceipt, "utf8"));
@@ -89,6 +89,6 @@ assert.equal(primary.filter((p) => p.published && baseline.cyclePolls.find((old)
 const replay = applyNewsBankEvidence();
 assert.equal(replay.records, 44);
 assert.equal(replay.publications.length, 43);
-assert(execFileSync("pdftotext", ["-layout", "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-10-26_page-1.pdf", "-"], { encoding: "utf8" }).includes("1150 interviews"));
+assert(execFileSync("pdftotext", ["-layout", ".build/poll-articles/Newspoll articles/Newspoll_Australian_2010-10-26_page-1.pdf", "-"], { encoding: "utf8" }).includes("1150 interviews"));
 assert.equal(hist.find((row) => row.end === "2010-10-24").n, 1150);
 console.log("PASS: 44 NewsBank PDF/NewsBank pairs, all 41 original publication gaps recovered, vote figures and samples unchanged");

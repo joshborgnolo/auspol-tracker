@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { ARTICLES, articleLink } from "../poll-articles.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -12,7 +13,7 @@ import { candidateFromMorganEvidence } from "./historical-morgan-ocr.mjs";
 export const PARTY_FIELDS = ["alp", "lnp", "dem", "dlp", "onp", "grn", "oth"];
 const sha256 = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const inRoot = (file) => {
-  if (!file?.startsWith(EVIDENCE_DIR + "/") || file.includes("..")) throw new Error(`evidence must be in ${EVIDENCE_DIR}`);
+  if (![EVIDENCE_DIR, ARTICLES].some((d) => file?.startsWith(d + "/")) || file.includes("..")) throw new Error(`evidence must be in ${EVIDENCE_DIR} or ${ARTICLES}`);
 };
 
 export function historicalCandidates() {
@@ -300,7 +301,7 @@ function addSupplementalFieldwork(entry, capture) {
   if (!support) return entry;
   inRoot(descriptor.html);
   const source = { ...descriptor, externalUrl: descriptor.sourceUrl, articleUrl: descriptor.sourceUrl,
-    url: `https://auspoltracker.com/${descriptor.html}`, htmlSha256: sha256(descriptor.html) };
+    url: articleLink(descriptor.html), htmlSha256: sha256(descriptor.html) };
   capture.sources[descriptor.id] = source;
   const candidate = {
     cycle: support.cycle, date: support.date, dateStart: support.dateStart, firm: support.firm,

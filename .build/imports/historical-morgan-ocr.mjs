@@ -1,3 +1,4 @@
+import { articleLink } from "../poll-articles.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -6,7 +7,7 @@ import { writeAtomic } from "../atomic-write.mjs";
 import { normaliseEvidence } from "./verify-early-gallup-evidence.mjs";
 
 const PDF_ID = "finding-2396-19930301-1";
-const DEST = "data/historical-polls/morgan";
+const DEST = ".build/poll-articles/Morgan Gallup articles";
 const REPRO = { engine: "tesseract", input: "original scanned PDF rendered at 200 dpi", command: "tesseract stdin stdout -l eng --psm 6", layout: "ordered text lines; table headers bound row interpretation" };
 const sourceId = (date) => `pdf-Roy-Morgan-Research-Centre-${date}-finding-2396-19930301-1`;
 const sep = " … ";
@@ -35,8 +36,8 @@ function ocrLines(pdfPath, page, scratch) {
 }
 
 export function morganOcrRecords(capture, { writeEvidence = true } = {}) {
-  const localPdf = path.join("data/historical-polls/reports", `${sourceId("1993-03-12")}.pdf`);
-  const secondPdf = path.join("data/historical-polls/reports", `${sourceId("1993-03-10")}.pdf`);
+  const localPdf = path.join(DEST, `${sourceId("1993-03-12")}.pdf`);
+  const secondPdf = path.join(DEST, `${sourceId("1993-03-10")}.pdf`);
   if (!fs.existsSync(localPdf) || !fs.existsSync(secondPdf)) throw new Error("both downloaded copies of the Morgan PDF must be present before merge");
   const first = fs.readFileSync(localPdf), second = fs.readFileSync(secondPdf);
   if (sha(first) !== sha(second)) throw new Error("the two candidates claim one PDF but have different bytes");
@@ -144,7 +145,7 @@ export function enrichMorganCapture(capture, { writeEvidence = true } = {}) {
     id: result.sources[0], kind: "pdf-ocr", title: "Roy Morgan finding 2396 — 1993 federal election polling",
     publisher: "Roy Morgan Research Centre", published: "1993-03-10",
     html: result.htmlPath, json: path.join(DEST, "Morgan_Finding_2396.json"), ocr: result.ocr, pdf: result.pdf,
-    url: `https://auspoltracker.com/${result.pdf}`, htmlSha256: sha(fs.readFileSync(result.htmlPath)),
+    url: articleLink(result.pdf), htmlSha256: sha(fs.readFileSync(result.htmlPath)),
     jsonSha256: sha(fs.readFileSync(path.join(DEST, "Morgan_Finding_2396.json"))), pdfSha256: sha(fs.readFileSync(result.pdf)),
     externalUrl: "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
     articleUrl: capture.sources[result.sources[0]]?.externalUrl || "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
@@ -157,7 +158,7 @@ export function enrichMorganCapture(capture, { writeEvidence = true } = {}) {
 }
 
 export function candidateFromMorganEvidence(entry, capture) {
-  const rec = JSON.parse(fs.readFileSync("data/historical-polls/morgan/Morgan_Finding_2396.json", "utf8"));
+  const rec = JSON.parse(fs.readFileSync(".build/poll-articles/Morgan Gallup articles/Morgan_Finding_2396.json", "utf8"));
   return rec.evidence[entry.date === "1993-02-21" ? "february20_21" : "march8_9"];
 }
 

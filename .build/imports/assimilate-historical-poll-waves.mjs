@@ -14,16 +14,16 @@ export const CYCLES = [1972, 1974, 1975, 1977, 1980, 1983, 1984, 1987, 1990, 199
 const SOURCE_UPGRADES = new Map([["historical:1987:1987-03-22:Spectrum", {
   before: {
     date: "1987-03-22", firm: "Spectrum", dateStart: "1987-03-21", alp: 43, lnp: 49, grn: null, onp: null, dem: null, dlp: null, oth: null,
-    sample: 2000, primaryOnly: true, url: "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
+    sample: 2000, primaryOnly: true, url: "https://trove.nla.gov.au/newspaper/article/136297561",
     sourceId: "historical:1987:1987-03-22:Spectrum", sum: 92,
-    sourceNote: "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Only 92% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+    sourceNote: "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Only 92% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
   },
   after: {
     date: "1987-03-22", firm: "Spectrum", dateStart: "1987-03-21", published: "1987-03-28", alp: 43, lnp: 49, grn: null, onp: null, dem: 3, dlp: null, oth: 5,
     sample: 2000, tppEra: "1984", tpp_alp: 47.1, tpp_lnp: 52.9,
-    url: "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+    url: "https://auspoltracker.com/poll-articles/Spectrum_SMH_1987-03-28_page-2.pdf",
     sourceId: "historical:1987:1987-03-22:Spectrum",
-    sourceNote: "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+    sourceNote: "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
   },
 }], ["historical:2001:2001-09-23:Newspoll", {
   remove: ["primaryOnly"],
@@ -37,7 +37,7 @@ const SOURCE_UPGRADES = new Map([["historical:1987:1987-03-22:Spectrum", {
     raw: { alp: 35, lnp: 50, grn: 3, onp: 3, dem: 5, oth: 4 },
     url: "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
     sourceId: "historical:2001:2001-09-23:Newspoll",
-    sourceNote: "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+    sourceNote: "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
   },
 }]]);
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");

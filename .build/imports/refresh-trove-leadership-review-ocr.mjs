@@ -40,7 +40,7 @@ if (fs.existsSync(textBundle)) {
     bundled.set(String(record.id), record.text);
   }
 }
-const receiptDir = path.join(ROOT, "data", "historical-polls", "reports");
+const receiptDir = path.join(ROOT, ".build", "poll-articles", "Trove articles");
 const receipts = fs.readdirSync(receiptDir).filter((file) => file.endsWith(".html")).sort();
 const client = new TroveOcrClient();
 const result = {};

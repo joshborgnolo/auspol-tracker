@@ -5,6 +5,7 @@
  * discovery role. It deliberately excludes the three deferred/conflicting
  * items from the lane admission plan, and never touches Spectrum's reviewed
  * upgrade. It is safe to run repeatedly. */
+import { articleLink, articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -104,13 +105,13 @@ const SOURCES = {
 
 function sourceForReview(key) {
   const spec = SOURCES[key];
-  const receiptFile = `data/historical-polls/newsbank/${spec.path}.receipt.json`;
+  const receiptFile = articlePath(`${spec.path}.receipt.json`);
   const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
   assert.equal(receipt.docref, `news/${spec.docref}`);
   assert.equal(receipt.title, spec.title);
   assert.equal(receipt.published, new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${spec.published}T00:00:00Z`)));
-  assert.equal(receipt.pdf, `data/historical-polls/newsbank/${spec.path}.pdf`);
-  assert.equal(receipt.html, `data/historical-polls/newsbank/${spec.path}.html`);
+  assert.equal(receipt.pdf, articlePath(`${spec.path}.pdf`));
+  assert.equal(receipt.html, articlePath(`${spec.path}.html`));
   assert.equal(createHash("sha256").update(fs.readFileSync(receipt.pdf)).digest("hex"), receipt.pdfSha256);
   assert.equal(createHash("sha256").update(fs.readFileSync(receipt.html)).digest("hex"), receipt.htmlSha256);
   return { spec, receipt, text: normaliseEvidence(troveHtmlText(receipt.bodyHtml)) };
@@ -134,7 +135,7 @@ function candidate(key) {
   const source = {
     articleId: `news/${s.docref}`, title: s.title, publisher: "Sydney Morning Herald", date: s.published,
     url: `https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F${s.docref}`,
-    receipt: `data/historical-polls/newsbank/${s.path}.receipt.json`,
+    receipt: articlePath(`${s.path}.receipt.json`),
     quote: [s.vi, s.und, s.method, s.viTable, s.groups, s.verdicts, s.verdictOverall, s.leader, s.caution, s.outcomes, s.dem, s.attributes, s.ratings].filter(Boolean).join(" … "),
     provenance: s.sourceNote,
   };
@@ -191,7 +192,7 @@ function updateReport() {
     source: {
       articleId: "news/11BCF63D736D1D88", title: "COALITION A WINNER, POLL SHOWS", publisher: "Sydney Morning Herald", date: "1987-03-28",
       url: "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF63D736D1D88",
-      receipt: "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.receipt.json",
+      receipt: ".build/poll-articles/Spectrum articles/Spectrum_SMH_1987-03-28_page-2.receipt.json",
       quote: "The Coalition parties are holding a winning lead over the Government, and the Australian Democrats are sliding into political oblivion, according to a poll of 2,000 people conducted in all States last weekend. The poll, by Spectrum Research, shows the Coalition with 49 per cent of the vote, Labor with 43 per cent, the Democrats with only 3 per cent and other parties with 5 per cent.",
       provenance: "The contemporaneous SMH full text supplies the national 43/49/3/5 split, n=2,000 and open party-preference basis. Its last-weekend wording means 21–22 March 1987 in a report dated 28 March. No undecided, fieldwork start beyond the reported weekend, published 2PP or sampling mode is inferred. Retained NewsBank text PDF and receipt are self-hosted.",
     },
@@ -222,7 +223,7 @@ export function applyResearchCandidates() {
       receipt: c.source.receipt, usedBy: [ `${c.date}|${c.firm}` ],
       html: receipt.html, pdf: receipt.pdf,
       pdfKind: receipt.kind, articleUrl: c.source.url,
-      url: `https://auspoltracker.com/${receipt.pdf}`,
+      url: articleLink(receipt.pdf),
       sourceCaptureScope: "NewsBank full-text article",
       htmlSha256: receipt.htmlSha256, pdfSha256: receipt.pdfSha256,
       receiptSha256: createHash("sha256").update(fs.readFileSync(c.source.receipt)).digest("hex"),

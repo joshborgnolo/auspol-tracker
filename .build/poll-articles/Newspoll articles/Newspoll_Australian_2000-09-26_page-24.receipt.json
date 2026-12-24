@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Howard's gold watch ups rating",
+  "published": "2000-09-26",
+  "source": "Australian, The (Australia)",
+  "page": "024",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 444,
+  "docref": "news/0FC9F616A076C750",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F616A076C750",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F616A076C750",
+  "retrievedAt": "2026-12-22T11:10:53.367Z",
+  "captureSha256": "f35d88254eebfd401b140955d772add3d69bbb8663efd9f91abdf8debb80a994",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-09-26_page-24.pdf",
+  "pdfSha256": "f35d88254eebfd401b140955d772add3d69bbb8663efd9f91abdf8debb80a994",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-09-26_page-24.txt",
+  "bodyTextSha256": "b9f89e1a80d757fa01997cc3f6baa3790fc0b71c944b9a0364d256f4bf419e87",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

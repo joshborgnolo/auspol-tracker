@@ -2,7 +2,7 @@
   "kind": "native-image-transcription",
   "articleId": "118164139",
   "url": "https://trove.nla.gov.au/newspaper/article/118164139",
-  "pdf": "data/historical-polls/reports/trove-118164139-native.pdf",
+  "pdf": ".build/poll-articles/Trove articles/trove-118164139-native.pdf",
   "pdf_sha256": "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3",
   "masthead": "Canberra Times (ACT : 1926 - 1995), Wednesday 15 January 1992, page 1",
   "title": "Morgan Gallup Poll (taken Jan. 3-5, published in Time Magazine.)",

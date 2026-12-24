@@ -679,7 +679,7 @@
    "to": "1998-10-01",
    "outsideCampaigns": false,
    "value": "Telephone",
-   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/ ; https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/ ; https://auspoltracker.com/poll-articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
    "methodSource": false,
    "quote": "(Jan 1996) Quadrant, Jan 26-27 1996, 1527 telephone ... (2 Oct 1998) The Morgan Poll, the only one conducted by face-to-face interviews rather than telephone calls (the polls listed include Quadrant)",
    "note": "Spans two matching dated statements; no change documented between."
@@ -1283,7 +1283,7 @@
    "end": "1998-09-29",
    "field": "published",
    "value": "1998-10-01",
-   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
    "quote": "An ACNeilsen poll, published in Fairfax newspapers today, has Labor and the Coalition each on 50 percent"
   },
   {
@@ -1291,7 +1291,7 @@
    "end": "1998-10-01",
    "field": "published",
    "value": "1998-10-03",
-   "source": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
+   "source": "https://www.newspapers.com/image/122903596/",
    "quote": "The Age, 3 October 1998: 'ACNielsen telephone poll conducted nationwide over 30 September-1 October with 2025 respondents'"
   },
   {
@@ -1555,7 +1555,7 @@
    "end": "1993-03-11",
    "field": "client",
    "value": "Nine News",
-   "source": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
    "quote": "The AGB McNair poll, on the rival Nine network, reverses this finding"
   },
   {
@@ -1763,7 +1763,7 @@
    "end": "1996-01-26",
    "field": "start",
    "value": "1996-01-26",
-   "source": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+   "source": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-28.pdf",
    "quote": "Herald-AGB McNair table column 'Jan 26-28 1996' (36/50, 2PP 43/57)"
   },
   {
@@ -1779,7 +1779,7 @@
    "end": "1983-02-27",
    "field": "sample",
    "value": "2183",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
    "quote": "McNair APOP Gallup, Sample: 2,183, Feb 26-27"
   },
   {
@@ -1787,7 +1787,7 @@
    "end": "1987-07-09",
    "field": "sample",
    "value": "1882",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
    "quote": "McNair Anderson: (1,882 respondents) July 9"
   },
   {
@@ -1795,7 +1795,7 @@
    "end": "1987-07-10",
    "field": "sample",
    "value": "1586",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
    "quote": "Saulwick: (1,586 respondents - weighted results) July 10"
   },
   {
@@ -1811,7 +1811,7 @@
    "end": "1990-03-23",
    "field": "sample",
    "value": "2000",
-   "source": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf",
    "quote": "In the national telephone poll of 2,000 voters"
   },
   {
@@ -1827,7 +1827,7 @@
    "end": "1993-03-12",
    "field": "sample",
    "value": "1000",
-   "source": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
    "quote": "About the poll: Date March 12, Sample 1,000, Coverage National, Method Telephone"
   },
   {
@@ -1859,7 +1859,7 @@
    "end": "1998-09-29",
    "field": "client",
    "value": "Courier-Mail",
-   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
    "quote": "The Quadrant poll, exclusive to The Courier-Mail"
   },
   {
@@ -1867,7 +1867,7 @@
    "end": "1998-09-29",
    "field": "start",
    "value": "1998-09-28",
-   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
    "quote": "conducted on Monday and Tuesday (paper dated Thursday 1 October 1998)"
   },
   {
@@ -1875,15 +1875,15 @@
    "end": "1998-09-29",
    "field": "published",
    "value": "1998-10-01",
-   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
    "quote": "Courier-Mail, October 1, 1998, page 1"
   },
   {
    "house": "Quadrant",
    "end": "1998-09-29",
    "field": "method_url",
-   "value": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
-   "source": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "value": "https://auspoltracker.com/poll-articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
    "quote": "the only one conducted by face-to-face interviews rather than telephone calls"
   },
   {
@@ -1891,7 +1891,7 @@
    "end": "1977-12-02",
    "field": "client",
    "value": "The National Times",
-   "source": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "source": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
    "quote": "ANOP, for the National Times (Radic's round-up, as recorded in data/final-poll-links.json)"
   },
   {
@@ -1899,7 +1899,7 @@
    "end": "1983-02-28",
    "field": "client",
    "value": "The National Times",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
    "quote": "The latest Australian Nationwide Opinion Poll commissioned by The National Times"
   },
   {
@@ -1907,7 +1907,7 @@
    "end": "1983-02-28",
    "field": "sample",
    "value": "1820",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
    "quote": "ANOP Sample: 1,820 in capital cities, Feb 27-28"
   },
   {
@@ -1915,7 +1915,7 @@
    "end": "1983-02-27",
    "field": "client",
    "value": "The Australian",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf",
+   "source": "https://www.newspapers.com/image/123937358/",
    "quote": "2,000 voters, published in The Australian (as recorded in data/final-poll-links.json)"
   },
   {
@@ -1923,7 +1923,7 @@
    "end": "1983-02-27",
    "field": "sample",
    "value": "2000",
-   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "source": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
    "quote": "Spectrum Sample: 2,000, Feb 27"
   },
   {
@@ -1931,7 +1931,7 @@
    "end": "1998-10-01",
    "field": "client",
    "value": "The Bulletin",
-   "source": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+   "source": "https://www.newspapers.com/image/122904843/",
    "quote": "How close were the pollsters? table row: 'ARS Bulletin'"
   }
  ],

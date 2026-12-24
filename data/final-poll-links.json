@@ -497,7 +497,7 @@
         {
           "docref": "news/11BC9C596280A058",
           "title": "Howard under assault",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1998-10-03_page-1.pdf",
           "note": "SMH, 3 Oct 1998: Labor 40, Coalition 42, One Nation 7 and 50–50 two-party. This body does not add sample, mode or undecided detail; n=2,025, 30 Sep–1 Oct date and mode remain supported by the existing annual table and AgePoll box, with its existing uncommitted-redistribution note."
         }
       ],
@@ -518,7 +518,7 @@
         {
           "docref": "news/11BC01F6B0F13878",
           "title": "Gauging our mood is a risky business - ELECTION 98",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/ARS_Age_1998-10-01_page-12.pdf",
+          "url": "https://auspoltracker.com/poll-articles/ARS_Age_1998-10-01_page-12.pdf",
           "note": "Age, 1 Oct 1998, identifies ARS's Mark Textor as The Bulletin's new pollster and describes far closer late results. It supplies no new exact sample, interview mode, fieldwork or numeric undecided share; the existing reported final figures and method-tier are unchanged."
         }
       ],
@@ -542,7 +542,7 @@
         {
           "docref": "news/0FC9A890A9B726B3",
           "title": "LATE SURGE TO BEAZLEY / FINAL NEWSPOLL PUTS LABOR WITHIN SIGHT OF VICTORY",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_Australian_1998-10-03_page-1.pdf",
           "note": "The original 3 Oct Australian: Labor 44 / Coalition 40, reported two-party 53/47, preferred PM Beazley 41 / Howard 40, satisfaction Beazley 51 / Howard 44. TABLE AVAILABLE is not extracted in this body; exact n=2,618 and existing mode/sample-selection evidence remain from the other exact-wave sources, not this text."
         }
       ],
@@ -558,7 +558,7 @@
       "fieldStart": "1998-09-30",
       "fieldEnd": "1998-10-01",
       "corroboration": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA40",
-      "evidence": "The later final wave, 30 Sep–1 Oct, prints Coalition 42, ALP 42, Democrats 5, One Nation 7, Greens 2, Independents/Other 4 and 50–50 on 2PP. Its printed Total Other 16 conflicts with those named components summing to 18; the table keeps the explicit party cells, including their 102-point published total. Sample and undecided treatment are not stated. The Canberra Times' contemporaneous national roundup on 2 October instead gives Labor 43 and Coalition 41 for Quadrant, without a sample or undecided treatment. The Courier-Mail's own 1 October front page confirms that primary split and says Labor 51 / Coalition 49 on 2PP, explicitly dating the poll Monday–Tuesday 28–29 September. That identifies it with the existing separate 29 September wave, also recorded 43/41 and 51/49, not with this 30 Sep–1 Oct row. Text exports are saved at data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf and data/Quadrant_CourierMail_1998-10-01_page-1.pdf. Neither supplies a sample or undecided treatment here, and neither is used to replace Morgan's reported 42/42 cells or repair the printed Total Other 16."
+      "evidence": "The later final wave, 30 Sep–1 Oct, prints Coalition 42, ALP 42, Democrats 5, One Nation 7, Greens 2, Independents/Other 4 and 50–50 on 2PP. Its printed Total Other 16 conflicts with those named components summing to 18; the table keeps the explicit party cells, including their 102-point published total. Sample and undecided treatment are not stated. The Canberra Times' contemporaneous national roundup on 2 October instead gives Labor 43 and Coalition 41 for Quadrant, without a sample or undecided treatment. The Courier-Mail's own 1 October front page confirms that primary split and says Labor 51 / Coalition 49 on 2PP, explicitly dating the poll Monday–Tuesday 28–29 September. That identifies it with the existing separate 29 September wave, also recorded 43/41 and 51/49, not with this 30 Sep–1 Oct row. Text exports are saved at .build/poll-articles/Quadrant articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf and .build/poll-articles/Quadrant articles/Quadrant_CourierMail_1998-10-01_page-1.pdf. Neither supplies a sample or undecided treatment here, and neither is used to replace Morgan's reported 42/42 cells or repair the printed Total Other 16."
     },
     {
       "year": 1998,
@@ -588,7 +588,7 @@
     {
       "year": 1996,
       "firm": "AGB McNair",
-      "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+      "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-28.pdf",
       "title": "Letters affair helps push Coalition ahead by 6% — The Sydney Morning Herald, 1 March 1996, page 28",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1996-03-01",
@@ -597,19 +597,19 @@
       "n": 3000,
       "nText": "nearly 3,000",
       "nApprox": true,
-      "corroboration": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
+      "corroboration": "https://www.newspapers.com/image/120370076/",
       "evidence": "The Herald's 1 March 1996 poll table (page 28) gives the Herald-AGB McNair federal voting intention for 26–29 February, an amalgamation of polling conducted every night that week: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1, and two-party preferred Labor 47, Coalition 53. The 2 March page 18 report puts the sample at nearly 3,000 voters over Tuesday, Wednesday and Thursday nights; its 4 March page 49 Pollwatch says 3,000 for Herald-AGB McNair and 4,000 for Newspoll, both collected over several nights of the final week, and that this poll and Newspoll were the only two to get the result right. The table's primaries sum to 100 and show no undecided share; the 11% 'uncommitted' belongs to its preferred-prime-minister question. The Age's 2 March front page separately reports a last-night 1 March poll of 1,525, with Labor 49 / Coalition 51 on two-party preferred and ALP 41, Coalition 45, Democrats 8, Greens 2, Independents/Other 3 on first preferences. Its fieldwork and sample do not replace the 26–29 February aggregate or its nearly 3,000 sample, and its printed total of 99 does not infer a missing undecided point.",
       "newsBankCorroboration": [
         {
           "docref": "news/11BCA5474969D9E0",
           "title": "Big swings in marginal seats no surprise - * THE POLLS  Labor in defeat   Decision '96",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf",
           "note": "Contemporaneous Pollwatch, 4 Mar 1996: '3,000 for Herald-AGB McNair', collected over several nights in the final week. This corroborates the nearly-3,000 rounded total; it does not replace the separate Age Friday-night 1,525 reading or supply an exact-wave mode. Existing nText='nearly 3,000' and nApprox=true are retained."
         },
         {
           "docref": "news/11BCA54D80358B08",
           "title": "Letters affair helps push Coalition ahead by 6% - ELECTION '96",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf",
+          "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-27.pdf",
           "note": "The 1 March Herald report calls the aggregate a polling-composite of every night that week and reports ALP 39 / Coalition 47, reported two-party 47/53. Retained NewsBank page 27 supplements, not replaces, the existing page 28 table source."
         }
       ],
@@ -629,7 +629,7 @@
         {
           "docref": "news/11BCA5474969D9E0",
           "title": "Big swings in marginal seats no surprise - * THE POLLS  Labor in defeat   Decision '96",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf",
           "note": "Contemporaneous Pollwatch, 4 Mar 1996: 4,000 sample, collected over several nights of the final week. It supplies no exact fieldwork dates or exact-wave mode. Another 4 Mar Age review says Coalition 52.5; the AFR narrative/repo archive Coalition 53.5 / ALP 46.5 is retained without averaging or rewriting, and AFR's extracted 55 table cell is treated as a text-export defect, not a third poll."
         }
       ],
@@ -649,7 +649,7 @@
     {
       "year": 1993,
       "firm": "AGB McNair",
-      "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
       "title": "Last poll puts Labor in lead — The Age, page 1",
       "publisher": "The Age, via Newspapers.com",
       "published": "1993-03-13",
@@ -669,7 +669,7 @@
       "fieldStart": "1993-03-10",
       "fieldEnd": "1993-03-11",
       "n": 3600,
-      "corroboration": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+      "corroboration": "https://www.newspapers.com/image/120054982/",
       "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
       "evidence": "The contemporaneous 13 March Canberra Times report says a Newspoll was to be published that day in The Weekend Australian, based on 3,600 people on Wednesday and Thursday nights (10–11 March). The Herald's 15 March review (page 10, hosted here) independently confirms Wednesday and Thursday fieldwork. Newspoll's publisher archive supplies the national ALP 44, Coalition 45, Democrats 5, Others 6 and 2PP ALP 49.5 / Coalition 50.5 figures; neither secondary report supplies a national undecided share or treatment. Denis Muller's wrap-up in The Age of 13 March (page 16, hosted here) says both the Saulwick Age Poll and Newspoll in The Australian 'repeatedly showed that 15 to 20 per cent of voters were undecided'; it gives no figure for the final wave alone or for how Newspoll treated them.",
       "undText": "15 to 20% undecided in the campaign's polls"
@@ -684,13 +684,13 @@
       "fieldStart": "1993-03-10",
       "fieldEnd": "1993-03-11",
       "corroboration": "https://trove.nla.gov.au/newspaper/article/126982078",
-      "evidence": "The 15 March report explicitly names Morgan Gallup's final poll and prints Labor 50.5 / Coalition 49.5 on two-party preferred. Its preceding sentence says the Coalition was ahead although those printed figures show Labor ahead by one point; the figures are retained as printed, not rewritten. April's retrospective independently calls this the final election-eve Morgan Poll. The Age's 13 March front page independently dates the final wave to Wednesday–Thursday 10–11 March and reports ALP 44.5, Coalition 45 and Labor 50.5 / Coalition 49.5 on two-party preferred; cite it via data/RoyMorgan_TheAge_1993-03-13_page-1.pdf, a saved NewsBank text export. Exact sample and undecided treatment remain unknown. Denis Muller's 13 March Age analysis (page 16, hosted here) reports Morgan in Time at about 6% undecided, without saying what Morgan did with them. Morgan's own 12 March 1993 release (Finding 2396, 10 March) describes the previous wave, not this one: 1,439 electors by telephone on 8–9 March, 6% undecided or no answer, Labor 45.5 / Coalition 45. It says the final poll would be released on the Seven Network on Friday night, so its sample and fieldwork are not taken from that earlier release.",
+      "evidence": "The 15 March report explicitly names Morgan Gallup's final poll and prints Labor 50.5 / Coalition 49.5 on two-party preferred. Its preceding sentence says the Coalition was ahead although those printed figures show Labor ahead by one point; the figures are retained as printed, not rewritten. April's retrospective independently calls this the final election-eve Morgan Poll. The Age's 13 March front page independently dates the final wave to Wednesday–Thursday 10–11 March and reports ALP 44.5, Coalition 45 and Labor 50.5 / Coalition 49.5 on two-party preferred; cite it via .build/poll-articles/Morgan Gallup articles/RoyMorgan_TheAge_1993-03-13_page-1.pdf, a saved NewsBank text export. Exact sample and undecided treatment remain unknown. Denis Muller's 13 March Age analysis (page 16, hosted here) reports Morgan in Time at about 6% undecided, without saying what Morgan did with them. Morgan's own 12 March 1993 release (Finding 2396, 10 March) describes the previous wave, not this one: 1,439 electors by telephone on 8–9 March, 6% undecided or no answer, Labor 45.5 / Coalition 45. It says the final poll would be released on the Seven Network on Friday night, so its sample and fieldwork are not taken from that earlier release.",
       "undText": "about 6% undecided"
     },
     {
       "year": 1993,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
       "title": "Herald Saulwick Poll and 'What the polls say' — The Sydney Morning Herald, 13 March 1993, page 8",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1993-03-13",
@@ -741,7 +741,7 @@
     {
       "year": 1990,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf",
       "title": "LAST POLLS: LATE SWING IS ON — DEMOCRATS AND GREENS HOLD KEY",
       "publisher": "Sydney Morning Herald (NewsBank text PDF)",
       "published": "1990-03-24",
@@ -749,12 +749,12 @@
       "fieldEnd": "1990-03-23",
       "n": 2000,
       "corroboration": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-      "evidence": "The contemporaneous 24 March Sydney Morning Herald report explicitly calls this final poll a 'national telephone poll of 2,000 voters', establishing its sample and telephone mode. Morgan's July 1990 Appendix B, Table 2 independently preserves its primaries on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; the report and Morgan are not used to invent a missing point, an undecided share or a national 2PP. The Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5) remain distinct. Selection design, weighting and undecided treatment remain unstated. The page itself prints the two-party-preferred result, Labor 53.6 and Lib/Nat 46.4 (1987 poll: 50.8/49.2), and says Democrat preferences ran about two to one to Labor. The newspapers.com page scan is hosted at https://auspoltracker.com/data/Polls_SMH_1990-03-24_page-1.pdf."
+      "evidence": "The contemporaneous 24 March Sydney Morning Herald report explicitly calls this final poll a 'national telephone poll of 2,000 voters', establishing its sample and telephone mode. Morgan's July 1990 Appendix B, Table 2 independently preserves its primaries on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; the report and Morgan are not used to invent a missing point, an undecided share or a national 2PP. The Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5) remain distinct. Selection design, weighting and undecided treatment remain unstated. The page itself prints the two-party-preferred result, Labor 53.6 and Lib/Nat 46.4 (1987 poll: 50.8/49.2), and says Democrat preferences ran about two to one to Labor. The newspapers.com page scan is hosted at https://www.newspapers.com/image/126015142/."
     },
     {
       "year": 1987,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1987-07-13",
@@ -766,7 +766,7 @@
     {
       "year": 1987,
       "firm": "Newspoll",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1987-07-13",
@@ -778,7 +778,7 @@
     {
       "year": 1987,
       "firm": "Roy Morgan",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1987-07-13",
@@ -786,12 +786,12 @@
       "fieldEnd": "1987-07-09",
       "n": 1542,
       "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists Morgan-Gallup, 8–9 July, 1,542 respondents: ALP 46, Lib/Nat 44, Dem/Other 10. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here. The 4–5 July Bulletin wave (4,199 face to face, ALP 48, Coalition 44, Democrats 7) and its 1,519-respondent phone twin are in the Herald's 10 July table (page 10, hosted here); this later wave replaces them as Morgan's final, and Canberra Times of 8 July names the earlier one as 'final' only as of that week. The Herald's 11 July front page gave the 1,542 sample and Labor's lead down to 2 points. No undecided share is printed.",
-      "corroboration": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf"
+      "corroboration": "https://www.newspapers.com/image/121164285/"
     },
     {
       "year": 1987,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1987-07-13",
@@ -803,7 +803,7 @@
     {
       "year": 1984,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+      "url": "https://auspoltracker.com/poll-articles/CanberraTimes_1984-11-29_page-1_polls.pdf",
       "title": "Opinion polls point to big Labor win — The Canberra Times, 29 November 1984, page 1",
       "publisher": "The Canberra Times (Trove scan hosted here)",
       "published": "1984-11-29",
@@ -828,7 +828,7 @@
     {
       "year": 1984,
       "firm": "Spectrum",
-      "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-28_page-3.pdf",
       "title": "Spectrum Research poll — The Age, 28 November 1984, page 3",
       "publisher": "The Age (newspapers.com scan hosted here)",
       "published": "1984-11-28",
@@ -839,7 +839,7 @@
     {
       "year": 1983,
       "firm": "ANOP",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
       "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1983-03-04",
@@ -851,7 +851,7 @@
     {
       "year": 1983,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-05_page-1.pdf",
       "title": "Last poll: A late swing — The Sydney Morning Herald, 5 March 1983, page 1",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1983-03-05",
@@ -863,7 +863,7 @@
     {
       "year": 1983,
       "firm": "Roy Morgan",
-      "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/RoyMorgan_SMH_1983-03-05_page-1.pdf",
       "title": "Election-eve Morgan poll — The Sydney Morning Herald, 5 March 1983, page 1",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1983-03-05",
@@ -876,7 +876,7 @@
     {
       "year": 1983,
       "firm": "Spectrum",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
       "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
       "published": "1983-03-04",
@@ -886,16 +886,16 @@
       "und": 7,
       "undecided": "Seven percent undecided is printed as its own line; the shares (Labor 49, Government 39, Democrats 4, others 1) sum to 93 and are not redistributed.",
       "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives Spectrum's 27 February wave, a sample of 2,000: Labor 49, Government 39, Democrats 4, others 1, undecided 7. The Herald's 3 March 1983 page 10 ('Latest polls show Labor well ahead', hosted here) reports the same poll: 2,000 voters, published in The Australian, Opposition 49 to Government 39.",
-      "corroboration": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf"
+      "corroboration": "https://www.newspapers.com/image/123937358/"
     },
     {
       "year": 1980,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
+      "url": "https://www.newspapers.com/image/123917296/",
       "title": "Last polls: Labor holds its lead — The Sydney Morning Herald, 17 October 1980, page 1",
-      "publisher": "The Sydney Morning Herald (scan hosted here)",
+      "publisher": "The Sydney Morning Herald",
       "published": "1980-10-17",
-      "corroboration": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "corroboration": "https://nla.gov.au/nla.news-page13920314",
       "evidence": "The Herald's front page says the McNair Gallup poll, published in Melbourne's Sun News-Pictorial, has Labor holding its lead of 53-47, separately from the Age Poll's 54.2. The Canberra Times of 18 October (page 18, hosted here) gives the same poll as Labor 49 and Liberal-NCP 43 per cent of the total vote, with a two-party estimate of 53-47 after minor-party preferences. Neither report prints fieldwork dates, a sample size, a Democrat or other-party figure, or how undecided voters were treated; the 8 for Other is the remainder. The Herald of 10 October (page 1, hosted here as Polls_SMH_1980-10-10_page-1.pdf) reports an earlier McNair Gallup poll, fieldwork over two weekends, also at 53-47."
     },
     {
@@ -911,7 +911,7 @@
     {
       "year": 1980,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
       "title": "Labor still ahead: poll — The Age, 17 October 1980, page 1",
       "publisher": "The Age (Google News crop hosted here)",
       "published": "1980-10-17",
@@ -926,7 +926,7 @@
     {
       "year": 1977,
       "firm": "ANOP",
-      "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "title": "Polls predicted Fraser victory — The Age, 12 December 1977, page 15",
       "publisher": "The Age (scan hosted here)",
       "published": "1977-12-12",
@@ -937,19 +937,19 @@
     {
       "year": 1977,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "title": "Polls predicted Fraser victory — The Age, 12 December 1977, page 15",
       "publisher": "The Age (scan hosted here)",
       "published": "1977-12-12",
       "fieldStart": "1977-12-03",
       "fieldEnd": "1977-12-04",
-      "corroboration": "https://auspoltracker.com/data/Gallup_SMH_1977-12-08_page-15.pdf",
+      "corroboration": "https://www.newspapers.com/image/126185920/",
       "evidence": "The Age's round-up says the Gallup Poll, conducted by Australian Public Opinion Polls and published in the Sun and the Herald on Friday 9 December, predicted Liberal/NCP 46, Labor 41, Democrats 10, DLP 1 and others 1; it says the Gallup, like the Age Poll and Morgan, sampled opinion on the weekend before the election. The Herald's 8 December page 15 (hosted here) reports an earlier Gallup release from the same weekend, with Labor 42 and others 2, and a 53–47 coalition two-party figure. No sample size is given in either."
     },
     {
       "year": 1977,
       "firm": "Roy Morgan",
-      "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "title": "Morgan's final poll and the other houses — The Age, 12 December 1977, page 15",
       "publisher": "The Age (scan hosted here)",
       "published": "1977-12-12",
@@ -961,13 +961,13 @@
     {
       "year": 1977,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_TheAge_1977-12-09_page-1.pdf",
       "title": "Liberals to win: poll — The Age, 9 December 1977, page 1",
       "publisher": "The Age (scan hosted here)",
       "published": "1977-12-09",
       "fieldStart": "1977-12-03",
       "fieldEnd": "1977-12-07",
-      "corroboration": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "corroboration": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "evidence": "The Age's own report, published the day before the election, says the Age Poll interviewed voters the weekend before and re-interviewed 228 of them (more than 11 per cent of the original sample) on Wednesday night; 8 per cent of that group did not know how they would vote and three-quarters of them were people who had expressed a definite voting intention the weekend before. Final estimate: Liberal/NCP 47.0, Labor 39.7, Democrats 10.8, DLP 0.8, others 1.7. The original sample size is not printed."
     },
     {
@@ -994,9 +994,9 @@
     {
       "year": 1974,
       "firm": "ANOP",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/250551352",
       "title": "Close battle — Papua New Guinea Post-Courier, 10 May 1974",
-      "publisher": "Papua New Guinea Post-Courier (Trove scan hosted here)",
+      "publisher": "Papua New Guinea Post-Courier",
       "published": "1974-05-10",
       "fieldStart": "1974-05-04",
       "fieldEnd": "1974-05-05",
@@ -1046,9 +1046,9 @@
     {
       "year": 1961,
       "firm": "Roy Morgan",
-      "url": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+      "url": "https://www.newspapers.com/image/121478257/",
       "title": "Gallup Poll forecasts swing of 3 per cent to Labour — The Sydney Morning Herald, 8 December 1961, page 1",
-      "publisher": "The Sydney Morning Herald (scan hosted here)",
+      "publisher": "The Sydney Morning Herald",
       "published": "1961-12-08",
       "fieldStart": "1961-12-02",
       "fieldEnd": "1961-12-03",
@@ -1061,11 +1061,11 @@
       "year": 1955,
       "firm": "Roy Morgan",
       "approxDate": "1955-12-09",
-      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/266354012",
       "title": "UPPER HOUSE DOUBT STILL",
       "publisher": "Daily News (Perth, WA)",
       "n": 2160,
-      "evidence": "Final pre-election House estimate, taken in the days before 9 December's report. Pollster-allocated 45/50/4/1 and N=2160; raw carried seven undecided. For the opening-1954 flow model, Anti-Communist Labor's 4 stays in OTH5 because FLOW_ERAS[1954] has no DLP lane; its printed 4/1 split survives in the raw fields. Rekeys rather than duplicating the inherited 15 December mirror placeholder. Self-hosted corrected-OCR evidence: https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.html; canonical Trove article https://trove.nla.gov.au/newspaper/article/266354012."
+      "evidence": "Final pre-election House estimate, taken in the days before 9 December's report. Pollster-allocated 45/50/4/1 and N=2160; raw carried seven undecided. For the opening-1954 flow model, Anti-Communist Labor's 4 stays in OTH5 because FLOW_ERAS[1954] has no DLP lane; its printed 4/1 split survives in the raw fields. Rekeys rather than duplicating the inherited 15 December mirror placeholder. Self-hosted corrected-OCR evidence: https://trove.nla.gov.au/newspaper/article/266354012; canonical Trove article https://trove.nla.gov.au/newspaper/article/266354012."
     },
     {
       "year": 1954,
@@ -1129,16 +1129,16 @@
       "year": 1943,
       "firm": "Roy Morgan",
       "approxDate": "1943-08-20",
-      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/48764264",
       "title": "PUBLIC OPINION POLL",
       "publisher": "Advertiser (Adelaide, SA)",
-      "evidence": "Fourth and final pre-election forecast, published on 20 August: civilian first preferences, with other candidates combined. Self-hosted corrected-OCR evidence: https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.html; canonical Trove article https://trove.nla.gov.au/newspaper/article/48764264.",
-      "corroboration": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.html"
+      "evidence": "Fourth and final pre-election forecast, published on 20 August: civilian first preferences, with other candidates combined. Self-hosted corrected-OCR evidence: https://trove.nla.gov.au/newspaper/article/48764264; canonical Trove article https://trove.nla.gov.au/newspaper/article/48764264.",
+      "corroboration": "https://trove.nla.gov.au/newspaper/article/46765952"
     },
     {
       "year": 1984,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-30_page-3.pdf",
       "title": "Age Poll final: Labor 53, Liberals/NP 40 — The Age, 30 November 1984, page 3",
       "publisher": "The Age (newspapers.com scan hosted here)",
       "published": "1984-11-30",
@@ -1150,7 +1150,7 @@
     {
       "year": 1975,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Polls_Age_1975-12-10_page-1.pdf",
       "title": "Liberals forge ahead — The Age, 10 December 1975, page 1",
       "publisher": "The Age (newspapers.com scan hosted here)",
       "published": "1975-12-10",

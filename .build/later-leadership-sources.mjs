@@ -80,7 +80,6 @@ export function laterLeadershipSource(cycle, firm, date, pmNet, oppNet) {
     published, sourceNote: note,
     sources: sources.flatMap((s) => [
       { url: s.url, label: s.title, publisher: s.publisher },
-      { url: s.pdfUrl, label: "Self-hosted PDF (original source scan)", publisher: s.publisher },
     ]),
   };
 }

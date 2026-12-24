@@ -15,7 +15,6 @@ export function gapGallupSource(cycle, firm, date) {
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published ? `, ${s.published}` : ""}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.url, label: s.title, publisher: s.publisher },
-      { url: gallupDownloadPdf(s.articleId), label: "Self-hosted PDF (original source scan)", publisher: s.publisher },
     ],
   };
 }

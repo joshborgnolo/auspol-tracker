@@ -176,7 +176,7 @@ export function historicalWaveFromEvidence(entry, result, capture, bounds) {
     : `${source.title}, ${source.publisher}${source.published ? `, ${source.published}` : ""}; the displayed national voting intention and the figures quoted by that report.`;
   const undNote = p.undBasis === "decided" ? "Reported party shares already total 100; the separately reported undecided share is not added to that base." : p.undBasis === "partial" ? "Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share." : "";
   const partialNote = p.sum != null ? `Only ${p.sum}% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided.` : "";
-  p.sourceNote = `${basis}${c.chronologyReview ? ` ${c.chronologyReview}` : ""}${c.basisQualifier ? ` ${c.basisQualifier}` : ""}${undNote ? ` ${undNote}` : ""}${partialNote ? ` ${partialNote}` : ""} Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.`;
+  p.sourceNote = `${basis}${c.chronologyReview ? ` ${c.chronologyReview}` : ""}${c.basisQualifier ? ` ${c.basisQualifier}` : ""}${undNote ? ` ${undNote}` : ""}${partialNote ? ` ${partialNote}` : ""} Saved evidence and hashes are recorded in data/historical-poll-waves.json.`;
   return { poll: p, evidence: { primary: primarySourceId, supplementary: cross.sources, reportedPublication: cross.published, ...(c.chronologyReview ? { chronologyReview: c.chronologyReview } : {}) } };
 }
 
@@ -230,7 +230,7 @@ function historicalEnrichmentFromEvidence(entry, result, capture, D) {
     raw: Object.fromEntries(RAW_KEYS.filter((key) => c.raw?.[key] != null).map((key) => [key, c.raw[key]])),
     sourceId: `historical-enrichment:${c.cycle}:${c.date}:${canonicalFirm(c.firm)}:${primarySourceId}`,
     url: source.url,
-    sourceNote: `${source.title}, ${source.publisher}${source.published ? `, ${source.published}` : ""}. ${note} Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.`,
+    sourceNote: `${source.title}, ${source.publisher}${source.published ? `, ${source.published}` : ""}. ${note} Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.`,
     evidence: { primary: primarySourceId, supplementary: cross.sources, reportedPublication: cross.published },
   };
 }

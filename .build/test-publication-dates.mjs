@@ -44,10 +44,10 @@ stable({ 1990: {
 });
 
 const dot = (source) => ["1977-09-25", null, "Saulwick", 2000, 0, 1.6, -1.7, null, null, 0.1, 46.2, 48.1, null, null, 5.7, { id: 1, source }];
-const historicalDot = dot("https://auspoltracker.com/data/Polls_Age_1977-10-08_page-4.pdf");
+const historicalDot = dot("https://www.newspapers.com/image/828695072/");
 stable({ 1975: { demographics: { sets: {
-  gender: { Men: { dots: [historicalDot] }, Women: { dots: [dot("https://auspoltracker.com/data/Polls_Age_1977-10-08_page-4.pdf")] } },
-  state: { NSW: { dots: [dot("https://auspoltracker.com/data/Polls_Age_1977-10-08_page-4.pdf")] } },
+  gender: { Men: { dots: [historicalDot] }, Women: { dots: [dot("https://www.newspapers.com/image/828695072/")] } },
+  state: { NSW: { dots: [dot("https://www.newspapers.com/image/828695072/")] } },
 } } } }, (src) => {
   for (const group of Object.values(src[1975].demographics.sets)) for (const series of Object.values(group)) assert.equal(series.dots[0][15].published, "1977-10-08");
 });

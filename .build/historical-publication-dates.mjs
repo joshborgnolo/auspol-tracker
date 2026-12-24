@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsv } from "./build-trove-leadership.mjs";
+import { articleLink } from "./poll-articles.mjs";
 import { plannedTroveApproval } from "./assimilate-trove-leadership.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -113,11 +114,6 @@ export function primaryCandidates(source) {
 
 export function leadershipCandidates(source) {
   const rows = approvals(source), map = new Map(), articles = new Map(csvFile("data/trove-poll-articles.csv").map((r) => [r.id, r]));
-  const earlyGallupPdfs = {
-    "245198753": "downloads/APOP gallup articles/APOP-Gallup-245198753.pdf",
-    "230585805": "downloads/APOP gallup articles/APOP-Gallup-230585805.pdf",
-    "46768091": "downloads/APOP gallup articles/APOP-Gallup-46768091.pdf",
-  };
   for (const r of csvFile("data/bulletin-leader-approval.csv")) {
     if (!["pm", "opposition"].includes(r.role) || r.approve === "" || r.disapprove === "") continue;
     for (const p of rows.filter((p) => p.date === r.date)) {
@@ -137,11 +133,6 @@ export function leadershipCandidates(source) {
       addCandidates(map, `${wave.firm}|${wave.date}|${role}`, {
         published: doc.date, publisher: doc.publication || doc.publisher, url: publication.url || doc.url,
       });
-      const pdf = earlyGallupPdfs[publication.articleId];
-      if (pdf && fs.existsSync(path.join(ROOT, pdf))) addCandidates(map, `${wave.firm}|${wave.date}|${role}`, {
-        published: doc.date, publisher: doc.publication || doc.publisher,
-        url: `https://auspoltracker.com/${pdf}`, label: "Self-hosted PDF (Trove scan)",
-      });
     }
   }
   for (const table of read("data/newspapers-group-tables.json").leaderTables || []) {
@@ -159,7 +150,7 @@ export function leadershipCandidates(source) {
       for (const p of rows.filter((p) => p[field] === values[a] - values[b] && p.date?.startsWith(month) && firmKey(p.firm) === firmKey(table.pollster))) {
         addCandidates(map, `${p.firm}|${p.date}|${role}`, {
           published: table.published, publisher: table.paper,
-          url: `https://auspoltracker.com/data/${table.pdf}`,
+          url: articleLink(`data/${table.pdf}`),
         });
       }
     }
@@ -170,12 +161,12 @@ export function leadershipCandidates(source) {
 function demographicCandidates(source) {
   const tables = read("data/newspapers-group-tables.json").tables || [], map = new Map();
   for (const src of terms(source)) for (const sets of Object.values(src.demographics?.sets || {})) for (const series of Object.values(sets)) for (const dot of series.dots || []) {
-    const info = dot[15] || {}, filename = info.source?.split("?")[0].split("/").pop();
-    if (info.id == null || !filename) continue;
-    for (const table of tables.filter((t) => t.pdf === filename && firmKey(t.pollster) === firmKey(dot[2]))) {
+    const info = dot[15] || {};
+    if (info.id == null || !info.source) continue;
+    for (const table of tables.filter((t) => t.pdf && articleLink(t.pdf) === info.source && firmKey(t.pollster) === firmKey(dot[2]))) {
       addCandidates(map, `${src.year}|${dot[2]}|${dot[0]}`, {
         published: table.published, publisher: table.paper,
-        url: info.source || `https://auspoltracker.com/data/${table.pdf}`,
+        url: info.source,
       });
     }
   }

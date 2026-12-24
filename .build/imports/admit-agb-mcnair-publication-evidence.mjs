@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink, articlePath, publicCopy } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -8,7 +9,6 @@ import path from "node:path";
 const ROOT = process.cwd();
 const APPLY = process.argv.includes("--apply");
 const FIRM = "AGB McNair";
-const NEWSBANK = "data/historical-polls/newsbank";
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const readable = value => String(value || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&quot;|``/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const sha = file => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -45,7 +45,7 @@ function publicationDate(value) {
   return `${match[3]}-${String(MONTHS.indexOf(match[1].toLowerCase()) + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
 }
 function newsBankSource(relative, date, { privateDocument = false } = {}) {
-  const pdf = privateDocument ? relative : `${NEWSBANK}/sydney-morning-herald/${relative}`;
+  const pdf = privateDocument ? relative : articlePath(`sydney-morning-herald/${relative}`);
   const receiptPath = pdf.replace(/\.pdf$/, ".receipt.json");
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptPath), "utf8"));
   assert(["newsbank-text-rendition", "newsbank-original-pdf"].includes(receipt.kind));
@@ -110,7 +110,7 @@ function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
   return sentence;
 }
 function newspaperSource(table, row) {
-  const pdf = `data/${table.pdf}`;
+  const pdf = path.posix.join("data", table.pdf);
   assert(table.newspapersId, `${table.id}: actual provider identifier required`);
   assert(fs.existsSync(path.join(ROOT, pdf)));
   const span = table.fieldwork.match(new RegExp(`^(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s+(${MONTHS.join("|")})\\s+(\\d{4})$`, "i"));
@@ -144,7 +144,7 @@ const TROVE_RECORDS = [
   { id: "127199003", date: "1993-02-27", published: "1993-03-02", sample: null, anchor: "The Bulletin's AGB-McNair poll shows Labor" },
 ];
 function troveSource(record) {
-  const pdf = `data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_${record.published}_doc-${record.id}.pdf`;
+  const pdf = articlePath(`AGB-McNair_CanberraTimes_${record.published}_doc-${record.id}.pdf`);
   const receiptPath = pdf.replace(/\.pdf$/, ".receipt.json");
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptPath), "utf8"));
   assert.equal(receipt.kind, "trove-text-rendition");
@@ -204,7 +204,7 @@ export function admitMcnair() {
     const links = new Map();
     const add = (url, label) => { if (url) links.set(url, { label, url, publisher: doc.publisher }); };
     add(doc.sourceUrl, doc.mode === "newsbank" ? "NewsBank record" : doc.mode === "trove" ? "Trove article" : "Newspapers.com page");
-    if (doc.pdf) add(`https://auspoltracker.com/${doc.pdf}`, "Self-hosted article PDF");
+    if (doc.pdf) add(publicCopy(doc.pdf), "Self-hosted article PDF");
     rows[0].sources = [...(rows[0].sources || []).filter(source => !/newsBank record|Self-hosted article PDF/.test(source.label))];
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
@@ -223,7 +223,7 @@ export function admitMcnair() {
     if (doc.sample) factEntry("sample", doc.sample);
     if (doc.method) factEntry("mode", doc.method);
     if (!fact("client")) factEntry("client", doc.publisher);
-    if (!doc.privateDocument && !fact("method_url")) factEntry("method_url", `https://auspoltracker.com/${doc.pdf}`);
+    if (!doc.privateDocument && !fact("method_url")) factEntry("method_url", articleLink(doc.pdf));
     ledger.candidates.push({
       cycle, date, firm: FIRM,
       source: { articleId: doc.id, provider: doc.mode === "newsbank" ? "newsbank" : doc.mode === "trove" ? "trove" : "newspapers.com", privateDocument: doc.privateDocument || false, kind: doc.kind || (doc.mode === "trove" ? "trove-text-rendition" : "newspapers-image-scan"), title: doc.title, publisher: doc.publisher, receipt: doc.receipt, pdf: doc.pdf, sourceUrl: doc.sourceUrl, newsBankUrl: doc.mode === "newsbank" ? doc.sourceUrl : null, pdfLabel: doc.pdf ? "Self-hosted article PDF" : null },

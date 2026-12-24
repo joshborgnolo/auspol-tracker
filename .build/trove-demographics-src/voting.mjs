@@ -1,8 +1,8 @@
 export const q = (troveId, quote, ...covers) => ({ troveId, quote, covers });
 const report = (id) => ({
   troveId: id,
-  pdf: `historical-polls/reports/trove-demographics-${id}.pdf`,
-  html: `historical-polls/reports/trove-demographics-${id}.html`,
+  pdf: `../.build/poll-articles/Trove articles/trove-demographics-${id}.pdf`,
+  html: `../.build/poll-articles/Trove articles/trove-demographics-${id}.html`,
 });
 const base = (id, pollster, paper, published, page, fieldwork, sample, question, extra = {}) => ({
   id,

@@ -110,7 +110,7 @@ for (const [id, dateStart, published, sample] of [
   assert.equal(wave.poll.dateStart, dateStart, `${id}: printed fieldwork start`);
   assert.equal(wave.poll.published, published, `${id}: earliest contemporaneous publication`);
   assert.equal(wave.poll.sample ?? null, sample, `${id}: sample stays null where the report prints none`);
-  assert.match(wave.poll.url, /newsbank|Newspoll_Federal_Archive/, `${id}: linked retained evidence`);
+  assert.match(wave.poll.url, /newsbank|\/poll-articles\/|Newspoll_Federal_Archive/, `${id}: linked retained evidence`);
 }
 for (const wave of actualManifest.waves) {
   const p = wave.poll, key = Number(p.sourceId.split(":")[1]);
@@ -156,7 +156,7 @@ const imageWave = waveAt("historical:1993:1992-01-05:Morgan");
 assert.equal(imageWave.evidence.primary, "trove-The-Canberra-Times-1992-01-15-118164139", "the wave retains its primary Trove article evidence");
 assert.deepEqual([imageWave.poll.date, imageWave.poll.dateStart, imageWave.poll.alp, imageWave.poll.lnp, imageWave.poll.dem, imageWave.poll.oth, imageWave.poll.sample ?? null], ["1992-01-05", "1992-01-03", 35, 49, 7, 9, null]);
 assert.equal(imageWave.raw?.und, undefined, "the illustrated table has no undecided value");
-assert.equal(hashOf("data/historical-polls/reports/trove-118164139-native.pdf"), "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3");
+assert.equal(hashOf(".build/poll-articles/Trove articles/trove-118164139-native.pdf"), "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3");
 // The Canberra Times' December 1985 "Gallup" report is McNair Anderson's December poll (the SMH of 27 Dec 1985 names
 // it), already its own row: held, never re-admitted, and the McNair Anderson row carries the two-weekend fieldwork.
 assert(!actualManifest.waves.some(w => w.poll.sourceId === "historical:1987:1985-12-15:Gallup"), "the December 1985 Gallup copy is not a wave");

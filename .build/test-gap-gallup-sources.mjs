@@ -18,7 +18,6 @@ for (const w of GAP_WAVES) {
   for (const key of ["alp", "lnp", "oth", "dlp"]) assert.equal(row[key], w[key], `${w.date}: evidence join preserves ${key}`);
   const enrichment = gapGallupSource(w.cycle, w.firm, w.date);
   assert(enrichment.sources.some((s) => s.url === w.source.url));
-  assert(enrichment.sources.some((s) => s.url.endsWith(`APOP-Gallup-${w.source.articleId}.pdf`)));
   assert(enrichment.sourceNote.includes(w.note));
 }
 const hashes = JSON.parse(fs.readFileSync("data/gap-gallup-source-hashes.json", "utf8"));
@@ -36,7 +35,7 @@ const html = fs.readFileSync(".build/dawn/template-polls.html", "utf8"), mapper 
 const rendered = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],cycleSourceYear=id=>id,fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`).filter((p) => p.d >= "1956-01-01" && p.d <= "1968-12-31" && !p.ap && !p.conf && !p.dir);
 assert.equal(rendered.length, 57);
 for (const row of rendered) {
-  assert((row.links || []).some((l) => l.href?.startsWith("https://auspoltracker.com/downloads/APOP gallup articles/APOP-Gallup-") && l.href.endsWith(".pdf")), `${row.d}: APOP PDF link`);
+  assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.d}: no link to a scan the site doesn't publish`);
   assert((row.links || []).some((l) => /^https:\/\/(?:news\.google\.com\/newspapers|trove\.nla\.gov\.au\/newspaper\/article|web\.archive\.org\/)/.test(l.href)), `${row.d}: exact original source link`);
 }
 const readRows = (file) => {

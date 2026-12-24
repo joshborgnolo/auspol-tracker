@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor closes the gap",
+  "published": "1999-03-16",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "MATP",
+  "wordCount": 154,
+  "docref": "news/0FC9F8CF63C58921",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8CF63C58921",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F8CF63C58921",
+  "retrievedAt": "2026-12-22T11:10:53.183Z",
+  "captureSha256": "e4a1eed00b73189f44e8b6bca49a916e055a38e32dbc4ead3a886972095bf836",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-03-16_page-2.pdf",
+  "pdfSha256": "e4a1eed00b73189f44e8b6bca49a916e055a38e32dbc4ead3a886972095bf836",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-03-16_page-2.txt",
+  "bodyTextSha256": "a785c653c9b1743d807ed857b4cfab5ec10e9909342f1fe309a0e6ca3004da9f",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

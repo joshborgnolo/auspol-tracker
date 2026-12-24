@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Labor voters want Beazley",
+  "published": "2002-11-05",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1",
+  "author": "Steve Lewis * Chief political reporter",
+  "wordCount": 436,
+  "docref": "news/0FC4BD714D3E0BBB",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD714D3E0BBB",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BD714D3E0BBB",
+  "retrievedAt": "2026-12-22T11:10:53.441Z",
+  "captureSha256": "9a427c581ef3dd6d45933b3af82d6b2b094e21dfa5b3ea8eb2dc20ab7c4b4167",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-11-05_page-1.pdf",
+  "pdfSha256": "9a427c581ef3dd6d45933b3af82d6b2b094e21dfa5b3ea8eb2dc20ab7c4b4167",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-11-05_page-1.txt",
+  "bodyTextSha256": "96b57c59169ae87d9915689e7e623b2e6d6ffbd3f6ab1c39b4d10ddfeb784702",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

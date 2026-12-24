@@ -3,6 +3,7 @@
    No network access. --apply is the only mode that writes data; the default
    verifies idempotently. The retained PDF, capture, receipt and docref are
    checked again at the point of use, not inferred from a path convention. */
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -67,7 +68,7 @@ function verifyRetained() {
       assert(doc.text.includes(quotation), `${id}/${quoteId}: exact full-article substring`);
       quotationCount++;
     }
-    retained[id] = { ...source, item, receipt, url: `https://auspoltracker.com/${item.pdf}`, text: doc.text };
+    retained[id] = { ...source, item, receipt, url: articleLink(item.pdf), text: doc.text };
   }
   for (const support of plan.supportingTexts || []) {
     const primary = fs.readFileSync(path.join(ROOT, support.file), "utf8");

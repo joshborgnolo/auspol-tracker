@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const applyArgs = process.argv.slice(2);
 const write = applyArgs.includes("--write");
 if (applyArgs.some(arg => arg === "--apply")) throw new Error("--apply is not used in this bounded raw integration; no cycle apply supported here");
-const cached = id => fs.readFileSync(path.join(ROOT, "data", "historical-polls", "reports", `trove-remaining-b-${id}.html`), "utf8");
+const cached = id => fs.readFileSync(path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-remaining-b-${id}.html`), "utf8");
 const url = id => `https://trove.nla.gov.au/newspaper/article/${id}`;
 const lookup = {
   "247304074": "Herald",

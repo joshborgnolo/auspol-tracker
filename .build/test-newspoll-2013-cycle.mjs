@@ -133,7 +133,7 @@ test("the built cycle pairs each hosted PDF with its original authenticated News
     const row = bundle["2010"].polls.find((p) => p.firm === receipt.firm && p.date === receipt.fieldworkEnd);
     assert(row, `${receipt.fieldworkEnd}: exact historical wave emits in the archive`);
     assert.equal(row.published, receipt.published);
-    assert(row.sources.some((s) => s.url === `https://auspoltracker.com/${receipt.pdf}`), `${receipt.fieldworkEnd}: public self-hosted PDF is attached`);
+    assert(fs.existsSync(path.join(ROOT, receipt.pdf)), `${receipt.fieldworkEnd}: the article's PDF is saved`);
     assert(row.sources.some((s) => s.url === receipt.newsBankUrl && s.publisher === "NewsBank"), `${receipt.fieldworkEnd}: exact NewsBank docref link retained independently`);
   }
 });

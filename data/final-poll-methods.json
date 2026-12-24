@@ -500,7 +500,7 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2010-08-21_page-1_text.pdf",
           "label": "Weekend Australian, 21 Aug 2010 (NewsBank text PDF; reports 2,500)"
         }
       ]
@@ -552,7 +552,7 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2007-11-24_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2007-11-24_page-1_text.pdf",
           "label": "Weekend Australian, 24 Nov 2007 (NewsBank text PDF)"
         }
       ]
@@ -604,7 +604,7 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2004-10-09_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2004-10-09_page-1_text.pdf",
           "label": "Weekend Australian, 9 Oct 2004 (NewsBank text PDF)"
         }
       ]
@@ -644,15 +644,15 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2001-11-10_page-1_text.pdf",
           "label": "Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf",
           "label": "Companion analysis, Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_2002-07-02_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_TheAustralian_2002-07-02_page-2.pdf",
           "label": "Newspoll table, 2 Jul 2002 (leaner wording; NewsBank text PDF)"
         }
       ]
@@ -684,11 +684,11 @@
           "label": "ACNielsen table, 1998"
         },
         {
-          "url": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
+          "url": "https://www.newspapers.com/image/122903596/",
           "label": "The Age, 3 Oct 1998"
         },
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1998-10-03_page-1.pdf",
           "label": "SMH, 3 Oct 1998 (VI corroboration; not a sample/mode source; NewsBank text PDF)"
         }
       ]
@@ -705,11 +705,11 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+          "url": "https://www.newspapers.com/image/122904843/",
           "label": "Age, 5 Oct 1998"
         },
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/ARS_Age_1998-10-01_page-12.pdf",
+          "url": "https://auspoltracker.com/poll-articles/ARS_Age_1998-10-01_page-12.pdf",
           "label": "Age, 1 Oct 1998 (narrative only; no new n or method; NewsBank text PDF)"
         }
       ]
@@ -727,11 +727,11 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
           "label": "The Australian, 3 Oct 1998 (NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Newspoll_Australian_1998-10-03_page-1.pdf",
           "label": "The Australian, 3 Oct 1998 (VI and leadership; TABLE AVAILABLE not extracted; NewsBank text PDF)"
         }
       ]
@@ -748,15 +748,15 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+          "url": "https://www.newspapers.com/image/122904843/",
           "label": "Age, 5 Oct 1998"
         },
         {
-          "url": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
           "label": "Courier-Mail, 1 Oct 1998 (28–29 Sep poll; NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
           "label": "Canberra Times, 2 Oct 1998 (NewsBank text PDF)"
         }
       ]
@@ -808,37 +808,37 @@
       "modeTier": "era",
       "sampling": null,
       "samplingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-28.pdf",
       "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting. The Age's 2 March front page separately reports a 1 March last-night poll of 1,525, Labor 49 / Coalition 51 on two-party, with primary figures ALP 41, Coalition 45, Democrats 8, Greens 2 and Independents/Others 3. Its sample and figures are recorded as a separate last-night reading, not transferred to the four-night aggregate.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+          "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-28.pdf",
           "label": "Herald, 1 Mar 1996"
         },
         {
-          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
+          "url": "https://www.newspapers.com/image/120370076/",
           "label": "Herald, 2 Mar 1996"
         },
         {
-          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-04_page-49.pdf",
+          "url": "https://www.newspapers.com/image/120370532/",
           "label": "Herald, 4 Mar 1996"
         },
         {
-          "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1996-03-01_page-65.pdf",
+          "url": "https://www.newspapers.com/image/122863172/",
           "label": "Age, 1 Mar 1996"
         },
         {
-          "url": "https://auspoltracker.com/data/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
           "label": "The Age, 2 Mar 1996 (last-night wave; NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf",
           "label": "SMH Pollwatch, 4 Mar 1996 (rounded 3,000 multi-night total; NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf",
+          "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-27.pdf",
           "label": "SMH, 1 Mar 1996 page 27 (aggregate polling description; NewsBank text PDF)"
         }
       ]
@@ -856,7 +856,7 @@
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf",
           "label": "SMH Pollwatch, 4 Mar 1996 (4,000 multi-night total; NewsBank text PDF)"
         }
       ]
@@ -877,18 +877,18 @@
       "firm": "AGB McNair",
       "mode": "Telephone",
       "modeTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
       "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only. The same-day SMH analysis identifies the Nine Network AGB poll as Coalition 50.5% to Labor 49.5% and its companion commentary reports about 7% undecided. Neither source establishes a numerical allocation rule or selection design for the primary figures.",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
           "label": "The Age, 13 Mar 1993"
         },
         {
-          "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
           "label": "Herald, 13 Mar 1993"
         },
         {
@@ -896,7 +896,7 @@
           "label": "Goot, Table 2"
         },
         {
-          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "url": "https://www.newspapers.com/image/120515604/",
           "label": "The Age, 13 Mar 1993 (p16)"
         }
       ]
@@ -908,13 +908,13 @@
       "modeTier": "stated",
       "sampling": "Random sample",
       "samplingTier": "era",
-      "methodUrl": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+      "methodUrl": "https://www.newspapers.com/image/120054982/",
       "evidence": "The 2019 inquiry identifies 1993-final Newspoll as CATI, landline only. A 27 March 1993 report describes telephone interviews with random subjects, supporting only an era design label for the final wave.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+          "url": "https://www.newspapers.com/image/120054982/",
           "label": "Herald, 15 Mar 1993"
         },
         {
@@ -939,11 +939,11 @@
           "label": "Morgan, 1993"
         },
         {
-          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "url": "https://www.newspapers.com/image/120515604/",
           "label": "The Age, 13 Mar 1993"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
           "label": "The Age, 13 Mar 1993 (final-wave dates; NewsBank text PDF)"
         }
       ]
@@ -953,26 +953,26 @@
       "firm": "Saulwick",
       "mode": "Telephone",
       "modeTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
       "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening. The same-day Age front page gives the primary split as Labor 46, Coalition 44 and says 12% were initially undecided, then 6% couldn't say after being pressed for a lean, with that residue distributed in proportion to stated party support. That 46/44 primary split matches the SMH table, but the 6% residual differs from Muller's about 8%. Both accounts are retained without altering n=1,000 or merging the different undecided accounts.",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
           "label": "Herald, 13 Mar 1993"
         },
         {
-          "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+          "url": "https://www.newspapers.com/image/120054982/",
           "label": "Herald, 15 Mar 1993"
         },
         {
-          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "url": "https://www.newspapers.com/image/120515604/",
           "label": "The Age, 13 Mar 1993 (p16)"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
           "label": "The Age, 13 Mar 1993 (front page; NewsBank text PDF)"
         }
       ]
@@ -1032,7 +1032,7 @@
       "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5. The 24 March SMH report has Coalition 42, Labor 39.5, Democrats 13.5 and Others 5, after 21–22 March telephone fieldwork, differing on both date and figures. Those contemporary variants are retained, not harmonised or used as the retrospective row's exact-wave mode. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf",
           "label": "SMH, 24 Mar 1990 (21–22 Mar Morgan report; NewsBank text PDF)"
         },
         {
@@ -1060,16 +1060,16 @@
       "modeTier": "stated",
       "sampling": null,
       "weighting": null,
-      "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf",
       "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The contemporaneous SMH article describes this same final wave as a 'national telephone poll of 2,000 voters', establishing its exact sample and telephone mode. Its selection design, weighting and undecided treatment remain unstated, and the printed 99 is not completed with an invented point. The separate 26 February wave's n=1,000 and 6% undecided are not transferred.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf",
           "label": "SMH, 24 Mar 1990 (NewsBank text PDF)"
         },
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1990-03-24_page-1.pdf",
-          "label": "SMH, 24 Mar 1990, p1 (newspapers.com scan hosted here)"
+          "url": "https://www.newspapers.com/image/126015142/",
+          "label": "SMH, 24 Mar 1990, p1"
         },
         {
           "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
@@ -1089,11 +1089,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
           "label": "Herald, 13 Jul 1987"
         }
       ]
@@ -1106,11 +1106,11 @@
       "sampling": null,
       "weighting": "Weighted",
       "weightingTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
           "label": "Herald, 13 Jul 1987"
         }
       ]
@@ -1123,19 +1123,19 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
           "label": "Herald, 13 Jul 1987"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
+          "url": "https://www.newspapers.com/image/121164285/",
           "label": "Herald, 11 Jul 1987"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
+          "url": "https://www.newspapers.com/image/121161986/",
           "label": "Herald, 10 Jul 1987"
         }
       ]
@@ -1148,11 +1148,11 @@
       "sampling": null,
       "weighting": "Weighted",
       "weightingTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
       "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1987-07-13_page-11.pdf",
           "label": "Herald, 13 Jul 1987"
         }
       ]
@@ -1165,11 +1165,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/CanberraTimes_1984-11-29_page-1_polls.pdf",
       "evidence": "The Canberra Times of 29 November 1984 (page 1) reports the Australian Public Opinion Polls vote figures but no interview mode, selection design, weighting or sample size.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+          "url": "https://auspoltracker.com/poll-articles/CanberraTimes_1984-11-29_page-1_polls.pdf",
           "label": "Canberra Times, 29 Nov 1984, p1 (Trove scan)"
         }
       ]
@@ -1194,11 +1194,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-28_page-3.pdf",
       "evidence": "The Age's 28 November 1984 Spectrum report states no interview mode, selection design, weighting or sample size.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-28_page-3.pdf",
           "label": "The Age, 28 Nov 1984, p3 (scan hosted here)"
         }
       ]
@@ -1211,11 +1211,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
       "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only. The Bulletin's 15 March post-election comparison instead prints ALP 51.5, L-NCP 42, Democrats 5 and Others 1.5 for ANOP on 27–28 February, while the Herald has 53.5, 40, 5.5 and 1. Those differing published figures are retained rather than averaged or silently reconciled.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
           "label": "Herald, 4 Mar 1983"
         },
         {
@@ -1232,11 +1232,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-05_page-1.pdf",
       "evidence": "The Herald's 5 March 1983 front page says the McNair APOP Gallup poll was taken on Thursday night and Friday 'on a fairly small sample by telephone'. It gives no sample size, selection design or weighting. The Bulletin's 15 March comparison prints the same figures (ALP 51, L-NCP 43, Democrats 5, others 1).",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-05_page-1.pdf",
           "label": "Herald, 5 Mar 1983"
         },
         {
@@ -1250,14 +1250,14 @@
       "firm": "Roy Morgan",
       "mode": "Telephone",
       "modeTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/RoyMorgan_SMH_1983-03-05_page-1.pdf",
       "evidence": "Telephone, Thursday night 3 March 1983 (SMH, 5 March, p1). The 1,288 voters were in Sydney, Melbourne, Brisbane and Perth only, and the result was adjusted to give a national voting intention figure. Morgan's retrospective appendix also labels this special poll '(tel)'; it should not inherit the ordinary face-to-face probability-cluster method. No selection design or weighting scheme is published.",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_SMH_1983-03-05_page-1.pdf",
           "label": "Herald, 5 Mar 1983"
         },
         {
@@ -1265,7 +1265,7 @@
           "label": "Bulletin, 15 Mar 1983"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1983-03-05_page-14.pdf",
+          "url": "https://www.newspapers.com/image/122129713/",
           "label": "The Age, 5 Mar 1983"
         }
       ]
@@ -1278,11 +1278,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
       "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum. Its 27 February party shares are ALP 49, L-NCP 39, Democrats 4 and Others 1, totalling 93 with 7% undecided. The Bulletin's 15 March post-election comparison separately identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. That differs in its reported date and figures from the Herald's 27 February table, whose sample is 2,000 with 7% undecided. The 2 March telephone description supplies period-only evidence of the mode, not an exact mode assignment or an undecided treatment for the selected 27 February wave. Its different figures are retained as a separate report, not used to transfer a sample or votes between waves.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
           "label": "Herald, 4 Mar 1983"
         },
         {
@@ -1299,16 +1299,16 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "methodUrl": "https://nla.gov.au/nla.news-page13920314",
       "evidence": "The Canberra Times of 18 October 1980 (page 18) and the Herald of 17 October (page 1) report the McNair Gallup vote figures but no interview mode, selection design, weighting, sample size or fieldwork dates. Goot (2021) says the 1980 polls were all face-to-face, some with telephone top-ups; that is not attributed to this poll.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+          "url": "https://nla.gov.au/nla.news-page13920314",
           "label": "Canberra Times, 18 Oct 1980, p18 (Trove scan)"
         },
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
-          "label": "Herald, 17 Oct 1980, p1 (scan hosted here)"
+          "url": "https://www.newspapers.com/image/123917296/",
+          "label": "Herald, 17 Oct 1980, p1"
         }
       ]
     },
@@ -1331,17 +1331,17 @@
       "modeTier": null,
       "sampling": "Stratified probability sample (archive); all six states and the ACT, excluding the Northern Territory",
       "samplingTier": "stated",
-      "methodUrl": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
       "evidence": "The original Age, 17 October 1980, labels this study AGE POLL; the University of Melbourne's 30th Age Poll record for September and October 1980 places it in Irving Saulwick's collection and describes stratified-probability household sampling. Page 1 publishes 49.6 ALP, 40.8 Liberal-NCP, 9.0 Democrats, 0.6 others and a 54.2/45.8 two-party estimate, conditional on redistributing don't-knows in line with other voters' preferences. Page 4 gives the 2,000-person sample and 11–12 October base fieldwork in all six states and the ACT, every electorate except the Northern Territory. A separate 229-person re-interview followed on Wednesday 15 October; 8% of that subgroup did not know how they would vote. Neither the full-wave don't-know share, interview mode, weighting nor the two-party allocation rule is given. The Canberra Times of 18 October attributes the same figures to the Sydney Morning Herald, which printed the Age Poll as Fairfax's own; it is the same sample, not a second wave. McNair Gallup's separate 49/43 and 53/47 is filed on its own.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
           "label": "The Age, 17 Oct 1980, p1 (Age Poll voting figures; Google News crop)"
         },
         {
-          "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
           "label": "The Age, 17 Oct 1980, p4 (n=2,000 and 11–12 Oct; Google News crop)"
         },
         {
@@ -1349,7 +1349,7 @@
           "label": "Melbourne Archives: September and October 1980 Age Poll"
         },
         {
-          "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+          "url": "https://nla.gov.au/nla.news-page13920314",
           "label": "Canberra Times, 18 Oct 1980 (roundup of the four polls; Trove scan)"
         }
       ]
@@ -1362,11 +1362,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "evidence": "The Age's 12 December 1977 round-up gives ANOP's fieldwork dates (1–2 December) but no interview mode, selection design or weighting.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
           "label": "Age, 12 Dec 1977"
         }
       ]
@@ -1379,11 +1379,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
       "evidence": "The Age's 12 December 1977 round-up says the Gallup Poll sampled the weekend before the election; it does not state the interview mode, selection design or weighting.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
           "label": "Age, 12 Dec 1977"
         }
       ]
@@ -1405,7 +1405,7 @@
           "label": "Morgan, 1985 review"
         },
         {
-          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "url": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
           "label": "The Age, 12 Dec 1977"
         }
       ]
@@ -1418,11 +1418,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Saulwick_TheAge_1977-12-09_page-1.pdf",
       "evidence": "The Age's 9 December 1977 report describes a weekend interview round and a Wednesday re-interview of 228 voters; it does not state the interview mode, selection design or weighting.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Saulwick_TheAge_1977-12-09_page-1.pdf",
           "label": "Age, 9 Dec 1977"
         }
       ]
@@ -1476,11 +1476,11 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+      "methodUrl": "https://trove.nla.gov.au/newspaper/article/250551352",
       "evidence": "The Papua New Guinea Post-Courier's 10 May 1974 ANOP report gives the Government 48 and the Liberal-Country Parties 45 for last weekend's survey (4–5 May). It states no interview mode, selection design, weighting or exact sample size.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+          "url": "https://trove.nla.gov.au/newspaper/article/250551352",
           "label": "Papua New Guinea Post-Courier, 10 May 1974 (Trove scan)"
         }
       ]
@@ -1528,13 +1528,13 @@
       "modeTier": "era",
       "sampling": null,
       "samplingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+      "methodUrl": "https://www.newspapers.com/image/121478257/",
       "evidence": "Morgan's 1985 review describes personal in-home interviews for the Gallup series. The Herald's 8 December 1961 report states the sample (1,700, all States) and the weekend of fieldwork but not the interview method or selection design.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+          "url": "https://www.newspapers.com/image/121478257/",
           "label": "Herald, 8 Dec 1961"
         }
       ]
@@ -1546,17 +1546,17 @@
       "modeTier": "era",
       "sampling": "Quota sample",
       "samplingTier": "era",
-      "methodUrl": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "methodUrl": "https://trove.nla.gov.au/newspaper/article/266354012",
       "evidence": "Morgan's historical review says all Gallup polls until 1964 used interviewer quota sampling. The exact 1955-12-09 report identifies this final national wave, states its 2160-person nationwide sample and describes the undecided allocation, but does not supply the full selection design or a separate weighting procedure.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+          "url": "https://trove.nla.gov.au/newspaper/article/266354012",
           "label": "Daily News (Perth, WA), 1955-12-09"
         },
         {
-          "url": "https://auspoltracker.com/data/early-gallup/Morgan_1975_method-review.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Morgan_1975_method-review.pdf",
           "label": "Morgan historical method review, 1975, p. 5"
         }
       ]
@@ -1616,17 +1616,17 @@
       "modeTier": "era",
       "sampling": "Quota sample",
       "samplingTier": "era",
-      "methodUrl": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "methodUrl": "https://trove.nla.gov.au/newspaper/article/48764264",
       "evidence": "Morgan's historical review says all Gallup polls until 1964 used interviewer quota sampling. The exact 1943-08-20 report identifies this final national wave but gives no stated sample size or full selection/weighting procedure.",
       "weighting": null,
       "weightingTier": null,
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+          "url": "https://trove.nla.gov.au/newspaper/article/48764264",
           "label": "Advertiser (Adelaide, SA), 1943-08-20"
         },
         {
-          "url": "https://auspoltracker.com/data/early-gallup/Morgan_1975_method-review.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Morgan_1975_method-review.pdf",
           "label": "Morgan historical method review, 1975, p. 5"
         }
       ]
@@ -1639,15 +1639,15 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-30_page-3.pdf",
       "evidence": "The Age's 30 November 1984 report says the final Age Poll was carried out by telephone on Wednesday and Thursday nights; it states no selection design, weighting or undecided treatment.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-30_page-3.pdf",
           "label": "The Age, 30 Nov 1984, p3 (scan hosted here)"
         },
         {
-          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-28_page-3.pdf",
           "label": "The Age, 28 Nov 1984, p3 (earlier Age Poll wave)"
         }
       ]
@@ -1660,15 +1660,15 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_Age_1975-12-10_page-1.pdf",
       "evidence": "The Age's 10 December 1975 report states no interview mode, selection design or weighting; the 3 December report says the sample was drawn from people of voting age in six States and the ACT, covering every electorate except the Northern Territory.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Polls_Age_1975-12-10_page-1.pdf",
           "label": "The Age, 10 Dec 1975, p1 (scan hosted here)"
         },
         {
-          "url": "https://auspoltracker.com/data/Polls_Age_1975-12-03_page-1.pdf",
+          "url": "https://www.newspapers.com/image/122370924/",
           "label": "The Age, 3 Dec 1975, p1 (preceding wave)"
         }
       ]

@@ -149,7 +149,7 @@ const questionEvidence = {
     question: "Dutton's plan to build nuclear reactors on seven current or former coal-fired power stations before 2050: approved or disapproved?",
     fieldwork: { start: "2024-06-24", end: "2024-06-28", published: "2024-06-30" },
     sample: 1260, mode: "online", client: "The Australian",
-    sourceReceipt: "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
+    sourceReceipt: ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
     url: sources["2024-06-28"].url,
     allVoters: { approve: 42, disapprove: 45, uncommitted: 13 },
     byGroup: {

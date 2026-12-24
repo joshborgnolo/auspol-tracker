@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Costello budget bucketed",
+  "published": "2002-05-21",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "Local",
+  "edition": "1",
+  "author": "Dennis Shanahan * Political editor",
+  "wordCount": 474,
+  "docref": "news/0FC4BC4967BF9362",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC4967BF9362",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BC4967BF9362",
+  "retrievedAt": "2026-12-22T11:10:53.423Z",
+  "captureSha256": "33caa767a615ac2875cc5501fc42643cbdf7c9af9dce399c1d4ac9da69ca249b",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-05-21_page-2.pdf",
+  "pdfSha256": "33caa767a615ac2875cc5501fc42643cbdf7c9af9dce399c1d4ac9da69ca249b",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2002-05-21_page-2.txt",
+  "bodyTextSha256": "ba3ddd0f91374093cd3a47d9ce43572b1d5ec6f0134a3b825f751f017e266bd5",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

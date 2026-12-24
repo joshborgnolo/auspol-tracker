@@ -12,7 +12,7 @@
       "oppNet": null,
       "pmPpm": 38,
       "oppPpm": 46,
-      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2015-04-13_page-1.receipt.json",
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-04-13_page-1.receipt.json",
       "detail": "Preferred PM Shorten 46 / Abbott 38; no uncommitted share inferred. Existing net approvals are preserved; n=1404 and 9–11 April telephone fieldwork are independently printed."
     },
     {
@@ -23,7 +23,7 @@
       "oppNet": null,
       "pmPpm": 44,
       "oppPpm": 39,
-      "receipt": "data/historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.receipt.json",
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2015-05-18_page-1.receipt.json",
       "detail": "Preferred PM Abbott 44 / Shorten 39; no uncommitted share inferred. Existing net approvals and n=1403 are preserved."
     },
     {
@@ -34,7 +34,7 @@
       "oppNet": -20,
       "pmPpm": 39,
       "oppPpm": 43,
-      "receipt": "data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.receipt.json",
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-07-06_page-6.receipt.json",
       "detail": "Preferred PM Shorten 43 / Abbott 39. Shorten approval 35 minus disapproval 55 = −20; Turnbull 36/59 and the existing PM net remain unchanged. No PPM uncommitted share inferred."
     },
     {
@@ -45,7 +45,7 @@
       "oppNet": null,
       "pmPpm": 41.5,
       "oppPpm": 58.5,
-      "receipt": "data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.receipt.json",
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_Age_2015-08-09_page-5.receipt.json",
       "detail": "Forced-choice preferred PM Shorten 58.5 / Abbott 41.5; net approval is not published and null components are preserved. n=2543 and Thursday fieldwork are supported but mode is not upgraded from the existing row."
     },
     {
@@ -56,7 +56,7 @@
       "oppNet": null,
       "pmPpm": 61.9,
       "oppPpm": 38.1,
-      "receipt": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.receipt.json",
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-09-16_page-none.receipt.json",
       "detail": "Forced-choice preferred PM Turnbull 61.9 / Shorten 38.1. Only the very-good/extreme-poor components are printed separately, so no net approval is inferred."
     },
     {
@@ -67,7 +67,7 @@
       "oppNet": null,
       "pmPpm": 51,
       "oppPpm": 20,
-      "receipt": "data/historical-polls/newsbank/advertiser/Galaxy_Advertiser_2015-09-18_page-8.receipt.json",
+      "receipt": ".build/poll-articles/Galaxy articles/Galaxy_Advertiser_2015-09-18_page-8.receipt.json",
       "detail": "Preferred PM Turnbull 51 / Shorten 20 / undecided 29. n=1224 using combined telephone and online interviews on 15–16 September. Existing primaries and VI are unchanged, and no approval net is inferred."
     },
     {
@@ -78,7 +78,7 @@
       "oppNet": null,
       "pmPpm": 70,
       "oppPpm": 24,
-      "receipt": "data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.receipt.json",
+      "receipt": ".build/poll-articles/Morgan Gallup articles/Morgan_Guardian_2015-09-15_page-none.receipt.json",
       "detail": "Snap SMS preferred-PM-only wave, n=1200: Turnbull 70 / Shorten 24 / undecided-no-response-other 6. No net approval and no VI wave is inferred."
     },
     {
@@ -89,7 +89,7 @@
       "oppNet": -43.6,
       "pmPpm": 80.8,
       "oppPpm": 19.2,
-      "receipt": "data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.receipt.json",
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_Age_2016-01-23_page-3.receipt.json",
       "detail": "Forced-choice preferred PM Turnbull 80.8 / Shorten 19.2. Turnbull 53.6/12.5 gives 41.1; Shorten 13.8 good/very good minus 57.4 poor/very poor = −43.6. Age corroborates the repository 12.5 PM component; Guardian's separate 14.8 report remains a discrepancy and no harmonisation is made."
     },
     {
@@ -100,7 +100,7 @@
       "oppNet": null,
       "pmPpm": 60,
       "oppPpm": 40,
-      "receipt": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.receipt.json",
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-03-22_page-none.receipt.json",
       "detail": "Preferred PM Turnbull 60 / Shorten 40 on the existing n=3274 ReachTEL wave. Nothing about approval or PPM remainder is inferred."
     },
     {
@@ -111,7 +111,7 @@
       "oppNet": null,
       "pmPpm": 54.9,
       "oppPpm": 45.1,
-      "receipt": "data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.receipt.json",
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-05-28_page-3.receipt.json",
       "detail": "Preferred PM Turnbull 54.9 / Shorten 45.1; n=2700, Thursday-night telephone fieldwork. Existing primary discrepancies are held separately and the raw 2PP basis is preserved."
     },
     {
@@ -122,7 +122,7 @@
       "oppNet": -19,
       "pmPpm": 61,
       "oppPpm": 22,
-      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2016-03-14_page-1.receipt.json",
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-03-14_page-1.receipt.json",
       "detail": "Preferred PM Turnbull 61 / Shorten 22. The article explicitly supplies the PM net +23 and Shorten 33/52 = −19. n=1402 and phone fieldwork 10–12 March remain independently sourced."
     },
     {
@@ -133,7 +133,7 @@
       "oppNet": null,
       "pmPpm": 48,
       "oppPpm": 34,
-      "receipt": "data/historical-polls/newsbank/australian-associated-press/Ipsos_AAP_2016-06-17_page-none.receipt.json",
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_AAP_2016-06-17_page-none.receipt.json",
       "detail": "Preferred PM Turnbull 48 / Shorten 34. No net approval is printed in the AAP body and nothing is inferred from another wave or repository version"
     },
     {
@@ -144,7 +144,7 @@
       "oppNet": null,
       "pmPpm": 51,
       "oppPpm": 47,
-      "receipt": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.receipt.json",
+      "receipt": ".build/poll-articles/Morgan Gallup articles/Morgan_AAP_2016-07-05_page-none.receipt.json",
       "detail": "Snap SMS preferred-PM-only wave, n=3587, Turnbull 51 / Shorten 47. The unprinted 2-point remainder remains null, not recoded. No approval or national VI is inferred."
     }
   ],
@@ -159,9 +159,9 @@
       "",
       "Ipsos",
       "existing national wave key",
-      "Preferred PM Shorten 46 / Abbott 38; no uncommitted share inferred. Existing net approvals are preserved; n=1404 and 9–11 April telephone fieldwork are independently printed.; All-voters PPM; Storm clouds gather again - Exclusive poll - Budget woes leave Abbott vulnerable, Sydney Morning Herald, The (Australia), April 13, 2015, NewsBank news/154A9FA2C2CDA6C0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2015-04-13_page-1.pdf",
+      "Preferred PM Shorten 46 / Abbott 38; no uncommitted share inferred. Existing net approvals are preserved; n=1404 and 9–11 April telephone fieldwork are independently printed.; All-voters PPM; Storm clouds gather again - Exclusive poll - Budget woes leave Abbott vulnerable, Sydney Morning Herald, The (Australia), April 13, 2015, NewsBank news/154A9FA2C2CDA6C0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F154A9FA2C2CDA6C0",
       "news/154A9FA2C2CDA6C0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2015-04-13_page-1.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F154A9FA2C2CDA6C0"
     ],
     [
       "2015-05-17",
@@ -172,9 +172,9 @@
       "",
       "Ipsos",
       "existing national wave key",
-      "Preferred PM Abbott 44 / Shorten 39; no uncommitted share inferred. Existing net approvals and n=1403 are preserved.; All-voters PPM; Budget's sugar hit lifts Coalition back to 50:50, Australian Financial Review, The (Australia), May 18, 2015, NewsBank news/18B128FAC6F28C98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf",
+      "Preferred PM Abbott 44 / Shorten 39; no uncommitted share inferred. Existing net approvals and n=1403 are preserved.; All-voters PPM; Budget's sugar hit lifts Coalition back to 50:50, Australian Financial Review, The (Australia), May 18, 2015, NewsBank news/18B128FAC6F28C98; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B128FAC6F28C98",
       "news/18B128FAC6F28C98",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B128FAC6F28C98"
     ],
     [
       "2015-07-03",
@@ -185,9 +185,9 @@
       "",
       "Ipsos",
       "existing national wave key",
-      "Preferred PM Shorten 43 / Abbott 39. Shorten approval 35 minus disapproval 55 = −20; Turnbull 36/59 and the existing PM net remain unchanged. No PPM uncommitted share inferred.; All-voters PPM; Leaders suffer hit in popularity - Federal politics - Labor retains lead, Age, The (Melbourne, Australia), July 6, 2015, NewsBank news/15664D1F0FB8A0B0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.pdf",
+      "Preferred PM Shorten 43 / Abbott 39. Shorten approval 35 minus disapproval 55 = −20; Turnbull 36/59 and the existing PM net remain unchanged. No PPM uncommitted share inferred.; All-voters PPM; Leaders suffer hit in popularity - Federal politics - Labor retains lead, Age, The (Melbourne, Australia), July 6, 2015, NewsBank news/15664D1F0FB8A0B0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15664D1F0FB8A0B0",
       "news/15664D1F0FB8A0B0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15664D1F0FB8A0B0"
     ],
     [
       "2015-08-06",
@@ -198,9 +198,9 @@
       "",
       "ReachTEL",
       "existing national VI wave key",
-      "Forced-choice preferred PM Shorten 58.5 / Abbott 41.5; net approval is not published and null components are preserved. n=2543 and Thursday fieldwork are supported but mode is not upgraded from the existing row.; All-voters PPM; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Forced-choice preferred PM Shorten 58.5 / Abbott 41.5; net approval is not published and null components are preserved. n=2543 and Thursday fieldwork are supported but mode is not upgraded from the existing row.; All-voters PPM; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-09-15",
@@ -211,9 +211,9 @@
       "",
       "ReachTEL",
       "existing national VI wave key",
-      "Forced-choice preferred PM Turnbull 61.9 / Shorten 38.1. Only the very-good/extreme-poor components are printed separately, so no net approval is inferred.; All-voters PPM; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf",
+      "Forced-choice preferred PM Turnbull 61.9 / Shorten 38.1. Only the very-good/extreme-poor components are printed separately, so no net approval is inferred.; All-voters PPM; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38",
       "news/1828DAFD5DCBBB38",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38"
     ],
     [
       "2015-09-16",
@@ -224,9 +224,9 @@
       29,
       "Galaxy",
       "printed 15–16 September fieldwork",
-      "Preferred PM Turnbull 51 / Shorten 20 / undecided 29. n=1224 using combined telephone and online interviews on 15–16 September. Existing primaries and VI are unchanged, and no approval net is inferred.; All-voters PPM; Turnbull delivers instant Libs lift, Advertiser, The (Adelaide, Australia), September 18, 2015, NewsBank news/157EC0E29B33CE60; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/advertiser/Galaxy_Advertiser_2015-09-18_page-8.pdf",
+      "Preferred PM Turnbull 51 / Shorten 20 / undecided 29. n=1224 using combined telephone and online interviews on 15–16 September. Existing primaries and VI are unchanged, and no approval net is inferred.; All-voters PPM; Turnbull delivers instant Libs lift, Advertiser, The (Adelaide, Australia), September 18, 2015, NewsBank news/157EC0E29B33CE60; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157EC0E29B33CE60",
       "news/157EC0E29B33CE60",
-      "https://auspoltracker.com/data/historical-polls/newsbank/advertiser/Galaxy_Advertiser_2015-09-18_page-8.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157EC0E29B33CE60"
     ],
     [
       "2015-09-15",
@@ -237,9 +237,9 @@
       6,
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Snap SMS preferred-PM-only wave, n=1200: Turnbull 70 / Shorten 24 / undecided-no-response-other 6. No net approval and no VI wave is inferred.; All-voters PPM; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf",
+      "Snap SMS preferred-PM-only wave, n=1200: Turnbull 70 / Shorten 24 / undecided-no-response-other 6. No net approval and no VI wave is inferred.; All-voters PPM; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370",
       "news/190E1D5B53015370",
-      "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370"
     ],
     [
       "2015-09-15",
@@ -250,9 +250,9 @@
       "",
       "Morgan",
       "subgroup: Labor supporters",
-      "Subgroup only: Labor supporters Turnbull 50 / Shorten 44; subgroup n is not printed and the national 6% remainder is not allocated to this cohort; PPM by subgroup — Labor supporters; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf",
+      "Subgroup only: Labor supporters Turnbull 50 / Shorten 44; subgroup n is not printed and the national 6% remainder is not allocated to this cohort; PPM by subgroup — Labor supporters; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370",
       "news/190E1D5B53015370",
-      "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370"
     ],
     [
       "2015-09-15",
@@ -263,9 +263,9 @@
       "",
       "Morgan",
       "subgroup: Western Australia respondents",
-      "Subgroup only: Western Australia Turnbull 76 / Shorten 20; subgroup n is not printed and the national 6% remainder is not allocated to this cohort; PPM by subgroup — Western Australia respondents; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf",
+      "Subgroup only: Western Australia Turnbull 76 / Shorten 20; subgroup n is not printed and the national 6% remainder is not allocated to this cohort; PPM by subgroup — Western Australia respondents; Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister, Guardian Australia, The (Australia), September 15, 2015, NewsBank news/190E1D5B53015370; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370",
       "news/190E1D5B53015370",
-      "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370"
     ],
     [
       "2016-01-21",
@@ -276,9 +276,9 @@
       "",
       "ReachTEL",
       "printed January 21 fieldwork",
-      "Forced-choice preferred PM Turnbull 80.8 / Shorten 19.2. Turnbull 53.6/12.5 gives 41.1; Shorten 13.8 good/very good minus 57.4 poor/very poor = −43.6. Age corroborates the repository 12.5 PM component; Guardian's separate 14.8 report remains a discrepancy and no harmonisation is made.; All-voters PPM; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf",
+      "Forced-choice preferred PM Turnbull 80.8 / Shorten 19.2. Turnbull 53.6/12.5 gives 41.1; Shorten 13.8 good/very good minus 57.4 poor/very poor = −43.6. Age corroborates the repository 12.5 PM component; Guardian's separate 14.8 report remains a discrepancy and no harmonisation is made.; All-voters PPM; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0",
       "news/15A8CDFDA3CC3EE0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0"
     ],
     [
       "2016-03-21",
@@ -289,9 +289,9 @@
       "",
       "ReachTEL",
       "printed March 21 fieldwork",
-      "Preferred PM Turnbull 60 / Shorten 40 on the existing n=3274 ReachTEL wave. Nothing about approval or PPM remainder is inferred.; All-voters PPM; FED:Turnbull's standing takes a hit in poll, Australian Associated Press (Australia), March 22, 2016, NewsBank news/182885D51EA060B8; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.pdf",
+      "Preferred PM Turnbull 60 / Shorten 40 on the existing n=3274 ReachTEL wave. Nothing about approval or PPM remainder is inferred.; All-voters PPM; FED:Turnbull's standing takes a hit in poll, Australian Associated Press (Australia), March 22, 2016, NewsBank news/182885D51EA060B8; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182885D51EA060B8",
       "news/182885D51EA060B8",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182885D51EA060B8"
     ],
     [
       "2016-05-26",
@@ -302,9 +302,9 @@
       "",
       "ReachTEL",
       "existing national VI wave key",
-      "Preferred PM Turnbull 54.9 / Shorten 45.1; n=2700, Thursday-night telephone fieldwork. Existing primary discrepancies are held separately and the raw 2PP basis is preserved.; All-voters PPM; Labor overtakes Liberals in latest poll, West Australian (Perth, Australia), May 28, 2016, NewsBank news/191E39AB6F608658; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.pdf",
+      "Preferred PM Turnbull 54.9 / Shorten 45.1; n=2700, Thursday-night telephone fieldwork. Existing primary discrepancies are held separately and the raw 2PP basis is preserved.; All-voters PPM; Labor overtakes Liberals in latest poll, West Australian (Perth, Australia), May 28, 2016, NewsBank news/191E39AB6F608658; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F191E39AB6F608658",
       "news/191E39AB6F608658",
-      "https://auspoltracker.com/data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F191E39AB6F608658"
     ],
     [
       "2016-03-12",
@@ -315,9 +315,9 @@
       "",
       "Ipsos",
       "printed 10–12 March fieldwork",
-      "Preferred PM Turnbull 61 / Shorten 22. The article explicitly supplies the PM net +23 and Shorten 33/52 = −19. n=1402 and phone fieldwork 10–12 March remain independently sourced.; All-voters PPM; Labor's tax plans scare off voters - EXCLUSIVE POLL- Turnbull's popularity slides, Coalition steady, Sydney Morning Herald, The (Australia), March 14, 2016, NewsBank news/15B95E8327E44F90; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2016-03-14_page-1.pdf",
+      "Preferred PM Turnbull 61 / Shorten 22. The article explicitly supplies the PM net +23 and Shorten 33/52 = −19. n=1402 and phone fieldwork 10–12 March remain independently sourced.; All-voters PPM; Labor's tax plans scare off voters - EXCLUSIVE POLL- Turnbull's popularity slides, Coalition steady, Sydney Morning Herald, The (Australia), March 14, 2016, NewsBank news/15B95E8327E44F90; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15B95E8327E44F90",
       "news/15B95E8327E44F90",
-      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2016-03-14_page-1.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15B95E8327E44F90"
     ],
     [
       "2016-06-16",
@@ -328,9 +328,9 @@
       "",
       "Ipsos",
       "printed 14–16 June fieldwork",
-      "Preferred PM Turnbull 48 / Shorten 34. No net approval is printed in the AAP body and nothing is inferred from another wave or repository version; All-voters PPM; FED:Ipsos poll shows Labor in narrow lead, Australian Associated Press (Australia), June 17, 2016, NewsBank news/18288C79D5AE9538; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Ipsos_AAP_2016-06-17_page-none.pdf",
+      "Preferred PM Turnbull 48 / Shorten 34. No net approval is printed in the AAP body and nothing is inferred from another wave or repository version; All-voters PPM; FED:Ipsos poll shows Labor in narrow lead, Australian Associated Press (Australia), June 17, 2016, NewsBank news/18288C79D5AE9538; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C79D5AE9538",
       "news/18288C79D5AE9538",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Ipsos_AAP_2016-06-17_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C79D5AE9538"
     ],
     [
       "2016-07-05",
@@ -341,9 +341,9 @@
       "",
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Snap SMS preferred-PM-only wave, n=3587, Turnbull 51 / Shorten 47. The unprinted 2-point remainder remains null, not recoded. No approval or national VI is inferred.; All-voters PPM; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Snap SMS preferred-PM-only wave, n=3587, Turnbull 51 / Shorten 47. The unprinted 2-point remainder remains null, not recoded. No approval or national VI is inferred.; All-voters PPM; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ]
   ],
   "leaderRatingRows": 28,
@@ -360,9 +360,9 @@
       1402,
       "Ipsos",
       "printed Thursday–Saturday fieldwork / existing wave key",
-      "Shorten 35 approve, 55 disapprove, net −20, not a PPM share. The repository previously lacked the opponent pair while PM 36/59 was already stored; Printed leadership evidence; Leaders suffer hit in popularity - Federal politics - Labor retains lead, Age, The (Melbourne, Australia), July 6, 2015, NewsBank news/15664D1F0FB8A0B0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.pdf",
+      "Shorten 35 approve, 55 disapprove, net −20, not a PPM share. The repository previously lacked the opponent pair while PM 36/59 was already stored; Printed leadership evidence; Leaders suffer hit in popularity - Federal politics - Labor retains lead, Age, The (Melbourne, Australia), July 6, 2015, NewsBank news/15664D1F0FB8A0B0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15664D1F0FB8A0B0",
       "news/15664D1F0FB8A0B0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15664D1F0FB8A0B0"
     ],
     [
       "2015-08-06",
@@ -376,9 +376,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -392,9 +392,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -408,9 +408,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Labor leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -424,9 +424,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -440,9 +440,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -456,9 +456,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-08-06",
@@ -472,9 +472,9 @@
       2543,
       "ReachTEL",
       "printed Thursday fieldwork / existing wave key",
-      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+      "Preferred Liberal leader, not performance approval or a better-PM response; Printed leadership evidence; Abbott dives, Labor rises in polls, Sunday Age, The (Melbourne, Australia), August 9, 2015, NewsBank news/1571C4AC0044F840; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840",
       "news/1571C4AC0044F840",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840"
     ],
     [
       "2015-09-15",
@@ -488,9 +488,9 @@
       3278,
       "ReachTEL",
       "printed Wednesday-night fieldwork / existing wave key",
-      "Only the named extreme component is filed. It is not converted into combined approve/disapprove shares or a net rating; Printed leadership evidence; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf",
+      "Only the named extreme component is filed. It is not converted into combined approve/disapprove shares or a net rating; Printed leadership evidence; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38",
       "news/1828DAFD5DCBBB38",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38"
     ],
     [
       "2015-09-15",
@@ -504,9 +504,9 @@
       3278,
       "ReachTEL",
       "printed Wednesday-night fieldwork / existing wave key",
-      "Only the named extreme component is filed. It is not converted into combined approve/disapprove shares or a net rating; Printed leadership evidence; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf",
+      "Only the named extreme component is filed. It is not converted into combined approve/disapprove shares or a net rating; Printed leadership evidence; FED:Turnbull gives Liberals poll bounce, Australian Associated Press (Australia), September 16, 2015, NewsBank news/1828DAFD5DCBBB38; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38",
       "news/1828DAFD5DCBBB38",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38"
     ],
     [
       "2016-01-21",
@@ -520,9 +520,9 @@
       3116,
       "ReachTEL",
       "printed January 21 fieldwork",
-      "Good/very good 53.6, poor/very poor 12.5; satisfactory 33.8 is retained in the middle-category note, not recoded as undecided. The Guardian article's alternative 14.8% poor/very poor remains unresolved; this Age report and current repo agree on 12.5; Printed leadership evidence; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf",
+      "Good/very good 53.6, poor/very poor 12.5; satisfactory 33.8 is retained in the middle-category note, not recoded as undecided. The Guardian article's alternative 14.8% poor/very poor remains unresolved; this Age report and current repo agree on 12.5; Printed leadership evidence; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0",
       "news/15A8CDFDA3CC3EE0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0"
     ],
     [
       "2016-01-21",
@@ -536,9 +536,9 @@
       3116,
       "ReachTEL",
       "printed January 21 fieldwork",
-      "Shorten good/very good 13.8, poor/very poor 57.4; satisfied 28.8 is a middle category, not undecided; net = −43.6; Printed leadership evidence; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf",
+      "Shorten good/very good 13.8, poor/very poor 57.4; satisfied 28.8 is a middle category, not undecided; net = −43.6; Printed leadership evidence; Turnbull extends huge lead over Shorten in poll, Age, The (Melbourne, Australia), January 23, 2016, NewsBank news/15A8CDFDA3CC3EE0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0",
       "news/15A8CDFDA3CC3EE0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/age/ReachTEL_Age_2016-01-23_page-3.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15A8CDFDA3CC3EE0"
     ],
     [
       "2015-08-15",
@@ -552,9 +552,9 @@
       1402,
       "Ipsos",
       "existing wave key",
-      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -568,9 +568,9 @@
       1402,
       "Ipsos",
       "existing wave key",
-      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -584,9 +584,9 @@
       1402,
       "Ipsos",
       "existing wave key",
-      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -600,9 +600,9 @@
       1402,
       "Ipsos",
       "existing wave key",
-      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "All-voters Liberal-leadership choice; Morrison is 'about 5 per cent', not an exact-integer claim. The document's n=1402 conflicts with history n=1401, so history's numeric sample is left untouched; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -616,9 +616,9 @@
       "",
       "Ipsos",
       "existing wave key",
-      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -632,9 +632,9 @@
       "",
       "Ipsos",
       "existing wave key",
-      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -648,9 +648,9 @@
       "",
       "Ipsos",
       "existing wave key",
-      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2015-08-15",
@@ -664,9 +664,9 @@
       "",
       "Ipsos",
       "existing wave key",
-      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+      "Coalition-supporter Liberal-leadership choice; subgroup n is absent; Printed leadership evidence; Ipsos poll confirms Coalition losing support, Australian, The (Australia), August 17, 2015, NewsBank news/1574361BCD06EE30; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
       "news/1574361BCD06EE30",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30"
     ],
     [
       "2016-07-05",
@@ -680,9 +680,9 @@
       3587,
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Preferred Liberal leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Preferred Liberal leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -696,9 +696,9 @@
       3587,
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Preferred Liberal leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Preferred Liberal leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -712,9 +712,9 @@
       3587,
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Preferred Opposition leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Preferred Opposition leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -728,9 +728,9 @@
       3587,
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Preferred Opposition leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Preferred Opposition leader, not performance approval or PPM; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -744,9 +744,9 @@
       "",
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Coalition-supporter preferred Liberal leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Coalition-supporter preferred Liberal leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -760,9 +760,9 @@
       "",
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Coalition-supporter preferred Liberal leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Coalition-supporter preferred Liberal leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -776,9 +776,9 @@
       "",
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Labor-supporter preferred Opposition leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Labor-supporter preferred Opposition leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ],
     [
       "2016-07-05",
@@ -792,9 +792,9 @@
       "",
       "Morgan",
       "printed Tuesday snap SMS poll",
-      "Labor-supporter preferred Opposition leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+      "Labor-supporter preferred Opposition leader; subgroup n not printed; Printed leadership evidence; Turnbull still preferred PM says new poll, Australian Associated Press (Australia), July 5, 2016, NewsBank news/18288E6175A4F0D0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0",
       "news/18288E6175A4F0D0",
-      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf"
+      "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0"
     ]
   ],
   "rawApprovalRowsAdded": 2,
@@ -827,49 +827,49 @@
       "house": "Ipsos",
       "end": "2015-07-04",
       "published": "2015-07-06",
-      "receipt": "data/historical-polls/newsbank/age/Ipsos_Age_2015-07-06_page-6.receipt.json"
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-07-06_page-6.receipt.json"
     },
     {
       "house": "Essential",
       "end": "2016-04-24",
       "published": "2016-04-27",
-      "receipt": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-04-27_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Essential articles/Essential_Guardian_2016-04-27_page-none.receipt.json"
     },
     {
       "house": "Essential",
       "end": "2016-05-01",
       "published": "2016-05-03",
-      "receipt": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-05-03_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Essential articles/Essential_Guardian_2016-05-03_page-none.receipt.json"
     },
     {
       "house": "Essential",
       "end": "2016-06-30",
       "published": "2016-07-01",
-      "receipt": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-07-01_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Essential articles/Essential_Guardian_2016-07-01_page-none.receipt.json"
     },
     {
       "house": "Essential",
       "end": "2016-09-26",
       "published": "2016-09-27",
-      "receipt": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-09-27_page-none.receipt.json"
+      "receipt": ".build/poll-articles/Essential articles/Essential_Guardian_2016-09-27_page-none.receipt.json"
     },
     {
       "house": "ReachTEL",
       "end": "2016-03-21",
       "published": "2016-03-22",
-      "receipt": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.receipt.json"
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-03-22_page-none.receipt.json"
     },
     {
       "house": "ReachTEL",
       "end": "2016-05-26",
       "published": "2016-05-28",
-      "receipt": "data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.receipt.json"
+      "receipt": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-05-28_page-3.receipt.json"
     },
     {
       "house": "Ipsos",
       "end": "2016-03-12",
       "published": "2016-03-14",
-      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2016-03-14_page-1.receipt.json"
+      "receipt": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-03-14_page-1.receipt.json"
     }
   ],
   "partialDemographicRecords": [
@@ -879,9 +879,9 @@
       "paper": "Australian Financial Review",
       "published": "2015-05-18",
       "newsBankDocRef": "news/18B128FAC6F28C98",
-      "newsBankReceipt": "historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.receipt.json",
-      "pdf": "historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf",
-      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf",
+      "newsBankReceipt": "../.build/poll-articles/Ipsos articles/Ipsos_AFR_2015-05-18_page-1.receipt.json",
+      "pdf": "../.build/poll-articles/Ipsos articles/Ipsos_AFR_2015-05-18_page-1.pdf",
+      "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B128FAC6F28C98",
       "title": "Budget's sugar hit lifts Coalition back to 50:50",
       "page": 1,
       "fieldwork": "14–16 May 2015",
@@ -936,9 +936,9 @@
       "paper": "The Age",
       "published": "2015-10-20",
       "newsBankDocRef": "news/15894288EC601B80",
-      "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.receipt.json",
-      "pdf": "historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.pdf",
-      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.pdf",
+      "newsBankReceipt": "../.build/poll-articles/Ipsos articles/Ipsos_Age_2015-10-20_page-4.receipt.json",
+      "pdf": "../.build/poll-articles/Ipsos articles/Ipsos_Age_2015-10-20_page-4.pdf",
+      "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15894288EC601B80",
       "title": "Turnbull shows his pulling power with female voters",
       "page": 4,
       "fieldwork": "the October Fairfax-Ipsos wave, printed without exact dates in this article",
@@ -998,9 +998,9 @@
       "paper": "The Australian",
       "published": "2015-09-29",
       "newsBankDocRef": "news/158273FBF8910888",
-      "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.receipt.json",
-      "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
-      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
+      "newsBankReceipt": "../.build/poll-articles/Newspoll articles/Newspoll_Australian_2015-09-29_page-2.receipt.json",
+      "pdf": "../.build/poll-articles/Newspoll articles/Newspoll_Australian_2015-09-29_page-2.pdf",
+      "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F158273FBF8910888",
       "title": "Newspoll: where Abbott lost his way",
       "page": 2,
       "fieldwork": "July to mid-September 2015 (printed interval; exact start/end not inferred)",
@@ -1080,8 +1080,8 @@
     "sample": 8357,
     "officialSourcePreserved": "https://web.archive.org/web/20160615142942/http://resources.news.com.au:80/files/2016/05/29/1227886/752342-160530poll.pdf",
     "sampleEvidence": {
-      "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.receipt.json",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
+      "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2015-09-29_page-2.receipt.json",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F158273FBF8910888",
       "note": "Contemporary Australian analysis by Phillip Hudson, 29 Sep 2015: Newspoll surveys of 8357 voters from July to mid-September. The official pooled-primary PDF remains `source`; this publication-side analysis supports only the matching pooled period's sample and separate leader/2PP evidence."
     }
   },

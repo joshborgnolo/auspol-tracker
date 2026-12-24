@@ -4,6 +4,7 @@
  * Ordinary-cycle metadata, PPM, history-polls and sample-fact stores are
  * parent-owned and deliberately neither modified nor reset.
  */
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -67,7 +68,7 @@ function verifyRetained() {
       assert.equal(planned.title, doc.title, `${id}: plan title`);
     }
     retained[id] = { id, docref, item, receipt, title: doc.title, sourceName: doc.source,
-      printedDate: doc.date, url: `https://auspoltracker.com/${item.pdf}`,
+      printedDate: doc.date, url: articleLink(item.pdf),
       text: body(media.text(doc.bodyHtml)) };
   }
   assert.equal(Object.keys(retained).length, 9, "all nine retained sources verified");

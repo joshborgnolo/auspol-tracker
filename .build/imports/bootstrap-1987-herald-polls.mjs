@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The Herald's 13 July 1987 "What the last polls said" table (data/Polls_SMH_1987-07-13_page-11.pdf)
+/* The Herald's 13 July 1987 "What the last polls said" table (.build/poll-articles/Several pollsters/Polls_SMH_1987-07-13_page-11.pdf)
    lists the four houses' final waves for the 1987 election; only an earlier Morgan wave was on file. Adds
    Morgan's 8–9 July phone wave, Newspoll, Saulwick and McNair Anderson (Dem/Other is printed as one column, so it sits in oth). 2PP is the implied last-election-flows
    figure, as for every other pre-1990 row. */

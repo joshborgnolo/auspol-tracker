@@ -4,8 +4,8 @@ import { q } from "./voting.mjs";
 // This module deliberately does not replace or mutate the established lists.
 const source = (troveId, pollster, paper, published, page, fieldwork) => ({
   troveId,
-  pdf: `historical-polls/reports/trove-demographics-${troveId}.pdf`,
-  html: `historical-polls/reports/trove-demographics-${troveId}.html`,
+  pdf: `../.build/poll-articles/Trove articles/trove-demographics-${troveId}.pdf`,
+  html: `../.build/poll-articles/Trove articles/trove-demographics-${troveId}.html`,
   pollster,
   paper,
   published,

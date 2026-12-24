@@ -23,7 +23,7 @@ import { execFileSync } from "node:child_process";
 
 /* site documents only — archived third-party source pages name their own
    assets (their jquery, their fonts) and are not ours to satisfy */
-export const NOT_SITE = /^(?:\.build|\.matilda|\.claude|\.github|\.impeccable|\.pnpm|\.worktrees|node_modules|downloads\/APOP gallup articles)\//;
+export const NOT_SITE = /^(?:\.build|\.matilda|\.claude|\.github|\.impeccable|\.pnpm|\.worktrees|node_modules)\//;
 
 const ATTR_RE = /<(script|link|img|video|audio|source|use)\b[^>]*?(?:src|href)\s*=\s*(["'])([^"']+)\2/gi;
 const STYLE_RE = /<style[^>]*>([\s\S]*?)<\/style>/gi;

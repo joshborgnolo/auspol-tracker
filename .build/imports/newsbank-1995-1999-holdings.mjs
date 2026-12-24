@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import { articleFiles } from "../poll-articles.mjs";
 
-const NEWS = "data/historical-polls/newsbank";
 const receipts = {
-  qFeb: `${NEWS}/australian-associated-press/Quadrant_AAP_1996-02-29_page-none.pdf`,
-  qMar: `${NEWS}/australian-associated-press/Quadrant_AAP_1996-03-01_page-none.pdf`,
-  ageJan: `${NEWS}/age/AGB-McNair_Age_1996-01-29_page-1.pdf`,
-  morganAmbiguous: `${NEWS}/australian-associated-press/Morgan_AAP_1995-09-16_page-none.pdf`,
+  qFeb: articleFiles().get("Quadrant_AAP_1996-02-29_page-none.pdf"),
+  qMar: articleFiles().get("Quadrant_AAP_1996-03-01_page-none.pdf"),
+  ageJan: articleFiles().get("AGB-McNair_Age_1996-01-29_page-1.pdf"),
+  morganAmbiguous: articleFiles().get("Morgan_AAP_1995-09-16_page-none.pdf"),
 };
-for (const [name, receipt] of Object.entries(receipts)) assert(fs.existsSync(receipt), `${name}: retained held-evidence PDF is missing`);
+for (const [name, receipt] of Object.entries(receipts)) assert(receipt && fs.existsSync(receipt), `${name}: retained held-evidence PDF is missing`);
 export function newsBankExclusions() {
   return [
     {

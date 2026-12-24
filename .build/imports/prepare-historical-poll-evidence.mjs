@@ -2,6 +2,7 @@
 /* Capture public historical-poll evidence. This never writes cyclePolls.
  * Agent-researched dates and figures are only candidates until the separate
  * evidence verifier re-reads the captured source deterministically. */
+import { articleLink } from "../poll-articles.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -104,7 +105,7 @@ async function captureTrove(s) {
   const base = path.join(EVIDENCE_DIR, "reports", safe(s.id));
   const saved = await fetchTroveSource(s.articleId, base);
   const html = fs.readFileSync(saved.html, "utf8");
-  return { html: saved.html, pdf: saved.pdf, header: sourceHeader(html), articleUrl: s.externalUrl, url: `https://auspoltracker.com/${saved.pdf}` };
+  return { html: saved.html, pdf: saved.pdf, header: sourceHeader(html), articleUrl: s.externalUrl, url: articleLink(saved.pdf) };
 }
 
 async function bulletinIssue(section) {
@@ -193,7 +194,7 @@ async function captureBulletin(s) {
   const pdfPath = path.join(EVIDENCE_DIR, "bulletin", `${safe(s.id)}-poll-evidence.pdf`);
   if (!fs.existsSync(pdfPath)) writeAtomic(pdfPath, await textPdf(html));
   return { html: htmlPath, ocr, pdf: pdfPath, pdfKind: "nla-ocr-text-rendition", articleUrl: s.externalUrl,
-    url: `https://auspoltracker.com/${pdfPath}`, fullIssueUrl: `https://nla.gov.au/${issue}`,
+    url: articleLink(pdfPath), fullIssueUrl: `https://nla.gov.au/${issue}`,
     sourceCaptureScope: "bounded NLA poll quotations and national voting tables", unmatchedQuotes };
 }
 
@@ -209,7 +210,7 @@ async function captureInfogram(s) {
   const html = transcript(tables.map((t) => `<section><h2>${t.id}</h2>${t.data.map((sheet) => `<table caption="Captured table cells">${sheet.map((r) => `<tr>${r.map((c) => `<td>${esc(c ?? "")}</td>`).join("")}</tr>`).join("")}</table>`).join("")}</section>`).join(""), s, { note: "Sanitised rendition of the publisher's structured table cells. The original captured payload is the adjacent JSON document." });
   const htmlPath = path.join(EVIDENCE_DIR, "tables", "Newspoll_Federal_Archive.html");
   newText(htmlPath, html);
-  return { json: jsonPath, html: htmlPath, articleUrl: s.externalUrl, url: `https://auspoltracker.com/${jsonPath}`, projectId: doc.id };
+  return { json: jsonPath, html: htmlPath, articleUrl: s.externalUrl, url: articleLink(jsonPath), projectId: doc.id };
 }
 
 async function captureNewsbank(s) {
@@ -233,7 +234,7 @@ async function captureNewsbank(s) {
   const pdfText = execFileSync("pdftotext", ["-layout", receipt.pdf, "-"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
   if (!normaliseEvidence(pdfText.replace(/­/g, "").replace(/\s+/g, "")).includes(text)) throw new Error(`${s.id}: PDF text does not reproduce the complete article body`);
   return { html: receipt.html, pdf: receipt.pdf, receipt: s.receipt, pdfKind: receipt.kind,
-    articleUrl: s.externalUrl, url: `https://auspoltracker.com/${receipt.pdf}`, sourceCaptureScope: "NewsBank full-text article" };
+    articleUrl: s.externalUrl, url: articleLink(receipt.pdf), sourceCaptureScope: "NewsBank full-text article" };
 }
 
 async function capturePdf(s) {
@@ -246,7 +247,7 @@ async function capturePdf(s) {
   const html = transcript(`<h2>Printed report text</h2><p>${esc(text)}</p>`, s, { note: `Text extracted with pdftotext from the retained original PDF (${contentType}).` });
   const htmlPath = path.join(EVIDENCE_DIR, "reports", `${safe(s.id)}.html`);
   newText(htmlPath, html);
-  return { html: htmlPath, pdf, pdfKind: "original-pdf", articleUrl: s.externalUrl, url: `https://auspoltracker.com/${pdf}` };
+  return { html: htmlPath, pdf, pdfKind: "original-pdf", articleUrl: s.externalUrl, url: articleLink(pdf) };
 }
 
 async function captureWeb(s) {
@@ -258,7 +259,7 @@ async function captureWeb(s) {
   const html = transcript(`<h2>Readable public report</h2><p>${esc(text)}</p>`, s, { note: "Sanitised public text rendition, not a screenshot or facsimile." });
   const htmlPath = path.join(EVIDENCE_DIR, "web", `${safe(s.id)}.html`);
   newText(htmlPath, html);
-  return { html: htmlPath, articleUrl: s.externalUrl, url: `https://auspoltracker.com/${htmlPath}` };
+  return { html: htmlPath, articleUrl: s.externalUrl, url: articleLink(htmlPath) };
 }
 
 export async function captureSources({ only = null } = {}) {
@@ -274,7 +275,7 @@ export async function captureSources({ only = null } = {}) {
         ...record.nativeEvidence,
         header: sourceHeader(fs.readFileSync(record.nativeEvidence.html, "utf8")),
         articleUrl: record.externalUrl,
-        url: `https://auspoltracker.com/${record.nativeEvidence.pdf}`,
+        url: articleLink(record.nativeEvidence.pdf),
       } : null;
       captured[record.id] = { ...record, ...(native ?? await handlers[record.kind](record)) };
       if (captured[record.id].html) captured[record.id].htmlSha256 = sha256(fs.readFileSync(captured[record.id].html));

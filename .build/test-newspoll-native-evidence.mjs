@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { articleLink } from "./poll-articles.mjs";
 import {
   ROOT, collectSources, fieldworkCandidates, printedFigure, printedTwoParty, publication, sampleCandidates, weekendStartOfPoll,
 } from "./imports/newspoll-native-evidence.mjs";
@@ -57,7 +58,7 @@ assert.equal(proquestCitation.sourcePublication, "The Canberra Times");
 assert.equal(proquestCitation.docId, "1012309911");
 assert.equal(proquestCitation.published, "1998-11-21");
 assert.equal(proquestCitation.fields.published, "1998-11-21");
-assert.equal(proquestCitation.pdfPath, "data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
+assert.equal(proquestCitation.pdfPath, ".build/poll-articles/Newspoll articles/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
 assert.equal(proquestCitation.sha, "ca42908275f045694b4fe4309d926ef60352e66016a669d42f7a83277ae7d9a3");
 assert.equal(proquestCitation.existingReceipt.kind, "proquest-original-pdf");
 assert(proquestCitation.extracted.includes("Publication date:               Nov 21, 1998"));
@@ -157,8 +158,8 @@ assert.equal(october2004.sampleUnreported, true, "the source's affirmative no-sa
 assert.equal(october2004.sample, undefined, "the unreported marker never invents a sample");
 const emittedWithPdfs = ledger.candidates.map(candidate => {
   const row = emitted.find(row => row.date === candidate.date && row.firm === candidate.firm);
-  const pdfUrl = `https://auspoltracker.com/${candidate.source.receipt.replace(/\.receipt\.json$/, ".pdf")}`;
-  assert(row.sources?.some(source => source.url === pdfUrl), `${candidate.date}: the retained receipt's PDF reaches its matching wave`);
+  const address = articleLink(candidate.source.receipt.replace(/\.receipt\.json$/, ".pdf"));
+  assert(address && row.sources?.some(source => source.url === address), `${candidate.date}: the retained article's address reaches its matching wave`);
   return row;
 });
 assert.equal(emittedWithPdfs.length, 318, "all retained source PDFs, including both 15 November 1998 providers, reach the actual history payload");
@@ -170,10 +171,7 @@ for (const row of emittedWithPdfs) {
 }
 const emittedProquest = emitted.find(row => row.date === "1998-11-15");
 assert(emittedProquest.sources.some(source => source.label === "ProQuest record" && source.url.includes("1012309911")), "the original ProQuest record remains linked");
-const hostedProquest = emittedProquest.sources.find(source => source.label === "Self-hosted article PDF");
-assert.equal(hostedProquest?.url, "https://auspoltracker.com/data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.pdf");
 assert(emittedProquest.sources.some(source => source.label === "NewsBank record" && source.url.includes("infoweb-newsbank-com.ezproxy.sl.nsw.gov.au")), "the companion NewsBank record is linked beside ProQuest");
-assert.equal(emittedProquest.sources.filter(source => source.label === "Self-hosted article PDF" && source.url.includes("/newsbank/australian/")).length, 1, "the NewsBank self-hosted PDF links separately from ProQuest");
 assert.equal(new Set(emittedProquest.sources.map(source => source.url)).size, emittedProquest.sources.length);
 for (const date of unsupported) assert(!emitted.find(row => row.date === date)?.sources?.some(source => source.label === "Self-hosted article PDF"), `${date}: missing evidence is never given a placeholder PDF`);
 const manifest = json("data/newspoll-newsbank-1998-2010.json");

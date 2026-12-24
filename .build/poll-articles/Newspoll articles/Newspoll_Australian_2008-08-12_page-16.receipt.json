@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Nelson under pressure as rating hits rock bottom",
+  "published": "2008-08-12",
+  "source": "Australian, The (Australia)",
+  "page": "016",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan, Political editor",
+  "wordCount": 477,
+  "docref": "news/1228146BB2E407C8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1228146BB2E407C8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1228146BB2E407C8",
+  "retrievedAt": "2026-12-22T11:10:53.704Z",
+  "captureSha256": "cc87491a2efeb1fd7e24508d629467c72612859862bc720af1ba6d3457f81f16",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-08-12_page-16.pdf",
+  "pdfSha256": "cc87491a2efeb1fd7e24508d629467c72612859862bc720af1ba6d3457f81f16",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2008-08-12_page-16.txt",
+  "bodyTextSha256": "f9c54be4dbc4019ec7252192ecb5dc5cb539fedece60075f11f0eb615adbf16b",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

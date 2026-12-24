@@ -7,7 +7,7 @@
       "fieldwork": "27-28 Sep",
       "published": "1980-10-04",
       "seen": "Labor 54.6 on primaries and 57.4 on 2PP; no Coalition figure",
-      "source": "Canberra Times 4 Oct 1980, p1 (data/CanberraTimes_1980-10-04_page-1_polls.pdf)",
+      "source": "Canberra Times 4 Oct 1980, p1 (.build/poll-articles/Several pollsters/CanberraTimes_1980-10-04_page-1_polls.pdf)",
       "why": "no L-NP primary printed",
       "status": "filed 2026-12-10 from The Age 4 Oct 1980 p1 (27-28 Sep, 38.7/54.6/6.0/0.7, 57.4 2PP printed)"
     },
@@ -46,7 +46,7 @@
       "year": 1984,
       "house": "McNair/APOP (Melbourne Herald)",
       "seen": "table averages of seven 1984 waves",
-      "source": "Melbourne Herald 14 Nov 1984 table (not on newspapers.com; not yet found). The SMH 23 Nov 1984 p6 page (now hosted as data/Polls_SMH_1984-11-23_page-6.pdf) turned out to be the Saulwick Herald Survey, filed as two 1984 Saulwick waves, not the APOP table.",
+      "source": "Melbourne Herald 14 Nov 1984 table (not on newspapers.com; not yet found). The SMH 23 Nov 1984 p6 page (saved as .build/poll-articles/Several pollsters/Polls_SMH_1984-11-23_page-6.pdf) turned out to be the Saulwick Herald Survey, filed as two 1984 Saulwick waves, not the APOP table.",
       "why": "per-wave APOP figures unseen; only the Herald's own table would give them"
     },
     {
@@ -61,7 +61,7 @@
       "year": 1980,
       "house": "McNair Gallup",
       "seen": "the 17 Oct 1980 wave (filed) has the same 49/43 and 53-47 as the 10 Oct wave (filed, pooled 27-28 Sep and 4-5 Oct)",
-      "source": "SMH 17 Oct 1980 p1 (data/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
+      "source": "SMH 17 Oct 1980 p1 (.build/poll-articles/Several pollsters/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
       "why": "The SMH of 17 Oct (p1) calls the McNair Gallup and the ANOP marginal-seats polls 'two other check-back polls published today', i.e. a fresh re-interview, and both papers report it a week after the 10 Oct wave. The identical 49/43 and 53-47 are unexplained but not evidence of a republication. No fieldwork or sample is printed for the 17 Oct wave; the Sun News-Pictorial itself is not available.",
       "status": "closed 2026-12-10: kept as two separate waves"
     },
@@ -84,7 +84,7 @@
       "house": "Saulwick (Herald Survey)",
       "seen": "two waves filed from the SMH 23 Nov 1984 p6 table: 16-18 Nov (55/38/6/1, 58-42 printed, n=2,000) and 2-4 and 9-11 Nov (55/36/8/1)",
       "status": "filed 2026-12-10",
-      "source": "data/Polls_SMH_1984-11-23_page-6.pdf",
+      "source": "https://www.newspapers.com/image/122716764/",
       "why": "earlier 1984 Saulwick waves, if the Age/SMH ran them, remain unseen"
     },
     {

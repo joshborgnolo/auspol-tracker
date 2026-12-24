@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { GALLUP_EVIDENCE, GALLUP_DOWNLOAD_DIR, GALLUP_DOWNLOAD_IDS, earlyGallupTableSource, migrateGallupPdfUrl } from "./early-gallup-table-sources.mjs";
+import { GALLUP_EVIDENCE, GALLUP_DOWNLOAD_DIR, GALLUP_DOWNLOAD_IDS, earlyGallupTableSource } from "./early-gallup-table-sources.mjs";
 import { verifyEarlyGallupEvidence } from "./imports/verify-early-gallup-evidence.mjs";
 
 const verified = verifyEarlyGallupEvidence(GALLUP_EVIDENCE, { digest: true, evidencePrefix: `${GALLUP_DOWNLOAD_DIR}/` });
@@ -18,8 +18,8 @@ for (const w of GALLUP_EVIDENCE.waves) {
   for (const key of ["alp", "lnp", "oth"]) assert.equal(canonical[key], w[key], `${w.id}: evidence enrichment leaves ${key} unchanged`);
   const enriched = earlyGallupTableSource(w.cycle, w.firm, w.date);
   assert.equal(enriched.published, GALLUP_EVIDENCE.sources[w.source].published);
-  assert.deepEqual(enriched.sources.map((s) => s.url), [GALLUP_EVIDENCE.sources[w.source].articleUrl, GALLUP_EVIDENCE.sources[w.source].url,
-    ...(w.graph ? [`https://auspoltracker.com/${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${w.graph}-graph.png`] : []), ...(w.also || []).map((id) => `https://trove.nla.gov.au/newspaper/article/${id}`)]);
+  assert.deepEqual(enriched.sources.map((s) => s.url), [GALLUP_EVIDENCE.sources[w.source].articleUrl,
+    ...(w.graph ? [`https://auspoltracker.com/poll-articles/APOP-Gallup-${w.graph}-graph.png`] : []), ...(w.also || []).map((id) => `https://trove.nla.gov.au/newspaper/article/${id}`)]);
   if (w.graph) assert.equal(fs.readFileSync(`${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${w.graph}-graph.png`).subarray(1, 4).toString(), "PNG", `${w.id}: the graph its figures are printed on is on file`);
   assert(enriched.sourceNote.includes(`Evidence: ${GALLUP_EVIDENCE.sources[w.source].title}`));
   if (w.note) assert(enriched.sourceNote.startsWith(w.note), `${w.id}: source qualification reaches the rendered note`);
@@ -38,8 +38,6 @@ const proxy = GALLUP_EVIDENCE.waves.find((w) => w.relation === "leader-question"
 assert(proxy.note.startsWith("Not a direct voting question."), "July 1955 says it is read from a leadership question");
 assert.equal(Math.round(proxy.raw.lnp / (proxy.raw.alp + proxy.raw.lnp) * 99), proxy.lnp);
 assert.equal(Math.round(proxy.raw.alp / (proxy.raw.alp + proxy.raw.lnp) * 99), proxy.alp);
-assert(migrateGallupPdfUrl("https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf").endsWith("APOP-Gallup-46765952.pdf"));
-assert.equal(migrateGallupPdfUrl("https://example.com/elsewhere.pdf"), "https://example.com/elsewhere.pdf");
 
 const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
 const html = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
@@ -49,6 +47,6 @@ const gallupRows = rows.filter((p) => p.d >= "1943-01-01" && p.d <= "1955-12-31"
 assert.equal(gallupRows.length, 57);
 for (const row of gallupRows) {
   assert((row.links || []).some((l) => /^https:\/\/trove\.nla\.gov\.au\/newspaper\/article\/\d+$/.test(l.href)), `${row.k}: original Trove article link`);
-  assert((row.links || []).some((l) => /^https:\/\/auspoltracker\.com\/downloads\/APOP gallup articles\/APOP-Gallup-\d+\.pdf$/.test(l.href)), `${row.k}: self-hosted APOP PDF link`);
+  assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.k}: no link to a scan the site doesn't publish`);
 }
-console.log("PASS: all 57 Gallup rows, 1943–55, have original Trove and consolidated self-hosted-PDF links; 46 evidence enrichments verified");
+console.log("PASS: all 57 Gallup rows, 1943–55, link to their original Trove articles; 46 evidence enrichments verified");

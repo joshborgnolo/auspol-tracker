@@ -3,7 +3,8 @@ import { undPlace, undReadings, undFromReading, undecidedWaves, voteHistoryStamp
 import fs from "node:fs";
 import path from "node:path";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
-import { earlyGallupTableSource, migrateGallupPdfUrl } from "../early-gallup-table-sources.mjs";
+import { earlyGallupTableSource } from "../early-gallup-table-sources.mjs";
+import { publicCopy } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
@@ -193,7 +194,7 @@ const CYC_REPORT_LINKS = (() => {
           const retainer = p.source?.receipt && JSON.parse(fs.readFileSync(path.join(ROOT, p.source.receipt), "utf8"));
           const sourceId = `historical:${p.cycle}:${p.date}:${p.firm === "Spectrum Research" ? "Spectrum" : p.firm}`;
           const pdf = p.source?.pdf || retainer?.pdf;
-          if (!p.source?.privateDocument) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? `https://auspoltracker.com/${pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
+          if (!p.source?.privateDocument) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? publicCopy(pdf) : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
           const recordUrl = p.source?.sourceUrl || p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
           const recordLabel = p.source?.provider === "trove" ? "Trove article" : p.source?.provider === "newspapers.com" ? "Newspapers.com page" : "NewsBank record";
           if (recordUrl) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, recordUrl, recordLabel, p.source?.publisher);
@@ -211,16 +212,16 @@ const CYC_REPORT_LINKS = (() => {
           if (dates.has(p.date)) add(c.src, p.firm, p.date, "https://e.infogram.com/federal_newspoll_archive?src=embed", "Federal Newspoll Archive — Primary vote", "The Australian");
         }
         if (p.firm === "Quadrant" && p.date === "1998-10-01") {
-          add(c.src, p.firm, p.date, "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf", "The Courier-Mail, 1 October 1998 — Quadrant Research poll", "The Courier-Mail");
+          add(c.src, p.firm, p.date, "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf", "The Courier-Mail, 1 October 1998 — Quadrant Research poll", "The Courier-Mail");
         }
         if (p.firm === "Morgan" && p.date === "1998-10-01") {
-          add(c.src, p.firm, p.date, "https://auspoltracker.com/data/historical-polls/newsbank/australian/Morgan_Australian_1998-10-05_page-11.pdf", "The Australian, 5 October 1998 — Pollsters close to the mark", "The Australian");
+          add(c.src, p.firm, p.date, "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A898C6EFE45C", "The Australian, 5 October 1998 — Pollsters close to the mark", "The Australian");
         }
       }
     } catch {}
     try {
       for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, "data", "newspoll-newsbank-receipts.json"), "utf8")).waves || []) {
-        add(r.cycle, r.firm, r.fieldworkEnd, `https://auspoltracker.com/${r.pdf}`, r.pdfLabel, r.publisher);
+        add(r.cycle, r.firm, r.fieldworkEnd, publicCopy(r.pdf), r.pdfLabel, r.publisher);
         add(r.cycle, r.firm, r.fieldworkEnd, r.newsBankUrl, r.newsBankLabel, "NewsBank");
       }
     } catch {}
@@ -479,7 +480,6 @@ for (const c of CYC_META) {
         return alp == null ? {} : { imp_alp: r1(alp) };        // Coalition side is 100 − this
       })(),
     };
-    for (const key of ["url", "releaseUrl", "methodUrl"]) if (row[key]) row[key] = migrateGallupPdfUrl(row[key]);
     return row;
   });
   cycleSource[c.year] = {

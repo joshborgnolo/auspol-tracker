@@ -3,6 +3,7 @@
    No discovery, snippets or aggregate-membership gates. Every source capture is
    re-read through ../../.matilda/newsbank-lib.mjs article() at admission time.
    Only --apply writes data; --apply is idempotent and never rebuilds or commits. */
+import { articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -66,7 +67,7 @@ function verifySources() {
     assert.equal(doc.wordCount, supplemental ? prior.newsBankWordCount : prior.wordCount, `${key}: NewsBank word count`);
     assert.equal(doc.text.length, supplemental ? prior.articleTextLength : prior.textLength, `${key}: full-text length`);
     assert(doc.bodyHtml && doc.text.length > 900, `${key}: full retained article, not snippet`);
-    const receiptFile = `data/historical-polls/newsbank/${base}.receipt.json`;
+    const receiptFile = articlePath(`${base}.receipt.json`);
     const receipt = read(receiptFile);
     assert.equal(receipt.kind, "newsbank-text-rendition", `${key}: text rendition, not official pollster PDF`);
     assert.equal(receipt.docref, doc.docref, `${key}: receipt docref`);
@@ -518,7 +519,7 @@ export function runAdmission({ apply = applyFlag } = {}) {
     type: "bounded-2017-2018-newsbank-fulltext-admissions",
     generatedAt: new Date().toISOString(),
     applyRequested: apply,
-    revalidation: { library: "../../.matilda/newsbank-lib.mjs#article", originalSourcesVerified: Object.keys(SOURCE_FILES).length, directQuotationsVerified, receipts: Object.fromEntries(Object.entries(sources).map(([key, source]) => [key, { docref: source.receipt.docref, capture: source.articleId, captureSha256: source.captureSha256, receipt: source.receiptPath, pdf: `data/${source.pdf}`, html: `data/historical-polls/newsbank/${source.base}.html` }])) },
+    revalidation: { library: "../../.matilda/newsbank-lib.mjs#article", originalSourcesVerified: Object.keys(SOURCE_FILES).length, directQuotationsVerified, receipts: Object.fromEntries(Object.entries(sources).map(([key, source]) => [key, { docref: source.receipt.docref, capture: source.articleId, captureSha256: source.captureSha256, receipt: source.receiptPath, pdf: `data/${source.pdf}`, html: articlePath(`${source.base}.html`) }])) },
     cycleApprovalRows,
     preferredPmRecords: ppmRows,
     leaderRatingRecords: ratingsRows,

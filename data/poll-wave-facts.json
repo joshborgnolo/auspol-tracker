@@ -257,7 +257,7 @@
       "house": "ACNielsen",
       "end": "1999-12-05",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/Polls_SMH_1999-12-07_page-9.pdf"
+      "value": "https://www.newspapers.com/image/119734030/"
     },
     {
       "house": "ACNielsen",
@@ -281,7 +281,7 @@
       "house": "ACNielsen",
       "end": "2000-02-13",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/Polls_SMH_2000-02-15_page-2.pdf"
+      "value": "https://www.newspapers.com/image/829157059/"
     },
     {
       "house": "ACNielsen",
@@ -557,7 +557,7 @@
       "house": "AGB McNair",
       "end": "1990-02-17",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECCF807468C8"
     },
     {
       "house": "AGB McNair",
@@ -623,7 +623,7 @@
       "house": "AGB McNair",
       "end": "1992-05-06",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1992-05-20_doc-132380600.pdf"
+      "value": "https://trove.nla.gov.au/newspaper/article/132380600"
     },
     {
       "house": "AGB McNair",
@@ -671,7 +671,7 @@
       "house": "AGB McNair",
       "end": "1993-01-16",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-02-01_doc-126973231.pdf"
+      "value": "https://trove.nla.gov.au/newspaper/article/126973231"
     },
     {
       "house": "AGB McNair",
@@ -695,7 +695,7 @@
       "house": "AGB McNair",
       "end": "1993-02-27",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/trove/canberra-times/AGB-McNair_CanberraTimes_1993-03-02_doc-127199003.pdf"
+      "value": "https://trove.nla.gov.au/newspaper/article/127199003"
     },
     {
       "house": "AGB McNair",
@@ -845,7 +845,7 @@
       "house": "AGB McNair",
       "end": "1994-06-08",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Polls_SMH_1994-06-20_page-3.pdf"
     },
     {
       "house": "AGB McNair",
@@ -863,7 +863,7 @@
       "house": "AGB McNair",
       "end": "1995-03-11",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-03-16_page-4.pdf"
     },
     {
       "house": "AGB McNair",
@@ -899,7 +899,7 @@
       "house": "AGB McNair",
       "end": "1995-07-01",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-07-04_page-1.pdf"
     },
     {
       "house": "AGB McNair",
@@ -917,7 +917,7 @@
       "house": "AGB McNair",
       "end": "1995-07-29",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-08-01_page-4.pdf"
     },
     {
       "house": "AGB McNair",
@@ -953,7 +953,7 @@
       "house": "AGB McNair",
       "end": "1995-08-12",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-08-16_page-2.pdf"
     },
     {
       "house": "AGB McNair",
@@ -989,7 +989,7 @@
       "house": "AGB McNair",
       "end": "1995-09-09",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-09-12_page-2.pdf"
     },
     {
       "house": "AGB McNair",
@@ -1025,7 +1025,7 @@
       "house": "AGB McNair",
       "end": "1995-09-23",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-09-27_page-2.pdf"
     },
     {
       "house": "AGB McNair",
@@ -1061,7 +1061,7 @@
       "house": "AGB McNair",
       "end": "1995-11-18",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-11-21_page-2.pdf"
     },
     {
       "house": "AGB McNair",
@@ -1097,7 +1097,7 @@
       "house": "AGB McNair",
       "end": "1996-01-26",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-2.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-01-29_page-2.pdf"
     },
     {
       "house": "AGB McNair",
@@ -1133,7 +1133,7 @@
       "house": "AGB McNair",
       "end": "1996-02-02",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf"
+      "value": "https://www.newspapers.com/image/120906871/"
     },
     {
       "house": "AGB McNair",
@@ -1151,7 +1151,7 @@
       "house": "AGB McNair",
       "end": "1996-02-09",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf"
+      "value": "https://www.newspapers.com/image/120396440/"
     },
     {
       "house": "AGB McNair",
@@ -1169,7 +1169,7 @@
       "house": "AGB McNair",
       "end": "1996-02-29",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf"
+      "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-27.pdf"
     },
     {
       "house": "AGB McNair",
@@ -10187,7 +10187,7 @@
       "house": "Galaxy",
       "end": "2014-05-16",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Galaxy_Guardian_2014-05-18_page-none.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Galaxy_Guardian_2014-05-18_page-none.pdf"
     },
     {
       "house": "Galaxy",
@@ -10223,7 +10223,7 @@
       "house": "Ipsos",
       "end": "2014-11-01",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2014-11-03_page-1.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2014-11-03_page-1.pdf"
     },
     {
       "house": "Ipsos",
@@ -12419,7 +12419,7 @@
       "house": "Morgan",
       "end": "1990-02-11",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECCF807468C8"
     },
     {
       "house": "Morgan",
@@ -12941,7 +12941,7 @@
       "house": "Morgan",
       "end": "1992-12-23",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Morgan_SMH_1992-12-28_page-4.pdf"
     },
     {
       "house": "Morgan",
@@ -13235,7 +13235,7 @@
       "house": "Morgan",
       "end": "1994-08-07",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Morgan_SMH_1994-08-29_page-5.pdf"
     },
     {
       "house": "Morgan",
@@ -13451,7 +13451,7 @@
       "house": "Morgan",
       "end": "1995-09-16",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Morgan_AAP_1995-09-23_page-none.pdf"
     },
     {
       "house": "Morgan",
@@ -21617,7 +21617,7 @@
       "house": "Newspoll",
       "end": "1996-02-25",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_1996-02-26_page-none.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB79C6C04C4B0"
     },
     {
       "house": "Newspoll",
@@ -26153,7 +26153,7 @@
       "house": "Newspoll",
       "end": "2021-04-24",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18218856DAFE6298"
     },
     {
       "house": "Newspoll",
@@ -27281,7 +27281,7 @@
       "house": "Nielsen",
       "end": "2011-02-12",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0"
     },
     {
       "house": "Nielsen",
@@ -27383,7 +27383,7 @@
       "house": "Nielsen",
       "end": "2012-05-10",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140"
     },
     {
       "house": "Nielsen",
@@ -27425,7 +27425,7 @@
       "house": "Nielsen",
       "end": "2012-08-25",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Nielsen_SMH_2012-08-27_page-1.pdf"
     },
     {
       "house": "Nielsen",
@@ -27449,7 +27449,7 @@
       "house": "Nielsen",
       "end": "2012-10-20",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848"
     },
     {
       "house": "Nielsen",
@@ -27467,7 +27467,7 @@
       "house": "Nielsen",
       "end": "2012-11-17",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf"
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288"
     },
     {
       "house": "Nielsen",
@@ -27503,7 +27503,7 @@
       "house": "Nielsen",
       "end": "2013-04-13",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Nielsen_Age_2013-04-15_page-1.pdf"
     },
     {
       "house": "Nielsen",
@@ -27551,7 +27551,7 @@
       "house": "Nielsen",
       "end": "2014-02-15",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Nielsen_AFR_2014-02-17_page-1.pdf"
     },
     {
       "house": "Nielsen",
@@ -27617,7 +27617,7 @@
       "house": "Quadrant",
       "end": "1998-09-29",
       "field": "method_url",
-      "value": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf"
+      "value": "https://auspoltracker.com/poll-articles/Quadrant_CanberraTimes_1998-10-02_page-11.pdf"
     },
     {
       "house": "Quadrant",

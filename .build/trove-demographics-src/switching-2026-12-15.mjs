@@ -2,8 +2,8 @@ import { q } from "./voting.mjs";
 
 const metadata = (id, published, paper, page, fieldwork) => ({
   troveId: id,
-  pdf: `historical-polls/reports/trove-demographics-${id}.pdf`,
-  html: `historical-polls/reports/trove-demographics-${id}.html`,
+  pdf: `../.build/poll-articles/Trove articles/trove-demographics-${id}.pdf`,
+  html: `../.build/poll-articles/Trove articles/trove-demographics-${id}.html`,
   pollster: "APOP Gallup",
   paper,
   published,

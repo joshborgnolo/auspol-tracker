@@ -15,8 +15,8 @@
       "sample": 1260,
       "mode": "online",
       "client": "The Australian",
-      "sourceReceipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "sourceReceipt": ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19A0828926C02E68",
       "allVoters": {
         "approve": 42,
         "disapprove": 45,
@@ -63,8 +63,8 @@
       "sample": 2062,
       "mode": "telephone",
       "publisher": "Sydney Morning Herald, The (Australia)",
-      "sourceReceipt": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.receipt.json",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf",
+      "sourceReceipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-11-21_page-2.receipt.json",
+      "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-11-21_page-2.pdf",
       "allVoters": {
         "uncommitted": 7,
         "weaklyCommitted": 31

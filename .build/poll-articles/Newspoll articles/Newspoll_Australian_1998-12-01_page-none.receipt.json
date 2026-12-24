@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "FED: Newspoll shows coalition still ahead of Labor",
+  "published": "1998-12-01",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "section": "Domestic",
+  "edition": null,
+  "author": null,
+  "wordCount": 151,
+  "docref": "news/182F7182842658F0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F7182842658F0",
+  "retrievedAt": "2026-12-23T12:11:16.016Z",
+  "captureSha256": "828e833f3f7dbf67342d21ed6f1282b09cddd4cbefdccb23b147e746d906b01d",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-12-01_page-none.pdf",
+  "pdfSha256": "828e833f3f7dbf67342d21ed6f1282b09cddd4cbefdccb23b147e746d906b01d",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-12-01_page-none.txt",
+  "bodyTextSha256": "883d5aba2d2b3962bc5901c88f81402fe9960e268f8e117af63032981ee503eb",
+  "provenance": "Original PDF downloaded through the user's authenticated NewsBank Chrome session; no credentials recorded."
+}

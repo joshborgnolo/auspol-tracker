@@ -457,7 +457,7 @@
     "oth": 16,
     "tpp_lnp": 44.5,
     "tpp_alp": 55.5,
-    "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election. Conflict, not a new wave: On face value, Labor sits firmly in pole position; Courier Mail, The (Brisbane, Australia), September 29, 1998; https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf prints the same Labor 46.5 / Coalition 37.5 primaries for the face-to-face n=1,197 poll taken 19\u201320 Sep. Those dates and sample belong to the existing plain Morgan 1998-09-20 row. Do not silently redate, refile or delete this second-series row without further adjudication; no independent final-wave sample is claimed. Reported 2PP values already on file are not supplied by this NewsBank body."
+    "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election. Conflict, not a new wave: On face value, Labor sits firmly in pole position; Courier Mail, The (Brisbane, Australia), September 29, 1998; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD879BE8091A4A4 prints the same Labor 46.5 / Coalition 37.5 primaries for the face-to-face n=1,197 poll taken 19\u201320 Sep. Those dates and sample belong to the existing plain Morgan 1998-09-20 row. Do not silently redate, refile or delete this second-series row without further adjudication; no independent final-wave sample is claimed. Reported 2PP values already on file are not supplied by this NewsBank body."
    },
    "filedMorgan": {
     "date": "1998-09-20",
@@ -479,11 +479,11 @@
      "says": "Finding 3133 (3 Oct 1998) gives 37.5/46.5 and 44.5/55.5 as the poll of 19/20 September. Its only later polls are 26/27 September and two by telephone, 30 September/1 October and 3 October."
     },
     {
-     "url": "https://auspoltracker.com/data/Polls_Age_1998-10-05_page-48.pdf",
+     "url": "https://www.newspapers.com/image/122904843/",
      "says": "The Age prints \"Morgan (interview)\" 37.5, 46.5 and 44.5/55.5 with no dates: the 19/20 September figures."
     },
     {
-     "url": "https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf",
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD879BE8091A4A4",
      "says": "The Courier-Mail (29 Sep 1998) gives the same 46.5 and 37.5 as a face-to-face poll of 1,197 taken 19\u201320 September."
     }
    ]

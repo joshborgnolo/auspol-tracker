@@ -9,7 +9,7 @@ const leader = (source, id, question, measure, base, roles, cols, data, sourceQu
   ...source,
   ...(extra.pollster ? { pollster: extra.pollster } : {}),
   ...Object.fromEntries(Object.entries(data.dimensions || {})),
-  ...((source.pdf) ? {} : { pdf: `historical-polls/reports/trove-demographics-${source.troveId}.pdf`, html: `historical-polls/reports/trove-demographics-${source.troveId}.html` }),
+  ...((source.pdf) ? {} : { pdf: `../.build/poll-articles/Trove articles/trove-demographics-${source.troveId}.pdf`, html: `../.build/poll-articles/Trove articles/trove-demographics-${source.troveId}.html` }),
   sample: extra.sample ?? null,
   method: "as identified by the saved source; otherwise not restated",
   id, question, measure, base,

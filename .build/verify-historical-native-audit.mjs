@@ -1,10 +1,12 @@
+import { articleFiles } from "./poll-articles.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { troveHtmlText } from "./imports/verify-early-gallup-evidence.mjs";
 
 const root = process.cwd();
-const inputPath = (file) => path.join(root, file.startsWith("data/") ? file : path.join(".build/historical-poll-src/native-input", file));
+// the audit names each report by its address before 25 December 2026; the saved articles have since moved to .build/poll-articles
+const inputPath = (file) => path.join(root, file.startsWith("data/") ? articleFiles().get(path.basename(file)) || file : path.join(".build/historical-poll-src/native-input", file));
 const source = JSON.parse(fs.readFileSync(inputPath(".matilda/research-1970-2004/native-cell-review.json"), "utf8"));
 const normal = s => String(s).replace(/\s+/g, " ").trim();
 const cache = new Map();

@@ -1,3 +1,4 @@
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -6,8 +7,8 @@ import crypto from "node:crypto";
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const WEEKDAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday";
 const DEFINITIONS = [
-  { end: "1999-12-05", id: "119734030", title: "Voters support Timor tax, but boomers flinch", publisher: "The Sydney Morning Herald", pdf: "data/Polls_SMH_1999-12-07_page-9.pdf" },
-  { end: "2000-02-13", id: "829157059", title: "Political blindspots leave Howard bruised", publisher: "The Sydney Morning Herald", pdf: "data/Polls_SMH_2000-02-15_page-2.pdf" },
+  { end: "1999-12-05", id: "119734030", title: "Voters support Timor tax, but boomers flinch", publisher: "The Sydney Morning Herald", pdf: ".build/poll-articles/Several pollsters/Polls_SMH_1999-12-07_page-9.pdf" },
+  { end: "2000-02-13", id: "829157059", title: "Political blindspots leave Howard bruised", publisher: "The Sydney Morning Herald", pdf: ".build/poll-articles/Several pollsters/Polls_SMH_2000-02-15_page-2.pdf" },
 ];
 const BY_KIND = "newspapers-image-scan";
 const centre = row => row.x + row.w / 2;
@@ -89,7 +90,7 @@ export function loadNielsenNewspapers(root) {
       title: def.title,
       publisher: def.publisher,
       date: published,
-      url: `https://auspoltracker.com/${def.pdf}`,
+      url: articleLink(def.pdf),
       file: def.pdf,
       documentUrl,
       pdfSha256: crypto.createHash("sha256").update(fs.readFileSync(pdf)).digest("hex"),

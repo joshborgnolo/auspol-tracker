@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Crean's approval rating hits record low - WAR ON IRAQ - DAY 12",
+  "published": "2003-04-01",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "World Table",
+  "edition": "1 - All-round Country",
+  "author": "Steve Lewis * Chief political reporter; MATP",
+  "wordCount": 475,
+  "docref": "news/0FAC599149E747A4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC599149E747A4",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FAC599149E747A4",
+  "retrievedAt": "2026-12-22T11:10:53.460Z",
+  "captureSha256": "25f795066ed02b7d43656e4c3beefab05bdcfa78cd1fe018230efacfebee34ca",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-01_page-1.pdf",
+  "pdfSha256": "25f795066ed02b7d43656e4c3beefab05bdcfa78cd1fe018230efacfebee34ca",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2003-04-01_page-1.txt",
+  "bodyTextSha256": "add38f91c4025c7ba0dfaf777a5b57f8a7786a4444038f128383b2652de3b147",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

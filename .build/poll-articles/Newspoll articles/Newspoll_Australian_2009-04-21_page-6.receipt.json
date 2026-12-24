@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Turnbull misses boat on refugees - BOATPEOPLE CRISIS",
+  "published": "2009-04-21",
+  "source": "Australian, The (Australia)",
+  "page": "006",
+  "section": "Local",
+  "edition": "2 - All-round First",
+  "author": "Lenore Taylor, National correspondent",
+  "wordCount": 514,
+  "docref": "news/127B21F05F1997F8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127B21F05F1997F8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F127B21F05F1997F8",
+  "retrievedAt": "2026-12-22T11:10:53.724Z",
+  "captureSha256": "55a97da7d97fd6d29a5282d148c1681b1fa9d05941a1d03329e89eff19d81b32",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-04-21_page-6.pdf",
+  "pdfSha256": "55a97da7d97fd6d29a5282d148c1681b1fa9d05941a1d03329e89eff19d81b32",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-04-21_page-6.txt",
+  "bodyTextSha256": "ef20fe7fe0f2fe8adbc42adad22a6259e3dba64d2e267b50fae15eb722f513c3",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

@@ -72,17 +72,17 @@ export function applyNewsBankEvidence({ apply = false } = {}) {
     });
     publications.push({ end: row.end, published });
   }
-  normaliseNewsBankReceipt(read("data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.receipt.json"), {
-    root: ROOT, receiptPath: path.join(ROOT, "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.receipt.json"), write: apply,
+  normaliseNewsBankReceipt(read(".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.receipt.json"), {
+    root: ROOT, receiptPath: path.join(ROOT, ".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.receipt.json"), write: apply,
   });
   accepted.push({
     cycle: "2013", firm: "Newspoll", fieldworkEnd: "2013-09-05", published: "2013-09-07",
-    pdf: "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.pdf",
+    pdf: ".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.pdf",
     pdfLabel: "Weekend Australian — Newspoll report (NewsBank PDF)", publisher: "The Australian",
-    newsBankUrl: read("data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.receipt.json").newsBankUrl,
+    newsBankUrl: read(".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.receipt.json").newsBankUrl,
     newsBankLabel: "Original article on NewsBank (library sign-in)",
     docref: "news/148A79A56B5C8660",
-    evidenceReceipt: "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.receipt.json",
+    evidenceReceipt: ".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.receipt.json",
   });
   for (const row of accepted) {
     const matches = ledger.waves.filter((p) => p.cycle === row.cycle && p.firm === row.firm && p.fieldworkEnd === row.fieldworkEnd);

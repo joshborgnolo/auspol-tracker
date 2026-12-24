@@ -2,8 +2,8 @@
   "schema": 1,
   "type": "newsbank-native-pdf-admission",
   "docref": "news/18218856DAFE6298",
-  "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.receipt.json",
-  "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf",
+  "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2021-04-25_page-1.receipt.json",
+  "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18218856DAFE6298",
   "captureSha256": "6cd5300711a40fdd61e77dc872d6fee55b5d9ec3b439dd2fa1aa2034f137127f",
   "bodyTextSha256": "0df81580dbfb3f318cdcdad512086682b311b3b2bb66a524ccdcf2ee75fdd015",
   "quotations": [
@@ -28,7 +28,7 @@
         "dateStart": "2021-04-21",
         "published": "2021-04-25",
         "client": "The Australian",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18218856DAFE6298"
       },
       "noNewVoteRecord": true
     },
@@ -41,7 +41,7 @@
         "pmPpm": 56,
         "oppPpm": 30
       },
-      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+      "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18218856DAFE6298"
     }
   ],
   "omitted": [

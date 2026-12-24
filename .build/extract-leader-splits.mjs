@@ -64,7 +64,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeAtomic } from "./atomic-write.mjs";
-const HERE = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(HERE, "leader-splits-src"), DATA = path.join(HERE, "..", "data");
+import { articleLink, newsBankReceipt } from "./poll-articles.mjs";
+const HERE = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(HERE, "leader-splits-src"), ROOT = path.join(HERE, ".."), DATA = path.join(ROOT, "data");
 
 /* ---------------------------------------------------------- Wikipedia tables */
 const WIKI_NAMES = /\b(Rudd|Gillard|Abbott|Turnbull|Shorten|Morrison|Albanese|Dutton|Nelson|Howard)\b/;
@@ -232,14 +233,15 @@ export function newsBankApprovalSources() {
       throw new Error(`${k}: retained gross-evidence candidate needs an exact quotation or an explicit incompatibility hold`);
     }
     seenQuotes.add(k);
-    const rel = r.url.replace(/^https:\/\/auspoltracker\.com\/data\//, "");
-    assert(rel.startsWith("historical-polls/newsbank/") && rel.endsWith(".pdf"), `${k}: retained NewsBank PDF required`);
-    const pdfFile = path.join(DATA, rel), receiptFile = pdfFile.replace(/\.pdf$/, ".receipt.json");
-    assert(fs.existsSync(pdfFile) && fs.existsSync(receiptFile), `${k}: retained PDF/receipt must exist`);
-    const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
+    const receiptFile = newsBankReceipt(r.article_id);
+    assert(receiptFile, `${k}: retained NewsBank PDF required`);
+    const pdf = receiptFile.replace(/\.receipt\.json$/, ".pdf"), pdfFile = path.join(ROOT, pdf);
+    assert.equal(articleLink(pdf), r.url, `${k}: the row's address is the retained article's`);
+    assert(fs.existsSync(pdfFile), `${k}: retained PDF/receipt must exist`);
+    const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptFile), "utf8"));
     assert.equal(receipt.kind, "newsbank-text-rendition");
     assert.equal(receipt.docref, r.article_id, `${k}: receipt docref`);
-    assert.equal(receipt.pdf, path.join("data", rel).replaceAll("\\", "/"));
+    assert.equal(receipt.pdf, pdf);
     assert(receipt.title && receipt.published && receipt.source, `${k}: full article identity required`);
     assert(receipt.bodyHtml && receipt.captureSha256 && receipt.pdfSha256, `${k}: complete retained source receipt`);
     const plain = approvalQuoteText(receipt.bodyHtml);
@@ -250,8 +252,8 @@ export function newsBankApprovalSources() {
       rank: 3.5, source: `NewsBank ${r.article_id}`, house: houseKey(r.pollster),
       date: r.date, role: r.role === "pm" ? "pm" : "opp", leader: NEWSBANK_LEADER[r.leader],
       app: Number(r.approve), dis: Number(r.disapprove),
-      newsBankReceipt: `data/${path.relative(DATA, receiptFile).replaceAll("\\", "/")}`,
-      newsBankPdf: `data/${rel}`, evidenceQuote: quoted.quote,
+      newsBankReceipt: receiptFile,
+      newsBankPdf: pdf, evidenceQuote: quoted.quote,
     });
   }
   for (const k of quotations.keys()) assert(seenQuotes.has(k), `${k}: quotation is not linked to the matching retained value row`);

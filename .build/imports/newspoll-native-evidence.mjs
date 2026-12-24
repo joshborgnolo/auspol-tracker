@@ -394,18 +394,18 @@ function integrateSources(polls) {
     }
   }
   if (!originals.some(row => row.kind === "newsbank" && row.end === "1998-11-15")) {
-    const companion = readJson("data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json");
+    const companion = readJson(".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-21_page-7.receipt.json");
     originals.push(finalizeExisting({
       pdf: companion.pdf,
       text: companion.bodyTextFile,
-      receipt: "data/historical-polls/newsbank/australian/Newspoll_Australian_1998-11-21_page-7.receipt.json",
+      receipt: ".build/poll-articles/Newspoll articles/Newspoll_Australian_1998-11-21_page-7.receipt.json",
       newsBankUrl: companion.newsBankUrl,
       published: { value: companion.published },
       fieldworkEnd: { value: "1998-11-15" },
     }));
   }
   if (!originals.some(row => row.kind === "proquest" && row.end === "1998-11-15")) {
-    const proquest = readJson("data/historical-polls/proquest/canberra-times/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json");
+    const proquest = readJson(".build/poll-articles/Newspoll articles/Newspoll_TheCanberraTimes_1998-11-21_doc-1012309911.receipt.json");
     originals.push(finalizeExisting({ proquestUrl: proquest.proquestUrl, published: { value: proquest.published }, fieldworkEnd: { value: "1998-11-15" } }));
   }
   const uniqueDocuments = new Map();

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The Australian Gallup Poll's final 1961 wave (SMH 8 Dec 1961 p1, data/Gallup_SMH_1961-12-08_page-1.pdf):
+/* The Australian Gallup Poll's final 1961 wave (SMH 8 Dec 1961 p1, .build/poll-articles/Morgan Gallup articles/Gallup_SMH_1961-12-08_page-1.pdf):
    an Australia-wide poll of 1,700 in all States, taken the weekend before polling day, published allocated
    first preferences LCP 47, DLP 6, ALP 47 (raw: LCP 45, DLP 5, ALP 44, undecided 6). 2PP is the implied
    FLOW_ERAS[1958] figure, as for the other Gallup rows of the term. */

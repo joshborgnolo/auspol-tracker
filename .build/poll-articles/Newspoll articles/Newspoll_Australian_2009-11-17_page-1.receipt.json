@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Rudd loses on Viking standoff",
+  "published": "2009-11-17",
+  "source": "Australian, The (Australia)",
+  "page": "001",
+  "section": "Local",
+  "edition": "1 - All-round Country",
+  "author": "Dennis Shanahan",
+  "wordCount": 552,
+  "docref": "news/12C057A2D5455FA0",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C057A2D5455FA0",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C057A2D5455FA0",
+  "retrievedAt": "2026-12-22T11:10:53.784Z",
+  "captureSha256": "e75ec544d5d14efb894ac05903030f5819a533ffaeb01687daf2584fe397546c",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-11-17_page-1.pdf",
+  "pdfSha256": "e75ec544d5d14efb894ac05903030f5819a533ffaeb01687daf2584fe397546c",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2009-11-17_page-1.txt",
+  "bodyTextSha256": "055f516f4ee7d1f49d0b0e9f2112c1c6f7c2b8a070a60e0ae8be9abdb31497d5",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

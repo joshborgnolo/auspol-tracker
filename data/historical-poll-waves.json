@@ -34,11 +34,11 @@
       "id": "newsbank-Australian-2001-09-25-news-0FC515F1C655D130",
       "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
       "publisher": "Australian",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.pdf",
-      "local": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.html",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F1C655D130",
+      "local": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-25_page-1.html",
       "sha256": "1eb2a510f1d0489118d2c50782e935118e858bcf9d8bb408dfdc6e65451654cf",
       "pdf": {
-        "file": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.pdf",
+        "file": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-25_page-1.pdf",
         "sha256": "16128f421fd53ab806ecbaa66106d3b40da05b2ddceaf44c6c721dd1a3344b5f"
       }
     },
@@ -46,11 +46,11 @@
       "id": "newsbank-Australian-2001-09-26-news-0FC515F3D5E9C817",
       "title": "Tampa, terror boost Howard - National Barometer",
       "publisher": "Australian",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
-      "local": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.html",
+      "url": "https://auspoltracker.com/poll-articles/Newspoll_Australian_2001-09-26_page-12.pdf",
+      "local": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-26_page-12.html",
       "sha256": "f8442fffb57d7ed1558365a8a9bafd251844d3ddea5844f882b0085286b2c902",
       "pdf": {
-        "file": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
+        "file": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-26_page-12.pdf",
         "sha256": "f520bb7d1c9e692d54f8b3bde6b1ac42e89f83536f65a0b2f48372642463e1dd"
       }
     },
@@ -58,11 +58,11 @@
       "id": "newsbank-Sydney-Morning-Herald-1987-03-28-news-11BCF63D736D1D88",
       "title": "COALITION A WINNER, POLL SHOWS",
       "publisher": "Sydney Morning Herald",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
-      "local": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.html",
+      "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1987-03-28_page-2.pdf",
+      "local": ".build/poll-articles/Spectrum articles/Spectrum_SMH_1987-03-28_page-2.html",
       "sha256": "80b25c4cfd42dce96d1b2de450846215599a66cf4500f225981ed58a71fadbe6",
       "pdf": {
-        "file": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+        "file": ".build/poll-articles/Spectrum articles/Spectrum_SMH_1987-03-28_page-2.pdf",
         "sha256": "9ca0c418b8156d7b231e68ce57636c9fe4365868fe55a0253a69189648e08446"
       }
     },
@@ -70,11 +70,11 @@
       "id": "newsbank-Sydney-Morning-Herald-1988-03-12-news-11BCF379362E9330",
       "title": "COALITION WOULD HAVE WON FEDERAL ELECTION THIS MONTH, SAYS POLL - SYDNEY MORNING HERALD SAULWICK POLL",
       "publisher": "Sydney Morning Herald",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
-      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.html",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-03-12_page-7.pdf",
+      "local": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-03-12_page-7.html",
       "sha256": "7b59ebe4cddd2f17adc203927161bbdd677390dfb5779af8f08efc9d72ab18ed",
       "pdf": {
-        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+        "file": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-03-12_page-7.pdf",
         "sha256": "24dfee554e580eb9470f112cf536530e72b7306333977d99507b72db92e12bb5"
       }
     },
@@ -82,11 +82,11 @@
       "id": "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38",
       "title": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL",
       "publisher": "Sydney Morning Herald",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
-      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.html",
+      "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-02-09_page-4.pdf",
+      "local": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-02-09_page-4.html",
       "sha256": "883dd6a4d631a9802c93487d4aab769adca1b59a46c9efad7664f654a5efb2a8",
       "pdf": {
-        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+        "file": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-02-09_page-4.pdf",
         "sha256": "0fe452397ded8cdbaaf43b5fd592c4abcac5d66eb79e08dcf6a7e226812d160a"
       }
     },
@@ -94,11 +94,11 @@
       "id": "newsbank-Sydney-Morning-Herald-1990-02-27-news-11BCECC20C735120",
       "title": "PM WON DEBATE: - VIEWERS - THE SYDNEY MORNING HERALD SAULWICK - POLL",
       "publisher": "Sydney Morning Herald",
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.pdf",
-      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.html",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECC20C735120",
+      "local": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-02-27_page-8.html",
       "sha256": "9458ab7a8a5d61e05e6a2ca7debd7af966946252b1d6e3cb9488852aaf64152f",
       "pdf": {
-        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.pdf",
+        "file": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-02-27_page-8.pdf",
         "sha256": "fa98fabb375710bde5414a4cba2f977c905ab486f9c6ffcda6d1fc79c732e025"
       }
     },
@@ -118,15 +118,15 @@
       "id": "nla.obj-1564286518",
       "title": "Government has slight lead",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1564286518",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1564286518-poll-evidence.html",
       "sha256": "bed172fc68646323a51876d870c453cda67eaf11547a421c12c811c6855ad763",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1564286518-poll-evidence.pdf",
         "sha256": "3be3bac2a028192b5a490f03ce2da5e56e78b26fbeb804992d8d8af1e4504b0f"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1564286518-poll-evidence.ocr.json",
         "sha256": "3ca6121c247e722203914d2263aa8457d7431f2412371d1b92664cc20f476ba1"
       }
     },
@@ -134,15 +134,15 @@
       "id": "nla.obj-1571612100",
       "title": "Liberals still holding slender lead",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1571612100",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1571612100-poll-evidence.html",
       "sha256": "bfcc2f8ec95ed4e808217837ee055613af132d4a13005b6b51b423c30ef3e63f",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1571612100-poll-evidence.pdf",
         "sha256": "70f280952a29a2fd9a41cb97a0b9e55a3eb5305f7c8d8595bc3b1b0c69ddd481"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1571612100-poll-evidence.ocr.json",
         "sha256": "a91ad44feb6f8265096f7dd280fcbcfe12ba41d16e6b6e42cb7039f66fa941e0"
       }
     },
@@ -154,11 +154,11 @@
       "local": "data/historical-polls/receipts/Native_1979-12-01_Morgan.html",
       "sha256": "25fddd94b0bccbd3bc2e1f42cdfeb9747479e37a064c9360634b290284430907",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1592831989-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1592831989-poll-evidence.pdf",
         "sha256": "e7a4fd17da09615a13556624a80bc68235d006cb27c7b57911ef1693356b0ba1"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1592831989-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1592831989-poll-evidence.ocr.json",
         "sha256": "a635941f4ea8e53ecd96bd54b416aaaf641bd9d93b6b2b6534785efa95dc0cd6"
       },
       "nativeReceipts": [
@@ -177,11 +177,11 @@
       "local": "data/historical-polls/receipts/Native_1973-06-15_Morgan.html",
       "sha256": "22c7bdd6065b3a9ce16afc9defa93da915e2e108a2cb5fe459c0d279539af66d",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1629024566-issue-OCR-nla-obj-1343100044-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1629024566-issue-OCR-nla-obj-1343100044-poll-evidence.pdf",
         "sha256": "aea9a3ccfc67411fb3ac3173fd2849643a2b4b279ec352e44faf7e67d9157c5f"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1629024566-issue-OCR-nla-obj-1343100044-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1629024566-issue-OCR-nla-obj-1343100044-poll-evidence.ocr.json",
         "sha256": "798c8ecc8dbb04768ede7fc743c217de02e338aa3c0e04cde8d6a9de9ccbdeef"
       },
       "nativeReceipts": [
@@ -200,11 +200,11 @@
       "local": "data/historical-polls/receipts/Native_1974-01-15_Morgan.html",
       "sha256": "edd3a4786ff25a02462367431fdc80f9def5734e3dbf527d8c5731292b766738",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1635301310-issue-OCR-nla-obj-1379940306-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1635301310-issue-OCR-nla-obj-1379940306-poll-evidence.pdf",
         "sha256": "c75e554f394db69f11038ad6e9db728bd5c4ed8a56e9307437d8d54e5eee8796"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1635301310-issue-OCR-nla-obj-1379940306-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1635301310-issue-OCR-nla-obj-1379940306-poll-evidence.ocr.json",
         "sha256": "1fab235d2cdc0edd634d5dfd28c62f10756b19e28492293beef677b753ebd1ba"
       },
       "nativeReceipts": [
@@ -219,15 +219,15 @@
       "id": "nla.obj-1638878363",
       "title": "Labor maintains a slender lead over Libs",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1638878363",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1638878363-poll-evidence.html",
       "sha256": "e40d8eb7e82cdcaf76f04487a6c5794c066475b5279b1e5e7bee599825845276",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1638878363-poll-evidence.pdf",
         "sha256": "51d8f4aa834974bb4ff00740960083e0900d3948fc54f9b10b80fef146bd2490"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1638878363-poll-evidence.ocr.json",
         "sha256": "d631ca2efcc39c65c12910bd16697f3877ee224cda1d3041033ac36f0f6b72d9"
       }
     },
@@ -235,15 +235,15 @@
       "id": "nla.obj-1638987138",
       "title": "The Robinson Affair had little impact",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1638987138",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1638987138-poll-evidence.html",
       "sha256": "ee3f1ac39bbb686cb8963d51d97b4cfb88b3999b8060623df7f9fa51e4fe74be",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1638987138-poll-evidence.pdf",
         "sha256": "b84090bfddca78559c06874b034835c3aeb7a2b22dfd32b09fb51b403d0150d5"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1638987138-poll-evidence.ocr.json",
         "sha256": "73008aac504ba09958a27cbe1c5cd949eaa12870587f80b7fa255324dd4c944c"
       }
     },
@@ -251,15 +251,15 @@
       "id": "nla.obj-1644895167",
       "title": "Fraser would win, but lose seats",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1644895167",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1644895167-poll-evidence.html",
       "sha256": "a7f6d6b9be556b97947604244e71e98915bdc46c5f1facb4ec85614850f6c6e2",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1644895167-poll-evidence.pdf",
         "sha256": "59cd76d79936bc772112ff649f6fbd545736c78b0f8ccc6d5c99a62b27e9f746"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1644895167-poll-evidence.ocr.json",
         "sha256": "9fa8844515cbc77cb10b788aa1340a0cb8a630ff6bc1f4938ac5b37a5a6c0c86"
       }
     },
@@ -267,15 +267,15 @@
       "id": "nla.obj-1646123381",
       "title": "The Opposition strongly favored",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1646123381",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1646123381-poll-evidence.html",
       "sha256": "0a09b4b081a3c090788343228d9e7896f9496af8420e1f3426696ae52bc9f3b4",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646123381-poll-evidence.pdf",
         "sha256": "b580684043f7a0e8d03739cb58ae54f7d10e564b1600781b652eb469be77786e"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646123381-poll-evidence.ocr.json",
         "sha256": "0a68468dd8db9973dcfe2f03fc5f7b562706452fedd192b0b554e9a11e3ff7d0"
       }
     },
@@ -283,15 +283,15 @@
       "id": "nla.obj-1646222933",
       "title": "NSW election surprise",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1646222933",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1646222933-poll-evidence.html",
       "sha256": "2ea91372fb6cc86c89f8d2f1d5a1298092442f97cb07ba53e13ac74afef1cd75",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646222933-poll-evidence.pdf",
         "sha256": "0a43ef9b147ba2d82b85d472083883abd0c84fa0c50c70a9e4cb36d22c18163c"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646222933-poll-evidence.ocr.json",
         "sha256": "ef0255dbee56480fc57b8b3dfa21fca82750668554f1681e6eacc1a25a29ab2f"
       }
     },
@@ -299,15 +299,15 @@
       "id": "nla.obj-1646655466",
       "title": "ALP gains but would still lose",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1646655466",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1646655466-poll-evidence.html",
       "sha256": "2a145aa5ea425bdde1463db92e1fe6f391a1c3a4c97abaaa3a4331d6e1e21975",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646655466-poll-evidence.pdf",
         "sha256": "91544903998e4f3842d841587c872cef61576adc1bb0fd64f72152885cf1d4dd"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1646655466-poll-evidence.ocr.json",
         "sha256": "a63730b90d45e514b86a7c369eac334319cf3822b6cda011c926fff043c7e253"
       }
     },
@@ -315,15 +315,15 @@
       "id": "nla.obj-1703288132",
       "title": "Labor clings to its loser image",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1703288132",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1703288132-poll-evidence.html",
       "sha256": "8ce1380a3102fb7b703cb11bf7d05d2538fa521518200a34e7e25b696215102e",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1703288132-poll-evidence.pdf",
         "sha256": "983a15be72e9faf6ccd8c5f0853783de97e571784997f0863bdb9c64cb7903c1"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1703288132-poll-evidence.ocr.json",
         "sha256": "0028278b46cb7e5fe1afdfb3938e3818cdf52f92f70db52d78807793eff24e1f"
       }
     },
@@ -331,15 +331,15 @@
       "id": "nla.obj-1727609291",
       "title": "Good news for ALP, bad news for Whitlam",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1727609291",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1727609291-poll-evidence.html",
       "sha256": "6f8f6d947be022e1c081c986b4f86d06c986bd34baf234b88b60dfd0d2b6e928",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1727609291-poll-evidence.pdf",
         "sha256": "9c2e7c93a4522bb62aa7f3c5e6787035a8b11d9683d436d6c44805cff396134f"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1727609291-poll-evidence.ocr.json",
         "sha256": "23bcaea39d4c0edc44ad0d3fd1cb84af7c59f809bb7910ef42dfcf8af4e8db46"
       }
     },
@@ -347,15 +347,15 @@
       "id": "nla.obj-1728708087",
       "title": "Public Opinion",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1728708087",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1728708087-poll-evidence.html",
       "sha256": "c836545a3d72bacc0d15a7ed7a63e5ce01798c70db8d325ee7f6526501005aa5",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1728708087-poll-evidence.pdf",
         "sha256": "605d9f20dcb65317874e6c15190da043cdf6edd82b47b9daa62efdc4712eb21d"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1728708087-poll-evidence.ocr.json",
         "sha256": "b438feb2b839661b795a0701051a037f2878bbb5be71bf458e21a441ea0345e6"
       }
     },
@@ -363,15 +363,15 @@
       "id": "nla.obj-1731149053",
       "title": "Government and Opposition are neck-and-neck",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1731149053",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1731149053-poll-evidence.html",
       "sha256": "0272a09e44c638547f836bc6860e722e87eae854808ac1d2bc2878e44333e37c",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731149053-poll-evidence.pdf",
         "sha256": "96dbbdbe64ccfd4592ccb1cdb492cbb7d00cd69a31d36e23a44c3ee3d09c77f4"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731149053-poll-evidence.ocr.json",
         "sha256": "606ee553719d2cb33140c98433be9b5ff80745bc851e3ba7ad1975177e60f270"
       }
     },
@@ -383,11 +383,11 @@
       "local": "data/historical-polls/receipts/Native_1977-10-22_Morgan.html",
       "sha256": "df5892aedca0b30ac513a8a1791a5f1986441cc552fddd740f1d8ead6a320aff",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731489719-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731489719-poll-evidence.pdf",
         "sha256": "9d33ec681a8a7a8bdb607d7a830359e289f54053f6909f732c3953b13c824d26"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731489719-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731489719-poll-evidence.ocr.json",
         "sha256": "a86fcd980e6fab779b23dd21abf3dfacddfdb4b62b6d71110d311007307793aa"
       },
       "nativeReceipts": [
@@ -406,11 +406,11 @@
       "local": "data/historical-polls/receipts/Native_1980-07-20_Morgan.html",
       "sha256": "1ff87d9fc272422caca07039543a088ed0f627de37e2b17818c92419f97334f4",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731770809-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731770809-poll-evidence.pdf",
         "sha256": "43ebce20073919e7d09cb2360fe66738c22480a85d87ee958cbb4fe83d432bc2"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1731770809-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1731770809-poll-evidence.ocr.json",
         "sha256": "ce9f7ea73206eeb9009d4a323913564ca701c7629db0539fc0d0ffc1910d11bc"
       },
       "nativeReceipts": [
@@ -430,15 +430,15 @@
       "id": "nla.obj-1734897793",
       "title": "Hayden now equal with Fraser in popularity poll",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1734897793",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1734897793-poll-evidence.html",
       "sha256": "0bd36c44396640298e42346957073104d3684c0c2d8473f899842b8f65b34e7b",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1734897793-poll-evidence.pdf",
         "sha256": "d1a00cc7db79cbd20c18399ea57fa838d1aba95c89ee88ee9830a78b86165e8f"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1734897793-poll-evidence.ocr.json",
         "sha256": "37c42e6a421869f06838ffc9f8cff50e58e0d90a80ce2c86189fcdb123fc6ed4"
       }
     },
@@ -446,15 +446,15 @@
       "id": "nla.obj-1739020541",
       "title": "Fraser would win easily",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1739020541",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1739020541-poll-evidence.html",
       "sha256": "de15327d42898060125aaa9867634a9f245461abae8b3d9eeafefa700defd753",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1739020541-poll-evidence.pdf",
         "sha256": "787e34b14cebe829625a6575a23549313eff9a213d1e4729c02d981e5abe7554"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1739020541-poll-evidence.ocr.json",
         "sha256": "98eb4d4e6899bc008056d9516954614dd2b7ccfdb5a22ae4bc8c57fab4b04e28"
       }
     },
@@ -462,15 +462,15 @@
       "id": "nla.obj-1739168534",
       "title": "Labor leads by 11 percent",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1739168534",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1739168534-poll-evidence.html",
       "sha256": "b5fdd11bc250e3811d085ef1bd8c32dbe5acb186bdcec32a7726f45d92e04e24",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1739168534-poll-evidence.pdf",
         "sha256": "b430244521ee7cc5ad024ee3077026755cbf730e6b0bd36ae31dbcbff66dfa5b"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1739168534-poll-evidence.ocr.json",
         "sha256": "85b60ca2b93f80e032a73757f0758636d0a0d8d0340510db409f1a772afce44b"
       }
     },
@@ -478,15 +478,15 @@
       "id": "nla.obj-1742118022",
       "title": "Two percent rise in ALP support",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1742118022",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1742118022-poll-evidence.html",
       "sha256": "04a46f1fd20967d1778b21b6ddc0bcb11206062b4b92e686af51cd7b1362b96c",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1742118022-poll-evidence.pdf",
         "sha256": "a1bed6badb8df0d45ea888ba916e6a395cf42e48f0befd004ed92edf38157d76"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1742118022-poll-evidence.ocr.json",
         "sha256": "dff86f859fc8a164796278816108e26961bf9e9ef4dac2db122ba74bd678c1f6"
       }
     },
@@ -498,11 +498,11 @@
       "local": "data/historical-polls/receipts/Native_1975-09-27_Morgan.html",
       "sha256": "3b8994af40a52e64fc9b0d883364451d323f5b1fe83a75fd68c692127aeeb85d",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1742987885-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1742987885-poll-evidence.pdf",
         "sha256": "4682582febd7ec49c694f9ad0fb9175397e31857a493c3871a8818e3ad5ae7d2"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1742987885-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1742987885-poll-evidence.ocr.json",
         "sha256": "b4245e375c5c65629d3c29a7e37f54d2bb1502f33a748cc7d073ed14d71eef8e"
       },
       "nativeReceipts": [
@@ -522,15 +522,15 @@
       "id": "nla.obj-1745528338",
       "title": "Opposition still in front, but...",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1745528338",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1745528338-poll-evidence.html",
       "sha256": "bbc6efdbd5ebda7ed78ddc96e01bb01b4ffebc84e1bfac5ea18ceb1abf2d931b",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1745528338-poll-evidence.pdf",
         "sha256": "002332e3f94b56b181fe723840f1bb89cadb7c1256faa56017906e75a4951511"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1745528338-poll-evidence.ocr.json",
         "sha256": "f8ea300abd79b1069b5359c77df370298e1873e4dd8abd7aa7d392048e07c8de"
       }
     },
@@ -538,15 +538,15 @@
       "id": "nla.obj-1756247511",
       "title": "Government has solid and steady support",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1756247511",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1756247511-poll-evidence.html",
       "sha256": "884357f8a22bffbeba54b6ff6a28eee094e3e4fe14326be3f2db4092d5f3eb6a",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1756247511-poll-evidence.pdf",
         "sha256": "e4fc52623527f1658aa65f1e440d855bb5c57e87c962446defdb2ea988e39e79"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1756247511-poll-evidence.ocr.json",
         "sha256": "d718b6294705402299d88e834cadd35af69107487161cefb09d7c776e9f86a39"
       }
     },
@@ -558,11 +558,11 @@
       "local": "data/historical-polls/receipts/Native_1978-09-30_Morgan.html",
       "sha256": "29a414713755929d5a15ee209bdf8944ec5ba404ccf305486dfde90bd0dba723",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1757739780-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1757739780-poll-evidence.pdf",
         "sha256": "b779a6bf9473cb764f4f9cdbd20086107ee824e6573d716894c59f45b92ccfb9"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1757739780-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1757739780-poll-evidence.ocr.json",
         "sha256": "89c4a03233eea1ec2e03680f51aca86ac973d23fa24ea4316a9f1ac1233fbc56"
       },
       "nativeReceipts": [
@@ -577,15 +577,15 @@
       "id": "nla.obj-1758857152",
       "title": "Youth vote helps maintain ALP's steady lead",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1758857152",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1758857152-poll-evidence.html",
       "sha256": "b847a94377b92d48e9d2e2d404bd5762f927c48ed9e896fb82e0fb82251cef06",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1758857152-poll-evidence.pdf",
         "sha256": "0716c66fc24db000c11c373b15a640290e905293eb50062bd6a9820bae6f287e"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1758857152-poll-evidence.ocr.json",
         "sha256": "e74be3b418ea14989abc41c5f824a76f593c358a4c1122ce40ac924eeae8adee"
       }
     },
@@ -593,15 +593,15 @@
       "id": "nla.obj-1759175368",
       "title": "Approval of Fraser inches up",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1759175368",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1759175368-poll-evidence.html",
       "sha256": "46990ef21c8de7d50dc6dd011a91063c047290a6db292b1e3a594001c7271dd6",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1759175368-poll-evidence.pdf",
         "sha256": "135f563b15c13329f38d2c5fe068fb92897cf6739c9e0a5f32d4b37cd8dbcad6"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1759175368-poll-evidence.ocr.json",
         "sha256": "a97fe7e81dc25818e3949a326394ebcbb4e675e6175435e12a14b67d14d12179"
       }
     },
@@ -613,11 +613,11 @@
       "local": "data/historical-polls/receipts/Native_1979-08-18_Morgan.html",
       "sha256": "1052fb8bf19044bd166f5d4b223ddb66f4ef203e5c3e1ffc02710e12b33b02b0",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1759175368-poll-evidence.pdf",
         "sha256": "135f563b15c13329f38d2c5fe068fb92897cf6739c9e0a5f32d4b37cd8dbcad6"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1759175368-poll-evidence.ocr.json",
         "sha256": "a97fe7e81dc25818e3949a326394ebcbb4e675e6175435e12a14b67d14d12179"
       },
       "nativeReceipts": [
@@ -632,15 +632,15 @@
       "id": "nla.obj-1762448214",
       "title": "Liberal or Labor, it is touch and go",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1762448214",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1762448214-poll-evidence.html",
       "sha256": "038e103f8cc1f09bf225f5490e87f86811bf8c37771ec01aa59c9af7395ef0f8",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1762448214-poll-evidence.pdf",
         "sha256": "38bf499fb4071b7b96b2c59ad58c593acdb10ab7abf40840d4be770fe7741d8d"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1762448214-poll-evidence.ocr.json",
         "sha256": "2b57e1ed114848c1ba736398fcf0329272ee509c518d05bd1e8d8621d8874878"
       }
     },
@@ -648,15 +648,15 @@
       "id": "nla.obj-1767026959",
       "title": "Hayden's approval rating surges up",
       "publisher": "The Bulletin",
-      "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.pdf",
-      "local": "data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.html",
+      "url": "https://nla.gov.au/nla.obj-1767026959",
+      "local": ".build/poll-articles/Bulletin articles/nla-obj-1767026959-poll-evidence.html",
       "sha256": "11135c6fdc55c99010c51abffebda40697d8e58979b118cea446f3d573c06f97",
       "pdf": {
-        "file": "data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.pdf",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1767026959-poll-evidence.pdf",
         "sha256": "d03716d1a4a7d96e98bcb0f99cfe8f2625995c903369cb59f6ac4cd0a9c9f291"
       },
       "ocr": {
-        "file": "data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.ocr.json",
+        "file": ".build/poll-articles/Bulletin articles/nla-obj-1767026959-poll-evidence.ocr.json",
         "sha256": "f05f42c9e68f28deb9ced285e90c9a66d67f9fbe98771125594ebb9344bc0929"
       }
     },
@@ -664,27 +664,27 @@
       "id": "pdf-Roy-Morgan-Research-Centre-1993-03-10-finding-2396-19930301-1",
       "title": "Roy Morgan finding 2396 — 1993 federal election polling",
       "publisher": "Roy Morgan Research Centre",
-      "url": "https://auspoltracker.com/data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
-      "local": "data/historical-polls/morgan/Morgan_Finding_2396.html",
+      "url": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
+      "local": ".build/poll-articles/Morgan Gallup articles/Morgan_Finding_2396.html",
       "sha256": "881737a9645a79a27525938e2633392ea30b2d35dbcf67d6ee8b64fb3560fb8f",
       "pdf": {
-        "file": "data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
+        "file": ".build/poll-articles/Morgan Gallup articles/Morgan_Finding_2396_1993-03-10.pdf",
         "sha256": "6d410d11b1d884e024d26e98af131183d3319fc9055cf57872f11ed88de335f3"
       },
       "json": {
-        "file": "data/historical-polls/morgan/Morgan_Finding_2396.json",
-        "sha256": "1380871dd8f06a2a1aba719b1ca0a454f737131ce08b57d2c339fd6b6d491dbe"
+        "file": ".build/poll-articles/Morgan Gallup articles/Morgan_Finding_2396.json",
+        "sha256": "3960abe947d67ae0a095c87ce3a3c39748757c3fe5f60984cdc1c63197ca04b0"
       }
     },
     {
       "id": "trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352",
       "title": "Close battle",
       "publisher": "Papua New Guinea Post-Courier",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
-      "local": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/250551352",
+      "local": ".build/poll-articles/Trove articles/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.html",
       "sha256": "8d2890958f3e5008ed2d21f73757199eaff96ae6b561bbf1e0826a9f646712cd",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
         "sha256": "e6acf7a605bfd742467c62eea8a025f889ea54b642a33115c85dfe6ea402cf5b"
       }
     },
@@ -692,11 +692,11 @@
       "id": "trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
       "title": "Fraser, Whitlam both tip victory",
       "publisher": "Papua New Guinea Post-Courier",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
-      "local": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/250325431",
+      "local": ".build/poll-articles/Trove articles/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.html",
       "sha256": "80f07efbc902083c9f726356e8d72aa4e8e02be3422396c121d97173a58a8f43",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
         "sha256": "3fc7ec0fc6a566ad6fd3ab04446e2d6ce4c3daf996e90859476de4db32039c4f"
       }
     },
@@ -704,11 +704,11 @@
       "id": "trove-The-Canberra-Times-1971-08-31-110671548",
       "title": "Unravelling the riddles of the opinion polls",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/110671548",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1971-08-31-110671548.html",
       "sha256": "8a34744f9fc111772dbf4fbc1d6271817971b006beb95382e003ad90e8e18098",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
         "sha256": "e91e45130c4f8e9b5d8e8d5a65fc1dbd4ffd24a38a171fd07772ef6ca8df6880"
       }
     },
@@ -716,11 +716,11 @@
       "id": "trove-The-Canberra-Times-1971-11-29-110690898",
       "title": "PM's US visit did not affect polls greatly",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/110690898",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1971-11-29-110690898.html",
       "sha256": "baa05f16cc2ced3059d2c6e96d69881ec61374c360b57052072cdccbc6f59a51",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
         "sha256": "305e6e358f1df9a71c8cf1e266ab855b4c3b6afea0ffe1f864658f1e04d40221"
       }
     },
@@ -728,11 +728,11 @@
       "id": "trove-The-Canberra-Times-1972-02-28-101758911",
       "title": "Support for Liberals slumps",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/101758911",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1972-02-28-101758911.html",
       "sha256": "cc175feb2c0b5dde979750e3d8155492dacf34630c3607093243e7a162eca1f7",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
         "sha256": "f8018e665404b0f8e43bafcbc8d108efc074a49485b0ab9576116eff88d22c4f"
       }
     },
@@ -740,11 +740,11 @@
       "id": "trove-The-Canberra-Times-1973-02-19-110698809",
       "title": "Poll puts ALP another 1% ahead",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/110698809",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-02-19-110698809.html",
       "sha256": "c2e54cd8b5a73fb2177e16de341b018f2f66e50a56dbfe933cde27dbd9327e0f",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
         "sha256": "7153bac84c691ef30f75fa7ecd19c1fb7cd377b1cb19286847ed3a55e763bae5"
       }
     },
@@ -752,11 +752,11 @@
       "id": "trove-The-Canberra-Times-1973-04-20-136971420",
       "title": "ALP increases popularity",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/136971420",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-04-20-136971420.html",
       "sha256": "9d3072305ed81591cbf394ff277979b174c7f72a98f4d1a650e2bb967196cf03",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
         "sha256": "fcbe4aaff13c519aa5dc65d36ddae024e6bf32b7816c0a75e01e7773ebc0dbf7"
       }
     },
@@ -764,11 +764,11 @@
       "id": "trove-The-Canberra-Times-1973-05-07-110708443",
       "title": "Support for ALP down 2% since election",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/110708443",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-05-07-110708443.html",
       "sha256": "5bd318acae176b4ce9c70bd1319ceecca6005113f062f162af85a1714a365436",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-05-07-110708443.pdf",
         "sha256": "034040b4ea53682d0342a556142fbe9e986ffae9c8a59c9761e78e5c1220fec2"
       }
     },
@@ -780,12 +780,12 @@
       "local": "data/historical-polls/receipts/Native_1973-09-09_Saulwick.html",
       "sha256": "96b62ecbf7ec870854dddc575b9ed9068d8595164ecb69c37c5b66b6edfc9a49",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-09-22-110748929.pdf",
         "sha256": "aa4dc077c827600d2ec3bd63e7a35305ad41218b81ce32bb0ed83c9376d49034"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-09-22-110748929.html",
           "sha256": "23311e8e2efd6a238d3b89f75d241c7993716af8d772f0a7ee20e055f998afb7",
           "url": "https://trove.nla.gov.au/newspaper/article/110748929"
         }
@@ -795,11 +795,11 @@
       "id": "trove-The-Canberra-Times-1973-10-22-110753120",
       "title": "LIBERAL MOTION (includes 'ALP behind, poll says')",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/110753120",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-10-22-110753120.html",
       "sha256": "7a44e45ba6637449834e0287cd7364c122ce9b374482122fd75d03162ea7ed54",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
         "sha256": "fb5208976950ea61cf5f69e25f5610b0bb71fd225779d669ff58e5a3ef775ea3"
       }
     },
@@ -811,7 +811,7 @@
       "local": "data/historical-polls/receipts/Native_1973-10-15_McNair-Anderson.html",
       "sha256": "fc6093805c9653c3a8c279c383bb4ac2b29d47e816a1ee838527196f10a5993b",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
         "sha256": "fb5208976950ea61cf5f69e25f5610b0bb71fd225779d669ff58e5a3ef775ea3"
       },
       "nativeReceipts": [
@@ -821,7 +821,7 @@
           "url": "https://trove.nla.gov.au/newspaper/article/110753120"
         },
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-10-22-110753120.html",
           "sha256": "7a44e45ba6637449834e0287cd7364c122ce9b374482122fd75d03162ea7ed54",
           "url": "https://trove.nla.gov.au/newspaper/article/110753120"
         },
@@ -845,12 +845,12 @@
       "local": "data/historical-polls/receipts/Native_1973-11-25_Saulwick.html",
       "sha256": "aa0f6d9bc1bbb027744c1ef5130d7199f643f0d6403755d9c61d42ba1268a841",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-12-08-131697132.pdf",
         "sha256": "a9a8f5e0d5cee73bcd5493b58654e63260667562a69955a44575d63418d41fca"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1973-12-08-131697132.html",
           "sha256": "4a64962269db2bc05e3a7757a0f04e902d7fe7e260f3139c64ad7f18a818249a",
           "url": "https://trove.nla.gov.au/newspaper/article/131697132"
         }
@@ -864,12 +864,12 @@
       "local": "data/historical-polls/receipts/Native_1974-02-24_Saulwick.html",
       "sha256": "5569e59fa71a631fbf8a295292d7a27d4a5005974664f76edea55fd103998e80",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1974-03-09-110765540.pdf",
         "sha256": "e4cb4cfad6acba0a784c62a29c77bf89c2d5dbecfbc8057b7d657eee53feb477"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1974-03-09-110765540.html",
           "sha256": "30be3ee5a86e82050bce374c4c9f84019f61e146cae26da8e654027e37792a1b",
           "url": "https://trove.nla.gov.au/newspaper/article/110765540"
         },
@@ -884,11 +884,11 @@
       "id": "trove-The-Canberra-Times-1983-03-02-116371302",
       "title": "Hawke cites figures (poll item: Poll shows Labor lead of llpc)",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/116371302",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1983-03-02-116371302.html",
       "sha256": "8b64a2594fe4979cbc3abe3c5daa132baaca022d7787dbb3220dde96d1db7645",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
         "sha256": "1e5a6e267d2bb46a35e013c3f552b79b667ef2fc4f39a48ef82dec72dc6005fa"
       }
     },
@@ -900,7 +900,7 @@
       "local": "data/historical-polls/receipts/Native_1984-10-28_Saulwick.html",
       "sha256": "bed53b530513c544fbdcaa3e868189fd3a9835f1ac440f9a651d260d46ac9b78",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
         "sha256": "da8dae229fafdc65cdc3e4c04cffcd14b9cdaa7f2f2b0e9524dfca3adb1c4671"
       },
       "nativeReceipts": [
@@ -910,7 +910,7 @@
           "url": "https://trove.nla.gov.au/newspaper/article/122526447"
         },
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-03-122526447.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-03-122526447.html",
           "sha256": "de66b67bbb999f69590293eb8764168fb14f8a1a9fb0c5b8b1c830d32d768df7",
           "url": "https://trove.nla.gov.au/newspaper/article/122526447"
         }
@@ -920,11 +920,11 @@
       "id": "trove-The-Canberra-Times-1984-11-15-122528594",
       "title": "ELECTION 84: Labor will rule House, not Senate: poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122528594",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-15-122528594.html",
       "sha256": "bdbcf623d2cd000f60777ba30803afe64f3c717f01d6ff383a2cf64ccddfd3aa",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
         "sha256": "e42654b15b6aa8500b77c424838f7fea15c553c570d015219d22b5f6759d6814"
       }
     },
@@ -932,11 +932,11 @@
       "id": "trove-The-Canberra-Times-1984-11-22-122529807",
       "title": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122529807",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-22-122529807.html",
       "sha256": "ec6154ba9876d0126ea3894e00c2cae86becd93d4b050ec255ec2e454891c1ed",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
         "sha256": "8c27dcf10a09a6a56d2ee6f8c4a92bfc992a5c7207d2ea284d1c4d52f8ee3b61"
       }
     },
@@ -944,11 +944,11 @@
       "id": "trove-The-Canberra-Times-1988-06-01-101985994",
       "title": "Near-tie in latest poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/101985994",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1988-06-01-101985994.html",
       "sha256": "e33c79505fa0e08681de0dd9fa975ac1ea51b2e7f78c1abd9acac3ccd8c26d36",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
         "sha256": "73df1edfbfb90995d2ae7ae512493f3ca537d080a0cf8aca95b95d71af96fef5"
       }
     },
@@ -960,12 +960,12 @@
       "local": "data/historical-polls/receipts/Native_1989-01-28_Morgan.html",
       "sha256": "4270ce151d7c346c9a6b855c644a16c9b60053906ce9214f7bb421d363ef22b3",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-02-08-120909342.pdf",
         "sha256": "66f0d15a6e20b216dda483bb22aaad0b7d7598acac6f5a9623e093cfb6dcd02e"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-02-08-120909342.html",
           "sha256": "b827e8fe0c80262708fb09229e1d37162d79f4cc8ba16cbcdbbbf15eede1e3d7",
           "url": "https://trove.nla.gov.au/newspaper/article/120909342"
         }
@@ -975,11 +975,11 @@
       "id": "trove-The-Canberra-Times-1989-03-08-120915200",
       "title": "ALP 'popularity fall'",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120915200",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-03-08-120915200.html",
       "sha256": "9e3facbc40583541b05ed5ed9453a598a323ad83cd4230de046185aa865b89ee",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
         "sha256": "2bc24a983daf8eb4962b1f38e446f46ef4e01d844dbe809cce6a26a743da64db"
       }
     },
@@ -987,11 +987,11 @@
       "id": "trove-The-Canberra-Times-1989-06-28-122272858",
       "title": "Coalition 'would have won'",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122272858",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-06-28-122272858.html",
       "sha256": "8c9638853c47c2fc42f64b1dee7954d6d807931db066886e88535a39d7ca49c1",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
         "sha256": "b9e985dce4eb977fa5c315f76c261450f18c504d76a431173ba034e939bcadbe"
       }
     },
@@ -999,11 +999,11 @@
       "id": "trove-The-Canberra-Times-1989-08-16-122276562",
       "title": "Peacock popularity up",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122276562",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-08-16-122276562.html",
       "sha256": "361870aa718b1f63bc2073257c0deb9254c2fdd333f52617a13235de34f07224",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
         "sha256": "cc023c20178e41b9ddebd4b258f855247fcdde9a93f5527eeae7c4e62a06450b"
       }
     },
@@ -1011,11 +1011,11 @@
       "id": "trove-The-Canberra-Times-1989-09-20-120853921",
       "title": "Patience wears at talk of Christmas",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120853921",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-09-20-120853921.html",
       "sha256": "41f726749e1f811ff5066cca6e384a73f9a263dd2105044b5f7813d821f87ed8",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
         "sha256": "a9a2f9cc8280d049cf7de6ccb7aeec9652f57935696fdcb757df3dbdba06cc4f"
       }
     },
@@ -1023,11 +1023,11 @@
       "id": "trove-The-Canberra-Times-1989-10-07-122090639",
       "title": "Even struggle between parties — Poll Watch",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122090639",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-07-122090639.html",
       "sha256": "69ba65d6bc7a34502c0220bbd87695211f1f2b3f7f65c0f1b30b07d75635a171",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
         "sha256": "893c4bf3d8ae11b7f0acf32135c0c9d2583b6f13c82433ed5eb9bc91430e8c56"
       }
     },
@@ -1039,12 +1039,12 @@
       "local": "data/historical-polls/receipts/Native_1989-10-09_Saulwick.html",
       "sha256": "a6eb5c918c68ed22ed14b70f47662612b0cf36ba08c1654973724974bd7be99c",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-14-122092367.pdf",
         "sha256": "56fa5ed692e3f1359d8e6ccaae97e5a31894cb35d4164db1befab0c813580c59"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-14-122092367.html",
           "sha256": "66e9ecba8c6a588076dd20dca7d13919ea1799d2cf2d2c659f3b0cce47ccda85",
           "url": "https://trove.nla.gov.au/newspaper/article/122092367"
         }
@@ -1054,11 +1054,11 @@
       "id": "trove-The-Canberra-Times-1989-10-21-122093891",
       "title": "Hawke's fading popularity a problem facing the ALP",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122093891",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-21-122093891.html",
       "sha256": "44413c77e8d92932a70ae9f22113fc2e7fd7ae7d90d93232d96cbdc8d2dae7d6",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
         "sha256": "b402229b7b06ffcb79371adfa459b1692a9e3c5b61f25041190db53023fd0780"
       }
     },
@@ -1066,11 +1066,11 @@
       "id": "trove-The-Canberra-Times-1989-11-04-120857686",
       "title": "Swimming against a tide of unfavourable opinion — Poll Watch",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120857686",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-11-04-120857686.html",
       "sha256": "b0e45b67820557e3a9048b29d5f7b2da8f23b2fe9897ccbcc5ed23d6880a75e3",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
         "sha256": "5abb8540853715d227862909c4d4a017781769b94902407880da05c7c476cfc0"
       }
     },
@@ -1078,11 +1078,11 @@
       "id": "trove-The-Canberra-Times-1989-11-15-120860034",
       "title": "Government approval up",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120860034",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-11-15-120860034.html",
       "sha256": "d4a8a81167761207c7f4d7bc72c2557db82d727e5a0ada811d32668ff1cc46b0",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
         "sha256": "5a9d2e921d75202b5084d1066e9ca718b2c13c15bbb6a2ffb1b3c3fa6e290540"
       }
     },
@@ -1090,11 +1090,11 @@
       "id": "trove-The-Canberra-Times-1989-12-02-120863946",
       "title": "Labor looking good to win the Queensland election",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120863946",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-12-02-120863946.html",
       "sha256": "9b015159ec4f7576057f31578771a392a4b5c804de5007cd15f66a1ac67efe24",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
         "sha256": "48731a754eafd514236a99ca2d184dabfe075ec689a11d2e08c368afda806149"
       }
     },
@@ -1106,12 +1106,12 @@
       "local": "data/historical-polls/receipts/Native_1989-12-03_Morgan.html",
       "sha256": "17508d77bba891db9e5f9085d7262eb46f1cdc5b1a10acd492525c6ebe62909c",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-12-16-120866974.pdf",
         "sha256": "a7b7804903ceb1cd2dfde6afe1644479b878487f79fe299ed0717a3bbbc11efa"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-12-16-120866974.html",
           "sha256": "37ae2159fe1317fff433eba876d6811218228525ebedad872b5976568a5ccc72",
           "url": "https://trove.nla.gov.au/newspaper/article/120866974"
         }
@@ -1125,12 +1125,12 @@
       "local": "data/historical-polls/receipts/Native_1990-01-28_Morgan.html",
       "sha256": "cea84d980a920a4f685fc279852c32467f6711bb3845998f2b76b6f37d03e2fe",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-07-131177045.pdf",
         "sha256": "6a98024ebcca3b6928223095bfd371ac744007cd468320cac0618523200eb50a"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-07-131177045.html",
           "sha256": "52918c0c2e0422946f0f063ac3c9af3452a7e24f8f5774b8022ddd5700f486a6",
           "url": "https://trove.nla.gov.au/newspaper/article/131177045"
         },
@@ -1149,12 +1149,12 @@
       "local": "data/historical-polls/receipts/Native_1990-02-17_AGB-McNair.html",
       "sha256": "a36a9645b8a34144de186d3af92ecd02bdef00cbf01bfbb27d940df2a6504507",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-21-131180529.pdf",
         "sha256": "6cf2b43845ff9c01cdc98acf6f64604a461fc3ce1d215b9e84166af4aaeb149b"
       },
       "nativeReceipts": [
         {
-          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-21-131180529.html",
           "sha256": "5939e55e5b7b9de5c4758d951d5c1bf10d611fac8a631ffa57b0b879eab6eaf2",
           "url": "https://trove.nla.gov.au/newspaper/article/131180529"
         }
@@ -1164,11 +1164,11 @@
       "id": "trove-The-Canberra-Times-1990-02-28-131182400",
       "title": "Hawke winner of Great Debate: poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/131182400",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-28-131182400.html",
       "sha256": "269daec485d65ba8a8ba2341914458eff1cf09b291486fb4e0caaee8d90b2d2b",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
         "sha256": "89cce1272e369ded077bf628a36edd0f51728b8b09116f23f897457f2037a163"
       }
     },
@@ -1176,11 +1176,11 @@
       "id": "trove-The-Canberra-Times-1990-06-02-120889894",
       "title": "Little chance of Labor win now, says survey",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120889894",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-06-02-120889894.html",
       "sha256": "fb68d4f7454558d120a0dd19a8ceb9bf5dfca81ebc97c310c24e1e69ab69988e",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
         "sha256": "feb2a8dc15c32d6b8ed407e1f33da0596751f5f9a16fbba5c1093f9f10d0b7cb"
       }
     },
@@ -1188,11 +1188,11 @@
       "id": "trove-The-Canberra-Times-1990-06-16-120892754",
       "title": "POLL WATCH: Hewson still ahead in popularity",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/120892754",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-06-16-120892754.html",
       "sha256": "58ffad47ad5858f859a2c7194412670e6095cfbf5991082564f1a4f75e96fd67",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
         "sha256": "1b0b62ffe9ecf9a225346a5dc9009b8dad3738c6d805e9eea4eb31cc74a8b0cd"
       }
     },
@@ -1200,11 +1200,11 @@
       "id": "trove-The-Canberra-Times-1990-12-12-122330003",
       "title": "Hawke is up while Govt stays low",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122330003",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-12-12-122330003.html",
       "sha256": "7ffc7565647c2d10516ee0bbf2bd0cc3e9a04f0ffea4247d721b7e32766ada32",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
         "sha256": "2380f7a6e1bf1cf0c04175fae2a9657893043fa7334955779bae45fa4882f312"
       }
     },
@@ -1212,11 +1212,11 @@
       "id": "trove-The-Canberra-Times-1991-12-23-122399448",
       "title": "New Keating ministry 'before the New Year'",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/122399448",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1991-12-23-122399448.html",
       "sha256": "c79fa0e306cf6c507ee8c3835f94048b74c44ae9ef232af7b05d75cd0a27e5fe",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
         "sha256": "d07f5b99c525b0d180b3823a8c5c8a5caff2ac9f74cf4685a1832a0d08dafcb8"
       }
     },
@@ -1224,11 +1224,11 @@
       "id": "trove-The-Canberra-Times-1992-01-15-118164139",
       "title": "Morgan Gallup Poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-118164139-native.pdf",
-      "local": "data/historical-polls/reports/trove-118164139-voter-intents-transcript.html",
+      "url": "https://auspoltracker.com/poll-articles/trove-118164139-native.pdf",
+      "local": ".build/poll-articles/Trove articles/trove-118164139-voter-intents-transcript.html",
       "sha256": "14c401dfe7d7b32482c3c5c1e8c49bf22dc4158c3fe96630d92230cb44439016",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-118164139-native.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-118164139-native.pdf",
         "sha256": "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3"
       }
     },
@@ -1236,11 +1236,11 @@
       "id": "trove-The-Canberra-Times-1992-06-20-126929912",
       "title": "Coalition ahead but Hewson slides: poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126929912",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-06-20-126929912.html",
       "sha256": "2e2a0f38b7d66f5f65614f5a872fbdf242de46122dec7ed0fe770f90d496c2d5",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
         "sha256": "26ae651bebc6aa161eb012c84fe7ec71b66863f2bcbdb6a7dba5a09872f82474"
       }
     },
@@ -1248,11 +1248,11 @@
       "id": "trove-The-Canberra-Times-1992-08-10-137171832",
       "title": "Poll shows Coalition would top federal vote",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/137171832",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-08-10-137171832.html",
       "sha256": "ced7168d1a919f8bc022e2633c3673acf1cf4ad6190450d943973b64e5ffabf8",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
         "sha256": "6a873fd9c58a728d4ebfc11395b6dee2906f31f380de10123ff5d8827c5114f8"
       }
     },
@@ -1260,11 +1260,11 @@
       "id": "trove-The-Canberra-Times-1992-09-12-126942162",
       "title": "PM bounces back — or does he?",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126942162",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-09-12-126942162.html",
       "sha256": "bf361969d69188c4122710d55f9a97e4583300ef220296e7d21afe5d996c5f85",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
         "sha256": "569e5a127ba36439afca7b8b1ff281f1293bc9c3fbb508dad3d850baaa1165f1"
       }
     },
@@ -1272,11 +1272,11 @@
       "id": "trove-The-Canberra-Times-1992-10-19-126949968",
       "title": "Keating warns of pay losses",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126949968",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-10-19-126949968.html",
       "sha256": "8c71965c93797ee08f25ca63074718cfafb502ca0ed63b42b042f3a6f266f4e8",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
         "sha256": "05cb1c64848647d0b07fc13ea0bc5b8abdf4ed2ff01ef3d92f177bc2f1517503"
       }
     },
@@ -1284,11 +1284,11 @@
       "id": "trove-The-Canberra-Times-1992-11-30-126958678",
       "title": "Labor's support up again",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126958678",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-11-30-126958678.html",
       "sha256": "399fd98299e7acba7292fc40767f165242a81af71358258b5697ba9865645616",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
         "sha256": "fad24cd7c3d4dd6b7a37fbd100b9ef8f9895bf024c46bf0d2e06c2139af42c20"
       }
     },
@@ -1296,11 +1296,11 @@
       "id": "trove-The-Canberra-Times-1993-01-25-126971578",
       "title": "BRIEFING — ALP would win",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126971578",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-01-25-126971578.html",
       "sha256": "02645d7a9a7d402764cb8c0e537d28aafa252acbe3578721eae96a2f3d05ad43",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
         "sha256": "08218ea2e0400a1bc5b31875cfa21f6b30a4a345a2e950567f966acfc791e35e"
       }
     },
@@ -1308,11 +1308,11 @@
       "id": "trove-The-Canberra-Times-1993-02-08-126974562",
       "title": "Labor holds popularity poll lead",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/126974562",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-02-08-126974562.html",
       "sha256": "39c826253b654ad41f69f9de8bfa15059ac91ec4ba7c6d464f18914bc7a9244b",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
         "sha256": "13a5279f096061e682762654da74118a3b750465c7c5f447ad00b5a4b011e4f7"
       }
     },
@@ -1320,11 +1320,11 @@
       "id": "trove-The-Canberra-Times-1993-06-05-127230754",
       "title": "Hewson recovers a little popularity",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/127230754",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-06-05-127230754.html",
       "sha256": "99d366b4352ab8ac05bce0fda874d7a8ee265e88ea2540bfffa90b5dc70ad79f",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
         "sha256": "d617ca792f00dd05f99b4bc865522d8a2b63d83e49901befb68fbfde73c59585"
       }
     },
@@ -1332,11 +1332,11 @@
       "id": "trove-The-Canberra-Times-1993-09-05-127244923",
       "title": "ALP support dives by 10pc in latest poll",
       "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.html",
+      "url": "https://trove.nla.gov.au/newspaper/article/127244923",
+      "local": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-09-05-127244923.html",
       "sha256": "5df774c462d38d31961d388db6c96708dc81c640d91da958fbde476337f94a6d",
       "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
+        "file": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
         "sha256": "00cac0e9361fed5ed257d7f2c73b28c9cbb3f532ec0c818a04a6d06a6f83bbfe"
       }
     },
@@ -1404,9 +1404,9 @@
           "dlp": 6,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/110671548",
         "sourceId": "historical:1972:1971-03-07:ANOP",
-        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1971-08-31-110671548",
@@ -1445,9 +1445,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/136971420",
         "sourceId": "historical:1974:1973-03-31:Morgan",
-        "sourceNote": "ALP increases popularity, The Canberra Times, 1973-04-20; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP increases popularity, The Canberra Times, 1973-04-20; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-04-20-136971420",
@@ -1487,7 +1487,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-06-15_Morgan.html",
         "sourceId": "historical:1974:1973-06-15:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1973-06-15, The Bulletin, 1973-07-21; the displayed national voting intention and the figures quoted by that report. June 1973 only; the 15th is a month-placement, not an exact printed day. Only June/month placement is supported; 15 June is not a claimed exact fieldwork day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1973-06-15, The Bulletin, 1973-07-21; the displayed national voting intention and the figures quoted by that report. June 1973 only; the 15th is a month-placement, not an exact printed day. Only June/month placement is supported; 15 June is not a claimed exact fieldwork day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1629024566 (issue OCR nla.obj-1343100044)|1973-06-15|Morgan",
@@ -1522,9 +1522,9 @@
           "dlp": 2,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/110753120",
         "sourceId": "historical:1974:1973-07-15:McNair Anderson",
-        "sourceNote": "LIBERAL MOTION (includes 'ALP behind, poll says'), The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "LIBERAL MOTION (includes 'ALP behind, poll says'), The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-10-22-110753120",
@@ -1564,7 +1564,7 @@
         "undBasis": "raw",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-09-09_Saulwick.html",
         "sourceId": "historical:1974:1973-09-09:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-09-09, The Canberra Times, 1973-09-22; the displayed national voting intention and the figures quoted by that report. Printed 8-9 September 1973 weekend; sample is the words Two thousand, not an inferred n. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-09-09, The Canberra Times, 1973-09-22; the displayed national voting intention and the figures quoted by that report. Printed 8-9 September 1973 weekend; sample is the words Two thousand, not an inferred n. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-09-22-110748929|1973-09-09|Saulwick",
@@ -1605,7 +1605,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-10-15_McNair-Anderson.html",
         "sourceId": "historical:1974:1973-10-15:McNair Anderson",
-        "sourceNote": "Verified native-report excerpts — McNair Anderson, 1973-10-15, The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day. Only 'earlier this month' dates the fieldwork; 15 October is a month-approximation token, not an exact day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — McNair Anderson, 1973-10-15, The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day. Only 'earlier this month' dates the fieldwork; 15 October is a month-approximation token, not an exact day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-10-22-110753120|1973-10-15|McNair Anderson",
@@ -1646,7 +1646,7 @@
         "undBasis": "raw",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-11-25_Saulwick.html",
         "sourceId": "historical:1974:1973-11-25:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-11-25, The Canberra Times, 1973-12-08; the displayed national voting intention and the figures quoted by that report. Printed 24-25 November 1973 weekend. Raw and allocated Other are separate sums, never equalised. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-11-25, The Canberra Times, 1973-12-08; the displayed national voting intention and the figures quoted by that report. Printed 24-25 November 1973 weekend. Raw and allocated Other are separate sums, never equalised. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-12-08-131697132|1973-11-25|Saulwick",
@@ -1684,7 +1684,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1974-01-15_Morgan.html",
         "sourceId": "historical:1974:1974-01-15:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1974-01-15, The Bulletin, 1974-02-16; the displayed national voting intention and the figures quoted by that report. January 1974 only; 15 January is month-placement, not a printed exact day. January 15 is month placement only; no exact start day or undecided share is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1974-01-15, The Bulletin, 1974-02-16; the displayed national voting intention and the figures quoted by that report. January 1974 only; 15 January is month-placement, not a printed exact day. January 15 is month placement only; no exact start day or undecided share is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1635301310 (issue OCR nla.obj-1379940306)|1974-01-15|Morgan",
@@ -1716,7 +1716,7 @@
         "tpp_lnp": 53.6,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1974-02-24_Saulwick.html",
         "sourceId": "historical:1974:1974-02-24:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1974-02-24, The Canberra Times, 1974-03-09; the displayed national voting intention and the figures quoted by that report. Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares. Raw undecided: retained OCR prints 7.5 while fresh native-raster readings print 7.3. Raw party shares are not printed and must not be recovered from the allocated percentages. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1974-02-24, The Canberra Times, 1974-03-09; the displayed national voting intention and the figures quoted by that report. Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares. Raw undecided: retained OCR prints 7.5 while fresh native-raster readings print 7.3. Raw party shares are not printed and must not be recovered from the allocated percentages. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1974-03-09-110765540|1974-02-24|Saulwick",
@@ -1747,10 +1747,10 @@
           "alp": 48,
           "lnp": 45
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/250551352",
         "sourceId": "historical:1974:1974-05-05:ANOP",
         "sum": 93,
-        "sourceNote": "Close battle, Papua New Guinea Post-Courier, 1974-05-10; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Close battle, Papua New Guinea Post-Courier, 1974-05-10; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352",
@@ -1785,9 +1785,9 @@
           "oth": 2,
           "ap": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646655466",
         "sourceId": "historical:1975:1975-03-08:Morgan",
-        "sourceNote": "ALP gains but would still lose, The Bulletin, 1975-05-17; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP gains but would still lose, The Bulletin, 1975-05-17; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646655466",
@@ -1822,9 +1822,9 @@
           "oth": 3,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646123381",
         "sourceId": "historical:1975:1975-06-28:Morgan",
-        "sourceNote": "The Opposition strongly favored, The Bulletin, 1975-07-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "The Opposition strongly favored, The Bulletin, 1975-07-12; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646123381",
@@ -1864,7 +1864,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1975-09-27_Morgan.html",
         "sourceId": "historical:1975:1975-09-27:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1975-09-27, The Bulletin, 1975-10-11; the displayed national voting intention and the figures quoted by that report. Printed Sept 20,27 1975; current-wave 2,219 sample and separate 5 percent not-decided. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1975-09-27, The Bulletin, 1975-10-11; the displayed national voting intention and the figures quoted by that report. Printed Sept 20,27 1975; current-wave 2,219 sample and separate 5 percent not-decided. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1742987885|1975-09-27|Morgan",
@@ -1900,9 +1900,9 @@
           "oth": 4,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1745528338",
         "sourceId": "historical:1975:1975-11-01:Morgan",
-        "sourceNote": "Opposition still in front, but..., The Bulletin, 1975-11-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Opposition still in front, but..., The Bulletin, 1975-11-15; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1745528338",
@@ -1938,9 +1938,9 @@
           "oth": 5,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1703288132",
         "sourceId": "historical:1977:1976-03-06:Morgan",
-        "sourceNote": "Labor clings to its loser image, The Bulletin, 1976-03-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor clings to its loser image, The Bulletin, 1976-03-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1703288132",
@@ -1975,9 +1975,9 @@
           "oth": 4,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646222933",
         "sourceId": "historical:1977:1976-04-17:Morgan",
-        "sourceNote": "NSW election surprise, The Bulletin, 1976-05-01; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "NSW election surprise, The Bulletin, 1976-05-01; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646222933",
@@ -2016,9 +2016,9 @@
         },
         "und": 4,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1644895167",
         "sourceId": "historical:1977:1976-06-12:Morgan",
-        "sourceNote": "Fraser would win, but lose seats, The Bulletin, 1976-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Fraser would win, but lose seats, The Bulletin, 1976-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1644895167",
@@ -2057,9 +2057,9 @@
         },
         "und": 6,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1756247511",
         "sourceId": "historical:1977:1976-09-18:Morgan",
-        "sourceNote": "Government has solid and steady support, The Bulletin, 1976-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government has solid and steady support, The Bulletin, 1976-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1756247511",
@@ -2094,9 +2094,9 @@
           "oth": 3,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1762448214",
         "sourceId": "historical:1977:1977-02-19:Morgan",
-        "sourceNote": "Liberal or Labor, it is touch and go, The Bulletin, 1977-03-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberal or Labor, it is touch and go, The Bulletin, 1977-03-05; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1762448214",
@@ -2131,9 +2131,9 @@
           "oth": 3,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1727609291",
         "sourceId": "historical:1977:1977-04-16:Morgan",
-        "sourceNote": "Good news for ALP, bad news for Whitlam, The Bulletin, 1977-05-28; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Good news for ALP, bad news for Whitlam, The Bulletin, 1977-05-28; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1727609291",
@@ -2173,9 +2173,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1728708087",
         "sourceId": "historical:1977:1977-07-09:Morgan",
-        "sourceNote": "Public Opinion, The Bulletin, 1977-07-30; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Public Opinion, The Bulletin, 1977-07-30; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1728708087",
@@ -2210,9 +2210,9 @@
           "oth": 2,
           "ap": 1
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
         "sourceId": "historical:1977:1977-08-13:Morgan",
-        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731149053",
@@ -2252,9 +2252,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
         "sourceId": "historical:1977:1977-09-24:Morgan",
-        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731149053",
@@ -2295,7 +2295,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1977-10-22_Morgan.html",
         "sourceId": "historical:1977:1977-10-22:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1977-10-22, The Bulletin, 1977-11-05; the displayed national voting intention and the figures quoted by that report. Printed 15-22 October 1977. Democrats 6 stay separate from AP 1 + Others 3 = Other 4. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1977-10-22, The Bulletin, 1977-11-05; the displayed national voting intention and the figures quoted by that report. Printed 15-22 October 1977. Democrats 6 stay separate from AP 1 + Others 3 = Other 4. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731489719|1977-10-22|Morgan",
@@ -2335,9 +2335,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1734897793",
         "sourceId": "historical:1980:1978-03-25:Morgan",
-        "sourceNote": "Hayden now equal with Fraser in popularity poll, The Bulletin, 1978-04-18; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hayden now equal with Fraser in popularity poll, The Bulletin, 1978-04-18; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1734897793",
@@ -2372,9 +2372,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1739020541",
         "sourceId": "historical:1980:1978-04-22:Morgan",
-        "sourceNote": "Fraser would win easily, The Bulletin, 1978-05-30; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Fraser would win easily, The Bulletin, 1978-05-30; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1739020541",
@@ -2410,9 +2410,9 @@
           "dlp": 1,
           "oth": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1767026959",
         "sourceId": "historical:1980:1978-07-15:Morgan",
-        "sourceNote": "Hayden's approval rating surges up, The Bulletin, 1978-08-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hayden's approval rating surges up, The Bulletin, 1978-08-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1767026959",
@@ -2453,7 +2453,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1978-09-30_Morgan.html",
         "sourceId": "historical:1980:1978-09-30:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1978-09-30, The Bulletin, 1978-10-24; the displayed national voting intention and the figures quoted by that report. Printed 23-30 September 1978; 1,931 electors and 5 percent non-answer for this same current wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1978-09-30, The Bulletin, 1978-10-24; the displayed national voting intention and the figures quoted by that report. Printed 23-30 September 1978; 1,931 electors and 5 percent non-answer for this same current wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1757739780|1978-09-30|Morgan",
@@ -2493,9 +2493,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1742118022",
         "sourceId": "historical:1980:1978-10-14:Morgan",
-        "sourceNote": "Two percent rise in ALP support, The Bulletin, 1978-11-07; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Two percent rise in ALP support, The Bulletin, 1978-11-07; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1742118022",
@@ -2531,9 +2531,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1638878363",
         "sourceId": "historical:1980:1979-02-03:Morgan",
-        "sourceNote": "Labor maintains a slender lead over Libs, The Bulletin, 1979-02-27; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor maintains a slender lead over Libs, The Bulletin, 1979-02-27; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1638878363",
@@ -2572,9 +2572,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1638987138",
         "sourceId": "historical:1980:1979-03-03:Morgan",
-        "sourceNote": "The Robinson Affair had little impact, The Bulletin, 1979-03-27; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "The Robinson Affair had little impact, The Bulletin, 1979-03-27; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1638987138",
@@ -2609,9 +2609,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1758857152",
         "sourceId": "historical:1980:1979-04-14:Morgan",
-        "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1758857152",
@@ -2649,9 +2649,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1739168534",
         "sourceId": "historical:1980:1979-06-09:Morgan",
-        "sourceNote": "Labor leads by 11 percent, The Bulletin, 1979-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor leads by 11 percent, The Bulletin, 1979-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1739168534",
@@ -2685,9 +2685,9 @@
           "dem": 5,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
         "sourceId": "historical:1980:1979-07-07:Morgan",
-        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1759175368",
@@ -2723,7 +2723,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1979-08-18_Morgan.html",
         "sourceId": "historical:1980:1979-08-18:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1979-08-18, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Printed Aug 11,18 1979; not a duplicate merely because another row has the same party shares. Wave-specific sample and undecided are not printed for Aug 11,18. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1979-08-18, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Printed Aug 11,18 1979; not a duplicate merely because another row has the same party shares. Wave-specific sample and undecided are not printed for Aug 11,18. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1759175368|1979-08-18|Morgan",
@@ -2762,9 +2762,9 @@
         },
         "und": 5,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
         "sourceId": "historical:1980:1979-09-22:Morgan",
-        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1759175368",
@@ -2800,7 +2800,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1979-12-01_Morgan.html",
         "sourceId": "historical:1980:1979-12-01:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1979-12-01, The Bulletin, 1980-01-15; the displayed national voting intention and the figures quoted by that report. Printed Nov 24-Dec 1 1979; sample and undecided from Dec 8,15 are not borrowed. Wave-specific sample and undecided are not printed for Nov 24-Dec 1. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1979-12-01, The Bulletin, 1980-01-15; the displayed national voting intention and the figures quoted by that report. Printed Nov 24-Dec 1 1979; sample and undecided from Dec 8,15 are not borrowed. Wave-specific sample and undecided are not printed for Nov 24-Dec 1. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1592831989|1979-12-01|Morgan",
@@ -2839,9 +2839,9 @@
         },
         "und": 6,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1564286518",
         "sourceId": "historical:1980:1980-03-30:Morgan",
-        "sourceNote": "Government has slight lead, The Bulletin, 1980-04-22; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government has slight lead, The Bulletin, 1980-04-22; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1564286518",
@@ -2876,9 +2876,9 @@
           "dem": 7,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1571612100",
         "sourceId": "historical:1980:1980-04-27:Morgan",
-        "sourceNote": "Liberals still holding slender lead, The Bulletin, 1980-05-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberals still holding slender lead, The Bulletin, 1980-05-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1571612100",
@@ -2918,7 +2918,7 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1980-07-20_Morgan.html",
         "sourceId": "historical:1980:1980-07-20:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1980-07-20, The Bulletin, 1980-08-12; the displayed national voting intention and the figures quoted by that report. Printed 12-20 July 1980. The narrative's 2,548 and 8 percent belong to the linked article, not a state or later wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1980-07-20, The Bulletin, 1980-08-12; the displayed national voting intention and the figures quoted by that report. Printed 12-20 July 1980. The narrative's 2,548 and 8 percent belong to the linked article, not a state or later wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731770809|1980-07-20|Morgan",
@@ -2949,10 +2949,10 @@
           "alp": 52,
           "lnp": 42
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/116371302",
         "sourceId": "historical:1983:1983-02-20:Morgan",
         "sum": 94,
-        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Only 94% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Only 94% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1983-03-02-116371302",
@@ -2989,7 +2989,7 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1984-10-28_Saulwick.html",
         "sourceId": "historical:1984:1984-10-28:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-03-122526447|1984-10-28|Saulwick",
@@ -3021,10 +3021,10 @@
           "alp": 52,
           "lnp": 38
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122528594",
         "sourceId": "historical:1984:1984-11-04:Morgan",
         "sum": 90,
-        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-15-122528594",
@@ -3054,10 +3054,10 @@
           "alp": 50,
           "lnp": 43
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122529807",
         "sourceId": "historical:1984:1984-11-18:Spectrum",
         "sum": 93,
-        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-22-122529807",
@@ -3086,9 +3086,9 @@
         "tppEra": "1984",
         "tpp_alp": 47.1,
         "tpp_lnp": 52.9,
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1987-03-28_page-2.pdf",
         "sourceId": "historical:1987:1987-03-22:Spectrum",
-        "sourceNote": "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newsbank-Sydney-Morning-Herald-1987-03-28-news-11BCF63D736D1D88",
@@ -3117,7 +3117,7 @@
         "tpp_lnp": 43.8,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-07-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3140,9 +3140,9 @@
         "oth": 8,
         "sample": 1000,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-03-12_page-7.pdf",
         "sourceId": "historical:1990:1988-03-09:Saulwick",
-        "sourceNote": "COALITION WOULD HAVE WON FEDERAL ELECTION THIS MONTH, SAYS POLL - SYDNEY MORNING HERALD SAULWICK POLL, Sydney Morning Herald, 1988-03-12; the displayed national voting intention and the figures quoted by that report. The printed national table gives ALP 38, Liberal 35 and National 8 (combined Coalition 43), Democrat 10 and Other 8, total 100. Exact fieldwork 7–9 March, n=1,000 by telephone. National Other=8 replaces the old aggregate only because the full vector is now printed. No undecided or published 2PP appears in this article; the existing primaryOnly and null 2PP remain. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "COALITION WOULD HAVE WON FEDERAL ELECTION THIS MONTH, SAYS POLL - SYDNEY MORNING HERALD SAULWICK POLL, Sydney Morning Herald, 1988-03-12; the displayed national voting intention and the figures quoted by that report. The printed national table gives ALP 38, Liberal 35 and National 8 (combined Coalition 43), Democrat 10 and Other 8, total 100. Exact fieldwork 7–9 March, n=1,000 by telephone. National Other=8 replaces the old aggregate only because the full vector is now printed. No undecided or published 2PP appears in this article; the existing primaryOnly and null 2PP remain. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newsbank-Sydney-Morning-Herald-1988-03-12-news-11BCF379362E9330",
@@ -3170,10 +3170,10 @@
         "oth": null,
         "sample": 2147,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/101985994",
         "sourceId": "historical:1990:1988-05-21:Morgan",
         "sum": 97,
-        "sourceNote": "Near-tie in latest poll, The Canberra Times, 1988-06-01; the displayed national voting intention and the figures quoted by that report. Only 97% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Near-tie in latest poll, The Canberra Times, 1988-06-01; the displayed national voting intention and the figures quoted by that report. Only 97% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1988-06-01-101985994",
@@ -3202,7 +3202,7 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-01-28_Morgan.html",
         "sourceId": "historical:1990:1989-01-28:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1989-01-28, The Canberra Times, 1989-02-08; the displayed national voting intention and the figures quoted by that report. Printed 21-28 January 1989. Coalition is named Liberal 36 + National 8 = 44, not a residual. n=2147 is split across retained OCR lines. No separate raw/undecided split is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1989-01-28, The Canberra Times, 1989-02-08; the displayed national voting intention and the figures quoted by that report. Printed 21-28 January 1989. Coalition is named Liberal 36 + National 8 = 44, not a residual. n=2147 is split across retained OCR lines. No separate raw/undecided split is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-02-08-120909342|1989-01-28|Morgan",
@@ -3230,9 +3230,9 @@
         "oth": 3,
         "sample": 2103,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120915200",
         "sourceId": "historical:1990:1989-02-26:Morgan",
-        "sourceNote": "ALP 'popularity fall', The Canberra Times, 1989-03-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP 'popularity fall', The Canberra Times, 1989-03-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-03-08-120915200",
@@ -3259,10 +3259,10 @@
         "oth": null,
         "sample": 1842,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122272858",
         "sourceId": "historical:1990:1989-06-18:Morgan",
         "sum": 95,
-        "sourceNote": "Coalition 'would have won', The Canberra Times, 1989-06-28; the displayed national voting intention and the figures quoted by that report. Only 95% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition 'would have won', The Canberra Times, 1989-06-28; the displayed national voting intention and the figures quoted by that report. Only 95% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-06-28-122272858",
@@ -3295,9 +3295,9 @@
           "dem": 10,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122090639",
         "sourceId": "historical:1990:1989-09-24:Morgan",
-        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-07-122090639",
@@ -3331,9 +3331,9 @@
           "dem": 6,
           "oth": 2.1
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122093891",
         "sourceId": "historical:1990:1989-10-08:Morgan",
-        "sourceNote": "Hawke's fading popularity a problem facing the ALP, The Canberra Times, 1989-10-21; the displayed national voting intention and the figures quoted by that report. Printed discrete fieldwork days are 30 September–1 October and 7–8 October 1989; 8 October is only the final-day key, not a claim of continuous interviewing from 30 September. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke's fading popularity a problem facing the ALP, The Canberra Times, 1989-10-21; the displayed national voting intention and the figures quoted by that report. Printed discrete fieldwork days are 30 September–1 October and 7–8 October 1989; 8 October is only the final-day key, not a claim of continuous interviewing from 30 September. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-21-122093891",
@@ -3362,7 +3362,7 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-10-09_Saulwick.html",
         "sourceId": "historical:1990:1989-10-09:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-14-122092367|1989-10-09|Saulwick",
@@ -3396,9 +3396,9 @@
           "dem": 9,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120857686",
         "sourceId": "historical:1990:1989-10-22:Morgan",
-        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-11-04-120857686",
@@ -3428,7 +3428,7 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-12-03_Morgan.html",
         "sourceId": "historical:1990:1989-12-03:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1989-12-03, The Canberra Times, 1989-12-16; the displayed national voting intention and the figures quoted by that report. Printed 25-26 November and 2-3 December 1989, telephone, n=4,092. No raw/undecided split or published 2PP is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1989-12-03, The Canberra Times, 1989-12-16; the displayed national voting intention and the figures quoted by that report. Printed 25-26 November and 2-3 December 1989, telephone, n=4,092. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-12-16-120866974|1989-12-03|Morgan",
@@ -3458,7 +3458,7 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-01-28_Morgan.html",
         "sourceId": "historical:1990:1990-01-28:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-07-131177045|1990-01-28|Morgan",
@@ -3494,9 +3494,9 @@
         },
         "und": 3,
         "undBasis": "partial",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-02-09_page-4.pdf",
         "sourceId": "historical:1990:1990-02-07:Saulwick",
-        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38",
@@ -3532,7 +3532,7 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-02-17_AGB-McNair.html",
         "sourceId": "historical:1990:1990-02-17:AGB McNair",
-        "sourceNote": "Verified native-report excerpts — AGB McNair, 1990-02-17, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — AGB McNair, 1990-02-17, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-21-131180529|1990-02-17|AGB McNair",
@@ -3566,9 +3566,9 @@
         },
         "und": 6,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/131182400",
         "sourceId": "historical:1990:1990-02-26:Saulwick",
-        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-28-131182400",
@@ -3600,10 +3600,10 @@
           "alp": 35,
           "lnp": 45
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120889894",
         "sourceId": "historical:1993:1990-05-30:Saulwick",
         "sum": 80,
-        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Only 80% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Only 80% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-06-02-120889894",
@@ -3636,9 +3636,9 @@
           "dem": 11,
           "oth": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120892754",
         "sourceId": "historical:1993:1990-06-03:Morgan",
-        "sourceNote": "POLL WATCH: Hewson still ahead in popularity, The Canberra Times, 1990-06-16; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "POLL WATCH: Hewson still ahead in popularity, The Canberra Times, 1990-06-16; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-06-16-120892754",
@@ -3671,9 +3671,9 @@
           "dem": 9,
           "oth": 10
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122330003",
         "sourceId": "historical:1993:1990-12-02:Morgan",
-        "sourceNote": "Hawke is up while Govt stays low, The Canberra Times, 1990-12-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke is up while Govt stays low, The Canberra Times, 1990-12-12; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-12-12-122330003",
@@ -3702,10 +3702,10 @@
           "alp": 41,
           "lnp": 49
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122399448",
         "sourceId": "historical:1993:1991-12-22:Quadrant",
         "sum": 90,
-        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-12-23-122399448",
@@ -3731,9 +3731,9 @@
         "dlp": null,
         "oth": 9,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-118164139-native.pdf",
+        "url": "https://auspoltracker.com/poll-articles/trove-118164139-native.pdf",
         "sourceId": "historical:1993:1992-01-05:Morgan",
-        "sourceNote": "Morgan Gallup Poll, The Canberra Times, 1992-01-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Morgan Gallup Poll, The Canberra Times, 1992-01-15; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-01-15-118164139",
@@ -3766,9 +3766,9 @@
           "dem": 6.5,
           "oth": 13
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/126929912",
         "sourceId": "historical:1993:1992-06-07:Morgan",
-        "sourceNote": "Coalition ahead but Hewson slides: poll, The Canberra Times, 1992-06-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition ahead but Hewson slides: poll, The Canberra Times, 1992-06-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-06-20-126929912",
@@ -3802,9 +3802,9 @@
           "dem": 6,
           "oth": 13
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/137171832",
         "sourceId": "historical:1993:1992-08-02:Morgan",
-        "sourceNote": "Poll shows Coalition would top federal vote, The Canberra Times, 1992-08-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Poll shows Coalition would top federal vote, The Canberra Times, 1992-08-10; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-08-10-137171832",
@@ -3842,9 +3842,9 @@
         },
         "und": 6,
         "undBasis": "decided",
-        "url": "https://auspoltracker.com/data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
         "sourceId": "historical:1993:1993-03-09:Morgan",
-        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "pdf-Roy-Morgan-Research-Centre-1993-03-10-finding-2396-19930301-1",
@@ -3876,9 +3876,9 @@
           "alp": 45.5,
           "lnp": 43
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/127230754",
         "sourceId": "historical:1996:1993-05-23:Morgan",
-        "sourceNote": "Hewson recovers a little popularity, The Canberra Times, 1993-06-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hewson recovers a little popularity, The Canberra Times, 1993-06-05; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-06-05-127230754",
@@ -3909,10 +3909,10 @@
           "lnp": 49,
           "dem": 12
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/127244923",
         "sourceId": "historical:1996:1993-09-01:Saulwick",
         "sum": 75,
-        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-09-05-127244923",
@@ -3947,7 +3947,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-09-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3982,7 +3982,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_2004-08-08_Galaxy.html",
         "sourceId": "historical:2004:2004-08-08:Galaxy",
-        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-08, The Poll Bludger (William Bowe), 2004-08-11; the displayed national voting intention and the figures quoted by that report. ‘Just last weekend’ before 11 August supports weekend-end 8 August; no fieldwork start is printed. Exact sample is only 'about 1000'. Fieldwork start and all minor-party/undecided details are unprinted. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-08, The Poll Bludger (William Bowe), 2004-08-11; the displayed national voting intention and the figures quoted by that report. ‘Just last weekend’ before 11 August supports weekend-end 8 August; no fieldwork start is printed. Exact sample is only 'about 1000'. Fieldwork start and all minor-party/undecided details are unprinted. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away|2004-08-08|Galaxy",
@@ -4017,7 +4017,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_2004-08-22_Galaxy.html",
         "sourceId": "historical:2004:2004-08-22:Galaxy",
-        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-22, The Poll Bludger (William Bowe), 2004-08-24; the displayed national voting intention and the figures quoted by that report. 20-22 August 2004 with exact n=996 in the contemporaneous Galaxy report. No Other residual 18. Minor parties and undecided are not printed. Crikey does not itself print the 43/39 voting-intention cells, so sample attribution rests on the matching same-week Galaxy release described in both reports. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-22, The Poll Bludger (William Bowe), 2004-08-24; the displayed national voting intention and the figures quoted by that report. 20-22 August 2004 with exact n=996 in the contemporaneous Galaxy report. No Other residual 18. Minor parties and undecided are not printed. Crikey does not itself print the 43/39 voting-intention cells, so sample attribution rests on the matching same-week Galaxy release described in both reports. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls|2004-08-22|Galaxy",
@@ -4052,8 +4052,8 @@
         "oth": 3
       },
       "sourceId": "historical-enrichment:1972:1971-11-15:Morgan:trove-The-Canberra-Times-1971-11-29-110690898",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
-      "sourceNote": "PM's US visit did not affect polls greatly, The Canberra Times, 1971-11-29. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/110690898",
+      "sourceNote": "PM's US visit did not affect polls greatly, The Canberra Times, 1971-11-29. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1971-11-29-110690898",
         "supplementary": [
@@ -4083,8 +4083,8 @@
         "oth": 4
       },
       "sourceId": "historical-enrichment:1972:1972-02-15:Morgan:trove-The-Canberra-Times-1972-02-28-101758911",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
-      "sourceNote": "Support for Liberals slumps, The Canberra Times, 1972-02-28. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/101758911",
+      "sourceNote": "Support for Liberals slumps, The Canberra Times, 1972-02-28. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1972-02-28-101758911",
         "supplementary": [
@@ -4116,8 +4116,8 @@
         "und": 4
       },
       "sourceId": "historical-enrichment:1974:1973-02-15:Morgan:trove-The-Canberra-Times-1973-02-19-110698809",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
-      "sourceNote": "Poll puts ALP another 1% ahead, The Canberra Times, 1973-02-19. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/110698809",
+      "sourceNote": "Poll puts ALP another 1% ahead, The Canberra Times, 1973-02-19. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-02-19-110698809",
         "supplementary": [
@@ -4142,8 +4142,8 @@
       },
       "raw": {},
       "sourceId": "historical-enrichment:1977:1977-12-02:ANOP:trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
-      "sourceNote": "Fraser, Whitlam both tip victory, Papua New Guinea Post-Courier, 1977-12-09. The report says the earlier National Times ANOP poll gave the Coalition Government a 51–49 preferred-vote lead. Therefore ALP 49/LNP 51, not ALP 51/LNP 49. This direct reading is stored separately from the existing model-implied 49.6/50.4. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/250325431",
+      "sourceNote": "Fraser, Whitlam both tip victory, Papua New Guinea Post-Courier, 1977-12-09. The report says the earlier National Times ANOP poll gave the Coalition Government a 51–49 preferred-vote lead. Therefore ALP 49/LNP 51, not ALP 51/LNP 49. This direct reading is stored separately from the existing model-implied 49.6/50.4. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
         "supplementary": [
@@ -4173,8 +4173,8 @@
         "lnp": 45
       },
       "sourceId": "historical-enrichment:1990:1989-08-06:Morgan:trove-The-Canberra-Times-1989-08-16-122276562",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
-      "sourceNote": "Peacock popularity up, The Canberra Times, 1989-08-16. Single-weekend n=1,144 with Liberal 38 and National 7 components keyed in the research supplement; no Other remainder is inferred. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/122276562",
+      "sourceNote": "Peacock popularity up, The Canberra Times, 1989-08-16. Single-weekend n=1,144 with Liberal 38 and National 7 components keyed in the research supplement; no Other remainder is inferred. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-08-16-122276562",
         "supplementary": [
@@ -4206,8 +4206,8 @@
         "lnp": 45
       },
       "sourceId": "historical-enrichment:1990:1989-09-06:Morgan:trove-The-Canberra-Times-1989-09-20-120853921",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
-      "sourceNote": "Patience wears at talk of Christmas, The Canberra Times, 1989-09-20. Direct 43.5/45 reading supplies half-point ALP precision to the existing rounded 43/45 2–9 September wave; it is not another poll Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/120853921",
+      "sourceNote": "Patience wears at talk of Christmas, The Canberra Times, 1989-09-20. Direct 43.5/45 reading supplies half-point ALP precision to the existing rounded 43/45 2–9 September wave; it is not another poll Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-09-20-120853921",
         "supplementary": [
@@ -4244,8 +4244,8 @@
         "lnp": 42
       },
       "sourceId": "historical-enrichment:1990:1989-11-01:Morgan:trove-The-Canberra-Times-1989-11-15-120860034",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
-      "sourceNote": "Government approval up, The Canberra Times, 1989-11-15. n=2,499 and Democrats 10 are exact. Others is retained as OCR 'S per cent', unresolved and null; no Other 5 is supplied from the previous poll or a residual. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/120860034",
+      "sourceNote": "Government approval up, The Canberra Times, 1989-11-15. n=2,499 and Democrats 10 are exact. Others is retained as OCR 'S per cent', unresolved and null; no Other 5 is supplied from the previous poll or a residual. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-11-15-120860034",
         "supplementary": [
@@ -4278,8 +4278,8 @@
         "lnp": 45
       },
       "sourceId": "historical-enrichment:1990:1989-11-15:Morgan:trove-The-Canberra-Times-1989-12-02-120863946",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
-      "sourceNote": "Labor looking good to win the Queensland election, The Canberra Times, 1989-12-02. n=2,167 and Democrats 8 are directly printed; the unprinted Other remainder is not inferred from the legacy combined 12 Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/120863946",
+      "sourceNote": "Labor looking good to win the Queensland election, The Canberra Times, 1989-12-02. n=2,167 and Democrats 8 are directly printed; the unprinted Other remainder is not inferred from the legacy combined 12 Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-12-02-120863946",
         "supplementary": [
@@ -4305,8 +4305,8 @@
         "lnp": 42
       },
       "sourceId": "historical-enrichment:1993:1992-08-26:Morgan:trove-The-Canberra-Times-1992-09-12-126942162",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
-      "sourceNote": "PM bounces back — or does he?, The Canberra Times, 1992-09-12. Direct late-August Morgan 51/49 published 2PP attached to the existing 39.5/42 primary wave; no model implication or new wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/126942162",
+      "sourceNote": "PM bounces back — or does he?, The Canberra Times, 1992-09-12. Direct late-August Morgan 51/49 published 2PP attached to the existing 39.5/42 primary wave; no model implication or new wave Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-09-12-126942162",
         "supplementary": [
@@ -4332,8 +4332,8 @@
         "lnp": 44
       },
       "sourceId": "historical-enrichment:1993:1992-10-07:Morgan:trove-The-Canberra-Times-1992-10-19-126949968",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
-      "sourceNote": "Keating warns of pay losses, The Canberra Times, 1992-10-19. Direct early-October Morgan 49/51 published 2PP on the existing 41/44 primary wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/126949968",
+      "sourceNote": "Keating warns of pay losses, The Canberra Times, 1992-10-19. Direct early-October Morgan 49/51 published 2PP on the existing 41/44 primary wave Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-10-19-126949968",
         "supplementary": [
@@ -4367,8 +4367,8 @@
         "lnp": 40.5
       },
       "sourceId": "historical-enrichment:1993:1992-11-18:Morgan:trove-The-Canberra-Times-1992-11-30-126958678",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
-      "sourceNote": "Labor's support up again, The Canberra Times, 1992-11-30. The existing 18 November rolling midpoint is retained; literal fieldwork ended 22 November. Do not insert a second wave at 22 November. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/126958678",
+      "sourceNote": "Labor's support up again, The Canberra Times, 1992-11-30. The existing 18 November rolling midpoint is retained; literal fieldwork ended 22 November. Do not insert a second wave at 22 November. Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-11-30-126958678",
         "supplementary": [
@@ -4391,8 +4391,8 @@
       },
       "raw": {},
       "sourceId": "historical-enrichment:1993:1993-01-09:Morgan:trove-The-Canberra-Times-1993-01-25-126971578",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
-      "sourceNote": "BRIEFING — ALP would win, The Canberra Times, 1993-01-25. Direct first-Morgan-poll-of-the-year 51/49 2PP attached to the existing early-January wave; the source prints no exact fieldwork day Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/126971578",
+      "sourceNote": "BRIEFING — ALP would win, The Canberra Times, 1993-01-25. Direct first-Morgan-poll-of-the-year 51/49 2PP attached to the existing early-January wave; the source prints no exact fieldwork day Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-01-25-126971578",
         "supplementary": [
@@ -4431,8 +4431,8 @@
         "oth": 10
       },
       "sourceId": "historical-enrichment:1993:1993-01-27:Morgan:trove-The-Canberra-Times-1993-02-08-126974562",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
-      "sourceNote": "Labor holds popularity poll lead, The Canberra Times, 1993-02-08. Published 52.5/47.5 2PP, n=2,513, Democrats 4.5 and Others 10 belong to the existing 43.5/42 rolling wave keyed 27 January; literal fieldwork ended 31 January, not a new wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "url": "https://trove.nla.gov.au/newspaper/article/126974562",
+      "sourceNote": "Labor holds popularity poll lead, The Canberra Times, 1993-02-08. Published 52.5/47.5 2PP, n=2,513, Democrats 4.5 and Others 10 belong to the existing 43.5/42 rolling wave keyed 27 January; literal fieldwork ended 31 January, not a new wave Existing model-implied values remain distinct from directly published evidence. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-02-08-126974562",
         "supplementary": [

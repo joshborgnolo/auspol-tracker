@@ -5,7 +5,7 @@
       "pollster": "Saulwick",
       "date": "1976-09-19",
       "sample": 2000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1976-10-02_page-4.pdf",
+      "source": "https://www.newspapers.com/image/828578252/",
       "total": {
         "alp": 44.6,
         "lnp": 49.8,
@@ -67,7 +67,7 @@
       "date": "1977-09-25",
       "dateStart": "1977-09-24",
       "sample": 2000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1977-10-08_page-4.pdf",
+      "source": "https://www.newspapers.com/image/828695072/",
       "total": {
         "alp": 43.7,
         "lnp": 40.9,
@@ -121,7 +121,7 @@
       "pollster": "Gallup",
       "date": "1980-09-14",
       "sample": 1969,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1980-09-21_page-2.pdf",
+      "source": "https://www.newspapers.com/image/123805805/",
       "total": {
         "alp": 44,
         "lnp": 46,
@@ -153,7 +153,7 @@
       "date": "1988-06-01",
       "dateStart": "1988-05-31",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1988-06-03_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120592730/",
       "total": {
         "alp": 45,
         "lnp": 43,
@@ -185,7 +185,7 @@
       "date": "1988-06-28",
       "dateStart": "1988-06-27",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1988-07-01_page-7.pdf",
+      "source": "https://www.newspapers.com/image/120558838/",
       "total": {
         "alp": 44,
         "lnp": 39,
@@ -217,7 +217,7 @@
       "date": "1988-08-02",
       "dateStart": "1988-08-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1988-08-05_page-5.pdf",
+      "source": "https://www.newspapers.com/image/120413625/",
       "total": {
         "alp": 44,
         "lnp": 42,
@@ -249,7 +249,7 @@
       "date": "1988-08-31",
       "dateStart": "1988-08-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1988-09-02_page-11.pdf",
+      "source": "https://www.newspapers.com/image/120469775/",
       "total": {
         "alp": 49,
         "lnp": 40,
@@ -281,7 +281,7 @@
       "date": "1988-10-04",
       "dateStart": "1988-10-04",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1988-10-07_page-5.pdf",
+      "source": "https://www.newspapers.com/image/120912066/",
       "total": {
         "alp": 43,
         "lnp": 41,
@@ -313,7 +313,7 @@
       "date": "1988-11-02",
       "dateStart": "1988-10-31",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1988-11-04_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120568106/",
       "total": {
         "alp": 47,
         "lnp": 39,
@@ -345,7 +345,7 @@
       "date": "1988-11-30",
       "dateStart": "1988-11-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1988-12-02_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120544560/",
       "total": {
         "alp": 40,
         "lnp": 43,
@@ -377,7 +377,7 @@
       "date": "1989-02-01",
       "dateStart": "1989-01-31",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1989-02-03_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120556542/",
       "total": {
         "alp": 40,
         "lnp": 41,
@@ -409,7 +409,7 @@
       "date": "1989-03-01",
       "dateStart": "1989-02-27",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1989-03-03_page-15.pdf",
+      "source": "https://www.newspapers.com/image/120723417/",
       "total": {
         "alp": 39,
         "lnp": 43,
@@ -441,7 +441,7 @@
       "date": "1989-04-05",
       "dateStart": "1989-04-03",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-04-07_page-4.pdf",
+      "source": "https://www.newspapers.com/image/126128704/",
       "total": {
         "alp": 33,
         "lnp": 45,
@@ -473,7 +473,7 @@
       "date": "1989-05-03",
       "dateStart": "1989-05-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1989-05-05_page-10.pdf",
+      "source": "https://www.newspapers.com/image/122957093/",
       "total": {
         "alp": 42,
         "lnp": 38,
@@ -505,7 +505,7 @@
       "date": "1989-05-31",
       "dateStart": "1989-05-29",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-06-02_page-2.pdf",
+      "source": "https://www.newspapers.com/image/123571649/",
       "total": {
         "alp": 37,
         "lnp": 44,
@@ -536,7 +536,7 @@
       "pollster": "Saulwick",
       "date": "1989-07-05",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-07-07_page-4.pdf",
+      "source": "https://www.newspapers.com/image/121029572/",
       "total": {
         "alp": 32,
         "lnp": 40,
@@ -568,7 +568,7 @@
       "date": "1989-08-02",
       "dateStart": "1989-07-31",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-08-04_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120935269/",
       "total": {
         "alp": 39,
         "lnp": 40,
@@ -600,7 +600,7 @@
       "date": "1989-08-30",
       "dateStart": "1989-08-28",
       "sample": 800,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-09-01_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120938774/",
       "total": {
         "alp": 38,
         "lnp": 40,
@@ -632,7 +632,7 @@
       "date": "1989-10-09",
       "dateStart": "1989-10-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-10-11_page-7.pdf",
+      "source": "https://www.newspapers.com/image/123454986/",
       "total": {
         "alp": 38,
         "lnp": 41,
@@ -663,7 +663,7 @@
       "pollster": "Saulwick",
       "date": "1989-12-06",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1989-12-08_page-4.pdf",
+      "source": "https://www.newspapers.com/image/123465553/",
       "total": {
         "alp": 37,
         "lnp": 39,
@@ -695,7 +695,7 @@
       "date": "1990-07-04",
       "dateStart": "1990-07-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1990-07-06_page-7.pdf",
+      "source": "https://www.newspapers.com/image/120721449/",
       "total": {
         "alp": 34,
         "lnp": 42,
@@ -743,7 +743,7 @@
       "date": "1990-08-02",
       "dateStart": "1990-07-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1990-08-03_page-4.pdf",
+      "source": "https://www.newspapers.com/image/121528197/",
       "total": {
         "alp": 35,
         "lnp": 47,
@@ -775,7 +775,7 @@
       "date": "1990-09-06",
       "dateStart": "1990-09-03",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1990-09-07_page-10.pdf",
+      "source": "https://www.newspapers.com/image/120559010/",
       "total": {
         "alp": 30,
         "lnp": 52,
@@ -806,7 +806,7 @@
       "pollster": "Saulwick",
       "date": "1990-10-03",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1990-10-05_page-4.pdf",
+      "source": "https://www.newspapers.com/image/121613026/",
       "total": {
         "alp": 30,
         "lnp": 47,
@@ -837,7 +837,7 @@
       "pollster": "Saulwick",
       "date": "1991-02-06",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-02-08_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120281896/",
       "total": {
         "alp": 29,
         "lnp": 52,
@@ -885,7 +885,7 @@
       "date": "1991-03-06",
       "dateStart": "1991-03-04",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-03-08_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120278001/",
       "total": {
         "alp": 35,
         "lnp": 49,
@@ -932,7 +932,7 @@
       "pollster": "Saulwick",
       "date": "1991-04-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-04-05_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120222459/",
       "total": {
         "alp": 30,
         "lnp": 54,
@@ -979,7 +979,7 @@
       "pollster": "Saulwick",
       "date": "1991-06-19",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-06-24_page-8.pdf",
+      "source": "https://www.newspapers.com/image/120236626/",
       "total": {
         "alp": 32,
         "lnp": 50,
@@ -1011,7 +1011,7 @@
       "date": "1991-07-17",
       "dateStart": "1991-07-17",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-07-22_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120222969/",
       "total": {
         "alp": 35,
         "lnp": 45,
@@ -1059,7 +1059,7 @@
       "date": "1991-08-15",
       "dateStart": "1991-08-14",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-08-19_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120294944/",
       "total": {
         "alp": 34,
         "lnp": 45,
@@ -1106,7 +1106,7 @@
       "pollster": "Saulwick",
       "date": "1991-09-12",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-09-16_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120293796/",
       "total": {
         "alp": 33.2,
         "lnp": 46.8,
@@ -1138,7 +1138,7 @@
       "date": "1991-10-24",
       "dateStart": "1991-10-23",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-10-28_page-8.pdf",
+      "source": "https://www.newspapers.com/image/120287267/",
       "total": {
         "alp": 33,
         "lnp": 46,
@@ -1170,7 +1170,7 @@
       "date": "1991-11-23",
       "dateStart": "1991-11-22",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1991-11-27_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120292244/",
       "total": {
         "alp": 30,
         "lnp": 52,
@@ -1218,7 +1218,7 @@
       "date": "1992-01-30",
       "dateStart": "1992-01-29",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-02-03_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120743108/",
       "total": {
         "alp": 30,
         "lnp": 52,
@@ -1280,7 +1280,7 @@
       "date": "1992-02-28",
       "dateStart": "1992-02-27",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-03-02_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120246742/",
       "total": {
         "alp": 33,
         "lnp": 51,
@@ -1328,7 +1328,7 @@
       "date": "1992-04-03",
       "dateStart": "1992-04-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-04-06_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120270983/",
       "total": {
         "alp": 36,
         "lnp": 45,
@@ -1383,7 +1383,7 @@
       "date": "1992-04-30",
       "dateStart": "1992-04-29",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1992-05-06_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120477530/",
       "total": {
         "alp": 33,
         "lnp": 41,
@@ -1431,7 +1431,7 @@
       "date": "1992-05-28",
       "dateStart": "1992-05-27",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-06-01_page-7.pdf",
+      "source": "https://www.newspapers.com/image/120267463/",
       "total": {
         "alp": 29,
         "lnp": 46,
@@ -1479,7 +1479,7 @@
       "date": "1992-07-02",
       "dateStart": "1992-07-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1992-07-06_page-9.pdf",
+      "source": "https://www.newspapers.com/image/120440484/",
       "total": {
         "alp": 33,
         "lnp": 43,
@@ -1527,7 +1527,7 @@
       "date": "1992-07-30",
       "dateStart": "1992-07-29",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-08-03_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120314617/",
       "total": {
         "alp": 32,
         "lnp": 45,
@@ -1568,7 +1568,7 @@
       "date": "1992-09-03",
       "dateStart": "1992-09-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1992-09-07_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120311632/",
       "total": {
         "alp": 30,
         "lnp": 47,
@@ -1616,7 +1616,7 @@
       "date": "1992-10-29",
       "dateStart": "1992-10-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1992-11-02_page-17.pdf",
+      "source": "https://www.newspapers.com/image/123279788/",
       "total": {
         "alp": 40,
         "lnp": 43,
@@ -1664,7 +1664,7 @@
       "date": "1992-12-02",
       "dateStart": "1992-12-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1992-12-07_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120485691/",
       "total": {
         "alp": 44,
         "lnp": 39,
@@ -1711,7 +1711,7 @@
       "pollster": "Saulwick",
       "date": "1993-01-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-02-01_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120455440/",
       "total": {
         "alp": 39,
         "lnp": 45,
@@ -1742,7 +1742,7 @@
       "pollster": "Saulwick",
       "date": "1993-02-10",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Saulwick_SMH_1993-02-12_page-1.pdf",
+      "source": "https://www.newspapers.com/image/829130993/",
       "total": {
         "alp": 37,
         "lnp": 49,
@@ -1819,7 +1819,7 @@
       "pollster": "Saulwick",
       "date": "1993-02-27",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-03-01_page-15.pdf",
+      "source": "https://www.newspapers.com/image/120498078/",
       "total": {
         "alp": 42,
         "lnp": 47,
@@ -1850,7 +1850,7 @@
       "pollster": "Saulwick",
       "date": "1993-03-12",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1993-03-13_page-8.pdf",
+      "source": "https://www.newspapers.com/image/120054210/",
       "total": {
         "alp": 46,
         "lnp": 44,
@@ -1912,7 +1912,7 @@
       "date": "1993-03-31",
       "dateStart": "1993-03-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1993-04-02_page-4.pdf",
+      "source": "https://www.newspapers.com/image/119772405/",
       "total": {
         "alp": 45,
         "lnp": 42,
@@ -1989,7 +1989,7 @@
       "pollster": "Saulwick",
       "date": "1993-04-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1993-05-03_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120051866/",
       "total": {
         "alp": 45,
         "lnp": 43,
@@ -2036,7 +2036,7 @@
       "pollster": "Saulwick",
       "date": "1993-06-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-06-07_page-5.pdf",
+      "source": "https://www.newspapers.com/image/120572987/",
       "total": {
         "alp": 39,
         "lnp": 46,
@@ -2083,7 +2083,7 @@
       "pollster": "Saulwick",
       "date": "1993-06-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-07-05_page-6.pdf",
+      "source": "https://www.newspapers.com/image/121092455/",
       "total": {
         "alp": 39,
         "lnp": 47,
@@ -2114,7 +2114,7 @@
       "pollster": "Saulwick",
       "date": "1993-07-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-08-02_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120730303/",
       "total": {
         "alp": 36,
         "lnp": 45,
@@ -2161,7 +2161,7 @@
       "pollster": "Saulwick",
       "date": "1993-09-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-09-04_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120741826/",
       "total": {
         "alp": 26,
         "lnp": 49,
@@ -2208,7 +2208,7 @@
       "pollster": "Saulwick",
       "date": "1993-09-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1993-10-04_page-5.pdf",
+      "source": "https://www.newspapers.com/image/122559394/",
       "total": {
         "alp": 31,
         "lnp": 48,
@@ -2255,7 +2255,7 @@
       "pollster": "Saulwick",
       "date": "1993-09-28",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1993-10-04_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120099990/",
       "total": {
         "alp": 31,
         "lnp": 48,
@@ -2316,7 +2316,7 @@
       "pollster": "Saulwick",
       "date": "1993-12-01",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1993-12-06_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120095997/",
       "total": {
         "alp": 28,
         "lnp": 49,
@@ -2377,7 +2377,7 @@
       "pollster": "Saulwick",
       "date": "1994-03-02",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1994-03-07_page-2.pdf",
+      "source": "https://www.newspapers.com/image/120904460/",
       "total": {
         "alp": 35,
         "lnp": 45,
@@ -2438,7 +2438,7 @@
       "pollster": "Saulwick",
       "date": "1994-03-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1994-04-04_page-4.pdf",
+      "source": "https://www.newspapers.com/image/120119046/",
       "total": {
         "alp": 34,
         "lnp": 47,
@@ -2499,7 +2499,7 @@
       "pollster": "Saulwick",
       "date": "1994-09-28",
       "sample": 907,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1994-10-03_page-2.pdf",
+      "source": "https://www.newspapers.com/image/121442388/",
       "total": {
         "alp": 39,
         "lnp": 42,
@@ -2560,7 +2560,7 @@
       "pollster": "Saulwick",
       "date": "1994-10-26",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1994-10-29_page-4.pdf",
+      "source": "https://www.newspapers.com/image/123007159/",
       "total": {
         "alp": 39,
         "lnp": 42,
@@ -2607,7 +2607,7 @@
       "pollster": "Saulwick",
       "date": "1994-11-30",
       "sample": 1000,
-      "source": "https://auspoltracker.com/data/Polls_Age_1994-12-03_page-6.pdf",
+      "source": "https://www.newspapers.com/image/123064665/",
       "total": {
         "alp": 40,
         "lnp": 43,
@@ -2654,7 +2654,7 @@
       "pollster": "AGB McNair",
       "date": "1996-02-02",
       "sample": 2075,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf",
+      "source": "https://www.newspapers.com/image/120906871/",
       "total": {
         "alp": 39,
         "lnp": 50,
@@ -2731,7 +2731,7 @@
       "pollster": "AGB McNair",
       "date": "1996-02-09",
       "sample": 2075,
-      "source": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf",
+      "source": "https://www.newspapers.com/image/120396440/",
       "total": {
         "alp": 36,
         "lnp": 50,
@@ -4602,7 +4602,7 @@
       "dateStart": "2010-07-16",
       "sample": 1140,
       "published": "2010-07-24",
-      "source": "https://auspoltracker.com/data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-07-24_page-3.pdf",
+      "source": "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2010-07-24_page-3.pdf",
       "partial": true,
       "sourceNote": "Weekend Australian, 24 July 2010: only sex × ALP/Coalition shares are printed. GRN/OTH/ONP and subgroup n were not printed and stay null. Fieldwork and overall other party shares come from the matching existing 16–18 July wave (overall ALP 42, Coalition 38), not from the article's demographic table.",
       "total": {
@@ -7251,8 +7251,8 @@
       },
       "sample": 8357,
       "sampleEvidence": {
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.receipt.json",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2015-09-29_page-2.receipt.json",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F158273FBF8910888",
         "note": "Contemporary Australian analysis by Phillip Hudson, 29 Sep 2015: Newspoll surveys of 8357 voters from July to mid-September. The official pooled-primary PDF remains `source`; this publication-side analysis supports only the matching pooled period's sample and separate leader/2PP evidence."
       }
     },
@@ -9985,7 +9985,7 @@
         }
       },
       "publication": "2023-04-14 (The Australian)",
-      "sourceNote": "Newspoll pooled article supplied selected 2PP only. Its Mortgage 41/33, own-outright 31/46 and Men 39/36 primary prose variants conflict with existing complete primary table and are NOT applied. No tpp overall or interview mode/group n inferred. Retained direct-source PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf (news/190E815A59A429C8)"
+      "sourceNote": "Newspoll pooled article supplied selected 2PP only. Its Mortgage 41/33, own-outright 31/46 and Men 39/36 primary prose variants conflict with existing complete primary table and are NOT applied. No tpp overall or interview mode/group n inferred. Retained direct-source PDF https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E815A59A429C8 (news/190E815A59A429C8)"
     },
     {
       "pollster": "Essential",
@@ -13553,7 +13553,7 @@
         "alp": 52
       },
       "publication": "2023-12-26 (The Australian)",
-      "sourceNote": "Newspoll quarterly pooled 2PP pairs printed directly. Complete primaries untouched. No pooled leader values or subgroup n/mode inferred. Retained direct-source PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf (news/1962F0DF0E8792F0)"
+      "sourceNote": "Newspoll quarterly pooled 2PP pairs printed directly. Complete primaries untouched. No pooled leader values or subgroup n/mode inferred. Retained direct-source PDF https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1962F0DF0E8792F0 (news/1962F0DF0E8792F0)"
     },
     {
       "pollster": "Freshwater",
@@ -15093,7 +15093,7 @@
         "alp": 52
       },
       "publication": "2024-03-31 (The Australian)",
-      "sourceNote": "Exact 2PP cells only. WA/QLD Coalition lead and NSW level retain no numeric pair. Pooled average leader nets remain separate; no subgroup n or mode. Retained direct-source PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf (news/198284689E967990)"
+      "sourceNote": "Exact 2PP cells only. WA/QLD Coalition lead and NSW level retain no numeric pair. Pooled average leader nets remain separate; no subgroup n or mode. Retained direct-source PDF https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F198284689E967990 (news/198284689E967990)"
     },
     {
       "pollster": "Essential",
@@ -18842,7 +18842,7 @@
         }
       },
       "publication": "2024-09-29 (The Australian)",
-      "sourceNote": "Exact printed 2PP cells; no national/NSW pair invented. Whole-pool mode is printed online in bounded evidence; no such subgroup mode is inferred. State-n range 374–1592 does not allocate subgroup sample sizes. Retained direct-source PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.pdf (news/19BE88A224794F90)"
+      "sourceNote": "Exact printed 2PP cells; no national/NSW pair invented. Whole-pool mode is printed online in bounded evidence; no such subgroup mode is inferred. State-n range 374–1592 does not allocate subgroup sample sizes. Retained direct-source PDF https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19BE88A224794F90 (news/19BE88A224794F90)"
     },
     {
       "pollster": "Essential",
@@ -20220,7 +20220,7 @@
         "alp": 50
       },
       "publication": "2024-12-25 (The Australian)",
-      "sourceNote": "Exact pooled 2PP only; no 35–49 pair from qualitative even contest and no gender pair from ambiguous 'two major parties' wording. Quarter approval evidence stays outside cycleApproval. Online only at whole-pool level; no subgroup mode/n inferred. Retained direct-source PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf (news/19DB2AFA5D5074A0)"
+      "sourceNote": "Exact pooled 2PP only; no 35–49 pair from qualitative even contest and no gender pair from ambiguous 'two major parties' wording. Quarter approval evidence stays outside cycleApproval. Online only at whole-pool level; no subgroup mode/n inferred. Retained direct-source PDF https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19DB2AFA5D5074A0 (news/19DB2AFA5D5074A0)"
     },
     {
       "pollster": "Resolve",

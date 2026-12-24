@@ -1,3 +1,4 @@
+import { articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -33,8 +34,8 @@ function receiptFor(row, file) {
   assert(title.length > 10);
   const page = metadata(text, "Page");
   const filename = `Newspoll_Australian_${published}_page-${Number(page) || 1}`;
-  const relativePdf = `data/historical-polls/newsbank/australian/${filename}.pdf`;
-  const relativeReceipt = `data/historical-polls/newsbank/australian/${filename}.receipt.json`;
+  const relativePdf = articlePath(`australian/${filename}.pdf`);
+  const relativeReceipt = articlePath(`australian/${filename}.receipt.json`);
   const relativeText = `.build/newspoll-2013-src/${row.end}-newsbank-pdf.txt`;
   const receipt = {
     schema: 1,

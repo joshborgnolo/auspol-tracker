@@ -12,7 +12,8 @@ Plain static files on GitHub Pages: no server, and nothing to install to build i
 | Change a live page's look or words | Edit `.build/dawn/`, then `node .build/dawn/build.mjs` (seconds; uses the data from the last full build) |
 | Rebuild everything | `node .build/newtracker/build.mjs` (about 3 minutes: checks the data, works out the averages, writes the live site) |
 | Test | `npm test` runs every test and lists what failed at the end. `npm test -- issues map` runs just those areas, and any test with either word in its name; `.build/tests.txt` lists the areas. Browser tests need `puppeteer-core` and Chrome, so on a machine without them run the `tests` workflow on your branch |
-| Publish | Push to `main`. `pages-deploy.yml` publishes it, leaving out evidence files nothing links to (`.build/stage-site.mjs`) |
+| Add a scan or article PDF behind an old poll | Put it in the pollster's folder in `.build/poll-articles/` and link the poll to the article's own address, never to our copy: the steps are in [its README](.build/poll-articles/README.md) |
+| Publish | Push to `main`. `pages-deploy.yml` publishes it, leaving out scans, and evidence files nothing links to (`.build/stage-site.mjs`). It stops if the site is over the size limit set there |
 
 Never edit a page the build writes: the next build replaces it.
 
@@ -29,6 +30,7 @@ Never edit a page the build writes: the next build replaces it.
 | `.build/*-updater.sh` | One updater per pollster: fetch, check, rebuild, push. Run by `.github/workflows/` and by the Mac (`.build/launchd/`) |
 | `.build/extract-*.mjs` | What each updater reads a pollster's release with |
 | `.build/imports/` | Imports of old polls that have been run, kept as the record of where the figures came from ([what each is](.build/imports/README.md)). The few that an updater or the build still uses stay in `.build/` |
+| `.build/poll-articles/` | The newspaper scans and article PDFs behind the old polls, a folder a pollster. Not published, except the few in its `public.txt` that readers can open nowhere else |
 | `.build/*-src/` | Saved copies of what the extractors read |
 | `.build/analysis/` | Research behind the models |
 | `.build/test-*.mjs`, `.build/tests.txt` | The tests, and the list `npm test` runs. A new test must be added to the list, under its area |

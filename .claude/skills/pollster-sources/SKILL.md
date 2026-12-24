@@ -8,8 +8,8 @@ description: Who published or commissioned each pollster's federal polls, period
 1. Look up the pollster and fieldwork date in `data/pollster-sources.csv`. It has one row per pollster and period:
    who published the polls, where the original is, whether it is free, and the best second-hand source if it isn't.
    `site_names` holds the name the site prints on a poll, from `houseName()` in `.build/dawn/poll-heading.mjs`.
-2. Check what is already saved before searching anywhere: the poll's own links, `data/historical-polls/`,
-   `data/*.pdf`, `archives/`, and `data/trove-poll-articles.csv` (every Trove article naming a pollster).
+2. Check what is already saved before searching anywhere: the poll's own links, `.build/poll-articles/`
+   (a folder a pollster; its README says how to add a scan), `data/historical-polls/`, `archives/`, and `data/trove-poll-articles.csv` (every Trove article naming a pollster).
 3. Then use the table below. It was checked on 23 December 2026.
 
 ## What each archive holds

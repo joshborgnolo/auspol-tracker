@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink } from "./poll-articles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -60,7 +61,9 @@ for (const { date, firm, source, cycle } of receipts.candidates) {
     assert.equal(sourceRow.sample, document.sample);
     assert(sourceRow.sourceNote.includes("Newspapers.com"));
     assert(sourceRow.sources.some(link => link.label === "Newspapers.com page" && link.url === document.documentUrl));
-    assert(sourceRow.sources.some(link => link.label === "Self-hosted article PDF" && link.url === document.url));
+    /* the scan stays in .build/poll-articles/ and is not published: the row links to the page outside */
+    assert.equal(document.url, document.documentUrl);
+    assert(sourceRow.sources.every(link => !link.url.startsWith("https://auspoltracker.com/")));
     for (const [field, value] of [["published", byDate.get(date)[0]], ["start", document.fieldwork.start], ["sample", document.sample]]) {
       assert.equal(facts.waves.find(item => item.house === firm && item.end === date && item.field === field).value, value);
     }
@@ -100,9 +103,8 @@ for (const { end, expectedStart, expectedPublished, expectedSample, title, histo
   assert.match(row.url, /pollbludger\.net/, `${end}: secondary commentary remains linked`);
   const links = new Map(row.sources.map(source => [source.url, source]));
   assert.equal(links.size, row.sources.length, `${end}: no duplicate providers`);
-  assert(links.has("https://auspoltracker.com/" + receipts.candidates.find(candidate => candidate.date === end).source.receipt.replace(/\.receipt\.json$/, ".pdf")));
+  assert(links.has(articleLink(receipts.candidates.find(candidate => candidate.date === end).source.receipt.replace(/\.receipt\.json$/, ".pdf"))));
   assert(row.sources.some(source => source.label === "NewsBank record"));
-  assert(row.sources.some(source => source.label === "Self-hosted article PDF"));
   const historic = history.polls.find(row => row.house === "Nielsen" && row.end === end);
   assert.equal(historic.published, expectedPublished);
   assert.equal(historic.start, historicStart || expectedStart);
@@ -146,7 +148,6 @@ for (const document of printSourceDocs) {
   assert.equal(row.dateStart, document.fieldwork.start);
   assert.equal(row.sample, document.sample);
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/\/undefined$/.test(link.url)), `${document.id}: all source URLs must be real`);
-  assert(row.sources.some(link => link.url === document.url && link.label === "Self-hosted article PDF"));
   assert(row.sources.some(link => link.url === document.documentUrl && link.label === "Newspapers.com page"));
 }
 console.log(`PASS: ${5 + registeredSources.candidates.length + 2} verified publications, no duplicate or conflicting candidates, preserved vote figures, ${admittedLinks} link-only records, immutable documents, and idempotent admission`);

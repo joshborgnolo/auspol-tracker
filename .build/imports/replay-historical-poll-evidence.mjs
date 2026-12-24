@@ -1,3 +1,4 @@
+import { articleFiles, articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -14,7 +15,7 @@ const SOURCE_CACHE = `${SOURCE_BUNDLE}/native-input`;
 const digest = (buf) => createHash("sha256").update(buf).digest("hex");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const safeName = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160);
-const sourceFile = (file) => file.startsWith("data/") ? file : `${SOURCE_CACHE}/${file}`;
+const sourceFile = (file) => file.startsWith("data/") ? articleFiles().get(path.basename(file)) || file : `${SOURCE_CACHE}/${file}`;
 const norm = (s) => normaliseEvidence(s);
 const textFor = (file) => norm(file.endsWith(".html") ? troveHtmlText(fs.readFileSync(sourceFile(file), "utf8")) : fs.readFileSync(sourceFile(file), "utf8"));
 
@@ -71,7 +72,7 @@ function originalUrl(file, base, review) {
 function retainDocument(file, hash, writeProofs) {
   const raw = fs.readFileSync(sourceFile(file));
   assert.equal(digest(raw), hash, `${file}: retained receipt hash`);
-  if (file.startsWith("data/")) return { file, sha256: hash };
+  if (file.startsWith("data/")) return { file: sourceFile(file), sha256: hash };
   const out = `data/historical-polls/native-receipts/${safeName(path.basename(file))}`;
   if (file.endsWith(".html")) {
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>Retained public poll evidence</title></head><body><h1>Retained public poll evidence</h1><p>Text-only rendition of the public source. Original download SHA-256: ${hash}.</p><pre style="white-space:pre-wrap">${esc(troveHtmlText(raw.toString()))}</pre></body></html>`;
@@ -164,7 +165,7 @@ function nativeReceipt(update, sourceId, base, receipts, writeProofs) {
   return {
     capture: {
       ...base, id: `${sourceId}|${update.date}|${update.firm}`, kind: "native-receipt", html: file, htmlContent: html,
-      title, url: `https://auspoltracker.com/${file}`, htmlSha256: digest(Buffer.from(html)),
+      title, url: articleLink(file), htmlSha256: digest(Buffer.from(html)),
       nativeReceipts: kept, sampleBasis: update.dateEvidence?.detail,
     },
     quote,

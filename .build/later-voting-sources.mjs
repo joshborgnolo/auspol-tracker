@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { gallupDownloadPdf } from "./early-gallup-table-sources.mjs";
 
 const manifest = JSON.parse(fs.readFileSync(".build/later-gallup-voting-sources.json", "utf8"));
 const closingCycle = { "1969": "1972", "1972": "1974", "1983": "1984", "1984": "1987" };
@@ -16,7 +15,6 @@ export function laterVotingSource(cycle, firm, date) {
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published ? `, ${s.published}` : ""}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.url, label: s.title, publisher: s.publisher },
-      { url: gallupDownloadPdf(s.articleId), label: "Self-hosted PDF (original source scan)", publisher: s.publisher },
     ],
   };
 }

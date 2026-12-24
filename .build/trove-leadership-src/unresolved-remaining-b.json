@@ -19,8 +19,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/246260369.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-246260369.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-246260369.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-246260369.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-246260369.pdf"
     },
     "rows": [
       {
@@ -59,8 +59,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/26177963.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-26177963.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-26177963.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-26177963.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-26177963.pdf"
     },
     "rows": [
       {
@@ -95,8 +95,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/292260868.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-292260868.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-292260868.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-292260868.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-292260868.pdf"
     },
     "rows": [
       {
@@ -130,8 +130,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/47533187.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-47533187.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-47533187.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-47533187.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-47533187.pdf"
     },
     "rows": [
       {
@@ -163,8 +163,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/47626909.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-47626909.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-47626909.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-47626909.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-47626909.pdf"
     },
     "rows": [
       {
@@ -194,8 +194,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/133333436.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-133333436.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-133333436.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-133333436.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-133333436.pdf"
     },
     "rows": [
       {
@@ -227,8 +227,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/133932951.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-133932951.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-133932951.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-133932951.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-133932951.pdf"
     },
     "rows": [
       {
@@ -257,8 +257,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/145539151.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-145539151.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-145539151.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-145539151.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-145539151.pdf"
     },
     "rows": [
       {
@@ -322,8 +322,8 @@
     ],
     "sourceEvidence": {
       "correctOcr": ".matilda/trove-harvest/text/127223003.txt",
-      "html": "data/historical-polls/reports/trove-remaining-b-127223003.html",
-      "pdf": "data/historical-polls/reports/trove-remaining-b-127223003.pdf"
+      "html": ".build/poll-articles/Trove articles/trove-remaining-b-127223003.html",
+      "pdf": ".build/poll-articles/Trove articles/trove-remaining-b-127223003.pdf"
     }
   }
 ]

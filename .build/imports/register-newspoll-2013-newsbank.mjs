@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { writeAtomic } from "../atomic-write.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const RECEIPT = "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-09-07_page-1.receipt.json";
+const RECEIPT = ".build/poll-articles/Newspoll articles/Newspoll_Australian_2013-09-07_page-1.receipt.json";
 const ORIGINAL = "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2B%28Australia%29%2Fyear%3A2013%212013%2Fmody%3A0907%21September%2B07&sort=YMD_date%3AD&val-base-0=newspoll&fld-base-0=alltext&currentHitNumber=1&docref=news%2F148A79A56B5C8660&hitDocref=news%2F148A79A56B5C8660&intent=0";
 const apply = process.argv.includes("--apply");
 

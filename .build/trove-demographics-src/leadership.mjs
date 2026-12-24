@@ -2,8 +2,8 @@ import { q } from "./voting.mjs";
 
 const paths = (id) => ({
   troveId: id,
-  pdf: `historical-polls/reports/trove-demographics-${id}.pdf`,
-  html: `historical-polls/reports/trove-demographics-${id}.html`,
+  pdf: `../.build/poll-articles/Trove articles/trove-demographics-${id}.pdf`,
+  html: `../.build/poll-articles/Trove articles/trove-demographics-${id}.html`,
 });
 const leader = (id, pollster, paper, published, page, fieldwork, sample, question, measure, leaders, cols, extra = {}) => ({
   id,

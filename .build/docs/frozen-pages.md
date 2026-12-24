@@ -15,6 +15,10 @@ and whole in git at commit `de4823b47`, which drew the pages as they stand.
 The frozen pages load their own scripts, styles and data from `assets/`. The build never
 sweeps a file that a committed page names, so those stay as long as the pages do.
 
+On 25 December 2026 two of those data files (`assets/cycle-source.3dbc93d2.json` and
+`assets/group-history.529eed0d.json`) were edited in place, names kept: the poll scans left the site, so
+their links to our copies now go to the same articles elsewhere. No figure changed.
+
 ## What was kept
 
 - `data/vic-polls.json`, `.build/vic/to-main-schema.mjs` and `.build/vic/model-2026/`: the

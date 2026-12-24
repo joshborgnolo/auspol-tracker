@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Leonard Radic's 12 December 1977 Age report (page 15, data/RoyMorgan_TheAge_1977-12-12_page-15.pdf) says all
+/* Leonard Radic's 12 December 1977 Age report (page 15, .build/poll-articles/Morgan Gallup articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf) says all
    four major polling organisations predicted the 1977 result. Only Morgan was on file. Adds the other three:
    the Age Poll (Saulwick, the Age's own report 9 Dec 1977 p1: weekend 3-4 Dec, with a 7 Dec re-interview of 228
    voters), the Gallup Poll (Australian Public Opinion Polls; weekend 3-4 Dec, published Fri 9 Dec in the Sun and

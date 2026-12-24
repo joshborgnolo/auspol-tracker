@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Voter preferences put Beazley on level terms",
+  "published": "1999-05-04",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "section": "LOCAL",
+  "edition": "1",
+  "author": "RICHARD McGREGOR; MATP",
+  "wordCount": 306,
+  "docref": "news/0FC9F9A6233C8999",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9A6233C8999",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F9A6233C8999",
+  "retrievedAt": "2026-12-22T11:10:53.219Z",
+  "captureSha256": "32fce3d4955b471fc45aa81617b3f2d9b80529d71c3da5fbde420fd77b88ce6d",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-05-04_page-2.pdf",
+  "pdfSha256": "32fce3d4955b471fc45aa81617b3f2d9b80529d71c3da5fbde420fd77b88ce6d",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_1999-05-04_page-2.txt",
+  "bodyTextSha256": "7e0263dfacc3b2d625d5376520a56547409ec11a997cb482612aff4f625550f4",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

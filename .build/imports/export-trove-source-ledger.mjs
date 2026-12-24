@@ -24,7 +24,7 @@ function csvObjects(filename) {
 
 export function buildSourceLedger() {
   const sources = new Map();
-  const captureDir = "data/historical-polls/reports";
+  const captureDir = ".build/poll-articles/Trove articles";
   const captureFiles = fs.existsSync(path.join(ROOT, captureDir)) ? fs.readdirSync(path.join(ROOT, captureDir)).sort() : [];
   const evidence = (id) => {
     if (!/^\d+$/.test(id)) return [];

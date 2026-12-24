@@ -146,7 +146,7 @@ git("commit", "-qm", "re-point and delete in one commit");
 
 /* archived source packets are evidence, not deployed site documents; the
    downloads page itself remains part of the site and must stay guarded */
-write("downloads/APOP gallup articles/APOP-Gallup-evidence.html", `<img src="packet-image.png">`);
+write(".build/poll-articles/Morgan Gallup articles/APOP-Gallup-evidence.html", `<img src="packet-image.png">`);
 git("add", "-A");
 git("commit", "-qm", "archived source evidence");
 {

@@ -23,5 +23,7 @@ the commonest jobs. Read it first.
   its area.
 - `main` publishes itself, and updaters push to it all day: fetch and rebase before each push,
   and never force-push it.
-- Evidence for old polls goes under `data/historical-polls/`. It is public in the repo, and it is
-  published only if a page or data file links to it.
+- Scans and article PDFs for old polls go in `.build/poll-articles/<Pollster> articles/`, never in `data/` or
+  `downloads/`. They aren't published: link the poll to the article's own address outside. The steps,
+  and the exception for a scan readers can open nowhere else, are in `.build/poll-articles/README.md`.
+  Small text evidence still goes under `data/historical-polls/`, published only if a page or data file links to it.

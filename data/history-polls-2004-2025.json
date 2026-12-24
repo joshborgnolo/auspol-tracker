@@ -8175,7 +8175,7 @@
       "seatCount": 54,
       "weighting": "age and gender",
       "sourceNote": "Selected-seat aggregate (54 seats JWS judged possibly in play), not an unqualified national poll. NewsBank, The Australian 19 Aug 2010 (page 9): 28,000 respondents, interactive voice response (robopoll), age/gender weighting. The review reports individual-seat samples of 400, not an authorised 54×400 allocation or a 21,600 total. Do not invent a party 2PP, a measured response rate, a seat list or a client from this article.",
-      "releaseUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.pdf",
+      "releaseUrl": "https://auspoltracker.com/poll-articles/JWS_Australian_2010-08-19_page-9.pdf",
       "base": "D",
       "published": "2010-08-18"
     },
@@ -8952,17 +8952,12 @@
       "sourceNote": "Coalition surges to decisive lead - Labor's vote and PM's popularity sliding: poll, Age, The (Melbourne, Australia), 2011-02-14; a contemporary Nielsen report retained as a NewsBank full-text document.",
       "sources": [
         {
-          "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
-          "publisher": "Age, The (Melbourne, Australia)"
-        },
-        {
           "label": "NewsBank record",
           "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
           "publisher": "Age, The (Melbourne, Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0"
     },
     {
@@ -11302,17 +11297,12 @@
       "sourceNote": "PM's cash splash leaves voters cold, Sydney Morning Herald, The (Australia), 2012-05-12; a contemporary Nielsen report retained as a NewsBank original PDF.",
       "sources": [
         {
-          "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
-          "publisher": "Sydney Morning Herald, The (Australia)"
-        },
-        {
           "label": "NewsBank record",
           "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
           "publisher": "Sydney Morning Herald, The (Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140"
     },
     {
@@ -11872,7 +11862,7 @@
       "sources": [
         {
           "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Nielsen_SMH_2012-08-27_page-1.pdf",
           "publisher": "Sydney Morning Herald, The (Australia)"
         },
         {
@@ -11881,7 +11871,7 @@
           "publisher": "Sydney Morning Herald, The (Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Nielsen_SMH_2012-08-27_page-1.pdf",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0"
     },
     {
@@ -12133,17 +12123,12 @@
       "sourceNote": "Gillard puts Abbott to shame, Sydney Morning Herald, The (Australia), 2012-10-22; a contemporary Nielsen report retained as a NewsBank original PDF.",
       "sources": [
         {
-          "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
-          "publisher": "Sydney Morning Herald, The (Australia)"
-        },
-        {
           "label": "NewsBank record",
           "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
           "publisher": "Sydney Morning Herald, The (Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848"
     },
     {
@@ -12285,17 +12270,12 @@
       "sourceNote": "Record of 95% support for PM's royal commission, Sydney Morning Herald, The (Australia), 2012-11-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
       "sources": [
         {
-          "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
-          "publisher": "Sydney Morning Herald, The (Australia)"
-        },
-        {
           "label": "NewsBank record",
           "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
           "publisher": "Sydney Morning Herald, The (Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288"
     },
     {
@@ -13026,7 +13006,7 @@
       "sources": [
         {
           "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Nielsen_Age_2013-04-15_page-1.pdf",
           "publisher": "Age, The (Melbourne, Australia)"
         },
         {
@@ -13035,7 +13015,7 @@
           "publisher": "Age, The (Melbourne, Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Nielsen_Age_2013-04-15_page-1.pdf",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0"
     },
     {
@@ -14853,7 +14833,7 @@
       "sources": [
         {
           "label": "Self-hosted article PDF",
-          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+          "url": "https://auspoltracker.com/poll-articles/Nielsen_AFR_2014-02-17_page-1.pdf",
           "publisher": "Australian Financial Review, The (Australia)"
         },
         {
@@ -14862,7 +14842,7 @@
           "publisher": "Australian Financial Review, The (Australia)"
         }
       ],
-      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+      "url": "https://auspoltracker.com/poll-articles/Nielsen_AFR_2014-02-17_page-1.pdf",
       "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328"
     },
     {
@@ -29656,9 +29636,9 @@
         "lnp": 48,
         "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published 2016-election-flow 53/47 pair",
         "articleSample": 1403,
-        "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.receipt.json",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
-        "sourceNote": "Respondent-allocated 52/48 only. The history sample remains n=1,400 and the full-body n=1,403 is a separate adjudication hold.; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+        "sourceReceipt": ".build/poll-articles/Ipsos articles/Ipsos_Age_2017-09-11_page-1.receipt.json",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F166D7DDFA6276138",
+        "sourceNote": "Respondent-allocated 52/48 only. The history sample remains n=1,400 and the full-body n=1,403 is a separate adjudication hold.; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F166D7DDFA6276138"
       },
       {
         "house": "Ipsos",
@@ -29667,9 +29647,9 @@
         "lnp": 47,
         "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published last-election-flow 54/46 pair",
         "articleSample": 1200,
-        "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.receipt.json",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
-        "sourceNote": "Respondent-allocated 53/47 only; no cyclePolls or altTpp mutation, no fieldwork-start overwrite; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+        "sourceReceipt": ".build/poll-articles/Ipsos articles/Ipsos_Age_2018-05-14_page-1.receipt.json",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16BE13FD27096880",
+        "sourceNote": "Respondent-allocated 53/47 only; no cyclePolls or altTpp mutation, no fieldwork-start overwrite; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16BE13FD27096880"
       },
       {
         "house": "Ipsos",
@@ -29678,9 +29658,9 @@
         "lnp": 50,
         "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published last-election-flow 51/49 pair",
         "articleSample": 1200,
-        "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.receipt.json",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
-        "sourceNote": "Respondent-allocated 50/50 only; printed fieldwork 18–21 July and n=1200 match history. The ordinary 20 July cyclePolls key and 51/49 election-flow 2PP stay untouched.; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+        "sourceReceipt": ".build/poll-articles/Ipsos articles/Ipsos_AgeWeb_2018-07-23_page-none.receipt.json",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16D549454AC274A0",
+        "sourceNote": "Respondent-allocated 50/50 only; printed fieldwork 18–21 July and n=1200 match history. The ordinary 20 July cyclePolls key and 51/49 election-flow 2PP stay untouched.; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16D549454AC274A0"
       },
       {
         "house": "Ipsos",
@@ -29689,9 +29669,9 @@
         "lnp": 45,
         "basis": "Respondents explicitly asked how they would allocate their preferences; identical 55/45 values also printed separately on the last-election-flow basis, but not conflated",
         "articleSample": 1200,
-        "sourceReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
-        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
-        "sourceNote": "Respondent-allocated 55/45 only, matching the separately printed election-flow pair. History n=1201 versus articleSample=1200 is an open sample hold, never a new ordinary wave. No cyclePolls or altTpp mutation.; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf"
+        "sourceReceipt": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16DE57B2E40F2F98",
+        "sourceNote": "Respondent-allocated 55/45 only, matching the separately printed election-flow pair. History n=1201 versus articleSample=1200 is an open sample hold, never a new ordinary wave. No cyclePolls or altTpp mutation.; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16DE57B2E40F2F98"
       }
     ]
   }

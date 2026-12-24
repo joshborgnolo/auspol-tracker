@@ -2,8 +2,8 @@ import { q } from "./voting.mjs";
 
 const source = (troveId, pollster, paper, published, page, fieldwork, sample = null) => ({
   troveId,
-  pdf: `historical-polls/reports/trove-demographics-${troveId}.pdf`,
-  html: `historical-polls/reports/trove-demographics-${troveId}.html`,
+  pdf: `../.build/poll-articles/Trove articles/trove-demographics-${troveId}.pdf`,
+  html: `../.build/poll-articles/Trove articles/trove-demographics-${troveId}.html`,
   pollster,
   paper,
   published,

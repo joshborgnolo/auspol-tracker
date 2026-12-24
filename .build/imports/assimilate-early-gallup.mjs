@@ -15,7 +15,7 @@ const SORT = (a, b) => a.date.localeCompare(b.date) || (a.firm === "Election" ? 
 const MATCH_FIELDS = ["date", "firm", "alp", "lnp", "dlp", "oth", "sample", "dateApprox", "tppEra", "url", "sourceId", "sourceNote", "raw", "und", "undBasis"];
 
 const NOTE_EDITS = {
-  "1943|Morgan": "The 1940 baseline and Mackerras-estimated 2PP endpoints are self-hosted with the other evidence under data/early-gallup/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
+  "1943|Morgan": "The 1940 baseline and Mackerras-estimated 2PP endpoints are saved with the other evidence under .build/poll-articles/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
   "1946|Morgan": "The self-hosted 14 Sep Mercury source (Trove 26357517) files the distinct 7 Sep penultimate wave at 54/43/3; its small non-response share is not quantified. It is not the 21 Sep final.",
   "1949|Morgan": "The self-hosted 9 Dec Sun source (Trove 230739836) adds fieldwork 11–13 Nov at allocated 46/52/2; its raw 43/50/2 and five undecided remain on that row and are not a second poll.",
   "1951|Morgan": "The 27 Apr Courier-Mail source (Trove 50096714) restores the late-March raw wave at 44/49/1 plus six undecided. Only April has a pollster allocation in that table.",
@@ -61,7 +61,7 @@ function noteSources(D, cycle, report) {
     existing = existing.replace(withoutSourceId, "with Anti-Communist Labor4 retained in its raw fields and included in the canonical OTH5, since FLOW_ERAS[1954] has no distinct DLP coefficient; publication-report dating and N=2160 (Trove 266354012)");
   }
   if (!existing) {
-    D.cyclePollBases[key] = `Morgan Gallup historic wave sources are itemised in data/early-gallup-waves.json and self-hosted under data/early-gallup/. Implied LEF 2PP uses FLOW_ERAS and tppEra. ${text}`;
+    D.cyclePollBases[key] = `Morgan Gallup historic wave sources are itemised in data/early-gallup-waves.json and saved under .build/poll-articles/. Implied LEF 2PP uses FLOW_ERAS and tppEra. ${text}`;
     report.notes.push(key);
   } else if (!existing.includes(text)) {
     D.cyclePollBases[key] = `${existing} ${text}`;
@@ -175,7 +175,7 @@ export function applyEarlyGallupFinalSources(L, E) {
       evidence: `${w.basis} Self-hosted corrected-OCR evidence: https://auspoltracker.com/${source.html}; canonical Trove article ${source.articleUrl}.`,
     };
     if (w.cycle === "1943") {
-      entry.corroboration = "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.html";
+      entry.corroboration = "https://trove.nla.gov.au/newspaper/article/46765952";
     }
     L.polls.push(entry);
     changes.push(entry);
@@ -186,7 +186,7 @@ export function applyEarlyGallupFinalSources(L, E) {
 
 export function applyEarlyGallupFinalMethods(M, E) {
   M.polls ||= [];
-  const reviewUrl = "https://auspoltracker.com/data/early-gallup/Morgan_1975_method-review.pdf";
+  const reviewUrl = "https://auspoltracker.com/poll-articles/Morgan_1975_method-review.pdf";
   const added = [];
   for (const w of E.waves.filter((x) => x.rightEdge)) {
     const key = { year: +w.cycle, firm: "Roy Morgan" };

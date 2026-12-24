@@ -1,0 +1,68 @@
+ACNielsen_SMH_1998-10-03_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+AGB-McNair_SMH_1995-03-16_page-4.pdf  # the only open source for the poll 1995-03-11 AGB McNair
+AGB-McNair_SMH_1995-07-04_page-1.pdf  # the only open source for the poll 1995-07-01 AGB McNair
+AGB-McNair_SMH_1995-08-01_page-4.pdf  # the only open source for the poll 1995-07-29 AGB McNair
+AGB-McNair_SMH_1995-08-16_page-2.pdf  # the only open source for the poll 1995-08-12 AGB McNair
+AGB-McNair_SMH_1995-09-12_page-2.pdf  # the only open source for the poll 1995-09-09 AGB McNair
+AGB-McNair_SMH_1995-09-27_page-2.pdf  # the only open source for the poll 1995-09-23 AGB McNair
+AGB-McNair_SMH_1995-11-21_page-2.pdf  # the only open source for the poll 1995-11-18 AGB McNair
+AGB-McNair_SMH_1996-01-29_page-1.pdf  # the only open source for the poll 1996-01-26 AGB McNair
+AGB-McNair_SMH_1996-01-29_page-2.pdf  # the only open source for the poll 1996-01-26 AGB McNair
+AGB-McNair_SMH_1996-03-01_page-27.pdf  # the only open source for the poll 1996-02-29 AGB McNair
+AGB-McNair_SMH_1996-03-01_page-28.pdf  # the only open source for the poll 1996-02-29 AGB McNair
+AGB-McNair_TheAge_1993-03-13_page-1.pdf  # the only open source for the poll 1993-03-11 AGB McNair
+AGBMcNair_TheAge_1996-03-02_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+APOP-Gallup-266353697-graph.png  # the graph Trove's own text and PDF leave out
+ARS_Age_1998-10-01_page-12.pdf  # evidence on Polls vs results with no open copy elsewhere
+CanberraTimes_1984-11-29_page-1_polls.pdf  # the only open source for the poll 1984-11-25 McNair Anderson
+Galaxy_Guardian_2014-05-18_page-none.pdf  # the only open source for the poll 2014-05-16 Galaxy
+Ipsos_SMH_2014-11-03_page-1.pdf  # the only open source for the leader ratings 2014-11-01 Ipsos
+JWS_Australian_2010-08-19_page-9.pdf  # the only open source for the poll 2010-08-15 JWS
+Morgan_1975_method-review.pdf  # evidence on Polls vs results with no open copy elsewhere
+Morgan_AAP_1995-09-23_page-none.pdf  # the only open source for the poll 1995-09-16 Morgan
+Morgan_Finding_2396_1993-03-10.pdf  # the only open source for the poll 1993-03-09 Morgan
+Morgan_SMH_1992-12-28_page-4.pdf  # the only open source for the poll 1992-12-23 Morgan
+Morgan_SMH_1994-08-29_page-5.pdf  # the only open source for the poll 1994-08-07 Morgan
+Newspoll_Australian_1998-10-03_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_Australian_2001-09-26_page-12.pdf  # the only open source for the leader ratings 2001-09-23 Newspoll
+Newspoll_TheAustralian_1998-10-03_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_TheAustralian_2002-07-02_page-2.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_WeekendAustralian_2001-11-10_page-1_text.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_WeekendAustralian_2004-10-09_page-1_text.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_WeekendAustralian_2007-11-24_page-1_text.pdf  # evidence on Polls vs results with no open copy elsewhere
+Newspoll_WeekendAustralian_2010-07-24_page-3.pdf  # a table by group with no open copy elsewhere
+Newspoll_WeekendAustralian_2010-08-21_page-1_text.pdf  # evidence on Polls vs results with no open copy elsewhere
+Nielsen_AFR_2014-02-17_page-1.pdf  # the only open source for the leader ratings 2014-02-15 Nielsen
+Nielsen_Age_2013-04-15_page-1.pdf  # the only open source for the leader ratings 2013-04-14 Nielsen
+Nielsen_SMH_2012-08-27_page-1.pdf  # the only open source for the leader ratings 2012-08-25 Nielsen
+Polls_Age_1974-11-18_page-11.pdf  # the only open source for the leader ratings 1974-11-10 Saulwick
+Polls_Age_1975-04-21_page-5.pdf  # the only open source for the leader ratings 1975-04-13 Saulwick
+Polls_Age_1975-12-10_page-1.pdf  # the only open source for the poll 1975-12-07 Saulwick
+Polls_Age_1977-03-21_page-4.pdf  # the only open source for the leader ratings 1977-03-06 Saulwick
+Polls_Age_1977-07-11_page-4.pdf  # the only open source for the leader ratings 1977-06-26 Saulwick
+Polls_Age_1977-10-08_page-1.pdf  # the only open source for the poll 1977-09-25 Saulwick
+Polls_Age_1984-11-28_page-3.pdf  # the only open source for the poll 1984-11-25 Spectrum
+Polls_Age_1984-11-30_page-3.pdf  # the only open source for the poll 1984-11-29 Saulwick
+Polls_SMH_1983-03-04_page-2.pdf  # the only open source for the poll 1983-02-27 Spectrum
+Polls_SMH_1983-03-05_page-1.pdf  # the only open source for the poll 1983-03-04 McNair Anderson
+Polls_SMH_1987-07-13_page-11.pdf  # the only open source for the poll 1987-07-09 McNair Anderson
+Polls_SMH_1990-03-16_page-6.pdf  # the only open source for the poll 1990-03-09 Saulwick
+Polls_SMH_1994-06-20_page-3.pdf  # the only open source for the poll 1994-06-08 AGB McNair
+Polls_SMH_1996-03-04_page-2.pdf  # evidence on Polls vs results with no open copy elsewhere
+Quadrant_Advertiser_1998-10-01_page-1.pdf  # the only open source for the poll 1998-09-29 Quadrant
+Quadrant_CanberraTimes_1998-10-02_page-11.pdf  # the only open source for the poll 1998-09-29 Quadrant
+Quadrant_CourierMail_1998-10-01_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+ReachTEL_AAP_2013-08-10_page-none.pdf  # the only open source for the leader ratings 2013-08-10 ReachTEL
+RoyMorgan_SMH_1983-03-05_page-1.pdf  # the only open source for the poll 1983-03-03 Morgan
+RoyMorgan_TheAge_1977-12-12_page-15.pdf  # the only open source for the poll 1977-12-04 Morgan
+RoyMorgan_TheAge_1993-03-13_page-1.pdf  # evidence on Polls vs results with no open copy elsewhere
+Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg  # the only open source for the poll 1980-10-15 Saulwick
+Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg  # evidence on Polls vs results with no open copy elsewhere
+Saulwick_SMH_1988-03-12_page-7.pdf  # the only open source for the poll 1988-03-09 Saulwick
+Saulwick_SMH_1990-02-09_page-4.pdf  # the only open source for the poll 1990-02-07 Saulwick
+Saulwick_SMH_1990-03-24_page-1.pdf  # the only open source for the poll 1990-03-23 Saulwick
+Saulwick_SMH_1993-03-13_page-8.pdf  # the only open source for the poll 1993-03-12 Saulwick
+Saulwick_TheAge_1977-12-09_page-1.pdf  # the only open source for the poll 1977-12-07 Saulwick
+Spectrum_SMH_1987-03-28_page-2.pdf  # the only open source for the poll 1987-03-22 Spectrum
+trove-118164139-native.pdf  # the only open source for the poll 1992-01-05 Morgan

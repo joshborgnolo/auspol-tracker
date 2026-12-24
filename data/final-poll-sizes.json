@@ -330,7 +330,7 @@
       "n": 2507,
       "source": [
         "https://www.inkl.com/news/newspoll-talks-and-everyone-listens",
-        "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf"
+        "https://auspoltracker.com/poll-articles/Newspoll_WeekendAustralian_2010-08-21_page-1_text.pdf"
       ],
       "note": "From Jackman’s Guardian piece, read from a search excerpt (page blocked). The contemporaneous Weekend Australian report of 21 August says 'with 2500 voters'. The 2,507 figure is retained, with its differing contemporaneous sample wording documented rather than silently resolved."
     },
@@ -424,7 +424,7 @@
       "firm": "Saulwick",
       "n": 2000,
       "source": [
-        "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf"
+        "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1.pdf"
       ],
       "note": "The contemporaneous 24 March 1990 SMH report explicitly says 'national telephone poll of 2,000 voters' for this final wave. Its undecided share remains unknown; the printed primary total of 99 is not used to invent one."
     },
@@ -433,7 +433,7 @@
       "firm": "Saulwick",
       "n": 634,
       "source": [
-        "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf"
+        "https://auspoltracker.com/poll-articles/Polls_Age_1984-11-30_page-3.pdf"
       ],
       "note": "The Age's table for the final Age Poll (28–29 November 1984) prints a sample of 634. The earlier 23–25 November wave's 2,000 is not transferred."
     },
@@ -442,7 +442,7 @@
       "firm": "Saulwick",
       "n": 2000,
       "source": [
-        "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf"
+        "https://auspoltracker.com/poll-articles/Polls_Age_1975-12-10_page-1.pdf"
       ],
       "note": "The Age Poll's table base is 2,000 voters."
     },
@@ -451,7 +451,7 @@
       "firm": "AGB McNair",
       "n": 3000,
       "source": [
-        "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf"
+        "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf"
       ],
       "note": "Rounded multi-night total. Pollwatch says 3,000; the original 2 Mar account says nearly 3,000, so the existing approximation flag remains true. Do not confuse with the separate Age last-night n=1,525."
     },
@@ -460,7 +460,7 @@
       "firm": "Newspoll",
       "n": 4000,
       "source": [
-        "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf"
+        "https://auspoltracker.com/poll-articles/Polls_SMH_1996-03-04_page-2.pdf"
       ],
       "note": "Pollwatch's rounded 4,000 multi-night total; no exact fieldwork window or mode is printed here."
     },

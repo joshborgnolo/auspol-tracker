@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Auxiliary 1986–1994 NewsBank evidence. Never rekeys or rewrites a canonical
  * historical VI row; the shared replay owns those. Idempotent. */
+import { articleLink, articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,18 +20,18 @@ const sources = {};
 const receipts = {};
 function retain(pdfStem) {
   assert(!receipts[pdfStem]);
-  const receiptPath = `data/historical-polls/newsbank/${pdfStem}.receipt.json`;
+  const receiptPath = articlePath(`${pdfStem}.receipt.json`);
   const r = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
   assert.equal(r.kind, "newsbank-text-rendition");
-  assert.equal(r.pdf, `data/historical-polls/newsbank/${pdfStem}.pdf`);
-  assert.equal(r.html, `data/historical-polls/newsbank/${pdfStem}.html`);
+  assert.equal(r.pdf, articlePath(`${pdfStem}.pdf`));
+  assert.equal(r.html, articlePath(`${pdfStem}.html`));
   assert.equal(fs.readFileSync(r.pdf).subarray(0, 5).toString(), "%PDF-");
   assert.equal(createHash("sha256").update(fs.readFileSync(r.pdf)).digest("hex"), r.pdfSha256);
   assert.equal(createHash("sha256").update(fs.readFileSync(r.html)).digest("hex"), r.htmlSha256);
   const text = normaliseEvidence(troveHtmlText(r.bodyHtml));
   assert(text.length > 40);
   const result = { docref: r.docref, title: r.title, published: r.published, source: r.source, page: r.page,
-    url: `https://auspoltracker.com/${r.pdf}`, pdf: r.pdf, receiptPath, text };
+    url: articleLink(r.pdf), pdf: r.pdf, receiptPath, text };
   sources[r.docref] = result;
   receipts[pdfStem] = result;
   return result;

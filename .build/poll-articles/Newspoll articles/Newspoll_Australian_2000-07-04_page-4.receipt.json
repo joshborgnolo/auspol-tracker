@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "title": "Coalition closes gap in tax reform weekend",
+  "published": "2000-07-04",
+  "source": "Australian, The (Australia)",
+  "page": "004",
+  "section": "Local",
+  "edition": "1",
+  "author": "DENNIS SHANAHAN * Political editor",
+  "wordCount": 292,
+  "docref": "news/0FC9F575BB5906E8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F575BB5906E8",
+  "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9F575BB5906E8",
+  "retrievedAt": "2026-12-22T11:10:53.330Z",
+  "captureSha256": "b0ef079951f4a6b0f94bfa3a9a74c7ca6c4e416166fc0fa60c295f2497675a7c",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-07-04_page-4.pdf",
+  "pdfSha256": "b0ef079951f4a6b0f94bfa3a9a74c7ca6c4e416166fc0fa60c295f2497675a7c",
+  "bodyTextFile": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2000-07-04_page-4.txt",
+  "bodyTextSha256": "af5dcb4c90a3f7608ee97aab75a1a7470385456a6266168daf17a9502720caee",
+  "provenance": "User-supplied native NewsBank PDF. Figure, timing and source metadata checked before import."
+}

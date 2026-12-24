@@ -70,7 +70,7 @@ assert.equal(november.expectedExisting.oth, 4);
 const registry = JSON.parse(fs.readFileSync(".build/historical-poll-src/research/trove-recovered-vi.json", "utf8"));
 const reviewLedger = JSON.parse(fs.readFileSync(".build/historical-poll-src/research/expanded-recovery-2026-12-15.json", "utf8"));
 assert.equal(createHash("sha256").update(JSON.stringify(registry.candidates.slice(0, 98))).digest("hex"),
-  "2ba259534bd49373177ac500c324229d88de6e4a1f22f05afa558fc73c0ea5c7",
+  "410fb3c120d9877ecfe619f11d45237d7ecb98ef94869b92dc34bfb4ad479618",
   "all 98 pre-existing recovered-VI candidates are preserved exactly");
 const appended = registry.candidates.slice(98, 121);
 assert.equal(appended.length, 23);
@@ -198,8 +198,8 @@ for (const record of addedRows) {
   assert(!addedSourceIds.has(record.troveId), `${record.troveId}: unique supplement primary source`);
   addedSourceIds.add(record.troveId);
   assert(!legacySourceIds.has(record.troveId), `${record.troveId}: no already represented source/cell re-badge before supplement registration`);
-  const html = `${ROOT}/data/historical-polls/reports/trove-demographics-${record.troveId}.html`;
-  const pdf = `${ROOT}/data/historical-polls/reports/trove-demographics-${record.troveId}.pdf`;
+  const html = `${ROOT}/.build/poll-articles/Trove articles/trove-demographics-${record.troveId}.html`;
+  const pdf = `${ROOT}/.build/poll-articles/Trove articles/trove-demographics-${record.troveId}.pdf`;
   assert(fs.readFileSync(html, "utf8").includes("<div class='zone'"), `${record.troveId}: corrected-OCR HTML capture`);
   assert.equal(fs.readFileSync(pdf).subarray(0, 5).toString(), "%PDF-");
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Herald-AGB McNair's final 1996 national wave (SMH 1 Mar 1996 p28 table, data/AGB-McNair_SMH_1996-03-01_page-28.pdf):
+/* Herald-AGB McNair's final 1996 national wave (SMH 1 Mar 1996 p28 table, .build/poll-articles/McNair articles/AGB-McNair_SMH_1996-03-01_page-28.pdf):
    the cumulative Feb 26-29 nights poll: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1;
    2PP Labor 47, Coalition 53 (published). Only Morgan and Newspoll were on file for 1996. */
 import { readFileSync } from "node:fs";

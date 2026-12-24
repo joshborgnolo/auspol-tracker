@@ -130,7 +130,7 @@ const CS = JSON.parse(readFileSync(join(ROOT, ".build/newtracker/assets/cycle-so
 ok(CS["1940"].polls.filter((p) => p.firm === "Morgan").length === 4, "sidecar 1940 term carries three non-final waves plus the true final");
 ok(CS["1954"].polls.find((p) => p.date === "1955-12-09")?.oth === 5, "sidecar uses OTH5 for the rekeyed final, not the invalid distinct-DLP variant");
 ok(CS["1954"].polls.find((p) => p.date === "1955-12-09")?.und === 7, "sidecar retains the printed seven undecided");
-ok(CS["1954"].polls.find((p) => p.date === "1955-12-09")?.url?.endsWith("data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf"), "sidecar reaches its self-hosted report PDF");
+ok(CS["1954"].polls.find((p) => p.date === "1955-12-09")?.url?.endsWith(".build/poll-articles/Morgan Gallup articles/Gallup_DailyNews_1955-12-09_page-1.pdf"), "sidecar reaches its self-hosted report PDF");
 ok(CS["1946"].polls.some((p) => p.dateApprox === "month"), "sidecar marks the 1946-term mirror's month-placeholder rows");
 for (const [term, date] of [["1943", "1946-09-27"], ["1949", "1951-04-22"], ["1951", "1954-05-23"]]) {
   const w = CS[term].polls.find((p) => p.date === date);

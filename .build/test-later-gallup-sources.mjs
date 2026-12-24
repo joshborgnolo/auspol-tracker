@@ -18,7 +18,7 @@ for (const w of LATER_LEADERSHIP_WAVES) {
     sourceIds.add(role.articleId);
     const output = laterLeadershipSource(w.cycle, w.firm, w.date, w.pmNet, w.oppNet);
     assert(output.sources.some((s) => s.url === role.url));
-    assert(output.sources.some((s) => s.url.endsWith(`APOP-Gallup-${role.articleId}.pdf`)));
+    assert(output.sources.every((s) => !s.url.startsWith("https://auspoltracker.com/")), `${w.date}: our own scan is not published, so it is not linked`);
     assert(output.sourceNote.includes(role.publisher));
   } else sourceIds.add(w.pm?.articleId || w.opp?.articleId);
 }
@@ -35,7 +35,7 @@ const inVoting = (p) => p.h === "Morgan" && !p.ap && !p.conf && !p.dir && ((p.d 
 const inLeadership = (p) => p.ap && ["APOP Gallup", "Morgan Gallup"].includes(p.h) && p.d >= "1942-01-01" && p.d <= "1985-12-31";
 const audit = (subset) => {
   for (const row of subset) {
-    assert((row.links || []).some((l) => /^https:\/\/auspoltracker\.com\/downloads\/APOP gallup articles\/APOP-Gallup-.*\.pdf$/.test(l.href)), `${row.k}: APOP PDF link`);
+    assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\/.*\.(?:pdf|jpe?g|png)$/i.test(l.href)), `${row.k}: no link to a scan the site doesn't publish`);
     assert((row.links || []).some((l) => /https:\/\/(?:trove\.nla\.gov\.au\/newspaper\/article\/|nla\.gov\.au\/nla\.obj-|news\.google\.com\/newspapers|web\.archive\.org\/)/.test(l.href)), `${row.k}: original source link`);
   }
 };
@@ -52,7 +52,7 @@ for (const w of LATER_LEADERSHIP_WAVES) {
 }
 for (const id of sourceIds) {
   const pdf = `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.pdf`, html = `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.html`;
-  assert(fs.existsSync(pdf) && fs.existsSync(html), `${id}: self-hosted source packet exists`);
+  assert(fs.existsSync(pdf) && fs.existsSync(html), `${id}: saved source packet exists`);
   assert.equal(fs.readFileSync(pdf).subarray(0, 5).toString(), "%PDF-", `${id}: PDF signature`);
   for (const [file, kind] of [[pdf, "pdf"], [html, "html"]]) {
     const digest = createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -62,4 +62,4 @@ for (const id of sourceIds) {
 const datedOctober1979 = fs.readFileSync(`${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-nla.obj-1599250035.html`, "utf8");
 assert(datedOctober1979.includes("Oct 13,20 32 54 14"), "the dated PM source prints approve 32, disapprove 54, undecided 14");
 assert(datedOctober1979.includes("Oct 13, 20 42 30 28"), "the dated opposition source prints approve 42, disapprove 30, undecided 28");
-console.log("PASS: 68 later voting rows and 317 Gallup leadership rows, 589 exact non-null nets, complete NLA/Trove and APOP-PDF evidence");
+console.log("PASS: 68 later voting rows and 317 Gallup leadership rows, 589 exact non-null nets, every one linked to NLA or Trove, with its saved scan on file");

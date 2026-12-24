@@ -69,7 +69,7 @@ assert(novemberSupplement, "the contemporaneous source enriches, rather than rep
 for (const key of ["alp", "lnp", "dlp", "oth", "tppEra", "tpp_alp", "tpp_lnp", "dateApprox"])
   assert.equal(novemberSupplement.after[key], novemberSupplement.before[key], `mirror supplementation cannot alter ${key}`);
 assert.equal(novemberSupplement.after.sourceId, "early-gallup:1947-11Morgan");
-assert.equal(novemberSupplement.after.url, "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf");
+assert.equal(novemberSupplement.after.url, "https://trove.nla.gov.au/newspaper/article/103713636");
 assert.deepEqual(novemberSupplement.after.raw, { alp: 44, lnp: 45, dlp: null, oth: 3 });
 assert.equal(novemberSupplement.after.und, 8);
 assert.equal(novemberSupplement.after.undBasis, "raw");
@@ -94,7 +94,7 @@ assert.deepEqual(finalSources.map((r) => r.year).sort(), [1943, 1955]);
 assert.equal(finalSources.find((r) => r.year === 1955).n, 2160);
 assert.equal(finalSources.find((r) => r.year === 1943).n, undefined, "unreported sample is absent, not invented");
 assert.equal(applyEarlyGallupFinalSources(L, E).length, 0, "final-source insertion is idempotent");
-for (const e of E.waves) assert.ok(E.sources[e.source].url.startsWith("https://auspoltracker.com/data/early-gallup/"), `${e.id} has a self-hosted source URL`);
+for (const e of E.waves) assert.ok(E.sources[e.source].url === E.sources[e.source].articleUrl, `${e.id} links to its article on Trove`);
 
 const methods = JSON.parse(readFileSync("data/final-poll-methods.json", "utf8"));
 methods.polls = methods.polls.filter((r) => !([1943, 1955].includes(r.year) && r.firm === "Roy Morgan"));
@@ -105,11 +105,11 @@ for (const m of addedMethods) {
   assert.equal(m.modeTier, "era");
   assert.equal(m.samplingTier, "era");
   assert.equal(m.weighting, null, "no stock weighting claim is invented");
-  assert.ok(m.methodUrl.includes("data/early-gallup/Gallup_"));
+  assert.ok(m.methodUrl.startsWith("https://trove.nla.gov.au/newspaper/article/"));
   assert.ok(m.sources.some((s) => s.url.endsWith("Morgan_1975_method-review.pdf")), "self-hosted historical method review is cited");
 }
 assert.equal(applyEarlyGallupFinalMethods(methods, E).length, 0, "final methods are inserted once");
-assert.equal(readFileSync("data/early-gallup/Morgan_1975_method-review.pdf").subarray(0, 5).toString(), "%PDF-", "self-hosted method review is a real PDF");
+assert.equal(readFileSync(".build/poll-articles/Morgan Gallup articles/Morgan_1975_method-review.pdf").subarray(0, 5).toString(), "%PDF-", "the saved method review is a real PDF");
 
 const sidecar = ".build/newtracker/assets/cycle-source.json";
 assert.ok(existsSync(sidecar), "cycle-source.json is generated before the export test runs");

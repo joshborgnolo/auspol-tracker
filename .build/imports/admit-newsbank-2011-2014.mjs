@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink, articlePath, publicCopy } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +18,7 @@ const plain = (html) => String(html).replace(/<br\s*\/?\s*>/g, " ").replace(/<[^
 const digest = file => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const sources = new Map();
 function source(file, title, publisher, date) {
-  const relative = `data/historical-polls/newsbank/${file}`;
+  const relative = articlePath(`${file}`);
   const receiptPath = `${relative.replace(/\.pdf$/, ".receipt.json")}`;
   const input = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
   const { receipt, text: pdfText } = normaliseNewsBankReceipt(input, { root: ROOT, receiptPath });
@@ -40,11 +41,12 @@ function source(file, title, publisher, date) {
     text: plain(receipt.bodyHtml || pdfText),
     publisher,
     date,
-    url: `https://auspoltracker.com/${relative}`,
+    url: articleLink(relative),
+    copy: publicCopy(relative),
     documentUrl,
     receiptPath,
   });
-  return { id, title, publisher, date, url: `https://auspoltracker.com/${relative}`, file: relative, documentUrl, receiptPath, text: plain(receipt.bodyHtml || pdfText) };
+  return { id, title, publisher, date, url: articleLink(relative), copy: publicCopy(relative), file: relative, documentUrl, receiptPath, text: plain(receipt.bodyHtml || pdfText) };
 }
 const evidence = {
   n1998: source("sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf", "Howard under assault", "Sydney Morning Herald, The (Australia)", "October 3, 1998"),
@@ -187,7 +189,7 @@ export function admitNielsen(row, doc, where) {
   const fieldwork = isNewspaperTable ? doc.fieldwork : reportedThursdayToSaturday(doc.text) ? { start: isoOffset(published, -4), end: isoOffset(published, -2) } : null;
   if (fieldwork) assert.equal(fieldwork.end, row.date, `${where}: reported weekday range does not match fieldwork end ${row.date}`);
   adjacentValue(row, "published", published, where);
-  if (!row.url) row.url = doc.url;
+  if (!row.url) row.url = doc.url || doc.documentUrl;
   if (!row.releaseUrl || row.releaseUrl === doc.receipt.documentUrl) row.releaseUrl = doc.documentUrl;
   if (fieldwork) adjacentValue(row, "dateStart", fieldwork.start, where);
   if (sample) adjacentValue(row, "sample", sample, where);
@@ -198,7 +200,7 @@ export function admitNielsen(row, doc, where) {
   const links = new Map((row.sources || []).filter(source => !doc.receipt.documentUrl || source.url !== doc.receipt.documentUrl).map(source => [source.url, source]));
   for (const link of [
     { label: isNewspaperTable ? "Newspapers.com page" : "NewsBank record", url: doc.documentUrl, publisher: doc.publisher },
-    ...(linkOnlyRecord ? [] : [{ label: "Self-hosted article PDF", url: doc.url, publisher: doc.publisher }]),
+    ...(linkOnlyRecord || !doc.copy ? [] : [{ label: "Self-hosted article PDF", url: doc.copy, publisher: doc.publisher }]),
   ]) links.set(link.url, link);
   row.sources = [...links.values()];
   return sample ? { published, sample } : { published };
@@ -212,10 +214,8 @@ if (fs.existsSync(registeredFile)) {
     const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, candidate.receipt), "utf8"));
     assert.equal(receipt.docref, candidate.docref, `${candidate.end}: registry and receipt IDs must match`);
     assert(candidate.docref.startsWith("news/"), `${candidate.end}: DocumentSource identifier must be retained`);
-    const prefix = "data/historical-polls/newsbank/";
-    assert(receipt.pdf.startsWith(prefix));
     const sourceKey = `retained:${candidate.docref}`;
-    evidence[sourceKey] = source(receipt.pdf.slice(prefix.length), receipt.title, receipt.source, receipt.published);
+    evidence[sourceKey] = source(receipt.pdf, receipt.title, receipt.source, receipt.published);
     nielsenAdditional.push([candidate.firm, candidate.end, sourceKey]);
   }
 }

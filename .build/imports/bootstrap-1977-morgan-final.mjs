@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Morgan's real final 1977 wave: the Age of 12 Dec 1977 (p15, data/RoyMorgan_TheAge_1977-12-12_page-15.pdf) says the
+/* Morgan's real final 1977 wave: the Age of 12 Dec 1977 (p15, .build/poll-articles/Morgan Gallup articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf) says the
    final Morgan Gallup Poll, published in The Australian on 8–9 Dec, had Lib/NCP 46, ALP 43, Democrats 9, DLP 1,
    others 1, sampled the weekend before the election (3–4 Dec) and followed up by re-interviews during the week.
    Replaces the 26–27 Nov Bulletin wave as the scored row; 2PP is the implied FLOW_ERAS[1975] figure. */

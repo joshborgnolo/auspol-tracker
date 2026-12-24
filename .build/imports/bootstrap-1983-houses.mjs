@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The Herald's 4 March 1983 "How the polls compare" table (page 2, data/Polls_SMH_1983-03-04_page-2.pdf) lists
+/* The Herald's 4 March 1983 "How the polls compare" table (page 2, .build/poll-articles/Several pollsters/Polls_SMH_1983-03-04_page-2.pdf) lists
    four houses' last waves for the 1983 election: ANOP (1,820 in the capital cities, 27-28 Feb), Spectrum
    (2,000, 27 Feb; 7% undecided kept in), McNair Anderson's APOP Gallup (2,183, 26-27 Feb) and Morgan
    Gallup (26-27 Feb, an earlier wave than the 3 March phone poll already on file). Adds the first three; shares are as printed

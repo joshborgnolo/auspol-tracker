@@ -21,9 +21,9 @@
           "dlp": 6,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/110671548",
         "sourceId": "historical:1972:1971-08-08:ANOP",
-        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1971-08-31-110671548",
@@ -62,9 +62,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/136971420",
         "sourceId": "historical:1974:1973-03-31:Morgan",
-        "sourceNote": "ALP increases popularity, The Canberra Times, 1973-04-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP increases popularity, The Canberra Times, 1973-04-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-04-20-136971420",
@@ -97,9 +97,9 @@
           "dlp": 2,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/110753120",
         "sourceId": "historical:1974:1973-07-15:McNair Anderson",
-        "sourceNote": "LIBERAL MOTION (includes 'ALP behind, poll says'), The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "LIBERAL MOTION (includes 'ALP behind, poll says'), The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1973-10-22-110753120",
@@ -128,9 +128,9 @@
           "alp": 48,
           "lnp": 45
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/250551352",
         "sourceId": "historical:1974:1974-05-05:ANOP",
-        "sourceNote": "Close battle, Papua New Guinea Post-Courier, 1974-05-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Close battle, Papua New Guinea Post-Courier, 1974-05-10; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352",
@@ -164,9 +164,9 @@
           "oth": 2,
           "ap": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646655466",
         "sourceId": "historical:1975:1975-03-08:Morgan",
-        "sourceNote": "ALP gains but would still lose, The Bulletin, 1975-05-17; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP gains but would still lose, The Bulletin, 1975-05-17; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646655466",
@@ -200,9 +200,9 @@
           "oth": 3,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646123381",
         "sourceId": "historical:1975:1975-06-28:Morgan",
-        "sourceNote": "The Opposition strongly favored, The Bulletin, 1975-07-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "The Opposition strongly favored, The Bulletin, 1975-07-12; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646123381",
@@ -236,9 +236,9 @@
           "oth": 4,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1745528338",
         "sourceId": "historical:1975:1975-11-01:Morgan",
-        "sourceNote": "Opposition still in front, but..., The Bulletin, 1975-11-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Opposition still in front, but..., The Bulletin, 1975-11-15; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1745528338",
@@ -273,9 +273,9 @@
           "oth": 5,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1703288132",
         "sourceId": "historical:1977:1976-03-06:Morgan",
-        "sourceNote": "Labor clings to its loser image, The Bulletin, 1976-03-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor clings to its loser image, The Bulletin, 1976-03-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1703288132",
@@ -309,9 +309,9 @@
           "oth": 4,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1646222933",
         "sourceId": "historical:1977:1976-04-17:Morgan",
-        "sourceNote": "NSW election surprise, The Bulletin, 1976-05-01; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "NSW election surprise, The Bulletin, 1976-05-01; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1646222933",
@@ -349,9 +349,9 @@
         },
         "und": 4,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1644895167",
         "sourceId": "historical:1977:1976-06-12:Morgan",
-        "sourceNote": "Fraser would win, but lose seats, The Bulletin, 1976-07-03; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Fraser would win, but lose seats, The Bulletin, 1976-07-03; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1644895167",
@@ -389,9 +389,9 @@
         },
         "und": 6,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1756247511",
         "sourceId": "historical:1977:1976-09-18:Morgan",
-        "sourceNote": "Government has solid and steady support, The Bulletin, 1976-10-09; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government has solid and steady support, The Bulletin, 1976-10-09; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1756247511",
@@ -425,9 +425,9 @@
           "oth": 3,
           "ap": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1762448214",
         "sourceId": "historical:1977:1977-02-19:Morgan",
-        "sourceNote": "Liberal or Labor, it is touch and go, The Bulletin, 1977-03-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberal or Labor, it is touch and go, The Bulletin, 1977-03-05; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1762448214",
@@ -461,9 +461,9 @@
           "oth": 3,
           "ap": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1727609291",
         "sourceId": "historical:1977:1977-04-16:Morgan",
-        "sourceNote": "Good news for ALP, bad news for Whitlam, The Bulletin, 1977-05-28; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Good news for ALP, bad news for Whitlam, The Bulletin, 1977-05-28; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1727609291",
@@ -502,9 +502,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1728708087",
         "sourceId": "historical:1977:1977-07-09:Morgan",
-        "sourceNote": "Public Opinion, The Bulletin, 1977-07-30; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Public Opinion, The Bulletin, 1977-07-30; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1728708087",
@@ -538,9 +538,9 @@
           "oth": 2,
           "ap": 1
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
         "sourceId": "historical:1977:1977-08-13:Morgan",
-        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731149053",
@@ -579,9 +579,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
         "sourceId": "historical:1977:1977-09-24:Morgan",
-        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1731149053",
@@ -619,9 +619,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1734897793",
         "sourceId": "historical:1980:1978-03-25:Morgan",
-        "sourceNote": "Hayden now equal with Fraser in popularity poll, The Bulletin, 1978-04-18; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hayden now equal with Fraser in popularity poll, The Bulletin, 1978-04-18; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1734897793",
@@ -655,9 +655,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1739020541",
         "sourceId": "historical:1980:1978-04-22:Morgan",
-        "sourceNote": "Fraser would win easily, The Bulletin, 1978-05-30; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Fraser would win easily, The Bulletin, 1978-05-30; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1739020541",
@@ -692,9 +692,9 @@
           "dlp": 1,
           "oth": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1767026959",
         "sourceId": "historical:1980:1978-07-15:Morgan",
-        "sourceNote": "Hayden's approval rating surges up, The Bulletin, 1978-08-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hayden's approval rating surges up, The Bulletin, 1978-08-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1767026959",
@@ -732,9 +732,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1742118022",
         "sourceId": "historical:1980:1978-10-14:Morgan",
-        "sourceNote": "Two percent rise in ALP support, The Bulletin, 1978-11-07; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Two percent rise in ALP support, The Bulletin, 1978-11-07; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1742118022",
@@ -769,9 +769,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1638878363",
         "sourceId": "historical:1980:1979-02-03:Morgan",
-        "sourceNote": "Labor maintains a slender lead over Libs, The Bulletin, 1979-02-27; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor maintains a slender lead over Libs, The Bulletin, 1979-02-27; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1638878363",
@@ -809,9 +809,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1638987138",
         "sourceId": "historical:1980:1979-03-03:Morgan",
-        "sourceNote": "The Robinson Affair had little impact, The Bulletin, 1979-03-27; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "The Robinson Affair had little impact, The Bulletin, 1979-03-27; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1638987138",
@@ -845,9 +845,9 @@
           "dlp": 1,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1758857152",
         "sourceId": "historical:1980:1979-04-14:Morgan",
-        "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1758857152",
@@ -884,9 +884,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1739168534",
         "sourceId": "historical:1980:1979-06-09:Morgan",
-        "sourceNote": "Labor leads by 11 percent, The Bulletin, 1979-07-03; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Labor leads by 11 percent, The Bulletin, 1979-07-03; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1739168534",
@@ -919,9 +919,9 @@
           "dem": 5,
           "oth": 2
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
         "sourceId": "historical:1980:1979-07-07:Morgan",
-        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1759175368",
@@ -958,9 +958,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
         "sourceId": "historical:1980:1979-09-22:Morgan",
-        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1759175368",
@@ -997,9 +997,9 @@
         },
         "und": 6,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1564286518",
         "sourceId": "historical:1980:1980-03-30:Morgan",
-        "sourceNote": "Government has slight lead, The Bulletin, 1980-04-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Government has slight lead, The Bulletin, 1980-04-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1564286518",
@@ -1033,9 +1033,9 @@
           "dem": 7,
           "oth": 4
         },
-        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.pdf",
+        "url": "https://nla.gov.au/nla.obj-1571612100",
         "sourceId": "historical:1980:1980-04-27:Morgan",
-        "sourceNote": "Liberals still holding slender lead, The Bulletin, 1980-05-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberals still holding slender lead, The Bulletin, 1980-05-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "nla.obj-1571612100",
@@ -1066,9 +1066,9 @@
           "lnp": 42,
           "dem": 8
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1983-02-11-116449339.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/116449339",
         "sourceId": "historical:1983:1983-02-06:McNair Anderson",
-        "sourceNote": "New poll puts ALP 8pc ahead, The Canberra Times, 1983-02-11; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "New poll puts ALP 8pc ahead, The Canberra Times, 1983-02-11; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1983-02-11-116449339",
@@ -1097,9 +1097,9 @@
           "alp": 52,
           "lnp": 42
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/116371302",
         "sourceId": "historical:1983:1983-02-20:Morgan",
-        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1983-03-02-116371302",
@@ -1133,9 +1133,9 @@
         },
         "und": 5,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122526447",
         "sourceId": "historical:1984:1984-10-28:Saulwick",
-        "sourceNote": "ELECTION 84: Labor still well ahead but coalition gaining, poll shows, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Labor still well ahead but coalition gaining, poll shows, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-03-122526447",
@@ -1165,9 +1165,9 @@
           "alp": 52,
           "lnp": 38
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122528594",
         "sourceId": "historical:1984:1984-11-04:Morgan",
-        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-15-122528594",
@@ -1196,9 +1196,9 @@
           "alp": 50,
           "lnp": 43
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122529807",
         "sourceId": "historical:1984:1984-11-18:Spectrum",
-        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-22-122529807",
@@ -1226,7 +1226,7 @@
         "tpp_lnp": 45.7,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1985-11-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-11-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-11-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1250,7 +1250,7 @@
         "tpp_lnp": 45.5,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1985-12-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-12-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-12-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1272,7 +1272,7 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1985-12-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-12-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1985-12-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1296,7 +1296,7 @@
         "tpp_lnp": 46,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-01-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-01-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-01-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1320,7 +1320,7 @@
         "tpp_lnp": 45.3,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-02-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-02-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-02-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1344,7 +1344,7 @@
         "tpp_lnp": 45.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-03-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-03-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-03-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1368,7 +1368,7 @@
         "tpp_lnp": 44.3,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-04-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-04-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-04-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1392,7 +1392,7 @@
         "tpp_lnp": 49.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-05-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-05-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-05-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1416,7 +1416,7 @@
         "tpp_lnp": 46.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-06-22:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-06-22; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-06-22; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1440,7 +1440,7 @@
         "tpp_lnp": 49.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-07-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-07-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-07-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1464,7 +1464,7 @@
         "tpp_lnp": 47.4,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-08-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-08-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-08-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1488,7 +1488,7 @@
         "tpp_lnp": 53.9,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-09-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-09-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-09-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1512,7 +1512,7 @@
         "tpp_lnp": 50.9,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-10-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-10-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-10-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1536,7 +1536,7 @@
         "tpp_lnp": 49.2,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-11-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-11-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-11-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1560,7 +1560,7 @@
         "tpp_lnp": 50,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1986-12-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-12-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1986-12-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1584,7 +1584,7 @@
         "tpp_lnp": 49.9,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-02-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-02-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-02-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1608,7 +1608,7 @@
         "tpp_lnp": 49.9,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-03-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1632,7 +1632,7 @@
         "tpp_lnp": 49.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-03-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1654,9 +1654,9 @@
         "oth": null,
         "sample": 2000,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/136297561",
         "sourceId": "historical:1987:1987-03-22:Spectrum",
-        "sourceNote": "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1987-03-29-136297561",
@@ -1684,7 +1684,7 @@
         "tpp_lnp": 45.6,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-03-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-03-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1708,7 +1708,7 @@
         "tpp_lnp": 46.3,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-04-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-04-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-04-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1732,7 +1732,7 @@
         "tpp_lnp": 50.6,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-05-03:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-05-03; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-05-03; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1756,7 +1756,7 @@
         "tpp_lnp": 47,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-05-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-05-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-05-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1780,7 +1780,7 @@
         "tpp_lnp": 43.6,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-06-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1804,7 +1804,7 @@
         "tpp_lnp": 42.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-06-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1828,7 +1828,7 @@
         "tpp_lnp": 47.2,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-06-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1852,7 +1852,7 @@
         "tpp_lnp": 47.1,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-06-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-06-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1876,7 +1876,7 @@
         "tpp_lnp": 46.3,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-07-05:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-05; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-05; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1900,7 +1900,7 @@
         "tpp_lnp": 43.8,
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1987:1987-07-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -1922,9 +1922,9 @@
         "oth": null,
         "sample": 2147,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/101985994",
         "sourceId": "historical:1990:1988-05-21:Morgan",
-        "sourceNote": "Near-tie in latest poll, The Canberra Times, 1988-06-01; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Near-tie in latest poll, The Canberra Times, 1988-06-01; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1988-06-01-101985994",
@@ -1950,9 +1950,9 @@
         "oth": 3,
         "sample": 2103,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120915200",
         "sourceId": "historical:1990:1989-02-26:Morgan",
-        "sourceNote": "ALP 'popularity fall', The Canberra Times, 1989-03-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP 'popularity fall', The Canberra Times, 1989-03-08; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-03-08-120915200",
@@ -1978,9 +1978,9 @@
         "oth": null,
         "sample": 1842,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122272858",
         "sourceId": "historical:1990:1989-06-18:Morgan",
-        "sourceNote": "Coalition 'would have won', The Canberra Times, 1989-06-28; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition 'would have won', The Canberra Times, 1989-06-28; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-06-28-122272858",
@@ -2006,9 +2006,9 @@
         "oth": null,
         "sample": 1155,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-08-23-122278166.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122278166",
         "sourceId": "historical:1990:1989-08-13:Morgan",
-        "sourceNote": "Peacock 'lacks support', The Canberra Times, 1989-08-23; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Peacock 'lacks support', The Canberra Times, 1989-08-23; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-08-23-122278166",
@@ -2034,9 +2034,9 @@
         "oth": 11,
         "sample": 1000,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122092367",
         "sourceId": "historical:1990:1989-10-09:Saulwick",
-        "sourceNote": "POLL WATCH, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "POLL WATCH, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-14-122092367",
@@ -2062,9 +2062,9 @@
         "oth": 4,
         "sample": 4092,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120866974",
         "sourceId": "historical:1990:1989-12-03:Morgan",
-        "sourceNote": "Forecasting is impossible as parties' support is close, The Canberra Times, 1989-12-16; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Forecasting is impossible as parties' support is close, The Canberra Times, 1989-12-16; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-12-16-120866974",
@@ -2097,9 +2097,9 @@
         },
         "und": 11,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/131180529",
         "sourceId": "historical:1990:1990-02-17:AGB McNair",
-        "sourceNote": "And now for the first test, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "And now for the first test, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-21-131180529",
@@ -2130,9 +2130,9 @@
           "und": 6
         },
         "und": 6,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/131182400",
         "sourceId": "historical:1990:1990-02-26:Saulwick",
-        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-28-131182400",
@@ -2157,9 +2157,9 @@
         "oth": null,
         "sample": 2490,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-03-07-120883079.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120883079",
         "sourceId": "historical:1990:1990-03-04:Morgan",
-        "sourceNote": "Liberal drop after debate, The Canberra Times, 1990-03-07; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberal drop after debate, The Canberra Times, 1990-03-07; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-03-07-120883079",
@@ -2189,9 +2189,9 @@
           "alp": 35,
           "lnp": 45
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120889894",
         "sourceId": "historical:1993:1990-05-30:Saulwick",
-        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-06-02-120889894",
@@ -2223,9 +2223,9 @@
           "dem": 11,
           "oth": 3
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/120892754",
         "sourceId": "historical:1993:1990-06-03:Morgan",
-        "sourceNote": "POLL WATCH: Hewson still ahead in popularity, The Canberra Times, 1990-06-16; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "POLL WATCH: Hewson still ahead in popularity, The Canberra Times, 1990-06-16; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-06-16-120892754",
@@ -2257,9 +2257,9 @@
           "dem": 9,
           "oth": 10
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122330003",
         "sourceId": "historical:1993:1990-12-02:Morgan",
-        "sourceNote": "Hawke is up while Govt stays low, The Canberra Times, 1990-12-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke is up while Govt stays low, The Canberra Times, 1990-12-12; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-12-12-122330003",
@@ -2289,9 +2289,9 @@
           "dem": 8,
           "oth": 11
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-05-15-122362692.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122362692",
         "sourceId": "historical:1993:1991-05-01:Morgan",
-        "sourceNote": "Liberals' support increases further, The Canberra Times, 1991-05-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Liberals' support increases further, The Canberra Times, 1991-05-15; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-05-15-122362692",
@@ -2322,9 +2322,9 @@
           "dem": 7,
           "oth": 10
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/118154637",
         "sourceId": "historical:1993:1991-06-12:Morgan",
-        "sourceNote": "Hawke considered safe bet for PM, The Canberra Times, 1991-06-29; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke considered safe bet for PM, The Canberra Times, 1991-06-29; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-06-29-118154637",
@@ -2354,9 +2354,9 @@
           "dem": 7,
           "oth": 12
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-10-17-134160316.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/134160316",
         "sourceId": "historical:1993:1991-10-02:Morgan",
-        "sourceNote": "Coalition still leads, says poll, The Canberra Times, 1991-10-17; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition still leads, says poll, The Canberra Times, 1991-10-17; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-10-17-134160316",
@@ -2384,9 +2384,9 @@
           "alp": 41,
           "lnp": 49
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/122399448",
         "sourceId": "historical:1993:1991-12-22:Quadrant",
-        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-12-23-122399448",
@@ -2418,9 +2418,9 @@
           "dem": 6.5,
           "oth": 13
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/126929912",
         "sourceId": "historical:1993:1992-06-07:Morgan",
-        "sourceNote": "Coalition ahead but Hewson slides: poll, The Canberra Times, 1992-06-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Coalition ahead but Hewson slides: poll, The Canberra Times, 1992-06-20; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-06-20-126929912",
@@ -2451,9 +2451,9 @@
           "dem": 6,
           "oth": 14
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-07-18-126936385.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/126936385",
         "sourceId": "historical:1993:1992-07-01:Morgan",
-        "sourceNote": "Union awards, IRC rulings losing popularity with voters, The Canberra Times, 1992-07-18; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Union awards, IRC rulings losing popularity with voters, The Canberra Times, 1992-07-18; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-07-18-126936385",
@@ -2486,9 +2486,9 @@
           "dem": 6,
           "oth": 13
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/137171832",
         "sourceId": "historical:1993:1992-08-02:Morgan",
-        "sourceNote": "Poll shows Coalition would top federal vote, The Canberra Times, 1992-08-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Poll shows Coalition would top federal vote, The Canberra Times, 1992-08-10; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1992-08-10-137171832",
@@ -2521,9 +2521,9 @@
           "dem": 5,
           "oth": 6
         },
-        "url": "https://auspoltracker.com/data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
         "sourceId": "historical:1993:1993-02-21:Morgan",
-        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "pdf-Roy-Morgan-Research-Centre-1993-03-12-finding-2396-19930301-1",
@@ -2558,9 +2558,9 @@
         },
         "und": 6,
         "undBasis": "raw",
-        "url": "https://auspoltracker.com/data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
+        "url": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
         "sourceId": "historical:1993:1993-03-09:Morgan",
-        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "pdf-Roy-Morgan-Research-Centre-1993-03-10-finding-2396-19930301-1",
@@ -2591,9 +2591,9 @@
           "alp": 45.5,
           "lnp": 43
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/127230754",
         "sourceId": "historical:1996:1993-05-23:Morgan",
-        "sourceNote": "Hewson recovers a little popularity, The Canberra Times, 1993-06-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hewson recovers a little popularity, The Canberra Times, 1993-06-05; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-06-05-127230754",
@@ -2623,9 +2623,9 @@
           "lnp": 49,
           "dem": 12
         },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
+        "url": "https://trove.nla.gov.au/newspaper/article/127244923",
         "sourceId": "historical:1996:1993-09-01:Saulwick",
-        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-09-05-127244923",
@@ -2656,7 +2656,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-03-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-03-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-03-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2683,7 +2683,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-03-31:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-03-31; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-03-31; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2710,7 +2710,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-04-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-04-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-04-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2737,7 +2737,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-04-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-04-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-04-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2764,7 +2764,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-05-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-05-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-05-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2791,7 +2791,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-05-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-05-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-05-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2818,7 +2818,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-06-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-06-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-06-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2845,7 +2845,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-06-30:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-06-30; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-06-30; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2872,7 +2872,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-07-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-07-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-07-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2899,7 +2899,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-07-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-07-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-07-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2926,7 +2926,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-08-11:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-08-11; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-08-11; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2953,7 +2953,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-08-25:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-08-25; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-08-25; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -2980,7 +2980,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-09-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-09-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-09-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3007,7 +3007,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-09-22:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-09-22; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-09-22; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3034,7 +3034,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-10-13:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-10-13; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-10-13; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3061,7 +3061,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-10-27:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-10-27; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-10-27; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3088,7 +3088,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-11-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-11-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-11-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3115,7 +3115,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-11-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-11-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-11-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3142,7 +3142,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-12-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-12-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-12-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3169,7 +3169,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1996-12-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-12-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1996-12-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3196,7 +3196,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-01-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-01-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-01-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3223,7 +3223,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-02-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-02-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-02-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3252,7 +3252,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-02-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-02-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-02-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3281,7 +3281,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-03-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-03-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-03-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3310,7 +3310,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-03-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-03-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-03-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3340,7 +3340,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-04-06:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-04-06; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-04-06; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3370,7 +3370,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-04-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-04-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-04-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3400,7 +3400,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-05-04:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-04; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-04; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3430,7 +3430,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-05-11:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-11; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-11; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3460,7 +3460,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-05-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-05-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3490,7 +3490,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-06-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3520,7 +3520,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-06-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3550,7 +3550,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-06-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-06-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3580,7 +3580,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-07-13:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-07-13; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-07-13; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3610,7 +3610,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-07-27:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-07-27; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-07-27; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3640,7 +3640,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-08-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-08-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-08-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3670,7 +3670,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-08-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-08-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-08-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3700,7 +3700,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-09-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3730,7 +3730,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-09-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3760,7 +3760,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-09-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-09-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3790,7 +3790,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-10-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3820,7 +3820,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-10-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3850,7 +3850,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-10-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-10-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3880,7 +3880,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-11-09:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-11-09; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-11-09; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3910,7 +3910,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-11-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-11-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-11-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3940,7 +3940,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-12-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-12-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-12-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -3970,7 +3970,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1997-12-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-12-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1997-12-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4000,7 +4000,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-01-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-01-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-01-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4030,7 +4030,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-02-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-02-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-02-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4060,7 +4060,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-02-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-02-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-02-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4090,7 +4090,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-03-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4120,7 +4120,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-03-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4150,7 +4150,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-03-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-03-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4180,7 +4180,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-04-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-04-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-04-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4210,7 +4210,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-05-03:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-03; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-03; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4240,7 +4240,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-05-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4270,7 +4270,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-05-31:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-31; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-05-31; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4300,7 +4300,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-06-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-06-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-06-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4330,7 +4330,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-06-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-06-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-06-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4360,7 +4360,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-07-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-07-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-07-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4390,7 +4390,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-07-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-07-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-07-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4420,7 +4420,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-08-09:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-09; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-09; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4450,7 +4450,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-08-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4480,7 +4480,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:1998:1998-08-30:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-30; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-08-30; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4510,7 +4510,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1998-10-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-10-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-10-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4540,7 +4540,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1998-11-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4570,7 +4570,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1998-11-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4600,7 +4600,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1998-11-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-11-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4630,7 +4630,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1998-12-13:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-12-13; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1998-12-13; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4660,7 +4660,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-01-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-01-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-01-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4690,7 +4690,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-01-31:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-01-31; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-01-31; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4720,7 +4720,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-02-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-02-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-02-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4750,7 +4750,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-02-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-02-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-02-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4780,7 +4780,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-03-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-03-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-03-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4810,7 +4810,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-03-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-03-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-03-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4840,7 +4840,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-04-11:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-04-11; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-04-11; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4870,7 +4870,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-05-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4900,7 +4900,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-05-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4930,7 +4930,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-05-30:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-30; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-05-30; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4960,7 +4960,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-06-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-06-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-06-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -4990,7 +4990,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-07-04:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-07-04; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-07-04; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5020,7 +5020,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-07-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-07-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-07-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5050,7 +5050,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-08-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5080,7 +5080,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-08-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5110,7 +5110,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-08-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-08-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5140,7 +5140,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-09-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-09-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-09-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5170,7 +5170,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-09-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-09-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-09-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5200,7 +5200,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-10-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-10-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-10-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5230,7 +5230,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-10-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-10-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-10-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5260,7 +5260,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-11-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-11-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-11-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5290,7 +5290,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-11-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-11-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-11-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5320,7 +5320,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-12-05:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-12-05; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-12-05; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5350,7 +5350,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:1999-12-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-12-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1999-12-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5380,7 +5380,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-01-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-01-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-01-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5410,7 +5410,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-02-06:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-02-06; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-02-06; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5440,7 +5440,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-02-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-02-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-02-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5470,7 +5470,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-03-05:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-03-05; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-03-05; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5500,7 +5500,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-03-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-03-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-03-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5530,7 +5530,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-04-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5560,7 +5560,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-04-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5590,7 +5590,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-04-30:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-30; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-04-30; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5620,7 +5620,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-05-14:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-05-14; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-05-14; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5650,7 +5650,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-05-28:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-05-28; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-05-28; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5680,7 +5680,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-06-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-06-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-06-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5710,7 +5710,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-07-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5740,7 +5740,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-07-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5770,7 +5770,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-07-30:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-30; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-07-30; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5800,7 +5800,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-08-13:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-08-13; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-08-13; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5830,7 +5830,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-08-27:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-08-27; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-08-27; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5860,7 +5860,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-09-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-09-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-09-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5890,7 +5890,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-09-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-09-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-09-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5920,7 +5920,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-10-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-10-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-10-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5950,7 +5950,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-10-22:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-10-22; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-10-22; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -5980,7 +5980,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-11-05:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-11-05; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-11-05; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6010,7 +6010,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-11-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-11-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-11-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6040,7 +6040,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-12-03:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-12-03; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-12-03; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6070,7 +6070,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2000-12-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-12-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2000-12-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6100,7 +6100,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-01-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-01-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-01-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6130,7 +6130,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-02-11:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-02-11; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-02-11; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6164,7 +6164,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-02-25:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-02-25; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-02-25; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6194,7 +6194,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-03-11:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-03-11; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-03-11; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6224,7 +6224,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-03-25:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-03-25; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-03-25; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6254,7 +6254,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-04-08:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-04-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-04-08; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6284,7 +6284,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-04-22:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-04-22; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-04-22; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6314,7 +6314,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-05-06:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-06; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-06; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6344,7 +6344,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-05-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6374,7 +6374,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-05-27:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-27; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-05-27; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6404,7 +6404,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-06-03:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-06-03; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-06-03; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6434,7 +6434,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-06-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-06-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-06-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6464,7 +6464,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-07-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6494,7 +6494,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-07-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6524,7 +6524,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-07-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-07-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6554,7 +6554,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-08-12:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-08-12; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-08-12; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6584,7 +6584,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-08-26:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-08-26; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-08-26; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6614,7 +6614,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-09-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6648,7 +6648,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-09-09:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-09; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-09; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6678,7 +6678,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2001:2001-09-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6708,7 +6708,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2001-11-25:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-11-25; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-11-25; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6738,7 +6738,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2001-12-16:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-12-16; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-12-16; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6768,7 +6768,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-01-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-01-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-01-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6798,7 +6798,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-02-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-02-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-02-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6828,7 +6828,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-02-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-02-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-02-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6858,7 +6858,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-03-10:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-03-10; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-03-10; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6888,7 +6888,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-03-24:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-03-24; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-03-24; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6918,7 +6918,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-04-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-04-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-04-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6948,7 +6948,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-04-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-04-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-04-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -6978,7 +6978,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-05-05:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-05-05; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-05-05; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7008,7 +7008,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-05-19:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-05-19; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-05-19; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7038,7 +7038,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-06-02:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-06-02; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-06-02; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7068,7 +7068,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-06-23:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-06-23; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-06-23; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7098,7 +7098,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-07-07:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-07-07; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-07-07; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7128,7 +7128,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-07-21:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-07-21; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-07-21; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7158,7 +7158,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-08-04:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-08-04; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-08-04; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7188,7 +7188,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-08-18:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-08-18; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-08-18; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7218,7 +7218,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-09-01:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-01; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-01; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7248,7 +7248,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-09-15:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-15; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-15; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7277,7 +7277,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-09-29:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-29; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-09-29; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7306,7 +7306,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-10-20:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-10-20; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-10-20; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7339,7 +7339,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-11-03:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-11-03; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-11-03; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7370,7 +7370,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
         "sourceId": "historical:2004:2002-11-17:Newspoll",
-        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-11-17; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2002-11-17; only its printed party cells and published 2PP (where present) are used. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "newspoll-federal-archive",
@@ -7401,7 +7401,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-.html",
         "sourceId": "historical:2004:2004-08-08:Galaxy",
-        "sourceNote": "A Galaxy far, far away, The Poll Bludger (William Bowe), 2004-08-11; the displayed national voting intention and the figures quoted by that report. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "A Galaxy far, far away, The Poll Bludger (William Bowe), 2004-08-11; the displayed national voting intention and the figures quoted by that report. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away",
@@ -7434,7 +7434,7 @@
         },
         "url": "https://auspoltracker.com/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-poll.html",
         "sourceId": "historical:2004:2004-08-22:Galaxy",
-        "sourceNote": "Some opinion polls, The Poll Bludger (William Bowe), 2004-08-24; the displayed national voting intention and the figures quoted by that report. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Some opinion polls, The Poll Bludger (William Bowe), 2004-08-24; the displayed national voting intention and the figures quoted by that report. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls",

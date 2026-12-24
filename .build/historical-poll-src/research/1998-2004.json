@@ -6069,7 +6069,7 @@
       "published": "2001-09-25",
       "source": {
         "articleId": "news/0FC515F1C655D130",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-25_page-1.receipt.json",
         "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
         "publisher": "Australian",
         "date": "2001-09-25",
@@ -6116,7 +6116,7 @@
       "published": "2001-09-26",
       "source": {
         "articleId": "news/0FC515F3D5E9C817",
-        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+        "receipt": ".build/poll-articles/Newspoll articles/Newspoll_Australian_2001-09-26_page-12.receipt.json",
         "title": "Tampa, terror boost Howard - National Barometer",
         "publisher": "Australian",
         "date": "2001-09-26",
@@ -7309,7 +7309,7 @@
     }
   ],
   "unresolved": [
-    "Newspoll / The Australian, 2 July 2002 p2: the self-hosted NewsBank PDF https://auspoltracker.com/data/Newspoll_TheAustralian_2002-07-02_page-2.pdf says ‘NEWSPOLL - SEE IMAGE FOR DETAILS’ under ‘PRIMARY VOTE’ and prints the full national House question, but the text layer has no wave date, figures, fieldwork window, sample or undecided share. It may correspond to the otherwise absent 30 June 2002 slot between official 23 June and 7 July waves, but that is only a cadence hypothesis. No 2002-06-30 row is proposed without a resolvable National/All voters table or a targeted NewsBank image retrieval."
+    "Newspoll / The Australian, 2 July 2002 p2: the self-hosted NewsBank PDF https://auspoltracker.com/poll-articles/Newspoll_TheAustralian_2002-07-02_page-2.pdf says ‘NEWSPOLL - SEE IMAGE FOR DETAILS’ under ‘PRIMARY VOTE’ and prints the full national House question, but the text layer has no wave date, figures, fieldwork window, sample or undecided share. It may correspond to the otherwise absent 30 June 2002 slot between official 23 June and 7 July waves, but that is only a cadence hypothesis. No 2002-06-30 row is proposed without a resolvable National/All voters table or a targeted NewsBank image retrieval."
   ],
   "searched": [
     "data/polls.json cyclePolls[1998], cyclePolls[2001], cyclePolls[2004] and cyclePollBases, checked against the canonical historical CSVs rather than the live current-term polls array.",

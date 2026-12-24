@@ -4,6 +4,7 @@
    in-memory copy, and writes the durable proof. --apply is reserved for the
    coordinator's serial pass and is the only mode that writes data/polls.json
    or data/newspapers-group-tables.json. Tests always use clones. */
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -25,7 +26,7 @@ export const SOURCE_SPECS = {
     title: "Newspoll: Labor hits record low, drops behind Coalition, One Nation",
     published: "December 13, 2026",
     source: "Australian, The: Web Edition Articles (Australia)",
-    receipt: "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-12-13_page-none.receipt.json",
+    receipt: ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2026-12-13_page-none.receipt.json",
     quotes: {
       labor: "Anthony Albanese would lose a federal election if it were held today, as Labor's core support tanks to a record Newspoll low of 25 per cent and the ALP's primary vote falls behind that of the Coalition and One Nation.",
       coalition: "An exclusive Newspoll conducted for The Australian revealed a stunning reversal in fortunes for the Liberals and Nationals, with the Coalition's primary vote lifting by four points from 22 per cent to 26 per cent.",
@@ -44,7 +45,7 @@ export const SOURCE_SPECS = {
     title: "Newspoll: Taylor stems the bleed as PM's popularity takes a hit",
     published: "March 1, 2026",
     source: "Australian, The: Web Edition Articles (Australia)",
-    receipt: "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.receipt.json",
+    receipt: ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2026-03-01_page-none.receipt.json",
     quotes: {
       gross: "Mr Albanese's net approval rating has plunged to minus 15, with 40 per cent of voters satisfied with his performance compared with 55 per cent who are dissatisfied. Mr Taylor, who on Monday will square off against Mr Albanese for the first time in question time, secured a minus-three net approval rating, with 35 per cent of voters satisfied with his performance, 38 per cent dissatisfied and 27 per cent uncommitted. That compares with Ms Ley's disastrous net approval rating of minus 39 last month.",
     },
@@ -54,7 +55,7 @@ export const SOURCE_SPECS = {
     title: "Newspoll: Labor slumps as Jim ranks worst among ministers",
     published: "November 1, 2026",
     source: "Australian, The: Web Edition Articles (Australia)",
-    receipt: "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-11-01_page-none.receipt.json",
+    receipt: ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2026-11-01_page-none.receipt.json",
     quotes: {
       albGross: "The Prime Minister's net approval rating was minus 23, with 36 per cent of voters satisfied with his performance and 59 per cent dissatisfied.",
       oppDis: "Mr Taylor, who has more than halved his July net approval rating of minus 21, boasts the lowest level of dissatisfaction with his performance (47 per cent) compared with Senator Hanson (48 per cent) and Mr Albanese (59 per cent).",
@@ -65,7 +66,7 @@ export const SOURCE_SPECS = {
     title: "Newspoll: Ley's historic low gives Taylor a challenge trigger",
     published: "February 8, 2026",
     source: "Australian, The: Web Edition Articles (Australia)",
-    receipt: "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-02-08_page-none.receipt.json",
+    receipt: ".build/poll-articles/Newspoll articles/Newspoll_AustralianWeb_2026-02-08_page-none.receipt.json",
     quotes: {
       no2pp: "As the Coalition's primary vote is at a record low and One Nation's support historically concentrated in a smaller number of seats, Newspoll has not generated a two-party-preferred calculation.",
     },
@@ -75,7 +76,7 @@ export const SOURCE_SPECS = {
     title: "One Nation surges into second place in two polls, but Labor remains well ahead after preferences",
     published: "January 28, 2026",
     source: "Conversation, The: Australia Edition (Australia)",
-    receipt: "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2026-01-28_page-none.receipt.json",
+    receipt: ".build/poll-articles/Freshwater articles/FreshwaterStrategy_Conversation_2026-01-28_page-none.receipt.json",
     quotes: {
       freshwaterPpm: "Albanese led Ley as preferred PM by 45–32 (48–31 previously). Albanese's net favourability was down two points to -9, while Ley's was steady at -5. Hanson's net favourability was +6, One Nation's was +4, Barnaby Joyce's was -8, federal Labor's was net zero, the federal Liberals were +2, the federal Greens were -16 and Donald Trump was -34.",
       yougovAlb: "Anthony Albanese's net approval was -16 with 55% dissatisfied and 39% satisfied. Sussan Ley's net approval was -31. Albanese led Ley as better PM by 47–29. On immigration, 64% wanted it decreased, 28% stay about the same and just 8% increased.",
@@ -86,7 +87,7 @@ export const SOURCE_SPECS = {
     title: "Younger men gravitating towards Dutton - Male voters are more disposed towards Peter Dutton than are their female counterparts, especially among younger demographics.",
     published: "January 27, 2025",
     source: "Australian Financial Review, The: Web Edition Articles (Australia)",
-    receipt: "data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.receipt.json",
+    receipt: ".build/poll-articles/Freshwater articles/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.receipt.json",
     quotes: {
       pool: "It is detailed in a breakdown of the aggregate data from the last three The Australian Financial Review/ Freshwater Strategy opinion polls which have sampled a total of 3160 voters since mid-November.",
       youngPpm: "For example, 37 per cent of young male voters - aged between 18 and 34 -prefer Mr Dutton as prime minister, compared with 27 per cent of women in the same age group. Males and females in this demographic prefer Anthony Albanese over Mr Dutton, but there is no gender divide,",
@@ -101,7 +102,7 @@ export const SOURCE_SPECS = {
     title: "Final polls give Labor a clear lead before the election",
     published: "May 2, 2025",
     source: "Conversation, The: Australia Edition (Australia)",
-    receipt: "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
+    receipt: ".build/poll-articles/Newspoll articles/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
     quotes: {
       net: "I've received the full Spectre poll that I wrote about on Thursday. Labor's net favourability was net zero, the Liberals were at net -2, Albanese was net -6, Dutton was net -13, Pauline Hanson was net -8 and Greens leader Adam Bandt was net -12.",
     },
@@ -111,7 +112,7 @@ export const SOURCE_SPECS = {
     title: "Labor's poll surge continues in YouGov, but they're barely ahead in Freshwater",
     published: "April 18, 2025",
     source: "Conversation, The: Australia Edition (Australia)",
-    receipt: "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2025-04-18_page-none.receipt.json",
+    receipt: ".build/poll-articles/Freshwater articles/FreshwaterStrategy_Conversation_2025-04-18_page-none.receipt.json",
     quotes: {
       respondent2pp: "A national Freshwater poll for The Financial Review, conducted April 14–16 from a sample of 1,062, had a 50–50 tie by respondent preferences, a one-point gain for Labor since the Freshwater poll conducted after the March 25 budget. Before rounding, Labor led by 50.3–49.7.",
     },
@@ -168,7 +169,7 @@ export async function verifySources(root = ROOT) {
       newsBankUrl: receipt.documentUrl, pdf: receipt.pdf, receipt: path.relative(root, receiptPath),
       html: receipt.html, originalCapture: ORIGINAL_CAPTURES[id], captureSha256: receipt.captureSha256,
       htmlSha256: receipt.htmlSha256, pdfSha256: receipt.pdfSha256,
-      sourceUrl: `https://auspoltracker.com/${receipt.pdf}`, quotes: clone(spec.quotes),
+      sourceUrl: articleLink(receipt.pdf), quotes: clone(spec.quotes),
     };
   }
   assert.equal(quotationCount, 24, "all candidate and supporting-null quotations");

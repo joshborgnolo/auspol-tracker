@@ -15,6 +15,7 @@
    clone: concurrent Spectrum, 2011–14 and poll-wave-facts edits are preserved
    by modifying their own keys, not rewriting a pre-existing baseline. */
 
+import { articleLink } from "../poll-articles.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,16 +30,16 @@ export const PATHS = {
   polls: "data/polls.json",
   demographics: "data/group-history-waves.json",
   acnCsv: "data/acnielsen-polls.csv",
-  mcCrReceipt: "data/historical-polls/newsbank/weekend-australian/McCrindle_WeekendAustralian_2010-06-26_page-1.pdf",
-  mcCrText: "data/historical-polls/newsbank/weekend-australian/McCrindle_WeekendAustralian_2010-06-26_page-1.receipt.json",
-  npGenderReceipt: "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-07-24_page-3.pdf",
-  npGenderText: "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2010-07-24_page-3.receipt.json",
-  jwsReceipt: "data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.pdf",
-  jwsText: "data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.receipt.json",
+  mcCrReceipt: ".build/poll-articles/McCrindle articles/McCrindle_WeekendAustralian_2010-06-26_page-1.pdf",
+  mcCrText: ".build/poll-articles/McCrindle articles/McCrindle_WeekendAustralian_2010-06-26_page-1.receipt.json",
+  npGenderReceipt: ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2010-07-24_page-3.pdf",
+  npGenderText: ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2010-07-24_page-3.receipt.json",
+  jwsReceipt: ".build/poll-articles/JWS articles/JWS_Australian_2010-08-19_page-9.pdf",
+  jwsText: ".build/poll-articles/JWS articles/JWS_Australian_2010-08-19_page-9.receipt.json",
 };
 
 export const SOURCE_URL = Object.fromEntries(
-  ["mcCrReceipt", "npGenderReceipt", "jwsReceipt"].map((key) => [key, `https://auspoltracker.com/${PATHS[key]}`]),
+  ["mcCrReceipt", "npGenderReceipt", "jwsReceipt"].map((key) => [key, articleLink(PATHS[key])]),
 );
 const JWS_SCOPE = "selected-seat-54";
 export const SELECTED_SEAT_JWS = Object.freeze({ cycleScope: JWS_SCOPE });

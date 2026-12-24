@@ -168,8 +168,8 @@ for (const record of [...censusVotingTables, ...censusLeaderTables]) {
 for (const reviewedWithoutNewCells of ["126931663", "126948101"]) censusCaptures.add(reviewedWithoutNewCells);
 assert.equal(censusCaptures.size, 37, "all fresh source, corroboration and reviewed-without-new-cells captures, including 46765952, are represented");
 for (const id of censusCaptures) {
-  const html = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}.html`);
-  const pdf = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}.pdf`);
+  const html = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}.html`);
+  const pdf = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}.pdf`);
   assert.ok(fs.existsSync(html), `${id}: saved official OCR HTML physically exists`);
   assert.ok(fs.readFileSync(html, "utf8").includes("<div class='zone'"), `${id}: real source, not challenge HTML`);
   assert.ok(fs.existsSync(pdf), `${id}: saved PDF physically exists`);
@@ -203,8 +203,8 @@ for (const record of [...omissionVotingTables, ...omissionLeaderTables, ...omiss
 for (const id of ["230069271", "46765952"]) omissionCaptureIds.add(id);
 assert.equal(omissionCaptureIds.size, 44, "all 44 primary, corroborating and reviewed source captures for this omission batch are retained");
 for (const id of omissionCaptureIds) {
-  const html = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}.html`);
-  const pdf = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${id}.pdf`);
+  const html = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}.html`);
+  const pdf = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${id}.pdf`);
   assert.ok(fs.existsSync(html), `${id}: omission source HTML physically exists`);
   assert.ok(fs.readFileSync(html, "utf8").includes("<div class='zone'"), `${id}: source contains real zone-based OCR`);
   assert.ok(fs.existsSync(pdf), `${id}: omission source PDF physically exists`);
@@ -215,8 +215,8 @@ assert.equal(new Set(residueRawTables.map((record) => record.troveId)).size, 20,
 for (const record of residueRawTables) {
   assert.equal(record.sample === null || record.troveId === "128255707" && record.id.endsWith("current-alp-128255707"), true, `${record.id}: only the exact printed Canberra720 count is numeric`);
   assert.ok(record.sourceQuotes.every((quote) => quote.troveId === record.troveId), `${record.id}: every cell quote comes from the primary source`);
-  const html = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${record.troveId}.html`);
-  const pdf = path.join(ROOT, "data", "historical-polls", "reports", `trove-demographics-${record.troveId}.pdf`);
+  const html = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${record.troveId}.html`);
+  const pdf = path.join(ROOT, ".build", "poll-articles", "Trove articles", `trove-demographics-${record.troveId}.pdf`);
   assert.ok(fs.readFileSync(html, "utf8").includes("<div class='zone'"), `${record.id}: real source OCR`);
   assert.equal(fs.readFileSync(pdf).subarray(0, 5).toString(), "%PDF-", `${record.id}: retained text-rendition or facsimile PDF`);
 }

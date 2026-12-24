@@ -1,3 +1,4 @@
+import { articleLink } from "./poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,7 +8,7 @@ const f = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "newspapers-group-t
 assert.ok(f.tables.length >= 7, "group tables present");
 const ids = new Set();
 const existsInData = (relative) => {
-  const stored = relative.startsWith("data/") && !relative.startsWith("data/data/") ? path.join(ROOT, relative) : path.join(ROOT, "data", relative);
+  const stored = relative.startsWith(".build/") ? path.join(ROOT, relative) : relative.startsWith("data/") && !relative.startsWith("data/data/") ? path.join(ROOT, relative) : path.join(ROOT, "data", relative);
   return fs.existsSync(stored);
 };
 const adjustedSum = (t, row) => row.reduce((a, v, i) => a + (v !== null && !(t.parties[i] === "coalition" && t.parties.includes("liberal") && (row[t.parties.indexOf("liberal")] !== null || row[t.parties.indexOf("national")] !== null)) ? v : 0), 0);
@@ -159,7 +160,7 @@ console.log(`raw inert tables ${(f.rawTables || []).length} ok, no ordinary face
 /* every Saulwick row filed into data/group-history-waves.json carries the men/women figures of a table here */
 const ghw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-history-waves.json"), "utf8")).waves.filter((w) => w.date < "2006");
 for (const w of ghw) {
-  const t = f.tables.find((x) => w.source.endsWith(x.pdf));
+  const t = f.tables.find((x) => w.source === articleLink(x.pdf));
   assert.ok(t, `${w.date}: filed row cites a table in the evidence file`);
   if (w.dims.gender) {
     assert.equal(w.dims.gender.Men.alp, t.groups.Men[t.parties.indexOf("alp")], `${w.date} men ALP`);
@@ -177,7 +178,7 @@ const waveUsesPooledSource = (record, waves) => waves.some(w =>
   [w.id, w.source, w.newsBankDocRef].includes(record.id)
   || w.dateStart === record.dateStart && w.dateEnd === record.dateEnd
   || w.pdf === record.pdf || w.newsBankDocRef === record.newsBankDocRef
-  || (typeof w.source === "string" && (w.source.endsWith(record.pdf) || w.source.endsWith(record.newsBankDocRef))));
+  || (typeof w.source === "string" && (w.source === articleLink(record.pdf) || w.source.endsWith(record.newsBankDocRef))));
 const pooled2019 = f.tables.find(t => t.id === "newspoll-2019-pooled-analysis-27dec");
 const pooled2020 = f.tables.find(t => t.id === "newspoll-2020-aug26-nov28-pool");
 assert.ok(pooled2019 && pooled2020, "both retained pooled selected-cell records are present");

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { articleLink } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -10,7 +11,7 @@ const receipt = JSON.parse(fs.readFileSync(`${source}.receipt.json`, "utf8"));
 const raw = fs.readFileSync(receipt.html, "utf8");
 assert.equal(createHash("sha256").update(raw).digest("hex"), receipt.htmlSha256);
 const text = receipt.bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const pdfUrl = `https://auspoltracker.com/${receipt.pdf}`;
+const pdfUrl = articleLink(receipt.pdf);
 const quotes = {
   sampleAndDates: "This week's Newspoll , conducted May 13-16 from a sample of 1,506",
   voteAndTwoParty: "gave Labor a 51-49 lead, unchanged from the last Newspoll published three weeks ago. Primary votes were 41% Coalition (steady), 36% Labor (down two), 12% Greens (up two) and 2% One Nation (down one).",

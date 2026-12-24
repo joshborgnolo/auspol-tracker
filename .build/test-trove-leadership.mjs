@@ -294,7 +294,7 @@ for (const articleId of captureArticleIds) {
   const candidate = candidates.find(row => row.articleId === articleId);
   const bases = candidate?.sourceEvidence
     ? [{ kind: "html", path: candidate.sourceEvidence.html }, { kind: "pdf", path: candidate.sourceEvidence.pdf }]
-    : [{ kind: "html", path: `data/historical-polls/reports/trove-${articleId}-leadership.html` }, { kind: "pdf", path: `data/historical-polls/reports/trove-${articleId}-leadership.pdf` }];
+    : [{ kind: "html", path: `.build/poll-articles/Trove articles/trove-${articleId}-leadership.html` }, { kind: "pdf", path: `.build/poll-articles/Trove articles/trove-${articleId}-leadership.pdf` }];
   for (const { kind, path: file } of bases) {
     ok(fs.existsSync(path.join(ROOT, file)), `${articleId}: retained corrected-OCR ${kind} capture at ${file}`);
     if (kind === "pdf") equal(fs.readFileSync(path.join(ROOT, file)).subarray(0, 5).toString(), "%PDF-", `${articleId}: retained text-rendition or established PDF`);
@@ -397,7 +397,7 @@ ok(residueUnresolved.some(entry => entry.articleId === "50611464"), "Petrov acti
 
 const imageProof = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "trove-leadership-src", "image-evidence-118164139.json"), "utf8"));
 equal(imageProof.kind, "native-image-transcription");
-equal(createHash("sha256").update(fs.readFileSync(path.join(ROOT, "data", "historical-polls", "reports", "trove-118164139-native.pdf"))).digest("hex"), imageProof.pdf_sha256, "native-image transcription is bound to the retained facsimile bytes");
+equal(createHash("sha256").update(fs.readFileSync(path.join(ROOT, ".build", "poll-articles", "Trove articles", "trove-118164139-native.pdf"))).digest("hex"), imageProof.pdf_sha256, "native-image transcription is bound to the retained facsimile bytes");
 const imageRatings = parseCsv(built.approvalText).slice(1).filter(row => row[12] === "118164139");
 equal(imageRatings.map(row => [row[0], row[1], row[2], row[3], row[4], row[7]]), [
   ["1992-01-05", "john_hewson", "opposition", "job-rating", "62", "not printed"],

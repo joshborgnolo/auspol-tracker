@@ -1,7 +1,7 @@
 {
   "job": "np-2021-05-17-conversation",
   "docref": "news/18288809CDF8D3F8",
-  "pdf": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2021-05-17_page-none.pdf",
+  "pdf": ".build/poll-articles/Newspoll articles/Newspoll_Conversation_2021-05-17_page-none.pdf",
   "sourceSha256": "101d935de0896a1b2eaa5e90c3f6d676bd2bb5b0b91e72c712f3b1aa3354e158",
   "vote": {
     "sample": 1506,

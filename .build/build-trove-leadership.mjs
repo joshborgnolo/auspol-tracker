@@ -47,7 +47,7 @@ function documentForCandidate(candidate, cache) {
   }
   const proof = JSON.parse(fs.readFileSync(path.join(SRC, candidate.imageEvidence), "utf8"));
   if (proof.kind !== "native-image-transcription" || proof.articleId !== candidate.articleId) throw new Error(`${candidate.id}: unsupported image evidence identity`);
-  if (typeof proof.pdf !== "string" || !proof.pdf.startsWith("data/historical-polls/reports/")) throw new Error(`${candidate.id}: image proof must link a retained public PDF`);
+  if (typeof proof.pdf !== "string" || !proof.pdf.startsWith(".build/poll-articles/Trove articles/")) throw new Error(`${candidate.id}: image proof must name a saved PDF`);
   const bytes = fs.readFileSync(path.join(ROOT, proof.pdf));
   if (bytes.subarray(0, 5).toString() !== "%PDF-") throw new Error(`${candidate.id}: linked native capture is not a PDF`);
   if (createHash("sha256").update(bytes).digest("hex") !== proof.pdf_sha256) throw new Error(`${candidate.id}: native capture hash does not match its transcription`);

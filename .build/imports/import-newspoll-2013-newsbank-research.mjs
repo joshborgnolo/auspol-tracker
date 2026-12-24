@@ -1,3 +1,4 @@
+import { articlePath } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -44,8 +45,8 @@ export function importNewsBankResearch({ apply = false } = {}) {
     assert.equal(url.searchParams.get("hitDocref"), note.docref);
     const page = metadata(text, "Page");
     const filename = `Newspoll_Australian_${published}_page-${Number(page) || 1}`;
-    const pdf = `data/historical-polls/newsbank/australian/${filename}.pdf`;
-    const receiptPath = `data/historical-polls/newsbank/australian/${filename}.receipt.json`;
+    const pdf = articlePath(`australian/${filename}.pdf`);
+    const receiptPath = articlePath(`australian/${filename}.receipt.json`);
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     const receipt = {
       schema: 1, kind: "newsbank-downloaded-pdf", title: note.title, date: published,
