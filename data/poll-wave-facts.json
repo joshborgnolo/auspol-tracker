@@ -747,6 +747,18 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1994-06-08",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-06-08",
+      "field": "published",
+      "value": "1994-06-20"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1995-03-11",
       "field": "client",
       "value": "Sydney Morning Herald"
@@ -780,6 +792,18 @@
       "end": "1995-03-11",
       "field": "start",
       "value": "1995-03-10"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-07-01",
+      "field": "published",
+      "value": "1995-07-04"
     },
     {
       "house": "AGB McNair",
@@ -996,6 +1020,42 @@
       "end": "1996-01-26",
       "field": "start",
       "value": "1996-01-26"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-05_page-6.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-02",
+      "field": "published",
+      "value": "1996-02-05"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_1996-02-12_page-7.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-09",
+      "field": "published",
+      "value": "1996-02-12"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "published",
+      "value": "1996-03-01"
     },
     {
       "house": "AMR",

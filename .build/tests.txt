@@ -84,6 +84,7 @@ test-newspoll-primary-links.mjs
 test-newspoll-supplied-leadership.mjs
 test-newspoll-leadership-gaps.mjs
 verify-historical-native-audit.mjs
+test-mcnair-publication-evidence.mjs
 test-nielsen-publication-evidence.mjs
 test-newsbank-receipts.mjs
 test-historical-poll-waves.mjs
