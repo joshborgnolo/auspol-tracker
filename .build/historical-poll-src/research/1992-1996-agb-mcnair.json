@@ -73,6 +73,42 @@
       }
     },
     {
+      "cycle": "1993",
+      "date": "1993-03-06",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "news/11BC46C283EB3450",
+        "provider": "newsbank",
+        "privateDocument": true,
+        "kind": "newsbank-text-rendition",
+        "title": "Buoyant PM attacks Libs over 'hidden tax'",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "receipt": null,
+        "pdf": null,
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46C283EB3450",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46C283EB3450",
+        "pdfLabel": null
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-03-11",
+      "firm": "AGB McNair",
+      "source": {
+        "articleId": "news/11BC46B9637AB7C8",
+        "provider": "newsbank",
+        "privateDocument": true,
+        "kind": "newsbank-text-rendition",
+        "title": "Last poll puts Labor in lead",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "receipt": null,
+        "pdf": null,
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
+        "pdfLabel": null
+      }
+    },
+    {
       "cycle": "1996",
       "date": "1993-04-05",
       "firm": "AGB McNair",

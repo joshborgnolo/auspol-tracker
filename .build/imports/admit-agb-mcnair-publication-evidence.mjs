@@ -36,20 +36,23 @@ const QUOTES = {
   "1995-11-18": "say they intend voting Labor, while 46 per cent",
   "1996-01-26": "The nationwide Herald-McNair poll taken at the weekend",
   "1996-02-29": "Support for Labor dropped two points in only a few days",
+  "1993-03-06": "The ALP support was up one point to 46 per cent, while the coalition had fallen one point, to be also on 46 per cent.",
+  "1993-03-11": "An AGB McNair poll on Wednesday and Thursday had the coalition on 48 per cent (up two), the ALP on 43 per cent (down three)",
   "1992-03-11": "According to AGB, Mr Keating is now preferred as prime minister and support for the Labor Party actually eclipses that for the Coalition, by 44 per cent to 43.",
 };
 const newBankRecord = receipt => `https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=${encodeURIComponent(receipt.docref)}`;
-function publicationDate(value) {
+export function publicationDate(value) {
   const match = String(value || "").match(new RegExp(`^(${MONTHS.join("|")})\\s+(\\d{1,2}),\\s*(\\d{4})$`, "i"));
   assert(match, `NewsBank date must be Month D, YYYY: ${value}`);
-  return `${match[3]}-${String(MONTHS.indexOf(match[1].toLowerCase()) + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
+  const iso = `${match[3]}-${String(MONTHS.indexOf(match[1].toLowerCase()) + 1).padStart(2, "0")}-${match[2].padStart(2, "0")}`;
+  assert.equal(new Date(`${iso}T00:00:00Z`).toISOString().slice(0, 10), iso, `NewsBank date must be a valid calendar date: ${value}`);
+  return iso;
 }
-function newsBankSource(relative, date, { privateDocument = false } = {}) {
+function newsBankSource(relative, date, { privateDocument = false, start = null } = {}) {
   const pdf = privateDocument ? relative : articlePath(`sydney-morning-herald/${relative}`);
   const receiptPath = pdf.replace(/\.pdf$/, ".receipt.json");
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, receiptPath), "utf8"));
   assert(["newsbank-text-rendition", "newsbank-original-pdf"].includes(receipt.kind));
-  if (privateDocument) assert.equal(receipt.kind, "newsbank-original-pdf");
   assert.equal(receipt.pdf, pdf);
   assert.match(receipt.docref, /^news\/[A-Z0-9]+$/);
   assert.equal(sha(path.join(ROOT, pdf)), receipt.pdfSha256, `${pdf}: retained PDF differs from its receipt`);
@@ -58,9 +61,11 @@ function newsBankSource(relative, date, { privateDocument = false } = {}) {
     assert.equal(sha(path.join(ROOT, receipt.html)), receipt.htmlSha256);
   }
   assert.match(receipt.captureSha256, /^[0-9a-f]{64}$/);
+  if (privateDocument && receipt.kind === "newsbank-text-rendition") assert.equal(receipt.captureSha256, receipt.htmlSha256, `${date}: text rendition and its receipt must cover the same article`);
   if (receipt.kind === "newsbank-original-pdf") assert.equal(receipt.captureSha256, receipt.pdfSha256, `${date}: a native PDF's capture hash must match its bytes`);
   const text = execFileSync("pdftotext", ["-layout", path.join(ROOT, pdf), "-"], { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
   assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(`${receipt.title} ${text}`), `${date}: retained document has pollster name`);
+  if (start) assert(start === "1993-03-05" && date === "1993-03-06" && /conducted on 5-7 March/i.test(text), `${date}: the retained fieldwork range must be printed`);
   if (receipt.bodyHtml) assert(/AGB[ -]+McNair|Herald-McNair|AGB-Mcnair/i.test(readable(receipt.bodyHtml)), `${date}: no pollster in the article body`);
   return {
     mode: "newsbank",
@@ -70,40 +75,48 @@ function newsBankSource(relative, date, { privateDocument = false } = {}) {
     title: receipt.title,
     publisher: receipt.source,
     published: publicationDate(receipt.published),
+    start,
     pdf: privateDocument ? null : pdf,
     receipt: privateDocument ? null : receiptPath,
     sourceUrl: newBankRecord(receipt),
     text: readable(text),
   };
 }
-function restrictedMcNairReference() {
-  const date = "1992-03-11";
-  const docref = "news/11BCB6B68689DFB8";
+const PRIVATE_REFERENCES = {
+  "1992-03-11": { docref: "news/11BCB6B68689DFB8", title: "THE PRIME MINISTER IS INNOCENT, AND OUT OF JAIL", publisher: "Sydney Morning Herald, The (Australia)", published: "1992-03-24", kind: "newsbank-original-pdf" },
+  "1993-03-06": { docref: "news/11BC46C283EB3450", title: "Buoyant PM attacks Libs over 'hidden tax'", publisher: "Age, The (Melbourne, Australia)", published: "1993-03-09", kind: "newsbank-text-rendition", start: "1993-03-05" },
+  "1993-03-11": { docref: "news/11BC46B9637AB7C8", title: "Last poll puts Labor in lead", publisher: "Age, The (Melbourne, Australia)", published: "1993-03-13", kind: "newsbank-text-rendition" },
+};
+function restrictedMcNairReference(date = "1992-03-11") {
+  const definition = PRIVATE_REFERENCES[date];
+  assert(definition, `${date}: no retained reference exists`);
+  const { docref } = definition;
   const pdf = `.matilda/protected-source-evidence/mcnair/${docref.split("/")[1]}.pdf`;
-  if (fs.existsSync(path.join(ROOT, pdf))) return newsBankSource(pdf, date, { privateDocument: true });
+  if (fs.existsSync(path.join(ROOT, pdf))) return newsBankSource(pdf, date, { privateDocument: true, start: definition.start || null });
   return {
     mode: "newsbank",
     privateDocument: true,
-    kind: "newsbank-original-pdf",
+    kind: definition.kind,
     id: docref,
-    title: "THE PRIME MINISTER IS INNOCENT, AND OUT OF JAIL",
-    publisher: "Sydney Morning Herald, The (Australia)",
-    published: "1992-03-24",
+    title: definition.title,
+    publisher: definition.publisher,
+    published: definition.published,
     pdf: null,
     receipt: null,
     sourceUrl: newBankRecord({ docref }),
     text: QUOTES[date],
+    start: definition.start || null,
   };
 }
-function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
+export function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
   const sentences = text.split(/(?<=[.!?])\s+/).map(readable).filter(Boolean);
-  const anchor = sentences.findIndex(sentence => sentence.includes(proofAnchor));
+  const anchor = sentences.findIndex(sentence => sentence.toLowerCase().includes(proofAnchor.toLowerCase()));
   assert(anchor >= 0, `${date}: missing retained proof paragraph or table sentence`);
   const sentence = date === "1996-02-29" ? sentences.slice(Math.max(0, anchor - 1), anchor + 1).join(" ") : sentences[anchor];
   for (const [party, value] of [["ALP|Labor|Keating", row.alp], ["Coalition|Liberal and National", row.lnp]]) {
     if (row.alp == null && party.startsWith("ALP") || row.lnp == null && party.startsWith("Coalition")) continue;
     const values = date === "1995-11-18" && value === 38 ? "(?:38|Thirty- eight)" : value;
-    const afterParty = new RegExp(`\\b(?:${party})\\b[^.!?;\\n]{0,130}?(?:${values})(?!\\d)(?!\\.\\d)`);
+    const afterParty = new RegExp(`\\b(?:${party})\\b[^.!?;\\n]{0,130}?(?:${values})(?!\\d)(?!\\.\\d)`, "i");
     const beforeParty = new RegExp(`(?:${values})(?!\\d)(?!\\.\\d)[^.!?;\\n]{0,90}?\\b(?:${party})\\b`, "i");
     assert(afterParty.test(sentence) || beforeParty.test(sentence), `${date}: printed ${party}=${value} does not match the retained national-wave sentence: ${sentence}`);
   }
@@ -189,7 +202,7 @@ export function admitMcnair() {
     docs.set({ "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id], newspaperSource(table, { ...Object.values(D.cyclePolls).flat().find(row => row.firm === FIRM && row.date === { "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id]) }));
   }
   for (const record of TROVE_RECORDS) docs.set(record.date, troveSource(record));
-  docs.set("1992-03-11", restrictedMcNairReference());
+  for (const date of ["1992-03-11", "1993-03-06", "1993-03-11"]) docs.set(date, restrictedMcNairReference(date));
   for (const [date, doc] of [...docs].sort(([a], [b]) => a.localeCompare(b))) {
     const cycle = Object.entries(D.cyclePolls).find(([, rows]) => rows.some(row => row.firm === FIRM && row.date === date))?.[0];
     const rows = D.cyclePolls[cycle]?.filter(row => row.firm === FIRM && row.date === date) || [];
@@ -208,7 +221,7 @@ export function admitMcnair() {
     rows[0].sources = [...(rows[0].sources || []).filter(source => !/newsBank record|Self-hosted article PDF/.test(source.label))];
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
-    const retainedType = doc.privateDocument ? "a protected NewsBank PDF retained privately for verification; redistribution of that PDF is not permitted" : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
+    const retainedType = doc.privateDocument ? `a protected NewsBank ${doc.kind === "newsbank-original-pdf" ? "PDF" : "text rendition"} retained privately for verification; redistribution of that PDF is not permitted` : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
     const sourceNote = `${doc.title}, ${doc.publisher}, ${doc.published}; a contemporary McNair report retained as ${retainedType}.`;
     if (!rows[0].sourceNote) rows[0].sourceNote = sourceNote;
     else if (!rows[0].sourceNote.includes(doc.title)) rows[0].sourceNote += ` ${sourceNote}`;

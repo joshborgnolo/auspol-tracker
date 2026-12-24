@@ -705,9 +705,33 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1993-03-06",
+      "field": "client",
+      "value": "Age, The (Melbourne, Australia)"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-03-06",
+      "field": "published",
+      "value": "1993-03-09"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-03-06",
+      "field": "start",
+      "value": "1993-03-05"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1993-03-11",
       "field": "client",
       "value": "Nine News"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-03-11",
+      "field": "published",
+      "value": "1993-03-13"
     },
     {
       "house": "AGB McNair",

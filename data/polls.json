@@ -26330,7 +26330,18 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "1993-03-09",
+        "dateStart": "1993-03-05",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46C283EB3450",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46C283EB3450",
+        "sourceNote": "Buoyant PM attacks Libs over 'hidden tax', Age, The (Melbourne, Australia), 1993-03-09; a contemporary McNair report retained as a protected NewsBank text rendition retained privately for verification; redistribution of that PDF is not permitted."
       },
       {
         "date": "1993-03-06",
@@ -26403,7 +26414,17 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
+        "tpp_alp": 49.5,
+        "published": "1993-03-13",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
+        "sourceNote": "Last poll puts Labor in lead, Age, The (Melbourne, Australia), 1993-03-13; a contemporary McNair report retained as a protected NewsBank text rendition retained privately for verification; redistribution of that PDF is not permitted."
       },
       {
         "date": "1993-03-11",

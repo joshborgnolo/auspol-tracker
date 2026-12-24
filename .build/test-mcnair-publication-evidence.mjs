@@ -14,9 +14,9 @@ const factsBefore = read("data/poll-wave-facts.json");
 const VOTE_KEYS = ["firm", "date", "alp", "lnp", "grn", "onp", "dem", "dlp", "oth", "tpp_alp", "tpp_lnp", "dateStart", "sample", "raw", "primaryOnly", "und", "undBasis"];
 const run = (root = ROOT, args = []) => JSON.parse(execFileSync(process.execPath, [SCRIPT, ...args], { cwd: root, encoding: "utf8", maxBuffer: 2 * 1024 * 1024 }));
 const dry = run();
-assert.equal(dry.sourceDocuments, 16);
+assert.equal(dry.sourceDocuments, 18);
 assert.equal(dry.applied, false);
-assert.equal(dry.admitted.length, 16);
+assert.equal(dry.admitted.length, 18);
 assert(dry.admitted.some(row => row.date === "1992-03-11" && row.published === "1992-03-24" && row.mode === "newsbank"));
 assert(dry.admitted.some(row => row.date === "1995-07-01" && row.published === "1995-07-04"));
 assert(dry.admitted.some(row => row.date === "1994-06-08" && row.published === "1994-06-20"));
@@ -28,14 +28,16 @@ assert(dry.admitted.some(row => row.date === "1992-05-06" && row.published === "
 assert(dry.admitted.some(row => row.date === "1993-01-16" && row.published === "1993-02-01" && row.mode === "trove"));
 assert(dry.admitted.some(row => row.date === "1993-02-27" && row.published === "1993-03-02" && row.mode === "trove"));
 assert(dry.admitted.some(row => row.date === "1993-04-05" && row.published === "1993-04-17" && row.mode === "trove"));
-assert.equal(dry.admitted.filter(row => row.mode === "newsbank").length, 10);
+assert(dry.admitted.some(row => row.date === "1993-03-06" && row.published === "1993-03-09" && row.mode === "newsbank"));
+assert(dry.admitted.some(row => row.date === "1993-03-11" && row.published === "1993-03-13" && row.mode === "newsbank"));
+assert.equal(dry.admitted.filter(row => row.mode === "newsbank").length, 12);
 assert.equal(dry.admitted.filter(row => row.mode === "newspapers").length, 2);
 assert.equal(dry.admitted.filter(row => row.mode === "trove").length, 4);
 assert(dry.held.some(row => row.startsWith("1995-09-23") && row.includes("1995-09-27")));
 assert(!dry.admitted.some(row => row.date === "1996-02-27"), "separate 26–27 February overnight figures must not take the cumulative 29 February source");
 const byWave = new Map(dry.admitted.map(row => [row.date, row]));
 const bottomOfTerm = Object.entries(canonicalBefore.cyclePolls).flatMap(([cycle, rows]) => rows.filter(row => row.firm === "AGB McNair" && byWave.has(row.date)).map(row => [row, cycle]));
-assert.equal(bottomOfTerm.length, 16);
+assert.equal(bottomOfTerm.length, 18);
 const PROVIDERS = { newsbank: "newsbank", newspapers: "newspapers.com", trove: "trove" };
 for (const [row, cycle] of bottomOfTerm) {
   const candidate = byWave.get(row.date);
@@ -56,7 +58,7 @@ for (const [row, cycle] of bottomOfTerm) {
 const updated = run(ROOT, ["--apply"]);
 assert.equal(updated.applied, true);
 const applied = read("data/polls.json"), facts = read("data/poll-wave-facts.json"), ledger = read(ledgerPath);
-assert.equal(ledger.candidates.length, 16);
+assert.equal(ledger.candidates.length, 18);
 assert.deepEqual(facts.waves.map(w => `${w.house}|${w.end}|${w.field}`), [...facts.waves].sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field)).map(w => `${w.house}|${w.end}|${w.field}`));
 for (const cycle of Object.keys(applied.cyclePolls)) {
   assert.equal(applied.cyclePolls[cycle].length, canonicalBefore.cyclePolls[cycle].length, "no new wave rows");
@@ -65,8 +67,8 @@ for (const row of Object.values(applied.cyclePolls).flat().filter(row => row.fir
   const previous = Object.values(canonicalBefore.cyclePolls).flat().find(candidate => candidate.firm === row.firm && candidate.date === row.date);
   assert(previous, `${row.firm}|${row.date}: row introduced`);
   for (const field of VOTE_KEYS) {
-    const supported = { "1992-05-06": { sample: 1264 }, "1993-04-05": { sample: 2078, dateStart: "1993-03-26" } }[row.date]?.[field];
-    if (byWave.get(row.date)?.mode === "trove" && previous[field] == null && supported != null) assert.equal(row[field], supported, `${row.date}: explicitly printed new metadata`);
+    const supported = { "1992-05-06": { sample: 1264 }, "1993-04-05": { sample: 2078, dateStart: "1993-03-26" }, "1993-03-06": { dateStart: "1993-03-05" } }[row.date]?.[field];
+    if (previous[field] == null && supported != null) assert.equal(row[field], supported, `${row.date}: explicitly printed new metadata`);
     else assert.deepEqual(row[field], previous[field], `${row.firm}|${row.date}: preserve ${field}`);
   }
   if (!byWave.has(row.date)) continue;
@@ -99,7 +101,7 @@ assert(novemberNote.includes("31% weakly committed"), "preserve the existing com
 assert(novemberNote.includes("news/11BCA771AA5FBB88") === false, "the note is prose, not a token-carrying URL");
 const januaryNote = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1996-01-26").sourceNote;
 assert(januaryNote.includes("Herald-AGB McNair 26–28 Jan 1996 as printed in the SMH of 5 Feb 1996 (p6)"), "preserve the retained fieldwork note");
-assert.equal(run(ROOT, ["--apply"]).admitted.length, 16);
+assert.equal(run(ROOT, ["--apply"]).admitted.length, 18);
 const firstHash = sha(fs.readFileSync(path.join(ROOT, "data/polls.json")));
 run(ROOT, ["--apply"]);
 assert.equal(sha(fs.readFileSync(path.join(ROOT, "data/polls.json"))), firstHash, "repeat admission is byte-stable");
@@ -108,6 +110,20 @@ assert.equal(preservedConflict, "1995-09-27", "existing validated publication me
 for (const [field, value] of [["published", "1993-04-17"], ["start", "1993-03-26"], ["sample", 2078], ["mode", "Face-to-face"]]) {
   assert.equal(facts.waves.find(f => f.house === "AGB McNair" && f.end === "1993-04-05" && f.field === field)?.value, value, `April 1993 ${field} must come from its printed report`);
 }
+for (const [date, published] of [["1993-03-06", "1993-03-09"], ["1993-03-11", "1993-03-13"]]) {
+  const row = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === date);
+  assert.equal(row.published, published);
+  assert.equal(row.sources.length, 1);
+  assert.equal(row.sources[0].label, "NewsBank record");
+  assert(!row.sources.some(link => /\.pdf(?:$|\?)/i.test(link.url)), `${date}: restricted documents must not expose a public PDF link`);
+  assert(row.sourceNote.includes("text rendition"));
+}
+const marchStart = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1993-03-06");
+assert.equal(marchStart.dateStart, "1993-03-05", "only the explicitly printed 5–7 March fieldwork span supplies a start");
+assert.equal(marchStart.sample == null, true, "no sample size is printed for that report");
+const electionEve = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1993-03-11");
+assert.equal(electionEve.dateStart == null && electionEve.sample == null, true, "the last report supplies no numerical fieldwork range or sample");
+assert.equal(facts.waves.find(row => row.house === "AGB McNair" && row.end === "1993-03-06" && row.field === "start")?.value, "1993-03-05");
 assert.equal(Object.values(applied.cyclePolls).flat().find(r => r.firm === "AGB McNair" && r.date === "1992-05-06").sample, 1264, "May 1992 sample is printed in the retained report");
 const negativeRoot = path.join(ROOT, ".matilda", "mcnair-negative-fixture");
 try {
@@ -121,6 +137,9 @@ try {
   badPolls.cyclePolls["1996"].find(row => row.firm === "AGB McNair" && row.date === "1994-06-08").alp++;
   fs.writeFileSync(path.join(negativeRoot, "data/polls.json"), JSON.stringify(badPolls, null, 2) + "\n");
   assert.throws(() => run(negativeRoot, ["--apply"]), /does not match the retained national-wave sentence/, "a wrong primary-vote figure blocks admission");
+  badPolls.cyclePolls["1993"].find(row => row.firm === "AGB McNair" && row.date === "1993-03-11").alp = 46;
+  fs.writeFileSync(path.join(negativeRoot, "data/polls.json"), JSON.stringify(badPolls, null, 2) + "\n");
+  assert.throws(() => run(negativeRoot, ["--apply"]), /1993-03-11: printed ALP\|Labor\|Keating=46 does not match/, "the McNair figures must not be confused with the Saulwick headline figures");
 } finally {
   fs.rmSync(negativeRoot, { recursive: true, force: true });
 }
@@ -131,7 +150,7 @@ try {
   for (const file of ["polls.json", "poll-wave-facts.json", "newspapers-group-tables.json"]) fs.copyFileSync(path.join(ROOT, "data", file), path.join(citationOnlyRoot, "data", file));
   fs.mkdirSync(path.join(citationOnlyRoot, ".build"), { recursive: true });
   fs.symlinkSync(path.join(ROOT, ".build/poll-articles"), path.join(citationOnlyRoot, ".build/poll-articles"), "dir");
-  assert.equal(run(citationOnlyRoot, ["--apply"]).admitted.length, 16);
+  assert.equal(run(citationOnlyRoot, ["--apply"]).admitted.length, 18);
   const record = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, "data/polls.json"), "utf8")).cyclePolls["1993"].find(row => row.firm === "AGB McNair" && row.date === "1992-03-11");
   assert.equal(record.published, "1992-03-24");
   assert.equal(record.sources.length, 1);
@@ -142,7 +161,7 @@ try {
 } finally {
   fs.rmSync(citationOnlyRoot, { recursive: true, force: true });
 }
-console.log("PASS: 16 McNair publication admissions, ten NewsBank and two Newspapers.com records, four Trove records, retained vote/date identities, all-source document handling, conflict preservation, citation-only clean checkout and idempotent replay");
+console.log("PASS: 18 McNair publication admissions, twelve NewsBank and two Newspapers.com records, four Trove records, retained vote/date identities, all-source document handling, conflict preservation, citation-only clean checkout and idempotent replay");
 
 function assert_equal_document(document) {
   const kind = document.source.kind;
@@ -153,11 +172,18 @@ function assert_equal_document(document) {
     const privatePdf = path.join(ROOT, ".matilda/protected-source-evidence/mcnair", `${document.source.articleId.split("/")[1]}.pdf`);
     if (fs.existsSync(privatePdf)) {
       const receipt = JSON.parse(fs.readFileSync(privatePdf.replace(/\.pdf$/, ".receipt.json"), "utf8"));
-      assert.equal(receipt.kind, "newsbank-original-pdf");
+      if ("privateDocument" in receipt) assert.equal(receipt.privateDocument, true);
+      assert(/not available for re-distribution|forbids redistribution|redistribution of that PDF is not permitted/i.test(receipt.sourceNote || receipt.note || ""), `${document.source.articleId}: explicit non-redistribution restriction required`);
+      assert.equal(receipt.kind, kind);
       assert.equal(receipt.docref, document.source.articleId);
       assert.equal(receipt.title, document.source.title);
       assert.equal(sha(fs.readFileSync(privatePdf)), receipt.pdfSha256);
-      assert.equal(receipt.captureSha256, receipt.pdfSha256);
+      if (kind === "newsbank-original-pdf") assert.equal(receipt.captureSha256, receipt.pdfSha256);
+      if (kind === "newsbank-text-rendition") {
+        assert(fs.existsSync(path.join(ROOT, receipt.html)));
+        assert.equal(sha(fs.readFileSync(path.join(ROOT, receipt.html))), receipt.htmlSha256);
+        assert.equal(receipt.captureSha256, receipt.htmlSha256);
+      }
     }
     return;
   }
