@@ -6,8 +6,10 @@
 # false date on the masthead. This daily check reads the AEC's federal
 # elections list (.build/check-election-called.mjs). If the AEC lists a newer
 # election than the last one held and the setting doesn't match it, the check
-# files a ci-alert issue saying what to set. If the page can't be read, or no
-# longer shows the last election, the run goes red.
+# files a ci-alert issue saying what to set. If the page no longer shows the
+# last election, the run goes red. If the AEC doesn't answer, as on some days it
+# doesn't answer GitHub's servers, the run is inconclusive, and goes red once
+# that has lasted a week (.build/transient-streak.sh).
 
 name: election-watch
 
@@ -27,6 +29,7 @@ jobs:
     permissions:
       contents: read
       issues: write # the ci-alert
+      actions: read # the inconclusive-streak check reads this workflow's earlier runs
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Pin Node
@@ -43,9 +46,22 @@ jobs:
           echo "$OUT"
           echo "$OUT" > ck-out.txt
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
-          # exit 1 is blindness (fetch failed or the page changed): a red run.
           # exit 2 is a called election the setting doesn't match: alerted below.
-          [ "$CODE" -ne 1 ]
+          # exit 3 is no answer from the AEC: judged below by how long it has lasted.
+          # Anything else but 0 is blindness (the page changed, or a crash): red.
+          case "$CODE" in 0|2|3) ;; *) exit 1 ;; esac
+
+      # Its name is load-bearing: the streak is counted from earlier runs in
+      # which this step ran green.
+      - name: Note an inconclusive verdict
+        if: steps.ck.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STREAK_KIND: inconclusive
+          STREAK_RAN: '^Read the AEC'
+          STREAK_MIN: '6'
+          STREAK_HOURS: '156' # seven daily runs, less GitHub's late starts
+        run: bash .build/transient-streak.sh
 
       - name: File a ci-alert to set the election date
         if: always() && steps.ck.outputs.code == '2'

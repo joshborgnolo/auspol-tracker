@@ -13,7 +13,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { pollHorizon, pOfR } from "./dawn/poll-horizon.mjs";
-import { AEC, readSetting, listedElections, officialElectionList, verdict } from "./check-election-called.mjs";
+import { readSetting, listedElections, officialElectionList, verdict } from "./check-election-called.mjs";
 import { dataStepText } from "./shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
@@ -107,14 +107,15 @@ eq(verdict({ date: "2028-05-20", announced: false }, listedElections("<p>redesig
     globalThis.setTimeout = (fn) => { fn(); };
     eq(await officialElectionList("2025-05-03"), listedElections(page()), "AEC fetch: HTTP and anchor failures recover on bounded retries");
     eq(calls, 3, "AEC fetch: an HTTP denial and a denial page each retry once");
-    const asked = [];
-    globalThis.fetch = async (u) => { asked.push(u); return u === AEC[0] ? new Response("gone", { status: 404 }) : new Response(page()); };
-    eq(await officialElectionList("2025-05-03"), listedElections(page()), "AEC fetch: a 404 at one of the page's two addresses is read at the other");
-    eq(asked, AEC, "AEC fetch: each address is asked once, the page's own first");
     calls = 0;
     globalThis.fetch = async () => { calls++; return new Response("<p>denial page</p>"); };
     await assert.rejects(officialElectionList("2025-05-03", { tries: 2 }), /no 2025-05-03 anchor/);
     eq(calls, 2, "AEC fetch: a permanently changed/blind response still fails after the bound");
+    const why = async (...r) => { globalThis.fetch = async () => r.shift(); return officialElectionList("2025-05-03", { tries: 2 }).then(() => null, (e) => !!e.answered); };
+    const gone = () => new Response("gone", { status: 404 }), redesigned = () => new Response("<p>redesigned</p>");
+    eq(await why(gone(), gone()), false, "AEC fetch: refused on every try is no answer, which may pass for a week");
+    eq(await why(redesigned(), gone()), true, "AEC fetch: a page without the last election on any try is blind, red at once");
+    eq(await why(gone(), redesigned()), true, "AEC fetch: in either order");
   } finally {
     globalThis.fetch = realFetch;
     globalThis.setTimeout = realTimeout;
