@@ -191,6 +191,17 @@ export function yoyRows(rows) {
   return rows.map((r) => ({ date: r.date, p: by.get((+r.date.slice(0, 4) - 1) + r.date.slice(4)), v: r.v }))
     .filter((r) => r.p > 0).map((r) => ({ date: r.date, v: Math.round((r.v / r.p - 1) * 1000) / 10 }));
 }
+/* average growth a year over the ten years to each quarter. One year of productivity is mostly
+   noise; this is the span it is usually judged over, so the tile and the chart's ten-year view use it */
+export function tenYearRows(rows) {
+  if (!rows || !rows.length) return null;
+  const by = new Map(rows.map((r) => [r.date, r.v]));
+  return rows.map((r) => ({ date: r.date, p: by.get((+r.date.slice(0, 4) - 10) + r.date.slice(4)), v: r.v }))
+    .filter((r) => r.p > 0).map((r) => ({ date: r.date, v: r2(((r.v / r.p) ** 0.1 - 1) * 100) }));
+}
+const tenYears = (v) => (Math.abs(v) < 0.05 ? "has been flat" : "has " + (v > 0 ? "grown " : "fallen ") + f1(Math.abs(v)) + "% a year") + " over the past ten years";
+export const tenYearHead = (the, v) => the + " " + tenYears(v);
+export const sectorTenHead = (mk, nm) => "Market productivity " + tenYears(mk) + "; non-market productivity " + tenYears(nm).replace(" over the past ten years", "");
 /* a comparison line never starts before the Australian line it is set beside (the BLS series opens
    in 1947, Australia's in 1978); the data keeps every row, the chart drops the early ones */
 export const since = (rows, first) => (rows && first ? rows.filter((r) => r.date >= first) : rows);
@@ -1242,10 +1253,11 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     unemployment: { rows: monthly(X.unemp), oecd: monthly(X.oecdUnempMed) },
     youth: { rows: monthly(X.youthUnemp) },
     employment: { rows: monthly(X.employmentGrowth) },
-    ...Object.fromEntries([["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"], ["productivity", "prod"]].map(([id, m]) => {
+    ...Object.fromEntries([["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"]].map(([id, m]) => {
       const L = LIVING.find((q) => q.id === m);
       return [id, { rows: monthly(X[L.k]), oecd: L.oecd.length ? monthly(X[L.oecd[0][0]]) : null }];
     })),
+    productivity: { rows: monthly({ rows: tenYearRows(X.prodLevel.rows) }), oecd: monthly(X.oecdProd10Med) },
     homes: { rows: drawn(housing.person.find((l) => l.id === "capCompleted")),
       built: drawn(housing.counts.find((l) => l.id === "completed")).map((r) => ({ ym: r.ym, v: r.v * 1000 })) },
     bulk: { rows: bulkBilling ? monthly(bulkBilling.rate) : [] },
@@ -1335,20 +1347,35 @@ export function economyData(D, base, population, history, peers, prices, tax, de
           ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(since(rebaseRows(X[k] && X[k].rows, REAL_WAGE_REF), X.prodLevel.rows[0].date), { id: k, name, abbr, color }))].filter(Boolean) };
     }
   }
+  /* Productivity's ten-year view, the one its tile opens: average growth a year */
+  const livingTen = {}, TEN_DEK = "Average % change a year over the ten years to each quarter";
+  const prodTen = X.prodLevel && tenYearRows(X.prodLevel.rows);
+  if (prodTen && prodTen.length) {
+    livingTen.prod = { id: "prod", chip: "Productivity", head: tenYearHead("Productivity", prodTen.at(-1).v), dek: TEN_DEK,
+      when: quarterWords(prodTen.at(-1).date), unit: "pct",
+      lanes: [au(prodTen, "Australia"),
+        ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(since(tenYearRows(X[k] && X[k].rows), prodTen[0].date), { id: k, name, abbr, color })),
+        oecd("oecdProd10Med", "OECD median per worker")].filter(Boolean) };
+  }
   /* the sector view of Productivity: whole-economy line (ABS) beside the market and non-market ones */
   const livingSplit = {};
   if (X.prodMarketLevel && X.prodMarketLevel.rows.length && X.prodNonMarketLevel && X.prodNonMarketLevel.rows.length && X.prod && X.prodLevel) {
     const au_ = () => au(X.prod.rows, "Whole economy", { abbr: "All" });
     const rate = SECTOR_LINES.map(([k, id, name, abbr, color]) => lane(yoyRows(X[k].rows), { id, name, abbr, color }));
     const last = (l) => l.line.at(-1)[1];
+    const ten = SECTOR_LINES.map(([k, id, name, abbr, color]) => lane(tenYearRows(X[k].rows), { id, name, abbr, color }));
     const base = rebaseRows(X.prodLevel.rows, REAL_WAGE_REF);
     const lvl = SECTOR_LINES.map(([k, id, name, abbr, color]) => lane(rebaseRows(X[k].rows, REAL_WAGE_REF), { id, name, abbr, color }));
-    if (base && rate.every(Boolean) && lvl.every(Boolean)) {
+    if (base && rate.every(Boolean) && ten.every(Boolean) && lvl.every(Boolean)) {
       const dek0 = "Non-market: public administration, education and health. Market: every other industry";
       livingSplit.prod = {
         rate: { id: "prod", chip: "Productivity", head: sectorRateHead(last(rate[0]), last(rate[1])),
           dek: "% change on a year earlier, quarterly. " + dek0,
           when: quarterWords(X.prodMarketLevel.rows.at(-1).date), unit: "pct", lanes: [au_(), ...rate] },
+        ten: { id: "prod", chip: "Productivity", head: sectorTenHead(last(ten[0]), last(ten[1])),
+          dek: TEN_DEK + ". " + dek0,
+          when: quarterWords(X.prodMarketLevel.rows.at(-1).date), unit: "pct",
+          lanes: [au(since(prodTen, X.prodMarketLevel.rows[0].date), "Whole economy", { abbr: "All" }), ...ten] },
         actual: { id: "prod", chip: "Productivity", head: sectorLevelHead(last(lvl[0]) - 100, last(lvl[1]) - 100),
           dek: "Index, December quarter 2019 = 100. " + dek0,
           when: quarterWords(X.prodMarketLevel.rows.at(-1).date), unit: "idx",
@@ -1377,7 +1404,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   const bulk = bulkBilling?.rate?.rows?.at(-1);
   return {
-    livingActual, livingSplit,
+    livingActual, livingTen, livingSplit,
     population: populationData(population, history, nomOutlook),
     housing,
     prices: priceData(prices),

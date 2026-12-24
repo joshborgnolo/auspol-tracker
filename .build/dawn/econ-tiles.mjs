@@ -10,6 +10,9 @@
    Official targets colour nothing. They are a line on the tiles that have one (TARGETS), because three
    quarters of the tiles have none.
 
+   Growth is over a year, except productivity's, which is the average over ten: a year of it is
+   mostly noise and revision. Its tile opens the chart's ten-year view.
+
    Which way is good: down for unemployment, up for the rest, and inflation by its distance from 2.5%,
    the middle of the RBA's band, so very low inflation isn't read as good. Migration, house prices, tax,
    spending and debt are left out: whether more of those is better is a matter of politics, or of
@@ -51,7 +54,7 @@ const f1 = (v) => (Math.round(Math.abs(v) * 10) ? (v < 0 ? "−" : "") : "") + M
 const r2 = (v) => Math.round(v * 100) / 100;
 
 /* id: the tile; tail: the end of its name, which a narrow tile has no room for; to and view: the chart it opens, and that chart's measure; change: a growth rate, so
-   it is signed and dated "year to" */
+   it is signed and dated "year to"; ten: an average over ten years, dated from its first */
 export const TILES = [
   { id: "inflation", name: "Inflation", to: "inflation", unit: "%", change: true, plain: true, good: (v) => -Math.abs(v - 2.5) },
   { id: "unemployment", name: "Unemployment", to: "jobs", view: "unemployment", unit: "%", good: (v) => -v },
@@ -60,7 +63,7 @@ export const TILES = [
   { id: "income", name: "Real income per person", to: "living", view: "hhdi", unit: "%", change: true },
   { id: "wages", name: "Real wages", to: "living", view: "earn", unit: "%", change: true },
   { id: "gdp", name: "GDP per person", to: "living", view: "gdppc", unit: "%", change: true, whole: true },
-  { id: "productivity", name: "Productivity", to: "living", view: "prod", unit: "%", change: true },
+  { id: "productivity", name: "Productivity", to: "living", view: "prod", unit: "%", change: true, ten: true },
   { id: "homes", name: "New homes per 1,000", tail: " people", to: "housing", view: "person", unit: "", change: true, plain: true },
   { id: "bulk", name: "GP visits bulk billed", to: "bulk-billing", unit: "%" },
   { id: "consumers", name: "Consumer confidence", to: "consumers", unit: "" },
@@ -107,7 +110,7 @@ export function targetLine(id, v, ym, homesBuilt = null) {
 
 const figure = (t, v) => (t.change && !t.plain && Math.round(Math.abs(v) * 10) && v > 0 ? "+" : "") + f1(v) + t.unit;
 /* "year to Sep", with its year only where that isn't the year on show */
-const when = (t, ym, shown) => (t.change ? "year to " : "") + MON[+ym.slice(5) - 1] + (ym.slice(0, 4) === shown.slice(0, 4) ? "" : " " + ym.slice(0, 4));
+const when = (t, ym, shown) => (t.ten ? "a year since " + MON[+ym.slice(5) - 1] + " " + (ym.slice(0, 4) - 10) : (t.change ? "year to " : "") + MON[+ym.slice(5) - 1] + (ym.slice(0, 4) === shown.slice(0, 4) ? "" : " " + ym.slice(0, 4)));
 
 const sides = (scores, lo, hi) => ({ worse: scores.filter((s) => s < lo).length, better: scores.filter((s) => s > hi).length, of: scores.length });
 export function ownHead(now, then) {
@@ -150,7 +153,7 @@ export function econTiles(series, electionDate, asOf) {
     const o = frames.map(cellOwn), c = both.length ? frames.map(cellOecd) : null;
     own.push(o.map((q) => q.pc));
     if (c) oecd.push(c.at(-1).s);
-    return { id: t.id, name: t.name, tail: t.tail || "", to: t.to, view: t.view || null, own: o.map((q) => q.cell), oecd: c ? c.map((q) => q.cell) : null };
+    return { id: t.id, name: t.name, tail: t.tail || "", to: t.to, view: t.view || null, ten: !!t.ten, own: o.map((q) => q.cell), oecd: c ? c.map((q) => q.cell) : null };
   });
   const starts = late.length ? " (" + late.map((q) => q.year + " for " + q.name.toLowerCase()).join(", ") + ")" : "";
   return {
@@ -158,8 +161,8 @@ export function econTiles(series, electionDate, asOf) {
     head: { own: ownHead(own.map((s) => s.at(-1)), own.map((s) => s[0])), oecd: oecdHead(oecd) },
     dek: { own: "Each measure against its own record since " + FIRST_YEAR, oecd: "Against the OECD’s figure for the same period" },
     note: {
-      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Inflation is judged by its distance from 2.5%, so very low inflation counts as bad too. The RBA put full employment at about " + TARGETS.fullEmployment.v + " unemployment in November 2026. The Housing Accord is 1.2 million homes in the five years from July 2024. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
-      oecd: "Full colour is a gap of one standard deviation of the Australian figure since " + FIRST_YEAR + ". GDP per person is against the OECD as a whole. The OECD’s productivity figure is per worker, and Australia’s is per hour. The uncoloured tiles have no OECD figure here.",
+      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Productivity growth is averaged over ten years. Inflation is judged by its distance from 2.5%, so very low inflation counts as bad too. The RBA put full employment at about " + TARGETS.fullEmployment.v + " unemployment in November 2026. The Housing Accord is 1.2 million homes in the five years from July 2024. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
+      oecd: "Full colour is a gap of one standard deviation of the Australian figure since " + FIRST_YEAR + ". GDP per person is against the OECD as a whole. Productivity growth is averaged over ten years; the OECD’s is per worker, and Australia’s is per hour. The uncoloured tiles have no OECD figure here.",
     },
   };
 }
@@ -171,7 +174,7 @@ export const tileStyle = (s) => (s === null ? "" : "--k:" + Math.round(Math.abs(
 export function tilesMarkup(T) {
   return T.tiles.map((t) => {
     const [v, w, line, target, s] = t.own.at(-1);
-    return '<a class="ect" href="#' + t.to + '"' + (t.view ? ' data-view="' + t.view + '"' : "") + ' style="' + tileStyle(s) + '"><span class="ect-n">' + esc(t.name)
+    return '<a class="ect" href="#' + t.to + '"' + (t.view ? ' data-view="' + t.view + '"' : "") + (t.ten ? ' data-lv="ten"' : "") + ' style="' + tileStyle(s) + '"><span class="ect-n">' + esc(t.name)
       + (t.tail ? "<i>" + esc(t.tail) + "</i>" : "") + '</span><span class="ect-f"><b>' + esc(v) + "</b><small>" + esc(w) + '</small></span><span class="ect-l">' + esc(line) + '</span><span class="ect-t">' + esc(target) + "</span></a>";
   }).join("");
 }

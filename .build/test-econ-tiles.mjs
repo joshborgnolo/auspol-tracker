@@ -72,6 +72,15 @@ assert.ok(P.tiles.every((t) => t.own.length === P.frames.length && (!t.oecd || t
 assert.ok(P.tiles.every((t) => [...t.own, ...(t.oecd || [])].every((c) => c.length === 5 && !c.slice(0, 4).some((s) => /NaN|undefined|null/.test(s)) && Math.abs(c[4]) <= 1)));
 assert.equal(P.tiles[0].own.at(-1)[0], D.inflation.rate[0].line.at(-1)[1].toFixed(1) + "%", "the inflation tile is the chart's latest");
 assert.equal(P.tiles[1].own.at(-1)[0], D.jobs.lanes[0].line.at(-1)[1].toFixed(1) + "%", "and unemployment");
+{
+  /* productivity is averaged over ten years, and is the end of the line its tile opens */
+  const t = P.tiles.find((q) => q.id === "productivity"), ten = D.livingTen.prod.lanes, end = (id) => ten.find((l) => l.id === id);
+  const said = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+  assert.equal(t.own.at(-1)[0], said(end("au").line.at(-1)[1]), "the productivity tile is the ten-year chart's latest");
+  assert.match(t.own.at(-1)[1], /^a year since [A-Z][a-z]{2} 20\d\d$/);
+  assert.equal(+t.own.at(-1)[1].slice(-4), +end("au").dates.at(-1).slice(0, 4) - 10, "dated from the start of its ten years");
+  assert.equal(t.oecd.at(-1)[2], "OECD median " + said(end("oecdProd10Med").line.at(-1)[1]));
+}
 assert.ok(html.indexOf('id="top"') < html.indexOf('id="tiles"') && html.indexOf('id="tiles"') < html.indexOf('id="consumers"'), "the second panel");
 
 /* every depth of both colours carries its text, in both themes */

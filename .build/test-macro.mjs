@@ -776,6 +776,7 @@ assert.equal(st.rows.aweReal, 107, "86 archived quarters + 25 new half-year poin
 assert.equal(st.rows.oecdGdpMed, 260, "26 members × quarters 1961→2025, all above the 25-member floor");
 assert.equal(st.rows.oecdUnempMed, 360);
 assert.equal(st.rows.oecdProdMed, 120);
+assert.equal(st.rows.oecdProd10Med, 84, "the ten-year lane needs ten years of annual changes");
 assert.equal(st.rows.oecdWageMed, 35, "years 1991→2025 with a predecessor each");
 assert.equal(st.rows.oecdGiniMed, 13);
 assert.deepEqual(doc.prod.rows[0], { date: "1981-03-31", v: 1.4 }, "1.0035^4 index growth is y/y 1.4");
@@ -813,6 +814,7 @@ assert.deepEqual(doc.oecdGdpMed.rows[0], { date: "1961-03-31", v: 2.3 }, "median
 assert.deepEqual(doc.oecdGdpMed.rows.at(-1), { date: "2025-12-31", v: 2.3 });
 assert.deepEqual(doc.oecdUnempMed.rows[0], { date: "1996-01-31", v: 4.6 }, "the 4.6/4.65 member pair's mean at 1dp");
 assert.deepEqual(doc.oecdUnempMed.rows.at(-1), { date: "2025-12-31", v: 4.6 });
+assert.deepEqual(doc.oecdProd10Med.rows[0], { date: "2005-03-31", v: 2.25 }, "steady growth averages to itself over ten years, at 2dp");
 assert.deepEqual(doc.oecdProdMed.rows[0], { date: "1996-03-31", v: 2.3 }, "the 2.2/2.3 member pair's mean at 1dp");
 assert.deepEqual(doc.oecdWageMed.rows[0], { date: "1991-12-31", v: 3.4 }, "every member's constant 3.4%/y");
 assert.deepEqual(doc.oecdWageMed.rows.at(-1), { date: "2025-12-31", v: 3.4 });
@@ -917,7 +919,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdProd10Med", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -967,6 +969,7 @@ assert.equal(live.wpiRealLevel.rows.find((r) => r.date === "2012-06-30").v, 100,
 assert.equal(live.wpiRealLevel.rows.at(-1).date, live.wpiReal.rows.at(-1).date, "both rates-of-pay modes end on the same quarter");
 assert.ok(live.oecdGdpMed.rows[0].date <= "2000-01-01", "OECD median GDP per person reaches the 90s");
 assert.ok(live.oecdUnempMed.rows[0].date <= "2000-01-01", "OECD median unemployment reaches the 90s");
+assert.ok(live.oecdProd10Med.rows[0].date <= "2006-01-01" && live.oecdProd10Med.rows.at(-1).date === live.oecdProdMed.rows.at(-1).date, "the ten-year median runs from the mid-2000s to the same quarter as the annual one");
 assert.ok(live.oecdProdMed.rows[0].date <= "2000-01-01", "OECD median output per worker reaches the 90s");
 assert.ok(live.oecdWageMed.rows[0].date <= "1995-01-01", "OECD median real wage reaches the early 90s");
 assert.ok(live.oecdGiniMed.rows[0].date <= "2014-01-01", "OECD median Gini opens with its methodology era's 25-member years");

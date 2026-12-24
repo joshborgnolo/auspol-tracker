@@ -3500,6 +3500,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(JSON.stringify(E.rebaseRows([{ date: "2019-12-31", v: 50 }, { date: "2020-03-31", v: 55 }], "2019-12-31")), JSON.stringify([{ date: "2019-12-31", v: 100 }, { date: "2020-03-31", v: 110.00000000000001 }]), "economy: rebase puts the chosen quarter at 100");
     eq(E.rebaseRows([{ date: "2020-03-31", v: 55 }], "2019-12-31"), null, "economy: no base quarter, no rebased lane");
   }
+  /* Productivity's ten-year view */
+  {
+    const pt = EC.livingTen.prod, rows = M.macro.prodLevel.rows, n = rows.length - 1;
+    eq(pt.lanes.map((l) => l.id).join(), "au,prodEaLevel,prodUsLevel,prodJpLevel,prodKrLevel,oecdProd10Med", "economy: the ten-year view draws the same economies as Increase");
+    eq(pt.lanes[0].line.at(-1)[1], Math.round(((rows[n].v / rows[n - 40].v) ** 0.1 - 1) * 1e4) / 100, "economy: Australia's ten-year average");
+    ok(pt.lanes.every((l) => l.dates[0] >= pt.lanes[0].dates[0]), "economy: no ten-year line starts before Australia's");
+    eq(JSON.stringify(E.tenYearRows([{ date: "2016-09-30", v: 100 }, { date: "2026-06-30", v: 105 }, { date: "2026-09-30", v: 100 * 1.02 ** 10 }])), JSON.stringify([{ date: "2026-09-30", v: 2 }]), "economy: a ten-year average needs its quarter ten years before");
+    eq(E.tenYearHead("Productivity", 0.23), "Productivity has grown 0.2% a year over the past ten years");
+    eq(E.tenYearHead("Productivity", -0.04), "Productivity has been flat over the past ten years");
+    eq(E.sectorTenHead(0.6, -0.5), "Market productivity has grown 0.6% a year over the past ten years; non-market productivity has fallen 0.5% a year");
+    eq(EC.livingSplit.prod.ten.lanes.map((l) => l.id).join(), "au,market,nonmarket", "economy: the sectors have a ten-year view too");
+  }
   /* the sector view of Productivity */
   {
     const sp = EC.livingSplit.prod;
