@@ -5,6 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
@@ -43,7 +44,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "
 try {
   for (const scenario of [mrp, olderMRP, rangeOnly]) for (const width of [1280, 390, 360]) {
     const mrp = scenario;
-    const page = await browser.newPage();
+    const page = settled(await browser.newPage());
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
     await page.evaluate((house) => { const select = document.getElementById("house"); select.value = house; select.dispatchEvent(new Event("change", { bubbles: true })); }, mrp.h);
@@ -86,7 +87,7 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: no horizontal overflow`);
     await page.close();
   }
-  const searchPage = await browser.newPage();
+  const searchPage = settled(await browser.newPage());
   await searchPage.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
   await searchPage.$eval("#q", (input) => { input.value = "seats"; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await new Promise((resolve) => setTimeout(resolve, 300));
@@ -95,7 +96,7 @@ try {
   assert.deepEqual(got, expected, "the seats query returns every seat-bearing poll and no non-seat poll");
   assert.ok(got.length > 1 && !got.some((key) => key === data.polls.find((p) => p.h === "Essential").k), "the filter does not reduce to only one MRP or admit a non-seat poll");
   await searchPage.close();
-  const facetPage = await browser.newPage();
+  const facetPage = settled(await browser.newPage());
   await facetPage.setViewport({ width: 1280, height: 900 });
   await facetPage.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "networkidle0" });
   const tabs = await facetPage.$$eval("#tabs button[data-f]", (els) => els.map((el) => el.dataset.f));

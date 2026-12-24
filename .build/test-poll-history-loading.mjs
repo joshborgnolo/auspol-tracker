@@ -6,6 +6,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 import { pollTermFiles } from "./dawn/poll-term-files.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,7 +46,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-background-networking"] });
 try {
-  const page = await browser.newPage(), errors = [];
+  const page = settled(await browser.newPage()), errors = [];
   page.setDefaultTimeout(45000);
   page.on("pageerror", (e) => errors.push(String(e)));
   const whole = () => page.waitForFunction(() => document.querySelector("tr.poll") && !document.querySelector("#list").textContent.includes("Loading historical"));
@@ -65,6 +66,8 @@ try {
   await page.select("#cycle", "all");
   const waiting = await page.evaluate(() => ({ rows: document.querySelectorAll("tr.poll").length, last: document.querySelector("#list").lastElementChild.textContent, count: document.querySelector("#count").textContent, figures: document.querySelectorAll("tr.poll .value .number").length }));
   assert.ok(waiting.rows > 100 && waiting.last === "Loading historical polls…" && waiting.count === "Loading…" && waiting.figures > waiting.rows * 4, "this term's polls stay on the page, figures and all, while the rest arrive");
+  await page.evaluate(() => document.querySelectorAll("tr.poll")[90].closest(".mo").scrollIntoView());
+  await page.waitForFunction(() => document.querySelectorAll("tr.poll")[90].getBoundingClientRect().height > 30);
   const spot = await page.evaluate(() => { const r = document.querySelectorAll("tr.poll")[90]; r.click(); r.scrollIntoView({ block: "start" }); scrollBy(0, -200); return { id: r.id, y: r.getBoundingClientRect().top }; });
   release();
   await page.waitForFunction((n) => document.querySelectorAll("tr.poll").length > n, {}, waiting.rows);

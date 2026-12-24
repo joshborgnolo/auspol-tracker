@@ -7,6 +7,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -27,7 +28,7 @@ const SUBTITLE = {
   business: "Businesses’ assessments of their current and expected economic and trading conditions, particularly sales, profitability, and employment, and their consequent willingness to invest, hire, and expand",
 };
 try {
-  const page = await browser.newPage(), errors = [];
+  const page = settled(await browser.newPage()), errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const rows = () => page.$$eval("#list tr.poll", (els) => els.map((r) => ({
     house: r.querySelector(".expand").textContent.trim(),

@@ -233,8 +233,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
 .ledger+.ledger,.ledger+.mo,.mo+.mo{margin-top:18px}
-/* a past term's months: one well off the screen is in the page (find finds it) but isn't laid out until it nears it */
-.mo.far{content-visibility:auto;overflow-clip-margin:12px}
+/* a past term's months: one well off the screen is in the page (find finds it) but isn't laid out until it nears it.
+   It arrives shut, holding its room and nothing more, and is opened as it nears or once the page is idle */
+.far{content-visibility:auto;overflow-clip-margin:12px}
+.far.shut{height:var(--room);content-visibility:visible}
+.mo.shut>table,tbody.far.shut>tr{display:none}
 #list>.loading{margin:22px 0}
 .apc-era{margin:10px 0 18px;display:grid;gap:8px}
 .apc-era-label{display:flex;flex-wrap:wrap;gap:2px 10px;font:500 12.5px/1.4 var(--sans);color:var(--ink2)}
@@ -387,10 +390,10 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
 @media(max-width:899px){.rival-toggle,.rival-toggle[data-r=lnp],.rival-toggle[data-r=on]{padding:0;border:0;border-radius:0;background:none;gap:4px;min-height:32px;font-size:13.5px;line-height:1.3}.rival-toggle::before{display:none}.rival-toggle span[aria-hidden]{display:inline;color:var(--mute);font-weight:400}}
 /* at compact widths the count can ride the two-party controls' line rather than add another line of its own */
 @media(max-width:64em){
-  body[data-f=twopp] .ctl{column-gap:6px}
-  body[data-f=twopp] .ctl .count{flex-basis:auto;margin-left:auto;text-align:right}
-  body[data-f=twopp] .basis-pick .vote-flip{gap:4px}
-  body[data-f=twopp] .rival-pick,body[data-f=twopp] .rival-toggle{gap:3px}
+  .ctl[data-f=twopp]{column-gap:6px}
+  .ctl[data-f=twopp] .count{flex-basis:auto;margin-left:auto;text-align:right}
+  .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
+  .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
@@ -400,6 +403,13 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
 .nav .logo{width:26px;opacity:1;transform:none;margin-right:9px}
 @media (prefers-reduced-motion:reduce){.logo{transition:none}}
 /*{{FILTERSCSS}}*/
+/* a finger's room round the small switches: as much of the 44px as their neighbours leave */
+@media (pointer:coarse){
+  .ctl :is(.vote-flip,.rival-toggle,.pick>.fd-trigger),.measure-line :is(.vote-flip,.interval-toggle){position:relative}
+  .ctl :is(.vote-flip,.rival-toggle,.pick>.fd-trigger)::after,.measure-line :is(.vote-flip,.interval-toggle)::after{content:"";position:absolute;inset:-3px -2px}
+  .measure-line .vote-flip::after{inset:-12px -4px -10px 0}
+  .measure-line .interval-toggle::after{inset:-12px 0 -10px -6px}
+}
 </style>
 </head>
 <body data-f="primary">
@@ -1134,13 +1144,24 @@ const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'s
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
-  if(CYCLE!=='current'&&CYCLE!=='all'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
-  const hasOwnership=archiveRows().some(p=>hasIssueData(p,'ownership')),hasPriorities=archiveRows().some(p=>hasIssueData(p,'priorities'));
-  if(hasOwnership!==hasPriorities)ISSUE_MODE=hasOwnership?'ownership':'priorities';
-  tabs.innerHTML=Object.entries(FACETS).filter(([,f])=>f.rows().length).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
-  if(!FACETS[F]?.rows().length)F=Object.entries(FACETS).find(([,f])=>f.rows().length)[0];
-  $$('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===F)));
+  /* while a past term loads the tabs stay as they were: nothing moves under a finger, and a tab tapped then is kept */
+  if(!(CYCLE!=='current'&&CYCLE!=='all'&&!HISTORY.length)){
+    const hasOwnership=archiveRows().some(p=>hasIssueData(p,'ownership')),hasPriorities=archiveRows().some(p=>hasIssueData(p,'priorities'));
+    if(hasOwnership!==hasPriorities)ISSUE_MODE=hasOwnership?'ownership':'priorities';
+    const held=Object.entries(FACETS).filter(([,f])=>f.rows().length);
+    if(held.length&&!held.some(([id])=>id===F))F=held[0][0];
+    /* a tab that stays is the same button: an iPhone drops a tap whose button is swapped for another part-way through it */
+    const now=new Map($$('button',tabs).map(b=>[b.dataset.f,b]));
+    held.forEach(([id,f],i)=>{
+      let b=now.get(id);now.delete(id);
+      if(!b){b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.f=id;b.textContent=f.label}
+      if(tabs.children[i]!==b)tabs.insertBefore(b,tabs.children[i]||null);
+    });
+    for(const b of now.values())b.remove();
+  }
+  markTab();
 }
+function markTab(){$$('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===F)))}
 drawTabs();
 const smallSplit=matchMedia('(max-width:40em)');
 function refillSplitOptions(){
@@ -1244,7 +1265,10 @@ function houses(rows){
 function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
   // A pending history fetch must not clear a still-valid choice; once loaded, no zero-row choices.
   if(cur&&!list.some(([h])=>h===cur)&&CYCLE!=='current'&&!HISTORY.length&&!historyError){const name=cur===GALLUP.name?GALLUP_BOTH:houseName(cur);list.push([cur,0,name,name])}
-  sel.innerHTML=`<option value="">all pollsters</option>`+list.map(([h,,label,short])=>`<option value="${esc(h)}"${label!==short?` data-short="${esc(short)}"`:''}>${esc(label)}</option>`).join('');sel.value=cur}
+  const html=`<option value="">all pollsters</option>`+list.map(([h,,label,short])=>`<option value="${esc(h)}"${label!==short?` data-short="${esc(short)}"`:''}>${esc(label)}</option>`).join('');
+  if(html!==housesHtml)sel.innerHTML=housesHtml=html;
+  sel.value=cur}
+let housesHtml='';
 /* a Gallup or Roy Morgan row is also found by the name its poll was printed under */
 function printedAs(p){
   const name=houseName(p.h,p.d);
@@ -1336,10 +1360,9 @@ const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
   intervalSwitch.checked=intervalPreference??!compact.matches;
+  shutMonths();
   document.body.classList.toggle('intervals-on',intervalSwitch.checked);
 }
-intervalSwitch.addEventListener('change',()=>{intervalPreference=intervalSwitch.checked;setIntervals()});
-compact.addEventListener('change',()=>{setIntervals();if(F==='twopp'){fillHouses();render()}});setIntervals();
 
 const sortSelect=$('#sort');
 function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
@@ -1540,13 +1563,22 @@ function refDetail(e){
   const [first,...rest]=sec;
   return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
 }
-function render(){
-  const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value);
-  const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
-  const rows=confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
-  rows.sort(comparePollRows);
-  document.body.dataset.f=F;
+function render(){forgetOwed();drawControls();drawList()}
+/* a control tapped: it and the words round it change at once, and the table, which can take a phone a good part of a
+   second with every term in it, is worked out after they have been painted. Taps that come quicker than the table can
+   follow are each shown, and it is drawn once, for the last. */
+let owed=null;
+const afterPaint=f=>{const w={};w.frame=requestAnimationFrame(()=>{w.timer=setTimeout(f,0)});return w};
+function respond(){
+  forgetOwed();stopDrawing();drawControls();$('#list').setAttribute('aria-busy','true');
+  if(document.hidden)drawOwed();else owed=afterPaint(drawOwed);
+}
+function forgetOwed(){if(owed){cancelAnimationFrame(owed.frame);clearTimeout(owed.timer);owed=null}}
+function drawOwed(){owed=null;fillHouses();drawList()}
+function drawControls(){
   const lane=LANES();
+  markTab();$('.ctl').dataset.f=F;
+  $$('#measure-pick button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===MEASURE)));
   $('#rival-prefix').textContent=compact.matches?'Labor versus':'Labor v';
   const rivalName=CONTEST==='lnp'?(compact.matches?'the Coalition':'Coalition'):'One Nation';
   $('#rival [data-rival-name]').textContent=rivalName;
@@ -1581,13 +1613,21 @@ function render(){
     return LANES()?'Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see <em>votes</em>))':CONTEST==='on'?'Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see <em>votes</em>)':'Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election';
   };
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
+  if(CYCLE!=='current'&&!HISTORY.length&&!historyError)$('#count').textContent='Loading…';
+}
+function drawList(){
+  const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
+  const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
+  const rows=confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)&&terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError;
-  $('#count').textContent=waiting?'Loading…':count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
+  if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
+  const long=started&&!byFamily&&rows.length>FIRST_ROWS;
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
     if(family)tables.push(`<section class="offcut-family" id="offcut-${family.id}" aria-labelledby="offcut-${family.id}-title"><header class="offcut-head"><h2 id="offcut-${family.id}-title">${esc(family.label)}</h2><p>${esc(family.sub)}</p></header>`);
@@ -1607,63 +1647,107 @@ function render(){
           sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
-      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
-      tables.at(-1).rows=list.length;
+      /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
+      const runs=[list];
+      if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
+      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.at(-1).rows=runs[0].length;
+      for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
       if(ym==='2021-06'&&months.has('2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
   }
-  drawTables(waiting&&CYCLE!=='all'?'':refHtml,tables,CYCLE!=='current'&&!byFamily&&!columnSort&&rows.length>FIRST_ROWS,waiting);
+  drawTables(waiting&&CYCLE!=='all'?'':refHtml,tables,long,waiting);
 }
 /* The tables go in at once where they are few. A long past term, or every term's 4,000-odd polls, goes in month by
    month: enough to fill the screen now, the rest in short turns that leave the page free to scroll and tap. The
-   months past the first screens are drawn only as they come near it (.far), and the closing line stays until the last is in. */
-const FIRST_ROWS=40,TURN=24;
-const LOADING='<p class="empty loading">Loading historical polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
+   months past the first screens go in shut, which costs next to nothing; each is opened as the reader nears it, and
+   the others a few at a time while nobody is touching the page. The closing line stays until the last is in. */
+const FIRST_ROWS=40,RUN=20,TURN=16;
+let started=false;   // the page's first table goes in whole, so a reload can go back to where the reader was
+const LOADING='<p class="empty loading">Loading historical polls…</p>',LOADING_NOW='<p class="empty loading">Loading polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
 let drawing=null;   // the tables still to go in, while there are some
+let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
+function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
 function drawTables(head,tables,long,waiting){
   const list=$('#list'),html=t=>typeof t==='function'?t():t;
   /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
-  const seen=long&&list.getBoundingClientRect().top<0?$$('tr.poll',list).filter(r=>r.getBoundingClientRect().top<innerHeight).length:0,
-    tail=historyError?RETRY:waiting?LOADING:'';
-  clearTimeout(drawing?.timer);drawing=null;
-  farMonths.disconnect();nearMonths.clear();
+  let seen=0;
+  if(long&&list.getBoundingClientRect().top<0)for(const part of parts()){if(part.getBoundingClientRect().top>=innerHeight)break;seen+=$$('tr.poll',part).length}
+  const tail=historyError?RETRY:waiting?LOADING:'';
+  stopDrawing();farMonths.disconnect();nearMonths.clear();shut.clear();farAll=[];
+  /* the old table goes before the page's own styles change, or every one of its rows would be styled again on the way out */
+  list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
+  document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
     list.innerHTML=head+(tables.map(html).join('')||(tail?'':'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
   }else{
     let first='',n=0,i=0;
-    while(i<tables.length&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
-    list.innerHTML=head+first+LOADING;
+    while(i<tables.length&&!tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
+    list.innerHTML=head+first+(CYCLE==='current'?LOADING_NOW:LOADING);
+    let bodies='';
+    while(i<tables.length&&tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];bodies+='<tbody>'+t()+'</tbody>';n+=t.rows}
+    if(bodies)$('.mo table',list).insertAdjacentHTML('beforeend',bodies);
     /* a month out of sight keeps the room its rows will take: these rows' own average */
     const mean=a=>a.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)/a.length;
     drawing={tables,i,row:mean($$('tr.poll',list)),head:mean($$('.mo thead',list)),tail:list.lastElementChild,after:tail};
-    if(document.hidden)finishTables();else drawing.timer=setTimeout(drawMore,0);
+    if(document.hidden)finishTables();else drawing.timer=setTimeout(drawMore,TURN);
   }
   if(historyError)$('#history-retry')?.addEventListener('click',()=>chooseCycle(CYCLE));
   fitPublishedLabels();
 }
 function drawMore(until=performance.now()+TURN){
   const d=drawing;if(!d)return;
-  let html='';
+  let html='',body='';
   while(d.i<d.tables.length){
     const t=d.tables[d.i++];
-    html+=t.rows?`<div class="mo far" style="contain-intrinsic-size:auto 1px auto ${Math.round(d.head+t.rows*d.row)}px">${t()}</div>`:t;
+    if(t.body)body+=farRun(Math.round(t.rows*d.row),t());
+    else html+=t.rows?farMonth(Math.round(d.head+t.rows*d.row),t()):t;
     if(performance.now()>until)break;
   }
-  const last=d.tail.previousElementSibling;
-  d.tail.insertAdjacentHTML('beforebegin',html);
-  for(let m=last.nextElementSibling;m!==d.tail;m=m.nextElementSibling)if(m.classList.contains('far'))farMonths.observe(m);
+  const table=body&&$('#list .mo table'),last=body?table.lastElementChild:d.tail.previousElementSibling;
+  if(body)table.insertAdjacentHTML('beforeend',body);else d.tail.insertAdjacentHTML('beforebegin',html);
+  for(let m=last.nextElementSibling;m&&m!==d.tail;m=m.nextElementSibling)if(m.classList.contains('far')){farAll.push(m);shut.add(m);farMonths.observe(m)}
   if(d.i<d.tables.length)d.timer=setTimeout(drawMore,0);
-  else{d.tail.outerHTML=d.after;drawing=null}
+  else{d.tail.outerHTML=d.after;drawing=null;$('#list').removeAttribute('aria-busy');openSoon()}
 }
+const farRun=(room,rows)=>`<tbody class="far shut" style="--room:${room}px;contain-intrinsic-size:auto 1px auto ${room}px">${rows}</tbody>`;
+const farMonth=(room,html)=>`<div class="mo far shut" style="--room:${room}px;contain-intrinsic-size:auto 1px auto ${room}px">${html}</div>`;
 function finishTables(){if(drawing){clearTimeout(drawing.timer);drawMore(Infinity)}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)finishTables()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(owed){forgetOwed();drawOwed()}finishTables()}});
+/* opening the shut months, so find and a screen reader reach them: a few at a time, as many as take about a frame,
+   and none within a moment of a touch, a key or a scroll */
+const QUIET=700;
+let opening=0,openCount=4,lastUse=0;
+function openMonth(at){const m=at.closest('.shut');if(m){m.classList.remove('shut');shut.delete(m)}}
+function openSoon(){clearTimeout(opening);opening=setTimeout(openSome,60)}
+function openSome(){
+  if(drawing||document.hidden)return;
+  if(!shut.size)return;
+  if(performance.now()-lastUse<QUIET){clearTimeout(opening);opening=setTimeout(openSome,QUIET);return}
+  const from=performance.now();
+  let n=0;for(const m of shut){if(n++>=openCount)break;openMonth(m)}
+  $('#list').getBoundingClientRect();
+  const took=performance.now()-from;openCount=Math.max(1,Math.min(40,Math.round(openCount*Math.min(2,TURN/Math.max(1,took)))));
+  openSoon();
+}
+/* before a change that restyles the whole table: the months out of sight step aside and are opened again after it */
+function shutMonths(){
+  if(!farAll.length)return;
+  const away=farAll.filter(m=>!shut.has(m)&&!nearMonths.has(m)).map(m=>[m,m.getBoundingClientRect().height]);
+  for(const [m,h] of away){m.style.setProperty('--room',h+'px');m.classList.add('shut');shut.add(m)}
+  if(!drawing)openSoon();
+}
+for(const use of ['pointerdown','keydown','scroll'])addEventListener(use,()=>{lastUse=performance.now()},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)openSoon()});
 /* far months have their 2PP labels fitted as they near the screen, and again if the list changes while they are there */
-const nearMonths=new Set(),farMonths=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){nearMonths.add(e.target);fitLabels(e.target)}else nearMonths.delete(e.target)}},{rootMargin:'800px 0px'});
+const nearMonths=new Set(),farMonths=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){nearMonths.add(e.target);openMonth(e.target);fitLabels(e.target)}else nearMonths.delete(e.target)}},{rootMargin:'1200px 0px'});
+/* what the list is made of: months, or the bodies of a table sorted by a column */
+const parts=()=>[...$('#list').children].flatMap(e=>{const t=e.classList.contains('mo')&&!e.classList.contains('far')?e.firstElementChild:e;return t.tBodies?.length>1?[...t.tBodies]:[e]});
 /* Only the word is shortened when its allocated track cannot hold the full
    published pair; the en dash keeps its shared grid column and centre line. */
 function fitPublishedLabels(){
-  for(const part of $('#list').children)if(!part.classList.contains('far')||nearMonths.has(part))fitLabels(part);
+  for(const part of parts())if(!part.classList.contains('far')||nearMonths.has(part))fitLabels(part);
 }
 function fitLabels(part){
   $$('.lab.tp-left',part).forEach(left=>{
@@ -1684,7 +1768,13 @@ function fitLabels(part){
     full.hidden=overflow;short.hidden=!full.hidden;
   });
 }
-new ResizeObserver(fitPublishedLabels).observe($('#list'));
+/* the labels' room follows the list's width, not its length, which changes with every month that goes in */
+let fittedWidth=0;
+new ResizeObserver(([e])=>{const w=e.contentRect.width;if(w!==fittedWidth){fittedWidth=w;fitPublishedLabels()}}).observe($('#list'));
+document.fonts?.ready.then(fitPublishedLabels);
+intervalSwitch.addEventListener('change',()=>{intervalPreference=intervalSwitch.checked;$('#list').setAttribute('aria-busy','true');
+  afterPaint(()=>{setIntervals();if(!owed&&!drawing)$('#list').removeAttribute('aria-busy')})});
+compact.addEventListener('change',()=>{setIntervals();if(F==='twopp')respond()});setIntervals();
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
 /*{{POLLHEADING}}*/
@@ -1924,7 +2014,7 @@ function toggle(li,open){
   li.classList.toggle('open',on);
   d.hidden=!on;btn.setAttribute('aria-expanded',String(on));
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};render();});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};respond()});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=electionRef();if(!row||!ref)return;
   const btn=$('.expand',row),x=row.nextElementSibling,on=btn.getAttribute('aria-expanded')!=='true';
@@ -1932,39 +2022,38 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
-sel.addEventListener('change',render);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;respond();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
+sel.addEventListener('change',respond);
 $('#conf-pick').addEventListener('click',()=>{
   CONF_MEASURE=CONF_MEASURE==='consumer'?'business':'consumer';
-  render();
+  respond();
 });
-$('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;
-  $$('#measure-pick button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));render()});
+$('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;respond()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
-sortSelect.addEventListener('change',()=>{columnSort=null;render()});
+sortSelect.addEventListener('change',()=>{columnSort=null;respond()});
 $('#vote-mode').addEventListener('click',e=>{
   consideration=!consideration;
   e.currentTarget.title=consideration?'Switch to voting intention':'Switch to voting consideration';
-  fillHouses();render();
+  respond();
 });
 $('#issue-mode').addEventListener('click',()=>{
   ISSUE_MODE=ISSUE_MODE==='ownership'?'priorities':'ownership';
-  fillHouses();render();
+  respond();
 });
 $('#rival').addEventListener('click',e=>{
   const button=e.currentTarget;
   CONTEST=CONTEST==='lnp'?'on':'lnp';
   button.dataset.r=CONTEST;
   button.setAttribute('aria-checked',String(CONTEST==='on'));
-  fillHouses();render();
+  respond();
 });
 let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{
   const cycle=cycleForYearQuery(q.value);
-  if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else render();
+  if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else respond();
 },120)});
-offcutSel.addEventListener('change',()=>{fillHouses();render()});
-splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();fillHouses();render()});
+offcutSel.addEventListener('change',respond);
+splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();respond()});
 $('#basis-toggle').addEventListener('click',e=>{
   const button=e.currentTarget;
   BASIS=BASIS==='imp'?'pub':'imp';
@@ -1972,32 +2061,34 @@ $('#basis-toggle').addEventListener('click',e=>{
   button.setAttribute('aria-checked',String(pub));
   button.setAttribute('aria-label',(pub?'Published':'Implied')+' two-party preferred; switch to '+(pub?'implied figures through preference flows':'the pollsters’ published figures'));
   button.querySelector('[data-basis-name]').textContent=pub?'Published 2PP':'Implied 2PP';
-  fillHouses();render();
+  respond();
 });
 /* the parties the table has columns for: a past term's own, and this term's until those polls are in */
 function setOrder(){
   ORDER=CYCLE==='current'||!HISTORY.length?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
-  document.body.style.setProperty('--partyN',ORDER.length);
 }
 async function chooseCycle(id){
   const token=++historyToken;
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;ISSUE_MODE='ownership';
   setOrder();
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
-  cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
+  cycleSelect.value=id;drawTabs();setCycleNote();respond();
   if(CYCLE==='current'||HISTORY.length)return;
   try{
     const rows=mapHistory(await termSources(id),id);HISTORY_CACHE.set(id,rows);
     if(token!==historyToken)return;
     HISTORY=rows;
     setOrder();
+    /* working those out held the page: a tap made meanwhile is answered before the table is drawn */
+    await new Promise(done=>setTimeout(done,0));
+    if(token!==historyToken)return;
     /* "all" shows this term's polls while the rest arrive: one the reader has opened meanwhile stays open, and a
        list they have scrolled into stays where it was */
     const open=$$('#list tr.poll.open').map(r=>r.id),
       at=$('#list').getBoundingClientRect().top<0?$$('#list tr.poll').find(r=>r.getBoundingClientRect().bottom>0):null,atId=at?.id,atY=at?.getBoundingClientRect().top;
     drawTabs();fillHouses();render();
-    if(open.length){finishTables();for(const id of open){const row=document.getElementById(id);if(row)toggle(row,true)}}
-    if(at){const row=document.getElementById(atId);if(row)scrollBy({top:row.getBoundingClientRect().top-atY,behavior:'instant'})}
+    if(open.length){finishTables();for(const id of open){const row=document.getElementById(id);if(row){openMonth(row);toggle(row,true)}}}
+    if(at){const row=document.getElementById(atId);if(row)openMonth(row);if(row)scrollBy({top:row.getBoundingClientRect().top-atY,behavior:'instant'})}
   }catch(e){
     if(token!==historyToken)throw e;
     console.error('Historical facet load failed',e.stack||e);
@@ -2030,7 +2121,7 @@ function arrive(){
   if(!li&&(sel.value||q.value||F!=='primary')){sel.value='';q.value='';if(F!=='primary'){F='primary';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='primary')));fillHouses()}render();li=document.getElementById(id)}
   if(!li){F='twopp';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='twopp')));fillHouses();render();li=document.getElementById(id)}
   if(!li)return;
-  toggle(li,true);
+  openMonth(li);toggle(li,true);
   li.scrollIntoView({block:'center',behavior:'instant'});
   li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1600);
 }
@@ -2044,15 +2135,17 @@ function pollsterPhrase(shown){
   const o=shown.find(o=>o.value===sel.value)||shown[0]||{};
   return (o.label||'').replace(/; [^)]*(?=\))/g,'');
 }
-filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
+const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
 /* where the "Sort by" label is hidden (phones), the closed menu reads "sorted by …"; the open menu keeps the bare choices */
 const sortCompact=matchMedia('(max-width:40em)');
 const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','sorted by '+t);return sortCompact.matches?'sorted by '+t:t};
 let sortFilter=null;sortFilter=filterSelect({select:sortSelect,label:"Sort by",summary:sortPhrase});sortFilter.refresh();
 sortCompact.addEventListener('change',()=>sortFilter.refresh());
-filterSelect({select:offcutSel,label:"Split by other"});
-filterSelect({select:splitSel,label:"Demographic split"});
-fillHouses();render();arrive();addEventListener('hashchange',arrive);
+const menus=[cycleFilter,houseFilter,sortFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
+/* an iPhone sends no click for a tap on plain page, so an open menu would stay over the controls below it: close it as
+   the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
+document.addEventListener('pointerup',e=>{for(const m of menus)if(!m.popup.hidden&&!m.popup.contains(e.target)&&!m.trigger.contains(e.target))m.close(false)});
+fillHouses();render();arrive();started=true;addEventListener('hashchange',arrive);
 const CURRENT_NOTE='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “undisclosed” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
 function setCycleNote(){
   $('#note').textContent=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series. No consideration option is shown where the record has no consideration figures.';

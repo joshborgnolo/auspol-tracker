@@ -6,6 +6,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
@@ -22,7 +23,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "
 const errors = [];
 try {
   for (const [width, height] of [[1280, 850], [390, 714]]) {
-    const page = await browser.newPage();
+    const page = settled(await browser.newPage());
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.setViewport({ width, height });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });

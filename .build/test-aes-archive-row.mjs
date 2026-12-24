@@ -5,6 +5,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 import { buildAesArchiveRow } from "./newtracker/aes-archive-row.mjs";
 import { adaptIssueSources } from "./newtracker/issue-source-waves.mjs";
 import { impliedAlp2pp, impliedLefAlp2pp, FLOW_LEF } from "./newtracker/flows.mjs";
@@ -235,7 +236,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-background-networking"] });
 const port = server.address().port;
 const errors = [];
-const page = await browser.newPage();
+const page = settled(await browser.newPage());
 page.setDefaultTimeout(45000);
 page.on("pageerror", (error) => errors.push(String(error)));
 const go = async (url, rowSelector) => {

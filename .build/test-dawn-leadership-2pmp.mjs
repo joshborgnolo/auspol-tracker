@@ -7,6 +7,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
@@ -24,7 +25,7 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
 try {
-  const page = await browser.newPage(), errors = [];
+  const page = settled(await browser.newPage()), errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   for (const width of [390, 320]) {
     await page.setViewport({ width, height: 900 });
@@ -176,7 +177,7 @@ try {
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 10);
     await page.waitForFunction(() => [...document.querySelectorAll(".measure-head")].some((el) => /Opp. fav./.test(el.textContent)));
-    const widths = await page.$$eval("#list .ledger", (els) => els.filter((el) => el.querySelector(".headings th:nth-child(4)")?.textContent.includes("Preferred PM")).map((el) => ({
+    const widths = await page.$$eval("#list .ledger", (els) => els.filter((el) => el.getBoundingClientRect().width && el.querySelector(".headings th:nth-child(4)")?.textContent.includes("Preferred PM")).map((el) => ({
       sample: el.querySelector(".headings th:nth-child(3)")?.getBoundingClientRect().width || 0,
       full: el.getBoundingClientRect().width,
     })));

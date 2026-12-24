@@ -4,6 +4,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
@@ -28,7 +29,7 @@ const pickValue = async (page, id) => {
 try {
   for (const width of [360, 1280]) {
     const small = width <= 640;
-    const page = await browser.newPage();
+    const page = settled(await browser.newPage());
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
     await page.$eval("#tabs button[data-f='demographics']", (e) => e.click());

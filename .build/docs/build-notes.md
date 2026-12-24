@@ -69,6 +69,11 @@ arrive with the rest of the page.
 out the few fields the table never reads; `test-poll-history-loading.mjs` fails if it starts reading one.
 "All" keeps this term's polls on the page while the rest arrive. A long list goes into the page month by month
 (`drawTables` in `template-polls.html`), and months far off the screen are not laid out until they near it.
+They go in shut (no layout at all) and are opened a few at a time while nobody is touching the page. A control
+changes in the tap itself and the table is worked out after that has been painted (`respond`), once for a run of
+quick taps; `#list` carries `aria-busy` until it has caught up, which `.build/polls-settled.mjs` waits for in tests.
+Safari's engine styles every row it holds when the body's own attributes change, so empty the list, or shut its
+months, first.
 
 **The past-cycle source rows** (~240KB) are read by the Past cycles tab alone —
 its dots, and its "Source polls" CSV. They were an inert

@@ -5,6 +5,7 @@ import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
 import { demographicCharts } from "./dawn/demographics.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -68,7 +69,7 @@ if (process.env.SKIP_BROWSER_TESTS) {
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
   try {
     for (const width of [360, 390, 402]) {
-      const page = await browser.newPage();
+      const page = settled(await browser.newPage());
       await page.setViewport({ width, height: 860 });
       await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
       for (const facet of ["primary", "demographics"]) {

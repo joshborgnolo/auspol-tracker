@@ -281,6 +281,7 @@ test-poll-search-samples.mjs
 test-lean-poll-cells.mjs
 test-allpolls-history.mjs
 test-poll-history-loading.mjs
+test-poll-taps.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs
 
