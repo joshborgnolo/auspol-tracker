@@ -3507,6 +3507,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.rentLevelHead([{ v: 100.2 }], [{ v: 100 }]), "Rents have risen about as much as wages since the end of 2019");
   eq(E.empPopHead([{ date: "2025-11-30", v: 64 }, { date: "2026-11-30", v: 63.3 }]), "63.3% of people aged 15 and over have a job, down from 64.0% a year earlier");
   eq(E.unempHead([{ date: "2025-11-30", v: 6.2 }, { date: "2026-11-30", v: 6.3 }], "Underemployment"), "Underemployment is 6.3%, about where it was a year earlier");
+  /* the ten-year views of income, wages, GDP per person, and rents */
+  for (const [id, key, lanes] of [["hhdi", "hhdiLevel", "au,oecdHhdi10"], ["gdppc", "gdppcLevel", "au,oecdGdppc10"], ["earn", "wpiRealLevel", "au,awe,oecdWage10Med"], ["rents", "rentLevel", "au,wpi,oecdRent10Med"]]) {
+    const v = EC.livingTen[id], q = M.macro[key].rows, n = q.length - 1;
+    eq(v.lanes.map((l) => l.id).join(), lanes, "economy: " + id + " ten-year lines");
+    eq(v.lanes[0].line.at(-1)[1], Math.round(((q[n].v / q[n - 40].v) ** 0.1 - 1) * 1e4) / 100, "economy: " + id + " ten-year average");
+    ok(v.lanes.every((l) => l.dates[0] >= v.lanes[0].dates[0]), "economy: " + id + ": no ten-year line starts before Australia's");
+    ok(/over the past ten years/.test(v.head) && v.note, "economy: " + id + " ten-year head and note");
+  }
+  eq(E.rentTenHead(2.46, 2.78), "Rents have grown 2.5% a year over the past ten years, and wages 2.8%");
+  eq(E.rentTenHead(-0.3, 2.78), "Rents have fallen 0.3% a year over the past ten years, and wages have grown 2.8% a year");
+  eq(JSON.stringify(E.tenYearChain(Array.from({ length: 11 }, (_, i) => ({ date: 2015 + i + "-06-30", v: 2 })))), JSON.stringify([{ date: "2024-06-30", v: 2 }, { date: "2025-06-30", v: 2 }]), "economy: a chain needs all ten year changes");
   /* Productivity's ten-year view */
   {
     const pt = EC.livingTen.prod, rows = M.macro.prodLevel.rows, n = rows.length - 1;

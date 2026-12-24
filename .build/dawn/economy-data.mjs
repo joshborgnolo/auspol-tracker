@@ -231,6 +231,15 @@ export function tenYearRows(rows) {
   return rows.map((r) => ({ date: r.date, p: by.get((+r.date.slice(0, 4) - 10) + r.date.slice(4)), v: r.v }))
     .filter((r) => r.p > 0).map((r) => ({ date: r.date, v: r2(((r.v / r.p) ** 0.1 - 1) * 100) }));
 }
+/* the same from a series of year changes, for the OECD's own totals: ten of them chained */
+export function tenYearChain(rows) {
+  const by = new Map((rows || []).map((r) => [r.date, r.v]));
+  return [...by.keys()].map((d) => {
+    const ten = Array.from({ length: 10 }, (_, i) => by.get(+d.slice(0, 4) - i + d.slice(4)));
+    return ten.includes(undefined) ? null : { date: d, v: r2((ten.reduce((g, v) => g * (1 + v / 100), 1) ** 0.1 - 1) * 100) };
+  }).filter(Boolean);
+}
+export const rentTenHead = (rent, wage) => tenYearHead("Rents", rent).replace(/^Rents has/, "Rents have") + ", and wages " + (rent >= 0.05 && wage >= 0.05 ? f1(wage) + "%" : tenYears(wage).replace(/^has/, "have").replace(" over the past ten years", ""));
 const tenYears = (v) => (Math.abs(v) < 0.05 ? "has been flat" : "has " + (v > 0 ? "grown " : "fallen ") + f1(Math.abs(v)) + "% a year") + " over the past ten years";
 export const tenYearHead = (the, v) => the + " " + tenYears(v);
 export const sectorTenHead = (mk, nm) => "Market productivity " + tenYears(mk) + "; non-market productivity " + tenYears(nm).replace(" over the past ten years", "");
@@ -1402,6 +1411,30 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       lanes: [au(prodTen, "Australia"),
         ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(since(tenYearRows(X[k] && X[k].rows), prodTen[0].date), { id: k, name, abbr, color })),
         oecd("oecdProd10Med", "OECD median per worker")].filter(Boolean) };
+  }
+  /* the same view of the per-person measures, real wages, and rents: a decade beside the year the
+     tiles are judged on. The OECD totals' lines chain their own year changes; the medians are of each
+     country's own ten years (macro.mjs). */
+  const tenLane = (rows, from, o) => lane(since(rows, from), { color: "var(--mute)", dash: "4 3", abbr: "OECD", ...o });
+  const tenView = (id, chip, the, key, others, note) => {
+    const rows = X[key] && tenYearRows(X[key].rows);
+    if (!rows || !rows.length) return;
+    livingTen[id] = { id, chip, head: tenYearHead(the, rows.at(-1).v), dek: TEN_DEK + ", after inflation", when: quarterWords(rows.at(-1).date), unit: "pct",
+      lanes: [au(rows, id === "earn" ? "Wage Price Index" : "Australia", id === "earn" ? { abbr: "WPI" } : {}), ...others(rows[0].date)].filter(Boolean), note };
+  };
+  tenView("hhdi", "Household income", "Real household income per person", "hhdiLevel", (d) => [tenLane(tenYearChain(X.oecdHhdi.rows), d, { id: "oecdHhdi10", name: "OECD" })],
+    "Household disposable income per person, after prices, worked out from the ABS national accounts. The grey line is the OECD as a whole, from its household dashboard.");
+  tenView("gdppc", "GDP per person", "Real GDP per person", "gdppcLevel", (d) => [tenLane(tenYearChain(X.oecdGdppc.rows), d, { id: "oecdGdppc10", name: "OECD" })],
+    "GDP per person from the ABS national accounts. The grey line is the OECD as a whole, from its household dashboard.");
+  tenView("earn", "Earnings", "The real Wage Price Index", "wpiRealLevel", (d) => [
+    lane(since(tenYearRows(X.aweRealLevel && X.aweRealLevel.rows), d), { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" }),
+    tenLane(X.oecdWage10Med.rows, d, { id: "oecdWage10Med", name: "OECD median wage" })],
+    "ABS Wage Price Index (hourly rates of pay, excluding bonuses) and full-time adult average weekly earnings, both after consumer prices. The grey line is the median OECD country: growth in average annual wages over ten years for each country, then the middle one.");
+  if (rentRows.length) {
+    const wages = tenYearRows(X.wpiNominalLevel.rows), rents = since(tenYearRows(X.rentLevel.rows), wages[0].date);
+    livingTen.rents = { id: "rents", chip: "Rents", head: rentTenHead(rents.at(-1).v, wages.at(-1).v), dek: TEN_DEK + ", before inflation", when: quarterWords(rents.at(-1).date), unit: "pct",
+      lanes: [au(rents, "Rents", { abbr: "Rents" }), lane(wages, { id: "wpi", name: "Wages", abbr: "Wages", color: "var(--bt)" }), tenLane(X.oecdRent10Med.rows, wages[0].date, { id: "oecdRent10Med", name: "OECD median rents" })].filter(Boolean),
+      note: RENT_NOTE + " The grey line is rents in the median OECD country: ten years for each country, then the middle one." };
   }
   /* the sector view of Productivity: whole-economy line (ABS) beside the market and non-market ones */
   const livingSplit = {};

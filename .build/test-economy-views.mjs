@@ -76,6 +76,16 @@ try {
       assert.match(got.head, head); assert.match(got.note, note); assert.doesNotMatch(got.note, /undefined/);
       assert.ok(got.paths > 0 && got.width <= width, `${value} at ${width}`); checks += 4;
     }
+    /* the ten-year view stays on from one measure to the next, and gives way where there is none */
+    for (const id of ["hhdi", "earn", "gdppc", "rents", "prod"]) {
+      await choose("living", id);
+      await page.evaluate(() => { const b = document.querySelector('#living-view [data-v="ten"]'); if (b.getAttribute("aria-checked") !== "true") b.click(); });
+      const ten = await page.evaluate(() => ({ head: document.querySelector("#living-h").textContent, note: document.querySelector("#living-src").textContent, wide: [...document.querySelectorAll("#living .seg:not([hidden])")].some((e) => e.getBoundingClientRect().right > innerWidth), paths: document.querySelectorAll("#living-svg path").length }));
+      assert.match(ten.head, /over the past ten years/, `${id} at ${width}`);
+      assert.match(ten.note, /grey line/); assert.ok(!ten.wide && ten.paths > 0, `${id} ten-year view at ${width}`); checks += 3;
+    }
+    await choose("living", "gini");
+    assert.equal(await page.$eval('#living-view [data-v="ten"]', (b) => b.getAttribute("aria-checked")), "false"); checks++;
     await choose("living", "earnNominal", () => document.querySelector("#living-h").textContent.includes("nominal Wage Price Index"));
     const nominal = await page.evaluate(() => ({ head: document.querySelector("#living-h").textContent, note: document.querySelector("#living-src").textContent, width: document.documentElement.scrollWidth }));
     assert.match(nominal.head, /nominal Wage Price Index/);

@@ -1618,6 +1618,8 @@ export function validateMacro() {
   Object.assign(STALE, { underemp: 75, empPop: 75, rent: 210, rentLevel: 210 });
   Object.assign(BAND, { oecdHhdi: [-15, 15], oecdEmpMed: [40, 75], oecdRentMed: [-5, 20], oecdRentWageMed: [-10, 25], oecdRentGapMed: [-20, 20], ausCci: [85, 110], oecdCci: [85, 110], ausBci: [85, 110], oecdBci: [85, 110] });
   Object.assign(STALE, { oecdHhdi: 300, oecdEmpMed: 210, oecdRentMed: 400, oecdRentWageMed: 400, oecdRentGapMed: 400, ausCci: 200, oecdCci: 110, ausBci: 200, oecdBci: 110 });
+  Object.assign(BAND, { oecdWage10Med: [-5, 8], oecdRent10Med: [-5, 15] });
+  Object.assign(STALE, { oecdWage10Med: 450, oecdRent10Med: 400 });
   Object.assign(BAND, { employmentGrowth: [-15, 20], realGdpFy: [-30, 40], nominalGdpFy: [-30, 40], wpiNominal: [-10, 20], wpiNominalLevel: [1, 1000] });
   Object.assign(STALE, { employmentGrowth: 180, realGdpFy: 500, nominalGdpFy: 500, wpiNominal: 210, wpiNominalLevel: 210 });
   const days = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;

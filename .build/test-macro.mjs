@@ -724,6 +724,7 @@ assert.equal(st.rows.underemp + st.rows.empPop, 584 * 2);
 assert.equal(st.rows.rentLevel - st.rows.rent, 4, "a rents rise needs its year-ago quarter");
 assert.equal(st.booksPending, null);
 assert.equal(st.extraPending, null);
+assert.equal(st.rows.oecdWage10Med, 26, "2000→2025: ten year changes from 1990's levels");
 assert.equal(st.rows.oecdRentGapMed, 101, "both rents flows are read: neither alone has 25 countries");
 assert.equal(st.rows.employmentGrowth, 190, "y/y growth after complete three-month quarterly means");
 assert.equal(st.newest.employmentGrowth, "2026-09-30");
@@ -768,6 +769,7 @@ assert.deepEqual(doc.youthUnemp.rows[0], { date: "1978-02-28", v: 12.3 });
 assert.deepEqual(doc.youthUnemp.rows.at(-1), { date: "2026-09-30", v: 12.3 });
 assert.deepEqual(doc.underemp.rows.at(-1), { date: "2026-09-30", v: 6.3 }, "underemployment at the printed 1dp");
 assert.equal(doc.empPop.rows[0].v, 63.3);
+assert.deepEqual([doc.oecdWage10Med, doc.oecdRent10Med].map((l) => l.rows.at(-1).v), [3.4, 3], "steady growth averages to itself");
 assert.deepEqual([doc.oecdHhdi, doc.oecdEmpMed, doc.oecdRentMed, doc.oecdRentWageMed, doc.oecdRentGapMed, doc.ausCci, doc.oecdBci].map((l) => l.rows.at(-1).v), [2, 62.5, 3, 4.1, -1.02, 99.12, 100]);
 assert.equal(doc.rent.rows.at(-1).v, 4.1, "1.01^4");
 assert.deepEqual(doc.employmentGrowth.rows[0], { date: "1979-06-30", v: 0 });
@@ -951,7 +953,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "underemp", "empPop", "rent", "rentLevel", "oecdHhdi", "oecdEmpMed", "oecdRentMed", "oecdRentWageMed", "oecdRentGapMed", "ausCci", "oecdCci", "ausBci", "oecdBci", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdProd10Med", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "underemp", "empPop", "rent", "rentLevel", "oecdHhdi", "oecdEmpMed", "oecdRentMed", "oecdWage10Med", "oecdRent10Med", "oecdRentWageMed", "oecdRentGapMed", "ausCci", "oecdCci", "ausBci", "oecdBci", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdProd10Med", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
