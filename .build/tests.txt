@@ -240,6 +240,7 @@ test-map-draw.mjs
 test-map-chart.mjs
 test-map-areas.mjs
 test-chamber-house.mjs
+test-chamber-rooms.mjs
 test-map-marital.mjs
 test-map-phone-menus.mjs
 test-map-geo.mjs

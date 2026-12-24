@@ -7,7 +7,7 @@ const R = room(), cx = 36, cy = 22;
 export default Object.assign(R, {
   id: 'wa-la', title: 'Legislative Assembly', where: 'Western Australia', seats: 59, view: [-216, -290, 432, 540],
   colours: { carpet: '#2d5c88', carpet2: '#8fb0b4', border: '#d8c14a', border2: '#a8304a', timber: '#5a2412', wood2: '#b2662a', ledgein: '#c07a35', trim: '#b2662a', nosing: '#e3cf3e', hide: '#5f8285', hide2: '#4a6c70', hidearm: '#3f5c60', crease: '#90b0b0', inlay: '#6f8c8a', tabletop: '#6f8c8a', wall: '#8a4a22', wall2: '#5f8f7a', door: '#4a2010' },
-  sure: 'mixed', chair: 'Speaker', note: 'The one blue lower house. Two-seat pews with a console between, read off two photographs taken from the gallery; four black swans are woven into the carpet.',
+  sure: 'mixed', chair: 'Speaker', note: 'Blue, where every other state’s lower house is green. Two-seat pews with a console between, read off two photographs taken from the gallery; four black swans are woven into the carpet.',
 });
 R.put('floor', path('wall', 'M-206 -250A28 28 0 0 1 -178 -278H178A28 28 0 0 1 206 -250V236H-206Z'), path('carpet', 'M-198 -248A22 22 0 0 1 -176 -270H176A22 22 0 0 1 198 -248V228H-198Z'));
 for (let y = -220; y < 200; y += 38) for (const s of [-1, 1]) R.put('floor', rect('wall2', s > 0 ? 200 : -205, y, 5, 24, 1));

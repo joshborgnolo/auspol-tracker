@@ -33,6 +33,7 @@ Never edit a page the build writes: the next build replaces it.
 | `.build/poll-articles/` | The newspaper scans and article PDFs behind the old polls, a folder a pollster. Not published, except the few in its `public.txt` that readers can open nowhere else |
 | `.build/*-src/` | Saved copies of what the extractors read |
 | `.build/analysis/` | Research behind the models |
+| `.build/chambers/` | Top-down drawings of the fifteen parliament chambers, not on the site: [house.md](.build/chambers/house.md), [rooms.md](.build/chambers/rooms.md) |
 | `.build/test-*.mjs`, `.build/tests.txt` | The tests, and the list `npm test` runs. A new test must be added to the list, under its area |
 | `data/` | Every dataset (below) and the evidence for old polls (`historical-polls/`, `early-gallup/`, the PDFs) |
 | `archives/`, `provenance/` | Past Newspoll, AC Nielsen, Morgan, Galaxy, AE Forecasts and Trove records: [archives.md](.build/docs/archives.md) |

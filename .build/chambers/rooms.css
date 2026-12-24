@@ -21,7 +21,7 @@
 .rm .shade[style]{stroke:rgb(14 12 10/.35)}
 .rm .rod{fill:none;stroke:#171312;stroke-width:2}.rm .rodgold{fill:none;stroke:#e2b13c;stroke-width:2.4}.rm .rodshade{fill:none;stroke:rgb(14 12 10/.35);stroke-width:2.2}
 .rm .swan{fill:#15181a}.rm .beak{fill:#c23a2c}.rm .gold{fill:#d9ab3f}.rm .silver{fill:#c9cdd0}.rm .blue{fill:#24407e}.rm .gild{fill:none;stroke:#d9ab3f;stroke-width:1.6}
-.rm .lab path{stroke:var(--labline,#fff);stroke-width:1.2;fill:none}.rm .lab circle{fill:var(--labline,#fff)}.rm .lab text{font:600 13px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgb(10 12 12/.82);stroke-width:4px;stroke-linejoin:round}
+.rm .lab path{stroke:var(--labline,#fff);stroke-width:1.2;fill:none}.rm .lab circle{fill:var(--labline,#fff)}.rm .lab text{font:600 calc(13px*var(--ls,1)) system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgb(10 12 12/.82);stroke-width:calc(4px*var(--ls,1));stroke-linejoin:round}
 .rm .rackin{fill:#2a120b}.rm .rackbar{fill:none;stroke:var(--wood2);stroke-width:1}.rm .rope{fill:none;stroke:var(--rope,#d9a94e);stroke-width:1.8}
 .rm .mot1{fill:var(--mot1)}.rm .mot2{fill:var(--mot2,var(--mot1))}.rm .motl{fill:none;stroke:var(--mot1);stroke-width:1.1;stroke-linecap:round}
 .rm .ledge{fill:none;stroke:var(--timber)}.rm .ledgeshade{fill:none;stroke:rgb(14 12 10/.3)}.rm .ledgein{fill:none;stroke:var(--ledgein,var(--wood2))}
@@ -29,3 +29,4 @@
 .rm .swanneck{fill:none;stroke:#15181a;stroke-width:2.6;stroke-linecap:round}.rm .feather{fill:none;stroke:#5c6468;stroke-width:.8}
 .rm .floral{fill:none;stroke:var(--border);stroke-width:4}.rm .floral2{fill:none;stroke:var(--border2);stroke-width:2.4;stroke-dasharray:2.4 3.4;stroke-linecap:round}
 .rm .armsbg{fill:#8b1c26}.rm .shieldred{fill:#b3202c}
+.rm .galred{fill:#cf3b31}.rm .galback{fill:#a92c26}
