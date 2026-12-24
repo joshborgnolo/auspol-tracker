@@ -33002,7 +33002,25 @@
         "onp": 3,
         "oth": 11,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "published": "1999-12-07",
+        "url": "https://auspoltracker.com/data/Polls_SMH_1999-12-07_page-9.pdf",
+        "releaseUrl": "https://www.newspapers.com/image/119734030/",
+        "dateStart": "1999-12-02",
+        "sample": 2066,
+        "sourceNote": "Voters support Timor tax, but boomers flinch, The Sydney Morning Herald, 1999-12-07; a contemporary Nielsen poll table retained as a Newspapers.com image scan.",
+        "sources": [
+          {
+            "label": "Newspapers.com page",
+            "url": "https://www.newspapers.com/image/119734030/",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/Polls_SMH_1999-12-07_page-9.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1999-12-05",
@@ -33115,7 +33133,25 @@
         "onp": 2,
         "oth": 12,
         "tpp_lnp": 45,
-        "tpp_alp": 55
+        "tpp_alp": 55,
+        "published": "2000-02-15",
+        "url": "https://auspoltracker.com/data/Polls_SMH_2000-02-15_page-2.pdf",
+        "releaseUrl": "https://www.newspapers.com/image/829157059/",
+        "dateStart": "2000-02-11",
+        "sample": 2061,
+        "sourceNote": "Political blindspots leave Howard bruised, The Sydney Morning Herald, 2000-02-15; a contemporary Nielsen poll table retained as a Newspapers.com image scan.",
+        "sources": [
+          {
+            "label": "Newspapers.com page",
+            "url": "https://www.newspapers.com/image/829157059/",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/Polls_SMH_2000-02-15_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2000-02-13",
@@ -44953,7 +44989,23 @@
         "oth": 9,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.pollbludger.net/2011/02/13/nielsen-54-46-to-coalition/"
+        "url": "https://www.pollbludger.net/2011/02/13/nielsen-54-46-to-coalition/",
+        "published": "2011-02-14",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
+        "dateStart": "2011-02-10",
+        "sourceNote": "Coalition surges to decisive lead - Labor's vote and PM's popularity sliding: poll, Age, The (Melbourne, Australia), 2011-02-14; a contemporary Nielsen report retained as a NewsBank full-text document.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2011-02-13",
@@ -46991,7 +47043,22 @@
         "oth": 12,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": "https://www.pollbludger.net/2012/05/11/morgan-phone-poll-budget-poll-face-to-face-poll/"
+        "url": "https://www.pollbludger.net/2012/05/11/morgan-phone-poll-budget-poll-face-to-face-poll/",
+        "published": "2012-05-12",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+        "sourceNote": "PM's cash splash leaves voters cold, Sydney Morning Herald, The (Australia), 2012-05-12; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-05-13",
@@ -47466,7 +47533,24 @@
         "oth": 13,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.pollbludger.net/2012/08/26/nielsen-54-46-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2012/08/26/nielsen-54-46-to-coalition-3/",
+        "published": "2012-08-27",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0",
+        "dateStart": "2012-08-23",
+        "sample": 1400,
+        "sourceNote": "Poll gives Labor glimmer of hope, Sydney Morning Herald, The (Australia), 2012-08-27; a contemporary Nielsen report retained as a NewsBank full-text document.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-08-26",
@@ -47683,7 +47767,23 @@
         "oth": 12,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2012/10/21/nielsen-52-48-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2012/10/21/nielsen-52-48-to-coalition-2/",
+        "published": "2012-10-22",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+        "sample": 1400,
+        "sourceNote": "Gillard puts Abbott to shame, Sydney Morning Herald, The (Australia), 2012-10-22; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-10-21",
@@ -47812,7 +47912,23 @@
         "oth": 10,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2012/11/18/nielsen-53-47-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2012/11/18/nielsen-53-47-to-coalition-3/",
+        "published": "2012-11-19",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+        "sample": 1400,
+        "sourceNote": "Record of 95% support for PM's royal commission, Sydney Morning Herald, The (Australia), 2012-11-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-11-18",
@@ -48468,7 +48584,22 @@
         "oth": 11,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2013/04/14/nielsen-57-43-galaxy-54-46/"
+        "url": "https://www.pollbludger.net/2013/04/14/nielsen-57-43-galaxy-54-46/",
+        "published": "2013-04-15",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0",
+        "sourceNote": "Labor's poll blow - LOWEST VOTE SINCE JUNE 2012 - ABBOTT EXTENDS LEAD - RUDD STILL PREFERRED, Age, The (Melbourne, Australia), 2013-04-15; a contemporary Nielsen report retained as a NewsBank full-text document.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2013-04-14",
@@ -50127,7 +50258,23 @@
         "oth": 11,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2014/02/16/nielsen-52-48-to-coalition-5/"
+        "url": "https://www.pollbludger.net/2014/02/16/nielsen-52-48-to-coalition-5/",
+        "published": "2014-02-17",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328",
+        "sample": 1400,
+        "sourceNote": "Voters return to Abbott - Fairfax exclusive - Shorten poll dive - Coalition regains Nielsen lead - Support for building inquiry, Australian Financial Review, The (Australia), 2014-02-17; a contemporary Nielsen report retained as a NewsBank full-text document.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+            "publisher": "Australian Financial Review, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328",
+            "publisher": "Australian Financial Review, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2014-02-17",

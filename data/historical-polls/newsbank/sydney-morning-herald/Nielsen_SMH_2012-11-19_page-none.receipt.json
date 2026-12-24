@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/142A3D9C5838C288",
+  "title": "Record of 95% support for PM's royal commission",
+  "published": "November 19, 2012",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": null,
+  "section": null,
+  "edition": null,
+  "author": null,
+  "words": 641,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+  "provenance": "Retained NewsBank original PDF where offered; otherwise a clearly labelled full-text Chrome PDF capture of the original document. Publication metadata, party shares and sample are verified from the article, never inferred from the wave date.",
+  "nativePdfError": null,
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+  "pdfSha256": "91314be0875202677db9d967e6453d72df509ec09afd399aa9ee25e644f5f63e",
+  "bodyTextFile": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.txt",
+  "bodyTextSha256": "071a1c1682b5bc8c40a9104954290a7f903bf60917f83e39715b9a55bffccb4a",
+  "captureSha256": "91314be0875202677db9d967e6453d72df509ec09afd399aa9ee25e644f5f63e"
+}

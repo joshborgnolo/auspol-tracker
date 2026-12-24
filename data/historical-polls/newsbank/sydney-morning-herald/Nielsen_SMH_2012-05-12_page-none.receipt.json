@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13EB5550E17F5140",
+  "title": "PM's cash splash leaves voters cold",
+  "published": "May 12, 2012",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": null,
+  "section": null,
+  "edition": null,
+  "author": null,
+  "words": 656,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+  "provenance": "Retained NewsBank original PDF where offered; otherwise a clearly labelled full-text Chrome PDF capture of the original document. Publication metadata, party shares and sample are verified from the article, never inferred from the wave date.",
+  "nativePdfError": null,
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+  "pdfSha256": "5de31d3c0edb9d1f4c1ec8f91f652eaac1be5a52abc9a30525c2fcf6c23e9285",
+  "bodyTextFile": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.txt",
+  "bodyTextSha256": "499c7f29a99fbcee7be79107b7264a3d264597a0ea0f3d5ca21c45261dadf4a3",
+  "captureSha256": "5de31d3c0edb9d1f4c1ec8f91f652eaac1be5a52abc9a30525c2fcf6c23e9285"
+}

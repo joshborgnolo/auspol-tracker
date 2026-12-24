@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/142101F426E30848",
+  "title": "Gillard puts Abbott to shame",
+  "published": "October 22, 2012",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": null,
+  "section": null,
+  "edition": null,
+  "author": null,
+  "words": 697,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+  "provenance": "Retained NewsBank original PDF where offered; otherwise a clearly labelled full-text Chrome PDF capture of the original document. Publication metadata, party shares and sample are verified from the article, never inferred from the wave date.",
+  "nativePdfError": null,
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+  "pdfSha256": "d68373441c54294d0f7ae5fbbe42862241310adbaa3ed275404b7954eb6a91f6",
+  "bodyTextFile": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.txt",
+  "bodyTextSha256": "37320d91418b8ef08855c4e0aa2d30fae9886aecbac89d21468c995b8a8eabb1",
+  "captureSha256": "d68373441c54294d0f7ae5fbbe42862241310adbaa3ed275404b7954eb6a91f6"
+}

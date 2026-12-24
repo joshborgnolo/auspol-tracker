@@ -1,0 +1,157 @@
+{
+  "candidates": [
+    {
+      "cycle": "2013",
+      "date": "2011-02-12",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/1355FF55070B67E0",
+        "title": "Coalition surges to decisive lead - Labor's vote and PM's popularity sliding: poll",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-text-rendition",
+        "receipt": "data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-05-10",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/13EB5550E17F5140",
+        "title": "PM's cash splash leaves voters cold",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-08-25",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/140E8DC95745DAF0",
+        "title": "Poll gives Labor glimmer of hope",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-text-rendition",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-04-13",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/145AAE139E7DD8E0",
+        "title": "Labor's poll blow - LOWEST VOTE SINCE JUNE 2012 - ABBOTT EXTENDS LEAD - RUDD STILL PREFERRED",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-text-rendition",
+        "receipt": "data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2016",
+      "date": "2014-02-15",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/18BC995C13229328",
+        "title": "Voters return to Abbott - Fairfax exclusive - Shorten poll dive - Coalition regains Nielsen lead - Support for building inquiry",
+        "publisher": "Australian Financial Review, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-text-rendition",
+        "receipt": "data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-10-20",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/142101F426E30848",
+        "title": "Gillard puts Abbott to shame",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-11-17",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/142A3D9C5838C288",
+        "title": "Record of 95% support for PM's royal commission",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "1999-12-05",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "newspapers/119734030",
+        "title": "Voters support Timor tax, but boomers flinch",
+        "publisher": "The Sydney Morning Herald",
+        "provider": "newspapers.com",
+        "kind": "newspapers-image-scan",
+        "receipt": ".build/historical-poll-src/nielsen-print/1999-12-05-table.json",
+        "pdf": "data/Polls_SMH_1999-12-07_page-9.pdf",
+        "sourceUrl": "https://www.newspapers.com/image/119734030/",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-02-13",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "newspapers/829157059",
+        "title": "Political blindspots leave Howard bruised",
+        "publisher": "The Sydney Morning Herald",
+        "provider": "newspapers.com",
+        "kind": "newspapers-image-scan",
+        "receipt": ".build/historical-poll-src/nielsen-print/2000-02-13-table.json",
+        "pdf": "data/Polls_SMH_2000-02-15_page-2.pdf",
+        "sourceUrl": "https://www.newspapers.com/image/829157059/",
+        "newsBankUrl": null,
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    }
+  ]
+}

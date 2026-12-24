@@ -256,8 +256,44 @@
     {
       "house": "ACNielsen",
       "end": "1999-12-05",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_1999-12-07_page-9.pdf"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-12-05",
+      "field": "published",
+      "value": "1999-12-07"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-12-05",
+      "field": "sample",
+      "value": 2066
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-12-05",
       "field": "start",
       "value": "1999-12-02"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-02-13",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/Polls_SMH_2000-02-15_page-2.pdf"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-02-13",
+      "field": "published",
+      "value": "2000-02-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-02-13",
+      "field": "sample",
+      "value": 2061
     },
     {
       "house": "ACNielsen",
@@ -27051,9 +27087,111 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-02-12",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-02-12",
+      "field": "published",
+      "value": "2011-02-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-02-12",
+      "field": "start",
+      "value": "2011-02-10"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-05-10",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-05-10",
+      "field": "published",
+      "value": "2012-05-12"
+    },
+    {
+      "house": "Nielsen",
       "end": "2012-08-25",
       "field": "client",
       "value": "Sydney Morning Herald / Fairfax"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-08-25",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-08-25",
+      "field": "published",
+      "value": "2012-08-27"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-08-25",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-08-25",
+      "field": "start",
+      "value": "2012-08-23"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-10-20",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-10-20",
+      "field": "published",
+      "value": "2012-10-22"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-10-20",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-11-17",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-11-17",
+      "field": "published",
+      "value": "2012-11-19"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-11-17",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-04-13",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2013-04-13",
+      "field": "published",
+      "value": "2013-04-15"
     },
     {
       "house": "Nielsen",
@@ -27066,6 +27204,24 @@
       "end": "2014-02-15",
       "field": "client",
       "value": "Australian Financial Review / Fairfax"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-02-15",
+      "field": "method_url",
+      "value": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-02-15",
+      "field": "published",
+      "value": "2014-02-17"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-02-15",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",

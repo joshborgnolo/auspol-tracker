@@ -188,9 +188,11 @@ const CYC_REPORT_LINKS = (() => {
         for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || []) {
           const retainer = p.source?.receipt && JSON.parse(fs.readFileSync(path.join(ROOT, p.source.receipt), "utf8"));
           const sourceId = `historical:${p.cycle}:${p.date}:${p.firm === "Spectrum Research" ? "Spectrum" : p.firm}`;
-          add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, retainer ? `https://auspoltracker.com/${retainer.pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
-          const newsbank = p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
-          if (newsbank) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, newsbank, "NewsBank record", p.source?.publisher);
+          const pdf = p.source?.pdf || retainer?.pdf;
+          add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, pdf ? `https://auspoltracker.com/${pdf}` : p.source?.url, p.source?.pdfLabel || p.source?.title || "Self-hosted article PDF", p.source?.publisher);
+          const recordUrl = p.source?.sourceUrl || p.source?.newsBankUrl || retainer?.newsBankUrl || retainer?.documentUrl;
+          const recordLabel = p.source?.provider === "newspapers.com" ? "Newspapers.com page" : "NewsBank record";
+          if (recordUrl) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, recordUrl, recordLabel, p.source?.publisher);
           const proquest = p.source?.proquestUrl || retainer?.proquestUrl;
           if (proquest) add(cycleForSourceId(sourceId, p.cycle), p.firm, p.date, proquest, "ProQuest record", p.source?.publisher);
         }

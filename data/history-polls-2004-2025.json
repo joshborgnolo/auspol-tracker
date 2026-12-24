@@ -8926,7 +8926,23 @@
       "alp": 32,
       "lnp": 46,
       "grn": 12,
-      "oth": 9
+      "oth": 9,
+      "published": "2011-02-14",
+      "sourceNote": "Coalition surges to decisive lead - Labor's vote and PM's popularity sliding: poll, Age, The (Melbourne, Australia), 2011-02-14; a contemporary Nielsen report retained as a NewsBank full-text document.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+          "publisher": "Age, The (Melbourne, Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0"
     },
     {
       "house": "Essential",
@@ -11150,7 +11166,23 @@
       "alp": 28,
       "lnp": 49,
       "grn": 12,
-      "oth": 12
+      "oth": 12,
+      "published": "2012-05-12",
+      "sourceNote": "PM's cash splash leaves voters cold, Sydney Morning Herald, The (Australia), 2012-05-12; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-05-12_page-none.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13EB5550E17F5140"
     },
     {
       "house": "Roy Morgan",
@@ -11683,7 +11715,23 @@
       "alp": 32,
       "lnp": 45,
       "grn": 11,
-      "oth": 13
+      "oth": 13,
+      "published": "2012-08-27",
+      "sourceNote": "Poll gives Labor glimmer of hope, Sydney Morning Herald, The (Australia), 2012-08-27; a contemporary Nielsen report retained as a NewsBank full-text document.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F140E8DC95745DAF0"
     },
     {
       "house": "Essential",
@@ -11929,7 +11977,23 @@
       "alp": 34,
       "lnp": 43,
       "grn": 11,
-      "oth": 12
+      "oth": 12,
+      "published": "2012-10-22",
+      "sourceNote": "Gillard puts Abbott to shame, Sydney Morning Herald, The (Australia), 2012-10-22; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-10-22_page-none.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142101F426E30848"
     },
     {
       "house": "Essential",
@@ -12065,7 +12129,23 @@
       "alp": 34,
       "lnp": 45,
       "grn": 12,
-      "oth": 10
+      "oth": 10,
+      "published": "2012-11-19",
+      "sourceNote": "Record of 95% support for PM's royal commission, Sydney Morning Herald, The (Australia), 2012-11-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-11-19_page-none.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F142A3D9C5838C288"
     },
     {
       "house": "Essential",
@@ -12769,7 +12849,22 @@
       "alp": 29,
       "lnp": 49,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Labor's poll blow - LOWEST VOTE SINCE JUNE 2012 - ABBOTT EXTENDS LEAD - RUDD STILL PREFERRED, Age, The (Melbourne, Australia), 2013-04-15; a contemporary Nielsen report retained as a NewsBank full-text document.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+          "publisher": "Age, The (Melbourne, Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F145AAE139E7DD8E0"
     },
     {
       "house": "Essential",
@@ -14561,7 +14656,22 @@
       "alp": 33,
       "lnp": 44,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Voters return to Abbott - Fairfax exclusive - Shorten poll dive - Coalition regains Nielsen lead - Support for building inquiry, Australian Financial Review, The (Australia), 2014-02-17; a contemporary Nielsen report retained as a NewsBank full-text document.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+          "publisher": "Australian Financial Review, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328",
+          "publisher": "Australian Financial Review, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC995C13229328"
     },
     {
       "house": "Essential",
