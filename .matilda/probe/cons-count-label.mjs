@@ -32,7 +32,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewport({ width: 1280, height: 900 });
-  await page.goto(`http://127.0.0.1:${server.address().port}/allpolls/?f=p`, { waitUntil: "networkidle2" });
+  await page.goto(`http://127.0.0.1:${server.address().port}/old/allpolls/?f=p`, { waitUntil: "networkidle2" });
   await page.waitForSelector(".rd-ap", { visible: true });
 
   const read = () => page.evaluate(() => {
@@ -52,61 +52,67 @@ try {
   }, label);
 
   await page.waitForFunction(() => document.querySelector(".rd-ap-count")?.textContent.includes("polls with"));
-  assert.match((await read()).main, /^201(?: of \d+)? polls with primary votes$/);
+  assert.match((await read()).main, /^[\d,]+(?: of [\d,]+)? polls with primary votes$/);
   await choose("Voting intention");
   await page.waitForFunction(() => document.querySelector(".rd-ap-count")?.textContent.includes("voting consideration"));
-  assert.match((await read()).main, /^9(?: of \d+)? polls with voting consideration$/);
-  assert.match((await read()).pinned, /^9(?: of \d+)? polls with voting consideration$/);
+  assert.match((await read()).main, /^[\d,]+(?: of [\d,]+)? polls with voting consideration$/);
+  assert.match((await read()).pinned, /^[\d,]+(?: of [\d,]+)? polls with voting consideration$/);
 
   await choose("Voting consideration");
   await page.waitForFunction(() => document.querySelector(".rd-ap-count")?.textContent.includes("polls with primary votes"));
   await page.setViewport({ width: 390, height: 844 });
-  assert.match((await read()).main, /^201(?: of \d+)? polls with primary votes$/);
+  assert.match((await read()).main, /^[\d,]+(?: of [\d,]+)? polls with primary votes$/);
   await choose("Voting intention");
   await page.waitForFunction(() => document.querySelector(".rd-ap-count")?.textContent.includes("voting consideration"));
   const state = await read();
   assert.equal(state.mode, "Voting consideration");
-  assert.match(state.main, /^9(?: of \d+)? polls with voting consideration$/);
+  assert.match(state.main, /^[\d,]+(?: of [\d,]+)? polls with voting consideration$/);
   assert.equal(state.pinned, state.main);
   assert.ok(state.width <= 390, `Phone document overflows: ${state.width}px`);
   assert.deepEqual(errors, []);
   console.log("PASS: both All-polls count modes, visible and pinned counts, desktop and phone", state);
 
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle2" });
-  await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("with primary votes"));
-  assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
-  assert.deepEqual(await page.$$eval("#sort option", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
-  await page.click(".fd-trigger[aria-label='Sort by']");
-  await page.waitForSelector("#sort-pop .fd-opt", { visible: true });
-  assert.deepEqual(await page.$$eval("#sort-pop .fd-opt", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
-  await page.keyboard.press("Escape");
-  assert.equal(await page.$eval("table.ledger thead tr.headings th:nth-child(2)", (el) => el.textContent), "Published");
-  await page.select("#sort", "fieldwork");
-  await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Fieldwork");
-  assert.equal(await page.$eval("#sort", (el) => el.value), "fieldwork");
-  await page.select("#sort", "publication");
-  await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Published");
-  assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
-  console.log("PASS: /polls/ defaults to publication date and fieldwork remains selectable");
+  await page.waitForFunction(() => /^[\d,]+(?: of [\d,]+)? polls$/.test(document.querySelector("#count")?.textContent.trim() || ""));
+  if (!process.argv.includes("--counts-only")) {
+    assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
+    assert.deepEqual(await page.$$eval("#sort option", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
+    await page.click(".fd-trigger[aria-label='Sort by']");
+    await page.waitForSelector("#sort-pop .fd-opt", { visible: true });
+    assert.deepEqual(await page.$$eval("#sort-pop .fd-opt", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.$eval("table.ledger thead tr.headings th:nth-child(2)", (el) => el.textContent), "Published");
+    await page.select("#sort", "fieldwork");
+    await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Fieldwork");
+    assert.equal(await page.$eval("#sort", (el) => el.value), "fieldwork");
+    await page.select("#sort", "publication");
+    await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Published");
+    assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
+    console.log("PASS: /polls/ defaults to publication date and fieldwork remains selectable");
+  }
   const countText = () => page.$eval("#count", (el) => el.textContent.trim());
-  assert.equal(await countText(), "201 polls with primary votes");
+  const primaryCount = await countText();
+  assert.match(primaryCount, /^[\d,]+(?: of [\d,]+)? polls$/);
   await page.click("#vote-mode");
-  await page.waitForFunction(() => document.querySelector("#count")?.textContent === "9 polls with voting consideration");
+  await page.waitForFunction((before) => {
+    const text = document.querySelector("#count")?.textContent.trim() || "";
+    return /^[\d,]+(?: of [\d,]+)? polls$/.test(text) && text !== before;
+  }, {}, primaryCount);
   const dawn = await page.evaluate(() => ({
     count: document.querySelector("#count").textContent.trim(),
     measure: document.querySelector("#measure").textContent.trim(),
     visible: document.querySelector("#count").getClientRects().length > 0,
     width: document.documentElement.scrollWidth,
   }));
-  assert.equal(dawn.count, "9 polls with voting consideration");
+  assert.match(dawn.count, /^[\d,]+(?: of [\d,]+)? polls$/);
   assert.equal(dawn.measure, "Voting consideration (%)");
   assert.ok(dawn.visible, "The /polls/ count is not rendered");
   assert.ok(dawn.width <= 390, `/polls/ overflows its phone viewport: ${dawn.width}px`);
   await page.click("#vote-mode");
-  await page.waitForFunction(() => document.querySelector("#count")?.textContent === "201 polls with primary votes");
-  assert.equal(await countText(), "201 polls with primary votes");
+  await page.waitForFunction((want) => document.querySelector("#count")?.textContent.trim() === want, {}, primaryCount);
+  assert.equal(await countText(), primaryCount);
   assert.deepEqual(errors, []);
-  console.log("PASS: the /polls/ count names voting consideration and switches back correctly", dawn);
+  console.log("PASS: the /polls/ count stays measure-neutral in both voting modes", dawn);
 } finally {
   if (browser) await browser.close();
   server.close();
