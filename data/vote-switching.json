@@ -2184,6 +2184,81 @@
     "onp": 26,
     "oth": 12
    }
+  },
+  {
+   "pollster": "YouGov",
+   "date": "2026-12-15",
+   "dateStart": "2026-12-07",
+   "sample": 1504,
+   "article": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e",
+   "onp": 27,
+   "source": "https://e.infogram.com/_/UBmpmEumvS21zWNwyaUu",
+   "read": "published table",
+   "rows": {
+    "alp": {
+     "alp": 59,
+     "lnp": 13,
+     "onp": 13,
+     "grn": 10,
+     "community-strong-australia": 1,
+     "ind": 1,
+     "oth": 3
+    },
+    "lnp": {
+     "alp": 3,
+     "lnp": 57,
+     "onp": 34,
+     "grn": 2,
+     "community-strong-australia": 0,
+     "ind": 1,
+     "oth": 2
+    },
+    "grn": {
+     "alp": 4,
+     "lnp": 3,
+     "onp": 4,
+     "grn": 82,
+     "community-strong-australia": 3,
+     "ind": 2,
+     "oth": 2
+    },
+    "onp": {
+     "alp": 1,
+     "lnp": 4,
+     "onp": 92,
+     "grn": 0,
+     "community-strong-australia": 0,
+     "ind": 0,
+     "oth": 3
+    },
+    "ind": {
+     "alp": 13,
+     "lnp": 10,
+     "onp": 24,
+     "grn": 15,
+     "community-strong-australia": 6,
+     "ind": 33,
+     "oth": 0
+    },
+    "oth": {
+     "alp": 2,
+     "lnp": 5,
+     "onp": 36,
+     "grn": 3,
+     "community-strong-australia": 2,
+     "ind": 1,
+     "oth": 51
+    }
+   },
+   "total": {
+    "alp": 23,
+    "lnp": 24,
+    "onp": 27,
+    "grn": 16,
+    "community-strong-australia": 1,
+    "ind": 3,
+    "oth": 6
+   }
   }
  ],
  "skipped": [
