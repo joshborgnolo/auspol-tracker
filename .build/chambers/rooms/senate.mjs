@@ -41,4 +41,4 @@ R.put('desks', rect('screenpc', -9, -103, 18, 2.4, .6));
 R.put('floor', rect('step', -44, -386, 88, 68), rect('carpet2', -40, -386, 80, 64));
 R.seat('chair', 'throne', 0, -369, 0, 20, 20, 'chair'); R.put('chair', rect('timber', -46, -386, 92, 4));
 R.put('desks', rect('shade', -18, -351, 38, 23), rect('timber', -18.7, -352, 37.4, 21.5, 1), rect('inlay', -15.7, -349, 31.4, 13, .8), rect('wood2', -18.7, -333, 37.4, 2.5));
-R.label('President', 0, -369, 0, -391).label('Clerks', 31, -296, 62, -318, 'start').label('Hansard', 0, -96, 0, -48);
+R.label('President', 0, -369, 62, -372, 'start').label('Clerks', 31, -296, 62, -318, 'start').label('Hansard', 0, -96, 0, -48);
