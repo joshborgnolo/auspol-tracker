@@ -71,6 +71,9 @@ export const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (second series)", "Ro
    the same telephone series; and the 2001 and 2004 second-series rows were copies of telephone waves
    with an unverified Coalition column and are held out (data/morgan-f2f-quarantine.json). The leans and term lines still never read them. */
 const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (second series)"]);
+/* an average of tenths can land on a tie (55.15 less 53.2 is 1.95, held as 1.9499999…): it rounds away from zero, as the
+   Polls vs results page rounds it, so the two never print different misses */
+const tenth = (v) => (v == null ? null : Math.sign(v) * Math.round(+(Math.abs(v) * 10).toFixed(6)) / 10 + 0);
 /* One value per house per election: both Roy Morgan series are one house, so the election's mean takes
    the average of the two as Morgan's single reading. Each series keeps its own row and ranking line. */
 const accGroup = (f) => (/^Roy Morgan( |$)/.test(f) ? "Roy Morgan" : f);
@@ -130,8 +133,8 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
     // remembers – not the election that started the term
     year: c.src, eDate: e.date, result: e.tpp_alp,
     primaryOnly: raw.some((h) => h.primaryOnly),
-    mean: meanPoll == null ? null : r1(meanPoll),
-    err: err == null ? null : r1(err), absErr: err == null ? null : r1(Math.abs(err)),
+    mean: tenth(meanPoll),
+    err: tenth(err), absErr: err == null ? null : tenth(Math.abs(err)),
     houses, n: houses.length,
     // did they all miss the same way? one-sided error is the signature of a
     // problem in the industry rather than noise in a house. It takes two
@@ -142,9 +145,9 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
     // the implied-flows reckoning of the same row (see the raw note); the
     // mean mirrors the published side's arithmetic – a mean OF the rounded
     // display values – so the card and the dots never disagree
-    meanImp: impMean == null ? null : r1(impMean),
-    errImp: impMean == null ? null : r1(impMean - e.tpp_alp),
-    absErrImp: impMean == null ? null : r1(Math.abs(impMean - e.tpp_alp)),
+    meanImp: tenth(impMean),
+    errImp: impMean == null ? null : tenth(impMean - e.tpp_alp),
+    absErrImp: impMean == null ? null : tenth(Math.abs(impMean - e.tpp_alp)),
     sameSideImp: impRaw.length >= 2 && (impRaw.every((v) => v > 0) || impRaw.every((v) => v < 0)),
     worstImp: impHouses.length ? r1(Math.max(...impHouses.map((h) => Math.abs(h.errImp)))) : null,
   };

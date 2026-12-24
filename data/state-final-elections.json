@@ -8,19 +8,51 @@
     "undecided": {
       "_basis": "D+L: undecided voters asked a leaner, with remaining undecided then excluded from final totals; never inferred from rounded totals",
       "Newspoll": 2,
+      "RedBridge/Accent": 6,
       "DemosAU/Premier National": 7
     },
+    "methods": {
+      "_basis": "How each Victorian final poll was done, from the pollster's own statement or release; a poll not listed here published nothing that says",
+      "Newspoll": {
+        "mode": "Online",
+        "sampling": "Quota sample from an online panel",
+        "weighting": "Rim weighting on age by gender by location, age by education, and income",
+        "source": "https://pyxispolling.com/api.php/images/document/29512006/VictoriaNewspollMethodologyStatement26November2026byPyxis-OMSin1nZ6H_eB077oxzm2g.pdf",
+        "label": "Newspoll’s method statement"
+      },
+      "DemosAU/Premier National": {
+        "mode": "Online",
+        "sampling": "Online panel",
+        "weighting": "Rim weighting on age by gender, education, income, housing tenure, region, 2025 federal vote, and left–right position",
+        "sampleEff": 1321,
+        "source": "https://demosau.com/wp-content/uploads/2026/11/DemosAU_Victoria_Poll_Late_November_2026_Methodology_Statement.pdf",
+        "label": "DemosAU’s method statement"
+      },
+      "RedBridge/Accent": {
+        "mode": "Online",
+        "sampling": "Quota sample from an online panel",
+        "weighting": "Rim weighting on age, gender, education, religion, and location",
+        "sampleEff": 1286,
+        "source": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-victorian-state-poll-13-20-november",
+        "label": "Accent Research’s release"
+      },
+      "Roy Morgan": {
+        "mode": "SMS",
+        "source": "https://www.roymorgan.com/findings/10393-victorian-state-voting-intention-november-2026",
+        "label": "Roy Morgan’s release"
+      }
+    },
     "resultVotes": {
-      "formal": 4060110,
-      "alp": 728053,
-      "lnp": 1432459,
-      "grn": 610399,
-      "onp": 830940,
-      "oth": 458259
+      "formal": 4060269,
+      "alp": 728069,
+      "lnp": 1432520,
+      "grn": 610418,
+      "onp": 830990,
+      "oth": 458272
     },
     "resultUrl": "https://www.vec.vic.gov.au/results/2026-results/district-election-page",
     "resultLabel": "Victorian Electoral Commission lower-house totals",
-    "resultNote": "VEC count updated 5:00 pm, 16 Dec 2026; its recheck is still in progress, so figures may move."
+    "resultNote": "VEC’s final count, 18 Dec 2026, with all 88 districts declared."
   },
   "sa2026": {
     "label": "SA 2026",
@@ -47,7 +79,7 @@
         "primary": { "alp": 40, "lnp": 16, "grn": 12, "onp": 22, "oth": 10 },
         "mode": "Online",
         "sourceUrl": "https://www.abc.net.au/news/2026-03-20/one-nation-remains-ahead-of-liberals-in-sa-election-newspoll/106476832",
-        "methodEvidence": "An online poll of 1,048 South Australians, conducted 12–18 March 2026."
+        "methodUrl": "https://www.abc.net.au/news/2026-03-20/one-nation-remains-ahead-of-liberals-in-sa-election-newspoll/106476832"
       },
       {
         "firm": "DemosAU/Ace Strategies",
@@ -57,8 +89,11 @@
         "fieldEnd": "2026-03-18",
         "primary": { "alp": 37, "lnp": 17, "grn": 11, "onp": 23, "oth": 12 },
         "sourceUrl": "https://demosau.com/news/labor-vote-falls-during-campaign-but-malinauskas-still-on-track-for-big-victory/",
-        "methodUrl": "https://acestrategies.au/polling/south-australia/march-2026/",
-        "methodEvidence": "Total sample 1,242; effective sample 836; fieldwork 12–18 March 2026."
+        "mode": "Online",
+        "sampling": "Online panel",
+        "weighting": "Rim weighting on age by gender, education, housing tenure, region, 2025 federal vote, and left–right position",
+        "base": "D+L",
+        "methodUrl": "https://demosau.com/wp-content/uploads/2026/03/DemosAUACE-Strategies-SA-Poll-March-2026.pdf"
       },
       {
         "firm": "YouGov",
@@ -68,7 +103,8 @@
         "primary": { "alp": 38, "lnp": 19, "grn": 12, "onp": 22, "oth": 9 },
         "mode": "Online",
         "sourceUrl": "https://yougov.com/articles/54353-labor-set-for-record-win-in-south-australia-as-one-nation-surges-to-second-yougov-poll",
-        "methodEvidence": "YouGov’s final South Australian poll: 1,265 respondents, 9–17 March 2026; the release’s 5% independents plus 4% other parties are combined in Other."
+        "weighting": "Weighted on age, gender, region, education, income, and 2025 federal vote (method not stated)",
+        "methodEvidence": "Independents (5%) and other parties (4%) are combined in Other."
       },
       {
         "firm": "Resolve",
@@ -78,7 +114,7 @@
         "primary": { "alp": 32, "lnp": 18, "grn": 10, "onp": 28, "oth": 11 },
         "mode": "Interactive AI voice",
         "sourceUrl": "https://www.pollbludger.net/2026/03/20/south-australian-polls-newspoll-and-demosau/",
-        "methodEvidence": "Resolve Strategic called this 1,112-respondent interactive-AI-voice poll experimental. Its published figures sum to 99% through rounding."
+        "methodEvidence": "Resolve called this poll experimental. Its published figures add up to 99%."
       },
       {
         "firm": "Fox & Hedgehog",
@@ -87,7 +123,13 @@
         "fieldEnd": "2026-03-16",
         "primary": { "alp": 38, "lnp": 18, "grn": 11, "onp": 21, "oth": 12 },
         "sourceUrl": "https://www.foxhedgehog.com.au/news-den/march-2026-south-australian-election-poll",
-        "methodEvidence": "Fox & Hedgehog’s final pre-election release: 1,008 respondents, 6–16 March 2026."
+        "sampleEff": 623,
+        "mode": "Online",
+        "sampling": "Online panel",
+        "weighting": "Rim weighting on age by gender by education, income, and region by 2025 federal vote",
+        "undecided": 5,
+        "base": "D+L",
+        "methodUrl": "https://drive.google.com/file/d/1YRFSBECN9nAIIT-i-r4LyxOrX6MwyLyq/view"
       }
     ]
   }

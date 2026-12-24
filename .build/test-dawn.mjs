@@ -2036,15 +2036,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(R.polls, measured.reduce((t, c) => t + c.houses.filter((h) => h.alp2pp != null).length, 0), "results: every final poll with a two-party figure");
   ok(R.high + R.low <= R.polls && R.cycles.every((c, i) => !i || c.year < R.cycles[i - 1].year), "results: newest first");
   ok(R.cycles.every((c) => !c.oneWay || c.houses.length > 1), "results: one poll is never all one way");
-  ok(!R.current.some((f) => f.name === "Ipsos") && R.repeat.every((f) => f.n > 1), "results: who each list holds");
+  ok(R.current.length === R.cycles[0].houses.length && R.repeat.every((f) => f.n > 1), "results: the last election's list holds every pollster scored in it, and the other every one with two elections");
   /* the heads' rules */
-  const f = (name, n, miss) => ({ name, n, miss });
-  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 2)]), "A has come closest; B has missed by most", "results: both ends");
-  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 1.04), f("C", 2, 2)]), "A and B have come closest; C has missed by most", "results: level to the tenth share a place");
-  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 2), f("Y", 1, 3)]), "Among pollsters with more than one election, A has come closest", "results: a lone election listed further out ends the claim of most");
-  eq(M.pollsterHead([f("Y", 1, .2), f("A", 3, 1), f("B", 2, 2)]), "Among pollsters with more than one election, B has missed by most", "results: or of closest");
-  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 1)]), "No pollster’s record stands apart", "results: all level");
-  eq(M.pollsterHead([f("A", 3, 1)]), "How each pollster has done", "results: one record ranks nothing");
+  /* a record is its misses, election by election; a place is claimed only past a paired test on the elections shared */
+  const f = (name, ...errs) => ({ name, n: errs.length, miss: errs.reduce((t, e) => t + Math.abs(e), 0) / errs.length, s: errs.map((e, i) => [2025 - 3 * i, e]) });
+  const good = f("A", 1, -1.1, .9, 1), mid = f("B", 2, 2.2, -2, 2.1), bad = f("C", 4, -4.1, 4.2, 4);
+  ok(M.closerThan(good, mid) && !M.closerThan(mid, good), "results: a steady gap over four shared elections is past chance, one way only");
+  ok(!M.closerThan(f("A", 1, 1), f("B", 3, 3)), "results: two shared elections can't tell two pollsters apart");
+  ok(!M.closerThan(f("A", 1, 3, 1), f("B", 3, 1, 2)), "results: nor can a gap that comes and goes");
+  eq(M.pollsterHead([good, mid, bad]), "A has come closest; C has missed by most", "results: both ends, tested");
+  eq(M.pollsterHead([good, mid, bad, f("Y", 5)]), "A has come closest", "results: a lone election listed further out ends the claim of most");
+  eq(M.pollsterHead([f("Y", .2), good, mid, bad]), "C has missed by most", "results: or of closest");
+  eq(M.pollsterHead([f("A", 1, 1), f("B", 3, 3)]), "A has the smallest average miss, but not by more than chance", "results: a lead that can't be tested is not called closest");
+  eq(M.pollsterHead([f("A", 1, 1), f("B", 1, 1.04), f("C", 3, 3)]), "A and B have the smallest average miss, but not by more than chance", "results: level to the tenth share a place");
+  eq(M.pollsterHead([f("Y", 1), f("A", 1, 1.02), f("B", 3, 3)]), "No pollster’s record stands apart", "results: nor is a lead named that a lone election prints level with");
+  eq(M.pollsterHead([f("A", 1, 1), f("B", 1, -1)]), "No pollster’s record stands apart", "results: all level");
+  eq(M.pollsterHead([f("A", 1, 1)]), "How each pollster has done", "results: one record ranks nothing");
   const cyc = (year, err, oneWay, n = 2) => ({ year, err, oneWay, houses: Array.from({ length: n }, () => ({ err })) });
   const rd = (...cycles) => ({ meanAbs: 1, cycles });
   eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "The final polls’ average has missed by 1.0 point an election, in both directions", "results: both ways");
@@ -2059,10 +2066,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const c of PR) {
     const acc = S.cycles.find((q) => q.year === c.year);
     ok(c.tpp === acc.result && c.rows.every((x) => acc.houses.some((h) => h.firm === x.firm && h.date === x.date && h.alp2pp === x.tpp.pub[0])), `primaries ${c.year}: the record's own polls`);
-    ok(c.rows.every((x, i) => (!i || c.rows[i - 1].avg <= x.avg) && x.v.alp > 0 && x.v.lnp > 0), `primaries ${c.year}: both majors, closest first`);
+    ok(c.rows.every((x, i) => (!i || !!c.rows[i - 1].partial < !!x.partial || (!!c.rows[i - 1].partial === !!x.partial && c.rows[i - 1].avg <= x.avg)) && x.v.alp > 0 && x.v.lnp > 0), `primaries ${c.year}: both majors, closest first, with a poll that printed only those two last`);
     /* a total far from 100 would mean the wrong row, or a party dropped from it */
     ok(c.rows.every((x) => {
       const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0);
+      if (x.partial) return x.v.oth === null && x.und === null && t < 98;
       if (!x.und) return t >= 98 && t <= 102;
       if (x.base === "A" || (!x.base && !x.sourcedUnd)) return Math.abs(t + x.und - 100) < 0.02;
       const rounding = x.base === "R" ? 1.01 : 0.11;
@@ -2070,7 +2078,6 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }), `primaries ${c.year}: each poll adds up, with explicit excluded/redistributed shares and rounding not double-counted`);
   }
   const primary90 = PR.find((c) => c.year === 1990);
-  eq(primary90.primaryOnly, true, "1990: explicitly primary-only");
   eq(primary90.rows.length, 4, "1990: all four sourced final primary tables");
   /* only Saulwick's last-night poll prints a two-party figure (SMH 24 Mar 1990 p1: Labor 53.6, Lib/Nat 46.4);
      the other three finals are primaries only, and none is given one from flows */
@@ -2138,15 +2145,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(c.rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null) && /^https:\/\//.test(r.url)), `${c.id}: no invented 2PP, and every poll is sourced`);
   }
   eq(vic26.rows.length, 9, "Vic 2026: the nine final statewide readings");
-  eq(vic26.result.alp, 17.9319, "Vic 2026: Labor's VEC-count share");
-  eq(vic26.result.lnp, 35.2813, "Vic 2026: Liberal plus National, not just the Liberals");
-  eq(vic26.result.oth, 11.2869, "Vic 2026: every independent and other minor party in Other");
+  eq(vic26.result.alp, 17.9315, "Vic 2026: Labor's VEC-count share");
+  eq(vic26.result.lnp, 35.2814, "Vic 2026: Liberal plus National, not just the Liberals");
+  eq(vic26.result.oth, 11.2867, "Vic 2026: every independent and other minor party in Other");
   const undVic = (firm) => vic26.rows.find((r) => r.firm === firm);
   eq(undVic("Newspoll").und, 2, "Vic Newspoll: its published 2% residual undecided exclusion is explicit");
   eq(undVic("Newspoll").base, "D+L", "Vic Newspoll: leaners first, remaining undecided excluded");
   eq(undVic("DemosAU/Premier National").und, 7, "Vic DemosAU: the report's 7% undecided exclusion is not lost");
   ok(undVic("YouGov").und === null && undVic("Resolve").und === null, "Vic: no residual percentage is invented for a release without one");
-  ok(sa26.rows.every((r) => r.und === null), "SA: unreported undecided stays unknown, never inferred from the rounded totals");
+  ok(sa26.rows.every((r) => r.und === (r.firm === "Fox & Hedgehog" ? 5 : null)), "SA: the one reported undecided share is carried, and the rest stay unknown, never inferred from the rounded totals");
   eq(undVic("Newspoll").sampleEff, 1130, "Vic Newspoll: the linked statement's effective n reaches its row");
   eq(undVic("DemosAU/Premier National").sampleEff, 1321, "Vic DemosAU: its effective sample is not its raw sample");
   eq(undVic("Agenda C Synesis/Antenna").sampleEff, 1381, "Vic Agenda C: the published effective sample is retained");
@@ -2246,7 +2253,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(morgan90.modeTier, "era", "1990: Morgan's mixed mode remains era-only despite the contemporary conflicting reports");
   ok(morgan90.methodEvidence.includes("21–22 March telephone fieldwork") && morgan90.methodEvidence.includes("39.5"), "1990: Morgan's differing contemporary fieldwork and primaries remain documented");
   ok(morgan90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("21–22 Mar Morgan") && q.label.includes("NewsBank text PDF")), "sources: the 1990 Morgan contradiction cites the same saved SMH page");
-  ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.filter((r) => r.firm !== "Saulwick").every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
+  ok(PR.find((c) => c.year === 1990).avg.tpp.pub.every((v) => v === null) && PR.find((c) => c.year === 1990).rows.filter((r) => r.firm !== "Saulwick").every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
   const ageFile93 = "RoyMorgan_TheAge_1993-03-13_page-1.pdf";
   for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"], [1998, "Quadrant", "Quadrant_CourierMail_1998-10-01_page-1.pdf"]]) {
     const r = methodOf(year, firm), panel = run("methodPanel", r, year);
@@ -2299,13 +2306,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes("<span class=\"pd-b\">More details</span>"), "methods: each pollster gets a Details button");
   ok(run("detailsButton", { firm: "DemosAU" }, { id: "vic2026", year: 2026 }).includes('data-k="vic2026|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, { id: "sa2026", year: 2026 }).includes('data-k="sa2026|DemosAU"'), "methods: same-year state details cannot collide");
   const tpl = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8");
-  ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw"') && tpl.includes("@media(min-width:1100px){.pv-tbl tbody th small.poll-fw{display:block}.pv-tbl .pd-s{display:none}.pv-tbl .pd-b{display:inline}}") && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");
+  ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw nb"') && /@media\(min-width:760px\)\{[^@]*?\.pv-tbl \.poll-fw,\.pv-tbl \.pd-b\{display:inline\}\.pv-tbl \.pd-s\{display:none\}\}/.test(tpl) && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");
   ok(tpl.includes("pop.hidden=false") && tpl.includes("Escape") && tpl.includes(".pm-pop{position:fixed;inset:0"), "methods: the Details panel opens on the screen and a tap or Escape closes it");
   const er = (firm, mis, mae, rmse, max, kl, maeSd = 0.05) => ({ firm, err: { mis, mae, rmse, max, kl, maeSd } });
-  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on all five measures", "errors: one poll leads");
-  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 2, 2, 2, 2)]), "In 2000 A was closest, or joint closest, on all five measures", "errors: level as printed is joint");
-  eq(M.errorHead(2000, [er("A", 1, 1, 1, 3, 3), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on three of the five measures", "errors: most measures");
-  eq(M.errorHead(2000, [er("A", 1, 1, 3, 3, 3), er("B", 2, 2, 1, 1, 3), er("C", 3, 3, 3, 3, 1)]), "In 2000 no one final poll came closest on most measures", "errors: split");
+  /* Misallocated and MAE always agree on the order, so the head goes by the one, and calls nothing closest that sampling error could explain */
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A’s final poll was closest, with 1.0% of the vote with the wrong party", "errors: one poll leads");
+  eq(M.errorHead(2000, [er("A", 1, 1, 3, 3, 3), er("B", 2, 2, 1, 1, 1)]), "In 2000 A’s final poll was closest, with 1.0% of the vote with the wrong party", "errors: the other three measures don't outvote it");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 1.01, 2, 2, 2)]), "In 2000 both final polls put 1.0% of the vote with the wrong party", "errors: two polls, level as printed");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 1.01, 2, 2, 2), er("C", 3, 3, 3, 3, 3)]), "In 2000 A and B were closest, with 1.0% of the vote with the wrong party", "errors: level as printed is joint");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1, 1, 2, 2, 2), er("C", 1, 1, 3, 3, 3), er("D", 3, 3, 3, 3, 3)]), "In 2000 no one final poll came closest", "errors: three level");
   eq(M.errorHead(2000, [er("A", 3.44, 1, 1, 1, 1)]), "In 2000 A’s final poll put 3.4% of the vote with the wrong party", "errors: a lone poll");
   /* sampling error: each poll's own sample and the share it found */
   near(M.moeOf(50, 1000), 3.0996, 1e-3, "moe: 50% on 1,000 is the familiar 3.1");
@@ -2313,8 +2322,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(M.moeOf(33, 4100) < M.moeOf(33, 1000) && M.moeOf(6, 1500) < M.moeOf(30, 1500), "moe: shrinks with the sample, grows with the share");
   eq(M.moeOf(33, null), null, "moe: no sample size, no margin");
   eq(M.moeOf(null, 1000), null, "moe: no share, no margin");
-  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, 0.5), er("B", 2, 2, 2, 2, 2, 0.5)]), "In 2000 A was nearest on all five measures, but not by more than sampling error", "errors: a lead inside the noise is not closest");
-  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, null), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was nearest on all five measures", "errors: untestable lead is only nearest");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, 0.5), er("B", 2, 2, 2, 2, 2, 0.5)]), "In 2000 A’s final poll was nearest, but not by more than sampling error", "errors: a lead inside the noise is not closest");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, null), er("B", 2, 2, 2, 2, 2)]), "In 2000 A’s final poll was nearest, with 1.0% of the vote with the wrong party", "errors: untestable lead is only nearest");
   ok(/can’t be tested/.test(M.errorDek([er("A", 1, 1, 1, 1, 1, null), er("B", 2, 2, 2, 2, 2)])) && !/can’t be tested/.test(M.errorDek([er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)])), "errors: the dek says when the test could not be run");
   /* the sizes file: every entry is a real final poll, with a source */
   for (const s of SIZES.polls) {
@@ -2466,7 +2475,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(2013, "Lonergan").v.alp, 34, "fieldwork: Lonergan 2013's ALP figure follows the Guardian and ANU, not the stale mirror");
   eq(fieldOf(2004, "Galaxy").date, "2004-10-06", "fieldwork: Galaxy 2004 is dated by its fieldwork endpoint, not its publication-day placeholder");
   eq(fieldOf(2016, "Galaxy").n, 1768, "fieldwork: Galaxy 2016 keeps two contemporaneous samples over ANU's conflicting 1,786");
-  ok(LINKS.polls.find((s) => s.year === 2010 && s.firm === "Essential").evidence.includes("two-week average"), "fieldwork: Essential 2010's national table is not confused with the later three-week special");
+  ok(LINKS.polls.find((s) => s.year === 2010 && s.firm === "Essential").evidence.includes("Friday 13 to Thursday 19 August"), "fieldwork: Essential 2010's final wave is the 13–19 August report, not the one before it");
   eq(fieldOf(2025, "DemosAU").field, "27–30 Apr", "fieldwork: the selected view's year is not printed twice");
   ok(PR.every((c) => c.rows.every((r) => !r.field || !r.field.endsWith(" " + c.year))), "fieldwork: no label repeats the selected election year");
   eq(M.fieldworkOf({}), null, "fieldwork: no invented window when the record gives none");
@@ -2500,31 +2509,35 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
-  const basisFor = vm.runInNewContext(built.slice(built.indexOf("function basisText(r){"), built.indexOf("function primaryTable(){")) + ";basisText", {});
-  eq(basisFor({ basePhrase: "undecided excluded after leaner", und: 2.5 }), "2.5% undecided excluded after leaner", "bases: an explicit undecided share is named with that wave's method");
-  eq(basisFor({ basePhrase: null, und: 5, sharedOut: true }), "5% treatment not stated; shared out for scoring", "bases: a non-naming share without a method does not acquire one from scoring");
-  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated", "bases: a share printed beside figures that already total 100 is not shared out again");
-  eq(basisFor({ base: "A", basePhrase: "undecided included", und: 5, sharedOut: true }), "5% undecided included; shared out for scoring", "bases: included undecided and scoring normalisation are explained once, not twice");
-  eq(basisFor(fieldOf(2025, "Ipsos")), "5% undecided included; shared out for scoring", "Ipsos 2025: its published primary figures include the 5%; scoring shares them out");
+  /* the undecided share as Details tells it: the share, then what was done with it */
+  const undFor = (r) => run("undFact", r)[1];
+  eq(undFor({ basePhrase: "undecided excluded after leaner", und: 2.5 }), "2.5%; excluded after leaner", "undecided: an explicit share is named with that wave's method");
+  eq(undFor({ basePhrase: null, und: 5, sharedOut: true }), "5%; shared out for scoring", "undecided: a share with no stated method says only what scoring did");
+  eq(undFor({ basePhrase: null, und: 5 }), "5%; treatment not stated", "undecided: a share printed beside figures that already total 100 is not shared out again");
+  eq(undFor(fieldOf(2025, "Ipsos")), "5%; shared out for scoring", "Ipsos 2025: its published primary figures include the 5%; scoring shares them out");
   for (const [y, f, u] of [[1998, "Roy Morgan", 5], [1998, "Roy Morgan (second series)", 5], [2016, "Ipsos", 7]]) {
     const r = fieldOf(y, f);
     ok(r.sharedOut === false && Math.abs(PRIM_.reduce((s, k) => s + (r.v[k] || 0), 0) - 100) < 0.05, `${f} ${y}: its shares already total 100, so scoring shares nothing out`);
-    eq(basisFor(r), `${u}% treatment not stated`, `${f} ${y}: the printed share and its unknown treatment, with no scoring step claimed`);
+    eq(undFor(r), `${u}%; treatment not stated`, `${f} ${y}: the printed share and its unknown treatment, with no scoring step claimed`);
   }
-  eq(basisFor({ basePhrase: "No undecided (choice forced)", und: null }), "No undecided (choice forced)", "bases: forced choice has no share to add");
-  eq(basisFor({ basePhrase: "undecided excluded after leaner", undText: "3% uncommitted + 1% refused" }), "3% uncommitted + 1% refused undecided excluded after leaner", "bases: distinct non-response components are preserved");
-  eq(basisFor({}), "", "bases: no basis and no share leaves no fragment");
+  eq(undFor(fieldOf(2013, "Newspoll")), "3%; uncommitted + 1% refused; excluded after leaner", "undecided: distinct non-response components are preserved");
+  eq(undFor(fieldOf(2016, "Essential")), "6% already voted / 7% not yet voted; excluded after leaner", "undecided: two shares given are not called unpublished");
+  eq(undFor(fieldOf(1993, "Roy Morgan")), "about 6% undecided; treatment not stated", "undecided: nor is one given in words");
+  ok(run("undCell", fieldOf(1993, "Roy Morgan")).includes("<b>≈6</b>"), "undecided: and the column shows it as approximate");
+  ok(run("undCell", { und: 6 }, true).includes('<b>6<span aria-hidden="true">.0</span></b>') && run("undCell", { und: 4.8 }, true).includes("<b>4.8</b>"), "undecided: whole shares line up with a column's decimals, unseen");
   const anchor = nameFor({ firm: 'A&B <Local>', url: 'https://example.com/poll?a=1&b="two"' });
-  ok(anchor.startsWith('<a class="poll-name" href="https://example.com/poll?a=1&amp;b=&quot;two&quot;" target="_blank" rel="noopener noreferrer">') && anchor.includes("A&amp;B &lt;Local&gt;") && anchor.includes('aria-hidden="true">↗︎</i></a>'), "links: escaped name and URL, a safe new tab, decorative arrow");
+  ok(anchor.startsWith('<a class="poll-name" href="https://example.com/poll?a=1&amp;b=&quot;two&quot;" target="_blank" rel="noopener noreferrer">') && anchor.includes(">A&amp;B <") && anchor.endsWith('<span class="nb">&lt;Local&gt;<i aria-hidden="true">↗︎</i></span></a>'), "links: escaped name and URL, a safe new tab, a decorative arrow that can't leave the last word");
+  ok(nameFor({ firm: "RedBridge/Accent", url: "https://example.com/" }).includes('RedBridge/<wbr><span class="nb">Accent<i'), "links: a joint name can break after its slash on a phone");
   eq(nameFor({ firm: "No link" }), "No link", "links: a missing URL leaves only the name");
   eq(nameFor({ firm: "<unsafe>", url: "javascript:alert(1)" }), "&lt;unsafe&gt;", "links: a non-HTTP URL cannot inject a link or markup");
   eq(nameFor({ firm: "Whitespace", url: "   " }), "Whitespace", "links: a blank URL is no link");
-  eq(built.split("${pollsterName(r)}").length - 1, 2, "links: both per-poll tables use the shared helper");
+  ok(built.split("${nameCell(r,c").length - 1 === 2 && built.split("${pollsterName(r)}").length - 1 === 1, "links: both per-poll tables use the shared name cell");
   eq(built.split('class="seg pv-jur"').length - 1, 2, "states: both primary tables carry the jurisdiction tabs");
   ok(built.includes('data-j="fed"') && built.includes('data-j="vic2026"') && built.includes('data-j="sa2026"') && built.includes("radios('pv-jur','j',setJur)"), "states: Federal, Vic and SA tabs share one selector");
   ok(built.includes("showTpp=!c.state") && built.includes("STATE_PRIMARIES=DATA.statePrimaries"), "states: the renderer hides two-party cells and uses its state payload");
   ok(built.includes(".pv-tbl .poll-name{font:inherit;color:inherit;text-decoration:none}") && !built.includes('<a class="pn"'), "links: the generic .pn size cannot override the pre-link 13.5px phone/15px desktop type");
-  ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
+  ok(/--pv-in:rgba\(46,157,91/.test(built) && /--pv-out:rgba\(214,69,58/.test(built) && built.includes(".pv-tbl .in,.k-in{--t:var(--pv-in)}") && built.includes(".pv-tbl .out,.k-out{--t:var(--pv-out)}") && built.includes("mk('in','Miss inside '+mg)") && built.includes("seen.has('in')?'Beyond it':'Miss beyond '+mg"), "results: misses inside the margin are green, beyond it red, and the key says which is which");
+  ok(/:root:not\(\[data-theme=light\]\)\{--pv-in:/.test(built) && /:root\[data-theme=dark\]\{--pv-in:/.test(built), "results: the tints are set for a dark device and for a dark choice alike");
   /* the base letters: what each poll's shares are of, only where a source says so */
   {
     const codes = new Set(M.BASES.map((b) => b[0]));
@@ -2557,17 +2570,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {
     const h = M.headHtml("In 2025 all ten final polls understated Labor’s vote, by 2.7 points on average", "x");
-    ok(/^In 2025 all ten final polls understated<sup class="fn"><button[^>]*aria-controls="x"[^>]*>1<\/button><\/sup> Labor’s vote,/.test(h), "footnote: the marker follows the word that makes the comparison");
+    ok(/^In 2025 all ten final polls <span class="fn-w">understated<sup class="fn"><button[^>]*aria-controls="x"[^>]*>1<\/button><\/sup><\/span> Labor’s vote,/.test(h), "footnote: the marker follows the word that makes the comparison");
     eq(M.headHtml("nothing to compare", "x"), "nothing to compare", "footnote: no marker where no comparison is made");
-    ok(M.headHtml("In 1946 A’s final poll put 4.6% of the vote with the wrong party", "x").includes("the wrong party<sup"), "footnote: the single-poll error head carries one too");
+    ok(M.headHtml("In 1946 A’s final poll put 4.6% of the vote with the wrong party", "x").includes('the wrong <span class="fn-w">party<sup'), "footnote: the single-poll error head carries one too");
+    ok(M.headHtml("In 2025 A and B were nearest, but not by more than sampling error", "x").includes('<span class="fn-w">nearest,<sup'), "footnote: the marker follows a comma, and can't leave its word");
     ok(/understated<sup class="fn">/.test(built) && /pv-caveat-p/.test(built) && /pv-caveat-e/.test(built), "footnote: built page has both markers and both cards");
     ok(/A final poll’s estimate should be compared with the election result only with caution/.test(built) && /measurement and weighting error/.test(built) && /not strictly applicable to non-probability samples/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
-    ok(/shared out for scoring/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row distinguishes the poll from scoring, and the note explains the latter");
-    ok(built.includes("basisText(r)") && built.includes("c.rows.some(r=>r.sharedOut)") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
-    ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
+    ok(/shared out for scoring/.test(built) && /Undecided voters left in a poll’s figures are shared out in proportion before scoring/.test(built), "undecided: the row distinguishes the poll from scoring, and the note explains the latter");
+    ok(built.includes("undTreatment(r)") && built.includes("c.rows.some(r=>r.sharedOut)") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
+    ok(built.includes("'in Other'") && built.includes("'not given'") && /which no final poll gave separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
-  ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
+  ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br class="sm"> margin/.test(built), "results: the margin view and the past-margin column are on the page");
   ok(!/Roy Morgan.{0,80}±\s*NaN|NaN/.test(built.split("<script id=\"dawn-data\"")[0]), "results: no NaN in the markup");
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "results: every placeholder filled");
   new vm.Script(built.slice(built.lastIndexOf("<script>", built.indexOf("function electionChart")) + 8, built.indexOf("</script>", built.indexOf("function electionChart")))); n++;

@@ -18,7 +18,7 @@ const state = load();
 const result = applyEssentialHistoricalMetadata(state);
 assert.equal(result.stats.sources, 421);
 assert.equal(result.stats.imported, 419);
-assert.equal(result.stats.historyOnly.length, 7);
+assert.equal(result.stats.historyOnly.length, 6);
 assert.equal(result.stats.held, 2);
 assert.deepEqual(result.stats.unresolved, ["2015-07-12", "2015-07-26"]);
 assert.deepEqual(applyEssentialHistoricalMetadata(state).changes, [], "the committed reconciliation is idempotent");

@@ -117,10 +117,11 @@ async function results() {
     const own = async (msg) => { for (const m of await misfits(page)) if (/primaries|errors|wider/.test(m) && !(/grew$/.test(m) && mayGrow(msg))) over.push(`${on}, ${msg}: ${m}`); n++; };
     await own("as it opens");
     const years = await page.$$eval("#pv-year option", (o) => o.map((e) => e.value));
-    for (const y of years) { await page.select("#pv-year", y); await page.select("#pv-err-year", y); await own(y); }
+    for (const y of years) { await page.select("#pv-year", y); await page.select("#pv-err-year", y); await own(y);
+      ok(!/^Beyond it/.test(await page.$eval("#primaries-key", (e) => e.innerText.trim())), `${on}, ${y}: the key says what is beyond what`); }
     await page.select("#pv-year", years[0]); await page.select("#pv-err-year", years[0]);
     for (const j of ["vic2026", "sa2026", "fed"]) { await page.evaluate((q) => document.querySelectorAll(`.pv-jur [data-j=${q}]`).forEach((b) => b.click()), j); await own(j); }
-    for (const [id, re] of [["primaries", /published/], ["errors", /MAE: average miss a party/]]) {
+    for (const [id, re] of [["primaries", /each miss is poll less result/], ["errors", /MAE:\s*mean absolute error, the average miss/]]) {
       await page.evaluate((q) => document.getElementById(q).scrollIntoView(), id); await settle(page);
       const y = await page.evaluate(() => scrollY);
       const seen = await page.evaluate((q) => { const src = document.getElementById(q + "-src"), b = document.querySelector(`[data-n=${q}-src]`), was = [src, b].map((e) => !!e.offsetHeight); if (was[1]) b.click(); return { was, card: was[1] && document.querySelector(".pm-pop").hidden === false ? document.querySelector(".pm-note").textContent : "", src: src.textContent }; }, id);

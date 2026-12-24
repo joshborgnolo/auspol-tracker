@@ -41,6 +41,8 @@ const ELECTIONS = POLLS.elections, cyclePolls = POLLS.cyclePolls;
 
 /* --- VERBATIM replicas of the gen-data pieces (keep in step) --- */
 const r1 = (v) => Math.round(v * 10) / 10;
+/* the averages round a tie away from zero: 1983's is 55.15 less 53.2, which a float holds as 1.9499999… */
+const tie = (v) => Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-6) / 10 + 0;
 const share2pp = (p) => (p.tpp_lnp != null && p.tpp_alp + p.tpp_lnp > 0) ? (p.tpp_alp / (p.tpp_alp + p.tpp_lnp)) * 100 : p.tpp_alp;
 const ddays = (a, b) => (a - b) / 86400000;
 const ACC_WINDOW_DAYS = 14;
@@ -110,13 +112,13 @@ const replayCycle = (src) => {
   return {
     primaryOnly: raw.some((h) => h.primaryOnly),
     houses, n: houses.length,
-    err: meanPoll == null ? null : r1(meanPoll - e.tpp_alp),
-    absErr: meanPoll == null ? null : r1(Math.abs(meanPoll - e.tpp_alp)),
+    err: meanPoll == null ? null : tie(meanPoll - e.tpp_alp),
+    absErr: meanPoll == null ? null : tie(Math.abs(meanPoll - e.tpp_alp)),
     sameSide: raw.every((h) => h.errRaw != null) && raw.length >= 2 && (raw.every((h) => h.errRaw > 0) || raw.every((h) => h.errRaw < 0)),
     worst: meanPoll == null ? null : r1(Math.max(...houses.map((h) => Math.abs(h.err)))),
-    meanImp: impMean == null ? null : r1(impMean),
-    errImp: impMean == null ? null : r1(impMean - e.tpp_alp),
-    absErrImp: impMean == null ? null : r1(Math.abs(impMean - e.tpp_alp)),
+    meanImp: impMean == null ? null : tie(impMean),
+    errImp: impMean == null ? null : tie(impMean - e.tpp_alp),
+    absErrImp: impMean == null ? null : tie(Math.abs(impMean - e.tpp_alp)),
     sameSideImp: impRaw.length >= 2 && (impRaw.every((v) => v > 0) || impRaw.every((v) => v < 0)),
     worstImp: impHouses.length ? r1(Math.max(...impHouses.map((h) => Math.abs(h.errImp)))) : null,
     // kept for per-house probing below

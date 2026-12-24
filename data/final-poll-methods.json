@@ -468,11 +468,11 @@
       "sampling": "Random invitations from an online panel",
       "modeTier": "stated",
       "samplingTier": "stated",
-      "methodUrl": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
-      "evidence": "Exact 10–15 August report: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling.",
+      "methodUrl": "https://www.pollbludger.net/wp-content/uploads/2010/08/Essential-Report_200810.pdf",
+      "evidence": "Report of 20 August 2010, appendix one: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling.",
       "weighting": "Weighted (method not stated)",
       "weightingTier": "stated",
-      "weightingSource": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
+      "weightingSource": "https://www.pollbludger.net/wp-content/uploads/2010/08/Essential-Report_200810.pdf",
       "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
     },
     {

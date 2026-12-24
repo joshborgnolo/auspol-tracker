@@ -43,7 +43,7 @@ for (const [b, R] of Object.entries(DATA.readings)) {
   eq(R.meanAbs, r1(mean(R.cycles.map((c) => Math.abs(c.err)))), `${b}: the headline is the size of every election's average miss`);
 }
 const year = (b, y) => DATA.readings[b].cycles.find((c) => c.year === y);
-eq([1974, 1984, 1990].map((y) => year("pub", y).err), [-0.6, 4.8, 3.7], "the three that read as zero");
+eq([1974, 1984, 1990].map((y) => year("pub", y).err), [-0.6, 5.1, 3.7], "the three that read as zero");
 eq([1974, 1984, 1990].map((y) => [...year("pub", y).without].sort()), [["ANOP"], ["Spectrum"], ["AGB McNair", "Newspoll", "Roy Morgan"]], "and the final polls behind each blank");
 /* a true zero stays: Gallup's one final poll of 1972 was on the result to the tenth */
 eq([year("pub", 1972).houses.length, year("pub", 1972).err], [1, 0], "1972: a real zero");
@@ -86,7 +86,7 @@ eq(cols.length, years.length, "a column an election");
 /* the zero line is where 1972's true zero is drawn; nothing else that missed may sit on it */
 const zero = cols[years.findIndex((c) => c.year === 1972)].avg;
 years.forEach((c, i) => ok(Math.abs(c.err) < 0.05 ? cols[i].avg === zero : c.err > 0 ? cols[i].avg < zero : cols[i].avg > zero, `${c.year}: ${c.err} is drawn ${c.err > 0 ? "above" : c.err < 0 ? "below" : "on"} the line`));
-for (const [y, s] of [[1974, "−0.6"], [1984, "+4.8"], [1990, "+3.7"]]) ok(live.table.includes(`<td>${y}</td>`) && live.table.split(`<td>${y}</td>`)[1].split("</tr>")[0].includes(`<td>${s}</td>`), `${y}: the table says ${s}`);
+for (const [y, s] of [[1974, "−0.6"], [1984, "+5.1"], [1990, "+3.7"]]) ok(live.table.includes(`<td>${y}</td>`) && live.table.split(`<td>${y}</td>`)[1].split("</tr>")[0].includes(`<td>${s}</td>`), `${y}: the table says ${s}`);
 ok(/primary votes only \(some in 1974, 1984 and 1990\) are left out/.test(live.src), "the note names the elections with blanks");
 /* the same page handed an election with no average, which must draw no average */
 const blank = structuredClone(DATA.readings), hit = blank.pub.cycles.find((c) => c.year === 1984);

@@ -151,7 +151,7 @@ export function applyEssentialHistoricalMetadata(rows) {
   const usable = assignments.filter((item) => item.history.length > 0 && !ESSENTIAL_CONFLICT_HOLDS.has(item.source.fieldwork_end));
   const historyOnly = usable.filter((item) => item.cycles.length === 0).map((item) => item.source.fieldwork_end);
   const unresolved = assignments.filter((item) => ESSENTIAL_CONFLICT_HOLDS.has(item.source.fieldwork_end)).map((item) => item.source.fieldwork_end);
-  assert.deepEqual(historyOnly, ["2008-03-30", "2008-07-19", "2008-07-26", "2008-08-18", "2008-10-19", "2009-03-09", "2010-08-19"]);
+  assert.deepEqual(historyOnly, ["2008-03-30", "2008-07-19", "2008-07-26", "2008-08-18", "2008-10-19", "2009-03-09"]);
   assert.deepEqual(unresolved, ["2015-07-12", "2015-07-26"]);
   assert.equal(assignments.length, 421);
   assert.equal(usable.length, 419);

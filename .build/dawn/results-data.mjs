@@ -18,6 +18,8 @@ export function finalLabel(h, houses) {
    are one company */
 const sayFirm = (firm) => pollsterLabel(firm, null);
 /* one election's poll takes the name it had then */
+/* a poll as a headline names it: "Newspoll’s final poll", "Roy Morgan’s telephone poll" */
+const pollOf = (r) => { const m = /^(.+) \((telephone|face-to-face)\)$/.exec(said(r)); return m ? `${m[1]}’s ${m[2]} poll` : said(r) + "’s final poll"; };
 const said = (r) => (/^Roy Morgan \(|Nielsen|Galaxy/.test(r.label || r.firm) ? r.label || r.firm : sayFirm(r.firm));
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -26,15 +28,18 @@ const nw = (n) => WORDS[n] ?? String(n);
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 /* a missing figure stays missing. Arithmetic reads null as 0, which once drew the average misses of 1974, 1984 and
    1990 as dead on the result, so rounding passes it through and printing it is an error (23 Dec 2026) */
-const r2 = (v) => (v == null ? null : Math.round(v * 100) / 100);
-const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+/* ties round away from zero whichever way they were reached: an exact 1.95 held as 1.9499999 is still 2.0, so the chart,
+   the tables and the record (accuracy.mjs) print the same miss */
+const tidy = (v, by) => (v == null ? null : Math.sign(v) * Math.round(+(Math.abs(v) * by).toFixed(6)) / by + 0);
+const r2 = (v) => tidy(v, 100);
+const r1 = (v) => tidy(v, 10);
 const f1 = (v) => {
   if (v == null || Number.isNaN(v)) throw new Error("dawn results: a missing figure has no number to print");
-  return (Math.round(Math.abs(v) * 10) / 10).toFixed(1);
+  return Math.abs(r1(v)).toFixed(1);
 };
 const pts = (v) => f1(v) + (f1(v) === "1.0" ? " point" : " points");
 const mean = (a) => a.reduce((t, v) => t + v, 0) / a.length;
-const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+const list = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a[a.length - 1]);
 
 /* one election's final polls taken together: the average of the two-party figures they gave, one value a house (a
    house with two series, Roy Morgan in 1998, counts once), and its miss with the direction kept. A final poll that gave
@@ -76,10 +81,9 @@ export function reading(A, basis) {
     return { name, n: es.length, miss: r2(mean(es.map(Math.abs))), lean: r2(mean(es)), wrong: hs.filter(wrongSide).length,
       s: hs.map(({ c, h }) => [c.year, h.err]).reverse() };
   }).sort((a, b) => a.miss - b.miss || b.n - a.n);
-  /* the last election's pollsters over their whole record: Ipsos has left the field, and YouGov
-     comes in on its one election (the main site's call) */
+  /* every pollster of the last election, over its whole record, one election or twenty-eight */
   const last = cycles[0], lastFirms = new Set(last.houses.map((h) => sayFirm(h.firm)));
-  const current = firms.filter((f) => f.name !== "Ipsos" && (f.n > 1 || f.name === "YouGov") && lastFirms.has(f.name));
+  const current = firms.filter((f) => lastFirms.has(f.name));
   return {
     /* the size of each election's average miss, direction dropped, averaged over the elections */
     meanAbs: r1(mean(cycles.map((c) => Math.abs(c.err)))),
@@ -109,25 +113,35 @@ export function recordDek(R) {
   return `In ${last.year} the final polls’ average ${off === "0.0" ? "matched the result" : `${last.err < 0 ? "understated" : "overstated"} Labor by ${pts(last.err)}`}.`;
 }
 
-/* who has come closest and who has missed by most, among pollsters with two elections or more.
-   Names level to the tenth the page prints share the place. A pollster on one election is listed
-   but not ranked, so neither claim is made where that row would visibly beat it */
+/* a pollster is only called closest, or furthest out, when its misses differ from every other ranked pollster's by more
+   than chance: a paired t-test at 95% on the elections the two both polled, since some elections are harder than others.
+   Two that share fewer than three elections can't be told apart */
+const T975 = [null, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.16, 2.145, 2.131, 2.12, 2.11, 2.101, 2.093, 2.086, 2.08, 2.074, 2.069, 2.064, 2.06, 2.056, 2.052, 2.048, 2.045, 2.042];
+const missByYear = (f) => {
+  const by = new Map();
+  for (const [year, err] of f.s) by.set(year, [...(by.get(year) || []), Math.abs(err)]);
+  return new Map([...by].map(([year, m]) => [year, mean(m)]));
+};
+export function closerThan(a, b) {
+  const A = missByYear(a), B = missByYear(b), d = [...A.keys()].filter((y) => B.has(y)).map((y) => B.get(y) - A.get(y)), n = d.length;
+  if (n < 3) return false;
+  const m = mean(d), sd = Math.sqrt(d.reduce((t, x) => t + (x - m) ** 2, 0) / (n - 1));
+  return m > 0 && m > (T975[n - 1] || 1.96) * sd / Math.sqrt(n);
+}
+/* ranks pollsters with two elections or more; names level to the tenth the page prints share a place. A pollster on one
+   election is listed but not ranked, so nothing is said of a place its row would visibly take */
 export function pollsterHead(rows) {
   const ranked = rows.filter((f) => f.n > 1);
   if (ranked.length < 2) return "How each pollster has done";
-  const at = (v) => ranked.filter((f) => f1(f.miss) === f1(v)).map((f) => f.name);
-  const lo = at(ranked[0].miss), hi = at(ranked[ranked.length - 1].miss);
-  if (lo.length === ranked.length) return "No pollster’s record stands apart";
-  const lone = rows.filter((f) => f.n < 2).map((f) => f.miss);
-  const loTrue = lone.every((m) => m >= ranked[0].miss), hiTrue = lone.every((m) => m <= ranked[ranked.length - 1].miss);
-  if (!loTrue || !hiTrue) {
-    const [names, words] = loTrue ? [lo, "come closest"] : [hi, "missed by most"];
-    if ((!loTrue && !hiTrue) || names.length > 2) return "How each pollster has done";
-    return `Among pollsters with more than one election, ${list(names)} ${names.length > 1 ? "have" : "has"} ${words}`;
-  }
-  const first = lo.length > 2 ? `${cap(nw(lo.length))} pollsters share the closest record` : `${list(lo)} ${lo.length > 1 ? "have" : "has"} come closest`;
-  const then = hi.length > 2 ? "" : `; ${list(hi)} ${hi.length > 1 ? "have" : "has"} missed by most`;
-  return first + then;
+  const at = (v) => ranked.filter((f) => f1(f.miss) === f1(v)), lo = at(ranked[0].miss), hi = at(ranked[ranked.length - 1].miss);
+  const lone = rows.filter((f) => f.n < 2).map((f) => +f1(f.miss));
+  const loTrue = lone.every((m) => m > +f1(ranked[0].miss)), hiTrue = lone.every((m) => m < +f1(ranked[ranked.length - 1].miss));
+  const best = loTrue && lo.length === 1 && ranked.every((f) => f === lo[0] || closerThan(lo[0], f));
+  const worst = hiTrue && hi.length === 1 && ranked.every((f) => f === hi[0] || closerThan(f, hi[0]));
+  if (best) return `${lo[0].name} has come closest` + (worst ? `; ${hi[0].name} has missed by most` : "");
+  if (worst) return `${hi[0].name} has missed by most`;
+  if (!loTrue || lo.length > 2 || lo.length === ranked.length) return "No pollster’s record stands apart";
+  return `${list(lo.map((f) => f.name))} ${lo.length > 1 ? "have" : "has"} the smallest average miss, but not by more than chance`;
 }
 export function pollsterDek(set, R) {
   return set === "current"
@@ -148,8 +162,11 @@ const WHOM = { alp: "Labor", lnp: "the Coalition", grn: "the Greens", onp: "One 
 const SHORT = 98;
 
 export function primaryRow(p, result) {
-  const v = { alp: p.alp, lnp: p.lnp, grn: p.grn ?? null, onp: p.onp ?? null, oth: (p.oth || 0) + (p.dem || 0) + (p.dlp || 0) };
-  const sum = PRIM.reduce((t, k) => t + (v[k] || 0), 0), und = sum < SHORT ? r2(100 - sum) : null, scale = und ? 100 / sum : 1;
+  /* a report that printed only some parties leaves Other unknown: the gap to 100 holds the smaller parties as well as
+     any undecided, so it is neither a zero nor an undecided share, and the poll's own figures are scored as they stand */
+  const partial = p.oth == null && p.dem == null && p.dlp == null;
+  const v = { alp: p.alp, lnp: p.lnp, grn: p.grn ?? null, onp: p.onp ?? null, oth: partial ? null : (p.oth || 0) + (p.dem || 0) + (p.dlp || 0) };
+  const sum = PRIM.reduce((t, k) => t + (v[k] || 0), 0), und = !partial && sum < SHORT ? r2(100 - sum) : null, scale = und ? 100 / sum : 1;
   /* a party only one side names sits in the other side's Others: both Others are widened to match */
   const lone = (a, b) => ["grn", "onp"].reduce((t, k) => t + (a[k] != null && b[k] == null ? a[k] : 0), 0);
   const miss = Object.fromEntries(PRIM.map((k) => {
@@ -157,7 +174,7 @@ export function primaryRow(p, result) {
     return [k, r2(k === "oth" ? (v.oth + lone(v, result)) * scale - (result.oth + lone(result, v)) : v[k] * scale - result[k])];
   }));
   const share = Object.fromEntries(PRIM.map((k) => [k, v[k] == null ? null : (k === "oth" ? v.oth + lone(v, result) : v[k]) * scale]));
-  return { v, miss, share, und, sharedOut: scale !== 1, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
+  return { v, miss, share, und, ...(partial ? { partial } : {}), sharedOut: scale !== 1, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
 }
 
 /* the count as the primaries panel reads it: a party with no vote recorded had none to poll */
@@ -165,17 +182,34 @@ export function primaryResult(e) {
   return { alp: e.alp, lnp: e.lnp, grn: e.grn || null, onp: e.onp || null, oth: e.oth };
 }
 
+/* one value a house: Roy Morgan's two final polls of 1998 count once, as in the two-party average */
+const houseMean = (rows, f) => {
+  const by = new Map();
+  for (const r of rows) by.set(r.group || r.firm, [...(by.get(r.group || r.firm) || []), f(r)]);
+  return mean([...by.values()].map(mean));
+};
+/* the final polls' average, printed under them so the headline's figure can be read off the table. A party some of
+   them left out has none, and neither does Other where they folded different parties into it */
+export function averageRow(rows, result, tpp) {
+  if (rows.length < 2) return null;
+  const all = (f) => rows.every((r) => f(r) != null), same = (k) => new Set(rows.map((r) => r.v[k] == null)).size === 1;
+  const at = (k, f) => (all((r) => r.miss[k]) && (k !== "oth" || (same("grn") && same("onp"))) ? r1(houseMean(rows, f)) : null);
+  const two = tpp && tpp.map(([mean, err]) => (rows.every((r) => r.tpp.pub[0] != null) ? [mean, err] : [null, null]));
+  return { v: Object.fromEntries(PRIM.map((k) => [k, at(k, (r) => r.v[k])])), miss: Object.fromEntries(PRIM.map((k) => [k, at(k, (r) => r.miss[k])])),
+    ...(two ? { tpp: { pub: two[0], imp: two[1] } } : {}) };
+}
+
 export function primaryHead(year, rows) {
   const parties = PRIM.map((k) => ({ k, m: rows.map((r) => r.miss[k]) })).filter((p) => p.m.every((m) => m != null))
-    .map((p) => ({ ...p, avg: mean(p.m) })).sort((a, b) => Math.abs(b.avg) - Math.abs(a.avg));
+    .map((p) => ({ ...p, avg: houseMean(rows, (r) => r.miss[p.k]) })).sort((a, b) => Math.abs(b.avg) - Math.abs(a.avg));
   const top = parties[0], n = rows.length;
   const way = (v) => (v > 0 ? "overstated" : "understated");
   if (n === 1) return +f1(top.avg) < 1
-    ? `In ${year} ${said(rows[0])}’s final poll was within a point on every primary vote`
-    : `In ${year} ${said(rows[0])}’s final poll missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
+    ? `In ${year} ${pollOf(rows[0])} was within a point on every primary vote`
+    : `In ${year} ${pollOf(rows[0])} missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
   if (+f1(top.avg) < 1) return `In ${year} the final polls’ average was within a point on every primary vote`;
   const allOne = top.m.every((m) => m > 0) || top.m.every((m) => m < 0);
-  if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}’s vote, by ${pts(top.avg)} on average`;
+  if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}${/s$/.test(WHOM[top.k]) ? "’" : "’s"} vote, by ${pts(top.avg)} on average`;
   return `In ${year} the final polls’ biggest primary miss was on ${WHOM[top.k]}: ${pts(top.avg)} too ${top.avg > 0 ? "high" : "low"} on average`;
 }
 /* the caution every poll-against-result comparison on the page carries (the footnote after the headline) */
@@ -187,12 +221,13 @@ const FN_AT = /(?:over|under)stated|missed most|primary miss|within a point|near
 export function headHtml(head, controls) {
   const html = String(head).replace(/&/g, "&amp;").replace(/</g, "&lt;"), m = FN_AT.exec(html);
   if (!m) return html;
-  const at = m.index + m[0].length;
-  return html.slice(0, at) + '<sup class="fn"><button type="button" class="fn-b" aria-expanded="false" aria-controls="' + controls + '" aria-label="Caveat on comparing polls with the result">1</button></sup>' + html.slice(at);
+  /* the word and its marker are one unbreakable piece, so the marker can't start a line */
+  const end = m.index + m[0].length, at = end + /^[,.]?/.exec(html.slice(end))[0].length, word = html.lastIndexOf(" ", at - 1) + 1;
+  return html.slice(0, word) + '<span class="fn-w">' + html.slice(word, at) + '<sup class="fn"><button type="button" class="fn-b" aria-expanded="false" aria-controls="' + controls + '" aria-label="Caveat on comparing polls with the result">1</button></sup></span>' + html.slice(at);
 }
 export function primaryDek(rows) {
   const one = rows.length === 1;
-  return one ? "The one final poll’s primary votes, with its miss in points beneath." : "Each final poll’s primary votes, with the miss in points beneath. Closest first.";
+  return one ? "The final poll, with its miss in points." : "Each final poll, closest first, with its miss in points.";
 }
 
 /* ---- each final poll's error across its primary votes, five ways ----
@@ -200,10 +235,10 @@ export function primaryDek(rows) {
    separately, the rest summed into Other. The poll and the count are each scaled to total 100 over
    them, so the misses cancel (as a misallocated share needs) and both are distributions (as the
    divergence needs); undecided left in a poll is shared out by the same step. */
-export const MEASURES = [["mis", 1], ["mae", 1], ["rmse", 1], ["max", 1], ["kl", 2]];
 
 export function errorParties(rows, result) {
-  return PRIM.filter((k) => k === "oth" || (result[k] != null && rows.every((r) => r.v[k] != null)));
+  const whole = rows.filter((r) => !r.partial);
+  return PRIM.filter((k) => k === "oth" || (result[k] != null && whole.every((r) => r.v[k] != null)));
 }
 
 const sharesOf = (o, parties) => {
@@ -234,45 +269,41 @@ export function errorsOf(v, result, parties, n) {
   const kl = p.some((x, i) => x <= 0 && c[i] > 0) ? null : 100 * c.reduce((t, x, i) => t + (x > 0 ? (x / 100) * Math.log(x / p[i]) : 0), 0);
   const r4 = (x) => Math.round(x * 1e4) / 1e4;
   return { mis: r4(abs.reduce((t, x) => t + x, 0) / 2), mae: r4(mean(abs)), rmse: r4(Math.sqrt(mean(e.map((x) => x * x)))),
-    max: r4(abs[top]), maxAt: parties[top], kl: kl == null ? null : r4(kl), maeSd: maeNoise(result, parties, n) };
+    max: r4(abs[top]), maxAt: parties[top], maxUp: e[top] > 0, kl: kl == null ? null : r4(kl), maeSd: maeNoise(result, parties, n) };
 }
 
-/* who came closest on most of the five. A measure level at the precision printed counts for each */
+/* the poll or polls with the least of the vote misallocated, level as printed. Misallocated and MAE are the same misses
+   divided differently, so within an election they always rank the polls alike: counting both, as "closest on three of
+   the five measures" did until 24 Dec 2026, counted one measure twice */
 export function errorLeaders(rows) {
-  const wins = new Map(rows.map((r) => [r.firm, 0])), shared = new Set();
-  for (const [m, d] of MEASURES) {
-    const shown = rows.filter((r) => r.err[m] != null).map((r) => [r.firm, +r.err[m].toFixed(d)]), low = Math.min(...shown.map((q) => q[1]));
-    const at = shown.filter((q) => q[1] === low).map((q) => q[0]);
-    for (const firm of at) { wins.set(firm, wins.get(firm) + 1); if (at.length > 1) shared.add(firm); }
-  }
-  const top = Math.max(...wins.values()), lead = [...wins].filter(([, k]) => k === top).map(([f]) => f);
-  return { top, lead, level: lead.some((f) => shared.has(f)) };
+  const at = (r) => +r.err.mis.toFixed(1), low = Math.min(...rows.map(at));
+  return rows.filter((r) => at(r) === low).map((r) => r.firm);
 }
-/* a lead on most measures is only called "closest" when the leaders' average miss beats the best of
-   the rest by more than sampling noise could produce (95%, from the two polls' own sample sizes).
-   "clear": it does; "within": it does not; "unknown": a sample size is missing so it can't be tested */
+/* a lead is only called "closest" when the leaders' average miss beats the best of the rest by more than sampling noise
+   could produce (95%, from the two polls' own sample sizes). "clear": it does; "within": it does not; "unknown": a
+   sample size is missing so it can't be tested */
 export function errorGate(rows) {
-  const { top, lead } = errorLeaders(rows);
-  if (rows.length === 1 || top < 3 || lead.length > 2) return null;
+  const lead = errorLeaders(rows);
+  if (rows.length === 1 || lead.length > 2) return null;
   const rest = rows.filter((r) => !lead.includes(r.firm));
-  if (!rest.length) return "clear";
+  if (!rest.length) return null;
   const L = rows.filter((r) => lead.includes(r.firm)), worst = L.reduce((a, b) => (b.err.mae > a.err.mae ? b : a)), best = rest.reduce((a, b) => (b.err.mae < a.err.mae ? b : a));
   if (worst.err.maeSd == null || best.err.maeSd == null) return "unknown";
   return best.err.mae - worst.err.mae > Z95 * Math.hypot(worst.err.maeSd, best.err.maeSd) ? "clear" : "within";
 }
 export function errorHead(year, rows) {
-  if (rows.length === 1) return `In ${year} ${said(rows[0])}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
-  const { top, lead: firms, level } = errorLeaders(rows), lead = firms.map((f) => said(rows.find((r) => r.firm === f)));
-  if (top < 3 || lead.length > 2) return `In ${year} no one final poll came closest on most measures`;
-  const on = top === 5 ? "all five measures" : `${nw(top)} of the five measures`, gate = errorGate(rows);
-  if (gate === "clear") return `In ${year} ${list(lead)} ${lead.length > 1 ? "were each" : "was"} closest${level ? ", or joint closest," : ""} on ${on}`;
-  const who = `${list(lead)} ${lead.length > 1 ? "were each" : "was"} nearest`;
-  return gate === "within" ? `In ${year} ${who} on ${on}, but not by more than sampling error` : `In ${year} ${who}${level ? ", or level for nearest," : ""} on ${on}`;
+  const share = f1(rows.find((r) => r.firm === errorLeaders(rows)[0]).err.mis) + "% of the vote with the wrong party";
+  if (rows.length === 1) return `In ${year} ${pollOf(rows[0])} put ${share}`;
+  const first = errorLeaders(rows).map((f) => rows.find((r) => r.firm === f)), lead = first.map(said), gate = errorGate(rows);
+  if (!gate) return lead.length === rows.length && rows.length === 2 ? `In ${year} both final polls put ${share}` : `In ${year} no one final poll came closest`;
+  const who = lead.length > 1 ? `${list(lead)} were` : `${pollOf(first[0])} was`;
+  if (gate === "clear") return `In ${year} ${who} closest, with ${share}`;
+  return gate === "within" ? `In ${year} ${who} nearest, but not by more than sampling error` : `In ${year} ${who} nearest, with ${share}`;
 }
 export function errorDek(rows) {
-  if (rows.length === 1) return "How far the one final poll’s primary votes were from the count. Smaller is closer.";
-  const base = "Each final poll’s primaries against the result. Smaller is closer; sort by any column.";
-  return errorGate(rows) === "unknown" ? base + " A poll’s sample size is missing, so whether the lead beats sampling error can’t be tested." : base;
+  if (rows.length === 1) return "How far the final poll’s primary votes were from the count. Smaller is closer.";
+  const base = "Primary votes against the count. Smaller is closer.";
+  return errorGate(rows) === "unknown" ? base + " Without every sample size, the lead can’t be tested against sampling error." : base;
 }
 
 /* the site's own aggregate going into an election: the vote history's polling-day estimate (its term's
@@ -306,14 +337,23 @@ export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
 
 function completePrimary(out) {
-  const { rows, result } = out, errParties = errorParties(rows, result);
+  const { rows, result, agg } = out, errParties = errorParties(rows, result), scored = rows.filter((r) => !r.partial);
+  /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
+  const past = (r) => errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length;
   for (const r of rows) {
-    r.err = errorsOf(r.v, result, errParties, r.n);
-    /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
-    r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
+    r.err = r.partial ? { mis: null, mae: null, rmse: null, max: null, maxAt: null, kl: null, maeSd: null } : errorsOf(r.v, result, errParties, r.n);
+    r.err.out = r.n && !r.partial ? past(r) : null;
   }
-  Object.assign(out, { parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
-    head: primaryHead(out.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(out.year, rows), errDek: errorDek(rows) });
+  /* the site's estimate goes through the same five measures, where it gives every party the polls are scored on */
+  if (agg && errParties.every((k) => agg.v[k] != null)) agg.err = { ...errorsOf(agg.v, result, errParties, null), out: errParties.every((k) => agg.moe[k] != null) ? past(agg) : null };
+  /* a party only the count names is in every poll's Other, so the table folds it into the count's Other too rather
+     than keep a column of blanks */
+  const named = (k) => k === "alp" || k === "lnp" || k === "oth" || rows.some((r) => r.v[k] != null) || (agg && agg.v[k] != null);
+  const folded = PRIM.filter((k) => result[k] != null && !named(k));
+  Object.assign(out, { parties: PRIM.filter((k) => named(k)), folded, shown: { ...result, oth: r2(result.oth + folded.reduce((t, k) => t + result[k], 0)) },
+    avg: averageRow(rows, result, out.tppAvg),
+    head: primaryHead(out.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(out.year, scored), errDek: errorDek(scored) });
+  delete out.tppAvg;
   out.headHtml = headHtml(out.head, "pv-caveat-p"); out.errHeadHtml = headHtml(out.errHead, "pv-caveat-e");
   return out;
 }
@@ -330,7 +370,7 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && (q.tpp_alp != null || q.primaryOnly === true)).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
       const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null, label = finalLabel(h, c.houses);
-      const row = { firm: h.firm, label, ...(label === "Gallup (McNair Anderson)" ? { nameNote: GALLUP_NOTE } : {}), date: h.date, n,
+      const row = { firm: h.firm, ...(h.group ? { group: h.group } : {}), label, ...(label === "Gallup (McNair Anderson)" ? { nameNote: GALLUP_NOTE } : {}), date: h.date, n,
         sampleEff: method?.sampleEff ?? p.sampleEff ?? link?.sampleEff ?? null, sampleEffQuote: method?.sampleEffQuote || null,
         base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
         mode: method?.mode || null, modeTier: method?.modeTier || null, sampling: method?.sampling || null, samplingTier: method?.samplingTier || null, weighting: method?.weighting || null, weightingTier: method?.weightingTier || null,
@@ -344,8 +384,14 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;
-    }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
-    return completePrimary({ id: String(c.year), year: c.year, primaryOnly: c.primaryOnly === true, result, agg: aggregate(D, c.year, result), tpp: c.result, rows });
+      /* closest first; a poll that printed only two parties can't be ranked with the rest, so it comes last */
+    }).sort((a, b) => !!a.partial - !!b.partial || a.avg - b.avg || a.firm.localeCompare(b.firm));
+    /* both readings of the two-party average, as the chart above has them */
+    const tppAvg = [["alp2pp", "err"], ["alp2ppImp", "errImp"]].map(([v, m]) => {
+      const a = pollAverage(c.houses.map((h) => ({ firm: h.firm, group: h.group, alp: h[v], err: h[m] })), c.result);
+      return [a.mean, a.err];
+    });
+    return completePrimary({ id: String(c.year), year: c.year, tppAvg, result, agg: aggregate(D, c.year, result), tpp: c.result, rows });
   });
 }
 
@@ -376,23 +422,24 @@ export function statePrimaries(states = {}, vicSource = {}) {
     const polls = id === "vic2026" ? (vicSource.polls || []) : (e.polls || []), selected = statePolls(e, polls);
     if (!selected.length) throw new Error(`dawn results: no final state polls for ${id}`);
     const rows = selected.map((p) => {
-      const firm = pollFirm(p), n = p.sample ?? null, methodUrl = cleanLink(p.methodUrl);
+      const firm = pollFirm(p), n = p.sample ?? null, how = { ...p, ...(e.methods?.[firm] || {}) }, methodUrl = cleanLink(how.source) || cleanLink(p.methodUrl);
       const primary = { ...p.primary, oth: (p.primary.oth || 0) + (p.primary.ind || 0) };
       const methodEvidence = p.methodEvidence || (id === "vic2026" && firm === "YouGov"
         ? "The published statewide voting-intention figures from YouGov’s 6–23 November release, not its seat-level MRP projections or a derived seat average." : null);
       const row = { firm, label: p.label || null, date: pollEnd(p), n,
-        sampleEff: p.sampleEff ?? null, sampleEffQuote: p.sampleEffQuote || null,
-        mode: p.mode || null, modeTier: p.mode ? "stated" : null, sampling: null, samplingTier: null, weighting: null, weightingTier: null,
-        methodUrl, methodEvidence, methodLinks: methodUrl ? [{ url: methodUrl, label: "Methodology" }] : [],
+        sampleEff: how.sampleEff ?? null, sampleEffQuote: p.sampleEffQuote || null,
+        mode: how.mode || null, modeTier: how.mode ? "stated" : null, sampling: how.sampling || null, samplingTier: how.sampling ? "stated" : null, weighting: how.weighting || null, weightingTier: how.weighting ? "stated" : null,
+        methodUrl, methodEvidence, methodLinks: methodUrl ? [{ url: methodUrl, label: e.methods?.[firm]?.label || "Method" }] : [],
         url: cleanLink(p.releaseUrl) || cleanLink(p.sourceUrl) || cleanLink(p.url) || methodUrl,
         field: fieldworkOf({ fieldStart: pollStart(p), fieldEnd: pollEnd(p) }),
         ...primaryRow(primary, result), tpp: { pub: [null, null], imp: [null, null] }, tmoe: { pub: null, imp: null } };
-      const und = e.undecided?.[firm];
+      const und = e.undecided?.[firm] ?? p.undecided;
       if (und != null) {
         if (!(und > 0 && und < 100)) throw new Error(`dawn results: ${id} has an invalid undecided share for ${firm}`);
         /* explicitly published supplements only: a rounded primary total never supplies an undecided share */
         Object.assign(row, { und, sourcedUnd: true, base: "D+L", basePhrase: BASES.find(([k]) => k === "D+L")[1] });
       }
+      if (und == null && how.base) Object.assign(row, { base: how.base, basePhrase: BASES.find(([k]) => k === how.base)[1] });
       if (row.field && row.field.endsWith(" " + e.year)) row.field = row.field.slice(0, -5);
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       return row;

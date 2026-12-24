@@ -61,7 +61,7 @@ try {
   assert.equal(await undecided("vic2026|DemosAU/Premier National"), "7");
   assert.equal(await undecided("vic2026|YouGov"), "–", "YouGov's unreported undecided stays unknown, not a made-up zero");
   assert.deepEqual(await result(), ["17.9", "35.3", "15.0", "20.5", "11.3"], "VEC statewide result shares");
-  assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 10, "the count plus nine final polls");
+  assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 11, "the count, the polls' average, and nine final polls");
   assert.equal(await page.$$eval("#errors-table tbody tr", (els) => els.length), 9, "all nine reach the error table too");
   assert.deepEqual(await values("YouGov"), ["20.0", "31.0", "16.0", "21.0", "13.0"], "YouGov's raw statewide topline, not seat-level MRP");
   assert.ok(await page.$("#primaries-table [data-k='vic2026|YouGov']"), "Vic's YouGov details key is jurisdiction-specific");
@@ -73,25 +73,28 @@ try {
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Sample: n = 1,506/, "Vic Newspoll keeps its raw respondent sample");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 1,130/, "and adds the methodology statement's effective sample");
   await page.keyboard.press("Escape");
-  assert.match(await page.$eval("#primaries-src", (el) => el.textContent), /5:00 pm, 16 Dec 2026/, "the provisional VEC count is dated openly");
+  assert.match(await page.$eval("#primaries-src", (el) => el.textContent), /final count, 18 Dec 2026/, "the VEC count is dated openly");
 
   await page.click('#errors [data-j="sa2026"]');
   assert.deepEqual(await checked("sa2026"), ["true", "true"], "one SA tab checks both tab strips");
   assert.deepEqual(await years(), ["2026"], "the SA selector has its one election");
-  assert.doesNotMatch(await head(), /Undecided/, "SA stays without an Undecided column while no release reports one");
+  assert.match(await head(), /Undecided/, "SA has the column for the one release that reports an undecided share");
+  assert.equal(await undecided("sa2026|Fox & Hedgehog"), "5");
+  assert.equal(await undecided("sa2026|Newspoll"), "–", "and a dash for the rest");
+  assert.ok(await page.$eval("#primaries .pick", (el) => el.hidden), "a state has one election, so no picker shows");
   assert.deepEqual(await result(), ["37.5", "19.0", "10.4", "22.9", "10.2"], "ECSA result shares, with no double-rounded 19.1 Liberal");
-  assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 6, "the count plus all five final polls, Resolve included");
+  assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 7, "the count, the polls' average, and all five final polls, Resolve included");
   assert.equal(await page.$$eval("#errors-table tbody tr", (els) => els.length), 5, "all five reach the error table");
   assert.deepEqual(await values("YouGov"), ["38.0", "19.0", "12.0", "22.0", "9.0"], "SA YouGov combines its published independents and other parties");
   assert.deepEqual(await values("Resolve"), ["32.0", "18.0", "10.0", "28.0", "11.0"], "the experimental Resolve row is not silently dropped");
   await page.click("#errors-table [data-k='sa2026|Resolve']");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Interactive AI voice/, "its experimental mode stays visible");
-  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /called this 1,112-respondent.* experimental/, "and so does its own qualification");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /called this poll experimental/, "and so does its own qualification");
   await page.keyboard.press("Escape");
   await page.click("#errors-table [data-k='sa2026|DemosAU/Ace Strategies']");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Sample: n = 1,242/, "SA DemosAU keeps its raw respondent sample");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 836/, "and shows its published effective sample");
-  assert.ok(await page.$('.pm-card a[href="https://acestrategies.au/polling/south-australia/march-2026/"]'), "its methodology reaches the publisher's current March briefing");
+  assert.ok(await page.$('.pm-card a[href="https://demosau.com/wp-content/uploads/2026/03/DemosAUACE-Strategies-SA-Poll-March-2026.pdf"]'), "its method link is DemosAU's own report of the poll");
   await page.keyboard.press("Escape");
 
   await page.focus('#primaries [data-j="sa2026"]');

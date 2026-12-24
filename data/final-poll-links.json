@@ -320,15 +320,16 @@
     {
       "year": 2010,
       "firm": "Essential",
-      "url": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-25",
-      "title": "Federal politics – voting intention",
-      "publisher": "Essential Research",
-      "published": "2010-08-16",
-      "fieldStart": "2010-08-10",
-      "fieldEnd": "2010-08-15",
-      "n": 2160,
-      "corroboration": "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html",
-      "evidence": "Essential's own 16 August release describes a two-week average behind the displayed 44/39 table, n=2,160 (not the weekly n=1,001), with leaners included and remaining don't know respondents excluded. The separate 17 August special report is a different three-week average with different figures; no overall undecided share is printed here."
+      "url": "https://www.pollbludger.net/wp-content/uploads/2010/08/Essential-Report_200810.pdf",
+      "title": "Essential Report, 20 August 2010",
+      "publisher": "Essential Research (copy hosted by The Poll Bludger)",
+      "published": "2010-08-20",
+      "fieldStart": "2010-08-13",
+      "fieldEnd": "2010-08-19",
+      "n": 1077,
+      "und": 5,
+      "corroboration": "https://www.pollbludger.net/2010/08/20/essential-research-51-49-to-labor-3/",
+      "evidence": "Essential's last report before the 21 August election: Liberal 40, National 3 (Coalition 43), Labor 38, Greens 12, Family First 2, other/independent 5; Labor 51 / Coalition 49 on 2007 preferences. 1,077 respondents, Friday 13 to Thursday 19 August; the 5% who said don't know after a leaner are left out. The wave of 10–15 August (39/44, n=2,160, a two-week average) was scored here until 24 December 2026; it was the report before this one."
     },
     {
       "year": 2010,
@@ -512,7 +513,7 @@
       "fieldStart": "1998-09-30",
       "fieldEnd": "1998-10-01",
       "corroboration": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
-      "evidence": "Morgan's exact-wave table gives ARS on 30 Sep–1 Oct: Coalition 40, ALP 38, Democrats 9, One Nation 7, Greens 3, Independents/Other 3. Goot notes ARS reported its undecided vote rather than removing it; no exact sample or numeric undecided share is printed.",
+      "evidence": "Morgan's exact-wave table gives ARS on 30 Sep–1 Oct: Coalition 40, ALP 38, Democrats 9, One Nation 7, Greens 3, Independents/Other 3, and 50–50 on two-party. The Australian of 5 October also puts the Bulletin's last poll at 50. The Age's table that day prints Labor 39 and 50.5, the figures The Canberra Times of 2 October gives for the poll in Wednesday 30 September's Bulletin, so that is an earlier wave. Goot notes ARS reported its undecided vote rather than removing it; no exact sample or numeric undecided share is printed.",
       "newsBankCorroboration": [
         {
           "docref": "news/11BC01F6B0F13878",
