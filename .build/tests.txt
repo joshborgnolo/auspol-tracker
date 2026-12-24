@@ -269,6 +269,7 @@ test-vote-caption-fit.mjs
 test-dawn-hover.mjs
 test-dawn-hero-replay-browser.mjs
 test-tpp-inline-switch.mjs
+test-tpp-solo-compare-browser.mjs
 test-dawn-final-return.mjs
 
 [pages]  # the other live pages
