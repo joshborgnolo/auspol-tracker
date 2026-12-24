@@ -6,7 +6,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { settled } from "./polls-settled.mjs";
+import { settled, sortBy } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -92,8 +92,8 @@ try {
   assert.ok(greenValues.slice(descending.length).every((value) => value === "–"), "missing Greens readings sort after measured readings");
   console.log("PASS: Primary sorting retains party identity after the month columns collapse");
 
-  await page.select("#sort", "publication");
-  await page.select("#sort", "fieldwork");
+  await sortBy(page, "publication");
+  await sortBy(page, "fieldwork");
   await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 10);
   for (const width of [390, 320]) {
     await page.setViewport({ width, height: 900 });

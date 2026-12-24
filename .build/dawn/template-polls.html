@@ -396,9 +396,11 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
   .ctl[data-f=twopp] .basis-pick .vote-flip{gap:4px}
   .ctl[data-f=twopp] .rival-pick,.ctl[data-f=twopp] .rival-toggle{gap:3px}
 }
-/* which way the dates run: beside their menu, or on a phone under it, at the end of the count's line. Its room is the same for either answer */
-#sort-dir .vote-label{min-width:5.8em;text-align:right}
-@media(max-width:40em){.ctl .count,.ctl[data-f=twopp] .count{order:1;flex:1 1 calc(100% - 116px);margin:0;text-align:left}#sort-dir{order:2;margin-left:auto}}
+/* the dates' two switches, which date and which way it runs: each keeps the same room for either answer. On a phone they have a line of their own, and the count sits beside the pollster */
+.sort-pick{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px}
+.sort-pick .pl{color:var(--mute);font-weight:500;font-size:13.5px;margin-right:-9px}
+#sort-by{min-width:8.7em}#sort-dir{min-width:7em}
+@media(max-width:40em){.ctl .search{order:-3}.ctl>label:has(#house){order:-2}.ctl .count,.ctl[data-f=twopp] .count{order:-1;flex:1 1 40%;margin:0;text-align:right;line-height:1.25}.sort-pick{flex:1 0 100%}}
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
@@ -461,8 +463,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
     <div class="ctl">
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
-      <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="fieldwork">fieldwork date</option><option value="publication">publication date</option></select></div>
-      <button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label" data-dir-name>newest first</span> <span aria-hidden="true">↓</span></button>
+      <div class="sort-pick"><span class="pl">Sort by</span><button type="button" class="vote-flip" id="sort-by" aria-label="Sort by fieldwork date; switch to publication date"><span class="vote-label">fieldwork date</span> <span aria-hidden="true">⇄</span></button><button type="button" class="vote-flip" id="sort-dir" aria-label="Newest first; switch to oldest first"><span class="vote-label">newest first</span> <span aria-hidden="true">↓</span></button></div>
       <div class="basis-pick fopt" data-for="twopp" hidden><button type="button" class="vote-flip" id="basis-toggle" role="switch" aria-checked="false" aria-label="Implied two-party preferred; switch to published figures"><span class="vote-label" data-basis-name>Implied 2PP</span> <span aria-hidden="true">⇄</span><span id="basis-comma" aria-hidden="true" hidden>,</span></button></div>
       <div class="rival-pick fopt" data-for="twopp" hidden><span id="rival-prefix">Labor v</span> <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp"><span data-rival-name>Coalition</span> <span aria-hidden="true">⇄</span></button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
@@ -1369,12 +1370,12 @@ function setIntervals(){
   document.body.classList.toggle('intervals-on',intervalSwitch.checked);
 }
 
-const sortSelect=$('#sort');
+let published=false;   // the dates are the polls' publication, not their fieldwork
 let newest=true;   // which end of the dates the list starts from
 function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
-function sortDate(p){return sortSelect.value==='publication'&&p.pub?p.pub:fieldDate(p)}
+function sortDate(p){return published&&p.pub?p.pub:fieldDate(p)}
 function monthLabel(ym){
-  if(!ym)return sortSelect.value==='publication'?'Publication date unknown':'Fieldwork date unknown';
+  if(!ym)return published?'Publication date unknown':'Fieldwork date unknown';
   if(/^\d{4}$/.test(ym))return ym;
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
@@ -1401,7 +1402,7 @@ function dateCells(p){
     const release=stamp?(later?'Later printing ':'Published ')+(yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
     return {main:label,sub:release,mobile:label};
   }
-  const published=sortSelect.value==='publication',ym=sortDate(p).slice(0,7);
+  const ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
   const release=stamp?(yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
@@ -1586,9 +1587,10 @@ function drawOwed(){owed=null;fillHouses();drawList()}
 function drawControls(){
   const lane=LANES();
   markTab();$('.ctl').dataset.f=F;
-  const dir=$('#sort-dir'),way=newest?'newest first':'oldest first';
-  dir.firstElementChild.textContent=way;dir.lastElementChild.textContent=newest?'↓':'↑';
-  dir.title='Switch to '+(newest?'oldest':'newest')+' first';dir.setAttribute('aria-label',(newest?'Newest':'Oldest')+' first; switch to '+(newest?'oldest':'newest')+' first');
+  const flip=(id,now,other,lead)=>{const b=$(id),full=lead+now;b.firstElementChild.textContent=now;b.title='Switch to '+other;b.setAttribute('aria-label',full[0].toUpperCase()+full.slice(1)+'; switch to '+other)},
+    dates=['fieldwork date','publication date'],ways=['newest first','oldest first'];
+  flip('#sort-by',dates[+published],dates[+!published],'sort by ');flip('#sort-dir',ways[+!newest],ways[+newest],'');
+  $('#sort-dir').lastElementChild.textContent=newest?'↓':'↑';
   $$('#measure-pick button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===MEASURE)));
   $('#rival-prefix').textContent=compact.matches?'Labor versus':'Labor v';
   const rivalName=CONTEST==='lnp'?(compact.matches?'the Coalition':'Coalition'):'One Nation';
@@ -1635,7 +1637,7 @@ function drawList(){
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
-  const labels=fa.cols(),refColCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
+  const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
@@ -2045,7 +2047,7 @@ $('#conf-pick').addEventListener('click',()=>{
 $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;respond()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
-sortSelect.addEventListener('change',()=>{columnSort=null;respond()});
+$('#sort-by').addEventListener('click',()=>{published=!published;columnSort=null;respond()});
 $('#sort-dir').addEventListener('click',()=>{newest=!newest;columnSort=null;respond()});
 $('#vote-mode').addEventListener('click',e=>{
   consideration=!consideration;
@@ -2151,12 +2153,7 @@ function pollsterPhrase(shown){
   return (o.label||'').replace(/; [^)]*(?=\))/g,'');
 }
 const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
-/* where the "Sort by" label is hidden (phones), the closed menu reads "sorted by …"; the open menu keeps the bare choices */
-const sortCompact=matchMedia('(max-width:40em)');
-const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','sorted by '+t);return sortCompact.matches?'sorted by '+t:t};
-let sortFilter=null;sortFilter=filterSelect({select:sortSelect,label:"Sort by",summary:sortPhrase});sortFilter.refresh();
-sortCompact.addEventListener('change',()=>sortFilter.refresh());
-const menus=[cycleFilter,houseFilter,sortFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
+const menus=[cycleFilter,houseFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
 /* an iPhone sends no click for a tap on plain page, so an open menu would stay over the controls below it: close it as
    the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
 document.addEventListener('pointerup',e=>{for(const m of menus)if(!m.popup.hidden&&!m.popup.contains(e.target)&&!m.trigger.contains(e.target))m.close(false)});

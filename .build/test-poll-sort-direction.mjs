@@ -1,4 +1,4 @@
-// The polls table's dates run either way: "newest first" turns to "oldest first" beside the date menu. Every term,
+// The polls table's dates run either way, by either date, on two switches: "fieldwork date", "newest first". Every term,
 // facet and date type holds the same polls both ways, months and polls in order, undated ones last; the election
 // that closed a term follows its polls; past polls still arriving, or lost, are said where they would go.
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { settled } from "./polls-settled.mjs";
+import { settled, sortBy } from "./polls-settled.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -52,17 +52,24 @@ try {
 
   await Promise.all([[390, "current"], [390, "2022"], [1280, "all"]].map(async ([width, cycle]) => {
     const page = await open(width);
-    const face = () => page.$eval("#sort-dir", (b) => ({ text: b.textContent.trim().replace(/\s+/g, " "), label: b.getAttribute("aria-label"), width: b.getBoundingClientRect().width }));
+    const face = (id = "#sort-dir") => page.$eval(id, (b) => ({ text: b.textContent.trim().replace(/\s+/g, " "), label: b.getAttribute("aria-label"), width: b.getBoundingClientRect().width }));
     const first = await face();
     assert.equal(first.text, "newest first ↓");
     assert.equal(first.label, "Newest first; switch to oldest first");
+    const field = await face("#sort-by");
+    assert.deepEqual([field.text, field.label], ["fieldwork date ⇄", "Sort by fieldwork date; switch to publication date"]);
+    await sortBy(page, "publication");
+    const pub = await face("#sort-by");
+    assert.deepEqual([pub.text, pub.label], ["publication date ⇄", "Sort by publication date; switch to fieldwork date"]);
+    assert.ok(Math.abs(pub.width - field.width) < .6, "either date takes the same room, so nothing beside it moves");
+    await sortBy(page, "fieldwork");
     if (cycle !== "current") { await page.select("#cycle", cycle); await whole(page); }
     const dates = Object.fromEntries((await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).polls.map((p) => [p.k, { fieldwork: p.tbc ? "" : p.d, publication: p.pub || (p.tbc ? "" : p.d) }]))));
     for (const facet of await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f))) {
       if (await page.$eval("#tabs [aria-selected=true]", (b) => b.dataset.f) !== facet) await page.$eval(`#tabs [data-f=${facet}]`, (b) => b.click());
       for (const by of ["fieldwork", "publication"]) {
         const name = `${cycle}, ${facet}, ${by}`;
-        await page.select("#sort", by);
+        await sortBy(page, by);
         await whole(page);
         const down = await read(page);
         await turn(page); await whole(page);
@@ -87,7 +94,7 @@ try {
         await turn(page); await whole(page);
         assert.deepEqual(await read(page), down, `${name}: and back again`);
       }
-      await page.select("#sort", "fieldwork");
+      await sortBy(page, "fieldwork");
     }
     if (cycle === "current") {
       /* its room does not change with its words, so nothing beside it moves */
@@ -97,8 +104,8 @@ try {
         await page.setViewport({ width: w, height: 844, isMobile: true, hasTouch: true });
         for (const facet of ["primary", "twopp", "leaders", "demographics"]) {
           await page.$eval(`#tabs [data-f=${facet}]`, (b) => b.click());
-          const box = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), c = r(".ctl"), d = r("#sort-dir"), n = r("#count"); return { line: Math.abs(d.y + d.height / 2 - n.y - n.height / 2), right: c.right - d.right, clear: d.left - n.right, wide: document.documentElement.scrollWidth - innerWidth }; });
-          assert.ok(box.line < 2 && Math.abs(box.right) < 1 && box.clear > 0 && box.wide <= 0, `${w}px ${facet}: at the end of the count's line (${JSON.stringify(box)})`);
+          const box = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), mid = (b) => b.y + b.height / 2, by = r("#sort-by"), dir = r("#sort-dir"), n = r("#count"), h = r("#house ~ .fd-trigger"); return { line: Math.abs(mid(by) - mid(dir)), gap: dir.left - by.right, count: Math.abs(mid(n) - mid(h)), clear: n.left - h.right, wide: document.documentElement.scrollWidth - innerWidth }; });
+          assert.ok(box.line < 2 && box.gap >= 8 && box.count < 2 && box.clear > 0 && box.wide <= 0, `${w}px ${facet}: the sort is one line, the count beside the pollster (${JSON.stringify(box)})`);
         }
       }
     }
@@ -121,6 +128,7 @@ try {
 
   /* oldest first while the past is on its way: this term's polls wait, since what is coming goes above them */
   const page = await open(390);
+  await page.setCacheEnabled(false);   // or the terms read above are there at once
   await turn(page);
   hold();
   await page.select("#cycle", "all");

@@ -10,3 +10,7 @@ export function settled(page) {
   }
   return page;
 }
+/* the polls page's fieldwork or publication date switch, turned to the date asked for if it isn't there already */
+export async function sortBy(page, date) {
+  await page.$eval("#sort-by", (b, date) => { if (!b.textContent.includes(date)) b.click(); }, date);
+}
