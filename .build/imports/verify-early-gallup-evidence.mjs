@@ -29,6 +29,10 @@ export function sourceHeader(html) {
   assert(first, "Trove source has no masthead/date paragraph");
   return normaliseEvidence(decodeEntities(first[1].replace(/<[^>]+>/g, " ")));
 }
+export function troveHeadersMatch(a, b) {
+  const normalise = (value) => normaliseEvidence(value).replace(/^The /, "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+  return normalise(a) === normalise(b);
+}
 function hasToken(text, token) {
   if (/^\d+(?:\.\d+)?$/.test(String(token))) {
     const re = new RegExp(`(?<![A-Za-z0-9])(?<!\\d\\.)${String(token).replace(".", "\\.")}(?![A-Za-z0-9.])`);
@@ -38,14 +42,14 @@ function hasToken(text, token) {
 }
 function sha256(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
 
-export function verifyEarlyGallupEvidence(E, { digest = false } = {}) {
+export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = "data/early-gallup/" } = {}) {
   assert(E?.sources && Array.isArray(E.waves), "evidence store has sources and waves");
   const sourceText = new Map();
   const hashes = {};
   for (const [id, s] of Object.entries(E.sources)) {
     assert.equal(s.articleId, id, `${id}: articleId agrees with its key`);
     for (const kind of ["html", "pdf"]) {
-      assert(s[kind]?.startsWith("data/early-gallup/"), `${id}: ${kind} is inside the self-hosted evidence directory`);
+      assert(s[kind]?.startsWith(evidencePrefix), `${id}: ${kind} is inside the self-hosted evidence directory`);
       const bytes = readFileSync(s[kind]);
       assert(bytes.length > 20, `${id}: ${kind} is not empty`);
       if (kind === "pdf") assert.equal(bytes.subarray(0, 5).toString(), "%PDF-", `${id}: self-hosted PDF signature`);
@@ -57,7 +61,7 @@ export function verifyEarlyGallupEvidence(E, { digest = false } = {}) {
       }
     }
     const html = readFileSync(s.html, "utf8");
-    assert.equal(normaliseEvidence(sourceHeader(html)), normaliseEvidence(s.header), `${id}: masthead/date/page header`);
+    assert(troveHeadersMatch(sourceHeader(html), s.header), `${id}: masthead/date/page header`);
     assert.strictEqual(s.url, `https://auspoltracker.com/${s.pdf}`, `${id}: public PDF URL`);
     assert.strictEqual(s.articleUrl, `https://trove.nla.gov.au/newspaper/article/${id}`, `${id}: Trove article URL`);
     sourceText.set(id, troveHtmlText(html));

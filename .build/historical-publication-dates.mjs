@@ -114,9 +114,9 @@ export function primaryCandidates(source) {
 export function leadershipCandidates(source) {
   const rows = approvals(source), map = new Map(), articles = new Map(csvFile("data/trove-poll-articles.csv").map((r) => [r.id, r]));
   const earlyGallupPdfs = {
-    "245198753": "data/historical-polls/reports/trove-demographics-245198753.pdf",
-    "230585805": "data/historical-polls/reports/trove-The-Sun-1942-12-28-230585805.pdf",
-    "46768091": "data/historical-polls/reports/trove-1943-09-03-46768091.pdf",
+    "245198753": "downloads/APOP gallup articles/APOP-Gallup-245198753.pdf",
+    "230585805": "downloads/APOP gallup articles/APOP-Gallup-230585805.pdf",
+    "46768091": "downloads/APOP gallup articles/APOP-Gallup-46768091.pdf",
   };
   for (const r of csvFile("data/bulletin-leader-approval.csv")) {
     if (!["pm", "opposition"].includes(r.role) || r.approve === "" || r.disapprove === "") continue;

@@ -3,6 +3,7 @@ import { undPlace, undReadings, undFromReading, undecidedWaves, voteHistoryStamp
 import fs from "node:fs";
 import path from "node:path";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
+import { earlyGallupTableSource, migrateGallupPdfUrl } from "../early-gallup-table-sources.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
 import { ROOT, D, JUR, OUT_DIR, ELECTIONS, cyclePolls, cycleAppr, metricOf, mx, dx, ymOf, r1, r2, fillSeries } from "./polls.mjs";
@@ -437,9 +438,9 @@ for (const c of CYC_META) {
     const b = CYC_BASES[c.src + "|" + p.firm];
     const firm = cycFirmLabel(p.firm);
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
-    const clientFields = cycleClient(p, c);
-    const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || [])].map((s) => [s.url, s])).values()];
-    return {
+    const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date);
+    const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || []), ...(earlyGallup?.sources || [])].map((s) => [s.url, s])).values()];
+    const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
       client: p.client || clientFields.client || null,
@@ -447,7 +448,7 @@ for (const c of CYC_META) {
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleUnreported ? { sampleUnreported: true } : {}),
-      ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
+      ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : earlyGallup?.published ? { published: earlyGallup.published } : {}),
       ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
@@ -457,7 +458,7 @@ for (const c of CYC_META) {
       ...(p.sum != null ? { sum: p.sum } : {}), ...base,
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
       ...(() => { const place = cycUndPlace(p, base); return place ? { undShown: { v: base.und, label: place } } : {}; })(),
-      ...(p.sourceNote ? { sourceNote: p.sourceNote } : {}),
+      ...(p.sourceNote || earlyGallup?.sourceNote ? { sourceNote: [p.sourceNote, earlyGallup?.sourceNote].filter(Boolean).join(" ") } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
       ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
       tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
@@ -474,6 +475,8 @@ for (const c of CYC_META) {
         return alp == null ? {} : { imp_alp: r1(alp) };        // Coalition side is 100 − this
       })(),
     };
+    for (const key of ["url", "releaseUrl", "methodUrl"]) if (row[key]) row[key] = migrateGallupPdfUrl(row[key]);
+    return row;
   });
   cycleSource[c.year] = {
     ...cycFacetData(c),
