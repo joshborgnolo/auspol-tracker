@@ -490,7 +490,7 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.select("#cycle", "1996");
   await page.waitForFunction(() => document.querySelector("#cycle").value === "1996" && [...document.querySelectorAll("tr.poll")].length > 100 && [...document.querySelectorAll("tr.poll")].length < 1000);
-  assert(await page.$$eval("tr.poll", (rows) => { const m = rows.filter((r) => r.querySelector(".expand").textContent === "Roy Morgan" && r.querySelector(".short-date").textContent.includes("Sep")); return m.length > 4 && m.every((r) => /(telephone|face-to-face)$/.test(r.querySelector(".short-sample").innerText.trim())); }), "a phone's rows say it too");
+  assert(await page.$$eval("tr.poll", (rows) => { const m = rows.filter((r) => r.querySelector(".expand").textContent === "Roy Morgan" && r.querySelector(".short-date").textContent.includes("Sep")); return m.length > 4 && m.every((r) => /(telephone|face-to-face)$/.test(r.querySelector(".short-sample").textContent.trim())); }), "a phone's rows say it too");
   await page.setViewport({ width: 1280, height: 850 });
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
