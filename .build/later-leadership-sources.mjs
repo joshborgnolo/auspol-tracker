@@ -52,9 +52,9 @@ export const LATER_LEADERSHIP_WAVES = Object.entries(approvals).flatMap(([cycle,
   const pm = sourceFor(row, "pmNet"), opp = sourceFor(row, "oppNet");
   return { ...row, pmPpm: row.pmPpm ?? null, oppPpm: row.oppPpm ?? null, pm, opp };
 }));
-assert.equal(LATER_LEADERSHIP_WAVES.length, 317);
+assert.equal(LATER_LEADERSHIP_WAVES.length, 292);
 assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "APOP Gallup").length, 3);
-assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "Morgan Gallup").length, 314);
+assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "Morgan Gallup").length, 289);
 
 const outputSource = (source) => ({
   articleId: source.articleId, url: source.url, title: source.title, publisher: source.publisher, published: source.published,
@@ -72,7 +72,7 @@ export function laterLeadershipSource(cycle, firm, date, pmNet, oppNet) {
   const published = same || !opp || !pm || pm.published === opp.published ? (pm || opp).published : null;
   const conflicts = [...new Set([w.pm?.relation, w.opp?.relation].filter((r) => r === "conflict"))];
   const note = [
-    conflicts.length ? "Some later printings vary; the stored nets retain the selected/majority source lineage, with the raw approve/disapprove cells preserved." : null,
+    conflicts.length ? "The paper's tables do not all agree on this reading: this is the figure most of them give, or the first printed." : null,
     pm && opp && pm.published !== opp.published ? `PM and opposition first publication dates differ: PM ${pm.published}; opposition ${opp.published}.` : null,
     `Evidence: ${sources.map((s) => `${s.publisher}, ${s.published}`).join("; ")}.`,
   ].filter(Boolean).join(" ");

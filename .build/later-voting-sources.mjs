@@ -10,9 +10,11 @@ export function laterVotingSource(cycle, firm, date) {
   const w = waves.get(`${cycle}|${firm}|${date}`);
   if (!w) return null;
   const s = w.source;
+  // Morgan's web tables went up in 1998: that is the page's date, never the poll's
+  const web = /^roymorgan-/.test(s.articleId);
   return {
-    published: s.published || w.published || null,
-    sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published ? `, ${s.published}` : ""}.`].filter(Boolean).join(" "),
+    published: (web ? null : s.published) || w.published || null,
+    sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published ? (web ? `, as its website had it on ${s.published}` : `, ${s.published}`) : ""}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.url, label: s.title, publisher: s.publisher },
     ],

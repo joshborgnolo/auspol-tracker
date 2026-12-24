@@ -13688,7 +13688,15 @@
         "tppEra": "1969",
         "dateApprox": "month",
         "published": "1971-04-25",
-        "sourceNote": "Early April 1971, about four weeks after McMahon became prime minister. The shares are of those who marked a ballot."
+        "sourceNote": "Early April 1971, about four weeks after McMahon became prime minister. 6% did not mark a ballot; the party shares already total 100 without them.",
+        "und": 6,
+        "undBasis": "decided",
+        "raw": {
+          "alp": 44,
+          "lnp": 45,
+          "dlp": 8,
+          "oth": 3
+        }
       },
       {
         "date": "1971-06-15",
@@ -19634,7 +19642,7 @@
         "tppEra": "1983"
       },
       {
-        "date": "1984-09-08",
+        "date": "1984-08-25",
         "firm": "Morgan",
         "lnp": 43,
         "alp": 50,
@@ -19645,6 +19653,22 @@
         "oth": 2,
         "tpp_lnp": 46.2,
         "tpp_alp": 53.8,
+        "tppEra": "1983",
+        "sourceNote": "This poll was filed under 1–8 September until 25 December 2026: The Age of 8 September 1984 quoted it as that week's Bulletin poll.",
+        "dateStart": "1984-08-18"
+      },
+      {
+        "date": "1984-09-08",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 4,
+        "tpp_lnp": 45.3,
+        "tpp_alp": 54.7,
         "tppEra": "1983"
       },
       {
@@ -19797,19 +19821,22 @@
         "lnp": 38,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": null,
+        "oth": 2,
         "sample": 1109,
-        "primaryOnly": true,
         "raw": {
           "alp": 52,
-          "lnp": 38
+          "lnp": 38,
+          "dem": 8,
+          "oth": 2
         },
         "url": "https://trove.nla.gov.au/newspaper/article/122528594",
         "sourceId": "historical:1984:1984-11-04:Morgan",
-        "sum": 90,
-        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "1,109 voters, 3–4 November 1984. The Canberra Times of 15 November printed Labor 52 and the Coalition 38; Democrats 8 and others 2 are from The Bulletin's own table.",
+        "tppEra": "1983",
+        "tpp_alp": 57.6,
+        "tpp_lnp": 42.4
       },
       {
         "date": "1984-11-11",
@@ -20077,7 +20104,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-03-27",
+        "date": "1985-03-30",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 47,
@@ -20088,7 +20115,8 @@
         "oth": 1,
         "tpp_lnp": 48.8,
         "tpp_alp": 51.2,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "dateStart": "1985-03-23"
       },
       {
         "date": "1985-03-31",
@@ -20250,7 +20278,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-07-03",
+        "date": "1985-07-06",
         "firm": "Morgan",
         "lnp": 49,
         "alp": 41,
@@ -20261,7 +20289,8 @@
         "oth": 3,
         "tpp_lnp": 53.2,
         "tpp_alp": 46.8,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "dateStart": "1985-06-29"
       },
       {
         "date": "1985-07-14",
@@ -20308,7 +20337,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-07-31",
+        "date": "1985-08-03",
         "firm": "Morgan",
         "lnp": 47,
         "alp": 44,
@@ -20319,7 +20348,8 @@
         "oth": 1,
         "tpp_lnp": 50.5,
         "tpp_alp": 49.5,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "dateStart": "1985-07-27"
       },
       {
         "date": "1985-08-11",
@@ -20379,7 +20409,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-09-09",
+        "date": "1985-09-08",
         "firm": "Morgan",
         "lnp": 50,
         "alp": 43,
@@ -20436,7 +20466,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-10-02",
+        "date": "1985-10-05",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 46,
@@ -20447,7 +20477,8 @@
         "oth": 1,
         "tpp_lnp": 49.1,
         "tpp_alp": 50.9,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "dateStart": "1985-09-28"
       },
       {
         "date": "1985-10-19",
@@ -20478,7 +20509,7 @@
         "tppEra": "1984"
       },
       {
-        "date": "1985-10-30",
+        "date": "1985-11-02",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 47,
@@ -20489,7 +20520,8 @@
         "oth": 2,
         "tpp_lnp": 47.7,
         "tpp_alp": 52.3,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "dateStart": "1985-10-26"
       },
       {
         "date": "1985-11-10",
@@ -63728,7 +63760,8 @@
         "pmNet": 60,
         "oppNet": null,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "Asked in late July 1942. People chose one of four statements about John Curtin: “excellent” and “fairly good” count as approval. The 4% who did not answer are kept in."
       },
       {
         "date": "1942-12-15",
@@ -63736,7 +63769,8 @@
         "pmNet": 63,
         "oppNet": null,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "People chose one of four statements about John Curtin: “excellent” and “fairly good” count as approval. The 3% who did not answer are kept in."
       },
       {
         "date": "1943-08-15",
@@ -63744,7 +63778,8 @@
         "pmNet": 44,
         "oppNet": null,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "People chose one of four statements about John Curtin: “excellent” and “fairly good” count as approval. The paper left out those who did not answer; on that basis 1942's ratings were +62 in July and +64 in December."
       }
     ],
     "1943": [],
@@ -63926,7 +63961,8 @@
         "pmNet": 4,
         "oppNet": 10,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "The jump in Billy Snedden's rating is as printed: The Bulletin describes “a peak of 46 percent after the government lost the two referendums”."
       },
       {
         "date": "1974-01-15",
@@ -63966,7 +64002,8 @@
         "pmNet": 12,
         "oppNet": -21,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "From The Bulletin's later tables. A survey early in the month, before the election was called, gave Gough Whitlam 47% approval, 39% disapproval and Billy Snedden 33% and 46%."
       },
       {
         "date": "1974-05-07",
@@ -63992,7 +64029,8 @@
         "pmNet": 16,
         "oppNet": -6,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "From The Bulletin's tables of August 1974. On 6 July it had printed mid-June as Gough Whitlam 53% approve, 33% disapprove and Billy Snedden 39% and 42%."
       },
       {
         "date": "1974-07-07",
@@ -64003,18 +64041,10 @@
         "oppPpm": null
       },
       {
-        "date": "1974-07-15",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": -6,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1974-07-24",
         "firm": "Morgan Gallup",
         "pmNet": 5,
-        "oppNet": null,
+        "oppNet": -6,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64023,14 +64053,6 @@
         "firm": "Morgan Gallup",
         "pmNet": -4,
         "oppNet": -4,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1974-08-15",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": -5,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64093,7 +64115,7 @@
       {
         "date": "1975-01-15",
         "firm": "Morgan Gallup",
-        "pmNet": null,
+        "pmNet": -9,
         "oppNet": -15,
         "pmPpm": null,
         "oppPpm": null
@@ -64101,7 +64123,7 @@
       {
         "date": "1975-02-08",
         "firm": "Morgan Gallup",
-        "pmNet": null,
+        "pmNet": -8,
         "oppNet": -18,
         "pmPpm": null,
         "oppPpm": null
@@ -64109,7 +64131,7 @@
       {
         "date": "1975-02-22",
         "firm": "Morgan Gallup",
-        "pmNet": null,
+        "pmNet": -5,
         "oppNet": -28,
         "pmPpm": null,
         "oppPpm": null
@@ -64158,7 +64180,7 @@
         "date": "1975-06-14",
         "firm": "Morgan Gallup",
         "pmNet": -14,
-        "oppNet": null,
+        "oppNet": 24,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64182,7 +64204,7 @@
         "date": "1975-07-06",
         "firm": "Morgan Gallup",
         "pmNet": -34,
-        "oppNet": null,
+        "oppNet": 35,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64293,14 +64315,6 @@
         "oppPpm": null
       },
       {
-        "date": "1976-02-04",
-        "firm": "Morgan Gallup",
-        "pmNet": 28,
-        "oppNet": null,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1976-02-07",
         "firm": "Morgan Gallup",
         "pmNet": 21,
@@ -64329,14 +64343,6 @@
         "firm": "Morgan Gallup",
         "pmNet": 20,
         "oppNet": -8,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1976-03-29",
-        "firm": "Morgan Gallup",
-        "pmNet": 20,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64438,26 +64444,10 @@
         "oppPpm": null
       },
       {
-        "date": "1976-08-12",
-        "firm": "Morgan Gallup",
-        "pmNet": -9,
-        "oppNet": null,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1976-08-15",
         "firm": "McNair Anderson",
         "pmNet": 6,
         "oppNet": -6,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1976-08-19",
-        "firm": "Morgan Gallup",
-        "pmNet": -25,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64510,26 +64500,10 @@
         "oppPpm": null
       },
       {
-        "date": "1976-10-28",
-        "firm": "Morgan Gallup",
-        "pmNet": -16,
-        "oppNet": null,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1976-10-30",
         "firm": "Morgan Gallup",
         "pmNet": 8,
         "oppNet": -8,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1976-11-11",
-        "firm": "Morgan Gallup",
-        "pmNet": -14,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64550,26 +64524,10 @@
         "oppPpm": null
       },
       {
-        "date": "1976-11-25",
-        "firm": "Morgan Gallup",
-        "pmNet": -5,
-        "oppNet": null,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1976-11-27",
         "firm": "Morgan Gallup",
         "pmNet": 5,
         "oppNet": -8,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1976-12-09",
-        "firm": "Morgan Gallup",
-        "pmNet": -18,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64590,14 +64548,6 @@
         "oppPpm": null
       },
       {
-        "date": "1976-12-13",
-        "firm": "Morgan Gallup",
-        "pmNet": -5,
-        "oppNet": -18,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1976-12-18",
         "firm": "Morgan Gallup",
         "pmNet": -13,
@@ -64607,14 +64557,6 @@
       },
       {
         "date": "1977-01-22",
-        "firm": "Morgan Gallup",
-        "pmNet": -4,
-        "oppNet": -6,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1977-01-24",
         "firm": "Morgan Gallup",
         "pmNet": -4,
         "oppNet": -6,
@@ -64642,14 +64584,6 @@
         "firm": "Morgan Gallup",
         "pmNet": -6,
         "oppNet": -13,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1977-03-06",
-        "firm": "Morgan Gallup",
-        "pmNet": -6,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64790,14 +64724,6 @@
         "oppPpm": null
       },
       {
-        "date": "1977-08-20",
-        "firm": "Morgan Gallup",
-        "pmNet": -8,
-        "oppNet": -2,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1977-08-27",
         "firm": "Morgan Gallup",
         "pmNet": -6,
@@ -64846,14 +64772,6 @@
         "oppPpm": null
       },
       {
-        "date": "1977-10-29",
-        "firm": "Morgan Gallup",
-        "pmNet": -3,
-        "oppNet": null,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1977-10-30",
         "firm": "Morgan Gallup",
         "pmNet": -3,
@@ -64882,14 +64800,6 @@
         "firm": "McNair Anderson",
         "pmNet": -10,
         "oppNet": -11,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1977-11-15",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": -14,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -64928,14 +64838,6 @@
     ],
     "1977": [
       {
-        "date": "1978-01-14",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": 23,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1978-01-21",
         "firm": "Morgan Gallup",
         "pmNet": 12,
@@ -64947,7 +64849,7 @@
         "date": "1978-02-04",
         "firm": "Morgan Gallup",
         "pmNet": 28,
-        "oppNet": 22,
+        "oppNet": 23,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65067,7 +64969,7 @@
         "date": "1978-09-02",
         "firm": "Morgan Gallup",
         "pmNet": -25,
-        "oppNet": null,
+        "oppNet": 24,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65075,7 +64977,7 @@
         "date": "1978-09-16",
         "firm": "Morgan Gallup",
         "pmNet": -20,
-        "oppNet": null,
+        "oppNet": 21,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65148,14 +65050,6 @@
         "firm": "Morgan Gallup",
         "pmNet": -6,
         "oppNet": 18,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1979-02-04",
-        "firm": "Morgan Gallup",
-        "pmNet": 28,
-        "oppNet": 22,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65369,14 +65263,6 @@
         "oppPpm": null
       },
       {
-        "date": "1980-01-09",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": 9,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1980-01-19",
         "firm": "Morgan Gallup",
         "pmNet": -2,
@@ -65389,14 +65275,6 @@
         "firm": "Morgan Gallup",
         "pmNet": -1,
         "oppNet": 10,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1980-02-03",
-        "firm": "Morgan Gallup",
-        "pmNet": -1,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65830,7 +65708,7 @@
         "date": "1981-12-19",
         "firm": "Morgan Gallup",
         "pmNet": -5,
-        "oppNet": null,
+        "oppNet": 4,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -65935,14 +65813,6 @@
         "firm": "Morgan Gallup",
         "pmNet": -3,
         "oppNet": 5,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1982-06-20",
-        "firm": "Morgan Gallup",
-        "pmNet": -3,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -66253,14 +66123,6 @@
         "oppPpm": null
       },
       {
-        "date": "1983-08-14",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": 9,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1983-08-21",
         "firm": "Morgan Gallup",
         "pmNet": 31,
@@ -66397,14 +66259,6 @@
         "oppPpm": null
       },
       {
-        "date": "1984-04-17",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": -12,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1984-04-21",
         "firm": "Morgan Gallup",
         "pmNet": 59,
@@ -66533,26 +66387,10 @@
         "oppPpm": null
       },
       {
-        "date": "1984-10-06",
-        "firm": "Morgan Gallup",
-        "pmNet": null,
-        "oppNet": -47,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
         "date": "1984-10-07",
         "firm": "Morgan Gallup",
         "pmNet": 46,
         "oppNet": -47,
-        "pmPpm": null,
-        "oppPpm": null
-      },
-      {
-        "date": "1984-10-12",
-        "firm": "Morgan Gallup",
-        "pmNet": 46,
-        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -81106,7 +80944,7 @@
     "1977|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream), plus the final campaign wave (fieldwork 1977-11-26/27: L-NCP 45, ALP 43, Dem 9, DLP 1, Others 2) that the mirror omits, re-read from The Bulletin's printed trend table in the election-day issue (10 Dec 1977, 'FRASER TO WIN', Trove section nla.obj-1732983853; issue OCR nla.obj-1550244333). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1975 election's calibrated constants (FLOW_ERAS[1975] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). The Democrat debut is the adjudicated structural break: no prior Democrat flow existed, so the 1975 set carries dem=0.50 as the documented debut assumption (contemporary pollsters handled the debut the same way).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The scored final wave is the one published in The Australian on 8–9 December 1977 (Age, 12 Dec 1977, p15): Liberal/NCP 46, ALP 43, Democrats 9, DLP 1, others 1, sampled the weekend of 3–4 December and followed up by re-interviews during the week. The 26–27 November Bulletin wave stays in the series. The Bulletin of 10 Dec 1977 (p14, 'Fraser to win') prints the 26–27 November wave with 5 per cent undecided ('all except five percent answered'), and says Morgan's weekly national samples are about 1,000 electors (1,035 for 12–13 November, in the 26 Nov issue, which had undecided at 7 per cent). It does not print the sample or undecided share of the scored 3–4 December wave; it says only that 1,000 Sydney and Melbourne interviews were taken that weekend.",
     "1980|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1977 election's calibrated constants (FLOW_ERAS[1977] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. [1980-10-05] Morgan Gallup Poll taken on 4 and 5 October 1980 (a week before the Herald Survey) and published in the Bulletin of 14 October 1980: Labor 49 per cent, Liberal/NCP 43, Democrats 7, others 1, 'a split, before preferences'; the Bulletin said Labor would narrowly have won an election held on 4 October. Reported in the Sydney Morning Herald of 15 October 1980 (page 1, 'Victory tipped') and 16 October 1980 (page 1). Filed from those reports because the aeforecasts-mirror Morgan waves jump from 28 September to 12 October; the 12 October row is a separate wave. 2PP implied by last-election flows (FLOW_ERAS[1977]).",
     "1983|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1980 election's calibrated constants (FLOW_ERAS[1980] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The Herald's 4 March 1983 table also prints an earlier Morgan Gallup wave, 26-27 February, sample 2,482 (Labor 52, Government 41, Democrats 6, others 1); the scored final is the 3 March phone poll.",
-    "1984|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1983 election's calibrated constants (FLOW_ERAS[1983] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. [1984-09-05] The early-September Bulletin poll prints Labor 50, Coalition 43: the Age of 8 Sep 1984 (page 10, 121123106, David Broadbent: 'This week's Bulletin poll has the Government at 50 per cent and the Opposition at 43') and the SMH of 14 Sep 1984 (page 9, 122723988, Steketee: the latest Morgan Gallup figures put the Government on 50 and the Coalition on 43). The row previously carried Coalition 41 and others 4; Democrats 5 are kept, and others (2) are the remainder to 100. 2PP re-implied from the era flows.",
+    "1984|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1983 election's calibrated constants (FLOW_ERAS[1983] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. [1984-09-08] The Bulletin's table of 25 September 1984, and ten later ones, print 1/8 September as Labor 50, Coalition 41, Democrats 5, others 4. Coalition 43 and others 2, held here from The Age of 8 September and the SMH of 14 September, are the poll of 18/25 August (The Bulletin, 11 September 1984), now filed under its own date.",
     "1987|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1984 election's calibrated constants (FLOW_ERAS[1984] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The scored final wave is the 8–9 July phone survey (n 1,542; ALP 46, Lib/Nat 44, Dem/Other 10) from the Herald's 13 July table, held with Dem/Other in oth; the 4–5 July face-to-face wave stays in the series.",
     "1972|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1969 election's calibrated constants (FLOW_ERAS[1969] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.07 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1963|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1961 election's calibrated constants (FLOW_ERAS[1961] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.27 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",

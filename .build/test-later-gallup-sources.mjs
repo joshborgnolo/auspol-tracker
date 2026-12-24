@@ -3,11 +3,12 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LATER_LEADERSHIP_WAVES, laterLeadershipSource } from "./later-leadership-sources.mjs";
-import { LATER_VOTING_COUNT, laterVotingSource } from "./later-voting-sources.mjs";
+import { LATER_VOTING_COUNT, laterVotingSource, checkLaterVotingSourceRows } from "./later-voting-sources.mjs";
 import { GALLUP_DOWNLOAD_DIR } from "./early-gallup-table-sources.mjs";
+import { NOT_A_WAVE, MOVED, FILLED } from "./bulletin-gallup-corrections.mjs";
 
-assert.equal(LATER_VOTING_COUNT, 68);
-assert.equal(LATER_LEADERSHIP_WAVES.length, 317);
+assert.equal(LATER_VOTING_COUNT, 69);
+assert.equal(LATER_LEADERSHIP_WAVES.length, 292);
 let nonNullNets = 0;
 const sourceIds = new Set();
 const sourceHashes = JSON.parse(fs.readFileSync("data/later-gallup-source-hashes.json", "utf8"));
@@ -22,9 +23,9 @@ for (const w of LATER_LEADERSHIP_WAVES) {
     assert(output.sourceNote.includes(role.publisher));
   } else sourceIds.add(w.pm?.articleId || w.opp?.articleId);
 }
-assert.equal(nonNullNets, 589);
+assert.equal(nonNullNets, 569);
 assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.pm?.relation === "conflict" || w.opp?.relation === "conflict").length, 8);
-assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.pm && w.opp && w.pm.published !== w.opp.published).length, 82);
+assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.pm && w.opp && w.pm.published !== w.opp.published).length, 79);
 assert.deepEqual([...new Set(LATER_LEADERSHIP_WAVES.flatMap((w) => [w.pmPpm, w.oppPpm]))], [null]);
 
 const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
@@ -59,7 +60,73 @@ for (const id of sourceIds) {
     assert.equal(sourceHashes[id][`${kind}Sha256`], digest, `${id}: ${kind} hash matches captured evidence`);
   }
 }
-const datedOctober1979 = fs.readFileSync(`${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-nla.obj-1599250035.html`, "utf8");
-assert(datedOctober1979.includes("Oct 13,20 32 54 14"), "the dated PM source prints approve 32, disapprove 54, undecided 14");
-assert(datedOctober1979.includes("Oct 13, 20 42 30 28"), "the dated opposition source prints approve 42, disapprove 30, undecided 28");
-console.log("PASS: 68 later voting rows and 317 Gallup leadership rows, 589 exact non-null nets, every one linked to NLA or Trove, with its saved scan on file");
+
+/* ---- each figure against the saved page (review of 25 December 2026) ----
+   The first version of this test checked our files against each other. A rating is now looked up on
+   the saved Bulletin page itself: a line ending in its three figures, whose label ends on the day we file. */
+const MON = ["jan", "feb", "ma?r", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const pages = new Map();
+const linesOf = (id) => {
+  if (!pages.has(id)) pages.set(id, fs.readFileSync(`${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.html`, "utf8").replace(/<[^>]+>/g, "\n").replace(/&amp;/g, "&").split("\n").map((l) => l.trim()).filter(Boolean));
+  return pages.get(id);
+};
+const printed = (id, date, figures, dated) => {
+  const [, m, d] = date.split("-").map(Number), lines = linesOf(id);
+  const row = new RegExp(`^(.*?)[\\s:]*${figures.join("[\\s,.'’]+")}$`);
+  return lines.some((l, i) => {
+    const hit = l.replaceAll("|", " ").match(row);
+    if (!hit) return false;
+    const label = /[a-z]/i.test(hit[1]) ? hit[1] : `${lines[i - 1]} ${hit[1]}`; // a label on the line above its figures
+    if (!dated) return new RegExp(MON[m - 1], "i").test(label) || /^\W*(early|mid|late)/i.test(label);
+    return new RegExp(MON[m - 1], "i").test(label) && [d, d + 1].includes(Number(label.replace(/[, ]*19\d\d\W*$/, "").match(/(\d+)\D*$/)?.[1]));
+  });
+};
+// read by eye on the scan, where the OCR has the label or a figure wrong
+const BY_EYE = new Set(["1980-03-01|pm"]);
+let read = 0;
+for (const w of LATER_LEADERSHIP_WAVES) for (const r of [w.pm, w.opp]) if (r?.format === "nla") {
+  const key = `${w.date}|${r.role}`;
+  const found = printed(r.articleId, w.date, [r.approve, r.disapprove, r.undecided], r.dateBasis === "printed");
+  assert.equal(found, !BY_EYE.has(key), `${key}: ${r.leader} ${r.approve}/${r.disapprove}/${r.undecided} on the saved page ${r.articleId}`);
+  read++;
+}
+const voting = JSON.parse(fs.readFileSync(".build/later-gallup-voting-sources.json", "utf8")).waves;
+for (const w of voting) for (const e of w.evidence) if (e.packet) {
+  assert(linesOf(e.packet).includes(e.quote), `${w.date}: "${e.quote}" is on the saved page`);
+  assert(e.quote.endsWith([w.alp, w.lnp, w.dem, w.oth].join(" ")), `${w.date}: the quotation is the row we file`);
+}
+assert.equal(voting.filter((w) => w.evidence.some((e) => e.packet)).length, 21, "every 1984 poll before the election is quoted from The Bulletin");
+const vote = (d) => { const w = voting.find((x) => x.date === d); return [w.alp, w.lnp, w.dem, w.oth]; };
+assert.deepEqual(vote("1984-08-25"), [50, 43, 5, 2], "The Age of 8 September 1984 was quoting the August poll");
+assert.deepEqual(vote("1984-09-08"), [50, 41, 5, 4]);
+const cyclePolls = JSON.parse(fs.readFileSync("data/polls.json", "utf8")).cyclePolls;
+checkLaterVotingSourceRows(cyclePolls); // the polls table holds what the evidence file does
+assert.equal(Object.entries(cyclePolls).flatMap(([c, rows]) => rows.filter((r) => laterVotingSource(c, r.firm, r.date))).length, 69);
+assert.equal(laterVotingSource("1987", "Morgan", "1985-03-30").published, null, "a 1998 web page is not a 1985 poll's publication");
+
+// one survey, one row
+const ratings = LATER_LEADERSHIP_WAVES.flatMap((w) => [w.pm, w.opp].filter(Boolean).map((r) => ({ date: w.date, role: r.role, figs: `${r.approve}/${r.disapprove}/${r.undecided}` })));
+const has = (date, role) => ratings.some((r) => r.date === date && r.role === role);
+for (const x of NOT_A_WAVE) {
+  assert(!has(x.date, x.role), `${x.date} ${x.role}: a copy of ${x.sameAs}`);
+  assert(has(x.sameAs, x.role), `${x.sameAs} ${x.role}: the survey itself`);
+}
+for (const x of MOVED) assert(!has(x.from, x.role) && has(x.date, x.role), `${x.from}: filed at ${x.date}`);
+for (const x of FILLED) assert(has(x.date, x.role), `${x.date} ${x.role}: printed, so filed`);
+// the same three figures within a fortnight, or on the same day of another year, are a copy unless the paper lists both
+const BOTH_PRINTED = new Set([
+  "1975-09-13|1975-09-27|opposition", "1977-09-10|1977-09-24|opposition", "1978-02-18|1978-02-26|opposition", "1978-08-19|1978-09-02|pm",
+  "1979-09-08|1979-09-22|opposition", "1981-04-19|1981-04-26|opposition", "1981-09-12|1981-09-26|opposition", "1981-10-10|1981-10-24|opposition",
+  "1983-08-13|1983-08-28|pm", "1984-03-10|1984-03-24|pm", "1984-10-21|1984-10-28|pm", "1984-11-18|1984-11-25|pm",
+  "1976-12-18|1982-12-18|pm", // January 1983 prints its own December's rating: a coincidence
+]);
+for (const a of ratings) for (const b of ratings) if (a.role === b.role && a.figs === b.figs && a.date < b.date) {
+  const near = (Date.parse(b.date) - Date.parse(a.date)) / 864e5 <= 15 || a.date.slice(5) === b.date.slice(5);
+  if (near) assert(BOTH_PRINTED.has(`${a.date}|${b.date}|${a.role}`), `${a.date} and ${b.date} ${a.role}: both ${a.figs}`);
+}
+
+// Google's page saved these five without the newspaper in it, so the saved files prove nothing. Their links open the real page;
+// the figures are in Morgan's saved table, The Canberra Times's of 3 July 1972 or, for April 1971, read on the live scan (see the row's evidence).
+const EMPTY_CAPTURES = ["1971-04-25", "1971-06-27", "1971-08-29", "1971-09-26", "1972-11-05"];
+for (const w of voting) if (/^sun-herald/.test(w.source.articleId)) assert(EMPTY_CAPTURES.includes(w.source.articleId.slice(11)), `${w.date}: a new Sun-Herald page needs a capture that shows it`);
+console.log(`PASS: 69 later voting rows and 292 Gallup leadership rows, 569 nets, ${read} of them found on the saved Bulletin page; every row linked to NLA or Trove`);

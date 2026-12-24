@@ -37,6 +37,7 @@
    sum off 100. */
 import fs from "node:fs";
 import path from "node:path";
+import { correctBulletinRows } from "../bulletin-gallup-corrections.mjs";
 
 const DIR = process.env.BULLETIN_DIR || ".matilda/bulletin-gallup";
 const OUT = "data/bulletin-leader-approval.csv";
@@ -260,7 +261,9 @@ for (const [k, rs] of byKey) {
 out.sort((a, b) => a.date.localeCompare(b.date) || a.leader.localeCompare(b.leader));
 
 const header = "date,leader,role,approve,disapprove,undecided,net,printings,agreeing,disputed,date_basis,label,first_issue,issues";
-const csv = [header, ...out.map((r) => [r.date, r.leader, r.role, r.approve, r.disapprove, r.undecided, r.net, r.printings, r.agreeing, r.disputed, r.date_basis, JSON.stringify(r.label), r.first_issue, r.issues].join(","))].join("\n") + "\n";
+// labels printed wrongly, or read under the wrong year, made copies of surveys already filed: see that file
+const checked = correctBulletinRows(out);
+const csv = [header, ...checked.map((r) => [r.date, r.leader, r.role, r.approve, r.disapprove, r.undecided, r.net, r.printings, r.agreeing, r.disputed, r.date_basis, JSON.stringify(r.label), r.first_issue, r.issues].join(","))].join("\n") + "\n";
 fs.writeFileSync(OUT + ".tmp", csv); fs.renameSync(OUT + ".tmp", OUT);
 
 const byYear = {};

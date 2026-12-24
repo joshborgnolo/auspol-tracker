@@ -22,7 +22,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "March: Early 43 44 10 3",
@@ -76,7 +76,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "Mid 47 43 6 4",
@@ -129,9 +129,26 @@
         "pdf": null,
         "html": null
       },
-      "relation": "date-only",
-      "note": "The original scan is linked and the existing Sun-Herald research record identifies an early-April 44/45/8/3 wave, but no verbatim figure quotation is available in the local evidence stores and Morgan’s vote60_72 table omits this early-April row. The figures therefore cannot receive the requested exact-quote check here.",
-      "evidence": []
+      "relation": "printed",
+      "note": "Morgan's own later table leaves this poll out.",
+      "evidence": [
+        {
+          "quote": "When the boxes were opened, it was found that 94 per cent had answered the responses derived. LCP 45 per cent; ALP 44; DLP 8; Others 3.",
+          "check": {
+            "lnp": 45,
+            "alp": 44,
+            "dlp": 8,
+            "oth": 3
+          },
+          "basis": "The Sun-Herald, 25 April 1971, page 5, read on Google News Archive's scan on 25 December 2026; its table repeats 'Early April 45 44 8 3'",
+          "tokens": [
+            "LCP 45 per cent",
+            "ALP 44",
+            "DLP 8",
+            "Others 3"
+          ]
+        }
+      ]
     },
     {
       "cycle": "1969",
@@ -155,7 +172,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 45 44 8 3",
@@ -209,7 +226,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "August: Early 46 41 8 5",
@@ -263,7 +280,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "Mid 42 45 10 3",
@@ -317,7 +334,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "September 45 46 7 2",
@@ -371,7 +388,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.html"
       },
       "relation": "allocated",
-      "note": "Interviewing finished 13 November. The contemporary report says 94% answered; it does not license a separate 6% undecided field.",
+      "note": null,
       "evidence": [
         {
           "quote": "Of 1.856 electors who gave their voting intentions in this Gallup Poll, 45 per ccnt said LiberalCountry Party, the same as in the last Gallup Poll on Federal politics in September. The ALP was supported by 45 per cent, compared with 46 per cent in September. An unchanged 7 per cent said DLP, and 3 per cent said Independent.",
@@ -454,7 +471,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.html"
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "Feb. 40; 49 7 4",
@@ -531,7 +548,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Early-April poll completed 8 April before the mini-budget. The sample is the 1,796 electors who gave a voting intention; 7% did not mark a ballot.",
+      "note": null,
       "evidence": [
         {
           "quote": "April: Early 37 50 7 6",
@@ -585,7 +602,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Late-April poll after the mini-budget. Australia Party 2 and minor parties/independents 3 combine to other=5.",
+      "note": "Others include the Australia Party on 2.",
       "evidence": [
         {
           "quote": "An unchanged 7 per cent said they would vote DLP, 2 per cent said they would vote for the Australia Party, and 3 per cent said minor parties or independent.",
@@ -656,7 +673,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-07-03-101992636.html"
       },
       "relation": "allocated",
-      "note": "Beginning-of-June poll completed 10 June; 1,816 electors gave a voting intention and 5% did not mark a ballot.",
+      "note": "Others include the Australia Party.",
       "evidence": [
         {
           "quote": "Of 1,816 electors who gave their voting intention in this Australia-wide survey, 46% said they would vote ALP.",
@@ -732,8 +749,8 @@
         "pdf": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-09-08-102003260.pdf",
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-09-08-102003260.html"
       },
-      "relation": "conflict",
-      "note": "Morgan’s later vote60_72 table has L-NP first and prints July 47 42, implying ALP 42/L-NP 47. The contemporaneous Sun-Herald record and 8 September Canberra Times table have ALP first and print July 47 42, supporting canonical ALP 47/L-NP 42. Preserve the conflict; do not reverse the canonical major pair to fit the later table.",
+      "relation": "printed",
+      "note": "The Canberra Times tables of 8 September and 9 October 1972 print Labor 47, Coalition 42. Morgan's later web table has the two the wrong way round, as it does for August and September.",
       "evidence": [
         {
           "quote": "July 47 42 5 6",
@@ -805,8 +822,8 @@
         "pdf": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-09-08-102003260.pdf",
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-09-08-102003260.html"
       },
-      "relation": "conflict",
-      "note": "Morgan’s later vote60_72 table has L-NP first and prints August 46 43, implying ALP 43/L-NP 46. The contemporaneous 8 September report directly says ALP 46 and Liberal-CP 43 and its ALP-first trend row repeats Aug 46 43. Keep the contemporaneous account and record the retrospective conflict.",
+      "relation": "printed",
+      "note": "The report of 8 September 1972 says Labor 46, Coalition 43 in words and in its table. Morgan's later web table has the two the wrong way round, as it does for July and September.",
       "evidence": [
         {
           "quote": "Of the votes, 46% were fpr the Australian Labor l*arty.",
@@ -901,7 +918,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1972-10-09-102007983.html"
       },
       "relation": "allocated",
-      "note": "Late-September poll; 95% marked ballots. The direct Other=4 is retained rather than the conflicting retrospective 4.5 or 45/46 mirror account.",
+      "note": "The report of 9 October 1972 says Labor 46, Coalition 45. Morgan's later web table has the two the wrong way round, as it does for July and August.",
       "evidence": [
         {
           "quote": "Support for the ALP at 46% is the same as in June and August. It is 1% less than at the last Federal election. The DLP at 5% is also 1% less than at the last election.",
@@ -989,7 +1006,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Morgan retrospective Gallup wave; the printed party shares total 100. The contemporaneous sample is preserved where canonical sample supplies it.",
+      "note": null,
       "evidence": [
         {
           "quote": "October 42 47 5 6",
@@ -1043,7 +1060,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Two weekends, 11–12 and 18–19 November; 2,046 electors and 6% unmarked ballots.",
+      "note": null,
       "evidence": [
         {
           "quote": "In the past two weekends, 2,046 electors were interviewed throughout all of the 126 Federal electorates except the Northern Territory. All except 6% marked ballot papers for the party which would now receive their first preference. Of the ballots, 49% were for the ALP.",
@@ -1144,7 +1161,7 @@
         "html": null
       },
       "relation": "allocated",
-      "note": "Election-eve poll over 25–26 November, distinct from the preceding 11–19 November sample. The source’s 6% unmarked share is not added to the four party lanes.",
+      "note": null,
       "evidence": [
         {
           "quote": "Last weekend, 2,836 electors were interviewed throughout all of the 125 Federal electorates except the Northern Territory. All except 6% marked ballot papers for the party which would receive their first preference.",
@@ -1238,7 +1255,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.html"
       },
       "relation": "printed",
-      "note": "Marked-ballot result. Of 2,073 people aged 16+, 1,770 said they were electors; 4% did not mark a ballot and are not folded into other.",
+      "note": null,
       "evidence": [
         {
           "quote": "On the other hand, only '40% said they would vote Liberal or Country Party.",
@@ -1321,7 +1338,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-02-136968493.html"
       },
       "relation": "printed",
-      "note": "Early-March wave, distinct from the 24–31 March poll. The later 20 April table labels the fieldwork 3–7 March; canonical date and sample remain unchanged.",
+      "note": "The Canberra Times of 20 April 1973 dates it “Mar. 3, 7”.",
       "evidence": [
         {
           "quote": "Fifty-three per cent of the electors interviewed by the Gallup Poll in March said they would vote Labor \"at a Federal election today\".",
@@ -1410,7 +1427,7 @@
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.html"
       },
       "relation": "printed",
-      "note": "Separate 24–31 March wave. Other combines Australia Party 4 and Others 2. The 1,971 sample is electors within 2,270 people interviewed; 5% left ballots unmarked.",
+      "note": "Others are the Australia Party on 4 and the rest on 2.",
       "evidence": [
         {
           "quote": "The actual percentage was 52",
@@ -1511,24 +1528,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "January 7/14 54 39 5 2",
+          "quote": "Jan 7/14 54 39 5 2",
           "check": {
             "alp": 54,
             "lnp": 39,
             "dem": 5,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "January 7/14",
-            "54",
-            "39",
-            "5",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 9 saved issues, first 1984-01-31",
+          "packet": "nla.obj-1314940477"
         }
       ]
     },
@@ -1545,8 +1556,8 @@
       "dateStart": "1984-01-21",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1607493706",
-        "url": "https://nla.gov.au/nla.obj-1607493706",
+        "articleId": "nla.obj-1315429824",
+        "url": "https://nla.gov.au/nla.obj-1315429824",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-02-14",
@@ -1554,24 +1565,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "January 21/28 57 37 4 2",
+          "quote": "Jan 21/28 57 37 4 2",
           "check": {
             "alp": 57,
             "lnp": 37,
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "January 21/28",
-            "57",
-            "37",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 7 saved issues, first 1984-02-14",
+          "packet": "nla.obj-1315429824"
         }
       ]
     },
@@ -1588,8 +1593,8 @@
       "dateStart": "1984-02-18",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1607651494",
-        "url": "https://nla.gov.au/nla.obj-1607651494",
+        "articleId": "nla.obj-1315810202",
+        "url": "https://nla.gov.au/nla.obj-1315810202",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-03-13",
@@ -1597,24 +1602,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "February 18/25 54 40 4 2",
+          "quote": "Feb 18/25 54 40 4 2",
           "check": {
             "alp": 54,
             "lnp": 40,
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "February 18/25",
-            "54",
-            "40",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-03-13",
+          "packet": "nla.obj-1315810202"
         }
       ]
     },
@@ -1640,7 +1639,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "The poll puts Labor's support at 57 per cent and the coalition's at 37 per cent, a shift of two percentage points from the Opposition to the Government in the two weeks since the previous poll.",
@@ -1656,21 +1655,15 @@
           ]
         },
         {
-          "quote": "March 17/24 57 37 4 2",
+          "quote": "Mar 17/24 57 37 4 2",
           "check": {
             "alp": 57,
             "lnp": 37,
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "March 17/24",
-            "57",
-            "37",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 4 saved issues, first 1984-04-24",
+          "packet": "nla.obj-1323584871"
         }
       ]
     },
@@ -1687,33 +1680,27 @@
       "dateStart": "1984-03-31",
       "published": null,
       "source": {
-        "articleId": "roymorgan-vote83_84",
-        "url": "https://web.archive.org/web/20010215042033id_/http://www.roymorgan.com.au:80/polls/trend/vote83_84.html",
-        "title": "Federal Voting Intention — 1983 Election to 1984 Election",
-        "publisher": "Roy Morgan Research Centre",
-        "published": "1998-07-30",
+        "articleId": "nla.obj-1323584871",
+        "url": "https://nla.gov.au/nla.obj-1323584871",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-04-24",
         "pdf": null,
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "March 31/April 7 54 39 5 2",
+          "quote": "Mar 31/Apr 7 54 39 5 2",
           "check": {
             "alp": 54,
             "lnp": 39,
             "dem": 5,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "March 31/April 7",
-            "54",
-            "39",
-            "5",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 7 saved issues, first 1984-04-24",
+          "packet": "nla.obj-1323584871"
         }
       ]
     },
@@ -1730,8 +1717,8 @@
       "dateStart": "1984-04-28",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1613728070",
-        "url": "https://nla.gov.au/nla.obj-1613728070",
+        "articleId": "nla.obj-1323663064",
+        "url": "https://nla.gov.au/nla.obj-1323663064",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-05-22",
@@ -1739,7 +1726,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "April 28/May 5 55 39 4 2",
@@ -1749,14 +1736,8 @@
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "April 28/May 5",
-            "55",
-            "39",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 5 saved issues, first 1984-05-22",
+          "packet": "nla.obj-1323663064"
         }
       ]
     },
@@ -1773,8 +1754,8 @@
       "dateStart": "1984-05-26",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1609561921",
-        "url": "https://nla.gov.au/nla.obj-1609561921",
+        "articleId": "nla.obj-1324419966",
+        "url": "https://nla.gov.au/nla.obj-1324419966",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-06-19",
@@ -1782,7 +1763,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "May 26/June 2 50 42 5 3",
@@ -1792,14 +1773,8 @@
             "dem": 5,
             "oth": 3
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "May 26/June 2",
-            "50",
-            "42",
-            "5",
-            "3"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-06-19",
+          "packet": "nla.obj-1324419966"
         }
       ]
     },
@@ -1816,8 +1791,8 @@
       "dateStart": "1984-06-09",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1639399418",
-        "url": "https://nla.gov.au/nla.obj-1639399418",
+        "articleId": "nla.obj-1401756316",
+        "url": "https://nla.gov.au/nla.obj-1401756316",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-07-03",
@@ -1825,7 +1800,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 9/16 53 40 6 1",
@@ -1835,14 +1810,8 @@
             "dem": 6,
             "oth": 1
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "June 9/16",
-            "53",
-            "40",
-            "6",
-            "1"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-07-03",
+          "packet": "nla.obj-1401756316"
         }
       ]
     },
@@ -1859,16 +1828,16 @@
       "dateStart": "1984-06-23",
       "published": null,
       "source": {
-        "articleId": "roymorgan-vote83_84",
-        "url": "https://web.archive.org/web/20010215042033id_/http://www.roymorgan.com.au:80/polls/trend/vote83_84.html",
-        "title": "Federal Voting Intention — 1983 Election to 1984 Election",
-        "publisher": "Roy Morgan Research Centre",
-        "published": "1998-07-30",
+        "articleId": "nla.obj-1503930672",
+        "url": "https://nla.gov.au/nla.obj-1503930672",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-07-17",
         "pdf": null,
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 23/30 50 42 5 3",
@@ -1878,14 +1847,8 @@
             "dem": 5,
             "oth": 3
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "June 23/30",
-            "50",
-            "42",
-            "5",
-            "3"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 7 saved issues, first 1984-07-17",
+          "packet": "nla.obj-1503930672"
         }
       ]
     },
@@ -1911,7 +1874,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "July 21/22 52 42 4 2",
@@ -1921,14 +1884,8 @@
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "July 21/22",
-            "52",
-            "42",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 7 saved issues, first 1984-08-14",
+          "packet": "nla.obj-1768793357"
         }
       ]
     },
@@ -1941,7 +1898,7 @@
       "oth": 2,
       "dem": 4,
       "dlp": null,
-      "sample": 1924,
+      "sample": 988,
       "dateStart": null,
       "published": null,
       "source": {
@@ -1954,7 +1911,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "July 28/29 50 44 4 2",
@@ -1964,14 +1921,8 @@
             "dem": 4,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "July 28/29",
-            "50",
-            "44",
-            "4",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 8 saved issues, first 1984-08-14",
+          "packet": "nla.obj-1768793357"
         }
       ]
     },
@@ -1988,8 +1939,8 @@
       "dateStart": "1984-08-04",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1706886480",
-        "url": "https://nla.gov.au/nla.obj-1706886480",
+        "articleId": "nla.obj-1504189789",
+        "url": "https://nla.gov.au/nla.obj-1504189789",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-08-28",
@@ -1997,7 +1948,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "August 4/11 51 42 5 2",
@@ -2007,14 +1958,45 @@
             "dem": 5,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "August 4/11",
-            "51",
-            "42",
-            "5",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 12 saved issues, first 1984-08-28",
+          "packet": "nla.obj-1504189789"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-08-25",
+      "firm": "Morgan",
+      "alp": 50,
+      "lnp": 43,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": null,
+      "dateStart": "1984-08-18",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1504352368",
+        "url": "https://nla.gov.au/nla.obj-1504352368",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-09-11",
+        "pdf": null,
+        "html": null
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "August 18/25 50 43 5 2",
+          "check": {
+            "alp": 50,
+            "lnp": 43,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 11 saved issues, first 1984-09-11",
+          "packet": "nla.obj-1504352368"
         }
       ]
     },
@@ -2023,54 +2005,35 @@
       "date": "1984-09-08",
       "firm": "Morgan",
       "alp": 50,
-      "lnp": 43,
-      "oth": 2,
+      "lnp": 41,
+      "oth": 4,
       "dem": 5,
       "dlp": null,
       "sample": null,
       "dateStart": "1984-09-01",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1707151690",
-        "url": "https://nla.gov.au/nla.obj-1707151690",
+        "articleId": "nla.obj-1504789973",
+        "url": "https://nla.gov.au/nla.obj-1504789973",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-09-25",
         "pdf": null,
         "html": null
       },
-      "relation": "conflict",
-      "note": "Morgan’s own 1983–84 trend table prints September 1/8 as ALP 50, L-NP 41, Democrats 5, Others 4. The canonical contemporaneous account instead has coalition 43 and other 2, following The Age of 8 September (page 10, 121123106) and SMH of 14 September (page 9, 122723988), both describing Government 50 and Opposition/Coalition 43. Democrats 5 is shared, but the L-NP and Other cells cannot be silently normalised; canonical figures remain untouched.",
+      "relation": "printed",
+      "note": null,
       "evidence": [
         {
-          "quote": "September 1/8 50 43 5 2",
+          "quote": "Sept 1/8 50 41 5 4",
           "check": {
             "alp": 50,
-            "lnp": 43,
+            "lnp": 41,
             "dem": 5,
-            "oth": 2
+            "oth": 4
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "September 1/8",
-            "50",
-            "43",
-            "5",
-            "2"
-          ]
-        },
-        {
-          "quote": "This week's Bulletin poll has the Government at 50 per cent and the Opposition at 43",
-          "check": {
-            "canonicalAlp": 50,
-            "canonicalLnp": 43
-          },
-          "basis": "The Age, 8 September 1984, page 10, source id 121123106; also reported by SMH 122723988 on 14 September",
-          "tokens": [
-            "121123106",
-            "50",
-            "43"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 11 saved issues, first 1984-09-25",
+          "packet": "nla.obj-1504789973"
         }
       ]
     },
@@ -2087,8 +2050,8 @@
       "dateStart": "1984-09-22",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1707274696",
-        "url": "https://nla.gov.au/nla.obj-1707274696",
+        "articleId": "nla.obj-1504940851",
+        "url": "https://nla.gov.au/nla.obj-1504940851",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-10-09",
@@ -2096,24 +2059,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "September 22/23 50 42 6 2",
+          "quote": "Sept 22/23 50 42 6 2",
           "check": {
             "alp": 50,
             "lnp": 42,
             "dem": 6,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "September 22/23",
-            "50",
-            "42",
-            "6",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 9 saved issues, first 1984-10-09",
+          "packet": "nla.obj-1504940851"
         }
       ]
     },
@@ -2130,8 +2087,8 @@
       "dateStart": "1984-09-29",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1707605098",
-        "url": "https://nla.gov.au/nla.obj-1707605098",
+        "articleId": "nla.obj-1505016111",
+        "url": "https://nla.gov.au/nla.obj-1505016111",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-10-16",
@@ -2139,24 +2096,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "September 29/30 55 37 5 3",
+          "quote": "Sept 29/30 55 37 5 3",
           "check": {
             "alp": 55,
             "lnp": 37,
             "dem": 5,
             "oth": 3
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "September 29/30",
-            "55",
-            "37",
-            "5",
-            "3"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 8 saved issues, first 1984-10-16",
+          "packet": "nla.obj-1505016111"
         }
       ]
     },
@@ -2173,8 +2124,8 @@
       "dateStart": "1984-10-13",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1707857899",
-        "url": "https://nla.gov.au/nla.obj-1707857899",
+        "articleId": "nla.obj-1505417297",
+        "url": "https://nla.gov.au/nla.obj-1505417297",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-10-30",
@@ -2182,7 +2133,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
           "quote": "October 13/14 50 40 6 4",
@@ -2192,14 +2143,8 @@
             "dem": 6,
             "oth": 4
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "October 13/14",
-            "50",
-            "40",
-            "6",
-            "4"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-10-30",
+          "packet": "nla.obj-1505417297"
         }
       ]
     },
@@ -2216,8 +2161,8 @@
       "dateStart": "1984-10-27",
       "published": null,
       "source": {
-        "articleId": "nla.obj-1712981228",
-        "url": "https://nla.gov.au/nla.obj-1712981228",
+        "articleId": "nla.obj-1505665263",
+        "url": "https://nla.gov.au/nla.obj-1505665263",
         "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-11-13",
@@ -2225,24 +2170,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "October 27/28 53 37 7 3",
+          "quote": "Oct 27/28 53 37 7 3",
           "check": {
             "alp": 53,
             "lnp": 37,
             "dem": 7,
             "oth": 3
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "October 27/28",
-            "53",
-            "37",
-            "7",
-            "3"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 4 saved issues, first 1984-11-13",
+          "packet": "nla.obj-1505665263"
         }
       ]
     },
@@ -2252,8 +2191,8 @@
       "firm": "Morgan",
       "alp": 52,
       "lnp": 38,
-      "oth": null,
-      "dem": null,
+      "oth": 2,
+      "dem": 8,
       "dlp": null,
       "sample": 1109,
       "dateStart": "1984-11-03",
@@ -2267,8 +2206,8 @@
         "pdf": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
         "html": "/Users/joshuaborgnolo/auspol-tracker/.worktrees/gallup-later-source-coverage/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.html"
       },
-      "relation": "raw",
-      "note": "Canonical is intentionally primaryOnly: House ALP 52 and coalition 38 plus n=1,109. The report prints no House minor-party vector, so dem and oth remain null. Its NDP 8 and Democrats 10 belong to the Senate, not this House row. Morgan’s later table prints Dem 8/Other 2 but those cells are not promoted into the canonical raw row.",
+      "relation": "printed",
+      "note": null,
       "evidence": [
         {
           "quote": "Results of the survey published in The Bulletin magazine yesterday said Labor would win 52 per cent of the vote in the House, down one percentage point from the last poll taken late last month. Support for the Opposition in the House of Representatives increased by one point to 38 per cent. The poll was taken on the weekend of November 3 to 4 from a sample of 1,109 voters.",
@@ -2288,21 +2227,15 @@
           ]
         },
         {
-          "quote": "November 3/4 52 38 8 2",
+          "quote": "Nov 3/4 52 38 8 2",
           "check": {
             "alp": 52,
             "lnp": 38,
-            "laterTableDem": 8,
-            "laterTableOth": 2
+            "dem": 8,
+            "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/laterTableDem/laterTableOth",
-          "tokens": [
-            "November 3/4",
-            "52",
-            "38",
-            "8",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 3 saved issues, first 1984-11-20",
+          "packet": "nla.obj-1505765037"
         }
       ]
     },
@@ -2328,24 +2261,18 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "November 17/18 50 41 7 2",
+          "quote": "Nov 17/18 50 41 7 2",
           "check": {
             "alp": 50,
             "lnp": 41,
             "dem": 7,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "November 17/18",
-            "50",
-            "41",
-            "7",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 2 saved issues, first 1984-11-27",
+          "packet": "nla.obj-1505859240"
         }
       ]
     },
@@ -2362,33 +2289,27 @@
       "dateStart": "1984-11-24",
       "published": "1984-12-04",
       "source": {
-        "articleId": "nla.obj-1715928272",
-        "url": "https://nla.gov.au/nla.obj-1715928272",
-        "title": "Final poll: it’s Labor with a wildcat Senate",
+        "articleId": "nla.obj-1506350534",
+        "url": "https://nla.gov.au/nla.obj-1506350534",
+        "title": "The Bulletin, Morgan Gallup Poll column",
         "publisher": "The Bulletin",
         "published": "1984-12-04",
         "pdf": null,
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend table supplies the exact four-party row; contemporaneous Bulletin fieldwork and ballot-base evidence are linked where available.",
+      "note": null,
       "evidence": [
         {
-          "quote": "November 24/25 51 40 7 2",
+          "quote": "Nov 24/25 51 40 7 2",
           "check": {
             "alp": 51,
             "lnp": 40,
             "dem": 7,
             "oth": 2
           },
-          "basis": "vote83_84 original House-of-Representatives table, columns alp/lnp/dem/oth",
-          "tokens": [
-            "November 24/25",
-            "51",
-            "40",
-            "7",
-            "2"
-          ]
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 1 saved issue, first 1984-12-04",
+          "packet": "nla.obj-1506350534"
         }
       ]
     },
@@ -2414,7 +2335,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original 8/15 December trend-table row. The 3 January 1985 Canberra Times report independently confirms ALP 49 and Opposition 43 over the two post-election weekends.",
+      "note": "The Canberra Times of 3 January 1985 also gives Labor 49, Coalition 43.",
       "evidence": [
         {
           "quote": "December 8/15 49 43 6 2",
@@ -2471,7 +2392,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "January 12/19 48 43 7 2",
@@ -2514,7 +2435,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "January 26/Feb 2 50 41 6 3",
@@ -2557,7 +2478,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "The 21 February Canberra Times report independently confirms the mid-February 43/47 major pair; Morgan’s table supplies Dem=8 and Other=2.",
+      "note": "The Canberra Times of 21 February 1985 also gives Labor 43, Coalition 47.",
       "evidence": [
         {
           "quote": "February 9/10 43 47 8 2",
@@ -2613,7 +2534,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "February 16/17 49 42 7 2",
@@ -2656,7 +2577,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "The 14 March Canberra Times report independently supplies fieldwork over 23–24 February and 2–3 March and ALP 46, L-NP 46, Democrats 7.",
+      "note": "The Canberra Times of 14 March 1985 also gives 46 to each side and the Democrats 7, and dates the interviews 23–24 February and 2–3 March.",
       "evidence": [
         {
           "quote": "February 23/Mar 2 46 46 7 1",
@@ -2713,7 +2634,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "March 9/16 48 45 6 1",
@@ -2736,7 +2657,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-03-27",
+      "date": "1985-03-30",
       "firm": "Morgan",
       "alp": 47,
       "lnp": 46,
@@ -2756,7 +2677,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date 27 March is retained. The original table labels the wave 23/30 March, supplying the source-verified dateStart of 23 March that cycle-source lacks.",
+      "note": null,
       "evidence": [
         {
           "quote": "March 23/30 47 46 6 1",
@@ -2799,7 +2720,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "April 6/13 48 46 5 1",
@@ -2842,7 +2763,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "April 20/27 48 44 7 1",
@@ -2885,7 +2806,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Federal Morgan wave over 4/11 May, distinct from the McNair Anderson 45/45 poll taken 11–12 May and from NSW state figures.",
+      "note": null,
       "evidence": [
         {
           "quote": "May 4/11 43 49 7 1",
@@ -2928,7 +2849,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "May 18/25 44 47 7 2",
@@ -2971,7 +2892,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 1/8 45 45 7 3",
@@ -3014,7 +2935,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 15/22 41 49 8 2",
@@ -3037,7 +2958,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-07-03",
+      "date": "1985-07-06",
       "firm": "Morgan",
       "alp": 41,
       "lnp": 49,
@@ -3057,7 +2978,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date of 3 July is retained. Morgan labels this wave June 29/July 6, supplying the source-verified start of 29 June that cycle-source lacks.",
+      "note": null,
       "evidence": [
         {
           "quote": "June 29/July 6 41 49 7 3",
@@ -3100,7 +3021,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "July 13/20 44 48 7 1",
@@ -3123,7 +3044,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-07-31",
+      "date": "1985-08-03",
       "firm": "Morgan",
       "alp": 44,
       "lnp": 47,
@@ -3143,7 +3064,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date 31 July is retained. The table labels the wave July 27/August 3, supplying source-verified dateStart 27 July; the 15 August Canberra Times report separately describes almost 2,000 electors on the last July and first August weekends.",
+      "note": null,
       "evidence": [
         {
           "quote": "July 27/Aug 3 44 47 8 1",
@@ -3186,7 +3107,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "August 10/17 47 46 6 1",
@@ -3229,7 +3150,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Federal Morgan wave, not the separate McNair Anderson August 45/44 reading.",
+      "note": null,
       "evidence": [
         {
           "quote": "August 24/31 45 46 6 3",
@@ -3252,7 +3173,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-09-09",
+      "date": "1985-09-08",
       "firm": "Morgan",
       "alp": 43,
       "lnp": 50,
@@ -3272,7 +3193,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date of 9 September is retained while Morgan’s table labels the fieldwork 7/8 September. Do not substitute McNair Anderson’s separate 15 September 47/44 Gallup wave.",
+      "note": null,
       "evidence": [
         {
           "quote": "September 7/8 43 50 5 2",
@@ -3315,7 +3236,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "September 14/21 46 47 5 2",
@@ -3338,7 +3259,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-10-02",
+      "date": "1985-10-05",
       "firm": "Morgan",
       "alp": 46,
       "lnp": 46,
@@ -3358,7 +3279,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date of 2 October is retained while Morgan labels fieldwork 28 September–5 October.",
+      "note": null,
       "evidence": [
         {
           "quote": "September 28/Oct 5 46 46 7 1",
@@ -3401,7 +3322,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "October 12/19 48 44 6 2",
@@ -3424,7 +3345,7 @@
     },
     {
       "cycle": "1984",
-      "date": "1985-10-30",
+      "date": "1985-11-02",
       "firm": "Morgan",
       "alp": 47,
       "lnp": 44,
@@ -3444,7 +3365,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Canonical date of 30 October is retained while Morgan labels fieldwork 26 October–2 November.",
+      "note": null,
       "evidence": [
         {
           "quote": "October 26/Nov 2 47 44 7 2",
@@ -3487,7 +3408,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "November 9/16 48 44 6 2",
@@ -3530,7 +3451,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "November 23/30 46 45 7 2",
@@ -3573,7 +3494,7 @@
         "html": null
       },
       "relation": "printed",
-      "note": "Morgan’s original House trend-table row; canonical figures and date are retained.",
+      "note": null,
       "evidence": [
         {
           "quote": "December 7/14 48 43 7 2",
@@ -3595,34 +3516,5 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "cycle": "1969",
-      "date": "1971-04-15",
-      "firm": "Morgan",
-      "relation": "date-only",
-      "reason": "Exact figure quotation is unavailable in the local evidence stores. The early-April wave is absent from Morgan’s vote60_72 table; the linked Sun-Herald scan must be read before its 44/45/8/3 figures can be citation-ready."
-    },
-    {
-      "cycle": "1969",
-      "date": "1972-07-09",
-      "firm": "Morgan",
-      "relation": "conflict",
-      "reason": "Morgan vote60_72 (L-NP first) prints July 47 42, conflicting with canonical and contemporaneous ALP-first July 47 42. Canonical remains ALP 47/L-NP 42; source reversal is not applied."
-    },
-    {
-      "cycle": "1969",
-      "date": "1972-08-26",
-      "firm": "Morgan",
-      "relation": "conflict",
-      "reason": "Morgan vote60_72 (L-NP first) prints August 46 43, conflicting with the direct 8 September report’s ALP 46/L-CP 43. Both accounts are retained; canonical is unchanged."
-    },
-    {
-      "cycle": "1983",
-      "date": "1984-09-08",
-      "firm": "Morgan",
-      "relation": "conflict",
-      "reason": "Morgan vote83_84 prints 50/41/5/4 while canonical contemporaneous evidence has 50/43/5/2. The other=4 versus other=2 and L-NP=41 versus L-NP=43 discrepancies remain explicit."
-    }
-  ]
+  "unresolved": []
 }

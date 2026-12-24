@@ -3012,19 +3012,22 @@
         "lnp": 38,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": null,
+        "oth": 2,
         "sample": 1109,
-        "primaryOnly": true,
         "raw": {
           "alp": 52,
-          "lnp": 38
+          "lnp": 38,
+          "dem": 8,
+          "oth": 2
         },
         "url": "https://trove.nla.gov.au/newspaper/article/122528594",
         "sourceId": "historical:1984:1984-11-04:Morgan",
-        "sum": 90,
-        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "1,109 voters, 3–4 November 1984. The Canberra Times of 15 November printed Labor 52 and the Coalition 38; Democrats 8 and others 2 are from The Bulletin's own table.",
+        "tppEra": "1983",
+        "tpp_alp": 57.6,
+        "tpp_lnp": 42.4
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-15-122528594",

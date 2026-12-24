@@ -40,6 +40,21 @@ const SOURCE_UPGRADES = new Map([["historical:1987:1987-03-22:Spectrum", {
     sourceNote: "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
   },
 }]]);
+/* A report that printed only the two main parties, finished from the pollster's own table (review of
+   25 December 2026). The evidence for the added figures is in .build/later-gallup-voting-sources.json. */
+const COMPLETED = new Map([["historical:1984:1984-11-04:Morgan", {
+  figures: { alp: 52, lnp: 38 }, remove: ["primaryOnly", "sum"],
+  add: { dem: 8, oth: 2, raw: { alp: 52, lnp: 38, dem: 8, oth: 2 }, tppEra: "1983", tpp_alp: 57.6, tpp_lnp: 42.4,
+    sourceNote: "1,109 voters, 3–4 November 1984. The Canberra Times of 15 November printed Labor 52 and the Coalition 38; Democrats 8 and others 2 are from The Bulletin's own table." },
+}]]);
+const completed = (wave) => {
+  const c = COMPLETED.get(wave.poll.sourceId);
+  if (!c) return wave;
+  for (const [k, v] of Object.entries(c.figures)) assert.equal(wave.poll[k], v, `${wave.poll.sourceId}: the report's ${k}`);
+  const poll = { ...wave.poll, ...c.add };
+  for (const k of c.remove) delete poll[k];
+  return { ...wave, poll };
+};
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const rowKey = (p) => `${p.date}|${p.firm}`;
 export const RE_IDENTIFIED_WAVES = new Map([
@@ -82,7 +97,7 @@ function withoutOurRows(D) {
 
 export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}) {
   const result = replayHistoricalEvidence(withoutOurRows(D), { writeNativeProofs });
-  const waves = [...result.assembly.waves].sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
+  const waves = result.assembly.waves.map(completed).sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
   const keys = new Set();
   for (const wave of waves) {
     const key = `${Number(wave.poll.sourceId.split(":")[1])}|${rowKey(wave.poll)}`;

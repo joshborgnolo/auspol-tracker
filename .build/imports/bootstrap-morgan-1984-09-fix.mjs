@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-/* Morgan 1984-09-05: Age 8 Sep 1984 p10 ("This week's 'Bulletin' poll has the Government at 50 per cent and the Opposition at 43") and
+/* WRONG, and undone on 25 December 2026: The Age was quoting the poll of 18/25 August. The Bulletin of 25 September 1984 prints
+   1/8 September as 50/41/5/4, as first stored (.build/later-gallup-voting-sources.json). Kept as a record; do not run.
+   Morgan 1984-09-05: Age 8 Sep 1984 p10 ("This week's 'Bulletin' poll has the Government at 50 per cent and the Opposition at 43") and
    SMH 14 Sep 1984 p9 (Steketee: latest Morgan Gallup 50 v 43) print Coalition 43, not the stored 41. Others becomes the remainder (2).
    Idempotent. node .build/imports/bootstrap-morgan-1984-09-fix.mjs [--apply] */
 import { readFileSync } from "node:fs";
