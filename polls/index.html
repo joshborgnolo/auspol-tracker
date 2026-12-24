@@ -2127,15 +2127,20 @@ function drawList(){
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
         parties=partyColumns?ORDER.filter(k=>list.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)):ORDER,
         labels=fa.cols(parties),colCount=3+labels.length;
+      /* the table's name for a screen reader: its month or, once a column sorts it, that column */
+      let name=columnSort?({pollster:'pollster name',date:published?'publication date':'fieldwork date',sample:'sample size'})[columnSort.key]:month;
       const headers=labels.map((label,i)=>{
         const abbr=partyColumns&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:'',
-          sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail'):'m'+i;
+          sortKey=F==='primary'?'party:'+(i<parties.length?parties[i]:'tail')
+            /* a table that leaves a party out still sorts each column by its own party, not by its place */
+            :'m'+(partyColumns?(i<parties.length?ORDER.indexOf(parties[i]):ORDER.length+i-parties.length):i);
+        if(columnSort&&columnSort.key===sortKey)name=label;
         return sortHeader(sortKey,label,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head"');
       }).join('');
       /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
       const runs=[list];
       if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
-      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
       tables.at(-1).rows=runs[0].length;
       for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
       if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());
