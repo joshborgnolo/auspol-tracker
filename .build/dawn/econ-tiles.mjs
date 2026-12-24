@@ -13,8 +13,13 @@
    Growth is over a year, except productivity's, which is the average over ten: a year of it is
    mostly noise and revision. Its tile opens the chart's ten-year view.
 
-   Which way is good: down for unemployment, up for the rest, and inflation by its distance from 2.5%,
-   the middle of the RBA's band, so very low inflation isn't read as good. Migration, house prices, tax,
+   Which way is good: down for unemployment and underemployment, up for the rest, and two are judged by
+   more than their own figure. Inflation is by its distance from 2.5%, the middle of the RBA's band, so
+   very low inflation isn't read as good. Rents are by how much faster they rose than wages.
+
+   Left out because another tile says it already, or says it better: youth unemployment (it has moved
+   with unemployment, a correlation of 0.96 since 1993), and employment growth (it rises with the
+   population). GP bulk billing is health policy, and keeps its chart. Migration, house prices, tax,
    spending and debt are left out: whether more of those is better is a matter of politics, or of
    whether the reader owns a home.
 
@@ -41,9 +46,6 @@ export const TARGETS = {
   /* National Housing Accord: 1.2 million homes in the five years from July 2024
      https://treasury.gov.au/policy-topics/housing/accord */
   homes: { perYear: 240000, from: "2024-07" },
-  /* 2025–26 Budget: 9 in 10 GP visits bulk billed by 2030
-     https://www.health.gov.au/sites/default/files/2025-03/budget-2025-26-strengthening-medicare-more-bulk-billing.pdf */
-  bulkBilling: { v: "90%", by: 2030, from: "2025-02" },
 };
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -58,14 +60,14 @@ const r2 = (v) => Math.round(v * 100) / 100;
 export const TILES = [
   { id: "inflation", name: "Inflation", to: "inflation", unit: "%", change: true, plain: true, good: (v) => -Math.abs(v - 2.5) },
   { id: "unemployment", name: "Unemployment", to: "jobs", view: "unemployment", unit: "%", good: (v) => -v },
-  { id: "youth", name: "Youth unemployment", to: "jobs", view: "unemployment", unit: "%", good: (v) => -v },
-  { id: "employment", name: "Employment growth", to: "jobs", view: "growth", unit: "%", change: true },
+  { id: "under", name: "Underemployment", to: "jobs", view: "under", unit: "%", good: (v) => -v },
+  { id: "share", name: "People with a job", to: "jobs", view: "share", unit: "%" },
   { id: "income", name: "Real income per person", to: "living", view: "hhdi", unit: "%", change: true },
   { id: "wages", name: "Real wages", to: "living", view: "earn", unit: "%", change: true },
+  { id: "rents", name: "Rents against wages", to: "living", view: "rents", unit: "%", change: true, good: (v) => -v },
+  { id: "homes", name: "New homes per 1,000", tail: " people", to: "housing", view: "person", unit: "", change: true, plain: true },
   { id: "gdp", name: "GDP per person", to: "living", view: "gdppc", unit: "%", change: true, whole: true },
   { id: "productivity", name: "Productivity", to: "living", view: "prod", unit: "%", change: true, ten: true },
-  { id: "homes", name: "New homes per 1,000", tail: " people", to: "housing", view: "person", unit: "", change: true, plain: true },
-  { id: "bulk", name: "GP visits bulk billed", to: "bulk-billing", unit: "%" },
   { id: "consumers", name: "Consumer confidence", to: "consumers", unit: "" },
   { id: "businesses", name: "Business confidence", to: "businesses", unit: "" },
 ];
@@ -100,7 +102,6 @@ export function targetLine(id, v, ym, homesBuilt = null) {
     return by === "0.0" ? "Within the 2–3% target" : by + (by === "1.0" ? " point " : " points ") + (v > hi ? "above" : "below") + " target";
   }
   if (id === "unemployment") return ym >= TARGETS.fullEmployment.from ? "Full employment: about " + TARGETS.fullEmployment.v : "";
-  if (id === "bulk") return ym >= TARGETS.bulkBilling.from ? "Goal: " + TARGETS.bulkBilling.v + " by " + TARGETS.bulkBilling.by : "";
   if (id === "homes" && homesBuilt != null && ym >= TARGETS.homes.from) {
     const short = Math.round(100 * (1 - homesBuilt / TARGETS.homes.perYear));
     return short > 0 ? short + "% short of Accord pace" : "On pace for the Accord";
@@ -124,7 +125,9 @@ export function oecdHead(scores) {
   return "Australia is " + k + " than the OECD on " + (a[k] === a.of ? "all " + count(a.of) : count(a[k]) + " of " + count(a.of)) + " measures";
 }
 
-/* series: { id: { rows: [{ ym, v }], oecd: [{ ym, v }] | null, built: [{ ym, v }] | null } }, oldest first.
+/* what a reading is judged on: itself, or j where that is something else */
+const judged = (r) => (r.j === undefined ? r.v : r.j);
+/* series: { id: { rows: [{ ym, v, j?, line? }], oecd: [{ ym, v }] | null, built: [{ ym, v }] | null } }, oldest first.
    A cell is [figure, when, its line, its target, score], the score from -1 (worst) to 1 (best). */
 export function econTiles(series, electionDate, asOf) {
   const start = electionDate.slice(0, 7), end = asOf.slice(0, 7), frames = monthsBetween(start, end);
@@ -133,15 +136,15 @@ export function econTiles(series, electionDate, asOf) {
     const S = series[t.id], good = t.good || ((v) => v);
     const held = monthsBetween(FIRST_YEAR + "-01", end).map((ym) => heldAt(S.rows, ym)).filter((r) => r && r.ym >= FIRST_YEAR - 1 + "-01");
     if (held.length < 120) throw new Error("economy tiles: " + t.id + " has under ten years on file");
-    const record = held.map((r) => good(r.v)), mean = held.reduce((s, r) => s + r.v, 0) / held.length;
+    const record = held.map((r) => good(judged(r))), mean = held.reduce((s, r) => s + r.v, 0) / held.length;
     const sd = Math.sqrt(held.reduce((s, r) => s + (r.v - mean) ** 2, 0) / held.length);
     const first = +S.rows[0].ym.slice(0, 4);
     if (first > FIRST_YEAR) late.push({ name: t.name, year: first });
     /* polling day comes before its own month is out: the opening frame is what stood on the day */
     const reach = (ym) => (ym === start && +electionDate.slice(8) < 28 ? monthsBetween(FIRST_YEAR + "-01", ym).at(-2) : ym);
     const cellOwn = (ym) => {
-      const r = heldAt(S.rows, reach(ym)), pc = beats(record, good(r.v)), b = S.built && heldAt(S.built, reach(ym));
-      return { pc, cell: [figure(t, r.v), when(t, r.ym, ym), ownLine(pc), targetLine(t.id, r.v, ym, b && b.v), r2((pc - 50) / 50)] };
+      const r = heldAt(S.rows, reach(ym)), pc = beats(record, good(judged(r))), b = S.built && heldAt(S.built, reach(ym));
+      return { pc, cell: [figure(t, r.v), when(t, r.ym, ym), ownLine(pc), r.line || targetLine(t.id, r.v, ym, b && b.v), r2((pc - 50) / 50)] };
     };
     const both = S.oecd ? S.oecd.map((o) => ({ ym: o.ym, o: o.v, a: (S.rows.find((r) => r.ym === o.ym) || {}).v })).filter((q) => q.a !== undefined) : [];
     const cellOecd = (ym) => {
@@ -155,13 +158,14 @@ export function econTiles(series, electionDate, asOf) {
     if (c) oecd.push(c.at(-1).s);
     return { id: t.id, name: t.name, tail: t.tail || "", to: t.to, view: t.view || null, ten: !!t.ten, own: o.map((q) => q.cell), oecd: c ? c.map((q) => q.cell) : null };
   });
-  const starts = late.length ? " (" + late.map((q) => q.year + " for " + q.name.toLowerCase()).join(", ") + ")" : "";
+  const years = [...new Set(late.map((q) => q.year))].sort();
+  const starts = late.length ? " (" + years.map((y) => y + " for " + late.filter((q) => q.year === y).map((q) => q.name.toLowerCase()).join(" and ")).join("; ") + ")" : "";
   return {
     frames, tiles,
     head: { own: ownHead(own.map((s) => s.at(-1)), own.map((s) => s[0])), oecd: oecdHead(oecd) },
     dek: { own: "Each measure against its own record since " + FIRST_YEAR, oecd: "Against the OECD’s figure for the same period" },
     note: {
-      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Productivity growth is averaged over ten years. Inflation is judged by its distance from 2.5%, so very low inflation counts as bad too. The RBA put full employment at about " + TARGETS.fullEmployment.v + " unemployment in November 2026. The Housing Accord is 1.2 million homes in the five years from July 2024. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
+      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Productivity growth is averaged over ten years. Inflation is judged by its distance from 2.5%, so very low inflation is bad too, and rents by how much faster they rose than wages. Full employment is the RBA’s November 2026 estimate. The Housing Accord is 1.2 million homes in the five years from July 2024. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
       oecd: "Full colour is a gap of one standard deviation of the Australian figure since " + FIRST_YEAR + ". GDP per person is against the OECD as a whole. Productivity growth is averaged over ten years; the OECD’s is per worker, and Australia’s is per hour. The uncoloured tiles have no OECD figure here.",
     },
   };

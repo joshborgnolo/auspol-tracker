@@ -3500,6 +3500,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(JSON.stringify(E.rebaseRows([{ date: "2019-12-31", v: 50 }, { date: "2020-03-31", v: 55 }], "2019-12-31")), JSON.stringify([{ date: "2019-12-31", v: 100 }, { date: "2020-03-31", v: 110.00000000000001 }]), "economy: rebase puts the chosen quarter at 100");
     eq(E.rebaseRows([{ date: "2020-03-31", v: 55 }], "2019-12-31"), null, "economy: no base quarter, no rebased lane");
   }
+  eq(E.rentHead({ date: "2026-09-30", rent: 3.6, wage: -0.2 }), "Rents rose 3.6% in the year to September quarter 2026, and wages fell 0.2%", "economy: rents head");
+  eq(E.rentLevelHead([{ v: 110 }], [{ v: 100 }]), "Rents are 10.0% higher against wages than at the end of 2019");
+  eq(E.rentLevelHead([{ v: 100.2 }], [{ v: 100 }]), "Rents have risen about as much as wages since the end of 2019");
+  eq(E.empPopHead([{ date: "2025-11-30", v: 64 }, { date: "2026-11-30", v: 63.3 }]), "63.3% of people aged 15 and over have a job, down from 64.0% a year earlier");
+  eq(E.unempHead([{ date: "2025-11-30", v: 6.2 }, { date: "2026-11-30", v: 6.3 }], "Underemployment"), "Underemployment is 6.3%, about where it was a year earlier");
   /* Productivity's ten-year view */
   {
     const pt = EC.livingTen.prod, rows = M.macro.prodLevel.rows, n = rows.length - 1;

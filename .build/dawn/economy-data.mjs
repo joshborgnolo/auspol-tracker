@@ -183,6 +183,25 @@ export function impliedRealWpiRows(nominal, cpi) {
     return { date: r.date, v: Math.round((((1 + r.v / 100) / (1 + inflation.get(r.date) / 100) - 1) * 100) * 10) / 10 };
   });
 }
+/* rents and wages over the same year, and how much faster rents rose: the gap is between the two
+   indexes' own changes, so rounding never decides it */
+export function rentsAgainstWages(rents, wages) {
+  const w = new Map(wages.map((r) => [r.date, r.v])), q = new Map(rents.map((r) => [r.date, r.v]));
+  const before = (d) => +d.slice(0, 4) - 1 + d.slice(4);
+  return rents.filter((r) => q.has(before(r.date)) && w.has(r.date) && w.has(before(r.date))).map((r) => {
+    const a = r.v / q.get(before(r.date)), b = w.get(r.date) / w.get(before(r.date));
+    return { date: r.date, rent: r1((a - 1) * 100), wage: r1((b - 1) * 100), gap: r2((a / b - 1) * 100) };
+  });
+}
+export function rentHead(r) {
+  const rose = (v) => (Math.abs(v) < 0.05 ? "were flat" : (v > 0 ? "rose " : "fell ") + f1(Math.abs(v)) + "%");
+  return "Rents " + rose(r.rent) + " in the year to " + quarterWords(r.date) + ", and wages " + rose(r.wage);
+}
+export function rentLevelHead(rents, wages) {
+  const d = (rents.at(-1).v / wages.at(-1).v - 1) * 100;
+  return Math.abs(d) < 0.5 ? "Rents have risen about as much as wages since the end of 2019"
+    : "Rents are " + f1(Math.abs(d)) + "% " + (d < 0 ? "lower" : "higher") + " against wages than at the end of 2019";
+}
 /* a quarterly index as its change on the same quarter a year earlier, 1dp, and as an index put to
    100 at one quarter */
 export function yoyRows(rows) {
@@ -222,11 +241,16 @@ const levelPhrase = (d) => (Math.abs(d) < 0.5 ? "about at" : f1(Math.abs(d)) + "
 export const sectorLevelHead = (mk, nm) => "Market productivity is " + levelPhrase(mk) + " its end-2019 level; non-market productivity is " + levelPhrase(nm) + " its end-2019 level";
 export const giniHead = (r) => "Income inequality was " + r.v.toFixed(3) + " on HILDA’s latest reading, for " + fy(r.date);
 export const UNEMP_MOVE = 0.4;
-export function unempHead(rows) {
+const EMP_POP = "of people aged 15 and over have a job";
+export function empPopHead(rows) {
+  const now = rows.at(-1), then = yearBefore(rows, now.date), d = then ? r1(now.v - then.v) : 0;
+  return f1(now.v) + "% " + EMP_POP + (!then ? "" : Math.abs(d) >= UNEMP_MOVE ? ", " + (d > 0 ? "up" : "down") + " from " + f1(then.v) + "% a year earlier" : ", about the same as a year earlier");
+}
+export function unempHead(rows, name = "Unemployment") {
   const now = rows.at(-1), then = yearBefore(rows, now.date);
   const d = then ? r1(now.v - then.v) : 0;
-  if (then && Math.abs(d) >= UNEMP_MOVE) return "Unemployment has " + (d > 0 ? "risen" : "fallen") + " to " + f1(now.v) + "%, from " + f1(then.v) + "% a year earlier";
-  return "Unemployment is " + f1(now.v) + "%, about where it was a year earlier";
+  if (then && Math.abs(d) >= UNEMP_MOVE) return name + " has " + (d > 0 ? "risen" : "fallen") + " to " + f1(now.v) + "%, from " + f1(then.v) + "% a year earlier";
+  return name + " is " + f1(now.v) + "%, about where it was a year earlier";
 }
 export function employmentGrowthHead(r) {
   return "Employment " + (r.v < 0 ? "fell " : "grew ") + f1(Math.abs(r.v)) + "% in the year to " + quarterWords(r.date);
@@ -1251,8 +1275,9 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const tiles = econTiles({
     inflation: { rows: [...monthly({ rows: X.cpi.rows.filter((r) => r.date < cpiFirst) }), ...monthly(X.cpiMonthly)], oecd: monthly(X.oecdCpiMed) },
     unemployment: { rows: monthly(X.unemp), oecd: monthly(X.oecdUnempMed) },
-    youth: { rows: monthly(X.youthUnemp) },
-    employment: { rows: monthly(X.employmentGrowth) },
+    under: { rows: monthly(X.underemp) },
+    share: { rows: monthly(X.empPop) },
+    rents: { rows: rentsAgainstWages(X.rentLevel.rows, X.wpiNominalLevel.rows).map((r) => ({ ym: r.date.slice(0, 7), v: r.rent, j: r.gap, line: "Wages " + (r.wage < 0 ? "−" : "+") + f1(Math.abs(r.wage)) + "%" })) },
     ...Object.fromEntries([["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"]].map(([id, m]) => {
       const L = LIVING.find((q) => q.id === m);
       return [id, { rows: monthly(X[L.k]), oecd: L.oecd.length ? monthly(X[L.oecd[0][0]]) : null }];
@@ -1260,7 +1285,6 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     productivity: { rows: monthly({ rows: tenYearRows(X.prodLevel.rows) }), oecd: monthly(X.oecdProd10Med) },
     homes: { rows: drawn(housing.person.find((l) => l.id === "capCompleted")),
       built: drawn(housing.counts.find((l) => l.id === "completed")).map((r) => ({ ym: r.ym, v: r.v * 1000 })) },
-    bulk: { rows: bulkBilling ? monthly(bulkBilling.rate) : [] },
     consumers: { rows: gauge("consumer", "consumer") },
     businesses: { rows: gauge("business", "nabBusiness") },
   }, election.date, asOf);
@@ -1306,6 +1330,12 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     lanes: [au(X.wpiNominal.rows, "Nominal Wage Price Index", { abbr: "WPI" }),
       fcLane(TSY.wpi, X.wpiNominal.rows.at(-1), { ...TSY, name: "Treasury nominal WPI", abbr: "Tsy. WPI" }, { id: "tsyNominalWpi", color: "var(--bt)", two: true })].filter(Boolean),
     note: "ABS nominal Wage Price Index (hourly rates for the same jobs, excluding bonuses, original), with no CPI deflation. MYEFO’s nominal WPI forecast is dashed through June 2030; the visual connector from the latest print is not an observation." });
+  /* rents beside the pay for the same jobs, both before inflation: what the rents tile opens */
+  const rentRows = X.rentLevel && X.wpiNominalLevel ? rentsAgainstWages(X.rentLevel.rows, X.wpiNominalLevel.rows) : [];
+  const RENT_NOTE = "Rents: the ABS’s quarterly CPI index for all tenants in the eight capital cities, not only new leases; rent assistance lowers it. Wages: the ABS Wage Price Index, hourly pay for the same jobs. Neither is adjusted for inflation.";
+  if (rentRows.length) living.push({ id: "rents", chip: "Rents", head: rentHead(rentRows.at(-1)),
+    dek: "% change on a year earlier, before inflation, quarterly", when: quarterWords(rentRows.at(-1).date), unit: "pct",
+    lanes: [au(X.rent.rows, "Rents", { abbr: "Rents" }), lane(X.wpiNominal.rows, { id: "wpi", name: "Wages", abbr: "Wages", color: "var(--bt)" })], note: RENT_NOTE });
   if (X.realGdpFy && X.nominalGdpFy && TSY.realGdpFy && TSY.nominalGdpFy) living.push({ id: "gdpFy", chip: "GDP, financial year", head: gdpFyHead(X.realGdpFy.rows.at(-1), X.nominalGdpFy.rows.at(-1)),
     dek: "Mean GDP levels in each financial year, % change on the prior financial year’s average, with MYEFO forecasts",
     when: fyName(+X.realGdpFy.rows.at(-1).date.slice(0, 4)), unit: "pct",
@@ -1393,6 +1423,12 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       lanes: [au(rows, "Wage Price Index", { abbr: "WPI" }),
         lane(aweIdx, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })].filter(Boolean) };
   }
+  if (rentRows.length) {
+    const a = rebaseRows(X.rentLevel.rows, REAL_WAGE_REF), b = rebaseRows(X.wpiNominalLevel.rows, REAL_WAGE_REF);
+    if (a && b) livingActual.rents = { id: "rents", chip: "Rents", head: rentLevelHead(a, b),
+      dek: "Index, December quarter 2019 = 100, before inflation", when: quarterWords(a.at(-1).date), unit: "idx",
+      lanes: [au(a, "Rents", { abbr: "Rents" }), lane(b, { id: "wpi", name: "Wages", abbr: "Wages", color: "var(--bt)" })], note: RENT_NOTE };
+  }
   if (X.wpiNominalLevel && X.wpiNominalLevel.rows.length) {
     const rows = X.wpiNominalLevel.rows;
     livingActual.earnNominal = { id: "earnNominal", chip: "Nominal wages", head: levelHead("The nominal Wage Price Index", rows, "The nominal Wage Price Index is " + f1(rows.at(-1).v) + " (June quarter 2012 = 100)"),
@@ -1432,6 +1468,10 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       fcLane(RBA.unemployment, X.unemp.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
       fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average unemployment rate. Treasury’s is its December 2026 mid-year update’s, for the June-quarter rate through 2029–30. Each dashed connector from the latest reading is a visual bridge, not an observation.", head: unempHead(X.unemp.rows),
       note: "Youth means ages 15–24. Both Australian lines are each age group’s unemployed share of its own labour force. " + (umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "") },
+    underemployment: X.underemp && X.underemp.rows.length ? { lanes: [au(X.underemp.rows, "Underemployment")], head: unempHead(X.underemp.rows, "Underemployment"),
+      note: "ABS Labour Force: people who have a job, want more hours, and could work them, as a share of everyone working or looking for work. They are not counted as unemployed." } : null,
+    employmentShare: X.empPop && X.empPop.rows.length ? { lanes: [au(X.empPop.rows, "People with a job")], head: empPopHead(X.empPop.rows),
+      note: "ABS Labour Force: the employment to population ratio. It counts everyone aged 15 and over, including students and retired people, so an ageing population pulls it down over time." } : null,
     employmentGrowth: X.employmentGrowth && X.employmentGrowth.rows.length ? {
       lanes: [au(X.employmentGrowth.rows, "Employment growth", { abbr: "Growth", color: "var(--bt)" }),
         fcLane(TSY.employment, X.employmentGrowth.rows.at(-1), { ...TSY, name: "Treasury employment growth", abbr: "Tsy. jobs" }, { id: "tsyEmployment", color: "var(--cy2)", two: true })].filter(Boolean),

@@ -70,6 +70,12 @@ try {
     assert.match(employment.note, /June 2030/);
     assert.ok(employment.width <= width, `jobs causes horizontal overflow at ${width}`); checks += 4;
 
+    for (const [id, value, head, note] of [["jobs", "under", /^Underemployment (is|has)/, /want more hours/], ["jobs", "share", /^\d\d\.\d% of people aged 15 and over have a job/, /employment to population/], ["living", "rents", /^Rents (rose|fell|were flat).*wages/, /all tenants/]]) {
+      await choose(id, value);
+      const got = await page.evaluate((k) => ({ head: document.querySelector(`#${k}-h`).textContent, note: document.querySelector(`#${k}-src`).textContent, paths: document.querySelectorAll(`#${k}-svg path`).length, width: document.documentElement.scrollWidth }), id);
+      assert.match(got.head, head); assert.match(got.note, note); assert.doesNotMatch(got.note, /undefined/);
+      assert.ok(got.paths > 0 && got.width <= width, `${value} at ${width}`); checks += 4;
+    }
     await choose("living", "earnNominal", () => document.querySelector("#living-h").textContent.includes("nominal Wage Price Index"));
     const nominal = await page.evaluate(() => ({ head: document.querySelector("#living-h").textContent, note: document.querySelector("#living-src").textContent, width: document.documentElement.scrollWidth }));
     assert.match(nominal.head, /nominal Wage Price Index/);

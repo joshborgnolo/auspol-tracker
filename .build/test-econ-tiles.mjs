@@ -8,6 +8,7 @@ import { once } from "node:events";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { econTiles, beats, heldAt, monthAt, monthsBetween, ownLine, ownHead, oecdHead, targetLine, tileStyle, TARGETS } from "./dawn/econ-tiles.mjs";
+import { rentsAgainstWages } from "./dawn/economy-data.mjs";
 import { contrast, mix } from "./dawn/tri-colour.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -41,6 +42,16 @@ assert.equal(targetLine("homes", 9, "2026-06", TARGETS.homes.perYear), "On pace 
 assert.equal(targetLine("homes", 6.4, "2024-06", 179879), "", "the Accord starts in July 2024");
 assert.equal(targetLine("wages", 1, "2026-06"), "");
 
+/* rents are judged on the gap from wages, and the tile prints both */
+{
+  const q = (a, b) => [{ date: "2025-09-30", v: a }, { date: "2026-09-30", v: b }];
+  assert.deepEqual(rentsAgainstWages(q(100, 103), q(100, 105)), [{ date: "2026-09-30", rent: 3, wage: 5, gap: -1.9 }]);
+  const months = monthsBetween("1993-01", "2026-12");
+  const R = econTiles({ rents: { rows: months.map((ym, i) => ({ ym, v: 5, j: -i, line: "Wages +1.0%" })) } , inflation: { rows: months.map((ym) => ({ ym, v: 2.5 })), oecd: [{ ym: "2026-06", v: 3 }] } }, "2025-05-03", "2026-12-22");
+  const last = R.tiles.find((t) => t.id === "rents").own.at(-1);
+  assert.ok(last[4] > 0.98 && last[0] === "+5.0%" && last[3] === "Wages +1.0%", "a steady rise in rents is good once wages outrun it");
+}
+
 const many = (n, v) => Array(n).fill(v);
 assert.equal(ownHead([...many(9, 20), ...many(3, 80)], [...many(5, 20), ...many(2, 50), ...many(5, 80)]), "Nine of 12 measures are worse than usual, up from five at the election");
 assert.equal(ownHead([...many(1, 20), ...many(2, 50)], many(3, 20)), "One of 3 measures is worse than usual, down from three at the election");
@@ -52,7 +63,7 @@ assert.equal(oecdHead([1, 1]), "Australia is better than the OECD on all two mea
 /* a made-up measure of each kind, rising steadily from 1993 */
 const steadily = (from, by) => monthsBetween("1993-01", "2026-12").map((ym, i) => ({ ym, v: from + by * i }));
 const T = econTiles({ inflation: { rows: steadily(2.5, 0.01), oecd: [{ ym: "2025-04", v: 2.5 }, { ym: "2026-06", v: 9 }] },
-  unemployment: { rows: steadily(3, 0.01) }, consumers: { rows: steadily(50, 0.1) }, bulk: { rows: [] } }, "2025-05-03", "2026-12-22");
+  unemployment: { rows: steadily(3, 0.01) }, consumers: { rows: steadily(50, 0.1) }, homes: { rows: [] } }, "2025-05-03", "2026-12-22");
 assert.deepEqual(T.tiles.map((t) => t.id), ["inflation", "unemployment", "consumers"], "a measure with nothing on file has no tile");
 assert.equal(T.frames[0] + T.frames.at(-1), "2025-052026-12");
 const [inflation, unemployment, consumers] = T.tiles;
@@ -82,6 +93,14 @@ assert.equal(P.tiles[1].own.at(-1)[0], D.jobs.lanes[0].line.at(-1)[1].toFixed(1)
   assert.equal(t.oecd.at(-1)[2], "OECD median " + said(end("oecdProd10Med").line.at(-1)[1]));
 }
 assert.ok(html.indexOf('id="top"') < html.indexOf('id="tiles"') && html.indexOf('id="tiles"') < html.indexOf('id="consumers"'), "the second panel");
+
+{
+  const last = (id) => P.tiles.find((t) => t.id === id).own.at(-1), end = (l) => l.line.at(-1)[1].toFixed(1) + "%";
+  assert.equal(last("under")[0], end(D.underemployment.lanes[0]));
+  assert.equal(last("share")[0], end(D.employmentShare.lanes[0]));
+  const rents = D.living.find((m) => m.id === "rents").lanes;
+  assert.equal(last("rents")[0].slice(1) + last("rents")[3], end(rents[0]) + "Wages +" + end(rents[1]), "the rents tile and its chart agree");
+}
 
 /* every depth of both colours carries its text, in both themes */
 const vars = (block) => Object.fromEntries([...block.matchAll(/--ec-(bad|good|mid|on):(#[0-9a-f]+)/g)].map((m) => [m[1], m[2].length === 4 ? "#" + [...m[2].slice(1)].map((c) => c + c).join("") : m[2]]));
@@ -172,7 +191,7 @@ try {
   assert.deepEqual(after, first, "and settles on today's");
 
   /* a tile opens its chart on its own measure */
-  for (const [id, sel, want] of [["gdp", "#living-name", "GDP per person"], ["employment", "#jobs-name", "Employment growth"], ["youth", "#jobs-name", "Unemployment rate"], ["wages", "#living-name", "Earnings"]]) {
+  for (const [id, sel, want] of [["gdp", "#living-name", "GDP per person"], ["share", "#jobs-name", "People with a job"], ["under", "#jobs-name", "Underemployment rate"], ["unemployment", "#jobs-name", "Unemployment rate"], ["rents", "#living-name", "Rents"], ["wages", "#living-name", "Earnings"]]) {
     const i = P.tiles.findIndex((t) => t.id === id);
     await page.evaluate((n) => document.querySelectorAll(".ect")[n].click(), i);
     assert.equal(await page.$eval(sel, (e) => e.textContent), want, id);
