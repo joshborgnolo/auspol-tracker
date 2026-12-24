@@ -158,12 +158,19 @@ export function applyWave(store, reading, source, field) {
     date: `${reading.year}-${oldAu.date.slice(5)}`, v: reading.au,
   };
   if (field) { nextAu.field = field; delete nextAu.approxDate; }
-  else { delete nextAu.field; nextAu.approxDate = true; }
+  else if (!sameYear) nextAu.approxDate = true;
+  /* A wave already on file is only checked: the same figures leave its source and
+     note as written. Rewriting them put a raw data address where the OECD's page
+     was, dropped the earlier waves' notes, and read as a new wave every day. */
+  if (sameYear) return { ...store, series: store.series.map((s) =>
+    s.id === "oecd-avg" ? { ...s, readings: [...s.readings.slice(0, -1), nextAvg] }
+    : s.id === "oecd-au" ? { ...s, readings: [...s.readings.slice(0, -1), nextAu] }
+    : s) };
   return { ...store, series: store.series.map((s) => s.id === "oecd-average" ? s :
     s.id === "oecd-avg" ? { ...s, source, note: "Published named OECD cohort average; never recomputed from the country rows. November is only an approximate chart-placement month for annual releases.",
-      readings: [...s.readings.slice(0, sameYear ? -1 : undefined), nextAvg] }
+      readings: [...s.readings, nextAvg] }
     : s.id === "oecd-au" ? { ...s, source,
-      readings: [...s.readings.slice(0, sameYear ? -1 : undefined), nextAu] }
+      readings: [...s.readings, nextAu] }
     : s) };
 }
 

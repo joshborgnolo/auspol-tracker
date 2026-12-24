@@ -162,12 +162,14 @@ jobs:
     if: always()
     # the existing Vision reader handles ANUpoll's raster CI
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 30 # a filed reading is two builds, and two more each time main moves first
     permissions:
       contents: write
       issues: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main # not the commit that started the run: macOS runners can queue for minutes
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
@@ -277,7 +279,12 @@ jobs:
           # quiet main took nothing and stayed green, and a moved one went red
           # (20-23 Dec 2026)
           git commit -m "Update life satisfaction, trust and national direction from official surveys"
-          push_main "Update life satisfaction, trust and national direction from official surveys" "${FILES[@]}" || exit 1
+          # A build takes this runner two minutes, so an updater often lands first,
+          # and push_main can only re-run a wrapper script, which this isn't
+          for try in 1 2 3; do
+            push_main "Update life satisfaction, trust and national direction from official surveys" "${FILES[@]}" && exit 0
+          done
+          exit 1
       - name: Report a life-satisfaction reader guard
         if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0' || steps.anu-trust.outputs.code != '0' || steps.anu-direction.outputs.code != '0' || steps.oecd-trust.outputs.code != '0'
         env:
