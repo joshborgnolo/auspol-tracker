@@ -1507,6 +1507,429 @@
       ]
     },
     {
+      "cycle": "1980",
+      "date": "1983-01-29",
+      "firm": "Morgan",
+      "alp": 48,
+      "lnp": 43,
+      "oth": 2,
+      "dem": 7,
+      "dlp": null,
+      "sample": 1808,
+      "dateStart": "1983-01-22",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1314273548",
+        "url": "https://nla.gov.au/nla.obj-1314273548",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-02-15",
+        "page": 23,
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-02-15.pdf",
+        "published": "1983-02-15",
+        "url": "https://nla.gov.au/nla.obj-1314273548"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "January 22/29 48 43 7 2",
+          "check": {
+            "alp": 48,
+            "lnp": 43,
+            "dem": 7,
+            "oth": 2
+          },
+          "basis": "The Bulletin's table of 19 April 1983, columns ALP, L-NP, Democrats, others. The issue of 15 February, which first printed the poll, puts the Coalition first: Jan 22/29 43 48 7 2",
+          "packet": "nla.obj-1311899419"
+        }
+      ]
+    },
+    {
+      "cycle": "1980",
+      "date": "1983-02-13",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 41,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": null,
+      "dateStart": "1983-02-12",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1932036843",
+        "url": "https://nla.gov.au/nla.obj-1932036843",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-05-03",
+        "laterTable": true,
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-05-03.pdf",
+        "published": "1983-05-03",
+        "url": "https://nla.gov.au/nla.obj-1932036843"
+      },
+      "relation": "printed",
+      "note": "Read from The Bulletin's later tables; the issue that first printed this poll hasn't been found. Its tables of 31 May and 7 June 1983 slip a line and give this poll the figures of 19–20 February (Labor 52, Coalition 42); five others print it as here.",
+      "evidence": [
+        {
+          "quote": "February 12/13 52 41 5 2",
+          "check": {
+            "alp": 52,
+            "lnp": 41,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1923534194"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-04-16",
+      "firm": "Morgan",
+      "alp": 56,
+      "lnp": 37,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1878,
+      "dateStart": "1983-04-09",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1932036843",
+        "url": "https://nla.gov.au/nla.obj-1932036843",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-05-03",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-05-03.pdf",
+        "published": "1983-05-03",
+        "url": "https://nla.gov.au/nla.obj-1932036843"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "April 9/16 56 37 5 2",
+          "check": {
+            "alp": 56,
+            "lnp": 37,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1923534194"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-05-14",
+      "firm": "Morgan",
+      "alp": 55,
+      "lnp": 38,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 2029,
+      "dateStart": "1983-05-07",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1312369871",
+        "url": "https://nla.gov.au/nla.obj-1312369871",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-05-31",
+        "page": 23,
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-05-31.pdf",
+        "published": "1983-05-31",
+        "url": "https://nla.gov.au/nla.obj-1312369871"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "May 7/14 55 38 5 2",
+          "check": {
+            "alp": 55,
+            "lnp": 38,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1312369871"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-06-18",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 40,
+      "oth": 2,
+      "dem": 6,
+      "dlp": null,
+      "sample": 2290,
+      "dateStart": "1983-06-11",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1314392584",
+        "url": "https://nla.gov.au/nla.obj-1314392584",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-07-05",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-07-05.pdf",
+        "published": "1983-07-05",
+        "url": "https://nla.gov.au/nla.obj-1314392584"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "June 11/18 52 40 6 2",
+          "check": {
+            "alp": 52,
+            "lnp": 40,
+            "dem": 6,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1314392584"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-07-16",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 42,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1972,
+      "dateStart": "1983-07-09",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1639525856",
+        "url": "https://nla.gov.au/nla.obj-1639525856",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-08-02",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-08-02.pdf",
+        "published": "1983-08-02",
+        "url": "https://nla.gov.au/nla.obj-1639525856"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Jul 9/16 51 42 5 2",
+          "check": {
+            "alp": 51,
+            "lnp": 42,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1401699600"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-08-21",
+      "firm": "Morgan",
+      "alp": 50,
+      "lnp": 43,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1057,
+      "dateStart": "1983-08-20",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1940474231",
+        "url": "https://nla.gov.au/nla.obj-1940474231",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-09-13",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-09-13.pdf",
+        "published": "1983-09-13",
+        "url": "https://nla.gov.au/nla.obj-1940474231"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "August 20/21 50 43 5 2",
+          "check": {
+            "alp": 50,
+            "lnp": 43,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1923509119"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-09-24",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 42,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 2106,
+      "dateStart": "1983-09-17",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1652289576",
+        "url": "https://nla.gov.au/nla.obj-1652289576",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-10-11",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-10-11.pdf",
+        "published": "1983-10-11",
+        "url": "https://nla.gov.au/nla.obj-1652289576"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Sept 17/24 51 42 5 2",
+          "check": {
+            "alp": 51,
+            "lnp": 42,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1453497372"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-10-22",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 42,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1789,
+      "dateStart": "1983-10-15",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1605041615",
+        "url": "https://nla.gov.au/nla.obj-1605041615",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1983-11-08",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1983-11-22.pdf",
+        "published": "1983-11-22",
+        "url": "https://nla.gov.au/nla.obj-1605076262"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Oct 15/22 51 42 5 2",
+          "check": {
+            "alp": 51,
+            "lnp": 42,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1314073794"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1983-12-17",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 41,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 2193,
+      "dateStart": "1983-12-10",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1647608190",
+        "url": "https://nla.gov.au/nla.obj-1647608190",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-01-10",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-01-10.pdf",
+        "published": "1984-01-10",
+        "url": "https://nla.gov.au/nla.obj-1647608190"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Dec 10/17 52 41 5 2",
+          "check": {
+            "alp": 52,
+            "lnp": 41,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1453622183"
+        }
+      ]
+    },
+    {
       "cycle": "1983",
       "date": "1984-01-14",
       "firm": "Morgan",
@@ -1582,6 +2005,48 @@
     },
     {
       "cycle": "1983",
+      "date": "1984-02-11",
+      "firm": "Morgan",
+      "alp": 57,
+      "lnp": 37,
+      "oth": 2,
+      "dem": 4,
+      "dlp": null,
+      "sample": 2143,
+      "dateStart": "1984-02-04",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1607609880",
+        "url": "https://nla.gov.au/nla.obj-1607609880",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-02-28",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-02-28.pdf",
+        "published": "1984-02-28",
+        "url": "https://nla.gov.au/nla.obj-1607609880"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Feb 4/11 57 37 4 2",
+          "check": {
+            "alp": 57,
+            "lnp": 37,
+            "dem": 4,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1315483362"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
       "date": "1984-02-25",
       "firm": "Morgan",
       "alp": 54,
@@ -1614,6 +2079,48 @@
           },
           "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-03-13",
           "packet": "nla.obj-1315810202"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-03-10",
+      "firm": "Morgan",
+      "alp": 55,
+      "lnp": 39,
+      "oth": 1,
+      "dem": 5,
+      "dlp": null,
+      "sample": 2809,
+      "dateStart": "1984-03-03",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1608348620",
+        "url": "https://nla.gov.au/nla.obj-1608348620",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-03-27",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-03-27.pdf",
+        "published": "1984-03-27",
+        "url": "https://nla.gov.au/nla.obj-1608348620"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "March 3/10 55 39 5 1",
+          "check": {
+            "alp": 55,
+            "lnp": 39,
+            "dem": 5,
+            "oth": 1
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1315862696"
         }
       ]
     },
@@ -1706,6 +2213,48 @@
     },
     {
       "cycle": "1983",
+      "date": "1984-04-21",
+      "firm": "Morgan",
+      "alp": 55,
+      "lnp": 39,
+      "oth": 3,
+      "dem": 3,
+      "dlp": null,
+      "sample": 1628,
+      "dateStart": "1984-04-14",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1609025007",
+        "url": "https://nla.gov.au/nla.obj-1609025007",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-05-08",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-05-22.pdf",
+        "published": "1984-05-22",
+        "url": "https://nla.gov.au/nla.obj-1613728070"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "April 14/21 55 39 3 3",
+          "check": {
+            "alp": 55,
+            "lnp": 39,
+            "dem": 3,
+            "oth": 3
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1323663064"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
       "date": "1984-05-05",
       "firm": "Morgan",
       "alp": 55,
@@ -1738,6 +2287,48 @@
           },
           "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 5 saved issues, first 1984-05-22",
           "packet": "nla.obj-1323663064"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-05-19",
+      "firm": "Morgan",
+      "alp": 54,
+      "lnp": 39,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 2070,
+      "dateStart": "1984-05-12",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1613220987",
+        "url": "https://nla.gov.au/nla.obj-1613220987",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-06-05",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-06-05.pdf",
+        "published": "1984-06-05",
+        "url": "https://nla.gov.au/nla.obj-1613220987"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "May 12/19 54 39 5 2",
+          "check": {
+            "alp": 54,
+            "lnp": 39,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1323778776"
         }
       ]
     },
@@ -1849,6 +2440,48 @@
           },
           "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 7 saved issues, first 1984-07-17",
           "packet": "nla.obj-1503930672"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-07-14",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 42,
+      "oth": 3,
+      "dem": 4,
+      "dlp": null,
+      "sample": 2034,
+      "dateStart": "1984-07-07",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1705683386",
+        "url": "https://nla.gov.au/nla.obj-1705683386",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-07-31",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-08-14.pdf",
+        "published": "1984-08-14",
+        "url": "https://nla.gov.au/nla.obj-1768793357"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "July 7/14 51 42 4 3",
+          "check": {
+            "alp": 51,
+            "lnp": 42,
+            "dem": 4,
+            "oth": 3
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1768793357"
         }
       ]
     },
@@ -2039,6 +2672,48 @@
     },
     {
       "cycle": "1983",
+      "date": "1984-09-16",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 42,
+      "oth": 2,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1012,
+      "dateStart": "1984-09-15",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1504841560",
+        "url": "https://nla.gov.au/nla.obj-1504841560",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-10-02",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-10-02.pdf",
+        "published": "1984-10-02",
+        "url": "https://nla.gov.au/nla.obj-1504841560"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Sept 15/16 51 42 5 2",
+          "check": {
+            "alp": 51,
+            "lnp": 42,
+            "dem": 5,
+            "oth": 2
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1504841560"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
       "date": "1984-09-23",
       "firm": "Morgan",
       "alp": 50,
@@ -2113,6 +2788,48 @@
     },
     {
       "cycle": "1983",
+      "date": "1984-10-07",
+      "firm": "Morgan",
+      "alp": 55,
+      "lnp": 37,
+      "oth": 3,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1109,
+      "dateStart": "1984-10-06",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1505163419",
+        "url": "https://nla.gov.au/nla.obj-1505163419",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-10-23",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-10-23.pdf",
+        "published": "1984-10-23",
+        "url": "https://nla.gov.au/nla.obj-1505163419"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Oct 6/7 55 37 5 3",
+          "check": {
+            "alp": 55,
+            "lnp": 37,
+            "dem": 5,
+            "oth": 3
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1505163419"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
       "date": "1984-10-14",
       "firm": "Morgan",
       "alp": 50,
@@ -2145,6 +2862,48 @@
           },
           "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 6 saved issues, first 1984-10-30",
           "packet": "nla.obj-1505417297"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-10-21",
+      "firm": "Morgan",
+      "alp": 50,
+      "lnp": 41,
+      "oth": 4,
+      "dem": 5,
+      "dlp": null,
+      "sample": 1397,
+      "dateStart": "1984-10-20",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1707943665",
+        "url": "https://nla.gov.au/nla.obj-1707943665",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-11-06",
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-11-06.pdf",
+        "published": "1984-11-06",
+        "url": "https://nla.gov.au/nla.obj-1707943665"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Oct 20/21 50 41 5 4",
+          "check": {
+            "alp": 50,
+            "lnp": 41,
+            "dem": 5,
+            "oth": 4
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1505582795"
         }
       ]
     },
@@ -2236,6 +2995,49 @@
           },
           "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others; printed in 3 saved issues, first 1984-11-20",
           "packet": "nla.obj-1505765037"
+        }
+      ]
+    },
+    {
+      "cycle": "1983",
+      "date": "1984-11-11",
+      "firm": "Morgan",
+      "alp": 53,
+      "lnp": 38,
+      "oth": 4,
+      "dem": 5,
+      "dlp": null,
+      "sample": null,
+      "dateStart": "1984-11-10",
+      "published": null,
+      "source": {
+        "articleId": "nla.obj-1505859240",
+        "url": "https://nla.gov.au/nla.obj-1505859240",
+        "title": "The Bulletin, Morgan Gallup Poll column",
+        "publisher": "The Bulletin",
+        "published": "1984-11-27",
+        "page": 27,
+        "pdf": null,
+        "html": null
+      },
+      "ourCopy": {
+        "file": "Morgan_Bulletin_1984-11-27.pdf",
+        "published": "1984-11-27",
+        "url": "https://nla.gov.au/nla.obj-1505859240"
+      },
+      "relation": "printed",
+      "note": null,
+      "evidence": [
+        {
+          "quote": "Nov 10/11 53 38 5 4",
+          "check": {
+            "alp": 53,
+            "lnp": 38,
+            "dem": 5,
+            "oth": 4
+          },
+          "basis": "The Bulletin's House of Representatives table, columns ALP, L-NP, Democrats, others",
+          "packet": "nla.obj-1505859240"
         }
       ]
     },

@@ -70,7 +70,9 @@ export const undReadings = (rows, W) => {
     let cand = near.filter((r) => r.date === w.end), exact = true;
     if (!cand.length && (w.dateBasis == null || w.dateBasis === "fieldwork")) {
       const one = near.filter((r) => Math.abs(day(r.date) - e) === 1);
-      if (one.length && one.length === near.length) { cand = one; exact = false; }
+      // Morgan Gallup waves are filed under their last Saturday and read to the Sunday: the one a full week off is the next wave
+      const rivals = w.house === "Morgan Gallup" ? near.filter((r) => Math.abs(day(r.date) - e) < 7) : near;
+      if (one.length && one.length === rivals.length) { cand = one; exact = false; }
     }
     if (cand.length > 1 && w.n && !cand.every((r) => same(r, cand[0]))) {
       const byN = cand.filter((r) => r.sample === w.n);

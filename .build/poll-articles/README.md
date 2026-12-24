@@ -8,7 +8,9 @@ it. Nothing under `.build` is published, so this folder can grow without the sit
 - `addresses.json` gives each scan the address of the same article elsewhere: Trove, Google News, Newspapers.com, or
   NewsBank. That address is what a poll links to. `null` means we don't know of one.
 - `public.txt` names the few scans that readers can't open anywhere else, with the reason. The deploy copies those,
-  and only those, to `https://auspoltracker.com/poll-articles/<file name>`.
+  and only those, to `https://auspoltracker.com/poll-articles/<file name>`. One exception, by request of 25 December
+  2026: the `Morgan_Bulletin_…` pages behind 19 Morgan polls of 1983–84 are there too, though readers can also open
+  them at the National Library, and each of those polls links to both. It covers those polls only.
 
 ## Adding a scan
 
