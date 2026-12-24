@@ -11780,6 +11780,21 @@
         "dateApprox": "month"
       },
       {
+        "date": "1951-02-15",
+        "firm": "Morgan",
+        "lnp": 51,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 51.2,
+        "tpp_alp": 48.8,
+        "tppEra": "1949",
+        "dateApprox": "month"
+      },
+      {
         "firm": "Morgan",
         "date": "1951-03-15",
         "dateApprox": "month",
