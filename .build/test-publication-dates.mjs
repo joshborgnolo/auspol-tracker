@@ -60,7 +60,8 @@ const mapped = vm.runInNewContext(`
   ${mapper}
   mapHistory(readInput,"all")
 `, { readInput: base });
-for (const row of mapped) assert.equal(validPublicationDay(row.pub) !== null || !row.pub, true, "publication dates must be full dated reports, not fabricated precision");
+for (const row of mapped) assert.ok(!row.pub || validPublicationDay(row.pub) !== null || /^\d{4}-\d{2}$/.test(row.pub), `publication dates must retain sourced day or month precision: ${row.h} ${row.d} ${row.pub}`);
+assert(mapped.some((r) => r.h === "AES" && r.pub === "2025-11"), "month-only AES publication stamps stay at their printed precision");
 assert(mapped.length > 6000, "all historical facets are represented");
 assert(mapped.some((r) => r.ap && r.pub === "1990-02-24"));
 assert(mapped.some((r) => r.p && r.pub === "1971-08-31"));

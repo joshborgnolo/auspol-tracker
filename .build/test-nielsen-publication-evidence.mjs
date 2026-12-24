@@ -136,9 +136,8 @@ for (const record of linkOnly) {
 }
 assert(admittedLinks > 0);
 execFileSync(process.execPath, [".build/newtracker/gen-data.mjs"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.[a-f0-9]+\.json$/.test(file))
-  .sort((a, b) => fs.statSync(path.join(ROOT, b)).mtimeMs - fs.statSync(path.join(ROOT, a)).mtimeMs);
-assert(cycleAssets.length > 0, "full cycle-source generation emits a sidecar");
+const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.1998\.[a-f0-9]+\.json$/.test(file));
+assert.equal(cycleAssets.length, 1, "full cycle-source generation emits the 1998 sidecar");
 const cycleAsset = read(cycleAssets[0]);
 for (const document of printSourceDocs) {
   const row = cycleAsset["1998"].polls.find(row => row.firm === "ACNielsen" && row.date === document.fieldwork.end);
