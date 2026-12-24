@@ -1412,7 +1412,7 @@ function dateCells(p){
     const hy=String(sortDate(p)||p.period.sort||'').slice(0,4),sort=String(p.period.sort||''),start=Date.parse(sort.length===4?sort+'-12-31':sort.length===7?sort+'-28':sort.slice(0,10));
     /* a printing more than 60 days after the period closed is a later table, not the release */
     const later=stamp&&start&&(Date.parse(stamp.slice(0,10))-start)/864e5>60;
-    const release=stamp?(later?'Later printing ':'Published ')+(yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
+    const release=stamp?(later?'Later printing ':'Published ')+(stamp.length===7?monthLabel(stamp):yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
     return {main:label,sub:release,mobile:label};
   }
   const ym=sortDate(p).slice(0,7);
@@ -1851,7 +1851,7 @@ function methodLine(p){
 function historyIssueHeading(p){
   const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(periodText(p.period?.label||p.period?.sort||'Source period'))+'; exact fieldwork dates not stated';
   const basis=facetSample(p),sample=basis.sample!=null?'Published sample '+Number(basis.sample).toLocaleString('en-AU')+(basis.sampleEff!=null?'; effective sample '+Number(basis.sampleEff).toLocaleString('en-AU'):p.sampleBases?'; question-specific effective sample undisclosed':''):'Sample not stated in this source wave';
-  return timing+'. '+sample+'.'+(p.pub?' Published '+esc(fday(p.pub))+'.':' Publication date not stated.');
+  return timing+'. '+sample+'.'+(p.pub?' Published '+esc(p.pub.length===7?monthLabel(p.pub):fday(p.pub))+'.':' Publication date not stated.');
 }
 function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue',verdict=true,p=null){
   /* Every lead and every order below carries its own test. A lead is a gap between two shares of one sample, so its
@@ -1931,7 +1931,7 @@ function mergeSingleRows(batteries){
 }
 function detail(p){
   const b=[],sec=[];
-  b.push('<p>'+(p.iss?.batteries?.length?historyIssueHeading(p):pollHeading(p))+'</p>');
+  b.push('<p>'+(p.iss?.batteries?.length||p.h==='AES'?historyIssueHeading(p):pollHeading(p))+'</p>');
   if(p.conf&&!p.f){
     if(p.start&&p.fieldEnd)b.push('<p>Fieldwork: '+fdate(p.start)+'–'+fdate(p.fieldEnd)+'.</p>');
     else if(p.start)b.push('<p>Fieldwork start: '+fdate(p.start)+'; end not stated.</p>');

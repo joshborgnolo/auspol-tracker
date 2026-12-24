@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { FRESHWATER_LABELS } from "../newtracker/issue-readings.mjs";
-import { buildAesArchiveRow } from "../newtracker/aes-archive-row.mjs";
+import { aesReleaseMap, buildAesArchiveRow } from "../newtracker/aes-archive-row.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 import { ROOT, JUR, mx, ymOf, dayOf, r1, ELECTION, fwLabel, fmidIso } from "./polls.mjs";
 import { currentReading, monthWithSe, POLL_BY_KEY } from "./averages.mjs";
@@ -303,13 +303,14 @@ export const AES_ARCHIVE_ROWS = JUR ? new Map() : (() => {
   const issues = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-issues.json"), "utf8"));
   const history = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-groups-history.json"), "utf8"));
   const current = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-2025-groups.json"), "utf8"));
+  const releases = aesReleaseMap(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "aes-one-offs.json"), "utf8")));
   const cells = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "analysis", "seat-model", "aes-group-swings", "aes-cells.json"), "utf8")).waves;
   const cuts = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "analysis", "group-poll-error-2025", "aes-cuts.json"), "utf8"));
   return new Map(Object.entries(history.elections).map(([key, record]) => {
     const year = Number(key), groups = year === 2025 ? current : record;
     return [year, buildAesArchiveRow({ issues, groups, electionDay: record.date, year,
       demographicCells: cells[key], demographicCuts: year === 2025 ? cuts : null,
-      sourceUrl: year === 2025 ? current.source : history.source })];
+      sourceUrl: year === 2025 ? current.source : history.source, release: releases.get(year) })];
   }));
 })();
 
