@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { settled } from "./polls-settled.mjs";
-import { aesReleaseMap, buildAesArchiveRow } from "./newtracker/aes-archive-row.mjs";
+import { AES_DATA_DOI, aesDataUrl, aesReleaseMap, buildAesArchiveRow, linkable } from "./newtracker/aes-archive-row.mjs";
 import { adaptIssueSources } from "./newtracker/issue-source-waves.mjs";
 import { impliedAlp2pp, impliedLefAlp2pp, FLOW_LEF } from "./newtracker/flows.mjs";
 
@@ -20,7 +20,7 @@ const rows = new Map(Object.entries(history.elections).map(([key, groups]) => {
   const year = Number(key);
   return [year, buildAesArchiveRow({ issues, groups: year === 2025 ? current : groups,
     electionDay: groups.date, year, demographicCells: cells[key], demographicCuts: year === 2025 ? cuts : null,
-    sourceUrl: year === 2025 ? current.source : history.source, release: releases.get(year) })];
+    sourceUrl: aesDataUrl(year), release: releases.get(year) })];
 }));
 const row = rows.get(2025);
 assert.deepEqual([...rows.keys()], [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]);
@@ -31,6 +31,10 @@ for (const [year, aes] of rows) {
   assert.equal(aes.published, release.published, `${year}: this study's own publication month`);
   assert.equal(aes.links[0].k, "release", `${year}: the study report is the primary source`);
   assert.equal(aes.links[0].href, release.url, `${year}: the study report link, not only a monograph or respondent dataset`);
+  for (const l of aes.links) assert.ok(linkable(l.href), `${year}: "${l.t}" links to a real address, not ${JSON.stringify(l.href)}`);
+  const data = aes.links.find((l) => l.k === "tables");
+  assert.equal(data?.href, year === 2025 ? AES_DATA_DOI[2025] : AES_DATA_DOI.integrated, `${year}: respondent data links to the file its figures come from`);
+  assert.equal(aes.grp.src, data.href, `${year}: demographics source is the same address`);
   assert.equal(new Set(aes.links.map((l) => l.href)).size, aes.links.length, `${year}: no duplicate source links`);
   assert.equal(aes.period.year, year);
   assert.equal(aes.released, new Date(Date.parse(history.elections[year].date + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10));
@@ -148,10 +152,10 @@ assert.equal(row.grp.gn["18–34"], 366);
 assert.deepEqual(row.grp.t, [33.5, 32.1, 12.4, 6.5, 15.5]);
 assert.match(row.grp.r, /recalled 2025/);
 assert.match(row.grp.note, /GREG weight/);
-assert.equal(row.grp.src, current.source);
+assert.equal(row.grp.src, AES_DATA_DOI[2025]);
 assert.match(row.links[0].t, /2025 election report/);
 assert.ok(row.links.some((l) => l.href === issues.source.reportUrl), "the 2025 trends monograph remains available, ancillary to the election report");
-assert.ok(row.links.some((l) => l.href === current.source));
+assert.ok(row.links.some((l) => l.href === AES_DATA_DOI[2025]));
 console.log("AES 14-wave source, null, weighting and sample-basis pins: OK");
 
 const sourceIssueRows = adaptIssueSources({ "aes-issues.json": issues }).waves.filter((w) => w.family === "aes");
@@ -193,6 +197,8 @@ for (const p of historyRows) {
   assert.equal(p.tppFlowYear, p.period.year);
   assert.equal(p.published, expected.published, `${p.period.year}: the study's publication month survives history transport`);
   assert.equal(p.links[0].href, expected.links[0].href, `${p.period.year}: the study report stays the first ledger link`);
+  assert.deepEqual(p.links, expected.links, `${p.period.year}: the ledger carries the built links, respondent data included`);
+  for (const l of p.links) assert.ok(linkable(l.href), `${p.period.year}: ledger link "${l.t}" is a real address`);
   assert.deepEqual(p.grp, expected.grp, `${p.period.year}: the historical record carries the same demographic payload, not a parallel facet row`);
   if (p.period.year === 1987) assert.equal(p.iss, undefined);
   else assert.deepEqual(p.iss, expected.iss);
@@ -227,7 +233,8 @@ assert.deepEqual(dp.sampleBases.twopp, dp.sampleBases.primary);
 assert.equal(dp.sampleBases.issues.sampleEff, null);
 assert.match(dp.grp.note, /GREG weight/);
 assert.match(dp.historyNote, /post-election study/);
-assert.ok(dp.links.some((l) => l.href === current.source));
+assert.ok(dp.links.some((l) => l.href === AES_DATA_DOI[2025]));
+for (const l of dp.links) assert.ok(linkable(l.href), `2025 ledger link "${l.t}" is a real address`);
 const dawnNext = readJson(".build/newtracker/assets/dawn-next.json");
 assert.equal(dawnNext.rel.AES, undefined);
 console.log("Dawn native-battery, demographic and exclusion payload pins: OK");
@@ -295,6 +302,13 @@ const openAndRead = async (selector, contains = null) => {
     }, selector), errors);
     throw error;
   });
+  /* every link an opened AES row shows must open: before 25 Dec 2026 the
+     respondent-data link on 1987–2022 was a sentence starting "https://…" */
+  const links = await page.$eval(selector, (el) => [...(el.closest("tr") || el).nextElementSibling.querySelectorAll("a[href]")]
+    .map((a) => ({ t: a.textContent.trim(), raw: a.getAttribute("href") })));
+  for (const l of links) if (/^https?:/.test(l.raw)) assert.ok(linkable(l.raw), `opened row's "${l.t}" link opens nothing: ${JSON.stringify(l.raw)}`);
+  const data = links.find((l) => /respondent data/.test(l.t));
+  if (data) assert.match(data.raw, /^https:\/\/doi\.org\/10\.26193\//, `"${data.t}" goes to the study's DOI`);
   return page.$eval(selector, (el) => (el.closest("tr") || el).nextElementSibling.textContent);
 };
 const dawnIssueMode = async (contains) => {

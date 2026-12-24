@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { FRESHWATER_LABELS } from "../newtracker/issue-readings.mjs";
-import { aesReleaseMap, buildAesArchiveRow } from "../newtracker/aes-archive-row.mjs";
+import { aesDataUrl, aesReleaseMap, buildAesArchiveRow } from "../newtracker/aes-archive-row.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 import { ROOT, JUR, mx, ymOf, dayOf, r1, ELECTION, fwLabel, fmidIso } from "./polls.mjs";
 import { currentReading, monthWithSe, POLL_BY_KEY } from "./averages.mjs";
@@ -310,7 +310,7 @@ export const AES_ARCHIVE_ROWS = JUR ? new Map() : (() => {
     const year = Number(key), groups = year === 2025 ? current : record;
     return [year, buildAesArchiveRow({ issues, groups, electionDay: record.date, year,
       demographicCells: cells[key], demographicCuts: year === 2025 ? cuts : null,
-      sourceUrl: year === 2025 ? current.source : history.source, release: releases.get(year) })];
+      sourceUrl: aesDataUrl(year), release: releases.get(year) })];
   }));
 })();
 

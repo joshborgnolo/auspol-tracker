@@ -15,6 +15,21 @@ const CELL_GROUP = {
   education: { University: "deg.1" },
   housing: { "Own outright": "ten.own", Mortgage: "ten.mort", Renting: "ten.rent" },
 };
+/* Where readers reach each study's respondent data. 1987–2022 figures come
+   from the integrated time series file, 2025's from the 2025 release; both
+   are ADA Dataverse records, linked by DOI so a Dataverse move can't strand
+   them. groups.source in data/aes-groups-history.json is a description, not
+   an address: before 25 Dec 2026 its leading "https://dataverse.ada.edu.au (…)"
+   was taken for a link, and 13 rows linked to that sentence, which opens nothing. */
+export const AES_DATA_DOI = Object.freeze({
+  integrated: "https://doi.org/10.26193/HJ3KT1",
+  2025: "https://doi.org/10.26193/A9VEXA",
+});
+export const aesDataUrl = (year) => AES_DATA_DOI[year] || AES_DATA_DOI.integrated;
+export function linkable(href) {
+  if (typeof href !== "string" || !/^https:\/\/\S+$/.test(href)) return false;
+  try { return new URL(href).href.length > 0; } catch { return false; }
+}
 const isoDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10);
 const atPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
 
@@ -63,7 +78,7 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
   const sourceLinks = [...(native?.links || [])];
   if (release?.url && !sourceLinks.some((l) => l.href === release.url))
     sourceLinks.unshift({ k: "release", t: `AES ${year}${year >= 2019 ? " election report" : " study"}`, href: release.url });
-  const source = sourceUrl || (/^https:\/\//.test(groups.source || "") ? groups.source : null);
+  const source = linkable(sourceUrl) ? sourceUrl : linkable(groups.source) ? groups.source : null;
   if (source && !sourceLinks.some((l) => l.href === source))
     sourceLinks.push({ k: "tables", t: `AES ${year} respondent data`, href: source });
 
