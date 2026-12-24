@@ -5,13 +5,23 @@
    - own: where the figure sits among its own months since 1993 (the share of them it beats). Every
      tile has one, so this is the view the panel opens on.
    - oecd: its gap from the OECD figure for the same period, full colour at one standard deviation of
-     the Australian figure since 1993. Only the measures the site has an OECD figure for are coloured.
+     the Australian figure since 1993. Only the measures with a fair OECD figure are coloured. Two
+     have none. Underemployment: the OECD's nearest, involuntary part-time work, counts Australians who
+     want more hours but, for most of Europe, only people who could not find a full-time job (its
+     LFSNOTES_SOURCES, Table 4). New homes: its latest are for around 2022 (Affordable Housing Database,
+     HM1.1). Confidence is compared on the OECD's own index of each, which is not the survey the own
+     view shows.
 
    Official targets colour nothing. They are a line on the tiles that have one (TARGETS), because three
    quarters of the tiles have none.
 
    Growth is over a year, except productivity's, which is the average over ten: a year of it is
    mostly noise and revision. Its tile opens the chart's ten-year view.
+
+   Real wages, real income, and GDP per person also say how far they have moved since the last quarter
+   that ended before the election. That is a line, not the colour: at the start of a term it covers
+   nothing. Five-year averages were tried for them and dropped, because the 2020 and 2021 lockdowns
+   swing them (GDP per person's went from 0.7% to 2.3% to 0.5% inside a year).
 
    Which way is good: down for unemployment and underemployment, up for the rest, and two are judged by
    more than their own figure. Inflation is by its distance from 2.5%, the middle of the RBA's band, so
@@ -62,14 +72,14 @@ export const TILES = [
   { id: "unemployment", name: "Unemployment", to: "jobs", view: "unemployment", unit: "%", good: (v) => -v },
   { id: "under", name: "Underemployment", to: "jobs", view: "under", unit: "%", good: (v) => -v },
   { id: "share", name: "People with a job", to: "jobs", view: "share", unit: "%" },
-  { id: "income", name: "Real income per person", to: "living", view: "hhdi", unit: "%", change: true },
+  { id: "income", name: "Real income per person", to: "living", view: "hhdi", unit: "%", change: true, whole: true },
   { id: "wages", name: "Real wages", to: "living", view: "earn", unit: "%", change: true },
   { id: "rents", name: "Rents against wages", to: "living", view: "rents", unit: "%", change: true, good: (v) => -v },
   { id: "homes", name: "New homes per 1,000", tail: " people", to: "housing", view: "person", unit: "", change: true, plain: true },
   { id: "gdp", name: "GDP per person", to: "living", view: "gdppc", unit: "%", change: true, whole: true },
   { id: "productivity", name: "Productivity", to: "living", view: "prod", unit: "%", change: true, ten: true },
-  { id: "consumers", name: "Consumer confidence", to: "consumers", unit: "" },
-  { id: "businesses", name: "Business confidence", to: "businesses", unit: "" },
+  { id: "consumers", name: "Consumer confidence", to: "consumers", unit: "", whole: true },
+  { id: "businesses", name: "Business confidence", to: "businesses", unit: "", whole: true },
 ];
 
 const nextMonth = (ym) => { const [y, m] = ym.split("-").map(Number); return m === 12 ? y + 1 + "-01" : y + "-" + String(m + 1).padStart(2, "0"); };
@@ -113,6 +123,14 @@ const figure = (t, v) => (t.change && !t.plain && Math.round(Math.abs(v) * 10) &
 /* "year to Sep", with its year only where that isn't the year on show */
 const when = (t, ym, shown) => (t.ten ? "a year since " + MON[+ym.slice(5) - 1] + " " + (ym.slice(0, 4) - 10) : (t.change ? "year to " : "") + MON[+ym.slice(5) - 1] + (ym.slice(0, 4) === shown.slice(0, 4) ? "" : " " + ym.slice(0, 4)));
 
+/* how far a level has moved since the election; nothing until a quarter has ended after it */
+export function sinceLine(levels, base, ym) {
+  const was = levels && heldAt(levels, base), now = levels && heldAt(levels, ym);
+  if (!was || !now || now.ym <= was.ym) return "";
+  const s = f1(100 * (now.v / was.v - 1));
+  return (s === "0.0" ? "No change" : (s[0] === "−" ? "" : "+") + s + "%") + " since the election";
+}
+
 const sides = (scores, lo, hi) => ({ worse: scores.filter((s) => s < lo).length, better: scores.filter((s) => s > hi).length, of: scores.length });
 export function ownHead(now, then) {
   const a = sides(now, ...MIDDLE), b = sides(then, ...MIDDLE), k = a.better > a.worse ? "better" : "worse";
@@ -127,31 +145,33 @@ export function oecdHead(scores) {
 
 /* what a reading is judged on: itself, or j where that is something else */
 const judged = (r) => (r.j === undefined ? r.v : r.j);
-/* series: { id: { rows: [{ ym, v, j?, line? }], oecd: [{ ym, v }] | null, built: [{ ym, v }] | null } }, oldest first.
+/* series: { id: { rows: [{ ym, v, j?, line? }], oecd: [{ ym, v, j?, line? }] | null, built: [{ ym, v }] | null,
+   levels: what sinceLine reads, side: the Australian rows the OECD's are set against, where not rows } }, oldest first.
    A cell is [figure, when, its line, its target, score], the score from -1 (worst) to 1 (best). */
 export function econTiles(series, electionDate, asOf) {
   const start = electionDate.slice(0, 7), end = asOf.slice(0, 7), frames = monthsBetween(start, end);
   const own = [], oecd = [], late = [];
   const tiles = TILES.filter((t) => series[t.id] && series[t.id].rows.length).map((t) => {
     const S = series[t.id], good = t.good || ((v) => v);
-    const held = monthsBetween(FIRST_YEAR + "-01", end).map((ym) => heldAt(S.rows, ym)).filter((r) => r && r.ym >= FIRST_YEAR - 1 + "-01");
+    const since93 = (rows) => monthsBetween(FIRST_YEAR + "-01", end).map((ym) => heldAt(rows, ym)).filter((r) => r && r.ym >= FIRST_YEAR - 1 + "-01");
+    const held = since93(S.rows), side = S.side || S.rows, spread = since93(side).map(judged);
     if (held.length < 120) throw new Error("economy tiles: " + t.id + " has under ten years on file");
-    const record = held.map((r) => good(judged(r))), mean = held.reduce((s, r) => s + r.v, 0) / held.length;
-    const sd = Math.sqrt(held.reduce((s, r) => s + (r.v - mean) ** 2, 0) / held.length);
+    const record = held.map((r) => good(judged(r))), mean = spread.reduce((s, v) => s + v, 0) / spread.length;
+    const sd = Math.sqrt(spread.reduce((s, v) => s + (v - mean) ** 2, 0) / spread.length);
     const first = +S.rows[0].ym.slice(0, 4);
     if (first > FIRST_YEAR) late.push({ name: t.name, year: first });
     /* polling day comes before its own month is out: the opening frame is what stood on the day */
     const reach = (ym) => (ym === start && +electionDate.slice(8) < 28 ? monthsBetween(FIRST_YEAR + "-01", ym).at(-2) : ym);
     const cellOwn = (ym) => {
       const r = heldAt(S.rows, reach(ym)), pc = beats(record, good(judged(r))), b = S.built && heldAt(S.built, reach(ym));
-      return { pc, cell: [figure(t, r.v), when(t, r.ym, ym), ownLine(pc), r.line || targetLine(t.id, r.v, ym, b && b.v), r2((pc - 50) / 50)] };
+      return { pc, cell: [figure(t, r.v), when(t, r.ym, ym), ownLine(pc), r.line || sinceLine(S.levels, reach(start), r.ym) || targetLine(t.id, r.v, ym, b && b.v), r2((pc - 50) / 50)] };
     };
-    const both = S.oecd ? S.oecd.map((o) => ({ ym: o.ym, o: o.v, a: (S.rows.find((r) => r.ym === o.ym) || {}).v })).filter((q) => q.a !== undefined) : [];
+    const both = S.oecd ? S.oecd.map((o) => ({ ym: o.ym, o, a: side.find((r) => r.ym === o.ym) })).filter((q) => q.a) : [];
     const cellOecd = (ym) => {
       const r = heldAt(both, reach(ym));
       if (!r) { const o = cellOwn(ym).cell; return { cell: [o[0], o[1], "", "", null] }; }
-      const s = (good(r.a) - good(r.o)) / sd;
-      return { s, cell: [figure(t, r.a), when(t, r.ym, ym), "OECD" + (t.whole ? " " : " median ") + figure(t, r.o), "", r2(Math.max(-1, Math.min(1, s)))] };
+      const s = (good(judged(r.a)) - good(judged(r.o))) / sd;
+      return { s, cell: [figure(t, r.a.v), when(t, r.ym, ym), "OECD" + (t.whole ? " " : " median ") + figure(t, r.o.v), r.o.line || "", r2(Math.max(-1, Math.min(1, s)))] };
     };
     const o = frames.map(cellOwn), c = both.length ? frames.map(cellOecd) : null;
     own.push(o.map((q) => q.pc));
@@ -165,8 +185,8 @@ export function econTiles(series, electionDate, asOf) {
     head: { own: ownHead(own.map((s) => s.at(-1)), own.map((s) => s[0])), oecd: oecdHead(oecd) },
     dek: { own: "Each measure against its own record since " + FIRST_YEAR, oecd: "Against the OECD’s figure for the same period" },
     note: {
-      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Productivity growth is averaged over ten years. Inflation is judged by its distance from 2.5%, so very low inflation is bad too, and rents by how much faster they rose than wages. Full employment is the RBA’s November 2026 estimate. The Housing Accord is 1.2 million homes in the five years from July 2024. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
-      oecd: "Full colour is a gap of one standard deviation of the Australian figure since " + FIRST_YEAR + ". GDP per person is against the OECD as a whole. Productivity growth is averaged over ten years; the OECD’s is per worker, and Australia’s is per hour. The uncoloured tiles have no OECD figure here.",
+      own: "Shares are of the months since January " + FIRST_YEAR + starts + ". Productivity growth is averaged over ten years. Inflation is judged by its distance from 2.5%, and rents by how much faster they rose than wages. Changes since the election start from the last quarter before it. Full employment is the RBA’s November 2026 estimate. Accord pace is 240,000 homes a year. Confidence is ANZ–Roy Morgan’s and NAB’s, smoothed. Migration, house prices, tax, spending, and debt are left out: whether more is better depends on whom you ask.",
+      oecd: "Full colour is a gap of one standard deviation of the Australian figure since " + FIRST_YEAR + ". Income, GDP, and confidence are against the OECD as a whole, the rest against its median country. Productivity growth is averaged over ten years; the OECD’s is per worker, and Australia’s is per hour. Confidence is the OECD’s own index, where 100 is a country’s long-run average. Two tiles have no OECD figure that is recent and measured the same way.",
     },
   };
 }

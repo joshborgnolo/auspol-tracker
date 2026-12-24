@@ -244,3 +244,6 @@ try {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
 }
+/* reached only when every check has passed: Chrome's helpers can hold its output pipes open after it
+   closes, which would keep the finished test running */
+process.exit(0);

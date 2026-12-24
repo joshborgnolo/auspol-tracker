@@ -96,3 +96,6 @@ try {
 }
 assert.deepEqual(failures, [], "Dawn pages and their selectors must tolerate missing decorative canvases");
 console.log(`PASS: ${targets.length} Dawn pages – missing decorative canvases do not stop filter setup or options rendering`);
+/* reached only when every check has passed: Chrome's helpers can hold its output pipes open after it
+   closes, which would keep the finished test running */
+process.exit(0);

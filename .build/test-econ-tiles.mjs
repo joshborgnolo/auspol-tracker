@@ -7,8 +7,8 @@ import path from "node:path";
 import { once } from "node:events";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { econTiles, beats, heldAt, monthAt, monthsBetween, ownLine, ownHead, oecdHead, targetLine, tileStyle, TARGETS } from "./dawn/econ-tiles.mjs";
-import { rentsAgainstWages } from "./dawn/economy-data.mjs";
+import { econTiles, beats, heldAt, monthAt, monthsBetween, ownLine, ownHead, oecdHead, sinceLine, targetLine, tileStyle, TARGETS } from "./dawn/econ-tiles.mjs";
+import { quarterly, rentsAgainstWages } from "./dawn/economy-data.mjs";
 import { contrast, mix } from "./dawn/tri-colour.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -52,6 +52,14 @@ assert.equal(targetLine("wages", 1, "2026-06"), "");
   assert.ok(last[4] > 0.98 && last[0] === "+5.0%" && last[3] === "Wages +1.0%", "a steady rise in rents is good once wages outrun it");
 }
 
+/* since the election: from the last quarter that had ended, and silent until another has */
+{
+  const lv = [{ ym: "2025-03", v: 200 }, { ym: "2025-06", v: 201 }, { ym: "2025-09", v: 199 }, { ym: "2025-12", v: 200.02 }];
+  assert.deepEqual(["2025-05", "2025-08", "2025-09", "2025-12"].map((ym) => sinceLine(lv, "2025-04", ym)), ["", "+0.5% since the election", "−0.5% since the election", "No change since the election"]);
+  assert.equal(sinceLine(null, "2025-04", "2025-12"), "");
+}
+assert.deepEqual(quarterly([{ ym: "2026-07", v: 63.8 }, { ym: "2026-08", v: 63.8 }, { ym: "2026-09", v: 63.5 }, { ym: "2026-12", v: 60 }]).map((r) => [r.ym, r.v.toFixed(1)]), [["2026-09", "63.7"]], "only complete quarters");
+
 const many = (n, v) => Array(n).fill(v);
 assert.equal(ownHead([...many(9, 20), ...many(3, 80)], [...many(5, 20), ...many(2, 50), ...many(5, 80)]), "Nine of 12 measures are worse than usual, up from five at the election");
 assert.equal(ownHead([...many(1, 20), ...many(2, 50)], many(3, 20)), "One of 3 measures is worse than usual, down from three at the election");
@@ -78,7 +86,7 @@ assert.equal(tileStyle(null), "");
 const file = path.join(ROOT, "economy", "index.html"), html = fs.readFileSync(file, "utf8");
 const D = JSON.parse(html.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]), P = D.tiles;
 assert.equal(P.tiles.length, 12, "twelve tiles");
-assert.deepEqual(P.tiles.filter((t) => t.oecd).map((t) => t.id), ["inflation", "unemployment", "wages", "gdp", "productivity"]);
+assert.deepEqual(P.tiles.filter((t) => t.oecd).map((t) => t.id), ["inflation", "unemployment", "share", "income", "wages", "rents", "gdp", "productivity", "consumers", "businesses"]);
 assert.ok(P.tiles.every((t) => t.own.length === P.frames.length && (!t.oecd || t.oecd.length === P.frames.length)), "a reading for every month of the term");
 assert.ok(P.tiles.every((t) => [...t.own, ...(t.oecd || [])].every((c) => c.length === 5 && !c.slice(0, 4).some((s) => /NaN|undefined|null/.test(s)) && Math.abs(c[4]) <= 1)));
 assert.equal(P.tiles[0].own.at(-1)[0], D.inflation.rate[0].line.at(-1)[1].toFixed(1) + "%", "the inflation tile is the chart's latest");
@@ -99,6 +107,14 @@ assert.ok(html.indexOf('id="top"') < html.indexOf('id="tiles"') && html.indexOf(
   assert.equal(last("under")[0], end(D.underemployment.lanes[0]));
   assert.equal(last("share")[0], end(D.employmentShare.lanes[0]));
   const rents = D.living.find((m) => m.id === "rents").lanes;
+  for (const [id, m] of [["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"]]) {
+    const T_ = P.tiles.find((t) => t.id === id);
+    assert.equal(T_.own[0][3], "", id + ": nothing to say on polling day");
+    assert.match(T_.own.at(-1)[3], /^(No change|[+−]\d+\.\d%) since the election$/);
+    const line = D.livingActual[m].lanes[0], was = line.line[line.dates.findIndex((d) => d.startsWith("2025-03"))][1], move = 100 * (line.line.at(-1)[1] / was - 1);
+    assert.ok(Math.abs(parseFloat(T_.own.at(-1)[3].replace("−", "-").replace("No change", "0")) - move) < 0.06, id + ": the chart's own levels");
+  }
+  assert.match(P.tiles.find((t) => t.id === "rents").oecd.at(-1)[3], /^Wages [+−]\d+\.\d%, OECD [+−]\d+\.\d%$/);
   assert.equal(last("rents")[0].slice(1) + last("rents")[3], end(rents[0]) + "Wages +" + end(rents[1]), "the rents tile and its chart agree");
 }
 

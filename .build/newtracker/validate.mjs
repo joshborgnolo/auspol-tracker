@@ -1616,6 +1616,8 @@ export function validateMacro() {
   const STALE = { cpi: 210, cpiMonthly: 75, ausGap: 75, gdppc: 210, rnndi: 210, unemp: 75, youthUnemp: 75, cashRate: 75, cashRateSmooth: 75, tsyCpi: 240, oecdCpi: 95, oecdCpiMed: 110, oecdCpiGap: 110, oecdGdppc: 300, gdppcLevel: 210, rnndiLevel: 210, hhdi: 210, hhdiLevel: 210, giniHilda: 1460, giniSih: 4000, prod: 210, prodLevel: 210, aweReal: 270, aweRealLevel: 270, wpiReal: 210, wpiRealLevel: 210, prodEaLevel: 210, prodUsLevel: 210, prodJpLevel: 210, prodKrLevel: 210, prodMarketLevel: 210, prodNonMarketLevel: 210, oecdGdpMed: 430, oecdUnempMed: 110, oecdProdMed: 210, oecdProd10Med: 210, oecdWageMed: 450, oecdGiniMed: 1300 };
   Object.assign(BAND, { underemp: [0, 20], empPop: [40, 80], rent: [-10, 30], rentLevel: [1, 1000] });
   Object.assign(STALE, { underemp: 75, empPop: 75, rent: 210, rentLevel: 210 });
+  Object.assign(BAND, { oecdHhdi: [-15, 15], oecdEmpMed: [40, 75], oecdRentMed: [-5, 20], oecdRentWageMed: [-10, 25], oecdRentGapMed: [-20, 20], ausCci: [85, 110], oecdCci: [85, 110], ausBci: [85, 110], oecdBci: [85, 110] });
+  Object.assign(STALE, { oecdHhdi: 300, oecdEmpMed: 210, oecdRentMed: 400, oecdRentWageMed: 400, oecdRentGapMed: 400, ausCci: 200, oecdCci: 110, ausBci: 200, oecdBci: 110 });
   Object.assign(BAND, { employmentGrowth: [-15, 20], realGdpFy: [-30, 40], nominalGdpFy: [-30, 40], wpiNominal: [-10, 20], wpiNominalLevel: [1, 1000] });
   Object.assign(STALE, { employmentGrowth: 180, realGdpFy: 500, nominalGdpFy: 500, wpiNominal: 210, wpiNominalLevel: 210 });
   const days = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;

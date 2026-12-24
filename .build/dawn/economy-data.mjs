@@ -143,7 +143,7 @@ export function inflationHead(v) {
   return "Inflation is " + f1(v) + "%, " + (v > 3 ? "above" : v < 2 ? "below" : "within") + " the Reserve Bank’s 2–3% target";
 }
 export const LIVING = [
-  { id: "hhdi", chip: "Household income", the: "Real household income per person", k: "hhdi", oecd: [], q: true },
+  { id: "hhdi", chip: "Household income", the: "Real household income per person", k: "hhdi", oecd: [["oecdHhdi", "OECD"]], q: true },
   /* Earnings leads with the Wage Price Index (pay for the same jobs), what the press and the RBA mean
      by real wages; full-time weekly earnings ride beside it as the second line. The two part company
      because weekly earnings also move with hours and with who holds a full-time job: from 2012 to
@@ -192,6 +192,19 @@ export function rentsAgainstWages(rents, wages) {
     const a = r.v / q.get(before(r.date)), b = w.get(r.date) / w.get(before(r.date));
     return { date: r.date, rent: r1((a - 1) * 100), wage: r1((b - 1) * 100), gap: r2((a / b - 1) * 100) };
   });
+}
+/* the median country's rents, judged like Australia's on how much faster they rose than wages */
+function rentsAbroad(ours, X) {
+  const wage = new Map(X.oecdRentWageMed.rows.map((r) => [r.date, r.v])), gap = new Map(X.oecdRentGapMed.rows.map((r) => [r.date, r.v])), home = new Map(ours.map((r) => [r.date, r.wage]));
+  return X.oecdRentMed.rows.filter((r) => home.has(r.date)).map((r) => ({ ym: r.date.slice(0, 7), v: r.v, j: gap.get(r.date), line: "Wages " + signed(home.get(r.date)) + ", OECD " + signed(wage.get(r.date)) }));
+}
+/* the mean of each complete quarter's three months, under its last month */
+export function quarterly(rows) {
+  const by = new Map(rows.map((r) => [r.ym, r.v]));
+  return rows.filter((r) => +r.ym.slice(5) % 3 === 0).map((r) => {
+    const m = [2, 1, 0].map((k) => by.get(r.ym.slice(0, 5) + String(+r.ym.slice(5) - k).padStart(2, "0")));
+    return m.includes(undefined) ? null : { ym: r.ym, v: m.reduce((s, v) => s + v, 0) / 3 };
+  }).filter(Boolean);
 }
 export function rentHead(r) {
   const rose = (v) => (Math.abs(v) < 0.05 ? "were flat" : (v > 0 ? "rose " : "fell ") + f1(Math.abs(v)) + "%");
@@ -1276,17 +1289,19 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     inflation: { rows: [...monthly({ rows: X.cpi.rows.filter((r) => r.date < cpiFirst) }), ...monthly(X.cpiMonthly)], oecd: monthly(X.oecdCpiMed) },
     unemployment: { rows: monthly(X.unemp), oecd: monthly(X.oecdUnempMed) },
     under: { rows: monthly(X.underemp) },
-    share: { rows: monthly(X.empPop) },
-    rents: { rows: rentsAgainstWages(X.rentLevel.rows, X.wpiNominalLevel.rows).map((r) => ({ ym: r.date.slice(0, 7), v: r.rent, j: r.gap, line: "Wages " + (r.wage < 0 ? "−" : "+") + f1(Math.abs(r.wage)) + "%" })) },
+    /* the OECD's rate is a quarter's, so Australia's is averaged over the same three months */
+    share: { rows: monthly(X.empPop), side: quarterly(monthly(X.empPop)), oecd: monthly(X.oecdEmpMed) },
+    rents: { rows: rentsAgainstWages(X.rentLevel.rows, X.wpiNominalLevel.rows).map((r) => ({ ym: r.date.slice(0, 7), v: r.rent, j: r.gap, line: "Wages " + signed(r.wage) })),
+      oecd: rentsAbroad(rentsAgainstWages(X.rentLevel.rows, X.wpiNominalLevel.rows), X) },
     ...Object.fromEntries([["income", "hhdi"], ["wages", "earn"], ["gdp", "gdppc"]].map(([id, m]) => {
       const L = LIVING.find((q) => q.id === m);
-      return [id, { rows: monthly(X[L.k]), oecd: L.oecd.length ? monthly(X[L.oecd[0][0]]) : null }];
+      return [id, { rows: monthly(X[L.k]), levels: monthly(X[{ income: "hhdiLevel", wages: "wpiRealLevel", gdp: "gdppcLevel" }[id]]), oecd: L.oecd.length ? monthly(X[L.oecd[0][0]]) : null }];
     })),
     productivity: { rows: monthly({ rows: tenYearRows(X.prodLevel.rows) }), oecd: monthly(X.oecdProd10Med) },
     homes: { rows: drawn(housing.person.find((l) => l.id === "capCompleted")),
       built: drawn(housing.counts.find((l) => l.id === "completed")).map((r) => ({ ym: r.ym, v: r.v * 1000 })) },
-    consumers: { rows: gauge("consumer", "consumer") },
-    businesses: { rows: gauge("business", "nabBusiness") },
+    consumers: { rows: gauge("consumer", "consumer"), side: monthly(X.ausCci), oecd: monthly(X.oecdCci) },
+    businesses: { rows: gauge("business", "nabBusiness"), side: monthly(X.ausBci), oecd: monthly(X.oecdBci) },
   }, election.date, asOf);
 
   /* the RBA's band, shaded from the target's adoption in August 1996 */
@@ -1335,7 +1350,8 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const RENT_NOTE = "Rents: the ABS’s quarterly CPI index for all tenants in the eight capital cities, not only new leases; rent assistance lowers it. Wages: the ABS Wage Price Index, hourly pay for the same jobs. Neither is adjusted for inflation.";
   if (rentRows.length) living.push({ id: "rents", chip: "Rents", head: rentHead(rentRows.at(-1)),
     dek: "% change on a year earlier, before inflation, quarterly", when: quarterWords(rentRows.at(-1).date), unit: "pct",
-    lanes: [au(X.rent.rows, "Rents", { abbr: "Rents" }), lane(X.wpiNominal.rows, { id: "wpi", name: "Wages", abbr: "Wages", color: "var(--bt)" })], note: RENT_NOTE });
+    lanes: [au(X.rent.rows, "Rents", { abbr: "Rents" }), lane(X.wpiNominal.rows, { id: "wpi", name: "Wages", abbr: "Wages", color: "var(--bt)" }), oecd("oecdRentMed", "OECD median rents")].filter(Boolean),
+    note: RENT_NOTE + " The grey line is rents in the median OECD country." });
   if (X.realGdpFy && X.nominalGdpFy && TSY.realGdpFy && TSY.nominalGdpFy) living.push({ id: "gdpFy", chip: "GDP, financial year", head: gdpFyHead(X.realGdpFy.rows.at(-1), X.nominalGdpFy.rows.at(-1)),
     dek: "Mean GDP levels in each financial year, % change on the prior financial year’s average, with MYEFO forecasts",
     when: fyName(+X.realGdpFy.rows.at(-1).date.slice(0, 4)), unit: "pct",
@@ -1470,8 +1486,8 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       note: "Youth means ages 15–24. Both Australian lines are each age group’s unemployed share of its own labour force. " + (umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "") },
     underemployment: X.underemp && X.underemp.rows.length ? { lanes: [au(X.underemp.rows, "Underemployment")], head: unempHead(X.underemp.rows, "Underemployment"),
       note: "ABS Labour Force: people who have a job, want more hours, and could work them, as a share of everyone working or looking for work. They are not counted as unemployed." } : null,
-    employmentShare: X.empPop && X.empPop.rows.length ? { lanes: [au(X.empPop.rows, "People with a job")], head: empPopHead(X.empPop.rows),
-      note: "ABS Labour Force: the employment to population ratio. It counts everyone aged 15 and over, including students and retired people, so an ageing population pulls it down over time." } : null,
+    employmentShare: X.empPop && X.empPop.rows.length ? { lanes: [au(X.empPop.rows, "Australia"), oecd("oecdEmpMed", "OECD median")].filter(Boolean), head: empPopHead(X.empPop.rows),
+      note: "ABS Labour Force: the employment to population ratio. It counts everyone aged 15 and over, including students and retired people, so an ageing population pulls it down over time. The grey line is the median OECD country’s, by quarter." } : null,
     employmentGrowth: X.employmentGrowth && X.employmentGrowth.rows.length ? {
       lanes: [au(X.employmentGrowth.rows, "Employment growth", { abbr: "Growth", color: "var(--bt)" }),
         fcLane(TSY.employment, X.employmentGrowth.rows.at(-1), { ...TSY, name: "Treasury employment growth", abbr: "Tsy. jobs" }, { id: "tsyEmployment", color: "var(--cy2)", two: true })].filter(Boolean),
