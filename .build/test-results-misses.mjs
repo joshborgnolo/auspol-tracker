@@ -74,14 +74,17 @@ function draw(readings) {
   const els = {}, el = (id) => (els[id] ||= { id, style: {}, dataset: {}, className: "", innerHTML: "", textContent: "", clientWidth: 900, clientHeight: 420, on: {}, addEventListener(k, f) { this.on[k] = f; }, contains: () => false, getBoundingClientRect: () => ({ left: 0 }) });
   const ctx = vm.createContext({ Math, String, document: { addEventListener() {} }, ResizeObserver: class { observe() {} }, matchMedia: () => ({ matches: false }), tw: (s) => 7 * s.length,
     $: (q) => el(q), $$: () => [], DATA: { readings, heads: DATA.heads }, basis: "pub" });
-  vm.runInContext([line("const r1="), line("const f1="), line("const sgn="), line("const P1="), line("const esc="), line("const R=DATA.readings"), line("const dirC="), page.slice(from, to), "electionChart(()=>{});"].join("\n"), ctx);
-  return { svg: els["#elections-svg"], table: els["#elections-table"].innerHTML, src: els["#elections-src"].innerHTML, tip: els[".tip"] };
+  vm.runInContext([line("const RT="), line("const r1="), line("const f1="), line("const sgn="), line("const P1="), line("const esc="), line("const R=DATA.readings"), line("const dirC="), page.slice(from, to), "electionChart(()=>{});"].join("\n"), ctx);
+  return { ctx, svg: els["#elections-svg"], table: els["#elections-table"].innerHTML, src: els["#elections-src"].innerHTML, tip: els[".tip"] };
 }
 const columns = (svg) => svg.innerHTML.split('<g class="col"').slice(1).map((g) => {
   const a = /<circle class="avg" cx="[^"]*" cy="([^"]*)"/.exec(g);
   return { avg: a ? +a[1] : null, polls: [...g.matchAll(/class="poll"[^>]*cy="([^"]*)"/g)].map((m) => +m[1]), text: g };
 });
 const live = draw(DATA.readings), cols = columns(live.svg), years = [...DATA.readings.pub.cycles].reverse();
+eq(vm.runInContext("PT(-0.25)", live.ctx), "-0.3", "the client rounds a negative half-tie away from zero");
+eq(vm.runInContext("SIGN(-0.25)", live.ctx), "−0.3", "with its sign, not Math.round's negative zero");
+eq(vm.runInContext("PT(0.05)", live.ctx), "0.1", "and the positive side follows the same rule");
 eq(cols.length, years.length, "a column an election");
 /* the zero line is where 1972's true zero is drawn; nothing else that missed may sit on it */
 const zero = cols[years.findIndex((c) => c.year === 1972)].avg;

@@ -442,7 +442,8 @@ for (const c of CYC_META) {
     const firm = cycFirmLabel(p.firm);
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
     const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || gapGallupSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
-    const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || []), ...(earlyGallup?.sources || [])].map((s) => [s.url, s])).values()];
+    // new Map keeps the LAST entry for a URL, so the exact per-wave report wins over generic and older evidence.
+    const sources = [...new Map([...(clientFields.sources || []), ...(earlyGallup?.sources || []), ...(cycReportLinks(p, c).sources || [])].map((s) => [s.url, s])).values()];
     const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),

@@ -16,22 +16,49 @@ export const stripTags = (html) => html
   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ")
   .replace(/\s+/g, " ");
 
-/* Scan stripped page text for the classic-2PP widget. Returns
-   { alp, lnp, stamp: {day, mon, house}, shadow } or null when the widget
-   isn't there — the previous-term "Federal 2PP Aggregated Polling
-   Estimate (By 2022 Election Preferences) … to ALP" widget deliberately
-   misses the exact-case current title, and the months the site carried no
-   aggregate widget at all (mid-2025) simply parse to null. */
-export function parseSidebar(text) {
-  const m = /Federal 2PP Polling Aggregate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO ALP/.exec(text);
+const ROLE_NAMES = {
+  alp: ["ALP", "LABOR"],
+  lnp: ["COALITION", "LNP", "L-NP", "L/NP"],
+  on: ["ON", "ONP", "ONE NATION"],
+};
+const ROLE_BY_NAME = Object.fromEntries(Object.entries(ROLE_NAMES).flatMap(([role, names]) => names.map((name) => [name, role])));
+const NAME_ALT = Object.keys(ROLE_BY_NAME).sort((a, b) => b.length - a.length).map((name) => name.replaceAll(" ", String.raw`\s+`)).join("|");
+const roleOf = (name) => ROLE_BY_NAME[name.toUpperCase().replace(/\s+/g, " ")];
+
+/* The printed pair's order is presentation. Its party names supply the two
+   roles; the other role is inferred only for the classic widget's one-name
+   convention, where the contest is unambiguously Labor v Coalition. */
+function contestAfter(title, text, roles, inferSecond) {
+  const share = String.raw`(\d{2}(?:\.\d)?)%?`;
+  const m = new RegExp("^" + title + String.raw`\s*:?\s*` + share + String.raw`\s*[-–—]\s*` + share + String.raw`\s+TO\s+(${NAME_ALT})(?:\s+VS\s+(${NAME_ALT}))?`, "i").exec(text);
   if (!m) return null;
-  const alp = Number(m[1]), lnp = Number(m[2]);
-  const stamp = /Last update\s+(\d{1,2})\s+([A-Za-z]+)\s*\(([^)]+)\)/.exec(text.slice(m.index));
-  const shadow = /One Nation Shadow-2PP Estimate\s+(\d{2}(?:\.\d)?)-(\d{2}(?:\.\d)?)\s+TO ALP vs ON/.exec(text);
+  const first = roleOf(m[3]), second = m[4] ? roleOf(m[4]) : inferSecond ? roles.find((role) => role !== first) : null;
+  if (!first || !roles.includes(first) || !second || !roles.includes(second) || first === second) return null;
+  const a = Number(m[1]), b = Number(m[2]);
+  if (Math.abs(a + b - 100) > SUM_TOL) return null;
+  return { [first]: a, [second]: b };
+}
+
+/* Scan stripped page text for the classic-2PP widget. Either party's share
+   may lead the printed pair, but the returned figures are always ALP shares.
+   Returns { alp, lnp, stamp, shadow, shadowInvalid } or null when the widget
+   isn't there. The previous-term widget deliberately misses the current
+   title; an absent shadow widget is normal before its January 2026 launch. */
+export function parseSidebar(text) {
+  const mainTitle = /Federal 2PP Polling Aggregate/i.exec(text);
+  if (!mainTitle) return null;
+  const mainText = text.slice(mainTitle.index);
+  const classic = contestAfter(mainTitle[0], mainText, ["alp", "lnp"], true);
+  if (!classic) return null;
+  const stamp = /Last update\s*:?\s*(\d{1,2})\s+([A-Za-z]+)\s*\(([^)]+)\)/i.exec(mainText);
+  const shadowTitle = /One Nation Shadow-2PP Estimate/i.exec(mainText);
+  const shadow = shadowTitle ? contestAfter(shadowTitle[0], mainText.slice(shadowTitle.index), ["alp", "on"], false) : null;
   return {
-    alp, lnp,
+    alp: classic.alp,
+    lnp: classic.lnp,
     stamp: stamp ? { day: +stamp[1], mon: MONTHS[stamp[2].slice(0, 3).toLowerCase()] || null, house: stamp[3].trim() } : null,
-    shadow: shadow ? Number(shadow[1]) : null,
+    shadow: shadow?.alp ?? null,
+    shadowInvalid: !!shadowTitle && !shadow,
   };
 }
 
@@ -53,6 +80,7 @@ export function stampDate(stamp, pageYear, pageMonth) {
 /* the figure's internal sanity — every caller guards on the same rules */
 export function figureOk(parsed) {
   return parsed
+    && !parsed.shadowInvalid
     && Math.abs(parsed.alp + parsed.lnp - 100) <= SUM_TOL
     && parsed.alp >= ALP_RANGE[0] && parsed.alp <= ALP_RANGE[1]
     && parsed.stamp && parsed.stamp.mon;

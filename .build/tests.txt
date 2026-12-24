@@ -37,6 +37,7 @@ test-leader-splits.mjs
 test-secnewgate.mjs
 test-emrs.mjs
 test-pollbludger.mjs
+test-bonham-sidebar.mjs
 test-news24-wiki.mjs
 newtracker/test-primary-order.mjs
 newtracker/test-acc-basis.mjs
@@ -68,6 +69,8 @@ test-decidedness-history.mjs
 test-vote-history-model.mjs
 test-early-gallup.mjs
 test-early-gallup-table-sources.mjs
+test-gap-gallup-sources.mjs
+test-later-gallup-sources.mjs
 test-newspapers-group-tables.mjs
 test-archive-evidence.mjs
 test-publication-dates.mjs

@@ -22,14 +22,14 @@ const { elections, cyclePolls } = JSON.parse(read("data/polls.json"));
 const DATA = JSON.parse(read("polls-vs-results/index.html").match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
 const PRIM = ["alp", "lnp", "grn", "onp", "oth"], f1 = (v) => (Math.round(Math.abs(v) * 10) / 10).toFixed(1);
 
-/* ---- 1. the counts: Labor, Coalition, Greens, One Nation (null where the count has no line for it), Labor's two-party ---- */
+/* ---- 1. the counts: all five party shares, null where the count has no line for it, then Labor's two-party ---- */
 const COUNT = {
-  2025: [34.56, 31.82, 12.2, 6.4, 55.2], 2022: [32.58, 35.7, 12.25, 4.96, 52.1], 2019: [33.34, 41.44, 10.4, 3.08, 48.5], 2016: [34.73, 42.04, 10.23, 1.29, 49.6],
-  2013: [33.38, 45.55, 8.65, null, 46.5], 2010: [37.99, 43.61, 11.76, null, 50.1], 2007: [43.38, 42.09, 7.79, null, 52.7], 2004: [37.63, 46.71, 7.19, 1.19, 47.3],
-  2001: [37.84, 43.01, 4.96, 4.34, 49], 1998: [40.1, 39.51, 2.62, 8.43, 51], 1996: [38.75, 47.25, 2.92, null, 46.4], 1993: [44.92, 44.27, 1.87, null, 51.4],
+  2025: [34.56, 31.82, 12.2, 6.4, 15, 55.2], 2022: [32.58, 35.7, 12.25, 4.96, 14.51, 52.1], 2019: [33.34, 41.44, 10.4, 3.08, 11.74, 48.5], 2016: [34.73, 42.04, 10.23, 1.29, 11.7, 49.6],
+  2013: [33.38, 45.55, 8.65, null, 12.42, 46.5], 2010: [37.99, 43.61, 11.76, null, 6.64, 50.1], 2007: [43.38, 42.09, 7.79, null, 6.74, 52.7], 2004: [37.63, 46.71, 7.19, 1.19, 7.28, 47.3],
+  2001: [37.84, 43.01, 4.96, 4.34, 9.85, 49], 1998: [40.1, 39.51, 2.62, 8.43, 9.34, 51], 1996: [38.75, 47.25, 2.92, null, 11.08, 46.4], 1993: [44.92, 44.27, 1.87, null, 8.9, 51.4],
 };
-for (const [y, [alp, lnp, grn, onp, tpp]] of Object.entries(COUNT)) {
-  const c = DATA.primaries.find((q) => String(q.year) === y), want = { alp, lnp, grn, onp };
+for (const [y, [alp, lnp, grn, onp, oth, tpp]] of Object.entries(COUNT)) {
+  const c = DATA.primaries.find((q) => String(q.year) === y), want = { alp, lnp, grn, onp, oth };
   for (const k of Object.keys(want)) ok(want[k] == null ? c.result[k] == null : Math.abs(c.result[k] - want[k]) < 0.051, `${y} ${k}: ${c.result[k]} on the page, ${want[k]} in the count`);
   ok(Math.abs(c.tpp - tpp) < 0.051, `${y}: the two-party count, ${c.tpp} on the page and ${tpp} official`);
 }
@@ -51,10 +51,11 @@ const say = (r) => [r.date, r.v.alp, r.v.lnp, r.v.grn, r.v.onp, r.v.oth, r.tpp.p
 eq(say(row(2010, "Essential")), ["2010-08-19", 38, 43, 12, null, 7, 51], "Essential 2010: the 13–19 August report");
 eq(row(2010, "Essential").n, 1077, "Essential 2010: with its own sample");
 eq(say(row(1998, "ARS")), ["1998-10-01", 38, 40, 3, 7, 12, 50], "ARS 1998: the 30 September–1 October wave");
+const CANON = { "Morgan": "Roy Morgan", "Morgan (second series)": "Roy Morgan (second series)", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre" };
 for (const c of DATA.primaries) {
   const day = Date.parse(elections["e" + c.year].date);
   for (const r of c.rows) {
-    const later = Object.values(cyclePolls).flat().filter((p) => p.firm === r.firm && !/exit/i.test(p.kind || "") && p.tpp_alp != null && Date.parse(p.date) > Date.parse(r.date) && Date.parse(p.date) <= day);
+    const later = Object.values(cyclePolls).flat().filter((p) => (CANON[p.firm] || p.firm) === r.firm && !/exit/i.test(p.kind || "") && p.tpp_alp != null && Date.parse(p.date) > Date.parse(r.date) && Date.parse(p.date) <= day);
     eq(later.map((p) => p.date), [], `${c.year} ${r.firm}: no later poll of its own before the count`);
   }
 }

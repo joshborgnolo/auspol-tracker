@@ -310,9 +310,10 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 /*{{SHARED:dates}}*/
 /*{{SHARED:format}}*/
 /*{{FILTERSJS}}*/
-/* a missing figure prints as a dash: the shared f1 would round it to 0.0 */
-const R=DATA.readings,HEADS=DATA.heads,PT=v=>v==null?'–':f1(v),SIGN=v=>v==null?'–':f1(v)==='0.0'?'0.0':sgn(v);
-const dirC=v=>f1(v)==='0.0'?'var(--mute)':v>0?'var(--alp)':'var(--lnp)';
+/* A missing figure prints as a dash; half-ties round away from zero, as the generated figures already do. */
+const RT=(v,d=1)=>Math.sign(v)*Math.round(+(Math.abs(v)*10**d).toFixed(6))/10**d+0;
+const R=DATA.readings,HEADS=DATA.heads,PT=v=>v==null?'–':RT(v).toFixed(1),SIGN=v=>{if(v==null)return '–';const r=RT(v);return r>0?'+'+r.toFixed(1):r<0?'−'+Math.abs(r).toFixed(1):'0.0'};
+const dirC=v=>RT(v)===0?'var(--mute)':v>0?'var(--alp)':'var(--lnp)';
 let basis='pub',set='current';
 
 /* ---------- every election: each final poll's miss, and their average ---------- */
@@ -438,8 +439,8 @@ function primaryTable(){
     sel.value=String(c.year);pick.refresh();
     $('#primaries-h').innerHTML=c.headHtml;$('#primaries-dek').textContent=moe?c.dek.replace('its miss in points','its margin of error'):c.dek;
     /* beneath a figure: its miss, or the poll's own 95% sampling margin on it; the cell is green or red by whether the miss, as printed, is inside that margin */
-    const seen=new Set(),tenth=v=>Math.round(Math.abs(v)*10)/10;
-    const side=(m,e)=>{if(m==null||e==null)return '';const s=tenth(m)>tenth(e)?'out':'in';seen.add(s);return s};
+    const seen=new Set();
+    const side=(m,e)=>{if(m==null||e==null)return '';const s=Math.abs(RT(m))>Math.abs(RT(e))?'out':'in';seen.add(s);return s};
     const cell=(v,m,{e,tp,hint='',plain}={})=>{const cls=[tp?'tp':'',plain?'':side(m,e)].filter(Boolean).join(' '),under=v==null?hint:m===undefined?'':moe?(plain?'':e==null?'–':'±'+f1(e)):m==null?'not scored':SIGN(m);
       return `<td${cls?` class="${cls}"`:''}><b>${PT(v)}</b>${under?`<small>${under}</small>`:''}</td>`};
     const line=(cls,label,cells,two)=>`<tr class="${cls}"><th scope="row">${label}</th>${P.map(cells).join('')}${showTpp?two:''}${hasUnd?'<td class="un"></td>':''}</tr>`;
@@ -488,7 +489,7 @@ function errorTable(){
   function paint(){
     syncYears(sel);const c=year(),scored=c.rows.filter(r=>r.err.mis!=null),one=scored.length===1,ag=c.agg&&c.agg.err?c.agg:null;sel.value=String(c.year);pick.refresh();
     $('#errors-h').innerHTML=c.errHeadHtml;$('#errors-dek').textContent=c.errDek;
-    const shown=(r,m,d)=>r.err[m]==null?null:r.err[m].toFixed(d);
+    const shown=(r,m,d)=>r.err[m]==null?null:RT(r.err[m],d).toFixed(d);
     const low=Object.fromEntries(ERRS.map(([m,,d])=>[m,Math.min(...scored.map(r=>shown(r,m,d)).filter(v=>v!=null).map(Number))]));
     const rows=[...c.rows].sort((a,b)=>by==='firm'?(a.label||a.firm).localeCompare(b.label||b.firm):(a.err[by]??1/0)-(b.err[by]??1/0)||a.firm.localeCompare(b.firm));
     const th=(m,label,unit='')=>`<th scope="col"${m==='out'?' class="tp"':''}${!one&&by===m?' aria-sort="ascending"':''}>${one?label:`<button type="button" data-by="${m}"><span class="so">${label}</span></button>`}${unit?`<small>${unit}</small>`:''}</th>`;

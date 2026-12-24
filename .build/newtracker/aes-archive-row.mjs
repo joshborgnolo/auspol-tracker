@@ -18,6 +18,17 @@ const CELL_GROUP = {
 const isoDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10);
 const atPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
 
+export function aesReleaseMap(store) {
+  const releases = new Map();
+  for (const e of store.entries || []) {
+    const year = Number(e.waveDate.slice(0, 4)), release = { url: e.url, published: e.published };
+    if (releases.has(year) && JSON.stringify(releases.get(year)) !== JSON.stringify(release))
+      throw new Error(`Conflicting AES ${year} publication metadata`);
+    releases.set(year, release);
+  }
+  return releases;
+}
+
 function matchingCell(record, values, scale = 100) {
   if (!record || record.n !== values.n) return false;
   return PARTY_ORDER.every((party) => values[party] == null || record[party] == null
@@ -28,7 +39,7 @@ function matchingCell(record, values, scale = 100) {
    Demographics. The marker is the established election+60 convention, not
    fieldwork. Recalled-vote and report-table samples retain separate bases. */
 export function buildAesArchiveRow({ issues = null, groups, electionDay = null, year = null,
-  demographicCells = null, demographicCuts = null, sourceUrl = null }) {
+  demographicCells = null, demographicCuts = null, sourceUrl = null, release = null }) {
   year = Number(year ?? groups?.date?.slice(0, 4));
   electionDay ||= groups?.date || null;
   if (!groups || !electionDay || !Number.isFinite(year)) return null;
@@ -50,6 +61,8 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
   const weighted = groups.weighted ?? (year === 1993 || year >= 2010);
   const period = native?.period || { label: String(year), basis: "year", year, sort: String(year) };
   const sourceLinks = [...(native?.links || [])];
+  if (release?.url && !sourceLinks.some((l) => l.href === release.url))
+    sourceLinks.unshift({ k: "release", t: `AES ${year}${year >= 2019 ? " election report" : " study"}`, href: release.url });
   const source = sourceUrl || (/^https:\/\//.test(groups.source || "") ? groups.source : null);
   if (source && !sourceLinks.some((l) => l.href === source))
     sourceLinks.push({ k: "tables", t: `AES ${year} respondent data`, href: source });
@@ -99,6 +112,7 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
     pollster: "AES",
     family: "aes", firm: native?.firm || "Australian Election Study",
     released: isoDay(electionDay),
+    ...(release?.published ? { published: release.published } : {}),
     field: `${year} post-election study`, dateLabel: `${year} post-election study`,
     client: `Post-election study · recalled ${year} vote`,
     sample: groups.respondents ?? null,

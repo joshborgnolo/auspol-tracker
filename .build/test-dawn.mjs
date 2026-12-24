@@ -2316,6 +2316,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 1.01, 2, 2, 2), er("C", 3, 3, 3, 3, 3)]), "In 2000 A and B were closest, with 1.0% of the vote with the wrong party", "errors: level as printed is joint");
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1, 1, 2, 2, 2), er("C", 1, 1, 3, 3, 3), er("D", 3, 3, 3, 3, 3)]), "In 2000 no one final poll came closest", "errors: three level");
   eq(M.errorHead(2000, [er("A", 3.44, 1, 1, 1, 1)]), "In 2000 A’s final poll put 3.4% of the vote with the wrong party", "errors: a lone poll");
+  eq(M.errorLeaders([er("A", 1.95, 1, 1, 1, 1), er("B", 2.04, 2, 2, 2, 2)]).join(","), "A,B", "errors: the same half-tie rule ranks and prints");
+  eq(M.errorHead(2000, [er("A", 1.95, 1, 1, 1, 1), er("B", 2.04, 2, 2, 2, 2)]), "In 2000 both final polls put 2.0% of the vote with the wrong party", "errors: both half-ties print 2.0");
+  eq(M.errorHead(1974, []), "In 1974 no final poll reported enough party votes to score", "errors: a set with only partial polls has no error leader");
   /* sampling error: each poll's own sample and the share it found */
   near(M.moeOf(50, 1000), 3.0996, 1e-3, "moe: 50% on 1,000 is the familiar 3.1");
   near(M.moeOf(6.5, 1368), 1.3064, 1e-3, "moe: a small share on its own poll's sample");

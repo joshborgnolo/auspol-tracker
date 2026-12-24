@@ -21,9 +21,9 @@
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-/* site documents only — .build mirrors of third-party pages name their own
+/* site documents only — archived third-party source pages name their own
    assets (their jquery, their fonts) and are not ours to satisfy */
-export const NOT_SITE = /^(?:\.build|\.matilda|\.claude|\.github|\.impeccable|\.pnpm|\.worktrees|node_modules)\//;
+export const NOT_SITE = /^(?:\.build|\.matilda|\.claude|\.github|\.impeccable|\.pnpm|\.worktrees|node_modules|downloads\/APOP gallup articles)\//;
 
 const ATTR_RE = /<(script|link|img|video|audio|source|use)\b[^>]*?(?:src|href)\s*=\s*(["'])([^"']+)\2/gi;
 const STYLE_RE = /<style[^>]*>([\s\S]*?)<\/style>/gi;

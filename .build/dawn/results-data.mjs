@@ -276,7 +276,7 @@ export function errorsOf(v, result, parties, n) {
    divided differently, so within an election they always rank the polls alike: counting both, as "closest on three of
    the five measures" did until 24 Dec 2026, counted one measure twice */
 export function errorLeaders(rows) {
-  const at = (r) => +r.err.mis.toFixed(1), low = Math.min(...rows.map(at));
+  const at = (r) => r1(r.err.mis), low = Math.min(...rows.map(at));
   return rows.filter((r) => at(r) === low).map((r) => r.firm);
 }
 /* a lead is only called "closest" when the leaders' average miss beats the best of the rest by more than sampling noise
@@ -292,6 +292,7 @@ export function errorGate(rows) {
   return best.err.mae - worst.err.mae > Z95 * Math.hypot(worst.err.maeSd, best.err.maeSd) ? "clear" : "within";
 }
 export function errorHead(year, rows) {
+  if (!rows.length) return `In ${year} no final poll reported enough party votes to score`;
   const share = f1(rows.find((r) => r.firm === errorLeaders(rows)[0]).err.mis) + "% of the vote with the wrong party";
   if (rows.length === 1) return `In ${year} ${pollOf(rows[0])} put ${share}`;
   const first = errorLeaders(rows).map((f) => rows.find((r) => r.firm === f)), lead = first.map(said), gate = errorGate(rows);

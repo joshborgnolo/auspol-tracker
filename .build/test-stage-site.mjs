@@ -12,7 +12,10 @@ const ROOT = path.resolve(import.meta.dirname, ".."), CLI = path.join(import.met
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stage-site-"));
 const put = (f, body) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), body); };
 try {
-  put("index.html", `<a href="https://auspoltracker.com/data/historical-polls/newsbank/age/Linked_Age_1998.pdf#page=2">x</a> <a href="/data/early-gallup/With%20space.pdf">y</a>`);
+  put("index.html", `<a href="https://auspoltracker.com/data/historical-polls/newsbank/age/Linked_Age_1998.pdf#page=2">x</a> <a href="/data/early-gallup/With%20space.pdf">y</a> <a href="https://auspoltracker.com/downloads/APOP gallup articles/Linked_Gallup.pdf">z</a>`);
+  put("downloads/APOP gallup articles/Linked_Gallup.pdf", "1");
+  put("downloads/APOP gallup articles/Orphan_Gallup.pdf", "1");
+  put("downloads/APOP gallup articles/Archived_Gallup.html", `<a href="Orphan_Gallup.pdf">a source packet's own asset must not vouch for it</a>`);
   put("polls/index.html", `{"src":"\\/data\\/Escaped_SMH.pdf","v":[${Array(20000).fill("0.123456789").join(",")}]}`);
   put("data/list.csv", "file\nNamed_by_csv.pdf\n");
   put("data/notes.txt", "Named_by_note.pdf");
@@ -30,13 +33,16 @@ try {
 
   const p = plan(dir), names = (rows) => rows.map((r) => r.f).sort();
   assert.deepEqual(names(p.unlinked), ["data/Named_by_note.pdf", "data/Only_a_receipt_names_me.pdf", "data/Orphan_SMH.pdf",
-    "data/historical-polls/newsbank/age/Linked_Age_1998.html", "data/historical-polls/newsbank/age/Linked_Age_1998.receipt.json"],
-  "only evidence no page, script or published data file names is dropped");
+    "data/historical-polls/newsbank/age/Linked_Age_1998.html", "data/historical-polls/newsbank/age/Linked_Age_1998.receipt.json",
+    "downloads/APOP gallup articles/Archived_Gallup.html", "downloads/APOP gallup articles/Orphan_Gallup.pdf"],
+  "only evidence no page, script or published data file names is dropped, including unlinked packet pages");
+  assert.ok(p.unlinked.some((r) => r.f === "downloads/APOP gallup articles/Orphan_Gallup.pdf"), "unlinked archived Gallup packets are pruned too");
+  assert.ok(!p.unlinked.some((r) => r.f === "downloads/APOP gallup articles/Linked_Gallup.pdf"), "a linked Gallup PDF stays in the published set");
   assert.deepEqual(names(p.twins), ["map/data/geo-1996-hi.json"], "a hi outline goes only when it is the lo file's twin and the map aliases it");
 
   const before = listFiles(dir).length, run = (...a) => spawnSync(process.execPath, [CLI, dir, ...a], { encoding: "utf8" });
   assert.equal(run("--dry-run").status, 0); assert.equal(listFiles(dir).length, before, "a dry run deletes nothing");
-  assert.equal(run().status, 0); assert.equal(listFiles(dir).length, before - 6);
+  assert.equal(run().status, 0); assert.equal(listFiles(dir).length, before - 8);
   assert.notEqual(spawnSync(process.execPath, [CLI, ROOT], { encoding: "utf8" }).status, 0, "it refuses to prune the repo itself");
 
   /* a link to a file the repo holds and the stage lacks fails the deploy; one to a file nobody holds only warns */

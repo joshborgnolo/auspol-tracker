@@ -9,8 +9,8 @@
    deploy's 900:
 
      1. evidence nothing links to – newspaper scans, article text and receipts
-        under data/historical-polls/, data/early-gallup/ and data/*.pdf that no
-        published page, script or data file names;
+        under data/historical-polls/, data/early-gallup/, data/*.pdf and the
+        archived Gallup packets that no published page, script or data file names;
      2. the Handbook years' second map file – geo-<year>-hi.json is
         byte-identical to its -lo twin, and the map never asks for it (loadYear
         aliases the lo geometry when the file says `handbook`).
@@ -24,12 +24,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const EVIDENCE = /^data\/(?:(?:historical-polls|early-gallup)\/.+|[^/]+\.pdf)$/;
+export const EVIDENCE = /^(?:data\/(?:(?:historical-polls|early-gallup)\/.+|[^/]+\.pdf)|downloads\/APOP gallup articles\/.+)$/;
 const TEXT = /\.(?:html|js|mjs|css|json|jsonl|csv|tsv|txt|md|xml)$/i;
 /* a run of name characters, tried once from its start: the lookbehind keeps the
    scan linear over the megabytes of figures with no file name in them */
 const NAME = /(?<![A-Za-z0-9_.~&+%\-])[A-Za-z0-9_.~&+%\-]+\.(?:pdf|html?|txt|tsv|csv|jsonl?|md|jpe?g|png|webp|gif|tiff?)(?![A-Za-z0-9])/gi;
-const LINK = /data\/(?:(?:historical-polls|early-gallup)\/[A-Za-z0-9_.~&+%\/\-]+|[A-Za-z0-9_.~&+%\-]+)\.(?:pdf|html?|txt|tsv|csv|json|jpe?g|png)(?![A-Za-z0-9])/gi;
+const LINK = /(?:data\/(?:(?:historical-polls|early-gallup)\/[A-Za-z0-9_.~&+%\/\-]+|[A-Za-z0-9_.~&+%\-]+)\.(?:pdf|html?|txt|tsv|csv|json)|downloads\/APOP gallup articles\/[A-Za-z0-9_.~&+%\/\-]+\.(?:pdf|jpe?g|png))(?![A-Za-z0-9])/gi;
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 export function listFiles(dir, base = dir, out = []) {

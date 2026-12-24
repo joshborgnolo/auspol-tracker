@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { settled } from "./polls-settled.mjs";
-import { buildAesArchiveRow } from "./newtracker/aes-archive-row.mjs";
+import { aesReleaseMap, buildAesArchiveRow } from "./newtracker/aes-archive-row.mjs";
 import { adaptIssueSources } from "./newtracker/issue-source-waves.mjs";
 import { impliedAlp2pp, impliedLefAlp2pp, FLOW_LEF } from "./newtracker/flows.mjs";
 
@@ -15,17 +15,23 @@ const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "ut
 const issues = readJson("data/aes-issues.json"), history = readJson("data/aes-groups-history.json"), current = readJson("data/aes-2025-groups.json");
 const cells = readJson(".build/analysis/seat-model/aes-group-swings/aes-cells.json").waves;
 const cuts = readJson(".build/analysis/group-poll-error-2025/aes-cuts.json");
+const releases = aesReleaseMap(readJson("data/aes-one-offs.json"));
 const rows = new Map(Object.entries(history.elections).map(([key, groups]) => {
   const year = Number(key);
   return [year, buildAesArchiveRow({ issues, groups: year === 2025 ? current : groups,
     electionDay: groups.date, year, demographicCells: cells[key], demographicCuts: year === 2025 ? cuts : null,
-    sourceUrl: year === 2025 ? current.source : history.source })];
+    sourceUrl: year === 2025 ? current.source : history.source, release: releases.get(year) })];
 }));
 const row = rows.get(2025);
 assert.deepEqual([...rows.keys()], [1987, 1990, 1993, 1996, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]);
 for (const [year, aes] of rows) {
   assert.ok(aes, `${year}: shared record exists`);
   assert.equal(aes.pollster, "AES");
+  const release = releases.get(year);
+  assert.equal(aes.published, release.published, `${year}: this study's own publication month`);
+  assert.equal(aes.links[0].k, "release", `${year}: the study report is the primary source`);
+  assert.equal(aes.links[0].href, release.url, `${year}: the study report link, not only a monograph or respondent dataset`);
+  assert.equal(new Set(aes.links.map((l) => l.href)).size, aes.links.length, `${year}: no duplicate source links`);
   assert.equal(aes.period.year, year);
   assert.equal(aes.released, new Date(Date.parse(history.elections[year].date + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10));
   assert.match(aes.field, new RegExp(`^${year} post-election study$`));
@@ -143,7 +149,8 @@ assert.deepEqual(row.grp.t, [33.5, 32.1, 12.4, 6.5, 15.5]);
 assert.match(row.grp.r, /recalled 2025/);
 assert.match(row.grp.note, /GREG weight/);
 assert.equal(row.grp.src, current.source);
-assert.ok(row.links.some((l) => l.href === issues.source.reportUrl));
+assert.match(row.links[0].t, /2025 election report/);
+assert.ok(row.links.some((l) => l.href === issues.source.reportUrl), "the 2025 trends monograph remains available, ancillary to the election report");
 assert.ok(row.links.some((l) => l.href === current.source));
 console.log("AES 14-wave source, null, weighting and sample-basis pins: OK");
 
@@ -184,6 +191,8 @@ for (const p of historyRows) {
   assert.deepEqual(p.p, expected.p, `${p.period.year}: recalled primary`);
   assert.equal(p.alpImp, expected.alpImp, `${p.period.year}: year-specific implied 2PP`);
   assert.equal(p.tppFlowYear, p.period.year);
+  assert.equal(p.published, expected.published, `${p.period.year}: the study's publication month survives history transport`);
+  assert.equal(p.links[0].href, expected.links[0].href, `${p.period.year}: the study report stays the first ledger link`);
   assert.deepEqual(p.grp, expected.grp, `${p.period.year}: the historical record carries the same demographic payload, not a parallel facet row`);
   if (p.period.year === 1987) assert.equal(p.iss, undefined);
   else assert.deepEqual(p.iss, expected.iss);
@@ -195,7 +204,8 @@ const dawnAes = dawn.polls.filter((p) => p.h === "AES");
 assert.equal(dawnAes.length, 1);
 const dp = dawnAes[0];
 assert.equal(dp.n, 2070);
-assert.equal(dp.pub, undefined);
+assert.equal(dp.pub, "2025-11");
+assert.equal(dp.links[0].href, releases.get(2025).url);
 assert.equal(dp.dir, undefined);
 assert.equal(dp.ap, undefined);
 assert.equal(dp.ppm, undefined);
@@ -315,6 +325,8 @@ try {
   assert.match(dawnIssue, /49.5/);
   assert.match(dawnIssue, /No difference/);
   assert.match(dawnIssue, /Published sample 2,070; question-specific effective sample undisclosed/);
+  assert.match(dawnIssue, /Published November 2025/);
+  assert.match(dawnIssue, /AES 2025 election report/);
   assert.match(dawnIssue, /1,143.2/);
   assert.doesNotMatch(dawnIssue, /1,034.5/);
   assert.doesNotMatch(dawnIssue, /Most important (non-)?economic election issues/, "the priority batteries stay out of the ownership view");
@@ -338,6 +350,8 @@ try {
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,037eff\. undisclosed/);
   const oldIssue = await openAndRead("tr.poll", "Australian Election Study 1990 post-election study");
   assert.match(oldIssue, /Australian Election Study 1990 post-election study/);
+  assert.match(oldIssue, /Published November 1990/);
+  assert.match(oldIssue, /AES 1990 study/);
   assert.match(oldIssue, /Preferred party policy/);
   assert.match(oldIssue, /Education/);
   assert.doesNotMatch(oldIssue, /GREG/);
@@ -354,12 +368,16 @@ try {
   await dawnCycle("1984", "demographics");
   const earliestDem = await openAndRead("tr.poll");
   assert.match(earliestDem, /Australian Election Study 1987 post-election study/);
+  assert.match(earliestDem, /Published November 1987/);
+  assert.match(earliestDem, /AES 1987 study/);
   assert.match(earliestDem, /Recalled formal House first preferences at the 1987 election/i);
   assert.match(earliestDem, /Men \(n = 848; eff. n = 848\)/);
 
   await dawnCycle("2013", "issues");
   const midIssue = await openAndRead("tr.poll", "Australian Election Study 2016 post-election study");
   assert.match(midIssue, /Australian Election Study 2016 post-election study/);
+  assert.match(midIssue, /Published February 2017/);
+  assert.match(midIssue, /AES 2016 study/);
   assert.match(midIssue, /Preferred party policy/);
   assert.match(midIssue, /Immigration/);
   await dawnCycle("2013", "demographics");
@@ -369,6 +387,9 @@ try {
   assert.match(midDem, /weighted by the AES release weight/);
 
   await go("/polls/?facet=primary&q=AES", "tr.poll");
+  const collapsedAes = await page.$eval("tr.poll", (e) => e.textContent);
+  assert.doesNotMatch(collapsedAes, /undefined|NaN/, "month-only publication dates never reach the collapsed row formatter");
+  assert.match(collapsedAes, /November 2025/);
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
   const currentPrimary = await openAndRead("tr.poll");
   assert.match(currentPrimary, /First preferences/);
