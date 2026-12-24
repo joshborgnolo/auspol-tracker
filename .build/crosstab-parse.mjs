@@ -3,14 +3,14 @@
    apart from the builders (.build/vote-switching.mjs, .build/demographics.mjs,
    which fetch and write) so .build/test-crosstabs.mjs can hold every parser
    to a known source without touching the network. */
-import { ygParty, decodeUx, RESOLVE_PAGE } from "./crosstab-sources.mjs";
+import { ygParty, decodeUx, is2025Vote, RESOLVE_PAGE } from "./crosstab-sources.mjs";
 
 export const TERM_START = "2025-05-03";
 
 // ---- YouGov: the crosstab's 2025-vote columns ------------------------------------
 const GROUP = (h) => {
   const s = h.toLowerCase();
-  if (!/2025/.test(s)) return null;
+  if (!is2025Vote(s)) return null;
   if (/labor/.test(s)) return "alp";
   if (/coalition/.test(s)) return "lnp";
   if (/green/.test(s)) return "grn";

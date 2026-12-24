@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { ROOT, crosstabOfHtml, decodeUx } from "./crosstab-sources.mjs";
+import { ROOT, crosstabOfHtml, decodeUx, is2025Vote } from "./crosstab-sources.mjs";
 import {
   switchingOf, ygGroup, youGovDims, demosLabel, demosauMrpDemo, demosauMrpInteractiveDemo, redbridgeTable, resolveWaves,
   essentialWaves, essentialMatch,
@@ -40,6 +40,22 @@ const s = switchingOf(t);
 assert.deepEqual(s.rows.onp, { alp: 2, lnp: 4, onp: 90, grn: 1, ind: 0, oth: 2, "community-strong": 0 }, "2025 One Nation voters' row");
 assert.deepEqual(Object.keys(s.rows).sort(), ["alp", "grn", "ind", "lnp", "onp", "oth"]);
 assert.equal(sharesProblem(s.rows), null);
+
+// 15 Dec 2026 dropped the year from the same six columns; the cells are the chart's
+{
+  const dec = switchingOf({
+    head: ["", "Total", "Male", "Voted Labor", "Voted Coalition", "Voted Greens", "Other"],
+    rows: [["Labor", "23", "23", "59", "3", "", "9"], ["Coalition", "24", "25", "13", "57", "", "9"], ["One Nation", "27", "27", "13", "34", "", "9"],
+      ["The Greens", "16", "15", "10", "2", "", "9"], ["Community Strong Australia", "1", "1", "1", "0", "", "9"], ["Independent", "3", "3", "1", "1", "", "9"], ["Other", "6", "6", "3", "2", "", "9"]],
+  });
+  assert.deepEqual(dec.rows, {
+    alp: { alp: 59, lnp: 13, onp: 13, grn: 10, "community-strong-australia": 1, ind: 1, oth: 3 },
+    lnp: { alp: 3, lnp: 57, onp: 34, grn: 2, "community-strong-australia": 0, ind: 1, oth: 2 },
+  }, "the year-less 2025-vote columns read; a bare Other (working status, housing) is no vote column");
+  assert.equal(sharesProblem(dec.rows), null);
+  for (const h of ["Voted Labor", "Voted Coalition", "Voted Greens", "Voted One Nation", "Voted Independent", "Voted Other", "Voted independent in 2025"]) assert.ok(is2025Vote(h), h);
+  for (const h of ["Voted Labor in 2022", "Voted Yes", "Voted in 2023", "Other", "Labor"]) assert.ok(!is2025Vote(h), h + " is not the 2025 vote");
+}
 
 // ---- YouGov: the 27 Jan 2026 crosstab (pre-switching-columns) -----------------
 /* Sky News Pulse, before the 2025-vote columns: the sheet keys on

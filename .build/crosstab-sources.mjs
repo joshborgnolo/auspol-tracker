@@ -62,6 +62,11 @@ export function youGovSource(date) {
   const k = kinds.indexOf("crosstab");
   return { ids: k >= 0 ? [ids[k], ...ids.filter((_, i) => i !== k)] : ids };
 }
+/* A column headed by how people voted in 2025. YouGov prints "Voted Labor in
+   2025"; on 15 Dec 2026 the same six columns, in the same place in a copy of the
+   same chart, came without the year. Another election's year is not the 2025 vote. */
+export const is2025Vote = (h) => /2025/.test(h)
+  || /^voted (?:labor|(?:the )?coalition|(?:the )?greens|one nation|(?:an )?independent|other)$/i.test(h.trim());
 /* The crosstab sheet of a chart: the one with 2025-vote columns and a One
    Nation row – or, before the switching columns appeared (27 Jan 2026), the
    one opening with National | Male | Female ("National" is the whole poll,
@@ -76,7 +81,7 @@ export function crosstabOfHtml(html) {
     for (const sheet of cd.data) {
       if (!Array.isArray(sheet) || !Array.isArray(sheet[0])) continue;
       const rows = sheet.map((r) => r.map((c) => String(c?.value ?? c ?? "").trim()));
-      const h2025 = rows[0].filter((h) => /2025/.test(h)).length >= 4;
+      const h2025 = rows[0].filter(is2025Vote).length >= 4;
       const jan26 = /^male$/i.test(rows[0][2] || "") && /^female$/i.test(rows[0][3] || "");
       if (!h2025 && !jan26) continue;
       if (!rows.some((r) => /^one nation$/i.test(r[0]))) continue;
