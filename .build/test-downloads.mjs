@@ -195,7 +195,7 @@ assert.equal(final2025.weighting_basis, "era", "2025 final poll keeps weighting'
 assert.ok(final2025.method_url.includes("DemosAU-Report-Final-Poll"), "2025 final poll exports its method source");
 const history2025 = rows.find((r) => r.series === "history" && r.house === "DemosAU" && r.end === "2025-04-30");
 assert.ok(history2025 && history2025.survey_mode === "Online", "the overlapping history series gets the same final-poll method");
-const final1946 = rows.find((r) => r.series === "past cycle" && r.cycle === "1946" && r.end === "1946-09-27");
+const final1946 = rows.find((r) => r.series === "past cycle" && r.cycle === "1946" && r.end === "1946-09-21");
 assert.ok(final1946, "Morgan's 1946 final poll is present");
 assert.equal(final1946.survey_mode, "Face-to-face", "1946 final poll exports its interview mode");
 assert.equal(final1946.sampling_method, "Quota sample", "1946 final poll exports its sampling method");

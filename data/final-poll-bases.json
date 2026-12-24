@@ -475,11 +475,13 @@
     {
       "year": 1954,
       "firm": "Roy Morgan",
-      "code": "A",
+      "code": "R",
       "tier": "stated",
       "source": [
-        "data/trove-primary-vote.csv row 1954-05-23; Trove 230779504 (data/trove-text.jsonl)"
-      ]
+        "https://trove.nla.gov.au/newspaper/article/245573299 (Herald, May 1954): raw figures 48/46/1 with 5% undecided; the estimate for polling day, 51/48/1, is the one filed"
+      ],
+      "phrase": "undecided allocated on recalled 1953 Senate vote",
+      "note": "Gallup allocated its undecided on their recalled vote at the 1953 Senate election; the raw figures had 5% undecided."
     },
     {
       "year": 1951,

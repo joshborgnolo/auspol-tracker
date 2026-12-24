@@ -39,17 +39,32 @@ const CHECKS = {
 
 const waves = [
   wave("1946", "1946-02-15", 52, 43, 5, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a52c43o5, { relation: "allocated" }),
-  wave("1946", "1946-03-15", 53, 43, 4, "26182088", "the prospective vote in September is: Labour, 53 pc; Lib-eral-Country, 43 pc; Independents, 4 pc.", CHECKS.a53c43o4, { relation: "allocated" }),
-  wave("1946", "1946-04-15", 53, 43, 4, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a53c43o4, { relation: "allocated" }),
+  wave("1946", "1946-03-31", 53, 43, 4, "26182088", "the prospective vote in September is: Labour, 53 pc; Lib-eral-Country, 43 pc; Independents, 4 pc.", CHECKS.a53c43o4, { relation: "allocated", evidence: [
+    q("the prospective vote in September is: Labour, 53 pc; Lib-eral-Country, 43 pc; Independents, 4 pc.", CHECKS.a53c43o4),
+    q("ducted early in February and at the end of March", {}),
+    q("1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a53c43o4, { source: "77823503" }),
+  ], note: "Interviewed at the end of March 1946; Gallup's later tables call it April. It was once listed twice here, as March and as April." }),
   wave("1946", "1946-05-15", 53, 42, 5, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a53c42o5, { relation: "allocated" }),
   wave("1946", "1946-06-15", 54, 42, 4, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a54c42o4, { relation: "allocated" }),
   wave("1946", "1946-07-15", 55, 40, 5, "245553875", "July survey with undecided divided: (a) Proportion-ately . . 54 42 4 (b) By 1943 vote 55 40 5", CHECKS.a55c40o5, { relation: "allocated" }),
-  wave("1946", "1946-09-27", 54, 44, 2, "78267350", "VOTING INTENTIONS Labour ? 54 per cent. Liberal-Country . . 44 per cent. Independents, etc. . 2 per cent.", CHECKS.a54c44o2, { relation: "decided-base" }),
+  wave("1946", "1946-09-21", 54, 44, 2, "78267350", "VOTING INTENTIONS Labour ? 54 per cent. Liberal-Country . . 44 per cent. Independents, etc. . 2 per cent.", CHECKS.a54c44o2, { relation: "decided-base", evidence: [
+    q("VOTING INTENTIONS Labour ? 54 per cent. Liberal-Country . . 44 per cent. Independents, etc. . 2 per cent.", CHECKS.a54c44o2),
+    q("Gallup Poll, Sept. 7 ... 54 43 3 Sept. 21 ... 54 44 2", CHECKS.a54c44o2),
+  ] }),
   wave("1949", "1947-07-15", 51, 46, 3, "228810785", "1947 July 46 51 3 Nov. 50 46 4 1948 Feb. 50 46 4 May 51 47 2", CHECKS.a51c46o3, { relation: "retrospective" }),
-  wave("1949", "1947-10-15", 49, 48, 3, "230560271", "Allotting the 8 per cent, of \"undecided\" according to how they remembered voting at the last Federal election a year ago, the prospective vote is now — Labor 49 per cent., Liberal 48 Per cent., Independents 3 per cent.", CHECKS.a49c48o3, { relation: "chronology-conflict", note: "Chronology qualification: the linked 10 November 1947 report calls this its current November wave. It proves the 49/48/3 allocation, not the mirror's October date label." }),
+  wave("1949", "1947-11-15", 46, 50, 4, "230560271", "", {}, { relation: "adjusted", raw: raw(44, 45, 3, 8), originalAllocation: { alp: 49, lnp: 48, oth: 3 }, evidence: [
+    q("Allotting the 8 per cent, of \"undecided\" according to how they remembered voting at the last Federal election a year ago, the prospective vote is now — Labor 49 per cent., Liberal 48 Per cent., Independents 3 per cent.", { alp: 49, lnp: 48, oth: 3 }, { basis: "originalAllocation" }),
+    q("according to a nation-wide Gallup Poll taken in the last fortnight.", {}),
+    q("For the third time in six months the Australian Gallup Poll has asked nationwide cross sections of men and women to name the .party", {}, { source: "103713636" }),
+    q("Nov. .. 46 .50 4 Now .. . 46 50 4 Figures for July and November shown above had been adjusted to comply with latest statistics", { alp: 46, lnp: 50, oth: 4 }, { source: "103713636" }),
+  ], note: "The first report, on 10 November 1947, gave Labor 49, Coalition 48, others 3; Gallup later adjusted the survey to 46/50/4. The first version was once listed here as a separate October poll, but Gallup counts only one survey between July and December." }),
   wave("1949", "1947-12-15", 46, 50, 4, "49643202", "Dec, 1947 50 46 4 Feb., 1948 50 46 4 It will be noted that", CHECKS.a46c50o4, { relation: "retrospective" }),
   wave("1949", "1948-02-15", 46, 50, 4, "49643202", "Feb., 1948 50 46 4 It will be noted that the proportion of people", CHECKS.a46c50o4, { relation: "retrospective" }),
-  wave("1949", "1948-05-15", 47, 51, 4, "247296423", "46 out of every 100 answered Liberal or Country Party. 42 said Labor. 2 sRid Independent, and 10 were undecided.", { alp: 42, lnp: 46, oth: 2, und: 10 }, { relation: "value-conflict", raw: raw(42, 46, 2, 10), evidence: [q("46 out of every 100 answered Liberal or Country Party. 42 said Labor. 2 sRid Independent, and 10 were undecided.", { alp: 42, lnp: 46, oth: 2, und: 10 }, { basis: "raw" })], note: "Evidence conflict: this report prints Other 2 in its raw and allocated tables, not Other 4. The stored Other=4 remains visibly qualified rather than being represented as source-verified." }),
+  wave("1949", "1948-05-15", 47, 51, 2, "247296423", "1948 Feb. . 50 46 4 May . 51 47 2 Election 'Prospects", { alp: 47, lnp: 51, oth: 2 }, { relation: "allocated", raw: raw(42, 46, 2, 10), evidence: [
+    q("1948 Feb. . 50 46 4 May . 51 47 2 Election 'Prospects", { alp: 47, lnp: 51, oth: 2 }),
+    q("46 out of every 100 answered Liberal or Country Party. 42 said Labor. 2 sRid Independent, and 10 were undecided.", { alp: 42, lnp: 46, oth: 2, und: 10 }, { basis: "raw" }),
+    q("1948 Feb. 50 46 4 May 51 47 2", { alp: 47, lnp: 51, oth: 2 }, { source: "228810785" }),
+  ], note: "Others corrected from 4 to 2 on 24 December 2026: two printings of the report, and three of Gallup's 1949 tables, give 2, and the three shares then total 100." }),
   wave("1949", "1949-02-15", 50, 47, 3, "26498068", "Leaving out the indecisive 5 p.c., and assuming that Independents again receive 3 p.c. (as in 1946), the figures may be re-stated as: 50 p.c. for Labour; 47 p.c. for Liberal-CP., and 3 p.c. for Independents'.", CHECKS.a50c47o3, { relation: "allocated" }),
   wave("1949", "1949-03-15", 50, 47, 3, "248925231", "Applying those figures to the above table, It niay be restated as:50 50 per cent, for Labor. 47 per cent, for I.iberal-CP. 3 per cent, for Independents.", CHECKS.a50c47o3, { relation: "allocated" }),
   wave("1949", "1949-05-15", 51, 46, 3, "248930343", "Assuming the 16 percent, of \"undecided\" don't change parlies, the situation now Is: — 51 per cent, for Labor 46 per cent, for Llbcral-CP 3 per cent, for Independents Figures in the next table", CHECKS.a51c46o3, { relation: "allocated" }),
@@ -58,9 +73,12 @@ const waves = [
   wave("1949", "1949-09-15", 48, 50, 2, "279517740", "Dividing them (either proportionately or by their 1946 party vote) the prospective Labor vote on December 10 is 48 per cent.", { alp: 48, lnp: 50, oth: 2 }, { relation: "allocated", evidence: [q("Gallup Poll Sept. ... 50 48 2 These three points", { alp: 48, lnp: 50, oth: 2 })] }),
   wave("1949", "1949-12-03", 48, 50, 2, "230739836", "Dec. 2-4 50 48 2 How a 6 per cent swing' to Liberal-CP", CHECKS.a48c50o2, { relation: "allocated" }),
   wave("1951", "1950-02-15", 44, 56, 0, "244313917", "Gallup Poll Feb. . . 56 . 44 —", CHECKS.a44c56o0, { relation: "allocated", evidence: [q("Gallup Poll Feb. . . 56 . 44 —", CHECKS.a44c56o0, { tokens: { oth: "—" } })] }),
-  wave("1951", "1950-04-01", 46, 54, 0, "49742878", "A pi. 54 46 —", CHECKS.a46c54o0, { relation: "allocated", evidence: [q("GALLUP POLLS. Feb. 5G 44 — A pi. 54 46 —", CHECKS.a46c54o0, { tokens: { oth: "—" } })], note: "Month-only dating is retained: this April table has other retrospective March/month-label variants, so 1 April is not claimed as a fieldwork day." }),
-  wave("1951", "1950-05-15", 45, 54, 1, "244164133", "After dividing the undecided people (either proportionately or the same as their votes last December) the prospective Liberal-C.P. vote on May 6 was 54 per cent.", CHECKS.a45c54o1, { relation: "allocated", evidence: [q("May 5 . 54 45 1 Labor's' loss of 3 per cent", CHECKS.a45c54o1)] }),
-  wave("1951", "1950-08-15", 42, 57, 1, "26725079", "prospective Liberal-C.P. vote in August reaches … 57 p.c.", CHECKS.a42c57o1, { relation: "conditional", evidence: [q("Aug. 57 42 1 Effect On Seats Labour's less of 6 p.c.", CHECKS.a42c57o1)], note: "Scope qualification: this was conditional voting intention for an election caused by the Communist-bill onus-of-proof clause, not an unconditional current-election question." }),
+  wave("1951", "1950-03-24", 46, 54, 0, "49742878", "A pi. 54 46 —", CHECKS.a46c54o0, { relation: "allocated", evidence: [
+    q("GALLUP POLLS. Feb. 5G 44 — A pi. 54 46 —", CHECKS.a46c54o0, { tokens: { oth: "—" } }),
+    q("Gallup Polls Feb. . . 56 44 — Mar. 24 . 54 46 — May 5 . 54 45 1", CHECKS.a46c54o0, { tokens: { oth: "—" }, source: "244164133" }),
+  ], note: "Dated 24 March, as Gallup's May 1950 table dates it; the first report, in April, calls it April." }),
+  wave("1951", "1950-05-05", 45, 54, 1, "244164133", "After dividing the undecided people (either proportionately or the same as their votes last December) the prospective Liberal-C.P. vote on May 6 was 54 per cent.", CHECKS.a45c54o1, { relation: "allocated", evidence: [q("May 5 . 54 45 1 Labor's' loss of 3 per cent", CHECKS.a45c54o1)], note: "Dated 5 May, as Gallup's own table dates it; the text speaks of the vote on 6 May." }),
+  wave("1951", "1950-08-15", 42, 57, 1, "26725079", "prospective Liberal-C.P. vote in August reaches … 57 p.c.", CHECKS.a42c57o1, { relation: "conditional", evidence: [q("Aug. 57 42 1 Effect On Seats Labour's less of 6 p.c.", CHECKS.a42c57o1)], note: "Asked as if an election were called over the onus-of-proof clause in the Communist Party Dissolution Bill, not simply as an election held today. Gallup printed it in the same series as its other polls, and it counts here as one of them." }),
   wave("1951", "1950-11-15", 49, 50, 1, "244339502", "Nov. 50 49 1 It must be remembered, that Labor", CHECKS.a49c50o1, { relation: "allocated" }),
   wave("1951", "1950-12-15", 47, 52, 1, "248325083", "Dec., 1950 .52 47 1 Feb., 1951 .51 48 1", CHECKS.a47c52o1, { relation: "retrospective" }),
   wave("1951", "1951-04-22", 47, 52, 1, "45695923", "Gallup Poll Apl. 22 52 47 1", CHECKS.a47c52o1, { relation: "allocated" }),
@@ -70,20 +88,40 @@ const waves = [
   wave("1954", "1952-05-15", 56, 43, 1, "132282127", "Gallup Poll — May ' ? 43 56 i", CHECKS.a56c43o1, { relation: "allocated", evidence: [q("Gallup Poll — May ' ? 43 56 i", CHECKS.a56c43o1, { tokens: { oth: "i" } })] }),
   wave("1954", "1952-10-15", 59, 40, 1, "245285930", "Labor sentiment may now be estimated at 59 per cent.. Lib.-CP at 40 per cent., and Independents at 1 per cent.", CHECKS.a59c40o1, { relation: "allocated", note: "Month-label qualification: the 29 November 1952 report calls this wave 'Now'; the March 1953 retrospective labels its raw row October. They are one wave, not two." }),
   wave("1954", "1953-02-15", 60, 39, 1, "230721518", "Gallup Poll Feb .... 39 60 1", CHECKS.a60c39o1, { relation: "allocated" }),
-  wave("1954", "1953-06-15", 54, 45, 1, "27159883", "Giving them to Labour again, the prospective vote to-day is Labour 54 p.c., LiberalCP. 45 p.c., and Independents 1 p.c.", CHECKS.a54c45o1, { relation: "chronology-conflict", note: "Chronology qualification: the 23 July 1953 report and every checked duplicate identify this allocation as July's wave, not June's. The figure evidence is exact; the stored June label is not." }),
+  wave("1954", "1953-06-15", 54, 45, 1, "27159883", "Giving them to Labour again, the prospective vote to-day is Labour 54 p.c., LiberalCP. 45 p.c., and Independents 1 p.c.", CHECKS.a54c45o1, { relation: "allocated", raw: raw(49, 40, 1, 10), evidence: [
+    q("Giving them to Labour again, the prospective vote to-day is Labour 54 p.c., LiberalCP. 45 p.c., and Independents 1 p.c.", CHECKS.a54c45o1),
+    q("Gallup Polls: June 45 54 1 Now 45 54 1", CHECKS.a54c45o1, { source: "266144603" }),
+    q("Gallup Polls. June . . 45 54 1 Sept. ... 45 54 1", CHECKS.a54c45o1, { source: "279906591" }),
+  ], note: "Published on 22 and 23 July 1953; Gallup's own later tables date the survey to June." }),
   wave("1954", "1953-09-15", 54, 45, 1, "266144603", "Dividing them 'equally again, the prospective vote is now: Labour 54 per cent, Liberal- CP 45 per cent, and Independent 1 per cent.", CHECKS.a54c45o1, { relation: "allocated" }),
   wave("1954", "1953-12-15", 51, 48, 1, "279906591", "Labor . 51% Liberal-C.P. . . 48% Independents .... 1%", CHECKS.a51c48o1, { relation: "allocated" }),
-  wave("1954", "1954-02-15", 52, 47, 1, "27211202", "Dividing the undecided peopli about ecfually (according tb hov bhey voted at past elections) the vote in May can be esti mated as: Labour.... 52 p.c Liberal-CP. 47 p.c Independent .. .. .. 1 p.c", CHECKS.a52c47o1, { relation: "allocated" }),
+  wave("1954", "1954-02-15", 52, 47, 1, "27211202", "Dividing the undecided peopli about ecfually (according tb hov bhey voted at past elections) the vote in May can be esti mated as: Labour.... 52 p.c Liberal-CP. 47 p.c Independent .. .. .. 1 p.c", CHECKS.a52c47o1, { relation: "allocated", raw: raw(47, 43, 1, 9), also: ["245132663"], note: "One survey, interviewed in February 1954. Some printings of its report label the line Jan., and it was once listed here as a January poll too; the Herald's printing labels it Feb." }),
   wave("1954", "1954-03-15", 49, 49, 2, "50574290", "political support now divides about equally between Labour and L-CP, with 49 per cent each, and 2 per cent Independents.", CHECKS.a49c49o2, { relation: "allocated" }),
-  wave("1954", "1954-05-15", 48, 51, 1, "50605326", "VOTING INTENTION March May pc pc Libcral-CP 44 47 Labour 45 46 Independent 2 1 Undecided 9 6", { alp: 46, lnp: 47, oth: 1, und: 6 }, { relation: "value-conflict", raw: raw(46, 47, 1, 6), evidence: [q("VOTING INTENTION March May pc pc Libcral-CP 44 47 Labour 45 46 Independent 2 1 Undecided 9 6", { alp: 46, lnp: 47, oth: 1, und: 6 }, { basis: "raw" })], note: "Evidence conflict: the raw base is 46/47/1 plus six undecided. Checked printings allocate that to 50/49/1 or 49/50/1, not the stored 48/51/1, which remains explicitly unresolved." }),
-  wave("1954", "1954-05-23", 48, 46, 1, "132583702", "They said they would vote: '.' Labor, 48 per cent. .. 'Liberal-CP, 46 per cent. ? Oihers, 1 per cent. Undecided, 5 per cent.", CHECKS.a48c46o1, { relation: "contested-seats", note: "Scope: this report covers the 114 contested seats being contested, not an unqualified national sample, with five per cent undecided." }),
+  wave("1954", "1954-05-01", 50, 49, 1, "50605326", "If they are divided that way again the above figures become Labour 50 per cent, Liberal-CP 49 per cent, and others 1 per cent.", CHECKS.a50c49o1, { relation: "allocated", raw: raw(46, 47, 1, 6), also: ["48130322"], evidence: [
+    q("If they are divided that way again the above figures become Labour 50 per cent, Liberal-CP 49 per cent, and others 1 per cent.", CHECKS.a50c49o1),
+    q("VOTING INTENTION March May pc pc Libcral-CP 44 47 Labour 45 46 Independent 2 1 Undecided 9 6", { alp: 46, lnp: 47, oth: 1, und: 6 }, { basis: "raw" }),
+    q("allocation of the undecided in proportion to those who nave made up their minds would place Liberal-CP at 50 per cent and Labour at 49 per cent.", {}),
+  ], note: "Gallup shared out the 6% undecided two ways: by how they said they last voted (Labor 50, Coalition 49, others 1, its usual method and the one shown) and in proportion (49/50/1). The 48/51/1 once listed here is in no report found. Dated 1 May, as a later Gallup report dates it." }),
+  wave("1954", "1954-05-23", 51, 48, 1, "132583702", "", {}, { relation: "contested-seats", raw: raw(48, 46, 1, 5), also: ["245573299"], evidence: [
+    q("Labor ... .. . 49:9 54.7 51 pc ' I -CP . . . . . 49.6 43.6 48 pc Ind. '. . . 0.5. 1.7 1 pc", { alp: 51, lnp: 48, oth: 1 }),
+    q("They said they would vote: '.' Labor, 48 per cent. .. 'Liberal-CP, 46 per cent. ? Oihers, 1 per cent. Undecided, 5 per cent.", { alp: 48, lnp: 46, oth: 1, und: 5 }, { basis: "raw" }),
+  ], note: "Gallup's forecast for polling day, with its 5% undecided shared out by how they said they last voted. The answers themselves were Labor 48, Coalition 46, others 1. It covers the 114 seats that were contested." }),
   wave("1955", "1954-09-15", 48, 52, 0, "266300910", "Sept. . 52 48 —", CHECKS.a48c52o0, { relation: "retrospective", evidence: [q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a48c52o0, { tokens: { oth: "—" } })] }),
   wave("1955", "1954-10-15", 47, 53, 0, "266300910", "Oct. . . 53 47 —", CHECKS.a47c53o0, { relation: "retrospective", evidence: [q("Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a47c53o0, { tokens: { oth: "—" } })] }),
-  wave("1955", "1954-12-15", 46, 53, 1, "266300910", "Dec. . . 53 46 1", CHECKS.a46c53o1, { relation: "retrospective", evidence: [q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a46c53o1)] }),
+  wave("1955", "1954-12-15", 46, 53, 1, "266300910", "", {}, { relation: "allocated", raw: raw(41, 48, 1, 10), evidence: [
+    q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a46c53o1),
+    q("Liberal-CP, said . 48 p.c. ! Labour 4Ip.c.!; Independent . .. lp.e.j! Undecided .. .. 10 p.c.", { alp: 41, lnp: 48, oth: 1, und: 10 }, { basis: "raw", tokens: { alp: "4I", oth: "lp.e." } }),
+  ], note: "Published in Perth on 15 February 1955, but the report's own table labels it December, and a Sydney weekly had the finding on 21 January." }),
   wave("1955", "1955-04-15", 48, 52, 0, "266335911", "April 52 48 —", CHECKS.a48c52o0, { relation: "retrospective", evidence: [q("April 52 48 — <i May 56 f 1 ? ji July 57 lfZ 1 y", CHECKS.a48c52o0, { tokens: { oth: "—" } })] }),
   wave("1955", "1955-05-15", 43, 56, 1, "266325253", "Further questioning of the un-decided people indicated that pre-; sent party support is: Liberal-CP . . , . &bdquo; , &bdquo; . 56 per cent Labour &bdquo; 43 per cent ' Independents .... &bdquo; 1 per cent", CHECKS.a43c56o1, { relation: "allocated" }),
-  wave("1955", "1955-07-15", 42, 57, 1, "266335911", "55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { relation: "proxy-allocation", raw: raw(40, 55, null, 5), evidence: [q("55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { basis: "raw" })], note: "Measure qualification: this is Gallup's party-leader-identification proxy. Assigning Independents the usual one point and dividing the other 99 in the printed 55:40 ratio reproduces 57/42/1; the allocated Labour OCR itself is damaged." }),
-  wave("1955", "1955-08-15", 47, 52, 1, "266353272", "confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October.", {}, { relation: "date-only", evidence: [q("confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October.", {})], note: "Evidence limitation: the linked 26 November 1955 report confirms an August poll and its 2,000 interviews but does not print its figures. No primary report for the stored 47/52/1 vector has been located." }),
+  wave("1955", "1955-07-15", 42, 57, 1, "266335911", "55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { relation: "leader-question", raw: raw(40, 55, null, 5), evidence: [q("55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { basis: "raw" })], note: "Not a direct voting question. Gallup asked whom people wanted as leader in Federal Parliament, and read party support from the answers: 55% named a Coalition leader, 40% a Labor one. It printed the result, 42/57/1, in the same series as its other polls, as it did in October 1953." }),
+  wave("1955", "1955-02-15", 44, 56, 0, "266325253", "", {}, { relation: "retrospective", also: ["266320831", "266335911"], evidence: [
+    q("Feb. 65 . o . 56 44 — April . . . 52 48 —", { alp: 44, lnp: 56, oth: 0 }, { tokens: { oth: "—" } }),
+  ], note: "Labor 44, Coalition 56 is printed for February in four later Gallup reports, from May to November 1955. The 46/53/1 once listed here is the December 1954 poll, which one paper published in February." }),
+  wave("1955", "1955-08-15", 47, 52, 1, "266353697", "", {}, { relation: "graph", graph: "266353697", evidence: [
+    q("accompanying graph shows that support for the LCP has not fallen below 52 per cent since the last House of Representatives elections", { lnp: 52 }),
+    q("confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October.", {}, { source: "266353272" }),
+  ], note: "The figures are printed on the graph in Gallup's report of 9 November 1955: August, Coalition 52%, Labor 47%. The 1 for others is what is left. A later report gives the interviews as 2,000." }),
 ];
 
 function sourceRecord(id) {
@@ -100,7 +138,7 @@ function sourceRecord(id) {
     articleUrl: `https://trove.nla.gov.au/newspaper/article/${id}`,
   };
 }
-export const GALLUP_EVIDENCE = { sources: Object.fromEntries([...new Set(waves.map((w) => w.source))].map((id) => [id, sourceRecord(id)])), waves };
+export const GALLUP_EVIDENCE = { sources: Object.fromEntries([...new Set(waves.flatMap((w) => [w.source, ...w.evidence.map((e) => e.source)]).filter(Boolean))].map((id) => [id, sourceRecord(id)])), waves };
 
 const legacy = JSON.parse(fs.readFileSync("data/early-gallup-waves.json", "utf8"));
 const legacyPathById = Object.fromEntries(Object.entries(legacy.sources).map(([id, source]) => [id, { html: source.html, pdf: source.pdf }]));
@@ -127,6 +165,9 @@ export function earlyGallupTableSource(cycle, firm, date) {
     sources: [
       { url: s.articleUrl, label: s.title, publisher: s.publisher },
       { url: s.url, label: "Self-hosted PDF (Trove scan)", publisher: s.publisher },
+      // the page's graph, where the figures are printed only on it, and other printings on Trove that settled a reading
+      ...(w.graph ? [{ url: gallupGraph(w.graph), label: "The graph in that report (scan)", publisher: s.publisher }] : []),
+      ...(w.also || []).map((id) => { const x = sourceRecord(id); return { url: x.articleUrl, label: x.title, publisher: x.publisher }; }),
     ],
   };
 }
@@ -134,6 +175,10 @@ export function earlyGallupTableSource(cycle, firm, date) {
 const legacyUrls = new Map();
 for (const source of Object.values(legacy.sources)) legacyUrls.set(source.url, source.articleId);
 for (const id of legacyLeadership) legacyUrls.set(`legacy-leadership:${id}`, id);
+/* a crop of the scanned page: Trove's text and PDF of an article leave its pictures out */
+export function gallupGraph(id) {
+  return `${GALLUP_DOWNLOAD_URL}/APOP-Gallup-${id}-graph.png`;
+}
 export function gallupDownloadPdf(id) {
   return `${GALLUP_DOWNLOAD_URL}/APOP-Gallup-${id}.pdf`;
 }

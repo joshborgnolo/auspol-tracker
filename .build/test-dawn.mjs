@@ -1233,7 +1233,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ["1943", "Morgan", "1946-05-15", "15 allocated", "a Gallup estimate, whose undecided Gallup shared out before printing"],
       ["1946", "Morgan", "1947-11-15", "8 allocated", "a printed share beside figures other than its raw intentions"],
       ["1949", "Morgan", "1951-03-15", "6 included", "a printed share beside the raw intentions it was printed with"],
-      ["1951", "Morgan", "1954-05-23", "5 included", "a reading whose poll's shares fall short of 100 by it"],
+      ["1951", "Morgan", "1954-05-23", "5 allocated", "Gallup's forecast, its undecided shared out by recalled vote"],
       ["1987", "Saulwick", "1990-02-07", "3 allocated", "Saulwick's \"3% ... distributed according to intended party support\""],
       ["1987", "AGB McNair", "1990-02-17", "11 included", "an incomplete raw table"],
       ["1987", "Saulwick", "1990-02-26", "6 excluded", "decided shares that already total 100"],
@@ -1245,7 +1245,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const H = JSON.parse(fs.readFileSync(path.join(A, "dawn-hist.json"), "utf8")).polls, dot = (y, date) => H[y].find((r) => r[0] === date).slice(3, 5);
     eq(dot("1946", "1947-11-15").join(), "46,50", "dots: shares that already total 100 are drawn as printed, not scaled up by the undecided");
     eq(dot("1987", "1990-02-07").join(), "40,37", "dots: shares the pollster allocated are drawn as printed");
-    eq(dot("1951", "1954-05-23").join(), "50.5,48.4", "dots: shares short of 100 by the undecided are put on a decided basis");
+    eq(dot("1951", "1954-05-23").join(), "51,48", "dots: a forecast that shared its undecided out is drawn as printed");
     eq(dot("1949", "1951-03-15").join(), "46.8,52.1", "dots: a raw table printed with its undecided is put on a decided basis");
     ok(ipd.some((q) => q.firm === "Ipsos" && q.tpp_alp + q.tpp_lnp < 99.5), "the Ipsos 2PP printed with the undecided in keeps its printed pair");
     // the AFR printed Ipsos's own rebased pair beside the undecided-in one in April and May 2022: shown as printed

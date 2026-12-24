@@ -154,9 +154,14 @@ const OLDEST_ELECTION = D.elections.e1940.date;
 // corpus has no 1960 waves — so BOTH rows stay CSV-only until a primary
 // source settles the pair
 // 1949-12-15 is Gallup's final 1949 pre-election estimate under a
-// mid-month placeholder; polls.json files it as 1949-12-03 in the 1949
+// mid-month placeholder; polls.json files it as 1949-12-04 in the 1949
 // bucket (.build/fix-1943-58-cycles.mjs, Trove article 230739836)
-const EXCLUDE_DATES = new Set(["1960-02-15", "1949-12-15"]);
+// Early Gallup rows settled against the printed reports on 24 December 2026
+// (.build/early-gallup-table-sources.mjs): 1946-03-15 and 1946-04-15 are one
+// survey, filed as 1946-03-31; 1947-10-15 is the November 1947 survey's first
+// version; 1950-04-01, 1950-05-15 and 1954-05-15 are filed under the dates
+// Gallup printed, and the last with the figures it printed
+const EXCLUDE_DATES = new Set(["1960-02-15", "1949-12-15", "1946-03-15", "1946-04-15", "1947-10-15", "1950-04-01", "1950-05-15", "1954-05-15"]);
 const bucketFor = (date) => {
   for (const y of endYears) if (date <= electionDate(y)) return String(y);
   return null; // after the last closed election -> current term
