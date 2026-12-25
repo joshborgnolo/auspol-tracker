@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
 import { linkName } from "../shared/ledger-links.mjs";
+import { sourcesFor } from "../poll-source-links.mjs";
 import {
   ROOT, JUR, POLLS, NO_AGG_HOUSES, noAggPoll, noAggNoteFor, PROVISIONAL_APPR, mx, ymOf, dayOf, LATEST_ISO, fwLabel, fmidIso,
 } from "./polls.mjs";
@@ -140,6 +141,9 @@ export const linksOf = (p) => {
     if (REPORT_OVERVIEW.has(house)) out.push({ k: "overview", t: "The Australian’s " + by + " page", href: REPORT_OVERVIEW.get(house),
       title: "The publisher’s standing overview of this pollster’s coverage and latest reports" });
   }
+  // a page found since for a poll that cites none (data/poll-source-links.json)
+  for (const kind of ["vote", "leader"]) for (const { url } of sourcesFor("now", kind, p.pollster, p.date))
+    out.push({ k: "cite", t: linkName(url).t, href: url, title: "A page that prints this poll’s figures" });
   // the archived copy rides on the link it falls back for (§6a header)
   for (const l of out) waybackAnnotate(l);
   return out;

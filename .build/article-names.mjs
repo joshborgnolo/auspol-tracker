@@ -71,7 +71,7 @@ export function articleNames() {
   const research = ".build/historical-poll-src/research";
   for (const file of [".build/later-gallup-voting-sources.json", ".build/gallup-1956-1968-sources.json", ".build/historical-poll-src/captured-sources.json",
     ...fs.readdirSync(path.join(ROOT, research)).filter((f) => f.endsWith(".json")).map((f) => `${research}/${f}`),
-    "data/final-poll-links.json", "data/newspoll-newsbank-receipts.json", "data/newspapers-group-tables.json"]) walk(read(file));
+    "data/final-poll-links.json", "data/newspoll-newsbank-receipts.json", "data/newspapers-group-tables.json", "data/poll-source-links.json"]) walk(read(file));
   for (const [file, of] of copies) if (index.has(of)) index.set("ours:" + file, index.get(of));
   // read by eye: polls.json's note on the poll of 30 November 1975, and the AGB McNair rows of 1992–93
   put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);

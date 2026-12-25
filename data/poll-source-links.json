@@ -1,0 +1,7321 @@
+{
+ "_note": "Pages that print polls the ledger had no source for, found 25 December 2026 by .build/imports/find-poll-sources.mjs. A key is the term's opening year (or 'now'), vote or leader, the pollster and the poll's date; its value is what the page prints. test-poll-source-links.mjs holds every poll to those figures.",
+ "sources": [
+  {
+   "url": "https://auspoltracker.com/archives/aeforecasts/",
+   "publisher": "Daniel Hirst",
+   "read": "Daniel Hirst's poll database (AE Forecasts), mirrored in data/bonham-additional-aeforecasts.csv; it dates a poll by the middle of its fieldwork",
+   "polls": {
+    "1966|vote|Morgan|1969-06-15": {
+     "alp": 40,
+     "lnp": 50,
+     "at": "p1969-06-15-f2f-morgan"
+    },
+    "1966|vote|Morgan|1969-08-15": {
+     "alp": 43,
+     "lnp": 48,
+     "at": "p1969-08-15-f2f-morgan"
+    },
+    "1966|vote|Morgan|1969-10-15": {
+     "alp": 42,
+     "lnp": 48,
+     "at": "p1969-10-15-f2f-morgan"
+    },
+    "1969|vote|Morgan|1969-12-15": {
+     "alp": 44,
+     "lnp": 47,
+     "at": "p1969-12-15-f2f-morgan"
+    },
+    "1969|vote|Morgan|1970-02-15": {
+     "alp": 44,
+     "lnp": 48,
+     "at": "p1970-02-15-f2f-morgan"
+    },
+    "1972|vote|Morgan|1973-09-05": {
+     "alp": 43,
+     "lnp": 48,
+     "at": "p1973-09-05-f2f-morgan"
+    },
+    "1972|vote|Morgan|1973-09-25": {
+     "alp": 44,
+     "lnp": 48,
+     "at": "p1973-09-25-f2f-morgan"
+    },
+    "1972|vote|Morgan|1973-10-22": {
+     "alp": 41,
+     "lnp": 50,
+     "at": "p1973-10-22-f2f-morgan"
+    },
+    "1972|vote|Morgan|1973-11-05": {
+     "alp": 45,
+     "lnp": 48,
+     "at": "p1973-11-05-f2f-morgan"
+    },
+    "1972|vote|Morgan|1973-11-25": {
+     "alp": 43,
+     "lnp": 49,
+     "at": "p1973-11-25-f2f-morgan"
+    },
+    "1972|vote|Morgan|1974-03-08": {
+     "alp": 45,
+     "lnp": 46,
+     "at": "p1974-03-08-f2f-morgan"
+    },
+    "1972|vote|Morgan|1974-04-05": {
+     "alp": 45,
+     "lnp": 46,
+     "at": "p1974-04-05-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-07-15": {
+     "alp": 43,
+     "lnp": 52,
+     "at": "p1974-07-15-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-08-15": {
+     "alp": 42,
+     "lnp": 53,
+     "at": "p1974-08-15-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-09-14": {
+     "alp": 43,
+     "lnp": 52,
+     "at": "p1974-09-14-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-09-21": {
+     "alp": 41,
+     "lnp": 54,
+     "at": "p1974-09-21-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-10-08": {
+     "alp": 39,
+     "lnp": 56,
+     "at": "p1974-10-08-f2f-morgan"
+    },
+    "1974|vote|Morgan|1974-10-22": {
+     "alp": 39,
+     "lnp": 53,
+     "at": "p1974-10-22-f2f-morgan"
+    },
+    "1977|vote|Morgan|1979-10-30": {
+     "alp": 49,
+     "lnp": 44,
+     "at": "p1979-10-30-f2f-morgan"
+    },
+    "1980|vote|Morgan|1980-10-28": {
+     "alp": 47,
+     "lnp": 44,
+     "at": "p1980-10-28-f2f-morgan"
+    },
+    "1980|vote|Morgan|1981-07-20": {
+     "alp": 47,
+     "lnp": 42,
+     "at": "p1981-07-20-f2f-morgan"
+    },
+    "1980|vote|Morgan|1981-09-07": {
+     "alp": 50,
+     "lnp": 38,
+     "at": "p1981-09-07-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-02-26": {
+     "alp": 48,
+     "lnp": 45,
+     "at": "p1986-02-26-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-03-26": {
+     "alp": 48,
+     "lnp": 44,
+     "at": "p1986-03-26-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-05-21": {
+     "alp": 49,
+     "lnp": 43,
+     "at": "p1986-05-21-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-07-30": {
+     "alp": 43,
+     "lnp": 47,
+     "at": "p1986-07-30-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-09-03": {
+     "alp": 43,
+     "lnp": 47,
+     "at": "p1986-09-03-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-10-01": {
+     "alp": 41,
+     "lnp": 48,
+     "at": "p1986-10-01-f2f-morgan"
+    },
+    "1984|vote|Morgan|1986-10-29": {
+     "alp": 44,
+     "lnp": 46,
+     "at": "p1986-10-29-f2f-morgan"
+    },
+    "1984|vote|Morgan|1987-04-28": {
+     "alp": 49,
+     "lnp": 43,
+     "at": "p1987-04-28-f2f-morgan"
+    },
+    "1987|leader|Quadrant|1988-11-05": {
+     "pmNet": 21,
+     "at": "p1988-11-05-quadrant"
+    },
+    "1987|vote|Quadrant|1988-11-05": {
+     "alp": 38,
+     "lnp": 36,
+     "at": "p1988-11-05-quadrant"
+    },
+    "1987|vote|Quadrant|1989-10-22": {
+     "alp": 38,
+     "lnp": 47,
+     "at": "p1989-10-23-quadrant"
+    },
+    "1990|leader|AGB McNair|1992-01-15": {
+     "pmNet": -24,
+     "at": "p1992-01-15-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-01-29": {
+     "pmNet": -22,
+     "at": "p1992-01-29-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-02-12": {
+     "pmNet": -17,
+     "at": "p1992-02-12-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-02-26": {
+     "pmNet": -17,
+     "at": "p1992-02-26-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-03-25": {
+     "pmNet": -13,
+     "at": "p1992-03-25-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-04-08": {
+     "pmNet": -9,
+     "at": "p1992-04-08-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-04-22": {
+     "pmNet": -15,
+     "at": "p1992-04-22-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-05-20": {
+     "pmNet": -22,
+     "at": "p1992-05-20-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-06-03": {
+     "pmNet": -20,
+     "at": "p1992-06-03-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-07-01": {
+     "pmNet": -19,
+     "at": "p1992-07-01-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-07-15": {
+     "pmNet": -31,
+     "at": "p1992-07-15-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-07-29": {
+     "pmNet": -28,
+     "at": "p1992-07-29-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-08-12": {
+     "pmNet": -25,
+     "at": "p1992-08-12-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-08-26": {
+     "pmNet": -28,
+     "at": "p1992-08-26-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-09-09": {
+     "pmNet": -22,
+     "at": "p1992-09-09-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-09-23": {
+     "pmNet": -19,
+     "at": "p1992-09-23-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-10-07": {
+     "pmNet": -17,
+     "at": "p1992-10-07-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-10-21": {
+     "pmNet": -18,
+     "at": "p1992-10-21-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-11-04": {
+     "pmNet": -18,
+     "at": "p1992-11-04-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-11-18": {
+     "pmNet": -12,
+     "at": "p1992-11-18-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-12-02": {
+     "pmNet": -12,
+     "at": "p1992-12-02-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-12-19": {
+     "pmNet": -17,
+     "at": "p1992-12-19-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1992-12-30": {
+     "pmNet": -13,
+     "at": "p1992-12-30-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1993-02-03": {
+     "pmNet": -22,
+     "at": "p1993-02-03-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1993-02-13": {
+     "pmNet": -17,
+     "at": "p1993-02-13-agb-mcnair"
+    },
+    "1990|leader|AGB McNair|1993-02-20": {
+     "pmNet": -19,
+     "at": "p1993-02-20-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-01-15": {
+     "alp": 40,
+     "lnp": 48,
+     "at": "p1992-01-15-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-01-29": {
+     "alp": 41,
+     "lnp": 47,
+     "at": "p1992-01-29-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-02-12": {
+     "alp": 38,
+     "lnp": 49,
+     "at": "p1992-02-12-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-02-26": {
+     "alp": 42,
+     "lnp": 47,
+     "at": "p1992-02-26-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-03-25": {
+     "alp": 43,
+     "lnp": 44,
+     "at": "p1992-03-25-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-04-08": {
+     "alp": 41,
+     "lnp": 44,
+     "at": "p1992-04-08-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-04-22": {
+     "alp": 39,
+     "lnp": 42,
+     "at": "p1992-04-22-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-05-20": {
+     "alp": 40,
+     "lnp": 41,
+     "at": "p1992-05-20-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-06-03": {
+     "alp": 41,
+     "lnp": 41,
+     "at": "p1992-06-03-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-07-01": {
+     "alp": 38,
+     "lnp": 43,
+     "at": "p1992-07-01-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-07-15": {
+     "alp": 39,
+     "lnp": 43,
+     "at": "p1992-07-15-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-07-29": {
+     "alp": 39,
+     "lnp": 40,
+     "at": "p1992-07-29-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-08-12": {
+     "alp": 38,
+     "lnp": 44,
+     "at": "p1992-08-12-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-08-26": {
+     "alp": 37,
+     "lnp": 43,
+     "at": "p1992-08-26-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-09-09": {
+     "alp": 41,
+     "lnp": 42,
+     "at": "p1992-09-09-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-09-23": {
+     "alp": 41,
+     "lnp": 41,
+     "at": "p1992-09-23-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-10-07": {
+     "alp": 43,
+     "lnp": 40,
+     "at": "p1992-10-07-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-10-21": {
+     "alp": 43,
+     "lnp": 41,
+     "at": "p1992-10-21-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-11-04": {
+     "alp": 43,
+     "lnp": 41,
+     "at": "p1992-11-04-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-11-18": {
+     "alp": 46,
+     "lnp": 40,
+     "at": "p1992-11-18-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-12-02": {
+     "alp": 45,
+     "lnp": 40,
+     "at": "p1992-12-02-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-12-19": {
+     "alp": 45,
+     "lnp": 42,
+     "at": "p1992-12-19-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1992-12-30": {
+     "alp": 43,
+     "lnp": 42,
+     "at": "p1992-12-30-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1993-02-07": {
+     "alp": 43,
+     "lnp": 44,
+     "at": "p1993-02-03-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1993-02-13": {
+     "alp": 38,
+     "lnp": 47,
+     "at": "p1993-02-13-agb-mcnair"
+    },
+    "1990|vote|AGB McNair|1993-02-20": {
+     "alp": 42,
+     "lnp": 42,
+     "at": "p1993-02-20-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-03-18": {
+     "pmNet": -1,
+     "at": "p1993-03-18-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-05-26": {
+     "pmNet": -12,
+     "at": "p1993-05-26-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-06-09": {
+     "pmNet": -12,
+     "at": "p1993-06-09-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-06-23": {
+     "pmNet": -14,
+     "at": "p1993-06-23-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-07-07": {
+     "pmNet": -15,
+     "at": "p1993-07-07-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-07-21": {
+     "pmNet": -23,
+     "at": "p1993-07-21-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-08-03": {
+     "pmNet": -26,
+     "at": "p1993-08-03-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-08-17": {
+     "pmNet": -32,
+     "at": "p1993-08-17-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-09-01": {
+     "pmNet": -39,
+     "at": "p1993-09-01-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-10-13": {
+     "pmNet": -32,
+     "at": "p1993-10-13-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-10-27": {
+     "pmNet": -25,
+     "at": "p1993-10-27-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-11-10": {
+     "pmNet": -27,
+     "at": "p1993-11-10-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-11-24": {
+     "pmNet": -24,
+     "at": "p1993-11-24-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1993-12-11": {
+     "pmNet": -29,
+     "at": "p1993-12-11-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-01-05": {
+     "pmNet": -22,
+     "at": "p1994-01-05-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-02-02": {
+     "pmNet": -14,
+     "at": "p1994-02-02-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-02-16": {
+     "pmNet": -19,
+     "at": "p1994-02-16-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-03-02": {
+     "pmNet": -16,
+     "at": "p1994-03-02-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-03-16": {
+     "pmNet": -13,
+     "at": "p1994-03-16-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-03-30": {
+     "pmNet": -12,
+     "at": "p1994-03-30-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-04-13": {
+     "pmNet": -9,
+     "at": "p1994-04-13-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-04-27": {
+     "pmNet": -9,
+     "at": "p1994-04-27-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-05-11": {
+     "pmNet": -8,
+     "at": "p1994-05-11-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-05-25": {
+     "pmNet": -7,
+     "at": "p1994-05-25-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-06-22": {
+     "pmNet": -17,
+     "at": "p1994-06-22-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-07-20": {
+     "pmNet": -18,
+     "at": "p1994-07-20-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-08-03": {
+     "pmNet": -16,
+     "at": "p1994-08-03-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-08-17": {
+     "pmNet": -14,
+     "at": "p1994-08-17-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-08-31": {
+     "pmNet": -9,
+     "at": "p1994-08-31-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-09-14": {
+     "pmNet": -7,
+     "at": "p1994-09-14-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-10-15": {
+     "pmNet": -8,
+     "at": "p1994-10-15-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-10-26": {
+     "pmNet": -5,
+     "at": "p1994-10-26-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-11-09": {
+     "pmNet": -2,
+     "at": "p1994-11-09-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-11-23": {
+     "pmNet": 1,
+     "at": "p1994-11-23-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1994-12-07": {
+     "pmNet": -3,
+     "at": "p1994-12-07-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-02-11": {
+     "pmNet": -16,
+     "at": "p1995-02-11-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-02-25": {
+     "pmNet": -21,
+     "at": "p1995-02-25-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-03-25": {
+     "pmNet": -23,
+     "at": "p1995-03-25-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-04-08": {
+     "pmNet": -18,
+     "at": "p1995-04-08-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-04-22": {
+     "pmNet": -21,
+     "at": "p1995-04-22-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-05-06": {
+     "pmNet": -14,
+     "at": "p1995-05-06-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-05-20": {
+     "pmNet": -15,
+     "at": "p1995-05-20-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-06-03": {
+     "pmNet": -21,
+     "at": "p1995-06-03-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-06-17": {
+     "pmNet": -18,
+     "at": "p1995-06-17-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-07-15": {
+     "pmNet": -20,
+     "at": "p1995-07-15-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-08-26": {
+     "pmNet": -21,
+     "at": "p1995-08-26-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-10-07": {
+     "pmNet": -23,
+     "at": "p1995-10-07-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-10-21": {
+     "pmNet": -17,
+     "at": "p1995-10-21-agb-mcnair"
+    },
+    "1993|leader|AGB McNair|1995-11-04": {
+     "pmNet": -21,
+     "at": "p1995-11-04-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-03-18": {
+     "alp": 50,
+     "lnp": 38,
+     "at": "p1993-03-18-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-05-26": {
+     "alp": 46,
+     "lnp": 41,
+     "at": "p1993-05-26-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-06-09": {
+     "alp": 47,
+     "lnp": 40,
+     "at": "p1993-06-09-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-06-23": {
+     "alp": 47,
+     "lnp": 40,
+     "at": "p1993-06-23-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-07-07": {
+     "alp": 46,
+     "lnp": 41,
+     "at": "p1993-07-07-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-07-21": {
+     "alp": 45,
+     "lnp": 41,
+     "at": "p1993-07-21-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-08-03": {
+     "alp": 41,
+     "lnp": 44,
+     "at": "p1993-08-03-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-08-17": {
+     "alp": 39,
+     "lnp": 46,
+     "at": "p1993-08-17-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-09-01": {
+     "alp": 36,
+     "lnp": 46,
+     "at": "p1993-09-01-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-10-13": {
+     "alp": 36,
+     "lnp": 47,
+     "at": "p1993-10-13-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-10-27": {
+     "alp": 39,
+     "lnp": 45,
+     "at": "p1993-10-27-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-11-10": {
+     "alp": 40,
+     "lnp": 44,
+     "at": "p1993-11-10-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-11-24": {
+     "alp": 41,
+     "lnp": 44,
+     "at": "p1993-11-24-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1993-12-11": {
+     "alp": 38,
+     "lnp": 45,
+     "at": "p1993-12-11-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-01-05": {
+     "alp": 38,
+     "lnp": 47,
+     "at": "p1994-01-05-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-02-02": {
+     "alp": 41,
+     "lnp": 45,
+     "at": "p1994-02-02-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-02-16": {
+     "alp": 41,
+     "lnp": 44,
+     "at": "p1994-02-16-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-03-02": {
+     "alp": 41,
+     "lnp": 42,
+     "at": "p1994-03-02-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-03-16": {
+     "alp": 43,
+     "lnp": 42,
+     "at": "p1994-03-16-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-03-30": {
+     "alp": 44,
+     "lnp": 42,
+     "at": "p1994-03-30-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-04-13": {
+     "alp": 45,
+     "lnp": 40,
+     "at": "p1994-04-13-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-04-27": {
+     "alp": 43,
+     "lnp": 41,
+     "at": "p1994-04-27-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-05-11": {
+     "alp": 45,
+     "lnp": 41,
+     "at": "p1994-05-11-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-05-25": {
+     "alp": 44,
+     "lnp": 43,
+     "at": "p1994-05-25-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-06-22": {
+     "alp": 40,
+     "lnp": 48,
+     "at": "p1994-06-22-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-07-20": {
+     "alp": 41,
+     "lnp": 45,
+     "at": "p1994-07-20-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-08-03": {
+     "alp": 43,
+     "lnp": 44,
+     "at": "p1994-08-03-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-08-17": {
+     "alp": 41,
+     "lnp": 44,
+     "at": "p1994-08-17-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-08-31": {
+     "alp": 45,
+     "lnp": 41,
+     "at": "p1994-08-31-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-09-14": {
+     "alp": 45,
+     "lnp": 41,
+     "at": "p1994-09-14-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-10-15": {
+     "alp": 44,
+     "lnp": 41,
+     "at": "p1994-10-15-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-10-26": {
+     "alp": 47,
+     "lnp": 40,
+     "at": "p1994-10-26-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-11-09": {
+     "alp": 47,
+     "lnp": 39,
+     "at": "p1994-11-09-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-11-23": {
+     "alp": 45,
+     "lnp": 40,
+     "at": "p1994-11-23-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1994-12-07": {
+     "alp": 45,
+     "lnp": 40,
+     "at": "p1994-12-07-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-01-28": {
+     "alp": 40,
+     "lnp": 44,
+     "at": "p1995-01-28-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-02-11": {
+     "alp": 37,
+     "lnp": 47,
+     "at": "p1995-02-11-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-02-25": {
+     "alp": 36,
+     "lnp": 50,
+     "at": "p1995-02-25-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-03-25": {
+     "alp": 35,
+     "lnp": 49,
+     "at": "p1995-03-25-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-04-08": {
+     "alp": 36,
+     "lnp": 49,
+     "at": "p1995-04-08-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-04-22": {
+     "alp": 37,
+     "lnp": 49,
+     "at": "p1995-04-22-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-05-06": {
+     "alp": 39,
+     "lnp": 46,
+     "at": "p1995-05-06-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-05-20": {
+     "alp": 39,
+     "lnp": 47,
+     "at": "p1995-05-20-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-06-03": {
+     "alp": 36,
+     "lnp": 50,
+     "at": "p1995-06-03-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-06-17": {
+     "alp": 38,
+     "lnp": 48,
+     "at": "p1995-06-17-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-07-15": {
+     "alp": 38,
+     "lnp": 47,
+     "at": "p1995-07-15-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-08-26": {
+     "alp": 38,
+     "lnp": 46,
+     "at": "p1995-08-26-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-10-07": {
+     "alp": 35,
+     "lnp": 51,
+     "at": "p1995-10-07-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-10-21": {
+     "alp": 37,
+     "lnp": 47,
+     "at": "p1995-10-21-agb-mcnair"
+    },
+    "1993|vote|AGB McNair|1995-11-04": {
+     "alp": 37,
+     "lnp": 48,
+     "at": "p1995-11-04-agb-mcnair"
+    },
+    "1993|vote|Quadrant|1995-12-28": {
+     "alp": 43,
+     "lnp": 45,
+     "at": "p1995-12-28-quadrant"
+    },
+    "1996|vote|Morgan (second series)|1996-06-02": {
+     "alp": 42.5,
+     "lnp": 45.5,
+     "at": "p1996-06-02-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-06-23": {
+     "alp": 36,
+     "lnp": 48,
+     "at": "p1996-06-23-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-07-03": {
+     "alp": 37,
+     "lnp": 46,
+     "at": "p1996-07-03-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-07-17": {
+     "alp": 36,
+     "lnp": 46.5,
+     "at": "p1996-07-17-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-07-31": {
+     "alp": 39,
+     "lnp": 43.5,
+     "at": "p1996-07-31-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-08-14": {
+     "alp": 38,
+     "lnp": 43.5,
+     "at": "p1996-08-14-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-08-28": {
+     "alp": 38.5,
+     "lnp": 44.5,
+     "at": "p1996-08-28-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-10-09": {
+     "alp": 39.5,
+     "lnp": 43,
+     "at": "p1996-10-09-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-10-27": {
+     "alp": 40,
+     "lnp": 42,
+     "at": "p1996-10-27-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-11-06": {
+     "alp": 38,
+     "lnp": 43.5,
+     "at": "p1996-11-06-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-11-20": {
+     "alp": 38.5,
+     "lnp": 43.5,
+     "at": "p1996-11-20-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-12-04": {
+     "alp": 38,
+     "lnp": 44,
+     "at": "p1996-12-04-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1996-12-18": {
+     "alp": 38,
+     "lnp": 43.5,
+     "at": "p1996-12-18-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-01-15": {
+     "alp": 36,
+     "lnp": 44.5,
+     "at": "p1997-01-15-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-01-29": {
+     "alp": 37.5,
+     "lnp": 44.5,
+     "at": "p1997-01-29-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-02-26": {
+     "alp": 39,
+     "lnp": 44.5,
+     "at": "p1997-02-26-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-03-12": {
+     "alp": 38.5,
+     "lnp": 42.5,
+     "at": "p1997-03-12-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-03-23": {
+     "alp": 39,
+     "lnp": 43,
+     "at": "p1997-03-23-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-03-30": {
+     "alp": 38,
+     "lnp": 43,
+     "at": "p1997-03-30-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-04-09": {
+     "alp": 39,
+     "lnp": 41,
+     "at": "p1997-04-09-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-04-23": {
+     "alp": 36,
+     "lnp": 41.5,
+     "at": "p1997-04-23-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-05-04": {
+     "alp": 34.5,
+     "lnp": 38.5,
+     "at": "p1997-05-04-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-05-14": {
+     "alp": 37,
+     "lnp": 34.5,
+     "at": "p1997-05-14-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-05-25": {
+     "alp": 38,
+     "lnp": 36,
+     "at": "p1997-05-25-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-06-04": {
+     "alp": 36.5,
+     "lnp": 38,
+     "at": "p1997-06-04-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-06-18": {
+     "alp": 36,
+     "lnp": 39,
+     "at": "p1997-06-18-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-07-02": {
+     "alp": 37.5,
+     "lnp": 36.5,
+     "at": "p1997-07-02-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-07-16": {
+     "alp": 37,
+     "lnp": 38,
+     "at": "p1997-07-16-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-07-30": {
+     "alp": 38,
+     "lnp": 36.5,
+     "at": "p1997-07-30-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-08-10": {
+     "alp": 38.5,
+     "lnp": 34.5,
+     "at": "p1997-08-10-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-08-17": {
+     "alp": 37,
+     "lnp": 38.5,
+     "at": "p1997-08-17-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-08-27": {
+     "alp": 37.5,
+     "lnp": 37.5,
+     "at": "p1997-08-27-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-09-10": {
+     "alp": 40,
+     "lnp": 36.5,
+     "at": "p1997-09-10-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-09-21": {
+     "alp": 38.5,
+     "lnp": 37.5,
+     "at": "p1997-09-21-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-09-28": {
+     "alp": 40.5,
+     "lnp": 37.5,
+     "at": "p1997-09-28-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-10-08": {
+     "alp": 38.5,
+     "lnp": 38,
+     "at": "p1997-10-08-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-10-19": {
+     "alp": 44,
+     "lnp": 35.5,
+     "at": "p1997-10-19-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-10-29": {
+     "alp": 45.5,
+     "lnp": 33.5,
+     "at": "p1997-10-29-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-11-12": {
+     "alp": 42.5,
+     "lnp": 35,
+     "at": "p1997-11-12-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-11-26": {
+     "alp": 44.5,
+     "lnp": 35,
+     "at": "p1997-11-26-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1997-12-10": {
+     "alp": 45,
+     "lnp": 34,
+     "at": "p1997-12-10-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-01-14": {
+     "alp": 42.5,
+     "lnp": 36.5,
+     "at": "p1998-01-14-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-01-28": {
+     "alp": 43,
+     "lnp": 36,
+     "at": "p1998-01-28-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-02-11": {
+     "alp": 44.5,
+     "lnp": 35.5,
+     "at": "p1998-02-11-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-02-25": {
+     "alp": 42.5,
+     "lnp": 37,
+     "at": "p1998-02-25-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-03-12": {
+     "alp": 41.5,
+     "lnp": 37.5,
+     "at": "p1998-03-12-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-03-25": {
+     "alp": 42.5,
+     "lnp": 35.5,
+     "at": "p1998-03-25-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-04-08": {
+     "alp": 43.5,
+     "lnp": 34,
+     "at": "p1998-04-08-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-04-19": {
+     "alp": 41.5,
+     "lnp": 35.5,
+     "at": "p1998-04-19-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-04-26": {
+     "alp": 41,
+     "lnp": 37.5,
+     "at": "p1998-04-26-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-05-03": {
+     "alp": 40.5,
+     "lnp": 36.5,
+     "at": "p1998-05-03-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-05-13": {
+     "alp": 42,
+     "lnp": 36,
+     "at": "p1998-05-13-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-05-27": {
+     "alp": 40.5,
+     "lnp": 37,
+     "at": "p1998-05-27-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-06-10": {
+     "alp": 41,
+     "lnp": 36,
+     "at": "p1998-06-10-f2f-morgan"
+    },
+    "1996|vote|Morgan (second series)|1998-06-21": {
+     "alp": 38.5,
+     "lnp": 34,
+     "at": "p1998-06-21-f2f-morgan"
+    },
+    "1996|vote|Morgan|1996-09-11": {
+     "alp": 38,
+     "lnp": 44,
+     "at": "p1996-09-11-f2f-morgan"
+    },
+    "1996|vote|Morgan|1997-02-12": {
+     "alp": 37,
+     "lnp": 44,
+     "at": "p1997-02-12-f2f-morgan"
+    },
+    "1996|vote|Quadrant|1997-10-17": {
+     "alp": 54,
+     "lnp": 37,
+     "at": "p1997-10-17-quadrant"
+    },
+    "1996|vote|Quadrant|1998-02-13": {
+     "alp": 48,
+     "lnp": 40,
+     "at": "p1998-02-13-quadrant"
+    },
+    "1996|vote|Quadrant|1998-04-10": {
+     "alp": 49,
+     "lnp": 37,
+     "at": "p1998-04-10-quadrant"
+    },
+    "1996|vote|Quadrant|1998-08-14": {
+     "alp": 42,
+     "lnp": 41,
+     "at": "p1998-08-14-quadrant"
+    },
+    "1996|vote|Quadrant|1998-08-28": {
+     "alp": 43,
+     "lnp": 41,
+     "at": "p1998-08-28-quadrant"
+    },
+    "1996|vote|Quadrant|1998-09-24": {
+     "alp": 42,
+     "lnp": 41,
+     "at": "p1998-09-24-quadrant"
+    },
+    "1998|vote|Quadrant|1998-12-04": {
+     "alp": 50,
+     "lnp": 39,
+     "at": "p1998-12-04-quadrant"
+    },
+    "2001|vote|Galaxy|2004-07-24": {
+     "alp": 39.5,
+     "lnp": 45.5,
+     "at": "p2004-07-24-galaxy"
+    },
+    "2001|vote|Galaxy|2004-08-27": {
+     "alp": 39,
+     "lnp": 46,
+     "at": "p2004-08-27-galaxy"
+    },
+    "2001|vote|Galaxy|2004-09-18": {
+     "alp": 39.5,
+     "lnp": 45.5,
+     "at": "p2004-09-18-galaxy"
+    },
+    "2001|vote|Morgan|2004-07-27": {
+     "alp": 42.25,
+     "lnp": 42.75,
+     "at": "p2004-07-27-morgan-phone"
+    },
+    "2001|vote|Morgan|2004-09-16": {
+     "alp": 42.25,
+     "lnp": 42.75,
+     "at": "p2004-09-16-morgan-phone"
+    },
+    "2001|vote|Morgan|2004-09-22": {
+     "alp": 39.25,
+     "lnp": 45.75,
+     "at": "p2004-09-22-morgan-phone"
+    },
+    "2001|vote|Morgan|2004-09-29": {
+     "alp": 38.75,
+     "lnp": 46.25,
+     "at": "p2004-09-29-morgan-phone"
+    },
+    "2004|vote|Galaxy|2007-04-22": {
+     "alp": 49,
+     "lnp": 37,
+     "at": "p2007-04-21-galaxy"
+    },
+    "2004|vote|Galaxy|2007-05-13": {
+     "alp": 49,
+     "lnp": 39,
+     "at": "p2007-05-12-galaxy"
+    },
+    "2004|vote|Galaxy|2007-06-03": {
+     "alp": 44,
+     "lnp": 42,
+     "at": "p2007-06-02-galaxy"
+    },
+    "2004|vote|Galaxy|2007-07-01": {
+     "alp": 46,
+     "lnp": 41,
+     "at": "p2007-06-30-galaxy"
+    },
+    "2004|vote|Galaxy|2007-07-30": {
+     "alp": 44,
+     "lnp": 41,
+     "at": "p2007-07-28-galaxy"
+    },
+    "2004|vote|Galaxy|2007-08-26": {
+     "alp": 47,
+     "lnp": 39,
+     "at": "p2007-08-25-galaxy"
+    },
+    "2004|vote|Galaxy|2007-09-23": {
+     "alp": 46,
+     "lnp": 40,
+     "at": "p2007-09-22-galaxy"
+    },
+    "2004|vote|Galaxy|2007-10-17": {
+     "alp": 45,
+     "lnp": 43,
+     "at": "p2007-10-16-galaxy"
+    },
+    "2004|vote|Galaxy|2007-11-04": {
+     "alp": 45,
+     "lnp": 42,
+     "at": "p2007-11-03-galaxy"
+    },
+    "2004|vote|Galaxy|2007-11-23": {
+     "alp": 42.5,
+     "lnp": 42.5,
+     "at": "p2007-11-20-galaxy"
+    },
+    "2004|vote|Morgan|2007-10-08": {
+     "alp": 50,
+     "lnp": 36,
+     "at": "p2007-10-08-morgan-phone"
+    },
+    "2007|leader|Essential|2009-06-28": {
+     "pmNet": 33,
+     "at": "p2009-06-26-essential"
+    },
+    "2007|leader|Morgan|2009-07-01": {
+     "pmNet": 34,
+     "at": "p2009-07-01-morgan-phone"
+    },
+    "2007|vote|Essential|2008-08-17": {
+     "alp": 45,
+     "lnp": 35,
+     "at": "p2008-08-13-essential"
+    },
+    "2010|leader|Essential|2012-02-12": {
+     "pmNet": -17,
+     "at": "p2012-02-10-essential"
+    },
+    "2010|leader|Morgan|2010-12-10": {
+     "pmNet": 11,
+     "at": "p2010-12-10-morgan-phone"
+    },
+    "2010|leader|Morgan|2011-02-22": {
+     "pmNet": 6,
+     "at": "p2011-02-22-morgan-phone"
+    },
+    "2010|leader|Morgan|2012-09-19": {
+     "pmNet": -11,
+     "at": "p2012-09-19-morgan-phone"
+    },
+    "2010|leader|Morgan|2013-06-12": {
+     "pmNet": -38,
+     "at": "p2013-06-12-morgan-phone"
+    },
+    "2010|vote|Morgan|2011-03-06": {
+     "alp": 37,
+     "lnp": 46.5,
+     "at": "p2011-03-06-f2f-morgan"
+    },
+    "2010|vote|Morgan|2011-03-27": {
+     "alp": 35.5,
+     "lnp": 47,
+     "at": "p2011-03-27-f2f-morgan"
+    },
+    "2010|vote|Morgan|2013-03-03": {
+     "alp": 33,
+     "lnp": 45,
+     "at": "p2013-03-02-morgan-multi-mode"
+    },
+    "2013|leader|Essential|2014-01-05": {
+     "pmNet": 4,
+     "at": "p2014-01-12-essential"
+    },
+    "2013|leader|Essential|2015-07-12": {
+     "pmNet": -16,
+     "at": "p2015-07-11-essential"
+    },
+    "2013|leader|Morgan|2014-06-04": {
+     "pmNet": -25,
+     "at": "p2014-06-04-morgan-phone"
+    },
+    "2013|leader|Morgan|2015-04-22": {
+     "pmNet": -16,
+     "at": "p2015-04-22-morgan-phone"
+    },
+    "2013|leader|Morgan|2015-04-27": {
+     "pmNet": -16,
+     "at": "p2015-04-22-morgan-phone"
+    },
+    "2013|leader|Morgan|2016-05-05": {
+     "pmNet": 2,
+     "at": "p2016-05-05-morgan-phone"
+    },
+    "2013|vote|Morgan|2014-06-04": {
+     "alp": 36,
+     "lnp": 38.5,
+     "at": "p2014-06-04-morgan-phone"
+    },
+    "2013|vote|Morgan|2014-12-27": {
+     "alp": 39.5,
+     "lnp": 37.5,
+     "at": "p2014-12-25-morgan-multi-mode"
+    },
+    "2016|leader|Essential|2016-12-11": {
+     "pmNet": -12,
+     "at": "p2016-12-12-essential"
+    },
+    "2016|leader|Essential|2017-08-06": {
+     "pmNet": -8,
+     "at": "p2017-08-15-essential"
+    },
+    "2016|leader|Essential|2017-09-10": {
+     "pmNet": -5,
+     "at": "p2017-09-09-essential"
+    },
+    "2016|leader|Essential|2017-11-12": {
+     "pmNet": -12,
+     "at": "p2017-11-11-essential"
+    },
+    "2016|leader|Essential|2017-12-10": {
+     "pmNet": -3,
+     "at": "p2017-12-09-essential"
+    },
+    "2016|leader|Roy Morgan|2016-10-25": {
+     "pmNet": -22,
+     "at": "p2016-10-25-morgan-phone"
+    },
+    "2016|leader|Roy Morgan|2017-03-15": {
+     "pmNet": -24,
+     "at": "p2017-03-15-morgan-phone"
+    },
+    "2019|leader|Essential|2019-09-16": {
+     "pmNet": 13,
+     "at": "p2019-09-13-essential"
+    },
+    "2019|leader|Essential|2019-10-16": {
+     "pmNet": 9,
+     "at": "p2019-10-12-essential"
+    },
+    "2019|leader|Essential|2019-11-12": {
+     "pmNet": 4,
+     "at": "p2019-11-09-essential"
+    },
+    "2019|leader|Essential|2019-12-10": {
+     "pmNet": 2,
+     "at": "p2019-12-07-essential"
+    },
+    "2019|leader|Essential|2020-01-11": {
+     "pmNet": -12,
+     "at": "p2020-01-10-essential"
+    },
+    "2019|leader|Essential|2020-02-10": {
+     "pmNet": -13,
+     "at": "p2020-02-07-essential"
+    },
+    "2019|leader|Essential|2020-03-11": {
+     "pmNet": -8,
+     "at": "p2020-03-07-essential"
+    },
+    "2019|leader|Essential|2020-04-06": {
+     "pmNet": 28,
+     "at": "p2020-04-04-essential"
+    },
+    "2019|leader|Essential|2020-05-05": {
+     "pmNet": 37,
+     "at": "p2020-05-02-essential"
+    },
+    "2019|leader|Essential|2020-06-02": {
+     "pmNet": 39,
+     "at": "p2020-05-30-essential"
+    },
+    "2019|leader|Essential|2020-07-12": {
+     "pmNet": 36,
+     "at": "p2020-07-11-essential"
+    },
+    "2019|leader|Essential|2020-08-09": {
+     "pmNet": 43,
+     "at": "p2020-08-08-essential"
+    },
+    "2019|leader|Essential|2021-06-08": {
+     "pmNet": 21,
+     "at": "p2021-06-04-essential"
+    },
+    "2019|leader|Essential|2021-07-06": {
+     "pmNet": 11,
+     "at": "p2021-07-02-essential"
+    },
+    "2019|leader|Essential|2022-01-23": {
+     "pmNet": 0,
+     "at": "p2022-01-22-essential"
+    },
+    "2019|leader|Morning Consult|2020-03-08": {
+     "pmNet": -22,
+     "at": "p2020-03-08-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-03-15": {
+     "pmNet": -17,
+     "at": "p2020-03-15-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-03-22": {
+     "pmNet": 1,
+     "at": "p2020-03-22-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-03-29": {
+     "pmNet": 10,
+     "at": "p2020-03-29-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-04-05": {
+     "pmNet": 22,
+     "at": "p2020-04-05-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-04-12": {
+     "pmNet": 27,
+     "at": "p2020-04-12-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-04-19": {
+     "pmNet": 33,
+     "at": "p2020-04-19-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-04-26": {
+     "pmNet": 35,
+     "at": "p2020-04-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-05-03": {
+     "pmNet": 36,
+     "at": "p2020-05-03-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-05-10": {
+     "pmNet": 38,
+     "at": "p2020-05-10-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-05-17": {
+     "pmNet": 40,
+     "at": "p2020-05-17-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-05-24": {
+     "pmNet": 36,
+     "at": "p2020-05-24-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-05-31": {
+     "pmNet": 32,
+     "at": "p2020-05-31-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-06-07": {
+     "pmNet": 36,
+     "at": "p2020-06-07-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-06-14": {
+     "pmNet": 35,
+     "at": "p2020-06-14-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-06-21": {
+     "pmNet": 33,
+     "at": "p2020-06-21-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-06-28": {
+     "pmNet": 37,
+     "at": "p2020-06-28-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-07-05": {
+     "pmNet": 35,
+     "at": "p2020-07-05-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-07-12": {
+     "pmNet": 37,
+     "at": "p2020-07-12-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-07-19": {
+     "pmNet": 35,
+     "at": "p2020-07-19-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-07-26": {
+     "pmNet": 32,
+     "at": "p2020-07-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-08-02": {
+     "pmNet": 33,
+     "at": "p2020-08-02-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-08-09": {
+     "pmNet": 32,
+     "at": "p2020-08-09-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-08-16": {
+     "pmNet": 32,
+     "at": "p2020-08-16-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-08-23": {
+     "pmNet": 31,
+     "at": "p2020-08-23-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-08-30": {
+     "pmNet": 32,
+     "at": "p2020-08-30-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-09-06": {
+     "pmNet": 29,
+     "at": "p2020-09-06-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-09-13": {
+     "pmNet": 29,
+     "at": "p2020-09-13-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-09-20": {
+     "pmNet": 27,
+     "at": "p2020-09-20-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-09-27": {
+     "pmNet": 30,
+     "at": "p2020-09-27-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-10-04": {
+     "pmNet": 29,
+     "at": "p2020-10-04-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-10-11": {
+     "pmNet": 27,
+     "at": "p2020-10-11-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-10-18": {
+     "pmNet": 26,
+     "at": "p2020-10-18-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-10-25": {
+     "pmNet": 29,
+     "at": "p2020-10-25-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-11-01": {
+     "pmNet": 29,
+     "at": "p2020-11-01-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-11-08": {
+     "pmNet": 38,
+     "at": "p2020-11-08-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-11-15": {
+     "pmNet": 31,
+     "at": "p2020-11-15-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-11-22": {
+     "pmNet": 36,
+     "at": "p2020-11-22-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-11-29": {
+     "pmNet": 33,
+     "at": "p2020-11-29-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-12-06": {
+     "pmNet": 38,
+     "at": "p2020-12-06-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-12-13": {
+     "pmNet": 31,
+     "at": "p2020-12-13-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-12-20": {
+     "pmNet": 30,
+     "at": "p2020-12-20-morning-consult"
+    },
+    "2019|leader|Morning Consult|2020-12-27": {
+     "pmNet": 34,
+     "at": "p2020-12-27-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-01-03": {
+     "pmNet": 27,
+     "at": "p2021-01-03-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-01-10": {
+     "pmNet": 28,
+     "at": "p2021-01-10-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-01-17": {
+     "pmNet": 27,
+     "at": "p2021-01-17-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-01-24": {
+     "pmNet": 30,
+     "at": "p2021-01-24-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-01-31": {
+     "pmNet": 29,
+     "at": "p2021-01-31-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-02-07": {
+     "pmNet": 30,
+     "at": "p2021-02-07-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-02-14": {
+     "pmNet": 27,
+     "at": "p2021-02-14-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-02-21": {
+     "pmNet": 21,
+     "at": "p2021-02-21-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-02-28": {
+     "pmNet": 19,
+     "at": "p2021-02-28-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-03-07": {
+     "pmNet": 21,
+     "at": "p2021-03-07-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-03-14": {
+     "pmNet": 19,
+     "at": "p2021-03-14-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-03-21": {
+     "pmNet": 20,
+     "at": "p2021-03-21-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-03-28": {
+     "pmNet": 15,
+     "at": "p2021-03-28-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-04-04": {
+     "pmNet": 16,
+     "at": "p2021-04-04-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-04-11": {
+     "pmNet": 17,
+     "at": "p2021-04-11-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-04-18": {
+     "pmNet": 15,
+     "at": "p2021-04-18-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-04-25": {
+     "pmNet": 11,
+     "at": "p2021-04-25-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-05-02": {
+     "pmNet": 13,
+     "at": "p2021-05-02-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-05-09": {
+     "pmNet": 12,
+     "at": "p2021-05-09-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-05-16": {
+     "pmNet": 17,
+     "at": "p2021-05-16-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-05-23": {
+     "pmNet": 17,
+     "at": "p2021-05-23-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-05-30": {
+     "pmNet": 16,
+     "at": "p2021-05-30-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-06-06": {
+     "pmNet": 12,
+     "at": "p2021-06-06-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-06-13": {
+     "pmNet": 15,
+     "at": "p2021-06-13-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-06-20": {
+     "pmNet": 13,
+     "at": "p2021-06-20-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-06-27": {
+     "pmNet": 11,
+     "at": "p2021-06-27-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-07-04": {
+     "pmNet": 7,
+     "at": "p2021-07-04-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-07-11": {
+     "pmNet": 7,
+     "at": "p2021-07-11-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-07-18": {
+     "pmNet": 14,
+     "at": "p2021-07-18-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-07-25": {
+     "pmNet": 5,
+     "at": "p2021-07-25-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-08-01": {
+     "pmNet": 7,
+     "at": "p2021-08-01-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-08-08": {
+     "pmNet": 4,
+     "at": "p2021-08-08-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-08-15": {
+     "pmNet": 5,
+     "at": "p2021-08-15-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-08-22": {
+     "pmNet": 4,
+     "at": "p2021-08-22-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-08-29": {
+     "pmNet": 2,
+     "at": "p2021-08-29-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-09-05": {
+     "pmNet": 3,
+     "at": "p2021-09-05-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-09-12": {
+     "pmNet": 2,
+     "at": "p2021-09-12-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-09-19": {
+     "pmNet": 5,
+     "at": "p2021-09-19-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-09-26": {
+     "pmNet": -3,
+     "at": "p2021-09-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-10-03": {
+     "pmNet": -3,
+     "at": "p2021-10-03-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-10-10": {
+     "pmNet": 4,
+     "at": "p2021-10-10-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-10-17": {
+     "pmNet": -1,
+     "at": "p2021-10-17-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-10-24": {
+     "pmNet": 3,
+     "at": "p2021-10-24-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-10-31": {
+     "pmNet": 1,
+     "at": "p2021-10-31-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-11-07": {
+     "pmNet": -3,
+     "at": "p2021-11-07-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-11-14": {
+     "pmNet": -5,
+     "at": "p2021-11-14-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-11-21": {
+     "pmNet": -3,
+     "at": "p2021-11-21-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-11-28": {
+     "pmNet": -3,
+     "at": "p2021-11-28-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-12-05": {
+     "pmNet": 0,
+     "at": "p2021-12-05-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-12-12": {
+     "pmNet": -2,
+     "at": "p2021-12-12-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-12-19": {
+     "pmNet": -2,
+     "at": "p2021-12-19-morning-consult"
+    },
+    "2019|leader|Morning Consult|2021-12-26": {
+     "pmNet": -4,
+     "at": "p2021-12-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-01-02": {
+     "pmNet": -8,
+     "at": "p2022-01-02-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-01-09": {
+     "pmNet": -7,
+     "at": "p2022-01-09-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-01-16": {
+     "pmNet": -10,
+     "at": "p2022-01-16-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-01-23": {
+     "pmNet": -9,
+     "at": "p2022-01-23-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-01-30": {
+     "pmNet": -10,
+     "at": "p2022-01-30-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-02-06": {
+     "pmNet": -11,
+     "at": "p2022-02-06-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-02-13": {
+     "pmNet": -10,
+     "at": "p2022-02-13-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-02-20": {
+     "pmNet": -15,
+     "at": "p2022-02-20-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-02-26": {
+     "pmNet": -14,
+     "at": "p2022-02-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-03-05": {
+     "pmNet": -14,
+     "at": "p2022-03-05-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-03-12": {
+     "pmNet": -12,
+     "at": "p2022-03-12-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-03-19": {
+     "pmNet": -16,
+     "at": "p2022-03-19-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-03-26": {
+     "pmNet": -9,
+     "at": "p2022-03-26-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-04-02": {
+     "pmNet": -11,
+     "at": "p2022-04-02-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-04-09": {
+     "pmNet": -13,
+     "at": "p2022-04-09-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-04-16": {
+     "pmNet": -12,
+     "at": "p2022-04-16-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-04-23": {
+     "pmNet": -13,
+     "at": "p2022-04-23-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-04-30": {
+     "pmNet": -15,
+     "at": "p2022-04-30-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-05-07": {
+     "pmNet": -11,
+     "at": "p2022-05-07-morning-consult"
+    },
+    "2019|leader|Morning Consult|2022-05-14": {
+     "pmNet": -14,
+     "at": "p2022-05-14-morning-consult"
+    },
+    "2022|leader|Essential|2022-06-12": {
+     "pmNet": 41,
+     "at": "p2022-06-11-essential"
+    },
+    "2022|leader|Essential|2022-07-11": {
+     "pmNet": 32,
+     "at": "p2022-07-09-essential"
+    },
+    "2022|leader|Essential|2022-08-07": {
+     "pmNet": 27,
+     "at": "p2022-08-06-essential"
+    },
+    "2022|leader|Essential|2022-09-04": {
+     "pmNet": 34,
+     "at": "p2022-09-03-essential"
+    },
+    "2022|leader|Essential|2022-10-16": {
+     "pmNet": 32,
+     "at": "p2022-10-15-essential"
+    },
+    "2022|leader|Essential|2022-11-14": {
+     "pmNet": 33,
+     "at": "p2022-11-12-essential"
+    },
+    "2022|leader|Essential|2023-10-14": {
+     "pmNet": 3,
+     "at": "p2023-10-13-essential"
+    },
+    "2022|leader|Ipsos|2025-04-12": {
+     "pmNet": -4,
+     "at": "p2025-04-12-ipsos"
+    },
+    "2022|leader|Ipsos|2025-04-19": {
+     "pmNet": -1,
+     "at": "p2025-04-19-ipsos"
+    },
+    "2022|leader|Morning Consult|2022-05-22": {
+     "pmNet": 24,
+     "at": "p2022-05-22-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-05-29": {
+     "pmNet": 27,
+     "at": "p2022-05-29-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-06-05": {
+     "pmNet": 28,
+     "at": "p2022-06-05-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-06-12": {
+     "pmNet": 27,
+     "at": "p2022-06-12-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-06-19": {
+     "pmNet": 29,
+     "at": "p2022-06-19-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-06-26": {
+     "pmNet": 32,
+     "at": "p2022-06-26-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-07-03": {
+     "pmNet": 30,
+     "at": "p2022-07-03-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-07-10": {
+     "pmNet": 36,
+     "at": "p2022-07-10-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-07-17": {
+     "pmNet": 31,
+     "at": "p2022-07-17-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-07-24": {
+     "pmNet": 31,
+     "at": "p2022-07-24-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-07-31": {
+     "pmNet": 31,
+     "at": "p2022-07-31-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-08-07": {
+     "pmNet": 28,
+     "at": "p2022-08-07-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-08-14": {
+     "pmNet": 29,
+     "at": "p2022-08-14-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-08-21": {
+     "pmNet": 29,
+     "at": "p2022-08-21-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-08-28": {
+     "pmNet": 30,
+     "at": "p2022-08-28-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-09-04": {
+     "pmNet": 32,
+     "at": "p2022-09-04-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-09-11": {
+     "pmNet": 31,
+     "at": "p2022-09-11-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-09-18": {
+     "pmNet": 29,
+     "at": "p2022-09-18-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-09-25": {
+     "pmNet": 29,
+     "at": "p2022-09-25-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-10-02": {
+     "pmNet": 29,
+     "at": "p2022-10-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-10-09": {
+     "pmNet": 26,
+     "at": "p2022-10-09-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-10-16": {
+     "pmNet": 28,
+     "at": "p2022-10-16-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-10-23": {
+     "pmNet": 28,
+     "at": "p2022-10-23-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-10-30": {
+     "pmNet": 29,
+     "at": "p2022-10-30-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-11-06": {
+     "pmNet": 24,
+     "at": "p2022-11-06-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-11-13": {
+     "pmNet": 23,
+     "at": "p2022-11-13-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-11-27": {
+     "pmNet": 26,
+     "at": "p2022-11-27-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-12-04": {
+     "pmNet": 27,
+     "at": "p2022-12-04-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-12-11": {
+     "pmNet": 27,
+     "at": "p2022-12-11-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-12-18": {
+     "pmNet": 32,
+     "at": "p2022-12-18-morning-consult"
+    },
+    "2022|leader|Morning Consult|2022-12-25": {
+     "pmNet": 31,
+     "at": "p2022-12-25-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-01-01": {
+     "pmNet": 32,
+     "at": "p2023-01-01-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-01-08": {
+     "pmNet": 31,
+     "at": "p2023-01-08-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-01-15": {
+     "pmNet": 30,
+     "at": "p2023-01-15-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-01-22": {
+     "pmNet": 28,
+     "at": "p2023-01-22-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-01-29": {
+     "pmNet": 28,
+     "at": "p2023-01-29-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-02-05": {
+     "pmNet": 26,
+     "at": "p2023-02-05-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-02-12": {
+     "pmNet": 24,
+     "at": "p2023-02-12-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-02-21": {
+     "pmNet": 26,
+     "at": "p2023-02-19-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-02-26": {
+     "pmNet": 26,
+     "at": "p2023-02-26-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-03-04": {
+     "pmNet": 26,
+     "at": "p2023-03-04-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-03-11": {
+     "pmNet": 26,
+     "at": "p2023-03-11-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-03-18": {
+     "pmNet": 22,
+     "at": "p2023-03-18-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-03-25": {
+     "pmNet": 23,
+     "at": "p2023-03-25-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-04-01": {
+     "pmNet": 20,
+     "at": "p2023-04-01-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-04-08": {
+     "pmNet": 23,
+     "at": "p2023-04-08-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-04-15": {
+     "pmNet": 22,
+     "at": "p2023-04-15-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-04-22": {
+     "pmNet": 22,
+     "at": "p2023-04-22-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-04-29": {
+     "pmNet": 20,
+     "at": "p2023-04-29-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-05-06": {
+     "pmNet": 23,
+     "at": "p2023-05-06-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-05-13": {
+     "pmNet": 18,
+     "at": "p2023-05-13-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-05-20": {
+     "pmNet": 20,
+     "at": "p2023-05-20-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-05-27": {
+     "pmNet": 23,
+     "at": "p2023-05-27-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-06-03": {
+     "pmNet": 16,
+     "at": "p2023-06-03-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-06-10": {
+     "pmNet": 18,
+     "at": "p2023-06-10-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-06-17": {
+     "pmNet": 19,
+     "at": "p2023-06-17-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-06-24": {
+     "pmNet": 19,
+     "at": "p2023-06-24-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-07-01": {
+     "pmNet": 24,
+     "at": "p2023-07-01-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-07-08": {
+     "pmNet": 16,
+     "at": "p2023-07-08-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-07-15": {
+     "pmNet": 18,
+     "at": "p2023-07-15-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-07-22": {
+     "pmNet": 16,
+     "at": "p2023-07-22-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-07-29": {
+     "pmNet": 16,
+     "at": "p2023-07-29-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-08-05": {
+     "pmNet": 20,
+     "at": "p2023-08-05-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-08-12": {
+     "pmNet": 21,
+     "at": "p2023-08-12-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-08-19": {
+     "pmNet": 18,
+     "at": "p2023-08-19-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-08-26": {
+     "pmNet": 18,
+     "at": "p2023-08-26-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-09-02": {
+     "pmNet": 17,
+     "at": "p2023-09-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-09-09": {
+     "pmNet": 7,
+     "at": "p2023-09-09-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-09-16": {
+     "pmNet": 7,
+     "at": "p2023-09-16-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-09-23": {
+     "pmNet": 6,
+     "at": "p2023-09-23-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-09-30": {
+     "pmNet": 11,
+     "at": "p2023-09-30-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-10-07": {
+     "pmNet": 6,
+     "at": "p2023-10-07-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-10-14": {
+     "pmNet": 4,
+     "at": "p2023-10-14-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-10-21": {
+     "pmNet": 1,
+     "at": "p2023-10-21-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-10-28": {
+     "pmNet": 1,
+     "at": "p2023-10-28-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-11-04": {
+     "pmNet": 3,
+     "at": "p2023-11-04-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-11-11": {
+     "pmNet": 1,
+     "at": "p2023-11-11-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-11-18": {
+     "pmNet": 1,
+     "at": "p2023-11-18-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-11-25": {
+     "pmNet": 5,
+     "at": "p2023-11-25-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-12-02": {
+     "pmNet": 5,
+     "at": "p2023-12-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-12-09": {
+     "pmNet": 1,
+     "at": "p2023-12-09-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-12-16": {
+     "pmNet": 2,
+     "at": "p2023-12-16-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-12-23": {
+     "pmNet": 7,
+     "at": "p2023-12-23-morning-consult"
+    },
+    "2022|leader|Morning Consult|2023-12-30": {
+     "pmNet": 2,
+     "at": "p2023-12-30-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-02-02": {
+     "pmNet": 5,
+     "at": "p2024-02-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-03-03": {
+     "pmNet": 7,
+     "at": "p2024-03-03-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-03-31": {
+     "pmNet": 7,
+     "at": "p2024-03-31-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-05-04": {
+     "pmNet": 10,
+     "at": "p2024-05-04-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-06-02": {
+     "pmNet": 0,
+     "at": "p2024-06-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-07-11": {
+     "pmNet": -3,
+     "at": "p2024-07-11-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-08-02": {
+     "pmNet": -4,
+     "at": "p2024-08-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-08-31": {
+     "pmNet": 3,
+     "at": "p2024-08-31-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-11-01": {
+     "pmNet": -5,
+     "at": "p2024-11-01-morning-consult"
+    },
+    "2022|leader|Morning Consult|2024-11-29": {
+     "pmNet": -7,
+     "at": "p2024-11-29-morning-consult"
+    },
+    "2022|leader|Morning Consult|2025-01-26": {
+     "pmNet": 4,
+     "at": "p2025-01-26-morning-consult"
+    },
+    "2022|leader|Morning Consult|2025-03-02": {
+     "pmNet": 19.9,
+     "at": "p2025-03-02-morning-consult"
+    },
+    "2022|leader|Morning Consult|2025-04-04": {
+     "pmNet": 19,
+     "at": "p2025-04-04-morning-consult"
+    },
+    "2022|vote|Roy Morgan|2022-06-09": {
+     "alp": 34,
+     "lnp": 37,
+     "at": "p2022-06-09-morgan-multi-mode"
+    },
+    "2022|vote|Roy Morgan|2022-08-18": {
+     "alp": 37.28448276,
+     "lnp": 38.25431034,
+     "at": "p2022-08-18-morgan-multi-mode"
+    },
+    "2022|vote|Roy Morgan|2022-12-01": {
+     "alp": 35.82589286,
+     "lnp": 33.48214286,
+     "at": "p2022-12-01-morgan-multi-mode"
+    },
+    "now|leader|Morning Consult|2025-06-09": {
+     "pmNet": 17,
+     "at": "p2025-06-06-morning-consult"
+    },
+    "now|leader|Morning Consult|2025-09-05": {
+     "pmNet": 20,
+     "at": "p2025-09-05-morning-consult"
+    },
+    "now|leader|Morning Consult|2025-10-04": {
+     "pmNet": 5,
+     "at": "p2025-10-04-morning-consult"
+    },
+    "now|leader|Morning Consult|2025-11-09": {
+     "pmNet": 25,
+     "at": "p2025-11-09-morning-consult"
+    },
+    "now|leader|Morning Consult|2025-12-11": {
+     "pmNet": 4,
+     "at": "p2025-12-11-morning-consult"
+    },
+    "now|leader|Morning Consult|2026-01-01": {
+     "pmNet": -2,
+     "at": "p2026-01-01-morning-consult"
+    },
+    "now|leader|Morning Consult|2026-02-05": {
+     "pmNet": -13,
+     "at": "p2026-02-05-morning-consult"
+    },
+    "now|leader|Morning Consult|2026-04-04": {
+     "pmNet": -12,
+     "at": "p2026-04-04-morning-consult"
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1996|leader|ACNielsen|1996-05-05": {
+     "pmNet": 43,
+     "oppNet": 25,
+     "pmPpm": 61,
+     "oppPpm": 25
+    },
+    "1996|leader|ACNielsen|1996-06-02": {
+     "pmNet": 38,
+     "oppNet": 27,
+     "pmPpm": 61,
+     "oppPpm": 27
+    },
+    "1996|leader|ACNielsen|1996-06-16": {
+     "pmNet": 41,
+     "oppNet": 22,
+     "pmPpm": 61,
+     "oppPpm": 26
+    },
+    "1996|leader|ACNielsen|1996-06-30": {
+     "pmNet": 32,
+     "oppNet": 26,
+     "pmPpm": 58,
+     "oppPpm": 28
+    },
+    "1996|leader|ACNielsen|1996-07-14": {
+     "pmNet": 32,
+     "oppNet": 27,
+     "pmPpm": 59,
+     "oppPpm": 27
+    },
+    "1996|leader|ACNielsen|1996-08-11": {
+     "pmNet": 17,
+     "oppNet": 21,
+     "pmPpm": 55,
+     "oppPpm": 32
+    },
+    "1996|leader|ACNielsen|1996-08-25": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 53,
+     "oppPpm": 33
+    },
+    "1996|leader|ACNielsen|1996-10-06": {
+     "pmNet": 26,
+     "oppNet": 13,
+     "pmPpm": 58,
+     "oppPpm": 28
+    },
+    "1996|leader|ACNielsen|1996-11-03": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 56,
+     "oppPpm": 28
+    },
+    "1996|leader|ACNielsen|1996-12-01": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 55,
+     "oppPpm": 30
+    },
+    "1996|vote|ACNielsen|1996-05-05": {
+     "alp": 31,
+     "lnp": 53,
+     "grn": 3,
+     "tpp_alp": 40
+    },
+    "1996|vote|ACNielsen|1996-06-02": {
+     "alp": 35,
+     "lnp": 49,
+     "grn": 3,
+     "tpp_alp": 45
+    },
+    "1996|vote|ACNielsen|1996-06-16": {
+     "alp": 36,
+     "lnp": 50,
+     "grn": 3,
+     "tpp_alp": 43
+    },
+    "1996|vote|ACNielsen|1996-06-30": {
+     "alp": 36,
+     "lnp": 46,
+     "grn": 4,
+     "tpp_alp": 46
+    },
+    "1996|vote|ACNielsen|1996-07-14": {
+     "alp": 37,
+     "lnp": 49,
+     "grn": 4,
+     "tpp_alp": 44
+    },
+    "1996|vote|ACNielsen|1996-08-11": {
+     "alp": 39,
+     "lnp": 45,
+     "grn": 3,
+     "tpp_alp": 49
+    },
+    "1996|vote|ACNielsen|1996-08-25": {
+     "alp": 36,
+     "lnp": 45,
+     "grn": 3,
+     "tpp_alp": 48
+    },
+    "1996|vote|ACNielsen|1996-10-06": {
+     "alp": 35,
+     "lnp": 48,
+     "grn": 3,
+     "tpp_alp": 45
+    },
+    "1996|vote|ACNielsen|1996-11-03": {
+     "alp": 34,
+     "lnp": 48,
+     "grn": 4,
+     "tpp_alp": 44
+    },
+    "1996|vote|ACNielsen|1996-12-01": {
+     "alp": 37,
+     "lnp": 47,
+     "grn": 3,
+     "tpp_alp": 46
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1996|leader|ACNielsen|1997-01-19": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 54,
+     "oppPpm": 29
+    },
+    "1996|leader|ACNielsen|1997-02-16": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 53,
+     "oppPpm": 30
+    },
+    "1996|leader|ACNielsen|1997-04-13": {
+     "pmNet": null,
+     "oppNet": null,
+     "pmPpm": 51,
+     "oppPpm": 31
+    },
+    "1996|leader|ACNielsen|1997-05-25": {
+     "pmNet": 3,
+     "oppNet": 15,
+     "pmPpm": 49,
+     "oppPpm": 34
+    },
+    "1996|leader|ACNielsen|1997-08-17": {
+     "pmNet": 4,
+     "oppNet": 7,
+     "pmPpm": 48,
+     "oppPpm": 34
+    },
+    "1996|leader|ACNielsen|1997-10-12": {
+     "pmNet": -1,
+     "oppNet": 13,
+     "pmPpm": 45,
+     "oppPpm": 36
+    },
+    "1996|leader|ACNielsen|1997-11-23": {
+     "pmNet": -10,
+     "oppNet": 22,
+     "pmPpm": 41,
+     "oppPpm": 43
+    },
+    "1996|vote|ACNielsen|1997-01-19": {
+     "alp": 35,
+     "lnp": 44,
+     "grn": 3,
+     "tpp_alp": 47
+    },
+    "1996|vote|ACNielsen|1997-02-16": {
+     "alp": 36,
+     "lnp": 46,
+     "grn": 4,
+     "tpp_alp": 46
+    },
+    "1996|vote|ACNielsen|1997-04-13": {
+     "alp": 35,
+     "lnp": 43,
+     "grn": 3,
+     "tpp_alp": 47
+    },
+    "1996|vote|ACNielsen|1997-04-27": {
+     "alp": 36,
+     "lnp": 44,
+     "grn": 3,
+     "tpp_alp": 48
+    },
+    "1996|vote|ACNielsen|1997-05-04": {
+     "alp": 34,
+     "lnp": 38,
+     "grn": 4,
+     "tpp_alp": 50
+    },
+    "1996|vote|ACNielsen|1997-05-25": {
+     "alp": 35,
+     "lnp": 39,
+     "grn": 4,
+     "tpp_alp": 50
+    },
+    "1996|vote|ACNielsen|1997-08-17": {
+     "alp": 38,
+     "lnp": 39,
+     "grn": 3,
+     "tpp_alp": 51
+    },
+    "1996|vote|ACNielsen|1997-10-12": {
+     "alp": 36,
+     "lnp": 40,
+     "grn": 3,
+     "tpp_alp": 50
+    },
+    "1996|vote|ACNielsen|1997-10-18": {
+     "alp": 42,
+     "lnp": 38,
+     "grn": 3,
+     "tpp_alp": 53
+    },
+    "1996|vote|ACNielsen|1997-11-23": {
+     "alp": 42,
+     "lnp": 36,
+     "grn": 4,
+     "tpp_alp": 54
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1996|leader|ACNielsen|1998-02-01": {
+     "pmNet": 0,
+     "oppNet": 23,
+     "pmPpm": 43,
+     "oppPpm": 41
+    },
+    "1996|leader|ACNielsen|1998-03-01": {
+     "pmNet": 7,
+     "oppNet": 20,
+     "pmPpm": 45,
+     "oppPpm": 35
+    },
+    "1996|leader|ACNielsen|1998-03-29": {
+     "pmNet": -7,
+     "oppNet": 20,
+     "pmPpm": 41,
+     "oppPpm": 40
+    },
+    "1996|leader|ACNielsen|1998-05-24": {
+     "pmNet": 2,
+     "oppNet": 12,
+     "pmPpm": 44,
+     "oppPpm": 39
+    },
+    "1996|leader|ACNielsen|1998-06-21": {
+     "pmNet": -10,
+     "oppNet": 15,
+     "pmPpm": 41,
+     "oppPpm": 42
+    },
+    "1996|leader|ACNielsen|1998-07-19": {
+     "pmNet": -11,
+     "oppNet": 12,
+     "pmPpm": 42,
+     "oppPpm": 42
+    },
+    "1996|leader|ACNielsen|1998-08-15": {
+     "pmNet": 3,
+     "oppNet": 15,
+     "pmPpm": 43,
+     "oppPpm": 40
+    },
+    "1996|leader|ACNielsen|1998-09-01": {
+     "pmNet": 7,
+     "oppNet": 15,
+     "pmPpm": 45,
+     "oppPpm": 39
+    },
+    "1996|leader|ACNielsen|1998-09-09": {
+     "pmNet": 7,
+     "oppNet": 19,
+     "pmPpm": 44,
+     "oppPpm": 41
+    },
+    "1996|leader|ACNielsen|1998-09-16": {
+     "pmNet": 7,
+     "oppNet": 28,
+     "pmPpm": 41,
+     "oppPpm": 46
+    },
+    "1996|leader|ACNielsen|1998-09-23": {
+     "pmNet": 8,
+     "oppNet": 25,
+     "pmPpm": 43,
+     "oppPpm": 43
+    },
+    "1996|leader|ACNielsen|1998-09-29": {
+     "pmNet": 11,
+     "oppNet": 19,
+     "pmPpm": 47,
+     "oppPpm": 42
+    },
+    "1996|vote|ACNielsen|1998-02-01": {
+     "alp": 45,
+     "lnp": 37,
+     "grn": 3,
+     "tpp_alp": 56
+    },
+    "1996|vote|ACNielsen|1998-03-01": {
+     "alp": 40,
+     "lnp": 38,
+     "grn": 3,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-03-29": {
+     "alp": 41,
+     "lnp": 40,
+     "grn": 3,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-04-19": {
+     "alp": 41,
+     "lnp": 38,
+     "grn": 2,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-05-24": {
+     "alp": 41,
+     "lnp": 39,
+     "grn": 3,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-06-21": {
+     "alp": 42,
+     "lnp": 34,
+     "grn": 3,
+     "tpp_alp": 56
+    },
+    "1996|vote|ACNielsen|1998-07-19": {
+     "alp": 39,
+     "lnp": 34,
+     "grn": 4,
+     "tpp_alp": 56
+    },
+    "1996|vote|ACNielsen|1998-08-15": {
+     "alp": 41,
+     "lnp": 40,
+     "grn": 2,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-09-01": {
+     "alp": 42,
+     "lnp": 43,
+     "grn": 1,
+     "tpp_alp": 51
+    },
+    "1996|vote|ACNielsen|1998-09-09": {
+     "alp": 39,
+     "lnp": 43,
+     "grn": 2,
+     "tpp_alp": 49
+    },
+    "1996|vote|ACNielsen|1998-09-16": {
+     "alp": 43,
+     "lnp": 42,
+     "grn": 2,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-09-23": {
+     "alp": 43,
+     "lnp": 41,
+     "grn": 2,
+     "tpp_alp": 52
+    },
+    "1996|vote|ACNielsen|1998-09-29": {
+     "alp": 40,
+     "lnp": 42,
+     "grn": 2,
+     "tpp_alp": 50
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1998|leader|ACNielsen|1999-02-27": {
+     "pmNet": 15,
+     "oppNet": 20,
+     "pmPpm": 48,
+     "oppPpm": 38
+    },
+    "1998|leader|ACNielsen|1999-04-11": {
+     "pmNet": 19,
+     "oppNet": 21,
+     "pmPpm": 48,
+     "oppPpm": 37
+    },
+    "1998|leader|ACNielsen|1999-05-16": {
+     "pmNet": 13,
+     "oppNet": 21,
+     "pmPpm": 46,
+     "oppPpm": 40
+    },
+    "1998|leader|ACNielsen|1999-06-05": {
+     "pmNet": 10,
+     "oppNet": 11,
+     "pmPpm": 47,
+     "oppPpm": 40
+    },
+    "1998|leader|ACNielsen|1999-07-18": {
+     "pmNet": 19,
+     "oppNet": 14,
+     "pmPpm": 49,
+     "oppPpm": 37
+    },
+    "1998|leader|ACNielsen|1999-08-15": {
+     "pmNet": 13,
+     "oppNet": 16,
+     "pmPpm": 47,
+     "oppPpm": 37
+    },
+    "1998|leader|ACNielsen|1999-10-10": {
+     "pmNet": 31,
+     "oppNet": 19,
+     "pmPpm": 51,
+     "oppPpm": 36
+    },
+    "1998|vote|ACNielsen|1999-02-27": {
+     "alp": 38,
+     "lnp": 44,
+     "grn": 4,
+     "tpp_alp": 49
+    },
+    "1998|vote|ACNielsen|1999-04-11": {
+     "alp": 39,
+     "lnp": 41,
+     "grn": 4,
+     "tpp_alp": 51
+    },
+    "1998|vote|ACNielsen|1999-05-16": {
+     "alp": 41,
+     "lnp": 40,
+     "grn": 3,
+     "tpp_alp": 53
+    },
+    "1998|vote|ACNielsen|1999-06-05": {
+     "alp": 41,
+     "lnp": 40,
+     "grn": 3,
+     "tpp_alp": 52
+    },
+    "1998|vote|ACNielsen|1999-07-18": {
+     "alp": 38,
+     "lnp": 42,
+     "grn": 4,
+     "tpp_alp": 50
+    },
+    "1998|vote|ACNielsen|1999-08-15": {
+     "alp": 41,
+     "lnp": 41,
+     "grn": 3,
+     "tpp_alp": 51
+    },
+    "1998|vote|ACNielsen|1999-10-10": {
+     "alp": 40,
+     "lnp": 43,
+     "grn": 3,
+     "tpp_alp": 51
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1998|leader|ACNielsen|2000-03-26": {
+     "pmNet": 3,
+     "oppNet": 5,
+     "pmPpm": 43,
+     "oppPpm": 38
+    },
+    "1998|leader|ACNielsen|2000-05-21": {
+     "pmNet": 5,
+     "oppNet": 12,
+     "pmPpm": 46,
+     "oppPpm": 39
+    },
+    "1998|leader|ACNielsen|2000-07-16": {
+     "pmNet": 8,
+     "oppNet": 4,
+     "pmPpm": 47,
+     "oppPpm": 39
+    },
+    "1998|leader|ACNielsen|2000-08-13": {
+     "pmNet": 11,
+     "oppNet": 5,
+     "pmPpm": 45,
+     "oppPpm": 39
+    },
+    "1998|leader|ACNielsen|2000-09-24": {
+     "pmNet": 7,
+     "oppNet": 9,
+     "pmPpm": 45,
+     "oppPpm": 38
+    },
+    "1998|leader|ACNielsen|2000-11-05": {
+     "pmNet": 3,
+     "oppNet": 5,
+     "pmPpm": 45,
+     "oppPpm": 39
+    },
+    "1998|vote|ACNielsen|2000-03-26": {
+     "alp": 42,
+     "lnp": 40,
+     "grn": 3,
+     "tpp_alp": 54
+    },
+    "1998|vote|ACNielsen|2000-05-21": {
+     "alp": 43,
+     "lnp": 41,
+     "grn": 3,
+     "tpp_alp": 53
+    },
+    "1998|vote|ACNielsen|2000-07-16": {
+     "alp": 41,
+     "lnp": 42,
+     "grn": 3,
+     "tpp_alp": 51
+    },
+    "1998|vote|ACNielsen|2000-08-13": {
+     "alp": 42,
+     "lnp": 38,
+     "grn": 4,
+     "tpp_alp": 53
+    },
+    "1998|vote|ACNielsen|2000-09-24": {
+     "alp": 43,
+     "lnp": 38,
+     "grn": 4,
+     "tpp_alp": 54
+    },
+    "1998|vote|ACNielsen|2000-11-05": {
+     "alp": 41,
+     "lnp": 39,
+     "grn": 4,
+     "tpp_alp": 51
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "1998|leader|ACNielsen|2001-02-11": {
+     "pmNet": -8,
+     "oppNet": 6,
+     "pmPpm": 43,
+     "oppPpm": 42
+    },
+    "1998|leader|ACNielsen|2001-03-11": {
+     "pmNet": -18,
+     "oppNet": 5,
+     "pmPpm": 39,
+     "oppPpm": 46
+    },
+    "1998|leader|ACNielsen|2001-04-08": {
+     "pmNet": -21,
+     "oppNet": 7,
+     "pmPpm": 37,
+     "oppPpm": 44
+    },
+    "1998|leader|ACNielsen|2001-05-06": {
+     "pmNet": -14,
+     "oppNet": 5,
+     "pmPpm": 40,
+     "oppPpm": 43
+    },
+    "1998|leader|ACNielsen|2001-05-27": {
+     "pmNet": -5,
+     "oppNet": 5,
+     "pmPpm": 42,
+     "oppPpm": 44
+    },
+    "1998|leader|ACNielsen|2001-08-12": {
+     "pmNet": 1,
+     "oppNet": 3,
+     "pmPpm": 44,
+     "oppPpm": 42
+    },
+    "1998|leader|ACNielsen|2001-09-02": {
+     "pmNet": 22,
+     "oppNet": 3,
+     "pmPpm": 49,
+     "oppPpm": 39
+    },
+    "1998|leader|ACNielsen|2001-09-23": {
+     "pmNet": 37,
+     "oppNet": -5,
+     "pmPpm": 55,
+     "oppPpm": 31
+    },
+    "1998|leader|ACNielsen|2001-10-10": {
+     "pmNet": 38,
+     "oppNet": 4,
+     "pmPpm": 56,
+     "oppPpm": 34
+    },
+    "1998|leader|ACNielsen|2001-10-21": {
+     "pmNet": 31,
+     "oppNet": 15,
+     "pmPpm": 49,
+     "oppPpm": 37
+    },
+    "1998|leader|ACNielsen|2001-10-28": {
+     "pmNet": 27,
+     "oppNet": 9,
+     "pmPpm": 52,
+     "oppPpm": 38
+    },
+    "1998|vote|ACNielsen|2001-02-11": {
+     "alp": 43,
+     "lnp": 35,
+     "grn": 4,
+     "tpp_alp": 56
+    },
+    "1998|vote|ACNielsen|2001-03-11": {
+     "alp": 45,
+     "lnp": 32,
+     "grn": 5,
+     "tpp_alp": 59
+    },
+    "1998|vote|ACNielsen|2001-04-08": {
+     "alp": 46,
+     "lnp": 31,
+     "grn": 4,
+     "tpp_alp": 60
+    },
+    "1998|vote|ACNielsen|2001-05-06": {
+     "alp": 41,
+     "lnp": 34,
+     "grn": 4,
+     "tpp_alp": 56
+    },
+    "1998|vote|ACNielsen|2001-05-27": {
+     "alp": 43,
+     "lnp": 34,
+     "grn": 4,
+     "tpp_alp": 57
+    },
+    "1998|vote|ACNielsen|2001-08-12": {
+     "alp": 40,
+     "lnp": 38,
+     "grn": 4,
+     "tpp_alp": 53
+    },
+    "1998|vote|ACNielsen|2001-09-02": {
+     "alp": 40,
+     "lnp": 40,
+     "grn": 4,
+     "tpp_alp": 52
+    },
+    "1998|vote|ACNielsen|2001-09-23": {
+     "alp": 33,
+     "lnp": 49,
+     "grn": 3,
+     "tpp_alp": 43
+    },
+    "1998|vote|ACNielsen|2001-10-10": {
+     "alp": 34,
+     "lnp": 49,
+     "grn": 3,
+     "tpp_alp": 45
+    },
+    "1998|vote|ACNielsen|2001-10-21": {
+     "alp": 39,
+     "lnp": 45,
+     "grn": 3,
+     "tpp_alp": 49
+    },
+    "1998|vote|ACNielsen|2001-10-28": {
+     "alp": 38,
+     "lnp": 46,
+     "grn": 3,
+     "tpp_alp": 48
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "2001|leader|ACNielsen|2003-01-14": {
+     "pmNet": 30,
+     "oppNet": -13,
+     "pmPpm": 65,
+     "oppPpm": 27
+    },
+    "2001|leader|ACNielsen|2003-05-04": {
+     "pmNet": 28,
+     "oppNet": -37,
+     "pmPpm": 64,
+     "oppPpm": 22
+    },
+    "2001|leader|ACNielsen|2003-05-18": {
+     "pmNet": 28,
+     "oppNet": -26,
+     "pmPpm": 61,
+     "oppPpm": 23
+    },
+    "2001|leader|ACNielsen|2003-09-21": {
+     "pmNet": 25,
+     "oppNet": -30,
+     "pmPpm": 64,
+     "oppPpm": 24
+    },
+    "2001|leader|ACNielsen|2003-12-07": {
+     "pmNet": 31,
+     "oppNet": null,
+     "pmPpm": 58,
+     "oppPpm": 34
+    },
+    "2001|vote|ACNielsen|2003-01-14": {
+     "alp": 34,
+     "lnp": 45,
+     "grn": 9,
+     "tpp_alp": 48
+    },
+    "2001|vote|ACNielsen|2003-05-04": {
+     "alp": 35,
+     "lnp": 47,
+     "grn": 9,
+     "tpp_alp": 47
+    },
+    "2001|vote|ACNielsen|2003-05-18": {
+     "alp": 38,
+     "lnp": 45,
+     "grn": 9,
+     "tpp_alp": 49
+    },
+    "2001|vote|ACNielsen|2003-09-21": {
+     "alp": 34,
+     "lnp": 45,
+     "grn": 8,
+     "tpp_alp": 48
+    },
+    "2001|vote|ACNielsen|2003-12-07": {
+     "alp": 37,
+     "lnp": 45,
+     "grn": 7,
+     "tpp_alp": 48
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "2001|leader|ACNielsen|2004-02-29": {
+     "pmNet": 16,
+     "oppNet": 43,
+     "pmPpm": 47,
+     "oppPpm": 43
+    },
+    "2001|leader|ACNielsen|2004-03-28": {
+     "pmNet": 18,
+     "oppNet": 29,
+     "pmPpm": 48,
+     "oppPpm": 43
+    },
+    "2001|leader|ACNielsen|2004-04-25": {
+     "pmNet": 18,
+     "oppNet": 21,
+     "pmPpm": 50,
+     "oppPpm": 41
+    },
+    "2001|leader|ACNielsen|2004-05-23": {
+     "pmNet": 11,
+     "oppNet": 29,
+     "pmPpm": 47,
+     "oppPpm": 43
+    },
+    "2001|leader|ACNielsen|2004-06-19": {
+     "pmNet": 15,
+     "oppNet": 24,
+     "pmPpm": 50,
+     "oppPpm": 41
+    },
+    "2001|leader|ACNielsen|2004-07-18": {
+     "pmNet": 11,
+     "oppNet": 12,
+     "pmPpm": 50,
+     "oppPpm": 41
+    },
+    "2001|leader|ACNielsen|2004-08-15": {
+     "pmNet": 14,
+     "oppNet": 20,
+     "pmPpm": 51,
+     "oppPpm": 43
+    },
+    "2001|leader|ACNielsen|2004-09-05": {
+     "pmNet": 16,
+     "oppNet": 14,
+     "pmPpm": 51,
+     "oppPpm": 40
+    },
+    "2001|leader|ACNielsen|2004-09-16": {
+     "pmNet": 18,
+     "oppNet": 21,
+     "pmPpm": 49,
+     "oppPpm": 42
+    },
+    "2001|leader|ACNielsen|2004-09-23": {
+     "pmNet": 22,
+     "oppNet": 11,
+     "pmPpm": 52,
+     "oppPpm": 39
+    },
+    "2001|leader|ACNielsen|2004-10-02": {
+     "pmNet": 19,
+     "oppNet": 16,
+     "pmPpm": 52,
+     "oppPpm": 40
+    },
+    "2001|vote|ACNielsen|2004-02-29": {
+     "alp": 43,
+     "lnp": 39,
+     "grn": 9,
+     "tpp_alp": 54
+    },
+    "2001|vote|ACNielsen|2004-03-28": {
+     "alp": 43,
+     "lnp": 41,
+     "grn": 8,
+     "tpp_alp": 55
+    },
+    "2001|vote|ACNielsen|2004-04-25": {
+     "alp": 42,
+     "lnp": 42,
+     "grn": 8,
+     "tpp_alp": 53
+    },
+    "2001|vote|ACNielsen|2004-05-23": {
+     "alp": 43,
+     "lnp": 39,
+     "grn": 10,
+     "tpp_alp": 56
+    },
+    "2001|vote|ACNielsen|2004-06-19": {
+     "alp": 42,
+     "lnp": 43,
+     "grn": 8,
+     "tpp_alp": 52
+    },
+    "2001|vote|ACNielsen|2004-07-18": {
+     "alp": 40,
+     "lnp": 44,
+     "grn": 9,
+     "tpp_alp": 52
+    },
+    "2001|vote|ACNielsen|2004-08-15": {
+     "alp": 39,
+     "lnp": 42,
+     "grn": 9,
+     "tpp_alp": 53
+    },
+    "2001|vote|ACNielsen|2004-09-05": {
+     "alp": 40,
+     "lnp": 46,
+     "grn": 9,
+     "tpp_alp": 50
+    },
+    "2001|vote|ACNielsen|2004-09-16": {
+     "alp": 40,
+     "lnp": 48,
+     "grn": 8,
+     "tpp_alp": 49
+    },
+    "2001|vote|ACNielsen|2004-09-23": {
+     "alp": 36,
+     "lnp": 50,
+     "grn": 8,
+     "tpp_alp": 46
+    },
+    "2001|vote|ACNielsen|2004-10-02": {
+     "alp": 39,
+     "lnp": 48,
+     "grn": 8,
+     "tpp_alp": 48
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2005.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "2004|leader|ACNielsen|2005-01-22": {
+     "pmNet": 39,
+     "oppNet": null,
+     "pmPpm": 60,
+     "oppPpm": 35
+    },
+    "2004|leader|ACNielsen|2005-02-13": {
+     "pmNet": 30,
+     "oppNet": 19,
+     "pmPpm": 56,
+     "oppPpm": 35
+    },
+    "2004|leader|ACNielsen|2005-03-13": {
+     "pmNet": 15,
+     "oppNet": 16,
+     "pmPpm": 50,
+     "oppPpm": 40
+    },
+    "2004|leader|ACNielsen|2005-04-10": {
+     "pmNet": 15,
+     "oppNet": 25,
+     "pmPpm": 52,
+     "oppPpm": 38
+    },
+    "2004|leader|ACNielsen|2005-05-08": {
+     "pmNet": 13,
+     "oppNet": 13,
+     "pmPpm": 52,
+     "oppPpm": 38
+    },
+    "2004|leader|ACNielsen|2005-06-05": {
+     "pmNet": 24,
+     "oppNet": 5,
+     "pmPpm": 55,
+     "oppPpm": 35
+    },
+    "2004|leader|ACNielsen|2005-07-03": {
+     "pmNet": 5,
+     "oppNet": -3,
+     "pmPpm": 50,
+     "oppPpm": 39
+    },
+    "2004|leader|ACNielsen|2005-07-31": {
+     "pmNet": 10,
+     "oppNet": -8,
+     "pmPpm": 53,
+     "oppPpm": 36
+    },
+    "2004|leader|ACNielsen|2005-08-28": {
+     "pmNet": 10,
+     "oppNet": -10,
+     "pmPpm": 53,
+     "oppPpm": 36
+    },
+    "2004|leader|ACNielsen|2005-09-25": {
+     "pmNet": 13,
+     "oppNet": -15,
+     "pmPpm": 55,
+     "oppPpm": 33
+    },
+    "2004|leader|ACNielsen|2005-10-23": {
+     "pmNet": 6,
+     "oppNet": -15,
+     "pmPpm": 52,
+     "oppPpm": 35
+    },
+    "2004|leader|ACNielsen|2005-11-20": {
+     "pmNet": -7,
+     "oppNet": -8,
+     "pmPpm": 45,
+     "oppPpm": 43
+    },
+    "2004|leader|ACNielsen|2005-12-18": {
+     "pmNet": 1,
+     "oppNet": -9,
+     "pmPpm": 47,
+     "oppPpm": 39
+    },
+    "2004|vote|ACNielsen|2005-01-22": {
+     "alp": 34,
+     "lnp": 52,
+     "grn": 8,
+     "tpp_alp": 43
+    },
+    "2004|vote|ACNielsen|2005-02-13": {
+     "alp": 36,
+     "lnp": 47,
+     "grn": 9,
+     "tpp_alp": 48
+    },
+    "2004|vote|ACNielsen|2005-03-13": {
+     "alp": 39,
+     "lnp": 41,
+     "grn": 11,
+     "tpp_alp": 52
+    },
+    "2004|vote|ACNielsen|2005-04-10": {
+     "alp": 39,
+     "lnp": 43,
+     "grn": 10,
+     "tpp_alp": 52
+    },
+    "2004|vote|ACNielsen|2005-05-08": {
+     "alp": 39,
+     "lnp": 43,
+     "grn": 10,
+     "tpp_alp": 51
+    },
+    "2004|vote|ACNielsen|2005-06-05": {
+     "alp": 38,
+     "lnp": 44,
+     "grn": 9,
+     "tpp_alp": 49
+    },
+    "2004|vote|ACNielsen|2005-07-03": {
+     "alp": 41,
+     "lnp": 40,
+     "grn": 10,
+     "tpp_alp": 54
+    },
+    "2004|vote|ACNielsen|2005-07-31": {
+     "alp": 38,
+     "lnp": 43,
+     "grn": 11,
+     "tpp_alp": 52
+    },
+    "2004|vote|ACNielsen|2005-08-28": {
+     "alp": 36,
+     "lnp": 44,
+     "grn": 10,
+     "tpp_alp": 50
+    },
+    "2004|vote|ACNielsen|2005-09-25": {
+     "alp": 35,
+     "lnp": 43,
+     "grn": 10,
+     "tpp_alp": 49
+    },
+    "2004|vote|ACNielsen|2005-10-23": {
+     "alp": 36,
+     "lnp": 43,
+     "grn": 10,
+     "tpp_alp": 52
+    },
+    "2004|vote|ACNielsen|2005-11-20": {
+     "alp": 43,
+     "lnp": 37,
+     "grn": 10,
+     "tpp_alp": 58
+    },
+    "2004|vote|ACNielsen|2005-12-18": {
+     "alp": 39,
+     "lnp": 39,
+     "grn": 10,
+     "tpp_alp": 55
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2006.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "2004|leader|ACNielsen|2006-01-29": {
+     "pmNet": 13,
+     "oppNet": -2,
+     "pmPpm": 54,
+     "oppPpm": 34
+    },
+    "2004|leader|ACNielsen|2006-02-26": {
+     "pmNet": 11,
+     "oppNet": -4,
+     "pmPpm": 50,
+     "oppPpm": 36
+    },
+    "2004|leader|ACNielsen|2006-03-26": {
+     "pmNet": 21,
+     "oppNet": -22,
+     "pmPpm": 59,
+     "oppPpm": 27
+    },
+    "2004|leader|ACNielsen|2006-04-23": {
+     "pmNet": 5,
+     "oppNet": -27,
+     "pmPpm": 52,
+     "oppPpm": 32
+    },
+    "2004|leader|ACNielsen|2006-05-20": {
+     "pmNet": 11,
+     "oppNet": -12,
+     "pmPpm": 54,
+     "oppPpm": 34
+    },
+    "2004|leader|ACNielsen|2006-06-17": {
+     "pmNet": 16,
+     "oppNet": -9,
+     "pmPpm": 54,
+     "oppPpm": 33
+    },
+    "2004|vote|ACNielsen|2006-01-29": {
+     "alp": 36,
+     "lnp": 43,
+     "grn": 11,
+     "tpp_alp": 49
+    },
+    "2004|vote|ACNielsen|2006-02-26": {
+     "alp": 40,
+     "lnp": 42,
+     "grn": 10,
+     "tpp_alp": 52
+    },
+    "2004|vote|ACNielsen|2006-03-26": {
+     "alp": 37,
+     "lnp": 43,
+     "grn": 8,
+     "tpp_alp": 50
+    },
+    "2004|vote|ACNielsen|2006-04-23": {
+     "alp": 38,
+     "lnp": 43,
+     "grn": 10,
+     "tpp_alp": 51
+    },
+    "2004|vote|ACNielsen|2006-05-20": {
+     "alp": 40,
+     "lnp": 41,
+     "grn": 11,
+     "tpp_alp": 54
+    },
+    "2004|vote|ACNielsen|2006-06-17": {
+     "alp": 36,
+     "lnp": 41,
+     "grn": 11,
+     "tpp_alp": 51
+    }
+   }
+  },
+  {
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "publisher": "ACNielsen",
+   "read": "Nielsen's yearly table of its polls, transcribed in data/acnielsen-polls.csv; matched on the last day of fieldwork",
+   "polls": {
+    "2004|leader|ACNielsen|2007-02-10": {
+     "pmNet": 5,
+     "oppNet": 50,
+     "pmPpm": 43,
+     "oppPpm": 48
+    },
+    "2004|leader|ACNielsen|2007-03-10": {
+     "pmNet": -3,
+     "oppNet": 48,
+     "pmPpm": 39,
+     "oppPpm": 53
+    },
+    "2004|leader|ACNielsen|2007-04-21": {
+     "pmNet": 4,
+     "oppNet": 44,
+     "pmPpm": 42,
+     "oppPpm": 51
+    },
+    "2004|leader|ACNielsen|2007-05-19": {
+     "pmNet": 8,
+     "oppNet": 44,
+     "pmPpm": 43,
+     "oppPpm": 51
+    },
+    "2004|leader|ACNielsen|2007-06-16": {
+     "pmNet": 7,
+     "oppNet": 40,
+     "pmPpm": 42,
+     "oppPpm": 48
+    },
+    "2004|leader|ACNielsen|2007-07-14": {
+     "pmNet": 5,
+     "oppNet": 38,
+     "pmPpm": 41,
+     "oppPpm": 49
+    },
+    "2004|leader|ACNielsen|2007-08-11": {
+     "pmNet": 8,
+     "oppNet": 36,
+     "pmPpm": 42,
+     "oppPpm": 48
+    },
+    "2004|leader|ACNielsen|2007-09-08": {
+     "pmNet": 6,
+     "oppNet": 46,
+     "pmPpm": 39,
+     "oppPpm": 52
+    },
+    "2004|leader|ACNielsen|2007-10-06": {
+     "pmNet": 6,
+     "oppNet": 42,
+     "pmPpm": 39,
+     "oppPpm": 52
+    },
+    "2004|leader|ACNielsen|2007-10-17": {
+     "pmNet": 10,
+     "oppNet": 34,
+     "pmPpm": 43,
+     "oppPpm": 47
+    },
+    "2004|leader|ACNielsen|2007-10-31": {
+     "pmNet": 9,
+     "oppNet": 34,
+     "pmPpm": 41,
+     "oppPpm": 49
+    },
+    "2004|leader|ACNielsen|2007-11-14": {
+     "pmNet": 8,
+     "oppNet": 31,
+     "pmPpm": 43,
+     "oppPpm": 49
+    },
+    "2004|vote|ACNielsen|2007-02-10": {
+     "alp": 46,
+     "lnp": 36,
+     "grn": 11,
+     "tpp_alp": 58
+    },
+    "2004|vote|ACNielsen|2007-03-10": {
+     "alp": 50,
+     "lnp": 35,
+     "grn": 9,
+     "tpp_alp": 61
+    },
+    "2004|vote|ACNielsen|2007-04-21": {
+     "alp": 50,
+     "lnp": 37,
+     "grn": 7,
+     "tpp_alp": 58
+    },
+    "2004|vote|ACNielsen|2007-05-19": {
+     "alp": 48,
+     "lnp": 39,
+     "grn": 7,
+     "tpp_alp": 58
+    },
+    "2004|vote|ACNielsen|2007-06-16": {
+     "alp": 48,
+     "lnp": 39,
+     "grn": 8,
+     "tpp_alp": 57
+    },
+    "2004|vote|ACNielsen|2007-07-14": {
+     "alp": 49,
+     "lnp": 39,
+     "grn": 7,
+     "tpp_alp": 58
+    },
+    "2004|vote|ACNielsen|2007-08-11": {
+     "alp": 46,
+     "lnp": 41,
+     "grn": 7,
+     "tpp_alp": 55
+    },
+    "2004|vote|ACNielsen|2007-09-08": {
+     "alp": 49,
+     "lnp": 39,
+     "grn": 7,
+     "tpp_alp": 57
+    },
+    "2004|vote|ACNielsen|2007-10-06": {
+     "alp": 47,
+     "lnp": 40,
+     "grn": 8,
+     "tpp_alp": 56
+    },
+    "2004|vote|ACNielsen|2007-10-17": {
+     "alp": 48,
+     "lnp": 42,
+     "grn": 6,
+     "tpp_alp": 54
+    },
+    "2004|vote|ACNielsen|2007-10-31": {
+     "alp": 48,
+     "lnp": 41,
+     "grn": 6,
+     "tpp_alp": 55
+    },
+    "2004|vote|ACNielsen|2007-11-14": {
+     "alp": 47,
+     "lnp": 43,
+     "grn": 7,
+     "tpp_alp": 54
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB4DD1A9CB2C8",
+   "publisher": "SMH",
+   "date": "1992-12-23",
+   "page": 1,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1990|vote|Saulwick|1992-12-21": {
+     "alp": 41,
+     "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page12376591",
+   "publisher": "The Canberra Times",
+   "date": "1977-12-01",
+   "page": 1,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1975|vote|Saulwick|1977-11-27": {
+     "alp": 42.9,
+     "lnp": 44.3
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page12858765",
+   "publisher": "The Canberra Times",
+   "date": "1983-02-18",
+   "page": 2,
+   "read": "Read from the page's scan in .build/poll-articles/, 25 December 2026; the figures are the second weekend's",
+   "polls": {
+    "1980|vote|McNair Anderson|1983-02-13": {
+     "alp": 51,
+     "lnp": 45,
+     "dem": 4
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page12858974",
+   "publisher": "The Canberra Times",
+   "date": "1983-02-24",
+   "page": 13,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1980|vote|Spectrum|1983-02-20": {
+     "alp": 45,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page13748038",
+   "publisher": "The Canberra Times",
+   "date": "1984-11-09",
+   "page": 2,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1983|vote|Spectrum|1984-11-04": {
+     "alp": 50,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page13919831",
+   "publisher": "The Canberra Times",
+   "date": "1980-10-04",
+   "page": 1,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1977|vote|ANOP|1980-09-28": {
+     "alp": 48,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page13920073",
+   "publisher": "The Canberra Times",
+   "date": "1980-10-11",
+   "page": 1,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1977|vote|McNair Anderson|1980-10-05": {
+     "alp": 49,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/102188493",
+   "publisher": "The Canberra Times",
+   "date": "1975-11-28",
+   "page": 11,
+   "read": "The article's text in data/trove-text.jsonl, read 25 December 2026",
+   "polls": {
+    "1974|vote|McNair Anderson|1975-11-27": {
+     "alp": 42,
+     "lnp": 51
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/110720227",
+   "publisher": "The Canberra Times",
+   "date": "1974-07-20",
+   "page": 9,
+   "read": "The article's text in data/trove-text.jsonl, read 25 December 2026",
+   "polls": {
+    "1974|vote|Saulwick|1974-07-07": {
+     "alp": 51.4,
+     "lnp": 44.4
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/118267160",
+   "publisher": "The Canberra Times",
+   "date": "1986-10-05",
+   "page": 3,
+   "read": "The article's text in data/trove-text.jsonl, read 25 December 2026",
+   "polls": {
+    "1984|vote|Saulwick|1986-02-28": {
+     "alp": 50,
+     "lnp": 43
+    },
+    "1984|vote|Saulwick|1986-09-28": {
+     "alp": 41,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/122330812",
+   "publisher": "The Canberra Times",
+   "date": "1990-12-15",
+   "page": null,
+   "read": "The article's text in data/trove-text.jsonl, read 25 December 2026",
+   "polls": {
+    "1990|vote|Saulwick|1990-12-06": {
+     "alp": 29,
+     "lnp": 51
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/122526447",
+   "publisher": "The Canberra Times",
+   "date": "1984-11-03",
+   "page": 11,
+   "read": "The article's text in data/trove-text.jsonl, read 25 December 2026",
+   "polls": {
+    "1983|vote|Saulwick|1984-10-21": {
+     "alp": 58,
+     "lnp": 35
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/125628197",
+   "publisher": "The Canberra Times",
+   "date": "1980-10-18",
+   "page": 18,
+   "read": "Read from the page's scan in .build/poll-articles/, 25 December 2026; the article names the poll by its paper, the Sun News-Pictorial",
+   "polls": {
+    "1977|vote|McNair Anderson|1980-10-17": {
+     "alp": 49,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215041551id_/http://www.roymorgan.com.au:80/polls/trend/vote90_93.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1990|vote|Morgan|1990-04-07": {
+     "alp": 43,
+     "lnp": 40,
+     "line": "1990 'March 31/April 7'"
+    },
+    "1990|vote|Morgan|1990-04-21": {
+     "alp": 43.5,
+     "lnp": 41.5,
+     "line": "1990 'April 14/21'"
+    },
+    "1990|vote|Morgan|1990-05-05": {
+     "alp": 40,
+     "lnp": 45,
+     "line": "1990 'April 28/May 5'"
+    },
+    "1990|vote|Morgan|1990-05-19": {
+     "alp": 42,
+     "lnp": 44,
+     "line": "1990 'May 12/19'"
+    },
+    "1990|vote|Morgan|1990-06-16": {
+     "alp": 42,
+     "lnp": 43.5,
+     "line": "1990 'June 9/16'"
+    },
+    "1990|vote|Morgan|1990-08-11": {
+     "alp": 38.5,
+     "lnp": 47.5,
+     "line": "1990 'August 4/11'"
+    },
+    "1990|vote|Morgan|1990-08-25": {
+     "alp": 39,
+     "lnp": 46,
+     "line": "1990 'August 18/25'"
+    },
+    "1990|vote|Morgan|1990-09-08": {
+     "alp": 39,
+     "lnp": 48,
+     "line": "1990 'September 1/8'"
+    },
+    "1990|vote|Morgan|1990-10-06": {
+     "alp": 34,
+     "lnp": 48,
+     "line": "1990 'September 29/Oct 6'"
+    },
+    "1990|vote|Morgan|1990-10-20": {
+     "alp": 33,
+     "lnp": 49,
+     "line": "1990 'October 13/20'"
+    },
+    "1990|vote|Morgan|1990-11-03": {
+     "alp": 33,
+     "lnp": 48,
+     "line": "1990 'October 27/Nov 3'"
+    },
+    "1990|vote|Morgan|1990-11-17": {
+     "alp": 32,
+     "lnp": 50,
+     "line": "1990 'November 10/17'"
+    },
+    "1990|vote|Morgan|1990-12-15": {
+     "alp": 33,
+     "lnp": 48.5,
+     "line": "1990 'December 8/15'"
+    },
+    "1990|vote|Morgan|1991-01-12": {
+     "alp": 32,
+     "lnp": 49,
+     "line": "1991 'January 5/12'"
+    },
+    "1990|vote|Morgan|1991-01-26": {
+     "alp": 36,
+     "lnp": 48,
+     "line": "1991 'January 19/26'"
+    },
+    "1990|vote|Morgan|1991-02-23": {
+     "alp": 35,
+     "lnp": 47,
+     "line": "1991 'February 16/23'"
+    },
+    "1990|vote|Morgan|1991-03-23": {
+     "alp": 33,
+     "lnp": 49,
+     "line": "1991 'March 16/23'"
+    },
+    "1990|vote|Morgan|1991-04-06": {
+     "alp": 34,
+     "lnp": 48,
+     "line": "1991 'March 30/April 6'"
+    },
+    "1990|vote|Morgan|1991-05-26": {
+     "alp": 35,
+     "lnp": 48,
+     "line": "1991 'May 25/26'"
+    },
+    "1990|vote|Morgan|1991-06-29": {
+     "alp": 37,
+     "lnp": 46,
+     "line": "1991 'June 22/29'"
+    },
+    "1990|vote|Morgan|1991-07-13": {
+     "alp": 34,
+     "lnp": 48,
+     "line": "1991 'July 6/13'"
+    },
+    "1990|vote|Morgan|1991-08-10": {
+     "alp": 33.5,
+     "lnp": 50,
+     "line": "1991 'August 3/10'"
+    },
+    "1990|vote|Morgan|1991-09-07": {
+     "alp": 38.5,
+     "lnp": 46,
+     "line": "1991 'August 31/September 7'"
+    },
+    "1990|vote|Morgan|1991-09-21": {
+     "alp": 37,
+     "lnp": 45,
+     "line": "1991 'September 14/21'"
+    },
+    "1990|vote|Morgan|1991-10-05": {
+     "alp": 37,
+     "lnp": 44,
+     "line": "1991 'September 28/Oct 5'"
+    },
+    "1990|vote|Morgan|1991-10-19": {
+     "alp": 36,
+     "lnp": 44,
+     "line": "1991 'October 12/19'"
+    },
+    "1990|vote|Morgan|1991-11-02": {
+     "alp": 36,
+     "lnp": 45,
+     "line": "1991 'October 26/November 2'"
+    },
+    "1990|vote|Morgan|1991-11-16": {
+     "alp": 36,
+     "lnp": 44.5,
+     "line": "1991 'November 9/16'"
+    },
+    "1990|vote|Morgan|1991-12-07": {
+     "alp": 31.5,
+     "lnp": 52.5,
+     "line": "1991 'December 7'"
+    },
+    "1990|vote|Morgan|1992-01-18": {
+     "alp": 36,
+     "lnp": 49,
+     "line": "1992 'January 11/18'"
+    },
+    "1990|vote|Morgan|1992-02-01": {
+     "alp": 36,
+     "lnp": 48,
+     "line": "1992 'January 25/February 1'"
+    },
+    "1990|vote|Morgan|1992-02-15": {
+     "alp": 36,
+     "lnp": 49,
+     "line": "1992 'February 8/15'"
+    },
+    "1990|vote|Morgan|1992-02-22": {
+     "alp": 36,
+     "lnp": 49.5,
+     "line": "1992 'February 22'"
+    },
+    "1990|vote|Morgan|1992-04-11": {
+     "alp": 38.5,
+     "lnp": 45.5,
+     "line": "1992 'April 4/11'"
+    },
+    "1990|vote|Morgan|1992-04-25": {
+     "alp": 38,
+     "lnp": 43,
+     "line": "1992 'April 18/25'"
+    },
+    "1990|vote|Morgan|1992-05-09": {
+     "alp": 37,
+     "lnp": 43,
+     "line": "1992 'May 2/9'"
+    },
+    "1990|vote|Morgan|1992-05-23": {
+     "alp": 36.5,
+     "lnp": 44,
+     "line": "1992 'May 16/23'"
+    },
+    "1990|vote|Morgan|1992-07-04": {
+     "alp": 36,
+     "lnp": 44,
+     "line": "1992 'June 27/July 4'"
+    },
+    "1990|vote|Morgan|1992-07-18": {
+     "alp": 35,
+     "lnp": 44,
+     "line": "1992 'July 11/18'"
+    },
+    "1990|vote|Morgan|1992-08-15": {
+     "alp": 34,
+     "lnp": 47,
+     "line": "1992 'August 8/15'"
+    },
+    "1990|vote|Morgan|1992-08-29": {
+     "alp": 39.5,
+     "lnp": 42,
+     "line": "1992 'August 22/29'"
+    },
+    "1990|vote|Morgan|1992-09-26": {
+     "alp": 39,
+     "lnp": 44,
+     "line": "1992 'September 19/26'"
+    },
+    "1990|vote|Morgan|1992-10-10": {
+     "alp": 41,
+     "lnp": 44,
+     "line": "1992 'October 3/10'"
+    },
+    "1990|vote|Morgan|1992-10-24": {
+     "alp": 40.5,
+     "lnp": 44,
+     "line": "1992 'October 17/24'"
+    },
+    "1990|vote|Morgan|1992-11-07": {
+     "alp": 44.5,
+     "lnp": 40.5,
+     "line": "1992 'Oct 31/Nov 7'"
+    },
+    "1990|vote|Morgan|1992-11-21": {
+     "alp": 45.5,
+     "lnp": 40.5,
+     "line": "1992 'November 14/21'"
+    },
+    "1990|vote|Morgan|1992-12-05": {
+     "alp": 45,
+     "lnp": 42,
+     "line": "1992 'Nov 28/Dec 5'"
+    },
+    "1990|vote|Morgan|1992-12-13": {
+     "alp": 45.5,
+     "lnp": 41,
+     "line": "1992 'December 12/13'"
+    },
+    "1990|vote|Morgan|1993-01-30": {
+     "alp": 43.5,
+     "lnp": 42,
+     "line": "1993 'January 23/30'"
+    },
+    "1990|vote|Morgan|1993-02-07": {
+     "alp": 42.5,
+     "lnp": 44,
+     "line": "1993 'February 6/7'"
+    },
+    "1990|vote|Morgan|1993-02-14": {
+     "alp": 40,
+     "lnp": 46,
+     "line": "1993 'February 13/14'"
+    },
+    "1990|vote|Morgan|1993-02-28": {
+     "alp": 45,
+     "lnp": 42,
+     "line": "1993 'February 27/28'"
+    },
+    "1990|vote|Morgan|1993-03-06": {
+     "alp": 42.5,
+     "lnp": 45.5,
+     "line": "1993 'March 5/6 (Telephone)'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215041721id_/http://www.roymorgan.com.au:80/polls/trend/vote74_75.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1974|vote|Morgan|1975-05-17": {
+     "alp": 40,
+     "lnp": 56,
+     "line": "1975 'May 10/17'"
+    },
+    "1974|vote|Morgan|1975-05-31": {
+     "alp": 40,
+     "lnp": 54,
+     "line": "1975 'May 24/31'"
+    },
+    "1974|vote|Morgan|1975-10-19": {
+     "alp": 43,
+     "lnp": 52,
+     "line": "1975 'October 18/19'"
+    },
+    "1974|vote|Morgan|1975-10-26": {
+     "alp": 44,
+     "lnp": 50,
+     "line": "1975 'October 25/26'"
+    },
+    "1974|vote|Morgan|1975-11-08": {
+     "alp": 47,
+     "lnp": 46,
+     "line": "1975 'November 8'"
+    },
+    "1974|vote|Morgan|1975-11-15": {
+     "alp": 44,
+     "lnp": 49,
+     "line": "1975 'November 15'"
+    },
+    "1974|vote|Morgan|1975-11-22": {
+     "alp": 42,
+     "lnp": 51,
+     "line": "1975 'November 22'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215041753id_/http://www.roymorgan.com.au:80/polls/trend/vote75_77.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1975|vote|Morgan|1977-03-03": {
+     "alp": 45,
+     "lnp": 49,
+     "line": "1977 'February 28/Mar 5'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215041918id_/http://www.roymorgan.com.au:80/polls/trend/vote93_96.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1993|vote|Morgan (second series)|1996-02-03": {
+     "alp": 38.5,
+     "lnp": 46,
+     "line": "1996 'February 2/3 *'"
+    },
+    "1993|vote|Morgan (second series)|1996-02-17": {
+     "alp": 40.5,
+     "lnp": 45,
+     "line": "1996 'February 16/17 *'"
+    },
+    "1993|vote|Morgan|1993-03-27": {
+     "alp": 48,
+     "lnp": 39.5,
+     "line": "1993 'March 20/27'"
+    },
+    "1993|vote|Morgan|1993-04-10": {
+     "alp": 47,
+     "lnp": 41,
+     "line": "1993 'April 3/10'"
+    },
+    "1993|vote|Morgan|1993-04-24": {
+     "alp": 48,
+     "lnp": 41,
+     "line": "1993 'April 17/24'"
+    },
+    "1993|vote|Morgan|1993-06-05": {
+     "alp": 44.5,
+     "lnp": 42.5,
+     "line": "1993 'May 29/June 5'"
+    },
+    "1993|vote|Morgan|1993-06-19": {
+     "alp": 46,
+     "lnp": 41,
+     "line": "1993 'June 12/19'"
+    },
+    "1993|vote|Morgan|1993-07-03": {
+     "alp": 44.5,
+     "lnp": 42.5,
+     "line": "1993 'June 26/July 3'"
+    },
+    "1993|vote|Morgan|1993-07-17": {
+     "alp": 42.5,
+     "lnp": 44.5,
+     "line": "1993 'July 10/17'"
+    },
+    "1993|vote|Morgan|1993-07-31": {
+     "alp": 41,
+     "lnp": 44.5,
+     "line": "1993 'July 24/31'"
+    },
+    "1993|vote|Morgan|1993-08-14": {
+     "alp": 40,
+     "lnp": 46,
+     "line": "1993 'August 7/14'"
+    },
+    "1993|vote|Morgan|1993-08-21": {
+     "alp": 36.5,
+     "lnp": 49,
+     "line": "1993 'August 21'"
+    },
+    "1993|vote|Morgan|1993-09-04": {
+     "alp": 34,
+     "lnp": 47,
+     "line": "1993 'Aug 28/Sept 4'"
+    },
+    "1993|vote|Morgan|1993-10-02": {
+     "alp": 36,
+     "lnp": 48,
+     "line": "1993 'Sept 25/Oct 2'"
+    },
+    "1993|vote|Morgan|1993-10-16": {
+     "alp": 36,
+     "lnp": 49,
+     "line": "1993 'October 9/16'"
+    },
+    "1993|vote|Morgan|1993-10-30": {
+     "alp": 37,
+     "lnp": 47,
+     "line": "1993 'October 23/30'"
+    },
+    "1993|vote|Morgan|1993-11-13": {
+     "alp": 37,
+     "lnp": 48.5,
+     "line": "1993 'November 6/13'"
+    },
+    "1993|vote|Morgan|1993-11-27": {
+     "alp": 38.5,
+     "lnp": 46,
+     "line": "1993 'November 20/27'"
+    },
+    "1993|vote|Morgan|1993-12-11": {
+     "alp": 38.5,
+     "lnp": 45,
+     "line": "1993 'December 4/11'"
+    },
+    "1993|vote|Morgan|1994-01-29": {
+     "alp": 42,
+     "lnp": 46,
+     "line": "1994 'January 22/29'"
+    },
+    "1993|vote|Morgan|1994-02-12": {
+     "alp": 41,
+     "lnp": 45.5,
+     "line": "1994 'February 5/12'"
+    },
+    "1993|vote|Morgan|1994-02-26": {
+     "alp": 39.5,
+     "lnp": 46,
+     "line": "1994 'February 19/26'"
+    },
+    "1993|vote|Morgan|1994-03-12": {
+     "alp": 39,
+     "lnp": 46.5,
+     "line": "1994 'March 5/12'"
+    },
+    "1993|vote|Morgan|1994-03-26": {
+     "alp": 41,
+     "lnp": 43.5,
+     "line": "1994 'March 19/26'"
+    },
+    "1993|vote|Morgan|1994-04-09": {
+     "alp": 40.5,
+     "lnp": 44.5,
+     "line": "1994 'April 2/9'"
+    },
+    "1993|vote|Morgan|1994-04-23": {
+     "alp": 42.5,
+     "lnp": 43,
+     "line": "1994 'April 16/23'"
+    },
+    "1993|vote|Morgan|1994-05-07": {
+     "alp": 43.5,
+     "lnp": 41.5,
+     "line": "1994 'April 30/May 7'"
+    },
+    "1993|vote|Morgan|1994-05-21": {
+     "alp": 44.5,
+     "lnp": 42,
+     "line": "1994 'May 14/21'"
+    },
+    "1993|vote|Morgan|1994-05-29": {
+     "alp": 43.5,
+     "lnp": 45,
+     "line": "1994 'May 28/29'"
+    },
+    "1993|vote|Morgan|1994-06-11": {
+     "alp": 41,
+     "lnp": 47,
+     "line": "1994 'June 4/11'"
+    },
+    "1993|vote|Morgan|1994-07-09": {
+     "alp": 41,
+     "lnp": 46.5,
+     "line": "1994 'July 2/9'"
+    },
+    "1993|vote|Morgan|1994-07-23": {
+     "alp": 39,
+     "lnp": 47.5,
+     "line": "1994 'July 16/23'"
+    },
+    "1993|vote|Morgan|1994-07-31": {
+     "alp": 40,
+     "lnp": 47.5,
+     "line": "1994 'July 30/31'"
+    },
+    "1993|vote|Morgan|1994-08-14": {
+     "alp": 41.5,
+     "lnp": 46.5,
+     "line": "1994 'August 13/14'"
+    },
+    "1993|vote|Morgan|1994-08-27": {
+     "alp": 43,
+     "lnp": 44,
+     "line": "1994 'August 20/27'"
+    },
+    "1993|vote|Morgan|1994-09-10": {
+     "alp": 42,
+     "lnp": 44.5,
+     "line": "1994 'September 3/10'"
+    },
+    "1993|vote|Morgan|1994-09-24": {
+     "alp": 45,
+     "lnp": 40.5,
+     "line": "1994 'September 17/24'"
+    },
+    "1993|vote|Morgan|1994-10-08": {
+     "alp": 45.5,
+     "lnp": 40.5,
+     "line": "1994 'October 1/8'"
+    },
+    "1993|vote|Morgan|1994-10-22": {
+     "alp": 44,
+     "lnp": 41,
+     "line": "1994 'October 15/22'"
+    },
+    "1993|vote|Morgan|1994-11-05": {
+     "alp": 43.5,
+     "lnp": 42,
+     "line": "1994 'October 29/Nov 5'"
+    },
+    "1993|vote|Morgan|1994-12-03": {
+     "alp": 45.5,
+     "lnp": 41,
+     "line": "1994 'Nov 26/Dec 3'"
+    },
+    "1993|vote|Morgan|1994-12-17": {
+     "alp": 43.5,
+     "lnp": 41.5,
+     "line": "1994 'Dec 10/17'"
+    },
+    "1993|vote|Morgan|1995-01-14": {
+     "alp": 42,
+     "lnp": 41.5,
+     "line": "1995 'Jan 7/14'"
+    },
+    "1993|vote|Morgan|1995-01-21": {
+     "alp": 44,
+     "lnp": 39.5,
+     "line": "1995 'Jan 21'"
+    },
+    "1993|vote|Morgan|1995-01-28": {
+     "alp": 44.5,
+     "lnp": 41,
+     "line": "1995 'Jan 28'"
+    },
+    "1993|vote|Morgan|1995-02-11": {
+     "alp": 37.5,
+     "lnp": 47.5,
+     "line": "1995 'Feb 4/11'"
+    },
+    "1993|vote|Morgan|1995-02-19": {
+     "alp": 37.5,
+     "lnp": 48,
+     "line": "1995 'Feb 18/19'"
+    },
+    "1993|vote|Morgan|1995-03-04": {
+     "alp": 37,
+     "lnp": 47.5,
+     "line": "1995 'Feb 25/March 4'"
+    },
+    "1993|vote|Morgan|1995-03-18": {
+     "alp": 39,
+     "lnp": 46,
+     "line": "1995 'March 11/18'"
+    },
+    "1993|vote|Morgan|1995-04-01": {
+     "alp": 39,
+     "lnp": 45.5,
+     "line": "1995 'March 25/April 1'"
+    },
+    "1993|vote|Morgan|1995-04-15": {
+     "alp": 39.5,
+     "lnp": 46.5,
+     "line": "1995 'April 8/15'"
+    },
+    "1993|vote|Morgan|1995-05-06": {
+     "alp": 40,
+     "lnp": 46.5,
+     "line": "1995 'May 6'"
+    },
+    "1993|vote|Morgan|1995-05-13": {
+     "alp": 38.5,
+     "lnp": 44.5,
+     "line": "1995 'May 13'"
+    },
+    "1993|vote|Morgan|1995-05-27": {
+     "alp": 41,
+     "lnp": 44,
+     "line": "1995 'May 20/27'"
+    },
+    "1993|vote|Morgan|1995-06-10": {
+     "alp": 39,
+     "lnp": 46,
+     "line": "1995 'June 3/10'"
+    },
+    "1993|vote|Morgan|1995-06-24": {
+     "alp": 39.5,
+     "lnp": 46,
+     "line": "1995 'June 17/24'"
+    },
+    "1993|vote|Morgan|1995-07-08": {
+     "alp": 38.5,
+     "lnp": 44,
+     "line": "1995 'July 1/8'"
+    },
+    "1993|vote|Morgan|1995-07-22": {
+     "alp": 40.5,
+     "lnp": 45,
+     "line": "1995 'July 15/22'"
+    },
+    "1993|vote|Morgan|1995-08-05": {
+     "alp": 39,
+     "lnp": 45,
+     "line": "1995 'July 29/August 5'"
+    },
+    "1993|vote|Morgan|1995-08-19": {
+     "alp": 40,
+     "lnp": 45.5,
+     "line": "1995 'August 12/19'"
+    },
+    "1993|vote|Morgan|1995-09-02": {
+     "alp": 38,
+     "lnp": 47,
+     "line": "1995 'August 26/September 2'"
+    },
+    "1993|vote|Morgan|1995-09-30": {
+     "alp": 40,
+     "lnp": 44.5,
+     "line": "1995 'September 23/30'"
+    },
+    "1993|vote|Morgan|1995-10-14": {
+     "alp": 36.5,
+     "lnp": 46.5,
+     "line": "1995 'October 7/14'"
+    },
+    "1993|vote|Morgan|1995-10-28": {
+     "alp": 40,
+     "lnp": 44,
+     "line": "1995 'October 21/28'"
+    },
+    "1993|vote|Morgan|1995-11-11": {
+     "alp": 37,
+     "lnp": 46,
+     "line": "1995 'November 4/11'"
+    },
+    "1993|vote|Morgan|1995-11-19": {
+     "alp": 38.5,
+     "lnp": 47.5,
+     "line": "1995 'November 18/19'"
+    },
+    "1993|vote|Morgan|1995-12-02": {
+     "alp": 39,
+     "lnp": 46,
+     "line": "1995 'November 25/December 2'"
+    },
+    "1993|vote|Morgan|1995-12-16": {
+     "alp": 38.5,
+     "lnp": 46,
+     "line": "1995 'December 9/16'"
+    },
+    "1993|vote|Morgan|1996-01-06": {
+     "alp": 39.5,
+     "lnp": 43.5,
+     "line": "1996 'December 30/January 6'"
+    },
+    "1993|vote|Morgan|1996-01-20": {
+     "alp": 38,
+     "lnp": 46.5,
+     "line": "1996 'January 13/20'"
+    },
+    "1993|vote|Morgan|1996-01-28": {
+     "alp": 39.5,
+     "lnp": 46.5,
+     "line": "1996 'January 27/28'"
+    },
+    "1993|vote|Morgan|1996-02-10": {
+     "alp": 41.5,
+     "lnp": 45,
+     "line": "1996 'February 9/10 *'"
+    },
+    "1993|vote|Morgan|1996-02-25": {
+     "alp": 40,
+     "lnp": 42,
+     "line": "1996 'February 24/25 *'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215042616id_/http://www.roymorgan.com.au:80/polls/trend/vote77_80.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1977|vote|Morgan|1979-03-31": {
+     "alp": 48,
+     "lnp": 42,
+     "line": "1979 'March 24/31'"
+    },
+    "1977|vote|Morgan|1980-09-21": {
+     "alp": 47,
+     "lnp": 44,
+     "line": "1980 'September 20/21'"
+    },
+    "1977|vote|Morgan|1980-09-28": {
+     "alp": 50,
+     "lnp": 43,
+     "line": "1980 'September 27/28'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20010215043444id_/http://www.roymorgan.com.au:80/polls/trend/vote87_90.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1987|vote|Morgan|1987-07-25": {
+     "alp": 46,
+     "lnp": 44,
+     "line": "1987 'July 18/25'"
+    },
+    "1987|vote|Morgan|1987-08-08": {
+     "alp": 49,
+     "lnp": 42,
+     "line": "1987 'August 1/8'"
+    },
+    "1987|vote|Morgan|1987-08-22": {
+     "alp": 46,
+     "lnp": 44,
+     "line": "1987 'August 15/22'"
+    },
+    "1987|vote|Morgan|1987-09-05": {
+     "alp": 45,
+     "lnp": 45,
+     "line": "1987 'August 29/Sep 5'"
+    },
+    "1987|vote|Morgan|1987-09-19": {
+     "alp": 45,
+     "lnp": 45,
+     "line": "1987 'September 12/19'"
+    },
+    "1987|vote|Morgan|1987-10-03": {
+     "alp": 47,
+     "lnp": 43,
+     "line": "1987 'September 26/Oct 3'"
+    },
+    "1987|vote|Morgan|1987-10-17": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1987 'October 10/17'"
+    },
+    "1987|vote|Morgan|1987-10-31": {
+     "alp": 46,
+     "lnp": 44,
+     "line": "1987 'October 24/31'"
+    },
+    "1987|vote|Morgan|1987-11-14": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1987 'November 7/14'"
+    },
+    "1987|vote|Morgan|1987-11-28": {
+     "alp": 46,
+     "lnp": 44,
+     "line": "1987 'November 21/28'"
+    },
+    "1987|vote|Morgan|1987-12-12": {
+     "alp": 48,
+     "lnp": 42,
+     "line": "1987 'December 5/12'"
+    },
+    "1987|vote|Morgan|1988-01-16": {
+     "alp": 47,
+     "lnp": 42,
+     "line": "1988 'January 9/16'"
+    },
+    "1987|vote|Morgan|1988-01-30": {
+     "alp": 44,
+     "lnp": 45,
+     "line": "1988 'January 23/30'"
+    },
+    "1987|vote|Morgan|1988-02-13": {
+     "alp": 45,
+     "lnp": 46,
+     "line": "1988 'February 6/13'"
+    },
+    "1987|vote|Morgan|1988-02-27": {
+     "alp": 41,
+     "lnp": 48,
+     "line": "1988 'February 20/27'"
+    },
+    "1987|vote|Morgan|1988-03-12": {
+     "alp": 43,
+     "lnp": 45,
+     "line": "1988 'March 5/12'"
+    },
+    "1987|vote|Morgan|1988-03-26": {
+     "alp": 41,
+     "lnp": 48,
+     "line": "1988 'March 19/26'"
+    },
+    "1987|vote|Morgan|1988-04-23": {
+     "alp": 41,
+     "lnp": 47,
+     "line": "1988 'April 16/23'"
+    },
+    "1987|vote|Morgan|1988-05-07": {
+     "alp": 43,
+     "lnp": 46,
+     "line": "1988 'April 30/May 7'"
+    },
+    "1987|vote|Morgan|1988-06-04": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1988 'May 28/June 4'"
+    },
+    "1987|vote|Morgan|1988-06-18": {
+     "alp": 43,
+     "lnp": 46,
+     "line": "1988 'June 11/18'"
+    },
+    "1987|vote|Morgan|1988-07-02": {
+     "alp": 46,
+     "lnp": 43,
+     "line": "1988 'June 25/July 2'"
+    },
+    "1987|vote|Morgan|1988-07-16": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1988 'July 9/16'"
+    },
+    "1987|vote|Morgan|1988-07-30": {
+     "alp": 44.5,
+     "lnp": 44.5,
+     "line": "1988 'July 23/30'"
+    },
+    "1987|vote|Morgan|1988-08-13": {
+     "alp": 47,
+     "lnp": 42,
+     "line": "1988 'August 6/13'"
+    },
+    "1987|vote|Morgan|1988-08-27": {
+     "alp": 48,
+     "lnp": 42.5,
+     "line": "1988 'August 20/27'"
+    },
+    "1987|vote|Morgan|1988-09-10": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1988 'September 3/10'"
+    },
+    "1987|vote|Morgan|1988-10-08": {
+     "alp": 45.5,
+     "lnp": 46.5,
+     "line": "1988 'October 1/8'"
+    },
+    "1987|vote|Morgan|1988-10-22": {
+     "alp": 45,
+     "lnp": 47,
+     "line": "1988 'October 15/22'"
+    },
+    "1987|vote|Morgan|1988-11-05": {
+     "alp": 44,
+     "lnp": 46,
+     "line": "1988 'October 29/Nov 5'"
+    },
+    "1987|vote|Morgan|1988-12-17": {
+     "alp": 45,
+     "lnp": 45,
+     "line": "1988 'December 10/17'"
+    },
+    "1987|vote|Morgan|1989-01-14": {
+     "alp": 45,
+     "lnp": 45,
+     "line": "1989 'January 7/14'"
+    },
+    "1987|vote|Morgan|1989-02-11": {
+     "alp": 45,
+     "lnp": 44,
+     "line": "1989 'February 4/11'"
+    },
+    "1987|vote|Morgan|1989-03-11": {
+     "alp": 42,
+     "lnp": 45,
+     "line": "1989 'March 4/11'"
+    },
+    "1987|vote|Morgan|1989-03-25": {
+     "alp": 42,
+     "lnp": 46,
+     "line": "1989 'March 18/25'"
+    },
+    "1987|vote|Morgan|1989-04-08": {
+     "alp": 42.5,
+     "lnp": 44.5,
+     "line": "1989 'April 1/8'"
+    },
+    "1987|vote|Morgan|1989-04-22": {
+     "alp": 43,
+     "lnp": 44,
+     "line": "1989 'April 15/22'"
+    },
+    "1987|vote|Morgan|1989-05-06": {
+     "alp": 42,
+     "lnp": 45,
+     "line": "1989 'April 29/May 6'"
+    },
+    "1987|vote|Morgan|1989-05-14": {
+     "alp": 44,
+     "lnp": 44,
+     "line": "1989 'May 13/14'"
+    },
+    "1987|vote|Morgan|1989-05-21": {
+     "alp": 43,
+     "lnp": 42,
+     "line": "1989 'May 20/21'"
+    },
+    "1987|vote|Morgan|1989-06-03": {
+     "alp": 40,
+     "lnp": 43,
+     "line": "1989 'May 27/June 3'"
+    },
+    "1987|vote|Morgan|1989-07-01": {
+     "alp": 41.5,
+     "lnp": 43.5,
+     "line": "1989 'June 24/July 1'"
+    },
+    "1987|vote|Morgan|1989-07-15": {
+     "alp": 41,
+     "lnp": 43.5,
+     "line": "1989 'July 8/15'"
+    },
+    "1987|vote|Morgan|1989-07-29": {
+     "alp": 44,
+     "lnp": 43,
+     "line": "1989 'July 22/29'"
+    },
+    "1987|vote|Morgan|1989-08-27": {
+     "alp": 44.5,
+     "lnp": 44.5,
+     "line": "1989 'August 20/27'"
+    },
+    "1987|vote|Morgan|1989-10-07": {
+     "alp": 41.5,
+     "lnp": 43,
+     "line": "1989 'September 30/Oct 7'"
+    },
+    "1987|vote|Morgan|1989-11-18": {
+     "alp": 43,
+     "lnp": 45,
+     "line": "1989 'November 11/18'"
+    },
+    "1987|vote|Morgan|1990-01-13": {
+     "alp": 44,
+     "lnp": 43,
+     "line": "1990 'January 6/13'"
+    },
+    "1987|vote|Morgan|1990-02-10": {
+     "alp": 44,
+     "lnp": 41,
+     "line": "1990 'February 3/10'"
+    },
+    "1987|vote|Morgan|1990-02-18": {
+     "alp": 44,
+     "lnp": 40,
+     "line": "1990 'February 17/18'"
+    },
+    "1987|vote|Morgan|1990-03-20": {
+     "alp": 39.5,
+     "lnp": 40.5,
+     "line": "1990 'March 20'"
+    },
+    "1987|vote|Morgan|1990-03-22": {
+     "alp": 39.5,
+     "lnp": 42,
+     "line": "1990 'March 21/22'"
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20020308154257id_/http://www.roymorgan.com.au:80/polls/trend/vote84_87.html",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
+   "polls": {
+    "1984|vote|Morgan|1986-01-18": {
+     "alp": 50,
+     "lnp": 43,
+     "line": "1986 'January 11/18'"
+    },
+    "1984|vote|Morgan|1986-02-15": {
+     "alp": 48,
+     "lnp": 46,
+     "line": "1986 'February 8/15'"
+    },
+    "1984|vote|Morgan|1986-03-15": {
+     "alp": 49,
+     "lnp": 43,
+     "line": "1986 'March 8/15'"
+    },
+    "1984|vote|Morgan|1986-04-12": {
+     "alp": 49,
+     "lnp": 42,
+     "line": "1986 'April 5/12'"
+    },
+    "1984|vote|Morgan|1986-04-26": {
+     "alp": 45,
+     "lnp": 46,
+     "line": "1986 'April 19/26'"
+    },
+    "1984|vote|Morgan|1986-05-10": {
+     "alp": 48,
+     "lnp": 42,
+     "line": "1986 'May 3/10'"
+    },
+    "1984|vote|Morgan|1986-06-07": {
+     "alp": 48,
+     "lnp": 43,
+     "line": "1986 'May 31/June 7'"
+    },
+    "1984|vote|Morgan|1986-06-21": {
+     "alp": 46,
+     "lnp": 46,
+     "line": "1986 'June 14/21'"
+    },
+    "1984|vote|Morgan|1986-07-05": {
+     "alp": 48,
+     "lnp": 43,
+     "line": "1986 'June 28/July 5'"
+    },
+    "1984|vote|Morgan|1986-07-19": {
+     "alp": 44,
+     "lnp": 47,
+     "line": "1986 'July 12/19'"
+    },
+    "1984|vote|Morgan|1986-08-16": {
+     "alp": 40,
+     "lnp": 50,
+     "line": "1986 'August 9/16'"
+    },
+    "1984|vote|Morgan|1986-08-24": {
+     "alp": 43,
+     "lnp": 46,
+     "line": "1986 'August 23/24'"
+    },
+    "1984|vote|Morgan|1986-09-20": {
+     "alp": 42,
+     "lnp": 48,
+     "line": "1986 'September 13/20'"
+    },
+    "1984|vote|Morgan|1986-10-18": {
+     "alp": 43,
+     "lnp": 47,
+     "line": "1986 'October 11/18'"
+    },
+    "1984|vote|Morgan|1986-11-15": {
+     "alp": 44,
+     "lnp": 45,
+     "line": "1986 'November 8/15'"
+    },
+    "1984|vote|Morgan|1986-11-29": {
+     "alp": 42,
+     "lnp": 48,
+     "line": "1986 'November 22/29'"
+    },
+    "1984|vote|Morgan|1986-12-13": {
+     "alp": 45,
+     "lnp": 46,
+     "line": "1986 'December 6/13'"
+    },
+    "1984|vote|Morgan|1987-01-17": {
+     "alp": 44,
+     "lnp": 47,
+     "line": "1987 'January 10/17'"
+    },
+    "1984|vote|Morgan|1987-01-31": {
+     "alp": 46,
+     "lnp": 46,
+     "line": "1987 'January 24/31'"
+    },
+    "1984|vote|Morgan|1987-02-08": {
+     "alp": 41,
+     "lnp": 49,
+     "line": "1987 'February 7/8'"
+    },
+    "1984|vote|Morgan|1987-02-15": {
+     "alp": 44,
+     "lnp": 46,
+     "line": "1987 'February 14/15'"
+    },
+    "1984|vote|Morgan|1987-02-22": {
+     "alp": 47,
+     "lnp": 45,
+     "line": "1987 'February 21/22'"
+    },
+    "1984|vote|Morgan|1987-03-01": {
+     "alp": 47,
+     "lnp": 44,
+     "line": "1987 'February 28/Mar 1'"
+    },
+    "1984|vote|Morgan|1987-03-14": {
+     "alp": 45.5,
+     "lnp": 45.5,
+     "line": "1987 'March 7/14'"
+    },
+    "1984|vote|Morgan|1987-03-22": {
+     "alp": 45,
+     "lnp": 46,
+     "line": "1987 'March 21/22'"
+    },
+    "1984|vote|Morgan|1987-04-04": {
+     "alp": 43,
+     "lnp": 48,
+     "line": "1987 'March 28/April 4'"
+    },
+    "1984|vote|Morgan|1987-04-18": {
+     "alp": 47,
+     "lnp": 46,
+     "line": "1987 'April 11/18'"
+    },
+    "1984|vote|Morgan|1987-05-16": {
+     "alp": 49,
+     "lnp": 44,
+     "line": "1987 'May 9/16'"
+    },
+    "1984|vote|Morgan|1987-05-31": {
+     "alp": 47,
+     "lnp": 45,
+     "line": "1987 'May 30/31'"
+    },
+    "1984|vote|Morgan|1987-06-07": {
+     "alp": 49,
+     "lnp": 44,
+     "line": "1987 'June 6/7'"
+    },
+    "1984|vote|Morgan|1987-06-14": {
+     "alp": 48,
+     "lnp": 44,
+     "line": "1987 'June 13/14'"
+    },
+    "1984|vote|Morgan|1987-06-21": {
+     "alp": 49,
+     "lnp": 43,
+     "line": "1987 'June 20/21'"
+    },
+    "1984|vote|Morgan|1987-06-28": {
+     "alp": 48.5,
+     "lnp": 43.5,
+     "line": "1987 'June 27/28'"
+    },
+    "1984|vote|Morgan|1987-07-05": {
+     "alp": 48,
+     "lnp": 44,
+     "line": "1987 'July 4/5'"
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/119767570/",
+   "publisher": "SMH",
+   "date": "1994-05-02",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1993|leader|Saulwick|1994-04-27": {
+     "pmNet": -6,
+     "oppNet": -21
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120314305/",
+   "publisher": "SMH",
+   "date": "1992-10-07",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1992-10-02": {
+     "pmNet": -10,
+     "oppNet": 0
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120369948/",
+   "publisher": "SMH",
+   "date": "1996-03-01",
+   "page": 28,
+   "read": "The table 'Coalition increases lead', read from the page's scan 25 December 2026",
+   "polls": {
+    "1993|leader|AGB McNair|1996-02-16": {
+     "pmPpm": 44,
+     "oppPpm": 46
+    },
+    "1993|leader|AGB McNair|1996-02-23": {
+     "pmPpm": 44,
+     "oppPpm": 45
+    },
+    "1993|leader|AGB McNair|1996-02-27": {
+     "pmPpm": 45,
+     "oppPpm": 44
+    },
+    "1993|vote|AGB McNair|1996-02-16": {
+     "alp": 39,
+     "lnp": 47,
+     "grn": 3
+    },
+    "1993|vote|AGB McNair|1996-02-23": {
+     "alp": 39,
+     "lnp": 47,
+     "grn": 3
+    },
+    "1993|vote|AGB McNair|1996-02-27": {
+     "alp": 41,
+     "lnp": 46,
+     "grn": 4
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120476498/",
+   "publisher": "The Age",
+   "date": "1990-08-25",
+   "page": 16,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1990|vote|Saulwick|1990-08-22": {
+     "alp": 35,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120477204/",
+   "publisher": "The Age",
+   "date": "1990-11-03",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1990-10-30": {
+     "pmNet": -19,
+     "oppNet": 21
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120486403/",
+   "publisher": "The Age",
+   "date": "1988-04-06",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1988-03-30": {
+     "pmNet": 12,
+     "oppNet": -9
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120486472/",
+   "publisher": "The Age",
+   "date": "1992-12-08",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1992-12-08": {
+     "pmNet": -10,
+     "oppNet": -20
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120493216/",
+   "publisher": "The Age",
+   "date": "1986-12-08",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1986-11-30": {
+     "pmNet": 12,
+     "oppNet": -23
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120507187/",
+   "publisher": "The Age",
+   "date": "1989-11-04",
+   "page": 16,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1989-11-01": {
+     "pmNet": 6,
+     "oppNet": -23
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120510635/",
+   "publisher": "The Age",
+   "date": "1991-05-09",
+   "page": 16,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1991-05-02": {
+     "pmNet": -5,
+     "oppNet": 10
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120518042/",
+   "publisher": "The Age",
+   "date": "1987-12-04",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1987-12-01": {
+     "pmNet": 23,
+     "oppNet": -12
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120531353/",
+   "publisher": "The Age",
+   "date": "1987-04-06",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1986-03-30": {
+     "pmNet": 33,
+     "oppNet": -31
+    },
+    "1984|leader|Saulwick|1987-03-29": {
+     "pmNet": 11,
+     "oppNet": -31
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120564217/",
+   "publisher": "The Age",
+   "date": "1986-05-06",
+   "page": 19,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1986-04-27": {
+     "pmNet": 38,
+     "oppNet": -29
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120569546/",
+   "publisher": "SMH",
+   "date": "1987-09-05",
+   "page": 4,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1987|vote|Saulwick|1987-09-02": {
+     "alp": 42,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120572085/",
+   "publisher": "The Age",
+   "date": "1988-10-08",
+   "page": 16,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1988-10-08": {
+     "pmNet": 35,
+     "oppNet": -23
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120596173/",
+   "publisher": "SMH",
+   "date": "1987-10-02",
+   "page": 4,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1987|leader|Saulwick|1987-09-30": {
+     "pmNet": 27,
+     "oppNet": -3
+    },
+    "1987|vote|Saulwick|1987-09-30": {
+     "alp": 42,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120621945/",
+   "publisher": "The Age",
+   "date": "1993-11-01",
+   "page": 4,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1993|leader|Saulwick|1993-11-01": {
+     "pmNet": -27,
+     "oppNet": -21
+    },
+    "1993|vote|Saulwick|1993-10-27": {
+     "alp": 35,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120641114/",
+   "publisher": "The Age",
+   "date": "1987-07-07",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1987-07-01": {
+     "pmNet": 27,
+     "oppNet": -9
+    },
+    "1984|leader|Saulwick|1987-07-06": {
+     "pmNet": 31,
+     "oppNet": -2
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120643655/",
+   "publisher": "The Age",
+   "date": "1987-07-09",
+   "page": 23,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1987-07-08": {
+     "pmNet": 28,
+     "oppNet": -2
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120670913/",
+   "publisher": "The Age",
+   "date": "1992-09-08",
+   "page": 6,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1992-09-08": {
+     "pmNet": -22,
+     "oppNet": -1
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120689905/",
+   "publisher": "The Age",
+   "date": "1987-06-25",
+   "page": 17,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1987-06-17": {
+     "pmNet": 31,
+     "oppNet": -12
+    },
+    "1984|leader|Saulwick|1987-06-24": {
+     "pmNet": 27,
+     "oppNet": -24
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120693884/",
+   "publisher": "The Age",
+   "date": "1986-09-08",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1986-08-31": {
+     "pmNet": 7
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120704148/",
+   "publisher": "SMH",
+   "date": "1990-05-04",
+   "page": 4,
+   "read": "Read by eye for .build/imports/bootstrap-saulwick-leaders-1988-94.mjs",
+   "polls": {
+    "1990|vote|Saulwick|1990-05-02": {
+     "alp": 39,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120705443/",
+   "publisher": "SMH",
+   "date": "1990-05-05",
+   "page": 7,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1990-05-02": {
+     "pmNet": 12,
+     "oppNet": 17
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120711184/",
+   "publisher": "The Age",
+   "date": "1990-12-10",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1990-12-04": {
+     "pmNet": -4,
+     "oppNet": 15
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120730630/",
+   "publisher": "The Age",
+   "date": "1987-03-09",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1987-02-28": {
+     "pmNet": 8,
+     "oppNet": -34
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120744204/",
+   "publisher": "The Age",
+   "date": "1993-12-06",
+   "page": 6,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1993|leader|Saulwick|1993-12-06": {
+     "pmNet": -32,
+     "oppNet": -23
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/120942554/",
+   "publisher": "SMH",
+   "date": "1989-09-06",
+   "page": 10,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Morgan Gallup|1989-08-28": {
+     "pmNet": 16,
+     "oppNet": -18
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121105881/",
+   "publisher": "The Age",
+   "date": "1981-05-19",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1980|leader|Saulwick|1981-05-03": {
+     "pmNet": -15,
+     "oppNet": 5
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121128114/",
+   "publisher": "The Sun-Herald",
+   "date": "1985-05-19",
+   "page": 13,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-05-12": {
+     "alp": 45,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121133350/",
+   "publisher": "The Age",
+   "date": "1981-12-11",
+   "page": 15,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1980|leader|Saulwick|1981-11-22": {
+     "pmNet": -9,
+     "oppNet": 2
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121141153/",
+   "publisher": "The Sun-Herald",
+   "date": "1985-07-21",
+   "page": 2,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-07-14": {
+     "alp": 42,
+     "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121143480/",
+   "publisher": "The Age",
+   "date": "1975-11-03",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1975-11-02": {
+     "pmNet": -1,
+     "oppNet": -12
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121151762/",
+   "publisher": "SMH",
+   "date": "1987-07-06",
+   "page": 13,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1984|vote|McNair Anderson|1987-07-01": {
+     "alp": 47,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121170537/",
+   "publisher": "SMH",
+   "date": "1979-10-03",
+   "page": 10,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1979-09-16": {
+     "pmNet": -16,
+     "oppNet": 18
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121212847/",
+   "publisher": "SMH",
+   "date": "1987-06-19",
+   "page": 7,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Morgan Gallup|1987-06-19": {
+     "pmNet": 22,
+     "oppNet": -14
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121223165/",
+   "publisher": "The Sun-Herald",
+   "date": "1977-11-20",
+   "page": 7,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1975|leader|McNair Anderson|1977-08-14": {
+     "pmNet": -6,
+     "oppNet": -5
+    },
+    "1975|leader|McNair Anderson|1977-11-13": {
+     "pmNet": -10,
+     "oppNet": -11
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121247900/",
+   "publisher": "The Age",
+   "date": "1981-09-10",
+   "page": 17,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1980|leader|Saulwick|1981-08-23": {
+     "pmNet": -23,
+     "oppNet": 4
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121256184/",
+   "publisher": "The Sun-Herald",
+   "date": "1977-04-17",
+   "page": 55,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1975|leader|McNair Anderson|1977-04-03": {
+     "pmNet": -10,
+     "oppNet": -18
+    },
+    "1975|vote|McNair Anderson|1977-04-03": {
+     "alp": 44,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121294292/",
+   "publisher": "The Age",
+   "date": "1974-07-22",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1974-07-07": {
+     "pmNet": 26,
+     "oppNet": -14
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121303706/",
+   "publisher": "SMH",
+   "date": "1979-04-21",
+   "page": 2,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|McNair Anderson|1979-04-15": {
+     "pmNet": -10,
+     "oppNet": 24
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121330088/",
+   "publisher": "The Sun-Herald",
+   "date": "1977-08-21",
+   "page": 37,
+   "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('How the parties fared', one column a month)",
+   "polls": {
+    "1975|vote|McNair Anderson|1976-04-15": {
+     "alp": 41,
+     "lnp": 53
+    },
+    "1975|vote|McNair Anderson|1976-06-15": {
+     "alp": 43,
+     "lnp": 53
+    },
+    "1975|vote|McNair Anderson|1976-08-15": {
+     "alp": 44,
+     "lnp": 50
+    },
+    "1975|vote|McNair Anderson|1976-10-15": {
+     "alp": 44,
+     "lnp": 49
+    },
+    "1975|vote|McNair Anderson|1976-12-12": {
+     "alp": 45,
+     "lnp": 49
+    },
+    "1975|vote|McNair Anderson|1977-02-13": {
+     "alp": 46,
+     "lnp": 47
+    },
+    "1975|vote|McNair Anderson|1977-05-15": {
+     "alp": 43,
+     "lnp": 47
+    },
+    "1975|vote|McNair Anderson|1977-08-14": {
+     "alp": 44,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121385156/",
+   "publisher": "SMH",
+   "date": "1977-06-25",
+   "page": 4,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1975|leader|McNair Anderson|1977-06-12": {
+     "pmNet": -5,
+     "oppNet": -2
+    },
+    "1975|vote|McNair Anderson|1977-06-12": {
+     "alp": 42,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121397659/",
+   "publisher": "SMH",
+   "date": "1987-06-06",
+   "page": 6,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1987-05-31": {
+     "pmNet": 27,
+     "oppNet": -16
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121436977/",
+   "publisher": "The Age",
+   "date": "1974-12-16",
+   "page": 4,
+   "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('Voting intentions 1', one column a month)",
+   "polls": {
+    "1974|vote|Saulwick|1974-08-15": {
+     "alp": 41.9,
+     "lnp": 48.9
+    },
+    "1974|vote|Saulwick|1974-09-15": {
+     "alp": 41.4,
+     "lnp": 52.3
+    },
+    "1974|vote|Saulwick|1974-10-06": {
+     "alp": 40.3,
+     "lnp": 51.6
+    },
+    "1974|vote|Saulwick|1974-12-08": {
+     "alp": 41.3,
+     "lnp": 50.8
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/121954190/",
+   "publisher": "The Age",
+   "date": "1979-05-12",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1979-04-22": {
+     "pmNet": -11,
+     "oppNet": 14
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122018787/",
+   "publisher": "The Age",
+   "date": "1980-04-29",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1980-04-13": {
+     "pmNet": -8,
+     "oppNet": -1
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122125725/",
+   "publisher": "The Age",
+   "date": "1974-09-30",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1974-09-08": {
+     "pmNet": 5,
+     "oppNet": -15
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122129713/",
+   "publisher": "The Age",
+   "date": "1983-03-05",
+   "page": 14,
+   "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('What the polls show')",
+   "polls": {
+    "1980|vote|ANOP|1983-02-13": {
+     "alp": 51.5,
+     "lnp": 42,
+     "dem": 4.5
+    },
+    "1980|vote|McNair Anderson|1983-02-27": {
+     "alp": 52,
+     "lnp": 41,
+     "dem": 7
+    },
+    "1980|vote|Spectrum|1983-02-23": {
+     "alp": 52,
+     "lnp": 39,
+     "dem": 3
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122134222/",
+   "publisher": "The Age",
+   "date": "1982-05-17",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1980|leader|Saulwick|1982-05-02": {
+     "pmNet": -5,
+     "oppNet": 10
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122165166/",
+   "publisher": "The Age",
+   "date": "1987-11-07",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1987-11-05": {
+     "pmNet": 21,
+     "oppNet": -16
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122189031/",
+   "publisher": "The Age",
+   "date": "1985-10-08",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1985-06-30": {
+     "pmNet": 20,
+     "oppNet": 0
+    },
+    "1984|leader|Saulwick|1985-08-31": {
+     "pmNet": 29,
+     "oppNet": -3
+    },
+    "1984|leader|Saulwick|1985-09-29": {
+     "pmNet": 32,
+     "oppNet": 21
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122200758/",
+   "publisher": "The Age",
+   "date": "1982-09-13",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1980|leader|Saulwick|1982-08-29": {
+     "pmNet": -7,
+     "oppNet": 9
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122206836/",
+   "publisher": "The Age",
+   "date": "1984-08-13",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1983|leader|Saulwick|1984-07-29": {
+     "pmNet": 53,
+     "oppNet": -8
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122215077/",
+   "publisher": "The Age",
+   "date": "1984-12-01",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1983|leader|Saulwick|1984-11-18": {
+     "pmNet": 55,
+     "oppNet": -15
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122217784/",
+   "publisher": "The Age",
+   "date": "1984-11-03",
+   "page": 13,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1983|leader|Saulwick|1984-09-15": {
+     "pmNet": 57,
+     "oppNet": -32
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122370924/",
+   "publisher": "The Age",
+   "date": "1975-12-03",
+   "page": 1,
+   "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026",
+   "polls": {
+    "1974|vote|Saulwick|1975-06-21": {
+     "alp": 40.5,
+     "lnp": 54.1
+    },
+    "1974|vote|Saulwick|1975-08-24": {
+     "alp": 36.3,
+     "lnp": 56.8
+    },
+    "1974|vote|Saulwick|1975-11-30": {
+     "alp": 44,
+     "lnp": 52.3
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122609904/",
+   "publisher": "SMH",
+   "date": "1980-05-22",
+   "page": 9,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1977|vote|McNair Anderson|1980-05-11": {
+     "alp": 47,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122668255/",
+   "publisher": "SMH",
+   "date": "1984-11-13",
+   "page": 6,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1983|leader|Saulwick|1984-11-04": {
+     "pmNet": 52,
+     "oppNet": -33
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122668623/",
+   "publisher": "The Sun-Herald",
+   "date": "1983-08-21",
+   "page": 3,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md",
+   "polls": {
+    "1983|vote|McNair Anderson|1983-08-14": {
+     "alp": 51,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122716764/",
+   "publisher": "SMH",
+   "date": "1984-11-23",
+   "page": 6,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1983|vote|Saulwick|1984-11-11": {
+     "alp": 55,
+     "lnp": 36
+    },
+    "1983|vote|Saulwick|1984-11-18": {
+     "alp": 55,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122729642/",
+   "publisher": "The Sun-Herald",
+   "date": "1976-12-26",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1975|leader|McNair Anderson|1976-04-15": {
+     "pmNet": 22,
+     "oppNet": -8
+    },
+    "1975|leader|McNair Anderson|1976-08-15": {
+     "pmNet": 6,
+     "oppNet": -6
+    },
+    "1975|leader|McNair Anderson|1976-12-12": {
+     "pmNet": 0,
+     "oppNet": 0
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122822178/",
+   "publisher": "SMH",
+   "date": "1988-03-14",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1988-02-02": {
+     "pmNet": 28,
+     "oppNet": -14
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122839118/",
+   "publisher": "The Age",
+   "date": "1994-07-04",
+   "page": 2,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1993|leader|Saulwick|1994-06-29": {
+     "pmNet": -19,
+     "oppNet": 31
+    },
+    "1993|vote|Saulwick|1994-06-29": {
+     "alp": 32,
+     "lnp": 55
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122861613/",
+   "publisher": "The Age",
+   "date": "1994-03-07",
+   "page": 2,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1993|leader|Saulwick|1994-03-07": {
+     "pmNet": -21,
+     "oppNet": -36
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122927176/",
+   "publisher": "The Age",
+   "date": "1994-02-07",
+   "page": 6,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1993|leader|Saulwick|1994-02-07": {
+     "pmNet": -14,
+     "oppNet": -33
+    },
+    "1993|vote|Saulwick|1994-02-02": {
+     "alp": 36,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122941038/",
+   "publisher": "The Age",
+   "date": "1994-08-01",
+   "page": 2,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1993|leader|Saulwick|1994-07-27": {
+     "pmNet": -2,
+     "oppNet": 31
+    },
+    "1993|vote|Saulwick|1994-07-27": {
+     "alp": 35,
+     "lnp": 50
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/122956704/",
+   "publisher": "The Age",
+   "date": "1994-09-02",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1993|leader|Saulwick|1994-09-02": {
+     "pmNet": 0,
+     "oppNet": -25
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123071580/",
+   "publisher": "The Age",
+   "date": "1994-06-06",
+   "page": 7,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json",
+   "polls": {
+    "1993|leader|Saulwick|1994-06-01": {
+     "pmNet": -4,
+     "oppNet": 22
+    },
+    "1993|vote|Saulwick|1994-06-01": {
+     "alp": 38,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123078645/",
+   "publisher": "The Age",
+   "date": "1978-04-15",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1978-03-19": {
+     "pmNet": -5,
+     "oppNet": 5
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123082292/",
+   "publisher": "The Age",
+   "date": "1978-12-04",
+   "page": 6,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1978-11-19": {
+     "pmNet": -10,
+     "oppNet": 18
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123461551/",
+   "publisher": "The Sun-Herald",
+   "date": "1985-08-18",
+   "page": 2,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-08-11": {
+     "alp": 45,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123603935/",
+   "publisher": "SMH",
+   "date": "1989-11-03",
+   "page": 1,
+   "read": "Its table is in data/newspapers-group-tables.json",
+   "polls": {
+    "1987|vote|Saulwick|1989-11-01": {
+     "alp": 36,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123642186/",
+   "publisher": "The Sun-Herald",
+   "date": "1985-09-22",
+   "page": 3,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-09-15": {
+     "alp": 47,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123791628/",
+   "publisher": "The Age",
+   "date": "1975-07-07",
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1975-06-21": {
+     "pmNet": -11,
+     "oppNet": 4
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123805805/",
+   "publisher": "The Sun-Herald",
+   "date": "1980-09-21",
+   "page": 2,
+   "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('How the results compare', one column a month)",
+   "polls": {
+    "1977|vote|McNair Anderson|1978-05-15": {
+     "alp": 36,
+     "lnp": 50
+    },
+    "1977|vote|McNair Anderson|1978-08-13": {
+     "alp": 43,
+     "lnp": 46
+    },
+    "1977|vote|McNair Anderson|1978-10-15": {
+     "alp": 49,
+     "lnp": 40
+    },
+    "1977|vote|McNair Anderson|1978-12-15": {
+     "alp": 45,
+     "lnp": 43
+    },
+    "1977|vote|McNair Anderson|1979-02-15": {
+     "alp": 45,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1979-04-15": {
+     "alp": 45,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1979-05-15": {
+     "alp": 46,
+     "lnp": 43
+    },
+    "1977|vote|McNair Anderson|1979-08-12": {
+     "alp": 48,
+     "lnp": 41
+    },
+    "1977|vote|McNair Anderson|1979-10-14": {
+     "alp": 46,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1980-02-15": {
+     "alp": 47,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1980-04-15": {
+     "alp": 46,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1980-06-15": {
+     "alp": 46,
+     "lnp": 47
+    },
+    "1977|vote|McNair Anderson|1980-07-13": {
+     "alp": 46,
+     "lnp": 44
+    },
+    "1977|vote|McNair Anderson|1980-08-15": {
+     "alp": 46,
+     "lnp": 43
+    },
+    "1977|vote|McNair Anderson|1980-09-14": {
+     "alp": 44,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/123986975/",
+   "publisher": "SMH",
+   "date": "1986-03-12",
+   "page": 1,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1985-10-27": {
+     "pmNet": 32,
+     "oppNet": 14
+    },
+    "1984|leader|Saulwick|1986-03-02": {
+     "pmNet": 33,
+     "oppNet": -26
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/126018419/",
+   "publisher": "SMH",
+   "date": "1985-12-27",
+   "page": 3,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-12-15": {
+     "alp": 50,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/126083598/",
+   "publisher": "The Age",
+   "date": "1986-08-04",
+   "page": 5,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1984|leader|Saulwick|1986-07-27": {
+     "pmNet": 15,
+     "oppNet": -23
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/126166096/",
+   "publisher": "The Sun-Herald",
+   "date": "1985-11-17",
+   "page": 22,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1984|vote|McNair Anderson|1985-11-10": {
+     "alp": 47,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828435795/",
+   "publisher": "The Age",
+   "date": "1980-10-07",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1980-09-28": {
+     "pmNet": -7,
+     "oppNet": 10
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828508343/",
+   "publisher": "The Age",
+   "date": "1979-12-03",
+   "page": 13,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1977|leader|Saulwick|1979-11-18": {
+     "pmNet": -12,
+     "oppNet": 8
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828514115/",
+   "publisher": "The Age",
+   "date": "1991-08-20",
+   "page": 17,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1990|leader|Saulwick|1991-08-20": {
+     "pmNet": -3,
+     "oppNet": 4
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828530467/",
+   "publisher": "The Age",
+   "date": "1976-12-06",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1975|leader|Saulwick|1976-11-21": {
+     "pmNet": -7,
+     "oppNet": -18
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828559093/",
+   "publisher": "The Age",
+   "date": "1975-09-15",
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1975-08-24": {
+     "pmNet": -26,
+     "oppNet": 5
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828660568/",
+   "publisher": "The Age",
+   "date": "1974-03-11",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1972|leader|Saulwick|1974-02-15": {
+     "pmNet": 8,
+     "oppNet": -12
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828667785/",
+   "publisher": "The Age",
+   "date": "1974-10-28",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1974|leader|Saulwick|1974-10-15": {
+     "pmNet": -3,
+     "oppNet": -19
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828673669/",
+   "publisher": "The Age",
+   "date": "1989-09-02",
+   "page": 4,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1987|leader|Saulwick|1989-09-02": {
+     "pmNet": 16,
+     "oppNet": -21
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828684275/",
+   "publisher": "The Age",
+   "date": "1973-06-18",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1972|leader|Saulwick|1973-06-15": {
+     "pmNet": 23,
+     "oppNet": 1
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828687693/",
+   "publisher": "The Age",
+   "date": "1973-09-24",
+   "page": 3,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1972|leader|Saulwick|1973-09-15": {
+     "pmNet": 13,
+     "oppNet": -12
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828706379/",
+   "publisher": "The Age",
+   "date": "1977-12-02",
+   "page": 13,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1975|leader|Saulwick|1977-11-27": {
+     "pmNet": -8,
+     "oppNet": -14
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828721391/",
+   "publisher": "The Age",
+   "date": "1984-11-28",
+   "page": 3,
+   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed",
+   "polls": {
+    "1983|vote|Saulwick|1984-11-25": {
+     "alp": 54,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://www.newspapers.com/image/828721588/",
+   "publisher": "The Age",
+   "date": "1976-04-22",
+   "page": 12,
+   "read": "Read by eye for data/newspapers-leader-ratings.csv",
+   "polls": {
+    "1975|leader|Saulwick|1976-04-04": {
+     "pmNet": 2,
+     "oppNet": -15
+    }
+   }
+  },
+  {
+   "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table of past results, transcribed in data/roymorgan-primary-vote.csv; matched on dates and both parties",
+   "polls": {
+    "2022|vote|Roy Morgan|2022-10-30": {
+     "alp": 38,
+     "lnp": 37
+    },
+    "2022|vote|Roy Morgan|2023-02-19": {
+     "alp": 36.5,
+     "lnp": 33
+    }
+   }
+  },
+  {
+   "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention-long-term-trend",
+   "publisher": "Roy Morgan",
+   "read": "Roy Morgan's table of past results, transcribed in data/roymorgan-primary-vote.csv; matched on dates and both parties",
+   "polls": {
+    "1996|vote|Morgan|1996-03-23": {
+     "alp": 36.5,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1996-04-06": {
+     "alp": 37,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1996-04-20": {
+     "alp": 38,
+     "lnp": 48
+    },
+    "1996|vote|Morgan|1996-05-05": {
+     "alp": 33.5,
+     "lnp": 51.5
+    },
+    "1996|vote|Morgan|1996-05-18": {
+     "alp": 35.5,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1996-06-01": {
+     "alp": 34.5,
+     "lnp": 50
+    },
+    "1996|vote|Morgan|1996-06-22": {
+     "alp": 38,
+     "lnp": 50.5
+    },
+    "1996|vote|Morgan|1996-07-04": {
+     "alp": 34,
+     "lnp": 50.5
+    },
+    "1996|vote|Morgan|1996-07-18": {
+     "alp": 34,
+     "lnp": 51
+    },
+    "1996|vote|Morgan|1996-08-01": {
+     "alp": 33.5,
+     "lnp": 51
+    },
+    "1996|vote|Morgan|1996-08-15": {
+     "alp": 34,
+     "lnp": 50
+    },
+    "1996|vote|Morgan|1996-08-29": {
+     "alp": 33.5,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1996-09-12": {
+     "alp": 37.5,
+     "lnp": 46
+    },
+    "1996|vote|Morgan|1996-09-26": {
+     "alp": 35,
+     "lnp": 50
+    },
+    "1996|vote|Morgan|1996-10-10": {
+     "alp": 34,
+     "lnp": 49
+    },
+    "1996|vote|Morgan|1996-10-24": {
+     "alp": 33,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1996-11-07": {
+     "alp": 34,
+     "lnp": 49
+    },
+    "1996|vote|Morgan|1996-11-21": {
+     "alp": 35,
+     "lnp": 48
+    },
+    "1996|vote|Morgan|1996-12-05": {
+     "alp": 35,
+     "lnp": 48
+    },
+    "1996|vote|Morgan|1996-12-19": {
+     "alp": 36.5,
+     "lnp": 48
+    },
+    "1996|vote|Morgan|1997-01-16": {
+     "alp": 34.5,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1997-01-30": {
+     "alp": 32.5,
+     "lnp": 49
+    },
+    "1996|vote|Morgan|1997-02-13": {
+     "alp": 36,
+     "lnp": 46
+    },
+    "1996|vote|Morgan|1997-02-27": {
+     "alp": 36,
+     "lnp": 47
+    },
+    "1996|vote|Morgan|1997-03-13": {
+     "alp": 34.5,
+     "lnp": 50
+    },
+    "1996|vote|Morgan|1997-03-20": {
+     "alp": 35.5,
+     "lnp": 49.5
+    },
+    "1996|vote|Morgan|1997-03-26": {
+     "alp": 35,
+     "lnp": 43.5
+    },
+    "1996|vote|Morgan|1997-04-10": {
+     "alp": 35.5,
+     "lnp": 48
+    },
+    "1996|vote|Morgan|1997-04-23": {
+     "alp": 34.5,
+     "lnp": 40
+    },
+    "1996|vote|Morgan|1997-05-08": {
+     "alp": 30,
+     "lnp": 42
+    },
+    "1996|vote|Morgan|1997-05-15": {
+     "alp": 35.5,
+     "lnp": 38.5
+    },
+    "1996|vote|Morgan|1997-05-22": {
+     "alp": 32.5,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1997-06-05": {
+     "alp": 34,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1997-06-19": {
+     "alp": 34,
+     "lnp": 42
+    },
+    "1996|vote|Morgan|1997-07-03": {
+     "alp": 34,
+     "lnp": 40.5
+    },
+    "1996|vote|Morgan|1997-07-17": {
+     "alp": 35.5,
+     "lnp": 42
+    },
+    "1996|vote|Morgan|1997-07-31": {
+     "alp": 36,
+     "lnp": 40.5
+    },
+    "1996|vote|Morgan|1997-08-07": {
+     "alp": 40.5,
+     "lnp": 35
+    },
+    "1996|vote|Morgan|1997-08-16": {
+     "alp": 33,
+     "lnp": 43
+    },
+    "1996|vote|Morgan|1997-08-28": {
+     "alp": 36.5,
+     "lnp": 40.5
+    },
+    "1996|vote|Morgan|1997-09-11": {
+     "alp": 36,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1997-09-18": {
+     "alp": 37,
+     "lnp": 41
+    },
+    "1996|vote|Morgan|1997-09-25": {
+     "alp": 40,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1997-10-09": {
+     "alp": 32,
+     "lnp": 46.5
+    },
+    "1996|vote|Morgan|1997-10-16": {
+     "alp": 42.5,
+     "lnp": 38
+    },
+    "1996|vote|Morgan|1997-10-30": {
+     "alp": 43.5,
+     "lnp": 38.5
+    },
+    "1996|vote|Morgan|1997-11-13": {
+     "alp": 43.5,
+     "lnp": 38.5
+    },
+    "1996|vote|Morgan|1997-11-27": {
+     "alp": 46,
+     "lnp": 37.5
+    },
+    "1996|vote|Morgan|1997-12-11": {
+     "alp": 41,
+     "lnp": 43
+    },
+    "1996|vote|Morgan|1998-01-15": {
+     "alp": 41.5,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1998-01-29": {
+     "alp": 44.5,
+     "lnp": 39.5
+    },
+    "1996|vote|Morgan|1998-02-12": {
+     "alp": 43,
+     "lnp": 39.5
+    },
+    "1996|vote|Morgan|1998-02-26": {
+     "alp": 44.5,
+     "lnp": 40.5
+    },
+    "1996|vote|Morgan|1998-03-12": {
+     "alp": 41.5,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1998-03-26": {
+     "alp": 40,
+     "lnp": 42
+    },
+    "1996|vote|Morgan|1998-04-09": {
+     "alp": 40,
+     "lnp": 41.5
+    },
+    "1996|vote|Morgan|1998-04-16": {
+     "alp": 36,
+     "lnp": 43
+    },
+    "1996|vote|Morgan|1998-04-23": {
+     "alp": 42,
+     "lnp": 38.5
+    },
+    "1996|vote|Morgan|1998-04-30": {
+     "alp": 41.5,
+     "lnp": 41
+    },
+    "1996|vote|Morgan|1998-05-14": {
+     "alp": 42,
+     "lnp": 42
+    },
+    "1996|vote|Morgan|1998-05-28": {
+     "alp": 43.5,
+     "lnp": 39.5
+    },
+    "1996|vote|Morgan|1998-06-11": {
+     "alp": 40.5,
+     "lnp": 39.5
+    },
+    "1996|vote|Morgan|1998-06-18": {
+     "alp": 39.5,
+     "lnp": 35
+    },
+    "1996|vote|Morgan|1998-07-02": {
+     "alp": 42,
+     "lnp": 35
+    },
+    "1996|vote|Morgan|1998-07-12": {
+     "alp": 42.5,
+     "lnp": 32
+    },
+    "1996|vote|Morgan|1998-07-26": {
+     "alp": 41,
+     "lnp": 33
+    },
+    "1996|vote|Morgan|1998-08-09": {
+     "alp": 44,
+     "lnp": 30.5
+    },
+    "1996|vote|Morgan|1998-08-16": {
+     "alp": 43.5,
+     "lnp": 37
+    },
+    "1996|vote|Morgan|1998-08-23": {
+     "alp": 43,
+     "lnp": 35.5
+    },
+    "1996|vote|Morgan|1998-08-30": {
+     "alp": 42,
+     "lnp": 37
+    },
+    "1996|vote|Morgan|1998-09-13": {
+     "alp": 44.5,
+     "lnp": 38.5
+    },
+    "1996|vote|Morgan|1998-09-20": {
+     "alp": 46.5,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|1998-10-18": {
+     "alp": 41,
+     "lnp": 40.5
+    },
+    "1998|vote|Morgan|1998-11-01": {
+     "alp": 43.5,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|1998-11-15": {
+     "alp": 42.5,
+     "lnp": 41
+    },
+    "1998|vote|Morgan|1998-11-29": {
+     "alp": 44.5,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|1998-12-13": {
+     "alp": 41.5,
+     "lnp": 41
+    },
+    "1998|vote|Morgan|1999-01-17": {
+     "alp": 43.5,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|1999-01-31": {
+     "alp": 43.5,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-02-14": {
+     "alp": 42,
+     "lnp": 42
+    },
+    "1998|vote|Morgan|1999-02-28": {
+     "alp": 41,
+     "lnp": 42
+    },
+    "1998|vote|Morgan|1999-03-14": {
+     "alp": 43.5,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|1999-03-28": {
+     "alp": 43.5,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|1999-04-11": {
+     "alp": 43,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|1999-04-25": {
+     "alp": 45,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|1999-05-09": {
+     "alp": 45.5,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|1999-05-23": {
+     "alp": 43.5,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|1999-06-06": {
+     "alp": 42,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-06-20": {
+     "alp": 44.5,
+     "lnp": 38.5
+    },
+    "1998|vote|Morgan|1999-07-04": {
+     "alp": 43,
+     "lnp": 40.5
+    },
+    "1998|vote|Morgan|1999-07-18": {
+     "alp": 41,
+     "lnp": 41
+    },
+    "1998|vote|Morgan|1999-08-01": {
+     "alp": 43,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-08-15": {
+     "alp": 40.5,
+     "lnp": 42
+    },
+    "1998|vote|Morgan|1999-08-22": {
+     "alp": 42,
+     "lnp": 46
+    },
+    "1998|vote|Morgan|1999-08-29": {
+     "alp": 44.5,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-09-12": {
+     "alp": 41,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-09-26": {
+     "alp": 41,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|1999-10-10": {
+     "alp": 41.5,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|1999-10-24": {
+     "alp": 42,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|1999-11-07": {
+     "alp": 42,
+     "lnp": 40.5
+    },
+    "1998|vote|Morgan|1999-11-21": {
+     "alp": 42.5,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|1999-12-05": {
+     "alp": 44,
+     "lnp": 41.5
+    },
+    "1998|vote|Morgan|1999-12-19": {
+     "alp": 44.5,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|2000-01-16": {
+     "alp": 46,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|2000-01-30": {
+     "alp": 47,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|2000-02-13": {
+     "alp": 46,
+     "lnp": 36
+    },
+    "1998|vote|Morgan|2000-02-20": {
+     "alp": 46.5,
+     "lnp": 36.5
+    },
+    "1998|vote|Morgan|2000-02-27": {
+     "alp": 45,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|2000-03-12": {
+     "alp": 46,
+     "lnp": 37
+    },
+    "1998|vote|Morgan|2000-03-26": {
+     "alp": 43,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|2000-04-09": {
+     "alp": 46,
+     "lnp": 36
+    },
+    "1998|vote|Morgan|2000-04-23": {
+     "alp": 45,
+     "lnp": 36.5
+    },
+    "1998|vote|Morgan|2000-05-07": {
+     "alp": 46,
+     "lnp": 35
+    },
+    "1998|vote|Morgan|2000-05-21": {
+     "alp": 45.5,
+     "lnp": 35
+    },
+    "1998|vote|Morgan|2000-06-04": {
+     "alp": 46.5,
+     "lnp": 34.5
+    },
+    "1998|vote|Morgan|2000-06-18": {
+     "alp": 48.5,
+     "lnp": 33.5
+    },
+    "1998|vote|Morgan|2000-07-02": {
+     "alp": 45,
+     "lnp": 33
+    },
+    "1998|vote|Morgan|2000-07-09": {
+     "alp": 45,
+     "lnp": 36.5
+    },
+    "1998|vote|Morgan|2000-07-16": {
+     "alp": 43,
+     "lnp": 40
+    },
+    "1998|vote|Morgan|2000-07-30": {
+     "alp": 45,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|2000-08-13": {
+     "alp": 41.5,
+     "lnp": 41.5
+    },
+    "1998|vote|Morgan|2000-08-27": {
+     "alp": 43,
+     "lnp": 37
+    },
+    "1998|vote|Morgan|2000-09-10": {
+     "alp": 46.5,
+     "lnp": 36.5
+    },
+    "1998|vote|Morgan|2000-09-24": {
+     "alp": 44,
+     "lnp": 38.5
+    },
+    "1998|vote|Morgan|2000-10-08": {
+     "alp": 46.5,
+     "lnp": 37
+    },
+    "1998|vote|Morgan|2000-10-22": {
+     "alp": 44.5,
+     "lnp": 36
+    },
+    "1998|vote|Morgan|2000-11-05": {
+     "alp": 45.5,
+     "lnp": 35
+    },
+    "1998|vote|Morgan|2000-11-19": {
+     "alp": 44.5,
+     "lnp": 37
+    },
+    "1998|vote|Morgan|2000-12-03": {
+     "alp": 44,
+     "lnp": 38
+    },
+    "1998|vote|Morgan|2000-12-17": {
+     "alp": 45,
+     "lnp": 37.5
+    },
+    "1998|vote|Morgan|2001-01-28": {
+     "alp": 42.5,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|2001-08-26": {
+     "alp": 43.5,
+     "lnp": 34.5
+    },
+    "1998|vote|Morgan|2001-09-02": {
+     "alp": 39,
+     "lnp": 39.5
+    },
+    "1998|vote|Morgan|2001-09-09": {
+     "alp": 40.5,
+     "lnp": 36.5
+    },
+    "1998|vote|Morgan|2001-10-14": {
+     "alp": 35,
+     "lnp": 47
+    },
+    "1998|vote|Morgan|2001-10-21": {
+     "alp": 41,
+     "lnp": 41.5
+    },
+    "1998|vote|Morgan|2001-10-28": {
+     "alp": 42,
+     "lnp": 40.5
+    },
+    "2001|vote|Morgan|2002-01-13": {
+     "alp": 39.5,
+     "lnp": 43.5
+    },
+    "2001|vote|Morgan|2002-01-27": {
+     "alp": 39.5,
+     "lnp": 40.5
+    },
+    "2001|vote|Morgan|2002-02-10": {
+     "alp": 36.5,
+     "lnp": 44.5
+    },
+    "2001|vote|Morgan|2002-02-24": {
+     "alp": 38.5,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2002-03-10": {
+     "alp": 40,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2002-03-24": {
+     "alp": 41,
+     "lnp": 39.5
+    },
+    "2001|vote|Morgan|2002-04-07": {
+     "alp": 41.5,
+     "lnp": 41
+    },
+    "2001|vote|Morgan|2002-04-21": {
+     "alp": 39.5,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2002-05-05": {
+     "alp": 40.5,
+     "lnp": 39.5
+    },
+    "2001|vote|Morgan|2002-05-19": {
+     "alp": 41,
+     "lnp": 38.5
+    },
+    "2001|vote|Morgan|2002-06-02": {
+     "alp": 41.5,
+     "lnp": 39
+    },
+    "2001|vote|Morgan|2002-06-16": {
+     "alp": 40,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2002-06-24": {
+     "alp": 39,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2002-07-14": {
+     "alp": 42,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2002-07-28": {
+     "alp": 39.5,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2002-08-11": {
+     "alp": 41.5,
+     "lnp": 40.5
+    },
+    "2001|vote|Morgan|2002-08-25": {
+     "alp": 42,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2002-09-08": {
+     "alp": 41,
+     "lnp": 40.5
+    },
+    "2001|vote|Morgan|2002-09-22": {
+     "alp": 39,
+     "lnp": 41.5
+    },
+    "2001|vote|Morgan|2002-10-06": {
+     "alp": 39.5,
+     "lnp": 41.5
+    },
+    "2001|vote|Morgan|2002-10-20": {
+     "alp": 38.5,
+     "lnp": 42
+    },
+    "2001|vote|Morgan|2002-11-03": {
+     "alp": 35,
+     "lnp": 46
+    },
+    "2001|vote|Morgan|2002-11-17": {
+     "alp": 35,
+     "lnp": 45.5
+    },
+    "2001|vote|Morgan|2002-12-01": {
+     "alp": 40,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2002-12-15": {
+     "alp": 38.5,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2003-01-12": {
+     "alp": 40,
+     "lnp": 45.5
+    },
+    "2001|vote|Morgan|2003-01-26": {
+     "alp": 40,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2003-02-09": {
+     "alp": 41,
+     "lnp": 41.5
+    },
+    "2001|vote|Morgan|2003-02-23": {
+     "alp": 36,
+     "lnp": 43.5
+    },
+    "2001|vote|Morgan|2003-03-09": {
+     "alp": 40.5,
+     "lnp": 39
+    },
+    "2001|vote|Morgan|2003-03-16": {
+     "alp": 39.5,
+     "lnp": 39.5
+    },
+    "2001|vote|Morgan|2003-03-23": {
+     "alp": 36,
+     "lnp": 45.5
+    },
+    "2001|vote|Morgan|2003-04-06": {
+     "alp": 42,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2003-04-13": {
+     "alp": 39,
+     "lnp": 43
+    },
+    "2001|vote|Morgan|2003-04-20": {
+     "alp": 35.5,
+     "lnp": 44.5
+    },
+    "2001|vote|Morgan|2003-08-17": {
+     "alp": 36.5,
+     "lnp": 46.5
+    },
+    "2001|vote|Morgan|2003-11-23": {
+     "alp": 38,
+     "lnp": 42
+    },
+    "2001|vote|Morgan|2004-05-16": {
+     "alp": 41,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2004-05-30": {
+     "alp": 45.5,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2004-06-13": {
+     "alp": 43.5,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2004-06-27": {
+     "alp": 45.5,
+     "lnp": 41
+    },
+    "2001|vote|Morgan|2004-07-04": {
+     "alp": 43.5,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2004-07-11": {
+     "alp": 46,
+     "lnp": 41.5
+    },
+    "2001|vote|Morgan|2004-07-25": {
+     "alp": 42,
+     "lnp": 41.5
+    },
+    "2001|vote|Morgan|2004-08-08": {
+     "alp": 43,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2004-08-22": {
+     "alp": 43.5,
+     "lnp": 39
+    },
+    "2001|vote|Morgan|2004-09-05": {
+     "alp": 43,
+     "lnp": 38.5
+    },
+    "2001|vote|Morgan|2004-09-12": {
+     "alp": 43.5,
+     "lnp": 40
+    },
+    "2001|vote|Morgan|2004-09-19": {
+     "alp": 41,
+     "lnp": 42.5
+    },
+    "2001|vote|Morgan|2004-09-26": {
+     "alp": 40,
+     "lnp": 44
+    },
+    "2001|vote|Morgan|2004-10-03": {
+     "alp": 40.5,
+     "lnp": 41.5
+    },
+    "2004|vote|Morgan|2004-10-17": {
+     "alp": 37.5,
+     "lnp": 46.5
+    },
+    "2004|vote|Morgan|2004-11-07": {
+     "alp": 39.5,
+     "lnp": 44.5
+    },
+    "2004|vote|Morgan|2004-11-21": {
+     "alp": 39,
+     "lnp": 44
+    },
+    "2004|vote|Morgan|2005-01-16": {
+     "alp": 37,
+     "lnp": 47
+    },
+    "2004|vote|Morgan|2005-06-26": {
+     "alp": 39.5,
+     "lnp": 42
+    },
+    "2004|vote|Morgan|2005-07-10": {
+     "alp": 40.5,
+     "lnp": 42.5
+    },
+    "2004|vote|Morgan|2005-07-24": {
+     "alp": 38.5,
+     "lnp": 41.5
+    },
+    "2004|vote|Morgan|2005-09-11": {
+     "alp": 41.5,
+     "lnp": 39.5
+    },
+    "2004|vote|Morgan|2005-11-12": {
+     "alp": 38,
+     "lnp": 43.5
+    },
+    "2004|vote|Morgan|2006-01-15": {
+     "alp": 43,
+     "lnp": 39
+    },
+    "2004|vote|Morgan|2006-01-29": {
+     "alp": 38,
+     "lnp": 42
+    },
+    "2004|vote|Morgan|2006-02-05": {
+     "alp": 42,
+     "lnp": 40.5
+    },
+    "2004|vote|Morgan|2006-05-07": {
+     "alp": 42,
+     "lnp": 39
+    },
+    "2004|vote|Morgan|2006-05-14": {
+     "alp": 40.5,
+     "lnp": 42
+    },
+    "2004|vote|Morgan|2006-06-25": {
+     "alp": 40.5,
+     "lnp": 42
+    },
+    "2004|vote|Morgan|2006-08-27": {
+     "alp": 42.5,
+     "lnp": 39
+    },
+    "2004|vote|Morgan|2006-09-10": {
+     "alp": 43,
+     "lnp": 38
+    },
+    "2004|vote|Morgan|2006-11-19": {
+     "alp": 40.5,
+     "lnp": 40.5
+    },
+    "2004|vote|Morgan|2006-12-03": {
+     "alp": 41,
+     "lnp": 41.5
+    },
+    "2004|vote|Morgan|2006-12-10": {
+     "alp": 50,
+     "lnp": 34.5
+    },
+    "2004|vote|Morgan|2006-12-17": {
+     "alp": 49,
+     "lnp": 35.5
+    },
+    "2004|vote|Morgan|2007-01-14": {
+     "alp": 47,
+     "lnp": 36.5
+    },
+    "2004|vote|Morgan|2007-01-28": {
+     "alp": 43.5,
+     "lnp": 39
+    },
+    "2004|vote|Morgan|2007-02-25": {
+     "alp": 52.5,
+     "lnp": 34
+    },
+    "2004|vote|Morgan|2007-03-04": {
+     "alp": 51.5,
+     "lnp": 33
+    },
+    "2004|vote|Morgan|2007-05-06": {
+     "alp": 51.5,
+     "lnp": 35.5
+    },
+    "2004|vote|Morgan|2007-05-13": {
+     "alp": 51,
+     "lnp": 36
+    },
+    "2004|vote|Morgan|2007-05-20": {
+     "alp": 51,
+     "lnp": 35.5
+    },
+    "2010|vote|Morgan|2011-02-27": {
+     "alp": 41,
+     "lnp": 41
+    },
+    "2010|vote|Morgan|2011-03-20": {
+     "alp": 39.5,
+     "lnp": 40
+    }
+   }
+  }
+ ]
+}

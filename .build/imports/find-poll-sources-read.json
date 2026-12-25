@@ -1,0 +1,695 @@
+[
+ {
+  "url": "https://www.newspapers.com/image/122370924/",
+  "publisher": "The Age",
+  "date": "1975-12-03",
+  "page": 1,
+  "polls": {
+   "1974|vote|Saulwick|1975-08-24": {
+    "alp": 36.3,
+    "lnp": 56.8
+   },
+   "1974|vote|Saulwick|1975-11-30": {
+    "alp": 44,
+    "lnp": 52.3
+   },
+   "1974|vote|Saulwick|1975-06-21": {
+    "alp": 40.5,
+    "lnp": 54.1
+   }
+  },
+  "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121330088/",
+  "publisher": "The Sun-Herald",
+  "date": "1977-08-21",
+  "page": 37,
+  "polls": {
+   "1975|vote|McNair Anderson|1976-04-15": {
+    "alp": 41,
+    "lnp": 53
+   },
+   "1975|vote|McNair Anderson|1976-06-15": {
+    "alp": 43,
+    "lnp": 53
+   },
+   "1975|vote|McNair Anderson|1976-10-15": {
+    "alp": 44,
+    "lnp": 49
+   },
+   "1975|vote|McNair Anderson|1977-05-15": {
+    "alp": 43,
+    "lnp": 47
+   },
+   "1975|vote|McNair Anderson|1977-08-14": {
+    "alp": 44,
+    "lnp": 43
+   },
+   "1975|vote|McNair Anderson|1976-08-15": {
+    "alp": 44,
+    "lnp": 50
+   },
+   "1975|vote|McNair Anderson|1976-12-12": {
+    "alp": 45,
+    "lnp": 49
+   },
+   "1975|vote|McNair Anderson|1977-02-13": {
+    "alp": 46,
+    "lnp": 47
+   }
+  },
+  "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('How the parties fared', one column a month)"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121256184/",
+  "publisher": "The Sun-Herald",
+  "date": "1977-04-17",
+  "page": 55,
+  "polls": {
+   "1975|vote|McNair Anderson|1977-04-03": {
+    "alp": 44,
+    "lnp": 47
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121385156/",
+  "publisher": "SMH",
+  "date": "1977-06-25",
+  "page": 4,
+  "polls": {
+   "1975|vote|McNair Anderson|1977-06-12": {
+    "alp": 42,
+    "lnp": 46
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page12376591",
+  "publisher": "The Canberra Times",
+  "date": "1977-12-01",
+  "page": 1,
+  "polls": {
+   "1975|vote|Saulwick|1977-11-27": {
+    "alp": 42.9,
+    "lnp": 44.3
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/123805805/",
+  "publisher": "The Sun-Herald",
+  "date": "1980-09-21",
+  "page": 2,
+  "polls": {
+   "1977|vote|McNair Anderson|1978-05-15": {
+    "alp": 36,
+    "lnp": 50
+   },
+   "1977|vote|McNair Anderson|1978-12-15": {
+    "alp": 45,
+    "lnp": 43
+   },
+   "1977|vote|McNair Anderson|1979-02-15": {
+    "alp": 45,
+    "lnp": 44
+   },
+   "1977|vote|McNair Anderson|1979-04-15": {
+    "alp": 45,
+    "lnp": 44
+   },
+   "1977|vote|McNair Anderson|1979-05-15": {
+    "alp": 46,
+    "lnp": 43
+   },
+   "1977|vote|McNair Anderson|1980-02-15": {
+    "alp": 47,
+    "lnp": 44
+   },
+   "1977|vote|McNair Anderson|1980-04-15": {
+    "alp": 46,
+    "lnp": 44
+   },
+   "1977|vote|McNair Anderson|1980-08-15": {
+    "alp": 46,
+    "lnp": 43
+   },
+   "1977|vote|McNair Anderson|1980-09-14": {
+    "alp": 44,
+    "lnp": 46
+   },
+   "1977|vote|McNair Anderson|1978-08-13": {
+    "alp": 43,
+    "lnp": 46
+   },
+   "1977|vote|McNair Anderson|1978-10-15": {
+    "alp": 49,
+    "lnp": 40
+   },
+   "1977|vote|McNair Anderson|1979-08-12": {
+    "alp": 48,
+    "lnp": 41
+   },
+   "1977|vote|McNair Anderson|1979-10-14": {
+    "alp": 46,
+    "lnp": 44
+   },
+   "1977|vote|McNair Anderson|1980-06-15": {
+    "alp": 46,
+    "lnp": 47
+   },
+   "1977|vote|McNair Anderson|1980-07-13": {
+    "alp": 46,
+    "lnp": 44
+   }
+  },
+  "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('How the results compare', one column a month)"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122609904/",
+  "publisher": "SMH",
+  "date": "1980-05-22",
+  "page": 9,
+  "polls": {
+   "1977|vote|McNair Anderson|1980-05-11": {
+    "alp": 47,
+    "lnp": 44
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page13919831",
+  "publisher": "The Canberra Times",
+  "date": "1980-10-04",
+  "page": 1,
+  "polls": {
+   "1977|vote|ANOP|1980-09-28": {
+    "alp": 48,
+    "lnp": 44
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page13920073",
+  "publisher": "The Canberra Times",
+  "date": "1980-10-11",
+  "page": 1,
+  "polls": {
+   "1977|vote|McNair Anderson|1980-10-05": {
+    "alp": 49,
+    "lnp": 43
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page12858974",
+  "publisher": "The Canberra Times",
+  "date": "1983-02-24",
+  "page": 13,
+  "polls": {
+   "1980|vote|Spectrum|1983-02-20": {
+    "alp": 45,
+    "lnp": 41
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page13748038",
+  "publisher": "The Canberra Times",
+  "date": "1984-11-09",
+  "page": 2,
+  "polls": {
+   "1983|vote|Spectrum|1984-11-04": {
+    "alp": 50,
+    "lnp": 38
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122716764/",
+  "publisher": "SMH",
+  "date": "1984-11-23",
+  "page": 6,
+  "polls": {
+   "1983|vote|Saulwick|1984-11-11": {
+    "alp": 55,
+    "lnp": 36
+   },
+   "1983|vote|Saulwick|1984-11-18": {
+    "alp": 55,
+    "lnp": 38
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/828721391/",
+  "publisher": "The Age",
+  "date": "1984-11-28",
+  "page": 3,
+  "polls": {
+   "1983|vote|Saulwick|1984-11-25": {
+    "alp": 54,
+    "lnp": 38
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/123461551/",
+  "publisher": "The Sun-Herald",
+  "date": "1985-08-18",
+  "page": 2,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-08-11": {
+    "alp": 45,
+    "lnp": 44
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/123642186/",
+  "publisher": "The Sun-Herald",
+  "date": "1985-09-22",
+  "page": 3,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-09-15": {
+    "alp": 47,
+    "lnp": 44
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/126166096/",
+  "publisher": "The Sun-Herald",
+  "date": "1985-11-17",
+  "page": 22,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-11-10": {
+    "alp": 47,
+    "lnp": 44
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/126018419/",
+  "publisher": "SMH",
+  "date": "1985-12-27",
+  "page": 3,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-12-15": {
+    "alp": 50,
+    "lnp": 40
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121151762/",
+  "publisher": "SMH",
+  "date": "1987-07-06",
+  "page": 13,
+  "polls": {
+   "1984|vote|McNair Anderson|1987-07-01": {
+    "alp": 47,
+    "lnp": 45
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120569546/",
+  "publisher": "SMH",
+  "date": "1987-09-05",
+  "page": 4,
+  "polls": {
+   "1987|vote|Saulwick|1987-09-02": {
+    "alp": 42,
+    "lnp": 42
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120596173/",
+  "publisher": "SMH",
+  "date": "1987-10-02",
+  "page": 4,
+  "polls": {
+   "1987|vote|Saulwick|1987-09-30": {
+    "alp": 42,
+    "lnp": 41
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB4DD1A9CB2C8",
+  "publisher": "SMH",
+  "date": "1992-12-23",
+  "page": 1,
+  "polls": {
+   "1990|vote|Saulwick|1992-12-21": {
+    "alp": 41,
+    "lnp": 48
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases), read by eye when it was filed"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/110720227",
+  "publisher": "The Canberra Times",
+  "date": "1974-07-20",
+  "page": 9,
+  "polls": {
+   "1974|vote|Saulwick|1974-07-07": {
+    "alp": 51.4,
+    "lnp": 44.4
+   }
+  },
+  "read": "The article's text in data/trove-text.jsonl, read 25 December 2026"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/102188493",
+  "publisher": "The Canberra Times",
+  "date": "1975-11-28",
+  "page": 11,
+  "polls": {
+   "1974|vote|McNair Anderson|1975-11-27": {
+    "alp": 42,
+    "lnp": 51
+   }
+  },
+  "read": "The article's text in data/trove-text.jsonl, read 25 December 2026"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/122526447",
+  "publisher": "The Canberra Times",
+  "date": "1984-11-03",
+  "page": 11,
+  "polls": {
+   "1983|vote|Saulwick|1984-10-21": {
+    "alp": 58,
+    "lnp": 35
+   }
+  },
+  "read": "The article's text in data/trove-text.jsonl, read 25 December 2026"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/118267160",
+  "publisher": "The Canberra Times",
+  "date": "1986-10-05",
+  "page": 3,
+  "polls": {
+   "1984|vote|Saulwick|1986-02-28": {
+    "alp": 50,
+    "lnp": 43
+   },
+   "1984|vote|Saulwick|1986-09-28": {
+    "alp": 41,
+    "lnp": 47
+   }
+  },
+  "read": "The article's text in data/trove-text.jsonl, read 25 December 2026"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/122330812",
+  "publisher": "The Canberra Times",
+  "date": "1990-12-15",
+  "page": null,
+  "polls": {
+   "1990|vote|Saulwick|1990-12-06": {
+    "alp": 29,
+    "lnp": 51
+   }
+  },
+  "read": "The article's text in data/trove-text.jsonl, read 25 December 2026"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120369948/",
+  "publisher": "SMH",
+  "date": "1996-03-01",
+  "page": 28,
+  "polls": {
+   "1993|vote|AGB McNair|1996-02-16": {
+    "alp": 39,
+    "lnp": 47,
+    "grn": 3
+   },
+   "1993|vote|AGB McNair|1996-02-23": {
+    "alp": 39,
+    "lnp": 47,
+    "grn": 3
+   },
+   "1993|vote|AGB McNair|1996-02-27": {
+    "alp": 41,
+    "lnp": 46,
+    "grn": 4
+   },
+   "1993|leader|AGB McNair|1996-02-16": {
+    "pmPpm": 44,
+    "oppPpm": 46
+   },
+   "1993|leader|AGB McNair|1996-02-23": {
+    "pmPpm": 44,
+    "oppPpm": 45
+   },
+   "1993|leader|AGB McNair|1996-02-27": {
+    "pmPpm": 45,
+    "oppPpm": 44
+   }
+  },
+  "read": "The table 'Coalition increases lead', read from the page's scan 25 December 2026"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120476498/",
+  "publisher": "The Age",
+  "date": "1990-08-25",
+  "page": 16,
+  "polls": {
+   "1990|vote|Saulwick|1990-08-22": {
+    "alp": 35,
+    "lnp": 49
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120621945/",
+  "publisher": "The Age",
+  "date": "1993-11-01",
+  "page": 4,
+  "polls": {
+   "1993|vote|Saulwick|1993-10-27": {
+    "alp": 35,
+    "lnp": 46
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122927176/",
+  "publisher": "The Age",
+  "date": "1994-02-07",
+  "page": 6,
+  "polls": {
+   "1993|vote|Saulwick|1994-02-02": {
+    "alp": 36,
+    "lnp": 47
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/123071580/",
+  "publisher": "The Age",
+  "date": "1994-06-06",
+  "page": 7,
+  "polls": {
+   "1993|vote|Saulwick|1994-06-01": {
+    "alp": 38,
+    "lnp": 49
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122839118/",
+  "publisher": "The Age",
+  "date": "1994-07-04",
+  "page": 2,
+  "polls": {
+   "1993|vote|Saulwick|1994-06-29": {
+    "alp": 32,
+    "lnp": 55
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122941038/",
+  "publisher": "The Age",
+  "date": "1994-08-01",
+  "page": 2,
+  "polls": {
+   "1993|vote|Saulwick|1994-07-27": {
+    "alp": 35,
+    "lnp": 50
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is the one filed for the same page in data/newspapers-leader-ratings.csv or addresses.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/120704148/",
+  "publisher": "SMH",
+  "date": "1990-05-04",
+  "page": 4,
+  "polls": {
+   "1990|vote|Saulwick|1990-05-02": {
+    "alp": 39,
+    "lnp": 41
+   }
+  },
+  "read": "Read by eye for .build/imports/bootstrap-saulwick-leaders-1988-94.mjs"
+ },
+ {
+  "url": "https://www.newspapers.com/image/123603935/",
+  "publisher": "SMH",
+  "date": "1989-11-03",
+  "page": 1,
+  "polls": {
+   "1987|vote|Saulwick|1989-11-01": {
+    "alp": 36,
+    "lnp": 43
+   }
+  },
+  "read": "Its table is in data/newspapers-group-tables.json"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121436977/",
+  "publisher": "The Age",
+  "date": "1974-12-16",
+  "page": 4,
+  "polls": {
+   "1974|vote|Saulwick|1974-08-15": {
+    "alp": 41.9,
+    "lnp": 48.9
+   },
+   "1974|vote|Saulwick|1974-09-15": {
+    "alp": 41.4,
+    "lnp": 52.3
+   },
+   "1974|vote|Saulwick|1974-10-06": {
+    "alp": 40.3,
+    "lnp": 51.6
+   },
+   "1974|vote|Saulwick|1974-12-08": {
+    "alp": 41.3,
+    "lnp": 50.8
+   }
+  },
+  "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('Voting intentions 1', one column a month)"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122129713/",
+  "publisher": "The Age",
+  "date": "1983-03-05",
+  "page": 14,
+  "polls": {
+   "1980|vote|ANOP|1983-02-13": {
+    "alp": 51.5,
+    "lnp": 42,
+    "dem": 4.5
+   },
+   "1980|vote|Spectrum|1983-02-23": {
+    "alp": 52,
+    "lnp": 39,
+    "dem": 3
+   },
+   "1980|vote|McNair Anderson|1983-02-27": {
+    "alp": 52,
+    "lnp": 41,
+    "dem": 7
+   }
+  },
+  "read": "The table read from the page's scan in .build/poll-articles/, 25 December 2026 ('What the polls show')"
+ },
+ {
+  "url": "https://nla.gov.au/nla.news-page12858765",
+  "publisher": "The Canberra Times",
+  "date": "1983-02-18",
+  "page": 2,
+  "polls": {
+   "1980|vote|McNair Anderson|1983-02-13": {
+    "alp": 51,
+    "lnp": 45,
+    "dem": 4
+   }
+  },
+  "read": "Read from the page's scan in .build/poll-articles/, 25 December 2026; the figures are the second weekend's"
+ },
+ {
+  "url": "https://trove.nla.gov.au/newspaper/article/125628197",
+  "publisher": "The Canberra Times",
+  "date": "1980-10-18",
+  "page": 18,
+  "polls": {
+   "1977|vote|McNair Anderson|1980-10-17": {
+    "alp": 49,
+    "lnp": 43
+   }
+  },
+  "read": "Read from the page's scan in .build/poll-articles/, 25 December 2026; the article names the poll by its paper, the Sun News-Pictorial"
+ },
+ {
+  "url": "https://www.newspapers.com/image/122668623/",
+  "publisher": "The Sun-Herald",
+  "date": "1983-08-21",
+  "page": 3,
+  "polls": {
+   "1983|vote|McNair Anderson|1983-08-14": {
+    "alp": 51,
+    "lnp": 40
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121128114/",
+  "publisher": "The Sun-Herald",
+  "date": "1985-05-19",
+  "page": 13,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-05-12": {
+    "alp": 45,
+    "lnp": 45
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md"
+ },
+ {
+  "url": "https://www.newspapers.com/image/121141153/",
+  "publisher": "The Sun-Herald",
+  "date": "1985-07-21",
+  "page": 2,
+  "polls": {
+   "1984|vote|McNair Anderson|1985-07-14": {
+    "alp": 42,
+    "lnp": 48
+   }
+  },
+  "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md"
+ }
+]

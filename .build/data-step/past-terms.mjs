@@ -8,6 +8,7 @@ import { publicCopy } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
+import { sourcesFor } from "../poll-source-links.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
 import { ROOT, D, JUR, OUT_DIR, ELECTIONS, cyclePolls, cycleAppr, metricOf, mx, dx, ymOf, r1, r2, fillSeries } from "./polls.mjs";
@@ -531,6 +532,9 @@ for (const c of CYC_META) {
 if (!JUR) {
   const enriched = applyHistoricalPublicationDates(cycleSource);
   Object.assign(cycleSource, enriched.source);
+  // pages found since for polls that had none (data/poll-source-links.json)
+  for (const [term, { polls = [], approval = [] }] of Object.entries(cycleSource)) for (const [kind, rows] of [["vote", polls], ["leader", approval]])
+    for (const r of rows) { const more = sourcesFor(term, kind, r.firm, r.date); if (more.length) r.sources = [...(r.sources || []), ...more]; }
   let shown = 0;
   for (const [r, w] of cycUndReadings(cycleSource)) {
     if (r.undShown) continue;

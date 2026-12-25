@@ -2,13 +2,8 @@
    brackets where that page is kept when it isn't on its publisher's own site (shared/ledger-links.mjs). This reads
    every row the polls page can draw, this term's and every past term's. */
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
+import { ledgerRows } from "./ledger-rows.mjs";
 import { ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 /* ---- the rule, a page at a time ---- */
 const articles = { "ours:Polls_Age_1977-10-08_page-1.pdf": "The Age, 8 October 1977, page 1", "nla:nla.obj-1335338114": "The Bulletin, 1 December 1973" };
@@ -38,20 +33,14 @@ assert.deepEqual(names([{ k: "release", href: "https://www.pollbludger.net/2012/
   ["Poll Bludger post, 19 March 2012", "Poll Bludger post, 20 March 2012"], "two pages of one name are told apart by their dates");
 
 /* ---- every row the page can draw ---- */
-const page = read("polls/index.html"), D = JSON.parse(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/.exec(page)[1]);
+const { page, rows: all, linksOf } = ledgerRows();
 assert.ok(page.includes("const ledgerLinks=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
-const tpl = read(".build/dawn/template-polls.html"), start = tpl.indexOf("const WAVE_META="), end = tpl.indexOf("let allRows=", start);
-assert.ok(start > 0 && end > start, "the template keeps the code that reads past terms together");
-const terms = Object.assign({}, ...[...new Set(Object.values(D.cycleSources))].map((f) => JSON.parse(read(f.slice(1)))));
-const past = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],fday=(iso)=>iso;${tpl.slice(tpl.indexOf("function cycleSourceYear("), tpl.indexOf("\n", tpl.indexOf("function cycleSourceYear(")))}
-${tpl.slice(start, end)};mapHistory(${JSON.stringify(terms)},"all")`, { console });
-const named = Object.assign({}, ...Object.values(terms).map((t) => t.articles || {}));
 const KEPT = [[/^https:\/\/auspoltracker\.com\//, "our copy"], [/^https?:\/\/web\.archive\.org\//, "archived copy"], [/^https:\/\/trove\.nla\.gov\.au\//, "Trove"],
   [/^https:\/\/nla\.gov\.au\//, "National Library of Australia"], [/^https:\/\/news\.google\.com\//, "Google News"], [/^https:\/\/www\.newspapers\.com\//, "Newspapers.com, subscription"],
   [/^https:\/\/infoweb-newsbank-com\./, "NewsBank, library sign-in"], [/^https:\/\/www\.proquest\.com\//, "ProQuest, library sign-in"], [/^https:\/\/drive\.google\.com\//, "Google Drive"]];
 let rows = 0, links = 0, kept = 0;
-for (const p of [...D.polls, ...D.conf, ...past]) {
-  const out = ledgerLinks(p.links, { articles: named, methodUrl: p.methodUrl, house: p.h }), where = `${p.k}`;
+for (const p of all) {
+  const out = linksOf(p), where = `${p.k}`;
   rows++;
   assert.equal(new Set(out.map((l) => l.t)).size, out.length, `${where}: two links share a label: ${out.map((l) => l.t).join(" | ")}`);
   assert.equal(new Set(out.filter((l) => !l.pending).map((l) => linkKey(l.href))).size, out.filter((l) => !l.pending).length, `${where}: two links open one page`);

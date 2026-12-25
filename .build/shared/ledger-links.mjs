@@ -57,6 +57,7 @@ const LINK_PAGES = [
   [/^https:\/\/e\.infogram\.com\/federal_newspoll_archive/, "Federal Newspoll Archive, primary vote (Infogram)"],
   [/infogram\.com\/federal-newspoll-archive-/, "Federal Newspoll Archive, 1985–1994 (Infogram)"],
   [/^https:\/\/auspoltracker\.com\/data\/historical-polls\/tables\/Newspoll_Federal_Archive/, "Federal Newspoll Archive (our copy)"],
+  [/^https:\/\/auspoltracker\.com\/archives\/aeforecasts\//, "Daniel Hirst’s poll database (our copy)"],
   [/^https:\/\/auspoltracker\.com\/data\/historical-polls\/receipts\//, "Quotes from the report (our copy)"],
   [/^https:\/\/auspoltracker\.com\/poll-articles\/[^/]*-graph\.png$/, "The report’s graph (our copy)"],
   [/books\.google\.com\/books\?id=HRl9GyjSOB8C/, "Murray Goot’s chapter in 2001: The Centenary Election, page 67 (Google Books)"],

@@ -26,6 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyShell, shellOptsFor } from "./site-shell.mjs";
+import { pollAnchor } from "./aeforecasts-anchor.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -91,12 +92,16 @@ const decades = [...byDecade.keys()].sort().reverse();
 const first = polls.map((p) => p.MidDate).sort()[0], last = polls.map((p) => p.MidDate).sort().at(-1);
 const yr = (iso) => iso.slice(0, 4);
 
+/* each poll's line can be linked to, as the poll ledger does (data/poll-source-links.json); two polls of one firm and
+   one date share the first one's */
+const anchored = new Set();
+const anchor = (p) => { const a = pollAnchor(p); if (anchored.has(a)) return ""; anchored.add(a); return ` id="${a}"`; };
 const decadeTables = decades.map((d) => {
   const ps = byDecade.get(d).sort((a, b) => b.MidDate.localeCompare(a.MidDate));
   const cols = COLS.filter((c) => ps.some((p) => filled(p[c.k] || "")));
   const anyNote = ps.some((p) => p.Comments);
   // one line a row, no indent: ~4,000 rows, and whitespace was half the page
-  const rows = ps.map((p) => `<tr><td>${esc(p.MidDate)}</td><td class="tl">${esc(p.Firm)}`
+  const rows = ps.map((p) => `<tr${anchor(p)}><td>${esc(p.MidDate)}</td><td class="tl">${esc(p.Firm)}`
     + (p.Brand && p.Brand !== p.Firm ? ` <span class="dim">(${esc(p.Brand)})</span>` : "") + "</td>"
     + cols.map((c) => `<td>${cell(p[c.k] || "")}</td>`).join("")
     + (anyNote ? `<td class="tl dim">${p.Comments ? note(p.Comments) : ""}</td>` : "") + "</tr>").join("\n");
@@ -200,6 +205,9 @@ table.rm td.tl.dim { white-space: normal; min-width: 180px; }
 table.rm tr.head th { font-weight: 600; border-bottom: 1px solid var(--line); padding-top: 5px; padding-bottom: 5px; color: var(--ink); }
 table.rm tr:not(.head) td { border-bottom: 1px solid var(--line-2); color: var(--ink-2); }
 table.rm .dim { color: var(--ink-faint); }
+/* the poll a ledger link opened */
+table.rm tr[id] { scroll-margin-top: 40vh; }
+table.rm tr:target td { background: oklch(0.80 0.13 85 / 0.32); color: var(--ink); }
 </style>
 </head>
 <body>
