@@ -96,10 +96,10 @@ CHANGES = [
      "text": "James Wallace won the by-election for the Liberal Party"},
     {"div": "Pittwater", "date": "2024-10-19", "kind": "by-election", "who": "Jacqui Scruby", "from": None, "to": "IND",
      "text": "Jacqui Scruby won the by-election as an independent"},
-    # Ward had sat as an independent since 2022; he resigned days before the
-    # Assembly were to vote on his expulsion (the Speaker's 12 August writ
-    # notice records the letter's receipt)
-    {"div": "Kiama", "date": "2025-08-12", "kind": "resigned", "who": "Gareth Ward", "from": "IND", "to": None,
+    # Ward had sat as an independent since 2022; he resigned an hour before the
+    # Assembly was to vote on his expulsion (the Speaker had his letter at 9:08
+    # on 8 August; the writ notice followed on the 12th)
+    {"div": "Kiama", "date": "2025-08-08", "kind": "resigned", "who": "Gareth Ward", "from": "IND", "to": None,
      "text": "Gareth Ward resigned from Parliament ahead of an expulsion vote"},
     {"div": "Kiama", "date": "2025-09-13", "kind": "by-election", "who": "Katelin McInerney", "from": None, "to": "ALP",
      "text": "Katelin McInerney won the by-election for Labor"},

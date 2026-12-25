@@ -37,7 +37,7 @@ const fsCanNative = () => {
   const de = document.documentElement;
   return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(de.requestFullscreen || de.webkitRequestFullscreen);
 };
-Object.assign(FS, { px: 8e6, el: null, parked: [], native: false, pushed: false, skipPop: false, leaving: false, bare: false, sheetUp: false, sheetDown: false, phone: false, play: null, auto: false, scrollY: 0, inert: [] });
+Object.assign(FS, { px: 8e6, el: null, parked: [], native: false, opening: false, pushed: false, skipPop: false, leaving: false, bare: false, sheetUp: false, sheetDown: false, phone: false, play: null, auto: false, scrollY: 0, inert: [] });
 
 function fsBuild() {
   if (FS.el) return;
@@ -208,9 +208,11 @@ function fsEnter(o = {}) {
   for (const c of FS.inert) c.inert = true;
   document.documentElement.classList.add("mp-fs", "mp-fs-lock");
   el.hidden = false; FS.veil.hidden = false;
-  FS.on = true;
+  FS.on = FS.opening = true;
   fsLayout(); fsView();
   el.classList.toggle("bare", FS.bare && !FS.phone);
+  // (the key takes its full-screen shape first: a phone's map is framed above the panel that holds it)
+  renderLegend();
   fsMeasure(true);
   const anim = !reduceMotion && o.animate !== false && !FS.native && r0.width > 0 && r0.bottom > 0 && r0.top < innerHeight;
   // the camera: held where it stood on screen as the frame opens round it, then flown to its fit
@@ -229,6 +231,7 @@ function fsEnter(o = {}) {
   fsPlayUI();
   FS.place = fsPlace();
   fsPlate();
+  FS.opening = false;
   if (anim) {
     const W = innerWidth, H = innerHeight;
     el.animate([{ clipPath: `inset(${r0.top}px ${W - r0.right}px ${H - r0.bottom}px ${r0.left}px round 4px)` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 640, easing: FS_EASE });
@@ -274,6 +277,7 @@ async function fsExit(o = {}) {
   renderLegend(); lensOverflow(); fitSearchPlaceholder(); paintMiniChamber();
   document.documentElement.classList.remove("mp-fs-lock");
   try { window.scrollTo({ top: FS.scrollY, behavior: "instant" }); } catch (e) { window.scrollTo(0, FS.scrollY); }
+  if (dawnOn()) dmHold(true); // (turned while it was open: the page isn't the height it was)
   const r1 = FS.stagePh.getBoundingClientRect();
   const framed = S.view !== "map" || atLastFit() || !!flight || T.k <= HOME.k * 1.001;
   const anim = anim0 && r1.width > 0 && r1.bottom > 0 && r1.top < innerHeight;
@@ -440,7 +444,9 @@ function fsRail() {
   if (FS.lane.value !== String(li)) FS.lane.value = String(li);
   fsLaneWidth();
   const was = $(".fs-stop.on", FS.rail), r0 = was ? was.getBoundingClientRect() : null, y0 = was ? was.dataset.y : null;
-  const sen = senOn();
+  const sen = fsSen();
+  // (the Dawn page fetches the other elections' upper houses only once their marks are on show)
+  if (sen && dawnOn() && FS.senOf !== lane) { FS.senOf = lane; const off = lane.filter((y) => SEN_YEARS.includes(y) && !SENY[y]); if (off.length) Promise.all(off.map((y) => loadSenate(y).catch(() => null))).then(() => { if (fsSen()) fsRail(); }); }
   // (two-figure years on a rail too narrow for four: a phone's, or a narrow window's)
   const short = FS.phone || FS.rail.clientWidth < lane.length * 56;
   FS.rail.classList.toggle("short", short);
@@ -466,7 +472,7 @@ function fsRail() {
   if (!now) return;
   // the stop chosen comes into view on a rail that scrolls (a phone's), and its mark glides over from the last
   const rr = FS.rail.getBoundingClientRect(), nr = now.getBoundingClientRect();
-  if (nr.left < rr.left + 8 || nr.right > rr.right - 8) FS.rail.scrollTo({ left: FS.rail.scrollLeft + nr.left - rr.left - (rr.width - nr.width) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  if (nr.left < rr.left + 8 || nr.right > rr.right - 8) FS.rail.scrollTo({ left: FS.rail.scrollLeft + nr.left - rr.left - (rr.width - nr.width) / 2, behavior: reduceMotion || FS.opening ? "auto" : "smooth" }); // (it opens there: the browser's own full screen would cut a glide short)
   if (r0 && y0 !== String(S.year) && !reduceMotion) {
     const u = $("u", now), n1 = now.getBoundingClientRect();
     if (Math.abs(r0.left - n1.left) > 0.5) u.animate([{ transform: `translateX(${r0.left - n1.left}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.65,0,.35,1)" });
@@ -555,7 +561,7 @@ function fsStop() {
 // the election stands on a wide screen's map, its title plate, for as long as the view lasts
 function fsPlate() {
   if (stampEl.classList.contains("wait")) return;
-  if (FS.on && !FS.phone) { showStamp(S.year, 1); stampDone(); }
+  if (FS.on && !FS.phone) { showStamp(S.year, 1); stampDone(); if (S.view === "chamber") schedule(); }
   else { clearTimeout(stampOff); stampEl.classList.remove("on"); }
 }
 
@@ -572,15 +578,17 @@ function fsSeatAt(m, i, y) {
   const r = hh.find((x) => x[0] === y && !x[4]);
   return r ? { fam: FAM(r[2]), who: r[3], party: partyName(r[2]), tpp: r[1] } : y === m.year ? { fam: holdFam(d.hold), who: d.hold.n, party: d.hold.pn, tpp: null } : null;
 }
+// whose elections the rail and its cards show: the upper house, in its chamber or on any of the Dawn page's Senate tabs
+const fsSen = () => senOn() || (dawnOn() && S.house === "senate" && !!SENM);
 function fsMix(y) {
-  const sen = senOn(), st = sen ? (S.ssel.level !== "aus" ? S.ssel.st : "AUS") : S.sel.level === "state" ? S.sel.st : "AUS";
+  const sen = fsSen(), st = sen ? (S.ssel.level !== "aus" ? S.ssel.st : "AUS") : S.sel.level === "state" ? S.sel.st : "AUS";
   return sen ? SENY[y] && senCounts(SENY[y], (d) => st === "AUS" || d.st === st) : SUM && SUM.seats[y] ? SUM.seats[y][st] : st !== "NSW" && META_FACTS.mix && META_FACTS.mix[y];
 }
 function fsCard(b) {
   const card = FS.card;
   if (!card) return;
   if (!b || FS.phone) { card.hidden = true; card.dataset.y = ""; return; }
-  const y = yearOf(b.dataset.y), m = M(), sd = m ? selDiv() : null, sen = senOn();
+  const y = yearOf(b.dataset.y), m = M(), sd = m ? selDiv() : null, sen = fsSen();
   const f = META_FACTS.house && META_FACTS.house[y];
   let h = "";
   if (sd != null && m && !sen) {
@@ -623,7 +631,8 @@ function fsToast(delay) {
   FS.toastT = setTimeout(() => {
     if (!FS.on) return;
     FS.toast.hidden = false;
-    if (!reduceMotion) FS.toast.animate([{ opacity: 0, transform: "translate(-50%, 6px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 380, easing: FS_EASE });
+    const x = dawnOn() ? 0 : "-50%"; // (the Dawn page stands it by the panel, off the map's foot)
+    if (!reduceMotion) FS.toast.animate([{ opacity: 0, transform: `translate(${x}, 6px)` }, { opacity: 1, transform: `translate(${x}, 0)` }], { duration: 380, easing: FS_EASE });
     FS.toastT = setTimeout(fsToastOff, 5200);
   }, delay);
 }
@@ -638,7 +647,7 @@ function fsToastOff() {
 /* ----- the ways in and out ----- */
 $("#fsgo").addEventListener("click", () => fsEnter());
 document.addEventListener("keydown", (e) => {
-  const typing = e.target.closest && e.target.closest("input,select,textarea");
+  const typing = e.target.closest && e.target.closest("input,select,textarea,.fd-pop"); // (a Dawn menu takes a typed name)
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if ((e.key === "f" || e.key === "F") && !e.repeat) { e.preventDefault(); if (FS.on) fsExit(); else fsEnter(); return; }
   if (!FS.on) return;

@@ -65,7 +65,8 @@ const areasFits = (m) => {
 };
 // the drawing in force on an election (the chamber and the list keep their seats)
 // (Chart lays its own plot over the stage: the map beneath keeps its seats)
-const drawOf = (m) => (S.view !== "map" || !m || m.house === "senate" || S.draw === "chart" ? "seats" : S.draw === "surface" && !surfaceFits(m) ? (areasFits(m) ? "areas" : "seats") : S.draw === "areas" && !areasFits(m) ? "seats" : S.draw);
+// (the Dawn page's senators and members stand on plain land: app-9c-dawn-senate.js, app-9e-dawn-members.js)
+const drawOf = (m) => (S.view !== "map" || !m || m.house === "senate" || S.draw === "chart" || dmDotMap() || (S.draw === "balloons" && dawnOn() && !dmPlaced(m)) ? "seats" : S.draw === "surface" && !surfaceFits(m) ? (areasFits(m) ? "areas" : "seats") : S.draw === "areas" && !areasFits(m) ? "seats" : S.draw);
 
 /* ----- the contest -----
    Labor v the Coalition is counted at every polling place. Labor v One Nation and the
@@ -213,6 +214,8 @@ function placesLack(m) {
   const b = m.booth; let have = 0;
   if (S.lens === "winner") { for (let j = 0; j < b.n; j++) if (b.raw.tcp[j] && b.raw.tcp[j][0] + b.raw.tcp[j][1]) have++; }
   else for (let j = 0; j < b.n; j++) { const v = boothValue(m, j); if (v != null && !Number.isNaN(v)) have++; }
+  // (on Dawn a place where the party had no candidate isn't one the count is missing)
+  if (dawnOn()) { let of = 0; for (let j = 0; j < b.n; j++) if (!dmAbsent(m.divs[b.d[j]])) of++; return have < 0.1 * of; }
   return have < 0.1 * b.n;
 }
 const placesLackMemo = (m) => { const k = readingKey(m); if (m._lack && m._lack.k === k) return m._lack.v; const v = placesLack(m); m._lack = { k, v }; return v; };
@@ -1406,7 +1409,7 @@ function balloonTip(m, g) {
   for (const j of g.ids) { const d = b.d[j]; seats.set(d, (seats.get(d) || 0) + b.formal[j]); }
   const top = [...seats].sort((p, q) => q[1] - p[1]).map(([d]) => ds(m.divs[d].n)), more = top.length - 2;
   const where = more > 0 ? `${top[0]}, ${top[1]} and ${more} other ${more === 1 ? "seat" : "seats"}` : top.join(" and ");
-  const read = S.lens === "winner" ? `${FAM_NAME[g.top]} ahead by ${int(g.size)} votes` : S.lens === "cls" ? valueText(g.top, "div", { m, d: null }) : valueText(g.val, "div", { m, d: null });
+  const read = S.lens === "winner" ? `${tipFam(g.top)} ahead by ${int(g.size)} votes` : S.lens === "cls" ? valueText(g.top, "div", { m, d: null }) : valueText(g.val, "div", { m, d: null });
   const size = S.lens === "winner" ? "" : ` · ${balloonWord(m)}: ${int(g.size)}`;
   return `<div class="tn">${int(g.n)} polling places</div><div class="tv">${esc(read)}</div><div class="ts">${where}${size}</div><div class="ts">Click to part them</div>`;
 }
@@ -1438,7 +1441,7 @@ function axisHedDek(m, idx, where) {
   const lead = v >= 50, hi = Math.max(v, 100 - v);
   let n = 0, k = 0, finals = 0;
   for (const i of idx) { const d = m.divs[i]; if ([d.A.b, d.B.b].includes(SP_PAIRS[pair][0]) && [d.A.b, d.B.b].includes(SP_PAIRS[pair][1])) finals++; for (const j of B.byDiv[i]) { const x = A.v[j]; if (Number.isNaN(x)) continue; n++; if ((x >= 50) !== lead) k++; } }
-  const hed = `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${f1(100 - hi)}${where}`;
+  const hed = `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${rest1(hi)}${where}`;
   const other = lead ? b : a, pct = (100 * k) / n;
   const places = k === 0 ? `${cap(other)} would lead at no polling place.` : pct < 1 ? `${cap(other)} would lead at only ${int(k)} of ${int(n)} polling places.` : `${cap(other)} would lead at ${f0(pct)}% of polling places.`;
   const seen = finals ? ` ${cap(words(finals))} ${finals === 1 ? "seat" : "seats"} really had this final two, and ${finals === 1 ? "its" : "their"} own ${finals === 1 ? "count stands" : "counts stand"}.` : "";
@@ -1449,7 +1452,7 @@ function axisSeatHedDek(m, d) {
   if (v == null) return { hed: `${Ac} and ${b} didn’t both stand in ${ds(d.n)}`, dek: "So this contest can’t be built here." };
   const lead = v >= 50, hi = Math.max(v, 100 - v), real = [d.A.b, d.B.b].includes(fa) && [d.A.b, d.B.b].includes(fb);
   if (real) return { hed: `${lead ? Ac : Bc} won ${f1(hi)}% against ${lead ? b : a} in ${ds(d.n)}`, dek: "This seat’s final two really were these two, so that’s its count at the polling places." };
-  return { hed: `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${f1(100 - hi)} in ${ds(d.n)}`, dek: `That’s an estimate, not a result: the seat’s final two were ${ds(d.A.n)} and ${ds(d.B.n)}. It takes the polling places’ first preferences and ${axisHow(m, pair, [d.i])}.` };
+  return { hed: `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${rest1(hi)} in ${ds(d.n)}`, dek: `That’s an estimate, not a result: the seat’s final two were ${ds(d.A.n)} and ${ds(d.B.n)}. It takes the polling places’ first preferences and ${axisHow(m, pair, [d.i])}.` };
 }
 
 /* ----- the key's own lines ----- */
@@ -1482,17 +1485,18 @@ function balloonKey(m, est) {
 function drawOpts(m) {
   const fits = surfaceFits(m);
   const areasNo = areasFits(m) ? "" : S.lens !== "seifa" ? "Areas paints the census’s own areas — pick the Census lens" : S.index === "hl" ? "The homeless lane stays as seats: the census counts that one per SA2 estimate, never as a share of every census area" : "No census-areas pack reads this frame’s census yet";
-  return DRAWS.map(([k, t]) => ({ k, t, why: k === "chart" && !chartFits(m) ? "Chart plots a figure: pick Two-party, Primary, Census or another lens with numbers"
+  return DRAWS.map(([k, t]) => ({ k, t, why: k === "balloons" && dawnOn() && !dmPlaced(m) ? "No polling place at this election has its location on record" : k === "chart" && !chartFits(m) ? "Chart plots a figure: pick Two-party, Primary, Census or another lens with numbers"
     : k === "surface" && !fits ? surfaceReason(m)
     : k === "areas" && areasNo ? areasNo : "" }));
 }
 function drawRowHTML(m) {
+  if (dmDotMap()) return "";
   const on = S.draw === "chart" ? "chart" : drawOf(m);
   // (the Water and City-names switches close the row, at its far end)
   return `<div class="lg-draw lg-row" role="group" aria-label="Draw the map as"><span>Draw</span>${drawOpts(m).map(({ k, t, why }) => `<button type="button" data-draw="${k}" aria-pressed="${on === k && !why}"${why ? ` disabled title="${why}"` : ""}><span class="tw" data-t="${t}">${t}</span></button>`).join("")}<span class="lg-jgap"></span>${waterToggleHTML(!S.waterOff)}${townsToggleHTML(!S.townsOff)}</div>`;
 }
 /* ----- what the balloons leave out -----
-   Postal, absent and declaration votes are counted by seat, not at a place, so neither
+   Postal, absent, and declaration votes are counted by seat, not at a place, so neither
    drawing has anywhere to put them; nor have the places with no spot (balloonPlace). The key
    says how many votes that is in the place chosen and, where the balloons read the two-party
    lead, which way they went. That lead is each seat's count less the lead its balloons draw,
@@ -1537,6 +1541,14 @@ function undrawnHTML(m, est) {
   const lead = !led ? "" : Math.abs(u.lead) < 0.5 ? ", level" : `, ${u.lead > 0 ? "Labor" : "Coalition"} by ${roughly(Math.abs(u.lead))}`;
   return `<div class="lg-undrawn">Not drawn: ${roughly(u.n)} postal and other votes${lead}</div>`;
 }
+// what the surface stands on in the place that's open: its polling places, and their share of its formal votes
+function surfaceCover(m) {
+  const data = SF.m === m && SF.key === readingKey(m) ? SF.data : null; if (!data) return null;
+  const selected = selDiv(), st = S.sel.level === "state" ? S.sel.st : null;
+  let total = 0, included = 0, sites = 0;
+  for (const d of m.divs) if (selected != null ? d.i === selected : !st || d.st === st) { total += d.formal; included += data.seatVotes[d.i]; sites += data.seatN[d.i]; }
+  return { sites, share: total ? 100 * included / total : 0 };
+}
 // the note under the drawing's name: what the picture is, and for a built contest what it stands on
 function drawNoteHTML(m) {
   const d = drawOf(m);
@@ -1547,16 +1559,8 @@ function drawNoteHTML(m) {
     const vin = areasVintage(m), got = AR.packs[vin] && AR.packs[vin].pack, near = m.demoInterp && m.demoInterp.nearestSide === vin;
     return `${S.draw === "surface" ? `<div class="lg-note">Census figures are shown as Areas; Surface is unavailable for this measure.</div>` : ""}<div class="lg-note">${got ? `The census’s ${int(got.geoms.length)} census areas, each as counted at the ${vin} census${near ? ` — the nearest single census, ${vin}, since this frame blends two` : ""}. Empty land stays paper, and so does any area the ABS suppresses a figure for.` : "Loading the census areas…"}</div>`;
   }
-  const modelled = axisNow(m) !== "AC";
-  const selected = selDiv(), st = S.sel.level === "state" ? S.sel.st : null;
-  const data = SF.m === m && SF.key === readingKey(m) ? SF.data : null;
-  let total = 0, included = 0, sites = 0;
-  for (const d of m.divs) {
-    if (selected != null ? d.i !== selected : st && d.st !== st) continue;
-    total += d.formal;
-    if (data) { included += data.seatVotes[d.i]; sites += data.seatN[d.i]; }
-  }
-  const coverage = data ? `${int(sites)} polling places · ${f0(total ? 100 * included / total : 0)}% of this selection’s formal House votes.` : SF.m === m && SF.empty ? "No eligible local results for this measure. Choose Seats or Balloons." : "Loading local results…";
+  const modelled = axisNow(m) !== "AC", on = surfaceCover(m);
+  const coverage = on ? `${int(on.sites)} polling places · ${f0(on.share)}% of this selection’s formal House votes.` : SF.m === m && SF.empty ? "No eligible local results for this measure. Choose Seats or Balloons." : "Loading local results…";
   return `<div class="lg-note">${modelled ? "Modelled contest, smoothed from ordinary polling places." : "Nearby ordinary polling-place results, smoothed."} Within 25 km. Pale edges mean less local support; neutral land has no estimate. This describes where votes were cast, not where voters live.</div><div class="lg-undrawn">${coverage} Early centres, mobile teams and unlocated votes remain in seat totals, outside the surface.</div>`;
 }
 // the key's ramp in the surface's steps

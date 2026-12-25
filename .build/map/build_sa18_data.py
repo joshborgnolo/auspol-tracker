@@ -113,10 +113,17 @@ def main():
                    1 if c["n"] == win_n else 0, 0]
                   for c in cands_sorted]
 
+        # every seat's own final pair, whoever they were, as the page prints it:
+        # [place on the roster above, votes]
+        at = {(c["n"], c["ab"]): i for i, c in enumerate(cands_sorted)}
+        if any((n, ab) not in at for n, ab, _ in past["tcp"]):
+            ffail(f"{name}: a final-pair candidate is not on its own roster")
+        tcp = [[at[(n, ab)], v] for n, ab, v in past["tcp"]]
+
         rec = {
             "id": len(D), "n": name, "st": "SA",
             "c": c_rows,
-            "inf": past["inf"], "tcp": [], "fl": [], "h": [],
+            "inf": past["inf"], "tcp": tcp, "fl": [], "h": [],
             "enrolled": None,
             "demo": demo[name], "seifa": seifa[name],
         }

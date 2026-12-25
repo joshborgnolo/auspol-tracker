@@ -8,7 +8,7 @@ From the AEC's Virtual Tally Room (.build/aec-flow-src/senate-fpv/, landed by .b
 
 Votes are summed into the map's six families, as the House's are (build_map_data.py's bucket), with the
 Senate's own codes on the same rails: the Liberal-National joint tickets (LPNP), Labor's Country Labor ticket
-(ALPC), the Victorian Greens (GVIC), and a group carrying no party but its candidate's own name (David
+(ALPC), the Victorian Greens (GVIC, and AGV in 1996), and a group carrying no party but its candidate's own name (David
 Pocock's) read as independent, as ungrouped and "Non Affiliated" candidates are.
 
 Output: { year, divs: { <division>: [formal, alp, lnp, grn, onp, ind, oth] } (all vote types, as the House's
@@ -26,6 +26,8 @@ YEARS = [1996, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]
 STATES = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]
 FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"]
 COAL = {"LP", "LNP", "NP", "CLP", "NAT", "LNQ", "LPNP"}
+# (as build_map_data.py's: Victoria's Greens were AGV on the 1996 ballot)
+GREENS = {"GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"}
 
 
 def rows(path):
@@ -42,7 +44,7 @@ def bucket(ab, name, members):
         return "alp"
     if ab in COAL:
         return "lnp"
-    if ab in ("GRN", "GVIC", "TG", "GWA"):
+    if ab in GREENS:
         return "grn"
     if ab in ("ON", "HAN"):
         return "onp"

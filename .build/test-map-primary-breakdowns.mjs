@@ -20,11 +20,12 @@ const ctx = vm.createContext({
   css: (c) => c, esc: (s) => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;"), f1: (n) => n.toFixed(1), sgn: (n) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1),
   famLeg: (f) => labels[f], partyShort: (ab,pn) => pn || ab,
   prevYearOf: (y) => (y === 2025 ? 2022 : null), flowSeat: (d) => !!d.flowOk, ds: (s) => String(s), int: (v) => Math.round(v).toLocaleString("en-AU"), f0: (v) => Math.round(v).toString(),
+  rest1: (v) => (100 - +v.toFixed(1)).toFixed(1), rest0: (v) => (100 - Math.round(v)).toString(), votesN: (n) => `${Math.round(n).toLocaleString("en-AU")} ${Math.round(n) === 1 ? "vote" : "votes"}`,
   SP_PAIRS: { AC: ["alp", "lnp"], AO: ["alp", "onp"], CO: ["lnp", "onp"], GO: ["grn", "onp"], GA: ["grn", "alp"], GC: ["grn", "lnp"] },
   SP_DONORS: { AC: ["grn", "onp", "oth"], AO: ["lnp", "grn", "oth"], CO: ["alp", "grn", "oth"], GO: ["alp", "lnp", "oth"], GA: ["lnp", "onp", "oth"], GC: ["alp", "onp", "oth"] },
   SPD: {}, spOf: (m) => (m && m.spData) || ctx.SPD[2025] || null, spAbsent: () => null, spGvtYear: (y) => (vmS.gvt ? 2013 : null),
   spName: (fam) => (fam === "alp" ? "Labor" : fam === "onp" ? "One Nation" : "the Coalition"),
-  isNowY: (y) => y === "now", frameBaseY: () => 2025, M: () => current, FS: { on: false },
+  isNowY: (y) => y === "now", frameBaseY: () => 2025, M: () => current, FS: { on: false }, dawnOn: () => false,
   $: () => ({ focus() { focusCount++; } }),
 });
 vm.runInContext(read(".build/map/app/app-4-story.js"), ctx, { filename: "app-4-story.js" });
@@ -197,7 +198,8 @@ assert.equal(rowsSa16.find((r)=>r[4]==="oth")[2],null,"a lump beside a breakout 
   assert.ok(sr.includes("Greens") && sr.includes(">150 ballots<") && sr.includes(">60%<") && sr.includes(">40%<"), "a donor cohort pools across the view's seats, split to the contest's parties");
   assert.ok(sr.includes("Others and independents") && sr.includes(">15 ballots<") && sr.includes(">67%<"), "the others-and-independents cohort pools too");
   assert.ok(sr.includes("One Nation") && sr.includes(">10 ballots<") && sr.includes(">70%<"), "a second named cohort");
-  assert.ok(sr.includes("to Labor") && sr.includes("the Coalition"), "the bar's ends wear the contest's parties");
+  assert.ok(sr.includes("to Labor") && sr.includes("<span>Coalition <b"), "the bar's ends wear the contest's parties, with no article before a figure");
+  assert.ok(sr.includes(">67%<") && sr.includes(">33%<") && !sr.includes(">34%<"), "a row's two shares add to 100 as printed");
   assert.ok(!sr.includes("tickets"), "a ballot-era year reads ballots");
   vmS.gvt = true;
   assert.ok(api.areaSpRows(spm, [0, 1]).includes("tickets"), "the ticket era reads as tickets");

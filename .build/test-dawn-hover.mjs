@@ -117,12 +117,13 @@ try {
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
   // Chrome ends its sentence with a full stop and Puppeteer's own messages have none,
-  // so an exact match missed the real error and the retry never ran (23 Dec 2026).
+  // so an exact match missed the real error and the retry never ran (23 Dec 2026). Puppeteer
+  // can also leave a line of its own stack after the sentence, so only the first line counts.
   const isSvgLifetimeError = (error) => [
     "Node is either not clickable or not an Element",
     "Node is detached from document",
     "Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'",
-  ].includes(error.message.replace(/\.$/, ""));
+  ].includes(error.message.split("\n")[0].replace(/\.$/, ""));
   const clickSvgControl = async (selector) => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try { await page.click(selector); return; }
@@ -427,90 +428,108 @@ try {
   assert.ok(popBounds.left >= 0 && popBounds.right <= popBounds.viewport, "the open filter popover stays inside the phone viewport: " + JSON.stringify(popBounds));
   await page.keyboard.press("Escape");
   assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the shared filter popover");
-  /* The electoral map's three pickers use the same shared trigger and listbox.
-     Their hidden selects still own the map's state, including programmatic updates. */
+  /* The electoral map's Election menu uses the same shared trigger and listbox. Its hidden select still
+     owns the map's election, including programmatic updates. The chamber, the tabs, and how the map is
+     drawn are the page's own controls, and follow the engine as well as drive it. */
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${port}/electoral-map/#y=2025`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__map && document.querySelectorAll("#dm-year option").length > 1 && document.querySelector("#dm-year-pop") && document.querySelector('[aria-controls="dm-year-pop"] .fd-text').textContent.includes("2025 election"));
-  async function expectMapSearch(width, height) {
+  async function expectMapSearch(width, height, want) {
     await page.setViewport({ width, height });
+    // a phone's search is behind the bar's magnifying glass, on the map: a window made narrow keeps its place, which may be further down
+    if (width < 600) {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await page.$eval("#map", (el) => el.scrollIntoView({ behavior: "instant" }));
+      await page.click("#dm-find");
+      await page.waitForFunction(() => document.querySelector("#q").getBoundingClientRect().width > 0);
+    }
     const got = await page.evaluate(() => {
       const label = document.querySelector(".dm-ctl .mp-search label"), input = document.querySelector("#q"), icon = label.querySelector("svg"), ls = getComputedStyle(label), cs = getComputedStyle(input), r = label.getBoundingClientRect();
-      return { height: r.height, inputHeight: input.getBoundingClientRect().height, fontSize: cs.fontSize, fontWeight: cs.fontWeight, radius: ls.borderRadius, icon: [icon.getBoundingClientRect().width, icon.getBoundingClientRect().height], inset: input.getBoundingClientRect().left - r.left, resultsTop: parseFloat(getComputedStyle(document.querySelector("#sugg")).top), fits: r.right <= innerWidth };
+      return { height: r.height, inputHeight: input.getBoundingClientRect().height, fontSize: cs.fontSize, fontWeight: cs.fontWeight, radius: ls.borderRadius, icon: [icon.getBoundingClientRect().width, icon.getBoundingClientRect().height], inset: input.getBoundingClientRect().left - r.left, resultsTop: parseFloat(getComputedStyle(document.querySelector("#sugg")).top), fits: r.left >= 0 && r.right <= innerWidth };
     });
-    assert.deepEqual(got, { height: 36, inputHeight: 34, fontSize: "15px", fontWeight: "400", radius: "999px", icon: [14, 14], inset: 35, resultsTop: 42, fits: true }, `${width}×${height}: search matches the polls' pill, icon, inset and typography`);
+    assert.deepEqual(got, { ...want, fontWeight: "400", radius: "999px", icon: [14, 14], fits: true }, `${width}×${height}: search is the site's pill, icon, inset and typography`);
+    if (width < 600) { await page.click("#dm-find"); await page.waitForFunction(() => !document.querySelector("#q").getBoundingClientRect().width); }
   }
-  await expectMapSearch(1280, 900);
-  for (const id of ["dm-year", "dm-basis", "dm-view"]) {
-    assert.equal(await page.$eval(`#${id}`, (el) => el.hidden), true, id + " keeps its native select hidden behind the shared control");
-    assert.equal(await page.$eval(`[aria-controls="${id}-pop"]`, (el) => el.getAttribute("role")), "combobox", id + " uses the polls' combobox chrome");
-    assert.equal(await page.$eval(`#${id}-pop`, (el) => el.getAttribute("role")), "listbox", id + " uses the shared listbox");
+  await expectMapSearch(1280, 900, { height: 36, inputHeight: 34, fontSize: "15px", inset: 35, resultsTop: 42 });
+  assert.equal(await page.$eval("#dm-year", (el) => el.hidden), true, "the Election menu keeps its native select hidden behind the shared control");
+  assert.equal(await page.$eval('[aria-controls="dm-year-pop"]', (el) => el.getAttribute("role")), "combobox", "the Election menu uses the polls' combobox chrome");
+  assert.equal(await page.$eval("#dm-year-pop", (el) => el.getAttribute("role")), "listbox", "the Election menu uses the shared listbox");
+  async function expectMapYear(value, label) {
+    await page.waitForFunction((value, label) => {
+      const select = document.querySelector("#dm-year"), trigger = document.querySelector('[aria-controls="dm-year-pop"]');
+      return select.value === value && String(window.__map.S.year) === value && trigger.querySelector(".fd-text").textContent === label && trigger.getAttribute("aria-expanded") === "false";
+    }, {}, value, label);
   }
-  async function expectMapSelect(id, value, label) {
-    await page.waitForFunction((id, value, label) => {
-      const select = document.querySelector("#" + id), trigger = document.querySelector(`[aria-controls="${id}-pop"]`), S = window.__map.S;
-      const engineValue = id === "dm-year" ? S.year : id === "dm-basis" ? S.lens : S.view;
-      return select.value === value && String(engineValue) === value && trigger.querySelector(".fd-text").textContent === label && trigger.getAttribute("aria-expanded") === "false";
-    }, {}, id, value, label);
+  async function pickMapYear(value, label) {
+    await page.click('[aria-controls="dm-year-pop"]');
+    await page.waitForSelector("#dm-year-pop:not([hidden])");
+    await page.click(`#dm-year-pop .fd-opt[data-value="${value}"]`);
+    await expectMapYear(value, label);
   }
-  async function mapPick(id, value, label) {
-    await page.click(`[aria-controls="${id}-pop"]`);
-    await page.waitForSelector(`#${id}-pop:not([hidden])`);
-    await page.click(`#${id}-pop .fd-opt[data-value="${value}"]`);
-    await expectMapSelect(id, value, label);
-  }
+  const mapHead = () => page.$eval("#map-h", (el) => el.textContent);
+  const expectMapTab = (lens) => page.waitForFunction((lens) => window.__map.S.lens === lens && document.querySelector('#dm-tabs [aria-selected="true"]').dataset.dmlens === lens && document.querySelectorAll('#dm-tabs [aria-selected="true"]').length === 1, {}, lens);
+  const expectMapDraw = (view, draw, label) => page.waitForFunction((view, draw, label) => window.__map.S.view === view && (view !== "map" || window.__map.S.draw === draw) && document.querySelector("[data-dmas]").textContent.trim() === label, {}, view, draw, label);
   await page.click('[aria-controls="dm-year-pop"]');
   await page.waitForSelector('#dm-year-pop:not([hidden])');
   assert.deepEqual(await page.$$eval('#dm-year-pop .fd-group', (els) => els.map((el) => el.textContent)), ["Federal elections", "Victorian state elections", "New South Wales state elections", "Queensland state elections", "Tasmanian state elections", "ACT general elections", "South Australian state elections", "Western Australian state elections", "Northern Territory general elections"], "the Election popover names every jurisdiction group in full, including Federal");
   await page.click('#dm-year-pop .fd-opt[data-value="2022"]');
-  await expectMapSelect("dm-year", "2022", "2022 election");
-  assert.equal(await page.$eval("#map-h", (el) => el.textContent), await page.evaluate(() => JSON.parse(document.querySelector("#dawn-data").textContent).heads[2022]), "the headline follows the selected 2022 election");
-  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 77 seats to the Coalition’s 58", "the 2022 result replaces the 2025 default wording");
-  await mapPick("dm-basis", "tpp", "Two-party");
-  await mapPick("dm-view", "list", "List");
+  await expectMapYear("2022", "2022 election");
+  assert.equal(await mapHead(), "Labor won a majority: 77 seats to the Coalition’s 58", "the headline follows the selected 2022 election");
+  await page.click('#dm-tabs [data-dmlens="tpp"]');
+  await expectMapTab("tpp");
+  await page.click("[data-dmas]");
+  await page.waitForSelector('[data-dmshow="list"]', { visible: true });
+  await page.click('[data-dmshow="list"]');
+  await expectMapDraw("list", null, "List");
   await page.evaluate(() => window.__map.setView("map"));
-  await expectMapSelect("dm-view", "map", "Map");
+  await expectMapDraw("map", "seats", "Seats");
   await page.evaluate(() => window.__map.setLens("fp"));
-  await expectMapSelect("dm-basis", "fp", "Primary");
+  await expectMapTab("fp");
   await page.evaluate(async () => { await window.__map.setYear(2025); });
-  await expectMapSelect("dm-year", "2025", "2025 election");
-  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 94 seats to the Coalition’s 43", "returning to 2025 restores its own headline");
-  await mapPick("dm-year", "vic26", "Victoria 2026 election");
-  assert.equal(await page.evaluate(() => window.__map.S.year), "vic26", "the Victorian 2026 frame is active in the shared engine");
-  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "The Coalition won a majority: 74 seats to the Greens’ 9", "Victoria 2026 has its own heading, not the last federal headline");
-  assert.equal(await page.$eval("#em-chapeau", (el) => el.textContent), "The Coalition won 74 of 88 Legislative Assembly seats:", "the Assembly count is Victoria’s own 88-seat total");
-  assert.equal(await page.$eval("#em-senate-chapeau", (el) => el.textContent), "The Coalition held 16 of 40 Legislative Council seats:", "the Council count is its own 40-seat total and Coalition family");
+  await expectMapYear("2025", "2025 election");
+  await page.click('#dm-tabs [data-dmlens="winner"]');
+  await expectMapTab("winner");
+  assert.equal(await mapHead(), "Labor won a majority: 94 seats to the Coalition’s 43", "returning to 2025 restores its own headline");
+  await pickMapYear("vic26", "Victoria 2026 election");
+  assert.equal(await mapHead(), "The Coalition won a majority: 74 seats to the Greens’ 9", "Victoria 2026 has its own heading, not the last federal headline");
+  assert.equal(await page.$eval("#em-chapeau", (el) => el.textContent), "The Coalition won 74 of 88 Assembly seats:", "the Assembly count is Victoria’s own 88-seat total");
+  assert.equal(await page.$eval("#em-senate-chapeau", (el) => el.textContent), "The Coalition held 16 of 40 Council seats:", "the Council count is its own 40-seat total and Coalition family");
   assert.equal(await page.$eval("#em-maj span", (el) => el.textContent), "45 for a majority", "the Assembly majority line is not hardcoded at 76");
   assert.equal(await page.$eval("#em-senate-maj span", (el) => el.textContent), "21 for a majority", "the Council majority line is its own 21 seats");
   assert.match(await page.$eval("#pv-whisker-label", (el) => el.textContent), /Victoria 2026 election/, "the timeline control describes the selected state election");
-  await mapPick("dm-year", "2022", "2022 election");
-  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 77 seats to the Coalition’s 58", "returning to return to 2022 restores its actual headline");
+  assert.deepEqual(await page.$$eval("#dm-house [role=radio]", (els) => els.map((el) => el.textContent)), ["Assembly", "Council"], "a state's switch names its own two houses");
+  await pickMapYear("2022", "2022 election");
+  assert.equal(await mapHead(), "Labor won a majority: 77 seats to the Coalition’s 58", "returning to 2022 restores its actual headline");
   assert.equal(await page.$eval("#em-chapeau", (el) => el.textContent), "Labor won 77 of 151 House seats:", "returning to federal 2022 restores the lower-house totals too");
   assert.equal(await page.$eval("#em-senate-chapeau", (el) => el.textContent), "The Coalition held 32 of 76 Senate seats:", "returning to federal 2022 restores the Senate totals too");
   assert.equal(await page.$eval("#em-maj span", (el) => el.textContent), "76 for a majority", "the federal lower-house majority resets to 76");
   await page.evaluate(async () => { await window.__map.setYear(2025); });
-  await expectMapSelect("dm-year", "2025", "2025 election");
+  await expectMapYear("2025", "2025 election");
 
-  await page.focus('[aria-controls="dm-basis-pop"]');
+  await page.focus('[aria-controls="dm-year-pop"]');
   await page.keyboard.press("ArrowDown");
-  await page.waitForSelector('#dm-basis-pop:not([hidden])');
+  await page.waitForSelector('#dm-year-pop:not([hidden])');
+  const mapOptAt = () => page.evaluate(() => [...document.querySelectorAll("#dm-year-pop .fd-opt")].indexOf(document.activeElement));
+  const optFrom = await mapOptAt();
+  assert.ok(optFrom >= 0, "opening the menu from the keyboard puts the focus on an option");
   await page.keyboard.press("ArrowDown");
-  assert.equal(await page.$eval("#dm-basis", (el) => el.value), "fp", "walking the popover's options does not also walk the map's lenses");
+  assert.equal(await mapOptAt(), optFrom + 1, "the arrow keys walk the open menu one option at a time");
+  assert.equal(await page.$eval("#dm-year", (el) => el.value), "2025", "walking the popover's options does not also choose them");
   assert.equal(await page.evaluate(() => window.__map.S.year), 2025, "the popover's arrow keys leave the election alone");
   await page.keyboard.press("Escape");
-  assert.equal(await page.$eval('[aria-controls="dm-basis-pop"]', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the map's shared popover");
-  await expectMapSearch(390, 844);
+  assert.equal(await page.$eval('[aria-controls="dm-year-pop"]', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the map's shared popover");
+  const phoneSearch = { height: 42, inputHeight: 38, fontSize: "16px", inset: 36, resultsTop: 48 };
+  await expectMapSearch(390, 844, phoneSearch);
+  const insidePhone = async (sel, what) => { const at = await page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; }); assert.ok(at.left >= 0 && at.right <= at.viewport && at.right > at.left, what + " stays inside the phone viewport: " + JSON.stringify(at)); };
   await page.click('[aria-controls="dm-year-pop"]');
   await page.waitForSelector('#dm-year-pop:not([hidden])');
-  const mapPopBounds = await page.$eval('#dm-year-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
-  assert.ok(mapPopBounds.left >= 0 && mapPopBounds.right <= mapPopBounds.viewport, "the Election popover stays inside the phone viewport: " + JSON.stringify(mapPopBounds));
+  await insidePhone("#dm-year-pop", "the Election popover");
   await page.keyboard.press("Escape");
-  await page.click('[aria-controls="dm-view-pop"]');
-  await page.waitForSelector('#dm-view-pop:not([hidden])');
-  const viewPopBounds = await page.$eval('#dm-view-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
-  assert.ok(viewPopBounds.left >= 0 && viewPopBounds.right <= viewPopBounds.viewport, "the right-hand View popover stays inside the phone viewport: " + JSON.stringify(viewPopBounds));
+  await page.click("[data-dmas]");
+  await page.waitForSelector('[data-dmshow="list"]', { visible: true });
+  await insidePhone("#dm-as [role=menu]", "the menu of ways to draw the map, at the right-hand edge,");
   await page.keyboard.press("Escape");
-  await expectMapSearch(390, 650);
+  await expectMapSearch(390, 650, phoneSearch);
 
   await page.goto(`http://127.0.0.1:${port}/demographics/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('.facets [aria-controls="finding-working"]');
@@ -554,7 +573,8 @@ try {
     const cdp = await page.createCDPSession(), touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 330, y }] });
     const lift = () => page.evaluate(() => { const w = document.querySelector("#tpp>.wrap"); return { seen: w.offsetTop - w.getBoundingClientRect().top, raw: scrollY - document.querySelector("#tpp").offsetTop }; });
     await touch("touchStart", 700);
-    for (const y of [688, 664, 630]) await touch("touchMove", y);
+    /* in small steps, as a finger goes: Chrome can lose the whole of a 34px jump, and the page then stops short */
+    for (let y = 695; y >= 630; y -= 5) await touch("touchMove", y);
     /* held still first, so Chrome has no fling to carry on under the return */
     await new Promise((r) => setTimeout(r, 200));
     const held = await lift(), stretch = 874 * (1 - 1 / (held.raw * 0.55 / 874 + 1));
@@ -660,6 +680,7 @@ try {
   assert.equal(isSvgLifetimeError(new Error("Node is either not clickable or not an Element")), true, "the original stale SVG handle retries");
   assert.equal(isSvgLifetimeError(new Error("Node is detached from document")), true, "the newer detached SVG handle retries too");
   assert.equal(isSvgLifetimeError(new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.")), true, "Puppeteer's IntersectionObserver stale SVG handle retries too");
+  assert.equal(isSvgLifetimeError(new Error("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'.\nvisibleRatio (pptr:evaluate;ElementHandle.isIntersectingViewport:1:1)")), true, "and with a line of Puppeteer's stack after it");
   assert.equal(isSvgLifetimeError(new Error("navigation failed")), false, "an unrelated browser error never retries silently");
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics; the final panel immediately returns to its top; the Sankey stays steady on refresh");

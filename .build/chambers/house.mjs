@@ -218,7 +218,7 @@ export function seatMembers() {
   return ms.map((m, i) => ({ ...m, place: open[to[i]].p, miss: Math.hypot(m.x - off[0] - open[to[i]].at[0], m.y - off[1] - open[to[i]].at[1]) }));
 }
 // Least-cost matching of n rows to m >= n columns (the Hungarian method).
-function assign(c) {
+export function assign(c) {
   const n = c.length, m = c[0].length, u = Array(n + 1).fill(0), v = Array(m + 1).fill(0), p = Array(m + 1).fill(0), way = Array(m + 1).fill(0);
   for (let i = 1; i <= n; i++) {
     p[0] = i; let j0 = 0; const min = Array(m + 1).fill(Infinity), used = Array(m + 1).fill(false);

@@ -18,6 +18,9 @@ const sum = (a) => { let s = 0; for (const v of a) s += v; return s; };
 const nn = (v) => (v == null || Number.isNaN(v) ? null : v);
 const f1 = (v) => (v == null || Number.isNaN(v) ? "–" : v.toFixed(1));
 const f0 = (v) => (v == null || Number.isNaN(v) ? "–" : Math.round(v).toString());
+// the other half of a pair that makes 100, from the first half as printed: rounded on its own, 12.5 and 87.5 print 13 and 88
+const rest1 = (v) => f1(100 - +f1(v)), rest0 = (v) => f0(100 - +f0(v));
+const votesN = (n) => `${int(n)} ${Math.round(n) === 1 ? "vote" : "votes"}`;
 const int = (v) => (v == null ? "–" : Math.round(v).toLocaleString("en-AU"));
 const sgn = (v, d = 1) => (v == null || Number.isNaN(v) ? "–" : (v > 0.049 ? "+" : v < -0.049 ? "−" : "") + Math.abs(v).toFixed(d));
 const pts = (v) => { const a = Math.abs(v); return `${a.toFixed(1)} point${a.toFixed(1) === "1.0" ? "" : "s"}`; };
@@ -173,7 +176,7 @@ function buildRamps() {
       loinc: seq(20, 0.13), hiqinc: seq(275, 0.12), incmed: seq(48, 0.14),
       agemed: seq(86, 0.14), a0018: seq(287, 0.13), a1824: seq(185, 0.13), a1834: seq(150, 0.13), a3554: seq(128, 0.14), a55: seq(349, 0.13), a75: seq(26, 0.14), a85: seq(76, 0.13),
       y12: seq(115, 0.12), y10less: seq(245, 0.12), atsci: seq(322, 0.12), u15: seq(175, 0.12), onepar: seq(220, 0.12),
-      pt: seq(330, 0.13), noncit: seq(300, 0.13), bigfam: seq(142, 0.12), hl: seq(310, 0.08),
+      pt: seq(330, 0.13), noncit: seq(300, 0.13), arr10: seq(155, 0.12), engpoor: seq(265, 0.12), bigfam: seq(142, 0.12), hl: seq(310, 0.08),
       unemp: seq(8, 0.13), uny: seq(38, 0.13),
       rel: seq(88, 0.12), ten: seq(258, 0.12), anc: seq(228, 0.10),
       occ: seq(210, 0.11), ind: seq(168, 0.11), mar: seq(163, 0.12) },
@@ -188,31 +191,37 @@ const STATE_SHORT = { NSW: "NSW", VIC: "Vic", QLD: "Qld", WA: "WA", SA: "SA", TA
 const STATE_POSS = { NSW: "New South Wales’s", VIC: "Victoria’s", QLD: "Queensland’s", WA: "Western Australia’s", SA: "South Australia’s", TAS: "Tasmania’s", ACT: "the ACT’s", NT: "the Northern Territory’s" };
 const FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"];
 const FAM_NAME = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", ind: "Independent", csa: "Community Strong", oth: "Other" };
-const FAM_PL = { alp: "Labor", lnp: "the Coalition", grn: "the Greens", onp: "One Nation", ind: "independents", csa: "Community Strong", oth: "others" };
+// (on the Dawn page a state's frame calls its right by its own name everywhere: coalW)
+const FAM_PL = { alp: "Labor", get lnp() { return dawnOn() && STATE_YEARS.has(S.year) ? coalW() : "the Coalition"; }, grn: "the Greens", onp: "One Nation", ind: "independents", csa: "Community Strong", oth: "others" };
 // the family a seat's holder reads as in "now": Community Strong's pair get
 // their own colour, while the vote tallies keep them in the independent family
 const holdFam = (h) => (h.ab === "CSA" ? "csa" : h.fam);
 const FAM_LEG = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", ind: "Independents", csa: "Community Strong", oth: "Others" };
 // a family's name in the legend's words: a state frame's opposition is the Liberals
-const famLeg = (f) => (f === "lnp" && STATE_YEARS.has(S.year) ? "Liberals" : FAM_LEG[f]);
+const famLeg = (f) => (f === "lnp" && STATE_YEARS.has(S.year) ? (dawnOn() ? dmCoal() : "Liberals") : FAM_LEG[f]);
 /* the parties as compact column-head codes (the list table's lens header) */
 const FAM_CODE = { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", ind: "IND", csa: "CS", oth: "OTH" };
 // the same codes on the seat tallies, the frame's own name for the right: LIB where the state has
 // no Coalition (SA, Victoria, WA say Liberals, as coalW does), LNP in Queensland
 const famTag = (f) => (f !== "lnp" || !STATE_YEARS.has(S.year) ? FAM_CODE[f] : QLD_YEARS.has(S.year) ? "LNP" : NSW_YEARS.has(S.year) ? "L/NP" : "LIB");
 // the ECSA's own codes ride the same rails: LIB is the Coalition, ONP One Nation
-const FAM = (ab) => (ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" : ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" : ab === "ON" || ab === "HAN" || ab === "ONP" ? "onp" : ab === "IND" || ab === "" || ab === "NAFD" || ab === "CSA" ? "ind" : "oth");
-const PARTY = { ALP: "Labor", LP: "Liberal", LIB: "Liberal", LNP: "Liberal National", LNQ: "Liberal National", NP: "Nationals", NAT: "Nationals", NATS: "Nationals", CLP: "Country Liberal", GRN: "Greens", GA: "Greens", GWA: "Greens (WA)", TG: "Tasmanian Greens", GVIC: "Victorian Greens", AD: "Democrats", IND: "Independent", NAFD: "Independent", ON: "One Nation", ONP: "One Nation", HAN: "One Nation", KAP: "Katter’s Australian", PUP: "Palmer United", UAPP: "United Australia", LDP: "Liberal Democrats", AJP: "Animal Justice", CYA: "Trumpet of Patriots", FFP: "Family First", FFPA: "Family First", LTP: "Libertarian", HMP: "Legalise Cannabis", GRPF: "People First", SAL: "Socialist Alliance", VNS: "Victorian Socialists", ASP: "Shooters, Fishers and Farmers", AUC: "Australian Christians", CEC: "Citizens Party", IMO: "HEART", SOPA: "FUSION", AUD: "Australian Democrats", DEM: "Democrats", GAP: "Great Australian", IAP: "Indigenous-Aboriginal", JLN: "Jacqui Lambie Network", TNL: "TNL", SPP: "Sustainable Australia", DHJP: "Justice Party", AUVA: "Australian Values", WAP: "Western Australia Party", AUP: "Australian Progressives", TLOC: "The Local Party", DPDA: "Democratic Alliance", CA: "Centre Alliance", AMEP: "Motoring Enthusiast", AC: "Australian Conservatives", APA: "Progressive Alliance", GLT: "Glenn Lazarus Team", AV: "Australia’s Voice", REAS: "Reason", CDP: "Christian Democrats", CSA: "Community Strong", RUA: "Rise Up Australia", SEP: "Socialist Equality", DLP: "Democratic Labour", FACN: "Fraser Anning’s Conservative Nationals", NGST: "No GST", SPA: "Secular Party", AFN: "Australia First", BTA: "Bullet Train for Australia" };
-const partyName = (ab, pn) => (ab === "XEN" ? (pn && /xenophon/i.test(pn) ? "Nick Xenophon Team" : "Centre Alliance") : PARTY[ab] || (pn ? pn.replace(/^The /, "") : "") || ab || "Independent");
+const FAM = (ab) => (ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" : ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" : ab === "ON" || ab === "HAN" || ab === "ONP" || ab === "PHON" ? "onp" : ab === "IND" || ab === "Ind" || ab === "UNGRP" || ab === "" || ab === "NAFD" || ab === "CSA" ? "ind" : "oth");
+const PARTY = { ALP: "Labor", LP: "Liberal", LIB: "Liberal", LNP: "Liberal National", LNQ: "Liberal National", NP: "Nationals", NAT: "Nationals", NATS: "Nationals", CLP: "Country Liberal", GRN: "Greens", GA: "Greens", GWA: "Greens (WA)", TG: "Tasmanian Greens", GVIC: "Victorian Greens", AD: "Democrats", IND: "Independent", NAFD: "Independent", ON: "One Nation", ONP: "One Nation", HAN: "One Nation", KAP: "Katter’s Australian", PUP: "Palmer United", UAPP: "United Australia", LDP: "Liberal Democrats", AJP: "Animal Justice", CYA: "Trumpet of Patriots", FFP: "Family First", FFPA: "Family First", LTP: "Libertarian", HMP: "Legalise Cannabis", GRPF: "People First", SAL: "Socialist Alliance", VNS: "Victorian Socialists", ASP: "Shooters, Fishers and Farmers", AUC: "Australian Christians", CEC: "Citizens Party", IMO: "HEART", SOPA: "FUSION", AUD: "Australian Democrats", DEM: "Democrats", GAP: "Great Australian", IAP: "Indigenous-Aboriginal", JLN: "Jacqui Lambie Network", TNL: "TNL", SPP: "Sustainable Australia", DHJP: "Justice Party", AUVA: "Australian Values", WAP: "Western Australia Party", AUP: "Australian Progressives", TLOC: "The Local Party", DPDA: "Democratic Alliance", CA: "Centre Alliance", AMEP: "Motoring Enthusiast", AC: "Australian Conservatives", APA: "Progressive Alliance", GLT: "Glenn Lazarus Team", AV: "Australia’s Voice", REAS: "Reason", CDP: "Christian Democrats", CSA: "Community Strong", RUA: "Rise Up Australia", SEP: "Socialist Equality", DLP: "Democratic Labour", FACN: "Fraser Anning’s Conservative Nationals", NGST: "No GST", SPA: "Secular Party", AFN: "Australia First", BTA: "Bullet Train for Australia",
+  // the parties some files give only a code, a legal title or a slogan
+  UNGRP: "Independent", Ind: "Independent", "": "Independent", PHON: "One Nation", VS: "Victorian Socialists", ASXP: "Sex Party", SXP: "Sex Party", NMV: "No Mandatory Vaccination", ACA: "Country Alliance", VFTW: "Voice for the West", TMP: "Transport Matters", PPV: "People Power Victoria", QG: "Queensland Greens", SUST: "Sustainable Australia", SA: "Sustainable Australia", AFP: "Australian Family Party", OTH: "Other", NLP: "Natural Law", CTA: "Fred Nile Group", UNI: "Unity", AFI: "Against Further Immigration", AIP: "Indigenous Peoples", NAN: "No Aircraft Noise", NCP: "Non-Custodial Parents", LFF: "Liberals for Forests", PLP: "Progressive Labour", SAS: "Save the ADI Site", FPY: "Fishing Party", ORP: "Outdoor Recreation", CLA: "Curtin Labor Alliance", RARI: "Reclaim Australia", RPA: "Republican", GRY: "Grey Power", CAP: "Confederate Action", LEF: "Lower Excise Fuel and Beer", VET: "Ex-Service, Service and Veterans", AGV: "Greens", RCG: "Greens", CCG: "Greens", GDA: "Greens",
+  SFF: "Shooters, Fishers and Farmers", SFFP: "Shooters, Fishers and Farmers", SAP: "Sustainable Australia", SAPSOC: "Sustainable Australia", SAB: "SA-Best", DIG: "Dignity", DPA: "Danig", SPGN: "Stop Population Growth Now", IMOP: "Informed Medical Options", LBT: "Libertarian", FGA: "Fair Go for Australians", RCH: "Real Change SA", LCP: "Legalise Cannabis", LCWA: "Legalise Cannabis",
+  "TAG?IFC": "Independents for Canberra", "TAG?FCI": "Fiona Carrick Independent", "TAG?FNP": "First Nation", "TAG?STR": "Strong Independents", "TAG?LBP": "Libertarian", "TAG?LIKE": "Like Canberra", "TAG?CCV": "Canberra Community Voters", "TAG?ASP": "Sex Party" };
+const partyName = (ab, pn) => (ab === "XEN" ? (pn && /xenophon/i.test(pn) ? "Nick Xenophon Team" : "Centre Alliance") : PARTY[ab] || (pn ? pn.replace(/^The /, "") : "") || ab || "Independent") + (ab === "KAP" && dawnOn() ? " Party" : "");
 // a party as a sentence names it: "won Kooyong from the Liberals"
-const THE = { Liberal: "the Liberals", Nationals: "the Nationals", Greens: "the Greens", "Liberal National": "the LNP", "Country Liberal": "the Country Liberals", Independent: "an independent", "Liberal Democrats": "the Liberal Democrats", Democrats: "the Democrats", "Palmer United": "Palmer United", "Nick Xenophon Team": "the Nick Xenophon Team", "Jacqui Lambie Network": "the Jacqui Lambie Network", "Australian Democrats": "the Democrats", "Family First": "Family First", "Democratic Labour": "the DLP", "Palmer United": "Palmer United", "Motoring Enthusiast": "the Motoring Enthusiast Party", "Australian Conservatives": "the Australian Conservatives", "Progressive Alliance": "the Progressive Alliance" };
-const theParty = (ab, pn) => { const n = partyName(ab, pn); return THE[n] || n; };
+const THE = { Liberal: "the Liberals", Nationals: "the Nationals", Greens: "the Greens", "Liberal National": "the LNP", "Country Liberal": "the Country Liberals", Independent: "an independent", "Liberal Democrats": "the Liberal Democrats", Democrats: "the Democrats", "Palmer United": "Palmer United", "Nick Xenophon Team": "the Nick Xenophon Team", "Jacqui Lambie Network": "the Jacqui Lambie Network", "Australian Democrats": "the Democrats", "Family First": "Family First", "Democratic Labour": "the DLP", "Katter’s Australian": "Katter’s Australian Party", "Motoring Enthusiast": "the Motoring Enthusiast Party", "Australian Conservatives": "the Australian Conservatives", "Progressive Alliance": "the Progressive Alliance" };
+const THE_TOO = /^(?!The )(?!.*’s ).*( Party|Democrats|Socialists|Christians|Progressives|Farmers|Greens|Greens \(WA\))$/;
+const theParty = (ab, pn) => { const n = partyName(ab, pn); return THE[n] || (dawnOn() && THE_TOO.test(n) ? "the " + n : n); };
 // whose: "One Nation’s preferences", "the Greens’ primary vote"
-const POSS = { alp: "Labor’s", lnp: "the Coalition’s", grn: "the Greens’", onp: "One Nation’s", ind: "independents’", oth: "other candidates’" };
+const POSS = { alp: "Labor’s", get lnp() { return dawnOn() && STATE_YEARS.has(S.year) ? possW("lnp") : "the Coalition’s"; }, grn: "the Greens’", onp: "One Nation’s", ind: "independents’", oth: "other candidates’" };
 const Poss = (f) => POSS[f][0].toUpperCase() + POSS[f].slice(1);
 const ORDW = ["", "", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
 const ordw = (n) => ORDW[n] || ord(n);
-const partyShort = (ab, pn) => { const n = partyName(ab, pn); return { "Liberal National": "LNP", "Katter’s Australian": "Katter", "Shooters, Fishers and Farmers": "Shooters", "Country Liberal": "CLP", "Jacqui Lambie Network": "Lambie Network" }[n] || n; };
+const partyShort = (ab, pn) => { const n = partyName(ab, pn); return { "Liberal National": "LNP", "Katter’s Australian": "Katter", "Katter’s Australian Party": "Katter", "Shooters, Fishers and Farmers": "Shooters", "Country Liberal": "CLP", "Jacqui Lambie Network": "Lambie Network" }[n] || n; };
 const CLS = ["Inner Metropolitan", "Outer Metropolitan", "Provincial", "Rural"];
 const CLS_SHORT = { "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" };
 const CLS_LOWER = { "Inner Metropolitan": "inner-metropolitan", "Outer Metropolitan": "outer-metropolitan", Provincial: "provincial", Rural: "rural" };
@@ -270,7 +279,7 @@ const LENS_IMM = "imm";
 const DM_MENU = (() => { const ks = []; for (const k of DM) { if (k === "lang") { ks.push(LENS_IMM); continue; } if (k === "a65") { ks.push(LENS_AGE); continue; } if (k === "a2034") continue; if (k === "loinc") { ks.push(LENS_INC); continue; } if (k === "uni") { ks.push(LENS_EDU); continue; } if (k === "u15") { ks.push(LENS_FAM); continue; } if (k !== "hiinc" && k !== "y12" && k !== "y10less" && k !== "hiqinc" && k !== "onepar" && k !== "bigfam" && k !== "fborn" && k !== "noncit") ks.push(k); } return ks; })();
 const DM_NAME = { lang: "Language other than English at home", imm: "Immigration", a65: "Aged 65 and over", a2034: "Aged 20 to 34", age: "Age", fborn: "Born overseas", uni: "University educated", edu: "Education", blue: "Blue-collar workers", inc: "Household income", loinc: "Adults in bottom household-income quarter", hiinc: "Adults in high-income households", hiqinc: "Adults in top household-income quarter", y12: "Year 12", y10less: "Year 10 or less", atsci: "Indigenous Australians", u15: "Children under 15", fam: "Family composition", onepar: "One-parent families", pt: "Public transport to work", noncit: "Non-citizens", bigfam: "More than two children", hl: "Homeless", unemp: "Unemployed and looking for work", uny: "Youth unemployment (15–24)" };
 const DM_SHORT = { lang: "Other language", imm: "Immigration", a65: "Aged 65+", a2034: "Aged 20–34", age: "Age", fborn: "Born overseas", uni: "University", edu: "Education", blue: "Blue collar", inc: "Income", loinc: "Lower income", hiinc: "Higher income", hiqinc: "Top income quarter", y12: "Year 12", y10less: "Year 10 or less", atsci: "Indigenous", u15: "Under 15", fam: "Family", onepar: "One-parent", pt: "Public transport to work", noncit: "Non-citizens", bigfam: "3+ children", hl: "Homeless", unemp: "Unemployed", uny: "Youth unemployed" };
-const DM_VERB = { lang: "speak a language other than English at home", a65: "are aged 65 or over", a2034: "are aged 20 to 34", fborn: "were born overseas", uni: "hold a university qualification", blue: "work in a trade, drive machinery or do labouring work", y12: "finished Year 12 as their highest level of schooling", y10less: "finished school at Year 10 or earlier", atsci: "identify as Aboriginal and/or Torres Strait Islander", u15: "are children under 15", onepar: "of families are one-parent families", pt: "of employed people travelled to work by public transport", noncit: "were not counted as Australian citizens", bigfam: "of women aged 15+ have had more than two children", hl: "were counted homeless in the ABS census estimate", unemp: "were unemployed and looking for work", uny: "were unemployed and looking for work" };
+const DM_VERB = { lang: "speak a language other than English at home", a65: "are aged 65 or over", a2034: "are aged 20 to 34", fborn: "were born overseas", uni: "hold a university qualification", blue: "work in a trade, drive machinery, or do labouring work", y12: "finished Year 12", y10less: "finished school at Year 10 or earlier", atsci: "identify as Aboriginal and/or Torres Strait Islander", u15: "are children under 15", onepar: "of families are one-parent families", pt: "of employed people travelled to work by public transport", noncit: "were not counted as Australian citizens", bigfam: "of women aged 15+ have had more than two children", hl: "were counted homeless in the ABS census estimate", unemp: "were unemployed and looking for work", uny: "were unemployed and looking for work" };
 const DM_RANGE = { lang: [0, 60], fborn: [0, 65], uni: [2, 55], blue: [9, 48], y12: [25, 90], y10less: [5, 70], atsci: [0, 55], u15: [6, 28], onepar: [8, 30], pt: [0, 35], noncit: [0, 40], bigfam: [8, 45], hl: [0, 15], unemp: [0, 22], uny: [0, 30] };
 // the Religion and Housing-tenure select lenses: S.index is the menu
 // ("rel"/"ten") and S.rel/S.ten the picked option; a lane share rides the
@@ -278,7 +287,7 @@ const DM_RANGE = { lang: [0, 60], fborn: [0, 65], uni: [2, 55], blue: [9, 48], y
 // areas demo dicts, positioning by the year's relKeys/tenKeys
 const LENS_REL = "rel", LENS_TEN = "ten";
 const REL_NAME = { norel: "No religion", cath: "Catholic", angl: "Anglican", unch: "Uniting Church", pres: "Presbyterian", orth: "Orthodox", budd: "Buddhist", isl: "Islamic", hind: "Hindu", jew: "Jewish" };
-const RELISMS = { norel: "say they have no religion", cath: "are Catholic", angl: "are Anglican", unch: "are Uniting Church", pres: "are Presbyterian", orth: "are Orthodox Christian", budd: "are Buddhist", isl: "are Muslim", hind: "are Hindu", jew: "are Jewish" };
+const RELISMS = { norel: "say they have no religion", cath: "are Catholic", angl: "are Anglican", unch: "belong to the Uniting Church", pres: "are Presbyterian", orth: "are Orthodox Christian", budd: "are Buddhist", isl: "are Muslim", hind: "are Hindu", jew: "are Jewish" };
 const TEN_NAME = { mort: "Owned with a mortgage", rent: "Rented", own: "Owned outright", rentPub: "Rented from public housing" };
 const TENESMS = { mort: "are owned with a mortgage", rent: "are rented", own: "are owned outright", rentPub: "are rented from public housing" };
 const REL_RANGE = { norel: [0, 65], cath: [0, 65], angl: [0, 50], unch: [0, 35], pres: [0, 20], orth: [0, 25], budd: [0, 25], isl: [0, 35], hind: [0, 25], jew: [0, 25] };
@@ -304,7 +313,7 @@ const ANC_RANGE = { english: [0, 80], australian: [10, 75], irish: [0, 25], scot
 // carry no class, so the options never sum to 100
 const LENS_OCC = "occ";
 const OCC_NAME = { socprof: "Sociocultural professionals", biztech: "Business & technical professionals and managers", farmer: "Farmers", farmwrk: "Farm workers", hospmgr: "Hospitality, retail & service managers", trades: "Tradespeople", routine: "Routine manual workers" };
-const OCCISMS = { socprof: "work in education, health, welfare, the arts or media", biztech: "are business or technical professionals or corporate managers", farmer: "are farmers or farm managers", farmwrk: "do farm, forestry or garden work", hospmgr: "manage hospitality, retail or service businesses", trades: "work as tradespeople", routine: "do routine manual work" };
+const OCCISMS = { socprof: "are professionals in education, health, welfare, the arts, or media", biztech: "are business or technical professionals or corporate managers", farmer: "are farmers or farm managers", farmwrk: "do farm, forestry, or garden work", hospmgr: "manage hospitality, retail, or service businesses", trades: "are tradespeople", routine: "do routine manual work" };
 // measured caps (2026-11-19 store landing + editions arc): each class
 // priced just above its seat maximum across every occ frame — socprof
 // 25.6 (Nedlands, wa17), biztech 47.6 (North Shore, nsw23), farmer 18.8
@@ -325,8 +334,8 @@ const OCC_RANGE = { socprof: [0, 26], biztech: [0, 50], farmer: [0, 20], farmwrk
 // out the older prints altogether. `indKeys` per frame records which
 // keys its census prints
 const LENS_IND = "ind";
-const IND_NAME = { ag: "Agriculture, forestry and fishing", mining: "Mining", manuf: "Manufacturing", utils: "Electricity, gas, water and waste", constr: "Construction", whole: "Wholesale trade", retail: "Retail trade", accom: "Accommodation and food", transport: "Transport and warehousing", media: "Information media and telecommunications", rental: "Rental, hiring and real estate", fin: "Financial and insurance", prof: "Professional and technical services", admin: "Administrative and support services", pubadm: "Public administration", educ: "Education and training", health: "Health care and social assistance", arts: "Arts and recreation", othersvc: "Other services", comms: "Communication services", propbiz: "Property and business services" };
-const INDISMS = { ag: "work in agriculture, forestry or fishing", mining: "work in mining", manuf: "work in manufacturing", utils: "work in electricity, gas, water and waste", constr: "work in construction", whole: "work in wholesale trade", retail: "work in retail trade", accom: "work in accommodation and food", transport: "work in transport and warehousing", media: "work in information media and telecommunications", rental: "work in rental, hiring and real estate", fin: "work in financial and insurance services", prof: "work in professional and technical services", admin: "work in administrative and support services", pubadm: "work in public administration", educ: "work in education and training", health: "work in health care and social assistance", arts: "work in arts and recreation", othersvc: "work in other services", comms: "work in communication services", propbiz: "work in property and business services" };
+const IND_NAME = { ag: "Agriculture, forestry, and fishing", mining: "Mining", manuf: "Manufacturing", utils: "Electricity, gas, water, and waste", constr: "Construction", whole: "Wholesale trade", retail: "Retail trade", accom: "Accommodation and food", transport: "Transport and warehousing", media: "Information media and telecommunications", rental: "Rental, hiring, and real estate", fin: "Financial and insurance", prof: "Professional and technical services", admin: "Administrative and support services", pubadm: "Public administration", educ: "Education and training", health: "Health care and social assistance", arts: "Arts and recreation", othersvc: "Other services", comms: "Communication services", propbiz: "Property and business services" };
+const INDISMS = { ag: "work in agriculture, forestry, or fishing", mining: "work in mining", manuf: "work in manufacturing", utils: "work in electricity, gas, water, and waste", constr: "work in construction", whole: "work in wholesale trade", retail: "work in retail trade", accom: "work in accommodation and food", transport: "work in transport and warehousing", media: "work in information media and telecommunications", rental: "work in rental, hiring, and real estate", fin: "work in financial and insurance services", prof: "work in professional and technical services", admin: "work in administrative and support services", pubadm: "work in public administration", educ: "work in education and training", health: "work in health care and social assistance", arts: "work in arts and recreation", othersvc: "work in other services", comms: "work in communication services", propbiz: "work in property and business services" };
 const IND_RANGE = { ag: [0, 20], mining: [0, 25], manuf: [0, 40], utils: [0, 6], constr: [0, 35], whole: [0, 25], retail: [0, 40], accom: [0, 35], transport: [0, 35], media: [0, 20], rental: [0, 15], fin: [0, 15], prof: [0, 45], admin: [0, 15], pubadm: [0, 45], educ: [0, 35], health: [0, 50], arts: [0, 8], othersvc: [0, 18], comms: [0, 10], propbiz: [0, 35] };
 // the Marital status select lens (2026-11-11): S.index === LENS_MAR and
 // S.mar the picked option — the registered marital status five, of people
@@ -347,9 +356,15 @@ const isDemo = () => DM.includes(S.index) || S.index === LENS_INC || S.index ===
 // where the old edition-local top-band share hiinc was not; hiinc stays
 // in the stores as the record's raw top-band measure only)
 const INC_MODES = ["med", "lo", "hiq"];
-const INC_NAME = { med: "Median household income", lo: "Adults in bottom household-income quarter", hiq: "Adults in top household-income quarter" };
+const INC_NAME = { med: "Median household income", lo: "Adults in the bottom household-income quarter", hiq: "Adults in the top household-income quarter" };
 const INC_SHORT = { med: "Median income", lo: "Lower income", hiq: "Top income quarter" };
 const INC_RANGE = { lo: [10, 45], hiq: [8, 60] };
+// (the 1991 census, behind the 1993 and 1996 elections, counts households)
+const incHH = (m) => !!(m && m.incomeCuts && m.incomeCuts.basis === "households");
+const INC_NAME_HH = { lo: "Households in the bottom income quarter", hiq: "Households in the top income quarter" };
+const INC_TOP_HH = { lo: ["seats with the most lower-income households", "with the fewest"], hiq: ["seats with the most households in the top income quarter", "with the fewest"] };
+const incName = (m, k) => (incHH(m) && INC_NAME_HH[k]) || INC_NAME[k];
+const incTop = (m, k) => (incHH(m) && INC_TOP_HH[k]) || INC_TOP[k];
 const INC_TOP = { med: ["seats where households earn the most", "where they earn the least"], lo: ["seats where the most adults live in lower-income households", "with the fewest"], hiq: ["seats where the most adults live in the top income quarter", "with the fewest"] };
 const isInc = () => S.index === LENS_INC;
 const incMed = () => isInc() && S.incMode === "med";
@@ -377,7 +392,7 @@ const incHiQFrag = (m) => {
   }
   return `${mny(m.incomeCuts && m.incomeCuts.hiQCutWeekly)} or more a week`;
 };
-const incEpoch = (m) => (m.demoInterp ? " in census-year dollars" : incDollars(m));
+const incEpoch = (m) => (m.demoInterp && m.incomeCuts && m.incomeCuts.sides ? " in census-year dollars" : incDollars(m));
 const INC_VERB = {
   lo: (m) => `live in households earning ${incLoFrag(m)}${incEpoch(m)}`,
   hiq: (m) => `live in households earning ${incHiQFrag(m)}${incEpoch(m)}`,
@@ -397,7 +412,9 @@ const AGE_VERB = { a0018: "are aged 18 or under", a1824: "are aged 18 to 24", a1
 // tails saturate past them by the fborn lane's doctrine): 0-18 36.7%,
 // 18-34 48.6%, 55+ 46.2%, 85+ a hair under 4% at the seat level
 const AGE_RANGE = { a0018: [10, 40], a1824: [0, 28], a1834: [10, 55], a3554: [18, 45], a55: [10, 55], a65: [5, 35], a75: [0, 35], a85: [0, 8] };
-const AGE_TOP = { med: ["seats with the oldest residents", "with the youngest"], a0018: ["seats with the most children aged 18 or under", "with the fewest"], a1824: ["seats where the most residents are aged 18 to 24", "with the fewest"], a1834: ["seats with the most residents aged 18 to 34", "with the fewest"], a3554: ["seats with the most residents aged 35 to 54", "with the fewest"], a55: ["seats with the most residents aged 55 and over", "with the fewest"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a75: ["seats with the most residents aged 75 and over", "with the fewest"], a85: ["seats with the most residents aged 85 and over", "with the fewest"] };
+const AGE_TOP = { med: ["seats with the oldest residents", "with the youngest"], a0018: ["seats with the most residents aged 18 or under", "with the fewest"], a1824: ["seats where the most residents are aged 18 to 24", "with the fewest"], a1834: ["seats with the most residents aged 18 to 34", "with the fewest"], a3554: ["seats with the most residents aged 35 to 54", "with the fewest"], a55: ["seats with the most residents aged 55 and over", "with the fewest"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a75: ["seats with the most residents aged 75 and over", "with the fewest"], a85: ["seats with the most residents aged 85 and over", "with the fewest"] };
+// the age views an election's census lanes carry: a state election's have the one, 65 and over
+const ageViews = (m) => (m && m.divs ? (m._ages ??= AGE_MODES.filter((k) => m.divs.some((d) => d.demo && d.demo[AGE_KEY[k]] != null))) : AGE_MODES);
 const AGE_KEY = { med: "ageMed", a0018: "a0018", a1824: "a1824", a1834: "a1834", a3554: "a3554", a55: "a55", a65: "a65", a75: "a75", a85: "a85" };
 // the ageCut-recorded views: every mode except the median and the
 // demo-tuple's a65 — the legend's Australia line and the chart's
@@ -466,15 +483,15 @@ const dmVerb = (m, k) => (k === LENS_REL ? RELISMS[S.rel] : k === LENS_TEN ? TEN
 // aged 15+, occupation and the journey to work of employed people, one-parent families of
 // families, children ever born of women aged 15+, tenure of dwellings, and the income shares of
 // adults (households, in the era prints that count households)
-const DM_POP = { uni: "people aged 15+", y12: "people aged 15+", y10less: "people aged 15+", blue: "employed people", pt: "employed people", onepar: "families", bigfam: "women aged 15+", unemp: "people in the labour force", uny: "people aged 15–24 in the labour force", arr10: "overseas-born residents who stated their arrival year", engpoor: "residents who speak a language other than English" };
-const DM_PRED = { y10less: "finished school at Year 10 or earlier", onepar: "are one-parent families", pt: "travelled to work by public transport", bigfam: "have had more than two children", arr10: "arrived in the census's own final ten years", engpoor: "speak English not well or not at all" };
+const DM_POP = { ind: "employed people", uni: "people aged 15+", y12: "people aged 15+", y10less: "people aged 15+", blue: "employed people", pt: "employed people", onepar: "families", bigfam: "women aged 15+", unemp: "people in the labour force", uny: "people aged 15–24 in the labour force", arr10: "overseas-born residents who stated their arrival year", engpoor: "residents who speak a language other than English" };
+const DM_PRED = { y10less: "finished school at Year 10 or earlier", onepar: "are one-parent families", pt: "travelled to work by public transport", bigfam: "have had more than two children", arr10: "came in the decade before the census", engpoor: "speak English not well or not at all" };
 function censusWho(m, k = S.index) {
   let pop = "residents", pred;
   if (k === LENS_TEN) { pop = "dwellings"; pred = TENESMS[S.ten]; }
   // marital status counts people aged 15 and over (the census's basis)
   else if (k === LENS_MAR) { pop = "people aged 15+"; pred = MARISMS[S.mar]; }
   else if (k === LENS_INC) {
-    const hh = m && m.incomeCuts && m.incomeCuts.basis === "households", frag = S.incMode === "lo" ? incLoFrag(m) : incHiQFrag(m);
+    const hh = incHH(m), frag = S.incMode === "lo" ? incLoFrag(m) : incHiQFrag(m);
     pop = hh ? "households" : "adults"; pred = hh ? `earn ${frag}${incEpoch(m)}` : INC_VERB[S.incMode] ? INC_VERB[S.incMode](m) : "";
   } else if (k === LENS_OCC) { pop = "workers"; pred = OCCISMS[S.occ]; } else {
     const key = k === LENS_EDU ? S.eduMode : k === LENS_FAM ? S.famMode : k === LENS_IMM ? S.immMode : k;
@@ -483,6 +500,20 @@ function censusWho(m, k = S.index) {
   }
   const rel = pop === "dwellings" || pop === "families" || pop === "households" ? "that" : "who";
   return { pop, pred, rel, phrase: `${pop} ${rel} ${pred}` };
+}
+/* which census, or pair, a measure is read from. An election between two blends them to its day, except in the
+   measures one of the two didn't publish, which are the other's alone: birthplaces always, and these. (1998's
+   incomes are blended from the pair either side of the 1996 census, which published none.) The list is what
+   the stores hold: test-map-census-sources.mjs reads it off data/booth-demo-*.json */
+const ONE_CENSUS = { 1993: ["inc", "ten:rentPub"], 1996: ["inc", "ten:rentPub"], 2004: ["ind:comms", "ind:propbiz"], 2007: ["occ"], 2010: ["occ"], 2013: ["anc", "bigfam", "hl", "noncit", "occ", "pt"], 2016: ["occ", "uny", "arrmed", "arr10", "engpoor"], 2019: ["occ", "uny", "arrmed", "arr10", "engpoor"] };
+// (the last census out by the election, where its polling places' areas are read; the voters' own areas read 2021's)
+const venueCensus = (y) => (y < 1998 ? 1991 : y < 2001 ? 1996 : y < 2007 ? 2001 : y < 2013 ? 2006 : 2011);
+const demoKey = () => (isCob() ? "cob" : isAnc() ? "anc" : isOcc() ? "occ" : isInd() ? `ind:${S.ind}` : isTen() ? `ten:${S.ten}` : isInc() ? "inc" : isEdu() ? S.eduMode : isFam() ? S.famMode : isImm() ? S.immMode : S.index);
+function demoFrom(m, key = demoKey()) {
+  if (m.demoBasis === "sa1") return [m.demoYear ?? 2021];
+  const two = m.demoInterp;
+  if (!two || key === "cob" || (ONE_CENSUS[m.year] || []).includes(key)) return [m.demoBasis === "venue" ? venueCensus(m.year) : 2021];
+  return key === "inc" && two.incomeBlock ? [two.incomeBlock.c0, two.incomeBlock.c1] : [two.c0, two.c1];
 }
 // a year carries the income lanes only when its demo store records the cuts
 // (1991's household-basis print on the 1990s frames, 2001's on the GCP
@@ -855,7 +886,8 @@ const yearLenses = (y) => STATE_YEARS.has(y) ? LENSES.filter((l) => !FED_LENS.ha
 // drags belong to the page. On the phone a walk keeps the view fixed
 // (walkHold below), and has no scroll side effects of its own
 const yearLane = (y) => (SA_YEARS.has(y) ? YEARS_SA : VIC_YEARS.has(y) ? YEARS_VIC : NSW_YEARS.has(y) ? YEARS_NSW : QLD_YEARS.has(y) ? YEARS_QLD : WA_YEARS.has(y) ? YEARS_WA : NT_YEARS.has(y) ? YEARS_NT : TAS_YEARS.has(y) ? YEARS_TAS : ACT_YEARS.has(y) ? YEARS_ACT : YEARS_FED);
-function walkYear(dir, wrap) { const lane = yearLane(S.year); const k = lane.indexOf(S.year) + dir, y = lane[wrap ? (k + lane.length) % lane.length : k]; if (y != null) setYear(y); }
+// (from the election asked for, where one is still on its way)
+function walkYear(dir, wrap) { const at = (dawnOn() && dmSoon.y) ?? S.year, lane = yearLane(at); const k = lane.indexOf(at) + dir, y = lane[wrap ? (k + lane.length) % lane.length : k]; if (y != null) setYear(y); }
 // the up/down-arrows walk: the "View elections" strip's order (federal, then
 // the states as they are listed there), walking round the ends; a lane holds
 // the stop it was left on (setYear keeps the memory), its newest stop until then
@@ -1130,7 +1162,7 @@ const xOfYear = (y) => YEAR_X[y] ?? y;
 // each data file's content hash, stamped in by assemble.mjs (data-stamp.mjs): the files keep their
 // names and Pages caches them for ten minutes, so a release asks for its own data by hash and never
 // pairs with a cached older copy
-const DATA_V = /*@data-stamps*/{"areas-sa1-2021.json":"a8db6c8f","core-1993.json":"252e6bb3","core-1996.json":"fa70c4a8","core-1998.json":"070c6496","core-2001.json":"a2eaa11e","core-2004.json":"dc485f16","core-2007.json":"8b6d85f0","core-2010.json":"7e9bf53d","core-2013.json":"b4022bfd","core-2016.json":"74ec11f1","core-2019.json":"5f925d9e","core-2022.json":"f7562929","core-2025.json":"a4402b10","core-act16.json":"84392ee6","core-act20.json":"3f03dbf6","core-act24.json":"041d9d3c","core-nsw15.json":"b694a068","core-nsw19.json":"ee8e7515","core-nsw23.json":"37bfabe3","core-nt16.json":"8084f23b","core-nt20.json":"da5845b8","core-nt24.json":"5772f286","core-qld17.json":"5710d671","core-qld20.json":"d7e9c93e","core-qld24.json":"1e10af5e","core-sa18.json":"9eed41ab","core-sa22.json":"c67b0122","core-sa26.json":"c364c8ee","core-tas14.json":"067f2ce3","core-tas18.json":"b8d4d29b","core-tas21.json":"59a528fd","core-tas24.json":"ecbd2102","core-tas25.json":"8891706a","core-vic14.json":"eb6c4885","core-vic18.json":"c22974ae","core-vic22.json":"36e124af","core-vic26.json":"b8135c89","core-wa17.json":"05842fce","core-wa21.json":"fbff9610","core-wa25.json":"8bd46c6d","data-1993.json":"616ece1f","data-1996.json":"889785e3","data-1998.json":"946914c1","data-2001.json":"dca72636","data-2004.json":"c32206f0","data-2007.json":"69278db5","data-2010.json":"4a002b5a","data-2013.json":"dd26a6b9","data-2016.json":"798a1435","data-2019.json":"bc16fda9","data-2022.json":"02172d74","data-2025.json":"333b98e1","data-act16.json":"b51c74d5","data-act20.json":"7f1081e5","data-act24.json":"b7896363","data-now-nsw.json":"c190e4d7","data-now-qld.json":"2d214dc9","data-now-wa.json":"a096ff92","data-now.json":"403ecf09","data-nsw15.json":"ee8e8bb4","data-nsw19.json":"3abba217","data-nsw23.json":"7d20e3a0","data-nt16.json":"ef9e70df","data-nt20.json":"1bf9554e","data-nt24.json":"7000b6f5","data-qld17.json":"e27a0a3f","data-qld20.json":"77cd8007","data-qld24.json":"8550f151","data-sa18.json":"b34ba7c1","data-sa22.json":"5b91a421","data-sa26.json":"27ff7217","data-tas14.json":"c78125eb","data-tas18.json":"a94ce7d9","data-tas21.json":"f9a4b86c","data-tas24.json":"59c9f6fb","data-tas25.json":"7567be0a","data-vic14.json":"eb990739","data-vic18.json":"fcbfd269","data-vic22.json":"ab6e9b4d","data-wa17.json":"d2ac9872","data-wa21.json":"eb852faf","data-wa25.json":"3b17bdae","geo-1993-hi.json":"d5b83add","geo-1993-lo.json":"d5b83add","geo-1996-hi.json":"b3def3ba","geo-1996-lo.json":"b3def3ba","geo-1998-hi.json":"e2c51765","geo-1998-lo.json":"e2c51765","geo-2001-hi.json":"a6606c1d","geo-2001-lo.json":"a6606c1d","geo-2004-hi.json":"c25c25f4","geo-2004-lo.json":"9b0b7073","geo-2007-hi.json":"4db87a0d","geo-2007-lo.json":"84db9ed0","geo-2010-hi.json":"7bd2abe4","geo-2010-lo.json":"9c64b19a","geo-2013-hi.json":"3c101b06","geo-2013-lo.json":"e9d33398","geo-2016-hi.json":"1b30418b","geo-2016-lo.json":"22cd3463","geo-2019-hi.json":"ee819df9","geo-2019-lo.json":"227cc556","geo-2022-hi.json":"07694c27","geo-2022-lo.json":"db82df02","geo-2025-hi.json":"7048e1d1","geo-2025-lo.json":"f0de0b6d","geo-act16-hi.json":"a116fe5f","geo-act16-lo.json":"755a0ecc","geo-act20-hi.json":"fb6c177c","geo-act20-lo.json":"a0c5961b","geo-act24-hi.json":"8619b492","geo-act24-lo.json":"f700ad28","geo-nsw15-hi.json":"7785d043","geo-nsw15-lo.json":"32849430","geo-nsw19-hi.json":"7785d043","geo-nsw19-lo.json":"32849430","geo-nsw23-hi.json":"889ef285","geo-nsw23-lo.json":"633fccdd","geo-nt16-hi.json":"c6b2d1ce","geo-nt16-lo.json":"4e83a640","geo-nt20-hi.json":"bfac734f","geo-nt20-lo.json":"cc6f6a64","geo-nt24-hi.json":"8ef242d5","geo-nt24-lo.json":"e8008629","geo-qld17-hi.json":"d5757766","geo-qld17-lo.json":"dbf00cd5","geo-qld20-hi.json":"d5757766","geo-qld20-lo.json":"dbf00cd5","geo-qld24-hi.json":"d5757766","geo-qld24-lo.json":"dbf00cd5","geo-sa18-hi.json":"806ad3ee","geo-sa18-lo.json":"03931711","geo-sa22-hi.json":"63032f17","geo-sa22-lo.json":"78e53145","geo-sa26-hi.json":"4bd534f2","geo-sa26-lo.json":"7fa33203","geo-tas14-hi.json":"5bccefa9","geo-tas14-lo.json":"7798f231","geo-tas18-hi.json":"5bccefa9","geo-tas18-lo.json":"7798f231","geo-tas21-hi.json":"558ab6a1","geo-tas21-lo.json":"f3623f23","geo-tas24-hi.json":"5cc8d7af","geo-tas24-lo.json":"f4b8b247","geo-tas25-hi.json":"81457edb","geo-tas25-lo.json":"8b7e4aef","geo-vic14-hi.json":"d20876fb","geo-vic14-lo.json":"86545419","geo-vic18-hi.json":"d20876fb","geo-vic18-lo.json":"86545419","geo-vic22-hi.json":"9b2e98b4","geo-vic22-lo.json":"0247cc7d","geo-vic26-hi.json":"7d2ca871","geo-vic26-lo.json":"2d1ee701","geo-wa17-hi.json":"295633fa","geo-wa17-lo.json":"e664a15c","geo-wa21-hi.json":"4b9ab7b3","geo-wa21-lo.json":"fdad724e","geo-wa25-hi.json":"a64d0fda","geo-wa25-lo.json":"3fe21d00","historical-boundary-sources.json":"1b2c8b30","house-seating-plan-2012-02-27.json":"2d05efc8","house-seating-plan-2013-05-14.json":"67fd5a2e","house-seating-plan-2013-11-12.json":"08f00bdb","house-seating-plan-2016-08-31.json":"d18d9c56","house-seating-plan-2021-03.json":"680131d1","house-seating-plan-2022-07-29.json":"9ed4a9d3","house-seating-plan-2025-10-27.json":"8e418a65","house-seating-plan-2026-08-13.json":"953b9336","house-seating-plan-sa-2024-12-28.json":"b96a0486","islands.json":"10fe4949","la-seating-plan-vic-2026-08-11.json":"b2887f7e","land-hi.json":"81c828c2","land.json":"f2934e85","lc-seating-plan-vic-2026-10-27.json":"8551a18b","places.json":"8dc11f3e","res-1993.json":"8e92a454","res-1996.json":"16019ead","res-1998.json":"3c87e239","res-2001.json":"3d2d775e","res-2004.json":"8b9d53d5","res-2007.json":"35f4ade5","res-2010.json":"6cef6616","res-2013.json":"d8d5179a","res-2016.json":"485083a7","res-2019.json":"740ab85a","res-2022.json":"eb0c1336","res-2025.json":"007442ae","res-act16.json":"84392ee6","res-act20.json":"3f03dbf6","res-act24.json":"041d9d3c","res-nsw15.json":"b7dcca02","res-nsw19.json":"30e3d674","res-nsw23.json":"1de3d81c","res-nt16.json":"9790aeac","res-nt20.json":"ba3627c6","res-nt24.json":"6dab540c","res-qld17.json":"d29cc378","res-qld20.json":"2ba9afe9","res-qld24.json":"4639b9f7","res-sa18.json":"9eed41ab","res-sa22.json":"34696447","res-sa26.json":"bb73f7e6","res-tas14.json":"067f2ce3","res-tas18.json":"b8d4d29b","res-tas21.json":"59a528fd","res-tas24.json":"ecbd2102","res-tas25.json":"8891706a","res-vic14.json":"30fc1bba","res-vic18.json":"2a417791","res-vic22.json":"e8b2617c","res-vic26.json":"8b11fea7","res-wa17.json":"6038293e","res-wa21.json":"8081af06","res-wa25.json":"e2d4b72a","seats-2010.json":"d2c9075c","seats-2013.json":"c5b04d17","seats-2016.json":"e3a9c6f3","seats-2019.json":"a76a2944","seats-2022.json":"025f55bc","seats-2025.json":"803eb9f7","seats-now.json":"f5bfe9c9","seats-sa22.json":"9b636130","seats-sa26-lc.json":"f8e6c8a1","seats-sa26.json":"9c8e2ae0","seats-vic22-lc.json":"483ec750","seats-vic22.json":"5603a5a3","senate-1993.json":"647abc02","senate-1996.json":"29a7ef33","senate-1998.json":"d6e51918","senate-2001.json":"3de71925","senate-2004.json":"d88d0847","senate-2007.json":"5891ef1c","senate-2010.json":"f7d91697","senate-2013.json":"8a0f3d28","senate-2016.json":"e64f1cdf","senate-2019.json":"2814136b","senate-2022.json":"5df6af1e","senate-2025.json":"0ecad23e","senate-floor-2026-10-09.json":"8520afee","senate-floor-2026-11-26.json":"d0ddb2d5","senate-informal-2007.json":"d667ee90","senate-informal-2010.json":"d06f5fa3","senate-informal-2013.json":"56c404c9","senate-informal-2016.json":"9d7479ca","senate-informal-2019.json":"8ab0dadb","senate-informal-2022.json":"dd4688f7","senate-informal-2025.json":"491d6153","senate-now.json":"babd7f77","senate-nsw15.json":"08fdf9b8","senate-nsw19.json":"0c3e649f","senate-nsw23.json":"05315cda","senate-prefs-2004.json":"8ffbde9f","senate-prefs-2007.json":"b6b0cd8f","senate-prefs-2010.json":"c0583b9e","senate-prefs-2013.json":"d90e3934","senate-prefs-2016.json":"deb8c58d","senate-prefs-2019.json":"3c8940ae","senate-prefs-2022.json":"f23bf44d","senate-prefs-2025.json":"6e628cd4","senate-prefs-nsw15.json":"e65cf0d9","senate-prefs-nsw19.json":"1e4beaf7","senate-prefs-nsw23.json":"854772ce","senate-sa22.json":"f044aa86","senate-sa26.json":"78a4be99","senate-vic14.json":"d23209de","senate-vic18.json":"4e679e75","senate-vic22.json":"2958ce36","senate-vic26.json":"e4f170ca","senate-vote-1993.json":"5a5c4f94","senate-vote-1996.json":"773c7410","senate-vote-1998.json":"13ad5e9f","senate-vote-2001.json":"59d2f93d","senate-vote-2004.json":"cfe0b9ca","senate-vote-2007.json":"eb9cf448","senate-vote-2010.json":"f15aac03","senate-vote-2013.json":"106747c9","senate-vote-2016.json":"c462bdb4","senate-vote-2019.json":"efb23f42","senate-vote-2022.json":"e4ffe849","senate-vote-2025.json":"1e5111cd","summary.json":"afb90330","urban.json":"f4339a42","water-adl.json":"6af22809","water-bne.json":"9b149b1f","water-cbr.json":"90318d23","water-drw.json":"242bc1f7","water-hob.json":"de9af724","water-mel.json":"f0c00f14","water-per.json":"3de2e2a5","water-syd.json":"0cb00a2d","water.json":"6424f8b6"};
+const DATA_V = /*@data-stamps*/{"areas-sa1-2021.json":"a8db6c8f","core-1993.json":"252e6bb3","core-1996.json":"fa70c4a8","core-1998.json":"070c6496","core-2001.json":"a2eaa11e","core-2004.json":"dc485f16","core-2007.json":"8b6d85f0","core-2010.json":"7e9bf53d","core-2013.json":"b4022bfd","core-2016.json":"74ec11f1","core-2019.json":"5f925d9e","core-2022.json":"f7562929","core-2025.json":"a4402b10","core-act16.json":"84392ee6","core-act20.json":"3f03dbf6","core-act24.json":"041d9d3c","core-nsw15.json":"b694a068","core-nsw19.json":"ee8e7515","core-nsw23.json":"37bfabe3","core-nt16.json":"8084f23b","core-nt20.json":"da5845b8","core-nt24.json":"5772f286","core-qld17.json":"5710d671","core-qld20.json":"d7e9c93e","core-qld24.json":"1e10af5e","core-sa18.json":"b28a43b9","core-sa22.json":"c67b0122","core-sa26.json":"c364c8ee","core-tas14.json":"067f2ce3","core-tas18.json":"b8d4d29b","core-tas21.json":"59a528fd","core-tas24.json":"ecbd2102","core-tas25.json":"8891706a","core-vic14.json":"eb6c4885","core-vic18.json":"c22974ae","core-vic22.json":"36e124af","core-vic26.json":"b8135c89","core-wa17.json":"05842fce","core-wa21.json":"fbff9610","core-wa25.json":"8bd46c6d","data-1993.json":"616ece1f","data-1996.json":"889785e3","data-1998.json":"946914c1","data-2001.json":"dca72636","data-2004.json":"c32206f0","data-2007.json":"69278db5","data-2010.json":"4a002b5a","data-2013.json":"dd26a6b9","data-2016.json":"798a1435","data-2019.json":"bc16fda9","data-2022.json":"02172d74","data-2025.json":"333b98e1","data-act16.json":"b51c74d5","data-act20.json":"7f1081e5","data-act24.json":"b7896363","data-now-nsw.json":"d0bd215d","data-now-qld.json":"2d214dc9","data-now-wa.json":"a096ff92","data-now.json":"403ecf09","data-nsw15.json":"ee8e8bb4","data-nsw19.json":"3abba217","data-nsw23.json":"7d20e3a0","data-nt16.json":"ef9e70df","data-nt20.json":"1bf9554e","data-nt24.json":"7000b6f5","data-qld17.json":"e27a0a3f","data-qld20.json":"77cd8007","data-qld24.json":"8550f151","data-sa18.json":"56087d7e","data-sa22.json":"5b91a421","data-sa26.json":"27ff7217","data-tas14.json":"c78125eb","data-tas18.json":"a94ce7d9","data-tas21.json":"f9a4b86c","data-tas24.json":"59c9f6fb","data-tas25.json":"7567be0a","data-vic14.json":"eb990739","data-vic18.json":"fcbfd269","data-vic22.json":"ab6e9b4d","data-wa17.json":"d2ac9872","data-wa21.json":"eb852faf","data-wa25.json":"3b17bdae","geo-1993-hi.json":"d5b83add","geo-1993-lo.json":"d5b83add","geo-1996-hi.json":"b3def3ba","geo-1996-lo.json":"b3def3ba","geo-1998-hi.json":"e2c51765","geo-1998-lo.json":"e2c51765","geo-2001-hi.json":"a6606c1d","geo-2001-lo.json":"a6606c1d","geo-2004-hi.json":"c25c25f4","geo-2004-lo.json":"9b0b7073","geo-2007-hi.json":"4db87a0d","geo-2007-lo.json":"84db9ed0","geo-2010-hi.json":"7bd2abe4","geo-2010-lo.json":"9c64b19a","geo-2013-hi.json":"3c101b06","geo-2013-lo.json":"e9d33398","geo-2016-hi.json":"1b30418b","geo-2016-lo.json":"22cd3463","geo-2019-hi.json":"ee819df9","geo-2019-lo.json":"227cc556","geo-2022-hi.json":"07694c27","geo-2022-lo.json":"db82df02","geo-2025-hi.json":"7048e1d1","geo-2025-lo.json":"f0de0b6d","geo-act16-hi.json":"a116fe5f","geo-act16-lo.json":"755a0ecc","geo-act20-hi.json":"fb6c177c","geo-act20-lo.json":"a0c5961b","geo-act24-hi.json":"8619b492","geo-act24-lo.json":"f700ad28","geo-nsw15-hi.json":"7785d043","geo-nsw15-lo.json":"32849430","geo-nsw19-hi.json":"7785d043","geo-nsw19-lo.json":"32849430","geo-nsw23-hi.json":"889ef285","geo-nsw23-lo.json":"633fccdd","geo-nt16-hi.json":"c6b2d1ce","geo-nt16-lo.json":"4e83a640","geo-nt20-hi.json":"bfac734f","geo-nt20-lo.json":"cc6f6a64","geo-nt24-hi.json":"8ef242d5","geo-nt24-lo.json":"e8008629","geo-qld17-hi.json":"d5757766","geo-qld17-lo.json":"dbf00cd5","geo-qld20-hi.json":"d5757766","geo-qld20-lo.json":"dbf00cd5","geo-qld24-hi.json":"d5757766","geo-qld24-lo.json":"dbf00cd5","geo-sa18-hi.json":"806ad3ee","geo-sa18-lo.json":"03931711","geo-sa22-hi.json":"63032f17","geo-sa22-lo.json":"78e53145","geo-sa26-hi.json":"4bd534f2","geo-sa26-lo.json":"7fa33203","geo-tas14-hi.json":"5bccefa9","geo-tas14-lo.json":"7798f231","geo-tas18-hi.json":"5bccefa9","geo-tas18-lo.json":"7798f231","geo-tas21-hi.json":"558ab6a1","geo-tas21-lo.json":"f3623f23","geo-tas24-hi.json":"5cc8d7af","geo-tas24-lo.json":"f4b8b247","geo-tas25-hi.json":"81457edb","geo-tas25-lo.json":"8b7e4aef","geo-vic14-hi.json":"d20876fb","geo-vic14-lo.json":"86545419","geo-vic18-hi.json":"d20876fb","geo-vic18-lo.json":"86545419","geo-vic22-hi.json":"9b2e98b4","geo-vic22-lo.json":"0247cc7d","geo-vic26-hi.json":"7d2ca871","geo-vic26-lo.json":"2d1ee701","geo-wa17-hi.json":"295633fa","geo-wa17-lo.json":"e664a15c","geo-wa21-hi.json":"4b9ab7b3","geo-wa21-lo.json":"fdad724e","geo-wa25-hi.json":"a64d0fda","geo-wa25-lo.json":"3fe21d00","historical-boundary-sources.json":"1b2c8b30","house-seating-plan-2012-02-27.json":"2d05efc8","house-seating-plan-2013-05-14.json":"67fd5a2e","house-seating-plan-2013-11-12.json":"08f00bdb","house-seating-plan-2016-08-31.json":"d18d9c56","house-seating-plan-2021-03.json":"680131d1","house-seating-plan-2022-07-29.json":"9ed4a9d3","house-seating-plan-2025-10-27.json":"8e418a65","house-seating-plan-2026-08-13.json":"953b9336","house-seating-plan-sa-2024-12-28.json":"b96a0486","islands.json":"10fe4949","la-seating-plan-vic-2026-08-11.json":"9e9f163f","land-hi.json":"81c828c2","land.json":"f2934e85","lc-seating-plan-vic-2026-10-27.json":"8551a18b","places.json":"8dc11f3e","res-1993.json":"8e92a454","res-1996.json":"16019ead","res-1998.json":"3c87e239","res-2001.json":"3d2d775e","res-2004.json":"8b9d53d5","res-2007.json":"35f4ade5","res-2010.json":"6cef6616","res-2013.json":"d8d5179a","res-2016.json":"485083a7","res-2019.json":"740ab85a","res-2022.json":"eb0c1336","res-2025.json":"007442ae","res-act16.json":"84392ee6","res-act20.json":"3f03dbf6","res-act24.json":"041d9d3c","res-nsw15.json":"b7dcca02","res-nsw19.json":"30e3d674","res-nsw23.json":"1de3d81c","res-nt16.json":"9790aeac","res-nt20.json":"ba3627c6","res-nt24.json":"6dab540c","res-qld17.json":"d29cc378","res-qld20.json":"2ba9afe9","res-qld24.json":"4639b9f7","res-sa18.json":"b28a43b9","res-sa22.json":"34696447","res-sa26.json":"bb73f7e6","res-tas14.json":"067f2ce3","res-tas18.json":"b8d4d29b","res-tas21.json":"59a528fd","res-tas24.json":"ecbd2102","res-tas25.json":"8891706a","res-vic14.json":"30fc1bba","res-vic18.json":"2a417791","res-vic22.json":"e8b2617c","res-vic26.json":"8b11fea7","res-wa17.json":"6038293e","res-wa21.json":"8081af06","res-wa25.json":"e2d4b72a","room-act.json":"a4fd5150","room-house.json":"1163acfd","room-nsw-la.json":"5534991b","room-nsw-lc.json":"b53f8265","room-nt.json":"51d22f77","room-qld.json":"2615e52b","room-sa-ha.json":"57f4b60a","room-sa-lc.json":"e971f84f","room-senate.json":"e848f9b3","room-tas-ha.json":"94cf13cf","room-tas-lc.json":"befda8da","room-vic-la.json":"d76e0e5d","room-vic-lc.json":"ace278eb","room-wa-la.json":"a0f45c24","room-wa-lc.json":"e90b0c15","seats-2010.json":"d2c9075c","seats-2013.json":"c5b04d17","seats-2016.json":"e3a9c6f3","seats-2019.json":"a76a2944","seats-2022.json":"025f55bc","seats-2025.json":"803eb9f7","seats-act24.json":"16487cd9","seats-now.json":"f5bfe9c9","seats-nt16.json":"eba73065","seats-nt20.json":"1cc047ce","seats-nt24.json":"59bd6ab4","seats-sa22.json":"9b636130","seats-sa26-lc.json":"f8e6c8a1","seats-sa26.json":"9c8e2ae0","seats-tas25-lc.json":"3115f85b","seats-tas25.json":"2ee6edba","seats-vic22-lc.json":"483ec750","seats-vic22.json":"5603a5a3","senate-1993.json":"647abc02","senate-1996.json":"29a7ef33","senate-1998.json":"d6e51918","senate-2001.json":"3de71925","senate-2004.json":"d88d0847","senate-2007.json":"5891ef1c","senate-2010.json":"f7d91697","senate-2013.json":"8a0f3d28","senate-2016.json":"e64f1cdf","senate-2019.json":"2814136b","senate-2022.json":"5df6af1e","senate-2025.json":"0ecad23e","senate-floor-2026-10-09.json":"8520afee","senate-floor-2026-11-26.json":"d0ddb2d5","senate-informal-2007.json":"d667ee90","senate-informal-2010.json":"d06f5fa3","senate-informal-2013.json":"56c404c9","senate-informal-2016.json":"9d7479ca","senate-informal-2019.json":"8ab0dadb","senate-informal-2022.json":"dd4688f7","senate-informal-2025.json":"491d6153","senate-now.json":"babd7f77","senate-nsw15.json":"08fdf9b8","senate-nsw19.json":"0c3e649f","senate-nsw23.json":"05315cda","senate-prefs-2004.json":"8ffbde9f","senate-prefs-2007.json":"b6b0cd8f","senate-prefs-2010.json":"c0583b9e","senate-prefs-2013.json":"d90e3934","senate-prefs-2016.json":"deb8c58d","senate-prefs-2019.json":"3c8940ae","senate-prefs-2022.json":"f23bf44d","senate-prefs-2025.json":"6e628cd4","senate-prefs-nsw15.json":"e65cf0d9","senate-prefs-nsw19.json":"1e4beaf7","senate-prefs-nsw23.json":"854772ce","senate-sa18.json":"2993b687","senate-sa22.json":"3d6090a5","senate-sa26.json":"78a4be99","senate-tas14.json":"ae2a049f","senate-tas18.json":"8e657233","senate-tas21.json":"78f25134","senate-tas24.json":"4eb6c1c4","senate-tas25.json":"ea3b1d5e","senate-vic14.json":"d40101c8","senate-vic18.json":"a5cd0fd7","senate-vic22.json":"78731073","senate-vic26.json":"ff8424cc","senate-vote-1993.json":"5a5c4f94","senate-vote-1996.json":"99ac8a81","senate-vote-1998.json":"13ad5e9f","senate-vote-2001.json":"59d2f93d","senate-vote-2004.json":"cfe0b9ca","senate-vote-2007.json":"eb9cf448","senate-vote-2010.json":"f15aac03","senate-vote-2013.json":"106747c9","senate-vote-2016.json":"c462bdb4","senate-vote-2019.json":"efb23f42","senate-vote-2022.json":"e4ffe849","senate-vote-2025.json":"1e5111cd","senate-wa17.json":"bb368634","senate-wa21.json":"105672ca","senate-wa25.json":"567a6570","summary.json":"afb90330","urban.json":"f4339a42","water-adl.json":"6af22809","water-bne.json":"9b149b1f","water-cbr.json":"90318d23","water-drw.json":"242bc1f7","water-hob.json":"de9af724","water-mel.json":"f0c00f14","water-per.json":"3de2e2a5","water-syd.json":"0cb00a2d","water.json":"6424f8b6"};
 // the page's inline warmup (map/index.html, ahead of map.js) starts the landing year's fetches
 // while the script downloads and parses; getJSON drinks from it once, then it's gone
 // (bg: a background preload's, fetched at low priority so it yields to the reader's own)
@@ -1150,7 +1182,7 @@ function firstYearOf(h, name, upto) { let y = upto; for (let k = h.length - 1; k
 // the preferences lens reads a seat whose final was Labor against the rival it is set to (S.vs)
 const flowSeat = (d) => d.vs != null && d.vs === S.vs;
 // that rival in a sentence: "the Coalition" ("the Liberals" on a state frame), or "One Nation"
-const vsW = (cap) => (S.vs === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
+const vsW = (cap) => (S.vs === "onp" ? "One Nation" : dawnOn() ? coalW(cap) : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
 // a year's seats that finished Labor against One Nation with a split on file: the lens offers that rival
 const hasVsOnp = (m) => m.divs.some((d) => d.vs === "onp" && d.flows.length);
 // the informal lens's exhausted view exists only where the count is optional-preferential;
@@ -1169,8 +1201,28 @@ const flowErrOf = (m, F) => {
 };
 const flowErrWords = (x) => (x.seat ? `nine in ten of the model’s per-seat estimates land within ${f0(x.v)} points of a counted split`
   : `the model’s Labor v One Nation splits are checked only in total, against the contests where they were counted, to within about ${f0(x.v)} points; no count tests them seat by seat`);
-function deriveDiv(d, i, year) {
-  const c = d.c.map(([n, ab, pn, b, v, sw, el], k) => ({ k, n, ab, pn, b, v, sw, el: !!el, fam: FAM(ab) }));
+/* a name as a sentence has it. Some commissions' files shout the surname, put it first, or both
+   ("O'BYRNE, David", "BROOKS Adam", "Yvette BERRY"), and the members of 1990 carry their titles */
+const calmName = (w) => w.split(/([-'’])/).map((p) => (/^M[Cc][A-Z]{2,}$/.test(p) ? "Mc" + p[2] + p.slice(3).toLowerCase() : /^[A-Z]{2,}$/.test(p) ? p[0] + p.slice(1).toLowerCase() : p)).join("");
+const isShout = (w) => /[A-Z]{2}/.test(w) && !/[a-z]/.test(w.replace(/^(?:Mc|d['’])/, ""));
+function nameOf(n) {
+  // (Western Australia's files put a capital on the first letter alone: "Simone Mcgurk", "Divina d'Anna")
+  if (n) n = n.replace(/\bMc([a-z])/g, (x, c) => "Mc" + c.toUpperCase()).replace(/\bd(['’])(?=[A-Z])/g, "D$1");
+  if (!n || !/[A-Z]{2}|^(?:Hon|Dr|Mr|Mrs|Ms|Sir) /.test(n)) return n;
+  const t = n.replace(/^(?:(?:Hon|Dr|Mr|Mrs|Ms|Sir) )+/, ""), at = t.indexOf(",");
+  if (at > 0) return `${t.slice(at + 1).trim()} ${t.slice(0, at).split(" ").map(calmName).join(" ")}`.trim();
+  const w = t.split(/\s+/); let k = 0;
+  while (k < w.length && (isShout(w[k]) || (k === 0 && /^(?:da|de|di|van|von)$/.test(w[0]) && w[1] && isShout(w[1])))) k++;
+  return (k && k < w.length ? [...w.slice(k), ...w.slice(0, k).map(calmName)] : w.map(calmName)).join(" ");
+}
+// federal seats that changed their name and kept their ground: what each was called until then
+const RENAMED = { 2001: { "Kingsford Smith": "" }, 2010: { McMahon: "Prospect" }, 2016: { Fenner: "Fraser", Whitlam: "Throsby" }, 2019: { Clark: "Denison", Cooper: "Batman", Macnamara: "Melbourne Ports", Monash: "McMillan", Nicholls: "Murray", Spence: "Wakefield" } };
+// (seen: the file knows the election before; Victoria's 2014 and New South Wales's 2015 don't, and no seat there is new for that)
+function deriveDiv(d, i, year, seen = true) {
+  // (a state file's change of exactly nought is one nobody worked out: the Dawn page prints none)
+  const noSw = dawnOn() && STATE_YEARS.has(year);
+  const c = d.c.map(([n, ab, pn, b, v, sw, el], k) => ({ k, n: nameOf(n), ab, pn, b, v, sw: noSw && sw === 0 ? null : sw, el: !!el, fam: b === "oth" ? b : FAM(ab) })); // (Tasmania's Nationals stood apart from the Liberals: the file counts them with the others)
+  const past = d.h.map((r) => (r[3] && nameOf(r[3]) !== r[3] ? [r[0], r[1], r[2], nameOf(r[3]), ...r.slice(4)] : r));
   const formal = sum(c.map((x) => x.v));
   const fp = {}; for (const b of FAMS) fp[b] = 0; for (const x of c) fp[x.b] += x.v; for (const b of FAMS) fp[b] = (100 * fp[b]) / formal;
   // the Hare-Clark frames' divisions carry no final-pair tcp lane at all (a
@@ -1211,13 +1263,14 @@ function deriveDiv(d, i, year) {
   }
   const tpp = d.tpp && d.tpp[0] + d.tpp[1] ? (100 * d.tpp[0]) / (d.tpp[0] + d.tpp[1]) : null;
   const yNum = FRAME_YEAR[year] != null ? FRAME_YEAR[year] : year;
-  const prev = d.h.filter((h) => h[0] < yNum && !h[4]).pop() || null;
+  const prev = past.filter((h) => h[0] < yNum && !h[4]).pop() || null;
   let change;
   // the tpl-less frames seat no held/gained classification of one pair —
   // "unknown" is the house's admitted-uncertainty row for them
   if (!tcp) change = { kind: "unknown" };
-  else if (!prev) change = { kind: yNum <= 1993 || yNum === 2004 ? "unknown" : "new" };
-  else if (prev[3] === win.n) change = { kind: "re", since: firstYearOf(d.h.filter((h) => !h[4]), win.n, yNum) };
+  else if (!prev && RENAMED[year] && d.n in RENAMED[year]) change = RENAMED[year][d.n] ? { kind: "renamed", was: RENAMED[year][d.n] } : { kind: "unknown" };
+  else if (!prev) change = { kind: !seen || yNum <= 1993 || yNum === 2004 ? "unknown" : "new" };
+  else if (prev[3] === win.n) change = { kind: "re", since: firstYearOf(past.filter((h) => !h[4]), win.n, yNum), from: prev[2] };
   else if (FAM(prev[2]) === win.fam && !(win.fam === "ind")) change = { kind: "held", prev };
   else change = { kind: "gain", prev };
   const inf = d.inf;
@@ -1229,7 +1282,7 @@ function deriveDiv(d, i, year) {
     i, id: d.id, n: d.n, st: d.st, cls: d.cls, c, formal, inf, infPct: inf != null ? (100 * inf) / (formal + inf) : null, fp,
     exhPct: flows.some((f) => f.exh != null) ? (100 * exhTot) / formal : null,
     A, B, va, vb, win, run, winPct, margin: tcp ? winPct - 50 : null, votesMargin: tcp ? Math.abs(va - vb) : null, classic, vs, alpSide, flows, flowAlp,
-    tpp, tppSw: d.tpp ? d.tpp[2] : null, seifa: d.seifa || {}, vt: d.vt || null, vt2: d.vt2 || null, vt3: d.vt3 || null, vts: d.vts || null, h: d.h, demo: d.demo, lp: d.lp, lpx: 0, lpy: 0, change,
+    tpp, tppSw: d.tpp ? d.tpp[2] : null, seifa: d.seifa || {}, vt: d.vt || null, vt2: d.vt2 || null, vt3: d.vt3 || null, vts: d.vts || null, h: past, demo: d.demo, lp: d.lp, lpx: 0, lpy: 0, change,
     hold: { n: win.n, ab: win.ab, pn: win.pn, fam: win.fam },
   };
 }
@@ -1282,6 +1335,8 @@ function demoOf(m, idx) {
     demo = {};
     // a lane's null rows sit that lane's pool out, both sides of the line
     for (const k of DM) { const xs = ds.filter((x) => x[k] != null); demo[k] = xs.length ? (100 * sum(xs.map((x) => x.p * x[k]))) / sum(xs.map((x) => x.p)) : null; }
+    // the age bands beside a65 and a2034, on the elections that carry them
+    for (const k of AGE_CUT_VIEWS) { const xs = ds.filter((x) => x[AGE_KEY[k]] != null); if (xs.length) demo[AGE_KEY[k]] = (100 * sum(xs.map((x) => x.p * x[AGE_KEY[k]]))) / sum(xs.map((x) => x.p)); }
     // the birthplace countries pool the same way, per year-country
     if (m.cobKeys && m.cobKeys.length) {
       demo.cob = {};
@@ -1578,7 +1633,7 @@ async function buildHandbookGeo(topo, m) {
    in (seat: the owner, else the places' own); and the same coast on the
    map's own plane (mpath, its bounds mbb), where the camera flies out to it */
 let islandsP = null;
-const loadIslands = () => islandsP || (islandsP = getJSON("/map/data/islands.json").catch(() => null));
+const loadIslands = () => islandsP || (islandsP = getJSON("/map/data/islands.json").catch(() => (islandsP = null)));
 function buildIslands(data, m) {
   if (!data) return [];
   // the federal seat islands have no home in a state election's frame
@@ -1631,7 +1686,8 @@ function applyNow(m, now) {
   for (const [name, by] of Object.entries(now.byelections || {})) {
     const fi = m.byName.get(name);
     if (fi == null) continue;
-    const D = deriveDiv(by.div, fi, m.year);
+    // (its residents are the seat's, whoever it elects: the overlay's own copy can lack a census measure added since)
+    const D = deriveDiv({ ...by.div, demo: m.res.divs[fi].demo || by.div.demo }, fi, m.year);
     D.inf = by.informal; D.infPct = (100 * by.informal) / (by.informal + by.formal); D.vt = null; D.vts = null; D.lp = m.divs[fi].lp; D.lpx = m.divs[fi].lpx; D.lpy = m.divs[fi].lpy;
     D.by = { date: by.date, event: by.event ?? by.nswEvent, formal: by.formal, informal: by.informal, turnout: by.turnout, enrolment: by.enrolment, prev: m.divs[fi] };
     D.change = { kind: "by", prev: m.divs[fi].h.filter((h) => !h[4]).pop() };
@@ -1673,15 +1729,17 @@ function applyNow(m, now) {
 
 // the views with a filed seating plan (map/data/seats-<year>.json, from .build/map/seating.mjs,
 // .build/map/sa_seating.mjs for the live sa26 chambers, .build/map/sa22_seating.mjs for sa22's,
-// .build/map/vic_seating.mjs for vic22's; none is filed for New South Wales, so the nsw23
-// chambers fill their benches sorted)
+// .build/map/vic_seating.mjs for vic22's; none is filed for New South Wales, so the nsw23 chambers fill their
+// benches sorted). Tasmania's, the ACT's, and the NT's (.build/map/room_seating.mjs) are the Dawn page's only,
+// whose chambers can seat them
 const SEATED = new Set(["now", 2025, 2022, 2019, 2016, 2013, 2010, "sa26", "sa22", "vic22"]);
 const SEATED_LC = new Set(["sa26", "vic22"]);
+if (dawnOn()) { for (const y of ["tas25", "act24", "nt16", "nt20", "nt24"]) SEATED.add(y); SEATED_LC.add("tas25"); }
 // the Speaker's district where the results files name none: each state's, as its
 // Parliament first sat (Dan Cregan, 3 May 2022; Nat Cook, 5 May 2026; Greg Piper, 2 May 2023;
-// Shelley Hancock, 2 May 2011; Jonathan O'Dea, 27 May 2019; Christine Fyffe, 24 December 2014;
-// Colin Brooks, 27 March 2017)
-const SPEAKER_DIV = { sa22: "Kavel", sa26: "Hurtle Vale", sa18: "Hartley", nsw15: "South Coast", nsw19: "Davidson", nsw23: "Lake Macquarie", nswnow: "Lake Macquarie", vic14: "Evelyn", vic18: "Bundoora", vic22: "Bendigo West", qld17: "Mulgrave", qld20: "Mulgrave", qld24: "Condamine", qldnow: "Condamine", wa17: "Albany", wa21: "Midland", wa25: "Forrestfield", wanow: "Forrestfield", nt16: "Goyder", nt20: "Karama", nt24: "Araluen", tas14: "Bass", tas18: "Lyons", tas21: "Clark", tas24: "Clark", tas25: "Franklin", act16: "Brindabella", act20: "Brindabella", act24: "Brindabella" };
+// Shelley Hancock, 3 May 2011; Jonathan O'Dea, 7 May 2019; Telmo Languiller, 23 December 2014;
+// Colin Brooks, 7 March 2017; John Pesutto, 21 December 2026)
+const SPEAKER_DIV = { sa22: "Kavel", sa26: "Hurtle Vale", sa18: "Hartley", nsw15: "South Coast", nsw19: "Davidson", nsw23: "Lake Macquarie", nswnow: "Lake Macquarie", vic14: "Tarneit", vic18: "Bundoora", vic22: "Bendigo West", vic26: "Hawthorn", qld17: "Mulgrave", qld20: "Mulgrave", qld24: "Condamine", qldnow: "Condamine", wa17: "Albany", wa21: "Midland", wa25: "Forrestfield", wanow: "Forrestfield", nt16: "Goyder", nt20: "Karama", nt24: "Araluen", tas14: "Denison", tas18: "Denison", tas21: "Lyons", tas24: "Bass", tas25: "Franklin", act16: "Brindabella", act20: "Brindabella", act24: "Brindabella" };
 // the act frames' Speaker electorates all ride Brindabella by fact: Joy
 // Burch qualified through act16's 9th-Assembly Speaker election on 8
 // November 2016 and carried it past act20's opening as well; Mark Parton
@@ -1755,6 +1813,10 @@ async function loadYear(year, bg) {
     // the Marital status menu + per-option positional map (2026-11-11)
     m.marKeys = res.marKeys || null;
     m.marPos = m.marKeys ? Object.fromEntries(m.marKeys.map((k, i) => [k, i])) : null;
+    // (an option no seat has a figure for - Hindu before the 2001 election, public housing in 1998 - stays off
+    // its menu; the positions above still read the whole list)
+    for (const [ks, lane] of [["cobKeys", "cob"], ["relKeys", "rel"], ["tenKeys", "ten"], ["ancKeys", "anc"], ["occKeys", "occ"], ["indKeys", "ind"], ["marKeys", "mar"]])
+      if (m[ks]) m[ks] = m[ks].filter((k) => (res.divs || []).some((d) => d.demo && d.demo[lane] && d.demo[lane][k] != null));
     // lane-presence gates: a People lane that carries no figures anywhere
     // this year stays out of its menus and copy (the homeless lane's
     // census floor is the 2011 edition onward — the 2013 election on /
@@ -1775,7 +1837,8 @@ async function loadYear(year, bg) {
       m.hasLane[LENS_IMM] = m.hasLane.lang;
       // the immigration arrival+proficiency modes gate on the frame's
       // arrKeys/profKeys records (never implied from another lane)
-      m.hasLane.arrmed = !!(m.arrKeys && m.arrKeys.length) && divs.some((d) => d.demo && d.demo.arrMed != null);
+      // (2004's and 2007's census puts everyone here before 1991 together, so a median falls in a dated band in 8 seats of 150: not a measure of those elections)
+      m.hasLane.arrmed = !!(m.arrKeys && m.arrKeys.length) && divs.filter((d) => d.demo && d.demo.arrMed != null).length * 2 >= divs.length;
       m.hasLane.arr10 = !!(m.arrKeys && m.arrKeys.length) && divs.some((d) => d.demo && d.demo.arr10 != null);
       m.hasLane.engpoor = divs.some((d) => d.demo && d.demo.engpoor != null);
       // the Advantage indexes joined with their era print only: IRSAD
@@ -1785,7 +1848,8 @@ async function loadYear(year, bg) {
       m.hasIx = Object.fromEntries(IX.map((k) => [k, divs.some((d) => d.seifa && d.seifa[k] && d.seifa[k].dec != null)]));
     }
     m.date = res.date;
-    m.divs = res.divs.map((d, i) => deriveDiv(d, i, year));
+    const y0 = FRAME_YEAR[year] ?? year, seen = res.divs.some((d) => d.h.some((h) => h[0] < y0 && !h[4]));
+    m.divs = res.divs.map((d, i) => deriveDiv(d, i, year, seen));
     m.byName = new Map(m.divs.map((d) => [d.n, d.i]));
     if (now) applyNow(m, now);
     m.speaker = m.byName.get(res.speaker ?? SPEAKER_DIV[year]);
@@ -1819,6 +1883,8 @@ async function loadYear(year, bg) {
     if (lo.handbook) m.geoHi = m.geo;
     return m;
   })();
+  // (a load that failed isn't kept: the next try asks again)
+  m.ready.catch(() => { if (Y[year] === m) delete Y[year]; });
   return m.ready;
 }
 /* the polling places' census lanes (core-split.mjs): a frame loads its results
@@ -1834,13 +1900,14 @@ function loadPpl(y) {
     if (B && F && F.id.length === B.id.length) for (const k of m.pplLanes) if (F[k]) B[k] = F[k];
     m.ppl = true;
     return m;
-  }).catch((e) => { m.pplP = null; throw e; }));
+  }).catch((e) => { m.pplP = null; m.pplBad = Date.now(); throw e; }));
 }
 // the frame in view's lanes, then everything that reads them drawn again (the seats
 // never wait: their census figures ride the core file; the places' fill in)
 function pplThen(m) {
-  if (!m || m.ppl || m.pplP) return;
-  loadPpl(m.year).then(() => { if (M() !== m) return; recolor(false); renderLegend(); renderStory(true); if (S.view === "list") renderList(true); }).catch(() => {});
+  // (a card redrawn because they failed mustn't ask again at once)
+  if (!m || m.ppl || m.pplP || Date.now() - (m.pplBad || 0) < 15000) return;
+  loadPpl(m.year).then(() => { if (M() !== m) return; recolor(false); renderLegend(); renderStory(true); if (S.view === "list") renderList(true); }).catch(() => { if (M() === m && dawnOn() && S.sel.level === "booth") renderStory(true); });
 }
 /* a frame's hi geometry, fetched the first time it's shown and built in slices
    once it lands and any year morph or election wait is over (buildGeoSliced),
@@ -1895,7 +1962,7 @@ function divValue(m, i) {
   switch (S.lens) {
     case "winner": return holdFam(d.hold);
     case "tpp": return S.tppMode === "swing" ? nn(d.tppSw) : axisNow(m) !== "AC" ? axisSeat(m, i) : nn(d.tpp);
-    case "fp": return S.fpMode === "change" ? fpChange(m, d, S.party) : d.fp[S.party];
+    case "fp": return dawnOn() && !(d.fp[S.party] > 0) ? null : S.fpMode === "change" ? fpChange(m, d, S.party) : d.fp[S.party]; // (no candidate is not a share of nought)
     case "senate": return senDivValue(m, d);
     case "senpref": return spDivValue(m, d);
     case "flow": return flowSeat(d) ? nn(d.flowAlp[S.from]) : null;
@@ -1923,6 +1990,8 @@ function fpChange(m, d, fam) {
     const p = d.by.prev; return d.fp[fam] - p.fp[fam];
   }
   let s = 0, any = false;
+  // (a state's figures aren't on file for every candidate: a sum of some of them is no change of the party's)
+  if (dawnOn() && STATE_YEARS.has(m.year) && d.c.some((c) => c.b === fam && c.sw == null)) return null;
   for (const c of d.c) if (c.b === fam && c.sw != null) { s += c.sw; any = true; }
   return any ? s : null;
 }
@@ -1932,6 +2001,7 @@ function boothValue(m, j) {
     case "winner": return b.lead[j] ? b.lead[j].fam : null;
     case "tpp": return S.tppMode === "swing" ? nn(b.tppSw[j]) : axisNow(m) !== "AC" ? axisBooth(m, j) : nn(b.tpp[j]);
     case "fp": {
+      if (dawnOn() && !(m.divs[b.d[j]].fp[S.party] > 0)) return null;
       if (S.fpMode !== "change") return nn(b.fp[S.party][j]);
       const pf = b.raw.prevFp ? b.raw.prevFp[j] : null;
       if (!pf) return null;
@@ -1985,6 +2055,7 @@ const lensNumeric = () => !(S.lens === "winner" || S.lens === "cls");
 /* =============================== colours per year =============================== */
 let fade = null, fadeT = 1;
 function recolor(animate) {
+  if (dawnOn()) dmFit(M()); // (a reading this election can't show gives way first: app-9f-dawn-words.js)
   if (needPpl()) pplThen(M()); // the polling places' census lanes, the first time a People measure is shown
   for (const m of [...Object.values(Y), ...Object.values(SENY)]) {
     if (!m || !m.divs) continue;
@@ -2010,7 +2081,7 @@ let Wpx = 0, Hpx = 0, dpr = 1, T = d3.zoomIdentity, HOME = d3.zoomIdentity;
 // the chamber always, and on the map while it sits at the whole-country fit.
 // Only a zoomed-in map claims finger gestures (pinch, pan) from the page.
 function updateTouch() {
-  const ta = S.view === "map" && T.k > HOME.k * 1.001 ? "none" : "pan-y";
+  const ta = S.view === "map" && T.k > HOME.k * 1.001 && !dmDotMap() ? "none" : "pan-y"; // (the Dawn page's maps of members keep the frame they're given)
   if (canvas.style.touchAction !== ta) canvas.style.touchAction = ta;
 }
 const zoom = d3.zoom().scaleExtent([0.5, 2600]).clickDistance(6)
@@ -2018,7 +2089,7 @@ const zoom = d3.zoom().scaleExtent([0.5, 2600]).clickDistance(6)
   // At the whole-country fit d3 sits touch out entirely — its preventDefault
   // on touchmove would steal the page scroll it can't use; pinch-in from
   // there is the small handler below
-  .filter((e) => S.view === "map" && e.type !== "wheel" && !e.button && !(e.type === "dblclick")
+  .filter((e) => S.view === "map" && !dmDotMap() && e.type !== "wheel" && !e.button && !(e.type === "dblclick")
     && !(e.type === "touchstart" && T.k <= HOME.k * 1.001))
   .on("start", (e) => {
     // a real grab (mouse, touch) ends any running zoom ease or glide; their own
@@ -2303,8 +2374,8 @@ function layLand(m, alpha, all) {
   ctx.fillStyle = ctx.strokeStyle = css(th.bg); ctx.lineWidth = 1.5 / T.k;
   for (const s of shown) { ctx.fill(s.path); ctx.stroke(s.path); }
   ctx.lineWidth = 0.7 / T.k;
-  ctx.strokeStyle = css(th.coast, 0.3); for (const s of shown) ctx.stroke(s.lines);
-  ctx.strokeStyle = css(th.coast, 0.55); for (const s of shown) ctx.stroke(s.coast);
+  ctx.strokeStyle = css(th.coast, 0.3 * dmLine()); for (const s of shown) ctx.stroke(s.lines);
+  ctx.strokeStyle = css(th.coast, 0.55 * dmLine()); for (const s of shown) ctx.stroke(s.coast);
   ctx.restore();
 }
 // the sea beneath a frame, at alpha (the map's own, fading into the chamber);
@@ -2648,17 +2719,20 @@ function drawGeo(m, alpha, streetA) {
   // (how far a surface has come in over the seats: none until its first picture arrives)
   const sfIn = look && look.sf && look.sf.ls.length ? look.surf : 0;
   if (look) ballNow = ball;
+  // (Dawn's Senators: every state plain land, its senators drawn over it)
+  const sk = m === M() ? dmK : 0;
   const fills = [], fillOf = new Array(m.divs.length);
   for (let i = 0; i < m.divs.length; i++) {
     if (!inBox(g.bb[i], x0, y0, x1, y1) && !sa) continue;
     let c = fillDiv(m, i);
     if (ball > 0) c = ball >= 1 || !c ? th.nodata : mixC(c, th.nodata, ball);
+    if (sk > 0) c = sk >= 1 || !c ? th.nodata : mixC(c, th.nodata, sk);
     // under a surface a seat's colour gives way to plain ground as the surface comes in, so a seat with no
     // counted place, which the surface leaves alone, ends plain too (the seats hold until its first picture)
     if (sfIn > 0 && c) c = mixC(c, th.nodata, sfIn);
     // (another year's map, under a year morph, quiets with the zoom alone)
-    const qn = m === M() ? quietness(i, now) : quietAll();
-    if (c && qn > 0) c = towards(c, th.bg, qn);
+    const qn = m === M() ? quietness(i, now) * (1 - sk) : quietAll(), back = sk > 0 ? dmDim(m, i, now) * sk : 0;
+    if (c && (qn > 0 || back > 0)) c = towards(c, th.bg, Math.max(qn, back));
     if (m === M() && qn > 0 && qn < 0.72 && i === selDiv()) needFrame = true;
     fillOf[i] = [c ? css(c) : pat, filt && !passes(m, i), qn];
     if (inBox(g.bb[i], x0, y0, x1, y1)) fills.push(i);
@@ -2669,7 +2743,8 @@ function drawGeo(m, alpha, streetA) {
   const islFill = (q) => {
     let c = q.owner == null ? th.nodata : fillDiv(m, q.owner);
     if (sfIn > 0 && c) c = mixC(c, th.nodata, sfIn);
-    const qn = q.owner != null && m === M() ? quietness(q.owner, now) : 0;
+    if (sk > 0 && c) c = mixC(c, th.nodata, sk);
+    const qn = q.owner != null && m === M() ? Math.max(quietness(q.owner, now) * (1 - sk), sk > 0 ? dmDim(m, q.owner, now) * sk : 0) : 0;
     if (c && qn > 0) c = towards(c, th.bg, qn);
     return [c ? css(c) : pat, filt && q.owner != null && !passes(m, q.owner)];
   };
@@ -2710,13 +2785,13 @@ function drawGeo(m, alpha, streetA) {
   if (st) layStreets(st);
   // (paper-white seams vanish on plain land, and a surface's own lines are the story: its seats are a faint guide)
   const surfA = look ? look.surf + (look.are || 0) : 0;
-  if (ball < 1) { ctx.strokeStyle = css(th.seam, th.seamA * (1 - 0.72 * surfA) * (1 - ball)); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
-  if (ball > 0) { ctx.strokeStyle = css(th.coast, 0.3 * ball); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
-  ctx.strokeStyle = ball > 0.5 ? css(th.coast, 0.75) : css(th.seam, th.stateA * (1 - 0.35 * surfA)); ctx.lineWidth = 1.3 / T.k; ctx.stroke(g.meshState);
+  if (ball < 1 && sk < 1) { ctx.strokeStyle = css(th.seam, th.seamA * (1 - 0.72 * surfA) * (1 - ball) * (1 - sk)); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
+  if (ball > 0 || (sk > 0 && dmWho === "mem")) { ctx.strokeStyle = css(th.coast, 0.3 * Math.max(ball, dmWho === "mem" ? sk : 0) * dmLine()); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
+  ctx.strokeStyle = ball > 0.5 || sk > 0.5 ? css(th.coast, 0.75 * dmLine()) : css(th.seam, th.stateA * (1 - 0.35 * surfA)); ctx.lineWidth = 1.3 / T.k; ctx.stroke(g.meshState);
   // the AEC's coast: whole where no sea of Esri's has come in, fading out where one has
   if (sa < 1) {
     const aec = () => { ctx.stroke(g.coast); for (const q of isls) ctx.stroke(q.mpath); };
-    ctx.strokeStyle = css(th.coast, 0.55); ctx.lineWidth = 0.7 / T.k;
+    ctx.strokeStyle = css(th.coast, 0.55 * dmLine()); ctx.lineWidth = 0.7 / T.k;
     if (!sa) aec();
     else {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2728,7 +2803,7 @@ function drawGeo(m, alpha, streetA) {
   }
   ctx.restore();
   // the Water switch: the old water cuts stand down with the sea and lakes
-  if (!S.waterOff) drawWater(m, alpha, st, sa);
+  if (!S.waterOff && sk < 0.5) drawWater(m, alpha, st, sa); // (Senators: inland water is only clutter under the dots)
   if (sa) laySea(m, st, alpha * sa);
   if (streetA !== undefined && !sa) warmWaters();
 }
@@ -3318,7 +3393,8 @@ function drawBooths(m) {
 const relLum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const contrastOf = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 function drawLabels(m) {
-  const th = TH, placed = islDrawn.map((c) => c.box), now = performance.now();
+  // (the Dawn page's bar, key and buttons stand on the map: no name goes under them)
+  const th = TH, placed = islDrawn.map((c) => c.box).concat(dawnOn() ? dmFurniture() : []), now = performance.now();
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = ovA;
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -3504,7 +3580,7 @@ function seaMaskOf(m) {
   return null;
 }
 // the stage's clear ground, pad px in from its edges (in full screen, between the plates)
-const clearGround = (pad) => { const q = FS.on ? FS.ins : { t: 0, r: 0, b: 0, l: 0 }; return [q.l + pad, q.t + pad, Wpx - q.r - pad, Hpx - q.b - pad]; };
+const clearGround = (pad) => { const q = FS.on ? FS.ins : dawnOn() ? dmInset() : { t: 0, r: 0, b: 0, l: 0 }; return [q.l + pad, q.t + pad, Wpx - q.r - pad, Hpx - q.b - pad]; };
 const maskLand = (K, x, y) => { const i = Math.floor((x - K.x0) * K.s), j = Math.floor((y - K.y0) * K.s); return i >= 0 && j >= 0 && i < K.w && j < K.h && K.a[j * K.w + i] === 1; };
 // a name's glyphs at one spot, in CSS px: each glyph's middle on its baseline and its turn;
 // null where it can't stand (off the stage, on land). font: its lettering at size (a water's
@@ -4094,7 +4170,7 @@ function drawUrban() {
 }
 // the town whose label (as drawn last pass, in canvas pixels) holds the point, -1 none
 function townAtPoint(x, y) {
-  if (S.view !== "map" || morph) return -1;
+  if (S.view !== "map" || morph || dmDotMap()) return -1;
   for (const h of townHits) if (x >= h[1] && y >= h[2] && x <= h[3] && y <= h[4]) return h[0];
   return -1;
 }
@@ -4586,7 +4662,7 @@ function laySea(m, st, alpha) {
   ctx.globalAlpha = alpha * st.a; ctx.globalCompositeOperation = st.op; ctx.drawImage(seaLay, 0, 0);
   ctx.globalAlpha = alpha; ctx.globalCompositeOperation = "source-over";
   // the coast's hairline, as the AEC's was drawn, along Esri's
-  ctx.strokeStyle = css(TH.coast, 0.55); ctx.lineJoin = "round";
+  ctx.strokeStyle = css(TH.coast, 0.55 * dmLine()); ctx.lineJoin = "round";
   for (const { a: [sea, q, s = 1, ox = 0, oy = 0] } of st.seas) seaQuad(ctx, sea, q, s, ox, oy, 0.7 * dpr);
   // and the AEC's, round an island Esri's sea swallows whole
   if (st.saved.length) {
@@ -4689,7 +4765,7 @@ function drawStreetNames(placed, obst, alpha) {
 let creditOn = false;
 function showCredit(on) {
   if (on === creditOn) return;
-  creditOn = on; $("#credit").hidden = !on;
+  creditOn = on; $("#credit").hidden = !on; if (dawnOn()) dmFurn = null;
 }
 
 /* ----- the islands -----
@@ -4741,7 +4817,7 @@ function goIsland(key, o) {
 const islShows = (q) => { const x0 = q.mbb[0][0] * T.k + T.x, x1 = q.mbb[1][0] * T.k + T.x, y0 = q.mbb[0][1] * T.k + T.y, y1 = q.mbb[1][1] * T.k + T.y; return x1 - x0 > 30 && x1 > 0 && x0 < Wpx && y1 > 0 && y0 < Hpx; };
 // the islands the selection holds: its seat's, or (a state) its seats'
 function heldIslands(m) {
-  if (!m || !m.isl) return [];
+  if (!m || !m.isl || dmDotMap()) return []; // (the Dawn page's maps of members draw no boxes, and leave no room for them)
   const sd = selDiv();
   if (selIsland()) return [];
   if (sd != null) return m.isl.filter((s) => s.seat === sd);
@@ -4753,6 +4829,7 @@ function heldIslands(m) {
 // Read from the stamp's styles, not its box, so it holds before the stamp has text
 // and while it is faded out (it comes up at every year change)
 function stampFoot() {
+  if (dawnOn() && !FS.on && dmNarrow()) return dmKeyFoot(); // (the Dawn phone's key has that corner)
   let el = null; try { el = stampEl; } catch { return 0; } // (app-6 declares it: in its TDZ before boot)
   if (!el || !el.isConnected) return 0;
   const cs = getComputedStyle(el); if (cs.display === "none") return 0;
@@ -4766,11 +4843,13 @@ function stampFoot() {
 // the docked boxes' foot: the stage's pad, or higher where the stamp stands
 const dockFoot = (p) => Math.max(p.b, stampFoot());
 // docked boxes: a column up from the stamp at the stage's left, or a row along the foot above it
+// (or, on the Dawn page, a column up its right side)
 function dockRects(n, side) {
   const p = stagePads(), D = islDock(), out = [], fb = dockFoot(p);
   for (let i = 0; i < n; i++) {
     const h = D + ISL_DCAP;
-    if (side === "left") out.push({ x: p.l, y: Hpx - fb - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
+    if (side === "right") out.push({ x: Wpx - p.l - D, y: Hpx - p.b - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
+    else if (side === "left") out.push({ x: p.l, y: Hpx - fb - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
     else out.push({ x: p.l + i * (D + ISL_GAP), y: Hpx - fb - h, w: D, h });
   }
   return out;
@@ -4858,11 +4937,13 @@ function islandCards(m) {
   if (!m.isl || !m.isl.length || !Wpx) return [];
   const held = heldIslands(m), now = performance.now(), out = [], A = islSea(), hb = homeBox(m), p = stagePads();
   const docked = dock && held.length ? dockRects(held.length, dock.side) : null;
-  const sea = seaSpots(m, hb, A, p);
+  const sea = dawnOn() ? dmSeaSpots(m, hb, A, p) : seaSpots(m, hb, A, p);
   const dockA = dock ? 1 - smooth(2.2, 3.6, T.k / dock.k) : 1;
   for (const s of m.isl) {
     if (away === s.key || islShows(s)) { islAnim.delete(s.key); continue; } // back without a glide
     const hi = docked ? held.indexOf(s) : -1, mode = hi >= 0 ? "dock" : "sea";
+    // (a phone's sea has no room for the boxes on the Dawn page: they show beside the seat or state that holds them)
+    if (hi < 0 && dawnOn() && !FS.on && dmNarrow()) { islAnim.delete(s.key); continue; }
     let r;
     if (hi >= 0) r = docked[hi];
     else {
@@ -4884,7 +4965,8 @@ function islandCards(m) {
       else a.from = null;
     }
     a.last = r;
-    const alpha = mode === "dock" ? dockA : 1;
+    // (a box the selection doesn't hold goes as the Dawn page's map closes in on it: another state's island, half off the stage)
+    const alpha = mode === "dock" ? dockA : dawnOn() && S.sel.level !== "aus" ? 1 - smooth(1.04, 1.3, T.k / HOME.k) : 1;
     if (alpha <= 0.01 || r.x > Wpx || r.y > Hpx || r.x + r.w < 0 || r.y + r.h + ISL_CAP < 0) continue;
     out.push({ s, r, docked: mode === "dock", alpha });
   }
@@ -4963,7 +5045,8 @@ function drawIslands(m, alpha = 1) {
     ctx.textBaseline = "middle";
     if (c.docked) {
       ctx.font = `500 11px ${SANS}`;
-      const name = ctx.measureText(s.name).width > r.w - 16 && ISL_SHORT[s.key] ? ISL_SHORT[s.key] : s.name;
+      const name = ctx.measureText(s.name).width > r.w - 16 && ISL_SHORT[s.key] ? ISL_SHORT[s.key] : s.name, nw = ctx.measureText(name).width;
+      if (dawnOn() && nw > r.w - 15) ctx.font = `500 ${Math.max(9, (11 * (r.w - 15)) / nw).toFixed(2)}px ${SANS}`;
       ctx.textAlign = "left"; ctx.fillStyle = css(th.ink2); ctx.fillText(name, r.x + 8, r.y + 12);
       islDrawn.push({ s, r, dots, box: [r.x, r.y, r.x + r.w, r.y + r.h] });
     } else {
@@ -4982,16 +5065,18 @@ function drawIslands(m, alpha = 1) {
 // in full screen the plates' room is added at each edge (FS.ins), so a fit centres in the
 // clear ground between them; page: true asks for the page's own (the step out of full screen)
 function stagePads(page) {
+  if (dawnOn() && (!FS.on || page)) return dmPads();
   const phone = isPhone();
   const p = { t: phone ? 12 : 36, b: phone ? 12 : 18, l: phone ? 8 : 12, r: phone ? 44 : 50 };
   if (FS.on && !page) { const q = FS.ins; p.t += q.t; p.r += q.r; p.b += q.b; p.l += q.l; }
   return p;
 }
 // a box framed in a w x h stage inside its pads
+// (a stage smaller than its own pads still leaves the map some room: with none, the zoom came out below zero)
 function fitFor(bb, w, h, p, maxK) {
   const [[x0, y0], [x1, y1]] = bb;
   const bw = Math.max(x1 - x0, 0.05), bh = Math.max(y1 - y0, 0.05);
-  const k = Math.min((w - p.l - p.r) / bw, (h - p.t - p.b) / bh, maxK || 2400);
+  const k = Math.min(Math.max(24, w - p.l - p.r) / bw, Math.max(24, h - p.t - p.b) / bh, maxK || 2400);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   return d3.zoomIdentity.translate(p.l + (w - p.l - p.r) / 2 - cx * k, p.t + (h - p.t - p.b) / 2 - cy * k).scale(k);
 }
@@ -5104,7 +5189,7 @@ function setExtent() {
   // (a zoom easing on the map itself carries on through a resize)
   const rides = S.view !== "map";
   if (rides) glideCancel();
-  HOME = fitTransform(homeBox(m));
+  HOME = (dawnOn() && !FS.on && dmHome(m)) || fitTransform(homeBox(m));
   // (out at an island, the frame stretches to take it in, some way of sea around it)
   let [[ex0, ey0], [ex1, ey1]] = [[-HOME.x / HOME.k, -HOME.y / HOME.k], [(Wpx - HOME.x) / HOME.k, (Hpx - HOME.y) / HOME.k]];
   const q = islOf(m, away);
@@ -5119,7 +5204,7 @@ function selectionBox() {
   if (S.sel.isl && S.sel.level !== "booth") { const q = islOf(m, S.sel.isl); if (q) return q.mbb; }
   switch (S.sel.level) {
     case "aus": return homeBox(m);
-    case "state": return unionBB(m.areas[S.sel.st].idx.map((i) => g.bb[i]));
+    case "state": return (dawnOn() && S.sel.st === "ACT" && dmActBox(m)) || unionBB(m.areas[S.sel.st].idx.map((i) => g.bb[i]));
     case "div": return g.bb[S.sel.div];
     case "booth": {
       const b = m.booth, j = S.sel.booth;
@@ -5148,16 +5233,20 @@ function fly(t, dur, redo) {
 // a capital's button - which every later re-fit (the key growing under it, a resize, a new
 // year) repeats instead of falling back to the selection's box; cleared by the next selection
 let reframe = null;
+// where the selection stands when it's framed, and the side its islands' boxes take
+function selFrame() {
+  const q = selIsland(), n = heldIslands(M()).length, c = dawnOn() && !FS.on ? dmFitSel(n) : null; // (the Dawn page's: clear of what stands on the map)
+  return c || (n ? dockedFit(selectionBox(), n) : { t: fitTransform(selectionBox(), 0, q && S.sel.level !== "booth" ? { t: isPhone() ? 64 : 46 } : null), side: null });
+}
 function fitSelection(dur, force) {
   if (!M() || !Wpx || (S.view !== "map" && !force)) return;
   if (reframe && S.view === "map") { reframe(dur); return; }
   const q = selIsland();
   if ((q ? q.key : null) !== away) { away = q ? q.key : null; setExtent(); }
-  const n = heldIslands(M()).length;
-  let t;
-  if (n) { const f = dockedFit(selectionBox(), n); t = f.t; dock = f.side ? { side: f.side, k: t.k } : null; }
-  else { t = fitTransform(selectionBox(), 0, q && S.sel.level !== "booth" ? { t: isPhone() ? 64 : 46 } : null); dock = null; }
+  const { t, side } = selFrame();
+  dock = side ? { side, k: t.k } : null;
   lastFit = t;
+  if (dawnOn()) dmKeyShape();
   const s = d3.select(canvas);
   if (!dur || reduceMotion) { glideCancel(); flight = null; s.interrupt(); s.call(zoom.transform, t); }
   else fly(t, dur, () => fitSelection(Math.min(dur, 320)));
@@ -5304,7 +5393,7 @@ function panPx(dx, dy) {
   return [T.x - before.x, T.y - before.y];
 }
 canvas.addEventListener("wheel", (e) => {
-  if (S.view !== "map") { if (e.ctrlKey) e.preventDefault(); return; }
+  if (S.view !== "map" || dmDotMap()) { if (e.ctrlKey) e.preventDefault(); return; }
   const now = performance.now();
   if (now - wheelAt > 180) wheelMode = null;
   wheelAt = now;
@@ -5348,7 +5437,7 @@ canvas.addEventListener("wheel", (e) => {
 // finger scrolls the page: two fingers still zoom the map
 let homePinch = null;
 canvas.addEventListener("touchstart", (e) => {
-  if (S.view !== "map" || T.k > HOME.k * 1.001) return;
+  if (S.view !== "map" || dmDotMap() || T.k > HOME.k * 1.001) return;
   if (e.touches.length !== 2) { homePinch = null; return; }
   // from the second finger on, the gesture is the map's: cancel the page
   // actions up front or the first move under touch-action: pan-y can start a
@@ -5373,7 +5462,7 @@ canvas.addEventListener("touchcancel", () => { homePinch = null; });
 // a phone's pinch runs on past the lift too, whoever moved the map under it (d3 or the home pinch)
 let touchPace = null; // {d, v, at, px, py}
 canvas.addEventListener("touchmove", (e) => {
-  if (e.touches.length !== 2 || S.view !== "map") { touchPace = null; return; }
+  if (e.touches.length !== 2 || S.view !== "map" || dmDotMap()) { touchPace = null; return; }
   const p = e.touches[0], q = e.touches[1], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY), now = performance.now();
   if (!d) return;
   const r = canvas.getBoundingClientRect(), px = (p.clientX + q.clientX) / 2 - r.left, py = (p.clientY + q.clientY) / 2 - r.top;
@@ -5403,7 +5492,7 @@ let touchesOn = 0, gesture = null; // {k at the start, s, pace in octaves/s, at,
 for (const t of ["touchstart", "touchend", "touchcancel"]) canvas.addEventListener(t, (e) => { touchesOn = e.touches.length; }, { passive: true });
 canvas.addEventListener("gesturestart", (e) => {
   e.preventDefault();
-  if (touchesOn || S.view !== "map") { gesture = null; return; }
+  if (touchesOn || S.view !== "map" || dmDotMap()) { gesture = null; return; }
   glideCancel();
   gesture = { k: T.k, s: 1, v: 0, at: performance.now(), px: 0, py: 0 };
 });
@@ -5430,6 +5519,8 @@ function hitTest(px, py) {
   const m = M(); if (!m) return null;
   if (S.view === "chamber") { const c = CM(); return c ? chamberHit(c, px, py) : null; }
   if (S.view !== "map") return null;
+  if (dmSenMap()) return dmSenHit(px, py, dmPointer === "touch");
+  if (dmHcMap()) return dmMemHit(px, py);
   // an island's box is on top of the map: its places, else its seat (an island in no seat is nobody's)
   for (let k = islDrawn.length - 1; k >= 0; k--) {
     const c = islDrawn[k], r = c.r;
@@ -5526,7 +5617,8 @@ const areasFits = (m) => {
 };
 // the drawing in force on an election (the chamber and the list keep their seats)
 // (Chart lays its own plot over the stage: the map beneath keeps its seats)
-const drawOf = (m) => (S.view !== "map" || !m || m.house === "senate" || S.draw === "chart" ? "seats" : S.draw === "surface" && !surfaceFits(m) ? (areasFits(m) ? "areas" : "seats") : S.draw === "areas" && !areasFits(m) ? "seats" : S.draw);
+// (the Dawn page's senators and members stand on plain land: app-9c-dawn-senate.js, app-9e-dawn-members.js)
+const drawOf = (m) => (S.view !== "map" || !m || m.house === "senate" || S.draw === "chart" || dmDotMap() || (S.draw === "balloons" && dawnOn() && !dmPlaced(m)) ? "seats" : S.draw === "surface" && !surfaceFits(m) ? (areasFits(m) ? "areas" : "seats") : S.draw === "areas" && !areasFits(m) ? "seats" : S.draw);
 
 /* ----- the contest -----
    Labor v the Coalition is counted at every polling place. Labor v One Nation and the
@@ -5674,6 +5766,8 @@ function placesLack(m) {
   const b = m.booth; let have = 0;
   if (S.lens === "winner") { for (let j = 0; j < b.n; j++) if (b.raw.tcp[j] && b.raw.tcp[j][0] + b.raw.tcp[j][1]) have++; }
   else for (let j = 0; j < b.n; j++) { const v = boothValue(m, j); if (v != null && !Number.isNaN(v)) have++; }
+  // (on Dawn a place where the party had no candidate isn't one the count is missing)
+  if (dawnOn()) { let of = 0; for (let j = 0; j < b.n; j++) if (!dmAbsent(m.divs[b.d[j]])) of++; return have < 0.1 * of; }
   return have < 0.1 * b.n;
 }
 const placesLackMemo = (m) => { const k = readingKey(m); if (m._lack && m._lack.k === k) return m._lack.v; const v = placesLack(m); m._lack = { k, v }; return v; };
@@ -6867,7 +6961,7 @@ function balloonTip(m, g) {
   for (const j of g.ids) { const d = b.d[j]; seats.set(d, (seats.get(d) || 0) + b.formal[j]); }
   const top = [...seats].sort((p, q) => q[1] - p[1]).map(([d]) => ds(m.divs[d].n)), more = top.length - 2;
   const where = more > 0 ? `${top[0]}, ${top[1]} and ${more} other ${more === 1 ? "seat" : "seats"}` : top.join(" and ");
-  const read = S.lens === "winner" ? `${FAM_NAME[g.top]} ahead by ${int(g.size)} votes` : S.lens === "cls" ? valueText(g.top, "div", { m, d: null }) : valueText(g.val, "div", { m, d: null });
+  const read = S.lens === "winner" ? `${tipFam(g.top)} ahead by ${int(g.size)} votes` : S.lens === "cls" ? valueText(g.top, "div", { m, d: null }) : valueText(g.val, "div", { m, d: null });
   const size = S.lens === "winner" ? "" : ` · ${balloonWord(m)}: ${int(g.size)}`;
   return `<div class="tn">${int(g.n)} polling places</div><div class="tv">${esc(read)}</div><div class="ts">${where}${size}</div><div class="ts">Click to part them</div>`;
 }
@@ -6899,7 +6993,7 @@ function axisHedDek(m, idx, where) {
   const lead = v >= 50, hi = Math.max(v, 100 - v);
   let n = 0, k = 0, finals = 0;
   for (const i of idx) { const d = m.divs[i]; if ([d.A.b, d.B.b].includes(SP_PAIRS[pair][0]) && [d.A.b, d.B.b].includes(SP_PAIRS[pair][1])) finals++; for (const j of B.byDiv[i]) { const x = A.v[j]; if (Number.isNaN(x)) continue; n++; if ((x >= 50) !== lead) k++; } }
-  const hed = `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${f1(100 - hi)}${where}`;
+  const hed = `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${rest1(hi)}${where}`;
   const other = lead ? b : a, pct = (100 * k) / n;
   const places = k === 0 ? `${cap(other)} would lead at no polling place.` : pct < 1 ? `${cap(other)} would lead at only ${int(k)} of ${int(n)} polling places.` : `${cap(other)} would lead at ${f0(pct)}% of polling places.`;
   const seen = finals ? ` ${cap(words(finals))} ${finals === 1 ? "seat" : "seats"} really had this final two, and ${finals === 1 ? "its" : "their"} own ${finals === 1 ? "count stands" : "counts stand"}.` : "";
@@ -6910,7 +7004,7 @@ function axisSeatHedDek(m, d) {
   if (v == null) return { hed: `${Ac} and ${b} didn’t both stand in ${ds(d.n)}`, dek: "So this contest can’t be built here." };
   const lead = v >= 50, hi = Math.max(v, 100 - v), real = [d.A.b, d.B.b].includes(fa) && [d.A.b, d.B.b].includes(fb);
   if (real) return { hed: `${lead ? Ac : Bc} won ${f1(hi)}% against ${lead ? b : a} in ${ds(d.n)}`, dek: "This seat’s final two really were these two, so that’s its count at the polling places." };
-  return { hed: `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${f1(100 - hi)} in ${ds(d.n)}`, dek: `That’s an estimate, not a result: the seat’s final two were ${ds(d.A.n)} and ${ds(d.B.n)}. It takes the polling places’ first preferences and ${axisHow(m, pair, [d.i])}.` };
+  return { hed: `${lead ? Ac : Bc} would lead ${lead ? b : a} ${f1(hi)} to ${rest1(hi)} in ${ds(d.n)}`, dek: `That’s an estimate, not a result: the seat’s final two were ${ds(d.A.n)} and ${ds(d.B.n)}. It takes the polling places’ first preferences and ${axisHow(m, pair, [d.i])}.` };
 }
 
 /* ----- the key's own lines ----- */
@@ -6943,17 +7037,18 @@ function balloonKey(m, est) {
 function drawOpts(m) {
   const fits = surfaceFits(m);
   const areasNo = areasFits(m) ? "" : S.lens !== "seifa" ? "Areas paints the census’s own areas — pick the Census lens" : S.index === "hl" ? "The homeless lane stays as seats: the census counts that one per SA2 estimate, never as a share of every census area" : "No census-areas pack reads this frame’s census yet";
-  return DRAWS.map(([k, t]) => ({ k, t, why: k === "chart" && !chartFits(m) ? "Chart plots a figure: pick Two-party, Primary, Census or another lens with numbers"
+  return DRAWS.map(([k, t]) => ({ k, t, why: k === "balloons" && dawnOn() && !dmPlaced(m) ? "No polling place at this election has its location on record" : k === "chart" && !chartFits(m) ? "Chart plots a figure: pick Two-party, Primary, Census or another lens with numbers"
     : k === "surface" && !fits ? surfaceReason(m)
     : k === "areas" && areasNo ? areasNo : "" }));
 }
 function drawRowHTML(m) {
+  if (dmDotMap()) return "";
   const on = S.draw === "chart" ? "chart" : drawOf(m);
   // (the Water and City-names switches close the row, at its far end)
   return `<div class="lg-draw lg-row" role="group" aria-label="Draw the map as"><span>Draw</span>${drawOpts(m).map(({ k, t, why }) => `<button type="button" data-draw="${k}" aria-pressed="${on === k && !why}"${why ? ` disabled title="${why}"` : ""}><span class="tw" data-t="${t}">${t}</span></button>`).join("")}<span class="lg-jgap"></span>${waterToggleHTML(!S.waterOff)}${townsToggleHTML(!S.townsOff)}</div>`;
 }
 /* ----- what the balloons leave out -----
-   Postal, absent and declaration votes are counted by seat, not at a place, so neither
+   Postal, absent, and declaration votes are counted by seat, not at a place, so neither
    drawing has anywhere to put them; nor have the places with no spot (balloonPlace). The key
    says how many votes that is in the place chosen and, where the balloons read the two-party
    lead, which way they went. That lead is each seat's count less the lead its balloons draw,
@@ -6998,6 +7093,14 @@ function undrawnHTML(m, est) {
   const lead = !led ? "" : Math.abs(u.lead) < 0.5 ? ", level" : `, ${u.lead > 0 ? "Labor" : "Coalition"} by ${roughly(Math.abs(u.lead))}`;
   return `<div class="lg-undrawn">Not drawn: ${roughly(u.n)} postal and other votes${lead}</div>`;
 }
+// what the surface stands on in the place that's open: its polling places, and their share of its formal votes
+function surfaceCover(m) {
+  const data = SF.m === m && SF.key === readingKey(m) ? SF.data : null; if (!data) return null;
+  const selected = selDiv(), st = S.sel.level === "state" ? S.sel.st : null;
+  let total = 0, included = 0, sites = 0;
+  for (const d of m.divs) if (selected != null ? d.i === selected : !st || d.st === st) { total += d.formal; included += data.seatVotes[d.i]; sites += data.seatN[d.i]; }
+  return { sites, share: total ? 100 * included / total : 0 };
+}
 // the note under the drawing's name: what the picture is, and for a built contest what it stands on
 function drawNoteHTML(m) {
   const d = drawOf(m);
@@ -7008,16 +7111,8 @@ function drawNoteHTML(m) {
     const vin = areasVintage(m), got = AR.packs[vin] && AR.packs[vin].pack, near = m.demoInterp && m.demoInterp.nearestSide === vin;
     return `${S.draw === "surface" ? `<div class="lg-note">Census figures are shown as Areas; Surface is unavailable for this measure.</div>` : ""}<div class="lg-note">${got ? `The census’s ${int(got.geoms.length)} census areas, each as counted at the ${vin} census${near ? ` — the nearest single census, ${vin}, since this frame blends two` : ""}. Empty land stays paper, and so does any area the ABS suppresses a figure for.` : "Loading the census areas…"}</div>`;
   }
-  const modelled = axisNow(m) !== "AC";
-  const selected = selDiv(), st = S.sel.level === "state" ? S.sel.st : null;
-  const data = SF.m === m && SF.key === readingKey(m) ? SF.data : null;
-  let total = 0, included = 0, sites = 0;
-  for (const d of m.divs) {
-    if (selected != null ? d.i !== selected : st && d.st !== st) continue;
-    total += d.formal;
-    if (data) { included += data.seatVotes[d.i]; sites += data.seatN[d.i]; }
-  }
-  const coverage = data ? `${int(sites)} polling places · ${f0(total ? 100 * included / total : 0)}% of this selection’s formal House votes.` : SF.m === m && SF.empty ? "No eligible local results for this measure. Choose Seats or Balloons." : "Loading local results…";
+  const modelled = axisNow(m) !== "AC", on = surfaceCover(m);
+  const coverage = on ? `${int(on.sites)} polling places · ${f0(on.share)}% of this selection’s formal House votes.` : SF.m === m && SF.empty ? "No eligible local results for this measure. Choose Seats or Balloons." : "Loading local results…";
   return `<div class="lg-note">${modelled ? "Modelled contest, smoothed from ordinary polling places." : "Nearby ordinary polling-place results, smoothed."} Within 25 km. Pale edges mean less local support; neutral land has no estimate. This describes where votes were cast, not where voters live.</div><div class="lg-undrawn">${coverage} Early centres, mobile teams and unlocated votes remain in seat totals, outside the surface.</div>`;
 }
 // the key's ramp in the surface's steps
@@ -7073,6 +7168,7 @@ const chAdd = (...ps) => ps.reduce((t, p) => (p ? [t[0] + p[0], t[1] + p[1]] : t
 const chR2 = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`;
 const chHeld = (m) => (isNowY(m.year) ? "holds" : "won");
 const chPlace = (m) => (STATE_YEARS.has(m.year) ? stNameCap(m.year) : "Australia");
+const chPlaceIn = (m) => `${/Territory$/.test(chPlace(m)) ? "the " : ""}${chPlace(m)}`; // (in a sentence)
 const chShuffled = (p) => (p < 0.001 ? "fewer than 1 time in 1,000" : p < 0.01 ? "under 1% of the time" : `${Math.round(p * 100)}% of the time`);
 
 function chartEl() {
@@ -7226,9 +7322,12 @@ function renderChart(m, statKey) {
     const c = census ? chartCensus(m) : cast ? chartCast(m) : chartDots(m);
     let ctl = c.ctl || "";
     if (castOK) ctl = `<div class="lg-draw ch-ctl" role="group" aria-label="What the chart shows"><span>Show</span><button type="button" data-chtpp="spread" aria-pressed="${!cast}">Seats’ spread</button><button type="button" data-chtpp="cast" aria-pressed="${cast}">How votes were cast</button></div>${ctl}`;
-    el.innerHTML = `<div class="ch-head"><div class="ch-hed">${esc(c.head)}</div>${c.dek ? `<p class="ch-dek">${esc(c.dek)}</p>` : ""}<div class="ch-bar">${ctl}${chKey(c.fams || [], c.keyExtra)}</div></div><div class="ch-plot" tabindex="0" role="group" aria-roledescription="chart" aria-label="${esc(`${c.head}. Arrow keys move between the seats; Enter opens one.`)}"></div>${c.notes ? (el.clientWidth < 520 ? `<details class="ch-note ch-fold"><summary>About this chart</summary><span class="ch-ntext">${esc(c.notes)}</span></details>` : `<p class="ch-note"><span class="ch-ntext">${esc(c.notes)}</span></p>`) : ""}<p class="ch-live" aria-live="polite"></p>`;
+    // (on a phone's Dawn page the chart comes before its smaller print: dmChartRoom)
+    const fold = el.clientWidth < 520, dek = c.dek ? `<p class="ch-dek">${esc(c.dek)}</p>` : "", after = dawnOn() && fold;
+    el.innerHTML = `<div class="ch-head"><div class="ch-hed">${esc(c.head)}</div>${after ? "" : dek}<div class="ch-bar">${ctl}${chKey(c.fams || [], c.keyExtra)}</div></div><div class="ch-plot" tabindex="0" role="group" aria-roledescription="chart" aria-label="${esc(`${c.head}. Arrow keys move between the seats; Enter opens one.`)}"></div>${after ? dek : ""}${c.notes ? (fold ? `<details class="ch-note ch-fold"><summary>About this chart</summary><div class="ch-more"><span class="ch-ntext">${esc(c.notes)}</span></div></details>` : `<p class="ch-note"><span class="ch-ntext">${esc(c.notes)}</span></p>`) : ""}<p class="ch-live" aria-live="polite"></p>`;
     CH.c = c;
   }
+  if (dawnOn()) dmChartRoom(el, CH.c.least);
   const plot = $(".ch-plot", el), w = plot.clientWidth, h = plot.clientHeight;
   CH.hot = -1;
   if (w < 60 || h < 60) { CH.pts = []; plot.innerHTML = ""; return; }
@@ -7237,21 +7336,22 @@ function renderChart(m, statKey) {
   CH.pts = out.pts;
   if (refocus) plot.focus({ preventScroll: true });
   if (CH.focus >= 0) { const k = CH.pts.findIndex((p) => p.i === CH.focus); if (k >= 0) chHover(CH.pts[k], true); else CH.focus = -1; }
+  if (dawnOn()) dmSight(); // (the chosen dot may have moved)
 }
 function chKey(fams, extra = "") {
   if (!fams.length && !extra) return "";
-  return `<span class="ch-key">${CH_FAMS.filter((f) => fams.includes(f)).map((f) => `<span><i style="background:var(--m-${f})"></i>${FAM_NAME[f]}</span>`).join("")}${extra}</span>`;
+  return `<span class="ch-key">${CH_FAMS.filter((f) => fams.includes(f)).map((f) => `<span><i style="background:var(--m-${f})"></i>${dawnOn() ? dmFam(f) : tipFam(f)}</span>`).join("")}${extra}</span>`;
 }
 
 /* ----- the parts of a plot ----- */
 function chScale(d0, d1, r0, r1) { const k = (r1 - r0) / (d1 - d0 || 1); return (v) => r0 + (v - d0) * k; }
 function chAxes(o) {
-  const { X, Y, x0, x1, y0, y1, xt, yt, xfmt, yfmt, xlab, ylab, ylabs = true, xlabs = true } = o;
+  const { X, Y, x0, x1, y0, y1, xt, yt, xfmt, yfmt, xlab, ylab, ylabs = true, xlabs = true, tight = false } = o; // (tight: panels side by side, whose end figures keep inside their own)
   let s = `<g class="ch-grid">`;
   for (const v of yt) s += `<line x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`;
   s += `</g><g class="ch-tick">`;
   if (ylabs) for (const v of yt) s += `<text x="${x0 - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${esc(yfmt(v))}</text>`;
-  if (xlabs) for (const v of xt) s += `<text x="${X(v).toFixed(1)}" y="${y1 + 15}" text-anchor="middle">${esc(xfmt(v))}</text>`;
+  if (xlabs) for (const v of xt) s += `<text x="${X(v).toFixed(1)}" y="${y1 + 15}" text-anchor="${tight && X(v) > x1 - 9 ? "end" : tight && X(v) < x0 + 9 ? "start" : "middle"}">${esc(xfmt(v))}</text>`;
   s += `</g><line class="ch-base" x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}"/>`;
   if (xlab) s += `<text class="ch-lab" x="${x1}" y="${y1 + 31}" text-anchor="end">${esc(xlab)}</text>`;
   if (ylab) s += `<text class="ch-lab" x="2" y="${y0 - 9}">${esc(ylab)}</text>`;
@@ -7272,6 +7372,22 @@ function chDot(p, r) {
 function chLabel(p, txt, x1, r) {
   const right = p.sx < x1 - 90;
   return `<text class="ch-name" x="${(p.sx + (right ? r + 4 : -r - 4)).toFixed(1)}" y="${(p.sy + 4).toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(txt)}</text>`;
+}
+// the chosen seat's own: on the Dawn page, the tag the chambers and the map give what's chosen, over its dot
+function chTagBox(p, txt, r, w) {
+  ctx.save(); ctx.font = `600 12.5px ${SANS}`; const bw = ctx.measureText(txt).width + 16; ctx.restore();
+  const x = clamp(p.sx - bw / 2, 1, w - 1 - bw), y = p.sy - r - 31 < 0 ? p.sy + r + 7 : p.sy - r - 31;
+  return [x, y, x + bw, y + 24];
+}
+function chSelName(p, txt, x1, r, w) {
+  if (!dawnOn()) return chLabel(p, txt, x1, r);
+  const [x, y, z] = chTagBox(p, txt, r, w);
+  return `<g class="ch-tag"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(z - x).toFixed(1)}" height="24" rx="7.5"/><text x="${((x + z) / 2).toFixed(1)}" y="${(y + 16.5).toFixed(1)}" text-anchor="middle">${esc(txt)}</text></g>`;
+}
+// several, the most telling first: one that would run over another's, or the chosen seat's, is left out
+function chLabels(ps, name, x1, r, sp, w) {
+  const box = (p, q) => { const w = 6.2 * name(p).length, x = p.sx < x1 - 90 ? p.sx + q + 4 : p.sx - q - 4 - w; return [x, p.sy - 7, x + w, p.sy + 6]; }, on = !sp ? [] : dawnOn() ? [chTagBox(sp, name(sp), r + 3, w)] : [box(sp, r + 3)];
+  return ps.map((p) => { const b = box(p, r); if (p === sp || on.some((o) => o[0] < b[2] && b[0] < o[2] && o[1] < b[3] && b[1] < o[3])) return ""; on.push(b); return chLabel(p, name(p), x1, r); }).join("");
 }
 const chSelRing = (p, r) => `<circle class="ch-sel" cx="${p.sx.toFixed(1)}" cy="${p.sy.toFixed(1)}" r="${(r + 3.5).toFixed(1)}"/>`;
 const chHovRing = () => `<circle class="ch-hov" cx="0" cy="0" r="0"/>`;
@@ -7343,7 +7459,7 @@ function chartCensus(m) {
       else if (ratio < 0.8) { const cut = 1 - ratio; dek += ` ${fixed} ${cut < 0.4 ? "cuts about a third off the slope" : cut < 0.6 ? "roughly halves the slope" : cut < 0.8 ? "cuts about two-thirds off the slope" : "removes most of the slope"}, to ${f1(weff)} points per ${X.unit(step)}.${byType}`; }
       else dek += ` ${fixed} barely changes the slope (${f1(weff)} points per ${X.unit(step)}).${byType}`;
     }
-    notes = `Each dot is a seat, coloured by who ${chHeld(m)} it${split ? "; Labor’s two-party share runs up the side" : ""}. The line is the least-squares fit, its band a 95% confidence interval${f.p >= CH_ALPHA || split ? ", dashed where the correlation isn’t significant" : ""}; r is Pearson’s correlation. Every seat is counted, not sampled, so significance is a permutation test: in ${int(CH_R)} random shufflings of the seats’ two-party shares, correlations this strong came up ${chShuffled(f.p)}. Significant means under 1 in 20.${X.jitter ? " Median ages are whole years, so seats sharing one are spread a little sideways." : ""}${nat != null ? ` The upright line marks ${chPlace(m)}.` : ""}`;
+    notes = `Each dot is a seat, coloured by who ${chHeld(m)} it${split ? "; Labor’s two-party share runs up the side" : ""}. The line is the least-squares fit, its band a 95% confidence interval${f.p >= CH_ALPHA || split ? ", dashed where the correlation isn’t significant" : ""}; r is Pearson’s correlation. Every seat is counted, not sampled, so significance is a permutation test: in ${int(CH_R)} random shufflings of the seats’ two-party shares, correlations this strong came up ${chShuffled(f.p)}. Significant means under 1 in 20.${X.jitter ? " Median ages are whole years, so seats sharing one are spread a little sideways." : ""}${nat != null ? ` The upright line marks ${chPlaceIn(m)}.` : ""}`;
   }
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
@@ -7364,7 +7480,7 @@ function chartCensus(m) {
       const x0 = padL + cx * (pw + gapX), x1 = x0 + pw, y0 = padT + cy * (ph + padT + padB), y1 = y0 + ph;
       const Xs = chScale(xa, xb, x0, x1), Ys = chScale(ya, yb, y1, y0);
       const xt = xsc.ticks(Math.max(3, Math.floor(pw / 80))), yt = ysc.ticks(Math.max(3, Math.floor(ph / 45)));
-      svg += chAxes({ X: Xs, Y: Ys, x0, x1, y0, y1, xt, yt, xfmt: X.fmt, yfmt: (v) => f0(v), xlab: cy === rows - 1 ? (narrow && X.axisShort ? X.axisShort : X.axis) : "", ylab: !split ? "Labor 2PP" : "", ylabs: cx === 0 });
+      svg += chAxes({ X: Xs, Y: Ys, x0, x1, y0, y1, xt, yt, xfmt: X.fmt, yfmt: (v) => f0(v), xlab: k === panels.length - 1 ? (narrow && X.axisShort ? X.axisShort : X.axis) : "", ylab: !split ? "Labor 2PP" : "", ylabs: cx === 0, tight: split && narrow });
       svg += `<line class="ch-ref" x1="${x0}" x2="${x1}" y1="${Ys(50).toFixed(1)}" y2="${Ys(50).toFixed(1)}"/>`;
       if (nat != null) svg += chNatLine(Xs(nat), y0, y1, k === 0 || !split ? `${chPlace(m)} ${X.fmt(nat)}` : "", x0, x1);
       const fl = split ? typeFit(P.c) : f;
@@ -7381,15 +7497,15 @@ function chartCensus(m) {
       if (!split && fl) {
         const pin = P.pts.filter((p) => p.pass);
         const far = pin.slice().sort((a, b) => Math.abs(b.y - fl.a - fl.b * b.x) - Math.abs(a.y - fl.a - fl.b * a.x)).slice(0, narrow ? 2 : 4);
-        for (const p of far) if (p.i !== sel) svg += chLabel(p, dn(m.divs[p.i].n), x1, r);
+        svg += chLabels(far, (p) => dn(m.divs[p.i].n), x1, r, P.pts.find((p) => p.i === sel), w);
       }
       for (const p of P.pts) pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: k * 1e6 + p.sx, tip: [`${X.short}: ${X.fmt(p.x)}`, `Labor 2PP: ${f1(p.y)}`] });
       const sp = P.pts.find((p) => p.i === sel);
-      if (sp) svg += chSelRing(sp, r) + chLabel(sp, dn(m.divs[sp.i].n), x1, r + 3);
+      if (sp) svg += chSelRing(sp, r) + chSelName(sp, dn(m.divs[sp.i].n), x1, r + 3, w);
     });
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
-  return { head, dek, ctl, notes, fams, draw };
+  return { head, dek, ctl, notes, fams, draw, least: split ? 264 : 150 }; // (the least height it can be read at)
 }
 
 /* ----- Two-party, How votes were cast ----- */
@@ -7426,9 +7542,7 @@ function chartCast(m) {
   const less = gs.filter((v) => v < 0).length, more = gs.filter((v) => v > 0).length;
   const head = g == null ? `No Labor v Coalition seats to compare` : Math.abs(g) < VT_LEVEL ? `${word} were about as Labor as on-the-day votes in the median seat` : g < 0 ? `${word} were less Labor than on-the-day votes in ${less} of ${gs.length} seats, by a median ${f1(-g)} points` : `${word} were more Labor than on-the-day votes in ${more} of ${gs.length} seats, by a median ${f1(g)} points`;
   const dek = gs.length ? `Counting the ${gs.length} seats whose final two were Labor and the Coalition; the gap ran from ${sgn(d3.min(gs))} to ${sgn(d3.max(gs))} points.` : "";
-  const named = new Set();
-  const ext = inn.slice().sort((a, b) => (a.y - a.x) - (b.y - b.x));
-  [...ext.slice(0, 2), ...ext.slice(-2)].forEach((p) => named.add(p.i));
+  const ext = inn.slice().sort((a, b) => (a.y - a.x) - (b.y - b.x)), named = [...new Set([ext[0], ext[ext.length - 1], ext[1], ext[ext.length - 2]])].filter(Boolean);
   const notes = `Labor’s share of the AEC’s Labor v Coalition count, by how votes were cast; on the day includes mobile teams. Hollow dots are seats whose final two weren’t Labor and the Coalition, where this count isn’t the contest: they’re drawn but left out of the head.${missNote}`;
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
@@ -7444,10 +7558,10 @@ function chartCast(m) {
     const sel = selDiv(), pts = [];
     const ord = all.slice().sort((p, q) => (p.pass - q.pass) || (p.i === sel) - (q.i === sel));
     for (const p of ord) { p.sx = Xs(p.x); p.sy = Ys(p.y); svg += chDot(p, r); }
-    for (const p of all) if (named.has(p.i) && p.i !== sel) svg += chLabel(p, nm(p), x1, r);
+    svg += chLabels(named, nm, x1, r, all.find((p) => p.i === sel), w);
     for (const p of all) pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: p.sx, tip: [`On the day: ${f1(p.x)}`, `${CH_VS[vs][0]}: ${f1(p.y)} (${sgn(p.y - p.x)})`, ...(p.classic ? [] : ["Final two not Labor v Coalition"])] });
     const sp = all.find((p) => p.i === sel);
-    if (sp) svg += chSelRing(sp, r) + chLabel(sp, nm(sp), x1, r + 3);
+    if (sp) svg += chSelRing(sp, r) + chSelName(sp, nm(sp), x1, r + 3, w);
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
   return { head, dek, ctl, notes, fams, draw };
@@ -7510,7 +7624,7 @@ function chartClose(m, all, inn, fams, ctl, missNote, nm) {
     });
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
-  return { head, dek, ctl, notes: notes(), fams, keyExtra, draw };
+  return { head, dek, ctl, notes: notes(), fams, keyExtra, draw, least: 44 + 15 * Math.max(4, crossed.size) };
 }
 
 /* ----- every other lens: the seats stacked along the lens's figure ----- */
@@ -7540,11 +7654,11 @@ function chartDots(m) {
   if (vin.length) {
     const lo = chQ(vin, 0.25), hi = chQ(vin, 0.75), md = chMedian(vin);
     if (S.lens === "tpp" && S.tppMode !== "swing" && axisNow(m) === "AC") head = `Labor was ahead of the Coalition on two-party preferences in ${vin.filter((v) => v > 50).length} of ${vin.length} seats`;
-    else if (nat != null) head = `${noun} was above ${chPlace(m)}’s ${fu(nat)} in ${vin.filter((v) => v > nat).length} of ${vin.length} seats`;
+    else if (nat != null) head = `${noun} was above ${chPlaceIn(m)}’s ${fu(nat)} in ${vin.filter((v) => v > nat).length} of ${vin.length} seats`;
     else head = `${noun}: a median ${fu(md)} across the ${vin.length} seats`;
     dek = `The median seat sat at ${fu(md)}; the middle half of the seats ran from ${fu(lo)} to ${fu(hi)}.`;
   }
-  const notes = `Each block is a seat, coloured by who ${chHeld(m)} it, stacked by its figure.${nat != null ? ` The upright line marks ${chPlace(m)}.` : ""}${miss ? ` ${miss} seat${miss > 1 ? "s have" : " has"} no figure here and ${miss > 1 ? "are" : "is"} left out.` : ""}`;
+  const notes = `Each block is a seat, coloured by who ${chHeld(m)} it, stacked by its figure.${nat != null ? ` The upright line marks ${chPlaceIn(m)}.` : ""}${miss ? ` ${miss} seat${miss > 1 ? "s have" : " has"} no figure here and ${miss > 1 ? "are" : "is"} left out.` : ""}`;
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
     // the national line's label owns a band above the stacks: the tallest stack (and the selected seat's ring) stops short of it
@@ -7584,7 +7698,7 @@ function chartDots(m) {
         pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: k * 1e4 + j, tip: [`${lab}: ${fu(p.x)}`] });
       });
     });
-    if (sp) svg += chSelRing(sp, r) + chLabel(sp, dn(m.divs[sp.i].n), x1, r + 3);
+    if (sp) svg += chSelRing(sp, r) + chSelName(sp, dn(m.divs[sp.i].n), x1, r + 3, w);
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
   return { head, dek, notes, fams, draw };
@@ -7998,7 +8112,8 @@ const benchS = (x, y, a = 0) => (y > 0 ? Math.atan2(y, -(x < 0 ? x + a : x - a))
    senateGeom (app-3b-senate.js), South Australia's two chambers and New South Wales' Council
    from saGeom (app-3c-sa.js) */
 let chGeomC = null, vicGeomC = null, vicLCGeomC = null, nswGeomC = null, qldGeomC = null;
-const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());
+// (the Dawn page seats its members in the drawn rooms instead: app-9g-dawn-rooms.js)
+const chamberGeom = (m) => (dawnOn() ? dmRoomOf(m).geom : m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());
 // the House's layout builder, shared by Victoria's and New South Wales' variants: the extra block
 // carries what differs — the table's chairs, the head clerks, and for Spring Street the clean
 // table, for Macquarie Street the rectangular one with no Hansard
@@ -8190,10 +8305,14 @@ function benchOut(s) {
   const a = s / CHK; return [-Math.cos(a), Math.sin(a)];
 }
 
+// the Opposition: Labor or the Coalition, but for a third party that won more seats than whichever of them lost
+// (Victoria's Greens in 2026, with nine to Labor's three)
+const OPP = { vic26: "grn" };
+const oppOf = (m) => OPP[m.year] || (m.gov === "alp" ? "lnp" : "alp");
 // blocs, in the order they sit from the Speaker's right round to the left
 function chamberBlocs(m) {
-  const gov = m.gov, opp = gov === "alp" ? "lnp" : "alp";
-  const cross = gov === "alp" ? ["grn", "ind", "csa", "oth", "onp"] : ["onp", "oth", "csa", "ind", "grn"];
+  const gov = m.gov, opp = oppOf(m);
+  const cross = (gov === "alp" ? ["grn", "ind", "csa", "oth", "onp"] : ["onp", "oth", "csa", "ind", "grn"]).map((f) => (f === opp ? "alp" : f));
   return { gov, opp, cross };
 }
 // the lens's ordering key, read from the bloc's own side
@@ -8212,7 +8331,8 @@ function chamberKey(m, d, bloc) {
 /* the Prime Minister and the Leader of the Opposition sit at the table, government side and
    opposition side, as the House sat after each election (the 2013 and 2016 plans print them on the
    front bench instead and leave the table's chairs empty; March 2021's has only Morrison there) */
-const LEADERS = { 2004: ["Bennelong", "Werriwa"], 2007: ["Griffith", "Bradfield"], 2010: ["Lalor", "Warringah"],
+const LEADERS = { 1993: ["Blaxland", "Wentworth"], 1996: ["Bennelong", "Brand"], 1998: ["Bennelong", "Brand"], 2001: ["Bennelong", "Hotham"],
+  2004: ["Bennelong", "Werriwa"], 2007: ["Griffith", "Bradfield"], 2010: ["Lalor", "Warringah"],
   2013: ["Warringah", "Maribyrnong"], 2016: ["Wentworth", "Maribyrnong"], 2019: ["Cook", "Grayndler"],
   2022: ["Grayndler", "Dickson"], 2025: ["Grayndler", "Farrer"], now: ["Grayndler", "Hume"],
   // South Australia's Premier and Leader of the Opposition, at the front benches' seats nearest the Speaker
@@ -8257,7 +8377,7 @@ function chamberOrder(m) {
   }
   // the leaders, each at their side's table chair (when they lead the bloc on that side)
   const table = geom.table.map((id) => geom.byId.get(id));
-  const lead = (m.leaders || LEADERS[m.year] || []).map((n, s) => { const i = typeof n === "number" ? n : m.byName.get(n); return i != null && holdFam(m.divs[i].hold) === (s < table.length / 2 ? gov : opp) ? i : null; });
+  const lead = (m.leaders || LEADERS[m.year] || []).map((n, s) => { const i = typeof n === "number" ? n : m.byName.get(n); return i != null && holdFam(m.divs[i].hold) === (geom.seats[table[s]].x < 0 ? gov : opp) ? i : null; });
   // each member's seat (an index into geom.seats)
   const at = new Map();
   if (plan) {
@@ -8366,6 +8486,7 @@ function majorityCuts(ch, geom) {
 
 /* screen placement of the chamber in a w x h box */
 function chamberFrame(geom, w, h, pad) {
+  if (geom.room) return dmRoomFrame(geom, w, h, pad);
   const b = geom.box, bw = b.x1 - b.x0, bh = b.y1 - b.y0;
   const s = Math.max(0.5, Math.min((w - pad.l - pad.r) / bw, (h - pad.t - pad.b) / bh));
   const ox = pad.l + (w - pad.l - pad.r - bw * s) / 2 - b.x0 * s, oy = pad.t + (h - pad.t - pad.b - bh * s) / 2 - b.y0 * s;
@@ -8376,6 +8497,7 @@ function chamberFrame(geom, w, h, pad) {
 let chAnim = null; // { from: Map(name -> [x, y, fa]), t0, dur }
 const chLast = new Map();
 function chamberPositions(m, geom) {
+  if (geom.room) return dmSitAt(m, geom);
   const ch = chamberOrder(m);
   const pos = new Map();
   const arms = { L: [], R: [] };
@@ -8860,7 +8982,7 @@ function drawChamber(g, m, w, h, opts) {
     else for (const q of drawn) { const nm = m.divs[q.i].n; const p = pos(nm); if (p) chLast.set(nm, p); }
   }
 }
-const blocName = (m, fam) => (fam === "alp" ? "Labor" : STATE_YEARS.has(m.year) ? "Liberals" : "Coalition");
+const blocName = (m, fam) => (fam === "alp" ? "Labor" : fam === "grn" ? "Greens" : dawnOn() ? famLeg("lnp") : STATE_YEARS.has(m.year) ? "Liberals" : "Coalition");
 function crossParts(m, ch) {
   const cnt = {};
   for (const i of ch.order) { const d = m.divs[i]; if (d.hold.fam === ch.gov || d.hold.fam === ch.opp) continue; const k = crossLabel(d.hold); cnt[k] = (cnt[k] || 0) + 1; }
@@ -8874,22 +8996,24 @@ function crossLabel(h) {
   if (f === "onp") return "One Nation";
   return partyShort(h.ab, h.pn);
 }
-const SPEAKERS = { 2004: "David Hawker", 2007: "Harry Jenkins", 2010: "Harry Jenkins", 2013: "Bronwyn Bishop", 2016: "Tony Smith", 2019: "Tony Smith", 2022: "Milton Dick", 2025: "Milton Dick", now: "Milton Dick",
+const SPEAKERS = { 1993: "Stephen Martin", 1996: "Bob Halverson", 1998: "Neil Andrew", 2001: "Neil Andrew", 2004: "David Hawker", 2007: "Harry Jenkins", 2010: "Harry Jenkins", 2013: "Bronwyn Bishop", 2016: "Tony Smith", 2019: "Tony Smith", 2022: "Milton Dick", 2025: "Milton Dick", now: "Milton Dick",
   sa22: "Dan Cregan", sa26: "Nat Cook", nsw23: "Greg Piper", vic22: "Maree Edwards",
   qld17: "Curtis Pitt", qld20: "Curtis Pitt", qld24: "Pat Weir" };
-const speakerName = (m) => SPEAKERS[m.year];
+const speakerName = (m) => SPEAKERS[m.year] || (m.divs[m.speaker] ? m.divs[m.speaker].hold.n : ""); // (else the member for the Speaker's seat)
 // the chair's occupant as the chamber names them: the Speaker and their seat, the President and their state
-const presiding = (m) => (m.house === "senate" ? (m.speaker != null ? { role: "President", name: m.divs[m.speaker].n, place: STATE_SHORT[m.divs[m.speaker].st] } : { role: "President", name: "", place: "" }) : { role: "Speaker", name: speakerName(m), place: m.divs[m.speaker] && m.divs[m.speaker].n });
+const presiding = (m) => (m.house === "senate" ? (m.speaker != null ? { role: "President", name: m.divs[m.speaker].n, place: dawnOn() && m.lc ? "" : STATE_SHORT[m.divs[m.speaker].st] } : { role: "President", name: "", place: "" }) : { role: "Speaker", name: speakerName(m), place: m.divs[m.speaker] && m.divs[m.speaker].n });
 
 let chMain = null; // the last full-size draw: chairs on screen, for hit tests and the morph
 function chamberHit(m, px, py) {
-  if (!chMain) return null;
+  if (!chMain || (chMain.m && chMain.m !== m)) return null; // (another election's members, until the next frame)
   let best = null, bd = Infinity;
-  for (const q of chMain.drawn) { const d = Math.hypot(px - q.x, py - q.y); if (d < q.r + 3 && d < bd) { bd = d; best = q.i; } }
-  return best == null ? null : { kind: m.house === "senate" ? "sen" : "div", i: best };
+  const near = dawnOn() && dmPointer === "touch" ? 24 : 0; // (a finger takes the nearest member)
+  for (const q of chMain.drawn) { const d = Math.hypot(px - q.x, py - q.y); if (d < Math.max(q.r + 3, near) && d < bd) { bd = d; best = q.i; } }
+  return best == null ? null : m.hc ? { kind: "div", i: m.divs[best].of, mem: best } : { kind: m.house === "senate" ? "sen" : "div", i: best };
 }
 // a phone has no room beside the chamber: it fills the width, its bloc labels in a band above
 function chamberPads(w = Wpx) {
+  if (dawnOn()) return dmRoomPads(w);
   const p = isPhone() ? (w < 600 ? { t: 62, r: 3, b: 24, l: 3 } : { t: 30, r: 10, b: 36, l: 10 }) : { t: 34, r: 150, b: 36, l: 150 };
   // (full screen: the chamber sits in the clear ground between the plates)
   if (FS.on) { const q = FS.ins; p.t += q.t; p.r += q.r; p.b += q.b; p.l += q.l; }
@@ -8898,20 +9022,20 @@ function chamberPads(w = Wpx) {
 function drawChamberMain(m, alpha) {
   ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const sen = m.house === "senate", sel = sen ? S.ssel : S.sel;
+  if (dawnOn()) { chMain = dmDrawRoom(ctx, m, Wpx, Hpx, { alpha, pad: chamberPads(), ...dmChosen(m) }); ctx.restore(); return; }
   chMain = drawChamber(ctx, m, Wpx, Hpx, { big: true, alpha, sel: sen ? (sel.level === "sen" ? sel.i : null) : selDiv(), hover: S.hover && S.hover.kind === (sen ? "sen" : "div") ? S.hover.i : null,
     state: sel.level === "state" ? sel.st : null, cls: sen || S.lens !== "cls" ? null : clsFilter(m), pad: chamberPads(), pattern: (() => { const p = hatch(); p.setTransform(new DOMMatrix().scale(1 / dpr)); return p; })() });
   ctx.restore();
 }
 
 /* ----- the morph between the map and the chamber ----- */
-let morph = null; // { to: "chamber" | "map", t0, dur }
-function drawMorph(m, p) {
-  const th = TH;
+let morph = null; // { to: "chamber" | "map", t0, dur }, and on Dawn the frame the one being left was last seen in (was, F)
+function drawMorph(m, p, F = chamberFrame(chamberGeom(m), Wpx, Hpx, chamberPads())) {
+  const th = TH, drawn = [];
   const geom = chamberGeom(m);
-  const F = chamberFrame(geom, Wpx, Hpx, chamberPads());
   const target = chamberPositions(m, geom);
   // the map recedes, the chamber's furniture arrives
-  if (p < 0.55) { if (m.proj) drawOcean(m, 1 - p / 0.55); drawGeo(m, 1 - p / 0.55, (1 - p / 0.55) * streetK()); drawIslands(m, 1 - p / 0.55); }
+  if (p < 0.55) { if (m.proj) dmSea(m, 1 - p / 0.55); drawGeo(m, 1 - p / 0.55, (1 - p / 0.55) * streetK()); drawIslands(m, 1 - p / 0.55); }
   ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (p > 0.45) {
     ctx.globalAlpha = clamp((p - 0.45) / 0.55, 0, 1);
@@ -8923,7 +9047,7 @@ function drawMorph(m, p) {
     const tgt = d.i === m.speaker ? geom.chairAt : target.get(d.n);
     if (!tgt) continue;
     const gx = d.lpx * T.k + T.x, gy = d.lpy * T.k + T.y;
-    const cx = F.X(tgt[0]), cy = F.Yp(tgt[1]);
+    const cx = F.X(tgt[0]), cy = F.Yp(tgt[1]); drawn.push({ i: d.i, p: tgt, sp: d.i === m.speaker });
     const dist = Math.hypot(cx - gx, cy - gy) / Math.max(Wpx, Hpx);
     const q = clamp((p - dist * 0.22) / (1 - 0.22), 0, 1), e = ease(q);
     const x = lerp(gx, cx, e), y = lerp(gy, cy, e);
@@ -8941,10 +9065,12 @@ function drawMorph(m, p) {
     const cs = smooth(0.35, 1, e);
     if (cs > 0.01) {
       ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawChair(ctx, x, y, lerp(0, tgt[2], e), tgt[4] * F.s * cs, tgt[5] * F.s * cs, css(c), css(towards(c, th.dark ? [0, 0, 0] : th.ink, th.dark ? 0.32 : 0.22)), 1);
+      if (geom.room) dmFigure(ctx, x, y, lerp(0, tgt[2], e), F.s * cs, tgt[4], tgt[5], c, { line: S.lens !== "winner" });
+      else drawChair(ctx, x, y, lerp(0, tgt[2], e), tgt[4] * F.s * cs, tgt[5] * F.s * cs, css(c), css(towards(c, th.dark ? [0, 0, 0] : th.ink, th.dark ? 0.32 : 0.22)), 1);
       ctx.restore();
     }
   }
+  if (geom.room && p > 0.75) { ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = smooth(0.75, 1, p); dmRoomWords(ctx, m, chamberOrder(m), geom, F, Wpx, Hpx, {}, drawn); ctx.restore(); }
 }
 /* ----- the small chamber in the story column ----- */
 const miniCh = { canvas: null, drawn: null, F: null };
@@ -9011,7 +9137,7 @@ const senOn = () => S.view === "chamber" && S.house === "senate" && !!SENM;
 const syncSenate = () => { SENM = SENY[S.year] || null; };
 // the model the chamber view draws: the House's year, or the Senate — the Victorian council's
 // floor is baked into the app's code like the House's, so it never waits on the federal floor file
-const CM = () => (S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());
+const CM = () => (dawnOn() && S.view === "chamber" ? dmSitting() : S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());
 const SEN_SEATS = 76;
 // every year whose upper house is in this lane: the federal elections, and the states' — a state
 // election chooses no federal Senate, but the states' own upper houses (their Legislative
@@ -9023,24 +9149,32 @@ const SEN_SEATS = 76;
 // qld frames take no upper-house lane — their one chamber is the Legislative Assembly. A state's
 // "as it stands" frame (nswnow) takes none either — its Assembly alone is overlaid; the Council's
 // own since-the-election changes are a ledger of their own the overlay never pretends to.
-// Western Australia's Council sits out against the same predicate in this land: the 2025
-// election was the first on a single statewide 37-member electorate, and before that shape is
-// modelled the wa frames carry the Assembly only (2017/2021's six six-member regions model
-// cleanly, but splitting the frames by Council system helps nobody).
-const SEN_YEARS = YEARS.filter((y) => typeof y === "number" || y === "now" || (STATE_YEARS.has(y) && !QLD_YEARS.has(y) && !WA_YEARS.has(y) && !NT_YEARS.has(y) && !TAS_YEARS.has(y) && !ACT_YEARS.has(y) && !isNowY(y)));
+// Western Australia's and Tasmania's Councils, and South Australia's of 2018, are on the Dawn page only
+// (.build/map/build_dawn_lc.mjs), which has the shapes for them: six members from each of WA's six regions until 2025
+// and 37 from the whole state since; and Tasmania's 15 divisions with a member each, two or three of which vote every May.
+const SEN_YEARS = YEARS.filter((y) => typeof y === "number" || y === "now" || (STATE_YEARS.has(y) && y !== "sa18" && !QLD_YEARS.has(y) && !WA_YEARS.has(y) && !NT_YEARS.has(y) && !TAS_YEARS.has(y) && !ACT_YEARS.has(y) && !isNowY(y)) || (dawnOn() && (WA_YEARS.has(y) || TAS_YEARS.has(y) || y === "sa18") && !isNowY(y)));
 const senYearFor = (y) => (SEN_YEARS.includes(y) ? y : [...SEN_YEARS].filter((v) => typeof v === "number" && YEARS.indexOf(v) < YEARS.indexOf(y)).pop());
+// (Victoria's 2026 roster is filed surname first, "HEATH, Renee": every other council's reads "Renee Heath")
+const senName = (n) => { const q = /^([A-Z][A-Z'’ -]+), (.+)$/.exec(n); return q ? `${q[2]} ${q[1].toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (x, a, c) => a + c.toUpperCase()).replace(/\bMc([a-z])/g, (x, c) => "Mc" + c.toUpperCase())}` : n; };
+// who presided when each Council first sat after its election, for those with no plan on file to say
+// (Harwin, 3 May 2011; Ajaka, 21 February 2017; Franklin, 9 May 2023; Atkinson, 21 December 2010;
+// Leane, 19 December 2018; Heath, 21 December 2026; Stephens, 3 May 2022)
+const LC_PRESIDENT = { nsw15: "Don Harwin", nsw19: "John Ajaka", nsw23: "Ben Franklin", vic14: "Bruce Atkinson", vic18: "Shaun Leane", vic26: "Renee Heath", sa22: "Terry Stephens" };
 function senateModel(raw, year) {
-  const divs = raw.senators.map((x, i) => ({ i, n: x.n, st: x.st, sen: x, hold: { n: x.n, ab: x.ab, pn: partyName(x.ab, x.pn), fam: FAM(x.ab) } }));
+  const divs = raw.senators.map((x, i) => ({ i, n: senName(x.n), st: x.st, sen: x, hold: { n: senName(x.n), ab: x.ab, pn: partyName(x.ab, x.pn), fam: FAM(x.ab) } }));
   // the term the election's own senators serve to: those not serving it are up at the next election
   const later = raw.later || Math.max(...raw.senators.map((x) => (typeof x.term === "number" ? x.term : 0)));
-  const k = SEN_YEARS.indexOf(year);
+  // (the next election of the same parliament: the list runs the states' councils in among the federal years)
+  const next = SEN_YEARS.filter((y) => jurOf(y) === jurOf(year)), after = next[next.indexOf(year) + 1];
   // the 2016 double dissolution (9 May 2016) put every seat to the voters: a Senate whose next election it was
   // had all 76 up, those due to sit to 2017 or 2020 among them
-  const nextDD = SEN_YEARS[k + 1] === 2016;
+  const nextDD = after === 2016;
   // a council whose terms all run out together (Victoria's) puts every seat to the voters next,
   // term being the file's own later rather than a sitting-past half
   const uniform = raw.senators.every((x) => x.term === later);
-  for (const d of divs) { d.due = d.sen.term !== later; d.up = uniform || nextDD || d.due; }
+  // Tasmania's divisions vote in turn, two or three a year: the next year any of them did
+  const yearly = raw.yearly ? Math.min(...raw.senators.map((x) => x.term)) : null;
+  for (const d of divs) { d.due = d.sen.term !== later; d.up = yearly ? d.sen.term === yearly : uniform || nextDD || d.due; }
   // an unlisted role is no role: null (a state council file may carry none),
   // never findIndex's -1, which the chamber geometry reads as a member index
   const role = (r) => { const i = divs.findIndex((d) => d.sen.role === r); return i < 0 ? null : i; };
@@ -9048,9 +9182,9 @@ function senateModel(raw, year) {
     house: "senate", year, asOf: raw.asOf, floor: raw.floor, lc: !!raw.lc, src: raw.source || null, divs, byName: new Map(divs.map((d) => [d.n, d.i])), seatsN: raw.seatsN || SEN_SEATS,
     // a state upper house's statewide first-preference tally (the federal files have none)
     votes: raw.votes || null, pvotes: raw.pvotes || null, formal: raw.formal || 0, pformal: raw.pformal || 0, prev: raw.prev || (raw.lc ? 2022 : null),
-    speaker: role("president"), leaders: [role("leader"), role("oppLeader")].filter((i) => i != null), gov: GOV[year], later, dd: !!raw.dd, nextDD, uniform, nextPending: !!raw.nextPending, vacant: raw.vacant || [],
+    speaker: role("president") ?? (LC_PRESIDENT[year] ? divs.findIndex((d) => d.n === LC_PRESIDENT[year]) : null), leaders: [role("leader"), role("oppLeader")].filter((i) => i != null), gov: GOV[year], later, dd: !!raw.dd, nextDD, uniform, yearly, nextPending: !!raw.nextPending, vacant: raw.vacant || [],
     // the election after this one, by name ("the 2007 election"), where there has been one
-    nextYear: year !== "now" && SEN_YEARS[k + 1] !== "now" ? SEN_YEARS[k + 1] : null,
+    nextYear: after != null && after !== "now" ? after : null,
     // (a council's plan is filed apart, with its own date: seats-<year>-lc.json)
     seating: raw.seating ? { plan: raw.seating.plan, note: raw.seating.note || null, at: raw.seating.at }
       : raw.senators[0] && raw.senators[0].seat ? { plan: longDate(raw.asOf), at: Object.fromEntries(divs.map((d) => [d.n, d.sen.seat])) } : null,
@@ -9235,7 +9369,7 @@ const SEN_FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"];
 function senCross(m) {
   const by = new Map();
   for (const d of m.divs) {
-    const f = holdFam(d.hold); if (f === "alp" || f === "lnp") continue;
+    const f = holdFam(d.hold); if (f === m.gov || f === oppOf(m)) continue;
     const k = f === "ind" ? "IND" : d.hold.ab;
     if (!by.has(k)) by.set(k, { k, fam: f, n: 0, names: [], pn: d.hold.pn });
     const g = by.get(k); g.n++; g.names.push(d.n);
@@ -9243,8 +9377,8 @@ function senCross(m) {
   return [...by.values()].sort((a, b) => b.n - a.n || a.k.localeCompare(b.k));
 }
 // (a party by its name of the day: 2016's Nick Xenophon Team, 2019's Centre Alliance)
-const crossName = (g) => (g.k === "IND" ? (g.n === 1 ? "an independent" : "independents") : g.k === "GRN" ? "the Greens" : g.k === "JLN" ? "the Jacqui Lambie Network" : theParty(g.k, g.pn));
-const crossPoss = (g) => (g.k === "IND" ? `the ${words(g.n)} independents’` : g.k === "GRN" ? "the Greens’" : g.k === "JLN" ? "the Lambie Network’s" : `${theParty(g.k, g.pn)}’s`);
+const crossName = (g) => (g.fam === "alp" ? "Labor" : g.k === "IND" ? (g.n === 1 ? "an independent" : "independents") : g.k === "GRN" ? "the Greens" : g.k === "JLN" ? "the Jacqui Lambie Network" : theParty(g.k, g.pn));
+const crossPoss = (g) => (g.fam === "alp" ? "Labor’s" : g.k === "IND" ? `the ${words(g.n)} independents’` : g.k === "GRN" ? "the Greens’" : g.k === "JLN" ? "the Lambie Network’s" : /s$/.test(theParty(g.k, g.pn)) ? `${theParty(g.k, g.pn)}’` : `${theParty(g.k, g.pn)}’s`);
 
 /* ----- the copy's tense and terms: today's Senate in the present; an election's in the past, but for
    what was still to come (its next election, a term not yet run) ----- */
@@ -9252,7 +9386,7 @@ const senNow = (m) => m.year === "now";
 const tv = (m, now, past) => (senNow(m) ? now : past);
 // the election a Senate's up-next half faced: "the 2007 election"; a council's is its own state
 // election — the far half's end less four, or the end itself when every member goes up together
-const nextEl = (m) => (m.lc ? `the ${m.uniform ? m.later : m.later - 4} state election` : m.nextYear ? `the ${m.nextYear} election` : "the next election");
+const nextEl = (m) => (m.yearly ? `the May ${m.yearly} vote` : m.lc ? `the ${m.uniform ? m.later : m.later - 4} state election` : m.nextYear ? `the ${m.nextYear} election` : "the next election");
 const nv = (m, still, done) => (m.nextYear ? done : still); // a verb about the next election: still to come, or past
 const termWords = (m, d) => (d.sen.term === "next" ? nextEl(m) : m.lc ? `the ${d.sen.term} election` : `30 June ${d.sen.term}`);
 const TERRITORIES = new Set(["ACT", "NT"]);
@@ -9285,20 +9419,20 @@ function houseSwitchHTML() {
   return `<div class="lg-house" role="group" aria-label="Which chamber"><button type="button" data-house="reps" data-t="${lo}" aria-pressed="${S.house !== "senate"}">${lo}</button><button type="button" data-house="senate" data-t="${up}" aria-pressed="${S.house === "senate"}">${up}</button></div>`;
 }
 function senateLegendHTML(m) {
-  const cats = (cnt, list) => `<div class="lg-cats">${list.filter((f) => cnt[f]).map((f) => `<span><i style="${swc(f)}"></i>${famTag(f)} <b>${cnt[f]}</b></span>`).join("")}`;
+  const cats = (cnt, list) => `<div class="lg-cats">${list.filter((f) => cnt[f]).map((f) => `<span><i style="${swc(f)}"></i>${dawnOn() ? dmFam(f) : famTag(f)} <b>${cnt[f]}</b></span>`).join("")}`;
   let h = houseSwitchHTML() + basisHTML();
   if (S.senLens === "term") {
     const up = senCounts(m, upNext), stay = m.divs.filter((d) => !upNext(d)).length;
     h += `<div class="lg-t">${nv(m, "Who faces", "Who faced")} the voters at ${nextEl(m)}</div>`;
     h += `${cats(up, SEN_FAMS)}${stay ? `<span><i style="background:${css(SEN_STAY(TH))}"></i>Term to ${m.lc ? `the ${m.later} election` : m.later} <b>${stay}</b></span>` : ""}</div>`;
     h += `<div class="lg-note">${m.lc ? (NSW_YEARS.has(m.year) ? "Twenty-one of the council’s forty-two members are elected as one statewide electorate at each state election; the rest sit until the next one." : VIC_YEARS.has(m.year) ? "All forty of the council’s members are elected together — five in each of Victoria’s eight regions — so every member faces the voters at each state election." : "Eleven of the council’s 22 members are elected as one statewide electorate at each state election; the rest sit until the next one.") : m.nextDD ? "The double dissolution of 9 May 2016 put all 76 seats to the voters." : m.dd ? "The double dissolution elected all 76: each state’s last six elected, and the territories’ four, faced the voters again in 2019." : "Each state elects half its 12 senators at a time; the territories’ four are elected every time."}</div>`;
-  } else {
+  } else if (!dawnOn()) { // (the Dawn page's card has the parties, under this)
     h += `<div class="lg-t">${senNow(m) ? "Who sits in the Senate today" : m.lc ? `The Legislative Council after ${yearLabel(m.year)}` : `The Senate after the ${m.year} election`}</div>`;
     h += `${cats(senCounts(m), SEN_FAMS)}</div>`;
   }
   const md = seatMode(m);
-  if (m.seating) h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the Parliament’s ${m.lc ? (m.year === "vic22" ? "council seating plan" : "chamber map") : "Senate seating plan"} of ${m.seating.plan}.` : `By ${S.senLens === "term" ? "who is up next, then party" : "party"}, each side from the President’s end.`}</span></div>`;
-  else h += `<div class="lg-note">Sorted by ${S.senLens === "term" ? "who was up next, then party" : "party"}, each side from the President’s end; no seating plan is filed for ${m.lc ? "this council" : "this Senate"}.</div>`;
+  if (m.seating) h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the ${dawnOn() ? dmPlanOf(m) : `Parliament’s ${m.lc ? (m.year === "vic22" ? "council seating plan" : "chamber map") : "Senate seating plan"} of ${m.seating.plan}`}.` : `By ${S.senLens === "term" ? "who is up next, then party" : "party"}, each side from the President’s end.`}</span></div>`;
+  else h += `<div class="lg-note">Sorted by ${S.senLens === "term" ? "who was up next, then party" : "party"}, each side from the President’s end${dawnOn() ? "" : `; no seating plan is filed for ${m.lc ? "this council" : "this Senate"}`}.</div>`;
   return h;
 }
 
@@ -9316,20 +9450,23 @@ function senHead(title, meta, hed, dek) {
    groups could supply them alone, and what it would take without them */
 function senBalance(m) {
   const N = m.seatsN, maj = Math.floor(N / 2) + 1, cnt = senCounts(m);
-  const gov = m.gov, opp = gov === "alp" ? "lnp" : "alp", G = cnt[gov] || 0, O = cnt[opp] || 0;
+  const gov = m.gov, opp = oppOf(m), G = cnt[gov] || 0, O = cnt[opp] || 0;
   const cross = senCross(m), C = m.divs.length - G - O, need = maj - G;
   const enough = cross.filter((g) => g.n >= need);
   return { N, maj, G, O, C, need, cross, enough, gov, opp };
 }
 function senHedDek(m) {
   // the government as a sentence opens with it ("The Coalition held …")
-  const b = senBalance(m), GN = b.gov === "lnp" ? "The Coalition" : "Labor", oppThe = b.opp === "lnp" ? (m.lc ? "the Liberals" : "the Coalition") : "Labor";
+  const b = senBalance(m), GN = b.gov === "lnp" ? (dawnOn() && m.lc ? coalW(1) : "The Coalition") : "Labor", oppThe = b.opp === "lnp" ? (m.lc ? (dawnOn() ? coalW(0) : "the Liberals") : "the Coalition") : b.opp === "grn" ? "the Greens" : "Labor";
   const pres = m.speaker != null ? m.divs[m.speaker] : null, presOwn = pres && holdFam(pres.hold) === b.gov;
   const has = tv(m, "holds", "held"), needs = tv(m, "needs", "needed"), opposes = tv(m, "opposes", "opposed");
-  const holds = `${GN} ${has} ${b.G} of the ${b.N} seats${presOwn ? ", the President’s among them" : ""}`;
-  const tail = `${cap(oppThe)} ${has} ${b.O}`;
+  const holds = `${GN} ${has} ${nW(b.G)} of the ${b.N} seats${presOwn ? ", the President’s among them" : ""}`;
+  const tail = `${cap(oppThe)} ${has} ${nW(b.O)}`;
   const vacant = m.vacant.length ? ` ${cap(words(m.vacant.length))} ${STATE_NAME[m.vacant[0].st]} seat ${m.vacant.length > 1 ? "were" : "was"} vacant that day, until ${longDate(m.vacant[0].filled)}.` : "";
-  if (b.need <= 0) return { hed: `${GN} ${has} a majority in ${coThe(m)}`, dek: `${holds}, ${b.G === b.maj ? "exactly" : `${words(b.G - b.maj)} more than`} the ${b.maj} a bill ${needs}. ${tail}; the crossbench ${b.C}.${vacant}` };
+  if (b.need <= 0) return { hed: `${GN} ${has} a majority in ${coThe(m)}`, dek: `${holds}, ${b.G === b.maj ? "exactly" : `${words(b.G - b.maj)} more than`} the ${b.maj} a bill ${needs}. ${tail}; the crossbench ${nW(b.C)}.${vacant}` };
+  // (Tasmania's council is mostly independents, no bloc of anyone's: how many of the crossbench it takes)
+  if (m.yearly) return { hed: `${GN} ${needs} ${words(b.need)} of the ${nW(b.C)} ${b.cross.length > 1 ? "crossbenchers" : "independents"} to pass a bill ${oppThe} ${opposes}`,
+    dek: `${GN} ${has} ${nW(b.G)} of the ${b.N} seats, and a bill ${needs} ${nW(b.maj)} votes. ${cap(oppThe)} ${has} ${listAnd([nW(b.O), ...b.cross.map((g) => `${crossName(g)} ${nW(g.n)}`)])}.` };
   const short = `${words(b.need)} short of the ${b.maj} votes a bill ${needs}`;
   if (b.enough.length === 1) {
     const g = b.enough[0], rest = b.cross.filter((x) => x !== g), restN = rest.reduce((a, x) => a + x.n, 0);
@@ -9344,7 +9481,7 @@ function senHedDek(m) {
   }
   if (b.enough.length > 1) {
     const names = b.enough.map(crossName);
-    return { hed: `${GN} ${tv(m, "can", "could")} pass a bill with ${listAnd(names).replace(/ and /, " or ")}`, dek: `${holds}, ${short}. ${tail}; the crossbench ${b.C}.${vacant}` };
+    return { hed: `${GN} ${tv(m, "can", "could")} pass a bill with ${listAnd(names).replace(/ and /, " or ")}`, dek: `${holds}, ${short}. ${tail}; the crossbench ${nW(b.C)}.${vacant}` };
   }
   // no one crossbench party is enough: every crossbencher, where it takes them all; else the largest
   // party and how many more, named from the rest
@@ -9429,6 +9566,8 @@ function senFilled(m, d) {
   const x = d.sen, to = termWords(m, d);
   if (x.recount) return `Declared elected by the High Court in ${x.recount.for}’s place on ${shortDate(x.recount.date)}, to ${to}`;
   const at = x.casual.as || d.hold.ab, moved = x.casual.as && x.casual.as !== d.hold.ab ? `; ${senMoved(m, d)}` : "";
+  // (some resigned a seat, to stand for another or to settle whether they could sit, and were sent back to it)
+  if (x.casual.for === d.n) return `Resigned and was reappointed for ${theParty(at)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}${moved}`;
   return x.casual.for ? `Filled ${x.casual.for}’s vacancy for ${theParty(at)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}${moved}` : `Filled a ${partyName(at, x.casual.as ? null : d.hold.pn)} vacancy, to ${to}${moved}`;
 }
 // "…": the council's up-next half defended party by party (never "the Coalition": SA's is the Liberals)
@@ -9450,17 +9589,24 @@ function senDefends(m, upC) {
   const [first, ...rest] = parts;
   return `${cap(FAM_PL[first])} ${nv(m, "defends", "defended")} ${words(upC[first])} of them${rest.length ? `, ${listAnd(rest.map((f) => `${FAM_PL[f]} ${words(upC[f])}`))}` : ""}.`;
 }
-function storySenState(m, st) {
+// a state's senators in a sentence, and when they next face the voters
+function senStateHedDek(m, st) {
   const sens = m.divs.filter((d) => d.st === st), c = {}; for (const d of sens) { const f = holdFam(d.hold); c[f] = (c[f] || 0) + 1; }
   const order = SEN_FAMS.filter((f) => c[f]).sort((a, b) => c[b] - c[a]);
   const top = order[0], tie = order[1] && c[order[1]] === c[top];
   const terr = TERRITORIES.has(st), seats = terr ? 2 : 12, has = tv(m, "holds", "held");
-  const hed = tie ? `${cap(FAM_PL[top])} and ${FAM_PL[order[1]]} ${tv(m, "hold", "held")} ${words(c[top])} seats each` : `${cap(FAM_PL[top])} ${has} ${words(c[top])} of ${STATE_POSS[st]} ${words(seats)} seats`;
+  const one = (f) => (f === "ind" ? "an independent" : f === "oth" ? partyName(sens.find((d) => holdFam(d.hold) === f).hold.ab, sens.find((d) => holdFam(d.hold) === f).hold.pn) : FAM_PL[f]);
+  const nw = dawnOn() ? dmNum : words, hed = tie && c[top] === 1 ? `${cap(one(top))} and ${one(order[1])} ${tv(m, "hold", "held")} a seat each` : tie ? `${cap(FAM_PL[top])} and ${FAM_PL[order[1]]} ${tv(m, "hold", "held")} ${words(c[top])} seats each` : `${cap(FAM_PL[top])} ${has} ${nw(c[top])} of ${STATE_POSS[st]} ${nw(seats)} seats`;
   const up = sens.filter(upNext), cls = upClass(m);
   const vac = m.vacant.filter((v) => v.st === st).length;
-  const dek = terr ? `Territory senators ${tv(m, "serve", "served")} until the next election, so both seats ${nv(m, "are", "were")} up at ${nextEl(m)}.`
-    : m.nextDD ? `The double dissolution of 9 May 2016 put all ${words(seats)} seats to the voters at the 2016 election.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`
-    : `${cap(words(up.length))} of the ${words(seats)}${m.dd ? ", the last six elected" : cls ? `, elected in ${cls}` : ""}, ${nv(m, "are", "were")} up at ${nextEl(m)}; the other ${words(seats - up.length)} ${tv(m, "have", "had")} terms to ${m.later}.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`;
+  // (a territory's senators serve as long as the House does)
+  const dek = terr ? `Both seats ${nv(m, "are", "were")} up at ${nextEl(m)}: a territory’s senators serve as long as the House does.`
+    : m.nextDD ? `The double dissolution of 9 May 2016 put all ${nw(seats)} seats to the voters at the 2016 election.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`
+    : `${cap(words(up.length))} of the ${nw(seats)}${m.dd ? ", the last six elected" : cls ? `, elected in ${cls}` : ""}, ${nv(m, "are", "were")} up at ${nextEl(m)}; the other ${words(seats - up.length)} ${nv(m, "have", "had")} terms to ${m.later}.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`;
+  return { hed, dek, sens, terr, cls };
+}
+function storySenState(m, st) {
+  const { hed, dek, sens, terr, cls } = senStateHedDek(m, st);
   let h = senHead(STATE_TITLE[st], `${sens.length} senators${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}`, hed, dek);
   sens.sort(senOrder);
   const row = (d) => `<button type="button" data-sgo="sen:${d.i}"><span class="dt"><i class="sw" style="${swc(holdFam(d.hold))}"></i></span><span class="tx"><b>${ds(d.n)}</b> ${esc(partyName(d.hold.ab, d.hold.pn))}${d.sen.role ? ` · ${ROLE_NAME[d.sen.role]}` : ""}</span></button>`;
@@ -9476,18 +9622,24 @@ function storySenState(m, st) {
 // a list of senators: those up next first, then by party, then by name
 const senOrder = (a, b) => (upNext(b) - upNext(a)) || SEN_PARTY_ORDER.indexOf(a.hold.ab) - SEN_PARTY_ORDER.indexOf(b.hold.ab) || a.n.localeCompare(b.n);
 const ROLE_NAME = { president: "President of the Senate", leader: "Leader of the Government in the Senate", oppLeader: "Leader of the Opposition in the Senate" };
-function storySenator(m, i) {
+const roleName = (m, r) => (m.lc ? ROLE_NAME[r].replace("Senate", "Legislative Council") : ROLE_NAME[r]);
+function senatorHedDek(m, i) {
   const d = m.divs[i], x = d.sen, party = partyName(d.hold.ab, d.hold.pn);
-  const hed = x.role ? ROLE_NAME[x.role] : m.lc ? (d.hold.fam === "ind" ? `Independent MLC` : `${party} in ${coSeat(m)}`) : d.hold.fam === "ind" ? `Independent senator for ${STATE_NAME[x.st]}` : `${party} senator for ${STATE_NAME[x.st]}`;
+  const hed = x.role ? roleName(m, x.role) : m.lc ? (d.hold.fam === "ind" ? `Independent MLC` : `${party} in ${coSeat(m)}`) : d.hold.fam === "ind" ? `Independent senator for ${STATE_NAME[x.st]}` : `${party} senator for ${STATE_NAME[x.st]}`;
   const terr = TERRITORIES.has(x.st), is = nv(m, "is", "was");
   let dek;
-  if (m.lc) dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term running to the ${x.term} election${d.up ? `: the seat ${is} up at ${nextEl(m)}` : `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}`}.`;
+  if (m.yearly) dek = `Elected ${x.by ? "at a by-election " : ""}in ${x.elected}, to a term running to May ${x.term}.`;
+  else if (m.lc) dek = `${x.casual ? senFilled(m, d) : `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term running to the ${x.term} election`}${!d.up ? `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}` : dawnOn() ? "" : `: the seat ${is} up at ${nextEl(m)}`}.`;
   else if (x.casual || x.recount) dek = `${senFilled(m, d)}.`;
   else if (terr) dek = `Elected in ${x.elected}. A territory senator’s term runs with the House’s, so the seat ${is} up at ${nextEl(m)}.`;
   else if (x.term === 2017 || x.term === 2020) dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term due to end on 30 June ${x.term}; the double dissolution ended it on 9 May 2016.`;
   else dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term that ${x.term <= 2026 ? "ended" : "ends"} on 30 June ${x.term}${d.up ? `: the seat ${is} up at ${nextEl(m)}` : `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}`}.`;
   if (x.electedAs && !m.lc) dek += ` ${cap(senMoved(m, d))}.`;
-  if (x.role) dek = `${party} senator for ${STATE_NAME[x.st]}. ${dek}`;
+  if (x.role && !dawnOn()) dek = `${m.lc ? party : `${party} senator for ${STATE_NAME[x.st]}`}. ${dek}`;
+  return { hed, dek };
+}
+function storySenator(m, i) {
+  const d = m.divs[i], x = d.sen, { hed, dek } = senatorHedDek(m, i);
   let h = senHead(d.n, m.lc ? `${coTitle(m)}${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}` : `Senator for ${STATE_TITLE[x.st]}${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}`, hed, dek);
   const mates = m.divs.filter((y) => y.st === x.st && y.i !== i).sort(senOrder);
   const row = (y) => `<button type="button" data-sgo="sen:${y.i}"><span class="dt"><i class="sw" style="${swc(holdFam(y.hold))}"></i></span><span class="tx"><b>${ds(y.n)}</b> ${esc(partyName(y.hold.ab, y.hold.pn))}${upNext(y) ? "" : ` · to ${m.lc ? `the ${m.later} election` : m.later}`}</span></button>`;
@@ -9498,23 +9650,24 @@ function storySenator(m, i) {
 function senFoot(m) {
   return m.lc ? `<p class="st-foot">${m.src}. ${m.seating ? `Seats from ${m.year === "vic22" ? "the Parliament of Victoria’s council seating plan" : "the Parliament of South Australia’s chamber map"}, ${m.seating.plan}.` : "Drawn on the council’s own floor, sorted — no seating plan is filed for this council."}</p>`
     : senNow(m) ? `<p class="st-foot">The Parliament’s Senate seating plan as at ${longDate(m.asOf)}; terms from the AEC’s Senators Elected lists for 2022 and 2025.</p>`
-    : `<p class="st-foot">The Parliamentary Handbook: senators’ terms of service, parties and changes of party; the Senate on ${longDate(m.asOf)}. Drawn on today’s floor, sorted.</p>`;
+    : `<p class="st-foot">The Parliamentary Handbook: senators’ terms of service, parties, and changes of party; the Senate on ${longDate(m.asOf)}. Drawn on today’s floor, sorted.</p>`;
 }
 
 /* ----- selection, search and the tooltip ----- */
 function selectSen(sel) {
+  if (dawnOn()) { dmSelectSen(sel); return; }
   S.ssel = sel; S.hover = null; hideTip();
   renderStory(true); renderTimeline(); writeURL(); schedule();
 }
 function senTip(m, i) {
   const d = m.divs[i], x = d.sen;
-  const term = m.lc ? (d.up ? `Up at ${nextEl(m)}` : `Term to the ${m.later} election`) : d.up ? (x.term === "next" ? `Up at ${nextEl(m)}` : `Up at ${nextEl(m)} (term to ${x.term})`) : `Term to ${x.term}`;
-  return `<div class="tn">${ds(d.n)}<span>${STATE_SHORT[x.st]}${x.role === "president" ? " · President" : ""}</span></div><div class="tv">${esc(partyName(d.hold.ab, d.hold.pn))}</div><div class="ts">${esc(cap(term))}</div>`;
+  const term = m.yearly ? `Term to May ${x.term}` : m.lc ? (d.up ? `Up at ${nextEl(m)}` : `Term to the ${m.later} election`) : d.up ? (x.term === "next" ? `Up at ${nextEl(m)}` : `Up at ${nextEl(m)} (term to ${x.term})`) : `Term to ${x.term}`;
+  return `<div class="tn">${ds(d.n)}<span>${(dawnOn() && x.rg) || STATE_SHORT[x.st]}${x.role === "president" ? " · President" : ""}</span></div><div class="tv">${esc(partyName(d.hold.ab, d.hold.pn))}</div><div class="ts">${esc(cap(term))}</div>`;
 }
 function senSearchItems(m) {
   const items = [];
-  for (const st of STATES) { const n = m.divs.filter((d) => d.st === st).length; if (n) items.push({ k: "state", st, t: STATE_TITLE[st], s: `${n} ${m.lc ? "members" : "senators"}`, h: norm(STATE_TITLE[st] + " " + st), rank: 0 }); }
-  for (const d of m.divs) items.push({ k: "sen", i: d.i, t: d.n, s: m.lc ? `${coTitle(m)}, ${partyName(d.hold.ab, d.hold.pn)}` : `Senator for ${STATE_SHORT[d.st]}, ${partyName(d.hold.ab, d.hold.pn)}`, h: norm(d.n), rank: 1 });
+  for (const st of m.lc && dawnOn() ? [] : STATES) { const n = m.divs.filter((d) => d.st === st).length; if (n) items.push({ k: "state", st, t: STATE_TITLE[st], s: `${n} ${m.lc ? "members" : "senators"}`, h: norm(STATE_TITLE[st] + " " + st), rank: 0 }); }
+  for (const d of m.divs) items.push({ k: "sen", i: d.i, t: d.n, s: m.lc ? `${dawnOn() ? d.sen.rg || "" : coTitle(m)}, ${partyName(d.hold.ab, d.hold.pn)}`.replace(/^, /, "") : `Senator for ${STATE_SHORT[d.st]}, ${partyName(d.hold.ab, d.hold.pn)}`, h: norm(`${d.n} ${(dawnOn() && d.sen.rg) || ""}`), rank: 1 });
   return items;
 }
 
@@ -9558,14 +9711,14 @@ const stoodFor = (d, fam) => d.c.some((c) => c.b === fam);
 function senDivValue(m, d) {
   if (d.by) return null; // the by-election had no Senate vote
   const s = svOf(m), v = s && svShare(s.divs[d.n], S.party);
-  if (v == null) return null;
+  if (v == null || (dawnOn() && !v)) return null; // (no candidate is not a share of nought)
   return !senGap() ? v : stoodFor(d, S.party) ? v - d.fp[S.party] : null;
 }
 function senBoothValue(m, j) {
   const s = svOf(m), D = m.divs[m.booth.d[j]];
   if (!s || D.by) return null;
   const v = svShare(s.booths[m.booth.id[j]], S.party);
-  if (v == null) return null;
+  if (v == null || (dawnOn() && dmNoSen(m, D))) return null;
   if (!senGap()) return v;
   const h = m.booth.fp[S.party][j];
   return stoodFor(D, S.party) && !Number.isNaN(h) ? v - h : null;
@@ -9587,14 +9740,15 @@ function senNoValue(m, kind, d) {
   if (svYear(m.year) == null) return "A state election has no Senate";
   if (d && d.by) return "No Senate vote at the by-election";
   if (kind === "booth" && svYear(m.year) === 2004) return "No Senate count by polling place in 2004";
-  if (senGap() && d && !stoodFor(d, S.party)) return "Didn’t stand for the House here";
+  if (dawnOn() && d && dmNoSen(m, d)) return `${dmNoStand()} for the Senate here`;
+  if (senGap() && d && !stoodFor(d, S.party)) return dawnOn() ? `${dmNoStand()} for the House here` : "Didn’t stand for the House here";
   return "No Senate count here";
 }
 // "polled 3.2 points higher in the Senate than in the House"; under a quarter point, about the same (the
 // figures beside it, at a decimal place, can differ by a tenth)
 const senGapWords = (g) => (Math.abs(g) < 0.25 ? "polled about the same in the Senate as in the House" : `polled ${pts(g)} ${g > 0 ? "higher" : "lower"} in the Senate than in the House`);
 // a family as the copy refers back to it: the parties singular, independents and other candidates plural
-const senPron = (fam) => (fam === "ind" || fam === "oth" ? { it: "they", its: "their", It: "They", Its: "Their" } : { it: "it", its: "its", It: "It", Its: "Its" });
+const senPron = (fam) => (fam === "ind" || fam === "oth" || fam === "grn" ? { it: "they", its: "their", It: "They", Its: "Their" } : { it: "it", its: "its", It: "It", Its: "Its" });
 
 /* =========================== the Senate preferences lens ===========================
    How a group of voters ranked two parties on their Senate ballots: every formal ballot since 2016, by
@@ -9660,7 +9814,7 @@ function spArea(m, idx) {
   return x + y ? { share: (100 * x) / (x + y), n: x + y, nei: (100 * nei) / (x + y + nei) } : null;
 }
 // the contest's parties as the copy names them, and the voters
-const spName = (fam, cap) => (fam === "alp" ? "Labor" : fam === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
+const spName = (fam, cap) => (fam === "alp" ? "Labor" : fam === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (dawnOn() ? coalW(cap) : cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
 const spA = (cap) => spName(SP_PAIRS[S.spPair][0], cap), spB = () => spName(SP_PAIRS[S.spPair][1]);
 const spWho = () => (S.spFrom === "oth" ? "other parties’ and independents’" : POSS[S.spFrom]);
 const SP_PAIR_OPTS = [["AO", "Labor v One Nation"], ["AC", "Labor v the Coalition"], ["CO", "the Coalition v One Nation"]];
@@ -10054,7 +10208,7 @@ const isTas = () => TAS_YEARS.has(S.year);
 const isAct = () => ACT_YEARS.has(S.year);
 // a state frame's elections commission, short form (state frames only)
 const commX = () => (isSA() ? "ECSA" : isVic() ? "VEC" : isQld() ? "ECQ" : isWA() ? "WAEC" : isNT() ? "NTEC" : isTas() ? "the Tasmanian Electoral Commission" : isAct() ? "Elections ACT" : "NSWEC");
-const coalW = (cap) => (isSA() || isVic() || isWA() || isTas() || isAct() ? (cap ? "The Liberals" : "the Liberals") : isQld() ? (cap ? "The LNP" : "the LNP") : isNT() ? (cap ? "The Country Liberals" : "the Country Liberals") : cap ? "The Coalition" : "the Coalition");
+const coalW = (cap) => (dawnOn() && (isVic() || isWA()) ? `${cap ? "The" : "the"} ${isVic() ? "Coalition" : "Liberals and Nationals"}` : isSA() || isVic() || isWA() || isTas() || isAct() ? (cap ? "The Liberals" : "the Liberals") : isQld() ? (cap ? "The LNP" : "the LNP") : isNT() ? (cap ? "The Country Liberals" : "the Country Liberals") : cap ? "The Coalition" : "the Coalition");
 // (WA says Liberals like SA and Victoria by word choice, never Coalition or LNP;
 // the Nationals WA ride the lnp family here, as Victoria's do — a display
 // compromise in every sense, worth its own note: there is no Coalition in
@@ -10064,14 +10218,14 @@ const coalW = (cap) => (isSA() || isVic() || isWA() || isTas() || isAct() ? (cap
 // the rival's bare name where the hero and margin bars want one ("Liberal"/"LNP"/"CLP"/"Coalition")
 const oppNameW = () => (isSA() || isVic() || isWA() || isTas() || isAct() ? "Liberal" : isQld() ? "LNP" : isNT() ? "CLP" : "Coalition");
 const leaderT = () => (isNT() ? "chief minister" : isState() ? "premier" : "prime minister");
-const ausW = () => (isSA() ? "South Australia" : isNSW() ? "New South Wales" : isVic() ? "Victoria" : isQld() ? "Queensland" : isWA() ? "Western Australia" : isNT() ? "the Northern Territory" : isTas() ? "Tasmania" : isAct() ? "the Australian Capital Territory" : "Australia");
+const ausW = () => (isSA() ? "South Australia" : isNSW() ? "New South Wales" : isVic() ? "Victoria" : isQld() ? "Queensland" : isWA() ? "Western Australia" : isNT() ? "the Northern Territory" : isTas() ? "Tasmania" : isAct() ? (dawnOn() ? "the ACT" : "the Australian Capital Territory") : "Australia");
 const legW = (b) => famLeg(b);
 // a family's preferences, possessive: the Liberals' on an SA or Victorian frame,
 // the LNP's on a Queensland frame, the Coalition's elsewhere
-const possW = (b) => (b === "lnp" && isQld() ? "the LNP’s" : b === "lnp" && isNT() ? "the Country Liberals’" : b === "lnp" && (isSA() || isVic() || isWA() || isTas() || isAct()) ? "the Liberals’" : POSS[b]);
+const possW = (b) => (b === "lnp" && dawnOn() && (isVic() || isWA()) ? (isVic() ? "the Coalition’s" : "the Liberals’ and Nationals’") : b === "lnp" && isQld() ? "the LNP’s" : b === "lnp" && isNT() ? "the Country Liberals’" : b === "lnp" && (isSA() || isVic() || isWA() || isTas() || isAct()) ? "the Liberals’" : b === "lnp" ? "the Coalition’s" : POSS[b]);
 // an "as it stands" view: today’s holder won the last count under another
 // banner — the winner’s row in the count stays historical but earns a note
-const movedTo = (m, d) => (isNowY(m.year) && d.hold && d.hold.n === d.win.n && d.hold.ab !== d.win.ab ? leaderName(d.hold) : null);
+const movedTo = (m, d) => (isNowY(m.year) && d.hold && d.hold.n === d.win.n && d.hold.ab !== d.win.ab && leaderName(d.hold) !== partyName(d.win.ab, d.win.pn) ? leaderName(d.hold) : null);
 function swingPhrase(sw, prev) {
   if (sw == null) return "";
   if (Math.abs(sw) < 0.05) return `no swing since ${prev}`;
@@ -10080,10 +10234,14 @@ function swingPhrase(sw, prev) {
 function upDown(v, unit = "points") { const a = Math.abs(v); if (a < 0.05) return "unchanged"; return `${v >= 0 ? "up" : "down"} ${a.toFixed(1)} ${a.toFixed(1) === "1.0" ? unit.replace(/s$/, "") : unit}`; }
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 // a rank among n seats, from whichever end is nearer: "the highest", "the third lowest"
-function rankWords(r, n, hi = "highest", lo = "lowest") { const q = n - r + 1; if (r <= 10) return r === 1 ? `the ${hi}` : `the ${ordw(r)} ${hi}`; if (q <= 10) return q === 1 ? `the ${lo}` : `the ${ordw(q)} ${lo}`; return `the ${ord(r)} ${hi}`; }
-const SUBJ = { alp: "Labor", lnp: "The Coalition", grn: "The Greens", onp: "One Nation", ind: "Independents", oth: "Other candidates" };
+function rankWords(r, n, hi = "highest", lo = "lowest") { const q = n - r + 1; if (r <= 10) return r === 1 ? `the ${hi}` : `the ${ordw(r)} ${hi}`; if (q <= 10) return q === 1 ? `the ${lo}` : `the ${ordw(q)} ${lo}`; return r <= n / 2 ? `the ${ord(r)} ${hi}` : `the ${ord(q)} ${lo}`; }
+const SUBJ = { alp: "Labor", get lnp() { return dawnOn() ? coalW(1) : "The Coalition"; }, grn: "The Greens", onp: "One Nation", ind: "Independents", oth: "Other candidates" };
 const subj = (f) => (f === "alp" || f === "onp" ? SUBJ[f] : SUBJ[f].charAt(0).toLowerCase() + SUBJ[f].slice(1));
-const ofN = (k, n) => (k === n ? `all ${n}` : `${k} of the ${n}`);
+// (the Dawn page writes a count below ten as a word)
+const nW = (n) => (dawnOn() && n < 10 ? words(n) : String(n));
+const ofN = (k, n) => (k === n ? `all ${nW(n)}` : `${nW(k)} of the ${nW(n)}`);
+// no votes there at the election before: "up" would say it had stood
+const newThere = (m, st, P) => { const a = dawnOn() && m.res.agg && m.res.agg[st]; return !!(a && a.pprim && !(a.pprim[P] > 0)); };
 const byNote = (d) => (d && d.by ? `, at the ${d.by.date.slice(0, 4)} by-election` : "");
 function seatCount(m, idx, fam) { return idx.filter((i) => m.divs[i].hold.fam === fam).length; }
 
@@ -10221,7 +10379,7 @@ function seatStatOf(m, d, py) {
    Liberal — 15 glyphs, the Lingiari case the user called out — is the
    boundary: it wears its full name, everything past it takes the
    abbreviation */
-const PNM_ABBR = { "Katter’s Australian": "KAP", "Country Liberal": "CLP", "Liberal National": "LNP", "The Nationals": "NAT", "Liberal Democrats": "LDP" };
+const PNM_ABBR = { "Katter’s Australian": "KAP", "Katter’s Australian Party": "KAP", "Country Liberal": "CLP", "Liberal National": "LNP", "The Nationals": "NAT", "Liberal Democrats": "LDP" };
 const pnmOf = (c) => { const n = partyName(c.ab, c.pn); return n.length > 15 && PNM_ABBR[n] ? PNM_ABBR[n] : n; };
 /* the seat's outcome verb in one word (user call chain 2026-11-09): "retain"
    where the party kept the seat, "gain" where it changed hands, "win" where
@@ -10288,7 +10446,7 @@ function flowRows(flows, pairA, pairB, pairLab = null) {
   const list = Object.values(agg).filter((x) => x.ta + x.tb > 0).sort((x, y) => y.ta + y.tb - (x.ta + x.tb));
   if (!list.length) return "";
   const [la, lb] = pairLab || pairNames(pairA, pairB);
-  return list.map((x) => { const t = x.ta + x.tb, pa = (100 * x.ta) / t; return `<div class="flow"><div class="fh"><div>${legW(x.b)}</div><span>${int(t)} votes</span></div><div class="fb"><i style="width:calc(${pa}% - 1px);${swc(pairA.fam)}"></i><i style="flex:1;${swc(pairB.fam)}"></i></div><div class="fl"><span><b class="${tx(pairA.fam)}">${f0(pa)}%</b> to ${ds(la)}</span><span>${ds(lb)} <b class="${tx(pairB.fam)}">${f0(100 - pa)}%</b></span></div></div>`; }).join("");
+  return list.map((x) => { const t = x.ta + x.tb, pa = (100 * x.ta) / t; return `<div class="flow"><div class="fh"><div>${legW(x.b)}</div><span>${votesN(t)}</span></div><div class="fb"><i style="width:calc(${pa}% - 1px);${swc(pairA.fam)}"></i><i style="flex:1;${swc(pairB.fam)}"></i></div><div class="fl"><span><b class="${tx(pairA.fam)}">${f0(pa)}%</b> to ${ds(la)}</span><span>${ds(lb)} <b class="${tx(pairB.fam)}">${rest0(pa)}%</b></span></div></div>`; }).join("");
 }
 /* the seat story's flows chart, pooled for an area view of the preferences
    lens (user call 2026-11-10: the chart read only beside a picked seat): the
@@ -10319,7 +10477,7 @@ const spCellFor = (arr, donor) => { const k = spSlotFor(donor); return k < 0 || 
 function spRowsHtml(m, rows) {
   const word = spGvtYear(m.year) != null ? "tickets" : "ballots";
   const [pa, pb] = SP_PAIRS[S.spPair];
-  return rows.map(([d, x, y]) => { const t = x + y, pc = (100 * x) / t; return `<div class="flow"><div class="fh"><div>${d === "oth" ? "Others and independents" : famLeg(d)}</div><span>${int(t)} ${word}</span></div><div class="fb"><i style="width:calc(${pc}% - 1px);${swc(pa)}"></i><i style="flex:1;${swc(pb)}"></i></div><div class="fl"><span><b class="${tx(pa)}">${f0(pc)}%</b> to ${spName(pa)}</span><span>${spName(pb)} <b class="${tx(pb)}">${f0(100 - pc)}%</b></span></div></div>`; }).join("");
+  return rows.map(([d, x, y]) => { const t = x + y, pc = (100 * x) / t; return `<div class="flow"><div class="fh"><div>${d === "oth" ? "Others and independents" : famLeg(d)}</div><span>${int(t)} ${word}</span></div><div class="fb"><i style="width:calc(${pc}% - 1px);${swc(pa)}"></i><i style="flex:1;${swc(pb)}"></i></div><div class="fl"><span><b class="${tx(pa)}">${f0(pc)}%</b> to ${spName(pa)}</span><span>${spName(pb).replace(/^the /, "")} <b class="${tx(pb)}">${rest0(pc)}%</b></span></div></div>`; }).join("");
 }
 /* every donor cohort's triplet for the lens's pair, over one set of cells */
 function spRowSet(m, cellsFor) {
@@ -10421,12 +10579,20 @@ function areaStats(m, st) {
 // the crossbench in words: "eight independents, two from One Nation and one each from the Greens and Katter’s Australian"
 function crossGroups(m, idx) {
   const xs = {};
-  for (const i of idx) { const h = m.divs[i].hold; if (h.fam === "alp" || h.fam === "lnp") continue; const k = crossLabel(h); xs[k] = (xs[k] || 0) + 1; }
+  // (an electorate of several members holds them all: Tasmania's and the ACT's)
+  for (const h of isHareClark(m) ? idx.flatMap((i) => m.divs[i].c.filter((c) => c.el)) : idx.map((i) => m.divs[i].hold)) { if (h.fam === "alp" || h.fam === "lnp") continue; const k = crossLabel(h); xs[k] = (xs[k] || 0) + 1; }
   return xs;
 }
-const listAnd = (a) => (a.length < 2 ? a[0] || "" : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+// (the Dawn page writes a party's whole name in a sentence: "one from the Shooters, Fishers and Farmers")
+const crossFull = (k) => { const n = { Katter: "Katter’s Australian", Shooters: "Shooters, Fishers and Farmers", "Lambie Network": "Jacqui Lambie Network", CLP: "Country Liberal" }[k] || k; return THE[n] || (THE_TOO.test(n) ? "the " + n : n); };
+const listAnd = (a) => (a.length < 2 ? a[0] || "" : a.slice(0, -1).join(", ") + (a.length > 2 && dawnOn() ? "," : "") + " and " + a[a.length - 1]);
 function crossbenchWords(m, idx) {
   const xs = crossGroups(m, idx);
+  if (dawnOn()) {
+    // the largest first; the parties of one member each, together
+    const ys = Object.entries(xs).sort((a, b) => b[1] - a[1] || (b[0] === "Independents") - (a[0] === "Independents")), ones = ys.filter(([k, n]) => n === 1 && k !== "Independents").map(([k]) => crossFull(k));
+    return listAnd(ys.flatMap(([k, n]) => (k === "Independents" ? [`${words(n)} ${n === 1 ? "independent" : "independents"}`] : n > 1 ? [`${words(n)} from ${crossFull(k)}`] : [])).concat(ones.length ? [`one ${ones.length > 1 ? "each " : ""}from ${listAnd(ones)}`] : []));
+  }
   const named = (k) => (k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k);
   const parts = [];
   if (xs.Independents) { parts.push(`${words(xs.Independents)} ${xs.Independents === 1 ? "independent" : "independents"}`); delete xs.Independents; }
@@ -10445,10 +10611,10 @@ function crossSentence(m, idx, verb) {
   if (!c) return "";
   if (keys.length === 1) {
     const k = keys[0], n = xs[k];
-    const who = k === "Independents" ? (n === 1 ? "an independent" : "independents") : k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k;
+    const who = k === "Independents" ? (n === 1 ? "an independent" : "independents") : dawnOn() ? crossFull(k) : k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k;
     return `The other ${n === 1 ? "seat" : words(n)} ${verb === "holds" ? (n === 1 ? "is held by" : "are held by") : "went to"} ${who}.`;
   }
-  return `The crossbench ${verb === "holds" ? "holds" : "took"} ${c}: ${crossbenchWords(m, idx)}.`;
+  return `The crossbench ${verb === "holds" ? "holds" : "took"} ${dawnOn() && c < 10 ? words(c) : c}: ${crossbenchWords(m, idx)}.`;
 }
 /* the seats a frame's change is counted against: an "as it stands" frame's own election (what has
    changed in the chamber since), otherwise the previous election on its row. The first stop of a
@@ -11063,9 +11229,9 @@ function areaHedDek(m, st) {
       const pv = prevYearOf(m.year) ?? (m.res && m.res.prev), pvG = (pv && STATE_YEARS.has(m.year) && PREV_GOV_BY_JUR[YEAR_JUR[m.year]] && PREV_GOV_BY_JUR[YEAR_JUR[m.year]][pv]) ?? GOV[pv], changed = pv && pvG && pvG !== gov;
       let hed;
       if (aus) {
-        if (g < maj) hed = `No party won a majority: ${o > g ? `${coalW()} won ${o} seats, Labor ${g}` : `Labor won ${g} seats, ${coalW()} ${o}`}`;
+        if (g < maj) { const L = cnt.alp || 0, R = cnt.lnp || 0; hed = `No party won a majority: ${R > L ? `${coalW()} won ${R} seats, Labor ${L}` : `Labor won ${L} seats, ${coalW()} ${R}`}`; }
         else if (changed) hed = `${gov === "alp" ? "Labor" : coalW(1)} won government with ${g} of the ${N} seats`;
-        else hed = `${gov === "alp" ? "Labor" : coalW(1)} was returned with ${g} of the ${N} seats`;
+        else hed = `${gov === "alp" ? "Labor" : coalW(1)} ${gov !== "alp" && /s$/.test(coalW()) ? "were" : "was"} returned with ${g} of the ${N} seats`;
       } else {
         const best = (cnt.alp || 0) >= (cnt.lnp || 0) ? "alp" : "lnp", bn = cnt[best] || 0;
         hed = `${best === "alp" ? "Labor" : coalW(1)} won ${bn} ${ofSeats}`;
@@ -11085,7 +11251,7 @@ function areaHedDek(m, st) {
         qldnow: ` These are the ${frameBaseY(m.year)} election’s figures; Stafford’s two-party read is its by-election count, and Hinchinbrook’s by-election didn’t finish Labor against the LNP, so it carries none.`,
       };
       const nowScope = YEAR_JUR[m.year] ? (aus || st === stOfYear(m.year)) : (aus || st === "NSW");
-      const hedWord = S.tppMode === "swing" ? (Math.abs(A.tppSw) < 0.05 ? `There was no two-party swing${where}` : `The two-party vote${where} swung ${pts(A.tppSw)} to ${A.tppSw >= 0 ? "Labor" : "the Coalition"}`) : `${lead === "alp" ? "Labor" : coalW(1)} won ${f1(leadPct)}% of the two-party vote${where}`;
+      const hedWord = S.tppMode === "swing" ? (Math.abs(A.tppSw) < 0.05 ? `There was no two-party swing${where}` : `The two-party vote${where} swung ${pts(A.tppSw)} to ${A.tppSw >= 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"}`) : `${lead === "alp" ? "Labor" : coalW(1)} won ${f1(leadPct)}% of the two-party vote${where}`;
       if (!Number.isFinite(A.tpp)) return { hed: hedWord, dek: "" };
       /* the two-party lens reads the head's one figures block, like every
          lens (its two-party row says what a headline would: user call
@@ -11096,9 +11262,10 @@ function areaHedDek(m, st) {
     case "fp": {
       const P = S.party, name = legW(P);
       const stood = idx.filter((i) => m.divs[i].fp[P] > 0);
+      const fresh = A.fpSw[P] != null && newThere(m, st, P), many = P === "ind" || P === "oth";
       if (S.fpMode === "change") {
         const d0 = A.fpSw[P];
-        const hed = Math.abs(d0) < 0.05 ? `${Poss(P)} primary vote${where} was unchanged on ${prev}` : `${Poss(P)} primary vote${where} ${d0 >= 0 ? "rose" : "fell"} ${pts(d0)} on ${prev}`;
+        const hed = fresh ? `${SUBJ[P]} won ${f1(A.fp[P])}% of first preferences${where}, after ${many ? "none stood" : "not standing"} there in ${prev}` : Math.abs(d0) < 0.05 ? `${Poss(P)} primary vote${where} was unchanged on ${prev}` : `${Poss(P)} primary vote${where} ${d0 >= 0 ? "rose" : "fell"} ${pts(d0)} on ${prev}`;
         const ch = idx.map((i) => ({ i, v: fpChange(m, m.divs[i], P) })).filter((x) => x.v != null);
         const up = ch.filter((x) => x.v > 0).length;
         const best = [...ch].sort((a, b) => b.v - a.v)[0];
@@ -11107,7 +11274,8 @@ function areaHedDek(m, st) {
       const hed = `${SUBJ[P]} won ${f1(A.fp[P])}% of first preferences${where}`;
       const ranked = stood.map((i) => ({ i, v: m.divs[i].fp[P] })).sort((a, b) => b.v - a.v);
       // a year with no previous count (sa26) doesn't pretend to a change figure
-      const dek = `${A.fpSw[P] != null ? `${cap(upDown(A.fpSw[P]))} on ${prev}. ` : ""}${P === "ind" ? "Independents" : P === "oth" ? "Other candidates" : name} stood in ${stood.length === N ? `all ${N}` : `${stood.length} of the ${N}`} seats${ranked.length ? `; the best result was ${ds(m.divs[ranked[0].i].n)}’s ${f1(ranked[0].v)}%${byNote(m.divs[ranked[0].i])}` : ""}.`;
+      const there = where ? " there" : "";
+      const dek = `${fresh ? (many ? `None stood${there} in ${prev}. ` : "") : A.fpSw[P] != null ? `${cap(upDown(A.fpSw[P]))} on ${prev}. ` : ""}${P === "ind" ? "Independents" : P === "oth" ? "Other candidates" : name}${fresh && !many ? `, which didn’t stand${there} in ${prev},` : ""} stood in ${ofN(stood.length, idx.length)} seats${ranked.length ? `; the best result was ${ds(m.divs[ranked[0].i].n)}’s ${f1(ranked[0].v)}%${byNote(m.divs[ranked[0].i])}` : ""}.`;
       return { hed, dek };
     }
     case "senate": {
@@ -11115,11 +11283,12 @@ function areaHedDek(m, st) {
       if (svYear(m.year) == null) return { hed: `A state election has no Senate`, dek: `The Senate lens reads federal elections; choose one on the timeline.` };
       if (!r) return { hed: `The Senate’s votes are loading`, dek: "" };
       const per = idx.map((i) => ({ i, v: senDivValue(m, m.divs[i]) })).filter((x) => x.v != null).sort((p, q) => q.v - p.v);
-      const stoodTxt = r.stood < r.n ? `; ${pr.it} stood for the House in ${r.stood} of the ${r.n} seats` : "";
+      const off = dawnOn() ? idx.map((i) => m.divs[i].by && m.divs[i].by.prev).filter((d) => d && d.c) : [], sn = r.n + off.length, ss = r.stood + off.filter((d) => stoodFor(d, P)).length;
+      const stoodTxt = ss < sn ? `; ${pr.it} stood for the House in ${ofN(ss, sn)} seats` : "";
       if (senGap()) {
         const higher = per.filter((x) => x.v > 0).length;
         return { hed: `${SUBJ[P]} ${senGapWords(r.gap)}${where}`,
-          dek: `${f1(r.sen)}% of Senate first preferences against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` Seat by seat, ${pr.it} polled higher in the Senate in ${higher === per.length ? `every one of the ${per.length}` : ofN(higher, per.length)}; the gap was widest in ${ds(m.divs[per[0].i].n)} (${sgn(per[0].v)}).` : ""}` };
+          dek: `${f1(r.sen)}% of Senate first preferences against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` Seat by seat, ${pr.it} polled higher in the Senate in ${higher === per.length ? `every one of the ${nW(per.length)}` : ofN(higher, per.length)}; the gap was widest in ${ds(m.divs[per[0].i].n)} (${sgn(per[0].v)}).` : ""}` };
       }
       return { hed: `${SUBJ[P]} won ${f1(r.sen)}% of the Senate vote${where}`, dek: `Against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` ${pr.Its} best Senate seat was ${ds(m.divs[per[0].i].n)}, at ${f1(per[0].v)}%.` : ""}` };
     }
@@ -11129,7 +11298,7 @@ function areaHedDek(m, st) {
       const gvt = spGvtYear(m.year) != null;
       const r = spArea(m, idx);
       if (!spOf(m)) return { hed: `The Senate’s record is loading`, dek: "" };
-      if (!r) { const ab = idx.length ? spAbsent(m, m.divs[idx[0]].st) : null; return { hed: ab ? `${spName(ab, true)} had no Senate ticket in ${STATE_NAME[m.divs[idx[0]].st]}` : `Too few of these ballots to read here`, dek: ab ? `So no ballot there could rank it against ${ab === SP_PAIRS[S.spPair][0] ? spB() : spA()}. Choose another contest in the key.` : "" }; }
+      if (!r) { const ab = idx.length ? spAbsent(m, m.divs[idx[0]].st) : null; return { hed: ab ? `${spName(ab, true)} had no Senate ticket in ${STATE_NAME[m.divs[idx[0]].st]}` : `Too few of these ballots to read here`, dek: ab ? `So no ballot there could rank it against ${ab === SP_PAIRS[S.spPair][0] ? spB() : spA()}.${dawnOn() ? "" : " Choose another contest in the key."}` : "" }; }
       const per = idx.map((i) => ({ i, v: spDivValue(m, m.divs[i]) })).filter((x) => x.v != null).sort((p, q) => q.v - p.v);
       const hi = per[0], lo = per[per.length - 1];
       if (gvt) return { hed: `${f1(r.share)}% of ${spWho()} Senate tickets put ${spA()} ahead of ${spB()}${where}`,
@@ -11146,13 +11315,13 @@ function areaHedDek(m, st) {
       const share = (100 * toA) / tot;
       if (m.res.flBasis === "modelled") {
         const e = flowErrOf(m, F);
-        return { hed: `${f0(share)}% of ${name} preferences modelled to go to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`, dek: `No South Australian count records how ${name} preferences flowed, so each district’s share is modelled from the elections whose splits are published${e ? `; ${flowErrWords(e)}` : ""}. Shown across the ${per.length} districts whose count finished Labor against ${rival}.` };
+        return { hed: `${f0(share)}% of ${name} preferences modelled to go to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`, dek: `No ${isQld() ? "Queensland" : "South Australian"} count records how ${name} preferences flowed, so each district’s share is modelled from the elections whose splits are published${e ? `; ${flowErrWords(e)}` : ""}. Shown across the ${per.length} districts whose count finished Labor against ${rival}.` };
       }
       const hed = `${f0(share)}% of ${name} preferences went to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`;
       per.sort((a, b) => a.v - b.v);
       const lo = per[0], hi = per[per.length - 1];
       const opv = m.res.flOpv && xT ? ` Under New South Wales’s optional preferences another ${f0((100 * xN) / xT)}% of ${name} ballots exhausted before the final two.` : "";
-      const dek = `Counted in the ${per.length === 1 ? "one seat" : `${per.length} seats`}${where} that finished Labor against ${rival}.${per.length === 1 ? "" : ` The share ran from ${f0(lo.v)}% in ${ds(m.divs[lo.i].n)} to ${f0(hi.v)}% in ${ds(m.divs[hi.i].n)}.`}${opv}`;
+      const dek = `Counted in the ${per.length === 1 ? "one seat" : `${nW(per.length)} seats`}${where} that finished Labor against ${rival}.${per.length === 1 ? "" : ` The share ran from ${f0(lo.v)}% in ${ds(m.divs[lo.i].n)} to ${f0(hi.v)}% in ${ds(m.divs[hi.i].n)}.`}${opv}`;
       return { hed, dek };
     }
     case "informal": {
@@ -11176,53 +11345,57 @@ function areaHedDek(m, st) {
       const topOf = (xs) => fams.map((f) => [f, seatCount(m, xs, f)]).sort((a, b) => b[1] - a[1]);
       const lt = topOf(low), ht = topOf(high);
       const verb = isNowM ? "holds" : "won";
-      const adv = ix === "irsd" ? ["most disadvantaged", "least disadvantaged"] : ix === "ier" ? ["poorest in economic resources", "richest in economic resources"] : ix === "ieo" ? ["lowest on education and occupation", "highest on education and occupation"] : ["least advantaged", "most advantaged"];
+      const adv = ix === "irsd" ? ["most disadvantaged", "least disadvantaged"] : ix === "ier" || ix === "ieo" ? [`lowest on ${IX_NAME[ix].toLowerCase()}`, "highest"] : ["least advantaged", "most advantaged"], after = adv[1] === "highest"; // ("the 30 seats lowest on economic resources")
       const lead0 = lt[0][0], lv = verb === "holds" ? (lead0 === "ind" || lead0 === "grn" ? "hold" : "holds") : "won";
-      const hed = `${cap(FAM_PL[lead0])} ${lv} ${lt[0][1]} of the ${q} ${adv[0]} seats${where}`;
+      const hed = `${cap(FAM_PL[lead0])} ${lv} ${ofFifth(lt[0][1], q)} ${after ? "" : adv[0] + " "}${dawnOn() ? dmSeatsIn(m, st, after ? " " + adv[0] : "") : `seats${where}${after ? " " + adv[0] : ""}`}`;
       const hs = ht.filter((x) => x[1]);
       const first = hs[0], rest = hs.slice(1).map(([f, n]) => `${FAM_PL[f]} ${n}`);
       const v1 = verb === "holds" ? (first[0] === "ind" || first[0] === "grn" ? "hold" : "holds") : "won";
-      const dek = `Of the ${q} ${adv[1]}, ${FAM_PL[first[0]]} ${v1} ${first[1]}${rest.length ? `, ${listAnd(rest)}` : ""}. Seats are ranked on the ABS’s ${IX_NAME[ix].toLowerCase()} index (${IX_ABBR[ix]}), ${m.year === "now" || m.year >= 2022 ? "from the 2021 census" : m.year < 2004 ? "from the 2001 census" : "interpolated between censuses to election day"}.`;
+      const dek = `${dawnOn() ? fifthEnd(q, adv[1], hs, (f) => (verb === "holds" ? (f === "ind" || f === "grn" ? "hold" : "holds") : "won")) : `Of the ${q} ${adv[1]}, ${listAnd([`${FAM_PL[first[0]]} ${v1} ${first[1]}`, ...rest])}.`} Seats are ranked on the ABS’s ${IX_NAME[ix].toLowerCase()} index (${IX_ABBR[ix]}), ${seifaWhen(m)}.`;
       return { hed, dek };
     }
   }
   return { hed: "", dek: "" };
 }
 
+// "14 of the 30"; on the Dawn page a small number is a word, and all of them are "the five"
+const ofFifth = (k, q) => (!dawnOn() ? `${k} of the ${q}` : k === q ? `the ${dmNum(q)}` : `${dmNum(k)} of the ${dmNum(q)}`);
+// "Of the 30 most advantaged, Labor won 19, independents six, and the Coalition five"
+const fifthEnd = (q, what, xs, have) => (xs.length === 1 ? `${cap(FAM_PL[xs[0][0]])} ${have(xs[0][0])} the ${dmNum(q)} ${what}.` : `Of the ${dmNum(q)} ${what}, ${listAnd(xs.map(([f, n], i) => { const one = n === 1 && (f === "ind" || f === "oth"); return `${one ? (f === "ind" ? "an independent" : "another party") : FAM_PL[f]} ${i ? "" : (one && have(f) === "hold" ? "holds" : have(f)) + " "}${dmNum(n)}`; }))}.`);
 // the census people measures, area level: who holds the fifth of seats at each end
-const DM_TOP = { lang: ["seats with the most residents speaking another language at home", "most English-speaking"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a2034: ["seats with the most residents aged 20 to 34", "with the fewest"], fborn: ["seats with the most residents born overseas", "the most Australia-born"], uni: ["seats where the most people aged 15+ hold a university qualification", "with the fewest"], blue: ["seats with the most blue-collar workers", "with the fewest"], y12: ["seats where the most residents aged 15+ finished Year 12 as their highest level of schooling", "with the fewest"], y10less: ["seats where the most residents aged 15+ finished school at Year 10 or earlier", "with the fewest"], atsci: ["seats with the most Indigenous Australians", "with the fewest"], arrmed: ["seats with the newest median year of arrival in Australia", "with the oldest median arrival year"], arr10: ["seats where the most arrivals came in the census's final ten years", "with the fewest"], engpoor: ["seats with the weakest spoken English", "with the strongest"], u15: ["seats with the most children under 15", "with the fewest"], onepar: ["seats with the most one-parent families", "with the fewest"],
-  pt: ["seats where the most employed people travel to work by public transport", "with the fewest"], noncit: ["seats where the most residents were not counted as Australian citizens", "with the fewest"], bigfam: ["seats where the most women have had more than two children", "with the fewest"], hl: ["seats with the most homeless residents", "with the fewest"], unemp: ["seats with the most people out of work", "with the fewest"], uny: ["seats with the highest youth unemployment", "with the lowest"] };
+const DM_TOP = { lang: ["seats with the most residents speaking another language at home", "most English-speaking"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a2034: ["seats with the most residents aged 20 to 34", "with the fewest"], fborn: ["seats with the most residents born overseas", "with the fewest"], uni: ["seats with the most university graduates", "with the fewest"], blue: ["seats with the most blue-collar workers", "with the fewest"], y12: ["seats where the most people finished Year 12", "with the fewest"], y10less: ["seats where the most people finished school at Year 10 or earlier", "with the fewest"], atsci: ["seats with the most Indigenous Australians", "with the fewest"], arrmed: ["seats with the newest median year of arrival in Australia", "with the oldest median arrival year"], arr10: ["seats where the most overseas-born residents came in the decade before the census", "with the fewest"], engpoor: ["seats with the weakest spoken English", "with the strongest"], u15: ["seats with the most children under 15", "with the fewest"], onepar: ["seats with the most one-parent families", "with the fewest"],
+  pt: ["seats where the most people travel to work by public transport", "with the fewest"], noncit: ["seats with the most non-citizens", "with the fewest"], bigfam: ["seats where the most women have had more than two children", "with the fewest"], hl: ["seats with the most homeless residents", "with the fewest"], unemp: ["seats with the most people out of work", "with the fewest"], uny: ["seats with the highest youth unemployment", "with the lowest"] };
 // Ancestry option phrases, generated per option of the select menu
 const ANC_TOP = Object.fromEntries((typeof ANC_NAME !== "undefined" ? Object.entries(ANC_NAME) : []).map(([k, n]) => [k, [`seats where the most residents named ${n} ancestry`, "with the fewest"]]));
 // the Occupation classes' phrases (2021-census-era frames only), hand-written
 // per class since the basis is workers, the lens's political cleavage basis
-const OCC_TOP = { socprof: ["seats where the most workers work in education, health, welfare, the arts or media", "with the fewest"], biztech: ["seats where the most workers are business or technical professionals or corporate managers", "with the fewest"], farmer: ["seats where the most workers are farmers or farm managers", "with the fewest"], farmwrk: ["seats where the most workers do farm, forestry or garden work", "with the fewest"], hospmgr: ["seats with the most hospitality, retail and service managers", "with the fewest"], trades: ["seats where the most workers are tradespeople", "with the fewest"], routine: ["seats where the most workers do routine manual work", "with the fewest"] };
+const OCC_TOP = { socprof: ["seats with the most professionals in education, health, welfare, the arts, and media", "with the fewest"], biztech: ["seats with the most business and technical professionals and corporate managers", "with the fewest"], farmer: ["seats with the most farmers and farm managers", "with the fewest"], farmwrk: ["seats with the most farm, forestry, and garden workers", "with the fewest"], hospmgr: ["seats with the most hospitality, retail, and service managers", "with the fewest"], trades: ["seats with the most tradespeople", "with the fewest"], routine: ["seats with the most routine manual workers", "with the fewest"] };
 // the Industry divisions' phrases, generated like Ancestry's (the basis is
 // shares of employed people; the division-name copy pluralises like the
 // ABS's own "workers in …" phrasing the lens menu rides)
-const IND_TOP = { ag: ["seats where the most workers work in agriculture, forestry or fishing", "with the fewest"], mining: ["seats where the most workers work in mining", "with the fewest"], manuf: ["seats where the most workers work in manufacturing", "with the fewest"], utils: ["seats where the most workers work in electricity, gas, water and waste", "with the fewest"], constr: ["seats where the most workers work in construction", "with the fewest"], whole: ["seats where the most workers work in wholesale trade", "with the fewest"], retail: ["seats where the most workers work in retail trade", "with the fewest"], accom: ["seats where the most workers work in accommodation and food", "with the fewest"], transport: ["seats where the most workers work in transport and warehousing", "with the fewest"], media: ["seats where the most workers work in information media and telecommunications", "with the fewest"], rental: ["seats where the most workers work in rental, hiring and real estate", "with the fewest"], fin: ["seats where the most workers work in financial and insurance services", "with the fewest"], prof: ["seats where the most workers work in professional and technical services", "with the fewest"], admin: ["seats where the most workers work in administrative and support services", "with the fewest"], pubadm: ["seats where the most workers work in public administration", "with the fewest"], educ: ["seats where the most workers work in education and training", "with the fewest"], health: ["seats where the most workers work in health care and social assistance", "with the fewest"], arts: ["seats where the most workers work in arts and recreation", "with the fewest"], othersvc: ["seats where the most workers work in other services", "with the fewest"], comms: ["seats where the most workers work in communication services", "with the fewest"], propbiz: ["seats where the most workers work in property and business services", "with the fewest"] };
+const IND_TOP = Object.fromEntries((typeof INDISMS !== "undefined" ? Object.entries(INDISMS) : []).map(([k, t]) => [k, [t.replace(/^work/, "seats with the most workers"), "with the fewest"]]));
 // Marital status option phrases, per option of the select menu (the
 // census counts only people aged 15+ on this measure)
 const MAR_TOP = Object.fromEntries((typeof MAR_NAME !== "undefined" ? Object.entries(MAR_NAME) : []).map(([k, n]) => [k, [`seats where the most people aged 15+ ${MARISMS[k]}`, "with the fewest"]]));
-const REL_TOP = { norel: ["seats where the most residents say they have no religion", "with the fewest"], cath: ["seats with the most Catholic residents", "with the most of another faith"], angl: ["seats with the most Anglican residents", "with the fewest"], unch: ["seats with the most Uniting Church residents", "with the fewest"], pres: ["seats with the most Presbyterian residents", "with the fewest"], orth: ["seats with the most Orthodox residents", "with the fewest"], budd: ["seats with the most Buddhist residents", "with the fewest"], isl: ["seats with the most Muslim residents", "with the fewest"], hind: ["seats with the most Hindu residents", "with the fewest"], jew: ["seats with the most Jewish residents", "with the fewest"] };
+const REL_TOP = { norel: ["seats where the most residents say they have no religion", "with the fewest"], cath: ["seats with the most Catholic residents", "with the fewest"], angl: ["seats with the most Anglican residents", "with the fewest"], unch: ["seats with the most Uniting Church residents", "with the fewest"], pres: ["seats with the most Presbyterian residents", "with the fewest"], orth: ["seats with the most Orthodox residents", "with the fewest"], budd: ["seats with the most Buddhist residents", "with the fewest"], isl: ["seats with the most Muslim residents", "with the fewest"], hind: ["seats with the most Hindu residents", "with the fewest"], jew: ["seats with the most Jewish residents", "with the fewest"] };
 const TEN_TOP = { mort: ["seats with the most homes owned with a mortgage", "with the fewest"], rent: ["seats with the most rented homes", "with the fewest"], own: ["seats with the most homes owned outright", "with the fewest"], rentPub: ["seats with the most public housing", "with the fewest"] };
-// the pair-of-phrases for a birthplace country, against the Australia-born share
-const COB_TOP = { uk: ["seats where the most residents were born in the United Kingdom", "the most Australia-born"], eng: ["seats where the most residents were born in England", "the most Australia-born"], ind: ["seats where the most residents were born in India", "the most Australia-born"], chn: ["seats where the most residents were born in China", "the most Australia-born"], nzl: ["seats where the most residents were born in New Zealand", "the most Australia-born"], phl: ["seats where the most residents were born in the Philippines", "the most Australia-born"], vnm: ["seats where the most residents were born in Vietnam", "the most Australia-born"], zaf: ["seats where the most residents were born in South Africa", "the most Australia-born"], ita: ["seats where the most residents were born in Italy", "the most Australia-born"], lka: ["seats where the most residents were born in Sri Lanka", "the most Australia-born"], sct: ["seats where the most residents were born in Scotland", "the most Australia-born"] };
+// the pair-of-phrases for a birthplace country (the low end is the seats with the fewest born there, not the most Australia-born)
+const COB_TOP = { uk: ["seats where the most residents were born in the United Kingdom", "with the fewest"], eng: ["seats where the most residents were born in England", "with the fewest"], ind: ["seats where the most residents were born in India", "with the fewest"], chn: ["seats where the most residents were born in China", "with the fewest"], nzl: ["seats where the most residents were born in New Zealand", "with the fewest"], phl: ["seats where the most residents were born in the Philippines", "with the fewest"], vnm: ["seats where the most residents were born in Vietnam", "with the fewest"], zaf: ["seats where the most residents were born in South Africa", "with the fewest"], ita: ["seats where the most residents were born in Italy", "with the fewest"], lka: ["seats where the most residents were born in Sri Lanka", "with the fewest"], sct: ["seats where the most residents were born in Scotland", "with the fewest"] };
 // the measures' census basis as copy: 2001 reads its own census area
 // figures measured-only (the frame's floor year, its census ~3 months
 // before election day); 2004-2019 blend their bracketing censuses; the
 // income lanes (2013 on) count adults
 const DB = {
   venue: {
-    seats: (y) => `From the ${y < 2007 ? 2001 : y < 2013 ? 2006 : 2011} census, of the census areas the polling places stand in: the AEC’s record of where voters live begins in 2016.`,
+    seats: (c) => `From the ${c} census, of the census areas the polling places stand in: the AEC’s record of where voters live begins in 2016.`,
     who: "of residents of the census area it stands in",
     whoAdults: "of the adults of the census area it stands in",
-    note: (y) => `From the ${y < 2007 ? 2001 : y < 2013 ? 2006 : 2011} census, of the census areas the polling places stand in.`,
+    note: (c) => `From the ${c} census, of the census areas the polling places stand in.`,
   },
   voter: {
     seats: "From the 2021 census, counted where each seat’s voters live.",
     who: "of residents where this place’s voters live",
-    whoAdults: "of the adults where this place’s voters live",
+    whoAdults: "of the adults near here",
     note: "From the 2021 census, counted where its voters live.",
   },
   // a state election has no AEC vote record to pool on; the figures are the
@@ -11240,14 +11413,15 @@ const DB = {
     note: "From the 2021 census, of the SA1 census area the place stands in.",
   },
 };
-const demoCopy = (m) => {
-  if (m.demoBasis === "sa1") return DB.sa1;
-  const db = DB[m.demoBasis === "venue" ? "venue" : "voter"];
-  // a birthplace-country sub-view never reads the blend epoch: cob rides
-  // the measured census (the 2006/2011 editions carry no England or
-  // Scotland to blend), so its notes name its own census
-  if (isCob() || !m.demoInterp) return m.demoBasis === "venue" ? { seats: db.seats(m.year), who: db.who, whoAdults: db.whoAdults, note: db.note(m.year) } : db;
-  const { c0, c1 } = m.demoInterp;
+// (a state election reads one census, the nearest: 2011's, 2016's or 2021's)
+const sa1Copy = (o, m) => Object.fromEntries(Object.entries(o).map(([k, t]) => [k, t.replace("2021", String(m.demoYear ?? 2021))]));
+// which census the seats' advantage indexes are ranked from: a federal election between two reads both, 2001 and
+// every state election one
+const seifaWhen = (m) => (m.demoInterp ? `interpolated between the ${m.demoInterp.c0} and ${m.demoInterp.c1} censuses to election day` : `from the ${m.demoBasis === "sa1" ? m.demoYear ?? 2021 : m.year === 2001 ? 2001 : 2021} census`);
+const demoCopy = (m, key) => {
+  if (m.demoBasis === "sa1") return sa1Copy(DB.sa1, m);
+  const db = DB[m.demoBasis === "venue" ? "venue" : "voter"], [c0, c1] = demoFrom(m, key);
+  if (c1 == null) return m.demoBasis === "venue" ? { seats: db.seats(c0), who: db.who, whoAdults: db.whoAdults, note: db.note(c0) } : db;
   return {
     seats: `Interpolated between the ${c0} and ${c1} censuses to election day${m.demoBasis === "venue" ? ", of the census areas the polling places stand in" : ", counted where each seat’s voters live"}.`,
     who: db.who,
@@ -11256,7 +11430,12 @@ const demoCopy = (m) => {
   };
 };
 // polling-place cards read one area, not a district pool
-const demoBoothCopy = (m) => (m.demoBasis === "sa1" ? DB.sa1Booth : demoCopy(m));
+const demoBoothCopy = (m, key) => (m.demoBasis === "sa1" ? sa1Copy(DB.sa1Booth, m) : demoCopy(m, key));
+// the note under a list of several measures: the censuses they share, and the incomes' own where those differ
+const factsNote = (m, copy = demoCopy) => {
+  const all = demoFrom(m, "all"), inc = demoFrom(m, "inc");
+  return `${copy(m, "all").note}${hasInc(m) && String(all) !== String(inc) ? ` Incomes are ${inc.length > 1 ? `interpolated between the ${inc[0]} and ${inc[1]} censuses` : `from the ${inc[0]} census`}.` : ""}`;
+};
 // one income sentence for a seat or place facts list: both band shares,
 // then the household median, in the census year's own dollars; "" when
 // the place carries no income lane at all. Booth rows arrive as
@@ -11267,14 +11446,17 @@ function incFact(m, dm) {
   const parts = [];
   if (dm.loinc != null || dm.hiqinc != null) {
     const pair = [];
-    if (dm.loinc != null) pair.push(`${f0(100 * dm.loinc)}% of adults live in households earning ${incLoFrag(m)}`);
-    if (dm.hiqinc != null) pair.push(`${f0(100 * dm.hiqinc)}% in households earning ${incHiQFrag(m)}`);
+    const hh = incHH(m);
+    if (dm.loinc != null) pair.push(`${f0(100 * dm.loinc)}% of ${hh ? "households earn" : "adults live in households earning"} ${incLoFrag(m)}`);
+    if (dm.hiqinc != null) pair.push(`${f0(100 * dm.hiqinc)}% ${hh ? "earn" : "in households earning"} ${incHiQFrag(m)}`);
     parts.push(`${pair.join(", ")}${incEpoch(m)}`);
   }
   if (dm.medIncWeekly != null) parts.push(`the median weekly household income is ${mny(dm.medIncWeekly)}${incEpoch(m)}`);
   return parts.length ? `${parts.join("; ")}.` : "";
 }
 const DEMO_EARLY = { hed: "Census figures start at the 1993 election", dek: "Census-linked people figures exist only from the 1993 election on: 1993 and 1996 blend the 1991 and 1996 censuses to election day, 1998 blends the 1996 and 2001 censuses, the 2001 election reads the 2001 census itself, every election from 2004 to 2019 blends between the two censuses that bracket it to election day, and 2022 reads the 2021 census." };
+// "residents in Fowler who speak another language": the place comes before a "who"
+const popIn = (pop, where) => (/ who /.test(pop) ? pop.replace(" who ", `${where} who `) : pop + where);
 function areaDemo(m, st, idx, where, isNowM) {
   // (a Seat type filter pools its own seats' census shares)
   const k = S.index, A = clsFilter(m) ? { demo: demoOf(m, idx) } : m.areas[st];
@@ -11284,30 +11466,34 @@ function areaDemo(m, st, idx, where, isNowM) {
   // the arrival-year median lane: the pooled median interpolates the
   // pooled bands, null's the era-open cohorts gone to print lumps
   const medArr = arrMed() ? (A.demo && A.demo.arrMed) : null;
-  // the median view's headline is the national line: medians never pool,
-  // so a state area carries no figure of its own to print
-  if (incMed() && med == null) return { hed: "Income figures start at the 2001 election", dek: "" };
-  if (ageMed() && medAge == null) return { hed: "Median-age figures arrive with the census age bands", dek: "" };
-  if (arrMed() && medArr == null) return { hed: "The median year of arrival doesn't read on this print — its first arrival band is an open lump", dek: "" };
+  // medians never pool, so a state area lends the national figure; the state elections and 1998 have none on
+  // file, and their seats' own medians speak for themselves
+  const none = (incMed() && med == null) || (ageMed() && medAge == null);
   const scored = idx.filter((i) => demoShare(m.divs[i]) != null).sort((a, b) => demoShare(m.divs[b]) - demoShare(m.divs[a]));
-  const share = incMed()
-    ? `${st === "AUS" ? "the median weekly household income" : "the national median weekly household income"} is ${mny(med)}${incEpoch(m)}`
+  const part = st !== "AUS" || !!clsFilter(m), whose = !part ? "the" : `${ausW()}’s`, lent = part && (incMed() || ageMed());
+  const share = none ? "" : incMed()
+    ? `${whose} median weekly household income is ${mny(med)}${incEpoch(m)}`
     : ageMed()
-      ? `${st === "AUS" ? "the median age" : "the national median age"} is ${medAge}`
+      ? `${whose} median age is ${medAge}`
       : arrMed()
-        ? `${st === "AUS" ? "the median year of arrival in Australia" : `the median arrival year in ${stNameCap(m.year)}`} is ${Math.round(medArr)}`
-        : `${f1(demoAreaShare(A.demo))}% of ${censusWho(m, k).pop}${where} ${censusWho(m, k).pred}`;
+        ? `${part ? `the median arrival year${where}` : "the median year of arrival in Australia"} is ${Math.round(medArr)}`
+        : `${f1(demoAreaShare(A.demo))}% of ${popIn(censusWho(m, k).pop, where)} ${censusWho(m, k).pred}`;
   const note = demoCopy(m).seats;
-  if (scored.length < 10) return { hed: cap(share), dek: note };
+  if (scored.length < 10) {
+    if (!(lent || none) || !scored.length) return { hed: cap(share), dek: note };
+    // too few seats for a fifth, and no median of its own: its two ends
+    const [hi, lo] = [scored[0], scored[scored.length - 1]].map((i) => m.divs[i]), v = (d) => (incMed() ? `${mny(demoShare(d))} a week` : String(Math.round(demoShare(d)))), what = incMed() ? "The median household earns" : "The median age";
+    return { hed: v(hi) === v(lo) ? `${what}${incMed() ? "" : " is"} ${v(hi)} in ${scored.length === 1 ? ds(hi.n) : scored.length === 2 ? "both seats" : `all ${words(scored.length)} seats`}` : `${what}${incMed() ? "" : " runs"} from ${v(lo)} in ${ds(lo.n)} to ${v(hi)} in ${ds(hi.n)}`, dek: `${share ? `${share}. ` : ""}${note}` };
+  }
   const q = Math.round(scored.length / 5), high = scored.slice(0, q), low = scored.slice(-q);
   const fams = ["alp", "lnp", "ind", "grn", "onp", "oth"];
   const topOf = (xs) => fams.map((f) => [f, seatCount(m, xs, f)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
   const verbOf = (f) => (isNowM ? (f === "ind" || f === "grn" ? "hold" : "holds") : "won");
   const ht = topOf(high), lt = topOf(low);
-  const top = isCob() ? COB_TOP[S.cob] : isRel() ? REL_TOP[S.rel] : isTen() ? TEN_TOP[S.ten] : isAnc() ? ANC_TOP[S.anc] : isOcc() ? OCC_TOP[S.occ] : isInd() ? IND_TOP[S.ind] : isMar() ? MAR_TOP[S.mar] : isInc() ? INC_TOP[S.incMode] : isAge() ? AGE_TOP[S.ageMode] : isEdu() ? DM_TOP[S.eduMode] : isFam() ? DM_TOP[S.famMode] : isImm() ? DM_TOP[S.immMode] : DM_TOP[k];
-  const hed = `${cap(FAM_PL[ht[0][0]])} ${verbOf(ht[0][0])} ${ht[0][1]} of the ${q} ${top[0]}${where}`;
+  const top = isCob() ? COB_TOP[S.cob] : isRel() ? REL_TOP[S.rel] : isTen() ? TEN_TOP[S.ten] : isAnc() ? ANC_TOP[S.anc] : isOcc() ? OCC_TOP[S.occ] : isInd() ? IND_TOP[S.ind] : isMar() ? MAR_TOP[S.mar] : isInc() ? incTop(m, S.incMode) : isAge() ? AGE_TOP[S.ageMode] : isEdu() ? DM_TOP[S.eduMode] : isFam() ? DM_TOP[S.famMode] : isImm() ? DM_TOP[S.immMode] : DM_TOP[k];
+  const hed = `${cap(FAM_PL[ht[0][0]])} ${verbOf(ht[0][0])} ${ofFifth(ht[0][1], q)} ${dawnOn() ? top[0].replace(/^seats\b(.*)$/, (_, r) => `${dmSeatsIn(m, st, r)}`) : `${top[0]}${where}`}`;
   const rest = lt.slice(1).map(([f, n]) => `${FAM_PL[f]} ${n}`);
-  const dek = `Of the ${q} ${top[1]}, ${FAM_PL[lt[0][0]]} ${verbOf(lt[0][0])} ${lt[0][1]}${rest.length ? `, ${listAnd(rest)}` : ""}. Overall, ${share}. ${note}`;
+  const dek = `${dawnOn() ? fifthEnd(q, top[1], lt, verbOf) : `Of the ${q} ${top[1]}, ${FAM_PL[lt[0][0]]} ${verbOf(lt[0][0])} ${lt[0][1]}${rest.length ? `, ${listAnd(rest)}` : ""}.`} ${share ? `${lent ? "" : "Overall, "}${share}. ` : ""}${note}`;
   return { hed, dek };
 }
 
@@ -11581,7 +11767,7 @@ function vtBandsBlock(divs, area, geography, senate) {
   const notes = effect
     ? [`Percentage-point change in ${prim ? `the cumulative ${word}` : "Labor’s cumulative 2PP"} when each group is added, counting from bottom to top. The opening count has no preceding group.`, "Illustrative sequence, not actual election-night reporting: batches overlap, and postal and declaration votes arrive over several days. Mobile teams are included with on-the-day ordinary votes."]
     : [`Skews are percentage points in ${prim ? `${VT_POSS[senate ? vtSenParty : vtParty]} primary share` : "Labor’s two-party share"}. Mobile teams are included with on-the-day ordinary votes.`];
-  if (area) notes.push("Postal, absent and declaration votes have no place on the map, so balloons and the surface leave them out.");
+  if (area) notes.push("Postal, absent, and declaration votes have no place on the map, so balloons and the surface leave them out.");
   return `<div class="st-sec vt-chart"><h3>How votes were cast <small>${int(tot)}${senate ? " Senate" : ""} formal</small></h3>${parties}${modes}<p class="vt-skew-head">${esc(heading)}</p><div class="vt-bands" role="list" aria-label="${esc(`Formal vote shares and ${effect ? "effect on count" : prim ? `${word} skews` : "two-party skews"}, ${place}`)}">${rows}</div>${notes.map((n) => `<p class="st-note">${n}</p>`).join("")}</div>`;
 }
 function vtBlock(divs, area, geography, senate) {
@@ -11591,7 +11777,7 @@ function vtBlock(divs, area, geography, senate) {
   const notes = [vtFinding(rows)];
   if (!two) notes.push(M().year === 1993 ? "The 1993 count doesn’t split the final two by how votes were cast." : `The count splits these votes two-party only where the final two were Labor and ${coalW(0)}.`);
   else if (area && seats2 < divs.length) notes.push(`Labor’s share comes from the ${seats2} of ${divs.length} seats whose final two were Labor and ${coalW(0)}.`);
-  if (area) notes.push("Postal, absent and declaration votes have no place on the map, so balloons and the surface leave them out.");
+  if (area) notes.push("Postal, absent, and declaration votes have no place on the map, so balloons and the surface leave them out.");
   return `<div class="st-sec"><h3>How votes were cast <small>${int(tot)} formal</small></h3><div class="stack">${rows.map((r) => `<i style="width:${(100 * r.v) / tot}%;background:${r.c}" title="${r.l}"></i>`).join("")}</div><table class="tbl vt-tbl"><thead><tr><th>Vote</th><th>Share</th>${two ? "<th>Labor 2PP</th>" : ""}</tr></thead><tbody>${rows.map((r) => `<tr><td><i class="sw" style="background:${r.c}"></i>${r.l}</td><td>${f1((100 * r.v) / tot)}%</td>${two ? `<td>${f1(r.lab)}</td>` : ""}</tr>`).join("")}</tbody></table>${notes.filter(Boolean).map((n) => `<p class="st-note">${n}</p>`).join("")}</div>`;
 }
 
@@ -11726,7 +11912,7 @@ function seatHedDek(m, d) {
         }
         // every other by-election seat: the record speaks for itself
         const hed = `${ds(d.win.n)} won ${ds(d.n)} at the ${monthYear(d.by.date)} by-election`;
-        const dek = `${ds(d.win.n)} won the final count ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}).`;
+        const dek = `${ds(d.win.n)} won the final count ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}).`;
         return { hed, dek };
       }
       const hold = d.hold, switched = isNowY(m.year) && (hold.n !== d.win.n || hold.ab !== d.win.ab);
@@ -11734,18 +11920,24 @@ function seatHedDek(m, d) {
         const ch = m.changes.filter((c) => c.div === d.n).pop();
         const hed = hold.ab === "CSA" ? `${ds(hold.n)} now sits for Community Strong` : `${ds(hold.n)} now sits for ${esc(leaderName(hold))}`;
         const dek = hold.ab === "CSA"
-          ? `She won ${ds(d.n)} as an independent in 2025, ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}), and co-founded Community Strong Australia on ${longDate(ch.date)}.`
-          : `He won ${ds(d.n)} for the Nationals in 2025, ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}). He left the Nationals on 27 November 2025 and joined One Nation on ${longDate(ch.date)}.`;
+          ? `She won ${ds(d.n)} as an independent in 2025, ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}), and co-founded Community Strong Australia on ${longDate(ch.date)}.`
+          : `He won ${ds(d.n)} for the Nationals in 2025, ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}). He left the Nationals on 27 November 2025 and joined One Nation on ${longDate(ch.date)}.`;
         return { hed, dek };
       }
       let hed;
-      const ch = d.change;
-      if (ch.kind === "re") hed = close ? `${ds(d.win.n)} held ${ds(d.n)} by ${int(d.votesMargin)} votes` : `${ds(d.win.n)} held ${ds(d.n)}`;
+      const ch = dawnOn() ? dmChange(m, d) : d.change;
+      if (ch.kind === "re") {
+        // (last elected for another party: Frances Bedford held Florey, Labor's in 2014, as an independent)
+        const as = dawnOn() && FAM(ch.from) !== d.win.fam ? (d.win.fam === "ind" ? " as an independent" : ` for ${ds(wParty)}`) : "";
+        hed = `${ds(d.win.n)} held ${ds(d.n)}${as}${close ? ` by ${votesN(d.votesMargin)}` : ""}`;
+      }
       else if (ch.kind === "held") hed = `${ds(d.win.n)} retained ${ds(d.n)} for ${ds(wParty)}`;
+      else if (ch.kind === "gain" && dawnOn()) hed = `${ds(d.win.n)} won ${ds(d.n)} from ${dmWonFrom(d, ch.prev)}`;
       else if (ch.kind === "gain") hed = ch.prev && FAM(ch.prev[2]) === d.win.fam ? `${ds(d.win.n)} won ${ds(d.n)} from ${ds(ch.prev[3])}` : `${ds(d.win.n)} won ${ds(d.n)} from ${ds(theParty(ch.prev[2]))}`;
       else if (ch.kind === "new") hed = `${ds(d.win.n)} won the new seat of ${ds(d.n)}`;
+      else if (ch.kind === "renamed") hed = `${ds(d.win.n)} won ${ds(d.n)}, formerly ${ch.was}`;
       else hed = `${ds(d.win.n)} won ${ds(d.n)}`;
-      if (close && ch.kind !== "re") hed += ` by ${int(d.votesMargin)} votes`;
+      if (close && ch.kind !== "re") hed += ` by ${votesN(d.votesMargin)}`;
       // the Final count block beneath now carries everything the dek used to
       // narrate (margin, swing, classification); the headline stands alone
       return { hed, dek: "" };
@@ -11772,9 +11964,9 @@ function seatHedDek(m, d) {
         if (c == null) return { hed: `${SUBJ[P]} didn’t stand in ${ds(d.n)} both times`, dek: "" };
         return { hed: Math.abs(c) < 0.05 ? `${Poss(P)} primary vote in ${ds(d.n)} was unchanged` : `${Poss(P)} primary vote ${c >= 0 ? "rose" : "fell"} ${pts(c)} in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(v)}% of first preferences${d.by ? ` at the by-election, against the seat’s ${frameBaseY(m.year)} count` : ""}.` };
       }
-      if (!v) return { hed: `${name === "Independents" ? "No independent" : name} didn’t stand in ${ds(d.n)}`.replace("No independent didn’t", "No independent stood"), dek: "" };
+      if (!v) return { hed: `${name === "Independents" ? "No independent" : dawnOn() ? SUBJ[P] : name} didn’t stand in ${ds(d.n)}`.replace("No independent didn’t", "No independent stood"), dek: "" };
       const aus = m.areas.AUS.fp[P];
-      return { hed: `${name} won ${f1(v)}% of first preferences in ${ds(d.n)}`, dek: `Across ${ausW()} ${name === "Independents" ? "independents" : name} won ${f1(aus)}%.` };
+      return { hed: `${SUBJ[P]} won ${f1(v)}% of first preferences in ${ds(d.n)}`, dek: `Across ${ausW()} ${subj(P)} won ${f1(aus)}%.` };
     }
     case "senate": {
       const P = S.party, name = legW(P), pr = senPron(P);
@@ -11783,7 +11975,7 @@ function seatHedDek(m, d) {
       const s = svOf(m), sv = s && svShare(s.divs[d.n], P);
       if (sv == null) return { hed: `The Senate’s votes are loading`, dek: "" };
       const h = d.fp[P], cands = d.c.filter((c) => c.b === P).length, aus = senArea(m, m.areas.AUS.idx, P);
-      if (!cands) return { hed: P === "ind" ? `No independent stood for the House in ${ds(d.n)}` : P === "oth" ? `No other candidate stood for the House in ${ds(d.n)}` : `${name} didn’t stand for the House in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote here${aus ? `, against ${f1(aus.sen)}% across Australia` : ""}.` };
+      if (!cands) return { hed: P === "ind" ? `No independent stood for the House in ${ds(d.n)}` : P === "oth" ? `No other candidate stood for the House in ${ds(d.n)}` : `${dawnOn() ? SUBJ[P] : name} didn’t stand for the House in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote here${aus ? `, against ${f1(aus.sen)}% across Australia` : ""}.` };
       if (senGap()) return { hed: `${SUBJ[P]} ${senGapWords(sv - h)} in ${ds(d.n)}`, dek: `${f1(sv)}% of Senate first preferences against ${f1(h)}% for ${pr.its} House ${cands > 1 ? "candidates" : "candidate"}.${aus ? ` Across Australia the gap was ${sgn(aus.gap)} points.` : ""}` };
       return { hed: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote in ${ds(d.n)}`, dek: `${pr.Its} House ${cands > 1 ? "candidates" : "candidate"} won ${f1(h)}%${aus ? `; across Australia ${pr.its} Senate vote was ${f1(aus.sen)}%` : ""}.` };
     }
@@ -11807,17 +11999,17 @@ function seatHedDek(m, d) {
       const v = d.flowAlp[F];
       if (v == null) {
         const stood = d.c.some((c) => c.b === F);
-        const who = F === "ind" ? "No independent" : F === "oth" ? "No other candidate" : famLeg(F);
+        const who = F === "ind" ? "No independent" : F === "oth" ? "No other candidate" : dawnOn() ? SUBJ[F] : famLeg(F);
         return { hed: stood ? `${cap(nm)} preferences weren’t distributed in ${ds(d.n)}` : F === "ind" || F === "oth" ? `${who} stood in ${ds(d.n)}` : `${who} didn’t stand in ${ds(d.n)}`, dek: stood ? "Its candidate finished in the final two, so its votes were never passed on." : "" };
       }
       if (m.res.flBasis === "modelled") {
         const e = flowErrOf(m, F);
-        return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} modelled to go to Labor`, dek: `The rest, ${f0(100 - v)}%, to ${rival} — an estimate: South Australia publishes no per-candidate split.${e ? ` ${cap(flowErrWords(e))}.` : ""}` };
+        return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} modelled to go to Labor`, dek: `The rest, ${rest0(v)}%, to ${rival} — an estimate: ${isQld() ? "Queensland" : "South Australia"} publishes no per-candidate split.${e ? ` ${cap(flowErrWords(e))}.` : ""}` };
       }
       let ex = 0, xt = 0;
       if (m.res.flOpv) for (const f of d.flows) if (f.cand.b === F && f.exh != null) { ex += f.exh; xt += f.ta + f.tb + f.exh; }
-      const opc = xt ? ` Another ${f0((100 * ex) / xt)}% of ${nm} ballots exhausted before the final two — New South Wales votes optional-preferential.` : "";
-      return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} went to Labor`, dek: `The rest, ${f0(100 - v)}%, went to ${rival}.${opc}` };
+      const opc = xt ? ` Under New South Wales’s optional preferences another ${f0((100 * ex) / xt)}% of ${nm} ballots exhausted before the final two.` : "";
+      return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} went to Labor`, dek: `The rest, ${rest0(v)}%, went to ${rival}.${opc}` };
     }
     case "informal": {
       if (infModeOf(m) === "exhaust") {
@@ -11837,21 +12029,22 @@ function seatHedDek(m, d) {
         const aus = m.areas.AUS.demo;
         // the median view prices the seat's figure in dollars against
         // the national household line, never a share of anything
-        if (incMed()) return { hed: `The median household in ${ds(d.n)} earns ${mny(demoShare(d))} a week`, dek: `That’s ${rankWords(r, xs.length, "the highest median", "the lowest median")} of the ${xs.length} seats${m.incomeCuts && m.incomeCuts.medWeekly != null ? `; across ${isState() ? stNameCap(m.year) : "Australia"}, households earn ${mny(m.incomeCuts.medWeekly)} a week${incEpoch(m)}` : ""}. ${demoCopy(m).seats}` };
+        if (incMed()) return { hed: `The median household in ${ds(d.n)} earns ${mny(demoShare(d))} a week`, dek: `That’s ${rankWords(r, xs.length, "highest median", "lowest median")} of the ${xs.length} seats${m.incomeCuts && m.incomeCuts.medWeekly != null ? `; ${ausW()}’s median is ${mny(m.incomeCuts.medWeekly)} a week${incEpoch(m)}` : ""}. ${demoCopy(m).seats}` };
         // the median-age view tells it in years on the same doctrine
-        if (ageMed()) return { hed: `The median age in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "the oldest median", "the youngest median")} of the ${xs.length} seats${m.ageCuts && m.ageCuts.medAge != null ? `; ${isState() ? `${stNameCap(m.year)}’s` : "Australia’s"} median age is ${m.ageCuts.medAge}` : ""}. ${demoCopy(m).seats}` };
+        if (ageMed()) return { hed: `The median age in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "oldest median", "youngest median")} of the ${xs.length} seats${m.ageCuts && m.ageCuts.medAge != null ? `; ${ausW()}’s median age is ${m.ageCuts.medAge}` : ""}. ${demoCopy(m).seats}` };
         // the median arrival year, the lens's own year idiom alongside
         if (arrMed()) {
-          if (demoShare(d) == null) return { hed: `${ds(d.n)} rides the print's open arrival bump — the median arrival year doesn't read here`, dek: "" };
+          if (demoShare(d) == null) return { hed: `${ds(d.n)} has no median year of arrival`, dek: "The census groups its earliest arrivals together, and more than half of those here are among them." };
           const aus2 = m.areas.AUS.demo && m.areas.AUS.demo.arrMed;
-          return { hed: `The median year of arrival in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "the newest median", "the oldest median")} of the ${xs.length} seats; ${isState() ? `${stNameCap(m.year)}’s` : "Australia’s"} median arrival year is ${aus2 == null ? "off this print" : Math.round(aus2)}. ${demoCopy(m).seats}` };
+          return { hed: `The median year of arrival in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "newest median", "oldest median")} of the ${xs.length} seats${aus2 == null ? "" : `; ${ausW()}’s median arrival year is ${Math.round(aus2)}`}. ${demoCopy(m).seats}` };
         }
-        return { hed: `${f0(100 * demoShare(d))}% of ${ds(d.n)}’s ${censusWho(m, k).pop} ${censusWho(m, k).pred}`, dek: `That’s ${rankWords(r, xs.length)} share of the ${xs.length} seats; across ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Australia"}, ${f1(demoAreaShare(aus))}%. ${demoCopy(m).seats}` };
+        return { hed: `${f0(100 * demoShare(d))}% of ${ds(d.n)}’s ${censusWho(m, k).pop} ${censusWho(m, k).pred}`, dek: `That’s ${rankWords(r, xs.length)} share of the ${xs.length} seats; across ${ausW()}, ${f1(demoAreaShare(aus))}%. ${demoCopy(m).seats}` };
       }
       const c = d.seifa[S.index];
       if (!c || !c.dec) return { hed: `${ds(d.n)} has no ${IX_ABBR[S.index]} score`, dek: "" };
-      const where = c.dec === 10 ? "among the most advantaged tenth of seats" : c.dec === 1 ? "among the least advantaged tenth of seats" : c.dec <= 5 ? `in the ${ordw(c.dec)} tenth of seats, counted from the least advantaged` : `in the ${ordw(11 - c.dec)} tenth of seats, counted from the most advantaged`;
-      return { hed: `${ds(d.n)} is ${where}`, dek: `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]}), ${m.year === "now" || m.year >= 2022 ? "from the 2021 census" : "interpolated between censuses to election day"}.` };
+      const [top, foot] = dawnOn() ? dmIxEnds() : ["most advantaged", "least advantaged"];
+      const where = c.dec === 10 ? `among the ${top} tenth of seats` : c.dec === 1 ? `among the ${foot} tenth of seats` : c.dec <= 5 ? `in the ${ordw(c.dec)} tenth of seats, counted from the ${foot}` : `in the ${ordw(11 - c.dec)} tenth of seats, counted from the ${top}`;
+      return { hed: `${ds(d.n)} is ${where}`, dek: `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]}), ${seifaWhen(m)}.` };
     }
   }
   return { hed: "", dek: "" };
@@ -11908,7 +12101,7 @@ function storyDiv(m, i) {
   const demoFacts = d.demo ? `<dt>Language</dt><dd>${f0(100 * d.demo.lang)}% of residents speak a language other than English at home</dd><dt>Origin</dt><dd>${origV != null ? `${f0(100 * origV)}% ${COB_VERB[S.cob]}` : `${f0(100 * d.demo.fborn)}% ${DM_VERB.fborn}`}</dd><dt>Education</dt><dd>${f0(100 * d.demo.uni)}% ${DM_VERB.uni}</dd><dt>Work</dt><dd>${f0(100 * d.demo.blue)}% ${DM_VERB.blue}${d.demo.pt != null ? `, ${f0(100 * d.demo.pt)}% ${DM_VERB.pt}` : ""}</dd><dt>Age</dt><dd>${f0(100 * d.demo.a65)}% are 65 or older, ${f0(100 * d.demo.a2034)}% are 20 to 34</dd>${incRow ? `<dt>Income</dt><dd>${incRow}</dd>` : ""}${d.demo.noncit != null ? `<dt>Citizenship</dt><dd>${f0(100 * d.demo.noncit)}% ${DM_VERB.noncit}</dd>` : ""}${d.demo.bigfam != null ? `<dt>Children</dt><dd>${f0(100 * d.demo.bigfam)}% ${DM_VERB.bigfam}</dd>` : ""}${d.demo.hl != null ? `<dt>Home</dt><dd>${f0(100 * d.demo.hl)}% ${DM_VERB.hl}</dd>` : ""}` : "";
   const hasDeciles = IX.some((ix) => d.seifa[ix] && d.seifa[ix].dec);
   const deciles = hasDeciles ? decileRows((ix) => d.seifa[ix] && d.seifa[ix].dec) : "";
-  const seatNote = `${demoCopy(m).note}${deciles ? ` 1 is the most disadvantaged tenth of the ${m.divs.length} seats, 10 the most advantaged.` : ""}`;
+  const seatNote = `${factsNote(m)}${deciles ? ` 1 is the most disadvantaged tenth of the ${m.divs.length} seats, 10 the most advantaged.` : ""}`;
   /* the head names the profile — a seat profile federally, the state's own
      view on its frame (user call 2026-11-09) */
   const censusHead = STATE_YEARS.has(m.year) ? `${STATE_TITLE[stOfYear(m.year)]} view from census data` : "Seat profile from census data";
@@ -11921,7 +12114,7 @@ function storyDiv(m, i) {
   if (lensNumeric()) {
     const vals = js.map((j) => ({ j, v: boothValue(m, j) })).filter((x) => x.v != null && b.votes[x.j] >= 100).sort((p, q) => q.v - p.v);
     const fmt = (v) => (S.lens === "seifa" ? `${v}` : (S.lens === "tpp" && S.tppMode === "swing") || (S.lens === "fp" && S.fpMode === "change") || (S.lens === "senate" && senGap()) ? sgn(v) : f1(v));
-    const li = (arr) => `<div class="links">${arr.map(({ j, v }) => `<button type="button" data-go="booth:${j}"><i style="background:${colCss(m.boothCol[j])}"></i><span class="nm">${ds(b.name[j])}<small>${int(b.votes[j])} votes</small></span><b>${fmt(v)}</b></button>`).join("")}</div>`;
+    const li = (arr) => `<div class="links">${arr.map(({ j, v }) => `<button type="button" data-go="booth:${j}"><i style="background:${colCss(m.boothCol[j])}"></i><span class="nm">${ds(b.name[j])}<small>${votesN(b.votes[j])}</small></span><b>${fmt(v)}</b></button>`).join("")}</div>`;
     if (vals.length >= 6) bl = `<p class="st-note">Highest</p>${li(vals.slice(0, 3))}<p class="st-note">Lowest</p>${li(vals.slice(-3).reverse())}${distBlock(m, "booths", js, { compact: true })}`;
   } else if (S.lens === "winner") {
     const led = {}; for (const j of js) if (b.lead[j]) led[b.lead[j].n] = (led[b.lead[j].n] || 0) + 1;
@@ -11946,13 +12139,10 @@ function byChange(c, d, prevDiv) {
 }
 
 /* ----- a polling place ----- */
-function storyBooth(m, j) {
-  pplThen(m); // the neighbourhood's census lanes, if the frame hasn't fetched them (it redraws this on arrival)
-  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw;
-  const where = [b.prem[j], [b.sub[j], b.pc[j]].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-  const tc = raw.tcp[j];
+// its finding, by lens (its name alone where it has none)
+function boothHedDek(m, j) {
+  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw, tc = raw.tcp[j], lead = b.lead[j];
   let hed = ds(b.name[j]), dek = "";
-  const lead = b.lead[j];
   if (lead && tc) {
     const ta = tc[0], tb = tc[1], tot = ta + tb, lp = (100 * Math.max(ta, tb)) / tot;
     const left = ta >= tb ? D.A : D.B, right = ta >= tb ? D.B : D.A;
@@ -11961,17 +12151,17 @@ function storyBooth(m, j) {
       case "tpp":
         if (axisNow(m) !== "AC" && S.tppMode !== "swing") {
           const v = axisBooth(m, j), [A, B] = axisCap();
-          if (v != null) { const a = v >= 50; hed = `${a ? A : B} would lead ${a ? B.replace(/^The /, "the ") : A.replace(/^The /, "the ")} ${f1(Math.max(v, 100 - v))} to ${f1(Math.min(v, 100 - v))} here`; dek = `An estimate: it takes this place’s first preferences and ${axisHow(m, axisNow(m), [b.d[j]])}.`; break; }
+          if (v != null) { const a = v >= 50; hed = `${a ? A : B} would lead ${a ? B.replace(/^The /, "the ") : A.replace(/^The /, "the ")} ${f1(Math.max(v, 100 - v))} to ${rest1(Math.max(v, 100 - v))} here`; dek = `An estimate: it takes this place’s first preferences and ${axisHow(m, axisNow(m), [b.d[j]])}.`; break; }
         }
         if (!Number.isNaN(b.tpp[j])) {
-          if (S.tppMode === "swing") { const s = nn(b.tppSw[j]); hed = s == null ? `This place has no swing on record` : `${pts(s)} swing to ${s >= 0 ? "Labor" : "the Coalition"} here`; dek = s == null ? "It wasn’t used at the previous election." : ""; }
-          else { const t2 = b.tpp[j]; hed = `${t2 >= 50 ? "Labor" : "The Coalition"} won ${f1(Math.max(t2, 100 - t2))}% of the two-party vote here`; }
+          if (S.tppMode === "swing") { const s = nn(b.tppSw[j]); hed = s == null ? `This place has no swing on record` : `${pts(s)} swing to ${s >= 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"} here`; dek = s == null ? "It wasn’t used at the previous election." : ""; }
+          else { const t2 = b.tpp[j]; hed = `${t2 >= 50 ? "Labor" : dawnOn() ? coalW(1) : "The Coalition"} won ${f1(Math.max(t2, 100 - t2))}% of the two-party vote here`; }
           break;
         }
       // falls through when there's no two-party count
       default:
-        hed = `${ds(ln)} won this place ${f0(lp)}–${f0(100 - lp)}`;
-        dek = `${Number.isFinite(b.votes[j]) ? `${int(b.votes[j])} votes were cast here, ${f1(b.infPct[j])}% informal.` : `${int(b.formal[j])} formal votes were recorded here; the informal count is unavailable.`} Across ${ds(D.n)}, ${ds(surname(D.win.n))} won ${f1(D.winPct)}–${f1(100 - D.winPct)}.`;
+        hed = `${ds(ln)} won this place ${f0(lp)}–${rest0(lp)}`;
+        dek = `${Number.isFinite(b.votes[j]) ? `${votesN(b.votes[j])} ${b.votes[j] === 1 ? "was" : "were"} cast here, ${f1(b.infPct[j])}% informal.` : `${int(b.formal[j])} formal votes were recorded here; the informal count is unavailable.`} Across ${ds(D.n)}, ${ds(surname(D.win.n))} won ${f1(D.winPct)}–${rest1(D.winPct)}.`;
         void rn;
     }
     if (S.lens === "fp") { const v = b.fp[S.party][j]; hed = `${famLeg(S.party)} won ${f1(v)}% of first preferences here`; dek = `In ${ds(D.n)} as a whole, ${f1(D.fp[S.party])}%.`; }
@@ -11987,7 +12177,7 @@ function storyBooth(m, j) {
       else { const c = spCells(spOf(m).booths[b.id[j]]); hed = `${f1(v)}% of ${spWho()} Senate voters here ranked ${spA()} ahead of ${spB()}`; dek = `${int(c.x + c.y)} of their ballots here numbered either party.${dv != null ? ` In ${ds(D.n)} as a whole, ${f1(dv)}%.` : ""}`; }
     }
     if (S.lens === "informal") {
-      if (infModeOf(m) === "exhaust") { hed = `${f1(D.exhPct)}% of ${ds(D.n)}’s ballots exhausted before the final two`; dek = "New South Wales re-counts ballots by district, not by polling place — the rate shown is the district’s."; }
+      if (infModeOf(m) === "exhaust") { hed = `${f1(D.exhPct)}% of ${ds(D.n)}’s ballots exhausted before the final two`; dek = "New South Wales counts preferences for a seat as a whole, not by polling place."; }
       else { hed = Number.isFinite(b.infPct[j]) ? `${f1(b.infPct[j])}% of ballots here were informal` : "This place has no informal count on record"; dek = `In ${ds(D.n)} as a whole, ${f1(D.infPct)}%.`; }
     }
     if (S.lens === "seifa" && isDemo()) {
@@ -12003,7 +12193,7 @@ function storyBooth(m, j) {
         const v = raw.ageMed ? raw.ageMed[j] : null;
         hed = v == null ? (m.year !== "now" && m.year < DEMO_FROM ? DEMO_EARLY.hed : "This place has no census figure")
           : `The median age near here is ${Math.round(v)}`;
-        dek = v == null ? "" : `In ${ds(D.n)} as a whole, it's ${dv != null ? Math.round(dv) : "–"}. ${demoBoothCopy(m).note}`;
+        dek = v == null ? "" : `In ${ds(D.n)} as a whole, it’s ${dv != null ? Math.round(dv) : "–"}. ${demoBoothCopy(m).note}`;
       } else if (arrMed() || S.immMode === "arr10" || S.immMode === "engpoor") {
         // division-level reads today — no booth lanes for the arrival
         // and proficiency arcs (2026-11-12); the seat's card says so
@@ -12021,10 +12211,18 @@ function storyBooth(m, j) {
   // the flow hed needs no per-booth count: the NSWEC carries no booth 2CP,
   // so nsw23 booths have no lead/tcp and the copy would never render here
   if (S.lens === "flow") {
-    if (m.res.flBasis === "modelled") { hed = flowSeat(D) ? `Preference flows aren’t modelled by polling place` : `No preference split is modelled in ${ds(D.n)}`; dek = flowSeat(D) ? `${ds(D.n)}’s modelled split is a district figure — read it on the district’s card.` : `Its count didn’t finish Labor against ${vsW()}.`; }
-    else if (m.res.flOpv) { hed = flowSeat(D) ? `Preference flows aren’t counted by polling place` : `No preference split was counted in ${ds(D.n)}`; dek = flowSeat(D) ? `${ds(D.n)}’s split is a district figure — read it on the district’s card. New South Wales re-counts ballots by district, not by polling place.` : `Its count didn’t finish Labor against ${vsW()}.`; }
+    if (m.res.flBasis === "modelled") { hed = flowSeat(D) ? `Preference flows aren’t modelled by polling place` : `No preference split is modelled in ${ds(D.n)}`; dek = flowSeat(D) ? `They’re modelled for ${ds(D.n)} as a whole.` : `Its count didn’t finish Labor against ${vsW()}.`; }
+    else if (m.res.flOpv) { hed = flowSeat(D) ? `Preference flows aren’t counted by polling place` : `No preference split was counted in ${ds(D.n)}`; dek = flowSeat(D) ? `New South Wales counts them for ${ds(D.n)} as a whole.` : `Its count didn’t finish Labor against ${vsW()}.`; }
     else { const v = flowSeat(D) ? nn(b.flowAlp[S.from][j]) : null; hed = v == null ? `No ${S.from === "ind" ? "independent’s" : famLeg(S.from) + "’"} preferences were split here between Labor and ${vsW()}` : `${f0(v)}% of ${S.from === "ind" ? "independents’" : S.from === "oth" ? "other candidates’" : famLeg(S.from) + "’"} preferences here went to Labor`; }
   }
+  return { hed, dek };
+}
+function storyBooth(m, j) {
+  pplThen(m); // the neighbourhood's census lanes, if the frame hasn't fetched them (it redraws this on arrival)
+  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw;
+  const where = [b.prem[j], [b.sub[j], b.pc[j]].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const tc = raw.tcp[j];
+  const lead = b.lead[j], { hed, dek } = boothHedDek(m, j);
   // the place's figures lead its card, as a seat's do; its notes follow the finding
   let figs = "", after = "";
   /* the place's two-party swing rides its count block in the seats' figure
@@ -12075,13 +12273,14 @@ function storyBooth(m, j) {
 
 function foot(m) {
   const src = m.year === "now" ? "AEC results for the 2025 election (event 31496) and the 2026 Farrer by-election (event 31633); members’ changes of party from the parties and the APH"
-    : m.year === "nswnow" ? "NSWEC results for the 2023 state election, the 19 October 2024 Epping, Hornsby and Pittwater by-elections and the 13 September 2025 Kiama by-election; members’ moves from the Speaker’s writ notices"
+    : m.year === "nswnow" ? "NSWEC results for the 2023 state election, the 19 October 2024 Epping, Hornsby, and Pittwater by-elections and the 13 September 2025 Kiama by-election; members’ moves from the Speaker’s writ notices"
     : m.year === "qldnow" ? "ECQ results for the 2024 state general election, the 2025 Hinchinbrook and 2026 Stafford state by-elections; leaders and members’ moves from Queensland Labor and the Parliament"
     : QLD_YEARS.has(m.year) ? `ECQ results for the ${yearLabel(m.year)} state election` : SA_YEARS.has(m.year) ? `ECSA results for the ${yearLabel(m.year)} state election` : NSW_YEARS.has(m.year) ? `NSWEC results for the ${yearLabel(m.year)} state election` : VIC_YEARS.has(m.year) ? `VEC results for the ${yearLabel(m.year)} state election` : WA_YEARS.has(m.year) ? `WAEC results for the ${yearLabel(m.year)} state election` : NT_YEARS.has(m.year) ? `NTEC results for the ${yearLabel(m.year)} territory election` : TAS_YEARS.has(m.year) ? `TEC results for the ${yearLabel(m.year)} state election` : ACT_YEARS.has(m.year) ? `Elections ACT results for the ${yearLabel(m.year)} territory election` : `AEC results for the ${m.year} election (event ${m.res.event})`;
   return `<p class="st-foot">${src}. ${QLD_YEARS.has(m.year) ? "ECQ boundaries; ABS census" : SA_YEARS.has(m.year) ? "ECSA boundaries; ABS census" : NSW_YEARS.has(m.year) ? "NSWEC boundaries; ABS census" : VIC_YEARS.has(m.year) ? "VEC boundaries; ABS census" : WA_YEARS.has(m.year) ? "WAEC boundaries; ABS census" : NT_YEARS.has(m.year) ? "NTEC boundaries; ABS census" : TAS_YEARS.has(m.year) ? "the era’s federal divisions set by state law; ABS census" : ACT_YEARS.has(m.year) ? "the era’s state electoral divisions (ABS SED); ABS census" : "AEC boundaries and seat types; ABS census and SEIFA"}.</p>`;
 }
 let storyKey = "";
 function renderStory(force) {
+  if (dawnOn()) return dmStory(force); // (the Dawn page's figures: app-9b-dawn-card.js)
   const m = M(); if (!m) return;
   const s = S.sel;
   if (S.view === "chamber" && S.house === "senate") {
@@ -12171,7 +12370,7 @@ function seatCols(m) {
   const cols = [
     { key: "name", label: "Seat", get: (d) => d.n, txt: true, w: "minmax(140px,1.25fr)", html: (d) => `<span class="c1">${ds(d.n)}</span><span class="c2">${STATE_SHORT[d.st]}${d.cls ? " · " + esc(CLS_SHORT[d.cls]) : ""}</span>` },
     { key: "win", label: now ? "Held by" : "Won by", get: (d) => holdFam(d.hold) + d.hold.n, txt: true, w: "minmax(150px,1.35fr)", cat: true, html: (d) => `<span class="c1"><span class="sw" style="${swc(holdFam(d.hold))}"></span>${ds(d.hold.n)}</span><span class="c2">${ds(leaderName(d.hold))}${now && (d.hold.n !== d.win.n || d.hold.ab !== d.win.ab) ? (d.by ? " · by-election" : " · changed party") : ""}</span>` },
-    { key: "final", label: "Final count", short: "Winning share", get: (d) => d.winPct, num: true, w: "112px", dist: true, fmt: f1, html: (d) => `${fig2(d.winPct, d.win.fam, 100 - d.winPct, d.run.fam)}<span class="c2">${ds(surname(d.win.n))} v ${ds(surname(d.run.n))}</span>` },
+    { key: "final", label: "Final count", short: "Winning share", get: (d) => d.winPct, num: true, w: "112px", dist: true, fmt: f1, html: (d) => `${fig2(d.winPct, d.win.fam, 100 - d.winPct, d.run.fam)}<span class="c2">${dawnOn() ? "" : ds(surname(d.win.n)) + " "}v ${ds(surname(d.run.n))}</span>` },
     { key: "tpp", label: "Labor 2PP", get: (d) => nn(d.tpp), num: true, w: "86px", dist: true, fmt: f1, color: (v) => RAMP.div[dIdx((50 - v) / 20)], ref: (a) => a.tpp, html: (d) => d.tpp == null ? `<span class="c2">–</span>` : `<span class="fig ${d.tpp >= 50 ? "t-alp" : "t-lnp"}">${f1(d.tpp)}</span>` },
     { key: "swing", label: "Swing", short: "Swing to Labor", get: (d) => nn(d.tppSw), num: true, w: "78px", dist: true, fmt: sgn, color: (v) => RAMP.div[dIdx(-v / 10)], ref: (a) => a.tppSw, zero: true, html: (d) => d.tppSw == null ? `<span class="c2">–</span>` : `<span class="fig ${d.tppSw >= 0 ? "t-alp" : "t-lnp"}">${sgn(d.tppSw)}</span>` },
   ];
@@ -12206,7 +12405,7 @@ function compactCols(m, unit, cols) {
   const b = m.booth;
   const first = unit === "seats"
     ? { ...cols[0], w: "minmax(0,1fr)", html: (d) => `<span class="c1"><span class="sw" style="${swc(holdFam(d.hold))}"></span>${ds(d.n)}</span><span class="c2">${STATE_SHORT[d.st]} · ${ds(d.hold.n)}, ${esc(partyShort(d.hold.ab, d.hold.pn))}</span>` }
-    : { ...cols[0], w: "minmax(0,1fr)", html: (j) => `<span class="c1">${ds(b.name[j])}</span><span class="c2">${ds(m.divs[b.d[j]].n)} · ${int(b.votes[j])} votes</span>` };
+    : { ...cols[0], w: "minmax(0,1fr)", html: (j) => `<span class="c1">${ds(b.name[j])}</span><span class="c2">${ds(m.divs[b.d[j]].n)} · ${votesN(b.votes[j])}</span>` };
   // (the figure's column holds a whole "72.1 – 27.9" and its full head, in either look's face)
   return [first, { ...lensCol, w: "122px" }];
 }
@@ -12263,11 +12462,12 @@ let distSeq = 0;
 const distReg = new Map(); // id -> { m, unit, key, rows, d, opts }
 function distSVG(D, W, H, opts) {
   const { c, B, counts } = D;
-  const padL = 2, padR = 2, padT = opts.compact ? 6 : 14, padB = opts.compact ? 18 : 22;
+  const padL = 2, padR = 2, padT = opts.compact ? (dawnOn() ? 20 : 6) : 14, padB = opts.compact ? 18 : 22;
   const bw = (W - padL - padR) / B.n, gap = bw > 6 ? 2 : bw > 3 ? 1 : 0;
   // the tenths chart is ordinal (equal-width bars), so a value's x interpolates inside the bin that holds it
   const x = B.qt
     ? (v) => { if (v <= B.cuts[0]) return padL; for (let k = 0; k < B.n; k++) { if (v < B.cuts[k + 1] || k === B.n - 1) { const w2 = B.cuts[k + 1] - B.cuts[k]; return padL + (k + (w2 > 1e-9 ? clamp((v - B.cuts[k]) / w2, 0, 1) : 0.5)) * bw; } } return W - padR; }
+    : opts.flip ? (v) => W - padR - ((v - B.lo) / (B.hi - B.lo)) * (W - padL - padR) // (Labor's end on the left)
     : (v) => padL + ((v - B.lo) / (B.hi - B.lo)) * (W - padL - padR);
   const max = Math.max(...counts, 1);
   const y = (n) => H - padB - (n / max) * (H - padT - padB);
@@ -12279,7 +12479,7 @@ function distSVG(D, W, H, opts) {
     const v0 = B.qt ? B.cuts[k] : B.lo + k * B.w, mid = B.qt ? (v0 + B.cuts[k + 1]) / 2 : v0 + B.w / 2;
     const col = c.color ? c.color(mid) : null;
     const on = !r || (mid >= r.lo && mid <= r.hi);
-    const bx = (x(v0) + gap / 2).toFixed(1), bwd = Math.max(1, bw - gap).toFixed(1);
+    const bx = (x(opts.flip && !B.qt ? v0 + B.w : v0) + gap / 2).toFixed(1), bwd = Math.max(1, bw - gap).toFixed(1);
     if (stack) {
       // a tenth of the seats each, so the bar's height is fixed: who holds them is the reading
       let acc = H - padB;
@@ -12305,7 +12505,7 @@ function distSVG(D, W, H, opts) {
   if (ref != null && ref >= B.lo && ref <= B.hi) {
     const rx = x(ref);
     s += `<line x1="${rx}" x2="${rx}" y1="${padT - (opts.compact ? 4 : 8)}" y2="${H - padB}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-    if (!opts.compact) s += `<text x="${rx + (rx > W - 120 ? -5 : 5)}" y="${padT - 2}" text-anchor="${rx > W - 120 ? "end" : "start"}" font-size="11.5" font-weight="600" fill="var(--ink-2)">${refWord} ${fmt(ref)}</text>`;
+    if (!opts.compact || dawnOn()) s += `<text x="${rx + (rx > W - 120 ? -5 : 5)}" y="${opts.compact ? 11 : padT - 2}" text-anchor="${rx > W - 120 ? "end" : "start"}" font-size="11.5" font-weight="600" fill="var(--ink-2)">${refWord} ${fmt(ref)}</text>`;
   }
   // the chosen seat or place
   const selId = D.unit === "seats" ? selDiv() : S.sel.level === "booth" ? S.sel.booth : null;
@@ -12343,16 +12543,16 @@ function hydrateDists() {
     const D = distData(r.m, r.unit, r.rows, r.key, r.opts.compact ? (r.unit === "seats" ? 18 : 24) : null);
     r.D = D;
     if (!D || D.empty) { el.innerHTML = `<p class="st-note">Not enough values to chart.</p>`; continue; }
-    const W = Math.max(200, el.clientWidth || 300), H = r.opts.compact ? 74 : 150;
+    const W = Math.max(200, el.clientWidth || 300), H = r.opts.compact ? (dawnOn() ? 92 : 74) : 150;
     const n = D.vals.length, unitWord = r.unit === "seats" ? plural(n, "seat") : plural(n, "polling place");
     const stacked = r.unit === "seats" && (D.c.decile || D.B.qt);
-    el.innerHTML = distSVG(D, W, H, r.opts) + (r.opts.compact ? `<p class="st-note">${stacked ? `Each bar is a tenth of the ${n} seats, from the ${D.c.decile ? "least advantaged" : "lowest"} on the left, split by who ${isNowY(M().year) ? "holds" : "won"} them` : `${n.toLocaleString("en-AU")} ${unitWord}. Each bar counts the ${r.unit === "seats" ? "seats" : "places"} in its range`}; choose one to pick them out${S.view === "list" ? "" : " on the " + (S.view === "chamber" ? "chamber" : "map")}.</p>` : "");
+    el.innerHTML = distSVG(D, W, H, r.opts) + (r.opts.compact ? `<p class="st-note">${stacked ? `Each bar is a tenth of the ${n} seats, from the ${D.c.decile ? (dawnOn() && dmIxEnds()[1]) || "least advantaged" : "lowest"} on the left, split by who ${isNowY(M().year) ? "holds" : "won"} them` : dawnOn() ? "" : `${n.toLocaleString("en-AU")} ${unitWord}. Each bar counts the ${r.unit === "seats" ? "seats" : "places"} in its range`}${dawnOn() && !stacked ? `Choose a bar to pick out its ${r.unit === "seats" ? "seats" : "places"}` : "; choose one to pick them out"}${S.view === "list" ? "" : " on the " + (S.view === "chamber" ? "chamber" : "map")}.</p>` : "");
   }
 }
 // hover, click and drag on any distribution chart
 (() => {
   let drag = null;
-  const binAt = (el, r, clientX) => { const svg = el.querySelector("svg"); const bb = svg.getBoundingClientRect(); const D = r.D; if (!D || !D.B) return null; const fx = (clientX - bb.left) / bb.width; return clamp(Math.floor(fx * D.B.n), 0, D.B.n - 1); };
+  const binAt = (el, r, clientX) => { const svg = el.querySelector("svg"); const bb = svg.getBoundingClientRect(); const D = r.D; if (!D || !D.B) return null; const f0x = (clientX - bb.left) / bb.width, fx = r.opts.flip && !D.B.qt ? 1 - f0x : f0x; return clamp(Math.floor(fx * D.B.n), 0, D.B.n - 1); };
   document.addEventListener("pointermove", (e) => {
     const el = e.target.closest && e.target.closest("[data-dist-id]");
     if (!el) { if (distTipOn) { hideTip(); distTipOn = false; } return; }
@@ -12509,15 +12709,19 @@ function lensHead() {
     default: return lensShort();
   }
 }
+// (on the Dawn page a state's map names the parties that contest it: "Labor 52.1 · LNP 47.9")
+const tipFam = (f) => (dawnOn() && f === "lnp" ? famLeg("lnp") : FAM_NAME[f]);
 function valueText(v, kind, ctx) {
   if (v == null) {
     switch (S.lens) {
       case "senate": return ctx ? senNoValue(ctx.m, kind, ctx.d) : "No Senate count here";
-      case "tpp": return S.tppMode === "swing" ? (kind === "booth" ? "New place, so no swing" : "No swing recorded") : axisNow(M()) !== "AC" ? "These two didn’t both stand here" : "No Labor v Coalition count";
-      case "flow": return "Final two weren’t Labor and the Coalition";
+      case "tpp": return S.tppMode === "swing" ? (kind === "booth" ? "New place, so no swing" : "No swing recorded") : axisNow(M()) !== "AC" ? "These two didn’t both stand here" : dawnOn() ? `No count between Labor and ${coalW()}` : "No Labor v Coalition count";
+      case "flow": return `Final two weren’t Labor and ${dawnOn() ? vsW() : "the Coalition"}`;
       case "senpref": return ctx ? spNoValue(ctx.m, kind, ctx.d) : "Too few of these ballots";
       case "seifa": return isDemo() ? (S.year !== "now" && S.year < DEMO_FROM ? "Counted from 1993 on" : "No census figure here") : "No score here";
       case "fp":
+        if (dawnOn() && ctx && !(ctx.d.fp[S.party] > 0)) return dmNoStand();
+        if (dawnOn() && kind !== "booth" && S.fpMode === "change") return "No change on file";
         if (S.fpMode !== "change") return "Didn’t stand";
         if (kind !== "booth") return "Didn’t stand both times";
         // a booth's null is never about the party: it's a lapsed venue (the
@@ -12527,10 +12731,10 @@ function valueText(v, kind, ctx) {
     }
   }
   switch (S.lens) {
-    case "winner": return kind === "booth" ? `${FAM_NAME[v]} led here` : FAM_NAME[v];
+    case "winner": return kind === "booth" ? `${dawnOn() && v === "ind" ? "An independent" : dawnOn() && v === "oth" ? "Another party" : tipFam(v)} led here` : tipFam(v);
     case "tpp": {
-      if (S.tppMode !== "swing" && axisNow(M()) !== "AC") { const [A, B] = axisCap(); return `${A} ${f1(v)} · ${B.replace(/^The /, "")} ${f1(100 - v)}`; }
-      return S.tppMode === "swing" ? (Math.abs(v) < 0.05 ? "No swing" : `${f1(Math.abs(v))} swing to ${v > 0 ? "Labor" : "the Coalition"}`) : `Labor ${f1(v)} · Coalition ${f1(100 - v)}`;
+      if (S.tppMode !== "swing" && axisNow(M()) !== "AC") { const [A, B] = axisCap(); return `${A} ${f1(v)} · ${B.replace(/^The /, "")} ${rest1(v)}`; }
+      return S.tppMode === "swing" ? (Math.abs(v) < 0.05 ? "No swing" : `${f1(Math.abs(v))} swing to ${v > 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"}`) : `Labor ${f1(v)} · ${tipFam("lnp")} ${rest1(v)}`;
     }
     case "fp": return S.fpMode === "change" ? `${famLeg(S.party)} ${sgn(v)} points` : `${famLeg(S.party)} ${f1(v)}%`;
     case "senate": return senGap() ? `${famLeg(S.party)} ${Math.abs(v) < 0.05 ? "level" : `${pts(v)} ${v > 0 ? "higher" : "lower"}`} in the Senate` : `${famLeg(S.party)} ${f1(v)}% in the Senate`;
@@ -12547,8 +12751,8 @@ function valueText(v, kind, ctx) {
 // the search box promises as much as its width can show, never clipped mid-word
 let phCtx = null;
 function fitSearchPlaceholder() {
-  const input = $("#q"), sen = S.view === "chamber" && S.house === "senate";
-  const list = sen ? ["Search a senator or state", "Search a senator", "Search"] : ["Search a seat, town, member or place", "Search a seat, member or place", "Search a seat or member", "Search a seat", "Search"];
+  const input = $("#q"), sen = S.house === "senate" && (S.view === "chamber" || dmSenMap());
+  const list = sen && SENM && SENM.lc && dawnOn() ? ["Search a member", "Search"] : sen ? ["Search a senator or state", "Search a senator", "Search"] : ["Search a seat, town, member, or place", "Search a seat, member, or place", "Search a seat or member", "Search a seat", "Search"];
   if (!phCtx) phCtx = document.createElement("canvas").getContext("2d");
   const cs = getComputedStyle(input);
   phCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -12818,7 +13022,11 @@ function openPanelMenu(wrap) {
   closePanelMenus();
   p.menu.hidden = false; p.trigger.setAttribute("aria-expanded", "true");
   const vv = window.visualViewport, viewportBottom = vv ? vv.height + vv.offsetTop : innerHeight;
-  p.menu.style.maxHeight = `${Math.max(0, Math.floor(viewportBottom - p.menu.getBoundingClientRect().top - 8))}px`;
+  // (the Dawn page's card stands low on a phone: a menu there opens upward, over the map)
+  wrap.classList.remove("up");
+  const tr0 = p.trigger.getBoundingClientRect(), up = dawnOn() && !FS.on && viewportBottom - tr0.bottom < 300 && tr0.top > viewportBottom - tr0.bottom;
+  wrap.classList.toggle("up", up);
+  p.menu.style.maxHeight = up ? `${Math.max(0, Math.floor(tr0.top - 64))}px` : `${Math.max(0, Math.floor(viewportBottom - p.menu.getBoundingClientRect().top - 8))}px`;
   (p.menu.querySelector('[aria-checked="true"]') || p.menu.querySelector("button"))?.focus();
 }
 // one applier for any dropdown item picked in the panel (the native select
@@ -12837,6 +13045,11 @@ function applyOpt(k, v) {
   else if (k === "party") S.party = v; else if (k === "from") S.from = v; else if (k === "index") S.index = v; else if (k === "infm") S.infMode = v; else if (k === "incv") S.incMode = v; else if (k === "agev") S.ageMode = v; else if (k === "eduv") S.eduMode = v; else if (k === "famv") S.famMode = v; else if (k === "immv") S.immMode = v; else if (k === "cob") S.cob = v || null; else if (k === "rel") S.rel = v || "norel"; else if (k === "ten") S.ten = v || "mort"; else if (k === "anc") S.anc = v || "english"; else if (k === "occ") S.occ = v || "socprof"; else if (k === "ind") S.ind = v || "ag"; else if (k === "mar") S.mar = v || "marr";
   lensParamChanged();
 }
+// a measure with one reading at this election goes by that reading's name, as it has no menu of its own to give it
+function soleView(m, x) {
+  const [ks, names] = x === LENS_AGE ? [ageViews(m), AGE_NAME] : x === LENS_EDU ? [EDU_MODES.filter((k) => !m.hasLane || m.hasLane[k] !== false), EDU_NAME] : [[]];
+  return ks.length === 1 ? names[ks[0]] : "";
+}
 function censusSelects(m, cls = "") {
   const peopleExtra = [
     ...(m.relKeys && m.relKeys.length ? [[LENS_REL, "Religion"]] : []),
@@ -12849,19 +13062,20 @@ function censusSelects(m, cls = "") {
     [null, "Advantage, ABS SEIFA"],
     ...ixFor(m).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
     [null, "People"],
-    ...dmFor(m).map((x) => [x, DM_NAME[x]]),
+    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
     ...peopleExtra,
   ], S.index, "Census measure")];
   if (isDemo()) {
     // on Household income a second picker reads the measure: the median
     // spectrum lands; the two share views sit beside it (loinc/hiinc as
     // standalone menu lanes until 2026-10-31)
-    if (S.index === LENS_INC && hasInc(m)) out.push(lgMenu("incv", INC_MODES.map((k) => [k, INC_NAME[k]]), S.incMode, "Income measure"));
+    if (S.index === LENS_INC && hasInc(m)) out.push(lgMenu("incv", INC_MODES.map((k) => [k, incName(m, k)]), S.incMode, "Income measure"));
     // on Age the same picker reads the nine views: the median-age spectrum
     // lands, the aged band shares beside it (a65/a2034 as menu lanes
     // until their fold 2026-10-31, the 2026-11-13 band set replacing
     // 20-34 with 18-34 and adding 0-18, 55+ and 85+)
-    if (S.index === LENS_AGE) out.push(lgMenu("agev", AGE_MODES.map((k) => [k, AGE_NAME[k]]), S.ageMode, "Age view"));
+    // (and the ones the election's lanes carry)
+    if (S.index === LENS_AGE && ageViews(m).length > 1) out.push(lgMenu("agev", ageViews(m).map((k) => [k, AGE_NAME[k]]), S.ageMode, "Age view"));
     // on Education the same picker now reads the three schooling views:
     // the university share lands, the two highest-school-year reads
     // beside it ("Year 12 or less" split into "Year 12" and "Year 10
@@ -12910,9 +13124,10 @@ function censusSelects(m, cls = "") {
   return out;
 }
 function basisHTML() {
-  const sen = S.view === "chamber" && S.house === "senate";
-  const list = sen ? SEN_LENSES : yearLenses(S.year);
-  const cur = sen ? S.senLens : S.lens === "senpref" ? "flow" : S.lens;
+  // (the Dawn page's tabs, House and Senate each their own: app-9c-dawn-senate.js)
+  const dm = dawnOn(), sen = !dm && S.view === "chamber" && S.house === "senate";
+  const list = dm ? dmTabsFor(S.year, S.house).map(([id, label]) => ({ id, label })) : sen ? SEN_LENSES : yearLenses(S.year);
+  const cur = sen ? S.senLens : S.lens === "senpref" && !dm ? "flow" : S.lens;
   const label = (l) => l.id === "informal" ? "Informality" : l.label;
   const current = list.find((l) => l.id === cur) || list[0];
   return `<div class="lg-t lg-basis lg-row"><span class="lg-label" id="base-label">Show</span><span class="lg-bmenu"><button type="button" class="st-sclab" data-basis-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="base-menu" aria-label="Show: ${label(current)}">${label(current)} <svg width="8" height="6" viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3.2L7 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><span class="st-scm" id="base-menu" hidden role="menu" aria-labelledby="base-label">${list.map((l) => `<button type="button" data-base="${l.id}" data-base-house="${sen ? "senate" : "house"}" role="menuitemradio" aria-checked="${cur === l.id}" tabindex="-1">${label(l)}</button>`).join("")}</span></span></div>`;
@@ -12926,7 +13141,7 @@ function legendHTML(m) {
   // the Draw switch leads the strip's close on the map view — its note right after
   const drawRow = S.view === "map" ? drawRowHTML(m) : "";
   // the chamber view chooses its chamber first
-  let h = (S.view === "chamber" ? houseSwitchHTML() : "") + basisHTML();
+  let h = (S.view === "chamber" || (dawnOn() && dmHasUpper()) ? houseSwitchHTML() : "") + basisHTML();
   // (everything the lens adds — its settings and notes — gathers below into one block under Base)
   const subAt = h.length;
   switch (S.lens) {
@@ -12970,7 +13185,7 @@ function legendHTML(m) {
       h += `<div class="lg-t">Where ${opt("from", S.from, from)} preferences went</div>${matchup || source ? `<div class="lg-t lg-opts">${matchup}${source}</div>` : ""}`;
 
       const fe = m.res.flBasis === "modelled" ? flowErrOf(m, S.from) : null;
-      if (fe) h += `<div class="lg-note">Modelled estimates — South Australia publishes no per-candidate splits. ${fe.seat ? `Nine in ten of the model’s per-seat estimates land within ${f0(fe.v)} points of a counted split.` : `Labor v One Nation splits are checked only in total, to within about ${f0(fe.v)} points, never seat by seat.`}</div>`;
+      if (fe) h += `<div class="lg-note">Modelled estimates — ${isQld() ? "Queensland" : "South Australia"} publishes no per-candidate splits. ${fe.seat ? `Nine in ten of the model’s per-seat estimates land within ${f0(fe.v)} points of a counted split.` : `Labor v One Nation splits are checked only in total, to within about ${f0(fe.v)} points, never seat by seat.`}</div>`;
       if (m.res.flOpv) h += `<div class="lg-note">Counted, not modelled — New South Wales re-counted every ballot paper. Preferences there are optional, so a ballot can exhaust before the final two; a share reads the ballots that reached them.</div>`;
       break;
     }
@@ -13013,7 +13228,7 @@ function legendHTML(m) {
         // family's band-share views ride the ageCuts record (medians and
         // pool-computed national reads, never pooled here)
         const ausShare = isAge()
-          ? (S.ageMode === "med" ? (m.ageCuts && m.ageCuts.medAge) : (AGE_CUT_VIEWS.has(S.ageMode) ? (m.ageCuts && m.ageCuts[S.ageMode]) : (aus.demo && demoAreaShare(aus.demo))))
+          ? (S.ageMode === "med" ? (m.ageCuts && m.ageCuts.medAge) : (aus.demo && demoAreaShare(aus.demo)))
           : (aus.demo && demoAreaShare(aus.demo));
         // the median lanes price their axes in dollars and years; every
         // other people lane reads percentages
@@ -13022,7 +13237,7 @@ function legendHTML(m) {
         // year's dollars — the median spectrum reads the national
         // household line straight — then the same census-basis tail
         // (interpolated years name the blend, never one epoch)
-        const incEpochBrk = `${m.demoInterp ? " (census-year dollars)" : m.incomeCuts && m.incomeCuts.dollarsYear ? ` (${m.incomeCuts.dollarsYear} dollars)` : ""}`;
+        const incEpochBrk = `${m.demoInterp && m.incomeCuts && m.incomeCuts.sides ? " (census-year dollars)" : m.incomeCuts && m.incomeCuts.dollarsYear ? ` (${m.incomeCuts.dollarsYear} dollars)` : ""}`;
         // a frame without a national median record (the state frames'
         // GCP lanes today) shows the seats' medians only — the note says
         // why the places carry none
@@ -13043,9 +13258,9 @@ function legendHTML(m) {
         // the 2026-10-31 lane notes: each carries its basis the way the
         // older lanes do (the older lanes' honest phrasing is part of
         // the lane-set's contract now)
-        const PT_SINGLE = "Share of employed people whose ONE listed method of travel to work was train, bus or ferry+tram — the 1991 census's journey-to-work print keeps a single method per worker (no multi-method legs before the 1996 edition)";
+        const PT_SINGLE = "Share of employed people whose ONE listed method of travel to work was train, bus, or ferry+tram — the 1991 census's journey-to-work print keeps a single method per worker (no multi-method legs before the 1996 edition)";
         const NOTE_ARC = {
-          pt: "Share of employed people who travelled to work by train, bus, tram or ferry — any one or more of those legs",
+          pt: "Share of employed people who travelled to work by train, bus, tram, or ferry — any one or more of those legs",
           noncit: "Share of residents not listed as Australian citizens (the census doesn't break out a not-stated share separately here: they're inside the complement)",
           bigfam: "Share of women aged 15+ who have had more than two children",
           hl: "Share of residents counted homeless in the ABS's census estimate, measured per SA2 statistical area (coarser than the other census measures)",
@@ -13064,18 +13279,17 @@ function legendHTML(m) {
           : isRel() ? `Share of residents who ${RELISMS[S.rel]}`
           : isTen() ? `Share of dwellings that ${TENESMS[S.ten]}`
           : isAnc() ? `Share of residents who ${ANCISMS[S.anc]} (people could name up to two ancestries, so the options don't add up to a whole)`
-          : isOcc() ? `Share of workers who ${OCCISMS[S.occ]} (the seven classes aren't exhaustive — technicians, service, clerical and sales workers sit in no class — so the options don't add up to a whole)`
+          : isOcc() ? `Share of workers who ${OCCISMS[S.occ]} (the seven classes aren't exhaustive — technicians, service, clerical, and sales workers sit in no class — so the options don't add up to a whole)`
           : isMar() ? `Share of people aged 15+ who ${MARISMS[S.mar]} (registered marital status; those who never stated one sit outside the share)`
           : isImm() ? NOTE_ARC[S.immMode] || `Share of ${censusWho(m).phrase}`
           : S.index === "pt" ? ptNote
           : NOTE_ARC[S.index] || `Share of ${censusWho(m).phrase}`;
-        const basisTail = m.demoInterp ? `interpolated between the ${m.demoInterp.c0} and ${m.demoInterp.c1} censuses to election day${m.demoBasis === "venue" ? `, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : `, where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.` : m.demoBasis === "venue" ? `${m.year < 2004 ? 2001 : m.year < 2013 ? 2006 : 2011} census, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in.` : m.demoBasis === "sa1" ? `${m.demoYear ?? 2021} census, of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}.` : `2021 census, where each ${boothsOn ? "place’s" : "seat’s"} voters live.`;
-        // a birthplace sub-view's tail ignores the blend epoch (cob rides
-        // the measured census — 2004's measured side is the 2001 census)
-        const cobTail = m.demoBasis === "venue" ? `${m.year < 2007 ? 2001 : m.year < 2013 ? 2006 : 2011} census, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in.` : m.demoBasis === "sa1" ? `${m.demoYear ?? 2021} census, of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}.` : `2021 census, where each ${boothsOn ? "place’s" : "seat’s"} voters live.`;
+        // (the census or pair this measure is read from: demoFrom)
+        const [cA, cB] = demoFrom(m);
+        const basisTail = cB ? `interpolated between the ${cA} and ${cB} censuses to election day${m.demoBasis === "venue" ? `, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : `, where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.` : `${cA} census, ${m.demoBasis === "venue" ? `of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : m.demoBasis === "sa1" ? `of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}` : `where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.`;
         // the Areas drawing names its own ground: the census's areas as counted
         const arTail = arOn ? `${areasVintage(m)} census, as counted in each of the census’s own areas${m.demoInterp && m.demoInterp.nearestSide === areasVintage(m) ? " (this frame’s figures blend two censuses — the areas paint the nearest single one)" : ""}.` : null;
-        h += `<div class="lg-note">${early ? "Census people figures start at the 1993 election: 1993, 1996 and 1998 read blended census shares over the two censuses that bracket each election; 2001 reads its own census; 2004 to 2019 blend between the two censuses that bracket them; 2022 reads the 2021 census." : noInc ? "Income figures follow the era prints — the 1991 household share (weekly-equivalent) on the 1993 and 1996 elections, 2001 onward per-adult (the 1996 census prints no household-income table at all): 2001 to 2013 read the census areas the polling places stand in, from 2016 they follow the voters." : `${headNote}${headNote.endsWith(")") || headNote.endsWith('"') || headNote.endsWith(".") ? " " : ", "}${arOn ? arTail : isCob() ? cobTail : basisTail}${aus.demo && ausShare != null ? ` ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Nationwide"}: ${incMed() ? mny(ausShare) : ageMed() ? Math.round(ausShare) : `${f1(ausShare)}%`}.` : ""}`}</div>`;
+        h += `<div class="lg-note">${early ? "Census people figures start at the 1993 election: 1993, 1996 and 1998 read blended census shares over the two censuses that bracket each election; 2001 reads its own census; 2004 to 2019 blend between the two censuses that bracket them; 2022 reads the 2021 census." : noInc ? "Income figures follow the era prints — the 1991 household share (weekly-equivalent) on the 1993 and 1996 elections, 2001 onward per-adult (the 1996 census prints no household-income table at all): 2001 to 2013 read the census areas the polling places stand in, from 2016 they follow the voters." : `${headNote}${headNote.endsWith(")") || headNote.endsWith('"') || headNote.endsWith(".") ? " " : ", "}${arOn ? arTail : basisTail}${aus.demo && ausShare != null ? ` ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Nationwide"}: ${incMed() ? mny(ausShare) : ageMed() || arrMed() ? Math.round(ausShare) : `${f1(ausShare)}%`}.` : ""}`}</div>`;
         break;
       }
       const arSf = drawOf(m) === "areas" && AR.packOf != null && AR.pack;
@@ -13093,7 +13307,7 @@ function legendHTML(m) {
   if (S.view === "chamber" && m.seating) {
     const md = seatMode(m);
     const by = { winner: "winning share", tpp: S.tppMode === "swing" ? "swing" : "two-party share", fp: "primary vote", flow: "preference flow", informal: "informal vote", cls: "seat type", seifa: "census measure" }[S.lens];
-    h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the Parliament’s seating plan of ${m.seating.plan}${m.seating.note ? `, ${m.seating.note}` : ""}.` : `By ${by}, each side from the Speaker’s end.`}</span></div>`;
+    h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the ${dawnOn() ? dmPlanOf(m) : `Parliament’s seating plan of ${m.seating.plan}`}${m.seating.note ? `, ${dawnOn() ? m.seating.note.split(/ — |; /)[0] : m.seating.note}` : ""}.` : `By ${by}, each side from the Speaker’s end.`}</span></div>`;
   }
   if (S.view !== "map" && boothsOn && drawOf(m) !== "balloons") h += `<div class="lg-shapes"><span><i></i>Polling place</span><span><i class="sq"></i>Early voting</span><span>Size: votes</span></div>`;
   if (S.view === "map") {
@@ -13261,7 +13475,7 @@ function filterHTML(m) {
   const chip = (attr, v, on, label, sw) => `<button type="button" ${attr}="${v}" aria-pressed="${on}">${sw || ""}<span class="tw" data-t="${label}">${label}</span></button>`;
   const states = `<div class="lg-jump lg-filter lg-row" id="state-filters" role="group" aria-label="Filter by state or territory"><b>State/territory</b>${chip("data-state", "", !st, "All")}${CITIES.map(([, s2]) => chip("data-state", s2, st === s2, STATE_ABBR[s2] || s2)).join("")}</div>`;
   const kinds = CLS.map((c, k) => [c, k]).filter(([c]) => m.divs.some((d) => d.cls === c));
-  const types = kinds.length ? `<div class="lg-jump lg-filter lg-typefilter lg-row" id="type-filters" role="group" aria-label="Filter by seat type"><b>Seat type</b>${chip("data-cls", "", !cls, "All")}${kinds.map(([c, k]) => chip("data-cls", c, cls === c, esc(CLS_SHORT[c]), S.lens === "cls" ? `<i style="background:${css(TH.cls[k])}"></i>` : "")).join("")}</div>` : "";
+  const types = kinds.length && !dmDotMap() ? `<div class="lg-jump lg-filter lg-typefilter lg-row" id="type-filters" role="group" aria-label="Filter by seat type"><b>Seat type</b>${chip("data-cls", "", !cls, "All")}${kinds.map(([c, k]) => chip("data-cls", c, cls === c, esc(CLS_SHORT[c]), S.lens === "cls" ? `<i style="background:${css(TH.cls[k])}"></i>` : "")).join("")}</div>` : "";
   return states + types;
 }
 /* a phone's control panel: the chip rows (State, Seat type, the map's Draw and
@@ -13275,10 +13489,10 @@ function compactPanelHTML(m) {
   if (!STATE_YEARS.has(m.year)) {
     pairs.push(["State/territory", lgMenu("fst", [["", "All"], ...CITIES.map(([, st]) => [st, STATE_ABBR[st] || st])], S.f.st || "", "Filter by state or territory")]);
     const kinds = CLS.filter((c) => m.divs.some((d) => d.cls === c));
-    if (kinds.length) pairs.push(["Seat type", lgMenu("fcls", [["", "All"], ...kinds.map((c) => [c, CLS_SHORT[c]])], S.f.cls || "", "Filter by seat type")]);
+    if (kinds.length && !dmDotMap()) pairs.push(["Seat type", lgMenu("fcls", [["", "All"], ...kinds.map((c) => [c, CLS_SHORT[c]])], S.f.cls || "", "Filter by seat type")]);
   }
-  if (S.view === "map") {
-    pairs.push(["Draw", lgMenu("draw", drawOpts(m).map(({ k, t, why }) => [k, t, !!why, why]), drawOf(m), "Draw the map as")]);
+  if (S.view === "map" && !dmDotMap()) {
+    pairs.push(["Draw", lgMenu("draw", drawOpts(m).map(({ k, t, why }) => [k, t, !!why, why]), chartOn(m) ? "chart" : drawOf(m), "Draw the map as")]);
     const j = stOfYear(S.year);
     pairs.push(["Jump to", lgMenu("jump", [[null, "City"], ...CITIES.map(([n, st], k) => (!j || st === j ? [String(k), n] : null)).filter(Boolean), [null, "On the map"], ["water", S.waterOff ? "Show water" : "Hide water"], ["towns", S.townsOff ? "Show city names" : "Hide city names"]], "", "Go to a city")]);
   }
@@ -13300,6 +13514,7 @@ function waterToggleHTML(on) {
 }
 /* the map's Jump-to row: cities are jump targets, independent of the filters */
 function jumpHTML() {
+  if (dmDotMap()) return ""; // (the Dawn page's members as dots have no close-up to go to, nor another way to be drawn)
   const j = stOfYear(S.year);
   const cities = CITIES.map(([n, st], k) => !j || st === j ? `<button type="button" data-city="${k}">${n}</button>` : "").join("");
   return `<div class="lg-jump lg-row" id="cities" role="group" aria-label="Go to a city"><b>Jump to</b>${cities}</div>`;
@@ -13343,14 +13558,17 @@ let tipAt = null, tipClient = null; // the pointer on the map's plane, for the s
 const tipRefresh = () => { if (S.hover && !tip.hidden && tipClient) showTipAt(tipFor(S.hover), tipClient[0], tipClient[1]); };
 function tipFor(h) {
   if (h && h.kind === "sen") return SENM ? senTip(SENM, h.i) : "";
+  if (h && h.kind === "sst") return SENM ? dmStateTip(h.st) : "";
   const m = M(); if (!h || !m) return "";
+  if (h.mem != null) return dmMemTip(m, h.mem);
+  if (h.kind === "div" && dmHcMap()) return dmHcTip(m, h.i);
   if (h.kind === "bal") return balloonTip(m, h.g);
   const goes = h.go ? `<div class="ts">Click to go out to the island</div>` : "";
   if (h.kind === "isl") return `<div class="tn">${esc(h.isl)}</div><div class="ts">In no seat at this election</div>${goes}`;
   if (h.kind === "div") {
     const d = m.divs[h.i];
     const v = divValue(m, h.i);
-    const sp = h.i === m.speaker ? " · Speaker" : "";
+    const sp = h.i === m.speaker && !(dawnOn() && isHareClark(m)) ? " · Speaker" : ""; // (an electorate of several members isn't its Speaker's)
     const holder = d.hold;
     // on a surface the pointer reads the spot first; the seat's own figure follows
     const surf = drawOf(m) === "surface", here = surf && !h.isl && SF.m === m && SF.key === readingKey(m) && !(SF.none && SF.none[h.i]) ? SF.here : null;
@@ -13358,13 +13576,13 @@ function tipFor(h) {
     const arh = drawOf(m) === "areas" && AR.pack ? AR.here : null;
     const first = arh && arh.v != null
       ? `<div class="tv">This census area: ${esc(valueText(arh.v, "div", { m, d }))}</div><div class="ts">Census SA1 ${esc(arh.code)} · within ${esc(arh.sa2)}</div><div class="ts">A census area of ${int(arh.pop)} residents, as counted at the ${areasVintage(m)} census</div>`
-      : surf ? (h.isl ? `<div class="tv">No surface drawn for this island; select a polling place for its result</div>` : here ? `<div class="tv">Nearby polling places: ${esc(here.fam ? `${FAM_NAME[here.fam]} by ${f0(here.lead)}` : valueText(here.v, "div", { m, d }))}</div><div class="ts">${int(here.count)} contributing places · nearest ${f1(here.nearest)} km · smoothed estimate</div>` : `<div class="tv">No supported local estimate here</div>`) : "";
+      : surf ? (h.isl ? `<div class="tv">No surface drawn for this island; select a polling place for its result</div>` : here ? `<div class="tv">Nearby polling places: ${esc(here.fam ? `${tipFam(here.fam)} by ${f0(here.lead)}` : valueText(here.v, "div", { m, d }))}</div><div class="ts">${int(here.count)} contributing places · nearest ${f1(here.nearest)} km · smoothed estimate</div>` : `<div class="tv">No supported local estimate here</div>`) : "";
     return `<div class="tn">${ds(d.n)}<span>${h.isl ? esc(h.isl) + " · " : ""}${STATE_SHORT[d.st]}${sp}</span></div>${first}<div class="${here || first ? "ts" : "tv"}">${here || first ? "The whole seat: " : ""}${esc(valueText(v, "div", { m, d }))}</div><div class="ts">${ds(holder.n)}, ${esc(leaderName(holder))}${S.lens === "winner" ? ` · ${d.by ? "by-election" : "margin"} ${f1(d.margin)}` : ""}</div>${goes}`;
   }
   const b = m.booth, j = h.i, D = m.divs[b.d[j]];
   const ld = b.lead[j], lname = ld ? pairNames(ld, ld === D.A ? D.B : D.A)[0] : "";
   const nominal = Number.isNaN(b.x[j]) ? `<div class="ts">No fixed spot: placed nominally in its seat</div>` : "";
-  return `<div class="tn">${ds(b.name[j])}<span>${ds(D.n)}</span></div><div class="tv">${esc(valueText(drawOf(m) === "seats" ? boothValue(m, j) : drawValue(m, j), "booth", { m, d: D }))}</div><div class="ts">${int(b.votes[j])} votes${ld ? ` · ${esc(lname)} ${f1(b.leadPct[j])}` : ""}</div>${nominal}`;
+  return `<div class="tn">${ds(b.name[j])}<span>${ds(D.n)}</span></div><div class="tv">${esc(valueText(drawOf(m) === "seats" ? boothValue(m, j) : drawValue(m, j), "booth", { m, d: D }))}</div><div class="ts">${votesN(b.votes[j])}${ld ? ` · ${esc(lname)} ${f1(b.leadPct[j])}` : ""}</div>${nominal}`;
 }
 
 /* =============================== selection =============================== */
@@ -13377,8 +13595,11 @@ function select(sel, opts = {}) {
   // the frame again, not a slice of it (a seat's way up read "Victoria ·
   // vic22" over the identical figure block the frame head carries)
   if (sel.level === "state" && STATE_YEARS.has(S.year)) sel = { level: "aus" };
-  const prevDiv = selDiv();
+  // the Dawn page's Senators have no seats: one chosen there opens on the Senate's vote in it, or (a council's election) in the House
+  if (dawnOn() && S.house === "senate" && S.lens === "winner" && (sel.level === "div" || sel.level === "booth")) { const v = dmTabsFor(S.year, "senate").some(([id]) => id === "senate"); dmGo(v ? "senate" : "reps", v ? "senate" : "winner", () => select(sel, opts)); return; }
+  const prevDiv = selDiv(), was = S.sel;
   S.sel = sel;
+  if (dawnOn()) { dmTrace(was, sel); dmFollow(sel); }
   /* the State filter IS the map's state selection: a state arrived at any
      side (its chip, search, a seat's way up) turns it on, the whole frame
      again turns it off, and a seat chosen outside it lets it go. The Seat
@@ -13399,7 +13620,7 @@ function select(sel, opts = {}) {
   renderStory(true);
   if (S.view === "list") renderList(true);
   renderFilterPill(); legendIfChanged(); updateHint(); renderTimeline(); writeURL();
-  if (isPhone() && opts.scroll !== false && sel.level !== "aus") { /* the story sits under the map on a phone: nothing to scroll */ }
+  if (dawnOn() && opts.scroll !== false && sel.level !== "aus") dmHeadUp();
   schedule();
 }
 /* the way back from an island: to its seat on the mainland (or the country,
@@ -13442,19 +13663,20 @@ function updateHint() {
   // picture (renderLegend's pollKey) — the hint itself stands down in it
   const keyGate = !!(M() && boothsShown() && drawOf(M()) !== "balloons" && (drawOf(M()) === "seats" || selDiv() != null || T.k >= K_ALL));
   el.style.display = keyGate ? "none" : "";
-  const show = S.view === "map" && !keyGate && selDiv() == null && (T.k < K_ALL || drawOf(M()) === "surface") && !!M();
+  const show = S.view === "map" && !dmDotMap() && !keyGate && selDiv() == null && (T.k < K_ALL || drawOf(M()) === "surface") && !!M();
   el.textContent = !show ? "" : drawOf(M()) === "balloons" ? "Balloons join where they’d overlap; zoom in to part them" : drawOf(M()) === "surface" ? "Hover to check local coverage, or choose a seat to see its polling places" : "Zoom in, or choose a seat, to see its polling places";
   el.style.opacity = show ? "1" : "0";
   // the row stays while a jump selection is live, so it can be toggled back off
   jumpRowVis($("#cities"));
   // the jump-back control lives wherever the default view no longer is
-  $("#zback").hidden = !(S.view === "map" && (S.sel.level !== "aus" || T.k > HOME.k * 1.001));
+  const back = S.view === "map" && (S.sel.level !== "aus" || (dmDotMap() ? dmSenMap() && S.ssel.level !== "aus" : T.k > HOME.k * 1.001)) && !(dawnOn() && !FS.on && away), zb = $("#zback"); // (out at an island the Dawn page's one way back says where to)
+  if (zb.hidden === back) { zb.hidden = !back; if (dawnOn() && M()) dmFurn = null; }
 }
 
 /* =============================== search =============================== */
 let sugg = [], suggAt = -1;
 function runSearch() {
-  const m = M(), el = $("#sugg"), q = S.q.trim(), sen = senOn();
+  const m = M(), el = $("#sugg"), q = S.q.trim(), sen = senOn() || (dmSenMap() && !!SENM);
   if (S.view === "list") { el.hidden = true; renderList(); return; }
   if (!m || q.length < 2) { el.hidden = true; sugg = []; $("#q").setAttribute("aria-expanded", "false"); return; }
   const toks = norm(q).split(/\s+/).filter(Boolean);
@@ -13472,7 +13694,8 @@ function runSearch() {
   const order = ["state", "sen", "div", "town", "mp", "cand", "booth"];
   sugg = order.flatMap((k) => groups[k]);
   suggAt = sugg.length ? 0 : -1;
-  const label = { state: "States and territories", sen: "Senators", div: "Seats", town: "Towns and cities", mp: isNowY(S.year) ? "Members" : "Members elected", cand: "Candidates", booth: "Polling places" };
+  const lc = sen && SENM.lc && dawnOn();
+  const label = { state: "States and territories", sen: lc ? "Members" : "Senators", div: "Seats", town: "Towns and cities", mp: isNowY(S.year) ? "Members" : "Members elected", cand: "Candidates", booth: "Polling places" };
   let html = "", n = 0;
   for (const k of order) {
     if (!groups[k].length) continue;
@@ -13484,7 +13707,7 @@ function runSearch() {
       n++;
     }
   }
-  el.innerHTML = html || `<div class="none">${sen ? "No senator or state" : "No seat, town, member or place"} matches “${esc(q)}”.</div>`;
+  el.innerHTML = html || `<div class="none">${lc ? "No member" : sen ? "No senator or state" : "No seat, town, member, or place"} matches “${esc(q)}”.</div>`;
   el.hidden = false; $("#q").setAttribute("aria-expanded", "true");
 }
 function chooseSugg(k) {
@@ -13533,15 +13756,16 @@ function updateCanvasVis() {
 }
 function setView(v, quiet) {
   if (v === S.view) return;
+  if (dawnOn() && v === "chamber" && dmNeeds(S.year, S.house, S.lens, v).length) { dmToRoom(quiet); return; } // (the room first)
   const prev = S.view;
   // the Senate has no map: into or out of its chamber the view changes without the morph
-  const senate = S.house === "senate" && (prev === "chamber" || v === "chamber");
+  const senate = S.house === "senate" && (prev === "chamber" || v === "chamber"), stood = dawnOn() && v === "chamber" ? dmMapWas() : null, dots = stood && dmDotMap() ? stood : null;
   S.view = v;
   townHits.length = 0; townHiIdx = -1;
   // (a built contest is the map's alone: the chamber and the list go back to the counted figures, colours too)
   if (S.axis !== "AC" && S.lens === "tpp" && S.draw !== "seats") recolor(false);
   $$(".mp-views .rd-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-  if (senate) { renderLenses(); if (v === "chamber") needSenateFloor(); }
+  if (senate) { renderLenses(); if (v === "chamber" && !dawnOn()) needSenateFloor(); }
   // the count word follows the view (divisions / seats / members), so the
   // eyebrow re-words on every swap even when the election stays the same
   $("#mp-meta").textContent = metaLine();
@@ -13560,10 +13784,14 @@ function setView(v, quiet) {
   hideTip(); S.hover = null;
   if (list) { $("#sugg").hidden = true; renderList(); }
   else {
-    if (!senate && ((prev === "map" && v === "chamber") || (prev === "chamber" && v === "map"))) morph = reduceMotion ? null : { t0: performance.now(), dur: 1000, to: v };
+    if (!senate && !dots && !(dawnOn() && dmDotMap()) && ((prev === "map" && v === "chamber") || (prev === "chamber" && v === "map"))) morph = reduceMotion ? null : { t0: performance.now(), dur: 1000, to: v, was: stood && stood.was, F: dawnOn() && v === "map" && chMain ? chMain.F : null };
     // the map always opens at its fit — the transform persists across views,
     // and an unfitted one lands on the country's north-west corner
     if (v === "map" && prev !== "map") fitSelection(0);
+    // (on Dawn a map of members and their chamber trade places member by member)
+    if (dots) dmFlight("chamber", dots); else if (dawnOn() && prev === "chamber" && dmDotMap()) dmFlight("map");
+    // (a phone's key lies on the map: it comes in once the room has gone from under it)
+    if (dawnOn() && prev === "chamber" && !reduceMotion && !FS.on && (dmNarrow() || dmShort())) $("#dm-key").animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], 900);
   }
   renderLegend(); renderFilterPill(); updateHint(); renderBack(); writeURL();
   if (!quiet) renderStory(true);
@@ -13573,6 +13801,7 @@ function setView(v, quiet) {
 // previous, 2001, has none — waiting on it sent the Senate and Preferences lenses round for ever)
 const spPrevOwed = (y) => { const p = prevYearOf(spYear(y)); return p != null && spYear(p) != null && !SPD[spYear(p)]; };
 function setLens(id) {
+  if (dawnOn()) { dmGo(id === "senate" || id === "senpref" ? "senate" : id === "winner" ? S.house : "reps", id); return; }
   if (S.lens === id) return;
   // the Preferences tab, clicked while it reads the Senate's ballots, stays where it is
   if (id === "flow" && S.lens === "senpref" && !lensFlip) return;
@@ -13620,6 +13849,7 @@ function setSenLens(id) {
 let houseFade = null;
 async function setHouse(h) {
   if (h === S.house) return;
+  if (dawnOn()) return dmGo(h, dmAcross(h));
   const spot = takeSpot(), from = CM();
   // a state election has no Senate: the one sitting then is the last federal election's
   if (h === "senate" && !SEN_YEARS.includes(S.year)) await setYear(senYearFor(S.year));
@@ -13659,8 +13889,10 @@ function showLoading(on, msg) {
   const el = $("#loading");
   el.hidden = !on; el.classList.toggle("err", !!msg); el.textContent = msg || "";
   el.setAttribute("aria-label", msg ? "" : "Loading");
+  // (over a map that's still good, the word goes once it's been read)
+  if (dawnOn()) { clearTimeout(showLoading.t); el.toggleAttribute("role", false); if (msg) { el.setAttribute("role", "alert"); if (M() && M().divs) showLoading.t = setTimeout(() => showLoading(false), 7000); } }
   el.style.left = el.style.top = "";
-  if (!on || msg || S.view !== "chamber") return;
+  if (!on || msg || S.view !== "chamber" || dawnOn()) return;
   const r = $("#stage").getBoundingClientRect();
   if (!r.width) return;
   // (the states' floors are drawn from the start; the Senate's only once fetched)
@@ -13669,15 +13901,16 @@ function showLoading(on, msg) {
   el.style.left = F.X(0) + "px"; el.style.top = F.Yp(geom.aisle) + "px";
 }
 async function setYear(y) {
-  if (y === S.year) return;
+  if (y === S.year) { if (dawnOn() && dmSoon.y != null) dmStay(); return; }
   if (!FS.auto) fsStop();
 
   // the spot is taken now, while it's fresh: the election may take a while to load
-  const from = S.year, a = M(), spot = takeSpot();
+  const from = S.year, a = M(), spot = takeSpot(); let sat = null; // (the chamber that was open, on Dawn)
   // a state election on the timeline has no Senate: it opens in the House's chamber
-  if (S.house === "senate" && !SEN_YEARS.includes(y)) { S.house = "reps"; chAnim = null; chLast.clear(); renderLenses(); }
+  // (on Dawn the map stays as it is until the election is here, and settles its chamber and tab then)
+  if (!dawnOn() && S.house === "senate" && !SEN_YEARS.includes(y)) { S.house = "reps"; chAnim = null; chLast.clear(); renderLenses(); }
   // ... and the Senate-vote/seat-type lenses are AEC reads the state frames don't offer
-  if (STATE_YEARS.has(y) && FED_LENS.has(S.lens) && !(S.lens === "senpref" && SEN_PREF_STATE_FRAMES.has(y))) { clsLensShelved ||= S.lens === "cls"; S.lens = S.lens === "senpref" ? "flow" : "winner"; }
+  if (!dawnOn() && STATE_YEARS.has(y) && FED_LENS.has(S.lens) && !(S.lens === "senpref" && SEN_PREF_STATE_FRAMES.has(y))) { clsLensShelved ||= S.lens === "cls"; S.lens = S.lens === "senpref" ? "flow" : "winner"; }
   // the shelved cls lens returns itself on the federal frame that can hold it
   if (!STATE_YEARS.has(y) && clsLensShelved && S.lens === "winner") { S.lens = "cls"; clsLensShelved = false; }
   // the stamp names the election at the press; while it loads the stamp's rule runs and a
@@ -13685,52 +13918,66 @@ async function setYear(y) {
   const dir = yearDir(from, y), tok = ++yearTok;
   showStamp(y, dir);
   const ready = Y[y] && Y[y].divs;
-  if (!ready) { ywait = { t0: performance.now(), dir }; schedule(); }
+  if (!ready) { ywait = { t0: performance.now(), dir }; schedule(); if (dawnOn()) dmSoon(y); }
   // the Senate's chamber moves with the timeline: that election's Senate too
-  try { await Promise.all([needPpl() ? loadYear(y).then(() => loadPpl(y)) : loadYear(y), S.house === "senate" ? loadSenate(y) : null, S.lens === "senate" || (S.lens === "senpref" && svYear(y) != null) ? Promise.all([loadSenateDeck(y), loadSenatePrefsPair(y), loadSenatePair(y), loadSenateFloor()]) : null, S.lens === "senpref" && svYear(y) == null ? loadSenatePrefsPair(y) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[y] != null && !STATE_YEARS.has(y) ? loadSenatePrefs(AXIS_FRAMES[y]) : null]); } catch (e) { if (tok === yearTok) { ywait = null; stampDone(); } console.error(e && e.stack || e); showLoading(true, "That election didn’t load. Try again."); return; }
+  try { await Promise.all([needPpl() ? loadYear(y).then(() => loadPpl(y)) : loadYear(y), ...(dawnOn() ? dmAhead(y) : S.house === "senate" ? [loadSenate(y)] : []), dawnOn() ? null : S.lens === "senate" || (S.lens === "senpref" && svYear(y) != null) ? Promise.all([loadSenateDeck(y), loadSenatePrefsPair(y), loadSenatePair(y), loadSenateFloor()]) : null, !dawnOn() && S.lens === "senpref" && svYear(y) == null ? loadSenatePrefsPair(y) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[y] != null && !STATE_YEARS.has(y) ? loadSenatePrefs(AXIS_FRAMES[y]) : null]); if (dawnOn()) await dmAheadAll(y, () => tok === yearTok); } catch (e) { if (dawnOn()) { if (tok !== yearTok) return; dmSoon(null, true); } if (tok === yearTok) { ywait = null; stampDone(); } console.error(e && e.stack || e); showLoading(true, "That election didn’t load. Try again."); return; }
+  // (one asked for since, by a reader who didn't wait, is the one to show)
+  if (dawnOn()) {
+    if (tok !== yearTok) return;
+    dmSoon(null);
+    if (S.view === "chamber") sat = CM();
+    const h = S.house, v = S.view; dmSettle(y);
+    if (S.house !== h) { chAnim = null; chLast.clear(); }
+    if (S.view !== v) { const to = S.view; S.view = v; setView(to, true); }
+  }
   if (tok === yearTok) ywait = null;
   showLoading(false);
   const b = Y[y];
   // the view the reader left as the page framed it (or the page is still flying to) is framed again in the new election
   const framed = S.view === "map" && a && (atLastFit() || !!flight || T.k <= HOME.k * 1.001);
-  // a year's birthplace menu is its own census edition's: a country it
-  // doesn't print (England/Scotland before 2016) falls back to all overseas-born
-  if (S.cob != null && !(b.cobKeys || []).includes(S.cob)) S.cob = null;
-  // the Religion/Tenure menus appear only where their rows are; an
-  // unknown option falls back to the menu's landing view
-  if (!(b.relKeys || []).includes(S.rel)) S.rel = (b.relKeys || [])[0] || "norel";
-  if (!(b.tenKeys || []).includes(S.ten)) S.ten = (b.tenKeys || [])[0] || "mort";
-  if (!(b.ancKeys || []).includes(S.anc)) S.anc = (b.ancKeys || [])[0] || "english";
-  if (!(b.occKeys || []).includes(S.occ)) S.occ = (b.occKeys || [])[0] || "socprof";
-  // Industry's menu rides the frame's own era list: an option the era
-  // never prints lands its first division (the GCP-era way like the
-  // '93-era keys' era-gap clamps — a frame lacks industry only where
-  // the '91 census side were the measured print (the app reads an era
-  // hole round the stats-era floor, never a picker there))
-  if (!(b.indKeys || []).includes(S.ind)) S.ind = (b.indKeys || [])[0] || "ag";
-  // the Marital status menu appears only where the frame's stores carry
-  // it; an unknown option falls back to the menu's landing view
-  if (!(b.marKeys || []).includes(S.mar)) S.mar = (b.marKeys || [])[0] || "marr";
-  // a People lane the frame's era never printed (menu omits it) drops
-  // the selection to the always-printed language share
-  if (b.hasLane && (DM.includes(S.index) || S.index === LENS_EDU || S.index === LENS_FAM || S.index === LENS_IMM) && b.hasLane[S.index] === false) { S.index = LENS_IMM; S.immMode = "lang"; }
-  // a schooling read the era never prints falls back to the frame's own
-  // (the statistics-era frames keep University educated alone)
-  if (S.index === LENS_EDU && b.hasLane && b.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => b.hasLane[k] !== false) || "uni";
-  // a family read the era never prints falls back the same way
-  if (S.index === LENS_FAM && b.hasLane && b.hasLane[S.famMode] === false) S.famMode = FAMC_MODES.find((k) => b.hasLane[k] !== false) || "u15";
-  // an immigration read the era never prints falls back the same way —
-  // the Ancestry view gates on the frame's own ancestry table, its pickers'
-  // way, over the share lanes' hasLane slots
-  if (S.index === LENS_IMM && ((S.immMode === "anc" && !(b.ancKeys && b.ancKeys.length)) || (S.immMode !== "anc" && b.hasLane && b.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(b.ancKeys && b.ancKeys.length) : !b.hasLane || b.hasLane[k] !== false) || "lang";
-  if (b.hasIx && IX.includes(S.index) && b.hasIx[S.index] === false) S.index = "irsd";
-  if (S.party === "onp" && !famEraOpts(b).includes("onp")) S.party = "lnp";
-  if (!b.relKeys && S.index === LENS_REL) S.index = "irsad";
-  if (!b.tenKeys && S.index === LENS_TEN) S.index = "irsad";
-  if (!b.ancKeys && S.index === LENS_ANC) S.index = "irsad";
-  if (!b.occKeys && S.index === LENS_OCC) S.index = "irsad";
-  if (!b.indKeys && S.index === LENS_IND) S.index = "irsad";
-  if (!b.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  // a reading this election can't show gives way. The Dawn page keeps what was asked for, and goes back to it (dmFit)
+  if (dawnOn()) dmFit(b);
+  else {
+    // a year's birthplace menu is its own census edition's: a country it
+    // doesn't print (England/Scotland before 2016) falls back to all overseas-born
+    if (S.cob != null && !(b.cobKeys || []).includes(S.cob)) S.cob = null;
+    // the Religion/Tenure menus appear only where their rows are; an
+    // unknown option falls back to the menu's landing view
+    if (!(b.relKeys || []).includes(S.rel)) S.rel = (b.relKeys || [])[0] || "norel";
+    if (!(b.tenKeys || []).includes(S.ten)) S.ten = (b.tenKeys || [])[0] || "mort";
+    if (!(b.ancKeys || []).includes(S.anc)) S.anc = (b.ancKeys || [])[0] || "english";
+    if (!(b.occKeys || []).includes(S.occ)) S.occ = (b.occKeys || [])[0] || "socprof";
+    // Industry's menu rides the frame's own era list: an option the era
+    // never prints lands its first division (the GCP-era way like the
+    // '93-era keys' era-gap clamps — a frame lacks industry only where
+    // the '91 census side were the measured print (the app reads an era
+    // hole round the stats-era floor, never a picker there))
+    if (!(b.indKeys || []).includes(S.ind)) S.ind = (b.indKeys || [])[0] || "ag";
+    // the Marital status menu appears only where the frame's stores carry
+    // it; an unknown option falls back to the menu's landing view
+    if (!(b.marKeys || []).includes(S.mar)) S.mar = (b.marKeys || [])[0] || "marr";
+    // a People lane the frame's era never printed (menu omits it) drops
+    // the selection to the always-printed language share
+    if (b.hasLane && (DM.includes(S.index) || S.index === LENS_EDU || S.index === LENS_FAM || S.index === LENS_IMM) && b.hasLane[S.index] === false) { S.index = LENS_IMM; S.immMode = "lang"; }
+    // a schooling read the era never prints falls back to the frame's own
+    // (the statistics-era frames keep University educated alone)
+    if (S.index === LENS_EDU && b.hasLane && b.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => b.hasLane[k] !== false) || "uni";
+    // a family read the era never prints falls back the same way
+    if (S.index === LENS_FAM && b.hasLane && b.hasLane[S.famMode] === false) S.famMode = FAMC_MODES.find((k) => b.hasLane[k] !== false) || "u15";
+    // an immigration read the era never prints falls back the same way —
+    // the Ancestry view gates on the frame's own ancestry table, its pickers'
+    // way, over the share lanes' hasLane slots
+    if (S.index === LENS_IMM && ((S.immMode === "anc" && !(b.ancKeys && b.ancKeys.length)) || (S.immMode !== "anc" && b.hasLane && b.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(b.ancKeys && b.ancKeys.length) : !b.hasLane || b.hasLane[k] !== false) || "lang";
+    if (b.hasIx && IX.includes(S.index) && b.hasIx[S.index] === false) S.index = "irsd";
+    if (S.party === "onp" && !famEraOpts(b).includes("onp")) S.party = "lnp";
+    if (!ageViews(b).includes(S.ageMode)) S.ageMode = ageViews(b)[0] || "med";
+    if (!b.relKeys && S.index === LENS_REL) S.index = "irsad";
+    if (!b.tenKeys && S.index === LENS_TEN) S.index = "irsad";
+    if (!b.ancKeys && S.index === LENS_ANC) S.index = "irsad";
+    if (!b.occKeys && S.index === LENS_OCC) S.index = "irsad";
+    if (!b.indKeys && S.index === LENS_IND) S.index = "irsad";
+    if (!b.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  }
   proj = b.proj; // the year now shown (a year loaded ahead keeps the live projection)
   // carry the selection across by seat name and polling-place ID
   const s = S.sel;
@@ -13761,9 +14008,12 @@ async function setYear(y) {
     // the chosen senator carries across by name where they sat in both Senates, else their state
     const was = SENM, ss = S.ssel;
     syncSenate();
-    if (ss.level === "sen" && was) { const i = SENM.byName.get(was.divs[ss.i].n); S.ssel = i != null ? { level: "sen", st: ss.st, i } : { level: "state", st: ss.st }; }
+    if (ss.level === "sen" && was) { const i = SENM.byName.get(was.divs[ss.i].n); S.ssel = i != null ? { level: "sen", st: SENM.divs[i].st, i } : { level: "state", st: ss.st }; }
+    if (dawnOn()) dmSettleSel();
     renderLenses();
   }
+  // (into another chamber's room, the one gives way to the other)
+  if (sat && S.view === "chamber" && dmRoomId(sat.year, sat.house) !== dmRoomId(y, S.house)) { chAnim = null; chLast.clear(); houseFade = reduceMotion ? null : { from: sat, t0: performance.now(), dur: 420 }; }
   renderLenses(); // the SA frames offer fewer lenses — the chip row changes with the year
   recolor(false);
   setExtent();
@@ -13776,7 +14026,7 @@ async function setYear(y) {
     if (framed || C0.k < HOME.k * 0.999) fitSelection(jurOf(a.year) !== jurOf(y) ? 1000 : 640);
     // (balloons and a surface change election by a crossfade: they aren't made of the seats that morph)
     balloonsLeave(a, b);
-    if (drawOf(b) !== "seats" || !startYearMorph(a, b, framed && lastFit ? lastFit : T, dir)) carryColours(a, b);
+    if (drawOf(b) !== "seats" || dmDotMap() || !startYearMorph(a, b, framed && lastFit ? lastFit : T, dir)) carryColours(a, b);
   }
   const ul = tlMark();
   renderTimeline(); tlGlide(ul); renderLegend(); renderStory(true); renderFilterPill(); renderBack(); writeURL();
@@ -13809,7 +14059,7 @@ const stampEl = (() => {
   return el;
 })();
 let stampShown = "", stampOff = 0;
-const stateAdj = (y) => (NSW_YEARS.has(y) ? "New South Wales" : VIC_YEARS.has(y) ? "Victorian" : QLD_YEARS.has(y) ? "Queensland" : WA_YEARS.has(y) ? "Western Australian" : NT_YEARS.has(y) ? "Northern Territory" : TAS_YEARS.has(y) ? "Tasmanian" : ACT_YEARS.has(y) ? "Canberran" : "South Australian");
+const stateAdj = (y) => (NSW_YEARS.has(y) ? "New South Wales" : VIC_YEARS.has(y) ? "Victorian" : QLD_YEARS.has(y) ? "Queensland" : WA_YEARS.has(y) ? "Western Australian" : NT_YEARS.has(y) ? "Northern Territory" : TAS_YEARS.has(y) ? "Tasmanian" : ACT_YEARS.has(y) ? "ACT" : "South Australian");
 function stampParts(y) {
   if (y === "now") return ["The House today", "Now"];
   if (isNowY(y)) return ["The Assembly today", "Now"];
@@ -13852,7 +14102,7 @@ function tlGlide(r0) {
   l.style.transformBox = "fill-box"; l.style.transformOrigin = "left center";
   l.animate([{ transform: `translate(${r0.left - r1.left}px, ${r0.top - r1.top}px) scaleX(${r0.width / r1.width})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
 }
-function metaLine(m = M(), sen = senOn() ? SENM : null) {
+function metaLine(m = M(), sen = senOn() || dmSenMap() ? SENM : null) {
   if (!m) return "";
   if (sen) return sen.lc ? `${STATE_POSS[stOfYear(sen.year)]} Legislative Council from ${longDate(sen.asOf)} · ${sen.divs.length} members` : sen.year === "now" ? `The Senate as it sits, ${longDate(sen.asOf)} · ${sen.divs.length} senators` : `The Senate from ${longDate(sen.asOf)}, after the ${sen.year} election · ${sen.divs.length} senators`;
   // the federal Now names its last move over a data tick: the newest "Since the election" entry
@@ -13867,7 +14117,7 @@ function metaLine(m = M(), sen = senOn() ? SENM : null) {
    hold — with a family walk moving the head once. Every unloaded year's line is measured from the
    facts assemble.mjs stamps in (data-stamp.mjs); only the chamber view walks into a Senate (and
    back to the House at SA 2026), so only it floors on its family's Senate lines too */
-const META_FACTS = /*@meta-facts*/{"house":{"1993":["1993-03-13",147,8431],"1996":["1996-03-02",148,8463],"1998":["1998-10-03",148,8311],"2001":["2001-11-10",150,8213],"2004":["2004-10-09",150,8234],"2007":["2007-11-24",150,8235],"2010":["2010-08-21",150,8951],"2013":["2013-09-07",150,9146],"2016":["2016-07-02",150,8328],"2019":["2019-05-18",151,8875],"2022":["2022-05-21",151,8479],"2025":["2025-05-03",150,8940],"act16":["2016-10-15",5,0],"act20":["2020-10-17",5,0],"act24":["2024-10-19",5,0],"nsw15":["2015-03-28",93,3324],"nsw19":["2019-03-23",93,2946],"nsw23":["2023-03-25",93,3117],"nt16":["2016-08-27",25,88],"nt20":["2020-08-22",25,116],"nt24":["2024-08-24",25,134],"qld17":["2017-11-25",93,1701],"qld20":["2020-10-31",93,1810],"qld24":["2024-10-26",93,1668],"sa18":["2018-03-17",47,0],"sa22":["2022-03-19",47,695],"sa26":["2026-03-21",47,753],"tas14":["2014-03-15",5,0],"tas18":["2018-03-03",5,0],"tas21":["2021-05-01",5,0],"tas24":["2024-03-23",5,0],"tas25":["2025-07-19",5,0],"vic14":["2014-11-29",88,1786],"vic18":["2018-11-24",88,1794],"vic22":["2022-11-26",88,1755],"vic26":["2026-11-28",88,1852],"wa17":["2017-03-11",59,752],"wa21":["2021-03-13",59,736],"wa25":["2025-03-08",59,743],"now":["2026-10-25",150,8940],"nswnow":["2026-11-04",93,3117],"qldnow":["2026-11-04",93,1668],"wanow":["2026-11-05",59,743]},"senate":{"1993":["1993-07-01",76],"1996":["1996-07-01",76],"1998":["1999-07-01",75],"2001":["2002-07-01",76],"2004":["2005-07-01",76],"2007":["2008-07-01",76],"2010":["2011-07-01",76],"2013":["2014-07-01",75],"2016":["2016-07-02",76],"2019":["2019-07-01",76],"2022":["2022-07-01",76],"2025":["2025-07-01",76],"now":["2026-11-26",76],"nsw15":["2015-03-28",42],"nsw19":["2019-03-23",42],"nsw23":["2023-03-25",42],"sa22":["2022-03-19",22],"sa26":["2026-03-21",22],"vic14":["2014-11-29",40],"vic18":["2018-11-24",40],"vic22":["2026-10-27",40],"vic26":["2026-12-18",40]},"mix":{"act16":{"lnp":2,"alp":3},"act20":{"alp":5},"act24":{"alp":5},"nsw15":{"lnp":54,"alp":34,"grn":3,"ind":2},"nsw19":{"lnp":48,"alp":36,"grn":3,"oth":3,"ind":3},"nsw23":{"lnp":36,"alp":45,"grn":3,"ind":9},"nt16":{"alp":18,"ind":5,"lnp":2},"nt20":{"alp":14,"oth":1,"lnp":8,"ind":2},"nt24":{"alp":4,"ind":3,"lnp":17,"grn":1},"qld17":{"alp":48,"lnp":39,"oth":3,"grn":1,"onp":1,"ind":1},"qld20":{"alp":52,"lnp":34,"oth":3,"grn":2,"onp":1,"ind":1},"qld24":{"alp":36,"lnp":52,"oth":3,"grn":1,"ind":1},"sa18":{"lnp":25,"alp":19,"ind":3},"sa22":{"alp":27,"lnp":16,"ind":4},"sa26":{"alp":34,"lnp":5,"ind":4,"onp":4},"tas14":{"alp":4,"lnp":1},"tas18":{"lnp":3,"alp":1,"grn":1},"tas21":{"lnp":2,"alp":1,"grn":2},"tas24":{"grn":3,"oth":1,"alp":1},"tas25":{"grn":1,"ind":1,"alp":2,"oth":1},"vic14":{"alp":47,"lnp":38,"grn":2,"ind":1},"vic18":{"alp":55,"lnp":27,"grn":3,"ind":3},"vic22":{"alp":56,"lnp":28,"grn":4},"vic26":{"lnp":74,"grn":9,"alp":3,"onp":2},"wa17":{"alp":41,"lnp":18},"wa21":{"alp":53,"lnp":6},"wa25":{"lnp":13,"alp":46}}};
+const META_FACTS = /*@meta-facts*/{"house":{"1993":["1993-03-13",147,8431],"1996":["1996-03-02",148,8463],"1998":["1998-10-03",148,8311],"2001":["2001-11-10",150,8213],"2004":["2004-10-09",150,8234],"2007":["2007-11-24",150,8235],"2010":["2010-08-21",150,8951],"2013":["2013-09-07",150,9146],"2016":["2016-07-02",150,8328],"2019":["2019-05-18",151,8875],"2022":["2022-05-21",151,8479],"2025":["2025-05-03",150,8940],"act16":["2016-10-15",5,0],"act20":["2020-10-17",5,0],"act24":["2024-10-19",5,0],"nsw15":["2015-03-28",93,3324],"nsw19":["2019-03-23",93,2946],"nsw23":["2023-03-25",93,3117],"nt16":["2016-08-27",25,88],"nt20":["2020-08-22",25,116],"nt24":["2024-08-24",25,134],"qld17":["2017-11-25",93,1701],"qld20":["2020-10-31",93,1810],"qld24":["2024-10-26",93,1668],"sa18":["2018-03-17",47,0],"sa22":["2022-03-19",47,695],"sa26":["2026-03-21",47,753],"tas14":["2014-03-15",5,0],"tas18":["2018-03-03",5,0],"tas21":["2021-05-01",5,0],"tas24":["2024-03-23",5,0],"tas25":["2025-07-19",5,0],"vic14":["2014-11-29",88,1786],"vic18":["2018-11-24",88,1794],"vic22":["2022-11-26",88,1755],"vic26":["2026-11-28",88,1852],"wa17":["2017-03-11",59,752],"wa21":["2021-03-13",59,736],"wa25":["2025-03-08",59,743],"now":["2026-10-25",150,8940],"nswnow":["2026-11-04",93,3117],"qldnow":["2026-11-04",93,1668],"wanow":["2026-11-05",59,743]},"senate":{"1993":["1993-07-01",76],"1996":["1996-07-01",76],"1998":["1999-07-01",75],"2001":["2002-07-01",76],"2004":["2005-07-01",76],"2007":["2008-07-01",76],"2010":["2011-07-01",76],"2013":["2014-07-01",75],"2016":["2016-07-02",76],"2019":["2019-07-01",76],"2022":["2022-07-01",76],"2025":["2025-07-01",76],"now":["2026-11-26",76],"nsw15":["2015-03-28",42],"nsw19":["2019-03-23",42],"nsw23":["2023-03-25",42],"sa18":["2018-05-03",22],"sa22":["2022-03-19",22],"sa26":["2026-03-21",22],"tas14":["2014-05-03",15],"tas18":["2018-05-05",15],"tas21":["2021-05-01",15],"tas24":["2024-05-04",15],"tas25":["2025-05-24",15],"vic14":["2014-11-29",40],"vic18":["2018-11-24",40],"vic22":["2026-10-27",40],"vic26":["2026-12-18",40],"wa17":["2017-05-22",36],"wa21":["2021-05-22",36],"wa25":["2025-05-22",37]},"mix":{"act16":{"lnp":11,"alp":12,"grn":2},"act20":{"alp":10,"grn":6,"lnp":9},"act24":{"alp":10,"grn":4,"lnp":9,"oth":2},"nsw15":{"lnp":54,"alp":34,"grn":3,"ind":2},"nsw19":{"lnp":48,"alp":36,"grn":3,"oth":3,"ind":3},"nsw23":{"lnp":36,"alp":45,"grn":3,"ind":9},"nt16":{"alp":18,"ind":5,"lnp":2},"nt20":{"alp":14,"oth":1,"lnp":8,"ind":2},"nt24":{"alp":4,"ind":3,"lnp":17,"grn":1},"qld17":{"alp":48,"lnp":39,"oth":3,"grn":1,"onp":1,"ind":1},"qld20":{"alp":52,"lnp":34,"oth":3,"grn":2,"onp":1,"ind":1},"qld24":{"alp":36,"lnp":52,"oth":3,"grn":1,"ind":1},"sa18":{"lnp":25,"alp":19,"ind":3},"sa22":{"alp":27,"lnp":16,"ind":4},"sa26":{"alp":34,"lnp":5,"ind":4,"onp":4},"tas14":{"alp":7,"lnp":15,"grn":3},"tas18":{"lnp":13,"alp":10,"grn":2},"tas21":{"lnp":13,"alp":9,"grn":2,"ind":1},"tas24":{"grn":5,"oth":3,"alp":10,"lnp":14,"ind":3},"tas25":{"grn":5,"alp":10,"lnp":14,"ind":5,"oth":1},"vic14":{"alp":47,"lnp":38,"grn":2,"ind":1},"vic18":{"alp":55,"lnp":27,"grn":3,"ind":3},"vic22":{"alp":56,"lnp":28,"grn":4},"vic26":{"lnp":74,"grn":9,"alp":3,"onp":2},"wa17":{"alp":41,"lnp":18},"wa21":{"alp":53,"lnp":6},"wa25":{"lnp":13,"alp":46}},"none":{"1993":["cls"],"act16":["tpp","flow"],"act20":["tpp","flow"],"act24":["tpp","flow"],"nsw15":["cls"],"nsw19":["cls"],"nsw23":["cls"],"nt16":["flow","cls"],"nt20":["flow","cls"],"nt24":["flow","cls"],"qld17":["cls"],"qld20":["cls"],"qld24":["cls"],"sa18":["flow","cls"],"sa22":["cls"],"sa26":["cls"],"tas14":["tpp","flow"],"tas18":["tpp","flow"],"tas21":["tpp","flow"],"tas24":["tpp","flow"],"tas25":["tpp","flow"],"vic14":["flow","cls"],"vic18":["flow","cls"],"vic22":["flow","cls"],"vic26":["flow","cls"],"wa17":["flow","cls"],"wa21":["flow","cls"],"wa25":["flow","cls"]}};
 const ebHeights = new Map();
 function holdEyebrow() {
   const eb = $(".mp-sec > .rd-eyebrow"), meta = $("#mp-meta"), w = eb.clientWidth;
@@ -13922,7 +14172,7 @@ function frame(ts) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, Wpx, Hpx);
   // the map's sea first, under everything (the chamber's morph fades its own: drawMorph)
-  if (m && m.proj && !morph && S.view === "map") drawOcean(m, 1);
+  if (m && m.proj && !morph && S.view === "map" && !dmFlight.on) drawOcean(m, 1);
   // (nor a frame not yet coloured: at boot the landing election can land before the
   // legend's metadata, and a resize's frame in that gap had no colours to fill with)
   if (!m || !m.divCol) return;
@@ -13931,8 +14181,11 @@ function frame(ts) {
   if (fade) { fadeT = clamp((ts - fade.t0) / fade.dur, 0, 1); if (fadeT < 1) again = true; else { fade = null; for (const y of Object.values(Y)) { y.prevDivCol = y.prevBoothCol = null; } } }
   if (morph) {
     const t = clamp((ts - morph.t0) / morph.dur, 0, 1);
-    drawMorph(m, morph.to === "chamber" ? t : 1 - t);
+    const F = dawnOn() ? morph.F || chamberFrame(chamberGeom(m), Wpx, Hpx, chamberPads()) : undefined;
+    dmAsStood(morph.was, () => drawMorph(m, morph.to === "chamber" ? t : 1 - t, F));
     if (t < 1) again = true; else { morph = null; again = true; }
+  } else if (dmFlight.on) {
+    dmFlightDraw(ts); again = true;
   } else if (S.view === "map") {
     let mt = 1;
     if (ymorph) { mt = clamp((ts - ymorph.t0) / ymorph.dur, 0, 1); if (mt >= 1 || ymorph.to !== m) ymorph = null; }
@@ -13947,8 +14200,11 @@ function frame(ts) {
       drawIslands(m, mo.cross ? smooth(0.4, 1, mt) : 1); drawLabels(m);
       ovA = 1;
     } else {
+      // (the Dawn page's Senators come up as the map's own overlays go: app-9c-dawn-senate.js)
+      const sk = dawnOn() ? dmSenStep(ts) : 0;
       drawGeo(m, 1, streetK());
-      drawFocus(m); drawBooths(m); drawIslands(m); drawLabels(m);
+      if (sk < 1) { ovA = 1 - sk; drawFocus(m); drawBooths(m); drawIslands(m, 1 - sk); drawLabels(m); ovA = 1; } else islDrawn = [];
+      if (dawnOn()) drawSenators(m);
     }
     if (ywait) { waitSheen(ts); again = true; }
   } else if (S.view === "chamber") {
@@ -14009,11 +14265,11 @@ let urlReady = false;
 function writeURL() {
   if (!urlReady) return;
   const m = M(), p = new URLSearchParams();
-  if (S.year !== "now") p.set("y", S.year);
+  if (S.year !== "now" || dawnOn()) p.set("y", S.year); // (Dawn's page opens a bare address on the last election)
   if (S.lens !== "winner") p.set("l", S.lens);
   if (S.lens === "tpp" && S.tppMode === "swing") p.set("m", "swing");
   if (S.lens === "fp") { p.set("p", S.party); if (S.fpMode === "change") p.set("m", "change"); }
-  if (S.lens === "senate") { p.set("p", S.party); if (!senGap()) p.set("m", "share"); }
+  if (S.lens === "senate") { p.set("p", S.party); if (dawnOn() ? senGap() : !senGap()) p.set("m", dawnOn() ? "gap" : "share"); }
   if (S.lens === "flow") { p.set("p", S.from); if (S.vs !== "lnp") p.set("f", S.vs); }
   if (S.lens === "senpref") { p.set("sp", S.spPair); p.set("p", S.spFrom); }
   if (S.lens === "seifa") { p.set("i", S.index); if (isInc() && S.incMode !== "med") p.set("iv", S.incMode); if (isAge() && S.ageMode !== "med") p.set("av", S.ageMode); if (isEdu() && S.eduMode !== "uni") p.set("ev", S.eduMode); if (isFam() && S.famMode !== "u15") p.set("fv", S.famMode); if (isImm() && S.immMode !== "lang") p.set("mv", S.immMode); if (isCob()) p.set("cb", S.cob); if (isRel() && S.rel !== "norel") p.set("rl", S.rel); if (isTen() && S.ten !== "mort") p.set("tn", S.ten); if (isAnc()) p.set("an", S.anc); if (isOcc()) p.set("oc", S.occ); if (isInd()) p.set("in", S.ind); if (isMar() && S.mar !== "marr") p.set("ma", S.mar); }
@@ -14049,6 +14305,7 @@ function readURL() {
   const yr = p.get("y"); if (yr && YEARS.includes(yearOf(yr))) S.year = yearOf(yr);
   const l = p.get("l"); if (l && (yearLenses(S.year).some((x) => x.id === l) || (l === "senpref" && (!STATE_YEARS.has(S.year) || SEN_PREF_STATE_FRAMES.has(S.year))))) S.lens = l;
   const mm = p.get("m"); if (mm === "swing") S.tppMode = "swing"; if (mm === "change") S.fpMode = "change"; if (mm === "share" && S.lens === "senate") S.senMode = "share";
+  if (dawnOn()) S.senMode = mm === "gap" ? "gap" : "share"; // (a Senate tab opens on the Senate's own vote there, as the House's does)
   const dw = p.get("draw"); if (dw && DRAWS.some(([k]) => k === dw)) S.draw = dw;
   if (p.get("cs") === "type") CH.split = true;
   const cv = p.get("cv"); if (cv && CH_VS[cv]) { CH.tpp = "cast"; CH.vs = cv; }
@@ -14092,6 +14349,7 @@ function readURL() {
   const v = p.get("v"); if (v === "chamber" || v === "list") S.view = v;
   const o = p.get("o"); if (o === "plan" || o === "sort") S.seat = o;
   if (p.get("c") === "senate") { S.house = "senate"; if (SEN_LENSES.some((l) => l.id === p.get("sl"))) S.senLens = p.get("sl"); senFromURL = p.get("ss"); }
+  if (dawnOn() && (S.lens === "senate" || S.lens === "senpref")) S.house = "senate"; // (the Dawn page: a Senate reading is in the Senate)
   fsFromURL = p.get("fs") === "1";
   return p.get("s");
 }
@@ -14125,7 +14383,7 @@ canvas.addEventListener("pointermove", (e) => {
     const mm = M(), hit = h && AR.pack ? areasHit(mm, tipAt[0], tipAt[1]) : null;
     AR.here = hit ? { ...hit, v: areasValue(AR.pack, mm, hit.i, AR.lane) } : null;
   }
-  const same = (h && S.hover && h.kind === S.hover.kind && h.i === S.hover.i) || (!h && !S.hover);
+  const same = (h && S.hover && h.kind === S.hover.kind && h.i === S.hover.i && h.st === S.hover.st && h.mem === S.hover.mem) || (!h && !S.hover);
   if (!same) { S.hover = h; schedule(); }
   if (h) showTipAt(tipFor(h), e.clientX, e.clientY); else hideTip();
   canvas.style.cursor = h ? "pointer" : "";
@@ -14138,6 +14396,10 @@ canvas.addEventListener("click", (e) => {
   if (ti >= 0) { flyToTown(ti); return; }
   const h = hitTest(e.clientX - r.left, e.clientY - r.top);
   if (h && h.kind === "sen") { selectSen({ level: "sen", st: SENM.divs[h.i].st, i: h.i }); return; }
+  if (h && h.kind === "sst") { selectSen({ level: "state", st: h.st }); return; }
+  if (dmSenMap()) return;
+  // (a finger on a seat too small to touch, on the Dawn page, goes in to it first)
+  if (dmTap(e.clientX - r.left, e.clientY - r.top, h)) return;
   if (!h && senOn()) { if (S.ssel.level !== "aus") selectSen({ level: "aus" }); return; }
   if (!h) {
     // a click on open water lets the selection out — always in the chamber,
@@ -14156,7 +14418,7 @@ canvas.addEventListener("click", (e) => {
 // a double click on open water takes the map all the way out home (the pair's
 // first click has already let any selection out where the camera stands)
 canvas.addEventListener("dblclick", (e) => {
-  if (S.view !== "map") return;
+  if (S.view !== "map" || dmDotMap()) return;
   const r = canvas.getBoundingClientRect();
   if (hitTest(e.clientX - r.left, e.clientY - r.top)) return;
   goAus();
@@ -14281,7 +14543,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.slens) { setSenLens(t.dataset.slens); return; }
   if (t.dataset.sgo && SENM) { const [k, v] = t.dataset.sgo.split(":"); selectSen(k === "aus" ? { level: "aus" } : k === "state" ? { level: "state", st: v } : { level: "sen", st: SENM.divs[+v].st, i: +v }); return; }
   if (t.dataset.view) { setView(t.dataset.view); return; }
-  if (t.dataset.seat) { if (t.dataset.seat !== seatMode(CM() || M())) { S.seat = t.dataset.seat; startChamberGlide(); renderLegend(); writeURL(); schedule(); miniCh.dirty = true; } return; }
+  if (t.dataset.seat) { if (t.dataset.seat !== seatMode(CM() || M())) { S.seat = t.dataset.seat; startChamberGlide(); renderLegend(); if (dawnOn()) renderStory(true); writeURL(); schedule(); miniCh.dirty = true; } return; }
   if (t.dataset.draw) { setDraw(t.dataset.draw); return; }
   if (t.dataset.flip === "tpp") { S.tppMode = S.tppMode === "swing" ? "share" : "swing"; lensParamChanged(); return; }
   if (t.dataset.flip === "fp") { S.fpMode = S.fpMode === "change" ? "share" : "change"; lensParamChanged(); return; }
@@ -14348,18 +14610,18 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !typing) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
-    if (senOn()) { const s = S.ssel; if (s.level === "sen") selectSen({ level: "state", st: s.st }); else if (s.level === "state") selectSen({ level: "aus" }); }
+    if (senOn() || dmSenMap()) { const s = S.ssel; if (s.level === "sen") selectSen({ level: "state", st: s.st }); else if (s.level === "state") selectSen({ level: "aus" }); }
     else goUp();
   }
   // A focused chart toggle keeps its native keyboard activation.
   if (e.key === " " && e.target.closest("[data-vt-mode],[data-vt-party]")) return;
-  if (e.key === "b") { if (S.view === "map" && !$("#zback").hidden) { e.preventDefault(); goAus(); } }
+  if (e.key === "b") { if (S.view === "map" && !$("#zback").hidden) { e.preventDefault(); $("#zback").click(); } }
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); (lensHover ? walkLens : walkYear)(e.key === "ArrowRight" ? 1 : -1); }
   if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); walkLane(e.key === "ArrowDown" ? 1 : -1); }
 });
 $("#zin").addEventListener("click", () => zoomBy(1.8));
 $("#zout").addEventListener("click", () => zoomBy(1 / 1.8));
-$("#zback").addEventListener("click", () => goAus());
+$("#zback").addEventListener("click", () => (dawnOn() && (!FS.on || dmSenMap()) ? dmBack() : goAus()));
 function themeChanged() {
   TH = readTheme(); buildRamps(); hatchCanvas = null; recolor(false); renderLegend(); renderStory(true); renderTimeline();
   if (S.view === "list") renderList(true);
@@ -14447,7 +14709,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   renderFrames();
   const meta = loadLegendMeta();
   showLoading(true);
-  try { await Promise.all([loadYear(S.year), meta, S.lens === "senate" || (S.lens === "senpref" && svYear(S.year) != null) ? Promise.all([loadSenateDeck(S.year), loadSenatePrefsPair(S.year), loadSenatePair(S.year), loadSenateFloor()]) : null, S.lens === "senpref" && svYear(S.year) == null ? loadSenatePrefsPair(S.year) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[S.year] != null && !STATE_YEARS.has(S.year) ? loadSenatePrefs(AXIS_FRAMES[S.year]) : null]); } catch (err) { console.error("Map data load failed", err.stack || err); showLoading(true, "The map’s data didn’t load. Reload the page to try again."); return; }
+  try { await Promise.all([loadYear(S.year), meta, ...(dawnOn() ? dmNeeds(S.year) : []), dawnOn() ? null : S.lens === "senate" || (S.lens === "senpref" && svYear(S.year) != null) ? Promise.all([loadSenateDeck(S.year), loadSenatePrefsPair(S.year), loadSenatePair(S.year), loadSenateFloor()]) : null, !dawnOn() && S.lens === "senpref" && svYear(S.year) == null ? loadSenatePrefsPair(S.year) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[S.year] != null && !STATE_YEARS.has(S.year) ? loadSenatePrefs(AXIS_FRAMES[S.year]) : null]); } catch (err) { console.error("Map data load failed", err.stack || err); showLoading(true, "The map’s data didn’t load. Reload the page to try again."); return; }
   warmHi(S.year); // the landing frame earns its hi geometry at once; every other frame's waits for its first visit
   Y[S.year].viewedAt = performance.now();
   // a deep-linked birthplace picks what the year's own menu can't print
@@ -14471,6 +14733,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   if (bmc && !bmc.tenKeys && S.index === LENS_TEN) S.index = "irsad";
   if (bmc && !(bmc.marKeys || []).includes(S.mar)) S.mar = (bmc.marKeys || [])[0] || "marr";
   if (bmc && !bmc.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  if (bmc && !ageViews(bmc).includes(S.ageMode)) S.ageMode = ageViews(bmc)[0] || "med";
   // yesterday's hash on a statistics-era frame: the schooling read falls
   // back to University educated, the era's only education lane
   if (bmc && bmc.hasLane && S.index === LENS_EDU && bmc.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => bmc.hasLane[k] !== false) || "uni";
@@ -14479,7 +14742,8 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   // the immigration read's too — its Ancestry view gating on the boot
   // frame's ancestry table the same way
   if (bmc && S.index === LENS_IMM && ((S.immMode === "anc" && !(bmc.ancKeys && bmc.ancKeys.length)) || (S.immMode !== "anc" && bmc.hasLane && bmc.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(bmc.ancKeys && bmc.ancKeys.length) : !bmc.hasLane || bmc.hasLane[k] !== false) || "lang";
-  if (S.house === "senate") { try { await Promise.all([loadSenateFloor(), loadSenate(S.year)]); syncSenate(); applySenFromURL(); loadSenates(); } catch (e) { S.house = "reps"; } }
+  if (dawnOn()) { dmSettle(); try { await Promise.all(dmNeeds(S.year)); } catch (e) { S.house = "reps"; S.lens = "winner"; } syncSenate(); }
+  else if (S.house === "senate") { try { await Promise.all([loadSenateFloor(), loadSenate(S.year)]); syncSenate(); applySenFromURL(); loadSenates(); } catch (e) { S.house = "reps"; } }
   showLoading(false);
   $("#mp-meta").textContent = metaLine(); holdEyebrow();
   recolor(false);
@@ -14490,6 +14754,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   $("#view").classList.toggle("v-list", S.view === "list");
   $("#view").classList.toggle("v-chamber", S.view === "chamber");
   if (!applySelFromURL(selFromURL)) goAus({ fly: false });
+  if (dawnOn() && S.house === "senate" && senFromURL) { applySenFromURL(); if (!STATE_YEARS.has(S.year) && S.ssel.level !== "aus") goState(S.ssel.st, { fly: false }); renderStory(true); }
   { const at = new URLSearchParams(location.hash.slice(1)).get("at"); if (at && islOf(M(), at)) S.sel = { ...S.sel, isl: at }; }
   fitSelection(0, true); // frame the map's transform even when the page opened on the chamber
   urlReady = true; writeURL();
@@ -14497,8 +14762,9 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   $("#zoomer").dataset.view = S.view; $("#zoomer").hidden = S.view === "list";
   if (fsFromURL) fsEnter({ native: false, push: false, animate: false });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { schedule(); renderTimeline(); paintMiniChamber(); ebHeights.clear(); holdEyebrow(); });
-  window.__map = { S, Y, SF, AR, setDraw, setAxis, axisOf, axisArea, surfaceAt, surfaceData, surfaceEngine, surfaceReason, readingKey, tipFor, balloonSet, balloonLevel, undrawnOf, estBooths, drawOf, areasHit, areasValue, areasLane, areasVintage, M, walk(dir, y) { walkAim(y); walkYear(dir, true); }, walkLane, select, goDiv, goBooth, goState, goAus, setLens, setView, setYear, get T() { return T; }, get townPick() { return townPick; }, get townHitsNow() { return townHits.map((h) => h.slice()); }, get urbanOk() { return townPick >= 0 && !!urbanEntry(townPick); }, get projDrift() { const m = M(), ll = [115.8614, -31.9522], a = proj(ll), b = m.proj(ll); return [proj === m.proj, +((a[0] - b[0]) * T.k).toFixed(1), +((a[1] - b[1]) * T.k).toFixed(1)]; }, get townsDrawn() { return [...townSince.keys()].map((i) => PLACES[i][0]); }, get HOME() { return HOME; }, get ymorph() { return ymorph; }, get seaDrawn() { return [...seaSince.keys()]; },
+  window.__map = { S, Y, SF, AR, setHouse, selectSen, dmGo, get SENM() { return SENM; }, get dmHits() { return dmHits; }, setDraw, setAxis, axisOf, axisArea, surfaceAt, surfaceData, surfaceEngine, surfaceReason, readingKey, tipFor, balloonSet, balloonLevel, undrawnOf, estBooths, drawOf, areasHit, areasValue, areasLane, areasVintage, M, walk(dir, y) { walkAim(y); walkYear(dir, true); }, walkLane, select, goDiv, goBooth, goState, goAus, setLens, setView, setYear, get T() { return T; }, get townPick() { return townPick; }, get townHitsNow() { return townHits.map((h) => h.slice()); }, get urbanOk() { return townPick >= 0 && !!urbanEntry(townPick); }, get projDrift() { const m = M(), ll = [115.8614, -31.9522], a = proj(ll), b = m.proj(ll); return [proj === m.proj, +((a[0] - b[0]) * T.k).toFixed(1), +((a[1] - b[1]) * T.k).toFixed(1)]; }, get townsDrawn() { return [...townSince.keys()].map((i) => PLACES[i][0]); }, get HOME() { return HOME; }, get ymorph() { return ymorph; }, get seaDrawn() { return [...seaSince.keys()]; },
     get away() { return away; },
+    get dmChamber() { return dmChamberNow(); },
     fs: { enter: (o) => fsEnter(o), exit: (o) => fsExit(o), play: () => fsPlay(), stop: () => fsStop(), panel: (v) => fsPanel(v), sheet: (v) => fsSheet(v), get on() { return FS.on; }, get ins() { return { ...FS.ins }; }, get playing() { return !!FS.play; }, get native() { return FS.native; }, get px() { return FS.px; }, set px(v) { FS.px = v; Wpx = 0; resize(); } },
     get islands() { return islDrawn.map((c) => ({ key: c.s.key, r: c.r, docked: c.docked, dots: c.dots.map((d) => ({ j: d.j, x: d.x, y: d.y })) })); },
     landAt(px, py) { const m = M(); if (!m) return false; const g = geoOf(m); if (!g || !g.paths) return false; const bx = (px - T.x) / T.k, by = (py - T.y) / T.k; for (let i = 0; i < m.divs.length; i++) { const q = g.bb[i]; if (!q || bx < q[0][0] || bx > q[1][0] || by < q[0][1] || by > q[1][1]) continue; if (hitCtx.isPointInPath(g.paths[i], bx, by)) return true; } return false; },
@@ -14547,7 +14813,7 @@ const fsCanNative = () => {
   const de = document.documentElement;
   return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(de.requestFullscreen || de.webkitRequestFullscreen);
 };
-Object.assign(FS, { px: 8e6, el: null, parked: [], native: false, pushed: false, skipPop: false, leaving: false, bare: false, sheetUp: false, sheetDown: false, phone: false, play: null, auto: false, scrollY: 0, inert: [] });
+Object.assign(FS, { px: 8e6, el: null, parked: [], native: false, opening: false, pushed: false, skipPop: false, leaving: false, bare: false, sheetUp: false, sheetDown: false, phone: false, play: null, auto: false, scrollY: 0, inert: [] });
 
 function fsBuild() {
   if (FS.el) return;
@@ -14718,9 +14984,11 @@ function fsEnter(o = {}) {
   for (const c of FS.inert) c.inert = true;
   document.documentElement.classList.add("mp-fs", "mp-fs-lock");
   el.hidden = false; FS.veil.hidden = false;
-  FS.on = true;
+  FS.on = FS.opening = true;
   fsLayout(); fsView();
   el.classList.toggle("bare", FS.bare && !FS.phone);
+  // (the key takes its full-screen shape first: a phone's map is framed above the panel that holds it)
+  renderLegend();
   fsMeasure(true);
   const anim = !reduceMotion && o.animate !== false && !FS.native && r0.width > 0 && r0.bottom > 0 && r0.top < innerHeight;
   // the camera: held where it stood on screen as the frame opens round it, then flown to its fit
@@ -14739,6 +15007,7 @@ function fsEnter(o = {}) {
   fsPlayUI();
   FS.place = fsPlace();
   fsPlate();
+  FS.opening = false;
   if (anim) {
     const W = innerWidth, H = innerHeight;
     el.animate([{ clipPath: `inset(${r0.top}px ${W - r0.right}px ${H - r0.bottom}px ${r0.left}px round 4px)` }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 640, easing: FS_EASE });
@@ -14784,6 +15053,7 @@ async function fsExit(o = {}) {
   renderLegend(); lensOverflow(); fitSearchPlaceholder(); paintMiniChamber();
   document.documentElement.classList.remove("mp-fs-lock");
   try { window.scrollTo({ top: FS.scrollY, behavior: "instant" }); } catch (e) { window.scrollTo(0, FS.scrollY); }
+  if (dawnOn()) dmHold(true); // (turned while it was open: the page isn't the height it was)
   const r1 = FS.stagePh.getBoundingClientRect();
   const framed = S.view !== "map" || atLastFit() || !!flight || T.k <= HOME.k * 1.001;
   const anim = anim0 && r1.width > 0 && r1.bottom > 0 && r1.top < innerHeight;
@@ -14950,7 +15220,9 @@ function fsRail() {
   if (FS.lane.value !== String(li)) FS.lane.value = String(li);
   fsLaneWidth();
   const was = $(".fs-stop.on", FS.rail), r0 = was ? was.getBoundingClientRect() : null, y0 = was ? was.dataset.y : null;
-  const sen = senOn();
+  const sen = fsSen();
+  // (the Dawn page fetches the other elections' upper houses only once their marks are on show)
+  if (sen && dawnOn() && FS.senOf !== lane) { FS.senOf = lane; const off = lane.filter((y) => SEN_YEARS.includes(y) && !SENY[y]); if (off.length) Promise.all(off.map((y) => loadSenate(y).catch(() => null))).then(() => { if (fsSen()) fsRail(); }); }
   // (two-figure years on a rail too narrow for four: a phone's, or a narrow window's)
   const short = FS.phone || FS.rail.clientWidth < lane.length * 56;
   FS.rail.classList.toggle("short", short);
@@ -14976,7 +15248,7 @@ function fsRail() {
   if (!now) return;
   // the stop chosen comes into view on a rail that scrolls (a phone's), and its mark glides over from the last
   const rr = FS.rail.getBoundingClientRect(), nr = now.getBoundingClientRect();
-  if (nr.left < rr.left + 8 || nr.right > rr.right - 8) FS.rail.scrollTo({ left: FS.rail.scrollLeft + nr.left - rr.left - (rr.width - nr.width) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  if (nr.left < rr.left + 8 || nr.right > rr.right - 8) FS.rail.scrollTo({ left: FS.rail.scrollLeft + nr.left - rr.left - (rr.width - nr.width) / 2, behavior: reduceMotion || FS.opening ? "auto" : "smooth" }); // (it opens there: the browser's own full screen would cut a glide short)
   if (r0 && y0 !== String(S.year) && !reduceMotion) {
     const u = $("u", now), n1 = now.getBoundingClientRect();
     if (Math.abs(r0.left - n1.left) > 0.5) u.animate([{ transform: `translateX(${r0.left - n1.left}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.65,0,.35,1)" });
@@ -15065,7 +15337,7 @@ function fsStop() {
 // the election stands on a wide screen's map, its title plate, for as long as the view lasts
 function fsPlate() {
   if (stampEl.classList.contains("wait")) return;
-  if (FS.on && !FS.phone) { showStamp(S.year, 1); stampDone(); }
+  if (FS.on && !FS.phone) { showStamp(S.year, 1); stampDone(); if (S.view === "chamber") schedule(); }
   else { clearTimeout(stampOff); stampEl.classList.remove("on"); }
 }
 
@@ -15082,15 +15354,17 @@ function fsSeatAt(m, i, y) {
   const r = hh.find((x) => x[0] === y && !x[4]);
   return r ? { fam: FAM(r[2]), who: r[3], party: partyName(r[2]), tpp: r[1] } : y === m.year ? { fam: holdFam(d.hold), who: d.hold.n, party: d.hold.pn, tpp: null } : null;
 }
+// whose elections the rail and its cards show: the upper house, in its chamber or on any of the Dawn page's Senate tabs
+const fsSen = () => senOn() || (dawnOn() && S.house === "senate" && !!SENM);
 function fsMix(y) {
-  const sen = senOn(), st = sen ? (S.ssel.level !== "aus" ? S.ssel.st : "AUS") : S.sel.level === "state" ? S.sel.st : "AUS";
+  const sen = fsSen(), st = sen ? (S.ssel.level !== "aus" ? S.ssel.st : "AUS") : S.sel.level === "state" ? S.sel.st : "AUS";
   return sen ? SENY[y] && senCounts(SENY[y], (d) => st === "AUS" || d.st === st) : SUM && SUM.seats[y] ? SUM.seats[y][st] : st !== "NSW" && META_FACTS.mix && META_FACTS.mix[y];
 }
 function fsCard(b) {
   const card = FS.card;
   if (!card) return;
   if (!b || FS.phone) { card.hidden = true; card.dataset.y = ""; return; }
-  const y = yearOf(b.dataset.y), m = M(), sd = m ? selDiv() : null, sen = senOn();
+  const y = yearOf(b.dataset.y), m = M(), sd = m ? selDiv() : null, sen = fsSen();
   const f = META_FACTS.house && META_FACTS.house[y];
   let h = "";
   if (sd != null && m && !sen) {
@@ -15133,7 +15407,8 @@ function fsToast(delay) {
   FS.toastT = setTimeout(() => {
     if (!FS.on) return;
     FS.toast.hidden = false;
-    if (!reduceMotion) FS.toast.animate([{ opacity: 0, transform: "translate(-50%, 6px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 380, easing: FS_EASE });
+    const x = dawnOn() ? 0 : "-50%"; // (the Dawn page stands it by the panel, off the map's foot)
+    if (!reduceMotion) FS.toast.animate([{ opacity: 0, transform: `translate(${x}, 6px)` }, { opacity: 1, transform: `translate(${x}, 0)` }], { duration: 380, easing: FS_EASE });
     FS.toastT = setTimeout(fsToastOff, 5200);
   }, delay);
 }
@@ -15148,7 +15423,7 @@ function fsToastOff() {
 /* ----- the ways in and out ----- */
 $("#fsgo").addEventListener("click", () => fsEnter());
 document.addEventListener("keydown", (e) => {
-  const typing = e.target.closest && e.target.closest("input,select,textarea");
+  const typing = e.target.closest && e.target.closest("input,select,textarea,.fd-pop"); // (a Dawn menu takes a typed name)
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if ((e.key === "f" || e.key === "F") && !e.repeat) { e.preventDefault(); if (FS.on) fsExit(); else fsEnter(); return; }
   if (!FS.on) return;
@@ -15522,10 +15797,10 @@ addEventListener("resize", () => { if (RT.drop && !RT.drop.hidden) rtCloseMenu()
 
 /* =============================== the Dawn page ===============================
    /dawn/electoral-map/ (.build/dawn/template-emap.html) runs this same map under
-   html.mp-dawn. The page brings its own election and basis menus and its own
-   layout; here the canvas takes Dawn's colours, and each rebuild of the key is
-   dealt out to the page's slots. Declarations only: boot calls these before this
-   part has run. */
+   html.mp-dawn, in its own layout and with its own controls and figures
+   (app-9b-dawn-card.js, app-9c-dawn-senate.js, app-9d-dawn-ui.js); here the canvas takes
+   Dawn's colours, and the page is told what's up. Declarations only: boot calls
+   these before this part has run. */
 function dawnOn() { return typeof document !== "undefined" && document.documentElement.classList.contains("mp-dawn"); }
 // Dawn's warm paper, indigo ink and party colours (template.html's :root), over readTheme's
 function dawnTheme(T) {
@@ -15545,39 +15820,2511 @@ function dawnTheme(T) {
   T.sea = h("#ecebf6", "#0d1230"); T.seaLine = h("#d6d6ec", "#232a54");
   T.seaMark = h("#8d8cb4", "#6e76a8"); T.seaInk = h("#5f628f", "#9aa3d4");
 }
-/* the key's rows, dealt to the page: the basis's own settings over the map, with the
-   State, Seat type and city chips, Draw under the map, and the notes down with the seat's figures. The rows
-   move as they are, so the map's own clicks and menus still work on them */
 // the Election menu's wording: federal keeps "2025 election" / "Today"; a state's frame says whose it is
 function dawnYearLabel(y, name) {
   if (!STATE_YEARS.has(y)) return y === "now" ? "Today" : y + " election";
-  return isNowY(y) ? name + " today" : name + " 20" + String(y).slice(-2) + " election";
+  const n = name.replace(/^the /, "");
+  return isNowY(y) ? n + " today" : n + " 20" + String(y).slice(-2) + " election";
 }
+// the same in the room a phone's bar has: "2025", "Vic 2026", "NSW today"
+function dawnYearShort(y) {
+  if (!STATE_YEARS.has(y)) return y === "now" ? "Today" : String(y);
+  return STATE_SHORT[stOfYear(y)] + (isNowY(y) ? " today" : " 20" + String(y).slice(-2));
+}
+/* a state election's houses for the page's opening, which has only the federal Parliament's to itself: each one's seats
+   by party, and the lower's change, as the card beside the map gives them */
+function dawnParl(m) {
+  const y = m.year; if (!STATE_YEARS.has(y)) return null;
+  const st = stOfYear(y), now = isNowY(y), { N, cnt, idx } = areaStats(m, "AUS"), base = dmBase(m, "AUS", null, idx, cnt), sm = SENY[y];
+  if (dmHasUpper(y) && !sm && !dmAsked.has("p" + y)) { dmAsked.add("p" + y); loadSenate(y).then(() => { if (M() === m) dawnTell(); }).catch(() => dmAsked.delete("p" + y)); }
+  const six = (c) => { const o = { alp: 0, lnp: 0, grn: 0, onp: 0, ind: 0, oth: 0 }; for (const f in c) o[f in o ? f : "oth"] += c[f]; return o; };
+  const was = base ? six(base.c) : null, had = was && sum(Object.values(was)), late = sm && Math.abs(new Date(sm.asOf) - new Date(m.res.date)) > 9e9;
+  return {
+    label: dawnYearLabel(y, STATE_NAME[st]), now, lnp: [coalW(1), dmFam("lnp")],
+    when: (now ? `${cap(STATE_POSS[st])} ${dmLower(m)} as it sits today` : `${cap(STATE_NAME[st])} in ${monthYear(m.res.date)}${late ? `, with the Council as it sat in ${monthYear(sm.asOf)}` : ""}`)
+      + (!was ? "" : now ? `; the small figures are the change since the ${dmYr(NOW_OF[y])} election` : `; the small figures are the change from ${dmYr(base.y)}${had !== N ? `, when there were ${had} seats` : ""}`),
+    lower: { name: "Assembly", total: N, seats: six(cnt), was },
+    upper: sm ? { name: "Council", total: sm.seatsN, seats: six(senCounts(sm)), asOf: sm.asOf, source: sm.src } : null,
+  };
+}
+/* each rebuild of the key: the panel's own controls are drawn afresh from the state (dmChrome, app-9d-dawn-ui.js),
+   the notes the figures need go under them, and the page hears which election is up. The engine's key stays
+   whole, out of sight, for full screen's panel */
 function dawnSync() {
-  // (full screen keeps the key whole in its panel; the way out deals it out again)
   if (!dawnOn() || (FS.on && !FS.leaving)) return;
   const el = $("#legend"), m = M(); if (!el || !m) return;
-  // (a row of chips the reader has scrolled along stays there through the rebuild)
-  const slot = (id, nodes) => {
-    const s = $(id); if (!s) return;
-    const at = new Map([...s.children].map((n) => [n.id, n.scrollLeft]));
-    s.replaceChildren(...nodes); s.classList.toggle("none", !nodes.length);
-    for (const n of nodes) if (at.get(n.id)) n.scrollLeft = at.get(n.id);
-  };
-  const sub = el.querySelector(".lg-sub"), notes = [];
-  if (sub) { notes.push(...sub.querySelectorAll(":scope > .lg-note")); notes.forEach((n) => n.remove()); }
-  notes.push(...el.querySelectorAll(":scope > .lg-dn, :scope > .lg-note, :scope > .lg-shapes"), ...el.querySelectorAll(":scope > .lg-foot .lg-shapes"));
-  slot("#dm-opts", sub && sub.textContent.trim() ? [sub] : []);
-  slot("#dm-draw", [...el.querySelectorAll(":scope > .lg-draw")]);
-  slot("#dm-filters", [...el.querySelectorAll(":scope > .lg-filter")]);
-  slot("#dm-places", [...el.querySelectorAll(":scope > #cities")]);
-  slot("#dm-notes", notes);
-  const s = S.sel;
+  dmPut($("#dm-notes"), [dmCaveat(m), dmDrawn(m)].filter(Boolean).map((t) => `<p class="lg-note">${t}</p>`).join(""));
+  dmChrome();
+  dawnTell();
+}
+function dawnTell() {
+  const m = M(), s = S.sel;
   document.dispatchEvent(new CustomEvent("dawn-map", { detail: {
-    year: S.year, years: YEARS_FED, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name)]) })), lens: S.lens === "senpref" ? "flow" : S.lens, lenses: yearLenses(S.year),
-    view: S.view === "list" ? "list" : "map", level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
+    year: S.year, soon: dmSoon.y, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name), dawnYearShort(y)]) })),
+    parl: dawnParl(m), house: S.house, lens: S.lens, view: S.view, level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
   } }));
 }
+
+/* =============================== the Dawn card: the figures ===============================
+   On the Dawn page (.build/dawn/template-emap.html) the map and its figures are one panel. The
+   tabs choose what both show, and this part prints the card's side of it for the place chosen:
+   the country, a state, a seat or a polling place. Each tab prints its own parts and no others.
+   One bar draws every chamber (dmComp) and one row serves every list (dmRow), so the House and
+   the upper house read alike. The upper house's own tabs are in app-9c-dawn-senate.js; the bar
+   over the map, the tabs, the menus and the key are in app-9d-dawn-ui.js.
+   None of it runs on /map/. Function declarations where boot could reach them early. */
+
+/* ----- small pieces ----- */
+// across a chamber: Labor from the left, the crossbench, then One Nation and the Coalition from the right
+const DM_ACROSS = ["alp", "grn", "ind", "oth", "csa", "onp", "lnp"];
+const DM_LIST = ["alp", "lnp", "grn", "onp", "ind", "csa", "oth"];
+// the right as a label: what the state's own parties are called, short enough for a table's row
+function dmCoal() { return isNSW() || isVic() ? "Coalition" : isQld() ? "LNP" : isNT() ? "Country Liberals" : isWA() ? "Lib/Nat" : "Liberals"; }
+const dmFam = (f) => famLeg(f);
+const dmPair = (v, a, b) => `<span class="tr two" aria-hidden="true"><i style="width:${clamp(v, 0, 100).toFixed(2)}%;${swc(a)}"></i><i style="flex:1;${swc(b)}"></i><u></u></span>`;
+const dmSigned = (d) => (d == null ? "" : d ? `${d > 0 ? "+" : "−"}${Math.abs(d)}` : "no change");
+// a section: its heading, what the figures are, the figures
+function dmSec(title, body, note, cls) {
+  return body ? `<section class="dm-sec${cls ? " " + cls : ""}"><h3>${title}${note ? ` <small>${note}</small>` : ""}</h3>${body}</section>` : "";
+}
+const dmBtn = (attr, label) => `<button type="button" class="dm-btn" ${attr}>${label}</button>`;
+/* a chamber as one bar. The middle is the majority for whichever side crosses it, since Labor's
+   seats run in from the left and the Coalition's from the right */
+function dmComp(cnt, N, o = {}) {
+  const fams = DM_ACROSS.filter((f) => cnt[f]), need = Math.floor(N / 2) + 1, what = o.need || "for a majority";
+  const aria = `${fams.map((f) => `${dmFam(f)} ${cnt[f]}`).join(", ")}${o.vacant ? `, vacant ${o.vacant}` : ""}${o.line === false ? "" : `; ${need} ${what}`}`;
+  /* the figure sits in its own stretch of the bar where there's room to read it, and in the longer part of
+     it where the majority's mark crosses the middle of the figure */
+  const mark = o.line !== false, tot = N; let at = 0;
+  const seg = (f) => {
+    const a = at / tot, w = cnt[f] / tot; at += cnt[f];
+    if (w < (o.small ? 0.075 : 0.05)) return `<i style="flex:${cnt[f]} 1 0;${swc(f)}"></i>`;
+    const cross = mark && Math.abs(a + w / 2 - 0.5) < 0.045 && a < 0.5 && a + w > 0.5, left = 0.5 - a, right = a + w - 0.5;
+    if (cross && Math.max(left, right) < 0.05) return `<i style="flex:${cnt[f]} 1 0;${swc(f)}"></i>`;
+    return `<i${cross ? ` class="${left >= right ? "l" : "r"}"` : ""} style="flex:${cnt[f]} 1 0;${swc(f)}${cross ? `;--w:${((100 * Math.max(left, right)) / w).toFixed(1)}%` : ""}"><b>${cnt[f]}</b></i>`;
+  };
+  const goal = o.need ? `${need} ${what}` : `${need} of ${N} ${what}`;
+  const vac = o.vacant ? `<i class="vac" style="flex:${o.vacant} 1 0"></i>` : "";
+  return `<div class="dm-comp${o.small ? " sm" : ""}" role="img" aria-label="${esc(aria)}"><div>${fams.filter((f) => f !== "lnp").map(seg).join("")}${((at += o.vacant || 0), vac)}${cnt.lnp ? seg("lnp") : ""}</div>${o.line === false ? "" : `<u><span>${goal}</span></u>`}</div>`;
+}
+// its parties: name, seats, and the change since the count before
+const dmVac = (n, wrap) => (n ? wrap(`<i class="vac"></i>Vacant`, n) : ""); // (a seat empty that day)
+function dmParties(cnt, base, empty) {
+  const fams = DM_LIST.filter((f) => cnt[f] || (base && base[f] > 0));
+  return `<ul class="dm-ps">${fams.map((f) => `<li><span><i style="${swc(f)}"></i>${dmFam(f)}</span><b>${cnt[f] || 0}</b>${base ? `<small>${dmSigned((cnt[f] || 0) - (base[f] || 0))}</small>` : ""}</li>`).join("")}${dmVac(empty, (t, n) => `<li><span>${t}</span><b>${n}</b></li>`)}</ul>`;
+}
+// the same on one line, for the chamber that isn't the card's own
+const dmInline = (cnt, empty) => `<p class="dm-in">${DM_LIST.filter((f) => cnt[f]).map((f) => `<span><i style="${swc(f)}"></i>${dmFam(f)} <b>${cnt[f]}</b></span>`).join("")}${dmVac(empty, (t, n) => `<span>${t} <b>${n}</b></span>`)}</p>`;
+/* one row of any list: a name (and a line under it), a track, a figure (and its change). attr makes
+   it a button; sw is a swatch, the place's own colour on the map */
+function dmRow(r) {
+  const tag = r.attr ? "button" : "div";
+  return `<${tag} class="dm-row${r.cls ? " " + r.cls : ""}"${r.attr ? ` type="button" ${r.attr}` : ""}${r.extra ? " data-extra hidden" : ""}${r.on != null ? ` aria-pressed="${!!r.on}"` : ""}><span class="nm">${r.sw ? `<i style="background:${r.sw}"></i>` : ""}<span>${r.nm}${r.sub ? `<small>${r.sub}</small>` : ""}</span></span>${r.tr ?? ""}<span class="v">${r.v ?? ""}</span>${r.d != null ? `<span class="d">${r.d}</span>` : ""}</${tag}>`;
+}
+const dmRows = (rows, cls, attr) => (rows.length ? `<div class="dm-rows${cls ? " " + cls : ""}"${attr ? " " + attr : ""}>${rows.map(dmRow).join("")}</div>` : "");
+// a list that opens: the rest of it waits behind a button
+const dmMore = (what) => dmBtn("data-dmmore", what);
+const dmSeatName = (m, d) => `${ds(d.n)}${STATE_YEARS.has(m.year) || S.sel.level !== "aus" ? "" : ` <em>${STATE_SHORT[d.st]}</em>`}`;
+
+/* ----- which tab, which place ----- */
+function dmCard(m) {
+  const s = S.sel;
+  if (S.house === "senate" && S.lens === "winner") return dmMembersCard(m);
+  if (s.level === "booth") return dmPlaceCard(m, s.booth);
+  if (s.level === "div") return dmSeatCard(m, s.div);
+  return dmAreaCard(m, s.level === "state" ? s.st : "AUS");
+}
+function dmStory(force) {
+  const m = M(); if (!m) return;
+  const s = S.sel, ss = S.ssel;
+  const key = [S.year, S.house, S.lens, S.senLens, ss.level, ss.st, ss.i, S.draw, S.axis, S.tppMode, S.fpMode, S.senMode, S.party, S.from, S.vs, S.spPair, S.spFrom, S.index, S.view, s.level, s.st, s.div, s.booth, filtersKey()].join("|");
+  if (!force && key === storyKey) return;
+  const was = storyKey;
+  storyKey = key;
+  const el = $("#story"), c = dmCard(m);
+  el.dataset.lens = S.house === "senate" ? "senate" : S.lens;
+  el.dataset.view = s.level;
+  el.innerHTML = `<header class="dm-hed"><h2 id="map-h">${c.hed}</h2>${c.by ? `<p class="dm-by">${c.by}</p>` : ""}${c.dek ? `<p class="dek">${c.dek}</p>` : ""}</header>${c.body || ""}`;
+  hydrateDists();
+  dmPaintTiles();
+  dmAsk(m);
+  if (dmReady) { dmTrail(m); dmSight(); } // (a senator picked in the chamber redraws no key)
+  if (FS.on) fsStory(was !== key);
+}
+/* what the card can use but doesn't wait for: the upper house beside the House's seats, the
+   Senate vote beside the primaries. It prints without them, and again once they arrive */
+const dmAsked = new Set();
+function dmAsk(m) {
+  const again = (k, p) => { if (dmAsked.has(k)) return; dmAsked.add(k); p.then(() => { if (M() === m) { syncSenate(); renderStory(true); } }).catch(() => dmAsked.delete(k)); };
+  const y = m.year;
+  if (S.lens === "winner" && SEN_YEARS.includes(y) && !SENY[y]) again("s" + y, loadSenate(y));
+  if ((S.lens === "fp" || S.lens === "senate") && svYear(y) != null && !SV[svYear(y)]) again("v" + y, loadSenateVote(svYear(y)));
+}
+
+/* ----- the current reading over a set of seats pooled: [figure, change] ----- */
+function dmFlowShare(m, idx, F) {
+  let a = 0, t = 0;
+  for (const i of idx) { const d = m.divs[i]; if (!flowSeat(d)) continue; for (const f of d.flows) if (f.cand.b === F) { a += d.alpSide === 0 ? f.ta : f.tb; t += f.ta + f.tb; } }
+  return t ? (100 * a) / t : null;
+}
+function dmPool(m, A, idx) {
+  const nn2 = (v) => (v == null || !Number.isFinite(v) ? null : v);
+  switch (S.lens) {
+    case "tpp": return axisNow(m) !== "AC" ? [axisArea(m, idx), null] : S.tppMode === "swing" ? [nn2(A.tppSw), null] : [nn2(A.tpp), nn2(A.tppSw)];
+    case "fp": return S.fpMode === "change" ? [nn2(A.fpSw[S.party]), null] : [nn2(A.fp[S.party]), nn2(A.fpSw[S.party])];
+    case "flow": return [dmFlowShare(m, idx, S.from), null];
+    case "informal": return [nn2(infModeOf(m) === "exhaust" ? A.exhPct : A.infPct), null];
+    case "senate": { const r = senArea(m, idx, S.party); return r ? [senGap() ? r.gap : r.sen, null] : [null, null]; }
+    case "senpref": { const r = spArea(m, idx); return [r ? r.share : null, null]; }
+    case "seifa": return [isDemo() ? nn2(demoAreaShare(A.demo)) : null, null]; // (an area's shares are in percent already; a seat's are not)
+  }
+  return [null, null];
+}
+const dmMedian = () => incMed() || ageMed() || arrMed();
+// is the reading a gain or a loss, rather than a level?
+const dmDelta = () => (S.lens === "tpp" && S.tppMode === "swing") || (S.lens === "fp" && S.fpMode === "change") || (S.lens === "senate" && senGap());
+// is it one count shared between two parties? then which two, the first from the left
+function dmTwo(m) {
+  if (S.lens === "tpp" && S.tppMode !== "swing") return axisNow(m) === "AC" ? ["alp", "lnp"] : SP_PAIRS[axisNow(m)];
+  if (S.lens === "flow") return ["alp", S.vs === "onp" ? "onp" : "lnp"];
+  if (S.lens === "senpref") return SP_PAIRS[S.spPair];
+  return null;
+}
+// (a scale two parties share runs from Labor, or the first of the pair, on the left: the key, the bars and the spread alike)
+const dmFlip = (m) => !!dmTwo(m) || (S.lens === "tpp" && S.tppMode === "swing");
+function dmVal(v) {
+  if (v == null) return "–";
+  if (S.lens === "seifa") return !isDemo() ? String(v) : incMed() ? mny(v) : dmMedian() ? String(Math.round(v)) : `${f1(v)}%`;
+  if (dmDelta()) return sgn(v);
+  return S.lens === "flow" || S.lens === "senpref" ? `${f0(v)}%` : `${f1(v)}%`;
+}
+// the track beside a figure: two parties' shares end to end, a gain or loss from the middle, or a bar
+function dmTrack(m, v, span) {
+  if (v == null) return `<span class="tr"></span>`;
+  const two = dmTwo(m);
+  if (two) return dmPair(v, two[0], two[1]);
+  const c = colorOf(v), P = S.lens === "fp" || S.lens === "senate" ? S.party : null;
+  if (dmDelta()) {
+    // a swing to Labor runs left, as Labor's side does everywhere; a party's own gain runs right
+    const w = clamp((50 * Math.abs(v)) / span, 0, 50), left = S.lens === "tpp" ? v > 0 : v < 0;
+    const col = S.lens === "tpp" ? `var(--m-${v > 0 ? "alp" : "lnp"})` : v > 0 ? `var(--m-${P})` : "var(--rule2)";
+    return `<span class="tr mid" aria-hidden="true"><i style="${left ? "right" : "left"}:50%;width:${w.toFixed(2)}%;background:${col}"></i><u></u></span>`;
+  }
+  if (dmMedian()) { const [lo, hi] = demoRange(); return `<span class="tr dot" aria-hidden="true"><i style="left:${(100 * clamp((v - lo) / (hi - lo), 0, 1)).toFixed(1)}%;background:${colCss(c)}"></i></span>`; }
+  return `<span class="tr" aria-hidden="true"><i style="width:${clamp((100 * v) / span, 0, 100).toFixed(2)}%;background:${P ? `var(--m-${P})` : S.lens === "seifa" ? colCss(c) : "var(--ink2)"}"></i></span>`;
+}
+function dmSpan(vals) {
+  const top = Math.max(...vals.filter((v) => v != null).map(Math.abs), 0.1);
+  return dmDelta() ? Math.max(2, Math.ceil(top)) : top > 40 ? Math.max(50, 10 * Math.ceil(top / 10)) : top > 10 ? 10 * Math.ceil(top / 10) : Math.ceil(top);
+}
+// what the figure is, in a few words, for the small print beside a heading
+function dmWhat(m) {
+  const P = S.party;
+  switch (S.lens) {
+    case "tpp": return S.tppMode === "swing" ? "two-party swing, points" : axisNow(m) === "AC" ? "Labor’s share, and swing" : `${axisCap()[0]}’s share`;
+    case "fp": return S.fpMode === "change" ? `${legW(P)}, change in points` : `${legW(P)}, share and change`;
+    case "flow": return `${possW(S.from)} preferences to Labor`;
+    case "informal": return infModeOf(m) === "exhaust" ? "exhausted ballots" : "informal ballots";
+    case "senate": return senGap() ? `${legW(P)}, Senate less House, points` : `${legW(P)}, share of the Senate vote`;
+    case "senpref": return `ranking ${spA()} ahead of ${spB()}`;
+    case "seifa": return esc(dmIndexLow());
+  }
+  return "";
+}
+
+// did the party the Primary tab is on stand in none of these seats? (no candidate is not a share of nought)
+const dmNoSen = (m, d) => { const s = svOf(m); return !!s && !d.by && !(svShare(s.divs[d.n], S.party) > 0); };
+const dmAbsent = (d) => (S.lens === "fp" && !(d.fp[S.party] > 0)) || (S.lens === "senate" && dmNoSen(M(), d));
+const dmNoStand = () => (S.party === "ind" || S.party === "oth" ? "None stood" : "Didn’t stand");
+/* ----- the lists every measured tab shares ----- */
+function dmAreaOf(m, st, cls) {
+  const A0 = m.areas[st]; if (!A0) return null;
+  if (!cls) return { A: A0, idx: A0.idx };
+  const idx = A0.idx.filter((i) => m.divs[i].cls === cls); if (!idx.length) return null;
+  const A = statClassArea(m, idx); A.demo = demoOf(m, idx);
+  // (its changes are read in the seats a party stood in both times: beside a share of every vote there, only where that's nearly all)
+  const all = sum(idx.map((i) => m.divs[i].formal)), had = (on) => sum(idx.filter((i) => on(m.divs[i])).map((i) => m.divs[i].formal)) >= 0.95 * all;
+  A.fpSw = Object.fromEntries(FAMS.map((f) => [f, had((d) => { const cs = d.c.filter((c) => c.b === f); return cs.length && cs.every((c) => c.sw != null); }) ? A.fpSw[f] : null]));
+  if (!had((d) => d.tppSw != null)) A.tppSw = null;
+  return { A, idx };
+}
+const dmSame = (rows) => new Set(rows.filter((r) => r[1] != null).map((r) => `${dmVal(r[1])} ${r[2] == null ? "" : sgn(r[2])}`)).size < 2;
+function dmByState(m) {
+  if (STATE_YEARS.has(m.year)) return "";
+  const cls = clsFilter(m), rows = STATES.map((st) => { const p = dmAreaOf(m, st, cls); return p && !p.idx.every((i) => dmAbsent(m.divs[i])) ? [st, ...dmPool(m, p.A, p.idx)] : [st, null, null]; });
+  if (rows.filter((r) => r[1] != null).length < 3 || dmSame(rows)) return "";
+  const span = dmSpan(rows.map((r) => r[1])), chg = rows.some((r) => r[2] != null);
+  return dmSec("State by state", dmRows(rows.map(([st, v, d]) => ({ attr: `data-go="state:${st}"`, nm: STATE_SHORT[st], tr: dmTrack(m, v, span), v: dmVal(v), d: chg ? (d == null ? "" : sgn(d)) : null })), "short"), chg ? dmWhat(m) : dmLevel(m));
+}
+function dmByType(m, st) {
+  if (STATE_YEARS.has(m.year)) return "";
+  const rows = CLS.map((c) => { const p = dmAreaOf(m, st, c); return p ? [c, ...dmPool(m, p.A, p.idx)] : null; }).filter((r) => r && r[1] != null);
+  if (rows.length < 2 || dmSame(rows)) return "";
+  const span = dmSpan(rows.map((r) => r[1])), chg = rows.some((r) => r[2] != null), none = chg ? rows.filter((r) => r[2] == null).map((r) => CLS_SHORT[r[0]].toLowerCase()) : [];
+  return dmSec("By type of seat", dmRows(rows.map(([c, v, d]) => ({ attr: `data-cls="${c}"`, on: S.f.cls === c, nm: CLS_SHORT[c], tr: dmTrack(m, v, span), v: dmVal(v), d: chg ? (d == null ? "–" : sgn(d)) : null })))
+    + (none.length ? `<p class="dm-note">No change is given for ${listAnd(none)} seats: some can’t be compared with ${dmPrev(m)}.</p>` : ""), chg ? dmWhat(m) : dmLevel(m));
+}
+// the seats at each end, each in its colour on the map
+function dmEnds(m, idx, n = 5) {
+  if (S.lens === "seifa" && !isDemo()) {
+    const ys = idx.map((i) => ({ i, q: m.divs[i].seifa[S.index] })).filter((x) => x.q && x.q.pct != null && x.q.v != null).sort((a, b) => b.q.v - a.q.v), k = Math.min(n, Math.floor(ys.length / 2)), note = `${IX_ABBR[S.index]} score; the average area scores 1,000`;
+    if (!k) return "";
+    const row = (x) => ({ ...dmSeatRow(m, x.i, 0), v: int(Math.round(x.q.v)) });
+    if (ys.length <= 2 * n) return dmSec(dmEach(m), dmRows(ys.map(row), "bare"), note);
+    return dmSec(dmEach(m), `<div class="dm-two"><div><h4>Highest</h4>${dmRows(ys.slice(0, k).map(row), "bare")}</div><div><h4>Lowest</h4>${dmRows(ys.slice(-k).reverse().map(row), "bare")}</div></div>`, note);
+  }
+  const xs = idx.map((i) => ({ i, v: divValue(m, i) })).filter((x) => x.v != null && !dmAbsent(m.divs[x.i])).sort((a, b) => b.v - a.v);
+  if (dmSame(xs.map((x) => [x.i, x.v]))) return "";
+  if (xs.length <= 2 * n) return xs.length > 1 ? dmSec(dmEach(m), dmRows(xs.map((x) => dmSeatRow(m, x.i, x.v)), "bare"), dmLevel(m)) : "";
+  const k = Math.min(n, Math.floor(xs.length / 2)), two = dmTwo(m), sw = S.lens === "tpp" && S.tppMode === "swing";
+  const best = (f) => `Best for ${f === "alp" ? "Labor" : f === "lnp" ? coalW(0) : f === "onp" ? "One Nation" : "the Greens"}`;
+  const [hi, lo] = sw ? ["Biggest swings to Labor", `And to ${coalW(0)}`] : two && S.lens === "tpp" ? [best(two[0]), best(two[1])] : ["Highest", "Lowest"];
+  const col = (t, a) => `<div><h4>${t}</h4>${dmRows(a.map((x) => dmSeatRow(m, x.i, x.v)), "bare")}</div>`;
+  return dmSec(dmEach(m), `<div class="dm-two">${col(hi, xs.slice(0, k))}${col(lo, xs.slice(-k).reverse())}</div>`, dmLevel(m));
+}
+// what a list of the seats' own figures shows: the level alone
+const dmLevel = (m) => dmWhat(m).replace(/, (share and change|and swing)$/, (t) => (t === ", and swing" ? "" : ", share"));
+const dmEach = (m) => (isHareClark(m) ? "Electorate by electorate" : "Seat by seat");
+const dmBallots = (m) => (spGvtYear(m.year) != null ? "by the parties’ tickets" : STATE_YEARS.has(m.year) ? "Council ballots" : "Senate ballots");
+const dmSeatRow = (m, i, v) => ({ attr: `data-go="div:${i}"`, sw: colCss(m.divCol[i]), nm: dmSeatName(m, m.divs[i]), v: dmVal(v) });
+// the spread of a reading over the seats that have it: a party's is over the ones it stood in
+function dmSpreadOf(m, idx) {
+  const on = idx.filter((i) => divValue(m, i) != null), n = on.length; if (n < 10) return "";
+  const party = S.lens === "fp" && idx.every((i) => divValue(m, i) != null || dmAbsent(m.divs[i]));
+  return dmSpread(m, "seats", on.map((i) => m.divs[i]), `Across the ${n} seats${n === idx.length ? "" : party ? ` ${subj(S.party)} contested` : S.lens === "tpp" && S.tppMode !== "swing" ? " with a count" : dmDelta() || S.lens === "tpp" ? " with a change on file" : " with a figure"}`);
+}
+function dmSpread(m, unit, rows, title) {
+  if (S.lens === "senpref" && !spOf(m)) return "";
+  return `<section class="dm-sec dm-spread"><h3>${title}</h3>${distBlock(m, unit, rows, { compact: true, flip: dmFlip(m) })}</section>`;
+}
+// a seat's polling places at each end of the reading
+function dmPlaces(m, i) {
+  const b = m.booth, js = b.byDiv[i];
+  const all = `<div class="dm-act">${dmBtn("data-listbooths", `List all ${js.length} polling places`)}</div>`;
+  if (S.lens === "winner" || S.lens === "cls") {
+    const d = m.divs[i], led = {}; let n = 0;
+    for (const j of js) if (b.lead[j]) { led[b.lead[j].n] = (led[b.lead[j].n] || 0) + 1; n++; }
+    if (!n) return js.length ? `<section class="dm-sec">${all}</section>` : "";
+    const [a, z] = [d.A, d.B].sort((p, q) => (DM_ACROSS.indexOf(p.fam) - DM_ACROSS.indexOf(q.fam)) || 0), [an, zn] = pairNames(a, z);
+    return dmSec("Polling places", dmRows([[a, an], [z, zn]].map(([c, t]) => ({ sw: `var(--m-${c.fam})`, nm: ds(t), tr: `<span class="tr" aria-hidden="true"><i style="width:${((100 * (led[c.n] || 0)) / n).toFixed(1)}%;${swc(c.fam)}"></i></span>`, v: String(led[c.n] || 0) }))) + all, `who led in the final count at each`);
+  }
+  const vals = js.map((j) => ({ j, v: boothValue(m, j) })).filter((x) => x.v != null && !Number.isNaN(x.v) && b.votes[x.j] >= 100).sort((p, q) => q.v - p.v);
+  if (vals.length < 6 || dmSame(vals.map((x) => [x.j, x.v])) || (S.lens === "fp" && !(m.divs[i].fp[S.party] > 0))) return js.length ? `<section class="dm-sec">${all}</section>` : "";
+  const row = ({ j, v }) => ({ attr: `data-go="booth:${j}"`, sw: colCss(m.boothCol[j]), nm: ds(b.name[j]), sub: votesN(b.votes[j]), v: dmVal(v) });
+  return dmSec("Polling places", `<div class="dm-two"><div><h4>Highest</h4>${dmRows(vals.slice(0, 4).map(row), "bare")}</div><div><h4>Lowest</h4>${dmRows(vals.slice(-4).reverse().map(row), "bare")}</div></div><p class="dm-note">Of the places with 100 votes or more. ${dmUnplaced(m, i)}</p>${distBlock(m, "booths", js, { compact: true, flip: dmFlip(m) })}${all}`, dmWhat(m).replace(/, (share and change|and swing)$/, ""));
+}
+
+/* ----- the primaries: one table for the House and the Senate together ----- */
+// who: { idx } for a set of seats, { d } for a seat, { j } for a polling place. The House's column
+// leads under Primary, the Senate's under the Senate's own Vote; a row sets the party the map draws
+function dmVotes(m, who) {
+  const b = m.booth, s = svOf(m), sen = S.lens === "senate", P = S.party;
+  const A = who.idx ? (clsFilter(m) || !who.A ? statClassArea(m, who.idx) : who.A) : null;
+  const house = (f) => (A ? A.fp[f] : who.d ? who.d.fp[f] : nn(b.fp[f][who.j]));
+  const chg = (f) => { const v = A ? A.fpSw[f] : who.d ? fpChange(m, who.d, f) : null; return v == null || !Number.isFinite(v) ? null : v; };
+  const senate = (f) => {
+    if (!s || (who.d && who.d.by) || (who.j != null && m.divs[b.d[who.j]].by)) return null;
+    if (A) { const r = senArea(m, who.idx, f); return r ? r.sen : null; }
+    return svShare(who.d ? s.divs[who.d.n] : s.booths[b.id[who.j]], f);
+  };
+  const rows = ["alp", "lnp", "grn", "onp", "ind", "oth"].map((f) => ({ f, h: house(f), c: chg(f), s: senate(f) })).filter((r) => r.h > 0.05 || r.s > 0.05);
+  const hasS = rows.some((r) => r.s != null), hasC = !!A && rows.some((r) => r.c != null);
+  const top = Math.max(...rows.map((r) => Math.max(r.h || 0, r.s || 0)), 1);
+  const cell = (v, k) => `<td class="${k}">${v == null || (k !== "c" && !v) ? "–" : k === "c" ? sgn(v) : f1(v)}</td>`;
+  const head = (t, k) => `<th scope="col" class="${k}">${t}</th>`;
+  const cols = sen ? [["s", "Senate"], ["h", "House"]] : [["h", hasS ? "House" : "Share"], ...(hasC ? [["c", "Change"]] : []), ...(hasS ? [["s", "Senate"]] : [])];
+  const lead = cols[0][0];
+  return `<table class="dm-vt"><thead><tr><th scope="col" class="p">Party</th><th aria-hidden="true"></th>${cols.map(([k, t]) => head(t, k)).join("")}</tr></thead><tbody>${rows.map((r) => `<tr${r.f === P ? ' class="on"' : ""}><th scope="row" class="p"><button type="button" data-dmp="${r.f}" aria-pressed="${r.f === P}"><i style="${swc(r.f)}"></i>${dmFam(r.f)}</button></th><td class="t" aria-hidden="true"><span class="tr"><i style="width:${((100 * (r[lead] || 0)) / top).toFixed(1)}%;${swc(r.f)}"></i></span></td>${cols.map(([k]) => cell(r[k], k)).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ----- the country, a state or a type of seat ----- */
+function dmAreaCard(m, st) {
+  const hc = isHareClark(m);
+  if (hc && S.lens === "winner") { const c = dmHcArea(m); return { ...c, body: c.body + dmFoot(m) }; }
+  const aus = st === "AUS", cls = clsFilter(m), { A, idx, N, cnt } = scopeArea(m, st), stateF = STATE_YEARS.has(m.year);
+  const h = dmDated(m, dmAreaWords(m, st, { A, idx, N }));
+  let hed = hc ? dmHcText(h.hed) : h.hed, dek = hc ? dmHcText(h.dek) : h.dek, body = "";
+  const heads = (window.__dm && window.__dm.heads) || {};
+  switch (S.lens) {
+    case "winner": {
+      const verb = isNowY(m.year) ? "holds" : "won";
+      if (!aus || cls) ({ hed, dek } = dmWon(m, st, cls, idx, cnt));
+      else {
+        if (heads[m.year]) hed = heads[m.year];
+        const both = heads[m.year] || Math.max(cnt.alp || 0, cnt.lnp || 0) * 2 < N && !isNowY(m.year);
+        // (what has changed since the election is a list of its own, below)
+        const gs = dmHolders(m, idx, cnt), usual = gs.slice(0, 2).every((g) => g.k === "alp" || g.k === "lnp");
+        dek = [both ? (usual ? crossSentence(m, idx, verb) : dmRest(m, idx, gs.slice(2), verb)) : dmRest(m, idx, gs.filter((g) => g.k !== m.gov), verb), isNowY(m.year) ? "" : h.dek, stateF ? dmHung(m, cnt, N) : ""].filter(Boolean).join(" ");
+      }
+      const base = dmBase(m, st, cls, idx, cnt), since = base ? `change since ${dmYr(isNowY(m.year) ? NOW_OF[m.year] : base.y)}` : "";
+      body += dmSec(cls ? `${CLS_SHORT[cls]} seats` : dmLower(m), dmComp(cnt, N, { line: aus && !cls }) + dmParties(cnt, base && base.c), aus && !cls ? since : `${N} seats${since ? ", " + since : ""}`, "first");
+      body += dmMoves(m, idx, false);
+      if (!cls) body += dmUpper(m, st);
+      body += dmTiles(m, st);
+      if (aus && !stateF) body += dmStates(m, cls);
+      body += dmClosest(m, idx, aus ? 8 : 10);
+      break;
+    }
+    case "tpp": {
+      dek = h.note ?? dek;
+      const ax = axisNow(m), two = SP_PAIRS[ax], v = ax === "AC" ? A.tpp : axisArea(m, idx);
+      if (Number.isFinite(v) && !(h.partial && S.tppMode === "swing")) {
+        const names = ax === "AC" ? ["Labor", coalW(1).replace(/^The /, "")] : axisCap().map((t) => t.replace(/^The /, ""));
+        body += `<section class="dm-sec first">${dmCount([names[0], v, two[0]], [names[1], 100 - v, two[1]], ax === "AC" && !h.partial && A.tppSw != null && Number.isFinite(A.tppSw) ? dmSwing(A.tppSw, dmPrev(m)) : "")}</section>`;
+      }
+      body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx) + dmSpreadOf(m, idx) + dmCast(m, st, false);
+      break;
+    }
+    case "fp": {
+      body += `<section class="dm-sec first">${dmVotes(m, { idx, A })}</section>`;
+      body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx) + dmSpreadOf(m, idx) + dmCast(m, st, false);
+      break;
+    }
+    case "flow": {
+      body += dmSec("Where preferences went", dmFlows(areaFlowRows(m, idx)), "to the final two", "first");
+      body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx);
+      break;
+    }
+    case "informal": {
+      body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx) + dmSpreadOf(m, idx);
+      break;
+    }
+    case "cls": {
+      const by = CLS.map((c) => { const p = dmAreaOf(m, st, c); if (!p) return null; const n = {}; for (const i of p.idx) { const f = holdFam(m.divs[i].hold); n[f] = (n[f] || 0) + 1; } return [c, p, n]; }).filter(Boolean);
+      const lead = cls ? null : dmTypeHed(m, by, st);
+      if (lead) { hed = lead; dek = ""; } else if (!cls) ({ hed, dek } = dmWon(m, st, null, idx, cnt)); else { hed = dmWon(m, st, cls, idx, cnt).hed; dek = `${CLS_DEF[cls]}, in the AEC’s words.`; }
+      body += dmSec("Seats by type", `<div class="dm-types">${by.map(([c, p, n]) => `<button type="button" class="dm-type" data-cls="${c}" aria-pressed="${S.f.cls === c}"><span class="nm"><i style="background:${colCss(TH.cls[CLS.indexOf(c)])}"></i>${CLS_SHORT[c]} <em>${p.idx.length} seats</em></span>${dmComp(n, p.idx.length, { line: false, small: true })}<small>${CLS_DEF[c]}</small></button>`).join("")}</div>`, isNowY(m.year) ? "who holds them" : "who won them", "first");
+      if (cls) body += dmClosest(m, idx, 10);
+      body += dmTiles(m, st);
+      break;
+    }
+    case "seifa": {
+      if (isDemo()) body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx) + dmSpreadOf(m, idx);
+      else body += dmTiles(m, st) + dmEnds(m, idx) + dmSpreadOf(m, idx);
+      break;
+    }
+    case "senate": {
+      body += `<section class="dm-sec first">${dmVotes(m, { idx, A })}</section>`;
+      body += dmTiles(m, st) + (aus ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx) + dmCast(m, st, true);
+      break;
+    }
+    case "senpref": {
+      body += dmSec("How each group ranked them", dmFlows(areaSpRows(m, idx)), dmBallots(m), "first");
+      body += dmTiles(m, st) + (aus && !stateF ? dmByState(m) : "") + dmByType(m, st) + dmEnds(m, idx);
+      break;
+    }
+  }
+  return { hed, dek, body: body + dmFoot(m) };
+}
+const dmFlows = (html) => (html ? `<div class="dm-flows">${html}</div>` : "");
+const dmLower = (m) => (!STATE_YEARS.has(m.year) ? "House of Representatives" : SA_YEARS.has(m.year) || TAS_YEARS.has(m.year) ? "House of Assembly" : "Legislative Assembly");
+// the seats these are counted against, or null where nothing earlier is held
+function dmBase(m, st, cls, idx, cnt) {
+  if (isHareClark(m)) { const b = seatBase(m, st); return b && b.c ? b : null; }
+  if (cls || (isNowY(m.year) && st !== "AUS")) { const b = scopeSeatBase(m, null, idx, cnt); return b && b.y != null ? b : null; }
+  const b = seatBase(m, st); return b && b.c ? b : null;
+}
+// "Labor won 41 of 45 inner metropolitan seats and the Coalition 24 of 38 rural ones"
+function dmTypeHed(m, by, st) {
+  if (by.length < 2) return null;
+  const verb = isNowY(m.year) ? "holds" : "won", ends = [by[0], by[by.length - 1]].map(([c, p]) => {
+    const cnt = {}; for (const i of p.idx) { const f = holdFam(m.divs[i].hold); cnt[f] = (cnt[f] || 0) + 1; }
+    const gs = dmHolders(m, p.idx, cnt), top = gs.filter((g) => g.n === gs[0].n), N = p.idx.length, w = `${CLS_LOWER[c]} seat`, n = gs[0].n;
+    return { who: listAnd(top.map((g) => g.who)), each: top.length > 1, set: N === 1 ? `the one ${w}` : n === N ? `${N === 2 ? "both" : `all ${dmNum(N)}`} ${w}s` : `${dmNum(n)} of the ${dmNum(N)} ${w}s` };
+  });
+  const say = (e) => `${e.who} ${e.each ? `each ${verb === "holds" ? "hold" : "won"}` : dmHas(e.who, verb)} ${e.set}`, where = st === "AUS" ? "" : ` in ${STATE_NAME[st]}`;
+  return cap(ends[0].who === ends[1].who ? `${say(ends[0])}${where} and ${ends[1].set}` : `${say(ends[0])}${where}; ${say(ends[1])}`);
+}
+// two figures facing each other over one bar
+function dmCount(a, b, foot2, note) {
+  const side = ([n, , f, p], v, r) => `<span class="${r ? "r" : ""}"><em>${ds(n)}</em>${p ? `<small>${esc(p)}</small>` : ""}<b ${tone(f)}>${v}%</b></span>`;
+  // (Labor's figure, or the leader's, is the one rounded, as the headings and tables have it; the other is what's left)
+  const first = a[0] === "Labor" || a[1] >= b[1];
+  return `<div class="dm-count">${note ? `<p>${note}</p>` : ""}<div>${side(a, first ? f1(a[1]) : rest1(b[1]))}${side(b, first ? rest1(a[1]) : f1(b[1]), true)}</div>${dmPair(a[1], a[2], b[2])}${foot2 ? `<p class="f">${foot2}</p>` : ""}</div>`;
+}
+function dmSwing(s, since) {
+  if (s == null || !Number.isFinite(s)) return "";
+  return Math.abs(s) < 0.05 ? `No swing${since ? ` since ${since}` : ""}` : `Swing of ${pts(s)} to ${s > 0 ? "Labor" : coalW(0)}${since ? ` since ${since}` : ""}`;
+}
+// who changed seats since the election: the House's by-elections and moves, or the upper house's
+// (one entry's text carries the date its writ issued, which its own date already gives)
+const dmPlain = (t) => t.replace(/ \(resignation effective[^)]*\)/, "");
+function dmMoves(m, idx, senate, st) {
+  if (!isNowY(m.year)) return "";
+  const pool = idx && new Set(idx);
+  const list = (senate ? (m.senChanges || []).filter((c) => !st || st === "AUS" || c.st === st) : (m.changes || []).filter((c) => pool.has(m.byName.get(c.div)))).slice().reverse();
+  if (!list.length) return "";
+  const row = (c) => {
+    const i = senate && SENY.now ? SENY.now.byName.get(c.who) : null;
+    return { attr: senate ? (i == null ? null : `data-sgo="sen:${i}"`) : `data-go="divname:${esc(c.div)}"`, nm: senate ? STATE_SHORT[c.st] : ds(c.div), sub: `${ds(dmPlain(c.text))}.`, v: shortDate(c.date).replace(/ 20(\d\d)$/, " ’$1") };
+  };
+  return dmSec("Changed since the election", dmRows(list.map(row), "bare say"));
+}
+/* state by state, both chambers: the House's seats to the length of the bar, and beside them the
+   state's senators, a dot each, which every state has twelve of */
+function dmStates(m, cls) {
+  const sm = SENY[m.year], sen = SEN_YEARS.includes(m.year) && !cls;
+  const rows = STATES.map((st) => {
+    const idx = m.areas[st].idx.filter((i) => !cls || m.divs[i].cls === cls); if (!idx.length) return "";
+    const c = {}; for (const i of idx) { const f = holdFam(m.divs[i].hold); c[f] = (c[f] || 0) + 1; }
+    const words1 = DM_LIST.filter((f) => c[f]).map((f) => `${dmFam(f)} ${c[f]}`).join(", ");
+    return `<button type="button" class="dm-st" data-go="state:${st}" aria-label="${esc(`${STATE_TITLE[st]}: House, ${words1}${sm ? `; Senate, ${dmSenWords(sm, st)}` : ""}`)}"><span class="nm">${STATE_SHORT[st]}</span>${dmComp(c, idx.length, { line: false, small: true })}${sen ? `<span class="dots">${sm ? dmDots(sm, st) : ""}</span>` : ""}</button>`;
+  }).join("");
+  return dmSec("State by state", `<div class="dm-sts${sen ? "" : " solo"}"><div class="dm-sth"><span></span><span>House seats</span>${sen ? "<span>Senators</span>" : ""}</div>${rows}</div>`);
+}
+// the closest seats of the pool: who beat whom, by how many votes
+function dmClosest(m, idx, n) {
+  if (isHareClark(m)) return "";
+  const xs = idx.map((i) => m.divs[i]).filter((d) => d.margin != null).sort((a, b) => a.margin - b.margin);
+  if (!xs.length) return "";
+  // the finding: how many came inside a point, and the closest of them
+  const c0 = xs[0], under = xs.filter((d) => d.margin < 1).length, lead = `${dmNum(c0.votesMargin)} vote${c0.votesMargin === 1 ? "" : "s"}`;
+  const say = xs.length < 5 ? "" : `<p class="dm-say">${under ? `${cap(words(under))} seat${under === 1 ? " had a margin" : "s had margins"} under a point; the closest, ${ds(c0.n)}, came down to ${lead}.` : `The closest was ${ds(c0.n)}, won by ${lead}.`}</p>`;
+  const k = xs.length <= n + 3 ? xs.length : n, all = xs.slice(0, Math.max(k, Math.min(xs.length, n + 12)));
+  // a bar is its margin over the widest on show: the rest of the list, drawn out, lengthens the scale for them all
+  const top = (list) => Math.max(list[list.length - 1].margin, 0.5).toFixed(3);
+  const sh = (c) => esc(partyName(c.ab, c.pn)).replace(/^Independent$/, "independent");
+  const rows = all.map((d, q) => ({ attr: `data-go="div:${d.i}"`, extra: q >= k, nm: `<b>${dmSeatName(m, d)}</b>`, sub: `${cap(sh(d.win))} beat ${sh(d.run)}`, tr: `<span class="tr" aria-hidden="true"><i style="--m:${d.margin.toFixed(3)};${swc(d.win.fam)}"></i></span>`, v: `<b>${tightFmt(d.margin)}</b><small>${int(d.votesMargin)} vote${d.votesMargin === 1 ? "" : "s"}</small>` }));
+  return dmSec(xs.length <= n + 3 ? "Every seat, closest first" : "Closest seats", `${say}${dmRows(rows, "close", `style="--top:${top(all.slice(0, k))}" data-top="${top(all)}"`)}<div class="dm-act">${rows.length > k ? dmMore(`Show ${rows.length - k} more`) : ""}${dmBtn('data-view="list"', `List all ${m.divs.length} seats`)}</div>`, "winning margin, points");
+}
+/* how the votes were cast: each kind of vote's part of the whole, how far the tab's own figure
+   among them sat from its figure over all of them, and the count as each kind is added. The
+   party is the tab's, so the table has no switches of its own */
+function dmCast(m, st, senate) { return dmCastOf(m, vtScope(m, st, senate).divs, senate); }
+function dmCastOf(m, divs, senate) {
+  if (!divs.length || (senate && !vtBandsFor(m.year, true))) return "";
+  const f = S.party === "ind" || S.party === "csa" ? "oth" : S.party, two = !senate && S.lens === "tpp";
+  const own = two ? "Labor’s two-party share" : f === "oth" ? "independents’ and others’ share" : `${possW(f)} share`;
+  const table = (rows, tot, heads, notes) => dmSec("How votes were cast", `<table class="dm-ct"><thead><tr><th scope="col"><span class="sr">Vote</span></th>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>${notes.filter(Boolean).map((n) => `<p class="dm-note">${n}</p>`).join("")}`, `${int(tot)} formal${senate ? " Senate" : ""} votes`);
+  if (vtBandsFor(m.year, senate)) {
+    if (senate) vtSenParty = f; else vtParty = two ? "tpp" : f;
+    const { bands, tot } = vtBands(divs, senate); if (!tot) return "";
+    const rows = bands.slice().reverse(), all = rows.every((r) => r.skew != null && r.cumulative != null);
+    return table(rows.map((r) => [`${cap(r.l.replace(" & absent and other", ", absent, and other").replace(" & other", ", and other").replace(" & ", " and "))}<small>${r.time}</small>`, `${f1(r.share)}%`, ...(all ? [sgn(r.skew), f1(r.cumulative)] : [])]), tot, ["Of all votes", ...(all ? ["Skew", "Running count"] : [])],
+      [all ? `Skew is ${own} among these votes less the share overall, in points. The running count adds each kind in turn; on the night they overlapped.` : ""]);
+  }
+  const { rows, tot, seats2 } = vtRows(divs), lab = rows.some((r) => r.lab != null);
+  if (!tot) return "";
+  return table(rows.map((r) => [r.l, `${f1((100 * r.v) / tot)}%`, ...(lab ? [r.lab == null ? "–" : f1(r.lab)] : [])]), tot, ["Of all votes", ...(lab ? ["Labor 2PP"] : [])],
+    [vtFinding(rows), lab && seats2 < divs.length ? `Labor’s share comes from the ${dmNum(seats2)} of ${dmNum(divs.length)} seats whose final two were Labor and ${coalW(0)}.` : ""]);
+}
+
+/* ----- the cities, too small to read on the country ----- */
+const DM_TILES = [0, 1, 2, 3, 4, 5, 6, 7];
+function dmTiles(m, st) {
+  if (STATE_YEARS.has(m.year) || S.view !== "map") return "";
+  const ks = st === "AUS" ? DM_TILES : DM_TILES.filter((k) => CITIES[k][1] === st);
+  if (!ks.length) return "";
+  if (m.divCol && new Set((st === "AUS" ? m.divs : m.divs.filter((d) => d.st === st)).map((d) => String(m.divCol[d.i]))).size < 2) return "";
+  if (st !== "AUS") return `<section class="dm-sec dm-city one"><h3>${CITIES[ks[0]][0]}</h3><button type="button" data-city="${ks[0]}" aria-label="Show ${CITIES[ks[0]][0]} on the map"><canvas data-tile="${ks[0]}"></canvas></button></section>`;
+  return `<section class="dm-sec dm-city"><h3>The cities</h3><div class="dm-tiles">${ks.map((k) => `<button type="button" data-city="${k}" aria-label="Show ${CITIES[k][0]} on the map"><canvas data-tile="${k}"></canvas><span>${CITIES[k][0]}</span></button>`).join("")}</div></section>`;
+}
+let dmTileWait = false;
+function dmPaintTiles() {
+  const m = M(), cs = $$("#story canvas[data-tile]"); if (!m || !m.divCol || !m.geo || !cs.length) return;
+  const g = m.geoHi || m.geo, P = m.proj || proj, th = TH;
+  // (the finer outlines come a moment after the first paint: the tiles are drawn again with them)
+  if (!m.geoHi && !dmTileWait) { const p = warmHi(m.year); if (p && p.then) { dmTileWait = true; p.then(() => { dmTileWait = false; dmPaintTiles(); }, () => { dmTileWait = false; }); } }
+  for (const c of cs) {
+    const w = c.clientWidth, h = c.clientHeight; if (!w || !h) continue;
+    const R = Math.min(devicePixelRatio || 1, 2), [, , [[w0, s0], [e0, n0]]] = CITIES[+c.dataset.tile];
+    c.width = Math.round(w * R); c.height = Math.round(h * R);
+    const pts4 = [[w0, s0], [w0, n0], [e0, s0], [e0, n0]].map((q) => P(q)), x0 = Math.min(...pts4.map((q) => q[0])), x1 = Math.max(...pts4.map((q) => q[0])), y0 = Math.min(...pts4.map((q) => q[1])), y1 = Math.max(...pts4.map((q) => q[1]));
+    const k = Math.max(w / (x1 - x0), h / (y1 - y0)) * 0.94, tx1 = w / 2 - ((x0 + x1) / 2) * k, ty = h / 2 - ((y0 + y1) / 2) * k;
+    const q = c.getContext("2d");
+    q.fillStyle = css(th.sea); q.fillRect(0, 0, c.width, c.height);
+    q.setTransform(R * k, 0, 0, R * k, R * tx1, R * ty); q.lineJoin = "round";
+    const bx = [-tx1 / k, -ty / k, (w - tx1) / k, (h - ty) / k], none = hatch(); none.setTransform(new DOMMatrix().scale(1 / (R * k)));
+    for (let i = 0; i < m.divs.length; i++) {
+      if (!inBox(g.bb[i], bx[0], bx[1], bx[2], bx[3])) continue;
+      const col = m.divCol[i], out = filtersOn() && !passes(m, i);
+      q.fillStyle = out ? css(towards(col || th.nodata, th.bg, 0.8)) : col ? css(col) : none; q.fill(g.paths[i]);
+    }
+    q.strokeStyle = css(th.seam, th.seamA); q.lineWidth = 0.9 / k; q.stroke(g.meshDiv);
+    q.strokeStyle = css(th.coast, 0.5); q.lineWidth = 0.7 / k; q.stroke(g.coast);
+  }
+}
+
+/* ----- a seat ----- */
+function dmSeatCard(m, i) {
+  const hc = isHareClark(m);
+  if (hc && S.lens === "winner") return dmHcSeat(m, m.divs[i]);
+  const d = m.divs[i], h = dmDated(m, dmSeatWords(m, d), d), prev = dmYr(prevFor(m, d)), stateF = STATE_YEARS.has(m.year);
+  let hed = hc ? dmHcText(h.hed) : h.hed, dek = hc ? dmHcText(h.dek) : h.dek, body = "";
+  // the final two, Labor's side on the left as everywhere
+  const two = () => {
+    const flip = DM_ACROSS.indexOf(d.run.fam) < DM_ACROSS.indexOf(d.win.fam);
+    const w = [d.win.n, d.winPct, d.win.fam, partyName(d.win.ab, d.win.pn)], r = [d.run.n, 100 - d.winPct, d.run.fam, partyName(d.run.ab, d.run.pn)];
+    const sw = d.classic ? dmSwing(d.tppSw, prev) : "";
+    return dmCount(flip ? r : w, flip ? w : r, `Margin of ${tightFmt(d.margin)} points, ${int(d.votesMargin)} vote${d.votesMargin === 1 ? "" : "s"}${sw ? `. ${sw}` : ""}.`);
+  };
+  const tpp = (note) => dmCount(["Labor", d.tpp, "alp"], [coalW(1).replace(/^The /, ""), 100 - d.tpp, "lnp"], dmSwing(d.tppSw, prev) ? `${dmSwing(d.tppSw, prev)}.` : "", note);
+  switch (S.lens) {
+    case "winner": {
+      body += `<section class="dm-sec first">${two()}</section>`;
+      if (d.tpp != null && !d.classic) body += dmSec(`Labor against ${coalW(0)}`, tpp(), "the notional count");
+      body += dmCandSec(m, d, "First preferences", prev);
+      body += dmPlaces(m, i);
+      body += dmHistory(m, d, true);
+      if (!stateF) body += dmUpper(m, d.st, d);
+      break;
+    }
+    case "tpp": {
+      if (axisNow(m) === "AC" && S.tppMode !== "swing" && d.tpp != null && d.classic) dek = "";
+      if (axisNow(m) !== "AC") { const v = axisSeat(m, i), pr = SP_PAIRS[axisNow(m)], nm = axisCap().map((t) => t.replace(/^The /, "")); if (v != null) body += `<section class="dm-sec first">${dmCount([nm[0], v, pr[0]], [nm[1], 100 - v, pr[1]], "")}</section>`; }
+      else if (d.tpp != null) body += `<section class="dm-sec first">${tpp()}</section>`;
+      body += dmHistory(m, d, false);
+      body += dmPlaces(m, i);
+      if (d.vt) body += dmCastOf(m, [d], false);
+      break;
+    }
+    case "fp": {
+      body += dmCandSec(m, d, "Candidates", prev, "first");
+      body += dmSec(svYear(m.year) == null || d.by ? "By party" : "The House and the Senate", dmVotes(m, { d }), "first preferences");
+      body += dmPlaces(m, i);
+      break;
+    }
+    case "flow": {
+      body += dmSec("Where preferences went", dmFlows(dmFlowRows(d.flows, d.A, d.B)), "to the final two", "first");
+      body += dmPlaces(m, i);
+      break;
+    }
+    case "informal": body += dmPlaces(m, i); break;
+    case "cls": {
+      const mates = m.divs.filter((x) => x.cls === d.cls && x.st === d.st && x.i !== i).sort((a, b) => a.n.localeCompare(b.n));
+      if (d.cls && mates.length) body += dmSec(`${STATE_POSS[d.st].replace(/^the /, "The ")} other ${CLS_LOWER[d.cls]} seats`, dmRows(mates.map((x) => ({ attr: `data-go="div:${x.i}"`, sw: `var(--m-${holdFam(x.hold)})`, nm: ds(x.n), v: dmFam(holdFam(x.hold)) })), "bare say"), String(mates.length), "first");
+      break;
+    }
+    case "seifa": {
+      if (hc) { body += (isDemo() ? "" : dmHcScores(m, d)) + dmSec("Who lives here", dmFacts(m, d.demo), "", "dm-census") + (d.demo ? `<p class="dm-note">${factsNote(m)}</p>` : ""); break; }
+      const has = IX.some((ix) => d.seifa[ix] && d.seifa[ix].dec);
+      body += dmPlaces(m, i);
+      body += dmSec("Who lives here", dmFacts(m, d.demo) + (has ? decileRows((ix) => d.seifa[ix] && d.seifa[ix].dec) : ""), "", "dm-census");
+      if (d.demo || has) body += `<p class="dm-note">${factsNote(m)}${has ? ` 1 is the most disadvantaged tenth of the ${m.divs.length} seats, 10 the most advantaged.` : ""}</p>`;
+      break;
+    }
+    case "senate": {
+      body += `<section class="dm-sec first">${dmVotes(m, { d })}</section>` + dmPlaces(m, i);
+      if (!d.by && d.vts) body += dmCastOf(m, [d], true);
+      break;
+    }
+    case "senpref": body += dmSec("How each group ranked them", dmFlows(seatSpRows(m, d)), dmBallots(m), "first") + dmPlaces(m, i); break;
+  }
+  return { hed, dek, body: body + dmFoot(m) };
+}
+// the flow rows with Labor's side (or the side nearer it) on the left, as the final two's own bar has it
+function dmFlowRows(flows, a, b) {
+  if (DM_ACROSS.indexOf(a.fam) <= DM_ACROSS.indexOf(b.fam)) return flowRows(flows, a, b);
+  return flowRows(flows.map((f) => ({ ...f, ta: f.tb, tb: f.ta })), b, a);
+}
+// a change is shown where it's on file for most of those who stood
+const dmChanges = (list, chg) => list.filter((c) => chg(c) != null).length * 2 >= list.length;
+function dmCandSec(m, d, title, prev, cls) {
+  const chg = d.by ? (c) => byChange(c, d, d.by.prev) : (c) => c.sw;
+  return dmSec(title, dmCands(m, d), prev && dmChanges(d.c, chg) ? `share, and change since ${d.by ? frameBaseY(m.year) : prev}` : "share", cls);
+}
+function dmCands(m, d, place) {
+  const prevDiv = d.by ? d.by.prev : null, moved = movedTo(m, d);
+  const list = place ? place.cands : d.c, formal = place ? place.formal : d.formal;
+  const sorted = [...list].sort((a, b) => b.v - a.v), top = Math.max(30, (100 * sorted[0].v) / formal);
+  const chg0 = place ? place.chg : d.by ? (c) => byChange(c, d, prevDiv) : (c) => c.sw, chg = dmChanges(list, chg0) ? chg0 : () => null, most = list.length <= 8 ? 8 : 6;
+  const rows = sorted.map((c, k) => {
+    const p = (100 * c.v) / formal, s0 = chg(c), s = s0 != null && !place && Math.abs(s0 - p) < 0.06 ? p : s0, won = place ? c.k === place.won : isHareClark(m) ? c.el : c === d.win;
+    return { nm: `<b>${ds(c.n)}</b>`, sub: `${esc(partyName(c.ab, c.pn))}${won ? (moved ? `, elected; now ${esc(moved)}` : ", elected") : ""}`, extra: k >= most, tr: `<span class="tr" aria-hidden="true"><i style="width:${((100 * p) / top).toFixed(1)}%;${swc(c.fam)}"></i>${place && place.whole ? `<s style="left:${clamp((100 * place.whole(c)) / top, 0, 100).toFixed(1)}%"></s>` : ""}</span>`, v: f1(p), d: s == null ? "" : sgn(s) };
+  });
+  return dmRows(rows, "cands") + (rows.length > most ? `<div class="dm-act">${dmMore(`All ${rows.length} candidates`)}</div>` : "");
+}
+/* the seat's record: who has won it, or Labor's two-party vote each time. A federal seat's file holds every
+   election; a state's holds the ones before, and this one is added here */
+function dmRecord(m, d) {
+  const out = d.h.filter((r) => r[1] != null || r[3]).map((r) => ({ y: r[0], t: r[0] + (r[4] ? 0.9 : 0.5), v: r[1], ab: r[2], n: r[3], by: !!r[4] })), state = STATE_YEARS.has(m.year), y = dmYr(NOW_OF[m.year] ?? m.year);
+  if (state) {
+    const g = d.by ? d.by.prev : d;
+    if (!out.some((r) => r.y === y && !r.by)) out.push({ y, t: y + 0.5, v: g.tpp, ab: g.win.ab, n: g.win.n, by: false });
+    if (d.by && !out.some((r) => r.by)) { const z = +d.by.date.slice(0, 4); out.push({ y: z, t: z + 0.9, v: d.tpp, ab: d.win.ab, n: d.win.n, by: true }); }
+  }
+  const t0 = Math.min(...out.map((r) => r.t)); // (the by-elections since the first of them; a state's record ends with this election)
+  for (const b of dmByes(m, d)) if (b.t > t0 && (!state || b.t < y + 0.5)) out.push({ y: Math.floor(b.t), t: b.t, v: null, ab: b.ab, n: b.n, by: true });
+  return out.sort((a, b) => a.t - b.t);
+}
+function dmHistory(m, d, holders) {
+  const rec = dmRecord(m, d); if (rec.length < 2) return "";
+  const pn = (ab) => leaderName({ ab, pn: "" });
+  if (holders) {
+    const key = (r) => `${dmPerson(r.n)} ${pn(r.ab)}`, runs = [], now = isNowY(m.year) ? d.hold : null;
+    for (const r of rec) { const last = runs[runs.length - 1]; if (last && key(last) === key(r)) { last.to = r.y; last.n = r.n; last.by = false; } else runs.push({ ...r, from: r.y, to: r.y }); }
+    if (now && key(runs[runs.length - 1]) !== key(now)) runs.push({ n: now.n, ab: now.ab, now: true });
+    return dmSec(`Since ${rec[0].y}`, dmRows(runs.reverse().map((r) => ({ sw: `var(--m-${FAM(r.ab)})`, nm: ds(r.n), sub: esc(pn(r.ab)), v: r.now ? "now" : r.by ? `${r.from} by-election` : r.from === r.to ? String(r.from) : `${r.from}–${r.from < 2000 && r.to > 1999 ? r.to : String(r.to).slice(2)}` })), "bare yrs"), "who has won it");
+  }
+  const xs = rec.filter((r) => r.v != null); if (xs.length < 2) return "";
+  const W = 340, H = 126, l = 24, r = 14, t = 12, b = 24, y0 = xs[0].y, y1 = xs[xs.length - 1].y, vs = xs.map((q) => q.v);
+  const lo = Math.min(40, 10 * Math.floor(Math.min(...vs) / 10)), hi = Math.max(60, 10 * Math.ceil(Math.max(...vs) / 10)), cur = dmYr(NOW_OF[m.year] ?? m.year);
+  const X = (y) => l + ((y - y0) / Math.max(1, y1 - y0)) * (W - l - r), Yv = (v) => t + ((hi - v) / (hi - lo)) * (H - t - b);
+  const grid = [lo, 50, hi].map((v) => `<line x1="${l}" x2="${W - r + 6}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--rule)"${v === 50 ? ' stroke-dasharray="3 3" stroke-width="1.4"' : ""}/><text x="${l - 7}" y="${Yv(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  // years along the foot, from the latest back, as many as have room
+  let last = 1e9; const yrs = xs.slice().reverse().filter((q) => { const x = X(q.y); if (last - x < 25) return false; last = x; return true; }).map((q) => `<text x="${X(q.y).toFixed(1)}" y="${H - 6}" text-anchor="middle"${q.y === cur ? ' class="on"' : ""}>’${String(q.y).slice(2)}</text>`).join("");
+  const dots = xs.map((q) => `<g><title>${ds(`${q.y}${q.by ? " by-election" : ""}: Labor ${f1(q.v)}%; won by ${q.n} (${pn(q.ab)})`)}</title>${q.y === cur && !q.by ? `<circle cx="${X(q.y).toFixed(1)}" cy="${Yv(q.v).toFixed(1)}" r="8" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` : ""}<circle cx="${X(q.y).toFixed(1)}" cy="${Yv(q.v).toFixed(1)}" r="4.6" fill="var(--m-${FAM(q.ab)})" stroke="var(--bg)" stroke-width="1.6"/></g>`).join("");
+  return dmSec(`Since ${y0}`, `<svg class="dm-hist" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Labor’s two-party vote in ${dn(d.n)}: ${xs.map((q) => `${q.y}, ${f1(q.v)}%`).join("; ")}`)}">${grid}<polyline points="${xs.map((q) => `${X(q.y).toFixed(1)},${Yv(q.v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--rule2)" stroke-width="1.8" stroke-linejoin="round"/>${dots}${yrs}</svg><p class="dm-note">Boundaries are redrawn between some elections, so the area behind a name can change.</p>`, "Labor’s two-party vote; the dot is who won");
+}
+function dmFacts(m, dm) {
+  if (!dm) return "";
+  const p = (v) => f0(100 * v), inc = dmIncome(m, dm);
+  const rows = [["Language", `${p(dm.lang)}% of residents speak a language other than English at home`], ["Origin", `${p(dm.fborn)}% ${DM_VERB.fborn}`], ["Education", `${p(dm.uni)}% of people aged 15+ ${DM_VERB.uni}`], ["Work", `${p(dm.blue)}% of workers ${DM_VERB.blue}`], ["Age", `${p(dm.a65)}% are 65 or older, ${p(dm.a2034)}% are 20 to 34`], inc ? ["Income", inc] : null].filter(Boolean);
+  return `<dl class="facts">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
+}
+
+/* ----- a polling place ----- */
+function dmPlaceCard(m, j) {
+  pplThen(m); // its neighbourhood's census figures, if the election hasn't fetched them yet
+  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw, tc = raw.tcp[j], lead = b.lead[j], h = dmDated(m, dmPlaceWords(m, j), D);
+  const where = [b.prem[j], [b.sub[j], b.pc[j]].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  let body = `<p class="dm-where2">${esc(TYPE[b.ty[j]] || "Polling place")}${where ? `. ${ds(where)}` : ""}</p>`;
+  const swing = !Number.isNaN(b.tpp[j]) ? nn(b.tppSw[j]) : null, prev = dmYr(prevFor(m, D));
+  const final2 = () => {
+    if (!lead || !tc) return "";
+    const tot = tc[0] + tc[1], pa = (100 * tc[0]) / tot, flip = DM_ACROSS.indexOf(D.B.fam) < DM_ACROSS.indexOf(D.A.fam);
+    const A = [D.A.n, pa, D.A.fam, partyName(D.A.ab, D.A.pn)], B = [D.B.n, 100 - pa, D.B.fam, partyName(D.B.ab, D.B.pn)];
+    return `<section class="dm-sec first">${dmCount(flip ? B : A, flip ? A : B, D.classic && swing != null ? `${dmSwing(swing, prev)}.` : "")}</section>`;
+  };
+  const cands = () => {
+    if (!b.formal[j]) return "";
+    const pf = raw.prevFp ? raw.prevFp[j] : null;
+    return dmSec("First preferences", dmCands(m, D, { cands: D.c.map((c, k) => ({ ...c, k, v: raw.v[j][k] })), formal: b.formal[j], won: D.c.indexOf(D.win), whole: (c) => (100 * D.c[c.k].v) / D.formal, chg: (c) => (pf && D.c.filter((x) => x.b === c.b).length === 1 ? (100 * c.v) / b.formal[j] - pf[c.b] : null) }), `share here; the mark is all of ${ds(D.n)}`);
+  };
+  switch (S.lens) {
+    case "winner": case "cls": body += final2() + cands(); break;
+    case "tpp":
+      if (axisNow(m) !== "AC" && S.tppMode !== "swing") { const v = axisBooth(m, j), pr = SP_PAIRS[axisNow(m)], nm = axisCap().map((t) => t.replace(/^The /, "")); if (v != null) body += `<section class="dm-sec first">${dmCount([nm[0], v, pr[0]], [nm[1], 100 - v, pr[1]], "")}</section>`; }
+      else if (!Number.isNaN(b.tpp[j])) body += `<section class="dm-sec first">${dmCount(["Labor", b.tpp[j], "alp"], [coalW(1).replace(/^The /, ""), 100 - b.tpp[j], "lnp"], swing == null ? "It wasn’t used at the election before, so it has no swing." : `${dmSwing(swing, prev)}.`)}</section>`;
+      body += cands(); break;
+    case "fp": body += cands() + (svOf(m) && !D.by ? dmSec("The House and the Senate", dmVotes(m, { j }), "first preferences") : ""); break;
+    case "flow": { const fl = raw.fl[j]; if (fl && fl.length) body += dmSec("Where preferences went", dmFlows(dmFlowRows(fl.map(([ci, ta, tb]) => ({ cand: D.c[ci], ta, tb })), D.A, D.B)), "to the final two", "first"); break; }
+    case "senate": body += `<section class="dm-sec first">${dmVotes(m, { j })}</section>`; break;
+    case "senpref": body += dmSec("How each group ranked them", dmFlows(boothSpRows(m, j)), dmBallots(m), "first"); break;
+    case "seifa": {
+      const dec = raw.dec[j], dr = raw.demo && raw.demo[j];
+      const dm = dr ? { lang: dr[0], a65: dr[1], a2034: dr[2], fborn: dr[3], uni: dr[4], blue: dr[5], loinc: dr[6], hiqinc: dr[16], medIncWeekly: raw.medinc ? raw.medinc[j] : null } : null;
+      body += dmSec("Who lives near here", (dm && dm.lang != null ? dmFacts(m, dm) : "") + (dec ? decileRows((ix) => dec[IX.indexOf(ix)]) : ""), "", "dm-census");
+      if (dm || dec) body += `<p class="dm-note">${factsNote(m, demoBoothCopy)}</p>`;
+      break;
+    }
+  }
+  const loc = raw.location && raw.location[j];
+  if (loc) body += `<p class="dm-note">Approximate location, matched by name to the AEC’s ${loc[0]} venue record${loc[1] ? ` (${esc(loc[1])})` : ""}. The venue may have moved between elections.</p>`;
+  else if (raw.lat[j] == null) body += `<p class="dm-note">This place has no location on record, so it isn’t on the map.</p>`;
+  const hed = h.hed || (tc ? "" : `${ds(b.name[j])} has no final count on record`);
+  return { hed: hed || ds(b.name[j]), dek: h.dek, body: `${body}<div class="dm-act">${dmBtn(`data-go="div:${D.i}"`, `All of ${ds(D.n)}`)}${dmBtn("data-listbooths", "Its other polling places")}</div>${dmFoot(m)}` };
+}
+
+/* =============================== the Dawn card: the upper house ===============================
+   On the Dawn page House | Senate is a switch on the panel itself: it keeps the election and the
+   place, and swaps the tabs, the map and the figures together. S.house says which chamber, and
+   the Senate's own tabs ride the engine's lenses: Senators is "winner" with S.house "senate",
+   Vote is "senate", Preferences "senpref".
+   Senators has a map of its own: plain land, and on each state its twelve senators as twelve
+   dots (a territory's two as two), coloured by party. Every state's block is the same size
+   because every state's say is. The top row faces the voters next. A state opened names them.
+   The state councils draw the same way on their elections' maps. Nothing here runs on /map/. */
+
+/* ----- which tab the map is on ----- */
+const DM_TABS = {
+  reps: [["winner", "Winner"], ["tpp", "Two-party"], ["fp", "Primary"], ["flow", "Preferences"], ["cls", "Seat type"], ["seifa", "Census"], ["informal", "Informal"]],
+  senate: [["winner", "Senators"], ["senate", "Vote"], ["senpref", "Preferences"]],
+};
+function dmTabsFor(y, house) {
+  const st = STATE_YEARS.has(y);
+  if (house === "senate") return DM_TABS.senate.filter(([id]) => id === "winner" || (id === "senate" ? svYear(y) != null : spYear(y) != null)).map(([id, t]) => [id, id === "winner" && st ? "Members" : t]);
+  // (a tab with nothing to show at that election isn't there: data-stamp.mjs counts them)
+  const has = new Set(yearLenses(y).map((l) => l.id)), none = (META_FACTS.none || {})[NOW_OF[y] ?? y] || [];
+  return DM_TABS.reps.filter(([id]) => has.has(id) && !none.includes(id)).map(([id, t]) => [id, id !== "winner" ? t : isNowY(y) ? "Held by" : TAS_YEARS.has(y) || ACT_YEARS.has(y) ? "Elected" : t]);
+}
+const dmHasUpper = (y = S.year) => SEN_YEARS.includes(y);
+const dmUpperName = (y = S.year) => (STATE_YEARS.has(y) ? "Legislative Council" : "Senate");
+function dmSenMap() { return dawnOn() && S.view === "map" && S.house === "senate" && S.lens === "winner"; }
+// a chamber and a tab that go together, for an address or an election that arrives with a pair that doesn't
+const dmTab = { want: null, to: null }; // the tab asked for, while an election without it shows another
+function dmSettle(y = S.year) {
+  if (!dawnOn()) return;
+  if (dmTab.want) {
+    const { want, to } = dmTab;
+    if (S.house !== to.house || S.lens !== to.lens) dmTab.want = null;
+    else if ((want.house === "reps" || dmHasUpper(y)) && dmTabsFor(y, want.house).some(([id]) => id === want.lens)) { S.house = want.house; S.lens = want.lens; dmTab.want = null; }
+  }
+  const was = { house: S.house, lens: S.lens };
+  if (S.lens === "senate" || S.lens === "senpref") { if (S.house !== "senate") S.house = "senate"; }
+  if (S.house === "senate" && !dmHasUpper(y)) { S.lens = S.lens === "senate" ? "fp" : S.lens === "senpref" ? "flow" : "winner"; S.house = "reps"; }
+  if (S.house === "senate" && !dmTabsFor(y, "senate").some(([id]) => id === S.lens)) S.lens = "winner";
+  if (S.house !== "senate" && !dmTabsFor(y, "reps").some(([id]) => id === S.lens)) S.lens = "winner";
+  if (S.house !== was.house || S.lens !== was.lens) { dmTab.want ||= was; dmTab.to = { house: S.house, lens: S.lens }; }
+  if (dmNoRoom(y, S.house, S.lens) && S.view === "chamber") S.view = "map";
+  if (S.house === "senate" && S.lens === "winner" && S.view === "list") S.view = "map";
+  if (S.view === "list" && (TAS_YEARS.has(y) || ACT_YEARS.has(y))) S.view = "map"; // (the card has all five of their electorates)
+  if (S.view !== "chamber") S.senLens = "party"; // (who is up next is a way to colour the chamber: the map stands them in a row of their own)
+}
+// the tabs a chamber can't show: the Senate's vote and its ballots, by state, and an electorate's figures where it has several members
+function dmNoRoom(y, house, lens) { return lens !== "winner" && (house === "senate" || TAS_YEARS.has(y) || ACT_YEARS.has(y)); }
+// what a tab needs before it can be drawn, and nothing it doesn't
+function dmNeeds(y, house = S.house, lens = S.lens, view = S.view) {
+  const need = [];
+  if (view === "chamber" && !dmNoRoom(y, house, lens)) { const id = dmRoomId(y, house); if (!dmRoom(id)) need.push(dmRoomLoad(id)); }
+  if (house !== "senate") return need;
+  if (!SENY[y]) need.push(loadSenate(y));
+  if (lens === "senate" && !SV[svYear(y)]) need.push(loadSenateVote(svYear(y)));
+  if (lens === "senpref" && !SPD[spYear(y)]) need.push(loadSenatePrefs(spYear(y)));
+  return need;
+}
+// ... and what an election needs to open on the chamber and tab it will settle on, which are left alone until it's here;
+// asked again once it is, as the reader may have changed them while it loaded
+function dmAhead(y) {
+  const s = { house: S.house, lens: S.lens, view: S.view, senLens: S.senLens }, t = { ...dmTab };
+  dmSettle(y);
+  const need = dmNeeds(y);
+  Object.assign(S, s); Object.assign(dmTab, t);
+  return need;
+}
+async function dmAheadAll(y, still) { for (let k = 0; k < 3 && still(); k++) { const need = dmAhead(y); if (!need.length) return; await Promise.all(need); } }
+// the same place's tab across the switch: a reading's own counterpart, or who sits there
+function dmAcross(house) {
+  if (S.view === "chamber") return "winner"; // (one chamber for the other)
+  if (house === "senate") {
+    const has = (id) => dmTabsFor(S.year, "senate").some(([k]) => k === id), seat = S.sel.level === "div" || S.sel.level === "booth";
+    if (S.lens === "flow" && has("senpref")) return "senpref";
+    return (S.lens === "fp" || seat) && has("senate") ? "senate" : "winner";
+  }
+  return S.lens === "senate" ? "fp" : S.lens === "senpref" ? "flow" : "winner";
+}
+let dmTok = 0, dmWant = null; // the tab pressed, while its data is on the way
+async function dmGo(house, lens, then) {
+  if (house === "senate" && !dmHasUpper()) return;
+  dmTab.want = null;
+  if (house === S.house && lens === S.lens) { if (then) then(); return; }
+  const tok = ++dmTok, y = S.year, need = dmNeeds(y, house, lens);
+  dmWant = { house, lens };
+  if (need.length) {
+    showLoading(true); dmChrome();
+    try { await Promise.all(need); } catch (e) { if (tok === dmTok) { dmWant = null; dmChrome(); showLoading(true, "That didn’t load. Try again."); } return; }
+    if (tok !== dmTok) return;
+    showLoading(false);
+    if (S.year !== y) { dmWant = null; return dmGo(house, lens, then); } // (an election that landed meanwhile opens on it)
+  }
+  dmWant = null;
+  syncSenate();
+  const from = CM(), wasSen = dmDotMap(), wasChamber = S.view === "chamber";
+  S.house = house; S.lens = lens;
+  clsLensShelved = false; S.hover = null; hideTip(); S.sort = null; S.dist = null;
+  if (S.f.range && S.f.range.key === "lens") S.f.range = null;
+  let moved = false;
+  if (house === "senate" && lens === "winner") {
+    // senators stand for states: a seat, or a place in one, steps out to its state
+    const s = S.sel, st = s.level === "aus" || STATE_YEARS.has(y) ? null : s.st;
+    if (s.level === "div" || s.level === "booth") { S.sel = st ? { level: "state", st } : { level: "aus" }; S.f.st = st; moved = true; }
+    S.ssel = st ? { level: "state", st } : { level: "aus" };
+    S.f.cls = null;
+  }
+  const v = (S.view === "chamber" && dmNoRoom(y, house, lens)) || (house === "senate" && lens === "winner" && S.view === "list") ? "map" : null;
+  if (v) setView(v, true);
+  chAnim = null; chLast.clear();
+  houseFade = from && !reduceMotion && wasChamber && S.view === "chamber" ? { from, t0: performance.now(), dur: 420 } : null;
+  recolor(true); renderLenses();
+  $("#mp-meta").textContent = metaLine();
+  if (then) { then(); updateTouch(); renderLegend(); schedule(); return; }
+  if (S.view === "map" && (moved || wasSen !== dmDotMap())) fitSelection(moved ? 700 : 420);
+  updateTouch();
+  renderLegend(); renderFilterPill(); renderBack(); updateHint(); renderStory(true); renderTimeline();
+  if (S.view === "list") renderList(true);
+  writeURL(); schedule();
+}
+/* a senator, a state's senators or all of them. The map's own selection goes with it, so the switch
+   back to the House finds the same state */
+function dmSelectSen(sel) {
+  if (!dmSenMap() && S.view !== "chamber") { dmGo("senate", "winner", () => dmSelectSen(sel)); return; }
+  S.ssel = sel;
+  const st = sel.level === "aus" || STATE_YEARS.has(S.year) ? null : sel.st;
+  select(st ? { level: "state", st } : { level: "aus" });
+  if (!st && sel.level === "sen") dmHeadUp(); // (a council's member: nothing on the map was chosen for select() to do it)
+}
+// a place chosen anywhere (the map, a row, the search) while the Senate is up: the senator follows the state
+function dmFollow(sel) {
+  if (S.house !== "senate") return;
+  if (STATE_YEARS.has(S.year)) { if (S.ssel.level === "state") S.ssel = { level: "aus" }; return; } // (a council has no states to stand in)
+  if (sel.level === "aus") { if (S.ssel.level !== "aus") S.ssel = { level: "aus" }; }
+  else if (S.ssel.level === "aus" || S.ssel.st !== sel.st) S.ssel = { level: "state", st: sel.st };
+}
+
+// an election just opened in the Senate: a seat steps out to its state, and the senator and the state agree
+function dmSettleSel() {
+  if (S.lens !== "winner") return;
+  if (S.sel.level === "div" || S.sel.level === "booth") S.sel = STATE_YEARS.has(S.year) ? { level: "aus" } : { level: "state", st: S.sel.st };
+  dmFollow(S.sel);
+}
+
+/* ----- a state's senators, in the order they are drawn -----
+   Two rows of six, those next up above those staying on, each row Labor to Coalition as the
+   chambers' bars run. A seat vacant that day holds its place, empty */
+const dmBy = (a, b) => DM_ACROSS.indexOf(holdFam(a.hold)) - DM_ACROSS.indexOf(holdFam(b.hold)) || SEN_PARTY_ORDER.indexOf(a.hold.ab) - SEN_PARTY_ORDER.indexOf(b.hold.ab) || a.n.localeCompare(b.n);
+function dmHalves(sm, st) {
+  const c = sm._halves || (sm._halves = {}); if (c[st]) return c[st];
+  const pad = (xs, n) => { const o = xs.slice().sort(dmBy); while (o.length < n) o.push(null); return o; };
+  const sens = sm.divs.filter((d) => d.st === st);
+  if (TERRITORIES.has(st)) return (c[st] = [pad(sens, 2)]);
+  return (c[st] = [pad(sens.filter((d) => d.due), 6), pad(sens.filter((d) => !d.due), 6)]);
+}
+/* The councils chosen a part at a time, in one order on the map, in the menu and in the list, two abreast.
+   Victoria's eight regions elect five members each: the country's above the city's, the one further west at the left.
+   Western Australia's six elected six each until 2025: the country's down the left and the city's down the right, north
+   to south. Tasmania's 15 divisions have a member each, and stand by the year they next vote */
+const DM_REGIONS = ["Northern Victoria", "Eastern Victoria", "Western Victoria", "North-Eastern Metropolitan", "Eastern Metropolitan", "Western Metropolitan", "South-Eastern Metropolitan", "Northern Metropolitan", "Southern Metropolitan",
+  "Mining and Pastoral", "Agricultural", "South West", "North Metropolitan", "East Metropolitan", "South Metropolitan"];
+function dmRegions(sm) {
+  if (sm._rg || !sm.lc) return sm._rg || [];
+  const at = sm.yearly ? [...new Set(sm.divs.map((d) => d.sen.term))].sort() : DM_REGIONS, of = (d) => (sm.yearly ? d.sen.term : d.sen.rg);
+  return (sm._rg = at.map((r) => ({ cap: sm.yearly ? `Up in ${r}` : r, ids: sm.divs.filter((d) => of(d) === r).sort(sm.yearly ? (a, b) => a.sen.rg.localeCompare(b.sen.rg) : dmBy).map((d) => d.i) })).filter((g) => g.ids.length));
+}
+// a member's surname as a dot has it: "de Grussa", "Makur Chuot"
+const dmSur = (n) => /(?:\b(?:de|van|von|El|Makur) )?\S+$/.exec(dn(n))[0];
+const dmDots = (sm, st) => `<span class="dm-dots${TERRITORIES.has(st) ? " two" : ""}" aria-hidden="true">${dmHalves(sm, st).flat().map((d) => `<i style="${d ? `background:${css(senateColor(sm, d))}` : ""}"${d ? "" : ' class="vac"'}></i>`).join("")}</span>`;
+const dmEmpty = (sm, st) => sm.vacant.filter((v) => !st || v.st === st).length;
+function dmSenWords(sm, st) { const c = senCounts(sm, (d) => !st || d.st === st), v = dmEmpty(sm, st); return DM_LIST.filter((f) => c[f]).map((f) => `${dmFam(f)} ${c[f]}`).concat(v ? [`vacant ${v}`] : []).join(", "); }
+
+/* ----- the card ----- */
+// the upper house, under the House's own figures: the balance for the country, the twelve for a state
+function dmUpper(m, st, seat) {
+  if (!dmHasUpper(m.year)) return "";
+  const sm = SENY[m.year], name = dmUpperName(m.year), go = (t) => `<div class="dm-act">${dmBtn('data-dmhouse="senate"', t)}</div>`;
+  if (!sm) return `<section class="dm-sec dm-other wait"><h3>${name}</h3></section>`;
+  if (st === "AUS") return dmSec(name, `<p class="dm-say">${senHedDek(sm).hed}.</p>${dmComp(senCounts(sm), sm.seatsN, { need: "to pass a bill", vacant: sm.vacant.length })}${dmInline(senCounts(sm), sm.vacant.length)}${go(`Show the ${sm.lc ? "council" : "Senate"} on the map`)}`, `${sm.seatsN} seats`, "dm-other");
+  return dmSec(`${STATE_POSS[st].replace(/^the /, "The ")} senators`, `<div class="dm-sr">${dmDots(sm, st)}${dmInline(senCounts(sm, (d) => d.st === st), dmEmpty(sm, st))}</div>${go("Show them on the map")}`, dmTopRow(sm), "dm-other");
+}
+const dmTopRow = (sm) => (sm.lc ? "" : `top row up at ${nextEl(sm)}`);
+// and the House, under the upper house's
+function dmLowerBlock(m, st) {
+  const { idx, N, cnt } = areaStats(m, st);
+  const t = st === "AUS" ? dmLower(m) : `${STATE_POSS[st].replace(/^the /, "The ")} House seats`;
+  return dmSec(t, `${dmComp(cnt, N, { line: st === "AUS" && !isHareClark(m), small: st !== "AUS" })}${dmInline(cnt)}<div class="dm-act">${dmBtn('data-dmhouse="reps"', `Show the ${STATE_YEARS.has(m.year) ? "Assembly" : "House"} on the map`)}</div>`, `${N} seats`, "dm-other");
+}
+const dmMember = (sm, d, note) => ({ attr: `data-sgo="sen:${d.i}"`, on: S.ssel.level === "sen" && S.ssel.i === d.i, sw: css(TH.party[holdFam(d.hold)]), nm: ds(d.n), sub: `${sm.yearly ? `${d.sen.rg}, ` : ""}${esc(partyName(d.hold.ab, d.hold.pn))}${note ? `. ${note}` : ""}`, cls: "sen" });
+const dmRole = (d) => (d.sen.role ? ROLE_NAME[d.sen.role].replace(" in the Senate", "").replace(" of the Senate", "") : "");
+function dmMembersCard(m) {
+  const sm = SENY[m.year];
+  if (!sm) return { hed: dmUpperName(m.year), dek: "", body: "" };
+  const s = S.ssel;
+  if (s.level === "sen" && sm.divs[s.i]) return dmSenatorCard(m, sm, s.i);
+  if (s.level === "state" && !sm.lc) return dmSenStateCard(m, sm, s.st);
+  // (the opposition's number is on the bar below)
+  const { hed, dek: dek0 } = senHedDek(sm), dek = dek0.replace(/ (?:The Coalition|The Liberals(?: and Nationals)?|Labor) (?:holds|held) [\da-z]+\.(?= [A-Z][a-z]+ [A-Z]|$)/, ""), cnt = senCounts(sm), py = m.year === "now" ? 2025 : prevYearOf(m.year), pm = py != null && dmHasUpper(py) ? SENY[py] : null;
+  if (py != null && dmHasUpper(py) && !pm && !dmAsked.has("s" + py)) { dmAsked.add("s" + py); loadSenate(py).then(() => { syncSenate(); if (S.house === "senate") renderStory(true); }).catch(() => dmAsked.delete("s" + py)); }
+  let body = dmSec(dmUpperName(m.year), dmComp(cnt, sm.seatsN, { need: "to pass a bill", vacant: sm.vacant.length }) + dmParties(cnt, pm && senCounts(pm), sm.vacant.length), `${sm.seatsN} seats${pm ? `, change since ${dmYr(py)}` : ""}`, "first");
+  body += dmMoves(m, null, true, "AUS");
+  if (!sm.lc) body += dmSenTable(sm);
+  body += dmFacing(sm);
+  if (sm.lc) body += dmCouncilVote(sm);
+  const moved = sm.divs.filter((d) => d.sen.electedAs), filled = sm.divs.filter((d) => d.sen.casual || d.sen.recount);
+  if (moved.length || filled.length) {
+    const row = (d, tx1) => ({ attr: `data-sgo="sen:${d.i}"`, nm: `${ds(d.n)}${sm.lc ? "" : ` <em>${STATE_SHORT[d.st]}</em>`}`, sub: `${esc(tx1)}.`, sw: css(TH.party[holdFam(d.hold)]) });
+    const list = [...moved.map((d) => row(d, `Elected for ${theParty(d.sen.electedAs)}${d.sen.elected ? ` in ${d.sen.elected}` : ""}; ${senMoved(sm, d)}`)), ...filled.map((d) => row(d, senFilled(sm, d)))], most = list.length > 6 ? 4 : list.length;
+    body += dmSec("Not as elected", dmRows(list.map((r, k) => ({ ...r, extra: k >= most })), "bare say") + (list.length > most ? `<div class="dm-act">${dmMore(`Show ${list.length - most} more`)}</div>` : ""), `${moved.length ? `${moved.length} changed party` : ""}${moved.length && filled.length ? ", " : ""}${filled.length ? `${filled.length} filled a vacancy` : ""}`);
+  }
+  if (sm.lc) body += dmRoster(sm);
+  body += dmLowerBlock(m, "AUS");
+  return { hed, dek, body: body + dmSenFoot(sm) };
+}
+// the sources; who sits where, and what the room was drawn from, is said where the chamber is (dmSeatNote)
+function dmSenFoot(sm) {
+  const seats = dmSeatNote(sm);
+  if (!sm.lc) { const src = senFoot(sm).replace(/ Drawn on [^<]*?\.(?=<)/, ""); return !seats ? src : src.replace(/The Parliament’s Senate seating plan as at [^;<]*; terms/, "Terms").replace("</p>", `${seats}</p>`); }
+  const j = stOfYear(sm.year), more = { NSW: "; members’ parties and vacancies from the Parliament of New South Wales", VIC: sm.year === "vic22" ? `; the council as at ${longDate(sm.asOf)} from the Parliament of Victoria` : "" }[j] || "";
+  if (sm.yearly) return `<p class="st-foot">Tasmanian Electoral Commission results to ${longDate(sm.asOf)}; members’ parties from Wikipedia’s lists of them.${seats}</p>`;
+  return `<p class="st-foot">${DM_COMM[j]} results for the ${dmYr(sm.year)} election${more}.${seats}</p>`;
+}
+// the map's dots, counted: a state to a row, a party to a column
+const DM_COL = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", ind: "Ind.", csa: "Comm. Strong", oth: "Others" };
+function dmSenTable(sm) {
+  const all = senCounts(sm), fams = DM_LIST.filter((f) => all[f]);
+  return dmSec("State by state", `<table class="dm-mx"><thead><tr><th scope="col"><span class="sr">State</span></th>${fams.map((f) => `<th scope="col"><i style="${swc(f)}"></i>${DM_COL[f]}</th>`).join("")}${sm.vacant.length ? '<th scope="col"><i class="vac"></i>Vacant</th>' : ""}</tr></thead><tbody>${STATES.map((st) => { const c = senCounts(sm, (d) => d.st === st); return `<tr><th scope="row"><button type="button" data-go="state:${st}">${STATE_SHORT[st]}</button></th>${fams.map((f) => `<td${c[f] ? "" : ' class="z"'}>${c[f] || 0}</td>`).join("")}${sm.vacant.length ? `<td${dmEmpty(sm, st) ? "" : ' class="z"'}>${dmEmpty(sm, st)}</td>` : ""}</tr>`; }).join("")}</tbody></table>`);
+}
+// the half that faces the voters next beside the half that stays
+function dmFacing(sm) {
+  if (sm.yearly) return dmSec("How it’s chosen", `<p class="dm-say">Two or three of the 15 divisions vote each May, for terms of six years, so a state election never fills the council. This is who sat in it after the vote of ${longDate(sm.asOf)}.</p>`);
+  const up = sm.divs.filter(upNext), stay = sm.divs.filter((d) => !upNext(d)), c = (xs) => { const o = {}; for (const d of xs) { const f = holdFam(d.hold); o[f] = (o[f] || 0) + 1; } return o; };
+  const line = (t, xs) => `<div class="dm-lab"><span><b>${xs.length}</b> ${t}</span>${dmComp(c(xs), xs.length, { line: false, small: true })}</div>`;
+  if (!stay.length) return dmSec(cap(nextEl(sm)), `<p class="dm-say">${sm.nextDD ? `The double dissolution of 9 May 2016 put all ${sm.seatsN} seats to the voters.` : sm.year === "wa21" ? "All the seats were up together. From then on the whole state elects 37 members, in place of six from each of six regions." : `All ${sm.seatsN} seats ${nv(sm, "are", "were")} up together, ${sm.year === "wa25" ? "elected by the whole state" : sm.year === "wa17" ? "six in each of six regions" : "five in each of Victoria’s eight regions"}.`}</p>`);
+  return dmSec(cap(nextEl(sm)), line("up", up) + line(`with terms to ${sm.later}`, stay));
+}
+// a council is chosen by the whole state at once: its first preferences are one table
+function dmCouncilVote(sm) {
+  if (!sm.votes || !sm.formal) return "";
+  const pool = (v, tot) => { const o = {}; for (const [ab, n] of Object.entries(v || {})) { const f = FAM(ab); o[f] = (o[f] || 0) + (100 * n) / tot; } return o; };
+  const now = pool(sm.votes, sm.formal), was = sm.pvotes && sm.pformal ? pool(sm.pvotes, sm.pformal) : null, fams = DM_LIST.filter((f) => now[f] > 0.05), top = Math.max(...fams.map((f) => now[f]));
+  return dmSec("First preferences", `<table class="dm-vt"><thead><tr><th scope="col" class="p">Party</th><th aria-hidden="true"></th><th scope="col">Council</th>${was ? '<th scope="col" class="c">Change</th>' : ""}</tr></thead><tbody>${fams.map((f) => `<tr><th scope="row" class="p"><span><i style="${swc(f)}"></i>${dmFam(f)}</span></th><td class="t" aria-hidden="true"><span class="tr"><i style="width:${((100 * now[f]) / top).toFixed(1)}%;${swc(f)}"></i></span></td><td>${f1(now[f])}</td>${was ? `<td class="c">${sgn(now[f] - (was[f] || 0))}</td>` : ""}</tr>`).join("")}</tbody></table>`, `statewide${was ? `, change since ${sm.prev}` : ""}`);
+}
+function dmRoster(sm) {
+  const by = (xs) => dmRows(xs.sort(dmBy).map((d) => dmMember(sm, d, dmRole(d))), "bare two");
+  const rg = dmRegions(sm);
+  if (rg.length) return dmSec(sm.yearly ? "Members, by when they’re next up" : "Members by region", rg.map((g) => `<h4>${g.cap}</h4>${by(g.ids.map((i) => sm.divs[i]))}`).join(""), "", "dm-rg");
+  if (sm.uniform) return dmSec("Members", by([...sm.divs]), `terms to the ${sm.later} election`);
+  return dmSec(`Elected in ${ownElection(sm) === sm.year ? String(yearLabel(sm.year)).replace(/\D+/g, "") : ownElection(sm)}`, by(sm.divs.filter((d) => !upNext(d))), `terms to the ${sm.later} election`) + dmSec("Carried over", by(sm.divs.filter(upNext)), `terms to the ${sm.later - 4} election`);
+}
+function dmSenStateCard(m, sm, st) {
+  const { hed, dek } = senStateHedDek(sm, st), hs = dmHalves(sm, st), row = (d) => (d ? dmMember(sm, d, dmRole(d)) : { nm: "Vacant that day", cls: "sen" });
+  let body = dmMoves(m, null, true, st);
+  if (hs.length === 1) body += dmSec("Senators", dmRows(hs[0].map(row), "bare two"), `up at ${nextEl(sm)}`, "first");
+  else body += dmSec(sm.nextDD ? `Due at ${nextEl(sm)}` : `Up at ${nextEl(sm)}`, dmRows(hs[0].map(row), "bare two"), "", "first") + dmSec(`Terms to ${sm.later}`, dmRows(hs[1].map(row), "bare two"));
+  if (m.areas[st]) body += dmLowerBlock(m, st);
+  return { hed, dek, body: body + dmSenFoot(sm) };
+}
+function dmSenatorCard(m, sm, i) {
+  const d = sm.divs[i], x = d.sen, h = senatorHedDek(sm, i), party = partyName(d.hold.ab, d.hold.pn), ind = d.hold.fam === "ind";
+  const what = x.rg ? `member for ${x.rg.replace("-", "-\u2060")}` : sm.lc ? "member of the Legislative Council" : `senator for ${STATE_NAME[x.st]}`, role = x.role ? `, ${h.hed}` : "";
+  const own = x.rg && !sm.yearly, mates = sm.divs.filter((y) => y.i !== i && (own ? y.sen.rg === x.rg : sm.lc || y.st === x.st)).sort((a, b) => (upNext(b) - upNext(a)) || dmBy(a, b));
+  const body = dmSec(own ? `${x.rg}’s other members` : sm.lc ? "The other members" : `${STATE_POSS[x.st].replace(/^the /, "The ")} other ${plural(mates.length, "senator")}`, dmRows(mates.map((y) => dmMember(sm, y, dmRole(y))), "bare two"), mates.length > 1 && !own ? String(mates.length) : "", "first");
+  return { hed: `${ds(d.n)}, ${what}`, by: `<i style="background:${css(TH.party[holdFam(d.hold)])}"></i>${ind ? "Independent" : esc(party)}${role}`, dek: h.dek, body: body + (sm.lc || !m.areas[x.st] ? dmLowerBlock(m, "AUS") : dmLowerBlock(m, x.st)) + dmSenFoot(sm) };
+}
+
+/* ----- the senators on the map ----- */
+// where each state's block stands: over the state, but for the ACT, out to sea with a line to Canberra
+const DM_AT = { WA: [121.9, -25.8], NT: [133.4, -19.9], SA: [134.9, -29.6], QLD: [144.4, -23.2], NSW: [146.1, -31.6], VIC: [144.3, -36.75], TAS: [146.6, -42.1], ACT: [152.9, -36.6] };
+const DM_CBR = [149.12, -35.32];
+let dmK = 0, dmKA = null;       // how far the land has given way to the dots
+let dmWho = "sen";              // whose: the Senate's and councils', or the members of Tasmania's and the ACT's electorates
+let dmSoft = 0;                 // how far names have spread over the land, whose own lines step back behind them
+let dmHits = null;              // the dots as last drawn, for the pointer
+let dmSpots = new Map();        // ... and by the member's name, for the way to their seats
+const dmOp = {};                // each state's own progress into its named layout
+let dmOld = null, dmLast = null; // the last Senate drawn, going as the next one comes
+function dmSenStep(now) {
+  const hc = dmHcMap(), want = hc || (dmSenMap() && SENM) ? 1 : 0;
+  if (want) { dmWho = hc ? "mem" : "sen"; dmSoften(now); }
+  if (!dmKA) dmKA = { from: want, to: want, t0: -1e9 };
+  if (dmKA.to !== want) dmKA = { from: dmK, to: want, t0: now };
+  const t = reduceMotion ? 1 : clamp((now - dmKA.t0) / 420, 0, 1);
+  dmK = dmKA.from + (dmKA.to - dmKA.from) * ease(t);
+  if (t < 1) needFrame = true;
+  return dmK;
+}
+function dmStep(key, want, now, dur) {
+  want = +want; const o = dmOp[key] || (dmOp[key] = { v: want, from: want, to: want, t0: -1e9 });
+  if (o.to !== want) { o.from = o.v; o.to = want; o.t0 = now; }
+  const t = reduceMotion ? 1 : clamp((now - o.t0) / dur, 0, 1);
+  o.v = o.from + (o.to - o.from) * ease(t);
+  if (t < 1) needFrame = true;
+  return o.v;
+}
+// a place that's open: how far its names have spread, and how far the electorates round it have paled
+function dmSoften(now) { dmSoft = dmStep("open", dmWho === "mem" ? S.sel.level === "div" : SENM.lc || S.ssel.level !== "aus", now, 760); }
+function dmLine() { return 1 - 0.55 * dmK * dmSoft; }
+function dmDim(m, i, now) { return dmWho === "mem" ? 0.8 * Math.max(0, dmSoft - dmStep("m" + m.divs[i].n, S.sel.level === "div" && S.sel.div === i ? 1 : 0, now, 760)) : 0; }
+// the clear part of the stage, inside the panel's own furniture
+function dmClear(key) { const p = stagePads(), foot = !key || FS.on ? 0 : dmNarrow() ? dmKeyFoot() : dmShort() ? dmKeyFoot() - 28 : 0; return [p.l + 6, p.t + 4, Wpx - p.r - 6, Hpx - Math.max(p.b + 6, foot)]; }
+/* named rows: three across, each half under its caption. A council has more members than that has room
+   for: they stand in longer rows, by surname on a wide screen and as plain dots on a phone */
+function dmGrid(groups, box, named) {
+  const [x0, y0, x1, y1] = box, W = x1 - x0, H = y1 - y0, pos = new Map(), caps = [], capH = groups.some((g) => g.cap) ? 26 : 0;
+  const cols = named ? Math.min(3, Math.max(...groups.map((g) => g.ids.length))) : groups[0].ids.length > 24 ? 8 : groups[0].ids.length > 14 ? 7 : 6;
+  const rows = groups.reduce((a, g) => a + Math.ceil(g.ids.length / cols), 0), gap = groups.length > 1 ? 14 : 0;
+  const tall = (H - groups.length * capH - gap) / rows, sur = !named && W / cols >= 64 && tall >= 42;
+  const cw = named ? Math.min(W / cols, cols === 2 ? 132 : 168) : sur ? Math.min(W / cols, 92) : Math.min(W / cols, tall, 38);
+  const ch = named ? Math.min(66, tall) : sur ? Math.min(62, tall) : cw, r = named ? clamp(ch * 0.19, 7, 12) : sur ? clamp(ch * 0.24, 9, 14) : cw * 0.37;
+  let y = y0 + (H - (rows * ch + groups.length * capH + gap * (groups.length - 1))) / 2;
+  const cx = (x0 + x1) / 2;
+  for (const g of groups) {
+    if (g.cap) caps.push({ t: g.cap, x: cx, y: y + 13 });
+    y += capH;
+    g.ids.forEach((i, k) => {
+      const row = Math.floor(k / cols), inRow = Math.min(cols, g.ids.length - row * cols), c = k % cols;
+      pos.set(i == null ? `v${k}${g.cap}` : i, { x: cx + (c - (inRow - 1) / 2) * cw, y: y + row * ch + (named || sur ? r + 5 : ch / 2), r, w: cw, h: ch, sur });
+    });
+    y += Math.ceil(g.ids.length / cols) * ch + gap;
+  }
+  return { pos, caps };
+}
+// the regions, or Tasmania's years, two abreast: the dots of each under its name, by surname where there's room
+function dmPairs(sm, groups, [x0, y0, x1, y1]) {
+  // (a phone's "show as" pill stands over the right-hand column: the first names go under it)
+  if (dmNarrow() && !FS.on) for (const b of dmFurniture()) if (b[0] > Wpx / 2 && b[3] < Hpx * 0.4) y0 = Math.max(y0, b[3]);
+  if (!dmNarrow() && !dmShort() && !FS.on) x1 = Wpx - x0; // (no islands to keep the right side for)
+  const W = x1 - x0, H = y1 - y0, rows = Math.ceil(groups.length / 2), two = !!sm.yearly, down = stOfYear(sm.year) === "WA", low = H < 220, capH = low ? 18 : 21, least = low ? 5 : 9, gx = clamp(W * 0.06, 14, 44);
+  const at = (k) => (down ? [Math.floor(k / rows), k % rows] : [k % 2, Math.floor(k / 2)]);
+  // a line of dots to each, or two lines where it takes two to name them all; each side as wide as its longest line
+  const fit = (lines) => {
+    const n = [0, 1].map((c) => Math.max(...groups.filter((g, k) => at(k)[0] === c).map((g) => Math.ceil(g.ids.length / lines)))), cw0 = (W - gx) / (n[0] + n[1]), tall = (H - rows * capH - (rows - 1) * least) / rows / lines, sur = cw0 >= 56 && tall >= (two ? 56 : 42);
+    const cw = sur ? Math.min(cw0, two ? 118 : 92) : Math.min(cw0, tall * 1.2, 36);
+    return { lines, n, sur, cw, ch: sur ? Math.min(two ? 72 : 54, tall) : Math.min(cw, tall) };
+  };
+  const { lines, n, sur, cw, ch } = [fit(1), fit(2)].find((f) => f.sur) || fit(1), r = sur ? clamp(ch * 0.24, 9, 13) : Math.min(cw, ch) * (low ? 0.41 : 0.37);
+  const gh = capH + ch * lines, gy = clamp((H - rows * gh) / (rows + 1), least, 24), top = y0 + (H - rows * gh - (rows - 1) * gy) / 2, left = (x0 + x1 - (n[0] + n[1]) * cw - gx) / 2, pos = new Map(), caps = [];
+  groups.forEach((g, k) => {
+    const [col, row] = at(k), cx = left + (col ? n[0] * cw + gx : 0) + (n[col] * cw) / 2, y = top + row * (gh + gy), across = Math.ceil(g.ids.length / lines);
+    caps.push({ t: g.cap, x: cx, y: y + 13 });
+    g.ids.forEach((i, c) => {
+      const l = Math.floor(c / across), inL = Math.min(across, g.ids.length - l * across);
+      pos.set(i, { x: cx + ((c % across) - (inL - 1) / 2) * cw, y: y + capH + l * ch + (sur ? r + 3 : ch / 2), r, w: cw, h: ch, sur });
+    });
+  });
+  const long = groups.reduce((a, g) => (g.cap.length > a.length ? g.cap : a), "");
+  return { pos, caps, font: dmFitF(long, 600, Math.min(...n) * cw + gx - 6, [13, 12.25, 11.5, 10.75]) }; // (one size for all of them)
+}
+// the largest of these sizes at which the words fit, or the smallest of them
+function dmFitF(t, weight, w, sizes) { let f = ""; for (const z of sizes) { f = `${weight} ${z}px ${SANS}`; ctx.font = f; if (ctx.measureText(t).width <= w) break; } return f; }
+// a caption over the named rows; on a phone it steps left of the "show as" pill where the two would touch
+function dmCaption(c, font, col, a) {
+  ctx.font = font; const w = ctx.measureText(c.t).width / 2; let x = c.x;
+  if (dmNarrow() && !FS.on) for (const b of dmFurniture()) if (b[0] > Wpx / 2 && b[1] < c.y + 4 && b[3] > c.y - 13 && b[0] < x + w + 6) x = Math.max(w + 10, b[0] - 6 - w);
+  dmText(c.t, x, c.y, font, col, a, 4);
+}
+function dmText(t, x, y, font, col, a, halo = 3) {
+  ctx.globalAlpha = a; ctx.font = font; ctx.lineWidth = halo; ctx.strokeStyle = css(TH.nodata); ctx.strokeText(t, x, y); ctx.fillStyle = css(col); ctx.fillText(t, x, y);
+}
+function dmDot(x, y, r, col, a, ring) {
+  if (dmFlight.on) return; // (on their way to or from their seats)
+  ctx.globalAlpha = a;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+  if (!col) { ctx.fillStyle = css(TH.bg); ctx.fill(); ctx.strokeStyle = css(TH.ink3); ctx.lineWidth = 1.2; ctx.stroke(); }
+  else { ctx.fillStyle = css(col); ctx.fill(); }
+  if (ring) { ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 7); ctx.strokeStyle = css(TH.ink); ctx.lineWidth = 1.8; ctx.stroke(); }
+}
+function drawSenators(m) {
+  if (dmK > 0 && dmWho === "mem" && m.proj) { drawMembers(m); return; }
+  if (!(dmK > 0) || !SENM || !m.proj) { dmHits = null; return; }
+  const now = performance.now();
+  if (dmLast && dmLast !== SENM && !reduceMotion) dmOld = { sm: dmLast, t0: now };
+  dmLast = SENM;
+  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+  let a = dmK;
+  // (one Senate gives way to the next where it stood: a seat that changed hands changes colour)
+  if (dmOld && jurOf(dmOld.sm.year) === jurOf(SENM.year)) { const t = clamp((now - dmOld.t0) / 360, 0, 1); if (t < 1) { needFrame = true; dmLay(m, dmOld.sm, dmK, now); a = dmK * ease(t); } else dmOld = null; }
+  else dmOld = null;
+  dmSpots = new Map(); dmHits = dmLay(m, SENM, a, now);
+  ctx.restore();
+}
+function dmLay(m, sm, a, now) {
+  const hits = [], th = TH, sel = S.ssel.level === "sen" ? S.ssel.i : -1, hov = S.hover && S.hover.kind === "sen" ? S.hover.i : -1, col = (d) => (fade && sm.prevDivCol ? mixC(sm.prevDivCol[d.i], sm.divCol[d.i], fadeT) : sm.divCol[d.i]);
+  if (sm.lc) {
+    const up = sm.divs.filter(upNext).sort(dmBy), stay = sm.divs.filter((d) => !upNext(d)).sort(dmBy);
+    const groups = stay.length ? [{ cap: `Up at ${nextEl(sm)}`, ids: up.map((d) => d.i) }, { cap: `Terms to ${sm.later}`, ids: stay.map((d) => d.i) }] : [{ cap: "", ids: up.map((d) => d.i) }];
+    const rg = dmRegions(sm), G = rg.length ? dmPairs(sm, rg, dmClear(true)) : dmGrid(groups, dmClear(true), false);
+    for (const [i, p] of G.pos) {
+      const top = p.sur ? p.y - p.r - 5 : p.y - p.h / 2;
+      dmSpots.set(sm.divs[i].n, [p.x, p.y, p.r]);
+      dmDot(p.x, p.y, p.r, col(sm.divs[i]), a, i === sel || i === hov); hits.push({ i, st: null, x: p.x, y: p.y, r: p.r, box: [p.x - p.w / 2, top, p.x + p.w / 2, top + p.h] });
+    }
+    if ([...G.pos.values()].some((p) => p.sur)) dmSurnames(sm, G.pos, a);
+    for (const c of G.caps) dmCaption(c, G.font || `600 13px ${SANS}`, th.ink, a);
+    return hits;
+  }
+  const open = S.ssel.level === "aus" ? null : S.ssel.st, prog = {}; let most = 0;
+  for (const st of STATES) { prog[st] = dmStep(st, open === st ? 1 : 0, now, 760); most = Math.max(most, prog[st]); }
+  // the block's pitch, one for every state, with the country's own size on this stage
+  const hb = homeBox(m), p0 = clamp((hb[1][0] - hb[0][0]) * HOME.k * 0.0292, 9.2, 21), zoomed = T.k / HOME.k, pitch = p0 * clamp(Math.pow(zoomed, 0.35), 1, 1.8);
+  for (const st of STATES) {
+    const p = prog[st], halves = dmHalves(sm, st), q = m.proj(DM_AT[st]); if (!q) continue;
+    const bx = q[0] * T.k + T.x, by = q[1] * T.k + T.y, cols = halves[0].length, A = a * (p > 0 ? 1 : clamp(1 - most * 1.6, 0, 1));
+    if (A <= 0) continue;
+    const terr = halves.length === 1;
+    const G = p > 0 ? dmGrid(terr ? [{ cap: `Up at ${nextEl(sm)}`, ids: halves[0].map((d, k) => (d ? d.i : null)) }] : [{ cap: sm.nextDD ? `Due at ${nextEl(sm)}` : `Up at ${nextEl(sm)}`, ids: halves[0].map((d) => (d ? d.i : null)) }, { cap: `Terms to ${sm.later}`, ids: halves[1].map((d) => (d ? d.i : null)) }], dmClear(), true) : null;
+    if (st === "ACT" && p < 1) {
+      const c = m.proj(DM_CBR), cx = c[0] * T.k + T.x, cy = c[1] * T.k + T.y;
+      ctx.globalAlpha = A * (1 - p) * 0.8; ctx.strokeStyle = css(th.ink3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx - pitch * 1.15, by - pitch * 0.2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, 7); ctx.fillStyle = css(th.ink3); ctx.fill();
+    }
+    if (p < 1) dmText(STATE_SHORT[st], bx, by - (halves.length * pitch) / 2 - 5, `600 ${p0 > 14 ? 13 : 11.5}px ${SANS}`, th.ink, A * (1 - smooth(0, 0.4, p)));
+    halves.forEach((half, r) => half.forEach((d, c) => {
+      const x0 = bx + (c - (cols - 1) / 2) * pitch, y0 = by + (r - (halves.length - 1) / 2) * pitch, g = G && G.pos.get(d ? d.i : `v${c}${r ? `Terms to ${sm.later}` : sm.nextDD ? `Due at ${nextEl(sm)}` : `Up at ${nextEl(sm)}`}`);
+      const x = g ? lerp(x0, g.x, p) : x0, y = g ? lerp(y0, g.y, p) : y0, rad = g ? lerp(pitch * 0.41, g.r, p) : pitch * 0.41;
+      if (d) dmSpots.set(d.n, [x, y, rad]);
+      dmDot(x, y, rad, d ? col(d) : null, A, d && (d.i === sel || d.i === hov));
+      if (g && d && p > 0.55) dmName(d, g, x, y + rad, A * smooth(0.55, 1, p));
+      if (d) hits.push({ i: d.i, st, x, y, r: rad, box: g && p > 0.9 ? [g.x - g.w / 2, g.y - g.r - 5, g.x + g.w / 2, g.y - g.r - 5 + g.h] : null });
+    }));
+    if (G && p > 0.55) for (const c of G.caps) dmCaption(c, `400 12.5px ${SANS}`, th.ink2, A * smooth(0.55, 1, p));
+    if (!open) hits.push({ st, block: [bx - cols * pitch / 2 - 6, by - pitch * halves.length / 2 - 18, bx + cols * pitch / 2 + 6, by + pitch * halves.length / 2 + 6] });
+  }
+  return hits;
+}
+// a name under its dot, and the party under that, so a state opened needs no key: a size down
+// where the name is long for its place, and the surname alone where there's no room at all
+function dmName(d, g, x, y, a) {
+  const n = dn(d.n), fit = (t, w0, sizes) => { for (const z of sizes) { const f = `${w0} ${z}px ${SANS}`; ctx.font = f; if (ctx.measureText(t).width <= g.w - 5) return f; } return null; };
+  const two = g.h >= 54; let t = n, f = fit(n, 600, [12.5, 11.75, 11]);
+  if (!f) { t = n.split(" ").slice(-1)[0]; f = `600 12.5px ${SANS}`; }
+  dmText(t, x, y + 14, f, TH.ink, a, 4);
+  if (!two) return;
+  const p = partyName(d.hold.ab, d.hold.pn), pf = fit(p, 400, [11.5, 10.75]) || `400 10.25px ${SANS}`;
+  dmText(p, x, y + 27, pf, TH.ink2, a, 4);
+}
+// a council's surnames under its dots, Tasmania's by the division too (a member stands for the one)
+function dmSurnames(sm, pos, a) {
+  const say = (of, weight, sizes, dy, col) => { const f = dmOneSize(sm, pos, of, weight, sizes); for (const [i, p] of pos) dmText(of(sm.divs[i]), p.x, p.y + p.r + dy, f, col, a, 4); };
+  if (sm.yearly) say((d) => d.sen.rg, 600, [12.5, 12, 11.5, 11, 10.5, 10, 9.5], 13, TH.ink);
+  say((d) => dmSur(d.n), sm.yearly ? 400 : 500, [12, 11.5, 11, 10.5, 10, 9.5], sm.yearly ? 26 : 13, sm.yearly ? TH.ink2 : TH.ink);
+}
+// one size for the names of a whole map: the largest of these at which no two in a line meet and none runs off the side
+function dmOneSize(sm, pos, of, weight, sizes) {
+  const lines = new Map(); let f = "";
+  for (const [i, p] of pos) { const k = Math.round(p.y); if (!lines.has(k)) lines.set(k, []); lines.get(k).push([p.x, of(sm.divs[i])]); }
+  for (const l of lines.values()) l.sort((a, b) => a[0] - b[0]);
+  for (const z of sizes) {
+    ctx.font = f = `${weight} ${z}px ${SANS}`;
+    if ([...lines.values()].every((l) => { let end = 0; return l.every(([x, t]) => { const h = ctx.measureText(t).width / 2, ok = x - h >= end + 5; end = x + h; return ok; }) && end < Wpx - 4; })) break;
+  }
+  return f;
+}
+/* what's under the pointer: a senator, or a state's block or its land. A finger on the whole country
+   opens the state, whose senators then stand apart enough to choose between */
+function dmSenHit(px, py, touch) {
+  if (!dmHits || !SENM) return null;
+  const open = SENM.lc || S.ssel.level !== "aus";
+  for (const h of dmHits) if (h.box && px >= h.box[0] && px <= h.box[2] && py >= h.box[1] && py <= h.box[3]) return { kind: "sen", i: h.i };
+  if (!open) {
+    if (!touch) { let best = null, bd = 1e9; for (const h of dmHits) if (h.i != null) { const dd = Math.hypot(px - h.x, py - h.y); if (dd < h.r + 2 && dd < bd) { bd = dd; best = h; } } if (best) return { kind: "sen", i: best.i }; }
+    for (const h of dmHits) if (h.block && px >= h.block[0] && px <= h.block[2] && py >= h.block[1] && py <= h.block[3]) return { kind: "sst", st: h.st };
+  }
+  if (SENM.lc) return null;
+  const m = M(), st = dmStateAt(m, px, py);
+  return st && !(open && st === S.ssel.st) ? { kind: "sst", st } : null;
+}
+// the seat, and the state, under a point of the map
+function dmDivAt(m, px, py) {
+  const g = geoOf(m); if (!g || !g.paths) return null;
+  const x = (px - T.x) / T.k, y = (py - T.y) / T.k;
+  for (let i = 0; i < m.divs.length; i++) { const q = g.bb[i]; if (q && x >= q[0][0] && x <= q[1][0] && y >= q[0][1] && y <= q[1][1] && hitCtx.isPointInPath(g.paths[i], x, y)) return i; }
+  return null;
+}
+function dmStateAt(m, px, py) { const i = dmDivAt(m, px, py); return i == null ? null : m.divs[i].st; }
+const dmStateTip = (st) => `<div class="tn">${STATE_TITLE[st]}<span>${SENM.divs.filter((d) => d.st === st).length} senators</span></div><div class="ts">${esc(dmSenWords(SENM, st))}</div>`;
+
+/* =============================== the Dawn page's controls ===============================
+   What sits on and around the map on the Dawn page: the bar over it (election, House | Senate,
+   find), the tabs that head the card, the two place menus, each tab's own settings, the colour
+   key, and "show as". They are drawn from the state each time the map's key is (dawnSync) or the
+   figures are (dmStory). The place menus are the page's own filterSelect, handed over by the
+   template on window.__dm. Nothing here runs on /map/. */
+
+const dmWideMQ = typeof matchMedia === "function" ? matchMedia("(min-width:900px),(min-width:600px) and (max-height:560px)") : { matches: false, addEventListener() {} };
+const dmTouchMQ = typeof matchMedia === "function" ? matchMedia("(pointer:coarse)") : { matches: false };
+const DM_CHEV = `<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// markup only when it has changed: a menu in use, or a strip scrolled along, is left alone
+function dmPut(el, html) { if (el && el.__h !== html) { el.__h = html; el.innerHTML = html; return true; } return false; }
+
+// (functions, with what they keep on themselves: a page that opens on the chamber asks before this part has run)
+function dmNarrow() { const q = (dmNarrow.q ||= typeof matchMedia === "function" ? matchMedia("(min-width:900px),(min-width:600px) and (max-height:560px)") : { matches: false }); return !q.matches; }
+// a phone on its side: the wide layout, in little height
+function dmShort() { const q = (dmShort.q ||= typeof matchMedia === "function" ? matchMedia("(min-width:600px) and (max-height:560px)") : { matches: false }); return q.matches; }
+/* what stands on the map. A phone's bar runs along its top and the card laps its foot; the names on the
+   sea keep off them, and the country is fitted between */
+const dmInset = () => (dmNarrow() ? { t: 52, r: 0, b: 20, l: 0 } : { t: 0, r: 0, b: 0, l: 0 });
+const dmPads = () => (dmNarrow() ? { t: 60, r: 10, b: 32, l: 10 } : dmShort() ? { t: 12, r: 46, b: 12, l: 10 } : { t: 34, r: 56, b: 18, l: 14 }); // (the right side keeps the islands' boxes at sea)
+// the key's height with the card's lap under it, measured when it changes
+function dmKeyFoot() { if (dmKeyFoot.h == null) { const k = $("#dm-key"); dmKeyFoot.h = k && k.offsetHeight ? k.offsetHeight + 40 : 0; } return dmKeyFoot.h; }
+// whether any polling place at an election can be put on the map: Tasmania, the ACT, and two others have none on record
+function dmPlaced(m) {
+  const b = m && m.booth; if (!b) return true;
+  if (b._pl == null) { b._pl = false; for (let j = 0; j < b.n; j++) if (!Number.isNaN(b.x[j])) { b._pl = true; break; } }
+  return b._pl;
+}
+// the ACT without Jervis Bay, 150 km off on the coast, which would push the territory to the edge of its own frame
+function dmActBox(m) { const P = m.proj || proj, q = [[148.76, -35.93], [148.76, -35.12], [149.4, -35.93], [149.4, -35.12]].map((x) => P(x)); return q.every(Boolean) ? unionBB(q.map((x) => [x, x])) : null; }
+/* ----- framing: a place clear of what stands on the map -----
+   A phone's key, its "show as" pill and the way back stand on the map itself, and so do the boxes of a place's
+   own islands. The country keeps its one frame. A state or a seat takes the largest frame that keeps them off its
+   land, by standing to one side before it shrinks. The room left for the key is a narrow key's, the same on
+   every tab, so changing tabs never moves the map; the key takes that shape where its wide one would cover the place */
+function dmLandAt(g, ids, x, y) { for (const i of ids) { const q = g.bb[i]; if (q && x >= q[0][0] && x <= q[1][0] && y >= q[0][1] && y <= q[1][1] && hitCtx.isPointInPath(g.paths[i], x, y)) return true; } return false; }
+// how much of a box on the stage lies on the land of these seats, at a framing
+function dmCover(g, ids, r, t) {
+  const x0 = (r[0] - t.x) / t.k, y0 = (r[1] - t.y) / t.k, x1 = (r[2] - t.x) / t.k, y1 = (r[3] - t.y) / t.k, near = ids.filter((i) => { const q = g.bb[i]; return q && q[1][0] > x0 && q[0][0] < x1 && q[1][1] > y0 && q[0][1] < y1; });
+  if (!near.length) return 0;
+  const nx = clamp(Math.ceil((r[2] - r[0]) / 12), 4, 12), ny = clamp(Math.ceil((r[3] - r[1]) / 12), 4, 12); let n = 0;
+  for (let a = 0; a < nx; a++) for (let b = 0; b < ny; b++) if (dmLandAt(g, near, x0 + ((x1 - x0) * a) / (nx - 1), y0 + ((y1 - y0) * b) / (ny - 1))) n++;
+  return n / (nx * ny);
+}
+// the key, the pill and the way back, each with what covering all of it would cost
+function dmBlocks() {
+  if (dmShort()) return [[[0, Hpx - 66, 204, Hpx], 1]];
+  if (!dmNarrow()) return [];
+  return [[[0, Hpx - 112, 124, Hpx], 1], [[Wpx - 106, 50, Wpx, 92], 0.6], dmTouchMQ.matches ? [[4, 50, 54, 94], 0.5] : [[Wpx - 54, 92, Wpx, 230], 0.5]];
+}
+const DM_SIDES = [[0.5, 0.5], [0.75, 0.5], [1, 0.5], [0.25, 0.5], [0, 0.5], [0.5, 1], [0.5, 0], [1, 1], [1, 0], [0, 0], [0, 1]];
+function dmBest(g, box, ids, n, west) {
+  const [[x0, y0], [x1, y1]] = box, bw = Math.max(x1 - x0, 0.05), bh = Math.max(y1 - y0, 0.05), p = stagePads(), D = islDock(), blocks = dmBlocks(), opts = [];
+  for (const side of n ? (west ? ["left", "right"] : ["right", "left"]) : [null])
+    for (const l of [0, ...(blocks.length ? [114] : []), ...(n ? [D + ISL_GAP + 4] : [])]) for (const t of blocks.length > 1 ? [0, 32] : [0]) for (const b of [0, ...(blocks.length ? [80] : []), ...(n ? [D + ISL_DCAP + ISL_GAP] : [])]) {
+      const q = { l: p.l + (side === "right" ? 0 : l), r: p.r + (side === "right" ? l : 0), t: p.t + t, b: p.b + b }, k = Math.min((Wpx - q.l - q.r) / bw, (Hpx - q.t - q.b) / bh, 2400);
+      if (k > 0) opts.push({ side, q, k });
+    }
+  opts.sort((a, b) => b.k - a.k);
+  let best = null;
+  for (const o of opts) {
+    const small = 1 - o.k / opts[0].k; if (best && small >= best.cost) break;
+    const sx = Wpx - o.q.l - o.q.r - bw * o.k, sy = Hpx - o.q.t - o.q.b - bh * o.k;
+    DM_SIDES.forEach(([ax, ay], j) => {
+      if (best && small + j * 0.004 >= best.cost) return;
+      const t = d3.zoomIdentity.translate(o.q.l + sx * ax - x0 * o.k, o.q.t + sy * ay - y0 * o.k).scale(o.k);
+      let cost = small + j * 0.004;
+      for (const [r, w] of blocks) cost += 3 * w * dmCover(g, ids, r, t);
+      if (o.side) for (const r of dockRects(n, o.side)) cost += 4 * dmCover(g, ids, [r.x - 6, r.y - 6, r.x + r.w + 6, r.y + r.h + 6], t);
+      if (!best || cost < best.cost) best = { t, side: o.side, cost };
+    });
+  }
+  return best || { t: fitFor(box, Wpx, Hpx, p), side: null };
+}
+const dmSelIds = (m) => (S.sel.level === "aus" ? m.divs.map((d) => d.i) : S.sel.level === "state" ? m.areas[S.sel.st].idx : [selDiv()]);
+// the framing of what's selected; null for the engine's own (the country, a polling place, an island, the maps of members)
+function dmFitSel(n) {
+  const m = M(), g = geoOf(m), lv = S.sel.level;
+  if (!g || !g.paths || dmDotMap() || selIsland()) return null;
+  if (lv === "aus") return dmHome(m) ? { t: HOME, side: null } : null;
+  return lv === "booth" ? null : dmBest(g, selectionBox(), dmSelIds(m), n, heldIslands(m).some((q) => q.key === "christmas" || q.key === "cocos"));
+}
+// a state's own election: its whole map is a place too, where the key stands on it
+function dmHome(m) {
+  const g = geoOf(m); if (!STATE_YEARS.has(m.year) || !g || !g.paths || isHareClark(m) || !dmBlocks().length) return null;
+  const memo = [m.year, Wpx, Hpx].join(), o = dmHome.o;
+  if (o && o.memo === memo) return o.t;
+  const t = dmBest(g, homeBox(m), m.divs.map((d) => d.i), 0).t;
+  dmHome.o = { memo, t }; return t;
+}
+// the key's shape: narrow where the wide one would cover more of the place
+function dmKeyShape() {
+  const k = $("#dm-key"), m = M(); if (!k || !m || !m.divs) return;
+  const g = geoOf(m), on = S.view === "map" && !FS.on && !dmDotMap() && g && g.paths && dmBlocks().length, t = lastFit || HOME, side = S.view === "chamber" && !FS.on && dmShort(), memo = on ? [k.__h, m.year, S.sel.level, S.sel.st, S.sel.div, Wpx, Hpx, t.k, t.x, t.y].join() : side ? "side" : "";
+  if (dmKeyShape.memo === memo) return;
+  dmKeyShape.memo = memo; k.classList.toggle("one", side);
+  if (on && k.offsetHeight) {
+    const c = canvas.getBoundingClientRect(), ids = dmSelIds(m), area = () => { const r = k.getBoundingClientRect(); return dmCover(g, ids, [r.left - c.left, r.top - c.top, r.right - c.left, r.bottom - c.top], t) * r.width * r.height; }, wide = area();
+    if (wide > 0) { k.classList.add("one"); if (area() > wide * 0.85) k.classList.remove("one"); }
+  }
+  dmFurn = dmKeyFoot.h = null;
+}
+// at sea, a box still on the coast once its pair has moved out as far as the stage allows goes the rest of the way alone
+function dmSeaSpots(m, hb, A, p) {
+  const out = seaSpots(m, hb, A, p), g = geoOf(m);
+  if (dmSeaSpots.of === out || !g || !g.paths) return out;
+  dmSeaSpots.of = out; ctx.font = `400 10.5px ${SANS}`;
+  const all = m.divs.map((d) => d.i);
+  ISL_PAIRS.forEach((pair, k) => { for (const key of pair) {
+    const c = out[key], isl = m.isl.find((q) => q.key === key), half = Math.max(A, ctx.measureText(ISL_SHORT[key] || (isl ? isl.name : "")).width + 6) / 2, dir = k ? 1 : -1;
+    const on = (x) => { for (let a = 0; a <= 6; a++) for (let b = 0; b <= 6; b++) if (dmLandAt(g, all, (x - half + (half * a) / 3 - HOME.x) / HOME.k, (c[1] - A / 2 + ((A + ISL_CAP) * b) / 6 - HOME.y) / HOME.k)) return true; return false; };
+    let x = c[0]; while (on(x) && x + dir * 4 - half >= 4 && x + dir * 4 + half <= Wpx - 4) x += dir * 4;
+    if (!on(x)) c[0] = x;
+  } });
+  return out;
+}
+let dmFurn = null; // the bar's pills, the key and the buttons, as boxes on the canvas; measured when they change
+function dmFurniture() {
+  if (dmFurn) return dmFurn;
+  const c = canvas.getBoundingClientRect(); if (!c.width) return [];
+  return (dmFurn = ["#dm-key", ".dm-yr", "#dm-house", "#dm-find", "[data-dmas]", "#zoomer"].flatMap((q) => { const e = $(q); if (!e || !e.offsetParent || !e.offsetHeight) return []; const r = e.getBoundingClientRect(); return r.right < c.left || r.left > c.right || r.bottom < c.top || r.top > c.bottom ? [] : [[r.left - c.left - 4, r.top - c.top - 3, r.right - c.left + 4, r.bottom - c.top + 3]]; }));
+}
+
+/* an election on its way: the bar names it at the press, with a rule running under it, and the last one's figures
+   stand back. Where it doesn't come, the bar goes back to the one that's up */
+function dmSoon(y, back) {
+  const c = $("#map"); dmSoon.y = y;
+  if (c) { c.classList.toggle("soon", y != null); c.setAttribute("aria-busy", String(y != null)); }
+  if (y != null || back) document.dispatchEvent(new CustomEvent("dawn-soon", { detail: y ?? S.year }));
+}
+// the election that's up chosen again while another is on its way: that one is dropped
+function dmStay() {
+  const y = dmSoon.y; yearTok++; ywait = null;
+  dmSoon(null, true); showStamp(S.year, yearDir(y, S.year)); stampDone(); showLoading(false); schedule();
+}
+let dmReady = false;
+function dmChrome() {
+  if (!dawnOn() || !M() || !M().divs) return;
+  if (!dmReady) { dmReady = true; dmInit(); }
+  const m = M(), house = dmWant ? dmWant.house : S.house, lens = dmWant ? dmWant.lens : S.lens;
+  // the chamber
+  const hs = $("#dm-house"), up = dmHasUpper(), st = STATE_YEARS.has(S.year);
+  hs.hidden = !up;
+  dmPut(hs, [["reps", st ? "Assembly" : "House"], ["senate", st ? "Council" : "Senate"]].map(([k, t]) => `<button type="button" role="radio" data-dmhouse="${k}">${t}</button>`).join(""));
+  for (const b of $$("[data-dmhouse]", hs)) { const on = b.dataset.dmhouse === house; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; }
+  // the tabs
+  const ts = $("#dm-tabs"), fresh = dmPut(ts, dmTabsFor(S.year, house).map(([id, t]) => `<button type="button" role="tab" id="dm-t-${id}" data-dmlens="${id}" aria-controls="story">${t}</button>`).join(""));
+  let cur = null;
+  for (const b of $$("[role=tab]", ts)) { const on = b.dataset.dmlens === lens; if (on) cur = b; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }
+  dmTabFit(ts);
+  if (cur && (fresh || cur !== ts.__cur)) { ts.__cur = cur; const x = cur.offsetLeft - (ts.clientWidth - cur.offsetWidth) / 2; ts.scrollTo({ left: x, behavior: fresh || reduceMotion ? "auto" : "smooth" }); }
+  dmFades(ts);
+  $("#story").setAttribute("aria-labelledby", "map-h");
+  // the elections either side
+  const lane = yearLane(S.year), at = lane.indexOf(S.year);
+  for (const [id, d, w] of [["#dm-prev", -1, "Earlier"], ["#dm-next", 1, "Later"]]) { const b = $(id), y = lane[at + d]; b.disabled = y == null; b.setAttribute("aria-label", y == null ? `No ${w.toLowerCase()} election` : dawnYearLabel(y, dmLaneName(y))); b.title = y == null ? "" : dawnYearLabel(y, dmLaneName(y)); }
+  // the place, the tab's settings, the key and how it's shown
+  dmTrail(m);
+  dmPut($("#dm-opts"), dmOptions(m));
+  if (dmPut($("#dm-key"), dmKeyHTML(m))) dmKeyFoot.h = null;
+  dmKeyShape();
+  { const j = stOfYear(S.year), sen = S.house === "senate" && S.lens === "winner"; dmPut($("#dm-places"), sen || S.view !== "map" ? "" : CITIES.map(([n, s2], k) => (!j || s2 === j ? `<button type="button" data-city="${k}">${n}</button>` : "")).join("")); }
+  dmPut($("#dm-as"), dmShowAs(m));
+  const view = $("#view"); view.dataset.sen = dmDotMap() ? "1" : "";
+  $("#dm-bar").classList.toggle("tight", up && st); // (a state's name and a longer pair of chambers share a phone's bar)
+  dmFurn = dmKeyFoot.h = null;
+  canvas.setAttribute("aria-label", dmHcMap() ? "Map of the electorates with each one’s members as dots" : dmSenMap() ? (SENM && SENM.lc ? "The council’s members as dots" : "Map of Australia with each state’s senators as dots") : "Map of the electorates. Choose one to read its figures.");
+}
+const dmLaneName = (y) => (FRAME_JUMPS.find(([, ys]) => ys.includes(y)) || [""])[0];
+// (a column beside the map that can't hold every tab sets them a size down, and closer, before any runs off its end)
+function dmTabFit(ts) {
+  const memo = ts.clientWidth + ts.__h; if (ts.__fit === memo) return;
+  ts.__fit = memo; ts.classList.remove("snug");
+  if (!dmNarrow() && ts.scrollWidth > ts.clientWidth + 1) ts.classList.add("snug");
+}
+const dmFades = (el) => { const more = el.scrollWidth - el.clientWidth - el.scrollLeft; el.classList.toggle("dm-fr", more > 4); el.classList.toggle("dm-fl", el.scrollLeft > 4); };
+
+/* ----- the two place menus: where you are, and the way anywhere else ----- */
+let dmStateMenu = null, dmPlaceMenu = null;
+const dmSeats = () => { const m = M(), st = S.sel.level === "aus" ? null : S.sel.st; return { m, st: STATE_YEARS.has(m.year) ? null : st }; };
+function dmStateOptions() { return [{ value: "", label: "Australia" }, ...STATES.map((s) => ({ value: s, label: s === "ACT" && dmNarrow() ? "ACT" : STATE_TITLE[s] }))]; }
+function dmPlaceOptions() {
+  const { m, st } = dmSeats();
+  if (S.house === "senate" && S.lens === "winner" && SENM) {
+    const sm = SENM, all = [{ value: "", label: sm.lc ? "All members" : "All senators" }];
+    for (const g of dmRegions(sm)) for (const i of g.ids) all.push({ value: "sen:" + i, label: `${dn(sm.divs[i].n)}${sm.yearly ? `, ${sm.divs[i].sen.rg}` : ""}`, group: g.cap });
+    if (all.length === 1) for (const s of st ? [st] : STATES) for (const d of sm.divs.filter((x) => x.st === s).sort((a, b) => a.n.split(" ").pop().localeCompare(b.n.split(" ").pop()))) all.push({ value: "sen:" + d.i, label: dn(d.n), group: st || sm.lc ? "" : STATE_TITLE[s] });
+    return all;
+  }
+  const out = [{ value: "", label: isHareClark(m) ? "All electorates" : "All seats" }];
+  for (const s of st ? [st] : STATES) { if (!m.areas[s] && !STATE_YEARS.has(m.year)) continue; for (const d of m.divs.filter((x) => (STATE_YEARS.has(m.year) || x.st === s) && (!S.f.cls || x.cls === S.f.cls || x.i === selDiv())).sort((a, b) => a.n.localeCompare(b.n))) out.push({ value: "div:" + d.i, label: dn(d.n), group: st || STATE_YEARS.has(m.year) ? "" : STATE_TITLE[s] }); if (STATE_YEARS.has(m.year)) break; }
+  return out;
+}
+function dmTrail(m) {
+  const el = $("#dm-trail"), stateF = STATE_YEARS.has(m.year);
+  el.classList.toggle("one", stateF);
+  dmPut($("#dm-frame"), stateF ? esc(STATE_TITLE[stOfYear(m.year)]) : "");
+  $("#dm-frame").hidden = !stateF; $("#dm-stw").hidden = stateF;
+  if (dmStateMenu) dmStateMenu.refresh();
+  if (dmPlaceMenu) dmPlaceMenu.refresh();
+  $("#dm-plw").classList.toggle("on", S.sel.level === "div" || S.sel.level === "booth" || (S.house === "senate" && S.lens === "winner" && S.ssel.level === "sen"));
+  // what narrows the place further: a polling place in the seat, a type of seat in the area
+  const bits = [];
+  if (S.sel.level === "booth") bits.push(`<button type="button" class="dm-chip" data-go="div:${S.sel.div}" aria-label="${esc(`${m.booth.name[S.sel.booth]}: back to ${dn(m.divs[S.sel.div].n)}`)}">${ds(m.booth.name[S.sel.booth])}<b aria-hidden="true">×</b></button>`);
+  if (S.f.cls && S.sel.level !== "div" && S.sel.level !== "booth") bits.push(`<button type="button" class="dm-chip" data-cls="${S.f.cls}" aria-label="${esc(`${CLS_SHORT[S.f.cls]} seats only: show every type`)}">${CLS_SHORT[S.f.cls]} seats<b aria-hidden="true">×</b></button>`);
+  dmPut($("#dm-bits"), bits.join(""));
+}
+
+/* ----- a tab's own settings ----- */
+// a group of voters by its party's bare name: "Coalition voters", "One Nation voters"
+const dmGroup = (f, t) => (f === "alp" || f === "lnp" || f === "grn" || f === "onp" ? dmFam(f) : cap(t));
+const dmSeg = (key, list, cur, label) => `<span class="seg" role="radiogroup" aria-label="${label}">${list.map(([v, t]) => `<button type="button" role="radio" data-dmset="${key}:${v}" aria-checked="${v === cur}" tabindex="${v === cur ? 0 : -1}">${t}</button>`).join("")}</span>`;
+function dmOptions(m) {
+  const party = () => lgMenu("party", FAMS.filter((f) => dmStood(m, f)).map((f) => [f, famLeg(f)]), S.party, "Party");
+  // (in a chamber with a seating plan on file: where they sit, or the benches in order)
+  const c = S.view === "chamber" ? CM() : null, seat = c && c.seating ? dmSeg("seat", [["plan", "As seated"], ["sort", "Sorted"]], seatMode(c), "How the chamber is arranged") : "";
+  return dmReads(m, party) + seat;
+}
+function dmReads(m, party) {
+  switch (S.lens) {
+    case "winner": return S.house === "senate" && S.view === "chamber" && SENM && !SENM.uniform && !SENM.nextDD ? dmSeg("slens", [["party", "Everyone"], ["term", "Up next"]], S.senLens, "Which members") : "";
+    case "tpp": return (axisFrame(m) != null ? lgMenu("axis", axisOpts(m), axisNow(m), "Contest") : "") + (axisNow(m) === "AC" && dmHasSwing(m) ? dmSeg("tpp", [["share", "Share"], ["swing", "Swing"]], S.tppMode, "Two-party vote") : axisNow(m) !== "AC" ? "<em>estimate</em>" : "");
+    case "fp": return party() + (dmHasChange(m, S.party) ? dmSeg("fp", [["share", "Share"], ["change", "Change"]], S.fpMode, "Primary vote") : "");
+    case "senate": return party() + dmSeg("sen", [["share", "Share"], ["gap", "Against the House"]], senGap() ? "gap" : "share", "Senate vote");
+    case "flow": {
+      const onp = hasVsOnp(m), from = ["grn", "onp", "lnp", "ind", "oth"].filter((f) => dmDonor(m, f));
+      return lgMenu("from", from.map((f) => [f, `From ${f === "ind" || f === "oth" ? FAM_PL[f] : subj(f)}`]), S.from, "Whose preferences") + (onp ? lgMenu("vs", [["lnp", `Labor v ${coalW(0)}`], ["onp", "Labor v One Nation"]], S.vs, "Final two") : "");
+    }
+    case "senpref": return lgMenu("spfrom", spDonorOpts().map(([f, t]) => [f, `${dmGroup(f, t)} voters`]), S.spFrom, "Whose ballots") + lgMenu("sppair", SP_PAIR_OPTS.map(([k, t]) => [k, cap(t)]), S.spPair, "Ranking");
+    case "informal": return m.res.flOpv ? dmSeg("infm", [["informal", "Informal"], ["exhaust", "Exhausted"]], infModeOf(m) === "exhaust" ? "exhaust" : "informal", "Which ballots") : "";
+    case "seifa": return censusSelects(m).join("");
+  }
+  return "";
+}
+function dmSet(k, v) {
+  if (k === "slens") { setSenLens(v); return; }
+  if (k === "seat") { S.seat = v; startChamberGlide(); renderLegend(); renderStory(true); writeURL(); schedule(); return; }
+  if (k === "tpp") { if (S.tppMode === v) return; S.tppMode = v; }
+  else if (k === "fp") { if (S.fpMode === v) return; S.fpMode = v; }
+  else if (k === "sen") { S.senMode = v; }
+  else if (k === "infm") { S.infMode = v; }
+  lensParamChanged();
+}
+
+/* ----- the key: what the colours on the map say ----- */
+// what's hatched on the map, in this reading
+function dmWhyNone(m, d) {
+  switch (S.lens) {
+    case "flow": return `Not Labor v ${S.vs === "onp" ? "One Nation" : coalW(1).replace(/^The /, "")}`;
+    case "senpref": return `Fewer than ${SP_MIN} ballots name either`;
+    case "tpp": return axisNow(m) !== "AC" ? "" : S.tppMode === "swing" ? "No swing on file" : "No two-party count";
+    case "fp": return dmAbsent(d) ? dmNoStand() : "No change on file";
+    case "senate": return d.by ? "No Senate vote" : senGap() ? "Not on both ballots" : dmNoStand();
+  }
+  return "";
+}
+function dmHatch(m) {
+  if (S.view === "map" && !["seats", "surface"].includes(drawOf(m))) return "";
+  // (in the place that's open: its state's seats, or the country's)
+  const st = S.sel.level === "aus" ? null : S.sel.level === "state" ? S.sel.st : m.divs[S.sel.div].st, n = {};
+  for (const d of m.divs) if ((!st || d.st === st) && divValue(m, d.i) == null) { const t = dmWhyNone(m, d); if (t) n[t] = (n[t] || 0) + 1; }
+  const ts = Object.keys(n).sort((a, b) => n[b] - n[a]); if (!ts.length) return "";
+  return `<p class="k-h"><i></i>${ts[0]}${ts[1] ? `, or ${ts[1].charAt(0).toLowerCase()}${ts[1].slice(1)}` : ""}</p>`;
+}
+// the chamber's members by party, in the place that's open
+function dmSat(m) {
+  const n = {}, s = S.sel, hc = isHareClark(m), add = (f) => { n[f] = (n[f] || 0) + 1; };
+  for (const d of m.divs) { if (s.level === "state" ? d.st !== s.st : hc && s.level === "div" && d.i !== s.div) continue; if (hc) for (const c of dmElected(d)) add(c.fam); else add(holdFam(d.hold)); }
+  return n;
+}
+// (the two sides are named beside a chamber in their own colours: a phone, short of room, leaves them out of the key's list)
+const dmLead = (m, sat, f) => { const b = sat && chamberBlocs(m); return b && (f === b.gov || f === b.opp) ? ' class="lead"' : ""; };
+// the members a Senate's or a Council's key counts: in the place that's open, and only those up next where they alone are coloured
+const dmSenSat = (sm) => senCounts(sm, (d) => (S.senLens !== "term" || upNext(d)) && (S.view !== "chamber" || S.ssel.level === "aus" || d.st === S.ssel.st));
+/* an upright phone's chamber has its key right under it, as wide as the room: each side under its own benches, and
+   the crossbench, or the scale, between them. A count that's only part of a side says what it's out of.
+   (Everywhere else the two sides are drawn with the room, and their boxes here stay hidden) */
+function dmKeyHTML(m) {
+  const key = dmKeyBody(m), sm = S.view === "chamber" ? dmSitting() : null; if (!sm) return key;
+  const { gov, opp } = chamberBlocs(sm), all = senCounts(sm), part = sm.house === "senate" ? dmSenSat(sm) : dmSat(m);
+  const side = (f, role) => { const n = part[f] || 0, N = all[f] || 0; return `<div class="k-side"><b>${blocName(sm, f)}</b><strong style="color:${css(TH.party[f])}">${n}${n < N ? `<small> of ${N}</small>` : ""}</strong><span>${role}</span></div>`; };
+  return `${side(gov, "Government")}<div class="k-mid">${key}</div>${side(opp, "Opposition")}`;
+}
+function dmGrad(at, n = 28) { return `linear-gradient(90deg,${Array.from({ length: n + 1 }, (_, k) => `${colCss(colorOf(at(k / n)))} ${((100 * k) / n).toFixed(1)}%`).join(",")})`; }
+function dmKeyBody(m) {
+  if (S.view === "list") return "";
+  if (S.house === "senate" && S.lens === "winner") {
+    const sm = SENM; if (!sm) return "";
+    if (dmSenMap() && !sm.lc && S.ssel.level !== "aus") return ""; // (each name there carries its party)
+    const sat = S.view === "chamber", cnt = dmSenSat(sm);
+    return `<div class="k-sw">${DM_LIST.filter((f) => cnt[f]).map((f) => `<span${dmLead(sm, sat, f)}><i style="${swc(f)}"></i>${dmFam(f)}${sat ? ` <b class="n">${cnt[f]}</b>` : ""}</span>`).join("")}${S.senLens === "term" ? `<span><i style="background:${css(SEN_STAY(TH))}"></i>${sm.yearly ? "Up later" : `Term to ${sm.later}`}</span>` : ""}</div>${S.view === "map" && !sm.lc && !sm.nextDD && S.ssel.level === "aus" ? `<p>Top row up at ${nextEl(sm)}</p>` : ""}`;
+  }
+  const chart = S.view === "map" && chartOn(m); if (chart) return "";
+  const shapes = S.view === "map" && drawOf(m) === "seats" && boothsShown() && m._vis && m._vis.length ? `<div class="k-sh"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4"/></svg>On the day</span><span><svg viewBox="0 0 12 12"><path d="M6 1.4 10.6 6 6 10.6 1.4 6z"/></svg>Early</span></div>` : "";
+  const bal = S.view === "map" && drawOf(m) === "balloons" ? drawNoteHTML(m).replace(/<div class="lg-undrawn">[\s\S]*$/, "") : "", fade = S.view === "map" && drawOf(m) === "surface" ? "<p>Fades where few voted nearby</p>" : "";
+  if (S.lens === "winner") {
+    if (dmHcMap() && S.sel.level === "div") return ""; // (each name there carries its party)
+    const s = S.sel, b = m.booth, has = isHareClark(m) ? new Set(Object.keys(electedCnt(m))) : new Set(S.view !== "map" || s.level === "aus" ? m.divs.map((d) => holdFam(d.hold)) : s.level === "state" ? m.areas[s.st].idx.map((i) => holdFam(m.divs[i].hold)) : b ? b.byDiv[s.div].filter((j) => b.lead[j]).map((j) => b.lead[j].fam).concat(holdFam(m.divs[s.div].hold)) : [holdFam(m.divs[s.div].hold)]);
+    const sat = S.view === "chamber" ? dmSat(m) : null;
+    return `<div class="k-sw${dmHcMap() ? " one" : ""}">${DM_LIST.filter((f) => (sat ? sat[f] : has.has(f))).map((f) => `<span${dmLead(m, sat, f)}><i style="${swc(f)}"></i>${f === "csa" ? '<b class="cs">Comm<em>unity</em> Strong</b>' : dmFam(f)}${sat ? ` <b class="n">${sat[f]}</b>` : ""}</span>`).join("")}</div>${fade}${bal}${shapes}`;
+  }
+  if (S.lens === "cls") return `<div class="k-sw">${CLS.map((c, k) => (m.divs.some((d) => d.cls === c) ? `<span><i style="background:${colCss(TH.cls[k])}"></i>${CLS_SHORT[c]}</span>` : "")).join("")}</div>${bal}${shapes}`;
+  // a scale: Labor's end (or the first of the pair) on the left, as it is everywhere
+  const r = RANGE(); if (!r || !r.every(Number.isFinite)) return "";
+  const [lo, hi] = r, two = dmTwo(m), swing = S.lens === "tpp" && S.tppMode === "swing", flip = !!two || swing;
+  const from = flip ? hi : lo, to = flip ? lo : hi, at = (t) => from + (to - from) * t;
+  const nm = (f) => (f === "lnp" && isNT() ? "CLP" : dmFam(f)); // (the Country Liberals’ whole name is wider than a scale has room for)
+  let title, a, b, mid = "";
+  if (swing) { title = `Swing since ${dmPrev(m)}`; a = `Labor +${f0(hi)}`; b = `${nm("lnp")} +${f0(-lo)}`; mid = "0"; }
+  else if (two) {
+    title = S.lens === "tpp" ? "Two-party vote" : S.lens === "flow" ? `${cap(possW(S.from))} preferences` : `${cap(spWho())} ${STATE_YEARS.has(m.year) ? "Council" : "Senate"} ballots`;
+    a = `${nm(two[0])} ${f0(hi)}%`; b = `${nm(two[1])} ${f0(100 - lo)}%`; mid = "50";
+  } else if (S.lens === "seifa") {
+    title = esc(dmIndex());
+    if (!isDemo()) { const w = dmIxEnds(); a = cap(w[1]); b = cap(w[0].split(" ")[0]); } else { a = dmVal(lo).replace(".0%", "%"); b = dmVal(hi).replace(".0%", "%"); }
+  } else if (dmDelta()) { title = S.lens === "senate" ? `${dmFam(S.party)}, Senate less House` : `${nm(S.party)}, change in points`; a = `−${f0(-lo)}`; b = `+${f0(hi)}`; mid = "0"; }
+  else { title = S.lens === "informal" ? (infModeOf(m) === "exhaust" ? "Exhausted ballots" : "Informal ballots") : S.lens === "senate" ? `${dmFam(S.party)}, share of the Senate vote` : `${nm(S.party)} primary vote`; a = "0"; b = `${f0(hi)}%`; }
+  return `<div class="k-t">${title}</div><div class="k-r"><div class="k-g"><i style="background:${dmGrad(at)}"></i></div><div class="k-e"><span>${a}</span>${mid ? `<span>${mid}</span>` : ""}<span>${b}</span></div></div>${fade}${dmHatch(m)}${bal}${shapes}`;
+}
+
+/* ----- show as: every way to see the same figures, in one place ----- */
+const DM_AS = { seats: "each electorate in its colour", balloons: "polling places, sized by votes", surface: "polling places, blended together", areas: "the census’s own small areas", chart: "seats plotted against each other", states: "each state’s senators as dots", members: "each electorate’s members as dots", chamber: "everyone in their seat in Parliament", list: "every seat in a table" };
+function dmAsList(m) {
+  if (S.house === "senate" && S.lens === "winner") return [["states", STATE_YEARS.has(m.year) ? "Dots" : "Map"], ["chamber", "Chamber"]];
+  if (isHareClark(m) && S.lens === "winner") return [["members", "Map"], ["chamber", "Chamber"]];
+  const draws = drawOpts(m).filter((o) => !o.why).map(({ k, t }) => [k, t]);
+  return [...draws, ...(S.house === "senate" || isHareClark(m) ? [] : [["chamber", "Chamber"]]), ...(isHareClark(m) ? [] : [["list", "List"]])];
+}
+const dmAsNow = (m) => (S.view === "chamber" ? "chamber" : S.view === "list" ? "list" : dmSenMap() ? "states" : dmHcMap() ? "members" : S.draw === "chart" && chartFits(m) ? "chart" : drawOf(m));
+function dmShowAs(m) {
+  const list = dmAsList(m), cur = dmAsNow(m), t = (list.find(([k]) => k === cur) || list[0])[1];
+  const tog = S.view === "map" && !dmDotMap() ? `<span class="tog"><button type="button" role="menuitemcheckbox" data-towns aria-checked="${!S.townsOff}">City names</button><button type="button" role="menuitemcheckbox" data-water aria-checked="${!S.waterOff}">Water</button></span>` : "";
+  return `<button type="button" class="t" data-dmas aria-haspopup="menu" aria-expanded="false" aria-label="Show as: ${t}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 2.8 6.8 10 10.6l7.2-3.8zM3.4 10.2 10 13.7l6.6-3.5M3.4 13.4 10 16.9l6.6-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>${t}</span>${DM_CHEV}</button><div class="p" role="menu" aria-label="Show as">${list.map(([k, n]) => `<button type="button" role="menuitemradio" data-dmshow="${k}" aria-checked="${k === cur}"><b>${n}</b><small>${DM_AS[k] || ""}</small></button>`).join("")}${tog}<button type="button" role="menuitem" class="fsb" data-dmfs>Full screen</button></div>`;
+}
+function dmShow(k) {
+  setTimeout(dmToMap, 0); // (from its top, whatever height the last one had)
+  if (k === "chamber" || k === "list") { setView(k); return; }
+  if (S.view !== "map") setView("map", k !== "states" && k !== "members");
+  if (k === "states" || k === "members") return;
+  if (S.draw === k) { renderLegend(); renderStory(true); } else setDraw(k);
+}
+const dmAsOpen = (on) => { const w = $("#dm-as"); w.classList.toggle("open", on); const t = $("[data-dmas]", w); if (t) t.setAttribute("aria-expanded", String(on)); if (on) { const c = $('.p [aria-checked="true"]', w); if (c && !dmTouchMQ.matches) c.focus({ preventScroll: true }); } };
+
+/* ----- where the page stands after a choice ----- */
+// the top of the panel, with the map in view: where a place chosen from the card is seen
+const dmTop = () => { const s = $("#map"); return s.getBoundingClientRect().top + scrollY; };
+function dmToMap() { const y = dmTop(); if (scrollY > y + 4) scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" }); }
+// the chamber, the list and the chart leave a phone's card its tabs alone: a choice made in one draws up the card's head
+const dmFills = () => dmNarrow() && !FS.on && (S.view !== "map" || chartOn(M()));
+function dmHeadUp() {
+  if (!dmFills()) return;
+  const by = $("#map-h").getBoundingClientRect().bottom + 84 - innerHeight, up = by > 0 && $("#map").getBoundingClientRect().top < 80;
+  dmSight($("#dm-card").getBoundingClientRect().top - (up ? by : 0));
+  if (up) scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
+}
+/* What was chosen is kept in sight between the bar and the card: its frame goes up under the bar with the card, as far as
+   that takes and no further. (The frame sticks that much higher, so the page's own scroll moves it.) `line`: the card's
+   top, once it has come up. Without it, only something chosen that has since moved in its frame asks for another */
+function dmSight(line) {
+  const v = $("#view"), pin = parseFloat(getComputedStyle($("#dm-bar")).top) || 0, a = v.getBoundingClientRect().top, now = pin - a;
+  const [ys, must] = dmFills() ? dmPicked(a) : [[]], at = ys.map(Math.round).join();
+  if (line == null) { if (at === dmSight.at) return; line = $("#dm-card").getBoundingClientRect().top; }
+  dmSight.at = at;
+  let lift = 0;
+  if (ys.length) {
+    const need = (y) => pin + y + 30 - line, most = Math.min(...ys) - $("#dm-bar").offsetHeight - 46;
+    lift = Math.round(Math.max(0, Math.min(Math.max(now, need(Math.max(...ys))), Math.max(most, must == null ? 0 : need(must)))));
+    if (lift && S.view === "chamber") lift = Math.max(lift, Math.ceil(dmRoomWords.y || 82) - 42); // (the name over the chair is out of sight, or in it, and never half)
+  }
+  if (lift === (dmSight.by || 0)) return;
+  if (dmSight.run) dmSight.run.cancel();
+  dmSight.by = lift; v.style.setProperty("--dm-lift", `${lift}px`);
+  const d = a - v.getBoundingClientRect().top;
+  dmSight.run = Math.abs(d) > 1 && !reduceMotion && dmFills() ? v.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.1,.2,1)" }) : null;
+}
+// a phone's chart comes before its smaller print, which goes into the note under it where it would leave the chart too little room.
+// Full screen on a phone, and a phone on its side, have less room still: the chart keeps a size it can be read at, and scrolls in its box
+function dmChartRoom(el, least = 130) {
+  const dek = $(".ch-dek", el), note = $(".ch-fold", el);
+  el.style.setProperty("--ch-least", FS.on || dmShort() ? `${least}px` : "0px");
+  if (!dek || !note) return;
+  note.before(dek);
+  if ($(".ch-plot", el).clientHeight < Math.max(210, least + 16) || el.scrollHeight > el.clientHeight + 1) $(".ch-more", note).prepend(dek);
+}
+// how far down its frame each thing chosen stands, and the one that was pressed
+function dmPicked(top) {
+  if (S.view === "list") { const r = $("#list .ls-row.on"), g = $("#list .ls-grid").getBoundingClientRect(), b = r && r.getBoundingClientRect(); return [b && b.bottom > g.top && b.top < g.bottom ? [b.bottom - 20 - top] : []]; }
+  if (S.view !== "chamber") { const p = CH.pts.find((q) => q.i === selDiv()), s = p && $(".ch-plot svg", CH.el); return [s ? [s.getBoundingClientRect().top + p.sy - top] : []]; }
+  const m = dmSitting(), room = m && dmRoomOf(m); if (!room) return [[]];
+  const geom = room.geom, F = dmRoomFrame(geom, Wpx, Hpx, chamberPads()), at = dmSitAt(m, geom), o = dmChosen(m);
+  const xs = o.sel != null ? [m.divs[o.sel]] : o.only != null || o.state ? m.divs.filter((d) => dmStrength(m, d.i, o, false) === 1) : [];
+  return [xs.map((d) => (d.i === m.speaker ? geom.chairAt : at.get(d.n))).filter(Boolean).map((q) => F.Yp(q[1])), performance.now() - dmPress.t < 1500 ? dmPress.y : null];
+}
+// the card read past its head: a new tab starts at its top, the tabs still where they stick
+function dmToHead() {
+  const c = $("#dm-card"), stick = parseFloat(getComputedStyle($("#dm-tabs").parentElement).top) || 0, y = c.getBoundingClientRect().top + scrollY - stick;
+  if (scrollY > y + 2) scrollTo({ top: Math.max(dmTop(), y), behavior: "auto" });
+}
+/* ----- a turned phone -----
+   The opening screen is as tall as the window, so a turn (or a window made shorter) moves everything under it.
+   The reader keeps what they were on: the map, or the part of the figures that was under the tabs */
+let dmSpot = null, dmSpotT = 0;
+const dmStance = () => ({ w: document.documentElement.clientWidth, y: dmTop() });
+const dmUnder = () => { const t = $("#dm-tabs").parentElement; return (parseFloat(getComputedStyle(t).top) || 0) + t.offsetHeight; };
+function dmMark() {
+  if (FS.on) return;
+  const at = dmStance(), u = dmUnder(), xs = [...$("#story").children];
+  dmSpot = { ...at, on: scrollY < at.y - innerHeight / 2 ? "" : "map" };
+  if (!xs.length || xs[0].getBoundingClientRect().top > u - 2) return;
+  const i = xs.findIndex((x) => x.getBoundingClientRect().bottom > u + 8), k = i < 0 ? xs.length - 1 : i, r = xs[k].getBoundingClientRect();
+  Object.assign(dmSpot, { on: "figures", k, by: Math.min(1, (u - r.top) / r.height) });
+}
+function dmHold(out) {
+  const s = dmSpot, at = dmStance();
+  if (!s || (FS.on && !out) || (s.w === at.w && Math.abs(s.y - at.y) < 1)) return;
+  const put = () => {
+    const x = s.on === "figures" && $("#story").children[s.k], r = x && x.getBoundingClientRect(), y = Math.max(dmTop(), r ? scrollY + r.top + s.by * r.height - dmUnder() : 0);
+    if (Math.abs(y - scrollY) > 2) scrollTo({ top: y, behavior: "instant" });
+  };
+  dmSpot = { ...s, ...at };
+  if (!s.on) return;
+  put();
+  // (a phone's browser moves the page once more as its own turn ends)
+  const again = setTimeout(() => { if (!FS.on && document.documentElement.clientWidth === at.w) put(); }, 450), off = () => clearTimeout(again);
+  for (const t of ["touchstart", "wheel", "keydown"]) addEventListener(t, off, { once: true, passive: true });
+}
+function dmFinder(on) {
+  const f = $("#dm-finder"), b = $("#dm-find"), bar = $("#dm-bar");
+  f.classList.toggle("open", on); bar.classList.toggle("finding", on); b.setAttribute("aria-expanded", String(on));
+  if (on) { fitSearchPlaceholder(); $("#q").focus({ preventScroll: true }); } else { $("#sugg").hidden = true; if (f.contains(document.activeElement)) b.focus({ preventScroll: true }); }
+}
+
+/* ----- a finger on a crowded map -----
+   Most of the seats are too small to touch on the whole country. A tap on one goes in until it's
+   big enough to choose, and the next tap chooses it */
+let dmPointer = "mouse", dmPress = { y: 0, t: -1e9 }; // (what last touched the map, how far down it, and when)
+const DM_FINGER = 26;
+function dmTap(px, py, h) {
+  if (!dawnOn() || dmPointer !== "touch" || S.view !== "map" || dmDotMap() || !M().geo) return false;
+  const m = M(), g = m.geo;
+  const span = (i) => { const q = g.bb[i]; return Math.min(q[1][0] - q[0][0], q[1][1] - q[0][1]) * T.k; };
+  let i = h && h.kind === "div" && !h.isl ? h.i : null;
+  if (h && i == null) return false;
+  if (i == null) {
+    // the sea, close by a small coastal seat
+    let bd = 22;
+    for (let k = 0; k < m.divs.length; k++) { const q = g.bb[k]; if (!q || span(k) >= DM_FINGER) continue; const cx = ((q[0][0] + q[1][0]) / 2) * T.k + T.x, cy = ((q[0][1] + q[1][1]) / 2) * T.k + T.y, dd = Math.hypot(px - cx, py - cy); if (dd < bd) { bd = dd; i = k; } }
+    if (i == null) return false;
+  }
+  if (S.sel.div === i || span(i) >= DM_FINGER) return false;
+  const k = T.k * clamp(84 / Math.max(span(i), 1), 2.4, 16), bx = (px - T.x) / T.k, by = (py - T.y) / T.k, p = stagePads();
+  const cx = p.l + (Wpx - p.l - p.r) / 2, cy = p.t + (Hpx - p.t - p.b) / 2, t = d3.zoomIdentity.translate(cx - bx * k, cy - by * k).scale(k);
+  lastFit = null;
+  if (reduceMotion) d3.select(canvas).call(zoom.transform, t); else fly(t, 520, () => {});
+  return true;
+}
+
+/* ----- the way back, a step at a time -----
+   Zoomed in past the place that's open, out to all of it. Then to wherever it was opened from: a seat
+   opened from its state goes back to the state, and one opened on the country goes back to that */
+const DM_DEPTH = { aus: 0, state: 1, div: 2, booth: 3 };
+let dmCame = []; // the places this one was opened from, outermost first
+function dmTrace(was, sel) {
+  const d = DM_DEPTH[was.level], n = DM_DEPTH[sel.level];
+  if (n > d) dmCame = [...dmCame.filter((c) => DM_DEPTH[c.level] < d), { ...was }];
+  dmCame = dmCame.filter((c) => DM_DEPTH[c.level] < n && (c.level === "aus" || c.st === sel.st) && (c.level !== "div" || c.div === sel.div));
+}
+function dmBack() {
+  const s = S.sel, d = DM_DEPTH[s.level];
+  if (dmSenMap()) { dmSelectSen(S.ssel.level === "sen" && S.sel.level === "state" ? { level: "state", st: S.ssel.st } : { level: "aus" }); return; }
+  // (zoomed in past the place, the first step is out to it. A map still flying counts as where it's going, so two quick presses are two steps)
+  if (d && !dmDotMap() && (flight && lastFit ? lastFit.k : T.k) > selFrame().t.k * 1.2) { reframe = null; fitSelection(520); return; }
+  const c = dmCame.filter((c) => DM_DEPTH[c.level] < d).pop();
+  if (c && c.level === "div") goDiv(s.div); else if (c && c.level === "state" && !STATE_YEARS.has(S.year)) goState(s.st); else goAus();
+}
+
+/* ----- wiring, once ----- */
+function dmInit() {
+  const F = window.__dm && window.__dm.filterSelect, tr = $("#dm-trail");
+  if (F) {
+    // (a menu low on the screen opens upward, where there's room for it)
+    const lift = (w) => () => { const r = w.getBoundingClientRect(); w.classList.toggle("up", r.bottom > innerHeight * 0.56); $("#dm-card").classList.add("lifted"); return true; };
+    const sw = $("#dm-stw"), pw = $("#dm-plw");
+    dmStateMenu = F({ trigger: $("button", sw), root: sw, label: "State", options: dmStateOptions, selected: () => (S.sel.level === "aus" ? "" : S.sel.st), bound: tr, beforeOpen: lift(sw), onPick: (v) => { if (v) { if (S.sel.level !== "state" || S.sel.st !== v) goState(v); } else goAus(); dmToMap(); } });
+    dmPlaceMenu = F({ trigger: $("button", pw), root: pw, label: "Seat", options: dmPlaceOptions, bound: tr, beforeOpen: lift(pw),
+      selected: () => (S.house === "senate" && S.lens === "winner" ? (S.ssel.level === "sen" ? "sen:" + S.ssel.i : "") : selDiv() != null ? "div:" + selDiv() : ""),
+      onPick: (v) => { const [k, i] = v.split(":"); if (k === "div") goDiv(+i); else if (k === "sen") dmSelectSen({ level: "sen", st: SENM.divs[+i].st, i: +i }); else if (S.sel.level !== "aus" && !STATE_YEARS.has(S.year)) goState(S.sel.st); else goAus(); dmToMap(); } });
+  }
+  // a place chosen in the card is seen on the map. (Asked on the way down: the choice redraws the card, and the row is gone)
+  document.addEventListener("click", (e) => { if (e.target.closest("#story") && e.target.closest("[data-go],[data-sgo],[data-city],[data-view],[data-listbooths]")) setTimeout(dmToMap, 0); }, true);
+  document.addEventListener("click", (e) => {
+    const q = (s) => e.target.closest(s);
+    let b;
+    if ((b = q("[data-dmas]"))) { dmAsOpen(!$("#dm-as").classList.contains("open")); return; }
+    if ((b = q("[data-dmshow]"))) { dmAsOpen(false); dmShow(b.dataset.dmshow); return; }
+    if (q("[data-dmfs]")) { dmAsOpen(false); $("#zfs").click(); return; }
+    if (!q("#dm-as")) dmAsOpen(false);
+    if ((b = q("[data-dmhouse]"))) { const h = b.dataset.dmhouse; if (h !== S.house) dmGo(h, dmAcross(h)); if (b.closest("#story")) dmToMap(); return; }
+    if ((b = q("[data-dmlens]"))) { dmGo(S.house, b.dataset.dmlens); dmToHead(); return; }
+    if ((b = q("[data-dmset]"))) { const [k, v] = b.dataset.dmset.split(":"); dmSet(k, v); const n = $(`[data-dmset="${b.dataset.dmset}"]`); if (n) n.focus({ preventScroll: true }); return; }
+    if ((b = q("[data-dmp]"))) { if (S.party !== b.dataset.dmp) { S.party = b.dataset.dmp; lensParamChanged(); const n = $(`[data-dmp="${S.party}"]`); if (n) n.focus({ preventScroll: true }); } return; }
+    if ((b = q("[data-dmmore]"))) { const sec = b.closest(".dm-sec"), xs = $$("[data-extra]", sec), scale = $("[data-top]", sec); xs.forEach((r) => (r.hidden = false)); if (scale) scale.style.setProperty("--top", scale.dataset.top); b.remove(); if (xs[0] && xs[0].focus) xs[0].focus({ preventScroll: true }); return; }
+    if (q("#dm-find")) { dmFinder(!$("#dm-finder").classList.contains("open")); return; }
+    if ($("#dm-finder").classList.contains("open") && !q("#dm-finder")) dmFinder(false);
+    if (q("#dm-prev")) { walkYear(-1); return; }
+    if (q("#dm-next")) { walkYear(1); return; }
+    if (q("#dm-up")) { dmToMap(); return; }
+    if (q("#dm-finder") && q("[data-city],[data-n]")) dmFinder(false);
+  });
+  // the arrows walk a row of tabs or a pair of choices, and stay out of the map's own way
+  const walk = (e, sel, pick) => {
+    const xs = $$(sel, e.currentTarget), i = xs.indexOf(e.target.closest(sel)); if (i < 0) return;
+    const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? i + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? xs.length - 1 : null;
+    if (n == null) return;
+    e.preventDefault(); e.stopPropagation(); const b = xs[(n + xs.length) % xs.length]; b.focus({ preventScroll: true }); pick(b);
+  };
+  $("#dm-tabs").addEventListener("keydown", (e) => walk(e, "[role=tab]", (b) => b.click()));
+  $("#dm-house").addEventListener("keydown", (e) => walk(e, "[role=radio]", (b) => b.click()));
+  $("#dm-opts").addEventListener("keydown", (e) => { if (e.target.closest("[data-dmset]")) walk(e, "[data-dmset]", (b) => b.click()); });
+  $("#dm-as").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#dm-as").classList.contains("open")) { e.stopPropagation(); dmAsOpen(false); $("[data-dmas]").focus(); return; } walk(e, ".p button", () => {}); });
+  $("#dm-finder").addEventListener("keydown", (e) => { if (e.key === "Escape" && !dmWideMQ.matches) { e.stopPropagation(); dmFinder(false); } });
+  // "/" goes to the search, which a phone keeps folded
+  document.addEventListener("keydown", (e) => { if (e.key === "/" && !(e.target.closest && e.target.closest("input,select,textarea")) && !dmWideMQ.matches) dmFinder(true); }, true);
+  $("#dm-tabs").addEventListener("scroll", () => dmFades($("#dm-tabs")), { passive: true });
+  canvas.addEventListener("pointerdown", (e) => { dmPointer = e.pointerType || "mouse"; dmPress = { y: e.clientY - canvas.getBoundingClientRect().top, t: performance.now() }; }, true);
+  // the way back to the map, once the card has covered it
+  const pill = $("#dm-up"), card = $("#dm-card"), sec = $("#map");
+  let on = 0;
+  const look = () => { on = 0; const c = card.getBoundingClientRect(), s = sec.getBoundingClientRect(); const over = !dmWideMQ.matches && c.top < innerHeight * 0.22 && s.bottom > innerHeight * 0.4; if (pill.hidden === over) pill.hidden = !over; card.classList.toggle("up", !dmWideMQ.matches && c.top < innerHeight * 0.3); };
+  addEventListener("scroll", () => { if (!on) on = requestAnimationFrame(look); clearTimeout(dmSpotT); dmSpotT = setTimeout(dmMark, 150); }, { passive: true });
+  addEventListener("resize", () => { dmFurn = dmKeyFoot.h = null; dmTabFit($("#dm-tabs")); dmFades($("#dm-tabs")); look(); requestAnimationFrame(() => dmHold()); });
+  look(); dmMark();
+  // (a menu that has shut lets the card back under the bar)
+  new MutationObserver(() => { if (!$$("#dm-trail .fd-pop").some((p) => !p.hidden)) card.classList.remove("lifted"); }).observe(tr, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  dmWideMQ.addEventListener("change", () => { dmFinder(false); renderLegend(); renderStory(true); });
+}
+
+/* =============================== the Dawn page: electorates of several members ===============================
+   Tasmania and the ACT elect five or seven members from each of five electorates. One colour to an
+   electorate would say one party holds it, so the Elected tab draws them as the Senators tab does: plain
+   land, a dot to a member in the party's colour, and an electorate opened names them. The card counts the
+   members, and says who was elected where. Their other tabs are the engine's own. Nothing here runs on /map/. */
+
+function dmHcMap() { return dawnOn() && S.view === "map" && S.house !== "senate" && S.lens === "winner" && !!M() && !!M().divs && isHareClark(M()); }
+// a map that stands members on plain land: the Senate's, a council's, or these
+function dmDotMap() { return dmSenMap() || dmHcMap(); }
+
+/* ----- the members ----- */
+// as every bar and block runs: Labor's side first, the Coalition's last; in a party, by first preferences
+const dmElected = (d) => d._el || (d._el = d.c.filter((c) => c.el).sort((a, b) => DM_ACROSS.indexOf(a.fam) - DM_ACROSS.indexOf(b.fam) || (a.fam === "oth" ? partyName(a.ab, a.pn).localeCompare(partyName(b.ab, b.pn)) : 0) || b.v - a.v));
+function dmTally(cs) { const o = {}; for (const c of cs) o[c.fam] = (o[c.fam] || 0) + 1; return o; }
+// who won how many, the most first: [["the Liberals", 3], ["Labor", 2], ["an independent", 1]]
+function dmShares(cs) {
+  const g = new Map();
+  for (const c of cs) { const k = c.fam === "ind" ? "ind" : c.fam === "oth" ? "oth" + partyName(c.ab, c.pn) : c.fam, x = g.get(k) || { n: 0, c }; x.n++; g.set(k, x); }
+  return [...g].map(([k, { n, c }]) => [k === "ind" ? (n === 1 ? "an independent" : "independents") : k === "lnp" ? coalW() : k.startsWith("oth") ? theParty(c.ab, c.pn) : FAM_PL[k], n]).sort((a, b) => b[1] - a[1]);
+}
+// "Labor won two; the Greens and an independent won one each"
+function dmShareWords(xs) {
+  const by = new Map(); for (const [t, n] of xs) by.set(n, [...(by.get(n) || []), t]);
+  return [...by].map(([n, ts]) => `${listAnd(ts)} won ${words(n)}${ts.length > 1 ? " each" : ""}`).join("; ");
+}
+const dmMemberDots = (d) => `<span class="dm-dots flat" aria-hidden="true">${dmElected(d).map((c) => `<i style="${swc(c.fam)}"></i>`).join("")}</span>`;
+const dmFamWords = (c) => DM_LIST.filter((f) => c[f]).map((f) => `${dmFam(f)} ${c[f]}`).join(", ");
+// the engine's words for a set of electorates, which it calls seats
+const dmHcText = (t) => String(t || "").replace(/\bseats\b/g, "electorates").replace(/\bseat\b/g, "electorate").replace(/\bSeat by seat\b/g, "Electorate by electorate").replace(/\bthe (\d) electorates\b/g, (_, n) => `the ${words(+n)} electorates`);
+
+/* ----- the card ----- */
+function dmHcArea(m) {
+  const h = areaHedDek(m, "AUS"), { idx, N, cnt } = areaStats(m, "AUS"), base = seatBase(m, "AUS"), was = base && base.c ? sum(Object.values(base.c)) : 0;
+  const per = dmElected(m.divs[0]).length, same = m.divs.every((d) => dmElected(d).length === per);
+  let body = dmSec(dmLower(m), dmComp(cnt, N) + dmParties(cnt, was ? base.c : null), `${N} seats${was ? `, change since ${dmYr(base.y)}${was !== N ? `, when there were ${was}` : ""}` : ""}`, "first");
+  body += dmSec("Electorate by electorate", `<div class="dm-rows mem">${m.divs.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => dmRow({ attr: `data-go="div:${d.i}"`, nm: `<b>${ds(d.n)}</b>`, sub: dmFamWords(dmTally(dmElected(d))), v: dmMemberDots(d) })).join("")}</div>`, same ? `${words(per)} members each` : "");
+  return { hed: h.hed, dek: [Math.max(cnt.alp || 0, cnt.lnp || 0) * 2 < N ? crossSentence(m, idx, "won") : dmRest(m, idx, dmHolders(m, idx, cnt).filter((g) => g.k !== m.gov), "won"), dmHung(m, cnt, N)].filter(Boolean).join(" "), body };
+}
+function dmHcSeat(m, d) {
+  const el = dmElected(d), sh = dmShares(el), top = sh.filter((x) => x[1] === sh[0][1]), rest = sh.slice(top.length), all = words(el.length), pos = `${ds(d.n)}’s`;
+  const hed = sh.length === 1 ? `${cap(sh[0][0])} won all ${all} of ${pos} seats` : top.length === 1 ? `${cap(sh[0][0])} won ${words(sh[0][1])} of ${pos} ${all} seats` : `${cap(listAnd(top.map((x) => x[0])))} won ${words(sh[0][1])} each of ${pos} ${all} seats`;
+  const share = (c) => (100 * c.v) / d.formal, most = Math.max(...el.map(share)), won = dmTally(el);
+  let body = dmSec("Elected", dmRows(el.slice().sort((a, b) => b.v - a.v).map((c) => ({ nm: `<b>${ds(c.n)}</b>`, sub: esc(partyName(c.ab, c.pn)), tr: `<span class="tr" aria-hidden="true"><i style="width:${((100 * share(c)) / most).toFixed(1)}%;${swc(c.fam)}"></i></span>`, v: f1(share(c)) })), "cands"), "share of first preferences", "first");
+  const fams = ["alp", "lnp", "grn", "onp", "ind", "oth"].filter((f) => d.fp[f] > 0.05), mx = Math.max(...fams.map((f) => d.fp[f]));
+  body += dmSec("Votes and seats", `<table class="dm-vt"><thead><tr><th scope="col" class="p">Party</th><th aria-hidden="true"></th><th scope="col">Share</th><th scope="col">Seats</th></tr></thead><tbody>${fams.map((f) => `<tr><th scope="row" class="p"><span><i style="${swc(f)}"></i>${dmFam(f)}</span></th><td class="t" aria-hidden="true"><span class="tr"><i style="width:${((100 * d.fp[f]) / mx).toFixed(1)}%;${swc(f)}"></i></span></td><td class="h">${f1(d.fp[f])}</td><td class="n">${won[f] || 0}</td></tr>`).join("")}</tbody></table>`, "first preferences");
+  body += dmSec("The other electorates", `<div class="dm-rows mem">${m.divs.filter((x) => x.i !== d.i).sort((a, b) => a.n.localeCompare(b.n)).map((x) => dmRow({ attr: `data-go="div:${x.i}"`, nm: ds(x.n), v: dmMemberDots(x) })).join("")}</div>`);
+  return { hed, dek: rest.length ? `${cap(dmShareWords(rest))}.` : "", body: body + dmFoot(m) };
+}
+/* the ABS's indexes: a rank among the five, where other elections have tenths of all their seats */
+const DM_IXW = { irsad: ["most advantaged", "least advantaged"], irsd: ["least disadvantaged", "most disadvantaged"] };
+// (the ABS ranks advantage on two of them; the others run from lowest to highest)
+const dmIxEnds = () => DM_IXW[S.index] || ["highest", "lowest"];
+const dmHcRank = (m, ix) => m.divs.filter((d) => d.seifa[ix] && d.seifa[ix].v != null).sort((a, b) => b.seifa[ix].v - a.seifa[ix].v);
+const dmHcPoss = (m) => STATE_POSS[stOfYear(m.year)];
+function dmHcIndex(m) {
+  const xs = dmHcRank(m, S.index), w = DM_IXW[S.index], [a, z] = [xs[0], xs[xs.length - 1]].map((d) => d && ds(d.n)); if (xs.length < 2) return { hed: "", dek: "" };
+  return { hed: w ? `${a} is ${dmHcPoss(m)} ${w[0]} electorate, and ${z} its ${w[1].split(" ")[0]}` : `${a} scores highest of ${dmHcPoss(m)} ${words(xs.length)} electorates on ${IX_NAME[S.index].toLowerCase()}, and ${z} lowest`, dek: dmHcOn(m) };
+}
+const dmHcOn = (m) => `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]}), ${seifaWhen(m)}.`;
+function dmHcIndexSeat(m, d) {
+  const xs = dmHcRank(m, S.index), k = xs.indexOf(d), w = DM_IXW[S.index], n = xs.length; if (k < 0) return { hed: `${ds(d.n)} has no ${IX_ABBR[S.index]} score`, dek: "" };
+  const low = k > (n - 1) / 2, r = low ? n - 1 - k : k, nth = r ? ordw(r + 1) + " " : "";
+  return { hed: w ? `${ds(d.n)} is the ${nth}${w[low ? 1 : 0]} of ${dmHcPoss(m)} ${words(n)} electorates` : `${ds(d.n)} scores ${nth}${low ? "lowest" : "highest"} of ${dmHcPoss(m)} ${words(n)} electorates on ${IX_NAME[S.index].toLowerCase()}`, dek: dmHcOn(m) };
+}
+function dmHcScores(m, d) {
+  const rows = IX.map((ix) => [ix, dmHcRank(m, ix)]).filter(([, xs]) => xs.includes(d)).map(([ix, xs]) => ({ nm: IX_NAME[ix], sub: IX_ABBR[ix], v: int(Math.round(d.seifa[ix].v)), d: `${ord(xs.indexOf(d) + 1)} of ${xs.length}` }));
+  return rows.length ? dmSec("The ABS’s indexes", dmRows(rows, "bare ranks"), "score, and rank; the average area scores 1,000", "first") : "";
+}
+// a parliament with no majority: who led the government that came of it
+function dmHung(m, cnt, N) {
+  if (Math.max(cnt.alp || 0, cnt.lnp || 0) > N / 2 || isNowY(m.year) || !PM[m.year]) return "";
+  const pv = m.res && m.res.prev, j = YEAR_JUR[m.year], was = pv && ((PREV_GOV_BY_JUR[j] || {})[pv] ?? GOV[Object.keys(YEAR_JUR).find((k) => YEAR_JUR[k] === j && FRAME_YEAR[k] === pv && !isNowY(k))] ?? null);
+  return was ? `${PM[m.year]} ${was !== m.gov ? "became" : "remained"} ${isNT() || isAct() ? "chief minister" : "premier"}.` : "";
+}
+const dmHcTip = (m, i) => { const d = m.divs[i]; return `<div class="tn">${ds(d.n)}<span>${dmElected(d).length} members</span></div><div class="ts">${esc(dmFamWords(dmTally(dmElected(d))))}</div>`; };
+
+/* ----- the members on the map ----- */
+// where each electorate's block stands: on it where it fits; Hobart's out at sea, with a line back
+const DM_MEM_AT = { Bass: [147.55, -41.13], Braddon: [145.45, -41.42], Lyons: [146.85, -42.12], Franklin: [146.55, -43.2], Clark: [148.95, -43.05], Denison: [148.95, -43.05],
+  Ginninderra: [148.985, -35.215], Yerrabi: [149.175, -35.165], Kurrajong: [149.215, -35.3], Murrumbidgee: [149.0, -35.355], Brindabella: [149.03, -35.56] };
+const DM_HOBART = [147.27, -42.86];
+let dmMemWas = null, dmMemOld = null; // the last election's members, going as the next one's come
+function drawMembers(m) {
+  if (!isHareClark(m)) { dmHits = null; return; }
+  const now = performance.now();
+  if (dmMemWas && dmMemWas !== m && isHareClark(dmMemWas) && jurOf(dmMemWas.year) === jurOf(m.year) && !reduceMotion) dmMemOld = { m: dmMemWas, t0: now };
+  dmMemWas = m;
+  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+  let a = dmK;
+  if (dmMemOld) { const t = clamp((now - dmMemOld.t0) / 360, 0, 1); if (t < 1) { needFrame = true; dmMemLay(m, dmMemOld.m, dmK, now); a = dmK * ease(t); } else dmMemOld = null; }
+  dmSpots = new Map(); dmHits = dmMemLay(m, m, a, now);
+  ctx.restore();
+}
+// (view: the election the map's frame belongs to; m: the one whose members these are)
+function dmMemLay(view, m, a, now) {
+  const hits = [], th = TH, sel = S.sel.level === "div" ? S.sel.div : null, open = sel == null ? null : view.divs[sel].n, hov = S.hover && S.hover.kind === "div" ? view.divs[S.hover.i].n : null;
+  const prog = new Map(m.divs.map((d) => [d.n, dmStep("m" + d.n, open === d.n ? 1 : 0, now, 760)])), most = Math.max(...prog.values());
+  const hb = homeBox(view), p0 = clamp((hb[1][0] - hb[0][0]) * HOME.k * 0.052, 10, 24), pitch = p0 * clamp(Math.pow(T.k / HOME.k, 0.35), 1, 1.8);
+  for (const d of m.divs) {
+    const p = prog.get(d.n), q = view.proj(DM_MEM_AT[d.n] || d.lp); if (!q) continue;
+    const A = a * (p > 0 ? 1 : clamp(1 - most * 1.6, 0, 1)); if (A <= 0) continue;
+    // (on a narrow stage the block out at sea comes in clear of the edge)
+    const el = dmElected(d), cols = Math.ceil(el.length / 2), over = Math.max(0, q[0] * HOME.k + HOME.x + (cols * p0) / 2 + 5 - Wpx + (FS.on ? FS.ins.r : 0));
+    const bx = (q[0] - over / HOME.k) * T.k + T.x, by = q[1] * T.k + T.y;
+    const G = p > 0 ? dmGrid([{ cap: "", ids: el.map((_, k) => k) }], dmClear(), true) : null;
+    if ((d.n === "Clark" || d.n === "Denison") && p < 1) {
+      const c = view.proj(DM_HOBART), cx = c[0] * T.k + T.x, cy = c[1] * T.k + T.y;
+      ctx.globalAlpha = A * (1 - p) * 0.8; ctx.strokeStyle = css(th.ink3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx - (cols * pitch) / 2 - 4, by); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, 7); ctx.fillStyle = css(th.ink3); ctx.fill();
+    }
+    if (p < 1) dmText(d.n, bx, by - pitch - 6, `${hov === d.n ? 700 : 600} ${p0 < 14 ? 11.5 : 13}px ${SANS}`, th.ink, A * (1 - smooth(0, 0.4, p)));
+    el.forEach((c, k) => {
+      const r = k < cols ? 0 : 1, inRow = r ? el.length - cols : cols, x0 = bx + ((r ? k - cols : k) - (inRow - 1) / 2) * pitch, y0 = by + (r - 0.5) * pitch, g = G && G.pos.get(k);
+      const x = g ? lerp(x0, g.x, p) : x0, y = g ? lerp(y0, g.y, p) : y0, rad = g ? lerp(pitch * 0.41, g.r, p) : pitch * 0.41;
+      dmSpots.set(c.n, [x, y, rad]);
+      dmDot(x, y, rad, th.party[c.fam], A, false);
+      if (g && p > 0.55) dmName({ n: c.n, hold: c }, g, x, y + rad, A * smooth(0.55, 1, p));
+    });
+    if (open == null) hits.push({ i: d.i, block: [bx - (cols * pitch) / 2 - 8, by - pitch - 20, bx + (cols * pitch) / 2 + 8, by + pitch + 8] });
+  }
+  return hits;
+}
+// what's under the pointer: a block, or its land
+function dmMemHit(px, py) {
+  const open = S.sel.level === "div" ? S.sel.div : null;
+  for (const h of dmHits || []) if (h.block && px >= h.block[0] && px <= h.block[2] && py >= h.block[1] && py <= h.block[3]) return { kind: "div", i: h.i };
+  const i = dmDivAt(M(), px, py);
+  return i == null || i === open ? null : { kind: "div", i };
+}
+
+/* =============================== the Dawn card: its words ===============================
+   The engine writes most headings (areaHedDek, seatHedDek, boothHedDek in app-4-story.js). Here are
+   the ones the Dawn card says its own way, the sources under the figures, and what the page does
+   with a reading an election can't show. Nothing here runs on /map/. */
+
+/* ----- a reading the election can't show -----
+   Nobody stood for One Nation in 1993, no Victorian count records where preferences went, and some
+   elections have no swing. The page shows the nearest reading it can, keeps what was asked for, and
+   goes back to it at the next election that has it */
+const dmWish = {};
+function dmKeep(key, ok, others) {
+  const w = dmWish[key];
+  if (w && S[key] === w.to && ok(w.want)) { S[key] = w.want; delete dmWish[key]; return; }
+  if (w && S[key] !== w.to) delete dmWish[key]; // (the reader has chosen since)
+  if (ok(S[key])) return;
+  const at = others.findIndex(ok); if (at < 0) return;
+  const to = others[at];
+  dmWish[key] = { want: dmWish[key] ? dmWish[key].want : S[key], to };
+  S[key] = to;
+}
+const dmStood = (m, f) => m.divs.some((d) => d.fp[f] > 0);
+// a party's change since the last election, on file for most of the seats it stood in
+function dmHasChange(m, f) {
+  if (newThere(m, "AUS", f)) return false;
+  let has = 0, stood = 0;
+  for (const d of m.divs) if (d.fp[f] > 0) { stood++; if (fpChange(m, d, f) != null) has++; }
+  return has > 0 && has * 2 >= stood;
+}
+const dmHasSwing = (m) => m.divs.some((d) => d.tppSw != null);
+// is this census measure in this election's own menu?
+function dmHasIndex(m, k) {
+  if (IX.includes(k)) return !m.hasIx || m.hasIx[k] !== false;
+  const own = { [LENS_REL]: m.relKeys, [LENS_TEN]: m.tenKeys, [LENS_ANC]: m.ancKeys, [LENS_OCC]: m.occKeys, [LENS_IND]: m.indKeys, [LENS_MAR]: m.marKeys };
+  return k in own ? !!(own[k] && own[k].length) : dmFor(m).includes(k) || (k === "fborn" && (!m.hasLane || m.hasLane.fborn !== false));
+}
+function dmFit(m) {
+  if (!m || !m.divs) return;
+  dmKeep("party", (f) => dmStood(m, f), ["alp", "lnp"]);
+  dmKeep("index", (k) => dmHasIndex(m, k), ["irsad", "irsd"]);
+  // (and the measure's own menu: a census that didn't ask, or wasn't published that way)
+  const lane = (k) => !m.hasLane || m.hasLane[k] !== false;
+  dmKeep("ageMode", (k) => ageViews(m).includes(k), ageViews(m));
+  dmKeep("eduMode", lane, EDU_MODES);
+  dmKeep("famMode", lane, FAMC_MODES);
+  dmKeep("immMode", (k) => (k === "anc" ? !!(m.ancKeys && m.ancKeys.length) : lane(k)), IMM_MODES);
+  dmKeep("cob", (k) => k == null || (m.cobKeys || []).includes(k), [null]);
+  for (const [key, ks] of [["rel", m.relKeys], ["ten", m.tenKeys], ["anc", m.ancKeys], ["occ", m.occKeys], ["ind", m.indKeys], ["mar", m.marKeys]]) if (ks && ks.length) dmKeep(key, (k) => ks.includes(k), ks);
+  dmKeep("vs", (v) => v !== "onp" || hasVsOnp(m), ["lnp"]);
+  if (S.lens === "senpref") { dmKeep("spPair", (k) => dmRanked(m, k), ["AC", "AO", "CO"]); dmKeep("spFrom", (f) => SP_DONORS[S.spPair].includes(f), SP_DONORS[S.spPair]); }
+  if (S.lens === "flow") dmKeep("from", (f) => dmDonor(m, f), ["grn", "onp", "lnp", "ind", "oth"]);
+  dmKeep("tppMode", (v) => v !== "swing" || dmHasSwing(m), ["share"]);
+  dmKeep("fpMode", (v) => v !== "change" || dmHasChange(m, S.party), ["share"]);
+}
+// did both of these parties stand for the upper house in some state?
+function dmRanked(m, k) {
+  const a = (spOf(m) || {}).absent; if (!a) return true;
+  return [...new Set(m.divs.map((d) => d.st))].some((st) => !a[st] || !SP_PAIRS[k].some((f) => a[st].includes(f)));
+}
+// were this party's preferences split between the final two somewhere?
+const dmDonor = (m, f) => f !== S.vs && m.divs.some((d) => flowSeat(d) && d.flowAlp[f] != null);
+
+/* ----- a census measure's name: whole, as the key heads it, and as the small print beside a heading has it ----- */
+function dmIndex() {
+  if (!isDemo()) return `${IX_ABBR[S.index]} decile`;
+  return isRel() ? REL_NAME[S.rel] : isTen() ? TEN_NAME[S.ten] : isAnc() ? `${ANC_NAME[S.anc]} ancestry` : isOcc() ? OCC_NAME[S.occ] : isInd() ? IND_NAME[S.ind] : isMar() ? MAR_NAME[S.mar]
+    : isInc() ? { med: "Median household income", lo: "Bottom household-income quarter", hiq: "Top household-income quarter" }[S.incMode]
+    : isAge() ? AGE_NAME[S.ageMode] : isEdu() ? { uni: "University educated", y12: "Finished Year 12", y10less: "Finished school at Year 10 or earlier" }[S.eduMode] : isFam() ? FAMC_NAME[S.famMode]
+    : isCob() ? `Born in ${COB_BORN[S.cob]}` : isImm() ? IMM_NAME[S.immMode] : DM_NAME[S.index];
+}
+const dmIndexLow = () => { const s = dmIndex(); return !isDemo() || isAnc() || (isRel() && S.rel !== "norel") || /^(?:Indigenous|English)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
+
+/* ----- the election before ----- */
+const dmYr = (y) => (y == null ? null : FRAME_YEAR[y] != null && !isNowY(y) ? FRAME_YEAR[y] : y);
+// a swing's or a change's own starting point: a parliament "today" shows the last election's figures
+const dmPrev = (m) => dmYr(isNowY(m.year) ? m.res && m.res.prev : prevYearOf(m.year) ?? (m.res && m.res.prev));
+
+/* ----- by-elections -----
+   The results files hold general elections alone, so between two of them a seat could change hands
+   unseen: Dave Sharma "retained" the Wentworth that Kerryn Phelps had won in 2018. Here is who won each
+   by-election: the federal ones as the AEC lists them (aec.gov.au/elections/supplementary_by_elections),
+   the states' between the elections the map has. A year with a general election too takes .1 before it
+   and .9 after. One since the last general election is in its "as it stands" file; it joins this list
+   when the next election's results arrive */
+const DM_BYES = {
+fed: "Werriwa, 1994, ALP, Mark Latham; Bonython, 1994, ALP, Martyn Evans; Fremantle, 1994, ALP, Carmen Lawrence; Mackellar, 1994, LP, Bronwyn Bishop; Warringah, 1994, LP, Tony Abbott; Kooyong, 1994, LP, Petro Georgiou; Canberra, 1995, LP, Brendan Smyth; Wentworth, 1995, LP, Andrew Thomson; Blaxland, 1996.9, ALP, Michael Hatton; Lindsay, 1996.9, LP, Jackie Kelly; Fraser, 1997, ALP, Steve Dargavel; Holt, 1999, ALP, Anthony Byrne; Isaacs, 2000, ALP, Ann Corcoran; Ryan, 2001.1, ALP, Leonie Short; Aston, 2001.1, LP, Chris Pearce; Cunningham, 2002, GRN, Michael Organ; Werriwa, 2005, ALP, Chris Hayes; Gippsland, 2008, NP, Darren Chester; Lyne, 2008, IND, Robert Oakeshott; Mayo, 2008, LP, Jamie Briggs; Bradfield, 2009, LP, Paul Fletcher; Higgins, 2009, LP, Kelly O'Dwyer; Griffith, 2014, ALP, Terri Butler; Canning, 2015, LP, Andrew Hastie; North Sydney, 2015, LP, Trent Zimmerman; Bennelong, 2017, LP, John Alexander; New England, 2017, NP, Barnaby Joyce; Batman, 2018, ALP, Ged Kearney; Braddon, 2018, ALP, Justine Keay; Fremantle, 2018, ALP, Josh Wilson; Longman, 2018, ALP, Susan Lamb; Mayo, 2018, XEN, Rebekha Sharkie; Perth, 2018, ALP, Patrick Gorman; Wentworth, 2018, IND, Kerryn Phelps; Eden-Monaro, 2020, ALP, Kristy McBain; Groom, 2020, LNP, Garth Hamilton; Aston, 2023, ALP, Mary Doyle; Fadden, 2023, LNP, Cameron Caldwell; Dunkley, 2024, ALP, Jodie Belyea; Cook, 2024, LP, Simon Kennedy",
+  nsw: "Canterbury, 2016, ALP, Sophie Cotsis; Orange, 2016, SFF, Philip Donato; Wollongong, 2016, ALP, Paul Scully; Gosford, 2017, ALP, Liesl Tesch; Manly, 2017, LIB, James Griffin; North Shore, 2017, LIB, Felicity Wilson; Blacktown, 2017, ALP, Stephen Bali; Cootamundra, 2017, NAT, Steph Cooke; Murray, 2017, NAT, Austin Evans; Wagga Wagga, 2018, IND, Joe McGirr; Upper Hunter, 2021, NAT, Dave Layzell; Bega, 2022, ALP, Michael Holland; Monaro, 2022, NAT, Nichole Overall; Strathfield, 2022, ALP, Jason Yat-Sen Li; Willoughby, 2022, LIB, Tim James",
+  vic: "Gippsland South, 2015, NAT, Danny O'Brien; Polwarth, 2015, LIB, Richard Riordan; South-West Coast, 2015, LIB, Roma Britnell; Northcote, 2017, GRN, Lidia Thorpe; Warrandyte, 2023, LIB, Nicole Werner; Mulgrave, 2023, ALP, Eden Foster; Prahran, 2025, LIB, Rachel Westaway; Werribee, 2025, ALP, John Lister; Nepean, 2026.1, LIB, Anthony Marsh",
+  qld: "Toowoomba South, 2016, LNP, David Janetzki; Bundamba, 2020.1, ALP, Lance McCallum; Currumbin, 2020.1, LNP, Laura Gerber; Stretton, 2021, ALP, James Martin; Callide, 2022, LNP, Bryson Head; Inala, 2024.1, ALP, Margie Nightingale; Ipswich West, 2024.1, LNP, Darren Zanow",
+  sa: "Davenport, 2015, LIB, Sam Duluk; Cheltenham, 2019, ALP, Joe Szakacs; Enfield, 2019, ALP, Andrea Michaels; Bragg, 2022.9, LIB, Jack Batty; Dunstan, 2024, ALP, Cressida O'Hanlon; Black, 2024, ALP, Alex Dighton",
+  wa: "Vasse, 2014, LIB, Libby Mettam; Cottesloe, 2018, LIB, David Honey; Darling Range, 2018, LIB, Alyssa Hayden; North West Central, 2022, NAT, Merome Beard; Rockingham, 2023, ALP, Magenta Marshall",
+  nt: "Wanguri, 2013, ALP, Nicole Manison; Blain, 2014, CLP, Nathan Barrett; Casuarina, 2014, ALP, Lauren Moss; Johnston, 2020.1, ALP, Joel Bowden; Daly, 2021, ALP, Dheran Young; Fannie Bay, 2022, ALP, Brent Potter; Arafura, 2023, ALP, Manuel Brown"
+};
+for (const j in DM_BYES) DM_BYES[j] = DM_BYES[j].split("; ").map((r) => { const [seat, t, ab, n] = r.split(", "); return { seat, t: +t, ab, n }; });
+const dmByes = (m, d) => (DM_BYES[STATE_YEARS.has(m.year) ? YEAR_JUR[m.year] : "fed"] || []).filter((b) => b.seat === d.n);
+// one person, though a middle name comes and goes between the files
+const dmPerson = (n) => { const w = n.replace(/’/g, "'").split(" "); return `${w[0]} ${w[w.length - 1]}`; };
+// how a seat came to its winner: from its last holder, by-elections included
+function dmChange(m, d) {
+  const c = d.change, y0 = dmYr(prevFor(m, d)), y1 = dmYr(NOW_OF[m.year] ?? m.year);
+  const b = y0 == null || !c ? null : dmByes(m, d).filter((r) => r.t > y0 + 0.5 && r.t < y1 + 0.5).pop();
+  const p = b ? [Math.floor(b.t), null, b.ab, b.n] : c && c.prev;
+  if (!p) return c;
+  if (dmPerson(p[3]) === dmPerson(d.win.n)) return { kind: "re", from: p[2] };
+  return { kind: FAM(p[2]) === d.win.fam && d.win.fam !== "ind" ? "held" : "gain", prev: p };
+}
+// whom it was won from: the party, or an independent who stood again, by name
+function dmWonFrom(d, p) {
+  const f = FAM(p[2]);
+  if (f === d.win.fam) return ds(p[3]);
+  return f === "ind" && d.c.some((c) => c.fam === f && c.n.split(" ").pop() === p[3].split(" ").pop()) ? `the independent ${ds(p[3])}` : ds(theParty(p[2]));
+}
+
+/* today's parliament sits beside the last election's votes, and "One Nation won 6.4%" could pass for
+   what it has now: the heading gives the year */
+function dmDated(m, h, d) {
+  if (!isNowY(m.year) || !["tpp", "fp", "flow", "informal", "senate", "senpref"].includes(S.lens) || /\b(?:19|20)\d\d\b/.test(h.hed)) return h;
+  if (d && d.by) return /%|didn’t stand/.test(h.hed) ? { ...h, hed: h.hed + byNote(d).replace(",", ""), dek: h.dek.replace(byNote(d), "").replace(/^At the by-election, /, "") } : h;
+  return { ...h, hed: `${h.hed} in ${frameBaseY(m.year)}` };
+}
+// (whole numbers, as the lists have them, unless that would round a few ballots away)
+const dmPc = (v) => (v > 99.95 || v < 0.05 || (v <= 99.5 && v >= 0.5) ? f0(v) : f1(v));
+
+/* ----- a set of seats ----- */
+function dmAreaWords(m, st, sc) {
+  const h = areaHedDek(m, st), { A, idx, N } = sc, where = scopeWhere(m, st), ds2 = (x) => ds(m.divs[x.i].n);
+  if (S.lens === "tpp" && axisNow(m) === "AC" && STATE_YEARS.has(m.year)) {
+    /* a state's count comes down to these two in some of its seats, and only those are on file: their
+       sum is no statewide figure, and last time's was over other seats */
+    const has = idx.filter((i) => m.divs[i].tpp != null), base = isNowY(m.year) ? dmNowNote(m) : "";
+    if (S.tppMode === "swing") {
+      const xs = idx.map((i) => ({ i, v: m.divs[i].tppSw })).filter((x) => x.v != null).sort((a, b) => b.v - a.v);
+      if (!xs.length) return h;
+      const up = xs.filter((x) => x.v > 0).length, lab = up * 2 >= xs.length, n = lab ? up : xs.length - up, top = lab ? xs[0] : xs[xs.length - 1];
+      return { hed: `The two-party vote swung to ${lab ? "Labor" : coalW()} in ${ofN(n, xs.length)} seats where it can be measured`, dek: `The biggest swing was ${pts(top.v)}, in ${ds2(top)}. The other ${N - xs.length === 1 ? "seat" : dmNum(N - xs.length)} didn’t come down to Labor and ${coalW()} both times.`, partial: true };
+    }
+    const lead = A.tpp >= 50;
+    return { hed: `${lead ? "Labor" : coalW(1)} won ${f1(lead ? A.tpp : 100 - A.tpp)}% of the two-party vote in the ${dmNum(has.length)} seats that came down to Labor and ${coalW()}`, dek: [base, has.length < N ? `The other ${N - has.length === 1 ? "seat" : dmNum(N - has.length)} had someone else in the final two, so this isn’t ${isNT() ? "the whole Territory’s" : "a statewide"} figure.` : ""].filter(Boolean).join(" "), partial: has.length < N };
+  }
+  if (S.lens === "flow" && m.res.flBasis === "modelled") return dmEstimated(m, h, idx.filter((i) => flowSeat(m.divs[i])).length);
+  if (S.lens === "seifa" && !isDemo() && isHareClark(m)) return dmHcIndex(m);
+  if (S.lens === "seifa" && !isDemo() && N < 13) return dmTwoEnds(m, st, idx);
+  // (Farrer's note is for the areas Farrer is in)
+  if (S.lens === "tpp" && axisNow(m) === "AC" && m.year === "now") return { ...h, note: idx.includes(m.byName.get("Farrer")) ? "Farrer has no two-party count of its own: Labor didn’t stand at its 2026 by-election." : "" };
+  if (S.lens === "senpref") {
+    const r = spArea(m, idx); if (!r) return h;
+    const per = idx.map((i) => ({ i, v: spDivValue(m, m.divs[i]) })).filter((x) => x.v != null).sort((p, q) => q.v - p.v), hi = per[0], lo = per[per.length - 1];
+    const range = per.length > 1 && dmPc(hi.v) !== dmPc(lo.v) ? ` Seat by seat it ran from ${dmPc(lo.v)}% in ${ds2(lo)} to ${dmPc(hi.v)}% in ${ds2(hi)}.` : "";
+    if (spGvtYear(m.year) != null) return { hed: dmTickets(r.share, where), dek: `${DM_TICKET}${range}` };
+    return { hed: `${dmPc(r.share)}% of ${spWho()} ${dmUpperName(m.year)} voters ranked ${spA()} ahead of ${spB()}${where}`, dek: `This counts the ${dmPc(100 - r.nei)}% of their ballots that numbered either one.${range}` };
+  }
+  return h;
+}
+/* who won what. The country's heading gives both main sides, and a state election's gives the
+   government's seats. A state's and a seat type's lead with whoever has the most. The line under any of
+   them says who has the rest */
+const dmNum = (n) => (n < 10 ? words(n) : int(n));
+const dmHas = (who, verb) => (verb !== "holds" ? "won" : /(ndependents|Greens|Liberals|Nationals|Democrats|Farmers)$/.test(who) ? "hold" : "holds");
+function dmHolders(m, idx, cnt) {
+  const cross = Object.entries(crossGroups(m, idx)).map(([k, n]) => ({ who: k === "Independents" ? (n === 1 ? "an independent" : "independents") : crossFull(k), n, k }));
+  return [{ who: "Labor", n: cnt.alp || 0, k: "alp" }, { who: coalW(), n: cnt.lnp || 0, k: "lnp" }, ...cross].filter((g) => g.n).sort((a, b) => b.n - a.n);
+}
+function dmRest(m, idx, gs, verb) {
+  const main = gs.filter((g) => g.k === "alp" || g.k === "lnp"), cross = gs.filter((g) => !main.includes(g)), c = sum(cross.map((g) => g.n));
+  const all = cross.length > 1 ? [...main, { who: "the crossbench", n: c }] : [...main, ...cross], say = (g, n) => `${g.who} ${dmHas(g.who, verb)} ${n}`;
+  if (!all.length) return "";
+  if (all.length === 1 && cross.length < 2) return `${cap(say(all[0], `the other ${all[0].n === 1 ? "seat" : dmNum(all[0].n)}`))}.`;
+  return `${cap(listAnd(all.map((g) => say(g, dmNum(g.n)))))}${cross.length > 1 ? `: ${crossbenchWords(m, idx)}` : ""}.`;
+}
+function dmWon(m, st, cls, idx, cnt) {
+  const verb = isNowY(m.year) ? "holds" : "won", gs = dmHolders(m, idx, cnt), N = idx.length, a = gs[0], b = gs[1];
+  const type = cls ? `${CLS_LOWER[cls]} ` : "", whose = st === "AUS" ? "the " : `${STATE_POSS[st]} `, seats = `${type}seat${N === 1 ? "" : "s"}`;
+  const set = (n) => (N === 1 ? `${whose}one ${seats}` : n < N ? `${dmNum(n)} of ${whose}${dmNum(N)} ${seats}` : N === 2 ? `both ${st === "AUS" ? "" : `of ${whose}`}${seats}` : st === "AUS" ? `all ${dmNum(N)} ${seats}` : `all ${dmNum(N)} of ${whose}${seats}`);
+  // (two sides level at the top share the heading)
+  if (b && b.n === a.n) return { hed: `${cap(a.who)} and ${b.who} each ${verb === "holds" ? "hold" : "won"} ${set(a.n)}`, dek: dmRest(m, idx, gs.slice(2), verb) };
+  return { hed: `${cap(a.who)} ${dmHas(a.who, verb)} ${set(a.n)}`, dek: dmRest(m, idx, gs.slice(1), verb) };
+}
+// "rural seats", "seats in Queensland", "rural seats in New South Wales with the most residents aged 65 and over"
+const dmSeatsIn = (m, st, which = "") => { const cls = clsFilter(m); return `${cls ? CLS_LOWER[cls] + " " : ""}seats${st === "AUS" ? "" : ` in ${STATE_NAME[st]}`}${which}`; };
+// too few seats to speak of a fifth of them: the seat at each end
+function dmTwoEnds(m, st, idx) {
+  const ix = S.index, xs = idx.filter((i) => m.divs[i].seifa[ix] && m.divs[i].seifa[ix].v != null).map((i) => m.divs[i]).sort((a, b) => b.seifa[ix].v - a.seifa[ix].v), cls = clsFilter(m);
+  const whose = st === "AUS" ? "the country’s" : STATE_POSS[st], type = cls ? CLS_LOWER[cls] + " " : "", w = DM_IXW[ix], [a, z] = [xs[0], xs[xs.length - 1]].map((d) => d && ds(d.n));
+  const dek = `Ranked on the ABS’s ${IX_NAME[ix].toLowerCase()} index (${IX_ABBR[ix]}), ${seifaWhen(m)}.`;
+  if (!xs.length) return { hed: `No ${IX_ABBR[ix]} score is on record here`, dek: "" };
+  if (xs.length === 1) return { hed: `${a} scores ${int(Math.round(xs[0].seifa[ix].v))} on ${IX_NAME[ix].toLowerCase()}`, dek: `The average area scores 1,000 on the ABS’s index (${IX_ABBR[ix]}), ${seifaWhen(m)}.` };
+  if (!w) return { hed: `${a} scores ${xs.length === 2 ? "higher" : "highest"} of ${whose} ${dmNum(xs.length)} ${type}seats on ${IX_NAME[ix].toLowerCase()}${xs.length === 2 ? "" : `, and ${z} lowest`}`, dek };
+  if (xs.length === 2) return { hed: `${a} is the ${w[0].replace(/^most/, "more").replace(/^least/, "less")} of ${whose} two ${type}seats`, dek };
+  return { hed: `${a} is ${whose} ${w[0]} ${type}seat, and ${z} its ${w[1].split(" ")[0]}`, dek };
+}
+// what an "as it stands" parliament's two-party figures are
+const dmNowNote = (m) => ({ nswnow: "Kiama’s figure is from its 2025 by-election.", qldnow: "Stafford’s figure is from its 2026 by-election." }[m.year] || "");
+// until 2013 a vote above the line took the order its party had lodged
+const DM_TICKET = "Until 2013 a vote above the line followed the order its party had lodged, so this is the parties’ choice and not each voter’s.";
+function dmTickets(v, where) {
+  const w = cap(spWho());
+  if (v > 99.95 || v < 0.05) return `${w} Senate tickets put ${v > 50 ? spA() : spB()} ahead of ${v > 50 ? spB() : spA()}${where || " everywhere"}`;
+  return `${dmPc(v)}% of ${spWho()} Senate votes went to tickets that put ${spA()} ahead of ${spB()}${where}`;
+}
+
+// South Australia's and Queensland's: no count there says where each party's preferences went
+function dmEstimated(m, h, n) {
+  const e = flowErrOf(m, S.from), st = STATE_TITLE[stOfYear(m.year)];
+  return { hed: h.hed.replace(/ modelled to go to Labor/, " are estimated to have gone to Labor"), dek: `${st} doesn’t publish where each party’s preferences went, so these are estimated from the elections that do${e ? `; ${e.seat ? `nine in ten of the estimates land within ${dmNum(Math.round(e.v))} points of a seat’s real count` : `they’re checked against real counts in total only, to within about ${dmNum(Math.round(e.v))} points`}` : ""}.${n ? ` This covers the ${n === 1 ? "one seat" : `${dmNum(n)} seats`} that finished Labor against ${vsW()}.` : ""}` };
+}
+
+/* ----- one seat ----- */
+function dmSeatWords(m, d) {
+  const h = seatHedDek(m, d);
+  if (S.lens === "flow" && d.vs && d.vs !== S.vs) return { hed: `${ds(d.n)} finished Labor against ${d.vs === "onp" ? "One Nation" : coalW()}`, dek: "Its preferences were counted between those two." };
+  if (S.lens === "flow" && m.res.flBasis === "modelled" && / modelled to go to Labor/.test(h.hed)) return dmEstimated(m, h, 0);
+  if (S.lens === "seifa" && !isDemo() && isHareClark(m)) return dmHcIndexSeat(m, d);
+  if (S.lens === "winner" && (d.by || (isNowY(m.year) && (d.hold.n !== d.win.n || d.hold.ab !== d.win.ab)))) {
+    const seat = ds(d.n), ch = (m.changes || []).filter((c) => c.div === d.n), one = (c) => `${dmPlain(c.text)} on ${longDate(c.date)}`;
+    const as = (c) => (c.fam === "ind" ? "as an independent" : `for ${ds(theParty(c.ab, c.pn))}`);
+    if (d.by) {
+      if (m.year === "now" && d.n === "Farrer") return h; // (its words are the user's own)
+      const left = ch.filter((c) => c.kind !== "by-election").pop();
+      return { hed: `${ds(d.win.n)} won ${seat} ${as(d.win)} at the ${monthYear(d.by.date)} by-election`, dek: left ? `${ds(one(left))}.` : "" };
+    }
+    // the member's own path since the election, a step at a time
+    const steps = ch.filter((c) => c.who === d.hold.n).map((c) => one(c).replace(c.who + " ", ""));
+    return { hed: h.hed, dek: `${listAnd([`Won ${seat} ${as(d.win)} in ${frameBaseY(m.year)}`, ...steps.map((t) => ds(t))])}.` };
+  }
+  if (S.lens === "tpp" && axisNow(m) === "AC" && d.tpp == null) {
+    const nm = (c) => `${ds(c.n)} (${esc(partyName(c.ab, c.pn))})`, lab = d.c.some((c) => c.fam === "alp");
+    return { hed: `${ds(d.n)} has no two-party count`, dek: `${lab ? "" : `Labor didn’t stand${d.by ? " at the by-election" : ""}. `}The final two were ${nm(d.win)} and ${nm(d.run)}${lab ? `, not Labor and ${coalW()}` : ""}.` };
+  }
+  if (S.lens === "senpref" && !d.by && spOf(m)) {
+    const v = spDivValue(m, d), c = spCells(spOf(m).divs[d.n]), aus = spArea(m, m.areas.AUS.idx), across = aus ? `Across ${ausW()} it was ${dmPc(aus.share)}%.` : "";
+    if (v == null || !c) return h;
+    if (spGvtYear(m.year) != null) return { hed: dmTickets(v, ` in ${ds(d.n)}`), dek: `${across} ${DM_TICKET}`.trim() };
+    return { hed: `${dmPc(v)}% of ${spWho()} ${dmUpperName(m.year)} voters in ${ds(d.n)} ranked ${spA()} ahead of ${spB()}`, dek: `This counts the ${int(c.x + c.y)} of their ballots that numbered either one. ${across}`.trim() };
+  }
+  if (S.lens === "seifa" && isDemo() && !incMed() && !ageMed() && !arrMed() && d.demo && demoShare(d) != null) { const w = censusWho(m, S.index); return { hed: `${f1(100 * demoShare(d))}% of ${popIn(w.pop, ` in ${ds(d.n)}`)} ${w.pred}`, dek: h.dek }; }
+  return h;
+}
+
+/* ----- one polling place ----- */
+function dmPlaceWords(m, j) {
+  const h = boothHedDek(m, j), D = m.divs[m.booth.d[j]], raw = m.booth.raw;
+  if (S.lens === "seifa" && isDemo() && (arrMed() || S.immMode === "arr10" || S.immMode === "engpoor") && isImm()) return { hed: "This is counted for whole seats, not polling places", dek: "" };
+  if (S.lens === "seifa" && isDemo() && !m.ppl && !(raw.demo && raw.demo[j])) return { hed: m.pplBad ? "This place’s census figures didn’t load" : "Loading this place’s census figures…", dek: "" };
+  if (S.lens === "seifa" && isDemo() && !incMed() && !ageMed()) {
+    const v = demoBoothShare(raw, j, selPos(m)), dv = D.demo && demoShare(D), w = censusWho(m, S.index);
+    return v == null ? h : { hed: `${f1(100 * v)}% of ${popIn(w.pop, " near here")} ${w.pred}`, dek: `${dv != null ? `In ${ds(D.n)} as a whole, ${f1(100 * dv)}%. ` : ""}${demoBoothCopy(m).note}` };
+  }
+  if (S.lens === "seifa" && !isDemo()) {
+    // the average of the areas its voters live in (or the area it stands in), against the ABS's tenths of all the country's
+    const voter = seifaBasis(m) === "voters", arr = voter ? raw.vdec[j] : raw.dec[j], v = arr ? arr[IX.indexOf(S.index)] : null, on = `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]})`;
+    if (!v) return { hed: `This polling place has no ${IX_ABBR[S.index]} score`, dek: "" };
+    const [top, foot] = dmIxEnds(), low = v <= 5, end = low ? foot : top, n = low ? v : 11 - v, where = `the ${n === 1 ? end : ordw(n)} tenth of Australia’s areas${n === 1 ? "" : `, counted from the ${end}`}`;
+    return voter ? { hed: `Voters here live, on average, in ${where}`, dek: `${on}.` } : { hed: `This is in ${where}`, dek: `${on}, by the census area the polling place stands in.` };
+  }
+  if (S.lens === "senpref" && spOf(m) && spBoothValue(m, j) != null) {
+    const v = spBoothValue(m, j), dv = spDivValue(m, D), c = spCells(spOf(m).booths[m.booth.id[j]]);
+    return { hed: spGvtYear(m.year) != null ? dmTickets(v, " here") : `${dmPc(v)}% of ${spWho()} ${dmUpperName(m.year)} voters here ranked ${spA()} ahead of ${spB()}`, dek: `This counts the ${int(c.x + c.y)} of their ballots that numbered either one.${dv != null ? ` In ${ds(D.n)} as a whole it was ${dmPc(dv)}%.` : ""}` };
+  }
+  return h;
+}
+// a seat's places the map can't show: the teams that travel, and the ones nobody has a location for
+function dmUnplaced(m, i) {
+  const b = m.booth, js = b.byDiv[i], off = js.filter((j) => b.raw.lat[j] == null), away = off.filter((j) => b.ty[j] >= 2 && b.ty[j] <= 4).length, lost = off.length - away;
+  if (!off.length) return "";
+  const is = (n) => (n === 1 ? "isn’t" : "aren’t");
+  if (off.length === js.length) return "None is on the map: their locations aren’t on record.";
+  return away && lost ? `${cap(words(off.length))} ${is(off.length)} on the map: ${away === 1 ? "a team that travels" : "the teams that travel"}, and ${lost === 1 ? "one place" : `${words(lost)} places`} with no location on record.`
+    : away ? `${away === 1 ? "The team that travels isn’t" : `The ${words(away)} teams that travel aren’t`} on the map.` : `${cap(words(lost))} ${is(lost)} on the map, with no location on record.`;
+}
+
+/* ----- household income, in one sentence ----- */
+function dmIncome(m, x) {
+  const cut = m.incomeCuts && (m.incomeCuts.loCutWeekly != null || (m.demoInterp && m.incomeCuts.sides)), money = incEpoch(m).replace(/^ (in census-year dollars)$/, " ($1)"), hh = incHH(m);
+  const med = x.medIncWeekly != null ? `the median household earns ${mny(x.medIncWeekly)} a week` : "";
+  const ends = x.loinc == null && x.hiqinc == null ? "" : cut ? [x.loinc != null ? `${f0(100 * x.loinc)}% of ${hh ? "households earn" : "adults live in households earning"} ${incLoFrag(m)}` : "", x.hiqinc != null ? `${f0(100 * x.hiqinc)}% ${hh ? "earn" : "in households earning"} ${incHiQFrag(m)}` : ""].filter(Boolean).join(", ")
+    : [x.loinc != null ? `${f0(100 * x.loinc)}% of adults are in the bottom quarter of household incomes` : "", x.hiqinc != null ? `${f0(100 * x.hiqinc)}% in the top quarter` : ""].filter(Boolean).join(", ");
+  const t = [med, ends].filter(Boolean).join("; ");
+  return t ? cap(t) + money : "";
+}
+
+/* ----- the notes under a card: what its figures stretch or leave out, then what the drawing does ----- */
+// (each says only what the card above it hasn't)
+function dmCaveat(m) {
+  if (S.lens === "senate") return svYear(m.year) === 2004 && selDiv() != null ? "The AEC published no 2004 Senate counts by polling place." : "";
+  if (S.lens !== "seifa" || !isDemo()) return "";
+  if (isAnc()) return "People could name up to two ancestries, so the shares add to more than 100%.";
+  if (isOcc()) return "The seven classes leave out technicians and service, clerical, and sales workers.";
+  if (isMar()) return "This is registered marital status, so de facto couples aren’t counted as married.";
+  if (isImm() && S.immMode === "noncit") return "This includes people who didn’t say whether they were citizens.";
+  if (isAge() && /^a(0018|1824|1834)$/.test(S.ageMode)) return `The census counts ages 15 to 19 as one group, so ${S.ageMode === "a0018" ? "ages 15 to 18 are taken as four-fifths" : "ages 18 and 19 are taken as two-fifths"} of it.`;
+  if (S.index === "hl") return selDiv() == null ? "" : "The ABS estimates homelessness for suburb-sized areas, so nearby polling places have similar figures.";
+  // (Tuesday 10 August 2021)
+  if (S.index === "pt" && demoFrom(m).includes(2021)) {
+    const st = STATE_YEARS.has(m.year) ? stOfYear(m.year) : null, who = !st ? "Sydney and Melbourne were" : st === "NSW" ? "Sydney was" : st === "VIC" ? "Melbourne was" : "";
+    return who ? `${who} in lockdown on census day in 2021, so fewer people travelled to work.` : "";
+  }
+  return "";
+}
+const dmRough = (v) => (v >= 999500 ? `${(v / 1e6).toFixed(1)} million` : roughly(v));
+function dmDrawn(m) {
+  if (S.view !== "map" || chartOn(m) || dmDotMap()) return "";
+  const d = drawOf(m);
+  if (d === "balloons") {
+    if (STATE_YEARS.has(m.year)) return "The balloons leave out votes that weren’t cast at a polling place, such as postal votes.";
+    const u = m.standIn ? null : undrawnOf(m); if (!u) return "";
+    const led = S.lens === "tpp" && S.tppMode !== "swing" && axisNow(m) === "AC" && !placesLackMemo(m) && u.lead != null && Math.abs(u.lead) >= 0.5;
+    return `The balloons leave out ${dmRough(u.n)} postal and other votes${led ? `, which ${u.lead > 0 ? "Labor" : coalW(0)} led by ${dmRough(Math.abs(u.lead))}` : ""}.`;
+  }
+  if (d === "areas") { const v = areasVintage(m); return `The map colours the census’s own small areas, as counted in ${v}${m.demoInterp && m.demoInterp.nearestSide === v ? ", the nearer of the two censuses" : ""}. Blank ones are empty, or too small for the ABS to publish.`; }
+  if (d !== "surface") return "";
+  const on = surfaceCover(m);
+  return `${on ? `The surface blends ${axisNow(m) !== "AC" ? "estimates for " : ""}${on.sites === 1 ? "one ordinary polling place" : `${dmNum(on.sites)} ordinary polling places`}, with ${dmPc(on.share)}% of formal votes. ` : ""}It leaves out early, mobile, and postal votes. It shows where votes were cast, not where voters live.`;
+}
+
+/* ----- where the figures come from ----- */
+const DM_COMM = { NSW: "NSW Electoral Commission", VIC: "Victorian Electoral Commission", QLD: "Electoral Commission of Queensland", WA: "Western Australian Electoral Commission", SA: "Electoral Commission of South Australia", TAS: "Tasmanian Electoral Commission", ACT: "Elections ACT", NT: "Northern Territory Electoral Commission" };
+const DM_SINCE = { now: "the 2025 election and the 2026 Farrer by-election; members’ changes of party from the parties and the Parliament", nswnow: "the 2023 election and the by-elections since", qldnow: "the 2024 election and the by-elections since", wanow: "the 2025 election and the 2026 Secret Harbour by-election" };
+function dmFoot(m) {
+  const j = stOfYear(m.year), who = j ? DM_COMM[j] : S.lens === "cls" ? "AEC results and seat types" : "AEC results";
+  const bits = [`${j ? `${who} results` : who} for ${DM_SINCE[m.year] || `the ${dmYr(m.year)} election`}`];
+  if (S.lens === "seifa") bits.push(isDemo() ? "ABS census" : "ABS census and SEIFA indexes");
+  return `<p class="st-foot">${bits.join("; ")}.${dmSeatNote(m)}</p>`;
+}
+// in the chamber: why each member is where they are, and what the room was drawn from
+const DM_PLAN_NOTE = { 2010: "It’s the earliest kept for that term, by when Peter Slipper, on the opposition benches here, was Speaker.", 2019: "It’s the earliest kept for that term.", sa22: "It’s the only one kept for that term, by when Leon Bignell, beside the chair here, was Speaker.", "tas25-lc": "Clare Glade-Wright won Huon in May 2026; Dean Harriss, its member before, is in her place here." };
+function dmPlanOf(m) { return `${{ nt: "Assembly", act: "Assembly", fed: m.house === "senate" ? "Senate" : "House" }[jurOf(m.year)] || "Parliament"}’s seating plan of ${m.seating.plan}`; }
+function dmSeatNote(m) {
+  if (S.view !== "chamber") return "";
+  const r = dmRoomOf(m), up = m.house === "senate", chair = up ? "President" : "Speaker", plan = seatMode(m) === "plan";
+  const by = up ? (S.senLens === "term" ? "who is up next" : "") : { tpp: S.tppMode === "swing" ? "swing" : "two-party vote", fp: "primary vote", flow: "preference flow", informal: "informal vote", cls: "seat type", seifa: "the census figure" }[S.lens] || "";
+  const all = up && !m.lc ? "Senators" : "Members";
+  const who = plan ? `${all} are where the ${dmPlanOf(m)} puts them.${((t) => (t ? ` ${t}` : ""))(DM_PLAN_NOTE[up ? m.year + "-lc" : m.year])}`
+    : by ? `Each side is in order of ${by}, from the ${chair}’s end.` : `${m.seating ? all : `Without a seating plan for this ${up ? (m.lc ? "council" : "Senate") : "parliament"}, ${all.toLowerCase()}`} are sorted by party, each side from the ${chair}’s end.`;
+  return ` ${who}${r ? ` The room is drawn from ${r.d.from}.` : ""}`;
+}
+
+/* =============================== the Dawn page's chambers ===============================
+   Each parliament sits in its own room, drawn from above (.build/chambers, filed for the page by
+   .build/map/rooms.mjs): the picture is the empty chamber, and the members sit in it in the colours the
+   tab gives them, facing the table. A room is fetched the first time its chamber is opened and painted
+   once for the size it's shown at. The order along the benches, the glides, the hits and the majority are
+   app-3-chamber.js's own; this part gives them the room's seats. Nothing here runs on /map/, which keeps
+   its plain floors.
+   (Functions, with what they keep on themselves: a page that opens on a chamber asks before this part
+   has run.) */
+
+/* ----- which room, and fetching it ----- */
+function dmRoomId(y, house) {
+  const j = jurOf(y), up = house === "senate";
+  if (j === "fed") return up ? "senate" : "house";
+  return j === "qld" || j === "nt" || j === "act" ? j : `${j}-${up ? "lc" : j === "sa" || j === "tas" ? "ha" : "la"}`;
+}
+function dmRoomsGot() { return (dmRoomsGot.c ||= {}); }
+function dmRoom(id) { const r = dmRoomsGot()[id]; return r && r.geom ? r : null; }
+const dmRoomOf = (m) => dmRoom(dmRoomId(m.year, m.house));
+function dmRoomLoad(id) {
+  const got = dmRoomsGot(), r = (got[id] ||= { id });
+  return (r.p ||= getJSON(`/map/data/room-${id}.json`).then(async (d) => {
+    const geom = dmRoomGeom(d);
+    r.d = d; await dmRoomPaint(r, Wpx ? dmRoomFrame(geom, Wpx, Hpx, chamberPads()).s * dpr : 1.6); r.geom = geom;
+  }).catch((e) => { delete got[id]; throw e; }));
+}
+// the picture, made once a size and theme and drawn from then on; the last one stands in, stretched, while a new one is made
+function dmRoomPaint(r, scale) {
+  const [x, y, w, h] = r.d.view, W = Math.max(1, Math.round(w * scale)), H = Math.max(1, Math.round(h * scale)), key = `${TH.dark}|${W}`;
+  if (r.want === key) return r.painting;
+  r.want = key;
+  const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${W}" height="${H}">${r.d.svg.replace("{V}", TH.dark ? r.d.dark : r.d.light)}</svg>`], { type: "image/svg+xml" }));
+  return (r.painting = new Promise((done, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      if (r.want === key) { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(img, 0, 0, W, H); r.pic = c; schedule(); }
+      URL.revokeObjectURL(url); done();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); r.want = null; if (r.pic) done(); else fail(new Error(`room ${r.id}`)); };
+    img.src = url;
+  }));
+}
+
+// who sits in the chamber that's open, once its room is here
+function dmSitting() {
+  const m = S.house === "senate" ? SENM : M(); if (!m || !m.divs || !dmRoom(dmRoomId(m.year, m.house))) return null;
+  return m.house !== "senate" && isHareClark(m) ? dmHcRoom(m) : m;
+}
+function dmToRoom(quiet) {
+  const y = S.year, h = S.house;
+  showLoading(true);
+  Promise.all(dmNeeds(y, h, S.lens, "chamber")).then(() => { showLoading(false); syncSenate(); if (S.year === y && S.house === h) setView("chamber", quiet); }, () => showLoading(true, "The chamber didn’t load. Try again."));
+}
+// what's chosen, and what's under the pointer, as the chamber marks them
+function dmChosen(m) {
+  const sen = m.house === "senate", s = sen ? S.ssel : S.sel, hov = S.hover;
+  if (houseFade && houseFade.from === m) return {};
+  if (m.hc) return { only: selDiv(), hover: hov && hov.mem != null ? hov.mem : null };
+  const p = hatch(); p.setTransform(new DOMMatrix().scale(1 / dpr));
+  return { sel: sen ? (s.level === "sen" ? s.i : null) : selDiv(), hover: hov && hov.kind === (sen ? "sen" : "div") ? hov.i : null, state: s.level === "state" ? s.st : null, cls: sen || S.lens !== "cls" ? null : clsFilter(m), pattern: p };
+}
+
+// the chamber as last drawn, for the tests: its room, and where each member sits in it
+function dmChamberNow() {
+  const m = dmSitting(), c = chMain; if (!m || !c || c.m !== m || S.view !== "chamber") return null;
+  return { room: c.geom.room, places: c.geom.seats.length, half: c.geom.view[2] / 2, members: c.drawn.map((q) => ({ n: m.divs[q.i].n, fam: holdFam(m.divs[q.i].hold), at: [q.p[0], q.p[1]], x: q.x, y: q.y, chair: !!q.sp, a: q.a })) };
+}
+
+/* ----- the seats ----- */
+function dmRoomGeom(d) {
+  const RAD = Math.PI / 180, turn = d.turn, a = turn ? turn[0] : 0, cy = turn ? turn[1] : 0;
+  const seats = d.seats.map(([x, y, deg, row, s], k) => ({ id: "#" + k, k, x, y, fa: angLerp(0, (deg + 180) * RAD, 1), row, s, W: 16, D: 10.4 }));
+  const s0 = seats[0].s, s1 = seats[seats.length - 1].s;
+  for (const c of seats) c.u = (c.s - s0) / (s1 - s0);
+  const byId = new Map([...seats.map((c) => [c.id, c.k]), ...Object.entries(d.ids || {})]);
+  // the House's front bench is one long sofa, curving at its foot: a plan's own places on it, for whoever sits there to spread along
+  const n = seats.length;
+  if (d.arms) for (const [L, x] of [["L", -1], ["R", 1]]) {
+    for (let j = 0; j < 20; j++) { const y = lerp(d.arms.y0, d.arms.y1, (j + 0.5) / 20), s = x < 0 ? y - cy : 2 * d.half - (y - cy); byId.set(`${L}a${j}`, seats.length); seats.push({ id: `${L}a${j}`, k: seats.length, arm: L + "a", x: x * d.arms.x, y, fa: x < 0 ? 0 : Math.PI, row: 1, s, u: (s - s0) / (s1 - s0), W: 16, D: 10.4 }); }
+    for (let j = 0; j < 6; j++) { const t = lerp(d.arms.t0, d.arms.t1, (j + 0.5) / 6) * RAD, s = x < 0 ? turn[2] * t : 2 * d.half - turn[2] * t; byId.set(`${L}c1a${j}`, seats.length); seats.push({ id: `${L}c1a${j}`, k: seats.length, arm: L + "c", x: x * d.arms.r * Math.cos(t), y: d.arms.r * Math.sin(t), fa: x < 0 ? -t : t - Math.PI, row: 1, s, u: (s - s0) / (s1 - s0), W: 16, D: 10.4 }); }
+  }
+  // (a place only a plan has: where the Territory's Serjeant sits now, and a member did in 2020)
+  for (const [id, [x, y, deg, row]] of Object.entries(d.extra || {})) { const near = seats.slice(0, n).reduce((p, c) => (Math.hypot(c.x - x, c.y - y) < Math.hypot(p.x - x, p.y - y) ? c : p)); byId.set(id, seats.length); seats.push({ ...near, id, k: seats.length, x, y, fa: angLerp(0, (deg + 180) * RAD, 1), row }); }
+  const real = seats.slice(0, n), bench = real.filter((c) => c.row > 0), side = (x, row) => real.filter((c) => Math.sign(c.x) === x && c.row === row).sort((p, q) => p.y - q.y).map((c) => c.id);
+  // the leaders' places: the chairs at the table, a pair at a time, else the heads of the two front benches
+  const [tl, tr] = [side(-1, 0), side(1, 0)], pairs = d.id === "house" ? [0] : d.id === "vic-la" ? [0, 2, 1] : tl.map((_, j) => j); // (Spring Street's plan has the deputy premier between the other two)
+  const table = tl.length ? pairs.flatMap((j) => [tl[j], tr[j]]) : [side(-1, 1)[0], side(1, 1)[0]];
+  /* the walkways between the rows, for the majority's line: how far each row stands out from where its side turns */
+  const rows = [], deep = (c) => (turn && c.y > cy ? Math.hypot(Math.abs(c.x) - a, c.y - cy) : Math.abs(c.x) - a), nRows = Math.max(...bench.filter((c) => c.row < 9).map((c) => c.row));
+  for (let r = 0; r <= nRows; r++) rows.push(real.filter((c) => c.row === r));
+  const at = rows.map((xs, r) => (r && xs.length ? xs.reduce((t, c) => t + deep(c), 0) / xs.length : 0)), walk = rows.map((_, r) => (r === 0 ? at[1] - 15 : r === nRows ? at[r] + 15 : (at[r] + at[r + 1]) / 2));
+  const half = d.half, R = turn ? turn[2] : 1;
+  const benchPt = (s, k) => {
+    const left = s <= half, v = left ? s : 2 * half - s, sg = left ? -1 : 1, w = walk[k];
+    if (!turn || v <= 0) return [sg * (a + w), cy + v];
+    const t = v / R; return t > Math.PI / 2 ? [sg * (a - (v - R * Math.PI / 2)), cy + w] : [sg * (a + w * Math.cos(t)), cy + w * Math.sin(t)];
+  };
+  const geom = { room: d.id, view: d.view, seats, rows, nRows, bench, byId, table, arms: false, spread: d.arms || null, chairAt: [d.chair[0], d.chair[1], (d.chair[2] + 180) * RAD, 0, 16, 10.4], half, turn, benchPt, yMid: (Math.min(...bench.map((c) => c.y)) + cy) / 2, furniture: dmRoomDraw };
+  // Macquarie Street's upper house has no curve: its crossbench sits across the foot, and on the ends of the front benches when there are more than ten of them
+  if (d.id === "nsw-lc") {
+    const by = (f) => real.filter(f).sort((p, q) => (p.row === 0 ? 0 : 1) - (q.row === 0 ? 0 : 1) || p.y - q.y || p.row - q.row).map((c) => c.k), ends = (x) => real.filter((c) => c.row === 1 && Math.sign(c.x) === x).sort((p, q) => q.y - p.y).slice(0, 2).map((c) => c.k);
+    const [l, r] = [ends(-1), ends(1)], foot = real.filter((c) => c.row === 9).sort((p, q) => p.x - q.x).map((c) => c.k);
+    geom.blocSeats = { gov: by((c) => c.x < 0 && c.row < 9 && !l.includes(c.k)), opp: by((c) => c.x > 0 && c.row < 9 && !r.includes(c.k)), cross: [...foot, l[0], r[0], l[1], r[1]] };
+  }
+  return geom;
+}
+// where everyone sits: their seat, or their share of the front sofa
+function dmSitAt(m, geom) {
+  const ch = chamberOrder(m), pos = new Map(), arms = {};
+  for (const [i, k] of ch.at) { const c = geom.seats[k]; if (c.arm) (arms[c.arm] ||= []).push([i, c]); else pos.set(m.divs[i].n, [c.x, c.y, c.fa, c.u, c.W, c.D]); }
+  const A = geom.spread;
+  for (const [arm, xs] of Object.entries(arms)) {
+    xs.sort((p, q) => p[1].k - q[1].k);
+    const sg = arm[0] === "L" ? -1 : 1, bend = arm[1] === "c", len = bend ? (A.r * (A.t1 - A.t0) * Math.PI) / 180 : A.y1 - A.y0, W = Math.min(16, len / xs.length - 0.6);
+    xs.forEach(([i, c], j) => {
+      const q = (j + 0.5) / xs.length, t = (lerp(A.t0, A.t1, q) * Math.PI) / 180;
+      pos.set(m.divs[i].n, bend ? [sg * A.r * Math.cos(t), A.r * Math.sin(t), sg < 0 ? -t : t - Math.PI, c.u, W, c.D] : [sg * A.x, lerp(A.y0, A.y1, q), c.fa, c.u, W, c.D]);
+    });
+  }
+  return pos;
+}
+
+/* ----- the frame, and the room for the words round it: over it in a small panel, else at its sides. On a phone's page
+   the two sides are in the key, under the room, and only whoever's in the chair is named over it ----- */
+const dmSidesUnder = () => dmNarrow() && !FS.on;
+const dmOverhead = (w) => dmNarrow() || (!dmShort() && w < 600);
+function dmRoomPads(w = Wpx) {
+  const nar = dmNarrow(), q = FS.on ? FS.ins : { t: 0, r: 0, b: 0, l: 0 }, side = clamp(w * 0.14, 100, 124);
+  const p = nar ? (FS.on ? { t: 64, r: 5, b: 12, l: 5 } : { t: 96, r: 5, b: Math.max(60, dmKeyFoot() - 4), l: 5 }) : dmShort() && !FS.on ? { t: 26, r: 84, b: 8, l: 108 } : dmOverhead(w) ? { t: 68, r: 12, b: 12, l: 12 } : { t: 38, r: side, b: 14, l: side };
+  return { t: p.t + q.t, r: p.r + q.r, b: p.b + q.b, l: p.l + q.l, year: FS.on && !FS.phone ? dmYearAt() : null };
+}
+// full screen's year, in the left-hand corner: where it ends, and its top. By its type size, so a room holds still while the year rolls over
+function dmYearAt() {
+  const f = parseFloat(getComputedStyle($(".mp-stamp-y", stampEl)).fontSize);
+  return [FS.ins.l + 26 + Math.max(180, 2.52 * f), Hpx - FS.ins.b - 46 - f];
+}
+function dmRoomFrame(geom, w, h, pad) {
+  const [x, y, vw, vh] = geom.view, px = (v) => Math.round(v * dpr) / dpr, R = w - pad.r, fit = (a, b) => Math.max(0.12, Math.min((R - a) / vw, (b - pad.t) / vh));
+  const mid = () => pad.l + (R - pad.l - vw * s) / 2, top = () => pad.t + (b - pad.t - vh * s) / 2, c = pad.year;
+  let b = h - pad.b, s = fit(pad.l, b), l = mid();
+  // (a room that would run under the year goes beside it, or over it if that leaves the room bigger)
+  if (c && l < c[0] && top() + vh * s > c[1]) {
+    const by = Math.min(s, fit(c[0], b)), over = Math.min(s, fit(pad.l, c[1]));
+    if (by >= over) { s = by; l = Math.max(c[0], mid()); } else { s = over; b = c[1]; l = mid(); }
+  }
+  const ox = px(l) - x * s, oy = px(top()) - y * s;
+  return { s, ox, oy, X: (v) => ox + v * s, Yp: (v) => oy + v * s };
+}
+function dmRoomDraw(g, F, geom) {
+  const r = dmRoom(geom.room), [x, y, w, h] = geom.view; if (!r) return;
+  dmRoomPaint(r, F.s * dpr);
+  if (r.pic) g.drawImage(r.pic, F.X(x), F.Yp(y), w * F.s, h * F.s);
+}
+
+/* ----- a member from above: shoulders and head, edged in white to stand off a red, green, or blue floor ----- */
+function dmFigure(g, x, y, fa, s, W, D, c, o = {}) { dmBody(g, x, y, fa, (D / 2 + 0.4) * s, (W / 2 + 0.3) * s, clamp(1.7 * s, 1.1, 1.8), s, c, o); }
+function dmBody(g, x, y, fa, rx, ry, e, s, c, o) {
+  if (o.on) e += 1;
+  g.save(); g.translate(x, y); g.rotate(fa); g.globalAlpha *= o.a ?? 1;
+  if (o.on || o.hov) { const k = e + (o.on ? 2.4 : 1.6); g.beginPath(); g.ellipse(0, 0, rx + k, ry + k, 0, 0, 7); g.fillStyle = css(TH.dark ? [255, 255, 255] : TH.ink); g.fill(); }
+  if (e > 0.05) { g.beginPath(); g.ellipse(0, 0, rx + e, ry + e, 0, 0, 7); g.fillStyle = css(TH.dark ? (o.on || o.hov ? [20, 19, 42] : [244, 239, 234]) : [255, 255, 255]); g.fill(); }
+  g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 7); g.fillStyle = o.pat || css(c); g.fill();
+  // (a scale's palest colours would run into the edge: a hairline of each one's own colour, darker, holds them)
+  if (o.line) { g.strokeStyle = css(o.pat || !c ? TH.ink3 : mixC(c, TH.dark ? [255, 255, 255] : [30, 20, 40], 0.42)); g.lineWidth = 0.8; g.stroke(); }
+  if (!o.pat) { g.beginPath(); g.arc(0.9 * s, 0, 3.5 * s, 0, 7); g.fillStyle = css(mixC(c, [255, 255, 255], 0.36 * (o.head ?? 1))); g.fill(); }
+  g.restore();
+}
+
+/* ----- the chamber ----- */
+const dmSeatCol = (m, i) => (m.hc ? TH.party[m.divs[i].hold.fam] : fillDiv(m, i));
+// everyone outside the place, the seat type or the filter that's chosen sits back
+function dmStrength(m, i, o, filt) {
+  const d = m.divs[i];
+  return (o.only != null && d.of !== o.only) || (filt && !passes(m, i)) || (o.state && d.st !== o.state) || (o.cls && d.cls !== o.cls) ? 0.24 : 1;
+}
+function dmDrawRoom(g, m, w, h, opts) {
+  const room = dmRoomOf(m); if (!room) return null;
+  const geom = room.geom, F = dmRoomFrame(geom, w, h, opts.pad), th = TH, s = F.s, now = performance.now(), ch = chamberOrder(m), target = chamberPositions(m, geom);
+  if (dmDrawRoom.in !== geom.room) { dmDrawRoom.in = geom.room; chAnim = null; chLast.clear(); }
+  let t = 1; if (chAnim) { t = clamp((now - chAnim.t0) / chAnim.dur, 0, 1); if (t >= 1) chAnim = null; else needFrame = true; }
+  const pos = (n) => {
+    const to = target.get(n), fr = chAnim && chAnim.from.get(n); if (!to || !fr) return to;
+    const lag = clamp(Math.abs(to[3] - (fr[3] ?? to[3])) * 0.35, 0, 0.35), q = easeOut(clamp((t - lag * 0.5) / (1 - lag * 0.5), 0, 1));
+    return [lerp(fr[0], to[0], q), lerp(fr[1], to[1], q), angLerp(fr[2], to[2], q), to[3], lerp(fr[4], to[4], q), lerp(fr[5], to[5], q)];
+  };
+  g.save(); g.globalAlpha = opts.alpha ?? 1;
+  geom.furniture(g, F, geom);
+  const filt = m.house !== "senate" && !m.hc && filtersOn(), drawn = [], CA = geom.chairAt, scale = m.house !== "senate" && !m.hc && S.lens !== "winner";
+  const paint = (i, p, sp) => {
+    const c = dmSeatCol(m, i), a = dmStrength(m, i, opts, filt);
+    const x = F.X(p[0]), y = F.Yp(p[1]);
+    drawn.push({ i, x, y, r: Math.max(p[4] * s * 0.62, 6), fa: p[2], sp, p, c, a });
+  };
+  for (const i of ch.order) { const p = pos(m.divs[i].n); if (p) paint(i, p); }
+  if (m.speaker != null) paint(m.speaker, CA, true);
+  // (the one chosen and the one under the pointer last, so their rings lie over their neighbours')
+  const rank = (q) => (q.i === opts.sel ? 2 : q.i === opts.hover ? 1 : 0);
+  for (const q of drawn.slice().sort((p, r) => rank(p) - rank(r))) dmFigure(g, q.x, q.y, q.fa, s, q.p[4], q.p[5], q.c, { a: q.a, on: q.i === opts.sel, hov: q.i === opts.hover, pat: q.c ? null : opts.pattern || css(th.nodata), line: scale });
+  dmRoomWords(g, m, ch, geom, F, w, h, opts, drawn);
+  g.restore();
+  // (the key under a phone's room is as wide as the room)
+  const rw = Math.round(geom.view[2] * s); if (dmSidesUnder() && dmDrawRoom.w !== rw) { dmDrawRoom.w = rw; $("#dm-key").style.setProperty("--dm-room", `${rw}px`); }
+  if (!chAnim) for (const [k, v] of target) chLast.set(k, v);
+  else for (const q of drawn) if (!q.sp) chLast.set(m.divs[q.i].n, q.p);
+  return { m, drawn, F, geom, maj: null };
+}
+
+/* ----- between a map of members and their chamber -----
+   Every member is a dot on the one and has a seat in the other: each dot goes to its own seat, and back.
+   A phone's chamber is taller than its map, so each keeps the frame it was last seen in until it has gone.
+   (dmFlight.on: the one under way. Kept on the function, which the first frame asks before this part has run) */
+const dmMapWas = () => ({ dots: new Map(dmSpots), was: [T, HOME, Hpx, dmFurniture(), dmKeyFoot()] });
+function dmAsStood(was, fn) {
+  if (!was) { fn(); return; }
+  const keep = [T, HOME, Hpx, dmFurn, dmKeyFoot.h]; dmAsStood.H = Hpx;
+  [T, HOME, Hpx, dmFurn, dmKeyFoot.h] = was;
+  try { fn(); } finally { [T, HOME, Hpx, dmFurn, dmKeyFoot.h] = keep; dmAsStood.H = null; }
+}
+// (the sea still fills the stage there is now)
+function dmSea(m, a) { const H = Hpx; Hpx = dmAsStood.H ?? H; drawOcean(m, a); Hpx = H; }
+function dmFlight(to, stood) {
+  const m = dmSitting(); dmFlight.on = null;
+  if (reduceMotion || !m || (to === "map" ? !chMain || !chMain.F : !stood.dots.size)) return;
+  if (to === "map") { for (const k of Object.keys(dmOp)) delete dmOp[k]; dmWho = m.hc ? "mem" : "sen"; dmK = 1; dmKA = { from: 1, to: 1, t0: -1e9 }; dmSoften(performance.now()); } // (the place that's open is already open there)
+  dmFlight.on = { to, m, ...stood, F: to === "map" ? chMain.F : null, t0: performance.now(), dur: 1000 };
+}
+// one frame of it; false once it has landed, or been overtaken
+function dmFlightDraw(ts) {
+  const f = dmFlight.on, home = f.to === "map", t = clamp((ts - f.t0) / f.dur, 0, 1), p = home ? 1 - t : t, m = M(), r = dmRoomOf(f.m), sm = f.m;
+  if (t >= 1 || !r || sm !== dmSitting()) { dmFlight.on = null; return false; }
+  const geom = r.geom, F = f.F || dmRoomFrame(geom, Wpx, Hpx, chamberPads()), s = F.s, at = dmSitAt(sm, geom), o = dmChosen(sm), filt = sm.house !== "senate" && !sm.hc && filtersOn(), now = performance.now(), drawn = [];
+  const land = 1 - p / 0.6, say = Math.max(1e-6, 1 - p / 0.3), map = (fn) => dmAsStood(home ? null : f.was, fn);
+  if (land > 0 && m.proj) map(() => { dmSea(m, land); drawGeo(m, land, land * streetK()); });
+  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // the map's own words go or come with it, and say where its dots stand
+  if (home || p < 0.3) map(() => { ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round"; dmSpots = new Map(); if (sm.hc) dmMemLay(m, m, say, now); else dmLay(m, sm, say, now); ctx.restore(); if (home) f.dots = dmSpots; });
+  if (p > 0.35) { ctx.globalAlpha = smooth(0.35, 0.95, p); geom.furniture(ctx, F, geom); ctx.globalAlpha = 1; }
+  for (const d of sm.divs) {
+    const q = d.i === sm.speaker ? geom.chairAt : at.get(d.n); if (!q) continue;
+    const x = F.X(q[0]), y = F.Yp(q[1]), c = dmSeatCol(sm, d.i) || TH.nodata, a = dmStrength(sm, d.i, o, filt), z = f.dots.get(d.n);
+    drawn.push({ i: d.i, x, y, p: q, sp: d.i === sm.speaker });
+    if (!z) { const k = smooth(0.7, 1, p); if (k > 0.01) dmFigure(ctx, x, y, q[2], s, q[4], q[5], c, { a: a * k }); continue; } // (off the map while another state is open)
+    const e = ease(clamp((p - (Math.hypot(x - z[0], y - z[1]) / Math.max(Wpx, Hpx)) * 0.22) / 0.78, 0, 1));
+    dmBody(ctx, lerp(z[0], x, e), lerp(z[1], y, e), angLerp(0, q[2], 1) * e, lerp(z[2], (q[5] / 2 + 0.4) * s, e), lerp(z[2], (q[4] / 2 + 0.3) * s, e), clamp(1.7 * s, 1.1, 1.8) * e, s, c, { a: lerp(1, a, e), head: e });
+  }
+  if (p > 0.75) { ctx.globalAlpha = smooth(0.75, 1, p); dmRoomWords(ctx, sm, chamberOrder(sm), geom, F, Wpx, Hpx, {}, drawn); }
+  ctx.restore();
+  return true;
+}
+
+/* ----- the words round it: who governs, who opposes, who's in the chair ----- */
+const dmInChair = (m) => { const d = m.speaker != null ? m.divs[m.speaker] : null; return m.hc ? { role: "Speaker", name: d ? d.n : "", place: d ? d.at : "" } : presiding(m); };
+function dmRoomWords(g, m, ch, geom, F, w, h, opts, drawn) {
+  const th = TH, s = F.s, [vx, vy, vw, vh] = geom.view, wall = Math.min(-vx, vx + vw), L = F.X(-wall), R = F.X(wall), top = F.Yp(vy), foot = F.Yp(vy + vh), band = dmOverhead(w);
+  const say = (t, x, y, font, col, align) => { g.font = `${font} ${SANS}`; g.fillStyle = css(col); g.textAlign = align; g.fillText(t, x, y); return g.measureText(t).width; };
+  const spFam = m.speaker != null && m.divs[m.speaker] ? holdFam(m.divs[m.speaker].hold) : null, count = (n, f) => String(n + (spFam === f ? 1 : 0));
+  g.textBaseline = "alphabetic";
+  const pr = dmInChair(m), sides = [[ch.gov, ch.nGov, "Government", L, -1], [ch.opp, ch.nOpp, "Opposition", R, 1]];
+  if (dmSidesUnder()) {
+    // (level with the pill at the right: a name too long for the gap goes without its seat, and then moves over)
+    if (pr.name) {
+      const x = F.X(geom.chairAt[0]), y = (dmRoomWords.y = Math.max(82, top - 12)); let half = Math.min(x, w - x) - 8;
+      for (const b of dmFurniture()) if (b[0] > x && b[1] < y + 3 && b[3] > y - 26) half = Math.min(half, b[0] - 4 - x);
+      const full = pr.place ? `${pr.name}, ${pr.place}` : pr.name, wide = (t) => { g.font = `400 12px ${SANS}`; return g.measureText(t).width / 2; };
+      const t = wide(full) <= half ? full : pr.name, at = x - Math.max(0, wide(t) - half);
+      say(pr.role, at, y - 15, "600 12px", th.ink2, "center"); say(t, at, y, "400 12px", th.ink3, "center");
+    }
+  } else if (band) {
+    // the two sides head the room, with the chair between them: the room's own width, or a phone's where it's narrower
+    const y = top - 12, mid = (L + R) / 2, out = Math.max((R - L) / 2, Math.min(w / 2 - 5, 190)) - 4; let used = 0;
+    for (const [f, n, role, , sg] of sides) {
+      const al = sg < 0 ? "left" : "right", at = mid + sg * out;
+      const a = say(blocName(m, f), at, y - 25, "600 13px", th.ink, al), b = say(count(n, f), at, y, "500 26px", th.party[f], al), c = say(role, at - sg * (b + 6), y, "400 12px", th.ink3, al);
+      used = Math.max(used, a, b + 6 + c);
+    }
+    if (pr.name) {
+      const room = 2 * out - 2 * used - 24, full = pr.place ? `${pr.name}, ${pr.place}` : pr.name; g.font = `400 12px ${SANS}`;
+      const t = g.measureText(full).width <= room ? full : pr.name;
+      if (g.measureText(t).width <= room) { say(pr.role, mid, y - 16, "600 12px", th.ink2, "center"); say(t, mid, y, "400 12px", th.ink3, "center"); }
+      else { say(pr.role, mid, y - 31, "600 12px", th.ink2, "center"); say(pr.name, mid, y - 16, "400 12px", th.ink3, "center"); }
+    }
+  } else {
+    if (pr.name) {
+      g.font = `600 12.5px ${SANS}`; const wa = g.measureText(pr.role + " ").width + 3, b = `${pr.name}${pr.place ? `, ${pr.place}` : ""}`; g.font = `400 12.5px ${SANS}`;
+      const x = F.X(geom.chairAt[0]) - (wa + g.measureText(b).width) / 2; say(pr.role, x, top - 12, "600 12.5px", th.ink2, "left"); say(b, x + wa, top - 12, "400 12.5px", th.ink3, "left");
+    }
+    // (a phone on its side: a size down)
+    const y = Math.max(F.Yp(geom.yMid), top + 56), low = dmShort() && !FS.on, [nf, vf, rf, off, up] = low ? ["600 12.5px", "500 28px", "400 11.5px", 10, 31] : ["600 14px", "500 32px", "400 12.5px", 14, 36];
+    for (const [f, n, role, x, sg] of sides) {
+      const al = sg < 0 ? "right" : "left", at = x + sg * off, own = (sg < 0 ? at - (FS.on ? FS.ins.l : 0) : w - (FS.on ? FS.ins.r : 0) - at) - 4;
+      g.font = `${nf} ${SANS}`; let nm = [blocName(m, f)]; if (g.measureText(nm[0]).width > own && / /.test(nm[0])) nm = [nm[0].replace(/ [^ ]+$/, ""), nm[0].replace(/^.* /, "")];
+      nm.forEach((v, k) => say(v, at, y - up - 16 * (nm.length - 1 - k), nf, th.ink, al));
+      say(count(n, f), at, y, vf, th.party[f], al); say(role, at, y + (low ? 17 : 19), rf, th.ink3, al);
+    }
+    // the crossbench, on its own side of the foot
+    if (ch.nCross) {
+      let mx = 0; for (const q of drawn) if (!q.sp && holdFam(m.divs[q.i].hold) !== ch.gov && holdFam(m.divs[q.i].hold) !== ch.opp) mx += q.p[0];
+      const sg = mx < 0 ? -1 : 1, al = sg < 0 ? "right" : "left", at = sg < 0 ? L - off : R + off, b = sg < 0 ? Math.min(foot, dmCornerTop() - 6) : foot;
+      say("Crossbench", at, b - 8 - up, nf, th.ink, al); say(String(ch.nCross + (spFam && spFam !== ch.gov && spFam !== ch.opp ? 1 : 0)), at, b - 8, vf, th.ink2, al);
+    }
+  }
+  // the one chosen, named over their own seat
+  const q = opts.sel != null ? drawn.find((x) => x.i === opts.sel) : null;
+  if (q) dmNameTag(g, m.divs[q.i].n, q.x, q.y - (q.p[4] * s) / 2 - 7, w, h, q.y + (q.p[4] * s) / 2 + 7);
+}
+// the top of what stands in the left-hand corner, which words on that side go over: full screen's year, or a turned phone's key
+function dmCornerTop() {
+  if (FS.on) return !FS.phone && stampEl.classList.contains("on") ? stampEl.offsetTop : Hpx;
+  const k = dmShort() && dmFurniture().find((b) => b[0] < 24 && b[3] > Hpx * 0.8); return k ? k[1] + 11 : Hpx;
+}
+function dmNameTag(g, t, x, y, w, h, under) {
+  g.font = `600 13px ${SANS}`; const tw = g.measureText(t).width, bw = tw + 18, up = y - 32 >= 2, by = up ? y - 32 : under + 6, bx = clamp(x - bw / 2, 4, w - 4 - bw), px = clamp(x, bx + 12, bx + bw - 12);
+  g.save(); g.shadowColor = "rgba(20,12,8,.35)"; g.shadowBlur = 8; g.shadowOffsetY = 2; g.fillStyle = css(TH.dark ? [250, 246, 240] : TH.ink);
+  g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, 26, 8); else g.rect(bx, by, bw, 26);
+  if (up) { g.moveTo(px - 6, by + 25.5); g.lineTo(px, by + 32); g.lineTo(px + 6, by + 25.5); } else { g.moveTo(px - 6, by + 0.5); g.lineTo(px, by - 6); g.lineTo(px + 6, by + 0.5); }
+  g.fill(); g.restore();
+  g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = css(TH.dark ? [28, 24, 48] : [255, 255, 255]); g.fillText(t, bx + 9, by + 13.5); g.textBaseline = "alphabetic";
+}
+
+/* ----- Tasmania's and the ACT's lower houses: five or seven members to an electorate, so the chamber seats
+   the members and not the electorates ----- */
+// (who held the chair, by name: an electorate has several members)
+const DM_HC_SPEAKER = { tas14: "Elise Archer", tas18: "Sue Hickey", tas21: "Mark Shelton", tas24: "Michelle O'Byrne", tas25: "Jacquie Petrusma", act16: "Joy Burch", act20: "Joy Burch", act24: "Mark Parton" };
+function dmHcRoom(m) {
+  if (m._hcr) return m._hcr;
+  const plain = (n) => norm(n).replace(/[^a-z]/g, ""), divs = m.divs.flatMap((d) => dmElected(d).map((c) => ({ c, d }))).map(({ c, d }, i) => ({ i, n: c.n, st: d.st, of: d.i, at: d.n, hold: { n: c.n, ab: c.ab, pn: c.pn, fam: c.fam }, winPct: (100 * c.v) / d.formal }));
+  const find = (n) => { const k = n ? divs.findIndex((d) => plain(d.n) === plain(n)) : -1; return k < 0 ? null : k; };
+  return (m._hcr = { hc: true, year: m.year, divs, byName: new Map(divs.map((d) => [d.n, d.i])), gov: m.gov, speaker: find(DM_HC_SPEAKER[m.year]), leaders: [find(PM[m.year])], seating: m.seating ? { ...m.seating, at: Object.fromEntries(Object.entries(m.seating.at).map(([n, k]) => [(divs[find(n)] || {}).n, k])) } : null, seatsN: divs.length });
+}
+const dmMemTip = (m, i) => { const d = dmHcRoom(m).divs[i]; return `<div class="tn">${ds(d.n)}<span>${ds(d.at)}</span></div><div class="ts">${esc(partyName(d.hold.ab, d.hold.pn))} · ${f1(d.winPct)}% of first preferences</div>`; };
 
 })();
 /* =============================== the retro pages' drop-downs ===============================

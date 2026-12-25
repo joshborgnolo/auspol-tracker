@@ -43,7 +43,7 @@ import { dawnOptionLabel, grpName } from "./dawn/group-labels.mjs";
 import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
 import { emapData, groupOf, GROUPS, YEARS } from "./dawn/emap-data.mjs";
 import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "./dawn/po-data.mjs";
-import { emapChapeau, emapHead, opinionLede, closestHead, closestSeats } from "./dawn/copy.mjs";
+import { emapChapeau, emapHead, opinionLede } from "./dawn/copy.mjs";
 import { decidedData, decidedStory, partyStory, ageStory, ofHundred, oneIn, oneInShare } from "./dawn/decided-data.mjs";
 import { buildDawn, flowTotals, readScore, sharedBlock, PAGE_DESC } from "./dawn/build.mjs";
 import { dataStepText } from "./shared/read.mjs";
@@ -2679,9 +2679,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const counted = Object.fromEntries(GROUPS.map(([k]) => [k, 0]));
     for (const senator of raw.senators) if (senator.ab != null) counted[senFamily(senator.ab)]++;
     eq(JSON.stringify(row.seats), JSON.stringify(counted), `electoral map: Senate ${row.y} matches the member ledger`);
-    eq(row.total, raw.seatsN || raw.senators.length, `electoral map: Senate ${row.y} retains the chamber's total`);
+    /* (a seat vacant that day is one of the 76 a majority is counted from: Queensland's in 1998, New South Wales's in 2013) */
+    const vacant = (raw.vacant || []).length;
+    eq(row.total, raw.seatsN || raw.senators.length + vacant, `electoral map: Senate ${row.y} retains the chamber's total`);
+    eq(row.total, 76, `electoral map: Senate ${row.y} is the whole chamber`);
     eq(row.asOf, raw.asOf, `electoral map: Senate ${row.y} keeps its composition date`);
-    eq(Object.values(row.seats).reduce((a, b) => a + b, 0), row.total, `electoral map: Senate ${row.y} accounts for every seat`);
+    eq(Object.values(row.seats).reduce((a, b) => a + b, 0) + vacant, row.total, `electoral map: Senate ${row.y} accounts for every seat`);
   }
   eq(Math.floor(E.senate.today.total / 2) + 1, 39, "Senate majority is 39 of 76");
   ok(E.senate.history.length === E.history.length && E.senate.history.every((row, i) => row.y === E.history[i].y), "Senate and House histories share one year order");
@@ -2701,11 +2704,6 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(emapHead(H({ alp: 94, lnp: 43, ind: 10 })), "Labor won a majority: 94 seats to the Coalition’s 43");
   eq(emapHead(H({ alp: 72, lnp: 73, ind: 5 })), "No party won a majority in the House", "73 of 150 is no majority");
   eq(emapChapeau(H({ alp: 49, lnp: 95, ind: 4 })), "The Coalition won 95 of 148 seats:");
-  const S = (ms) => ({ seats: ms.map(([m, votes], i) => ({ n: "S" + i, m, votes })) });
-  eq(closestHead(S([[2, 4000], [1.4, 2000]])), "The closest seat was S1, won by 2,000 votes", "a margin of a point or more is not under one");
-  eq(closestHead(S([[0.2, 1], [3, 5000]])), "One seat had a margin under a point; the closest, S0, came down to 1 vote");
-  const close = closestSeats(E);
-  ok(close.length === 10 && close.every((s, i) => !i || s.m >= close[i - 1].m), "the ten closest, closest first");
   /* the built page */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-map-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
@@ -2721,29 +2719,28 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(built.slice(own, built.indexOf("</script>", own))); n++;
   /* the map is /map/'s own engine, in Dawn's dress, with the page's menus and rows around it */
   ok(/classList\.add\('mp-dawn'\)/.test(built) && /<script src="\/map\/map\.js\?v=[0-9a-f]{8}"><\/script>/.test(built) && /href="\/map\/map\.css\?v=[0-9a-f]{8}"/.test(built), "electoral map: runs the full map's own script and styles");
-  for (const id of ["dm-year", "dm-basis", "dm-view", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
-  ok(built.includes(".fd-trigger{") && built.includes(".fd-pop{") && built.includes("const filterSelect=") && built.includes("yearMenu.refresh();basisMenu.refresh();viewMenu.refresh();"), "electoral map: Election, Basis and View use the polls' shared popovers and follow the engine");
+  /* one panel: a bar over the map (the election, the chamber, the search, how it's drawn), and the card of figures with the tabs that drive both */
+  for (const id of ["dm-bar", "dm-prev", "dm-year", "dm-next", "dm-house", "dm-find", "dm-finder", "dm-places", "dm-as", "dm-card", "dm-tabs", "dm-trail", "dm-opts", "dm-key", "dm-notes", "dm-up", "stage", "cv", "story", "legend", "q", "sugg", "map-h", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
+  for (const id of ["dm-basis", "dm-filters", "dm-side", "em-close"]) ok(!built.includes(`id="${id}"`), `electoral map: the old second panel's #${id} is gone`);
+  ok(built.includes(".fd-trigger{") && built.includes(".fd-pop{") && built.includes("const filterSelect=") && built.includes("yearMenu.refresh();") && built.includes("window.__dm={filterSelect,"), "electoral map: Election uses the polls' shared popover and follows the engine, which builds the place menus from the same one");
   ok(built.includes(">" + emapSenateChapeau(E) + "</p>") && /^[A-Z].* held \d+ of 76 Senate seats( each)?:$/.test(emapSenateChapeau(E)), "electoral map: the Senate's line is a whole sentence, painted at build");
-  ok(built.includes("' of '+total+' '+house+' seats'") || built.includes("' '+a[2]+' of '+total+' '+house+' seats'"), "electoral map: both chambers' lines name their house");
+  ok(built.includes("' of '+total+' '+name+' seats'"), "electoral map: both chambers' lines name their house");
   ok(built.indexOf('id="replay"') < built.indexOf('class="em-chambers"'), "electoral map: the replay sits over both houses, so the bars start level");
-  ok(built.includes("const tick=()=>{yi=i;selectedYear=H[yi].y;paintChambers();paintMode()") && built.includes("function finish(){") && built.includes("paintChambers();paintNow()"), "electoral map: replay and reset update both chambers and their selected year");
+  ok(built.includes("const tick=()=>{paintFederal(i,false);") && built.includes("function finish(){clearTimeout(rpTimer);rpSay(false);paint();paintNow()}"), "electoral map: the replay runs through both chambers, and ends on the election the map is on");
   ok(built.includes(".em-hero{height:auto;min-height:") && built.includes(".em-hero>.now{position:relative") && built.includes("width:100%;max-width:none"), "electoral map: the two stacked chambers use the available width and stay inside a hero with a full viewport minimum");
   ok(built.includes('.em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}'), "electoral map: the chambers sit beside one another on wide screens");
-  ok(built.includes('id="dm-hint">Tap a seat on the map, or a seat type or state or territory above, to read it here.'), "electoral map: the hint covers seats, seat types and states or territories");
-  /* big screens: the square map, and the figures in the column beside it. The script that moves them asks the stylesheet's question */
-  const big = "(min-width:1100px) and (min-height:600px)";
-  ok(built.includes(`@media ${big}{`) && built.includes(`matchMedia('${big}')`), "electoral map: the layout and the script switch on the same screens");
-  ok(built.includes(".dm-view.mp-view{grid-column:2;grid-row:1;height:var(--em-sq);margin:0}") && built.includes("grid-template-columns:minmax(0,1fr) var(--em-sq)"), "electoral map: the big screen's map is square, on the right");
-  ok(built.includes('id="dm-side"') && built.indexOf('id="dm-info"') < built.indexOf('id="view"') && built.includes("(big.matches?info:$('.wrap',seatSec)).append(...figures)"), "electoral map: the seat's figures move into the left column");
-  const engine = fs.readFileSync(path.join(ROOT, "map", "map.js"), "utf8");
+  /* big screens, and a phone turned sideways: the square map, and the figures in the column beside it. The engine asks the stylesheet's question */
+  const engine = fs.readFileSync(path.join(ROOT, "map", "map.js"), "utf8"), big = "(min-width:900px),(min-width:600px) and (max-height:560px)";
+  ok(built.includes(`@media ${big}{`) && engine.includes(`matchMedia("${big}")`), "electoral map: the layout and the script switch on the same screens");
+  ok(built.includes("main .dm .dm-view.mp-view{grid-column:2;grid-row:2;") && built.includes(".dm-card{grid-column:1;grid-row:2;"), "electoral map: the big screen's map is on the right, its figures on the left");
+  ok(built.indexOf('id="dm-bar"') < built.indexOf('id="view"') && built.indexOf('id="view"') < built.indexOf('id="dm-card"') && built.indexOf('id="dm-card"') < built.indexOf('id="story"'), "electoral map: a phone reads the bar, the map, then its figures");
   ok(engine.includes('new CustomEvent("dawn-map"') && engine.includes("if (dawnOn()) dawnTheme(T);"), "electoral map: the engine carries its Dawn half");
   const data = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
   for (const y of [...YEARS, "now"]) ok(typeof data.heads[y] === "string" && data.heads[y].length > 20, `electoral map: a heading for ${y}`);
   eq(data.heads.vic26, emapHead({ history: [victoria.assembly] }), "the selected Victorian election reaches the built heading table");
-  eq(data.frames.vic26.assembly.total, 88, "the browser receives Victoria’s complete Assembly payload");
-  eq(data.frames.vic26.upperHouse.total, 40, "the browser receives Victoria’s complete Council payload");
+  eq(Object.keys(data).sort().join(), "heads,history,senate,today", "the page carries what its own script reads: seats and state elections come with the engine");
   ok(!/ won /.test(data.heads.now), "electoral map: today's House holds, it didn't win");
-  ok([emapHead(E), closestHead(E), emapChapeau(E)].every((w) => built.includes(w)), "electoral map: its heads are today's rules");
+  ok([emapHead(E), emapChapeau(E)].every((w) => built.includes(w)), "electoral map: its heads are today's rules");
   ok(built.includes('href="/map/"') && indexed(built), "electoral map: links the full map, indexed");
   ok(Buffer.byteLength(built) < 200e3, "electoral map: the page stays light");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html", "template-disagree.html", "template-decided.html"]) {

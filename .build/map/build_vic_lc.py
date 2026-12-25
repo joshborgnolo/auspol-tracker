@@ -118,6 +118,13 @@ REGIONS = [
     "south-eastern-metropolitan", "southern-metropolitan", "western-metropolitan",
     "western-victoria", "north-eastern-metropolitan",
 ]
+# each region's name on the pages of 2010 to 2018, for the member's own `rg`
+REGION_NAME = {
+    "eastern-victoria": "Eastern Victoria", "northern-metropolitan": "Northern Metropolitan",
+    "northern-victoria": "Northern Victoria", "south-eastern-metropolitan": "South-Eastern Metropolitan",
+    "southern-metropolitan": "Southern Metropolitan", "western-metropolitan": "Western Metropolitan",
+    "western-victoria": "Western Victoria", "north-eastern-metropolitan": "Eastern Metropolitan",
+}
 FN = {}
 for _y in ("2014", "2018"):
     FN[_y] = {
@@ -219,6 +226,8 @@ def title(name):
             out.append(p.title())
     if giv.isupper():
         giv = giv.title()
+    # (the pages give some members' middle names; no other council's file does)
+    giv = {"Rodney Brian": "Rod"}.get(giv, giv.split(" ")[0])
     return f"{giv} {''.join(out)}"
 
 
@@ -301,7 +310,7 @@ def frame(name, year, year_prev, term, prev_year, date):
     senators = []
     for slug in REGIONS:
         for _ordn, raw_name, ab in y["regions"][slug]["elected"]:
-            senators.append({"n": title(raw_name), "st": "VIC", "ab": ab,
+            senators.append({"n": title(raw_name), "st": "VIC", "rg": REGION_NAME[slug], "ab": ab,
                              "pn": PN[ab], "term": term, "elected": int(year)})
     if len(senators) != 40:
         fail(f"{name}: {len(senators)} members, 40 expected")

@@ -170,6 +170,8 @@ main>section.sec:last-child{--ext:0px}
 .rp svg{width:12px;height:12px;display:none}.rp-l svg{flex:none}
 /* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
 .rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
+/* the replays that start and stop, with no pause between, say which in aria-pressed alone */
+.rp:not([data-st])[aria-pressed=false] .i1,.rp:not([data-st])[aria-pressed=true] .i2{display:block}
 .pv{position:relative}
 .rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */

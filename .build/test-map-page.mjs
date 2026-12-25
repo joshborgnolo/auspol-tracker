@@ -53,7 +53,7 @@ assert.ok(!/^(<{7}|={7}|>{7})($| )/m.test(page), "map/index.html carries no git 
 // block's two identical arms and the map's IIFE ran twice on the live page
 assert.equal(page.split('src="/map/map.js?v=').length - 1, 1, "the page loads map.js exactly once");
 const part = (f) => R(".build/map/app/" + f);
-const js = ["app-1-base.js", "app-2-map.js", "app-2b-draw.js", "app-2c-chart.js", "app-2d-near.js", "app-3-chamber.js", "app-3b-senate.js", "app-3c-sa.js", "app-4-story.js", "app-5-list.js", "app-6-ui.js", "app-7-full.js", "app-8-retro.js", "app-9-dawn.js"].map(part).join("\n");
+const js = ["app-1-base.js", "app-2-map.js", "app-2b-draw.js", "app-2c-chart.js", "app-2d-near.js", "app-3-chamber.js", "app-3b-senate.js", "app-3c-sa.js", "app-4-story.js", "app-5-list.js", "app-6-ui.js", "app-7-full.js", "app-8-retro.js", "app-9-dawn.js", "app-9b-dawn-card.js", "app-9c-dawn-senate.js", "app-9d-dawn-ui.js", "app-9e-dawn-members.js", "app-9f-dawn-words.js", "app-9g-dawn-rooms.js"].map(part).join("\n");
 // era-impossible options drop from the frame's own menus: the IRSAD
 // 'Advantage and disadvantage' index before the 2001-census four-index
 // suite, and One Nation's family option before its April 1997 formation
@@ -407,10 +407,13 @@ for (const y of [1996, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]) {
     for (const dv of Object.values(SV.divs)) for (let i = 0; i < 7; i++) nat[i] += dv[i] || 0;
     const fam = (i) => 100 * nat[i + 1] / nat[0];
     assert.ok(Math.abs(fam(0) - 36.2) < 0.3 && Math.abs(fam(1) - 44.0) < 0.3 &&
-              Math.abs(fam(2) - 2.4) < 0.2 && fam(3) === 0 && Math.abs(fam(4) - 0.1) < 0.05 &&
-              Math.abs(fam(5) - 17.3) < 0.3,
+              Math.abs(fam(2) - 3.2) < 0.2 && fam(3) === 0 && Math.abs(fam(4) - 0.1) < 0.05 &&
+              Math.abs(fam(5) - 16.6) < 0.3,
       "the 1996 Senate family shares over the senate-fpv lanes (got " +
       [fam(0), fam(1), fam(2), fam(3), fam(4), fam(5)].map((v) => v.toFixed(1)).join(",") + ")");
+    // Victoria's Greens were AGV on that ballot: they are Greens, not Others
+    const vic = D.divs.filter((d) => d.st === "VIC").map((d) => SV.divs[d.n]), of = (i) => vic.reduce((t, v) => t + (v[i] || 0), 0);
+    assert.ok(Math.abs((100 * of(3)) / of(0) - 2.9) < 0.1, "Victoria's Greens won 2.9% of its 1996 Senate vote");
   }
 }
 { // the 1993 and 1998 statistics-era frames, people-interp covered by the
@@ -800,7 +803,7 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(!/T\.k < HOME\.k \* 1\.4/.test(ui), "the map's water miss no longer waits for the near-home zoom");
   const dbl = ui.match(/canvas\.addEventListener\("dblclick", \(e\) => \{\n([\s\S]*?)\n\}\);/);
   assert.ok(dbl, "the canvas carries a dblclick listener");
-  assert.ok(/if \(S\.view !== "map"\) return;/.test(dbl[1]) && /hitTest\(e\.clientX - r\.left, e\.clientY - r\.top\)\) return;/.test(dbl[1]) && /\n\s+goAus\(\);/.test(dbl[1]), "a double click on open water (map view only) takes the map out to the home fit");
+  assert.ok(/if \(S\.view !== "map" \|\| dmDotMap\(\)\) return;/.test(dbl[1]) && /hitTest\(e\.clientX - r\.left, e\.clientY - r\.top\)\) return;/.test(dbl[1]) && /\n\s+goAus\(\);/.test(dbl[1]), "a double click on open water (map view only) takes the map out to the home fit");
 }
 
 // the background year preload (2026-10-26): once the page is up, every other
@@ -850,18 +853,23 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
 // ── Queensland is unicameral (its Council abolished itself in 1922): no
 // senate-qld*.json can ever exist, so its frames never fetch it and never
 // offer the Council switch (before 2026-10-31 they 404'd three files a visit);
-// Western Australia's Council is deliberately unmodeled in this land (the
-// 2025 single statewide 37-member electorate has no analogue in the
-// machinery — SEN_YEARS leaves the wa frames out until it does)
+// Western Australia's and Tasmania's Councils, and South Australia's of 2018,
+// have a shape only the Dawn page draws (.build/map/build_dawn_lc.mjs), so
+// SEN_YEARS offers them there and leaves them out here
 {
   const sen = part("app-3b-senate.js");
   assert.ok(sen.includes("&& !QLD_YEARS.has(y)"), "SEN_YEARS leaves the Queensland frames out (multicameral only where the Council lane exists)");
   assert.ok(sen.includes("&& !isNowY(y)"), "SEN_YEARS leaves the state now-keys out (a state now-frame's overlay is Assembly-only)");
-  assert.ok(sen.includes("&& !WA_YEARS.has(y)"), "SEN_YEARS leaves the Western Australian frames out (no LC lane is shipped for them)");
+  assert.ok(sen.includes('y !== "sa18" && ') && sen.includes("&& !WA_YEARS.has(y)") && sen.includes("&& !TAS_YEARS.has(y)"), "SEN_YEARS leaves out the councils this page can't draw");
+  assert.ok(sen.includes('|| (dawnOn() && (WA_YEARS.has(y) || TAS_YEARS.has(y) || y === "sa18") && !isNowY(y))'), "and the Dawn page has them");
   assert.ok(sen.includes("&& !NT_YEARS.has(y)"), "SEN_YEARS leaves the Territory frames out (the NT is unicameral — no upper house exists to draw)");
   assert.ok(!fs.existsSync(path.join(ROOT, "map/data/senate-qld17.json")) && !fs.existsSync(path.join(ROOT, "map/data/senate-qld20.json")) && !fs.existsSync(path.join(ROOT, "map/data/senate-qld24.json")), "no Queensland upper-house files exist to fetch");
   assert.ok(!fs.existsSync(path.join(ROOT, "map/data/senate-nswnow.json")), "no senate file for nswnow (the Council's own since-2023 moves are not the overlay's)");
-  for (const wf of ["wa17", "wa21", "wa25"]) assert.ok(!fs.existsSync(path.join(ROOT, `map/data/senate-${wf}.json`)), `no senate file for ${wf} (Assembly-only land)`);
+  for (const [f, n] of Object.entries({ wa17: 36, wa21: 36, wa25: 37, tas14: 15, tas18: 15, tas21: 15, tas24: 15, tas25: 15, sa18: 22 })) {
+    const s = JSON.parse(R(`map/data/senate-${f}.json`));
+    assert.ok(s.lc && s.year === f && s.seatsN === n && new Set(s.senators.map((d) => d.n)).size === n && s.senators.length === n, `senate-${f}.json: the council's ${n} members, each once`);
+    assert.equal(s.senators.filter((d) => d.role === "president").length, 1, `senate-${f}.json: one of them is President`);
+  }
   for (const nf of ["nt16", "nt20", "nt24"]) assert.ok(!fs.existsSync(path.join(ROOT, `map/data/senate-${nf}.json`)), `no senate file for ${nf} (unicameral Territory)`);
 }
 // the NSW "now" frame rides the generalised overlay table (2026-11-04: the
@@ -1010,7 +1018,8 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(base.includes(`"hiinc" && k !== "y12" && k !== "y10less" && k !== "hiqinc"`), "the menu folds hiinc, the schooling reads, and hiqinc out of the people stack (the three menu folds)");
   assert.ok(base.includes('"hiqinc"'), "hiqinc is a DM lane at the demo tuple's appended cell");
   assert.ok(base.includes('const INC_KEY = { med: "medIncWeekly", lo: "loinc", hiq: "hiqinc" };'), "the income view's demo key per measure (the quartile-paired demo key runs edition-comparable where the old top-band share was not)");
-  assert.ok(base.includes('const INC_NAME = { med: "Median household income", lo: "Adults in bottom household-income quarter", hiq: "Adults in top household-income quarter" };'), "the income view's display name per measure (top and bottom household-income quarters, sentence case)");
+  assert.ok(base.includes('const INC_NAME = { med: "Median household income", lo: "Adults in the bottom household-income quarter", hiq: "Adults in the top household-income quarter" };'), "the income view's display name per measure (top and bottom household-income quarters, sentence case)");
+  assert.ok(base.includes('const INC_NAME_HH = { lo: "Households in the bottom income quarter", hiq: "Households in the top income quarter" };') && base.includes('const incHH = (m) => !!(m && m.incomeCuts && m.incomeCuts.basis === "households");'), "the 1991 census's income shares are of households, and are named so");
   assert.ok(base.includes('const INC_SHORT = { med: "Median income", lo: "Lower income", hiq: "Top income quarter" };'), "the income view's short name per measure");
   assert.ok(base.includes('const INC_RANGE = { lo: [10, 45], hiq: [8, 60] };'), "the income view's colour domains (top quarter's shares bracket the measured 8-59% seat spread)");
   assert.ok(base.includes('hiqinc: seq(275, 0.12)'), "the top-quarter view wears the income view's hue");
@@ -1030,7 +1039,7 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(story.includes("the median weekly household income is ${mny(dm.medIncWeekly)}${incEpoch(m)}"), "the seat/place income fact pair leads the dollar shares into the median sentence");
   assert.ok(story.includes("medIncWeekly: raw.medinc ? raw.medinc[j] : null"), "the neighbourhood's median reads the booth lane");
   assert.ok(story.includes('The median household in ${ds(d.n)} earns'), "the seat's median headline");
-  assert.ok(story.includes("INC_TOP[S.incMode]"), "the area ranking phrases follow the picked measure");
+  assert.ok(story.includes("incTop(m, S.incMode)"), "the area ranking phrases follow the picked measure, and whose share it is");
   assert.ok(base.includes('INC_TOP = { med: ["seats where households earn the most"'), "the median ranking phrase");
   assert.ok(list.includes("incMed()") && list.includes("mny(v)"), "the list column prices the median view in dollars");
   assert.ok(base.includes('const incHiQFrag = (m) =>'), "the top-quarter lane reads its edition's own quartile cut out of the frame record, blend spans named as ranges");
@@ -1067,8 +1076,8 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(ui.includes("Share of residents aged 18 or under (the 15–18 share of the 15–19 band)"), "the 0–18 view admits its own band split");
   assert.ok(ui.includes("Share of residents aged 18 to 34 (the 18–19 share of the 15–19 band)") && ui.includes('a85: "Share of residents aged 85 and over"'), "every band-share view names its read");
   assert.ok(ui.includes('m.ageCuts == null && S.ageMode !== "a65"'), "a frame without the band dicts says why every share view but the tuple's 65+ is empty");
-  assert.ok(ui.includes("ageMed() ? Math.round(ausShare)"), "the Australia line formats whole years on the median view");
-  assert.ok(ui.includes('AGE_CUT_VIEWS.has(S.ageMode)'), "the Australia's-line marker reads ageCuts for every band-share view");
+  assert.ok(ui.includes("ageMed() || arrMed() ? Math.round(ausShare)"), "the Australia line formats whole years on the median views");
+  assert.ok(base.includes("for (const k of AGE_CUT_VIEWS) {") && ui.includes("demoAreaShare(aus.demo)"), "every band share is pooled over the seats, in percent, as the other people lanes are (the key once printed a fraction as a percentage)");
   assert.ok(story.includes("The median age in ${ds(d.n)} is"), "the seat's median-age headline");
   assert.ok(story.includes("The median age near here is"), "the place's median-age headline");
   assert.ok(story.includes("AGE_TOP[S.ageMode]"), "the area ranking phrases follow the picked age view");
@@ -1202,7 +1211,7 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   const OCC_CAP = Object.fromEntries(Object.entries(JSON.parse(base.match(/const OCC_RANGE = (\{[^;]*\});/)[1].replace(/(\w+):/g, '"$1":'))).map(([k, v]) => [k, v[1]]));
   assert.ok(base.includes('const OCC_NAME = { socprof: "Sociocultural professionals"'), "the classes lead with sociocultural professionals");
   assert.ok(base.includes('trades: "Tradespeople"') && base.includes('routine: "Routine manual workers"'), "the manual halves of the Oesch split");
-  assert.ok(base.includes('const OCCISMS = {') && base.includes('farmwrk: "do farm, forestry or garden work"'), "the per-class story verbs (farm labourers kept apart from routine manual)");
+  assert.ok(base.includes('const OCCISMS = {') && base.includes('farmwrk: "do farm, forestry, or garden work"'), "the per-class story verbs (farm labourers kept apart from routine manual)");
   assert.ok(base.includes('const OCC_RANGE = { socprof: [0, 26], biztech: [0, 50], farmer: [0, 20], farmwrk: [0, 10], hospmgr: [0, 7], trades: [0, 21], routine: [0, 35] };') && !base.includes("PROVISIONAL PLACEHOLDER"), "the measured range caps replaced the Phase A placeholder (socprof/trades widened to the 2016-census-era maxima in the editions arc)");
   assert.ok(base.includes('const isOcc = () => S.index === LENS_OCC && S.occ != null;'), "the select-view guard");
   assert.ok(base.includes("m.occKeys = res.occKeys || null;") && base.includes("m.occPos"), "loadYear records the occ key order and its positional spots");
@@ -1216,7 +1225,7 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(ui.includes('isOcc() ? `Occupation: ${OCC_NAME[S.occ]}`'), "the head names the picked class with its lens prefix");
   assert.ok(ui.includes('k === "occ"'), "the picker's change handler is wired");
   assert.ok(/if \(!b\.occKeys && S\.index === LENS_OCC\) S\.index = "irsad";/.test(ui) && /if \(!\(b\.occKeys \|\| \[\]\)\.includes\(S\.occ\)\) S\.occ =/.test(ui), "year swaps clamp the lens and the picked class");
-  assert.ok(story.includes("const OCC_TOP = {") && story.includes('farmer: ["seats where the most workers are farmers or farm managers"'), "area stories phrase the classes against their worker base");
+  assert.ok(story.includes("const OCC_TOP = {") && story.includes('farmer: ["seats with the most farmers and farm managers"'), "area stories phrase the classes against their worker base");
   // the store landings: the 2021-census frames first, then the editions
   // arc (2026-11-19, second land the same day) — the 2016 and 2011
   // censuses wire nsw15/nsw19, vic14/vic18, qld17, wa17, nt16, and the
@@ -1605,7 +1614,8 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.equal(c22.length, 11, "senate-sa22: 11 elected at sa22");
   assert.equal(c18.length, 11, "senate-sa22: 11 carried over from 2018");
   assert.ok(c22.every((s) => s.elected === 2022), "senate-sa22: the 2022 cohort is elected 2022");
-  assert.ok(c18.every((s) => s.elected === 2018), "senate-sa22: the cross-bench cohort is elected 2018");
+  assert.ok(c18.every((s) => (s.casual ? s.casual.elected : s.elected) === 2018), "senate-sa22: the other eleven seats were filled at the 2018 election");
+  assert.deepEqual(c18.filter((s) => s.casual).map((s) => [s.n, s.casual.for]), [["Heidi Girolamo", "David Ridgway"]], "senate-sa22: one of them by another member since");
   const game = sen.senators.find((s) => /Game/i.test(s.n));
   assert.equal(game.ab, "ONP", "senate-sa22: Sarah Game sits One Nation as elected (the Family First relabel is an sa26-frame view)");
   assert.equal(sen.formal, 1088840, "senate-sa22: 2022 LC formal vote");
@@ -1710,7 +1720,7 @@ for (const y of ["sa22", "sa26"]) {
 {
   assert.ok(js.includes('{ id: "senate", label: "Senate" },') && js.includes('{ id: "cls", label: "Seat type" },'), "the Senate and Seat-type lenses still exist for the federal years");
   assert.ok(js.includes('const FED_LENS = new Set(["senate", "senpref", "cls"]);') && js.includes('const SEN_PREF_STATE_FRAMES = new Set(["nsw15", "nsw19", "nsw23"]);') && js.includes("const yearLenses = (y) => STATE_YEARS.has(y) ? LENSES.filter((l) => !FED_LENS.has(l.id) || (l.id === \"senpref\" && SEN_PREF_STATE_FRAMES.has(y))) : LENSES;"), "yearLenses filters the federal-only lenses (Senate vote, seat type) for the state frames — New South Wales' frames keep the Senate-ballot reading beside their LC preference files");
-  assert.ok(js.includes("const list = sen ? SEN_LENSES : yearLenses(S.year)"), "renderLenses draws the year's own lenses");
+  assert.ok(js.includes(": sen ? SEN_LENSES : yearLenses(S.year);"), "renderLenses draws the year's own lenses");
   assert.ok(js.includes("const L = yearLenses(S.year), k = (L.findIndex("), "walkLens walks the year's own lenses");
   assert.ok(js.includes('const l = p.get("l"); if (l && (yearLenses(S.year).some((x) => x.id === l) || (l === "senpref" && (!STATE_YEARS.has(S.year) || SEN_PREF_STATE_FRAMES.has(S.year))))) S.lens = l;'), "readURL opens the Senate-ballot reading for federal links and New South Wales' LC ones, not for a state without per-ballot LC data");
   assert.ok(js.includes('clsLensShelved ||= S.lens === "cls"') && js.includes('clsLensShelved && S.lens === "winner") { S.lens = "cls"; clsLensShelved = false; }'), "the cls lens shelves through a state frame and returns itself (and its chips) on a federal one; every other federal-only lens drops to winner and returns when named");
@@ -2271,7 +2281,7 @@ for (const y of ["sa22", "sa26"]) {
     // six table chairs as neutral staff; both party and term sorting must retain the areas.
     const { saGeom } = new Function("CHK", "clamp", `${src}; return { saGeom };`)(6, (x, lo, hi) => Math.max(lo, Math.min(hi, x)));
     const geom = saGeom("nswLC"), chamber = part("app-3-chamber.js"), senate = part("app-3b-senate.js");
-    const blocSource = chamber.slice(chamber.indexOf("function chamberBlocs("), chamber.indexOf("// the lens's ordering key"));
+    const blocSource = chamber.slice(chamber.indexOf("const OPP = {"), chamber.indexOf("// the lens's ordering key"));
     const orderSource = chamber.slice(chamber.indexOf("function chamberOrder("), chamber.indexOf("/* the majority line:"));
     const keySource = senate.slice(senate.indexOf("const SEN_PARTY_ORDER"), senate.indexOf("const senLensOf"));
     const S = { senLens: "party" };
@@ -2309,7 +2319,7 @@ for (const y of ["sa22", "sa26"]) {
   assert.ok(js.includes('const saFloorOf = (m) => (NSW_YEARS.has(m.year) ? "nswLC" : m.house === "senate" ? "lc" : "ha");'), "saFloorOf routes the SA frames and NSW's Councils (never its Assembly) — the whole NSW family since 2026-11");
   assert.ok(js.includes('m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom()'), "chamberGeom routes every NSW Assembly (nsw15/nsw19/nsw23) to its Macquarie Street floor");
   assert.ok(js.includes('const VIC_YEARS = new Set(["vic14", "vic18", "vic22", "vic26"]);'), "the served frame registry includes Victoria 2026, so it is actually offered in the election menu");
-  assert.ok(js.includes('const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) :'), "chamberGeom routes every Victorian frame's two chambers: the Legislative Council on the federal-style floor and its own Council floor");
+  assert.ok(js.includes('const chamberGeom = (m) => (dawnOn() ? dmRoomOf(m).geom : m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) :'), "chamberGeom routes every Victorian frame's two chambers: the Legislative Council on the federal-style floor and its own Council floor");
   assert.ok(js.includes('nsw23: "Greg Piper"'), "nsw23's Speaker (Greg Piper, first sat 2 May 2023) in the chair");
   assert.ok(js.includes('nsw23: "Lake Macquarie"'), "nsw23's Speaker division is Lake Macquarie");
 }
@@ -2560,7 +2570,7 @@ for (const y of ["sa22", "sa26"]) {
   assert.ok(!sen.includes("!VIC_YEARS.has(y)"), "vic22 is in the upper-house lane (its Legislative Council is built out)");
   assert.ok(sen.includes("&& !QLD_YEARS.has(y)"), "the qld frames are out of the upper-house lane: Queensland's parliament is unicameral (its Legislative Council was abolished in 1922), so the house switch never offers one there");
   assert.ok(base.includes('const SEATED_LC = new Set(["sa26", "vic22"]);'), "SEATED_LC names the councils with seating plans (South Australia's and Victoria's)");
-  assert.ok(sen.includes('const CM = () => (S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());'), "the chamber model never waits on the federal floor for a Victorian frame's baked-in floor");
+  assert.ok(sen.includes('const CM = () => (dawnOn() && S.view === "chamber" ? dmSitting() : S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());'), "the chamber model never waits on the federal floor for a Victorian frame's baked-in floor");
   assert.ok(sen.includes('if (!SEN_YEARS.includes(S.year)) return "";'), "the house switch hides on an upper-house-less frame");
   assert.ok(js.includes('vic22: "Maree Edwards"'), "vic22's Speaker (Maree Edwards, MLA for Bendigo West) in the chair");
   assert.ok(js.includes('vic22: "Bendigo West"'), "vic22's Speaker division is Bendigo West");

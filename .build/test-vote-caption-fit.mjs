@@ -101,7 +101,9 @@ const routes = [
   ["/polls-vs-results/", "#elections-src", "#elections-src"],
   ["/vote-switching/", "#sw-note,#flows > .src:not(.caption-short),#on-src,#kept-src,#gone-src", "#sw-note"],
   ["/preference-flows/", "#over-src,#counts-src,#record-src,#drift-src", "#over-src"],
-  ["/electoral-map/", "#dm-notes > .lg-note:not(.caption-short),#dm-notes > .lg-dn:not(.caption-short)", "#em-close button"],
+  // (the map has a foot note only where a view needs one: a surface's is three sentences, marital status's one)
+  ["/electoral-map/#y=2025&draw=surface&l=tpp", "#dm-notes > .lg-note:not(.caption-short),#dm-notes > .lg-dn:not(.caption-short)", "#dm-notes > .lg-note"],
+  ["/electoral-map/#y=2025&l=seifa&i=mar", "#dm-notes > .lg-note:not(.caption-short),#dm-notes > .lg-dn:not(.caption-short)", "#dm-notes > .lg-note"],
   ["/public-opinion/", ".pubop-tracker > .src:not(.caption-short),.pubop-tchart > .pubop-note:not(.caption-short),.pubop-lr > .pubop-note:not(.caption-short)", ".pubop-chart"],
   ["/economy/", ".ecp > .src:not(.caption-short)", "#consumers-src"],
 ];
@@ -136,11 +138,10 @@ try {
   for (const width of [320, 1280]) {
     for (const [route, selectors, wait] of routes) {
       const { page, errors } = await openRoute(route, width, wait);
-      if (route === "/electoral-map/") {
-        await page.$eval("#em-close button", el => el.click());
-        await page.waitForSelector("#dm-notes .lg-shapes", { timeout: 20000 });
-        await page.$eval("button[data-base=flow]", el => el.click());
-        await page.waitForSelector("#dm-notes .lg-note", { timeout: 20000 });
+      if (route.startsWith("/electoral-map/")) {
+        // the figures under the map are drawn when they're scrolled to
+        await page.$eval("#dm-notes", el => el.scrollIntoView({ block: "center" }));
+        await page.waitForFunction(() => [...document.querySelectorAll("#dm-notes > *")].some(el => el.innerText.trim()), { timeout: 20000, polling: 100 });
         await settle(page);
       }
       const els = await page.$$eval(selectors, nodes => nodes.filter(el => !el.classList.contains("caption-short")).map(el => el.id));

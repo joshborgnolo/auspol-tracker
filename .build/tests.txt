@@ -230,6 +230,7 @@ test-external-seat-model-76.mjs
 
 [map]  # the electoral map
 test-map-urban.mjs
+test-map-census-sources.mjs
 test-map-page.mjs
 test-vic26-frame.mjs
 test-map-ocean.mjs
@@ -241,6 +242,7 @@ test-map-chart.mjs
 test-map-areas.mjs
 test-chamber-house.mjs
 test-chamber-rooms.mjs
+test-map-rooms.mjs
 test-map-marital.mjs
 test-map-phone-menus.mjs
 test-map-geo.mjs
@@ -252,6 +254,9 @@ test-map-senate.mjs
 test-map-islands.mjs
 test-map-occ.mjs
 test-map-surface-browser.mjs
+test-map-dawn-browser.mjs
+test-map-rooms-browser.mjs
+test-map-phone-browser.mjs
 
 [next]  # next expected polls and the updaters' timing
 test-tune-schedules.mjs

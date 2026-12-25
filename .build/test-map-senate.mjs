@@ -65,13 +65,20 @@ for (const c of floor.seats.filter((c) => c.row > 0 && c.fa % Math.PI === 0)) as
 assert.ok(floor.furniture.blackRod.length === 1 && floor.furniture.blackRod[0].box, "Black Rod's bench");
 assert.ok(!floor.furniture.outlines, "the plan's line work left out, as the House's drawing leaves out its desks");
 
+// ---- Victoria's council: five members to each of eight regions, each member's own on file
+for (const y of ["vic14", "vic18", "vic22", "vic26"]) {
+  const per = {}; for (const s of JSON.parse(R(`map/data/senate-${y}.json`)).senators) per[s.rg] = (per[s.rg] || 0) + 1;
+  const east = y === "vic14" || y === "vic18" ? "Eastern Metropolitan" : "North-Eastern Metropolitan"; // (renamed at the redistribution of 2021)
+  assert.deepEqual(per, Object.fromEntries(["Eastern Victoria", "Northern Victoria", "Western Victoria", east, "Northern Metropolitan", "South-Eastern Metropolitan", "Southern Metropolitan", "Western Metropolitan"].map((r) => [r, 5])), `${y}: five members from each of eight regions`);
+}
+
 // ---- the app
 const js = R("map/map.js");
 const part = R(".build/map/app/app-3b-senate.js");
 assert.ok(js.includes(part.trim()), "map.js carries app-3b-senate.js as is (run node .build/map/assemble.mjs)");
 assert.ok(part.includes("const at = x.casual.as || d.hold.ab"), "a casual senator's defection does not rewrite the party whose vacancy she filled");
-assert.ok(js.includes('const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());'), "one renderer, the chamber's geometry chosen by the model (every Victorian frame's Legislative Council on its own floor, its Assembly on the House-style floor, every NSW Assembly on its Macquarie Street floor, Queensland's frames on their own Brisbane floor, the other state frames on their own floors)");
-assert.ok(js.includes("loadSenate(y) : null"), "an election on the timeline loads its Senate in the Senate's chamber");
+assert.ok(js.includes('const chamberGeom = (m) => (dawnOn() ? dmRoomOf(m).geom : m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());'), "the Dawn page's chambers are rooms of their own (test-map-rooms-browser.mjs); on /map/, one renderer, the chamber's geometry chosen by the model (every Victorian frame's Legislative Council on its own floor, its Assembly on the House-style floor, every NSW Assembly on its Macquarie Street floor, Queensland's frames on their own Brisbane floor, the other state frames on their own floors)");
+assert.ok(js.includes('S.house === "senate" ? [loadSenate(y)] : []'), "an election on the timeline loads its Senate in the Senate's chamber");
 assert.ok(js.includes('if (p.get("c") === "senate") {'), "a Senate URL may name any election");
 assert.ok(js.includes('loadSenate("now"),'), "today's senators load with the key's measures, so the switch moves nothing");
 

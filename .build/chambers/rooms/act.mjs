@@ -1,5 +1,6 @@
 // The Australian Capital Territory's one chamber, every desk, chair, step and wall at its position in the Assembly's own
 // floor plan, at 0.8 of the size it was read. Colours are the plan's and those of the photographs on its site.
+// Each inner curve has two chairs, as in the Assembly's seating plans of 2025 and 2026; the floor plan has one.
 import { room, arc, straight, about, box, path, rect, circle, line, pt, glass, chair, mace } from '../roomkit.mjs';
 const R = room(), K = .8, X = (x) => (x - 656.5) * K, Y = (y) => (y - 460) * K, E = (a, b) => [Y(a), Y(b)];
 export default Object.assign(R, {
@@ -22,7 +23,7 @@ for (const s of [-1, 1]) {
   const S = straight(s), A = about(arc(s), s * 32.4, Y(527)), iy = [260, 308, 355, 403, 451].map(Y);
   top2(S, 62, 92.4, ...E(229, 475)); mics(S, 70, iy); R.chairs(S, 103, iy, { ...o, row: 1 });
   for (const [a, b, ...c] of [[229, 330, 256, 300], [374, 475, 402, 447]]) { top2(S, 124.4, 155, ...E(a, b)); mics(S, 132, c.map(Y)); R.chairs(S, 166, c.map(Y), { ...o, row: 2 }); }
-  top2(A, 29.6, 60, 0, 90); mics(A, 38, [46]); R.chairs(A, 71, [46], { ...o, row: 1 });
+  top2(A, 29.6, 60, 0, 90); mics(A, 38, [22, 68]); R.chairs(A, 71, [22, 68], { ...o, row: 1 });
   R.put('desks', path('shade', box(A, 92, 124, 0, 90)), path('timber', box(A, 92, 122, 0, 90)), path('inlay', box(A, 98, 116, 2.4, 87.6))); mics(A, 100, [22.5, 46, 70]); R.chairs(A, 133, [22.5, 46, 70], { ...o, row: 2 });
   R.seat('attendant', 'swivel', s * 209, Y(631), s * 72 + 0, 20, 20);
   // gallery: red seats in five rows on steps

@@ -87,7 +87,7 @@ def main():
                 fail(f"{region}: {member} is not returned by the VEC distribution")
             ab = party(party_label)
             body = ab if member.strip() else party_label.strip()
-            senators.append({"n": member.strip(), "st": "VIC", "ab": ab,
+            senators.append({"n": member.strip(), "st": "VIC", "rg": region, "ab": ab,
                              "pn": party_label.strip() or "Independent",
                              "elected": 2026, "term": 2030})
         dop = __import__("xlrd").open_workbook(os.path.join(XLC, slug + "-dop.xls"))

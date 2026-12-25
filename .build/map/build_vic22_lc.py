@@ -322,7 +322,7 @@ def build():
             elected_ab = AB_2022[cand_party[k]] if k in cand_party else None
             if not elected_ab:
                 fail(f"{slug}: {e} has no 2022 group")
-            sen = {"n": rec["m"], "st": "VIC", "ab": ab, "pn": PN[ab], "term": TERM}
+            sen = {"n": rec["m"], "st": "VIC", "rg": REGION_NAME[slug], "ab": ab, "pn": PN[ab], "term": TERM}
             if f:
                 seen_fills.add(f[0])
                 sen["casual"] = {"for": title(e), "date": f[2], "elected": 2022}

@@ -115,9 +115,9 @@ assert.ok(page.includes("Chart sets the map aside") && page.includes("permutatio
 {
   const consts = ["DM_VERB", "RELISMS", "TENESMS", "ANCISMS", "OCCISMS", "INDISMS", "MARISMS", "COB_VERB", "AGE_VERB", "DM_POP", "DM_PRED"].map((k) => { const m = base.match(new RegExp(`^const ${k} = .*$`, "m")); assert.ok(m, k); return m[0]; }).join("\n");
   const fn = cut(base, "function censusWho(", "\n// ") ;
-  const ctx = { S: { index: "lang", eduMode: "uni", famMode: "u15", immMode: "lang", ten: "mort", rel: "cath", anc: "irish", occ: "farmer", mar: "div", cob: null, ageMode: "a65", incMode: "lo", ind: "ag" }, LENS_TEN: "ten", LENS_INC: "inc", LENS_EDU: "edu", LENS_FAM: "fam", LENS_IMM: "imm", LENS_AGE: "age", LENS_REL: "rel", LENS_ANC: "anc", LENS_OCC: "occ", LENS_MAR: "mar", LENS_IND: "ind", INC_VERB: { lo: () => "live in households earning under $X" }, incLoFrag: () => "under $X", incHiQFrag: () => "over $Y", incEpoch: () => "" };
+  const ctx = { S: { index: "lang", eduMode: "uni", famMode: "u15", immMode: "lang", ten: "mort", rel: "cath", anc: "irish", occ: "farmer", mar: "div", cob: null, ageMode: "a65", incMode: "lo", ind: "ag" }, LENS_TEN: "ten", LENS_INC: "inc", LENS_EDU: "edu", LENS_FAM: "fam", LENS_IMM: "imm", LENS_AGE: "age", LENS_REL: "rel", LENS_ANC: "anc", LENS_OCC: "occ", LENS_MAR: "mar", LENS_IND: "ind", INC_VERB: { lo: () => "live in households earning under $X" }, incLoFrag: () => "under $X", incHiQFrag: () => "over $Y", incEpoch: () => "", incHH: (m) => !!(m && m.incomeCuts && m.incomeCuts.basis === "households") };
   const dmV = cut(base, "const dmVerb = ", "\n");
-  const who = vm.runInNewContext(`${consts}\n${dmV}\n${fn.replace(/\n$/, "")}\n(k) => censusWho(null, k).phrase`, ctx);
+  const who = vm.runInNewContext(`${consts}\n${dmV}\n${fn.replace(/\n$/, "")}\n(k, m = null) => censusWho(m, k).phrase`, ctx);
   const set = (o) => Object.assign(ctx.S, o);
   set({ index: "onepar" }); assert.equal(who("onepar"), "families that are one-parent families");
   set({ index: "lang" }); assert.equal(who("lang"), "residents who speak a language other than English at home");
@@ -125,7 +125,7 @@ assert.ok(page.includes("Chart sets the map aside") && page.includes("permutatio
   set({ index: "pt" }); assert.equal(who("pt"), "employed people who travelled to work by public transport");
   set({ index: "bigfam" }); assert.equal(who("bigfam"), "women aged 15+ who have had more than two children");
   set({ index: "edu", eduMode: "uni" }); assert.equal(who("edu"), "people aged 15+ who hold a university qualification");
-  set({ index: "edu", eduMode: "y12" }); assert.equal(who("edu"), "people aged 15+ who finished Year 12 as their highest level of schooling");
+  set({ index: "edu", eduMode: "y12" }); assert.equal(who("edu"), "people aged 15+ who finished Year 12");
   set({ index: "edu", eduMode: "y10less" }); assert.equal(who("edu"), "people aged 15+ who finished school at Year 10 or earlier");
   set({ index: "fam", famMode: "u15" }); assert.equal(who("fam"), "residents who are children under 15");
   set({ index: "fam", famMode: "onepar" }); assert.equal(who("fam"), "families that are one-parent families");
@@ -138,6 +138,7 @@ assert.ok(page.includes("Chart sets the map aside") && page.includes("permutatio
   set({ index: "age", ageMode: "a1834" }); assert.equal(who("age"), "residents who are aged 18 to 34");
   set({ index: "age", ageMode: "a85" }); assert.equal(who("age"), "residents who are aged 85 or over");
   set({ index: "inc", incMode: "lo" }); assert.equal(who("inc"), "adults who live in households earning under $X");
+  assert.equal(who("inc", { incomeCuts: { basis: "households" } }), "households that earn under $X", "the 1991 census counts households, not the adults in them");
   // and the story and the key use it, never "residents" over a share of families
   assert.ok(!story.includes(`isInc() ? "of the adults" : "of residents"`) && story.includes("censusWho(m, k).pop"), "the story names the base");
   assert.ok(ui.includes("Share of ${censusWho(m).phrase}") && ui.includes("Share of dwellings that"), "the key names the base");
@@ -145,8 +146,8 @@ assert.ok(page.includes("Chart sets the map aside") && page.includes("permutatio
 
 /* ----- the wiring ----- */
 assert.ok(/const DRAWS = \[.*\["chart", "Chart"\]\]/.test(draw), "Chart is a drawing");
-assert.ok(draw.includes(`S.draw === "chart" ? "seats"`), "the map beneath a chart keeps its seats");
-assert.ok(draw.includes(`why: k === "chart" && !chartFits(m) ? "Chart plots a figure`), "the button (and the phone's Draw menu) says why a lens has no chart");
+assert.ok(/const drawOf = \(m\) => \([^?]*S\.draw === "chart" \|\|[^?]*\? "seats"/.test(draw), "the map beneath a chart keeps its seats");
+assert.ok(draw.includes(`k === "chart" && !chartFits(m) ? "Chart plots a figure`), "the button (and the phone's Draw menu) says why a lens has no chart");
 assert.ok(ui.includes(`!(S.draw === "chart" && chartFits(my)) ? [false, true] : [false]`), "a chart's key holds only the seats' face");
 assert.ok(/chartSync\(m\);[^\n]*\n\s*\/\/ the key shows/.test(ui), "the chart's class is set before the key is measured");
 assert.ok(/function frame\(ts\) \{\n\s*raf = 0;\n\s*unstill\(\);\n\s*chartTick\(\);/.test(ui), "every frame ticks the chart (the still-page tick armed first)");

@@ -23,7 +23,7 @@ const senOn = () => S.view === "chamber" && S.house === "senate" && !!SENM;
 const syncSenate = () => { SENM = SENY[S.year] || null; };
 // the model the chamber view draws: the House's year, or the Senate — the Victorian council's
 // floor is baked into the app's code like the House's, so it never waits on the federal floor file
-const CM = () => (S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());
+const CM = () => (dawnOn() && S.view === "chamber" ? dmSitting() : S.view === "chamber" && S.house === "senate" ? (SENM && (senFloor || VIC_YEARS.has(SENM.year)) ? SENM : null) : M());
 const SEN_SEATS = 76;
 // every year whose upper house is in this lane: the federal elections, and the states' — a state
 // election chooses no federal Senate, but the states' own upper houses (their Legislative
@@ -35,24 +35,32 @@ const SEN_SEATS = 76;
 // qld frames take no upper-house lane — their one chamber is the Legislative Assembly. A state's
 // "as it stands" frame (nswnow) takes none either — its Assembly alone is overlaid; the Council's
 // own since-the-election changes are a ledger of their own the overlay never pretends to.
-// Western Australia's Council sits out against the same predicate in this land: the 2025
-// election was the first on a single statewide 37-member electorate, and before that shape is
-// modelled the wa frames carry the Assembly only (2017/2021's six six-member regions model
-// cleanly, but splitting the frames by Council system helps nobody).
-const SEN_YEARS = YEARS.filter((y) => typeof y === "number" || y === "now" || (STATE_YEARS.has(y) && !QLD_YEARS.has(y) && !WA_YEARS.has(y) && !NT_YEARS.has(y) && !TAS_YEARS.has(y) && !ACT_YEARS.has(y) && !isNowY(y)));
+// Western Australia's and Tasmania's Councils, and South Australia's of 2018, are on the Dawn page only
+// (.build/map/build_dawn_lc.mjs), which has the shapes for them: six members from each of WA's six regions until 2025
+// and 37 from the whole state since; and Tasmania's 15 divisions with a member each, two or three of which vote every May.
+const SEN_YEARS = YEARS.filter((y) => typeof y === "number" || y === "now" || (STATE_YEARS.has(y) && y !== "sa18" && !QLD_YEARS.has(y) && !WA_YEARS.has(y) && !NT_YEARS.has(y) && !TAS_YEARS.has(y) && !ACT_YEARS.has(y) && !isNowY(y)) || (dawnOn() && (WA_YEARS.has(y) || TAS_YEARS.has(y) || y === "sa18") && !isNowY(y)));
 const senYearFor = (y) => (SEN_YEARS.includes(y) ? y : [...SEN_YEARS].filter((v) => typeof v === "number" && YEARS.indexOf(v) < YEARS.indexOf(y)).pop());
+// (Victoria's 2026 roster is filed surname first, "HEATH, Renee": every other council's reads "Renee Heath")
+const senName = (n) => { const q = /^([A-Z][A-Z'’ -]+), (.+)$/.exec(n); return q ? `${q[2]} ${q[1].toLowerCase().replace(/(^|[\s'’-])([a-z])/g, (x, a, c) => a + c.toUpperCase()).replace(/\bMc([a-z])/g, (x, c) => "Mc" + c.toUpperCase())}` : n; };
+// who presided when each Council first sat after its election, for those with no plan on file to say
+// (Harwin, 3 May 2011; Ajaka, 21 February 2017; Franklin, 9 May 2023; Atkinson, 21 December 2010;
+// Leane, 19 December 2018; Heath, 21 December 2026; Stephens, 3 May 2022)
+const LC_PRESIDENT = { nsw15: "Don Harwin", nsw19: "John Ajaka", nsw23: "Ben Franklin", vic14: "Bruce Atkinson", vic18: "Shaun Leane", vic26: "Renee Heath", sa22: "Terry Stephens" };
 function senateModel(raw, year) {
-  const divs = raw.senators.map((x, i) => ({ i, n: x.n, st: x.st, sen: x, hold: { n: x.n, ab: x.ab, pn: partyName(x.ab, x.pn), fam: FAM(x.ab) } }));
+  const divs = raw.senators.map((x, i) => ({ i, n: senName(x.n), st: x.st, sen: x, hold: { n: senName(x.n), ab: x.ab, pn: partyName(x.ab, x.pn), fam: FAM(x.ab) } }));
   // the term the election's own senators serve to: those not serving it are up at the next election
   const later = raw.later || Math.max(...raw.senators.map((x) => (typeof x.term === "number" ? x.term : 0)));
-  const k = SEN_YEARS.indexOf(year);
+  // (the next election of the same parliament: the list runs the states' councils in among the federal years)
+  const next = SEN_YEARS.filter((y) => jurOf(y) === jurOf(year)), after = next[next.indexOf(year) + 1];
   // the 2016 double dissolution (9 May 2016) put every seat to the voters: a Senate whose next election it was
   // had all 76 up, those due to sit to 2017 or 2020 among them
-  const nextDD = SEN_YEARS[k + 1] === 2016;
+  const nextDD = after === 2016;
   // a council whose terms all run out together (Victoria's) puts every seat to the voters next,
   // term being the file's own later rather than a sitting-past half
   const uniform = raw.senators.every((x) => x.term === later);
-  for (const d of divs) { d.due = d.sen.term !== later; d.up = uniform || nextDD || d.due; }
+  // Tasmania's divisions vote in turn, two or three a year: the next year any of them did
+  const yearly = raw.yearly ? Math.min(...raw.senators.map((x) => x.term)) : null;
+  for (const d of divs) { d.due = d.sen.term !== later; d.up = yearly ? d.sen.term === yearly : uniform || nextDD || d.due; }
   // an unlisted role is no role: null (a state council file may carry none),
   // never findIndex's -1, which the chamber geometry reads as a member index
   const role = (r) => { const i = divs.findIndex((d) => d.sen.role === r); return i < 0 ? null : i; };
@@ -60,9 +68,9 @@ function senateModel(raw, year) {
     house: "senate", year, asOf: raw.asOf, floor: raw.floor, lc: !!raw.lc, src: raw.source || null, divs, byName: new Map(divs.map((d) => [d.n, d.i])), seatsN: raw.seatsN || SEN_SEATS,
     // a state upper house's statewide first-preference tally (the federal files have none)
     votes: raw.votes || null, pvotes: raw.pvotes || null, formal: raw.formal || 0, pformal: raw.pformal || 0, prev: raw.prev || (raw.lc ? 2022 : null),
-    speaker: role("president"), leaders: [role("leader"), role("oppLeader")].filter((i) => i != null), gov: GOV[year], later, dd: !!raw.dd, nextDD, uniform, nextPending: !!raw.nextPending, vacant: raw.vacant || [],
+    speaker: role("president") ?? (LC_PRESIDENT[year] ? divs.findIndex((d) => d.n === LC_PRESIDENT[year]) : null), leaders: [role("leader"), role("oppLeader")].filter((i) => i != null), gov: GOV[year], later, dd: !!raw.dd, nextDD, uniform, yearly, nextPending: !!raw.nextPending, vacant: raw.vacant || [],
     // the election after this one, by name ("the 2007 election"), where there has been one
-    nextYear: year !== "now" && SEN_YEARS[k + 1] !== "now" ? SEN_YEARS[k + 1] : null,
+    nextYear: after != null && after !== "now" ? after : null,
     // (a council's plan is filed apart, with its own date: seats-<year>-lc.json)
     seating: raw.seating ? { plan: raw.seating.plan, note: raw.seating.note || null, at: raw.seating.at }
       : raw.senators[0] && raw.senators[0].seat ? { plan: longDate(raw.asOf), at: Object.fromEntries(divs.map((d) => [d.n, d.sen.seat])) } : null,
@@ -247,7 +255,7 @@ const SEN_FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"];
 function senCross(m) {
   const by = new Map();
   for (const d of m.divs) {
-    const f = holdFam(d.hold); if (f === "alp" || f === "lnp") continue;
+    const f = holdFam(d.hold); if (f === m.gov || f === oppOf(m)) continue;
     const k = f === "ind" ? "IND" : d.hold.ab;
     if (!by.has(k)) by.set(k, { k, fam: f, n: 0, names: [], pn: d.hold.pn });
     const g = by.get(k); g.n++; g.names.push(d.n);
@@ -255,8 +263,8 @@ function senCross(m) {
   return [...by.values()].sort((a, b) => b.n - a.n || a.k.localeCompare(b.k));
 }
 // (a party by its name of the day: 2016's Nick Xenophon Team, 2019's Centre Alliance)
-const crossName = (g) => (g.k === "IND" ? (g.n === 1 ? "an independent" : "independents") : g.k === "GRN" ? "the Greens" : g.k === "JLN" ? "the Jacqui Lambie Network" : theParty(g.k, g.pn));
-const crossPoss = (g) => (g.k === "IND" ? `the ${words(g.n)} independents’` : g.k === "GRN" ? "the Greens’" : g.k === "JLN" ? "the Lambie Network’s" : `${theParty(g.k, g.pn)}’s`);
+const crossName = (g) => (g.fam === "alp" ? "Labor" : g.k === "IND" ? (g.n === 1 ? "an independent" : "independents") : g.k === "GRN" ? "the Greens" : g.k === "JLN" ? "the Jacqui Lambie Network" : theParty(g.k, g.pn));
+const crossPoss = (g) => (g.fam === "alp" ? "Labor’s" : g.k === "IND" ? `the ${words(g.n)} independents’` : g.k === "GRN" ? "the Greens’" : g.k === "JLN" ? "the Lambie Network’s" : /s$/.test(theParty(g.k, g.pn)) ? `${theParty(g.k, g.pn)}’` : `${theParty(g.k, g.pn)}’s`);
 
 /* ----- the copy's tense and terms: today's Senate in the present; an election's in the past, but for
    what was still to come (its next election, a term not yet run) ----- */
@@ -264,7 +272,7 @@ const senNow = (m) => m.year === "now";
 const tv = (m, now, past) => (senNow(m) ? now : past);
 // the election a Senate's up-next half faced: "the 2007 election"; a council's is its own state
 // election — the far half's end less four, or the end itself when every member goes up together
-const nextEl = (m) => (m.lc ? `the ${m.uniform ? m.later : m.later - 4} state election` : m.nextYear ? `the ${m.nextYear} election` : "the next election");
+const nextEl = (m) => (m.yearly ? `the May ${m.yearly} vote` : m.lc ? `the ${m.uniform ? m.later : m.later - 4} state election` : m.nextYear ? `the ${m.nextYear} election` : "the next election");
 const nv = (m, still, done) => (m.nextYear ? done : still); // a verb about the next election: still to come, or past
 const termWords = (m, d) => (d.sen.term === "next" ? nextEl(m) : m.lc ? `the ${d.sen.term} election` : `30 June ${d.sen.term}`);
 const TERRITORIES = new Set(["ACT", "NT"]);
@@ -297,20 +305,20 @@ function houseSwitchHTML() {
   return `<div class="lg-house" role="group" aria-label="Which chamber"><button type="button" data-house="reps" data-t="${lo}" aria-pressed="${S.house !== "senate"}">${lo}</button><button type="button" data-house="senate" data-t="${up}" aria-pressed="${S.house === "senate"}">${up}</button></div>`;
 }
 function senateLegendHTML(m) {
-  const cats = (cnt, list) => `<div class="lg-cats">${list.filter((f) => cnt[f]).map((f) => `<span><i style="${swc(f)}"></i>${famTag(f)} <b>${cnt[f]}</b></span>`).join("")}`;
+  const cats = (cnt, list) => `<div class="lg-cats">${list.filter((f) => cnt[f]).map((f) => `<span><i style="${swc(f)}"></i>${dawnOn() ? dmFam(f) : famTag(f)} <b>${cnt[f]}</b></span>`).join("")}`;
   let h = houseSwitchHTML() + basisHTML();
   if (S.senLens === "term") {
     const up = senCounts(m, upNext), stay = m.divs.filter((d) => !upNext(d)).length;
     h += `<div class="lg-t">${nv(m, "Who faces", "Who faced")} the voters at ${nextEl(m)}</div>`;
     h += `${cats(up, SEN_FAMS)}${stay ? `<span><i style="background:${css(SEN_STAY(TH))}"></i>Term to ${m.lc ? `the ${m.later} election` : m.later} <b>${stay}</b></span>` : ""}</div>`;
     h += `<div class="lg-note">${m.lc ? (NSW_YEARS.has(m.year) ? "Twenty-one of the council’s forty-two members are elected as one statewide electorate at each state election; the rest sit until the next one." : VIC_YEARS.has(m.year) ? "All forty of the council’s members are elected together — five in each of Victoria’s eight regions — so every member faces the voters at each state election." : "Eleven of the council’s 22 members are elected as one statewide electorate at each state election; the rest sit until the next one.") : m.nextDD ? "The double dissolution of 9 May 2016 put all 76 seats to the voters." : m.dd ? "The double dissolution elected all 76: each state’s last six elected, and the territories’ four, faced the voters again in 2019." : "Each state elects half its 12 senators at a time; the territories’ four are elected every time."}</div>`;
-  } else {
+  } else if (!dawnOn()) { // (the Dawn page's card has the parties, under this)
     h += `<div class="lg-t">${senNow(m) ? "Who sits in the Senate today" : m.lc ? `The Legislative Council after ${yearLabel(m.year)}` : `The Senate after the ${m.year} election`}</div>`;
     h += `${cats(senCounts(m), SEN_FAMS)}</div>`;
   }
   const md = seatMode(m);
-  if (m.seating) h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the Parliament’s ${m.lc ? (m.year === "vic22" ? "council seating plan" : "chamber map") : "Senate seating plan"} of ${m.seating.plan}.` : `By ${S.senLens === "term" ? "who is up next, then party" : "party"}, each side from the President’s end.`}</span></div>`;
-  else h += `<div class="lg-note">Sorted by ${S.senLens === "term" ? "who was up next, then party" : "party"}, each side from the President’s end; no seating plan is filed for ${m.lc ? "this council" : "this Senate"}.</div>`;
+  if (m.seating) h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the ${dawnOn() ? dmPlanOf(m) : `Parliament’s ${m.lc ? (m.year === "vic22" ? "council seating plan" : "chamber map") : "Senate seating plan"} of ${m.seating.plan}`}.` : `By ${S.senLens === "term" ? "who is up next, then party" : "party"}, each side from the President’s end.`}</span></div>`;
+  else h += `<div class="lg-note">Sorted by ${S.senLens === "term" ? "who was up next, then party" : "party"}, each side from the President’s end${dawnOn() ? "" : `; no seating plan is filed for ${m.lc ? "this council" : "this Senate"}`}.</div>`;
   return h;
 }
 
@@ -328,20 +336,23 @@ function senHead(title, meta, hed, dek) {
    groups could supply them alone, and what it would take without them */
 function senBalance(m) {
   const N = m.seatsN, maj = Math.floor(N / 2) + 1, cnt = senCounts(m);
-  const gov = m.gov, opp = gov === "alp" ? "lnp" : "alp", G = cnt[gov] || 0, O = cnt[opp] || 0;
+  const gov = m.gov, opp = oppOf(m), G = cnt[gov] || 0, O = cnt[opp] || 0;
   const cross = senCross(m), C = m.divs.length - G - O, need = maj - G;
   const enough = cross.filter((g) => g.n >= need);
   return { N, maj, G, O, C, need, cross, enough, gov, opp };
 }
 function senHedDek(m) {
   // the government as a sentence opens with it ("The Coalition held …")
-  const b = senBalance(m), GN = b.gov === "lnp" ? "The Coalition" : "Labor", oppThe = b.opp === "lnp" ? (m.lc ? "the Liberals" : "the Coalition") : "Labor";
+  const b = senBalance(m), GN = b.gov === "lnp" ? (dawnOn() && m.lc ? coalW(1) : "The Coalition") : "Labor", oppThe = b.opp === "lnp" ? (m.lc ? (dawnOn() ? coalW(0) : "the Liberals") : "the Coalition") : b.opp === "grn" ? "the Greens" : "Labor";
   const pres = m.speaker != null ? m.divs[m.speaker] : null, presOwn = pres && holdFam(pres.hold) === b.gov;
   const has = tv(m, "holds", "held"), needs = tv(m, "needs", "needed"), opposes = tv(m, "opposes", "opposed");
-  const holds = `${GN} ${has} ${b.G} of the ${b.N} seats${presOwn ? ", the President’s among them" : ""}`;
-  const tail = `${cap(oppThe)} ${has} ${b.O}`;
+  const holds = `${GN} ${has} ${nW(b.G)} of the ${b.N} seats${presOwn ? ", the President’s among them" : ""}`;
+  const tail = `${cap(oppThe)} ${has} ${nW(b.O)}`;
   const vacant = m.vacant.length ? ` ${cap(words(m.vacant.length))} ${STATE_NAME[m.vacant[0].st]} seat ${m.vacant.length > 1 ? "were" : "was"} vacant that day, until ${longDate(m.vacant[0].filled)}.` : "";
-  if (b.need <= 0) return { hed: `${GN} ${has} a majority in ${coThe(m)}`, dek: `${holds}, ${b.G === b.maj ? "exactly" : `${words(b.G - b.maj)} more than`} the ${b.maj} a bill ${needs}. ${tail}; the crossbench ${b.C}.${vacant}` };
+  if (b.need <= 0) return { hed: `${GN} ${has} a majority in ${coThe(m)}`, dek: `${holds}, ${b.G === b.maj ? "exactly" : `${words(b.G - b.maj)} more than`} the ${b.maj} a bill ${needs}. ${tail}; the crossbench ${nW(b.C)}.${vacant}` };
+  // (Tasmania's council is mostly independents, no bloc of anyone's: how many of the crossbench it takes)
+  if (m.yearly) return { hed: `${GN} ${needs} ${words(b.need)} of the ${nW(b.C)} ${b.cross.length > 1 ? "crossbenchers" : "independents"} to pass a bill ${oppThe} ${opposes}`,
+    dek: `${GN} ${has} ${nW(b.G)} of the ${b.N} seats, and a bill ${needs} ${nW(b.maj)} votes. ${cap(oppThe)} ${has} ${listAnd([nW(b.O), ...b.cross.map((g) => `${crossName(g)} ${nW(g.n)}`)])}.` };
   const short = `${words(b.need)} short of the ${b.maj} votes a bill ${needs}`;
   if (b.enough.length === 1) {
     const g = b.enough[0], rest = b.cross.filter((x) => x !== g), restN = rest.reduce((a, x) => a + x.n, 0);
@@ -356,7 +367,7 @@ function senHedDek(m) {
   }
   if (b.enough.length > 1) {
     const names = b.enough.map(crossName);
-    return { hed: `${GN} ${tv(m, "can", "could")} pass a bill with ${listAnd(names).replace(/ and /, " or ")}`, dek: `${holds}, ${short}. ${tail}; the crossbench ${b.C}.${vacant}` };
+    return { hed: `${GN} ${tv(m, "can", "could")} pass a bill with ${listAnd(names).replace(/ and /, " or ")}`, dek: `${holds}, ${short}. ${tail}; the crossbench ${nW(b.C)}.${vacant}` };
   }
   // no one crossbench party is enough: every crossbencher, where it takes them all; else the largest
   // party and how many more, named from the rest
@@ -441,6 +452,8 @@ function senFilled(m, d) {
   const x = d.sen, to = termWords(m, d);
   if (x.recount) return `Declared elected by the High Court in ${x.recount.for}’s place on ${shortDate(x.recount.date)}, to ${to}`;
   const at = x.casual.as || d.hold.ab, moved = x.casual.as && x.casual.as !== d.hold.ab ? `; ${senMoved(m, d)}` : "";
+  // (some resigned a seat, to stand for another or to settle whether they could sit, and were sent back to it)
+  if (x.casual.for === d.n) return `Resigned and was reappointed for ${theParty(at)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}${moved}`;
   return x.casual.for ? `Filled ${x.casual.for}’s vacancy for ${theParty(at)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}${moved}` : `Filled a ${partyName(at, x.casual.as ? null : d.hold.pn)} vacancy, to ${to}${moved}`;
 }
 // "…": the council's up-next half defended party by party (never "the Coalition": SA's is the Liberals)
@@ -462,17 +475,24 @@ function senDefends(m, upC) {
   const [first, ...rest] = parts;
   return `${cap(FAM_PL[first])} ${nv(m, "defends", "defended")} ${words(upC[first])} of them${rest.length ? `, ${listAnd(rest.map((f) => `${FAM_PL[f]} ${words(upC[f])}`))}` : ""}.`;
 }
-function storySenState(m, st) {
+// a state's senators in a sentence, and when they next face the voters
+function senStateHedDek(m, st) {
   const sens = m.divs.filter((d) => d.st === st), c = {}; for (const d of sens) { const f = holdFam(d.hold); c[f] = (c[f] || 0) + 1; }
   const order = SEN_FAMS.filter((f) => c[f]).sort((a, b) => c[b] - c[a]);
   const top = order[0], tie = order[1] && c[order[1]] === c[top];
   const terr = TERRITORIES.has(st), seats = terr ? 2 : 12, has = tv(m, "holds", "held");
-  const hed = tie ? `${cap(FAM_PL[top])} and ${FAM_PL[order[1]]} ${tv(m, "hold", "held")} ${words(c[top])} seats each` : `${cap(FAM_PL[top])} ${has} ${words(c[top])} of ${STATE_POSS[st]} ${words(seats)} seats`;
+  const one = (f) => (f === "ind" ? "an independent" : f === "oth" ? partyName(sens.find((d) => holdFam(d.hold) === f).hold.ab, sens.find((d) => holdFam(d.hold) === f).hold.pn) : FAM_PL[f]);
+  const nw = dawnOn() ? dmNum : words, hed = tie && c[top] === 1 ? `${cap(one(top))} and ${one(order[1])} ${tv(m, "hold", "held")} a seat each` : tie ? `${cap(FAM_PL[top])} and ${FAM_PL[order[1]]} ${tv(m, "hold", "held")} ${words(c[top])} seats each` : `${cap(FAM_PL[top])} ${has} ${nw(c[top])} of ${STATE_POSS[st]} ${nw(seats)} seats`;
   const up = sens.filter(upNext), cls = upClass(m);
   const vac = m.vacant.filter((v) => v.st === st).length;
-  const dek = terr ? `Territory senators ${tv(m, "serve", "served")} until the next election, so both seats ${nv(m, "are", "were")} up at ${nextEl(m)}.`
-    : m.nextDD ? `The double dissolution of 9 May 2016 put all ${words(seats)} seats to the voters at the 2016 election.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`
-    : `${cap(words(up.length))} of the ${words(seats)}${m.dd ? ", the last six elected" : cls ? `, elected in ${cls}` : ""}, ${nv(m, "are", "were")} up at ${nextEl(m)}; the other ${words(seats - up.length)} ${tv(m, "have", "had")} terms to ${m.later}.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`;
+  // (a territory's senators serve as long as the House does)
+  const dek = terr ? `Both seats ${nv(m, "are", "were")} up at ${nextEl(m)}: a territory’s senators serve as long as the House does.`
+    : m.nextDD ? `The double dissolution of 9 May 2016 put all ${nw(seats)} seats to the voters at the 2016 election.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`
+    : `${cap(words(up.length))} of the ${nw(seats)}${m.dd ? ", the last six elected" : cls ? `, elected in ${cls}` : ""}, ${nv(m, "are", "were")} up at ${nextEl(m)}; the other ${words(seats - up.length)} ${nv(m, "have", "had")} terms to ${m.later}.${vac ? ` ${cap(words(vac))} ${vac > 1 ? "seats were" : "seat was"} vacant that day.` : ""}`;
+  return { hed, dek, sens, terr, cls };
+}
+function storySenState(m, st) {
+  const { hed, dek, sens, terr, cls } = senStateHedDek(m, st);
   let h = senHead(STATE_TITLE[st], `${sens.length} senators${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}`, hed, dek);
   sens.sort(senOrder);
   const row = (d) => `<button type="button" data-sgo="sen:${d.i}"><span class="dt"><i class="sw" style="${swc(holdFam(d.hold))}"></i></span><span class="tx"><b>${ds(d.n)}</b> ${esc(partyName(d.hold.ab, d.hold.pn))}${d.sen.role ? ` · ${ROLE_NAME[d.sen.role]}` : ""}</span></button>`;
@@ -488,18 +508,24 @@ function storySenState(m, st) {
 // a list of senators: those up next first, then by party, then by name
 const senOrder = (a, b) => (upNext(b) - upNext(a)) || SEN_PARTY_ORDER.indexOf(a.hold.ab) - SEN_PARTY_ORDER.indexOf(b.hold.ab) || a.n.localeCompare(b.n);
 const ROLE_NAME = { president: "President of the Senate", leader: "Leader of the Government in the Senate", oppLeader: "Leader of the Opposition in the Senate" };
-function storySenator(m, i) {
+const roleName = (m, r) => (m.lc ? ROLE_NAME[r].replace("Senate", "Legislative Council") : ROLE_NAME[r]);
+function senatorHedDek(m, i) {
   const d = m.divs[i], x = d.sen, party = partyName(d.hold.ab, d.hold.pn);
-  const hed = x.role ? ROLE_NAME[x.role] : m.lc ? (d.hold.fam === "ind" ? `Independent MLC` : `${party} in ${coSeat(m)}`) : d.hold.fam === "ind" ? `Independent senator for ${STATE_NAME[x.st]}` : `${party} senator for ${STATE_NAME[x.st]}`;
+  const hed = x.role ? roleName(m, x.role) : m.lc ? (d.hold.fam === "ind" ? `Independent MLC` : `${party} in ${coSeat(m)}`) : d.hold.fam === "ind" ? `Independent senator for ${STATE_NAME[x.st]}` : `${party} senator for ${STATE_NAME[x.st]}`;
   const terr = TERRITORIES.has(x.st), is = nv(m, "is", "was");
   let dek;
-  if (m.lc) dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term running to the ${x.term} election${d.up ? `: the seat ${is} up at ${nextEl(m)}` : `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}`}.`;
+  if (m.yearly) dek = `Elected ${x.by ? "at a by-election " : ""}in ${x.elected}, to a term running to May ${x.term}.`;
+  else if (m.lc) dek = `${x.casual ? senFilled(m, d) : `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term running to the ${x.term} election`}${!d.up ? `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}` : dawnOn() ? "" : `: the seat ${is} up at ${nextEl(m)}`}.`;
   else if (x.casual || x.recount) dek = `${senFilled(m, d)}.`;
   else if (terr) dek = `Elected in ${x.elected}. A territory senator’s term runs with the House’s, so the seat ${is} up at ${nextEl(m)}.`;
   else if (x.term === 2017 || x.term === 2020) dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term due to end on 30 June ${x.term}; the double dissolution ended it on 9 May 2016.`;
   else dek = `Elected${x.electedAs ? ` for ${theParty(x.electedAs)}` : ""} in ${x.elected}, to a term that ${x.term <= 2026 ? "ended" : "ends"} on 30 June ${x.term}${d.up ? `: the seat ${is} up at ${nextEl(m)}` : `, so the seat ${nv(m, "sits", "sat")} out ${nextEl(m)}`}.`;
   if (x.electedAs && !m.lc) dek += ` ${cap(senMoved(m, d))}.`;
-  if (x.role) dek = `${party} senator for ${STATE_NAME[x.st]}. ${dek}`;
+  if (x.role && !dawnOn()) dek = `${m.lc ? party : `${party} senator for ${STATE_NAME[x.st]}`}. ${dek}`;
+  return { hed, dek };
+}
+function storySenator(m, i) {
+  const d = m.divs[i], x = d.sen, { hed, dek } = senatorHedDek(m, i);
   let h = senHead(d.n, m.lc ? `${coTitle(m)}${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}` : `Senator for ${STATE_TITLE[x.st]}${senNow(m) ? "" : `, ${monthYear(m.asOf)}`}`, hed, dek);
   const mates = m.divs.filter((y) => y.st === x.st && y.i !== i).sort(senOrder);
   const row = (y) => `<button type="button" data-sgo="sen:${y.i}"><span class="dt"><i class="sw" style="${swc(holdFam(y.hold))}"></i></span><span class="tx"><b>${ds(y.n)}</b> ${esc(partyName(y.hold.ab, y.hold.pn))}${upNext(y) ? "" : ` · to ${m.lc ? `the ${m.later} election` : m.later}`}</span></button>`;
@@ -510,23 +536,24 @@ function storySenator(m, i) {
 function senFoot(m) {
   return m.lc ? `<p class="st-foot">${m.src}. ${m.seating ? `Seats from ${m.year === "vic22" ? "the Parliament of Victoria’s council seating plan" : "the Parliament of South Australia’s chamber map"}, ${m.seating.plan}.` : "Drawn on the council’s own floor, sorted — no seating plan is filed for this council."}</p>`
     : senNow(m) ? `<p class="st-foot">The Parliament’s Senate seating plan as at ${longDate(m.asOf)}; terms from the AEC’s Senators Elected lists for 2022 and 2025.</p>`
-    : `<p class="st-foot">The Parliamentary Handbook: senators’ terms of service, parties and changes of party; the Senate on ${longDate(m.asOf)}. Drawn on today’s floor, sorted.</p>`;
+    : `<p class="st-foot">The Parliamentary Handbook: senators’ terms of service, parties, and changes of party; the Senate on ${longDate(m.asOf)}. Drawn on today’s floor, sorted.</p>`;
 }
 
 /* ----- selection, search and the tooltip ----- */
 function selectSen(sel) {
+  if (dawnOn()) { dmSelectSen(sel); return; }
   S.ssel = sel; S.hover = null; hideTip();
   renderStory(true); renderTimeline(); writeURL(); schedule();
 }
 function senTip(m, i) {
   const d = m.divs[i], x = d.sen;
-  const term = m.lc ? (d.up ? `Up at ${nextEl(m)}` : `Term to the ${m.later} election`) : d.up ? (x.term === "next" ? `Up at ${nextEl(m)}` : `Up at ${nextEl(m)} (term to ${x.term})`) : `Term to ${x.term}`;
-  return `<div class="tn">${ds(d.n)}<span>${STATE_SHORT[x.st]}${x.role === "president" ? " · President" : ""}</span></div><div class="tv">${esc(partyName(d.hold.ab, d.hold.pn))}</div><div class="ts">${esc(cap(term))}</div>`;
+  const term = m.yearly ? `Term to May ${x.term}` : m.lc ? (d.up ? `Up at ${nextEl(m)}` : `Term to the ${m.later} election`) : d.up ? (x.term === "next" ? `Up at ${nextEl(m)}` : `Up at ${nextEl(m)} (term to ${x.term})`) : `Term to ${x.term}`;
+  return `<div class="tn">${ds(d.n)}<span>${(dawnOn() && x.rg) || STATE_SHORT[x.st]}${x.role === "president" ? " · President" : ""}</span></div><div class="tv">${esc(partyName(d.hold.ab, d.hold.pn))}</div><div class="ts">${esc(cap(term))}</div>`;
 }
 function senSearchItems(m) {
   const items = [];
-  for (const st of STATES) { const n = m.divs.filter((d) => d.st === st).length; if (n) items.push({ k: "state", st, t: STATE_TITLE[st], s: `${n} ${m.lc ? "members" : "senators"}`, h: norm(STATE_TITLE[st] + " " + st), rank: 0 }); }
-  for (const d of m.divs) items.push({ k: "sen", i: d.i, t: d.n, s: m.lc ? `${coTitle(m)}, ${partyName(d.hold.ab, d.hold.pn)}` : `Senator for ${STATE_SHORT[d.st]}, ${partyName(d.hold.ab, d.hold.pn)}`, h: norm(d.n), rank: 1 });
+  for (const st of m.lc && dawnOn() ? [] : STATES) { const n = m.divs.filter((d) => d.st === st).length; if (n) items.push({ k: "state", st, t: STATE_TITLE[st], s: `${n} ${m.lc ? "members" : "senators"}`, h: norm(STATE_TITLE[st] + " " + st), rank: 0 }); }
+  for (const d of m.divs) items.push({ k: "sen", i: d.i, t: d.n, s: m.lc ? `${dawnOn() ? d.sen.rg || "" : coTitle(m)}, ${partyName(d.hold.ab, d.hold.pn)}`.replace(/^, /, "") : `Senator for ${STATE_SHORT[d.st]}, ${partyName(d.hold.ab, d.hold.pn)}`, h: norm(`${d.n} ${(dawnOn() && d.sen.rg) || ""}`), rank: 1 });
   return items;
 }
 
@@ -570,14 +597,14 @@ const stoodFor = (d, fam) => d.c.some((c) => c.b === fam);
 function senDivValue(m, d) {
   if (d.by) return null; // the by-election had no Senate vote
   const s = svOf(m), v = s && svShare(s.divs[d.n], S.party);
-  if (v == null) return null;
+  if (v == null || (dawnOn() && !v)) return null; // (no candidate is not a share of nought)
   return !senGap() ? v : stoodFor(d, S.party) ? v - d.fp[S.party] : null;
 }
 function senBoothValue(m, j) {
   const s = svOf(m), D = m.divs[m.booth.d[j]];
   if (!s || D.by) return null;
   const v = svShare(s.booths[m.booth.id[j]], S.party);
-  if (v == null) return null;
+  if (v == null || (dawnOn() && dmNoSen(m, D))) return null;
   if (!senGap()) return v;
   const h = m.booth.fp[S.party][j];
   return stoodFor(D, S.party) && !Number.isNaN(h) ? v - h : null;
@@ -599,14 +626,15 @@ function senNoValue(m, kind, d) {
   if (svYear(m.year) == null) return "A state election has no Senate";
   if (d && d.by) return "No Senate vote at the by-election";
   if (kind === "booth" && svYear(m.year) === 2004) return "No Senate count by polling place in 2004";
-  if (senGap() && d && !stoodFor(d, S.party)) return "Didn’t stand for the House here";
+  if (dawnOn() && d && dmNoSen(m, d)) return `${dmNoStand()} for the Senate here`;
+  if (senGap() && d && !stoodFor(d, S.party)) return dawnOn() ? `${dmNoStand()} for the House here` : "Didn’t stand for the House here";
   return "No Senate count here";
 }
 // "polled 3.2 points higher in the Senate than in the House"; under a quarter point, about the same (the
 // figures beside it, at a decimal place, can differ by a tenth)
 const senGapWords = (g) => (Math.abs(g) < 0.25 ? "polled about the same in the Senate as in the House" : `polled ${pts(g)} ${g > 0 ? "higher" : "lower"} in the Senate than in the House`);
 // a family as the copy refers back to it: the parties singular, independents and other candidates plural
-const senPron = (fam) => (fam === "ind" || fam === "oth" ? { it: "they", its: "their", It: "They", Its: "Their" } : { it: "it", its: "its", It: "It", Its: "Its" });
+const senPron = (fam) => (fam === "ind" || fam === "oth" || fam === "grn" ? { it: "they", its: "their", It: "They", Its: "Their" } : { it: "it", its: "its", It: "It", Its: "Its" });
 
 /* =========================== the Senate preferences lens ===========================
    How a group of voters ranked two parties on their Senate ballots: every formal ballot since 2016, by
@@ -672,7 +700,7 @@ function spArea(m, idx) {
   return x + y ? { share: (100 * x) / (x + y), n: x + y, nei: (100 * nei) / (x + y + nei) } : null;
 }
 // the contest's parties as the copy names them, and the voters
-const spName = (fam, cap) => (fam === "alp" ? "Labor" : fam === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
+const spName = (fam, cap) => (fam === "alp" ? "Labor" : fam === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (dawnOn() ? coalW(cap) : cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
 const spA = (cap) => spName(SP_PAIRS[S.spPair][0], cap), spB = () => spName(SP_PAIRS[S.spPair][1]);
 const spWho = () => (S.spFrom === "oth" ? "other parties’ and independents’" : POSS[S.spFrom]);
 const SP_PAIR_OPTS = [["AO", "Labor v One Nation"], ["AC", "Labor v the Coalition"], ["CO", "the Coalition v One Nation"]];

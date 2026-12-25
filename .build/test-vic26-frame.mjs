@@ -139,7 +139,8 @@ try {
   await page.evaluate(() => { const button = document.querySelector('[data-house="senate"]'); button.click(); });
   await page.waitForFunction(() => window.__map.S.house === "senate" && document.querySelector("#story").textContent.includes("Legislative Council"), { timeout: 45000 });
   const councilStory = await page.$eval("#story", (e) => e.textContent);
-  for (const member of sen.senators) assert.ok(councilStory.includes(member.n), `Council story includes ${member.n}`);
+  // (the roster is filed surname first, "HEATH, Renee"; the page says "Renee Heath")
+  for (const member of sen.senators) { const [surname, given] = member.n.split(", "); assert.ok(councilStory.toLowerCase().includes(`${given} ${surname}`.toLowerCase()) && !councilStory.includes(member.n), `Council story names ${given} ${surname}`); }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "map does not overflow the viewport at desktop");
   await page.setViewport({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "map does not overflow a phone viewport");
@@ -151,7 +152,7 @@ try {
   });
   await page.waitForFunction(() => document.querySelector("#story").textContent.includes("Megan Read"), { timeout: 15000 });
   const dawnRiponStory = await page.$eval("#story", (e) => e.textContent);
-  assert.match(dawnRiponStory, /Megan Read won Ripon from Labor\./);
+  assert.equal(await page.$eval("#map-h", (e) => e.textContent), "Megan Read won Ripon from Labor");
   assert.ok(!dawnRiponStory.includes("19949"), "Dawn's Ripon card never renders the stray vote total as a party");
 } catch (error) {
   console.error(errors);

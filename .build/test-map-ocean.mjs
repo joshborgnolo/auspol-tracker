@@ -142,7 +142,7 @@ assert.ok(map2.includes("if (i % 3 === 1) { n++; wet++; continue; }") && map2.in
 const ui = R(".build/map/app/app-6-ui.js");
 const fr = ui.slice(ui.indexOf("function frame(ts)"));
 assert.ok(fr.indexOf("drawOcean(m, 1)") > 0 && fr.indexOf("drawOcean(m, 1)") < fr.indexOf("if (!m || !m.divCol) return;"), "frame: the sea is laid first, before anything (and before a frame not yet coloured returns)");
-assert.ok(R(".build/map/app/app-3-chamber.js").includes("drawOcean(m, 1 - p / 0.55)"), "the chamber's morph fades the sea with the map");
+assert.ok(R(".build/map/app/app-3-chamber.js").includes("dmSea(m, 1 - p / 0.55)") && /^function dmSea\(m, a\) \{.*drawOcean\(m, a\)/m.test(R(".build/map/app/app-9g-dawn-rooms.js")), "the chamber's morph fades the sea with the map");
 const laySea = map2.slice(map2.indexOf("function laySea("), map2.indexOf("\n}\n", map2.indexOf("function laySea(")));
 assert.ok(laySea.indexOf('"destination-out"') < laySea.indexOf("oceanUnder(m)") && laySea.indexOf("oceanUnder(m)") < laySea.indexOf("ctx.drawImage(seaLay"), "laySea: cut the seats from Esri's sea, lay the ocean back beneath, then the sheet's marks on the water");
 assert.ok(laySea.includes("ctx.globalCompositeOperation = st.op; ctx.drawImage(seaLay"), "laySea: the sheet's marks multiply onto the ocean as the streets do onto the land");
@@ -152,7 +152,7 @@ assert.ok(/ctx\.save\(\); ctx\.clip\(box\);\s*if \(S\.waterOff\) \{\s*ctx\.fillS
 // ---- the legend's Water switch: the whole sea and every inland water off and on (2026-11-11)
 assert.ok(/function drawOcean\(m, alpha\) \{\s*oceanA = alpha;\s*if \(S\.waterOff\) flatGround\(alpha\);\s*else \{\s*layPaper\(alpha\);\s*layGrat\(m, alpha\);\s*\}/.test(map2) && map2.includes("function flatGround(alpha)"), "drawOcean: the Water switch lays flat page ground, no sea paper or lines");
 assert.ok(map2.includes("const sa = st && st.known && !S.waterOff ? seaA() : 0;"), "drawGeo: Esri's sea mask (the coast's cut and every inland lake) stands down on the Water switch");
-assert.ok(map2.includes("if (!S.waterOff) drawWater(m, alpha, st, sa);") && map2.includes("if (!S.waterOff) drawWater(m, 1, null, 0);"), "the old water cuts (lakes, shores, dry lakes) stand down on the Water switch");
+assert.ok(map2.includes("if (!S.waterOff && sk < 0.5) drawWater(m, alpha, st, sa);") && map2.includes("if (!S.waterOff) drawWater(m, 1, null, 0);"), "the old water cuts (lakes, shores, dry lakes) stand down on the Water switch");
 assert.ok(map2.includes("const dl = S.waterOff ? [] : dryInView(M());"), "prepStreets asks no water layer on the Water switch");
 assert.ok(map2.includes("function drawSeaNames(m, placed) {\n  if (S.waterOff) { seaSince.clear(); return; }") && map2.includes("function drawWaterNames(m, placed, obst) {\n  if (S.waterOff) { waterSince.clear(); return; }"), "the seas' and waters' names hide with the water");
 const drawApp = R(".build/map/app/app-2b-draw.js"), uiApp = R(".build/map/app/app-6-ui.js"), retroApp = R(".build/map/app/app-8-retro.js");

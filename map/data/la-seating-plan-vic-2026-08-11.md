@@ -47,10 +47,17 @@ the page-1 portfolio captions in evidence. Desk colours always constrained
 party membership, so bloc-level placement is exact even where an adjacent
 same-party pair could be transposed. Nepean is the one name the pairing pass
 could not see (the winner changed at the May 2026 by-election — the plan
-prints "Marsh"); the one unclaimed L/N desk takes him. Desks' `desk`
-coordinates are the plan's page coordinates (A4 points, y down) for
-traceability, not a geometry the app draws — the app draws its own
-federal-style horseshoe and walks members onto it in chamber order.
+prints "Marsh"); the one unclaimed L/N desk takes him.
+
+Those `desk` figures are not the page's coordinates, whatever this note used to
+say: they put Jacinta Allan at 357, 225, and page 2 prints the name at 65, 196.
+Only the earlier map's own floor is filled from them (`.build/map/vic_seating.mjs`,
+federal-style, members walked onto it in order).
+
+Each member's `label` is where page 2 prints their name: the middle of it, in
+points from the page's top left, read from the PDF by
+`.build/map/vic_la_labels.mjs`. The electoral map's drawn chamber seats everyone
+by it (`.build/map/rooms.mjs`).
 
 Term changes written into the roster (the election's own as-elected list is
 `res-vic22.json`): by-elections Mulgrave (Foster, ALP), Warrandyte (Werner,

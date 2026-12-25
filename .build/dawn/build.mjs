@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
 import { trumpModel } from "./trump-model.mjs";
 import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
-import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
+import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { pollHorizon } from "./poll-horizon.mjs";
 import { electionRefs } from "./election-refs.mjs";
@@ -602,7 +602,6 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const mapRoot = path.resolve(HERE, "..", "..");
   if (fs.existsSync(path.join(mapRoot, "map", "data", "core-2025.json"))) {
     const EM = emapData(mapRoot);
-    EM.closest = closestSeats(EM).map((s) => s.n);
     /* the map panel's heading for each election in its menu */
     const heads = Object.fromEntries(EM.history.map((h) => [h.y, emapHead({ history: [h] })]));
     for (const [key, frame] of Object.entries(EM.frames || {})) heads[key] = emapHead({ history: [frame.assembly] });
@@ -611,7 +610,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     EM.lastYear = EM.history.at(-1).y;
     /* the full map's script and styles, by content, so a cached copy never outlives a change */
     const asset = (f) => "/map/" + f + "?v=" + crypto.createHash("sha256").update(fs.readFileSync(path.join(mapRoot, "map", f))).digest("hex").slice(0, 8);
-    const words = { MAPCSS: asset("map.css"), MAPJS: asset("map.js"), LASTY: EM.lastYear, FONT: "/assets/fonts/" + font, chapeau: esc(emapChapeau(EM)), senateChapeau: esc(emapSenateChapeau(EM)), mapHead: esc(heads[EM.lastYear]), closestHead: esc(closestHead(EM)) };
+    const words = { MAPCSS: asset("map.css"), MAPJS: asset("map.js"), LASTY: EM.lastYear, FONT: "/assets/fonts/" + font, chapeau: esc(emapChapeau(EM)), senateChapeau: esc(emapSenateChapeau(EM)), mapHead: esc(heads[EM.lastYear]) };
     let h = fs.readFileSync(path.join(HERE, "template-emap.html"), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
@@ -619,10 +618,13 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{PASTEVENTS}}", () => "[]")
-      .replace("{{DATA}}", () => steady(EM).replace(/</g, "\\u003c"))
+      /* (what the page's own script reads: the seats and the state elections are the map's own data, which the engine loads) */
+      .replace("{{DATA}}", () => { const { history, today, senate, heads } = EM; return steady({ history, today, senate, heads }).replace(/</g, "\\u003c"); })
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: template-emap.html placeholder left unfilled: " + unfilled[0]);
+    /* (the notes on its styles stay in the template: they are a tenth of them) */
+    h = h.replace(/<style>[\s\S]*?<\/style>/g, (s) => s.replace(/\/\*[\s\S]*?\*\//g, ""));
     fs.mkdirSync(path.join(out, "electoral-map"), { recursive: true });
     emapFile = path.join(out, "electoral-map", "index.html");
     write(emapFile, h);

@@ -81,6 +81,8 @@ ELECTED_2018 = [
     ("Frank Pangallo", "SAB"), ("Irene Pnevmatikos", "ALP"), ("Clare Scriven", "ALP"),
     ("Terry Stephens", "LIB"), ("Stephen Wade", "LIB"),
 ]
+# not elected in 2018, but chosen since in the place of someone who was
+FILLED_2018 = {"Heidi Girolamo": {"for": "David Ridgway", "date": "2021-08-24", "elected": 2018}}
 EXPECTED_2018_LC_SEATS = {"LIB": 4, "ALP": 4, "SAB": 2, "GRN": 1}
 EXPECTED_2022_LC_SEATS = {"ALP": 5, "LIB": 4, "GRN": 1, "ONP": 1}
 
@@ -267,6 +269,7 @@ def parse_2018_district(name):
         "winner": {"n": flat_name(win[0]), "ab": win[1], "pct": r2(100 * max(va, vb) / tsum)},
         "tpp": None if {aa, ab_} != {"ALP", "LIB"} else (
             [va, vb] if aa == "ALP" else [vb, va]),
+        "tcp": [(flat_name(na), aa, va), (flat_name(nb), ab_, vb)],
     }
 
 
@@ -396,7 +399,7 @@ def build_lc():
         pn.setdefault(ab_of(p), p.get("partyName") or "")
     pn["ONP"] = "Pauline Hanson's One Nation"
     senators = (
-        [{"n": m, "st": "SA", "ab": ab, "pn": PN18[ab], "term": 2026, "elected": 2018} for m, ab in ELECTED_2018]
+        [{"n": m, "st": "SA", "ab": ab, "pn": PN18[ab], "term": 2026, **({"casual": FILLED_2018[m]} if m in FILLED_2018 else {"elected": 2018})} for m, ab in ELECTED_2018]
         + [{"n": m["n"], "st": "SA", "ab": m["ab"], "pn": pn[m["ab"]], "term": 2030, "elected": 2022}
            for m in sorted(elected22, key=lambda x: x["order"])]
     )

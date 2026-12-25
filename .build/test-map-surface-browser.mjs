@@ -92,6 +92,6 @@ try {
   console.log('Frame',JSON.stringify(result));
   if(y==='qld24'||y===1993)check(`${y}: no seat-imputed TPP`,result.tpp===0);
  }
- check('no browser errors',errors.length===0);
+ check(`no browser errors${errors.length?`: ${errors.join(' | ')}`:''}`,errors.length===0);
  fs.writeFileSync('/tmp/auspol-surface-qa/results.json',JSON.stringify({checks,read,sensitivities,lanes,errors},null,2));
 } finally {if(browser)await browser.close();await new Promise(r=>server.close(r));}

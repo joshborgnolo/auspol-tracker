@@ -15,7 +15,17 @@
      app-6-ui.js       legend, timeline, tooltip, search, URL, events, boot
      app-7-full.js     the full-screen view: plates over the stage, the elections dock
      app-8-retro.js    the retro view: the map as a desktop program from about 2000
-     app-9-dawn.js     the same map on the Dawn page (/dawn/electoral-map/)
+     app-9-dawn.js     the same map on the Dawn page (/electoral-map/): its colours
+     app-9b-dawn-card.js    the Dawn page's figures, one card for every tab and place
+     app-9c-dawn-senate.js  its upper house: the House | Senate switch, the senators' own
+                       card, and the map with every state's senators as dots
+     app-9d-dawn-ui.js      its controls: the bar over the map, the tabs, the place menus,
+                       the key and "show as"
+     app-9e-dawn-members.js Tasmania's and the ACT's electorates of five and seven members: their
+                       card, and the members as dots
+     app-9f-dawn-words.js   its own headings and sources, and the way back from a reading an
+                       election can't show
+     app-9g-dawn-rooms.js   its chambers: every parliament's members in the room they sit in
      page.css          the page's own styles (its palette is inline in the page)
      retro.css         the retro view's look (html.mp-retro), after page.css and
                        the retro pages' shared chrome, .build/map/retro/chrome.css
@@ -46,7 +56,7 @@ stampPrevTpp(ROOT);
 // lanes, what a frame loads first), written before the data stamps are taken
 writeCores(ROOT);
 const part = (f) => fs.readFileSync(path.join(HERE, "app", f), "utf8");
-const app = ["app-1-base.js", "app-2-map.js", "app-2b-draw.js", "app-2c-chart.js", "app-2d-near.js", "app-3-chamber.js", "app-3b-senate.js", "app-3c-sa.js", "app-4-story.js", "app-5-list.js", "app-6-ui.js", "app-7-full.js", "app-8-retro.js", "app-9-dawn.js"].map(part).join("\n");
+const app = ["app-1-base.js", "app-2-map.js", "app-2b-draw.js", "app-2c-chart.js", "app-2d-near.js", "app-3-chamber.js", "app-3b-senate.js", "app-3c-sa.js", "app-4-story.js", "app-5-list.js", "app-6-ui.js", "app-7-full.js", "app-8-retro.js", "app-9-dawn.js", "app-9b-dawn-card.js", "app-9c-dawn-senate.js", "app-9d-dawn-ui.js", "app-9e-dawn-members.js", "app-9f-dawn-words.js", "app-9g-dawn-rooms.js"].map(part).join("\n");
 // each data file's hash goes into the script, so it fetches the data it shipped with (data-stamp.mjs)
 // and each election's eyebrow facts, so the eyebrow's floor reads every year's real line (data-stamp.mjs)
 // the retro pages' shared drop-downs ride after the app (.build/map/retro/select.client.js: the era's combo box in the retro view)

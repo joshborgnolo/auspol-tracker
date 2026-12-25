@@ -37,7 +37,8 @@ export function emapData(root) {
   const senateGroupOf = (ab) => ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" :
     ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" :
     ["ON", "HAN", "ONP"].includes(ab) ? "onp" : ["IND", "", "NAFD", "CSA"].includes(ab) ? "ind" : "oth";
-  const senateFor = (raw) => ({ asOf: raw.asOf, source: raw.source, seats: count(raw.senators.filter((s) => s.ab != null), (s) => s.ab, senateGroupOf), total: raw.seatsN || raw.senators.length });
+  /* (the total is the chamber's own size: a seat vacant that day still counts toward a majority) */
+  const senateFor = (raw) => ({ asOf: raw.asOf, source: raw.source, seats: count(raw.senators.filter((s) => s.ab != null), (s) => s.ab, senateGroupOf), total: raw.seatsN || 76 });
   const frames = {};
   if (fs.existsSync(path.join(root, "map", "data", "res-vic26.json"))) {
     const row = read("res-vic26.json"), agg = row.agg.VIC;

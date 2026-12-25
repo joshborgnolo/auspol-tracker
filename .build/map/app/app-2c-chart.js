@@ -36,6 +36,7 @@ const chAdd = (...ps) => ps.reduce((t, p) => (p ? [t[0] + p[0], t[1] + p[1]] : t
 const chR2 = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`;
 const chHeld = (m) => (isNowY(m.year) ? "holds" : "won");
 const chPlace = (m) => (STATE_YEARS.has(m.year) ? stNameCap(m.year) : "Australia");
+const chPlaceIn = (m) => `${/Territory$/.test(chPlace(m)) ? "the " : ""}${chPlace(m)}`; // (in a sentence)
 const chShuffled = (p) => (p < 0.001 ? "fewer than 1 time in 1,000" : p < 0.01 ? "under 1% of the time" : `${Math.round(p * 100)}% of the time`);
 
 function chartEl() {
@@ -189,9 +190,12 @@ function renderChart(m, statKey) {
     const c = census ? chartCensus(m) : cast ? chartCast(m) : chartDots(m);
     let ctl = c.ctl || "";
     if (castOK) ctl = `<div class="lg-draw ch-ctl" role="group" aria-label="What the chart shows"><span>Show</span><button type="button" data-chtpp="spread" aria-pressed="${!cast}">Seats’ spread</button><button type="button" data-chtpp="cast" aria-pressed="${cast}">How votes were cast</button></div>${ctl}`;
-    el.innerHTML = `<div class="ch-head"><div class="ch-hed">${esc(c.head)}</div>${c.dek ? `<p class="ch-dek">${esc(c.dek)}</p>` : ""}<div class="ch-bar">${ctl}${chKey(c.fams || [], c.keyExtra)}</div></div><div class="ch-plot" tabindex="0" role="group" aria-roledescription="chart" aria-label="${esc(`${c.head}. Arrow keys move between the seats; Enter opens one.`)}"></div>${c.notes ? (el.clientWidth < 520 ? `<details class="ch-note ch-fold"><summary>About this chart</summary><span class="ch-ntext">${esc(c.notes)}</span></details>` : `<p class="ch-note"><span class="ch-ntext">${esc(c.notes)}</span></p>`) : ""}<p class="ch-live" aria-live="polite"></p>`;
+    // (on a phone's Dawn page the chart comes before its smaller print: dmChartRoom)
+    const fold = el.clientWidth < 520, dek = c.dek ? `<p class="ch-dek">${esc(c.dek)}</p>` : "", after = dawnOn() && fold;
+    el.innerHTML = `<div class="ch-head"><div class="ch-hed">${esc(c.head)}</div>${after ? "" : dek}<div class="ch-bar">${ctl}${chKey(c.fams || [], c.keyExtra)}</div></div><div class="ch-plot" tabindex="0" role="group" aria-roledescription="chart" aria-label="${esc(`${c.head}. Arrow keys move between the seats; Enter opens one.`)}"></div>${after ? dek : ""}${c.notes ? (fold ? `<details class="ch-note ch-fold"><summary>About this chart</summary><div class="ch-more"><span class="ch-ntext">${esc(c.notes)}</span></div></details>` : `<p class="ch-note"><span class="ch-ntext">${esc(c.notes)}</span></p>`) : ""}<p class="ch-live" aria-live="polite"></p>`;
     CH.c = c;
   }
+  if (dawnOn()) dmChartRoom(el, CH.c.least);
   const plot = $(".ch-plot", el), w = plot.clientWidth, h = plot.clientHeight;
   CH.hot = -1;
   if (w < 60 || h < 60) { CH.pts = []; plot.innerHTML = ""; return; }
@@ -200,21 +204,22 @@ function renderChart(m, statKey) {
   CH.pts = out.pts;
   if (refocus) plot.focus({ preventScroll: true });
   if (CH.focus >= 0) { const k = CH.pts.findIndex((p) => p.i === CH.focus); if (k >= 0) chHover(CH.pts[k], true); else CH.focus = -1; }
+  if (dawnOn()) dmSight(); // (the chosen dot may have moved)
 }
 function chKey(fams, extra = "") {
   if (!fams.length && !extra) return "";
-  return `<span class="ch-key">${CH_FAMS.filter((f) => fams.includes(f)).map((f) => `<span><i style="background:var(--m-${f})"></i>${FAM_NAME[f]}</span>`).join("")}${extra}</span>`;
+  return `<span class="ch-key">${CH_FAMS.filter((f) => fams.includes(f)).map((f) => `<span><i style="background:var(--m-${f})"></i>${dawnOn() ? dmFam(f) : tipFam(f)}</span>`).join("")}${extra}</span>`;
 }
 
 /* ----- the parts of a plot ----- */
 function chScale(d0, d1, r0, r1) { const k = (r1 - r0) / (d1 - d0 || 1); return (v) => r0 + (v - d0) * k; }
 function chAxes(o) {
-  const { X, Y, x0, x1, y0, y1, xt, yt, xfmt, yfmt, xlab, ylab, ylabs = true, xlabs = true } = o;
+  const { X, Y, x0, x1, y0, y1, xt, yt, xfmt, yfmt, xlab, ylab, ylabs = true, xlabs = true, tight = false } = o; // (tight: panels side by side, whose end figures keep inside their own)
   let s = `<g class="ch-grid">`;
   for (const v of yt) s += `<line x1="${x0}" x2="${x1}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`;
   s += `</g><g class="ch-tick">`;
   if (ylabs) for (const v of yt) s += `<text x="${x0 - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${esc(yfmt(v))}</text>`;
-  if (xlabs) for (const v of xt) s += `<text x="${X(v).toFixed(1)}" y="${y1 + 15}" text-anchor="middle">${esc(xfmt(v))}</text>`;
+  if (xlabs) for (const v of xt) s += `<text x="${X(v).toFixed(1)}" y="${y1 + 15}" text-anchor="${tight && X(v) > x1 - 9 ? "end" : tight && X(v) < x0 + 9 ? "start" : "middle"}">${esc(xfmt(v))}</text>`;
   s += `</g><line class="ch-base" x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}"/>`;
   if (xlab) s += `<text class="ch-lab" x="${x1}" y="${y1 + 31}" text-anchor="end">${esc(xlab)}</text>`;
   if (ylab) s += `<text class="ch-lab" x="2" y="${y0 - 9}">${esc(ylab)}</text>`;
@@ -235,6 +240,22 @@ function chDot(p, r) {
 function chLabel(p, txt, x1, r) {
   const right = p.sx < x1 - 90;
   return `<text class="ch-name" x="${(p.sx + (right ? r + 4 : -r - 4)).toFixed(1)}" y="${(p.sy + 4).toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(txt)}</text>`;
+}
+// the chosen seat's own: on the Dawn page, the tag the chambers and the map give what's chosen, over its dot
+function chTagBox(p, txt, r, w) {
+  ctx.save(); ctx.font = `600 12.5px ${SANS}`; const bw = ctx.measureText(txt).width + 16; ctx.restore();
+  const x = clamp(p.sx - bw / 2, 1, w - 1 - bw), y = p.sy - r - 31 < 0 ? p.sy + r + 7 : p.sy - r - 31;
+  return [x, y, x + bw, y + 24];
+}
+function chSelName(p, txt, x1, r, w) {
+  if (!dawnOn()) return chLabel(p, txt, x1, r);
+  const [x, y, z] = chTagBox(p, txt, r, w);
+  return `<g class="ch-tag"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(z - x).toFixed(1)}" height="24" rx="7.5"/><text x="${((x + z) / 2).toFixed(1)}" y="${(y + 16.5).toFixed(1)}" text-anchor="middle">${esc(txt)}</text></g>`;
+}
+// several, the most telling first: one that would run over another's, or the chosen seat's, is left out
+function chLabels(ps, name, x1, r, sp, w) {
+  const box = (p, q) => { const w = 6.2 * name(p).length, x = p.sx < x1 - 90 ? p.sx + q + 4 : p.sx - q - 4 - w; return [x, p.sy - 7, x + w, p.sy + 6]; }, on = !sp ? [] : dawnOn() ? [chTagBox(sp, name(sp), r + 3, w)] : [box(sp, r + 3)];
+  return ps.map((p) => { const b = box(p, r); if (p === sp || on.some((o) => o[0] < b[2] && b[0] < o[2] && o[1] < b[3] && b[1] < o[3])) return ""; on.push(b); return chLabel(p, name(p), x1, r); }).join("");
 }
 const chSelRing = (p, r) => `<circle class="ch-sel" cx="${p.sx.toFixed(1)}" cy="${p.sy.toFixed(1)}" r="${(r + 3.5).toFixed(1)}"/>`;
 const chHovRing = () => `<circle class="ch-hov" cx="0" cy="0" r="0"/>`;
@@ -306,7 +327,7 @@ function chartCensus(m) {
       else if (ratio < 0.8) { const cut = 1 - ratio; dek += ` ${fixed} ${cut < 0.4 ? "cuts about a third off the slope" : cut < 0.6 ? "roughly halves the slope" : cut < 0.8 ? "cuts about two-thirds off the slope" : "removes most of the slope"}, to ${f1(weff)} points per ${X.unit(step)}.${byType}`; }
       else dek += ` ${fixed} barely changes the slope (${f1(weff)} points per ${X.unit(step)}).${byType}`;
     }
-    notes = `Each dot is a seat, coloured by who ${chHeld(m)} it${split ? "; Labor’s two-party share runs up the side" : ""}. The line is the least-squares fit, its band a 95% confidence interval${f.p >= CH_ALPHA || split ? ", dashed where the correlation isn’t significant" : ""}; r is Pearson’s correlation. Every seat is counted, not sampled, so significance is a permutation test: in ${int(CH_R)} random shufflings of the seats’ two-party shares, correlations this strong came up ${chShuffled(f.p)}. Significant means under 1 in 20.${X.jitter ? " Median ages are whole years, so seats sharing one are spread a little sideways." : ""}${nat != null ? ` The upright line marks ${chPlace(m)}.` : ""}`;
+    notes = `Each dot is a seat, coloured by who ${chHeld(m)} it${split ? "; Labor’s two-party share runs up the side" : ""}. The line is the least-squares fit, its band a 95% confidence interval${f.p >= CH_ALPHA || split ? ", dashed where the correlation isn’t significant" : ""}; r is Pearson’s correlation. Every seat is counted, not sampled, so significance is a permutation test: in ${int(CH_R)} random shufflings of the seats’ two-party shares, correlations this strong came up ${chShuffled(f.p)}. Significant means under 1 in 20.${X.jitter ? " Median ages are whole years, so seats sharing one are spread a little sideways." : ""}${nat != null ? ` The upright line marks ${chPlaceIn(m)}.` : ""}`;
   }
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
@@ -327,7 +348,7 @@ function chartCensus(m) {
       const x0 = padL + cx * (pw + gapX), x1 = x0 + pw, y0 = padT + cy * (ph + padT + padB), y1 = y0 + ph;
       const Xs = chScale(xa, xb, x0, x1), Ys = chScale(ya, yb, y1, y0);
       const xt = xsc.ticks(Math.max(3, Math.floor(pw / 80))), yt = ysc.ticks(Math.max(3, Math.floor(ph / 45)));
-      svg += chAxes({ X: Xs, Y: Ys, x0, x1, y0, y1, xt, yt, xfmt: X.fmt, yfmt: (v) => f0(v), xlab: cy === rows - 1 ? (narrow && X.axisShort ? X.axisShort : X.axis) : "", ylab: !split ? "Labor 2PP" : "", ylabs: cx === 0 });
+      svg += chAxes({ X: Xs, Y: Ys, x0, x1, y0, y1, xt, yt, xfmt: X.fmt, yfmt: (v) => f0(v), xlab: k === panels.length - 1 ? (narrow && X.axisShort ? X.axisShort : X.axis) : "", ylab: !split ? "Labor 2PP" : "", ylabs: cx === 0, tight: split && narrow });
       svg += `<line class="ch-ref" x1="${x0}" x2="${x1}" y1="${Ys(50).toFixed(1)}" y2="${Ys(50).toFixed(1)}"/>`;
       if (nat != null) svg += chNatLine(Xs(nat), y0, y1, k === 0 || !split ? `${chPlace(m)} ${X.fmt(nat)}` : "", x0, x1);
       const fl = split ? typeFit(P.c) : f;
@@ -344,15 +365,15 @@ function chartCensus(m) {
       if (!split && fl) {
         const pin = P.pts.filter((p) => p.pass);
         const far = pin.slice().sort((a, b) => Math.abs(b.y - fl.a - fl.b * b.x) - Math.abs(a.y - fl.a - fl.b * a.x)).slice(0, narrow ? 2 : 4);
-        for (const p of far) if (p.i !== sel) svg += chLabel(p, dn(m.divs[p.i].n), x1, r);
+        svg += chLabels(far, (p) => dn(m.divs[p.i].n), x1, r, P.pts.find((p) => p.i === sel), w);
       }
       for (const p of P.pts) pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: k * 1e6 + p.sx, tip: [`${X.short}: ${X.fmt(p.x)}`, `Labor 2PP: ${f1(p.y)}`] });
       const sp = P.pts.find((p) => p.i === sel);
-      if (sp) svg += chSelRing(sp, r) + chLabel(sp, dn(m.divs[sp.i].n), x1, r + 3);
+      if (sp) svg += chSelRing(sp, r) + chSelName(sp, dn(m.divs[sp.i].n), x1, r + 3, w);
     });
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
-  return { head, dek, ctl, notes, fams, draw };
+  return { head, dek, ctl, notes, fams, draw, least: split ? 264 : 150 }; // (the least height it can be read at)
 }
 
 /* ----- Two-party, How votes were cast ----- */
@@ -389,9 +410,7 @@ function chartCast(m) {
   const less = gs.filter((v) => v < 0).length, more = gs.filter((v) => v > 0).length;
   const head = g == null ? `No Labor v Coalition seats to compare` : Math.abs(g) < VT_LEVEL ? `${word} were about as Labor as on-the-day votes in the median seat` : g < 0 ? `${word} were less Labor than on-the-day votes in ${less} of ${gs.length} seats, by a median ${f1(-g)} points` : `${word} were more Labor than on-the-day votes in ${more} of ${gs.length} seats, by a median ${f1(g)} points`;
   const dek = gs.length ? `Counting the ${gs.length} seats whose final two were Labor and the Coalition; the gap ran from ${sgn(d3.min(gs))} to ${sgn(d3.max(gs))} points.` : "";
-  const named = new Set();
-  const ext = inn.slice().sort((a, b) => (a.y - a.x) - (b.y - b.x));
-  [...ext.slice(0, 2), ...ext.slice(-2)].forEach((p) => named.add(p.i));
+  const ext = inn.slice().sort((a, b) => (a.y - a.x) - (b.y - b.x)), named = [...new Set([ext[0], ext[ext.length - 1], ext[1], ext[ext.length - 2]])].filter(Boolean);
   const notes = `Labor’s share of the AEC’s Labor v Coalition count, by how votes were cast; on the day includes mobile teams. Hollow dots are seats whose final two weren’t Labor and the Coalition, where this count isn’t the contest: they’re drawn but left out of the head.${missNote}`;
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
@@ -407,10 +426,10 @@ function chartCast(m) {
     const sel = selDiv(), pts = [];
     const ord = all.slice().sort((p, q) => (p.pass - q.pass) || (p.i === sel) - (q.i === sel));
     for (const p of ord) { p.sx = Xs(p.x); p.sy = Ys(p.y); svg += chDot(p, r); }
-    for (const p of all) if (named.has(p.i) && p.i !== sel) svg += chLabel(p, nm(p), x1, r);
+    svg += chLabels(named, nm, x1, r, all.find((p) => p.i === sel), w);
     for (const p of all) pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: p.sx, tip: [`On the day: ${f1(p.x)}`, `${CH_VS[vs][0]}: ${f1(p.y)} (${sgn(p.y - p.x)})`, ...(p.classic ? [] : ["Final two not Labor v Coalition"])] });
     const sp = all.find((p) => p.i === sel);
-    if (sp) svg += chSelRing(sp, r) + chLabel(sp, nm(sp), x1, r + 3);
+    if (sp) svg += chSelRing(sp, r) + chSelName(sp, nm(sp), x1, r + 3, w);
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
   return { head, dek, ctl, notes, fams, draw };
@@ -473,7 +492,7 @@ function chartClose(m, all, inn, fams, ctl, missNote, nm) {
     });
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
-  return { head, dek, ctl, notes: notes(), fams, keyExtra, draw };
+  return { head, dek, ctl, notes: notes(), fams, keyExtra, draw, least: 44 + 15 * Math.max(4, crossed.size) };
 }
 
 /* ----- every other lens: the seats stacked along the lens's figure ----- */
@@ -503,11 +522,11 @@ function chartDots(m) {
   if (vin.length) {
     const lo = chQ(vin, 0.25), hi = chQ(vin, 0.75), md = chMedian(vin);
     if (S.lens === "tpp" && S.tppMode !== "swing" && axisNow(m) === "AC") head = `Labor was ahead of the Coalition on two-party preferences in ${vin.filter((v) => v > 50).length} of ${vin.length} seats`;
-    else if (nat != null) head = `${noun} was above ${chPlace(m)}’s ${fu(nat)} in ${vin.filter((v) => v > nat).length} of ${vin.length} seats`;
+    else if (nat != null) head = `${noun} was above ${chPlaceIn(m)}’s ${fu(nat)} in ${vin.filter((v) => v > nat).length} of ${vin.length} seats`;
     else head = `${noun}: a median ${fu(md)} across the ${vin.length} seats`;
     dek = `The median seat sat at ${fu(md)}; the middle half of the seats ran from ${fu(lo)} to ${fu(hi)}.`;
   }
-  const notes = `Each block is a seat, coloured by who ${chHeld(m)} it, stacked by its figure.${nat != null ? ` The upright line marks ${chPlace(m)}.` : ""}${miss ? ` ${miss} seat${miss > 1 ? "s have" : " has"} no figure here and ${miss > 1 ? "are" : "is"} left out.` : ""}`;
+  const notes = `Each block is a seat, coloured by who ${chHeld(m)} it, stacked by its figure.${nat != null ? ` The upright line marks ${chPlaceIn(m)}.` : ""}${miss ? ` ${miss} seat${miss > 1 ? "s have" : " has"} no figure here and ${miss > 1 ? "are" : "is"} left out.` : ""}`;
   const draw = (w, h) => {
     if (!all.length) return { svg: "", pts: [] };
     // the national line's label owns a band above the stacks: the tallest stack (and the selected seat's ring) stops short of it
@@ -547,7 +566,7 @@ function chartDots(m) {
         pts.push({ i: p.i, sx: p.sx, sy: p.sy, r, ord: k * 1e4 + j, tip: [`${lab}: ${fu(p.x)}`] });
       });
     });
-    if (sp) svg += chSelRing(sp, r) + chLabel(sp, dn(m.divs[sp.i].n), x1, r + 3);
+    if (sp) svg += chSelRing(sp, r) + chSelName(sp, dn(m.divs[sp.i].n), x1, r + 3, w);
     return { svg: `${svg}${chHovRing()}</svg>`, pts };
   };
   return { head, dek, notes, fams, draw };

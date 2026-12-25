@@ -21,13 +21,14 @@
 .em-hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 .em-hero>.now{position:relative;left:auto;right:auto;top:auto;box-sizing:border-box;width:100%;max-width:none;padding:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px)) max(18px,env(safe-area-inset-right)) clamp(16px,3vh,36px) var(--col)}
 .em-mode{display:flex;align-items:center;gap:18px}
+.em-mode [hidden]{display:none}.em-mode .flip:disabled{opacity:1}.em-mode .flip:disabled [aria-hidden]{display:none}
 .em-chambers{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .em-chamber{min-width:0}
 @media(min-width:960px){
 .em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 .em-chamber .em-chapeau{min-height:2.3em;display:flex;align-items:flex-end}
 }
-.em-chapeau{margin:clamp(8px,1.8vh,18px) 0 0;font:400 clamp(21px,min(6vw,3.4vh),32px)/1.15 var(--serif);color:#f6f4ff}
+.em-chapeau{margin:clamp(8px,1.8vh,18px) 0 0;font:400 clamp(21px,min(5.7vw,3.4vh),32px)/1.15 var(--serif);color:#f6f4ff;text-wrap:pretty}
 .em-barwrap{position:relative;margin-top:clamp(2px,.6vh,6px);padding-bottom:22px}
 .em-bar{display:flex;height:clamp(26px,4.4vh,40px);border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14),0 4px 22px rgb(4 10 40/.35);background:rgb(255 255 255/.12)}
 .em-bar i{display:block;flex:0 0 auto;width:var(--w);background:var(--c);transition:width .5s cubic-bezier(.4,0,.2,1)}
@@ -55,120 +56,547 @@ section.hero{margin-top:0}
 /* the map's marks aren't the page's chart type */
 .mp svg text,.mp-tip svg text{paint-order:normal;stroke:none}
 
-/* the map panel: heading, the two menus, the map, then how it's drawn */
-.dm-map h2{min-height:2.12em;display:flex;align-items:flex-end}
-.dm-ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5.4em;gap:10px;margin-top:10px}
-.dm-ctl label{display:block;min-width:0}
-.dm-ctl label>span:first-child{display:block;font-size:12px;color:var(--mute);margin:0 0 3px 12px}
-.dm-ctl .pick{position:relative;display:flex}
-.dm-ctl .pick .fd-trigger{width:100%;min-height:38px}
+/* ---------- the map panel: the map and its figures, one thing ----------
+   A phone: the map runs edge to edge under the page's bar and stays there; its figures are a card whose head
+   stands at the foot of the screen, and scrolling draws the card up over the map. A wide screen: the card on the
+   left scrolls with the page while the map, a square as tall as the screen allows, stays beside it. One bar
+   governs both: which election, which chamber, how the map is drawn, and the way to find a place. The tabs head
+   the card and choose what the map and the figures show together. The engine fills all of it (app-9*.js) */
+.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top)}
+@supports (height:100svh){.dm{--dm-peek:clamp(176px,calc(100svh - 492px),300px)}}
+/* (a taller frame for the chamber, the list or the chart pushes the card down: the browser mustn't scroll after it) */
+main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto;min-height:100vh;min-height:100lvh;overflow:visible;padding:var(--dm-top) 0 0;scroll-snap-align:start;scroll-snap-stop:always}
+:is(.dm,.mp-story) button{font-family:var(--sans)}
+.dm :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* the bar over the map */
+.dm-bar{position:sticky;top:var(--dm-top);z-index:2;display:flex;align-items:center;gap:8px;height:var(--dm-barh);margin-bottom:calc(-1*var(--dm-barh));padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.dm-bar:has(.fd-pop:not([hidden]),.dm-as.open,.dm-finder.open){z-index:5}
+.dm-bar .seg,.dm-yr,.dm-ib.f,.dm-as .t{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
+.dm-yr{display:flex;align-items:center;flex:0 1 auto;min-width:0;border-radius:999px}
+.dm-ib{flex:none;display:grid;place-items:center;width:36px;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.dm-ib:disabled{opacity:.28;cursor:default}
+.dm-ib svg{width:18px;height:18px}
+.dm-ib.f{width:38px;margin-left:auto;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.dm-yr .pick{min-width:0}
+.dm-yr .pick .fd-trigger{min-height:38px;padding:0 4px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15px;gap:2px;min-width:0}
+.dm-yr .pick .fd-pop{left:-36px;max-height:min(66vh,520px);max-height:min(100svh - var(--dm-top) - var(--dm-barh) - 24px,600px)}
+.dm-bar .seg button{height:32px;padding:0 13px;font-size:14px}
+.dm-bar .seg button[aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media(max-width:599px){.dm-bar.tight{gap:6px}.dm-bar.tight .dm-yr .dm-ib{width:27px}.dm-bar.tight .seg button{padding:0 8px;font-size:13.5px}}
+@media(max-width:374px){.dm-yr .dm-ib{display:none}.dm-yr .pick .fd-trigger{padding:0 8px 0 14px}}
+@media(max-width:340px){.dm-bar.tight .dm-yr .pick .fd-trigger{padding:0 6px 0 10px;font-size:14px}.dm-bar.tight .seg button{padding:0 7px;font-size:13px}}
+
+/* finding a place: a phone folds the search and the cities behind the glass */
+.dm-finder{display:none;position:absolute;left:10px;right:10px;top:calc(100% + 2px);padding:12px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 18px 44px -12px rgb(20 10 40/.35)}
+.dm-finder.open{display:block;z-index:1}
+.mp .dm-ctl .mp-search{order:0;width:100%;margin:0;align-self:auto;position:relative;z-index:5}
+.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
+.mp .dm-ctl .mp-search label:focus-within{border-color:var(--ink2);box-shadow:none}
 /* 16px: iOS Safari zooms the page into any smaller field it focuses, and leaves it zoomed */
-.dm-ctl .pick select{width:100%;height:38px;font-size:16px;background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px}
-.dm-slot.none{display:none}
-html.mp-dawn .mp .mp-legend.dm-slot{display:block;order:0;min-height:0;margin:0;padding:0;border:0}
-.dm-map #dm-opts{margin-top:8px}
-.dm-map #dm-opts .lg-sub{display:flex;flex-flow:row wrap;align-items:baseline;gap:2px 16px;margin:0;padding:0;border:0}
-.dm-map #dm-opts .lg-sub .lg-t{width:auto;font-size:13.5px;color:var(--ink2)}
-/* the search, a Dawn pill with its matches dropping over the map; 16px, or iOS zooms the page to type */
-.dm-ctl .dm-vw .pick select{padding-right:34px}.mp .dm-ctl .mp-search{grid-column:1/-1;order:0;width:100%;margin:0;align-self:end;z-index:5}
-.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
-.mp .dm-ctl .mp-search label:focus-within{border-color:var(--ink2)}
-.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:34px;font:400 15px/1 var(--sans);color:var(--ink)}
-@media (pointer:coarse){.mp .dm-ctl .mp-search input{font-size:16px}}
-.mp .dm-ctl .sugg{top:42px;max-height:min(420px,48vh);border-radius:16px;border-color:var(--rule)}
-/* State, Seat type and the cities, as Dawn's chips: a labelled row each, scrolling sideways */
-.dm-filters{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.dm-filters #dm-filters{display:contents!important}
-.dm-filters #dm-filters.none{display:none!important}
-html.mp-dawn .mp .dm-filters .mp-legend .lg-jump.lg-row,html.mp-dawn .mp .dm-filters .lg-jump.lg-row{display:flex!important;column-gap:6px!important;flex-wrap:nowrap;align-items:center;gap:6px;width:auto;margin:0!important;padding:1px 0!important;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
-.dm-filters .lg-jump::-webkit-scrollbar{display:none}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{display:flex!important;align-items:center;align-self:stretch;position:sticky;left:0;z-index:1;flex:none;width:7.6em;margin:0 -6px 0 0!important;padding:0!important;border-radius:0;background:var(--bg);font:500 12px/1 var(--sans);color:var(--mute);text-align:left}
-.mp .dm-filters .lg-jump .mp-ca{flex:none;display:flex}
-html.mp-dawn .mp .dm-filters .lg-jump button{flex:none;display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--sans);color:var(--ink2);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 11px;text-decoration:none}
-html.mp-dawn .mp .dm-filters .lg-jump button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
-.dm-filters .tw::after{display:none}
-html.mp-dawn .mp .dm-filters .lg-jump button .tw{text-decoration:none!important}
-@media(min-width:900px){.dm-filters{flex-direction:row;flex-wrap:wrap;column-gap:28px}html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{width:auto;margin:0!important}.dm-filters #dm-places{flex-basis:100%}}
-.dm-view.mp-view{position:relative;top:auto;grid-column:auto;grid-row:auto;height:auto;min-height:0;max-height:none;flex:1 1 auto;margin-top:8px}
-.dm-view .mp-stage,.dm-view.mp-view .mp-stage{flex:1 1 0;height:auto;min-height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--rule)}
-/* a phone's map panel: the svh reserve kept the toolbar's full height free below the map, which left a ~70pt band
-   above the folded iOS 26 pill; give 56px of it to the map (the map never resizes as the toolbar folds) */
-@media (pointer:coarse) and (max-width:599px){#map.sec{padding-bottom:calc(12px + env(safe-area-inset-bottom) + max(0px,var(--tbs) - 56px) + var(--ext))}}
-html.mp-dawn:not(.mp-retro) .mp-view:not(.fs) .mp-zoom{border-radius:12px;border-color:var(--rule)}
-/* what the Dawn page leaves to the full map */
-html.mp-fs #zfs,.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off,.mp-zoom .fs-btn,.mp-zoom [data-fs]{display:none!important}
-/* how it's drawn: one segmented row under the map */
-.dm-foot{margin-top:8px}
-.mp #dm-draw .lg-draw{display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.mp #dm-draw .lg-draw>span,.mp #dm-draw .lg-jgap,.mp #dm-draw .lg-jtoggle{display:none!important}
-.mp #dm-draw .lg-draw button{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;height:34px;padding:0 2px;border:0;border-radius:999px;font:500 13.5px/1 var(--sans);color:var(--ink2);text-decoration:none}
-.mp #dm-draw .lg-draw button[aria-pressed=true]{border-bottom:0;font-weight:500;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgb(20 10 40/.08)}
-.mp #dm-draw .lg-draw button:disabled{opacity:.38;cursor:default}
-#dm-draw .tw::after{display:none}
-.mp #dm-draw .lg-draw button .tw{text-decoration:none!important}
-.dm-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:32px;margin-top:4px;border:0;background:none;font:500 13.5px/1 var(--sans);color:var(--ink2);cursor:pointer}
-.dm-more b{font-weight:600;color:var(--ink)}
+.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:38px;font:400 16px/1 var(--sans);color:var(--ink)}
+.mp .dm-ctl .sugg{top:48px;max-height:min(420px,46vh);border-radius:16px;border-color:var(--rule)}
+.dm-places{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dm-places button{height:36px;padding:0 13px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
 
-/* the page below: what the map says of the seat chosen */
-.dm-seat{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));display:block;overflow:visible;scroll-snap-align:start;padding-top:calc(var(--navh) + env(safe-area-inset-top) + 10px)}
-.dm-seat .wrap{display:block;max-width:720px}
-/* the figures' lists of seats share a class name with the top bar's links: theirs stay lists */
-:is(.dm-seat,.dm-info) .links{display:block;gap:0;margin:0}
-.dm-back{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:500 13.5px/1 var(--sans);color:var(--ink2);cursor:pointer}
-.dm-hint{margin:4px 0 12px;font-size:14.5px;color:var(--ink2)}
-:is(.dm-seat,.dm-info) .mp-story{grid-column:auto;grid-row:auto;padding:0}
-:is(.dm-seat,.dm-info) .mp-story .st-head h2{font:400 clamp(26px,7.4vw,38px)/1.08 var(--serif);letter-spacing:-.012em}
-.dm-notes{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
-.mp .dm-notes{margin-top:18px!important;padding-top:12px!important;border-top:1px solid var(--rule)!important}
-.mp .dm-notes.none{display:none}
-.mp .dm-notes .lg-note,.mp .dm-notes .lg-undrawn{display:block;margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--mute)}
-.dm-full{display:inline-block;margin-top:12px;color:var(--ink);font-weight:600;font-size:13.5px}
-@media(min-width:900px){.dm-ctl{grid-template-columns:repeat(2,minmax(0,16em)) 5.4em minmax(0,22em)}.mp .dm-ctl .mp-search{grid-column:4;justify-self:end;width:100%}#dm-draw .lg-draw{max-width:560px;margin:0 auto}.dm-map h2{min-height:1.06em}}
-@media(max-height:700px){.dm-ctl label>span:first-child{display:none}.dm-ctl{margin-top:8px;row-gap:6px}.mp .dm-ctl .mp-search label{height:36px}.mp .dm-ctl .mp-search input{height:34px}.dm-ctl .pick select{height:34px;background-position:calc(100% - 17px) 15px,calc(100% - 12px) 15px}.dm-ctl .pick .fd-trigger{min-height:34px}#dm-places{display:none}.dm-view .mp-stage,.dm-view.mp-view .mp-stage{min-height:150px}.dm-more{height:28px;margin-top:2px}.dm-filters{margin-top:6px;gap:4px}html.mp-dawn .mp .dm-filters .lg-jump button{height:28px}}
+/* show as */
+.dm-as:empty{display:none}
+.dm-as{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(100% + 2px)}
+.dm-as .t{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 9px 0 11px;border:0;border-radius:999px;color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer}
+.dm-as .t svg{width:17px;height:17px;flex:none}
+.dm-as .t .chev{width:16px;height:16px;margin-left:-3px;transition:transform .16s}
+.dm-as.open .t .chev{transform:rotate(180deg)}
+.dm-as .p{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(300px,calc(100vw - 20px));max-height:calc(100vh - var(--dm-top) - 110px);max-height:calc(100svh - var(--dm-top) - 110px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 18px 44px -12px rgb(20 10 40/.35)}
+.dm-as.open .p{display:block}
+.dm-as .p button{display:grid;grid-template-columns:minmax(0,1fr);width:100%;padding:8px 12px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.dm-as .p button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-as .p b{font-size:14.5px;font-weight:600;line-height:1.3}
+.dm-as .p small{font-size:12.5px;line-height:1.35;color:var(--mute)}
+.dm-as .p [role=menuitemradio][aria-checked=true]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.dm-as .tog{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--rule)}
+.dm-as .p .tog button,.dm-as .p .fsb{grid-template-columns:1fr auto;align-items:center;min-height:38px;padding:0 12px;font-size:14.5px;font-weight:500}
+.dm-as .tog button::after{content:"";width:32px;height:19px;border-radius:99px;background:radial-gradient(circle 7px at 9.5px 50%,var(--bg) 98%,transparent) no-repeat,var(--rule2);transition:background-position .16s,background-color .16s}
+.dm-as .tog button[aria-checked=true]::after{background-position:13px 0,0 0;background-color:var(--ink)}
+.dm-as .p .fsb{margin-top:6px;border-top:1px solid var(--rule);border-radius:0 0 12px 12px;padding-top:4px}
 
-/* big screens: one screen holds both. The map is a square as tall as the screen allows, on the right;
-   on the left the heading, menus and chips, then the figures of the seat chosen (moved up from the
-   page below by the script, which asks the same question), in a column that scrolls by itself. The
-   square leaves that column 400px at least; the page's width follows, so the top bar still lines up */
-.dm-side{display:contents}
-.dm-info{display:none}
-@media (min-width:1100px) and (min-height:600px){
-.mp .dm-ctl .mp-search{grid-column:1/-1;justify-self:stretch}
-:root{--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 92px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(640px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
-.nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
-.wrap{max-width:var(--em-w)}
-.wrap.dm-map{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);grid-template-rows:var(--em-sq) 48px;column-gap:40px;align-content:start}
-.dm-side{display:block;grid-column:1;grid-row:1/3;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--rule2) transparent}
-.dm-view.mp-view{grid-column:2;grid-row:1;height:var(--em-sq);margin:0}
-.dm-foot{grid-column:2;grid-row:2;min-width:0}
-.dm-map h2{min-height:2.12em;align-items:flex-start;text-wrap:balance}
-.dm-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.4em}
-.mp .dm-ctl .mp-search{grid-column:1/-1}
-/* the chips wrap, beside their label: a mouse can't swipe a row along */
-.dm-filters{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:12px}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row{position:relative;flex-wrap:wrap!important;overflow:visible;row-gap:6px;padding-left:88px!important}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row button{padding:0 9px}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{position:absolute;left:0;top:1px;height:30px;width:86px;margin:0!important}
-html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
-.dm-info{display:block;margin-top:20px;padding-bottom:8px}
-.dm-seat,.dm-more{display:none}
+/* the map */
+main .dm .dm-view.mp-view{position:sticky;top:calc(var(--dm-top) - var(--dm-lift,0px));z-index:1;grid-column:auto;grid-row:auto;display:block;height:calc(100vh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));height:calc(100svh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));min-height:0;max-height:none;margin:0;container-type:normal}
+main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
+.dm{--dm-sea:#ecebf6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dm{--dm-sea:#0d1230}}
+:root[data-theme=dark] .dm{--dm-sea:#0d1230}
+.dm-view.v-chamber .mp-stage,.dm-view.v-list .mp-stage{background:var(--bg)!important}
+.dm-view.v-chamber .dm-key{background:none}
+.dm-key .k-side{display:none}
+.dm-key .k-mid{display:contents}
+/* under an upright phone's or tablet's chamber the key is as wide as the room: each side under its own benches, and the crossbench, or the scale, between them */
+@media (max-width:599px),(max-width:899px) and (min-height:561px){
+.dm-view.v-chamber .dm-foot{left:0;right:0;max-width:none}
+.dm-view.v-chamber .dm-key{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;box-sizing:border-box;width:calc(100% - 28px);max-width:max(402px,var(--dm-room,0px));min-height:56px;margin:0 auto;padding:0}
+.dm-view.v-chamber .dm-key .k-side{display:block;line-height:1.2;white-space:nowrap}
+.dm-key .k-side:last-child{text-align:right}
+.dm-key .k-side :is(b,strong,span){display:block}
+.dm-key .k-side b{font-size:13px;font-weight:600;color:var(--ink)}
+.dm-key .k-side strong{font-size:26px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.dm-key .k-side :is(small,span){font-size:12px;font-weight:400;color:var(--mute)}
+.dm-view.v-chamber .dm-key .k-mid{display:block;text-align:center}
+.dm-view.v-chamber .dm-key .k-sw{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+.dm-view.v-chamber .dm-key .k-sw .lead{display:none}
+/* (a scale with its title, its ends, and a line for whoever isn't on it is no taller than a side, so the room holds still from tab to tab) */
+.dm-view.v-chamber .dm-key .k-t{margin-bottom:4px;font-size:12px;line-height:14px}
+.dm-view.v-chamber .dm-key :is(.k-g,.k-e){width:min(200px,100%);margin-inline:auto}
+.dm-view.v-chamber .dm-key .k-g{height:8px}
+.dm-view.v-chamber .dm-key .k-e{margin-top:2px;font-size:11px;line-height:13px}
+.dm-view.v-chamber .dm-key .k-h{justify-content:center;margin-top:1px;font-size:11px;line-height:13px}
 }
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-barh) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.dm .mp-view:not(.fs) .mp-zoom button{border:0!important;width:38px;height:38px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
+.dm .mp-view:not(.fs) .mp-zoom #zfs{display:none}
+/* the senators keep the frame they're given */
+.dm .mp-view[data-sen="1"]:not(.fs) :is(#zin,#zout){display:none}
+/* a finger pinches: the buttons are for a mouse */
+@media(pointer:coarse){.dm .mp-view:not(.fs) :is(#zin,#zout){display:none}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-barh) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) :is(.mp-near,.mp-filter){margin-left:46px}}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
+.dm .mp-view:not(.fs) .mp-credit{bottom:calc(var(--dm-lap) + 3px)}
+/* what the page leaves to the engine's full screen, and the engine's own key and rail */
+.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off{display:none!important}
 
-/* the closest seats */
-.em-close{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;flex:0 1 auto;min-height:0}
-.em-close li{flex:0 1 56px;min-height:38px;border-bottom:1px solid var(--rule)}
-.em-close button{all:unset;box-sizing:border-box;width:100%;height:100%;display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) auto;align-items:center;column-gap:12px;cursor:pointer}
-.em-close button:focus-visible{outline:2px solid var(--ink)}
-.em-close .nm{min-width:0;line-height:1.2}
-.em-close .nm b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.em-close .nm small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.em-close .tr{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.em-close .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c);min-width:3px}
-.em-close .v{text-align:right;line-height:1.2}
-.em-close .v b{display:block;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.em-close .v small{font-size:11.5px;color:var(--mute);white-space:nowrap}
-@media(min-width:900px){.em-close button{grid-template-columns:minmax(0,20em) minmax(0,1fr) 9em;column-gap:28px}.em-close .nm b{font-size:16px}}
-@media(max-height:700px){.em-close li{min-height:32px}.em-close .nm small,.em-close .v small{display:none}}
+/* the key, on the map's empty corner */
+.dm-foot{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left));bottom:calc(var(--dm-lap) + 8px);max-width:min(66%,250px);pointer-events:none}
+/* (the streets' credit runs along the map's foot: the key stands over it) */
+@media not all and (min-width:900px){.dm .mp-view:not(.fs):has(#credit:not([hidden])) .dm-foot{bottom:calc(var(--dm-lap) + 21px)}}
+@media(min-width:600px) and (max-height:560px){.dm .mp-view:not(.fs):has(#credit:not([hidden])) .dm-foot{bottom:20px}}
+.dm-key{padding:7px 10px 8px;border-radius:12px;background:color-mix(in srgb,var(--dm-sea) 80%,transparent);color:var(--ink2);font-size:12px;line-height:1.3}
+.dm-key:empty{display:none}
+.dm-key .k-t{margin-bottom:5px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.dm-key .k-g{position:relative;width:min(200px,50vw);height:9px}
+.dm-key .k-g i{display:block;height:100%;border-radius:99px}
+.dm-key .k-e{display:flex;justify-content:space-between;gap:10px;margin-top:4px;font-size:11.5px;font-variant-numeric:tabular-nums;width:min(200px,50vw)}
+.dm-key .k-sw{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:2px 12px}
+.dm-key .k-sw span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+/* (one column by Tasmania's south coast, where a pair of them would cover Franklin's members) */
+.dm-key .k-sw.one{grid-template-columns:auto}
+.dm-key.one{max-width:114px}
+.dm-key.one .k-sw{grid-template-columns:auto}
+.dm-key.one :is(.k-g,.k-e){width:94px}
+.dm-key.one .k-sh{flex-wrap:wrap;gap:2px 10px}
+.dm-key.one .k-e span:nth-child(2):nth-last-child(2){display:none}
+.dm-key .cs{font-weight:inherit}
+.dm-key .cs em{font-style:normal}
+.dm-key .k-sw i{width:9px;height:9px;border-radius:50%;flex:none}
+.dm-key .k-sw .n{margin-left:-2px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dm-key p{margin:5px 0 0}
+.dm-key .k-sh{display:flex;gap:12px;margin-top:6px}
+.dm-key .k-sh span{display:flex;align-items:center;gap:5px}
+.dm-key .k-sh svg{width:12px;height:12px;fill:none;stroke:var(--ink2);stroke-width:1.4}
+.dm-key .lg-bal{margin-top:6px}
+.dm-key .k-h{display:flex;align-items:flex-start;gap:6px}
+.dm-key .k-h i{width:16px;height:9px;margin-top:.24em;flex:none;border-radius:2px;background:repeating-linear-gradient(135deg,var(--rule2) 0 1.5px,transparent 1.5px 4px),var(--bg)}
+.dm .mp-view:not(.fs) .mp-stamp{display:none}
+
+/* waiting: the election asked for is named in the bar, with a rule running under it, and the last one's figures stand back */
+.dm-yr{position:relative}
+.dm.soon .dm-yr::after{content:"";position:absolute;left:18px;right:18px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent) 0 0/45% 100% no-repeat,color-mix(in srgb,var(--ink) 16%,transparent);animation:dm-run 1.1s cubic-bezier(.45,0,.55,1) infinite,dm-in .2s .15s both}
+.dm.soon :is(.mp-story,.dm-notes){opacity:.45;transition:opacity .25s .25s}
+@keyframes dm-run{from{background-position:-82% 0,0 0}to{background-position:182% 0,0 0}}
+@keyframes dm-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dm.soon .dm-yr::after{animation-duration:3s,.2s}}
+/* an address for another election, chamber, or place: nothing is named until the map knows it */
+.dm.cold :is(#dm-house,.dm-as,.dm-tabs>*,.dm-trail,.mp-story),.dm.cold .dm-yr .fd-text{visibility:hidden}
+/* what failed, in words, over whatever the map still shows */
+.dm .mp-loading.err{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 40px);padding:10px 16px;border-radius:12px;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.4;text-align:center;text-wrap:balance;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 4px 18px rgb(20 10 40/.16)}
+
+/* the card */
+.dm-card{position:relative;z-index:3;margin-top:calc(-1*var(--dm-lap));min-height:calc(var(--dm-peek) + var(--tbs));padding:0 max(18px,env(safe-area-inset-right)) calc(max(28px + var(--tbs),76px) + env(safe-area-inset-bottom)) var(--g);border-radius:var(--dm-lap) var(--dm-lap) 0 0;background:var(--bg);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 -10px 30px rgb(20 10 40/.10)}
+.dm-grab{display:block;width:38px;height:4px;margin:0 auto;position:relative;top:7px;border-radius:9px;background:var(--rule2)}
+/* (the bar is solid over what scrolls beneath it: the fade at an edge is the tabs' alone) */
+.dm-tabbar{position:sticky;top:var(--dm-tab);z-index:4;margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));border-radius:inherit;background:var(--bg);box-shadow:inset 0 -1px 0 var(--rule)}
+/* (stuck, it laps a pixel up under what it stands beneath: the two are placed to whole pixels apart, and a hairline can open between) */
+.dm-card.up .dm-tabbar{border-radius:0;box-shadow:0 -1px 0 var(--bg),inset 0 -1px 0 var(--rule)}
+.dm-tabs{display:flex;gap:20px;padding:6px max(18px,env(safe-area-inset-right)) 0 var(--g);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+/* (a place menu opens upward over the map and its bar) */
+.dm-card.lifted{z-index:6}
+.dm-tabs::-webkit-scrollbar{display:none}
+.dm-tabs button:focus-visible{outline-offset:-3px}
+.dm-tabs button{position:relative;flex:none;height:46px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.dm-tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.dm-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:3px 3px 0 0;background:var(--ink)}
+.dm-tabs.dm-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.dm-tabs.dm-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.dm-tabs.dm-fl.dm-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+
+/* where it is read, and the tab's own settings */
+.dm-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:11px}
+.dm-trail{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}
+.dm-trail .pick{min-width:0;flex:0 1 auto}
+.dm-trail .pick .fd-trigger,.dm-opts .st-sclab{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;min-height:36px;max-width:100%;padding:0 8px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer}
+.dm-trail .pick.on .fd-trigger{border-color:var(--ink);font-weight:600}
+.dm-trail .fd-pop{max-width:min(280px,calc(100vw - 2*var(--g)));z-index:30}
+/* (every menu on the page: rows a thumb can hit, and one look for a heading and for the row in use) */
+:is(.dm-yr,.dm-trail) .fd-opt{padding:8px 12px;font-size:14.5px}
+.dm .dm-opts .lg-mgroup{padding:8px 12px 3px;font-weight:600}
+.dm-trail .up .fd-pop{top:auto;bottom:calc(100% + 6px)}
+.dm-trail .sep{flex:none;color:var(--mute);font-style:normal}
+.dm-trail.one .sep,.dm-trail.one #dm-stw{display:none}
+.dm-frame{font-weight:600;font-size:14.5px}
+.dm-bits{display:contents}
+.dm-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;max-width:100%;padding:0 11px 0 13px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;cursor:pointer}
+.dm-chip b{font-weight:400;font-size:17px;line-height:1}
+.dm-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%}
+.dm-opts:empty{display:none}
+.dm-opts .seg button{height:30px}
+.dm-opts em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.dm .dm-opts .lg-bmenu{position:relative;display:inline-flex;max-width:100%}
+.dm .dm-opts .st-sclab svg{flex:none;width:9.5px;height:7px;margin:1px 4px 0 5px;color:var(--ink)}
+.dm .dm-opts .st-scm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;min-width:min(100%,220px);max-width:min(300px,calc(100vw - 2*var(--g)));overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);box-shadow:0 18px 44px -12px rgb(20 10 40/.35)}
+.dm .dm-opts .lg-bmenu.up .st-scm{top:auto;bottom:calc(100% + 6px)}
+.dm .dm-opts .st-scm button{display:block;width:100%;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 14.5px/1.3 var(--sans);text-align:left;white-space:normal;cursor:pointer}
+.dm .dm-opts .st-scm button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm .dm-opts .st-scm button[aria-checked=true]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+
+/* the figures */
+.dm .mp-story{grid-column:auto;grid-row:auto;padding:0;margin-top:14px;font-size:14.5px;color:var(--ink)}
+.dm-hed h2{font:400 clamp(25px,7.1vw,36px)/1.09 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.dm-hed .dek{margin-top:8px;font-size:15.5px;line-height:1.45}
+.dm-by{display:flex;align-items:center;gap:8px;margin:9px 0 0;font-size:15.5px;font-weight:600;line-height:1.35}
+.dm-by i{width:11px;height:11px;flex:none;border-radius:50%}
+.dm-by+.dek{margin-top:4px}
+.dm-sec{margin-top:26px}
+.dm-sec.first{margin-top:18px}
+.dm-sec h3{margin:0 0 9px;font:600 15.5px/1.25 var(--sans);color:var(--ink)}
+.dm-sec h3 small{margin-left:5px;font-weight:400;font-size:13px;color:var(--mute)}
+.dm-sec h4{margin:0 0 4px;font:500 13px/1.3 var(--sans);color:var(--mute)}
+.dm-rg h4{margin:14px 0 0}
+.dm-say{margin:0 0 9px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.dm-note{margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.dm-where2{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.dm-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.dm-btn{min-height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.dm-btn:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+/* a chamber as one bar */
+.dm-comp{position:relative}
+.dm-comp>div{display:flex;gap:1.5px;height:30px;border-radius:9px;overflow:hidden;background:var(--bg)}
+.dm-comp i{display:grid;place-items:center;min-width:2px;color:#fff;font-style:normal;overflow:hidden}
+.dm-comp i b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+/* (a stretch the majority's mark crosses has its figure in the longer part) */
+.dm-comp i:is(.l,.r) b{width:var(--w);text-align:center}
+.dm-comp i.l b{justify-self:start}
+.dm-comp i.r b{justify-self:end}
+.dm-comp i.vac{background:repeating-linear-gradient(135deg,var(--rule2) 0 2px,transparent 2px 5px)}
+.dm-comp.sm>div{height:20px;border-radius:6px}
+.dm-comp.sm i b{font-size:12px}
+.dm-comp>u{display:block;position:relative;height:19px;text-decoration:none}
+.dm-comp>u::before{content:"";position:absolute;left:50%;top:-34px;height:38px;border-left:2px solid var(--ink);margin-left:-1px;box-shadow:0 0 0 1px var(--bg)}
+.dm-comp>u span{position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:12px;line-height:1.2;color:var(--mute);white-space:nowrap}
+.dm-ps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(max-content,1fr));gap:9px 12px}
+.dm-ps li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+.dm-ps span{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.dm-ps i,.dm-in i,.dm-row .nm>i,.dm-type .nm i{flex:none;width:9px;height:9px;border-radius:50%}
+.dm-row .nm>i,.dm-type .nm i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.dm-ps b{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.dm-ps small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:374px){.dm-ps span{font-size:12px;gap:5px}.dm-ps{column-gap:8px}}
+@media(max-width:339px){.dm-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* (a row of three leaves the fourth or the seventh group alone under it: they go by twos and fours, or in one row where the card is wide enough) */
+.dm-sec:has(>.dm-ps){container-type:inline-size}
+@media(max-width:599px),(min-width:900px){
+.dm-ps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:376px){.dm-ps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@container (min-width:480px){.dm-ps:has(>li:nth-child(5):last-child){grid-template-columns:repeat(5,auto);justify-content:space-between}}
+}
+@container (min-width:430px){.dm-ps:has(>li:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(max-content,1fr))}}
+@container (min-width:730px){.dm-ps:has(>li:nth-child(7):last-child){grid-template-columns:repeat(7,auto);justify-content:space-between}}
+.dm-in{display:flex;flex-wrap:wrap;gap:3px 14px;margin:9px 0 0;font-size:13.5px;color:var(--ink2)}
+.dm-in span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dm-in b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+/* one row for every list */
+.dm-rows{border-top:1px solid var(--rule)}
+.dm-row{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,8.2em) minmax(40px,1fr) 4em;align-items:center;gap:0 12px;width:100%;min-height:44px;padding:5px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font-size:14.5px;text-align:left}
+button.dm-row{cursor:pointer}
+button.dm-row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dm-row:has(>.d){grid-template-columns:minmax(0,8.2em) minmax(40px,1fr) 3.8em 3.2em}
+.dm-row .nm{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.25}
+.dm-row .nm>span{min-width:0}
+.dm-row .nm b{font-weight:600}
+.dm-row em{font-style:normal;color:var(--mute);font-weight:400}
+.dm-row small{display:block;font-size:12.5px;line-height:1.3;color:var(--mute);font-weight:400}
+.dm-row .v{text-align:right;font-variant-numeric:tabular-nums}
+.dm-row .d{text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dm-row[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.dm-rows.short .dm-row{grid-template-columns:2.6em minmax(40px,1fr) 4em;min-height:40px}
+.dm-rows.short .dm-row:has(>.d){grid-template-columns:2.6em minmax(40px,1fr) 3.8em 3.2em}
+.dm-rows.bare .dm-row{grid-template-columns:minmax(0,1fr) auto}
+.dm-rows.bare .dm-row .nm>i{align-self:flex-start;margin-top:5px}
+.dm-rows.ranks .dm-row{grid-template-columns:minmax(0,1fr) auto 4.4em}
+.dm-rows.ranks .dm-row .v{font-weight:600}
+.dm-rows.say .dm-row{align-items:start;padding:9px 0}
+.dm-rows.two{border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:16px}
+.dm-rows.two .dm-row .v:empty{display:none}
+.dm-rows.close .dm-row{grid-template-columns:minmax(0,11.4em) minmax(28px,1fr) 76px;min-height:50px}
+.mp-story .dm-rows.close .tr>i{width:calc(100%*var(--m)/var(--top));transition:width .35s ease}
+.dm-rows.cands .dm-row{grid-template-columns:minmax(0,10.6em) minmax(40px,1fr) 3em 3.2em;min-height:48px}
+.dm-rows.cands .dm-row:not(:has(>.d)){grid-template-columns:minmax(0,10.6em) minmax(40px,1fr) 3em}
+.dm-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 24px}
+/* a track: a share, two shares end to end, or a gain and loss about the middle */
+.tr{position:relative;display:block;height:9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mp-story .tr>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;min-width:2px}
+.mp-story .tr.two{display:flex;background:none;gap:1.5px;border-radius:5px;overflow:hidden}
+.mp-story .tr.two>i{position:static;border-radius:0}
+.mp-story :is(.tr.two,.tr.mid)>u{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--bg)}
+.mp-story .tr.mid>u{top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.mp-story .tr.mid>i{left:auto;border-radius:0}
+.mp-story .tr.dot{height:2px}
+.mp-story .tr.dot>i{top:-5px;bottom:auto;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg)}
+.mp-story .tr s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+/* two figures over one bar */
+.dm-count p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.dm-count>div{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px}
+.dm-count>div>span{display:grid;align-content:end}
+.dm-count .r{text-align:right}
+.dm-count em{font-style:normal;font-weight:600;font-size:14.5px}
+.dm-count small{font-size:13px;color:var(--mute)}
+.dm-count b{font-size:31px;font-weight:600;line-height:1.15;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.dm-count .tr{height:14px;border-radius:7px}
+.dm-count p.f{margin:9px 0 0;font-size:14.5px;color:var(--ink2)}
+/* the vote, House and Senate in one table */
+.dm-vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.dm-vt th,.dm-vt td{padding:0 0 0 10px;height:42px;border-bottom:1px solid var(--rule);text-align:center;font-weight:400;font-variant-numeric:tabular-nums}
+.dm-vt thead th{height:28px;font-size:12.5px;color:var(--mute);vertical-align:bottom;padding-bottom:5px}
+.dm-vt .p{padding-left:0;text-align:left;white-space:nowrap}
+.dm-vt td.t{width:34%}
+.dm-vt td.c,.dm-vt td.s,.dm-vt td.h{width:4em}
+.dm-vt td.c{color:var(--mute)}
+.dm-vt td:nth-child(3){font-weight:600}
+.dm-vt .p button,.dm-vt .p span{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0 0 0 -8px;padding:0 10px 0 8px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer}
+.dm-vt .p span{cursor:default}
+.dm-vt .p i{width:9px;height:9px;border-radius:50%;flex:none}
+.dm-vt .p button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 9%,transparent);font-weight:600}
+/* how the votes were cast */
+.dm-ct{width:100%;border-collapse:collapse;border-top:1px solid var(--rule);font-size:14.5px;font-variant-numeric:tabular-nums}
+.dm-ct :is(th,td){padding:7px 0 7px 10px;border-bottom:1px solid var(--rule);text-align:center;font-weight:400;line-height:1.3}
+.dm-ct tbody th{padding-left:0;text-align:left}
+.dm-ct small{display:block;font-size:12.5px;color:var(--mute)}
+.dm-ct thead th{padding:6px 0 5px 10px;font-size:12.5px;color:var(--mute);vertical-align:bottom}
+.dm-ct td{width:4.6em}
+.dm-ct td:nth-of-type(2){font-weight:600}
+/* (the narrowest phones: a bar with no room to say anything goes, and the labels take the space) */
+@media(max-width:359px){.dm-ct td{width:3.9em}}
+@media(max-width:339px){.dm-vt :is(td.t,thead th[aria-hidden]){display:none}}
+/* states, both chambers a line each */
+.dm-sts{border-top:1px solid var(--rule)}
+.dm-sth,.dm-st{display:grid;grid-template-columns:38px minmax(0,1fr) 82px;align-items:center;column-gap:12px;width:100%}
+.dm-sts.solo :is(.dm-sth,.dm-st){grid-template-columns:38px minmax(0,1fr)}
+.dm-sth{padding:6px 0 0;font-size:12.5px;color:var(--mute)}
+.dm-st{min-height:46px;padding:5px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font-size:14.5px;text-align:left;cursor:pointer}
+.dm-st:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dm-dots{display:grid;grid-template-columns:repeat(6,10px);gap:4px;justify-content:start}
+.dm-dots.two{grid-template-columns:repeat(2,10px)}
+.dm-dots i{width:10px;height:10px;border-radius:50%}
+:is(.dm-dots,.dm-ps,.dm-in,.dm-mx) i.vac{background:none;box-shadow:inset 0 0 0 1.4px var(--mute)}
+.dm-dots.flat{display:flex}
+.dm-dots.flat i{width:13px;height:13px}
+/* (an electorate's members: its dots on the name's line, the counts in words under both) */
+.dm-rows.mem .dm-row{position:relative;grid-template-columns:minmax(0,1fr);min-height:50px}
+.dm-rows.mem .dm-row .v{position:absolute;right:0;top:0;height:100%;display:flex;align-items:center}
+.dm-rows.mem .dm-row:has(small){min-height:56px}
+.dm-rows.mem .dm-row:has(small) .v{top:9px;height:auto}
+.dm-rows.mem .dm-row small{margin-top:3px}
+.dm-sr{display:flex;align-items:center;gap:18px}
+.dm-sr .dm-in{margin:0}
+.dm-sr .dm-dots{flex:none;grid-template-columns:repeat(6,13px);gap:5px}
+.dm-sr .dm-dots.two{grid-template-columns:repeat(2,13px)}
+.dm-sr .dm-dots i{width:13px;height:13px}
+.dm-mx{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dm-mx :is(th,td){height:42px;padding:0 2px;border-bottom:1px solid var(--rule);text-align:center;font-weight:500}
+.dm-mx thead th{height:auto;padding-bottom:6px;vertical-align:bottom;font-size:12px;font-weight:400;line-height:1.25;color:var(--mute)}
+.dm-mx thead i{display:block;width:9px;height:9px;margin:0 auto 4px;border-radius:50%}
+.dm-mx tbody th{width:3em;padding:0;text-align:left}
+.dm-mx button{min-height:40px;margin-left:-8px;padding:0 10px 0 8px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer}
+.dm-mx button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-mx .z{color:var(--rule2);font-weight:400}
+.dm-lab{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.dm-lab>span{display:block;margin-bottom:4px}
+.dm-lab>span b{font-weight:600;color:var(--ink)}
+.dm-types{border-top:1px solid var(--rule)}
+.dm-type{display:block;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.dm-type[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-type .nm{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14.5px;font-weight:600}
+.dm-type em{font-style:normal;font-weight:400;color:var(--mute)}
+.dm-type small{display:block;margin-top:5px;font-size:12.5px;color:var(--mute)}
+/* a seat's record */
+.dm-hist{display:block;width:100%;max-width:460px;height:auto;overflow:visible}
+.dm-hist text{font:400 11px var(--sans);fill:var(--mute)}
+.dm-hist text.on{fill:var(--ink);font-weight:600}
+/* the cities, a strip on the country's card and one wide window on a state's */
+.dm-tiles{display:flex;gap:10px;margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding:0 max(18px,env(safe-area-inset-right)) 2px var(--g);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.dm-tiles::-webkit-scrollbar{display:none}
+.dm-tiles button{flex:none;width:112px;padding:0;border:0;background:none;color:var(--ink);font-size:13.5px;font-weight:500;text-align:left;cursor:pointer}
+.dm-tiles canvas,.dm-city.one canvas{display:block;width:100%;height:112px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);margin-bottom:6px}
+.dm-city.one button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.dm-city.one canvas{height:clamp(170px,46vw,240px);margin:0}
+/* the engine's own blocks, in the card's dress */
+.dm-flows .flow{margin-top:0;padding:10px 0;border-top:1px solid var(--rule)}
+.dm-flows .flow .fh{font-size:14.5px}
+.dm-flows .flow .fh span{font-size:13px;color:var(--mute)}
+.dm-flows .flow .fb{height:11px;border-radius:6px;gap:1.5px}
+.dm-flows .flow .fl{font-size:13px;color:var(--ink2)}
+.mp-dawn .mp-story .dist{margin-top:0}
+.mp-dawn .mp-story .dm-note+.dist{margin-top:14px}
+.mp-dawn .mp-story .st-note{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.mp-dawn .mp-story .st-foot{margin-top:28px;padding:12px 0 0;border:0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+.mp-story .facts{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--rule)}
+.mp-story .facts :is(dt,dd){margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4}
+.mp-story .facts dt{color:var(--mute)}
+.dm-notes{margin-top:10px}
+.dm-notes:empty{display:none}
+.mp .dm-notes .lg-note{display:block;margin:0 0 6px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.dm-full{display:inline-block;margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
+
+/* in the engine's full screen: its labels' column as wide as its longest, and the strip of cities to its panel's edges */
+html.mp-dawn #fs .mp-legend{--lg-col:98px}
+#fs .dm-tiles{margin-inline:-16px;padding-inline:16px}
+html.mp-dawn .fs-toast{left:calc(var(--fs-l) + 10px);top:19px;bottom:auto;transform:none}
+html.mp-dawn .fs.bare .fs-toast{left:calc(var(--fs-g) + var(--fs-bar) + 20px)}
+
+/* back to the map, once the card has covered it */
+.dm-up{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px 0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;box-shadow:0 10px 28px -8px rgb(20 10 40/.5);cursor:pointer}
+.dm-up svg{width:16px;height:16px}
+
+/* the list, the chamber and the chart fill the screen under the page's bar, and go up behind it with the card */
+:is(.ch-on .dm,.dm:has(>.dm-view:is(.v-list,.v-chamber))) .dm-bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -5px;background:linear-gradient(var(--bg) calc(100% - 12px),transparent)}
+main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(100vh - var(--dm-top) - 38px);height:calc(100svh - var(--dm-top) - 38px)}
+/* (they leave the card its tabs alone. A chamber is no taller than its room, its words, and its key need) */
+main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115vw + 188px);height:min(100svh - var(--dm-top) - 38px,115vw + 188px)}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-barh) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
+.dm .mp-view:not(.fs) .ls-bar{margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding-inline:var(--g) max(18px,env(safe-area-inset-right))}
+.dm .mp-view:not(.fs) .ls-head{padding-inline:0}
+.dm .mp-view:not(.fs) .ls-row{left:0;right:0}
+.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-barh) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
+/* (its first lines run beside the "show as" pill, the rest full width) */
+.dm .mp-view:not(.fs) .ch-hed{text-wrap:wrap}
+.dm .mp-view:not(.fs) .ch-hed::before{content:"";float:right;width:104px;height:30px}
+/* (a small chart's note opens up over its foot, and the chart keeps its size) */
+.mp-chart{overflow:hidden auto}
+.ch-tag{pointer-events:none}
+.ch-tag rect{fill:var(--ink)}
+.ch-tag text{fill:var(--bg);font-size:12.5px;font-weight:600}
+.ch-plot{min-height:var(--ch-least,0px)}
+.ch-fold,.ch-fold[open]{position:relative;max-height:none;overflow:visible}
+.ch-fold .ch-more{position:absolute;z-index:3;left:-6px;right:-6px;bottom:calc(100% + 6px);max-height:min(46vh,340px);overflow:auto;padding:12px 14px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 14px 36px -12px rgb(20 10 40/.4);font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.ch-fold .ch-dek{margin:0 0 7px;font-size:inherit;color:var(--ink)}
+/* (the list's end hands the scroll on to the page) */
+.dm .mp-view:not(.fs) .ls-grid{overscroll-behavior:auto}
+
+/* a small phone, or one with a short window: the key takes a size down, so the south-east shows beside it */
+@media (max-width:599px) and (max-height:600px),(max-width:340px){
+.dm-key{padding:6px 8px;font-size:11px}
+.dm-key .k-t{margin-bottom:4px;font-size:11.5px}
+.dm-key .k-e{font-size:10.5px}
+.dm-key :is(.k-g,.k-e){width:min(170px,46vw)}
+.dm-key .k-sw{gap:1px 9px}
+.dm-key .k-sw span{gap:5px}
+.dm-key .k-sw i{width:8px;height:8px}
+.dm-key .cs em{font-size:0}
+.dm-key .cs em::after{content:".";font-size:11px}
+.dm-key p{margin-top:3px}
+.dm-view.v-chamber .dm-key .k-sw{gap:1px 9px}
+}
+/* (under a chamber on a narrow screen, more of the row goes to what's between the two sides) */
+@media (max-width:380px){
+.dm-view.v-chamber .dm-key{column-gap:8px}
+.dm-view.v-chamber .dm-key .k-e{gap:4px}
+.dm-view.v-chamber .dm-key .cs em{font-size:0}
+.dm-view.v-chamber .dm-key .cs em::after{content:".";font-size:11px}
+}
+@media (max-width:340px){
+.dm-view.v-chamber .dm-key{min-height:60px}
+.dm-view.v-chamber .dm-key .k-side :is(small,span){font-size:11px}
+}
+@media (max-width:340px){.dm-trail{gap:4px}.dm-trail .pick .fd-trigger{gap:2px;padding:0 6px 0 10px;font-size:13px}}
+
+@media(min-width:600px){.dm-ps{grid-template-columns:repeat(6,auto);justify-content:space-between}}
+
+/* wide: the card and the map side by side, under one bar */
+@media (min-width:900px),(min-width:600px) and (max-height:560px){
+:root{--em-foot:56px;--em-bar:56px;--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(600px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
+.nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
+.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
+main>section.sec.mp.dm:last-child{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);column-gap:40px;align-items:start;align-content:start;padding:var(--dm-top) max(var(--col),env(safe-area-inset-right)) 0 var(--col)}
+.dm-bar{grid-column:1/-1;grid-row:1;z-index:5;gap:12px;margin:0;padding:0;background:var(--bg)}
+.dm-bar .seg,.dm-yr,.dm-as .t{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
+.dm-bar .seg button{height:32px}
+.dm-ib.f{display:none}
+.dm-finder,.dm-finder.open{display:block;position:static;z-index:auto;flex:1 1 auto;min-width:0;max-width:22rem;margin-left:auto;padding:0;border-radius:0;box-shadow:none}
+.dm-finder .dm-places{display:none}
+/* (the polls page's search pill) */
+.mp .dm-ctl .mp-search label{height:36px;padding-left:12px}
+.mp .dm-ctl .mp-search input{height:34px;font-size:15px}
+.mp .dm-ctl .sugg{top:42px}
+.dm-as{position:relative;right:auto;top:auto;flex:none}
+.dm-as .t{height:38px;padding:0 11px 0 13px}
+main .dm .dm-view.mp-view{grid-column:2;grid-row:2;top:calc(var(--dm-top) + var(--dm-barh));height:calc(var(--em-sq) + var(--em-foot))}
+main .dm .dm-view .mp-stage{inset:0 0 var(--em-foot);border-radius:18px;border:1px solid var(--rule)}
+main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(var(--em-sq) + var(--em-foot))}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:12px;bottom:0;left:18px;right:18px;padding:0}
+main .dm .dm-view.v-list .mp-stage{inset:0}
+.dm .mp-view:not(.fs) .mp-chart{padding:16px 18px 10px}
+.dm .mp-view:not(.fs) .ch-hed{text-wrap:balance}
+.dm .mp-view:not(.fs) .ch-hed::before{display:none}
+.dm .mp-view:not(.fs) .ls-bar{margin:0;padding-inline:0}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:12px;right:12px;left:auto}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near,.mp-filter){margin-left:0}
+.dm .mp-view:not(.fs) .mp-zoom #zfs{display:grid}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near,.mp-filter){top:12px;left:12px}
+.dm .mp-view:not(.fs) .mp-credit{bottom:4px;right:6px}
+.dm-foot{left:0;right:0;bottom:0;max-width:none;height:var(--em-foot);display:flex;align-items:center}
+.dm-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0;background:none;font-size:13px}
+.dm-key .k-t{margin:0;font-size:13.5px}
+.dm-key :is(.k-g,.k-e){width:240px}
+.dm-key .k-g{height:10px}
+.dm-key .k-e{font-size:12.5px}
+.dm .mp-view:not(.fs,.v-chamber) .mp-stamp{display:block}
+.dm-key .k-sw{display:flex;flex-wrap:wrap;gap:4px 16px}
+.dm-key .k-sw .n{display:none}
+.dm-key p,.dm-key .k-sh{margin:0}
+.dm-card{grid-column:1;grid-row:2;margin:0;padding:0 0 40px;border-radius:0;background:none;box-shadow:none;z-index:auto;min-height:calc(var(--em-sq) + var(--em-foot))}
+.dm-grab,.dm-up{display:none}
+.dm-tabbar{margin:0;border-radius:0;box-shadow:0 -1px 0 var(--bg),inset 0 -1px 0 var(--rule)}
+.dm-tabs{padding:0;gap:18px}
+.dm-tabs.snug{gap:9px}
+.dm-tabs.snug button{font-size:14px}
+.dm-tabs button{height:42px}
+.dm-hed h2{font-size:clamp(28px,2.5vw,38px)}
+.dm-tiles{margin:0;padding:0 0 2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.dm-tiles button{width:auto}
+.dm-city.one canvas{height:200px}
+.dm-ps{grid-template-columns:repeat(3,minmax(max-content,1fr));justify-content:normal}
+}
+@media (min-width:900px) and (max-width:1099px){:root{--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 400px))}main>section.sec.mp.dm:last-child{column-gap:28px}.dm-key .k-sw{column-gap:11px}}
+/* a phone on its side: the map takes the height there is */
+@media (min-width:600px) and (max-height:560px){
+:root{--em-bar:46px;--em-foot:0px;--em-sq:48vw;--em-h:calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - 10px)}
+@supports (height:100svh){:root{--em-h:calc(100svh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - 10px)}}
+main>section.sec.mp.dm:last-child{column-gap:20px}
+main .dm .dm-view.mp-view,main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:var(--em-h)}
+.dm-card{min-height:var(--em-h)}
+.dm-foot{left:6px;right:auto;bottom:6px;height:auto}
+.dm-key .k-sw.one,.dm-view.v-chamber .dm-key .k-sw{display:grid}
+.dm-key .k-sw .lead{display:none}
+.dm-key{display:block;padding:5px 8px;border-radius:10px;background:color-mix(in srgb,var(--dm-sea) 80%,transparent);font-size:11.5px}
+.dm-key :is(.k-g,.k-e){width:130px}
+.dm-key .k-g{height:8px}
+.dm-key .k-t{margin-bottom:4px;font-size:12px}
+.dm-key .k-e{margin-top:3px;font-size:10.5px}
+.dm-key p,.dm-key .k-sh{margin-top:4px}
+.dm-foot{max-width:200px}
+.dm-key .k-sw{gap:1px 10px}
+.dm-key .k-sw i{width:8px;height:8px}
+}
+/* 16px under a finger: iOS Safari zooms the page into any smaller field it focuses, and leaves it zoomed */
+@media (pointer:coarse){.mp .dm-ctl .mp-search input{font-size:16px}}
 </style>
 </head>
 <body>
@@ -221,7 +649,7 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
     <h1 class="sr">auspol tracker: both houses of Parliament, seat by seat</h1>
     <h2>Electoral map</h2>
     <p class="now-d">Seats in both houses of Parliament, election by election. <span id="em-date">May 2025</span>.</p>
-    <div class="now-mode em-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay every election since 1993"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
+    <div class="now-mode em-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button><button type="button" class="rp rp-l" id="replay" data-st="idle" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span id="rp-t">Replay since 1993</span></button></div>
     <div class="em-chambers">
       <section class="em-chamber" id="em-house" aria-labelledby="em-chapeau">
         <p class="em-chapeau" id="em-chapeau">{{chapeau}}</p>
@@ -241,68 +669,53 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
   </div>
 </section>
 
-<section class="sec mp" id="map" data-sec="map" aria-labelledby="map-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes emp dm-map">
-    <!-- on a big screen, the left column; elsewhere its parts sit in the panel as if it weren't there -->
-    <div class="dm-side" id="dm-side">
-    <header class="hd"><h2 id="map-h">{{mapHead}}</h2></header>
-    <div class="dm-ctl">
-      <label><span>Election</span><span class="pick"><select id="dm-year" aria-label="Election"></select></span></label>
-      <label><span>Basis</span><span class="pick"><select id="dm-basis" aria-label="Basis: what the map's colours show"></select></span></label>
-      <label class="dm-vw"><span>View</span><span class="pick"><select id="dm-view" aria-label="View: the map, or a list of the seats"><option value="map">Map</option><option value="list">List</option></select></span></label>
-      <!-- the full map's own search: seats, members, towns and polling places -->
-      <div class="mp-search">
+<section class="sec mp dm votes" id="map" data-sec="map" aria-labelledby="map-h">
+  <!-- one bar over the map and its figures: the election, the chamber, how the map is drawn, and the way to a place -->
+  <div class="dm-bar" id="dm-bar">
+    <div class="dm-yr"><button type="button" class="dm-ib" id="dm-prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><span class="pick"><select id="dm-year" aria-label="Election"><option value="{{LASTY}}" data-short="{{LASTY}}">{{LASTY}} election</option></select></span><button type="button" class="dm-ib" id="dm-next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></button></div>
+    <div class="seg" id="dm-house" role="radiogroup" aria-label="Chamber"><button type="button" role="radio" aria-checked="true">House</button><button type="button" role="radio" aria-checked="false">Senate</button></div>
+    <button type="button" class="dm-ib f" id="dm-find" aria-expanded="false" aria-controls="dm-finder" aria-label="Find a seat, member, or place"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg></button>
+    <div class="dm-finder" id="dm-finder">
+      <!-- the full map's own search: seats, members, towns, and polling places -->
+      <div class="dm-ctl"><div class="mp-search">
         <label><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
-          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a seat, member or place" aria-label="Search seats, members, suburbs and polling places" aria-controls="sugg" aria-expanded="false"></label>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a seat, member, or place" aria-label="Search seats, members, suburbs, and polling places" aria-controls="sugg" aria-expanded="false"></label>
         <div class="sugg" id="sugg" role="listbox" hidden></div>
-      </div>
+      </div></div>
+      <div class="dm-places" id="dm-places" role="group" aria-label="Go to a city"></div>
     </div>
-    <div class="mp-legend dm-slot none" id="dm-opts"></div>
-    <div class="dm-filters"><div class="mp-legend dm-slot none" id="dm-filters"></div><div class="dm-slot none" id="dm-places"></div></div>
-    <div class="dm-info" id="dm-info"></div>
-    </div>
-    <div class="mp-view dm-view" id="view">
-      <div class="mp-stage" id="stage">
-        <canvas id="cv" class="grab" aria-label="Map of the federal electoral divisions. Tap a seat to read its figures."></canvas>
-        <div class="mp-loading" id="loading">Loading the map</div>
-        <div class="mp-filter" id="filterpill" hidden></div>
-        <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back to the whole map" title="Back to the whole map" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button><button type="button" id="zfs" aria-label="Full screen" title="Full screen (F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-        <div class="mp-credit" id="credit" hidden><span class="mp-credit-long">Streets: </span>Powered by <a href="https://www.esri.com/" rel="noopener">Esri</a> · <span class="mp-credit-long">Esri, </span>TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="mp-credit-long"> contributors</span></div>
-        <div class="mp-list" id="list" hidden></div>
-        <div class="mp-tip" id="tip" hidden></div>
-      </div>
-      <div class="mp-foot" id="mapfoot" hidden></div>
-      <div class="mp-legend" id="legend"></div>
-      <div class="mp-frames" id="frames-jump"></div>
-      <div class="mp-time" id="time"></div>
-    </div>
-    <div class="dm-foot">
-      <div class="mp-legend dm-slot none" id="dm-draw"></div>
-      <button type="button" class="dm-more" id="dm-more"><span id="dm-more-t">Tap a seat; its figures are below</span> <span aria-hidden="true">↓</span></button>
-    </div>
-    <!-- parts of the full map's page its script expects, unused here -->
-    <div class="mp-off" hidden><button type="button" id="fsgo" tabindex="-1"></button><div class="mp-sec"><div class="rd-eyebrow"><span id="mp-meta"></span></div></div><div class="mp-lensrow"><div id="lenses"></div></div></div>
+    <div class="dm-as" id="dm-as"><button type="button" class="t"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 2.8 6.8 10 10.6l7.2-3.8zM3.4 10.2 10 13.7l6.6-3.5M3.4 13.4 10 16.9l6.6-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Seats</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-</section>
-
-<section class="sec mp dm-seat" id="seat" data-sec="map" aria-label="The seat chosen">
-  <div class="wrap">
-    <button type="button" class="dm-back" id="dm-back"><span aria-hidden="true">↑</span> The map</button>
-    <p class="dm-hint" id="dm-hint">Tap a seat on the map, or a seat type or state or territory above, to read it here.</p>
-    <article class="mp-story" id="story" aria-live="polite"></article>
-    <div class="mp-legend dm-slot dm-notes none" id="dm-notes"></div>
-    <a class="dm-full" id="dm-full" href="/map/">The full election map ↗︎</a>
+  <div class="mp-view dm-view" id="view">
+    <div class="mp-stage" id="stage">
+      <canvas id="cv" class="grab" aria-label="Map of the electorates. Choose one to read its figures."></canvas>
+      <div class="mp-loading" id="loading">Loading the map</div>
+      <div class="mp-filter" id="filterpill" hidden></div>
+      <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back" title="Back" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button><button type="button" id="zfs" aria-label="Full screen" title="Full screen (F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="mp-credit" id="credit" hidden><span class="mp-credit-long">Streets: </span>Powered by <a href="https://www.esri.com/" rel="noopener">Esri</a> · <span class="mp-credit-long">Esri, </span>TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="mp-credit-long"> contributors</span></div>
+      <div class="mp-list" id="list" hidden></div>
+      <div class="mp-tip" id="tip" hidden></div>
+    </div>
+    <div class="dm-foot"><div class="dm-key" id="dm-key"></div></div>
+    <div class="mp-foot" id="mapfoot" hidden></div>
+    <div class="mp-legend" id="legend"></div>
+    <div class="mp-frames" id="frames-jump"></div>
+    <div class="mp-time" id="time"></div>
   </div>
-</section>
-
-<section class="sec" id="closest" data-sec="map" aria-labelledby="closest-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes emp">
-    <header class="hd"><h2 id="closest-h">{{closestHead}}</h2><p class="dek">The ten closest seats of 2025. A seat’s margin is how many points over 50% the winner finished in the final two-candidate count.</p></header>
-    <ol class="em-close" id="em-close"></ol>
-    <p class="src">A margin of 1 point means a 51% to 49% finish. Tap a seat to find it on the map.</p>
+  <div class="dm-card" id="dm-card">
+    <i class="dm-grab" aria-hidden="true"></i>
+    <div class="dm-tabbar"><div class="dm-tabs" id="dm-tabs" role="tablist" aria-label="What the map and figures show"><button type="button" role="tab" aria-selected="true">Winner</button><button type="button" role="tab" aria-selected="false">Two-party</button><button type="button" role="tab" aria-selected="false">Primary</button><button type="button" role="tab" aria-selected="false">Preferences</button><button type="button" role="tab" aria-selected="false">Seat type</button><button type="button" role="tab" aria-selected="false">Census</button><button type="button" role="tab" aria-selected="false">Informal</button></div></div>
+    <div class="dm-head">
+      <div class="dm-trail" id="dm-trail"><span class="dm-frame" id="dm-frame" hidden></span><span class="pick" id="dm-stw"><button type="button" class="fd-trigger"><span class="fd-text">Australia</span><svg class="fd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><i class="sep" aria-hidden="true">›</i><span class="pick" id="dm-plw"><button type="button" class="fd-trigger"><span class="fd-text">All seats</span><svg class="fd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><span class="dm-bits" id="dm-bits"></span></div>
+      <div class="dm-opts" id="dm-opts"></div>
+    </div>
+    <article class="mp-story" id="story" role="tabpanel"><header class="dm-hed"><h2 id="map-h">{{mapHead}}</h2></header></article>
+    <div class="dm-notes" id="dm-notes"></div>
+    <a class="dm-full" id="dm-full" href="/map/">The earlier version of this map ↗︎</a>
   </div>
+  <button type="button" class="dm-up" id="dm-up" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4.5M5 9.2l5-5 5 5"/></svg>Map</button>
+  <!-- parts of the full map's page its script expects, unused here -->
+  <div class="mp-off" hidden><button type="button" id="fsgo" tabindex="-1"></button><div class="mp-sec"><div class="rd-eyebrow"><span id="mp-meta"></span></div></div><div class="mp-lensrow"><div id="lenses"></div></div></div>
 </section>
 </main>
 
@@ -323,127 +736,106 @@ const E=DATA;
 const GROUPS=[['alp','Labor'],['lnp','Coalition'],['grn','Greens'],['onp','One Nation'],['ind','Independents'],['oth','Others']];
 const HERO_C={alp:'var(--h-alp)',lnp:'var(--h-lnp)',grn:'var(--h-grn)',onp:'var(--h-on)',ind:'var(--h-ind)',oth:'var(--h-rest)'};
 const groupOf=ab=>ab==='ALP'?'alp':['LP','NP','LNP','CLP','LNQ'].includes(ab)?'lnp':ab==='GRN'?'grn':ab==='ON'?'onp':ab==='IND'?'ind':'oth';
-const PARTY={ALP:'Labor',LP:'Liberal',NP:'Nationals',LNP:'Liberal National',CLP:'Country Liberal',GRN:'Greens',ON:'One Nation',IND:'Independent',KAP:'Katter’s Australian',XEN:'Centre Alliance',CSA:'Community Strong Australia'};
-const party=ab=>PARTY[ab]||ab;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- the hero: both federal chambers, at each election and today ---------- */
-const H=E.history,SEN=E.senate,LASTY=H.length-1,SEN_DATE=new Intl.DateTimeFormat("en-AU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-let today=false,yi=LASTY;
-for(const prefix of ['em','em-senate']){
-  $('#'+prefix+'-bar').innerHTML=GROUPS.map(([k])=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
-  $('#'+prefix+'-list').innerHTML=GROUPS.map(([k,n])=>`<li style="--c:${HERO_C[k]}"><span>${n}</span><b></b><small></small></li>`).join('');
+/* ---------- the hero: both houses of Parliament at the election the map is on. The federal ones are this page's own
+   figures, up before the map is; a state's come with the map's event (dawnParl, .build/map/app/app-9-dawn.js) ---------- */
+const H=E.history,SEN=E.senate,LASTY=H.length-1,LAST=H[LASTY].y;
+const LEAD={alp:'Labor',lnp:'The Coalition',grn:'The Greens',onp:'One Nation',ind:'Independents',oth:'Others'};
+const SEATED=['alp','grn','ind','oth','onp','lnp'];   // a bar runs as the map's do: Labor, the crossbench, the Coalition
+for(const p of ['em','em-senate']){
+  $('#'+p+'-bar').innerHTML=SEATED.map(k=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
+  $('#'+p+'-list').innerHTML=GROUPS.map(([k])=>`<li style="--c:${HERO_C[k]}"><span></span><b></b><small></small></li>`).join('');
 }
-function paintComposition(prefix,seats,prev){
-  const bar=$('#'+prefix+'-bar'),list=$('#'+prefix+'-list'),total=Object.values(seats).reduce((t,v)=>t+v,0),need=Math.floor(total/2)+1;
-  GROUPS.forEach(([k],i)=>{bar.children[i].style.setProperty('--w',(100*seats[k]/total)+'%');const li=list.children[i];$('b',li).textContent=seats[k];const d=prev?seats[k]-prev[k]:null;$('small',li).textContent=d==null?'':d>0?'+'+d:d<0?'−'+(-d):'–'});
-  const m=$('#'+prefix+'-maj');m.style.setProperty('--x',(100*need/total)+'%');$('span',m).textContent=need+' for a majority';
-  bar.setAttribute('aria-label',(prefix==='em'?'House: ':'Senate: ')+GROUPS.map(([k,n])=>n+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
-  return {leaders:GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2]),total};
+/* one house: who leads it ("Labor won 94 of 150 House seats:"), the bar with the line a majority needs, and each
+   party's seats with the change. A state's own name for its Coalition goes in both */
+function paintHouse(p,name,verb,{total,seats},was,[lnp,short]=['The Coalition','Coalition']){
+  const need=Math.floor(total/2)+1,li=$('#'+p+'-list').children,bar=$('#'+p+'-bar'),said=GROUPS.map(([k,n])=>k==='lnp'?short:n);
+  GROUPS.forEach(([k],i)=>{const d=was?seats[k]-was[k]:null;$('span',li[i]).textContent=said[i];$('b',li[i]).textContent=seats[k];$('small',li[i]).textContent=d==null?'':d>0?'+'+d:d<0?'−'+-d:'–'});
+  SEATED.forEach((k,i)=>bar.children[i].style.setProperty('--w',100*seats[k]/total+'%'));
+  bar.setAttribute('aria-label',name+': '+GROUPS.map(([k],i)=>said[i]+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
+  const line=$('#'+p+'-maj');line.style.setProperty('--x',100*need/total+'%');$('span',line).textContent=need+' for a majority';
+  const [a,b]=GROUPS.map(g=>g[0]).sort((x,y)=>seats[y]-seats[x]),level=seats[a]===seats[b],who=k=>k==='lnp'?lnp:LEAD[k];
+  $('#'+(p==='em'?'em-chapeau':'em-senate-chapeau')).textContent=who(a)+(level?' and '+who(b).replace('The ','the '):'')+' '+verb(level)+' '+seats[a]+' of '+total+' '+name+' seats'+(level?' each':'')+':';
 }
-const LEAD=([k,n])=>k==='lnp'?'The Coalition':n;
-/* "Labor won 94 of 150 House seats", or two level leaders, "… 28 of 76 Senate seats each" */
-function chamberLine(prefix,leaders,total,verb,house){
-  const [a,b]=leaders,level=b&&b[2]===a[2];
-  return (level?LEAD(a)+' and '+(b[0]==='lnp'?'the Coalition':b[1]):LEAD(a))+' '+verb(level)+' '+a[2]+' of '+total+' '+house+' seats'+(level?' each':'');
+const month=iso=>MONF[+iso.slice(5,7)-1],verbs=(now,past)=>level=>now?(level?'hold':'holds'):past;
+const senateOn=(id,asOf,source)=>{$('#em-senate').title=id+' as at '+new Date(asOf+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+(source?'. '+source:'')};
+function paintFederal(i,now){
+  const h=H[i],s=now?SEN.today:SEN.history[i],k=now?i:i-1,from=SEN.history[i].asOf;
+  paintHouse('em','House',verbs(now,'won'),{total:h.total,seats:now?E.today.seats:h.seats},k<0?null:H[k].seats);
+  paintHouse('em-senate','Senate',verbs(now,'held'),s,k<0?null:SEN.history[k].seats);
+  $('#em-date').textContent=now?'As Parliament sits today, with '+E.today.changed+' House seats changed since the election; the small figures are the change since then':month(h.date)+' '+h.y+', with the Senate as new terms began '+(+from.slice(0,4)===h.y?'that '+month(from):'in '+month(from)+' '+from.slice(0,4))+(i?'; the small figures are the change from the election before':'');
+  $('#em-senate').hidden=false;senateOn('Senate',s.asOf,s.source);
 }
-function paintHouse(){
-  const now=today&&yi===LASTY,{leaders,total}=paintComposition('em',now?E.today.seats:H[yi].seats,now?H[LASTY].seats:yi?H[yi-1].seats:null);
-  $('#em-chapeau').textContent=chamberLine('em',leaders,total,level=>now?(level?'hold':'holds'):'won','House')+':';
-  const sat=SEN.history[yi]&&SEN.history[yi].asOf;
-  $('#em-date').textContent=now?'As Parliament sits today, with '+E.today.changed+' House seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(sat?', with the Senate as it first sat that '+MONF[+sat.slice(5,7)-1]:'')+(yi?'; the small figures are the change from the election before':'');
+function paintState({now,lnp,when,lower,upper}){
+  paintHouse('em',lower.name,verbs(now,'won'),lower,lower.was,lnp);
+  if(upper){paintHouse('em-senate',upper.name,verbs(now,'held'),upper,null,lnp);senateOn(upper.name,upper.asOf,upper.source)}
+  $('#em-senate').hidden=!upper;$('#em-date').textContent=when;
 }
-function paintSenate(){
-  const now=today&&yi===LASTY,row=now?SEN.today:SEN.history[yi],prev=now?SEN.history[LASTY].seats:yi?SEN.history[yi-1].seats:null;
-  const {leaders,total}=paintComposition('em-senate',row.seats,prev);
-  $('#em-senate-chapeau').textContent=chamberLine('em-senate',leaders,total,level=>now?(level?'hold':'holds'):'held','Senate')+':';
-  $('#em-senate').title='Senate composition as at '+SEN_DATE.format(new Date(row.asOf+'T00:00:00Z'))+(row.source?'. '+row.source:'');
-}
-function paintState(key){
-  const f=E.frames[key];if(!f)return false;
-  const a=paintComposition('em',f.assembly.seats,null);
-  $('#em-chapeau').textContent=chamberLine('em',a.leaders,f.assembly.total,()=>'won',f.house)+':';
-  const b=paintComposition('em-senate',f.upperHouse.seats,null);
-  $('#em-senate-chapeau').textContent=chamberLine('em-senate',b.leaders,f.upperHouse.total,()=>'held',f.upper)+':';
-  $('#em-date').textContent=f.label+' · final Electoral Commission counts';
-  $('#em-senate').title=f.upper+' composition as at '+SEN_DATE.format(new Date(f.upperHouse.asOf+'T00:00:00Z'))+'. '+f.upperHouse.source;
-  return true;
-}
-let selectedYear=H[LASTY].y;
-function paintChambers(){
-  if(paintState(selectedYear))return true;
-  const i=selectedYear==='now'?LASTY:H.findIndex(r=>String(r.y)===String(selectedYear));
-  if(i<0)return false;
-  yi=i;paintHouse();paintSenate();return true;
-}
-const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
+/* the election that's up: the address's until the map says, then the map's. One asked for here before the map is up waits for it */
+let on=LAST,parl=null,asked=null,heroIs='';
+{const a=new URLSearchParams(location.hash.slice(1)),y=a.get('y')||(a.get('c')==='senate'?'now':'');if(y==='now'||H.some(h=>String(h.y)===y))on=y==='now'?y:+y}
+const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label'),rpBtn=$('#replay');let rpTimer=0;
 function paintMode(){
-  const f=E.frames[selectedYear];
-  modeLabel.textContent=f?f.label:today?'Parliament today':'At the '+H[yi].y+' election';
-  modeBtn.disabled=!!f||(!today&&yi!==LASTY);
-  modeBtn.setAttribute('aria-label',f?'Showing '+f.label:today?'Showing Parliament as it sits today; switch to the 2025 result':'Showing the '+H[yi].y+' result; switch to Parliament today');
-  modeBtn.title=modeBtn.disabled?'The selected election':'Switch between today and the latest election';
+  modeLabel.textContent=parl?parl.label:on==='now'?'Parliament today':'At the '+on+' election';
+  modeBtn.disabled=!!parl||(on!=='now'&&on!==LAST);rpBtn.hidden=!!parl;
+  modeBtn.setAttribute('aria-label',modeBtn.disabled?modeLabel.textContent:on==='now'?'Parliament as it sits today; show the '+LAST+' result':'The '+LAST+' result; show Parliament as it sits today');
 }
-modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn||modeBtn.disabled)return;today=!today;paintMode();paintChambers()});
-paintMode();paintChambers();
-const rpBtn=$('#replay');let rpTimer=0;
-function finish(){clearTimeout(rpTimer);yi=LASTY;selectedYear=H[LASTY].y;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintChambers();paintNow()}
+function paint(){if(parl)paintState(parl);else paintFederal(on==='now'?LASTY:H.findIndex(h=>h.y===on),on==='now');paintMode()}
+modeBtn.addEventListener('click',e=>{
+  e.stopPropagation();if(rpOn||modeBtn.disabled)return;
+  const y=on==='now'?LAST:'now';if(yearSel.dataset.k)__map.setYear(y);else{asked=on=y;paint()}
+});
+/* the replay: every federal election since 1993, then back to the one the map is on */
+const rpSay=on=>{rpOn=on;rpBtn.dataset.st=on?'play':'idle';rpBtn.setAttribute('aria-pressed',on);$('#rp-t').textContent=on?'Stop the replay':'Replay since '+H[0].y};
+function finish(){clearTimeout(rpTimer);rpSay(false);paint();paintNow()}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){finish();return}
-  rpOn=true;today=false;paintMode();rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
-  const f0=dayFrac();let i=0;
-  const tick=()=>{yi=i;selectedYear=H[yi].y;paintChambers();paintMode();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
+  rpSay(true);const f0=dayFrac();let i=0;
+  const tick=()=>{paintFederal(i,false);modeLabel.textContent='At the '+H[i].y+' election';modeBtn.disabled=true;if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,1100)};tick();
 });
 
-/* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress.
-   It says what it's showing with a dawn-map event; the page's menus and heading follow ---------- */
-const mapSec=$('#map'),seatSec=$('#seat'),yearSel=$('#dm-year'),basisSel=$('#dm-basis'),viewSel=$('#dm-view');
-const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth'});
-const BASIS={informal:'Informality'};
+/* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress. It draws the map, its
+   figures, and their controls (.build/map/app/app-9*.js); it says which election it's on with a dawn-map event, and
+   the hero and this page's election menu follow ---------- */
+window.__dm={filterSelect,heads:E.heads};
+const yearSel=$('#dm-year');
 const ELECTION_GROUPS={Federal:'Federal elections',Victoria:'Victorian state elections','New South Wales':'New South Wales state elections',Queensland:'Queensland state elections',Tasmania:'Tasmanian state elections','the ACT':'ACT general elections','South Australia':'South Australian state elections','Western Australia':'Western Australian state elections','Northern Territory':'Northern Territory general elections'};
 const yv=v=>/^\d+$/.test(v)?+v:v;
-const yearMenu=filterSelect({select:yearSel,label:'Election'}),basisMenu=filterSelect({select:basisSel,label:'Basis'}),viewMenu=filterSelect({select:viewSel,label:'View'});
-/* on a big screen the seat's figures sit in the column left of the map, not on the page below
-   (the same question the stylesheet asks); they move whole, so the map's clicks still work on them */
-const big=matchMedia('(min-width:1100px) and (min-height:600px)'),side=$('#dm-side'),info=$('#dm-info');
-const figures=['#dm-hint','#story','#dm-notes','#dm-full'].map(q=>$(q));
-const placeFigures=()=>{if(!document.documentElement.classList.contains('mp-fs'))(big.matches?info:$('.wrap',seatSec)).append(...figures)};
-big.addEventListener('change',placeFigures);placeFigures();
-/* full screen: the full map's own view, opened from the zoom plate (or F); the button hides in it, so focus goes in with the reader */
+// (the controls and the heading are up from the start as the last election has them: an address for anything else waits for the map's own)
+$('#map').classList.toggle('cold',!['','#y='+LAST].includes(location.hash));
+// (and the tabs are the size, or have the fade, that the map's own code will give them)
+{const t=$('#dm-tabs'),over=n=>t.scrollWidth-t.clientWidth>n;t.classList.toggle('snug',over(1)&&getComputedStyle($('#map')).display==='grid');t.classList.toggle('dm-fr',over(4))}
+paint();
+const yearMenu=filterSelect({select:yearSel,label:'Election',bound:yearSel.closest('.dm-yr')});
+/* full screen: the full map's own view, opened from the "show as" menu (or F); focus goes in with the reader */
 $('#zfs').addEventListener('click',()=>{$('#fsgo').click();const f=$('#fs');if(f&&!f.hidden)f.focus({preventScroll:true})});
-/* a new choice is read from its top: the column goes back there if it had been read past it */
-const sideUp=()=>{const d=info.getBoundingClientRect().top-side.getBoundingClientRect().top;if(d<0)side.scrollBy({top:d,behavior:reduce?'auto':'smooth'})};
-let shown=null;
 document.addEventListener('dawn-map',e=>{
-  const was=shown,d=shown=e.detail;
-  if(big.matches&&was&&(was.level!==d.level||was.seat!==d.seat))sideUp();
-  const yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map(l=>{const o=l.ys.map(([y,t])=>`<option value="${y}">${esc(t)}</option>`).join('');return `<optgroup label="${esc(ELECTION_GROUPS[l.name]||l.name)}">${o}</optgroup>`}).join('')}
-  yearSel.value=String(d.year);
-  const bh=d.lenses.map(l=>l.id).filter(i=>i!=='senpref').join();
-  if(basisSel.dataset.k!==bh){basisSel.dataset.k=bh;basisSel.innerHTML=d.lenses.filter(l=>l.id!=='senpref').map(l=>`<option value="${l.id}">${BASIS[l.id]||l.label}</option>`).join('')}
-  basisSel.value=d.lens;viewSel.value=d.view;
-  yearMenu.refresh();basisMenu.refresh();viewMenu.refresh();
-  today=false;selectedYear=d.year;
-  $('#map-h').textContent=E.heads[d.year]||((yearSel.selectedOptions[0]||{}).textContent||'Selected election');
-  paintChambers();paintMode();
-  $('#dm-more-t').innerHTML=d.seat?`<b>${esc(d.seat)}</b>: details below`:d.level==='state'?'The state’s figures are below':'Tap a seat; its figures are below';
-  $('#dm-hint').hidden=d.level!=='aus';
+  const d=e.detail,yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');
+  if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map(l=>`<optgroup label="${esc(ELECTION_GROUPS[l.name]||l.name)}">${l.ys.map(([y,t,s])=>`<option value="${y}" data-short="${esc(s)}">${esc(t)}</option>`).join('')}</optgroup>`).join('')}
+  // (an election on its way keeps its name in the bar, whatever else changes meanwhile)
+  yearSel.value=String(d.soon??d.year);
+  yearMenu.refresh();$('#map').classList.remove('cold');
   $('#dm-full').href='/map/'+location.hash;
+  if(asked!=null){const y=asked;asked=null;if(y!==d.year){setTimeout(()=>__map.setYear(y));return}}
+  const k=d.year+(d.parl&&d.parl.upper?'+':'');if(k===heroIs)return;
+  heroIs=k;on=d.year;parl=d.parl;if(!rpOn)paint();
 });
 yearSel.addEventListener('change',()=>window.__map&&__map.setYear(yv(yearSel.value)));
-basisSel.addEventListener('change',()=>window.__map&&__map.setLens(basisSel.value));
-viewSel.addEventListener('change',()=>window.__map&&__map.setView(viewSel.value));
-$('#dm-more').addEventListener('click',()=>go(seatSec));
-$('#dm-back').addEventListener('click',()=>go(mapSec));
-/* the map's own links in the seat's figures fly the map; the reader stays on the figures, at their top */
-$('#story').addEventListener('click',e=>{if(!e.target.closest('[data-go]'))return;if(big.matches)sideUp();else if(seatSec.getBoundingClientRect().top<0)go(seatSec)});
+document.addEventListener('dawn-soon',e=>{yearSel.value=String(e.detail);yearMenu.refresh()});
 
-/* ---------- the closest seats ---------- */
-const BY=Object.fromEntries(E.seats.map(s=>[s.n,s]));
-const colOf=ab=>`var(--em-${groupOf(ab)})`;
-const close=E.closest.map(n=>BY[n]),widest=Math.max(...close.map(s=>s.m));
-$('#em-close').innerHTML=close.map(s=>`<li><button type="button" data-n="${esc(s.n)}" style="--c:${colOf(s.ab)}"><span class="nm"><b>${esc(s.n)} <span style="font-weight:400;color:var(--mute)">${s.st}</span></b><small>${esc(party(s.ab))} beat ${esc(party(s.vsAb))}</small></span><span class="tr" aria-hidden="true"><i style="width:${(100*s.m/widest).toFixed(1)}%"></i></span><span class="v"><b>${s.m.toFixed(2)}</b><small>${s.votes.toLocaleString('en-AU')} votes</small></span></button></li>`).join('');
-$('#em-close').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!window.__map)return;const M=window.__map;go(mapSec);await M.setYear(E.lastYear);const i=M.M().byName.get(b.dataset.n);if(i!=null)M.goDiv(i,{fly:true})});
+/* a reload keeps the place, the tab, and the reader's spot. The script the pages share puts a reader back by
+   dropping the address, which elsewhere only names a panel and here says what the map shows, so its record is
+   taken first and used once the page is up, and again when the figures are in */
+let backTo=0;
+{const k='dawn-scroll:'+location.pathname,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+ try{if(n&&n.type==='reload')backTo=Number(sessionStorage.getItem(k))||0;sessionStorage.removeItem(k)}catch(e){}}
+if(backTo){
+  const back=()=>{if(backTo)scrollTo(0,backTo)};
+  new MutationObserver((r,o)=>{if(!root.classList.contains('wait')){o.disconnect();back()}}).observe(root,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('dawn-map',()=>{requestAnimationFrame(()=>{back();backTo=0})},{once:true});
+  for(const t of ['wheel','touchstart','keydown'])addEventListener(t,()=>{backTo=0},{once:true,passive:true});
+}
 
 /*{{SHARED:nav}}*/
 }

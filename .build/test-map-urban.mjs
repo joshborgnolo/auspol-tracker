@@ -13,7 +13,7 @@ const source = fs.readFileSync(path.join(ROOT, ".build/map/app/app-2-map.js"), "
 const urban = source.slice(source.indexOf("let URBAN ="), source.indexOf("/* ----- the streets -----"));
 let requests = 0, resolve, reject, paints = 0;
 const context = vm.createContext({
-  S: { view: "map" }, morph: null,
+  S: { view: "map" }, morph: null, dmDotMap: () => false,
   schedule() { paints++; },
   getJSON() { requests++; return new Promise((yes, no) => { resolve = yes; reject = no; }); },
 });
@@ -29,6 +29,9 @@ context.S.view = "map";
 context.morph = {};
 assert.equal(run("townAtPoint(20, 30)"), -1, "a morph has no town labels to click");
 context.morph = null;
+context.dmDotMap = () => true;
+assert.equal(run("townAtPoint(20, 30)"), -1, "a map of members has no town labels to click");
+context.dmDotMap = () => false;
 assert.equal(run("townAtPoint(20, 30)"), 7);
 assert.equal(run("townAtPoint(31, 30)"), -1);
 

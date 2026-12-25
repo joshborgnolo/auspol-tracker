@@ -26,7 +26,7 @@ const isTas = () => TAS_YEARS.has(S.year);
 const isAct = () => ACT_YEARS.has(S.year);
 // a state frame's elections commission, short form (state frames only)
 const commX = () => (isSA() ? "ECSA" : isVic() ? "VEC" : isQld() ? "ECQ" : isWA() ? "WAEC" : isNT() ? "NTEC" : isTas() ? "the Tasmanian Electoral Commission" : isAct() ? "Elections ACT" : "NSWEC");
-const coalW = (cap) => (isSA() || isVic() || isWA() || isTas() || isAct() ? (cap ? "The Liberals" : "the Liberals") : isQld() ? (cap ? "The LNP" : "the LNP") : isNT() ? (cap ? "The Country Liberals" : "the Country Liberals") : cap ? "The Coalition" : "the Coalition");
+const coalW = (cap) => (dawnOn() && (isVic() || isWA()) ? `${cap ? "The" : "the"} ${isVic() ? "Coalition" : "Liberals and Nationals"}` : isSA() || isVic() || isWA() || isTas() || isAct() ? (cap ? "The Liberals" : "the Liberals") : isQld() ? (cap ? "The LNP" : "the LNP") : isNT() ? (cap ? "The Country Liberals" : "the Country Liberals") : cap ? "The Coalition" : "the Coalition");
 // (WA says Liberals like SA and Victoria by word choice, never Coalition or LNP;
 // the Nationals WA ride the lnp family here, as Victoria's do — a display
 // compromise in every sense, worth its own note: there is no Coalition in
@@ -36,14 +36,14 @@ const coalW = (cap) => (isSA() || isVic() || isWA() || isTas() || isAct() ? (cap
 // the rival's bare name where the hero and margin bars want one ("Liberal"/"LNP"/"CLP"/"Coalition")
 const oppNameW = () => (isSA() || isVic() || isWA() || isTas() || isAct() ? "Liberal" : isQld() ? "LNP" : isNT() ? "CLP" : "Coalition");
 const leaderT = () => (isNT() ? "chief minister" : isState() ? "premier" : "prime minister");
-const ausW = () => (isSA() ? "South Australia" : isNSW() ? "New South Wales" : isVic() ? "Victoria" : isQld() ? "Queensland" : isWA() ? "Western Australia" : isNT() ? "the Northern Territory" : isTas() ? "Tasmania" : isAct() ? "the Australian Capital Territory" : "Australia");
+const ausW = () => (isSA() ? "South Australia" : isNSW() ? "New South Wales" : isVic() ? "Victoria" : isQld() ? "Queensland" : isWA() ? "Western Australia" : isNT() ? "the Northern Territory" : isTas() ? "Tasmania" : isAct() ? (dawnOn() ? "the ACT" : "the Australian Capital Territory") : "Australia");
 const legW = (b) => famLeg(b);
 // a family's preferences, possessive: the Liberals' on an SA or Victorian frame,
 // the LNP's on a Queensland frame, the Coalition's elsewhere
-const possW = (b) => (b === "lnp" && isQld() ? "the LNP’s" : b === "lnp" && isNT() ? "the Country Liberals’" : b === "lnp" && (isSA() || isVic() || isWA() || isTas() || isAct()) ? "the Liberals’" : POSS[b]);
+const possW = (b) => (b === "lnp" && dawnOn() && (isVic() || isWA()) ? (isVic() ? "the Coalition’s" : "the Liberals’ and Nationals’") : b === "lnp" && isQld() ? "the LNP’s" : b === "lnp" && isNT() ? "the Country Liberals’" : b === "lnp" && (isSA() || isVic() || isWA() || isTas() || isAct()) ? "the Liberals’" : b === "lnp" ? "the Coalition’s" : POSS[b]);
 // an "as it stands" view: today’s holder won the last count under another
 // banner — the winner’s row in the count stays historical but earns a note
-const movedTo = (m, d) => (isNowY(m.year) && d.hold && d.hold.n === d.win.n && d.hold.ab !== d.win.ab ? leaderName(d.hold) : null);
+const movedTo = (m, d) => (isNowY(m.year) && d.hold && d.hold.n === d.win.n && d.hold.ab !== d.win.ab && leaderName(d.hold) !== partyName(d.win.ab, d.win.pn) ? leaderName(d.hold) : null);
 function swingPhrase(sw, prev) {
   if (sw == null) return "";
   if (Math.abs(sw) < 0.05) return `no swing since ${prev}`;
@@ -52,10 +52,14 @@ function swingPhrase(sw, prev) {
 function upDown(v, unit = "points") { const a = Math.abs(v); if (a < 0.05) return "unchanged"; return `${v >= 0 ? "up" : "down"} ${a.toFixed(1)} ${a.toFixed(1) === "1.0" ? unit.replace(/s$/, "") : unit}`; }
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 // a rank among n seats, from whichever end is nearer: "the highest", "the third lowest"
-function rankWords(r, n, hi = "highest", lo = "lowest") { const q = n - r + 1; if (r <= 10) return r === 1 ? `the ${hi}` : `the ${ordw(r)} ${hi}`; if (q <= 10) return q === 1 ? `the ${lo}` : `the ${ordw(q)} ${lo}`; return `the ${ord(r)} ${hi}`; }
-const SUBJ = { alp: "Labor", lnp: "The Coalition", grn: "The Greens", onp: "One Nation", ind: "Independents", oth: "Other candidates" };
+function rankWords(r, n, hi = "highest", lo = "lowest") { const q = n - r + 1; if (r <= 10) return r === 1 ? `the ${hi}` : `the ${ordw(r)} ${hi}`; if (q <= 10) return q === 1 ? `the ${lo}` : `the ${ordw(q)} ${lo}`; return r <= n / 2 ? `the ${ord(r)} ${hi}` : `the ${ord(q)} ${lo}`; }
+const SUBJ = { alp: "Labor", get lnp() { return dawnOn() ? coalW(1) : "The Coalition"; }, grn: "The Greens", onp: "One Nation", ind: "Independents", oth: "Other candidates" };
 const subj = (f) => (f === "alp" || f === "onp" ? SUBJ[f] : SUBJ[f].charAt(0).toLowerCase() + SUBJ[f].slice(1));
-const ofN = (k, n) => (k === n ? `all ${n}` : `${k} of the ${n}`);
+// (the Dawn page writes a count below ten as a word)
+const nW = (n) => (dawnOn() && n < 10 ? words(n) : String(n));
+const ofN = (k, n) => (k === n ? `all ${nW(n)}` : `${nW(k)} of the ${nW(n)}`);
+// no votes there at the election before: "up" would say it had stood
+const newThere = (m, st, P) => { const a = dawnOn() && m.res.agg && m.res.agg[st]; return !!(a && a.pprim && !(a.pprim[P] > 0)); };
 const byNote = (d) => (d && d.by ? `, at the ${d.by.date.slice(0, 4)} by-election` : "");
 function seatCount(m, idx, fam) { return idx.filter((i) => m.divs[i].hold.fam === fam).length; }
 
@@ -193,7 +197,7 @@ function seatStatOf(m, d, py) {
    Liberal — 15 glyphs, the Lingiari case the user called out — is the
    boundary: it wears its full name, everything past it takes the
    abbreviation */
-const PNM_ABBR = { "Katter’s Australian": "KAP", "Country Liberal": "CLP", "Liberal National": "LNP", "The Nationals": "NAT", "Liberal Democrats": "LDP" };
+const PNM_ABBR = { "Katter’s Australian": "KAP", "Katter’s Australian Party": "KAP", "Country Liberal": "CLP", "Liberal National": "LNP", "The Nationals": "NAT", "Liberal Democrats": "LDP" };
 const pnmOf = (c) => { const n = partyName(c.ab, c.pn); return n.length > 15 && PNM_ABBR[n] ? PNM_ABBR[n] : n; };
 /* the seat's outcome verb in one word (user call chain 2026-11-09): "retain"
    where the party kept the seat, "gain" where it changed hands, "win" where
@@ -260,7 +264,7 @@ function flowRows(flows, pairA, pairB, pairLab = null) {
   const list = Object.values(agg).filter((x) => x.ta + x.tb > 0).sort((x, y) => y.ta + y.tb - (x.ta + x.tb));
   if (!list.length) return "";
   const [la, lb] = pairLab || pairNames(pairA, pairB);
-  return list.map((x) => { const t = x.ta + x.tb, pa = (100 * x.ta) / t; return `<div class="flow"><div class="fh"><div>${legW(x.b)}</div><span>${int(t)} votes</span></div><div class="fb"><i style="width:calc(${pa}% - 1px);${swc(pairA.fam)}"></i><i style="flex:1;${swc(pairB.fam)}"></i></div><div class="fl"><span><b class="${tx(pairA.fam)}">${f0(pa)}%</b> to ${ds(la)}</span><span>${ds(lb)} <b class="${tx(pairB.fam)}">${f0(100 - pa)}%</b></span></div></div>`; }).join("");
+  return list.map((x) => { const t = x.ta + x.tb, pa = (100 * x.ta) / t; return `<div class="flow"><div class="fh"><div>${legW(x.b)}</div><span>${votesN(t)}</span></div><div class="fb"><i style="width:calc(${pa}% - 1px);${swc(pairA.fam)}"></i><i style="flex:1;${swc(pairB.fam)}"></i></div><div class="fl"><span><b class="${tx(pairA.fam)}">${f0(pa)}%</b> to ${ds(la)}</span><span>${ds(lb)} <b class="${tx(pairB.fam)}">${rest0(pa)}%</b></span></div></div>`; }).join("");
 }
 /* the seat story's flows chart, pooled for an area view of the preferences
    lens (user call 2026-11-10: the chart read only beside a picked seat): the
@@ -291,7 +295,7 @@ const spCellFor = (arr, donor) => { const k = spSlotFor(donor); return k < 0 || 
 function spRowsHtml(m, rows) {
   const word = spGvtYear(m.year) != null ? "tickets" : "ballots";
   const [pa, pb] = SP_PAIRS[S.spPair];
-  return rows.map(([d, x, y]) => { const t = x + y, pc = (100 * x) / t; return `<div class="flow"><div class="fh"><div>${d === "oth" ? "Others and independents" : famLeg(d)}</div><span>${int(t)} ${word}</span></div><div class="fb"><i style="width:calc(${pc}% - 1px);${swc(pa)}"></i><i style="flex:1;${swc(pb)}"></i></div><div class="fl"><span><b class="${tx(pa)}">${f0(pc)}%</b> to ${spName(pa)}</span><span>${spName(pb)} <b class="${tx(pb)}">${f0(100 - pc)}%</b></span></div></div>`; }).join("");
+  return rows.map(([d, x, y]) => { const t = x + y, pc = (100 * x) / t; return `<div class="flow"><div class="fh"><div>${d === "oth" ? "Others and independents" : famLeg(d)}</div><span>${int(t)} ${word}</span></div><div class="fb"><i style="width:calc(${pc}% - 1px);${swc(pa)}"></i><i style="flex:1;${swc(pb)}"></i></div><div class="fl"><span><b class="${tx(pa)}">${f0(pc)}%</b> to ${spName(pa)}</span><span>${spName(pb).replace(/^the /, "")} <b class="${tx(pb)}">${rest0(pc)}%</b></span></div></div>`; }).join("");
 }
 /* every donor cohort's triplet for the lens's pair, over one set of cells */
 function spRowSet(m, cellsFor) {
@@ -393,12 +397,20 @@ function areaStats(m, st) {
 // the crossbench in words: "eight independents, two from One Nation and one each from the Greens and Katter’s Australian"
 function crossGroups(m, idx) {
   const xs = {};
-  for (const i of idx) { const h = m.divs[i].hold; if (h.fam === "alp" || h.fam === "lnp") continue; const k = crossLabel(h); xs[k] = (xs[k] || 0) + 1; }
+  // (an electorate of several members holds them all: Tasmania's and the ACT's)
+  for (const h of isHareClark(m) ? idx.flatMap((i) => m.divs[i].c.filter((c) => c.el)) : idx.map((i) => m.divs[i].hold)) { if (h.fam === "alp" || h.fam === "lnp") continue; const k = crossLabel(h); xs[k] = (xs[k] || 0) + 1; }
   return xs;
 }
-const listAnd = (a) => (a.length < 2 ? a[0] || "" : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+// (the Dawn page writes a party's whole name in a sentence: "one from the Shooters, Fishers and Farmers")
+const crossFull = (k) => { const n = { Katter: "Katter’s Australian", Shooters: "Shooters, Fishers and Farmers", "Lambie Network": "Jacqui Lambie Network", CLP: "Country Liberal" }[k] || k; return THE[n] || (THE_TOO.test(n) ? "the " + n : n); };
+const listAnd = (a) => (a.length < 2 ? a[0] || "" : a.slice(0, -1).join(", ") + (a.length > 2 && dawnOn() ? "," : "") + " and " + a[a.length - 1]);
 function crossbenchWords(m, idx) {
   const xs = crossGroups(m, idx);
+  if (dawnOn()) {
+    // the largest first; the parties of one member each, together
+    const ys = Object.entries(xs).sort((a, b) => b[1] - a[1] || (b[0] === "Independents") - (a[0] === "Independents")), ones = ys.filter(([k, n]) => n === 1 && k !== "Independents").map(([k]) => crossFull(k));
+    return listAnd(ys.flatMap(([k, n]) => (k === "Independents" ? [`${words(n)} ${n === 1 ? "independent" : "independents"}`] : n > 1 ? [`${words(n)} from ${crossFull(k)}`] : [])).concat(ones.length ? [`one ${ones.length > 1 ? "each " : ""}from ${listAnd(ones)}`] : []));
+  }
   const named = (k) => (k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k);
   const parts = [];
   if (xs.Independents) { parts.push(`${words(xs.Independents)} ${xs.Independents === 1 ? "independent" : "independents"}`); delete xs.Independents; }
@@ -417,10 +429,10 @@ function crossSentence(m, idx, verb) {
   if (!c) return "";
   if (keys.length === 1) {
     const k = keys[0], n = xs[k];
-    const who = k === "Independents" ? (n === 1 ? "an independent" : "independents") : k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k;
+    const who = k === "Independents" ? (n === 1 ? "an independent" : "independents") : dawnOn() ? crossFull(k) : k === "Greens" ? "the Greens" : k === "Katter" ? "Katter’s Australian" : k;
     return `The other ${n === 1 ? "seat" : words(n)} ${verb === "holds" ? (n === 1 ? "is held by" : "are held by") : "went to"} ${who}.`;
   }
-  return `The crossbench ${verb === "holds" ? "holds" : "took"} ${c}: ${crossbenchWords(m, idx)}.`;
+  return `The crossbench ${verb === "holds" ? "holds" : "took"} ${dawnOn() && c < 10 ? words(c) : c}: ${crossbenchWords(m, idx)}.`;
 }
 /* the seats a frame's change is counted against: an "as it stands" frame's own election (what has
    changed in the chamber since), otherwise the previous election on its row. The first stop of a
@@ -1035,9 +1047,9 @@ function areaHedDek(m, st) {
       const pv = prevYearOf(m.year) ?? (m.res && m.res.prev), pvG = (pv && STATE_YEARS.has(m.year) && PREV_GOV_BY_JUR[YEAR_JUR[m.year]] && PREV_GOV_BY_JUR[YEAR_JUR[m.year]][pv]) ?? GOV[pv], changed = pv && pvG && pvG !== gov;
       let hed;
       if (aus) {
-        if (g < maj) hed = `No party won a majority: ${o > g ? `${coalW()} won ${o} seats, Labor ${g}` : `Labor won ${g} seats, ${coalW()} ${o}`}`;
+        if (g < maj) { const L = cnt.alp || 0, R = cnt.lnp || 0; hed = `No party won a majority: ${R > L ? `${coalW()} won ${R} seats, Labor ${L}` : `Labor won ${L} seats, ${coalW()} ${R}`}`; }
         else if (changed) hed = `${gov === "alp" ? "Labor" : coalW(1)} won government with ${g} of the ${N} seats`;
-        else hed = `${gov === "alp" ? "Labor" : coalW(1)} was returned with ${g} of the ${N} seats`;
+        else hed = `${gov === "alp" ? "Labor" : coalW(1)} ${gov !== "alp" && /s$/.test(coalW()) ? "were" : "was"} returned with ${g} of the ${N} seats`;
       } else {
         const best = (cnt.alp || 0) >= (cnt.lnp || 0) ? "alp" : "lnp", bn = cnt[best] || 0;
         hed = `${best === "alp" ? "Labor" : coalW(1)} won ${bn} ${ofSeats}`;
@@ -1057,7 +1069,7 @@ function areaHedDek(m, st) {
         qldnow: ` These are the ${frameBaseY(m.year)} election’s figures; Stafford’s two-party read is its by-election count, and Hinchinbrook’s by-election didn’t finish Labor against the LNP, so it carries none.`,
       };
       const nowScope = YEAR_JUR[m.year] ? (aus || st === stOfYear(m.year)) : (aus || st === "NSW");
-      const hedWord = S.tppMode === "swing" ? (Math.abs(A.tppSw) < 0.05 ? `There was no two-party swing${where}` : `The two-party vote${where} swung ${pts(A.tppSw)} to ${A.tppSw >= 0 ? "Labor" : "the Coalition"}`) : `${lead === "alp" ? "Labor" : coalW(1)} won ${f1(leadPct)}% of the two-party vote${where}`;
+      const hedWord = S.tppMode === "swing" ? (Math.abs(A.tppSw) < 0.05 ? `There was no two-party swing${where}` : `The two-party vote${where} swung ${pts(A.tppSw)} to ${A.tppSw >= 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"}`) : `${lead === "alp" ? "Labor" : coalW(1)} won ${f1(leadPct)}% of the two-party vote${where}`;
       if (!Number.isFinite(A.tpp)) return { hed: hedWord, dek: "" };
       /* the two-party lens reads the head's one figures block, like every
          lens (its two-party row says what a headline would: user call
@@ -1068,9 +1080,10 @@ function areaHedDek(m, st) {
     case "fp": {
       const P = S.party, name = legW(P);
       const stood = idx.filter((i) => m.divs[i].fp[P] > 0);
+      const fresh = A.fpSw[P] != null && newThere(m, st, P), many = P === "ind" || P === "oth";
       if (S.fpMode === "change") {
         const d0 = A.fpSw[P];
-        const hed = Math.abs(d0) < 0.05 ? `${Poss(P)} primary vote${where} was unchanged on ${prev}` : `${Poss(P)} primary vote${where} ${d0 >= 0 ? "rose" : "fell"} ${pts(d0)} on ${prev}`;
+        const hed = fresh ? `${SUBJ[P]} won ${f1(A.fp[P])}% of first preferences${where}, after ${many ? "none stood" : "not standing"} there in ${prev}` : Math.abs(d0) < 0.05 ? `${Poss(P)} primary vote${where} was unchanged on ${prev}` : `${Poss(P)} primary vote${where} ${d0 >= 0 ? "rose" : "fell"} ${pts(d0)} on ${prev}`;
         const ch = idx.map((i) => ({ i, v: fpChange(m, m.divs[i], P) })).filter((x) => x.v != null);
         const up = ch.filter((x) => x.v > 0).length;
         const best = [...ch].sort((a, b) => b.v - a.v)[0];
@@ -1079,7 +1092,8 @@ function areaHedDek(m, st) {
       const hed = `${SUBJ[P]} won ${f1(A.fp[P])}% of first preferences${where}`;
       const ranked = stood.map((i) => ({ i, v: m.divs[i].fp[P] })).sort((a, b) => b.v - a.v);
       // a year with no previous count (sa26) doesn't pretend to a change figure
-      const dek = `${A.fpSw[P] != null ? `${cap(upDown(A.fpSw[P]))} on ${prev}. ` : ""}${P === "ind" ? "Independents" : P === "oth" ? "Other candidates" : name} stood in ${stood.length === N ? `all ${N}` : `${stood.length} of the ${N}`} seats${ranked.length ? `; the best result was ${ds(m.divs[ranked[0].i].n)}’s ${f1(ranked[0].v)}%${byNote(m.divs[ranked[0].i])}` : ""}.`;
+      const there = where ? " there" : "";
+      const dek = `${fresh ? (many ? `None stood${there} in ${prev}. ` : "") : A.fpSw[P] != null ? `${cap(upDown(A.fpSw[P]))} on ${prev}. ` : ""}${P === "ind" ? "Independents" : P === "oth" ? "Other candidates" : name}${fresh && !many ? `, which didn’t stand${there} in ${prev},` : ""} stood in ${ofN(stood.length, idx.length)} seats${ranked.length ? `; the best result was ${ds(m.divs[ranked[0].i].n)}’s ${f1(ranked[0].v)}%${byNote(m.divs[ranked[0].i])}` : ""}.`;
       return { hed, dek };
     }
     case "senate": {
@@ -1087,11 +1101,12 @@ function areaHedDek(m, st) {
       if (svYear(m.year) == null) return { hed: `A state election has no Senate`, dek: `The Senate lens reads federal elections; choose one on the timeline.` };
       if (!r) return { hed: `The Senate’s votes are loading`, dek: "" };
       const per = idx.map((i) => ({ i, v: senDivValue(m, m.divs[i]) })).filter((x) => x.v != null).sort((p, q) => q.v - p.v);
-      const stoodTxt = r.stood < r.n ? `; ${pr.it} stood for the House in ${r.stood} of the ${r.n} seats` : "";
+      const off = dawnOn() ? idx.map((i) => m.divs[i].by && m.divs[i].by.prev).filter((d) => d && d.c) : [], sn = r.n + off.length, ss = r.stood + off.filter((d) => stoodFor(d, P)).length;
+      const stoodTxt = ss < sn ? `; ${pr.it} stood for the House in ${ofN(ss, sn)} seats` : "";
       if (senGap()) {
         const higher = per.filter((x) => x.v > 0).length;
         return { hed: `${SUBJ[P]} ${senGapWords(r.gap)}${where}`,
-          dek: `${f1(r.sen)}% of Senate first preferences against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` Seat by seat, ${pr.it} polled higher in the Senate in ${higher === per.length ? `every one of the ${per.length}` : ofN(higher, per.length)}; the gap was widest in ${ds(m.divs[per[0].i].n)} (${sgn(per[0].v)}).` : ""}` };
+          dek: `${f1(r.sen)}% of Senate first preferences against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` Seat by seat, ${pr.it} polled higher in the Senate in ${higher === per.length ? `every one of the ${nW(per.length)}` : ofN(higher, per.length)}; the gap was widest in ${ds(m.divs[per[0].i].n)} (${sgn(per[0].v)}).` : ""}` };
       }
       return { hed: `${SUBJ[P]} won ${f1(r.sen)}% of the Senate vote${where}`, dek: `Against ${f1(r.house)}% in the House${stoodTxt}.${per.length ? ` ${pr.Its} best Senate seat was ${ds(m.divs[per[0].i].n)}, at ${f1(per[0].v)}%.` : ""}` };
     }
@@ -1101,7 +1116,7 @@ function areaHedDek(m, st) {
       const gvt = spGvtYear(m.year) != null;
       const r = spArea(m, idx);
       if (!spOf(m)) return { hed: `The Senate’s record is loading`, dek: "" };
-      if (!r) { const ab = idx.length ? spAbsent(m, m.divs[idx[0]].st) : null; return { hed: ab ? `${spName(ab, true)} had no Senate ticket in ${STATE_NAME[m.divs[idx[0]].st]}` : `Too few of these ballots to read here`, dek: ab ? `So no ballot there could rank it against ${ab === SP_PAIRS[S.spPair][0] ? spB() : spA()}. Choose another contest in the key.` : "" }; }
+      if (!r) { const ab = idx.length ? spAbsent(m, m.divs[idx[0]].st) : null; return { hed: ab ? `${spName(ab, true)} had no Senate ticket in ${STATE_NAME[m.divs[idx[0]].st]}` : `Too few of these ballots to read here`, dek: ab ? `So no ballot there could rank it against ${ab === SP_PAIRS[S.spPair][0] ? spB() : spA()}.${dawnOn() ? "" : " Choose another contest in the key."}` : "" }; }
       const per = idx.map((i) => ({ i, v: spDivValue(m, m.divs[i]) })).filter((x) => x.v != null).sort((p, q) => q.v - p.v);
       const hi = per[0], lo = per[per.length - 1];
       if (gvt) return { hed: `${f1(r.share)}% of ${spWho()} Senate tickets put ${spA()} ahead of ${spB()}${where}`,
@@ -1118,13 +1133,13 @@ function areaHedDek(m, st) {
       const share = (100 * toA) / tot;
       if (m.res.flBasis === "modelled") {
         const e = flowErrOf(m, F);
-        return { hed: `${f0(share)}% of ${name} preferences modelled to go to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`, dek: `No South Australian count records how ${name} preferences flowed, so each district’s share is modelled from the elections whose splits are published${e ? `; ${flowErrWords(e)}` : ""}. Shown across the ${per.length} districts whose count finished Labor against ${rival}.` };
+        return { hed: `${f0(share)}% of ${name} preferences modelled to go to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`, dek: `No ${isQld() ? "Queensland" : "South Australian"} count records how ${name} preferences flowed, so each district’s share is modelled from the elections whose splits are published${e ? `; ${flowErrWords(e)}` : ""}. Shown across the ${per.length} districts whose count finished Labor against ${rival}.` };
       }
       const hed = `${f0(share)}% of ${name} preferences went to Labor${S.vs === "onp" ? " over One Nation" : ""}${where}`;
       per.sort((a, b) => a.v - b.v);
       const lo = per[0], hi = per[per.length - 1];
       const opv = m.res.flOpv && xT ? ` Under New South Wales’s optional preferences another ${f0((100 * xN) / xT)}% of ${name} ballots exhausted before the final two.` : "";
-      const dek = `Counted in the ${per.length === 1 ? "one seat" : `${per.length} seats`}${where} that finished Labor against ${rival}.${per.length === 1 ? "" : ` The share ran from ${f0(lo.v)}% in ${ds(m.divs[lo.i].n)} to ${f0(hi.v)}% in ${ds(m.divs[hi.i].n)}.`}${opv}`;
+      const dek = `Counted in the ${per.length === 1 ? "one seat" : `${nW(per.length)} seats`}${where} that finished Labor against ${rival}.${per.length === 1 ? "" : ` The share ran from ${f0(lo.v)}% in ${ds(m.divs[lo.i].n)} to ${f0(hi.v)}% in ${ds(m.divs[hi.i].n)}.`}${opv}`;
       return { hed, dek };
     }
     case "informal": {
@@ -1148,53 +1163,57 @@ function areaHedDek(m, st) {
       const topOf = (xs) => fams.map((f) => [f, seatCount(m, xs, f)]).sort((a, b) => b[1] - a[1]);
       const lt = topOf(low), ht = topOf(high);
       const verb = isNowM ? "holds" : "won";
-      const adv = ix === "irsd" ? ["most disadvantaged", "least disadvantaged"] : ix === "ier" ? ["poorest in economic resources", "richest in economic resources"] : ix === "ieo" ? ["lowest on education and occupation", "highest on education and occupation"] : ["least advantaged", "most advantaged"];
+      const adv = ix === "irsd" ? ["most disadvantaged", "least disadvantaged"] : ix === "ier" || ix === "ieo" ? [`lowest on ${IX_NAME[ix].toLowerCase()}`, "highest"] : ["least advantaged", "most advantaged"], after = adv[1] === "highest"; // ("the 30 seats lowest on economic resources")
       const lead0 = lt[0][0], lv = verb === "holds" ? (lead0 === "ind" || lead0 === "grn" ? "hold" : "holds") : "won";
-      const hed = `${cap(FAM_PL[lead0])} ${lv} ${lt[0][1]} of the ${q} ${adv[0]} seats${where}`;
+      const hed = `${cap(FAM_PL[lead0])} ${lv} ${ofFifth(lt[0][1], q)} ${after ? "" : adv[0] + " "}${dawnOn() ? dmSeatsIn(m, st, after ? " " + adv[0] : "") : `seats${where}${after ? " " + adv[0] : ""}`}`;
       const hs = ht.filter((x) => x[1]);
       const first = hs[0], rest = hs.slice(1).map(([f, n]) => `${FAM_PL[f]} ${n}`);
       const v1 = verb === "holds" ? (first[0] === "ind" || first[0] === "grn" ? "hold" : "holds") : "won";
-      const dek = `Of the ${q} ${adv[1]}, ${FAM_PL[first[0]]} ${v1} ${first[1]}${rest.length ? `, ${listAnd(rest)}` : ""}. Seats are ranked on the ABS’s ${IX_NAME[ix].toLowerCase()} index (${IX_ABBR[ix]}), ${m.year === "now" || m.year >= 2022 ? "from the 2021 census" : m.year < 2004 ? "from the 2001 census" : "interpolated between censuses to election day"}.`;
+      const dek = `${dawnOn() ? fifthEnd(q, adv[1], hs, (f) => (verb === "holds" ? (f === "ind" || f === "grn" ? "hold" : "holds") : "won")) : `Of the ${q} ${adv[1]}, ${listAnd([`${FAM_PL[first[0]]} ${v1} ${first[1]}`, ...rest])}.`} Seats are ranked on the ABS’s ${IX_NAME[ix].toLowerCase()} index (${IX_ABBR[ix]}), ${seifaWhen(m)}.`;
       return { hed, dek };
     }
   }
   return { hed: "", dek: "" };
 }
 
+// "14 of the 30"; on the Dawn page a small number is a word, and all of them are "the five"
+const ofFifth = (k, q) => (!dawnOn() ? `${k} of the ${q}` : k === q ? `the ${dmNum(q)}` : `${dmNum(k)} of the ${dmNum(q)}`);
+// "Of the 30 most advantaged, Labor won 19, independents six, and the Coalition five"
+const fifthEnd = (q, what, xs, have) => (xs.length === 1 ? `${cap(FAM_PL[xs[0][0]])} ${have(xs[0][0])} the ${dmNum(q)} ${what}.` : `Of the ${dmNum(q)} ${what}, ${listAnd(xs.map(([f, n], i) => { const one = n === 1 && (f === "ind" || f === "oth"); return `${one ? (f === "ind" ? "an independent" : "another party") : FAM_PL[f]} ${i ? "" : (one && have(f) === "hold" ? "holds" : have(f)) + " "}${dmNum(n)}`; }))}.`);
 // the census people measures, area level: who holds the fifth of seats at each end
-const DM_TOP = { lang: ["seats with the most residents speaking another language at home", "most English-speaking"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a2034: ["seats with the most residents aged 20 to 34", "with the fewest"], fborn: ["seats with the most residents born overseas", "the most Australia-born"], uni: ["seats where the most people aged 15+ hold a university qualification", "with the fewest"], blue: ["seats with the most blue-collar workers", "with the fewest"], y12: ["seats where the most residents aged 15+ finished Year 12 as their highest level of schooling", "with the fewest"], y10less: ["seats where the most residents aged 15+ finished school at Year 10 or earlier", "with the fewest"], atsci: ["seats with the most Indigenous Australians", "with the fewest"], arrmed: ["seats with the newest median year of arrival in Australia", "with the oldest median arrival year"], arr10: ["seats where the most arrivals came in the census's final ten years", "with the fewest"], engpoor: ["seats with the weakest spoken English", "with the strongest"], u15: ["seats with the most children under 15", "with the fewest"], onepar: ["seats with the most one-parent families", "with the fewest"],
-  pt: ["seats where the most employed people travel to work by public transport", "with the fewest"], noncit: ["seats where the most residents were not counted as Australian citizens", "with the fewest"], bigfam: ["seats where the most women have had more than two children", "with the fewest"], hl: ["seats with the most homeless residents", "with the fewest"], unemp: ["seats with the most people out of work", "with the fewest"], uny: ["seats with the highest youth unemployment", "with the lowest"] };
+const DM_TOP = { lang: ["seats with the most residents speaking another language at home", "most English-speaking"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a2034: ["seats with the most residents aged 20 to 34", "with the fewest"], fborn: ["seats with the most residents born overseas", "with the fewest"], uni: ["seats with the most university graduates", "with the fewest"], blue: ["seats with the most blue-collar workers", "with the fewest"], y12: ["seats where the most people finished Year 12", "with the fewest"], y10less: ["seats where the most people finished school at Year 10 or earlier", "with the fewest"], atsci: ["seats with the most Indigenous Australians", "with the fewest"], arrmed: ["seats with the newest median year of arrival in Australia", "with the oldest median arrival year"], arr10: ["seats where the most overseas-born residents came in the decade before the census", "with the fewest"], engpoor: ["seats with the weakest spoken English", "with the strongest"], u15: ["seats with the most children under 15", "with the fewest"], onepar: ["seats with the most one-parent families", "with the fewest"],
+  pt: ["seats where the most people travel to work by public transport", "with the fewest"], noncit: ["seats with the most non-citizens", "with the fewest"], bigfam: ["seats where the most women have had more than two children", "with the fewest"], hl: ["seats with the most homeless residents", "with the fewest"], unemp: ["seats with the most people out of work", "with the fewest"], uny: ["seats with the highest youth unemployment", "with the lowest"] };
 // Ancestry option phrases, generated per option of the select menu
 const ANC_TOP = Object.fromEntries((typeof ANC_NAME !== "undefined" ? Object.entries(ANC_NAME) : []).map(([k, n]) => [k, [`seats where the most residents named ${n} ancestry`, "with the fewest"]]));
 // the Occupation classes' phrases (2021-census-era frames only), hand-written
 // per class since the basis is workers, the lens's political cleavage basis
-const OCC_TOP = { socprof: ["seats where the most workers work in education, health, welfare, the arts or media", "with the fewest"], biztech: ["seats where the most workers are business or technical professionals or corporate managers", "with the fewest"], farmer: ["seats where the most workers are farmers or farm managers", "with the fewest"], farmwrk: ["seats where the most workers do farm, forestry or garden work", "with the fewest"], hospmgr: ["seats with the most hospitality, retail and service managers", "with the fewest"], trades: ["seats where the most workers are tradespeople", "with the fewest"], routine: ["seats where the most workers do routine manual work", "with the fewest"] };
+const OCC_TOP = { socprof: ["seats with the most professionals in education, health, welfare, the arts, and media", "with the fewest"], biztech: ["seats with the most business and technical professionals and corporate managers", "with the fewest"], farmer: ["seats with the most farmers and farm managers", "with the fewest"], farmwrk: ["seats with the most farm, forestry, and garden workers", "with the fewest"], hospmgr: ["seats with the most hospitality, retail, and service managers", "with the fewest"], trades: ["seats with the most tradespeople", "with the fewest"], routine: ["seats with the most routine manual workers", "with the fewest"] };
 // the Industry divisions' phrases, generated like Ancestry's (the basis is
 // shares of employed people; the division-name copy pluralises like the
 // ABS's own "workers in …" phrasing the lens menu rides)
-const IND_TOP = { ag: ["seats where the most workers work in agriculture, forestry or fishing", "with the fewest"], mining: ["seats where the most workers work in mining", "with the fewest"], manuf: ["seats where the most workers work in manufacturing", "with the fewest"], utils: ["seats where the most workers work in electricity, gas, water and waste", "with the fewest"], constr: ["seats where the most workers work in construction", "with the fewest"], whole: ["seats where the most workers work in wholesale trade", "with the fewest"], retail: ["seats where the most workers work in retail trade", "with the fewest"], accom: ["seats where the most workers work in accommodation and food", "with the fewest"], transport: ["seats where the most workers work in transport and warehousing", "with the fewest"], media: ["seats where the most workers work in information media and telecommunications", "with the fewest"], rental: ["seats where the most workers work in rental, hiring and real estate", "with the fewest"], fin: ["seats where the most workers work in financial and insurance services", "with the fewest"], prof: ["seats where the most workers work in professional and technical services", "with the fewest"], admin: ["seats where the most workers work in administrative and support services", "with the fewest"], pubadm: ["seats where the most workers work in public administration", "with the fewest"], educ: ["seats where the most workers work in education and training", "with the fewest"], health: ["seats where the most workers work in health care and social assistance", "with the fewest"], arts: ["seats where the most workers work in arts and recreation", "with the fewest"], othersvc: ["seats where the most workers work in other services", "with the fewest"], comms: ["seats where the most workers work in communication services", "with the fewest"], propbiz: ["seats where the most workers work in property and business services", "with the fewest"] };
+const IND_TOP = Object.fromEntries((typeof INDISMS !== "undefined" ? Object.entries(INDISMS) : []).map(([k, t]) => [k, [t.replace(/^work/, "seats with the most workers"), "with the fewest"]]));
 // Marital status option phrases, per option of the select menu (the
 // census counts only people aged 15+ on this measure)
 const MAR_TOP = Object.fromEntries((typeof MAR_NAME !== "undefined" ? Object.entries(MAR_NAME) : []).map(([k, n]) => [k, [`seats where the most people aged 15+ ${MARISMS[k]}`, "with the fewest"]]));
-const REL_TOP = { norel: ["seats where the most residents say they have no religion", "with the fewest"], cath: ["seats with the most Catholic residents", "with the most of another faith"], angl: ["seats with the most Anglican residents", "with the fewest"], unch: ["seats with the most Uniting Church residents", "with the fewest"], pres: ["seats with the most Presbyterian residents", "with the fewest"], orth: ["seats with the most Orthodox residents", "with the fewest"], budd: ["seats with the most Buddhist residents", "with the fewest"], isl: ["seats with the most Muslim residents", "with the fewest"], hind: ["seats with the most Hindu residents", "with the fewest"], jew: ["seats with the most Jewish residents", "with the fewest"] };
+const REL_TOP = { norel: ["seats where the most residents say they have no religion", "with the fewest"], cath: ["seats with the most Catholic residents", "with the fewest"], angl: ["seats with the most Anglican residents", "with the fewest"], unch: ["seats with the most Uniting Church residents", "with the fewest"], pres: ["seats with the most Presbyterian residents", "with the fewest"], orth: ["seats with the most Orthodox residents", "with the fewest"], budd: ["seats with the most Buddhist residents", "with the fewest"], isl: ["seats with the most Muslim residents", "with the fewest"], hind: ["seats with the most Hindu residents", "with the fewest"], jew: ["seats with the most Jewish residents", "with the fewest"] };
 const TEN_TOP = { mort: ["seats with the most homes owned with a mortgage", "with the fewest"], rent: ["seats with the most rented homes", "with the fewest"], own: ["seats with the most homes owned outright", "with the fewest"], rentPub: ["seats with the most public housing", "with the fewest"] };
-// the pair-of-phrases for a birthplace country, against the Australia-born share
-const COB_TOP = { uk: ["seats where the most residents were born in the United Kingdom", "the most Australia-born"], eng: ["seats where the most residents were born in England", "the most Australia-born"], ind: ["seats where the most residents were born in India", "the most Australia-born"], chn: ["seats where the most residents were born in China", "the most Australia-born"], nzl: ["seats where the most residents were born in New Zealand", "the most Australia-born"], phl: ["seats where the most residents were born in the Philippines", "the most Australia-born"], vnm: ["seats where the most residents were born in Vietnam", "the most Australia-born"], zaf: ["seats where the most residents were born in South Africa", "the most Australia-born"], ita: ["seats where the most residents were born in Italy", "the most Australia-born"], lka: ["seats where the most residents were born in Sri Lanka", "the most Australia-born"], sct: ["seats where the most residents were born in Scotland", "the most Australia-born"] };
+// the pair-of-phrases for a birthplace country (the low end is the seats with the fewest born there, not the most Australia-born)
+const COB_TOP = { uk: ["seats where the most residents were born in the United Kingdom", "with the fewest"], eng: ["seats where the most residents were born in England", "with the fewest"], ind: ["seats where the most residents were born in India", "with the fewest"], chn: ["seats where the most residents were born in China", "with the fewest"], nzl: ["seats where the most residents were born in New Zealand", "with the fewest"], phl: ["seats where the most residents were born in the Philippines", "with the fewest"], vnm: ["seats where the most residents were born in Vietnam", "with the fewest"], zaf: ["seats where the most residents were born in South Africa", "with the fewest"], ita: ["seats where the most residents were born in Italy", "with the fewest"], lka: ["seats where the most residents were born in Sri Lanka", "with the fewest"], sct: ["seats where the most residents were born in Scotland", "with the fewest"] };
 // the measures' census basis as copy: 2001 reads its own census area
 // figures measured-only (the frame's floor year, its census ~3 months
 // before election day); 2004-2019 blend their bracketing censuses; the
 // income lanes (2013 on) count adults
 const DB = {
   venue: {
-    seats: (y) => `From the ${y < 2007 ? 2001 : y < 2013 ? 2006 : 2011} census, of the census areas the polling places stand in: the AEC’s record of where voters live begins in 2016.`,
+    seats: (c) => `From the ${c} census, of the census areas the polling places stand in: the AEC’s record of where voters live begins in 2016.`,
     who: "of residents of the census area it stands in",
     whoAdults: "of the adults of the census area it stands in",
-    note: (y) => `From the ${y < 2007 ? 2001 : y < 2013 ? 2006 : 2011} census, of the census areas the polling places stand in.`,
+    note: (c) => `From the ${c} census, of the census areas the polling places stand in.`,
   },
   voter: {
     seats: "From the 2021 census, counted where each seat’s voters live.",
     who: "of residents where this place’s voters live",
-    whoAdults: "of the adults where this place’s voters live",
+    whoAdults: "of the adults near here",
     note: "From the 2021 census, counted where its voters live.",
   },
   // a state election has no AEC vote record to pool on; the figures are the
@@ -1212,14 +1231,15 @@ const DB = {
     note: "From the 2021 census, of the SA1 census area the place stands in.",
   },
 };
-const demoCopy = (m) => {
-  if (m.demoBasis === "sa1") return DB.sa1;
-  const db = DB[m.demoBasis === "venue" ? "venue" : "voter"];
-  // a birthplace-country sub-view never reads the blend epoch: cob rides
-  // the measured census (the 2006/2011 editions carry no England or
-  // Scotland to blend), so its notes name its own census
-  if (isCob() || !m.demoInterp) return m.demoBasis === "venue" ? { seats: db.seats(m.year), who: db.who, whoAdults: db.whoAdults, note: db.note(m.year) } : db;
-  const { c0, c1 } = m.demoInterp;
+// (a state election reads one census, the nearest: 2011's, 2016's or 2021's)
+const sa1Copy = (o, m) => Object.fromEntries(Object.entries(o).map(([k, t]) => [k, t.replace("2021", String(m.demoYear ?? 2021))]));
+// which census the seats' advantage indexes are ranked from: a federal election between two reads both, 2001 and
+// every state election one
+const seifaWhen = (m) => (m.demoInterp ? `interpolated between the ${m.demoInterp.c0} and ${m.demoInterp.c1} censuses to election day` : `from the ${m.demoBasis === "sa1" ? m.demoYear ?? 2021 : m.year === 2001 ? 2001 : 2021} census`);
+const demoCopy = (m, key) => {
+  if (m.demoBasis === "sa1") return sa1Copy(DB.sa1, m);
+  const db = DB[m.demoBasis === "venue" ? "venue" : "voter"], [c0, c1] = demoFrom(m, key);
+  if (c1 == null) return m.demoBasis === "venue" ? { seats: db.seats(c0), who: db.who, whoAdults: db.whoAdults, note: db.note(c0) } : db;
   return {
     seats: `Interpolated between the ${c0} and ${c1} censuses to election day${m.demoBasis === "venue" ? ", of the census areas the polling places stand in" : ", counted where each seat’s voters live"}.`,
     who: db.who,
@@ -1228,7 +1248,12 @@ const demoCopy = (m) => {
   };
 };
 // polling-place cards read one area, not a district pool
-const demoBoothCopy = (m) => (m.demoBasis === "sa1" ? DB.sa1Booth : demoCopy(m));
+const demoBoothCopy = (m, key) => (m.demoBasis === "sa1" ? sa1Copy(DB.sa1Booth, m) : demoCopy(m, key));
+// the note under a list of several measures: the censuses they share, and the incomes' own where those differ
+const factsNote = (m, copy = demoCopy) => {
+  const all = demoFrom(m, "all"), inc = demoFrom(m, "inc");
+  return `${copy(m, "all").note}${hasInc(m) && String(all) !== String(inc) ? ` Incomes are ${inc.length > 1 ? `interpolated between the ${inc[0]} and ${inc[1]} censuses` : `from the ${inc[0]} census`}.` : ""}`;
+};
 // one income sentence for a seat or place facts list: both band shares,
 // then the household median, in the census year's own dollars; "" when
 // the place carries no income lane at all. Booth rows arrive as
@@ -1239,14 +1264,17 @@ function incFact(m, dm) {
   const parts = [];
   if (dm.loinc != null || dm.hiqinc != null) {
     const pair = [];
-    if (dm.loinc != null) pair.push(`${f0(100 * dm.loinc)}% of adults live in households earning ${incLoFrag(m)}`);
-    if (dm.hiqinc != null) pair.push(`${f0(100 * dm.hiqinc)}% in households earning ${incHiQFrag(m)}`);
+    const hh = incHH(m);
+    if (dm.loinc != null) pair.push(`${f0(100 * dm.loinc)}% of ${hh ? "households earn" : "adults live in households earning"} ${incLoFrag(m)}`);
+    if (dm.hiqinc != null) pair.push(`${f0(100 * dm.hiqinc)}% ${hh ? "earn" : "in households earning"} ${incHiQFrag(m)}`);
     parts.push(`${pair.join(", ")}${incEpoch(m)}`);
   }
   if (dm.medIncWeekly != null) parts.push(`the median weekly household income is ${mny(dm.medIncWeekly)}${incEpoch(m)}`);
   return parts.length ? `${parts.join("; ")}.` : "";
 }
 const DEMO_EARLY = { hed: "Census figures start at the 1993 election", dek: "Census-linked people figures exist only from the 1993 election on: 1993 and 1996 blend the 1991 and 1996 censuses to election day, 1998 blends the 1996 and 2001 censuses, the 2001 election reads the 2001 census itself, every election from 2004 to 2019 blends between the two censuses that bracket it to election day, and 2022 reads the 2021 census." };
+// "residents in Fowler who speak another language": the place comes before a "who"
+const popIn = (pop, where) => (/ who /.test(pop) ? pop.replace(" who ", `${where} who `) : pop + where);
 function areaDemo(m, st, idx, where, isNowM) {
   // (a Seat type filter pools its own seats' census shares)
   const k = S.index, A = clsFilter(m) ? { demo: demoOf(m, idx) } : m.areas[st];
@@ -1256,30 +1284,34 @@ function areaDemo(m, st, idx, where, isNowM) {
   // the arrival-year median lane: the pooled median interpolates the
   // pooled bands, null's the era-open cohorts gone to print lumps
   const medArr = arrMed() ? (A.demo && A.demo.arrMed) : null;
-  // the median view's headline is the national line: medians never pool,
-  // so a state area carries no figure of its own to print
-  if (incMed() && med == null) return { hed: "Income figures start at the 2001 election", dek: "" };
-  if (ageMed() && medAge == null) return { hed: "Median-age figures arrive with the census age bands", dek: "" };
-  if (arrMed() && medArr == null) return { hed: "The median year of arrival doesn't read on this print — its first arrival band is an open lump", dek: "" };
+  // medians never pool, so a state area lends the national figure; the state elections and 1998 have none on
+  // file, and their seats' own medians speak for themselves
+  const none = (incMed() && med == null) || (ageMed() && medAge == null);
   const scored = idx.filter((i) => demoShare(m.divs[i]) != null).sort((a, b) => demoShare(m.divs[b]) - demoShare(m.divs[a]));
-  const share = incMed()
-    ? `${st === "AUS" ? "the median weekly household income" : "the national median weekly household income"} is ${mny(med)}${incEpoch(m)}`
+  const part = st !== "AUS" || !!clsFilter(m), whose = !part ? "the" : `${ausW()}’s`, lent = part && (incMed() || ageMed());
+  const share = none ? "" : incMed()
+    ? `${whose} median weekly household income is ${mny(med)}${incEpoch(m)}`
     : ageMed()
-      ? `${st === "AUS" ? "the median age" : "the national median age"} is ${medAge}`
+      ? `${whose} median age is ${medAge}`
       : arrMed()
-        ? `${st === "AUS" ? "the median year of arrival in Australia" : `the median arrival year in ${stNameCap(m.year)}`} is ${Math.round(medArr)}`
-        : `${f1(demoAreaShare(A.demo))}% of ${censusWho(m, k).pop}${where} ${censusWho(m, k).pred}`;
+        ? `${part ? `the median arrival year${where}` : "the median year of arrival in Australia"} is ${Math.round(medArr)}`
+        : `${f1(demoAreaShare(A.demo))}% of ${popIn(censusWho(m, k).pop, where)} ${censusWho(m, k).pred}`;
   const note = demoCopy(m).seats;
-  if (scored.length < 10) return { hed: cap(share), dek: note };
+  if (scored.length < 10) {
+    if (!(lent || none) || !scored.length) return { hed: cap(share), dek: note };
+    // too few seats for a fifth, and no median of its own: its two ends
+    const [hi, lo] = [scored[0], scored[scored.length - 1]].map((i) => m.divs[i]), v = (d) => (incMed() ? `${mny(demoShare(d))} a week` : String(Math.round(demoShare(d)))), what = incMed() ? "The median household earns" : "The median age";
+    return { hed: v(hi) === v(lo) ? `${what}${incMed() ? "" : " is"} ${v(hi)} in ${scored.length === 1 ? ds(hi.n) : scored.length === 2 ? "both seats" : `all ${words(scored.length)} seats`}` : `${what}${incMed() ? "" : " runs"} from ${v(lo)} in ${ds(lo.n)} to ${v(hi)} in ${ds(hi.n)}`, dek: `${share ? `${share}. ` : ""}${note}` };
+  }
   const q = Math.round(scored.length / 5), high = scored.slice(0, q), low = scored.slice(-q);
   const fams = ["alp", "lnp", "ind", "grn", "onp", "oth"];
   const topOf = (xs) => fams.map((f) => [f, seatCount(m, xs, f)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
   const verbOf = (f) => (isNowM ? (f === "ind" || f === "grn" ? "hold" : "holds") : "won");
   const ht = topOf(high), lt = topOf(low);
-  const top = isCob() ? COB_TOP[S.cob] : isRel() ? REL_TOP[S.rel] : isTen() ? TEN_TOP[S.ten] : isAnc() ? ANC_TOP[S.anc] : isOcc() ? OCC_TOP[S.occ] : isInd() ? IND_TOP[S.ind] : isMar() ? MAR_TOP[S.mar] : isInc() ? INC_TOP[S.incMode] : isAge() ? AGE_TOP[S.ageMode] : isEdu() ? DM_TOP[S.eduMode] : isFam() ? DM_TOP[S.famMode] : isImm() ? DM_TOP[S.immMode] : DM_TOP[k];
-  const hed = `${cap(FAM_PL[ht[0][0]])} ${verbOf(ht[0][0])} ${ht[0][1]} of the ${q} ${top[0]}${where}`;
+  const top = isCob() ? COB_TOP[S.cob] : isRel() ? REL_TOP[S.rel] : isTen() ? TEN_TOP[S.ten] : isAnc() ? ANC_TOP[S.anc] : isOcc() ? OCC_TOP[S.occ] : isInd() ? IND_TOP[S.ind] : isMar() ? MAR_TOP[S.mar] : isInc() ? incTop(m, S.incMode) : isAge() ? AGE_TOP[S.ageMode] : isEdu() ? DM_TOP[S.eduMode] : isFam() ? DM_TOP[S.famMode] : isImm() ? DM_TOP[S.immMode] : DM_TOP[k];
+  const hed = `${cap(FAM_PL[ht[0][0]])} ${verbOf(ht[0][0])} ${ofFifth(ht[0][1], q)} ${dawnOn() ? top[0].replace(/^seats\b(.*)$/, (_, r) => `${dmSeatsIn(m, st, r)}`) : `${top[0]}${where}`}`;
   const rest = lt.slice(1).map(([f, n]) => `${FAM_PL[f]} ${n}`);
-  const dek = `Of the ${q} ${top[1]}, ${FAM_PL[lt[0][0]]} ${verbOf(lt[0][0])} ${lt[0][1]}${rest.length ? `, ${listAnd(rest)}` : ""}. Overall, ${share}. ${note}`;
+  const dek = `${dawnOn() ? fifthEnd(q, top[1], lt, verbOf) : `Of the ${q} ${top[1]}, ${FAM_PL[lt[0][0]]} ${verbOf(lt[0][0])} ${lt[0][1]}${rest.length ? `, ${listAnd(rest)}` : ""}.`} ${share ? `${lent ? "" : "Overall, "}${share}. ` : ""}${note}`;
   return { hed, dek };
 }
 
@@ -1553,7 +1585,7 @@ function vtBandsBlock(divs, area, geography, senate) {
   const notes = effect
     ? [`Percentage-point change in ${prim ? `the cumulative ${word}` : "Labor’s cumulative 2PP"} when each group is added, counting from bottom to top. The opening count has no preceding group.`, "Illustrative sequence, not actual election-night reporting: batches overlap, and postal and declaration votes arrive over several days. Mobile teams are included with on-the-day ordinary votes."]
     : [`Skews are percentage points in ${prim ? `${VT_POSS[senate ? vtSenParty : vtParty]} primary share` : "Labor’s two-party share"}. Mobile teams are included with on-the-day ordinary votes.`];
-  if (area) notes.push("Postal, absent and declaration votes have no place on the map, so balloons and the surface leave them out.");
+  if (area) notes.push("Postal, absent, and declaration votes have no place on the map, so balloons and the surface leave them out.");
   return `<div class="st-sec vt-chart"><h3>How votes were cast <small>${int(tot)}${senate ? " Senate" : ""} formal</small></h3>${parties}${modes}<p class="vt-skew-head">${esc(heading)}</p><div class="vt-bands" role="list" aria-label="${esc(`Formal vote shares and ${effect ? "effect on count" : prim ? `${word} skews` : "two-party skews"}, ${place}`)}">${rows}</div>${notes.map((n) => `<p class="st-note">${n}</p>`).join("")}</div>`;
 }
 function vtBlock(divs, area, geography, senate) {
@@ -1563,7 +1595,7 @@ function vtBlock(divs, area, geography, senate) {
   const notes = [vtFinding(rows)];
   if (!two) notes.push(M().year === 1993 ? "The 1993 count doesn’t split the final two by how votes were cast." : `The count splits these votes two-party only where the final two were Labor and ${coalW(0)}.`);
   else if (area && seats2 < divs.length) notes.push(`Labor’s share comes from the ${seats2} of ${divs.length} seats whose final two were Labor and ${coalW(0)}.`);
-  if (area) notes.push("Postal, absent and declaration votes have no place on the map, so balloons and the surface leave them out.");
+  if (area) notes.push("Postal, absent, and declaration votes have no place on the map, so balloons and the surface leave them out.");
   return `<div class="st-sec"><h3>How votes were cast <small>${int(tot)} formal</small></h3><div class="stack">${rows.map((r) => `<i style="width:${(100 * r.v) / tot}%;background:${r.c}" title="${r.l}"></i>`).join("")}</div><table class="tbl vt-tbl"><thead><tr><th>Vote</th><th>Share</th>${two ? "<th>Labor 2PP</th>" : ""}</tr></thead><tbody>${rows.map((r) => `<tr><td><i class="sw" style="background:${r.c}"></i>${r.l}</td><td>${f1((100 * r.v) / tot)}%</td>${two ? `<td>${f1(r.lab)}</td>` : ""}</tr>`).join("")}</tbody></table>${notes.filter(Boolean).map((n) => `<p class="st-note">${n}</p>`).join("")}</div>`;
 }
 
@@ -1698,7 +1730,7 @@ function seatHedDek(m, d) {
         }
         // every other by-election seat: the record speaks for itself
         const hed = `${ds(d.win.n)} won ${ds(d.n)} at the ${monthYear(d.by.date)} by-election`;
-        const dek = `${ds(d.win.n)} won the final count ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}).`;
+        const dek = `${ds(d.win.n)} won the final count ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}).`;
         return { hed, dek };
       }
       const hold = d.hold, switched = isNowY(m.year) && (hold.n !== d.win.n || hold.ab !== d.win.ab);
@@ -1706,18 +1738,24 @@ function seatHedDek(m, d) {
         const ch = m.changes.filter((c) => c.div === d.n).pop();
         const hed = hold.ab === "CSA" ? `${ds(hold.n)} now sits for Community Strong` : `${ds(hold.n)} now sits for ${esc(leaderName(hold))}`;
         const dek = hold.ab === "CSA"
-          ? `She won ${ds(d.n)} as an independent in 2025, ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}), and co-founded Community Strong Australia on ${longDate(ch.date)}.`
-          : `He won ${ds(d.n)} for the Nationals in 2025, ${f1(d.winPct)}–${f1(100 - d.winPct)} against ${ds(rn)} (${esc(rParty)}). He left the Nationals on 27 November 2025 and joined One Nation on ${longDate(ch.date)}.`;
+          ? `She won ${ds(d.n)} as an independent in 2025, ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}), and co-founded Community Strong Australia on ${longDate(ch.date)}.`
+          : `He won ${ds(d.n)} for the Nationals in 2025, ${f1(d.winPct)}–${rest1(d.winPct)} against ${ds(rn)} (${esc(rParty)}). He left the Nationals on 27 November 2025 and joined One Nation on ${longDate(ch.date)}.`;
         return { hed, dek };
       }
       let hed;
-      const ch = d.change;
-      if (ch.kind === "re") hed = close ? `${ds(d.win.n)} held ${ds(d.n)} by ${int(d.votesMargin)} votes` : `${ds(d.win.n)} held ${ds(d.n)}`;
+      const ch = dawnOn() ? dmChange(m, d) : d.change;
+      if (ch.kind === "re") {
+        // (last elected for another party: Frances Bedford held Florey, Labor's in 2014, as an independent)
+        const as = dawnOn() && FAM(ch.from) !== d.win.fam ? (d.win.fam === "ind" ? " as an independent" : ` for ${ds(wParty)}`) : "";
+        hed = `${ds(d.win.n)} held ${ds(d.n)}${as}${close ? ` by ${votesN(d.votesMargin)}` : ""}`;
+      }
       else if (ch.kind === "held") hed = `${ds(d.win.n)} retained ${ds(d.n)} for ${ds(wParty)}`;
+      else if (ch.kind === "gain" && dawnOn()) hed = `${ds(d.win.n)} won ${ds(d.n)} from ${dmWonFrom(d, ch.prev)}`;
       else if (ch.kind === "gain") hed = ch.prev && FAM(ch.prev[2]) === d.win.fam ? `${ds(d.win.n)} won ${ds(d.n)} from ${ds(ch.prev[3])}` : `${ds(d.win.n)} won ${ds(d.n)} from ${ds(theParty(ch.prev[2]))}`;
       else if (ch.kind === "new") hed = `${ds(d.win.n)} won the new seat of ${ds(d.n)}`;
+      else if (ch.kind === "renamed") hed = `${ds(d.win.n)} won ${ds(d.n)}, formerly ${ch.was}`;
       else hed = `${ds(d.win.n)} won ${ds(d.n)}`;
-      if (close && ch.kind !== "re") hed += ` by ${int(d.votesMargin)} votes`;
+      if (close && ch.kind !== "re") hed += ` by ${votesN(d.votesMargin)}`;
       // the Final count block beneath now carries everything the dek used to
       // narrate (margin, swing, classification); the headline stands alone
       return { hed, dek: "" };
@@ -1744,9 +1782,9 @@ function seatHedDek(m, d) {
         if (c == null) return { hed: `${SUBJ[P]} didn’t stand in ${ds(d.n)} both times`, dek: "" };
         return { hed: Math.abs(c) < 0.05 ? `${Poss(P)} primary vote in ${ds(d.n)} was unchanged` : `${Poss(P)} primary vote ${c >= 0 ? "rose" : "fell"} ${pts(c)} in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(v)}% of first preferences${d.by ? ` at the by-election, against the seat’s ${frameBaseY(m.year)} count` : ""}.` };
       }
-      if (!v) return { hed: `${name === "Independents" ? "No independent" : name} didn’t stand in ${ds(d.n)}`.replace("No independent didn’t", "No independent stood"), dek: "" };
+      if (!v) return { hed: `${name === "Independents" ? "No independent" : dawnOn() ? SUBJ[P] : name} didn’t stand in ${ds(d.n)}`.replace("No independent didn’t", "No independent stood"), dek: "" };
       const aus = m.areas.AUS.fp[P];
-      return { hed: `${name} won ${f1(v)}% of first preferences in ${ds(d.n)}`, dek: `Across ${ausW()} ${name === "Independents" ? "independents" : name} won ${f1(aus)}%.` };
+      return { hed: `${SUBJ[P]} won ${f1(v)}% of first preferences in ${ds(d.n)}`, dek: `Across ${ausW()} ${subj(P)} won ${f1(aus)}%.` };
     }
     case "senate": {
       const P = S.party, name = legW(P), pr = senPron(P);
@@ -1755,7 +1793,7 @@ function seatHedDek(m, d) {
       const s = svOf(m), sv = s && svShare(s.divs[d.n], P);
       if (sv == null) return { hed: `The Senate’s votes are loading`, dek: "" };
       const h = d.fp[P], cands = d.c.filter((c) => c.b === P).length, aus = senArea(m, m.areas.AUS.idx, P);
-      if (!cands) return { hed: P === "ind" ? `No independent stood for the House in ${ds(d.n)}` : P === "oth" ? `No other candidate stood for the House in ${ds(d.n)}` : `${name} didn’t stand for the House in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote here${aus ? `, against ${f1(aus.sen)}% across Australia` : ""}.` };
+      if (!cands) return { hed: P === "ind" ? `No independent stood for the House in ${ds(d.n)}` : P === "oth" ? `No other candidate stood for the House in ${ds(d.n)}` : `${dawnOn() ? SUBJ[P] : name} didn’t stand for the House in ${ds(d.n)}`, dek: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote here${aus ? `, against ${f1(aus.sen)}% across Australia` : ""}.` };
       if (senGap()) return { hed: `${SUBJ[P]} ${senGapWords(sv - h)} in ${ds(d.n)}`, dek: `${f1(sv)}% of Senate first preferences against ${f1(h)}% for ${pr.its} House ${cands > 1 ? "candidates" : "candidate"}.${aus ? ` Across Australia the gap was ${sgn(aus.gap)} points.` : ""}` };
       return { hed: `${SUBJ[P]} won ${f1(sv)}% of the Senate vote in ${ds(d.n)}`, dek: `${pr.Its} House ${cands > 1 ? "candidates" : "candidate"} won ${f1(h)}%${aus ? `; across Australia ${pr.its} Senate vote was ${f1(aus.sen)}%` : ""}.` };
     }
@@ -1779,17 +1817,17 @@ function seatHedDek(m, d) {
       const v = d.flowAlp[F];
       if (v == null) {
         const stood = d.c.some((c) => c.b === F);
-        const who = F === "ind" ? "No independent" : F === "oth" ? "No other candidate" : famLeg(F);
+        const who = F === "ind" ? "No independent" : F === "oth" ? "No other candidate" : dawnOn() ? SUBJ[F] : famLeg(F);
         return { hed: stood ? `${cap(nm)} preferences weren’t distributed in ${ds(d.n)}` : F === "ind" || F === "oth" ? `${who} stood in ${ds(d.n)}` : `${who} didn’t stand in ${ds(d.n)}`, dek: stood ? "Its candidate finished in the final two, so its votes were never passed on." : "" };
       }
       if (m.res.flBasis === "modelled") {
         const e = flowErrOf(m, F);
-        return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} modelled to go to Labor`, dek: `The rest, ${f0(100 - v)}%, to ${rival} — an estimate: South Australia publishes no per-candidate split.${e ? ` ${cap(flowErrWords(e))}.` : ""}` };
+        return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} modelled to go to Labor`, dek: `The rest, ${rest0(v)}%, to ${rival} — an estimate: ${isQld() ? "Queensland" : "South Australia"} publishes no per-candidate split.${e ? ` ${cap(flowErrWords(e))}.` : ""}` };
       }
       let ex = 0, xt = 0;
       if (m.res.flOpv) for (const f of d.flows) if (f.cand.b === F && f.exh != null) { ex += f.exh; xt += f.ta + f.tb + f.exh; }
-      const opc = xt ? ` Another ${f0((100 * ex) / xt)}% of ${nm} ballots exhausted before the final two — New South Wales votes optional-preferential.` : "";
-      return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} went to Labor`, dek: `The rest, ${f0(100 - v)}%, went to ${rival}.${opc}` };
+      const opc = xt ? ` Under New South Wales’s optional preferences another ${f0((100 * ex) / xt)}% of ${nm} ballots exhausted before the final two.` : "";
+      return { hed: `${f0(v)}% of ${nm} preferences in ${ds(d.n)} went to Labor`, dek: `The rest, ${rest0(v)}%, went to ${rival}.${opc}` };
     }
     case "informal": {
       if (infModeOf(m) === "exhaust") {
@@ -1809,21 +1847,22 @@ function seatHedDek(m, d) {
         const aus = m.areas.AUS.demo;
         // the median view prices the seat's figure in dollars against
         // the national household line, never a share of anything
-        if (incMed()) return { hed: `The median household in ${ds(d.n)} earns ${mny(demoShare(d))} a week`, dek: `That’s ${rankWords(r, xs.length, "the highest median", "the lowest median")} of the ${xs.length} seats${m.incomeCuts && m.incomeCuts.medWeekly != null ? `; across ${isState() ? stNameCap(m.year) : "Australia"}, households earn ${mny(m.incomeCuts.medWeekly)} a week${incEpoch(m)}` : ""}. ${demoCopy(m).seats}` };
+        if (incMed()) return { hed: `The median household in ${ds(d.n)} earns ${mny(demoShare(d))} a week`, dek: `That’s ${rankWords(r, xs.length, "highest median", "lowest median")} of the ${xs.length} seats${m.incomeCuts && m.incomeCuts.medWeekly != null ? `; ${ausW()}’s median is ${mny(m.incomeCuts.medWeekly)} a week${incEpoch(m)}` : ""}. ${demoCopy(m).seats}` };
         // the median-age view tells it in years on the same doctrine
-        if (ageMed()) return { hed: `The median age in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "the oldest median", "the youngest median")} of the ${xs.length} seats${m.ageCuts && m.ageCuts.medAge != null ? `; ${isState() ? `${stNameCap(m.year)}’s` : "Australia’s"} median age is ${m.ageCuts.medAge}` : ""}. ${demoCopy(m).seats}` };
+        if (ageMed()) return { hed: `The median age in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "oldest median", "youngest median")} of the ${xs.length} seats${m.ageCuts && m.ageCuts.medAge != null ? `; ${ausW()}’s median age is ${m.ageCuts.medAge}` : ""}. ${demoCopy(m).seats}` };
         // the median arrival year, the lens's own year idiom alongside
         if (arrMed()) {
-          if (demoShare(d) == null) return { hed: `${ds(d.n)} rides the print's open arrival bump — the median arrival year doesn't read here`, dek: "" };
+          if (demoShare(d) == null) return { hed: `${ds(d.n)} has no median year of arrival`, dek: "The census groups its earliest arrivals together, and more than half of those here are among them." };
           const aus2 = m.areas.AUS.demo && m.areas.AUS.demo.arrMed;
-          return { hed: `The median year of arrival in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "the newest median", "the oldest median")} of the ${xs.length} seats; ${isState() ? `${stNameCap(m.year)}’s` : "Australia’s"} median arrival year is ${aus2 == null ? "off this print" : Math.round(aus2)}. ${demoCopy(m).seats}` };
+          return { hed: `The median year of arrival in ${ds(d.n)} is ${Math.round(demoShare(d))}`, dek: `That’s ${rankWords(r, xs.length, "newest median", "oldest median")} of the ${xs.length} seats${aus2 == null ? "" : `; ${ausW()}’s median arrival year is ${Math.round(aus2)}`}. ${demoCopy(m).seats}` };
         }
-        return { hed: `${f0(100 * demoShare(d))}% of ${ds(d.n)}’s ${censusWho(m, k).pop} ${censusWho(m, k).pred}`, dek: `That’s ${rankWords(r, xs.length)} share of the ${xs.length} seats; across ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Australia"}, ${f1(demoAreaShare(aus))}%. ${demoCopy(m).seats}` };
+        return { hed: `${f0(100 * demoShare(d))}% of ${ds(d.n)}’s ${censusWho(m, k).pop} ${censusWho(m, k).pred}`, dek: `That’s ${rankWords(r, xs.length)} share of the ${xs.length} seats; across ${ausW()}, ${f1(demoAreaShare(aus))}%. ${demoCopy(m).seats}` };
       }
       const c = d.seifa[S.index];
       if (!c || !c.dec) return { hed: `${ds(d.n)} has no ${IX_ABBR[S.index]} score`, dek: "" };
-      const where = c.dec === 10 ? "among the most advantaged tenth of seats" : c.dec === 1 ? "among the least advantaged tenth of seats" : c.dec <= 5 ? `in the ${ordw(c.dec)} tenth of seats, counted from the least advantaged` : `in the ${ordw(11 - c.dec)} tenth of seats, counted from the most advantaged`;
-      return { hed: `${ds(d.n)} is ${where}`, dek: `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]}), ${m.year === "now" || m.year >= 2022 ? "from the 2021 census" : "interpolated between censuses to election day"}.` };
+      const [top, foot] = dawnOn() ? dmIxEnds() : ["most advantaged", "least advantaged"];
+      const where = c.dec === 10 ? `among the ${top} tenth of seats` : c.dec === 1 ? `among the ${foot} tenth of seats` : c.dec <= 5 ? `in the ${ordw(c.dec)} tenth of seats, counted from the ${foot}` : `in the ${ordw(11 - c.dec)} tenth of seats, counted from the ${top}`;
+      return { hed: `${ds(d.n)} is ${where}`, dek: `On the ABS’s ${IX_NAME[S.index].toLowerCase()} index (${IX_ABBR[S.index]}), ${seifaWhen(m)}.` };
     }
   }
   return { hed: "", dek: "" };
@@ -1880,7 +1919,7 @@ function storyDiv(m, i) {
   const demoFacts = d.demo ? `<dt>Language</dt><dd>${f0(100 * d.demo.lang)}% of residents speak a language other than English at home</dd><dt>Origin</dt><dd>${origV != null ? `${f0(100 * origV)}% ${COB_VERB[S.cob]}` : `${f0(100 * d.demo.fborn)}% ${DM_VERB.fborn}`}</dd><dt>Education</dt><dd>${f0(100 * d.demo.uni)}% ${DM_VERB.uni}</dd><dt>Work</dt><dd>${f0(100 * d.demo.blue)}% ${DM_VERB.blue}${d.demo.pt != null ? `, ${f0(100 * d.demo.pt)}% ${DM_VERB.pt}` : ""}</dd><dt>Age</dt><dd>${f0(100 * d.demo.a65)}% are 65 or older, ${f0(100 * d.demo.a2034)}% are 20 to 34</dd>${incRow ? `<dt>Income</dt><dd>${incRow}</dd>` : ""}${d.demo.noncit != null ? `<dt>Citizenship</dt><dd>${f0(100 * d.demo.noncit)}% ${DM_VERB.noncit}</dd>` : ""}${d.demo.bigfam != null ? `<dt>Children</dt><dd>${f0(100 * d.demo.bigfam)}% ${DM_VERB.bigfam}</dd>` : ""}${d.demo.hl != null ? `<dt>Home</dt><dd>${f0(100 * d.demo.hl)}% ${DM_VERB.hl}</dd>` : ""}` : "";
   const hasDeciles = IX.some((ix) => d.seifa[ix] && d.seifa[ix].dec);
   const deciles = hasDeciles ? decileRows((ix) => d.seifa[ix] && d.seifa[ix].dec) : "";
-  const seatNote = `${demoCopy(m).note}${deciles ? ` 1 is the most disadvantaged tenth of the ${m.divs.length} seats, 10 the most advantaged.` : ""}`;
+  const seatNote = `${factsNote(m)}${deciles ? ` 1 is the most disadvantaged tenth of the ${m.divs.length} seats, 10 the most advantaged.` : ""}`;
   /* the head names the profile — a seat profile federally, the state's own
      view on its frame (user call 2026-11-09) */
   const censusHead = STATE_YEARS.has(m.year) ? `${STATE_TITLE[stOfYear(m.year)]} view from census data` : "Seat profile from census data";
@@ -1893,7 +1932,7 @@ function storyDiv(m, i) {
   if (lensNumeric()) {
     const vals = js.map((j) => ({ j, v: boothValue(m, j) })).filter((x) => x.v != null && b.votes[x.j] >= 100).sort((p, q) => q.v - p.v);
     const fmt = (v) => (S.lens === "seifa" ? `${v}` : (S.lens === "tpp" && S.tppMode === "swing") || (S.lens === "fp" && S.fpMode === "change") || (S.lens === "senate" && senGap()) ? sgn(v) : f1(v));
-    const li = (arr) => `<div class="links">${arr.map(({ j, v }) => `<button type="button" data-go="booth:${j}"><i style="background:${colCss(m.boothCol[j])}"></i><span class="nm">${ds(b.name[j])}<small>${int(b.votes[j])} votes</small></span><b>${fmt(v)}</b></button>`).join("")}</div>`;
+    const li = (arr) => `<div class="links">${arr.map(({ j, v }) => `<button type="button" data-go="booth:${j}"><i style="background:${colCss(m.boothCol[j])}"></i><span class="nm">${ds(b.name[j])}<small>${votesN(b.votes[j])}</small></span><b>${fmt(v)}</b></button>`).join("")}</div>`;
     if (vals.length >= 6) bl = `<p class="st-note">Highest</p>${li(vals.slice(0, 3))}<p class="st-note">Lowest</p>${li(vals.slice(-3).reverse())}${distBlock(m, "booths", js, { compact: true })}`;
   } else if (S.lens === "winner") {
     const led = {}; for (const j of js) if (b.lead[j]) led[b.lead[j].n] = (led[b.lead[j].n] || 0) + 1;
@@ -1918,13 +1957,10 @@ function byChange(c, d, prevDiv) {
 }
 
 /* ----- a polling place ----- */
-function storyBooth(m, j) {
-  pplThen(m); // the neighbourhood's census lanes, if the frame hasn't fetched them (it redraws this on arrival)
-  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw;
-  const where = [b.prem[j], [b.sub[j], b.pc[j]].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-  const tc = raw.tcp[j];
+// its finding, by lens (its name alone where it has none)
+function boothHedDek(m, j) {
+  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw, tc = raw.tcp[j], lead = b.lead[j];
   let hed = ds(b.name[j]), dek = "";
-  const lead = b.lead[j];
   if (lead && tc) {
     const ta = tc[0], tb = tc[1], tot = ta + tb, lp = (100 * Math.max(ta, tb)) / tot;
     const left = ta >= tb ? D.A : D.B, right = ta >= tb ? D.B : D.A;
@@ -1933,17 +1969,17 @@ function storyBooth(m, j) {
       case "tpp":
         if (axisNow(m) !== "AC" && S.tppMode !== "swing") {
           const v = axisBooth(m, j), [A, B] = axisCap();
-          if (v != null) { const a = v >= 50; hed = `${a ? A : B} would lead ${a ? B.replace(/^The /, "the ") : A.replace(/^The /, "the ")} ${f1(Math.max(v, 100 - v))} to ${f1(Math.min(v, 100 - v))} here`; dek = `An estimate: it takes this place’s first preferences and ${axisHow(m, axisNow(m), [b.d[j]])}.`; break; }
+          if (v != null) { const a = v >= 50; hed = `${a ? A : B} would lead ${a ? B.replace(/^The /, "the ") : A.replace(/^The /, "the ")} ${f1(Math.max(v, 100 - v))} to ${rest1(Math.max(v, 100 - v))} here`; dek = `An estimate: it takes this place’s first preferences and ${axisHow(m, axisNow(m), [b.d[j]])}.`; break; }
         }
         if (!Number.isNaN(b.tpp[j])) {
-          if (S.tppMode === "swing") { const s = nn(b.tppSw[j]); hed = s == null ? `This place has no swing on record` : `${pts(s)} swing to ${s >= 0 ? "Labor" : "the Coalition"} here`; dek = s == null ? "It wasn’t used at the previous election." : ""; }
-          else { const t2 = b.tpp[j]; hed = `${t2 >= 50 ? "Labor" : "The Coalition"} won ${f1(Math.max(t2, 100 - t2))}% of the two-party vote here`; }
+          if (S.tppMode === "swing") { const s = nn(b.tppSw[j]); hed = s == null ? `This place has no swing on record` : `${pts(s)} swing to ${s >= 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"} here`; dek = s == null ? "It wasn’t used at the previous election." : ""; }
+          else { const t2 = b.tpp[j]; hed = `${t2 >= 50 ? "Labor" : dawnOn() ? coalW(1) : "The Coalition"} won ${f1(Math.max(t2, 100 - t2))}% of the two-party vote here`; }
           break;
         }
       // falls through when there's no two-party count
       default:
-        hed = `${ds(ln)} won this place ${f0(lp)}–${f0(100 - lp)}`;
-        dek = `${Number.isFinite(b.votes[j]) ? `${int(b.votes[j])} votes were cast here, ${f1(b.infPct[j])}% informal.` : `${int(b.formal[j])} formal votes were recorded here; the informal count is unavailable.`} Across ${ds(D.n)}, ${ds(surname(D.win.n))} won ${f1(D.winPct)}–${f1(100 - D.winPct)}.`;
+        hed = `${ds(ln)} won this place ${f0(lp)}–${rest0(lp)}`;
+        dek = `${Number.isFinite(b.votes[j]) ? `${votesN(b.votes[j])} ${b.votes[j] === 1 ? "was" : "were"} cast here, ${f1(b.infPct[j])}% informal.` : `${int(b.formal[j])} formal votes were recorded here; the informal count is unavailable.`} Across ${ds(D.n)}, ${ds(surname(D.win.n))} won ${f1(D.winPct)}–${rest1(D.winPct)}.`;
         void rn;
     }
     if (S.lens === "fp") { const v = b.fp[S.party][j]; hed = `${famLeg(S.party)} won ${f1(v)}% of first preferences here`; dek = `In ${ds(D.n)} as a whole, ${f1(D.fp[S.party])}%.`; }
@@ -1959,7 +1995,7 @@ function storyBooth(m, j) {
       else { const c = spCells(spOf(m).booths[b.id[j]]); hed = `${f1(v)}% of ${spWho()} Senate voters here ranked ${spA()} ahead of ${spB()}`; dek = `${int(c.x + c.y)} of their ballots here numbered either party.${dv != null ? ` In ${ds(D.n)} as a whole, ${f1(dv)}%.` : ""}`; }
     }
     if (S.lens === "informal") {
-      if (infModeOf(m) === "exhaust") { hed = `${f1(D.exhPct)}% of ${ds(D.n)}’s ballots exhausted before the final two`; dek = "New South Wales re-counts ballots by district, not by polling place — the rate shown is the district’s."; }
+      if (infModeOf(m) === "exhaust") { hed = `${f1(D.exhPct)}% of ${ds(D.n)}’s ballots exhausted before the final two`; dek = "New South Wales counts preferences for a seat as a whole, not by polling place."; }
       else { hed = Number.isFinite(b.infPct[j]) ? `${f1(b.infPct[j])}% of ballots here were informal` : "This place has no informal count on record"; dek = `In ${ds(D.n)} as a whole, ${f1(D.infPct)}%.`; }
     }
     if (S.lens === "seifa" && isDemo()) {
@@ -1975,7 +2011,7 @@ function storyBooth(m, j) {
         const v = raw.ageMed ? raw.ageMed[j] : null;
         hed = v == null ? (m.year !== "now" && m.year < DEMO_FROM ? DEMO_EARLY.hed : "This place has no census figure")
           : `The median age near here is ${Math.round(v)}`;
-        dek = v == null ? "" : `In ${ds(D.n)} as a whole, it's ${dv != null ? Math.round(dv) : "–"}. ${demoBoothCopy(m).note}`;
+        dek = v == null ? "" : `In ${ds(D.n)} as a whole, it’s ${dv != null ? Math.round(dv) : "–"}. ${demoBoothCopy(m).note}`;
       } else if (arrMed() || S.immMode === "arr10" || S.immMode === "engpoor") {
         // division-level reads today — no booth lanes for the arrival
         // and proficiency arcs (2026-11-12); the seat's card says so
@@ -1993,10 +2029,18 @@ function storyBooth(m, j) {
   // the flow hed needs no per-booth count: the NSWEC carries no booth 2CP,
   // so nsw23 booths have no lead/tcp and the copy would never render here
   if (S.lens === "flow") {
-    if (m.res.flBasis === "modelled") { hed = flowSeat(D) ? `Preference flows aren’t modelled by polling place` : `No preference split is modelled in ${ds(D.n)}`; dek = flowSeat(D) ? `${ds(D.n)}’s modelled split is a district figure — read it on the district’s card.` : `Its count didn’t finish Labor against ${vsW()}.`; }
-    else if (m.res.flOpv) { hed = flowSeat(D) ? `Preference flows aren’t counted by polling place` : `No preference split was counted in ${ds(D.n)}`; dek = flowSeat(D) ? `${ds(D.n)}’s split is a district figure — read it on the district’s card. New South Wales re-counts ballots by district, not by polling place.` : `Its count didn’t finish Labor against ${vsW()}.`; }
+    if (m.res.flBasis === "modelled") { hed = flowSeat(D) ? `Preference flows aren’t modelled by polling place` : `No preference split is modelled in ${ds(D.n)}`; dek = flowSeat(D) ? `They’re modelled for ${ds(D.n)} as a whole.` : `Its count didn’t finish Labor against ${vsW()}.`; }
+    else if (m.res.flOpv) { hed = flowSeat(D) ? `Preference flows aren’t counted by polling place` : `No preference split was counted in ${ds(D.n)}`; dek = flowSeat(D) ? `New South Wales counts them for ${ds(D.n)} as a whole.` : `Its count didn’t finish Labor against ${vsW()}.`; }
     else { const v = flowSeat(D) ? nn(b.flowAlp[S.from][j]) : null; hed = v == null ? `No ${S.from === "ind" ? "independent’s" : famLeg(S.from) + "’"} preferences were split here between Labor and ${vsW()}` : `${f0(v)}% of ${S.from === "ind" ? "independents’" : S.from === "oth" ? "other candidates’" : famLeg(S.from) + "’"} preferences here went to Labor`; }
   }
+  return { hed, dek };
+}
+function storyBooth(m, j) {
+  pplThen(m); // the neighbourhood's census lanes, if the frame hasn't fetched them (it redraws this on arrival)
+  const b = m.booth, D = m.divs[b.d[j]], raw = b.raw;
+  const where = [b.prem[j], [b.sub[j], b.pc[j]].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const tc = raw.tcp[j];
+  const lead = b.lead[j], { hed, dek } = boothHedDek(m, j);
   // the place's figures lead its card, as a seat's do; its notes follow the finding
   let figs = "", after = "";
   /* the place's two-party swing rides its count block in the seats' figure
@@ -2047,13 +2091,14 @@ function storyBooth(m, j) {
 
 function foot(m) {
   const src = m.year === "now" ? "AEC results for the 2025 election (event 31496) and the 2026 Farrer by-election (event 31633); members’ changes of party from the parties and the APH"
-    : m.year === "nswnow" ? "NSWEC results for the 2023 state election, the 19 October 2024 Epping, Hornsby and Pittwater by-elections and the 13 September 2025 Kiama by-election; members’ moves from the Speaker’s writ notices"
+    : m.year === "nswnow" ? "NSWEC results for the 2023 state election, the 19 October 2024 Epping, Hornsby, and Pittwater by-elections and the 13 September 2025 Kiama by-election; members’ moves from the Speaker’s writ notices"
     : m.year === "qldnow" ? "ECQ results for the 2024 state general election, the 2025 Hinchinbrook and 2026 Stafford state by-elections; leaders and members’ moves from Queensland Labor and the Parliament"
     : QLD_YEARS.has(m.year) ? `ECQ results for the ${yearLabel(m.year)} state election` : SA_YEARS.has(m.year) ? `ECSA results for the ${yearLabel(m.year)} state election` : NSW_YEARS.has(m.year) ? `NSWEC results for the ${yearLabel(m.year)} state election` : VIC_YEARS.has(m.year) ? `VEC results for the ${yearLabel(m.year)} state election` : WA_YEARS.has(m.year) ? `WAEC results for the ${yearLabel(m.year)} state election` : NT_YEARS.has(m.year) ? `NTEC results for the ${yearLabel(m.year)} territory election` : TAS_YEARS.has(m.year) ? `TEC results for the ${yearLabel(m.year)} state election` : ACT_YEARS.has(m.year) ? `Elections ACT results for the ${yearLabel(m.year)} territory election` : `AEC results for the ${m.year} election (event ${m.res.event})`;
   return `<p class="st-foot">${src}. ${QLD_YEARS.has(m.year) ? "ECQ boundaries; ABS census" : SA_YEARS.has(m.year) ? "ECSA boundaries; ABS census" : NSW_YEARS.has(m.year) ? "NSWEC boundaries; ABS census" : VIC_YEARS.has(m.year) ? "VEC boundaries; ABS census" : WA_YEARS.has(m.year) ? "WAEC boundaries; ABS census" : NT_YEARS.has(m.year) ? "NTEC boundaries; ABS census" : TAS_YEARS.has(m.year) ? "the era’s federal divisions set by state law; ABS census" : ACT_YEARS.has(m.year) ? "the era’s state electoral divisions (ABS SED); ABS census" : "AEC boundaries and seat types; ABS census and SEIFA"}.</p>`;
 }
 let storyKey = "";
 function renderStory(force) {
+  if (dawnOn()) return dmStory(force); // (the Dawn page's figures: app-9b-dawn-card.js)
   const m = M(); if (!m) return;
   const s = S.sel;
   if (S.view === "chamber" && S.house === "senate") {

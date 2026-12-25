@@ -35,18 +35,21 @@ export function stampData(js, stamps) {
    (holdEyebrow, app-6-ui.js) before the reader has loaded any election but the first, and a
    stand-in line can only guess — too long, the floor leaves a blank line for good; too short, a
    walk still moves the map. And a state election's seats by family (mix), for the timeline's
-   make-up glyph over its stop: the federal years' come from summary.json, which has none of them */
+   make-up glyph over its stop: the federal years' come from summary.json, which has none of them.
+   An electorate of several members counts them all (Tasmania's and the ACT's). And the readings an
+   election has nothing for (none), so its tab is left out before the file is fetched */
 export const META_TOKEN = "/*@meta-facts*/{}";
 export function metaFacts(root) {
   const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(root, "map/data", f), "utf8")); } catch { return null; } };
-  const house = {}, senate = {}, mix = {};
+  const house = {}, senate = {}, mix = {}, none = {};
   for (const f of fs.readdirSync(path.join(root, "map/data")).sort()) {
     let m = f.match(/^res-(\w+)\.json$/);
     if (m) {
       const r = read(f);
       if (r) house[m[1]] = [r.date, r.divs.length, r.booths ? r.booths.n.length : 0];
       // (the winner is the candidate flagged elected; their family is the colour the map gives them)
-      if (r && !/^\d+$/.test(m[1])) for (const d of r.divs) { const w = d.c.find((c) => c[6] === 1); if (w) { const x = (mix[m[1]] ??= {}); x[w[3]] = (x[w[3]] || 0) + 1; } }
+      if (r && !/^\d+$/.test(m[1])) for (const w of r.divs.flatMap((d) => d.c.filter((c) => c[6] === 1))) { const x = (mix[m[1]] ??= {}); x[w[3]] = (x[w[3]] || 0) + 1; }
+      if (r) { const no = [["tpp", (d) => d.tpp], ["flow", (d) => d.fl && d.fl.length], ["cls", (d) => d.cls]].filter(([, has]) => !r.divs.some(has)).map(([id]) => id); if (no.length) none[m[1]] = no; }
       continue;
     }
     m = f.match(/^senate-(\w+)\.json$/);
@@ -60,7 +63,7 @@ export function metaFacts(root) {
     const n = read(NOW_DATA[y]);
     if (n && n.asOf && house[base]) house[y] = [n.asOf, house[base][1], house[base][2]];
   }
-  return { house, senate, mix };
+  return { house, senate, mix, none };
 }
 export function stampMeta(js, facts) {
   if (!js.includes(META_TOKEN)) throw new Error(`map.js has no ${META_TOKEN} to stamp (app-6-ui.js)`);

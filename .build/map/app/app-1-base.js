@@ -16,6 +16,9 @@ const sum = (a) => { let s = 0; for (const v of a) s += v; return s; };
 const nn = (v) => (v == null || Number.isNaN(v) ? null : v);
 const f1 = (v) => (v == null || Number.isNaN(v) ? "–" : v.toFixed(1));
 const f0 = (v) => (v == null || Number.isNaN(v) ? "–" : Math.round(v).toString());
+// the other half of a pair that makes 100, from the first half as printed: rounded on its own, 12.5 and 87.5 print 13 and 88
+const rest1 = (v) => f1(100 - +f1(v)), rest0 = (v) => f0(100 - +f0(v));
+const votesN = (n) => `${int(n)} ${Math.round(n) === 1 ? "vote" : "votes"}`;
 const int = (v) => (v == null ? "–" : Math.round(v).toLocaleString("en-AU"));
 const sgn = (v, d = 1) => (v == null || Number.isNaN(v) ? "–" : (v > 0.049 ? "+" : v < -0.049 ? "−" : "") + Math.abs(v).toFixed(d));
 const pts = (v) => { const a = Math.abs(v); return `${a.toFixed(1)} point${a.toFixed(1) === "1.0" ? "" : "s"}`; };
@@ -171,7 +174,7 @@ function buildRamps() {
       loinc: seq(20, 0.13), hiqinc: seq(275, 0.12), incmed: seq(48, 0.14),
       agemed: seq(86, 0.14), a0018: seq(287, 0.13), a1824: seq(185, 0.13), a1834: seq(150, 0.13), a3554: seq(128, 0.14), a55: seq(349, 0.13), a75: seq(26, 0.14), a85: seq(76, 0.13),
       y12: seq(115, 0.12), y10less: seq(245, 0.12), atsci: seq(322, 0.12), u15: seq(175, 0.12), onepar: seq(220, 0.12),
-      pt: seq(330, 0.13), noncit: seq(300, 0.13), bigfam: seq(142, 0.12), hl: seq(310, 0.08),
+      pt: seq(330, 0.13), noncit: seq(300, 0.13), arr10: seq(155, 0.12), engpoor: seq(265, 0.12), bigfam: seq(142, 0.12), hl: seq(310, 0.08),
       unemp: seq(8, 0.13), uny: seq(38, 0.13),
       rel: seq(88, 0.12), ten: seq(258, 0.12), anc: seq(228, 0.10),
       occ: seq(210, 0.11), ind: seq(168, 0.11), mar: seq(163, 0.12) },
@@ -186,31 +189,37 @@ const STATE_SHORT = { NSW: "NSW", VIC: "Vic", QLD: "Qld", WA: "WA", SA: "SA", TA
 const STATE_POSS = { NSW: "New South Wales’s", VIC: "Victoria’s", QLD: "Queensland’s", WA: "Western Australia’s", SA: "South Australia’s", TAS: "Tasmania’s", ACT: "the ACT’s", NT: "the Northern Territory’s" };
 const FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"];
 const FAM_NAME = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", ind: "Independent", csa: "Community Strong", oth: "Other" };
-const FAM_PL = { alp: "Labor", lnp: "the Coalition", grn: "the Greens", onp: "One Nation", ind: "independents", csa: "Community Strong", oth: "others" };
+// (on the Dawn page a state's frame calls its right by its own name everywhere: coalW)
+const FAM_PL = { alp: "Labor", get lnp() { return dawnOn() && STATE_YEARS.has(S.year) ? coalW() : "the Coalition"; }, grn: "the Greens", onp: "One Nation", ind: "independents", csa: "Community Strong", oth: "others" };
 // the family a seat's holder reads as in "now": Community Strong's pair get
 // their own colour, while the vote tallies keep them in the independent family
 const holdFam = (h) => (h.ab === "CSA" ? "csa" : h.fam);
 const FAM_LEG = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", ind: "Independents", csa: "Community Strong", oth: "Others" };
 // a family's name in the legend's words: a state frame's opposition is the Liberals
-const famLeg = (f) => (f === "lnp" && STATE_YEARS.has(S.year) ? "Liberals" : FAM_LEG[f]);
+const famLeg = (f) => (f === "lnp" && STATE_YEARS.has(S.year) ? (dawnOn() ? dmCoal() : "Liberals") : FAM_LEG[f]);
 /* the parties as compact column-head codes (the list table's lens header) */
 const FAM_CODE = { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", ind: "IND", csa: "CS", oth: "OTH" };
 // the same codes on the seat tallies, the frame's own name for the right: LIB where the state has
 // no Coalition (SA, Victoria, WA say Liberals, as coalW does), LNP in Queensland
 const famTag = (f) => (f !== "lnp" || !STATE_YEARS.has(S.year) ? FAM_CODE[f] : QLD_YEARS.has(S.year) ? "LNP" : NSW_YEARS.has(S.year) ? "L/NP" : "LIB");
 // the ECSA's own codes ride the same rails: LIB is the Coalition, ONP One Nation
-const FAM = (ab) => (ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" : ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" : ab === "ON" || ab === "HAN" || ab === "ONP" ? "onp" : ab === "IND" || ab === "" || ab === "NAFD" || ab === "CSA" ? "ind" : "oth");
-const PARTY = { ALP: "Labor", LP: "Liberal", LIB: "Liberal", LNP: "Liberal National", LNQ: "Liberal National", NP: "Nationals", NAT: "Nationals", NATS: "Nationals", CLP: "Country Liberal", GRN: "Greens", GA: "Greens", GWA: "Greens (WA)", TG: "Tasmanian Greens", GVIC: "Victorian Greens", AD: "Democrats", IND: "Independent", NAFD: "Independent", ON: "One Nation", ONP: "One Nation", HAN: "One Nation", KAP: "Katter’s Australian", PUP: "Palmer United", UAPP: "United Australia", LDP: "Liberal Democrats", AJP: "Animal Justice", CYA: "Trumpet of Patriots", FFP: "Family First", FFPA: "Family First", LTP: "Libertarian", HMP: "Legalise Cannabis", GRPF: "People First", SAL: "Socialist Alliance", VNS: "Victorian Socialists", ASP: "Shooters, Fishers and Farmers", AUC: "Australian Christians", CEC: "Citizens Party", IMO: "HEART", SOPA: "FUSION", AUD: "Australian Democrats", DEM: "Democrats", GAP: "Great Australian", IAP: "Indigenous-Aboriginal", JLN: "Jacqui Lambie Network", TNL: "TNL", SPP: "Sustainable Australia", DHJP: "Justice Party", AUVA: "Australian Values", WAP: "Western Australia Party", AUP: "Australian Progressives", TLOC: "The Local Party", DPDA: "Democratic Alliance", CA: "Centre Alliance", AMEP: "Motoring Enthusiast", AC: "Australian Conservatives", APA: "Progressive Alliance", GLT: "Glenn Lazarus Team", AV: "Australia’s Voice", REAS: "Reason", CDP: "Christian Democrats", CSA: "Community Strong", RUA: "Rise Up Australia", SEP: "Socialist Equality", DLP: "Democratic Labour", FACN: "Fraser Anning’s Conservative Nationals", NGST: "No GST", SPA: "Secular Party", AFN: "Australia First", BTA: "Bullet Train for Australia" };
-const partyName = (ab, pn) => (ab === "XEN" ? (pn && /xenophon/i.test(pn) ? "Nick Xenophon Team" : "Centre Alliance") : PARTY[ab] || (pn ? pn.replace(/^The /, "") : "") || ab || "Independent");
+const FAM = (ab) => (ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" : ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" : ab === "ON" || ab === "HAN" || ab === "ONP" || ab === "PHON" ? "onp" : ab === "IND" || ab === "Ind" || ab === "UNGRP" || ab === "" || ab === "NAFD" || ab === "CSA" ? "ind" : "oth");
+const PARTY = { ALP: "Labor", LP: "Liberal", LIB: "Liberal", LNP: "Liberal National", LNQ: "Liberal National", NP: "Nationals", NAT: "Nationals", NATS: "Nationals", CLP: "Country Liberal", GRN: "Greens", GA: "Greens", GWA: "Greens (WA)", TG: "Tasmanian Greens", GVIC: "Victorian Greens", AD: "Democrats", IND: "Independent", NAFD: "Independent", ON: "One Nation", ONP: "One Nation", HAN: "One Nation", KAP: "Katter’s Australian", PUP: "Palmer United", UAPP: "United Australia", LDP: "Liberal Democrats", AJP: "Animal Justice", CYA: "Trumpet of Patriots", FFP: "Family First", FFPA: "Family First", LTP: "Libertarian", HMP: "Legalise Cannabis", GRPF: "People First", SAL: "Socialist Alliance", VNS: "Victorian Socialists", ASP: "Shooters, Fishers and Farmers", AUC: "Australian Christians", CEC: "Citizens Party", IMO: "HEART", SOPA: "FUSION", AUD: "Australian Democrats", DEM: "Democrats", GAP: "Great Australian", IAP: "Indigenous-Aboriginal", JLN: "Jacqui Lambie Network", TNL: "TNL", SPP: "Sustainable Australia", DHJP: "Justice Party", AUVA: "Australian Values", WAP: "Western Australia Party", AUP: "Australian Progressives", TLOC: "The Local Party", DPDA: "Democratic Alliance", CA: "Centre Alliance", AMEP: "Motoring Enthusiast", AC: "Australian Conservatives", APA: "Progressive Alliance", GLT: "Glenn Lazarus Team", AV: "Australia’s Voice", REAS: "Reason", CDP: "Christian Democrats", CSA: "Community Strong", RUA: "Rise Up Australia", SEP: "Socialist Equality", DLP: "Democratic Labour", FACN: "Fraser Anning’s Conservative Nationals", NGST: "No GST", SPA: "Secular Party", AFN: "Australia First", BTA: "Bullet Train for Australia",
+  // the parties some files give only a code, a legal title or a slogan
+  UNGRP: "Independent", Ind: "Independent", "": "Independent", PHON: "One Nation", VS: "Victorian Socialists", ASXP: "Sex Party", SXP: "Sex Party", NMV: "No Mandatory Vaccination", ACA: "Country Alliance", VFTW: "Voice for the West", TMP: "Transport Matters", PPV: "People Power Victoria", QG: "Queensland Greens", SUST: "Sustainable Australia", SA: "Sustainable Australia", AFP: "Australian Family Party", OTH: "Other", NLP: "Natural Law", CTA: "Fred Nile Group", UNI: "Unity", AFI: "Against Further Immigration", AIP: "Indigenous Peoples", NAN: "No Aircraft Noise", NCP: "Non-Custodial Parents", LFF: "Liberals for Forests", PLP: "Progressive Labour", SAS: "Save the ADI Site", FPY: "Fishing Party", ORP: "Outdoor Recreation", CLA: "Curtin Labor Alliance", RARI: "Reclaim Australia", RPA: "Republican", GRY: "Grey Power", CAP: "Confederate Action", LEF: "Lower Excise Fuel and Beer", VET: "Ex-Service, Service and Veterans", AGV: "Greens", RCG: "Greens", CCG: "Greens", GDA: "Greens",
+  SFF: "Shooters, Fishers and Farmers", SFFP: "Shooters, Fishers and Farmers", SAP: "Sustainable Australia", SAPSOC: "Sustainable Australia", SAB: "SA-Best", DIG: "Dignity", DPA: "Danig", SPGN: "Stop Population Growth Now", IMOP: "Informed Medical Options", LBT: "Libertarian", FGA: "Fair Go for Australians", RCH: "Real Change SA", LCP: "Legalise Cannabis", LCWA: "Legalise Cannabis",
+  "TAG?IFC": "Independents for Canberra", "TAG?FCI": "Fiona Carrick Independent", "TAG?FNP": "First Nation", "TAG?STR": "Strong Independents", "TAG?LBP": "Libertarian", "TAG?LIKE": "Like Canberra", "TAG?CCV": "Canberra Community Voters", "TAG?ASP": "Sex Party" };
+const partyName = (ab, pn) => (ab === "XEN" ? (pn && /xenophon/i.test(pn) ? "Nick Xenophon Team" : "Centre Alliance") : PARTY[ab] || (pn ? pn.replace(/^The /, "") : "") || ab || "Independent") + (ab === "KAP" && dawnOn() ? " Party" : "");
 // a party as a sentence names it: "won Kooyong from the Liberals"
-const THE = { Liberal: "the Liberals", Nationals: "the Nationals", Greens: "the Greens", "Liberal National": "the LNP", "Country Liberal": "the Country Liberals", Independent: "an independent", "Liberal Democrats": "the Liberal Democrats", Democrats: "the Democrats", "Palmer United": "Palmer United", "Nick Xenophon Team": "the Nick Xenophon Team", "Jacqui Lambie Network": "the Jacqui Lambie Network", "Australian Democrats": "the Democrats", "Family First": "Family First", "Democratic Labour": "the DLP", "Palmer United": "Palmer United", "Motoring Enthusiast": "the Motoring Enthusiast Party", "Australian Conservatives": "the Australian Conservatives", "Progressive Alliance": "the Progressive Alliance" };
-const theParty = (ab, pn) => { const n = partyName(ab, pn); return THE[n] || n; };
+const THE = { Liberal: "the Liberals", Nationals: "the Nationals", Greens: "the Greens", "Liberal National": "the LNP", "Country Liberal": "the Country Liberals", Independent: "an independent", "Liberal Democrats": "the Liberal Democrats", Democrats: "the Democrats", "Palmer United": "Palmer United", "Nick Xenophon Team": "the Nick Xenophon Team", "Jacqui Lambie Network": "the Jacqui Lambie Network", "Australian Democrats": "the Democrats", "Family First": "Family First", "Democratic Labour": "the DLP", "Katter’s Australian": "Katter’s Australian Party", "Motoring Enthusiast": "the Motoring Enthusiast Party", "Australian Conservatives": "the Australian Conservatives", "Progressive Alliance": "the Progressive Alliance" };
+const THE_TOO = /^(?!The )(?!.*’s ).*( Party|Democrats|Socialists|Christians|Progressives|Farmers|Greens|Greens \(WA\))$/;
+const theParty = (ab, pn) => { const n = partyName(ab, pn); return THE[n] || (dawnOn() && THE_TOO.test(n) ? "the " + n : n); };
 // whose: "One Nation’s preferences", "the Greens’ primary vote"
-const POSS = { alp: "Labor’s", lnp: "the Coalition’s", grn: "the Greens’", onp: "One Nation’s", ind: "independents’", oth: "other candidates’" };
+const POSS = { alp: "Labor’s", get lnp() { return dawnOn() && STATE_YEARS.has(S.year) ? possW("lnp") : "the Coalition’s"; }, grn: "the Greens’", onp: "One Nation’s", ind: "independents’", oth: "other candidates’" };
 const Poss = (f) => POSS[f][0].toUpperCase() + POSS[f].slice(1);
 const ORDW = ["", "", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
 const ordw = (n) => ORDW[n] || ord(n);
-const partyShort = (ab, pn) => { const n = partyName(ab, pn); return { "Liberal National": "LNP", "Katter’s Australian": "Katter", "Shooters, Fishers and Farmers": "Shooters", "Country Liberal": "CLP", "Jacqui Lambie Network": "Lambie Network" }[n] || n; };
+const partyShort = (ab, pn) => { const n = partyName(ab, pn); return { "Liberal National": "LNP", "Katter’s Australian": "Katter", "Katter’s Australian Party": "Katter", "Shooters, Fishers and Farmers": "Shooters", "Country Liberal": "CLP", "Jacqui Lambie Network": "Lambie Network" }[n] || n; };
 const CLS = ["Inner Metropolitan", "Outer Metropolitan", "Provincial", "Rural"];
 const CLS_SHORT = { "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" };
 const CLS_LOWER = { "Inner Metropolitan": "inner-metropolitan", "Outer Metropolitan": "outer-metropolitan", Provincial: "provincial", Rural: "rural" };
@@ -268,7 +277,7 @@ const LENS_IMM = "imm";
 const DM_MENU = (() => { const ks = []; for (const k of DM) { if (k === "lang") { ks.push(LENS_IMM); continue; } if (k === "a65") { ks.push(LENS_AGE); continue; } if (k === "a2034") continue; if (k === "loinc") { ks.push(LENS_INC); continue; } if (k === "uni") { ks.push(LENS_EDU); continue; } if (k === "u15") { ks.push(LENS_FAM); continue; } if (k !== "hiinc" && k !== "y12" && k !== "y10less" && k !== "hiqinc" && k !== "onepar" && k !== "bigfam" && k !== "fborn" && k !== "noncit") ks.push(k); } return ks; })();
 const DM_NAME = { lang: "Language other than English at home", imm: "Immigration", a65: "Aged 65 and over", a2034: "Aged 20 to 34", age: "Age", fborn: "Born overseas", uni: "University educated", edu: "Education", blue: "Blue-collar workers", inc: "Household income", loinc: "Adults in bottom household-income quarter", hiinc: "Adults in high-income households", hiqinc: "Adults in top household-income quarter", y12: "Year 12", y10less: "Year 10 or less", atsci: "Indigenous Australians", u15: "Children under 15", fam: "Family composition", onepar: "One-parent families", pt: "Public transport to work", noncit: "Non-citizens", bigfam: "More than two children", hl: "Homeless", unemp: "Unemployed and looking for work", uny: "Youth unemployment (15–24)" };
 const DM_SHORT = { lang: "Other language", imm: "Immigration", a65: "Aged 65+", a2034: "Aged 20–34", age: "Age", fborn: "Born overseas", uni: "University", edu: "Education", blue: "Blue collar", inc: "Income", loinc: "Lower income", hiinc: "Higher income", hiqinc: "Top income quarter", y12: "Year 12", y10less: "Year 10 or less", atsci: "Indigenous", u15: "Under 15", fam: "Family", onepar: "One-parent", pt: "Public transport to work", noncit: "Non-citizens", bigfam: "3+ children", hl: "Homeless", unemp: "Unemployed", uny: "Youth unemployed" };
-const DM_VERB = { lang: "speak a language other than English at home", a65: "are aged 65 or over", a2034: "are aged 20 to 34", fborn: "were born overseas", uni: "hold a university qualification", blue: "work in a trade, drive machinery or do labouring work", y12: "finished Year 12 as their highest level of schooling", y10less: "finished school at Year 10 or earlier", atsci: "identify as Aboriginal and/or Torres Strait Islander", u15: "are children under 15", onepar: "of families are one-parent families", pt: "of employed people travelled to work by public transport", noncit: "were not counted as Australian citizens", bigfam: "of women aged 15+ have had more than two children", hl: "were counted homeless in the ABS census estimate", unemp: "were unemployed and looking for work", uny: "were unemployed and looking for work" };
+const DM_VERB = { lang: "speak a language other than English at home", a65: "are aged 65 or over", a2034: "are aged 20 to 34", fborn: "were born overseas", uni: "hold a university qualification", blue: "work in a trade, drive machinery, or do labouring work", y12: "finished Year 12", y10less: "finished school at Year 10 or earlier", atsci: "identify as Aboriginal and/or Torres Strait Islander", u15: "are children under 15", onepar: "of families are one-parent families", pt: "of employed people travelled to work by public transport", noncit: "were not counted as Australian citizens", bigfam: "of women aged 15+ have had more than two children", hl: "were counted homeless in the ABS census estimate", unemp: "were unemployed and looking for work", uny: "were unemployed and looking for work" };
 const DM_RANGE = { lang: [0, 60], fborn: [0, 65], uni: [2, 55], blue: [9, 48], y12: [25, 90], y10less: [5, 70], atsci: [0, 55], u15: [6, 28], onepar: [8, 30], pt: [0, 35], noncit: [0, 40], bigfam: [8, 45], hl: [0, 15], unemp: [0, 22], uny: [0, 30] };
 // the Religion and Housing-tenure select lenses: S.index is the menu
 // ("rel"/"ten") and S.rel/S.ten the picked option; a lane share rides the
@@ -276,7 +285,7 @@ const DM_RANGE = { lang: [0, 60], fborn: [0, 65], uni: [2, 55], blue: [9, 48], y
 // areas demo dicts, positioning by the year's relKeys/tenKeys
 const LENS_REL = "rel", LENS_TEN = "ten";
 const REL_NAME = { norel: "No religion", cath: "Catholic", angl: "Anglican", unch: "Uniting Church", pres: "Presbyterian", orth: "Orthodox", budd: "Buddhist", isl: "Islamic", hind: "Hindu", jew: "Jewish" };
-const RELISMS = { norel: "say they have no religion", cath: "are Catholic", angl: "are Anglican", unch: "are Uniting Church", pres: "are Presbyterian", orth: "are Orthodox Christian", budd: "are Buddhist", isl: "are Muslim", hind: "are Hindu", jew: "are Jewish" };
+const RELISMS = { norel: "say they have no religion", cath: "are Catholic", angl: "are Anglican", unch: "belong to the Uniting Church", pres: "are Presbyterian", orth: "are Orthodox Christian", budd: "are Buddhist", isl: "are Muslim", hind: "are Hindu", jew: "are Jewish" };
 const TEN_NAME = { mort: "Owned with a mortgage", rent: "Rented", own: "Owned outright", rentPub: "Rented from public housing" };
 const TENESMS = { mort: "are owned with a mortgage", rent: "are rented", own: "are owned outright", rentPub: "are rented from public housing" };
 const REL_RANGE = { norel: [0, 65], cath: [0, 65], angl: [0, 50], unch: [0, 35], pres: [0, 20], orth: [0, 25], budd: [0, 25], isl: [0, 35], hind: [0, 25], jew: [0, 25] };
@@ -302,7 +311,7 @@ const ANC_RANGE = { english: [0, 80], australian: [10, 75], irish: [0, 25], scot
 // carry no class, so the options never sum to 100
 const LENS_OCC = "occ";
 const OCC_NAME = { socprof: "Sociocultural professionals", biztech: "Business & technical professionals and managers", farmer: "Farmers", farmwrk: "Farm workers", hospmgr: "Hospitality, retail & service managers", trades: "Tradespeople", routine: "Routine manual workers" };
-const OCCISMS = { socprof: "work in education, health, welfare, the arts or media", biztech: "are business or technical professionals or corporate managers", farmer: "are farmers or farm managers", farmwrk: "do farm, forestry or garden work", hospmgr: "manage hospitality, retail or service businesses", trades: "work as tradespeople", routine: "do routine manual work" };
+const OCCISMS = { socprof: "are professionals in education, health, welfare, the arts, or media", biztech: "are business or technical professionals or corporate managers", farmer: "are farmers or farm managers", farmwrk: "do farm, forestry, or garden work", hospmgr: "manage hospitality, retail, or service businesses", trades: "are tradespeople", routine: "do routine manual work" };
 // measured caps (2026-11-19 store landing + editions arc): each class
 // priced just above its seat maximum across every occ frame — socprof
 // 25.6 (Nedlands, wa17), biztech 47.6 (North Shore, nsw23), farmer 18.8
@@ -323,8 +332,8 @@ const OCC_RANGE = { socprof: [0, 26], biztech: [0, 50], farmer: [0, 20], farmwrk
 // out the older prints altogether. `indKeys` per frame records which
 // keys its census prints
 const LENS_IND = "ind";
-const IND_NAME = { ag: "Agriculture, forestry and fishing", mining: "Mining", manuf: "Manufacturing", utils: "Electricity, gas, water and waste", constr: "Construction", whole: "Wholesale trade", retail: "Retail trade", accom: "Accommodation and food", transport: "Transport and warehousing", media: "Information media and telecommunications", rental: "Rental, hiring and real estate", fin: "Financial and insurance", prof: "Professional and technical services", admin: "Administrative and support services", pubadm: "Public administration", educ: "Education and training", health: "Health care and social assistance", arts: "Arts and recreation", othersvc: "Other services", comms: "Communication services", propbiz: "Property and business services" };
-const INDISMS = { ag: "work in agriculture, forestry or fishing", mining: "work in mining", manuf: "work in manufacturing", utils: "work in electricity, gas, water and waste", constr: "work in construction", whole: "work in wholesale trade", retail: "work in retail trade", accom: "work in accommodation and food", transport: "work in transport and warehousing", media: "work in information media and telecommunications", rental: "work in rental, hiring and real estate", fin: "work in financial and insurance services", prof: "work in professional and technical services", admin: "work in administrative and support services", pubadm: "work in public administration", educ: "work in education and training", health: "work in health care and social assistance", arts: "work in arts and recreation", othersvc: "work in other services", comms: "work in communication services", propbiz: "work in property and business services" };
+const IND_NAME = { ag: "Agriculture, forestry, and fishing", mining: "Mining", manuf: "Manufacturing", utils: "Electricity, gas, water, and waste", constr: "Construction", whole: "Wholesale trade", retail: "Retail trade", accom: "Accommodation and food", transport: "Transport and warehousing", media: "Information media and telecommunications", rental: "Rental, hiring, and real estate", fin: "Financial and insurance", prof: "Professional and technical services", admin: "Administrative and support services", pubadm: "Public administration", educ: "Education and training", health: "Health care and social assistance", arts: "Arts and recreation", othersvc: "Other services", comms: "Communication services", propbiz: "Property and business services" };
+const INDISMS = { ag: "work in agriculture, forestry, or fishing", mining: "work in mining", manuf: "work in manufacturing", utils: "work in electricity, gas, water, and waste", constr: "work in construction", whole: "work in wholesale trade", retail: "work in retail trade", accom: "work in accommodation and food", transport: "work in transport and warehousing", media: "work in information media and telecommunications", rental: "work in rental, hiring, and real estate", fin: "work in financial and insurance services", prof: "work in professional and technical services", admin: "work in administrative and support services", pubadm: "work in public administration", educ: "work in education and training", health: "work in health care and social assistance", arts: "work in arts and recreation", othersvc: "work in other services", comms: "work in communication services", propbiz: "work in property and business services" };
 const IND_RANGE = { ag: [0, 20], mining: [0, 25], manuf: [0, 40], utils: [0, 6], constr: [0, 35], whole: [0, 25], retail: [0, 40], accom: [0, 35], transport: [0, 35], media: [0, 20], rental: [0, 15], fin: [0, 15], prof: [0, 45], admin: [0, 15], pubadm: [0, 45], educ: [0, 35], health: [0, 50], arts: [0, 8], othersvc: [0, 18], comms: [0, 10], propbiz: [0, 35] };
 // the Marital status select lens (2026-11-11): S.index === LENS_MAR and
 // S.mar the picked option — the registered marital status five, of people
@@ -345,9 +354,15 @@ const isDemo = () => DM.includes(S.index) || S.index === LENS_INC || S.index ===
 // where the old edition-local top-band share hiinc was not; hiinc stays
 // in the stores as the record's raw top-band measure only)
 const INC_MODES = ["med", "lo", "hiq"];
-const INC_NAME = { med: "Median household income", lo: "Adults in bottom household-income quarter", hiq: "Adults in top household-income quarter" };
+const INC_NAME = { med: "Median household income", lo: "Adults in the bottom household-income quarter", hiq: "Adults in the top household-income quarter" };
 const INC_SHORT = { med: "Median income", lo: "Lower income", hiq: "Top income quarter" };
 const INC_RANGE = { lo: [10, 45], hiq: [8, 60] };
+// (the 1991 census, behind the 1993 and 1996 elections, counts households)
+const incHH = (m) => !!(m && m.incomeCuts && m.incomeCuts.basis === "households");
+const INC_NAME_HH = { lo: "Households in the bottom income quarter", hiq: "Households in the top income quarter" };
+const INC_TOP_HH = { lo: ["seats with the most lower-income households", "with the fewest"], hiq: ["seats with the most households in the top income quarter", "with the fewest"] };
+const incName = (m, k) => (incHH(m) && INC_NAME_HH[k]) || INC_NAME[k];
+const incTop = (m, k) => (incHH(m) && INC_TOP_HH[k]) || INC_TOP[k];
 const INC_TOP = { med: ["seats where households earn the most", "where they earn the least"], lo: ["seats where the most adults live in lower-income households", "with the fewest"], hiq: ["seats where the most adults live in the top income quarter", "with the fewest"] };
 const isInc = () => S.index === LENS_INC;
 const incMed = () => isInc() && S.incMode === "med";
@@ -375,7 +390,7 @@ const incHiQFrag = (m) => {
   }
   return `${mny(m.incomeCuts && m.incomeCuts.hiQCutWeekly)} or more a week`;
 };
-const incEpoch = (m) => (m.demoInterp ? " in census-year dollars" : incDollars(m));
+const incEpoch = (m) => (m.demoInterp && m.incomeCuts && m.incomeCuts.sides ? " in census-year dollars" : incDollars(m));
 const INC_VERB = {
   lo: (m) => `live in households earning ${incLoFrag(m)}${incEpoch(m)}`,
   hiq: (m) => `live in households earning ${incHiQFrag(m)}${incEpoch(m)}`,
@@ -395,7 +410,9 @@ const AGE_VERB = { a0018: "are aged 18 or under", a1824: "are aged 18 to 24", a1
 // tails saturate past them by the fborn lane's doctrine): 0-18 36.7%,
 // 18-34 48.6%, 55+ 46.2%, 85+ a hair under 4% at the seat level
 const AGE_RANGE = { a0018: [10, 40], a1824: [0, 28], a1834: [10, 55], a3554: [18, 45], a55: [10, 55], a65: [5, 35], a75: [0, 35], a85: [0, 8] };
-const AGE_TOP = { med: ["seats with the oldest residents", "with the youngest"], a0018: ["seats with the most children aged 18 or under", "with the fewest"], a1824: ["seats where the most residents are aged 18 to 24", "with the fewest"], a1834: ["seats with the most residents aged 18 to 34", "with the fewest"], a3554: ["seats with the most residents aged 35 to 54", "with the fewest"], a55: ["seats with the most residents aged 55 and over", "with the fewest"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a75: ["seats with the most residents aged 75 and over", "with the fewest"], a85: ["seats with the most residents aged 85 and over", "with the fewest"] };
+const AGE_TOP = { med: ["seats with the oldest residents", "with the youngest"], a0018: ["seats with the most residents aged 18 or under", "with the fewest"], a1824: ["seats where the most residents are aged 18 to 24", "with the fewest"], a1834: ["seats with the most residents aged 18 to 34", "with the fewest"], a3554: ["seats with the most residents aged 35 to 54", "with the fewest"], a55: ["seats with the most residents aged 55 and over", "with the fewest"], a65: ["seats with the most residents aged 65 and over", "with the fewest"], a75: ["seats with the most residents aged 75 and over", "with the fewest"], a85: ["seats with the most residents aged 85 and over", "with the fewest"] };
+// the age views an election's census lanes carry: a state election's have the one, 65 and over
+const ageViews = (m) => (m && m.divs ? (m._ages ??= AGE_MODES.filter((k) => m.divs.some((d) => d.demo && d.demo[AGE_KEY[k]] != null))) : AGE_MODES);
 const AGE_KEY = { med: "ageMed", a0018: "a0018", a1824: "a1824", a1834: "a1834", a3554: "a3554", a55: "a55", a65: "a65", a75: "a75", a85: "a85" };
 // the ageCut-recorded views: every mode except the median and the
 // demo-tuple's a65 — the legend's Australia line and the chart's
@@ -464,15 +481,15 @@ const dmVerb = (m, k) => (k === LENS_REL ? RELISMS[S.rel] : k === LENS_TEN ? TEN
 // aged 15+, occupation and the journey to work of employed people, one-parent families of
 // families, children ever born of women aged 15+, tenure of dwellings, and the income shares of
 // adults (households, in the era prints that count households)
-const DM_POP = { uni: "people aged 15+", y12: "people aged 15+", y10less: "people aged 15+", blue: "employed people", pt: "employed people", onepar: "families", bigfam: "women aged 15+", unemp: "people in the labour force", uny: "people aged 15–24 in the labour force", arr10: "overseas-born residents who stated their arrival year", engpoor: "residents who speak a language other than English" };
-const DM_PRED = { y10less: "finished school at Year 10 or earlier", onepar: "are one-parent families", pt: "travelled to work by public transport", bigfam: "have had more than two children", arr10: "arrived in the census's own final ten years", engpoor: "speak English not well or not at all" };
+const DM_POP = { ind: "employed people", uni: "people aged 15+", y12: "people aged 15+", y10less: "people aged 15+", blue: "employed people", pt: "employed people", onepar: "families", bigfam: "women aged 15+", unemp: "people in the labour force", uny: "people aged 15–24 in the labour force", arr10: "overseas-born residents who stated their arrival year", engpoor: "residents who speak a language other than English" };
+const DM_PRED = { y10less: "finished school at Year 10 or earlier", onepar: "are one-parent families", pt: "travelled to work by public transport", bigfam: "have had more than two children", arr10: "came in the decade before the census", engpoor: "speak English not well or not at all" };
 function censusWho(m, k = S.index) {
   let pop = "residents", pred;
   if (k === LENS_TEN) { pop = "dwellings"; pred = TENESMS[S.ten]; }
   // marital status counts people aged 15 and over (the census's basis)
   else if (k === LENS_MAR) { pop = "people aged 15+"; pred = MARISMS[S.mar]; }
   else if (k === LENS_INC) {
-    const hh = m && m.incomeCuts && m.incomeCuts.basis === "households", frag = S.incMode === "lo" ? incLoFrag(m) : incHiQFrag(m);
+    const hh = incHH(m), frag = S.incMode === "lo" ? incLoFrag(m) : incHiQFrag(m);
     pop = hh ? "households" : "adults"; pred = hh ? `earn ${frag}${incEpoch(m)}` : INC_VERB[S.incMode] ? INC_VERB[S.incMode](m) : "";
   } else if (k === LENS_OCC) { pop = "workers"; pred = OCCISMS[S.occ]; } else {
     const key = k === LENS_EDU ? S.eduMode : k === LENS_FAM ? S.famMode : k === LENS_IMM ? S.immMode : k;
@@ -481,6 +498,20 @@ function censusWho(m, k = S.index) {
   }
   const rel = pop === "dwellings" || pop === "families" || pop === "households" ? "that" : "who";
   return { pop, pred, rel, phrase: `${pop} ${rel} ${pred}` };
+}
+/* which census, or pair, a measure is read from. An election between two blends them to its day, except in the
+   measures one of the two didn't publish, which are the other's alone: birthplaces always, and these. (1998's
+   incomes are blended from the pair either side of the 1996 census, which published none.) The list is what
+   the stores hold: test-map-census-sources.mjs reads it off data/booth-demo-*.json */
+const ONE_CENSUS = { 1993: ["inc", "ten:rentPub"], 1996: ["inc", "ten:rentPub"], 2004: ["ind:comms", "ind:propbiz"], 2007: ["occ"], 2010: ["occ"], 2013: ["anc", "bigfam", "hl", "noncit", "occ", "pt"], 2016: ["occ", "uny", "arrmed", "arr10", "engpoor"], 2019: ["occ", "uny", "arrmed", "arr10", "engpoor"] };
+// (the last census out by the election, where its polling places' areas are read; the voters' own areas read 2021's)
+const venueCensus = (y) => (y < 1998 ? 1991 : y < 2001 ? 1996 : y < 2007 ? 2001 : y < 2013 ? 2006 : 2011);
+const demoKey = () => (isCob() ? "cob" : isAnc() ? "anc" : isOcc() ? "occ" : isInd() ? `ind:${S.ind}` : isTen() ? `ten:${S.ten}` : isInc() ? "inc" : isEdu() ? S.eduMode : isFam() ? S.famMode : isImm() ? S.immMode : S.index);
+function demoFrom(m, key = demoKey()) {
+  if (m.demoBasis === "sa1") return [m.demoYear ?? 2021];
+  const two = m.demoInterp;
+  if (!two || key === "cob" || (ONE_CENSUS[m.year] || []).includes(key)) return [m.demoBasis === "venue" ? venueCensus(m.year) : 2021];
+  return key === "inc" && two.incomeBlock ? [two.incomeBlock.c0, two.incomeBlock.c1] : [two.c0, two.c1];
 }
 // a year carries the income lanes only when its demo store records the cuts
 // (1991's household-basis print on the 1990s frames, 2001's on the GCP
@@ -853,7 +884,8 @@ const yearLenses = (y) => STATE_YEARS.has(y) ? LENSES.filter((l) => !FED_LENS.ha
 // drags belong to the page. On the phone a walk keeps the view fixed
 // (walkHold below), and has no scroll side effects of its own
 const yearLane = (y) => (SA_YEARS.has(y) ? YEARS_SA : VIC_YEARS.has(y) ? YEARS_VIC : NSW_YEARS.has(y) ? YEARS_NSW : QLD_YEARS.has(y) ? YEARS_QLD : WA_YEARS.has(y) ? YEARS_WA : NT_YEARS.has(y) ? YEARS_NT : TAS_YEARS.has(y) ? YEARS_TAS : ACT_YEARS.has(y) ? YEARS_ACT : YEARS_FED);
-function walkYear(dir, wrap) { const lane = yearLane(S.year); const k = lane.indexOf(S.year) + dir, y = lane[wrap ? (k + lane.length) % lane.length : k]; if (y != null) setYear(y); }
+// (from the election asked for, where one is still on its way)
+function walkYear(dir, wrap) { const at = (dawnOn() && dmSoon.y) ?? S.year, lane = yearLane(at); const k = lane.indexOf(at) + dir, y = lane[wrap ? (k + lane.length) % lane.length : k]; if (y != null) setYear(y); }
 // the up/down-arrows walk: the "View elections" strip's order (federal, then
 // the states as they are listed there), walking round the ends; a lane holds
 // the stop it was left on (setYear keeps the memory), its newest stop until then
@@ -1148,7 +1180,7 @@ function firstYearOf(h, name, upto) { let y = upto; for (let k = h.length - 1; k
 // the preferences lens reads a seat whose final was Labor against the rival it is set to (S.vs)
 const flowSeat = (d) => d.vs != null && d.vs === S.vs;
 // that rival in a sentence: "the Coalition" ("the Liberals" on a state frame), or "One Nation"
-const vsW = (cap) => (S.vs === "onp" ? "One Nation" : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
+const vsW = (cap) => (S.vs === "onp" ? "One Nation" : dawnOn() ? coalW(cap) : STATE_YEARS.has(S.year) ? (cap ? "The Liberals" : "the Liberals") : cap ? "The Coalition" : "the Coalition");
 // a year's seats that finished Labor against One Nation with a split on file: the lens offers that rival
 const hasVsOnp = (m) => m.divs.some((d) => d.vs === "onp" && d.flows.length);
 // the informal lens's exhausted view exists only where the count is optional-preferential;
@@ -1167,8 +1199,28 @@ const flowErrOf = (m, F) => {
 };
 const flowErrWords = (x) => (x.seat ? `nine in ten of the model’s per-seat estimates land within ${f0(x.v)} points of a counted split`
   : `the model’s Labor v One Nation splits are checked only in total, against the contests where they were counted, to within about ${f0(x.v)} points; no count tests them seat by seat`);
-function deriveDiv(d, i, year) {
-  const c = d.c.map(([n, ab, pn, b, v, sw, el], k) => ({ k, n, ab, pn, b, v, sw, el: !!el, fam: FAM(ab) }));
+/* a name as a sentence has it. Some commissions' files shout the surname, put it first, or both
+   ("O'BYRNE, David", "BROOKS Adam", "Yvette BERRY"), and the members of 1990 carry their titles */
+const calmName = (w) => w.split(/([-'’])/).map((p) => (/^M[Cc][A-Z]{2,}$/.test(p) ? "Mc" + p[2] + p.slice(3).toLowerCase() : /^[A-Z]{2,}$/.test(p) ? p[0] + p.slice(1).toLowerCase() : p)).join("");
+const isShout = (w) => /[A-Z]{2}/.test(w) && !/[a-z]/.test(w.replace(/^(?:Mc|d['’])/, ""));
+function nameOf(n) {
+  // (Western Australia's files put a capital on the first letter alone: "Simone Mcgurk", "Divina d'Anna")
+  if (n) n = n.replace(/\bMc([a-z])/g, (x, c) => "Mc" + c.toUpperCase()).replace(/\bd(['’])(?=[A-Z])/g, "D$1");
+  if (!n || !/[A-Z]{2}|^(?:Hon|Dr|Mr|Mrs|Ms|Sir) /.test(n)) return n;
+  const t = n.replace(/^(?:(?:Hon|Dr|Mr|Mrs|Ms|Sir) )+/, ""), at = t.indexOf(",");
+  if (at > 0) return `${t.slice(at + 1).trim()} ${t.slice(0, at).split(" ").map(calmName).join(" ")}`.trim();
+  const w = t.split(/\s+/); let k = 0;
+  while (k < w.length && (isShout(w[k]) || (k === 0 && /^(?:da|de|di|van|von)$/.test(w[0]) && w[1] && isShout(w[1])))) k++;
+  return (k && k < w.length ? [...w.slice(k), ...w.slice(0, k).map(calmName)] : w.map(calmName)).join(" ");
+}
+// federal seats that changed their name and kept their ground: what each was called until then
+const RENAMED = { 2001: { "Kingsford Smith": "" }, 2010: { McMahon: "Prospect" }, 2016: { Fenner: "Fraser", Whitlam: "Throsby" }, 2019: { Clark: "Denison", Cooper: "Batman", Macnamara: "Melbourne Ports", Monash: "McMillan", Nicholls: "Murray", Spence: "Wakefield" } };
+// (seen: the file knows the election before; Victoria's 2014 and New South Wales's 2015 don't, and no seat there is new for that)
+function deriveDiv(d, i, year, seen = true) {
+  // (a state file's change of exactly nought is one nobody worked out: the Dawn page prints none)
+  const noSw = dawnOn() && STATE_YEARS.has(year);
+  const c = d.c.map(([n, ab, pn, b, v, sw, el], k) => ({ k, n: nameOf(n), ab, pn, b, v, sw: noSw && sw === 0 ? null : sw, el: !!el, fam: b === "oth" ? b : FAM(ab) })); // (Tasmania's Nationals stood apart from the Liberals: the file counts them with the others)
+  const past = d.h.map((r) => (r[3] && nameOf(r[3]) !== r[3] ? [r[0], r[1], r[2], nameOf(r[3]), ...r.slice(4)] : r));
   const formal = sum(c.map((x) => x.v));
   const fp = {}; for (const b of FAMS) fp[b] = 0; for (const x of c) fp[x.b] += x.v; for (const b of FAMS) fp[b] = (100 * fp[b]) / formal;
   // the Hare-Clark frames' divisions carry no final-pair tcp lane at all (a
@@ -1209,13 +1261,14 @@ function deriveDiv(d, i, year) {
   }
   const tpp = d.tpp && d.tpp[0] + d.tpp[1] ? (100 * d.tpp[0]) / (d.tpp[0] + d.tpp[1]) : null;
   const yNum = FRAME_YEAR[year] != null ? FRAME_YEAR[year] : year;
-  const prev = d.h.filter((h) => h[0] < yNum && !h[4]).pop() || null;
+  const prev = past.filter((h) => h[0] < yNum && !h[4]).pop() || null;
   let change;
   // the tpl-less frames seat no held/gained classification of one pair —
   // "unknown" is the house's admitted-uncertainty row for them
   if (!tcp) change = { kind: "unknown" };
-  else if (!prev) change = { kind: yNum <= 1993 || yNum === 2004 ? "unknown" : "new" };
-  else if (prev[3] === win.n) change = { kind: "re", since: firstYearOf(d.h.filter((h) => !h[4]), win.n, yNum) };
+  else if (!prev && RENAMED[year] && d.n in RENAMED[year]) change = RENAMED[year][d.n] ? { kind: "renamed", was: RENAMED[year][d.n] } : { kind: "unknown" };
+  else if (!prev) change = { kind: !seen || yNum <= 1993 || yNum === 2004 ? "unknown" : "new" };
+  else if (prev[3] === win.n) change = { kind: "re", since: firstYearOf(past.filter((h) => !h[4]), win.n, yNum), from: prev[2] };
   else if (FAM(prev[2]) === win.fam && !(win.fam === "ind")) change = { kind: "held", prev };
   else change = { kind: "gain", prev };
   const inf = d.inf;
@@ -1227,7 +1280,7 @@ function deriveDiv(d, i, year) {
     i, id: d.id, n: d.n, st: d.st, cls: d.cls, c, formal, inf, infPct: inf != null ? (100 * inf) / (formal + inf) : null, fp,
     exhPct: flows.some((f) => f.exh != null) ? (100 * exhTot) / formal : null,
     A, B, va, vb, win, run, winPct, margin: tcp ? winPct - 50 : null, votesMargin: tcp ? Math.abs(va - vb) : null, classic, vs, alpSide, flows, flowAlp,
-    tpp, tppSw: d.tpp ? d.tpp[2] : null, seifa: d.seifa || {}, vt: d.vt || null, vt2: d.vt2 || null, vt3: d.vt3 || null, vts: d.vts || null, h: d.h, demo: d.demo, lp: d.lp, lpx: 0, lpy: 0, change,
+    tpp, tppSw: d.tpp ? d.tpp[2] : null, seifa: d.seifa || {}, vt: d.vt || null, vt2: d.vt2 || null, vt3: d.vt3 || null, vts: d.vts || null, h: past, demo: d.demo, lp: d.lp, lpx: 0, lpy: 0, change,
     hold: { n: win.n, ab: win.ab, pn: win.pn, fam: win.fam },
   };
 }
@@ -1280,6 +1333,8 @@ function demoOf(m, idx) {
     demo = {};
     // a lane's null rows sit that lane's pool out, both sides of the line
     for (const k of DM) { const xs = ds.filter((x) => x[k] != null); demo[k] = xs.length ? (100 * sum(xs.map((x) => x.p * x[k]))) / sum(xs.map((x) => x.p)) : null; }
+    // the age bands beside a65 and a2034, on the elections that carry them
+    for (const k of AGE_CUT_VIEWS) { const xs = ds.filter((x) => x[AGE_KEY[k]] != null); if (xs.length) demo[AGE_KEY[k]] = (100 * sum(xs.map((x) => x.p * x[AGE_KEY[k]]))) / sum(xs.map((x) => x.p)); }
     // the birthplace countries pool the same way, per year-country
     if (m.cobKeys && m.cobKeys.length) {
       demo.cob = {};
@@ -1576,7 +1631,7 @@ async function buildHandbookGeo(topo, m) {
    in (seat: the owner, else the places' own); and the same coast on the
    map's own plane (mpath, its bounds mbb), where the camera flies out to it */
 let islandsP = null;
-const loadIslands = () => islandsP || (islandsP = getJSON("/map/data/islands.json").catch(() => null));
+const loadIslands = () => islandsP || (islandsP = getJSON("/map/data/islands.json").catch(() => (islandsP = null)));
 function buildIslands(data, m) {
   if (!data) return [];
   // the federal seat islands have no home in a state election's frame
@@ -1629,7 +1684,8 @@ function applyNow(m, now) {
   for (const [name, by] of Object.entries(now.byelections || {})) {
     const fi = m.byName.get(name);
     if (fi == null) continue;
-    const D = deriveDiv(by.div, fi, m.year);
+    // (its residents are the seat's, whoever it elects: the overlay's own copy can lack a census measure added since)
+    const D = deriveDiv({ ...by.div, demo: m.res.divs[fi].demo || by.div.demo }, fi, m.year);
     D.inf = by.informal; D.infPct = (100 * by.informal) / (by.informal + by.formal); D.vt = null; D.vts = null; D.lp = m.divs[fi].lp; D.lpx = m.divs[fi].lpx; D.lpy = m.divs[fi].lpy;
     D.by = { date: by.date, event: by.event ?? by.nswEvent, formal: by.formal, informal: by.informal, turnout: by.turnout, enrolment: by.enrolment, prev: m.divs[fi] };
     D.change = { kind: "by", prev: m.divs[fi].h.filter((h) => !h[4]).pop() };
@@ -1671,15 +1727,17 @@ function applyNow(m, now) {
 
 // the views with a filed seating plan (map/data/seats-<year>.json, from .build/map/seating.mjs,
 // .build/map/sa_seating.mjs for the live sa26 chambers, .build/map/sa22_seating.mjs for sa22's,
-// .build/map/vic_seating.mjs for vic22's; none is filed for New South Wales, so the nsw23
-// chambers fill their benches sorted)
+// .build/map/vic_seating.mjs for vic22's; none is filed for New South Wales, so the nsw23 chambers fill their
+// benches sorted). Tasmania's, the ACT's, and the NT's (.build/map/room_seating.mjs) are the Dawn page's only,
+// whose chambers can seat them
 const SEATED = new Set(["now", 2025, 2022, 2019, 2016, 2013, 2010, "sa26", "sa22", "vic22"]);
 const SEATED_LC = new Set(["sa26", "vic22"]);
+if (dawnOn()) { for (const y of ["tas25", "act24", "nt16", "nt20", "nt24"]) SEATED.add(y); SEATED_LC.add("tas25"); }
 // the Speaker's district where the results files name none: each state's, as its
 // Parliament first sat (Dan Cregan, 3 May 2022; Nat Cook, 5 May 2026; Greg Piper, 2 May 2023;
-// Shelley Hancock, 2 May 2011; Jonathan O'Dea, 27 May 2019; Christine Fyffe, 24 December 2014;
-// Colin Brooks, 27 March 2017)
-const SPEAKER_DIV = { sa22: "Kavel", sa26: "Hurtle Vale", sa18: "Hartley", nsw15: "South Coast", nsw19: "Davidson", nsw23: "Lake Macquarie", nswnow: "Lake Macquarie", vic14: "Evelyn", vic18: "Bundoora", vic22: "Bendigo West", qld17: "Mulgrave", qld20: "Mulgrave", qld24: "Condamine", qldnow: "Condamine", wa17: "Albany", wa21: "Midland", wa25: "Forrestfield", wanow: "Forrestfield", nt16: "Goyder", nt20: "Karama", nt24: "Araluen", tas14: "Bass", tas18: "Lyons", tas21: "Clark", tas24: "Clark", tas25: "Franklin", act16: "Brindabella", act20: "Brindabella", act24: "Brindabella" };
+// Shelley Hancock, 3 May 2011; Jonathan O'Dea, 7 May 2019; Telmo Languiller, 23 December 2014;
+// Colin Brooks, 7 March 2017; John Pesutto, 21 December 2026)
+const SPEAKER_DIV = { sa22: "Kavel", sa26: "Hurtle Vale", sa18: "Hartley", nsw15: "South Coast", nsw19: "Davidson", nsw23: "Lake Macquarie", nswnow: "Lake Macquarie", vic14: "Tarneit", vic18: "Bundoora", vic22: "Bendigo West", vic26: "Hawthorn", qld17: "Mulgrave", qld20: "Mulgrave", qld24: "Condamine", qldnow: "Condamine", wa17: "Albany", wa21: "Midland", wa25: "Forrestfield", wanow: "Forrestfield", nt16: "Goyder", nt20: "Karama", nt24: "Araluen", tas14: "Denison", tas18: "Denison", tas21: "Lyons", tas24: "Bass", tas25: "Franklin", act16: "Brindabella", act20: "Brindabella", act24: "Brindabella" };
 // the act frames' Speaker electorates all ride Brindabella by fact: Joy
 // Burch qualified through act16's 9th-Assembly Speaker election on 8
 // November 2016 and carried it past act20's opening as well; Mark Parton
@@ -1753,6 +1811,10 @@ async function loadYear(year, bg) {
     // the Marital status menu + per-option positional map (2026-11-11)
     m.marKeys = res.marKeys || null;
     m.marPos = m.marKeys ? Object.fromEntries(m.marKeys.map((k, i) => [k, i])) : null;
+    // (an option no seat has a figure for - Hindu before the 2001 election, public housing in 1998 - stays off
+    // its menu; the positions above still read the whole list)
+    for (const [ks, lane] of [["cobKeys", "cob"], ["relKeys", "rel"], ["tenKeys", "ten"], ["ancKeys", "anc"], ["occKeys", "occ"], ["indKeys", "ind"], ["marKeys", "mar"]])
+      if (m[ks]) m[ks] = m[ks].filter((k) => (res.divs || []).some((d) => d.demo && d.demo[lane] && d.demo[lane][k] != null));
     // lane-presence gates: a People lane that carries no figures anywhere
     // this year stays out of its menus and copy (the homeless lane's
     // census floor is the 2011 edition onward — the 2013 election on /
@@ -1773,7 +1835,8 @@ async function loadYear(year, bg) {
       m.hasLane[LENS_IMM] = m.hasLane.lang;
       // the immigration arrival+proficiency modes gate on the frame's
       // arrKeys/profKeys records (never implied from another lane)
-      m.hasLane.arrmed = !!(m.arrKeys && m.arrKeys.length) && divs.some((d) => d.demo && d.demo.arrMed != null);
+      // (2004's and 2007's census puts everyone here before 1991 together, so a median falls in a dated band in 8 seats of 150: not a measure of those elections)
+      m.hasLane.arrmed = !!(m.arrKeys && m.arrKeys.length) && divs.filter((d) => d.demo && d.demo.arrMed != null).length * 2 >= divs.length;
       m.hasLane.arr10 = !!(m.arrKeys && m.arrKeys.length) && divs.some((d) => d.demo && d.demo.arr10 != null);
       m.hasLane.engpoor = divs.some((d) => d.demo && d.demo.engpoor != null);
       // the Advantage indexes joined with their era print only: IRSAD
@@ -1783,7 +1846,8 @@ async function loadYear(year, bg) {
       m.hasIx = Object.fromEntries(IX.map((k) => [k, divs.some((d) => d.seifa && d.seifa[k] && d.seifa[k].dec != null)]));
     }
     m.date = res.date;
-    m.divs = res.divs.map((d, i) => deriveDiv(d, i, year));
+    const y0 = FRAME_YEAR[year] ?? year, seen = res.divs.some((d) => d.h.some((h) => h[0] < y0 && !h[4]));
+    m.divs = res.divs.map((d, i) => deriveDiv(d, i, year, seen));
     m.byName = new Map(m.divs.map((d) => [d.n, d.i]));
     if (now) applyNow(m, now);
     m.speaker = m.byName.get(res.speaker ?? SPEAKER_DIV[year]);
@@ -1817,6 +1881,8 @@ async function loadYear(year, bg) {
     if (lo.handbook) m.geoHi = m.geo;
     return m;
   })();
+  // (a load that failed isn't kept: the next try asks again)
+  m.ready.catch(() => { if (Y[year] === m) delete Y[year]; });
   return m.ready;
 }
 /* the polling places' census lanes (core-split.mjs): a frame loads its results
@@ -1832,13 +1898,14 @@ function loadPpl(y) {
     if (B && F && F.id.length === B.id.length) for (const k of m.pplLanes) if (F[k]) B[k] = F[k];
     m.ppl = true;
     return m;
-  }).catch((e) => { m.pplP = null; throw e; }));
+  }).catch((e) => { m.pplP = null; m.pplBad = Date.now(); throw e; }));
 }
 // the frame in view's lanes, then everything that reads them drawn again (the seats
 // never wait: their census figures ride the core file; the places' fill in)
 function pplThen(m) {
-  if (!m || m.ppl || m.pplP) return;
-  loadPpl(m.year).then(() => { if (M() !== m) return; recolor(false); renderLegend(); renderStory(true); if (S.view === "list") renderList(true); }).catch(() => {});
+  // (a card redrawn because they failed mustn't ask again at once)
+  if (!m || m.ppl || m.pplP || Date.now() - (m.pplBad || 0) < 15000) return;
+  loadPpl(m.year).then(() => { if (M() !== m) return; recolor(false); renderLegend(); renderStory(true); if (S.view === "list") renderList(true); }).catch(() => { if (M() === m && dawnOn() && S.sel.level === "booth") renderStory(true); });
 }
 /* a frame's hi geometry, fetched the first time it's shown and built in slices
    once it lands and any year morph or election wait is over (buildGeoSliced),

@@ -1,9 +1,9 @@
 /* =============================== the Dawn page ===============================
    /dawn/electoral-map/ (.build/dawn/template-emap.html) runs this same map under
-   html.mp-dawn. The page brings its own election and basis menus and its own
-   layout; here the canvas takes Dawn's colours, and each rebuild of the key is
-   dealt out to the page's slots. Declarations only: boot calls these before this
-   part has run. */
+   html.mp-dawn, in its own layout and with its own controls and figures
+   (app-9b-dawn-card.js, app-9c-dawn-senate.js, app-9d-dawn-ui.js); here the canvas takes
+   Dawn's colours, and the page is told what's up. Declarations only: boot calls
+   these before this part has run. */
 function dawnOn() { return typeof document !== "undefined" && document.documentElement.classList.contains("mp-dawn"); }
 // Dawn's warm paper, indigo ink and party colours (template.html's :root), over readTheme's
 function dawnTheme(T) {
@@ -23,36 +23,47 @@ function dawnTheme(T) {
   T.sea = h("#ecebf6", "#0d1230"); T.seaLine = h("#d6d6ec", "#232a54");
   T.seaMark = h("#8d8cb4", "#6e76a8"); T.seaInk = h("#5f628f", "#9aa3d4");
 }
-/* the key's rows, dealt to the page: the basis's own settings over the map, with the
-   State, Seat type and city chips, Draw under the map, and the notes down with the seat's figures. The rows
-   move as they are, so the map's own clicks and menus still work on them */
 // the Election menu's wording: federal keeps "2025 election" / "Today"; a state's frame says whose it is
 function dawnYearLabel(y, name) {
   if (!STATE_YEARS.has(y)) return y === "now" ? "Today" : y + " election";
-  return isNowY(y) ? name + " today" : name + " 20" + String(y).slice(-2) + " election";
+  const n = name.replace(/^the /, "");
+  return isNowY(y) ? n + " today" : n + " 20" + String(y).slice(-2) + " election";
 }
+// the same in the room a phone's bar has: "2025", "Vic 2026", "NSW today"
+function dawnYearShort(y) {
+  if (!STATE_YEARS.has(y)) return y === "now" ? "Today" : String(y);
+  return STATE_SHORT[stOfYear(y)] + (isNowY(y) ? " today" : " 20" + String(y).slice(-2));
+}
+/* a state election's houses for the page's opening, which has only the federal Parliament's to itself: each one's seats
+   by party, and the lower's change, as the card beside the map gives them */
+function dawnParl(m) {
+  const y = m.year; if (!STATE_YEARS.has(y)) return null;
+  const st = stOfYear(y), now = isNowY(y), { N, cnt, idx } = areaStats(m, "AUS"), base = dmBase(m, "AUS", null, idx, cnt), sm = SENY[y];
+  if (dmHasUpper(y) && !sm && !dmAsked.has("p" + y)) { dmAsked.add("p" + y); loadSenate(y).then(() => { if (M() === m) dawnTell(); }).catch(() => dmAsked.delete("p" + y)); }
+  const six = (c) => { const o = { alp: 0, lnp: 0, grn: 0, onp: 0, ind: 0, oth: 0 }; for (const f in c) o[f in o ? f : "oth"] += c[f]; return o; };
+  const was = base ? six(base.c) : null, had = was && sum(Object.values(was)), late = sm && Math.abs(new Date(sm.asOf) - new Date(m.res.date)) > 9e9;
+  return {
+    label: dawnYearLabel(y, STATE_NAME[st]), now, lnp: [coalW(1), dmFam("lnp")],
+    when: (now ? `${cap(STATE_POSS[st])} ${dmLower(m)} as it sits today` : `${cap(STATE_NAME[st])} in ${monthYear(m.res.date)}${late ? `, with the Council as it sat in ${monthYear(sm.asOf)}` : ""}`)
+      + (!was ? "" : now ? `; the small figures are the change since the ${dmYr(NOW_OF[y])} election` : `; the small figures are the change from ${dmYr(base.y)}${had !== N ? `, when there were ${had} seats` : ""}`),
+    lower: { name: "Assembly", total: N, seats: six(cnt), was },
+    upper: sm ? { name: "Council", total: sm.seatsN, seats: six(senCounts(sm)), asOf: sm.asOf, source: sm.src } : null,
+  };
+}
+/* each rebuild of the key: the panel's own controls are drawn afresh from the state (dmChrome, app-9d-dawn-ui.js),
+   the notes the figures need go under them, and the page hears which election is up. The engine's key stays
+   whole, out of sight, for full screen's panel */
 function dawnSync() {
-  // (full screen keeps the key whole in its panel; the way out deals it out again)
   if (!dawnOn() || (FS.on && !FS.leaving)) return;
   const el = $("#legend"), m = M(); if (!el || !m) return;
-  // (a row of chips the reader has scrolled along stays there through the rebuild)
-  const slot = (id, nodes) => {
-    const s = $(id); if (!s) return;
-    const at = new Map([...s.children].map((n) => [n.id, n.scrollLeft]));
-    s.replaceChildren(...nodes); s.classList.toggle("none", !nodes.length);
-    for (const n of nodes) if (at.get(n.id)) n.scrollLeft = at.get(n.id);
-  };
-  const sub = el.querySelector(".lg-sub"), notes = [];
-  if (sub) { notes.push(...sub.querySelectorAll(":scope > .lg-note")); notes.forEach((n) => n.remove()); }
-  notes.push(...el.querySelectorAll(":scope > .lg-dn, :scope > .lg-note, :scope > .lg-shapes"), ...el.querySelectorAll(":scope > .lg-foot .lg-shapes"));
-  slot("#dm-opts", sub && sub.textContent.trim() ? [sub] : []);
-  slot("#dm-draw", [...el.querySelectorAll(":scope > .lg-draw")]);
-  slot("#dm-filters", [...el.querySelectorAll(":scope > .lg-filter")]);
-  slot("#dm-places", [...el.querySelectorAll(":scope > #cities")]);
-  slot("#dm-notes", notes);
-  const s = S.sel;
+  dmPut($("#dm-notes"), [dmCaveat(m), dmDrawn(m)].filter(Boolean).map((t) => `<p class="lg-note">${t}</p>`).join(""));
+  dmChrome();
+  dawnTell();
+}
+function dawnTell() {
+  const m = M(), s = S.sel;
   document.dispatchEvent(new CustomEvent("dawn-map", { detail: {
-    year: S.year, years: YEARS_FED, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name)]) })), lens: S.lens === "senpref" ? "flow" : S.lens, lenses: yearLenses(S.year),
-    view: S.view === "list" ? "list" : "map", level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
+    year: S.year, soon: dmSoon.y, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name), dawnYearShort(y)]) })),
+    parl: dawnParl(m), house: S.house, lens: S.lens, view: S.view, level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
   } }));
 }

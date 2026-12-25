@@ -3,8 +3,9 @@
 One file a room under `rooms/`, each opening with what its figures were read from. `roomkit.mjs` has the
 seats, benches, desks, tables and carpets they share, `rooms.css` the styles. `node draw.mjs <room>
 <file.svg> [light|dark] [labels]` draws one; `node rooms-page.mjs <folder>` writes the private page of all
-fifteen, the House from `house.mjs`. None of it is on the live site or read by a build. Check it with
-`npm test -- chamber`.
+fifteen, the House from `house.mjs`. The electoral map seats its members in these rooms: after a change to
+one, run `node .build/map/rooms.mjs`, `git add` the `map/data/room-*.json` it writes, and rebuild. Check with
+`npm test -- chamber map-rooms`.
 
 The presiding officer is at the top and the government on the left. Units are about 2.75 cm, set by the
 width of a seat, so sizes from room to room are only roughly comparable.
@@ -24,10 +25,11 @@ width of a seat, so sizes from room to room are only roughly comparable.
 | Tas Assembly | The Parliament's seating plan, a diagram | Photo beside it | The curves |
 | Tas Council | The Parliament's seating plan | One photo on a visitor's blog | How the couches are grouped |
 | NT | The Assembly's seating plan (September 2026), a grid of portraits | One small photo on its page | Every distance |
-| ACT | The Assembly's floor plan | The same, and photos on its site | No mace: nothing found says where it sits |
+| ACT | The Assembly's floor plan; its seating plans (2025, 2026) for the two places at each inner curve | The same, and photos on its site | No mace: nothing found says where it sits |
 
 Places drawn, with the chair, against members: Senate 93/76, NSW 95/93 and 65/42, Victoria 106/88 and 45/40,
-Queensland 93/93, SA 62/47 and 29/22, WA 67/59 and 41/37, Tasmania 35/35 and 15/15, NT 26/25, ACT 27/25.
+Queensland 93/93, SA 62/47 and 29/22, WA 67/59 and 41/37, Tasmania 35/35 and 15/15, NT 26/25, ACT 29/25 and six more at
+its table, where the leaders sit.
 Where the source marks single places, the drawing has those places.
 
 The photographs and the plans' artwork are not here. Work from them; don't add them.

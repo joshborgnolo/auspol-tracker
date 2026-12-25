@@ -271,7 +271,8 @@ const benchS = (x, y, a = 0) => (y > 0 ? Math.atan2(y, -(x < 0 ? x + a : x - a))
    senateGeom (app-3b-senate.js), South Australia's two chambers and New South Wales' Council
    from saGeom (app-3c-sa.js) */
 let chGeomC = null, vicGeomC = null, vicLCGeomC = null, nswGeomC = null, qldGeomC = null;
-const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());
+// (the Dawn page seats its members in the drawn rooms instead: app-9g-dawn-rooms.js)
+const chamberGeom = (m) => (dawnOn() ? dmRoomOf(m).geom : m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());
 // the House's layout builder, shared by Victoria's and New South Wales' variants: the extra block
 // carries what differs — the table's chairs, the head clerks, and for Spring Street the clean
 // table, for Macquarie Street the rectangular one with no Hansard
@@ -463,10 +464,14 @@ function benchOut(s) {
   const a = s / CHK; return [-Math.cos(a), Math.sin(a)];
 }
 
+// the Opposition: Labor or the Coalition, but for a third party that won more seats than whichever of them lost
+// (Victoria's Greens in 2026, with nine to Labor's three)
+const OPP = { vic26: "grn" };
+const oppOf = (m) => OPP[m.year] || (m.gov === "alp" ? "lnp" : "alp");
 // blocs, in the order they sit from the Speaker's right round to the left
 function chamberBlocs(m) {
-  const gov = m.gov, opp = gov === "alp" ? "lnp" : "alp";
-  const cross = gov === "alp" ? ["grn", "ind", "csa", "oth", "onp"] : ["onp", "oth", "csa", "ind", "grn"];
+  const gov = m.gov, opp = oppOf(m);
+  const cross = (gov === "alp" ? ["grn", "ind", "csa", "oth", "onp"] : ["onp", "oth", "csa", "ind", "grn"]).map((f) => (f === opp ? "alp" : f));
   return { gov, opp, cross };
 }
 // the lens's ordering key, read from the bloc's own side
@@ -485,7 +490,8 @@ function chamberKey(m, d, bloc) {
 /* the Prime Minister and the Leader of the Opposition sit at the table, government side and
    opposition side, as the House sat after each election (the 2013 and 2016 plans print them on the
    front bench instead and leave the table's chairs empty; March 2021's has only Morrison there) */
-const LEADERS = { 2004: ["Bennelong", "Werriwa"], 2007: ["Griffith", "Bradfield"], 2010: ["Lalor", "Warringah"],
+const LEADERS = { 1993: ["Blaxland", "Wentworth"], 1996: ["Bennelong", "Brand"], 1998: ["Bennelong", "Brand"], 2001: ["Bennelong", "Hotham"],
+  2004: ["Bennelong", "Werriwa"], 2007: ["Griffith", "Bradfield"], 2010: ["Lalor", "Warringah"],
   2013: ["Warringah", "Maribyrnong"], 2016: ["Wentworth", "Maribyrnong"], 2019: ["Cook", "Grayndler"],
   2022: ["Grayndler", "Dickson"], 2025: ["Grayndler", "Farrer"], now: ["Grayndler", "Hume"],
   // South Australia's Premier and Leader of the Opposition, at the front benches' seats nearest the Speaker
@@ -530,7 +536,7 @@ function chamberOrder(m) {
   }
   // the leaders, each at their side's table chair (when they lead the bloc on that side)
   const table = geom.table.map((id) => geom.byId.get(id));
-  const lead = (m.leaders || LEADERS[m.year] || []).map((n, s) => { const i = typeof n === "number" ? n : m.byName.get(n); return i != null && holdFam(m.divs[i].hold) === (s < table.length / 2 ? gov : opp) ? i : null; });
+  const lead = (m.leaders || LEADERS[m.year] || []).map((n, s) => { const i = typeof n === "number" ? n : m.byName.get(n); return i != null && holdFam(m.divs[i].hold) === (geom.seats[table[s]].x < 0 ? gov : opp) ? i : null; });
   // each member's seat (an index into geom.seats)
   const at = new Map();
   if (plan) {
@@ -639,6 +645,7 @@ function majorityCuts(ch, geom) {
 
 /* screen placement of the chamber in a w x h box */
 function chamberFrame(geom, w, h, pad) {
+  if (geom.room) return dmRoomFrame(geom, w, h, pad);
   const b = geom.box, bw = b.x1 - b.x0, bh = b.y1 - b.y0;
   const s = Math.max(0.5, Math.min((w - pad.l - pad.r) / bw, (h - pad.t - pad.b) / bh));
   const ox = pad.l + (w - pad.l - pad.r - bw * s) / 2 - b.x0 * s, oy = pad.t + (h - pad.t - pad.b - bh * s) / 2 - b.y0 * s;
@@ -649,6 +656,7 @@ function chamberFrame(geom, w, h, pad) {
 let chAnim = null; // { from: Map(name -> [x, y, fa]), t0, dur }
 const chLast = new Map();
 function chamberPositions(m, geom) {
+  if (geom.room) return dmSitAt(m, geom);
   const ch = chamberOrder(m);
   const pos = new Map();
   const arms = { L: [], R: [] };
@@ -1133,7 +1141,7 @@ function drawChamber(g, m, w, h, opts) {
     else for (const q of drawn) { const nm = m.divs[q.i].n; const p = pos(nm); if (p) chLast.set(nm, p); }
   }
 }
-const blocName = (m, fam) => (fam === "alp" ? "Labor" : STATE_YEARS.has(m.year) ? "Liberals" : "Coalition");
+const blocName = (m, fam) => (fam === "alp" ? "Labor" : fam === "grn" ? "Greens" : dawnOn() ? famLeg("lnp") : STATE_YEARS.has(m.year) ? "Liberals" : "Coalition");
 function crossParts(m, ch) {
   const cnt = {};
   for (const i of ch.order) { const d = m.divs[i]; if (d.hold.fam === ch.gov || d.hold.fam === ch.opp) continue; const k = crossLabel(d.hold); cnt[k] = (cnt[k] || 0) + 1; }
@@ -1147,22 +1155,24 @@ function crossLabel(h) {
   if (f === "onp") return "One Nation";
   return partyShort(h.ab, h.pn);
 }
-const SPEAKERS = { 2004: "David Hawker", 2007: "Harry Jenkins", 2010: "Harry Jenkins", 2013: "Bronwyn Bishop", 2016: "Tony Smith", 2019: "Tony Smith", 2022: "Milton Dick", 2025: "Milton Dick", now: "Milton Dick",
+const SPEAKERS = { 1993: "Stephen Martin", 1996: "Bob Halverson", 1998: "Neil Andrew", 2001: "Neil Andrew", 2004: "David Hawker", 2007: "Harry Jenkins", 2010: "Harry Jenkins", 2013: "Bronwyn Bishop", 2016: "Tony Smith", 2019: "Tony Smith", 2022: "Milton Dick", 2025: "Milton Dick", now: "Milton Dick",
   sa22: "Dan Cregan", sa26: "Nat Cook", nsw23: "Greg Piper", vic22: "Maree Edwards",
   qld17: "Curtis Pitt", qld20: "Curtis Pitt", qld24: "Pat Weir" };
-const speakerName = (m) => SPEAKERS[m.year];
+const speakerName = (m) => SPEAKERS[m.year] || (m.divs[m.speaker] ? m.divs[m.speaker].hold.n : ""); // (else the member for the Speaker's seat)
 // the chair's occupant as the chamber names them: the Speaker and their seat, the President and their state
-const presiding = (m) => (m.house === "senate" ? (m.speaker != null ? { role: "President", name: m.divs[m.speaker].n, place: STATE_SHORT[m.divs[m.speaker].st] } : { role: "President", name: "", place: "" }) : { role: "Speaker", name: speakerName(m), place: m.divs[m.speaker] && m.divs[m.speaker].n });
+const presiding = (m) => (m.house === "senate" ? (m.speaker != null ? { role: "President", name: m.divs[m.speaker].n, place: dawnOn() && m.lc ? "" : STATE_SHORT[m.divs[m.speaker].st] } : { role: "President", name: "", place: "" }) : { role: "Speaker", name: speakerName(m), place: m.divs[m.speaker] && m.divs[m.speaker].n });
 
 let chMain = null; // the last full-size draw: chairs on screen, for hit tests and the morph
 function chamberHit(m, px, py) {
-  if (!chMain) return null;
+  if (!chMain || (chMain.m && chMain.m !== m)) return null; // (another election's members, until the next frame)
   let best = null, bd = Infinity;
-  for (const q of chMain.drawn) { const d = Math.hypot(px - q.x, py - q.y); if (d < q.r + 3 && d < bd) { bd = d; best = q.i; } }
-  return best == null ? null : { kind: m.house === "senate" ? "sen" : "div", i: best };
+  const near = dawnOn() && dmPointer === "touch" ? 24 : 0; // (a finger takes the nearest member)
+  for (const q of chMain.drawn) { const d = Math.hypot(px - q.x, py - q.y); if (d < Math.max(q.r + 3, near) && d < bd) { bd = d; best = q.i; } }
+  return best == null ? null : m.hc ? { kind: "div", i: m.divs[best].of, mem: best } : { kind: m.house === "senate" ? "sen" : "div", i: best };
 }
 // a phone has no room beside the chamber: it fills the width, its bloc labels in a band above
 function chamberPads(w = Wpx) {
+  if (dawnOn()) return dmRoomPads(w);
   const p = isPhone() ? (w < 600 ? { t: 62, r: 3, b: 24, l: 3 } : { t: 30, r: 10, b: 36, l: 10 }) : { t: 34, r: 150, b: 36, l: 150 };
   // (full screen: the chamber sits in the clear ground between the plates)
   if (FS.on) { const q = FS.ins; p.t += q.t; p.r += q.r; p.b += q.b; p.l += q.l; }
@@ -1171,20 +1181,20 @@ function chamberPads(w = Wpx) {
 function drawChamberMain(m, alpha) {
   ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const sen = m.house === "senate", sel = sen ? S.ssel : S.sel;
+  if (dawnOn()) { chMain = dmDrawRoom(ctx, m, Wpx, Hpx, { alpha, pad: chamberPads(), ...dmChosen(m) }); ctx.restore(); return; }
   chMain = drawChamber(ctx, m, Wpx, Hpx, { big: true, alpha, sel: sen ? (sel.level === "sen" ? sel.i : null) : selDiv(), hover: S.hover && S.hover.kind === (sen ? "sen" : "div") ? S.hover.i : null,
     state: sel.level === "state" ? sel.st : null, cls: sen || S.lens !== "cls" ? null : clsFilter(m), pad: chamberPads(), pattern: (() => { const p = hatch(); p.setTransform(new DOMMatrix().scale(1 / dpr)); return p; })() });
   ctx.restore();
 }
 
 /* ----- the morph between the map and the chamber ----- */
-let morph = null; // { to: "chamber" | "map", t0, dur }
-function drawMorph(m, p) {
-  const th = TH;
+let morph = null; // { to: "chamber" | "map", t0, dur }, and on Dawn the frame the one being left was last seen in (was, F)
+function drawMorph(m, p, F = chamberFrame(chamberGeom(m), Wpx, Hpx, chamberPads())) {
+  const th = TH, drawn = [];
   const geom = chamberGeom(m);
-  const F = chamberFrame(geom, Wpx, Hpx, chamberPads());
   const target = chamberPositions(m, geom);
   // the map recedes, the chamber's furniture arrives
-  if (p < 0.55) { if (m.proj) drawOcean(m, 1 - p / 0.55); drawGeo(m, 1 - p / 0.55, (1 - p / 0.55) * streetK()); drawIslands(m, 1 - p / 0.55); }
+  if (p < 0.55) { if (m.proj) dmSea(m, 1 - p / 0.55); drawGeo(m, 1 - p / 0.55, (1 - p / 0.55) * streetK()); drawIslands(m, 1 - p / 0.55); }
   ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (p > 0.45) {
     ctx.globalAlpha = clamp((p - 0.45) / 0.55, 0, 1);
@@ -1196,7 +1206,7 @@ function drawMorph(m, p) {
     const tgt = d.i === m.speaker ? geom.chairAt : target.get(d.n);
     if (!tgt) continue;
     const gx = d.lpx * T.k + T.x, gy = d.lpy * T.k + T.y;
-    const cx = F.X(tgt[0]), cy = F.Yp(tgt[1]);
+    const cx = F.X(tgt[0]), cy = F.Yp(tgt[1]); drawn.push({ i: d.i, p: tgt, sp: d.i === m.speaker });
     const dist = Math.hypot(cx - gx, cy - gy) / Math.max(Wpx, Hpx);
     const q = clamp((p - dist * 0.22) / (1 - 0.22), 0, 1), e = ease(q);
     const x = lerp(gx, cx, e), y = lerp(gy, cy, e);
@@ -1214,10 +1224,12 @@ function drawMorph(m, p) {
     const cs = smooth(0.35, 1, e);
     if (cs > 0.01) {
       ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawChair(ctx, x, y, lerp(0, tgt[2], e), tgt[4] * F.s * cs, tgt[5] * F.s * cs, css(c), css(towards(c, th.dark ? [0, 0, 0] : th.ink, th.dark ? 0.32 : 0.22)), 1);
+      if (geom.room) dmFigure(ctx, x, y, lerp(0, tgt[2], e), F.s * cs, tgt[4], tgt[5], c, { line: S.lens !== "winner" });
+      else drawChair(ctx, x, y, lerp(0, tgt[2], e), tgt[4] * F.s * cs, tgt[5] * F.s * cs, css(c), css(towards(c, th.dark ? [0, 0, 0] : th.ink, th.dark ? 0.32 : 0.22)), 1);
       ctx.restore();
     }
   }
+  if (geom.room && p > 0.75) { ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = smooth(0.75, 1, p); dmRoomWords(ctx, m, chamberOrder(m), geom, F, Wpx, Hpx, {}, drawn); ctx.restore(); }
 }
 /* ----- the small chamber in the story column ----- */
 const miniCh = { canvas: null, drawn: null, F: null };

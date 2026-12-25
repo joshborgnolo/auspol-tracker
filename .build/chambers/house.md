@@ -1,8 +1,9 @@
 # The House of Representatives, drawn from above
 
 `house.mjs` holds every figure and draws the room; `kit.mjs` has the shared benches, desks, chairs and
-mace; `house.css` the room's colours; `page.mjs` a private comparison page. None of it is on the live
-site or read by a build. Check it with `npm test -- chamber-house`.
+mace; `house.css` the room's colours; `page.mjs` a private comparison page. The electoral map seats the
+House in it: after a change, run `node .build/map/rooms.mjs`, `git add` what it writes, and rebuild. Check
+it with `npm test -- chamber-house map-rooms`.
 
 Units are the official plan's points, about 2.75 cm each (an estimate). The origin is the centre of the
 curved rows, y runs away from the Speaker, and the government is on the left.

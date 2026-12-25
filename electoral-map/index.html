@@ -39,13 +39,7 @@
 <!-- the full map's stylesheet, then Dawn's own, which wins where they meet -->
 <link rel="stylesheet" href="/map/map.css?v=4a96a55f">
 <style>
-/* VOICE calm, plain and numerate: a quiet morning paper, not a trading screen
-   IDEA the day's light: you arrive at dawn (or dusk), then read the figures in morning light
-   PICTURE full-bleed sunrise or sunset by local time; then one large chart per screen
-   COLOUR sky navy and blue; the sun's red and orange double as Labor and One Nation; warm white ground, indigo ink
-   TYPE Georgia for findings, Commissioner for labels and figures
-   LAYOUT phone: one snapped screen per section (title, figures, chart, notes); laptop: same order, side panel for figures
-   DATA the site's own models (gen-data §13, built by .build/dawn/build.mjs): the site's front page since Dec 2026 */
+
 html.wait{background:#0a1230}html.wait body{visibility:hidden}
 @font-face{font-family:"Commissioner";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/commissioner-latin.737ec8f2.woff2") format("woff2")}
 :root{--tbd:0px;--tbs:0px;--ext:0px;color-scheme:light;--bg:#fbf6f1;--ink:#1d1b33;--ink2:#4a4660;--mute:#686477;--rule:#e8e0d7;--rule2:#c9bfb4;--alp:#cf3a2f;--lnp:#2a5cb4;--on:#dc6a16;--grn:#1d7a52;--oth:#8d8799;--kb:#7e52a8;--bt:#10998d;--kbsh:#b27a12;--dot:.24;--band:.11;--rib:.34;--h-alp:#cc1f1d;--h-lnp:#3f83ff;--h-on:#ff8a2e;--h-grn:#56cf96;--h-oth:#ebe8f3;--col:max(var(--g),calc((100vw - 1180px)/2));--navh:52px;--g:max(18px,env(safe-area-inset-left));--serif:Georgia,"Times New Roman",serif;--sans:"Commissioner","Helvetica Neue",Arial,sans-serif}
@@ -58,7 +52,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 :focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;contain:strict;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* nav */
+
 .nav{position:fixed;inset:0 0 auto 0;z-index:20;height:calc(var(--navh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right),calc((100vw - 1180px)/2 - 12px)) 0 var(--col);display:flex;align-items:center;gap:4px;color:var(--ink)}
 .nav.over{color:#f3f0ff}
 .links{display:flex;gap:20px;margin:0 6px 0 auto}
@@ -74,13 +68,12 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .burger[aria-expanded=true] i:nth-child(2){opacity:0}
 .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
 
-/* menu */
+
 .menu{position:fixed;inset:0;z-index:15;background:#0b1433;color:#f3f0ff;padding:calc(var(--navh) + env(safe-area-inset-top) + 20px) var(--g) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;overflow:auto}
 .menu[hidden]{display:none}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .menu a,.menu .soon{font:400 clamp(18px,min(8.6vw,calc((100vh - 140px)/23.6)),44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap;min-width:max-content}
-/* seventeen entries: sized by the screen's height on a phone, two columns on a wide screen, so none is
-   a scroll away */
+
 @media(min-width:900px){.menu ul{grid-template-columns:repeat(2,max-content);grid-template-rows:repeat(10,auto);grid-auto-flow:column;column-gap:96px}.menu a,.menu .soon{font-size:clamp(28px,4.8vh,44px)}}
 .menu .soon{color:#8f95bd}
 .menu .soon small{font:500 12.5px/1 var(--sans);letter-spacing:0;color:#9aa0c6;border:1px solid #39416d;border-radius:99px;padding:5px 9px}
@@ -88,39 +81,22 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:#a9b1d3}
 @media(min-width:960px){.menu-shortcut-hint{display:block}}
 
-/* hero */
+
 @supports (height:100dvh){:root{--tbd:calc(100lvh - 100dvh)}}
-/* the chart panels allow for the toolbar at its tallest (svh), never its size right now (dvh): sized
-   by dvh, every scroll that folded the toolbar away stretched the charts */
+
 @supports (height:100svh){:root{--tbs:calc(100lvh - 100svh)}}
 @media (pointer:coarse){:root{--ext:120px}}
 .hero{position:relative;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));overflow:clip;background:#070d24}
-/* only a panel's top edge snaps. A panel is taller than the screen (--ext, the toolbar), and a snap area
-   taller than the screen scrolls freely inside it: a lazy swipe was spent on the blank strip at its foot.
-   The panels clip with overflow:clip: hidden would make each a scroller, which keeps .snap to itself */
+
 .snap{position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-/* A page's last panel has no panel below it, so the page ends at its top: it is one screen tall, without the
-   strip below (--ext) that the other panels scroll through on the way to the next. A swipe down on it then meets
-   the end of the page, and Safari's own bounce brings it back, with nothing scripted to fight the flick. Its
-   content box is the same as the other panels' (the strip is padding below the content).
-   The bounce rests where the page ends, so the page has to end exactly at the panel's top whatever the toolbar is
-   doing: the panel is the live screen's height (dvh), and its foot padding takes up the toolbar's current share
-   (dvh less svh) so its content box stays the others' and the charts never stretch. A last panel sized to its
-   content (issues) still fills the screen at least, so its top can reach the top. The 2PP panel's expanded key
-   takes its extra rows from that padding rather than growing the panel, which would leave room below. */
+
 main>section.sec:last-child{--ext:0px}
 @supports (height:100dvh){@media (min-height:601px){
   main>section.sec:last-child{height:100dvh;min-height:100dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom) + 100dvh - 100svh - var(--more,0px))}
   main>#tpp:last-child:has(#cmp-ext[aria-checked="true"]),main>#tpp:last-child:has(#ext-key:not([hidden])){--more:25.5px;height:100dvh}
   main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){--more:57px;height:100dvh}
 }}
-/* iPhone Safari drops that bounce the first time after each arrival, as its toolbar comes back at the page's end
-   (Josh's iPhone, Dec 2026). So there the page runs on past the last panel, which keeps the toolbar away, and a pull is
-   the page's own scroll into that space, at the screen's full rate like the scroll between panels. What is seen gives
-   way as Safari's bounce does: .stretch follows the scroll from the panel's place (--at), holding back
-   raw - h(1 - 1/(.55 raw/h + 1)). The tall .snap::after makes the space a place the scroll may be; without it Safari
-   drops the page back in one frame as the finger lifts. The nav script sets .pulls while the panel fits the screen, and
-   asks for the page back */
+
 @keyframes stretch{0%{translate:0 0}2%{translate:0 1.38lvh}4%{translate:0 2.81lvh}7%{translate:0 5.04lvh}10%{translate:0 7.38lvh}14%{translate:0 10.65lvh}20%{translate:0 15.84lvh}28%{translate:0 23.23lvh}40%{translate:0 35.19lvh}56%{translate:0 52.4lvh}76%{translate:0 75.46lvh}to{translate:0 104.79lvh}}
 @media (pointer:coarse) and (min-height:601px){
   .pulls main>section.sec:last-child{--ext:120px;height:calc(100lvh + var(--ext));min-height:calc(100lvh + var(--ext));padding-bottom:calc(max(0px,12px + env(safe-area-inset-bottom) - var(--more,0px)) + var(--tbs) + var(--ext))}
@@ -135,7 +111,7 @@ main>section.sec:last-child{--ext:0px}
 .wash.rise{background:radial-gradient(120% 55% at 50% var(--sy),rgba(255,138,72,calc(var(--wa1)*.8)) 0%,rgba(255,110,80,calc(var(--wa1)*.36)) 32%,rgba(170,110,170,calc(var(--wa1)*.15)) 55%,transparent 75%),linear-gradient(to top,rgba(255,150,110,calc(var(--ba1)*.8)) 0%,rgba(230,140,160,calc(var(--ba1)*.4)) 12%,transparent 30%)}
 .wash.set{background:radial-gradient(120% 55% at 50% var(--sy),rgba(255,120,50,var(--wa2)) 0%,rgba(250,80,90,calc(var(--wa2)*.5)) 30%,rgba(180,80,160,calc(var(--wa2)*.25)) 55%,transparent 80%),linear-gradient(to top,rgba(255,110,70,var(--ba2)) 0%,rgba(225,90,140,calc(var(--ba2)*.6)) 14%,rgba(140,80,170,calc(var(--ba2)*.25)) 28%,transparent 42%)}
 .stars{position:absolute;inset:0;opacity:var(--st)}
-/* the replay's lines: each party's primary vote drawn across the sky, far behind the sun and the figures */
+
 .bgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.3s ease}
 .bgl.on{opacity:1}
 .bgl path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
@@ -146,19 +122,15 @@ main>section.sec:last-child{--ext:0px}
 .sun{--d:min(72vw,38vh);position:absolute;left:50%;width:var(--d);height:var(--d);bottom:calc(var(--d)*-.5 + var(--hz,calc(var(--tbd) + var(--ext))));transform:translate(-50%,var(--ty));border-radius:50%;will-change:transform}
 .halo{position:absolute;inset:-110%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,150,70,.5) 0%,rgba(255,120,60,.26) 24%,rgba(255,110,90,.09) 46%,transparent 70%)}
 .limb{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle closest-side,#ff5a1c 0%,#ff6c22 72%,#ff8a2e 79%,#ffa040 84%,rgba(255,160,70,.45) 91%,rgba(255,170,90,0) 100%)}
-/* the bar's backdrop: the hero's sky drawn again behind the nav (same layers, same custom properties,
-   inherited from .sky) and slid with the page on the compositor, so over the hero the bar is the sky
-   itself, sun and all, and past it the page's own ground */
+
 .twin{position:fixed;top:0;left:0;right:0;z-index:19;height:calc(var(--navh) + env(safe-area-inset-top));overflow:hidden;pointer-events:none;background:var(--bg)}
-/* the copy goes clear, never hidden, with the menu open and at the top (where the hero itself is
-   behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
-   leaves the page's pale ground in the bar */
+
 .attop .twin{opacity:0}
-/* with the menu open the bar is the menu's own ground, so the list scrolls up under it like the page does under the bar */
+
 .menu-on .twin{opacity:1;background:#0b1433}.menu-on .tsky{opacity:0}
 .sunk .tsky{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
-/* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
+
 @keyframes twin{to{transform:translateY(-8192px)}}
 @supports (animation-timeline:scroll()){.tsky{animation-name:twin;animation-duration:1ms;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root block);animation-range:0px 8192px}}
 .grain{position:absolute;inset:0;z-index:1;pointer-events:none;background-repeat:repeat;background-size:128px 128px;opacity:.22}
@@ -166,7 +138,7 @@ main>section.sec:last-child{--ext:0px}
 .now :is(h1,h2){font:400 clamp(30px,min(8.8vw,5.2vh),52px)/1.04 var(--serif);letter-spacing:-.018em;margin:0}
 .now-d{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgb(238 238 255/.82);max-width:44ch}
 .now-mode{margin-top:6px}
-/* the whiskers' flip: it names what they show now, and ⇄ says a press swaps to the other reading (the main site's .rd-pl-flip) */
+
 .now-mode .flip{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font:500 13.5px/1 var(--sans);color:inherit}
 .now-mode .flip span[aria-hidden]{color:inherit;opacity:.6;font-weight:400}
 .now-mode .flip:hover .flip-label,.now-mode .flip:hover #pv-whisker-label{text-decoration:underline;text-underline-offset:3px}
@@ -176,7 +148,7 @@ main>section.sec:last-child{--ext:0px}
 .now .now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);opacity:1}
 .now{--fs:clamp(24px,min(7.6vw,4.2vh),40px)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fs)*2.8) 3.7em;column-gap:14px}
-/* the whiskers' reading is the change column's header: set like the "Among" filter beside the heading, flush right over the column */
+
 .pv-h{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(6px,1.296vh,20px)}
 .wsw{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:500 13.5px/1.35 var(--sans);white-space:nowrap;cursor:pointer}
 .wsw:hover{color:#fff}
@@ -184,23 +156,23 @@ main>section.sec:last-child{--ext:0px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
 .rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-/* the primaries' replay: its icon with its words beside it, as the Issues tiles' and demographics charts' replay buttons */
+
 .rp.rp-l{width:auto;display:inline-flex;align-items:center;gap:7px;margin-right:0;font:500 13px var(--sans);white-space:nowrap}
-/* a 44px tap target round the small icon */
+
 .rp::before{content:"";position:absolute;inset:-13px}
 @media (hover:hover){.rp:hover{color:#fff}}
 .rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
 .rp svg{width:12px;height:12px;display:none}.rp-l svg{flex:none}
-/* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
+
 .rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
+
+.rp:not([data-st])[aria-pressed=false] .i1,.rp:not([data-st])[aria-pressed=true] .i2{display:block}
 .pv{position:relative}
 .rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
-/* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
+
 .rl-t{position:absolute;inset:0;opacity:0;white-space:pre;text-align:inherit;-webkit-user-select:text;user-select:text}
 .rl.rest .rl-t{opacity:1}
-/* Commissioner's subset has no tabular figures, so a roll's settled text keeps the reel's slots: each character
-   centred in a box as wide as the slot's placeholder, or it would shift as it settles (the odometers fit
-   their slots to the glyphs instead, mkOdo) */
+
 .odo .rl-t{font-kerning:none}
 .rl-t .c{position:relative;display:inline-block;font-weight:inherit}
 .rl-t .c::before{content:attr(data-ph);visibility:hidden}
@@ -228,10 +200,7 @@ main>section.sec:last-child{--ext:0px}
 .pd{grid-area:1/3;text-align:right;font-size:clamp(14px,3.9vw,17px);font-weight:500;color:rgb(238 238 255/.82);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pb{grid-column:1/-1;position:relative;height:12px;margin-top:clamp(4px,.8vh,8px)}
 .pb i{position:absolute;left:0;top:3.5px;height:5px;width:var(--w);transition:width .2s linear;border-radius:0 3px 3px 0;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
-/* the whisker is one shape in both readings, morphing between them: a line, a cap at each end and a tick at the
-   estimate, all always there. Against 2025 the 2025 end is a full-height tick (the line hidden where the bar
-   already runs under it); as an interval both ends are shorter caps, the line shows, and the estimate's tick
-   grows out of the bar where the figure sits */
+
 .pb s{--e:cubic-bezier(.22,1,.36,1);position:absolute;top:5.25px;height:1.5px;left:var(--l);width:var(--d);background:#fff;box-shadow:0 0 0 .5px rgb(8 16 50/.45);transition:left .35s var(--e),width .35s var(--e),background-color .35s var(--e),box-shadow .35s var(--e)}
 .pb s::before,.pb s::after,.pb s>b{content:"";position:absolute;top:-5.25px;width:1.5px;height:12px;background:#fff;box-shadow:0 0 0 .5px rgb(8 16 50/.45);transform:scaleY(0);transition:transform .35s var(--e),left .35s var(--e)}
 .pb s::before{left:-.75px}
@@ -243,14 +212,14 @@ main>section.sec:last-child{--ext:0px}
 @media (min-width:900px){.now-d{font-size:15px}}
 .core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side at 50% 46%,var(--c1) 0%,var(--c2) 62%,var(--c3) 90%,#ee4420 97%,rgba(255,96,30,0) 100%)}
 
-/* sections */
+
 .sec{position:relative;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:var(--bg);display:flex;overflow:clip;padding:calc(var(--navh) + env(safe-area-inset-top) + 4px) max(18px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom) + var(--tbs) + var(--ext)) var(--g)}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
 h2{font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
 .dek{margin:7px 0 0;font-size:clamp(14.5px,min(3.9vw,2.15vh),17px);line-height:1.42;color:var(--ink2);max-width:none;text-wrap:pretty}
 @media(min-width:900px){.now{max-width:600px}.dek{max-width:60ch}}
 .ctl{margin-top:12px}
-/* a hidden switch stays hidden: .seg sets its own display, which would outrank the attribute */
+
 .seg[hidden]{display:none}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .seg button{font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;padding:0 12px;height:32px;cursor:pointer;white-space:nowrap}
@@ -288,21 +257,21 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .src{margin:5px 0 0;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
 [hidden]{display:none!important}
 
-/* the time window: steps and spans, shared by both charts */
+
 .win{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .step{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .step svg{width:14px;height:14px;display:block}
 .step:disabled{opacity:.35;cursor:default}
-/* the readout above the plot: a week, a poll or an event, never over the lines */
+
 .tip{position:absolute;top:0;left:0;z-index:1;max-width:100%;pointer-events:none;font-size:13px;line-height:1.3;color:var(--ink2);white-space:nowrap}
 .tip b{font-weight:600;color:var(--ink)}
 .tip a.tipgo{pointer-events:auto;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:4px}
 .tip .t2{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .tip.idle{color:var(--mute);white-space:normal}
-/* a readout wider than the chart takes a second line, breaking between its parts */
+
 .tip.tipfold{white-space:normal;width:100%}
 .tip .tipbit{white-space:nowrap}
-/* compare toggles and the outside lines' key */
+
 .keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
 .chk{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:6px 0;cursor:pointer}
 .chk i{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--rule2);display:grid;place-items:center;flex:none}
@@ -314,32 +283,28 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .ext a:hover{text-decoration:underline}
 .sw{display:inline-block;width:14px;height:2px;border-radius:1px;background:var(--c)}
 .sw.dash{background:linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px,var(--c) 8px)}
-/* the chart's options: who is counted, which pollsters, and how past terms are drawn */
+
 .now-title-row{display:flex;align-items:baseline;flex-wrap:nowrap;gap:12px}
 .now-title-row h2{margin:0}
 .now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
 .hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
 .hero-voters .fd-opt{color:inherit}
-/* the subpopulation and pollster lists stay about as wide as a typical name; the few long ones take two
-   even lines, set close, with more room between names so a two-line name still reads as one. The cap is the
-   lists' 220px floor: every name up to "non-NSW/Vic/Qld voters" holds one line, and the six longest
-   (TAFE, Year 12, the two income bands, the two languages) wrap */
+
 .hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(13.75rem,100vw - 32px);gap:4px}
 .hero-voters .fd-opt,.votes .fd-opt{padding:6px 12px;line-height:1.22;text-wrap:balance;white-space:normal}
 .hero-voters .fd-group{color:rgb(238 238 255/.62)}
-/* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
-   so over the hero the list is the sky (the figures behind it hidden), and past it the menu's night */
+
 .hv-twin{position:fixed;z-index:29;top:0;left:0;width:0;height:0;overflow:hidden;border-radius:16px;pointer-events:none;background:#0b1433;opacity:0}
 .hv-twin.on{opacity:1}
 .hv-off{position:absolute;top:0;left:0}
-/* a hairline over the copy (not a border, which would shift the copy off the hero's sky by its width) */
+
 .hv-twin::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 .hero-voters .fd-opt:hover,.hero-voters .fd-opt:focus-visible{background:rgb(243 240 255/.10)}
 .hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .now-title-row .hero-voters .fd-trigger:hover,.now-title-row .hero-voters .fd-trigger:focus-visible{background:none;text-decoration:none}
-/* the row is set solid (line-height 1), which a clipping box would cut through g, y and p: its own line is tall enough for them */
+
 .now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 .now-title-row .hero-voters .fd-chev{width:12px;height:10px;flex:none}
 .opts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:8px}
@@ -353,9 +318,9 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .pick select:disabled,.pbtn:disabled{opacity:.45;cursor:default}
 .votes .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 .votes .ctl .opts{margin-top:0;flex-shrink:0}
-/* on a phone the options give way and wrap, or the past terms' switch runs off the screen */
+
 @media (max-width:899px){.votes .ctl .opts{flex-shrink:1;max-width:100%}}
-/* A comparison link gets more panel height, never a shorter plot. */
+
 @media (min-width:600px) and (max-width:899px) and (min-height:601px){
 #tpp:has(#cmp-ext[aria-checked="true"]){height:calc(100vh + var(--ext) + 25.5px);height:calc(100lvh + var(--ext) + 25.5px)}
 }
@@ -363,8 +328,7 @@ svg .el{font-size:12px;fill:var(--ink2)}
 #tpp:has(#ext-key:not([hidden])){height:calc(100vh + var(--ext) + 25.5px);height:calc(100lvh + var(--ext) + 25.5px)}
 #tpp:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){height:calc(100vh + var(--ext) + 57px);height:calc(100lvh + var(--ext) + 57px)}
 }
-/* on a narrow one the pickers wrap, retaining their lead words, and the past-terms
-   switch says one word; on the two-party chart it takes the place of the two comparisons */
+
 @media (max-width:599px){
 .votes .opts{gap:8px}
 .votes .pbtn>span:not(.fd-text){display:none}
@@ -389,12 +353,12 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .tgl[hidden]{display:none}
 .tgl b{font-weight:500}.tgl em{font-style:normal}
 .tgl-ph:not([hidden]){display:none}
-/* the phone's opponent name is part of its margin sentence; ⇄ names what pressing it swaps */
+
 #flow-margin-head .rival-toggle{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--lnp);font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
 #flow-margin-head .rival-toggle[data-r=on]{color:var(--on)}
 #flow-margin-head .rival-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #flow-margin-head .rival-toggle:disabled{cursor:default}
-/* the reader's own preference flows: the dek's last words open the panel */
+
 .flow-edit{display:inline;position:relative;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline dotted color-mix(in srgb,var(--ink) 45%,transparent);text-underline-offset:3px;cursor:pointer;text-align:inherit}
 .flow-edit::before{content:"";position:absolute;inset:-12px -4px}
 .flow-edit:focus-visible,.flow-pop button:focus-visible,.flow-pop input:focus-visible,.flow-mine button:focus-visible,.flow-tag button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -472,25 +436,21 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .votes .fig{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.sun{will-change:auto}.nav,.burger i{transition:none}}
-/* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
+
 :root{--lz:#0b1640;--lm:#23498f;--ll:#c98a8f;--lh:#f2b07f}
 :root[data-sky=set]{--lz:#141a4c;--lm:#3b3a8c;--ll:#b4588f;--lh:#ff8a5a}
 .mark{display:inline-flex;align-items:center}
 .logo{display:block;width:26px;height:26px;flex:none;margin-right:9px;border-radius:50%;opacity:.001;transform:scale(.55);will-change:transform,opacity;transition:opacity .3s,transform .4s cubic-bezier(.3,.9,.3,1)}
-/* only transform and opacity move, so the compositor runs it: the name slides over the logo's held space */
+
 .mark .mk{display:grid;transform:translateX(-35px);will-change:transform;transition:transform .4s cubic-bezier(.3,.9,.3,1)}
-/* the name in both inks, cross-faded: a colour transition would repaint the sliding text every frame (it stuttered) */
+
 .mk>span{grid-area:1/1;will-change:opacity;transition:opacity .3s}
 .mk-l{color:#f3f0ff}.mk-d{color:var(--ink);opacity:.001}
 .nav:not(.over) .mk-l{opacity:.001}.nav:not(.over) .mk-d{opacity:1}
 .nav:not(.over) .logo{opacity:1;transform:none}
 .nav:not(.over) .mk{transform:none}
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{transition:none}}
-/* where scroll timelines run, the logo emerges with the scroll itself, on the same timeline that slides the bar's
-   sky, over the 90px before the hero leaves (ending before the next panel's snap); the ink crosses where the
-   bar's sky edge passes the name, as the links' colour does: no timed transition is
-   started at a threshold, so nothing can start late or restart (the timed one stuttered on iPhone). With the menu
-   open, the class states hold as before */
+
 @keyframes lgIn{from{opacity:.001;transform:scale(.55)}to{opacity:1;transform:none}}
 @keyframes mkIn{from{transform:translateX(-35px)}to{transform:none}}
 @keyframes inkL{from{opacity:1}to{opacity:.001}}
@@ -501,8 +461,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   .mk>span{animation-timing-function:linear;animation-range:calc(100vh + var(--ext) - env(safe-area-inset-top) - 40px) calc(100vh + var(--ext) - env(safe-area-inset-top) - 12px);animation-range:calc(100lvh + var(--ext) - env(safe-area-inset-top) - 40px) calc(100lvh + var(--ext) - env(safe-area-inset-top) - 12px)}
   .logo{animation-name:lgIn}.mark .mk{animation-name:mkIn}.mk-l{animation-name:inkL}.mk-d{animation-name:inkD}
   .menu-on .logo,.menu-on .mark .mk,.menu-on .mk>span{animation:none}
-  /* past the hero the landed state is plain style, not a held animation frame, so nothing that repaints or
-     re-resolves the timeline afterwards can drop the logo (the flip lands within 12px of the range's end) */
+  
   .nav:not(.over) .logo,.nav:not(.over) .mark .mk,.nav:not(.over) .mk>span{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{animation:none}}
@@ -520,19 +479,20 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .fd-opt:disabled{opacity:.4;cursor:default}
 .fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
-/* the parties on this page: independents their own teal, the rest of the crossbench grey */
+
 :root{--em-alp:var(--alp);--em-lnp:var(--lnp);--em-grn:var(--grn);--em-onp:var(--on);--em-ind:#14a3a0;--em-oth:var(--oth);--h-ind:#3fd1cc;--h-rest:#c9c6d8}
-/* the hero: House and Senate as matching rounded bars, with the line a majority needs */
+
 .em-hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 .em-hero>.now{position:relative;left:auto;right:auto;top:auto;box-sizing:border-box;width:100%;max-width:none;padding:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px)) max(18px,env(safe-area-inset-right)) clamp(16px,3vh,36px) var(--col)}
 .em-mode{display:flex;align-items:center;gap:18px}
+.em-mode [hidden]{display:none}.em-mode .flip:disabled{opacity:1}.em-mode .flip:disabled [aria-hidden]{display:none}
 .em-chambers{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .em-chamber{min-width:0}
 @media(min-width:960px){
 .em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 .em-chamber .em-chapeau{min-height:2.3em;display:flex;align-items:flex-end}
 }
-.em-chapeau{margin:clamp(8px,1.8vh,18px) 0 0;font:400 clamp(21px,min(6vw,3.4vh),32px)/1.15 var(--serif);color:#f6f4ff}
+.em-chapeau{margin:clamp(8px,1.8vh,18px) 0 0;font:400 clamp(21px,min(5.7vw,3.4vh),32px)/1.15 var(--serif);color:#f6f4ff;text-wrap:pretty}
 .em-barwrap{position:relative;margin-top:clamp(2px,.6vh,6px);padding-bottom:22px}
 .em-bar{display:flex;height:clamp(26px,4.4vh,40px);border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14),0 4px 22px rgb(4 10 40/.35);background:rgb(255 255 255/.12)}
 .em-bar i{display:block;flex:0 0 auto;width:var(--w);background:var(--c);transition:width .5s cubic-bezier(.4,0,.2,1)}
@@ -546,134 +506,555 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .em-list small{grid-area:d;font-size:12.5px;color:rgb(238 238 255/.7);font-variant-numeric:tabular-nums}
 @media(max-width:359px){.em-list{column-gap:8px}.em-list span{font-size:11.5px;gap:4px}.em-list span::before{width:7px;height:7px}}
 @media(max-height:660px){.em-hero .now-d{font-size:13px}.em-chapeau{margin-top:6px;font-size:19px}.em-list li{padding:4px 0}.em-list b{font-size:24px}}
-/* a phone under 760px tall: the chambers close up so the Senate's last row shows */
+
 @media(max-width:720px) and (max-height:760px){.em-hero .now-d{font-size:13px;line-height:1.35}.em-chambers{gap:8px}.em-chapeau{margin-top:4px;font-size:19px}.em-bar{height:24px}.em-maj span{font-size:11px}.em-list{margin-top:3px}.em-list li{padding:3px 0;row-gap:0}.em-list span{font-size:12.5px}.em-list b{font-size:23px}}
 
-/* the map's own type, set in Dawn's face (its canvas asks for it by name) */
+
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url("/assets/fonts/commissioner-latin.737ec8f2.woff2") format("woff2")}
-/* the map's colour tokens, in Dawn's */
+
 :root{--ink-2:var(--ink2);--ink-3:var(--mute);--ink-faint:var(--rule2);--line:var(--rule);--line-2:var(--rule);--accent:var(--ink);--surface:var(--bg);--pin-top:0px;--m-alp:var(--alp);--m-lnp:var(--lnp);--m-grn:var(--grn);--m-onp:var(--on);--m-ind:var(--em-ind);--m-csa:var(--kb);--m-oth:var(--oth)}
 body{display:block;min-height:100%;font-size:16px;line-height:1.5;font-feature-settings:normal;text-rendering:auto;-webkit-font-smoothing:auto}
-/* map.css has an old rule of its own for .hero (18px off the top), which pushed the sunrise down the
-   page: a pale strip behind the bar, and the bar's copy of the sky out of step with the sky */
+
 section.hero{margin-top:0}
-/* the map's marks aren't the page's chart type */
+
 .mp svg text,.mp-tip svg text{paint-order:normal;stroke:none}
 
-/* the map panel: heading, the two menus, the map, then how it's drawn */
-.dm-map h2{min-height:2.12em;display:flex;align-items:flex-end}
-.dm-ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5.4em;gap:10px;margin-top:10px}
-.dm-ctl label{display:block;min-width:0}
-.dm-ctl label>span:first-child{display:block;font-size:12px;color:var(--mute);margin:0 0 3px 12px}
-.dm-ctl .pick{position:relative;display:flex}
-.dm-ctl .pick .fd-trigger{width:100%;min-height:38px}
-/* 16px: iOS Safari zooms the page into any smaller field it focuses, and leaves it zoomed */
-.dm-ctl .pick select{width:100%;height:38px;font-size:16px;background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px}
-.dm-slot.none{display:none}
-html.mp-dawn .mp .mp-legend.dm-slot{display:block;order:0;min-height:0;margin:0;padding:0;border:0}
-.dm-map #dm-opts{margin-top:8px}
-.dm-map #dm-opts .lg-sub{display:flex;flex-flow:row wrap;align-items:baseline;gap:2px 16px;margin:0;padding:0;border:0}
-.dm-map #dm-opts .lg-sub .lg-t{width:auto;font-size:13.5px;color:var(--ink2)}
-/* the search, a Dawn pill with its matches dropping over the map; 16px, or iOS zooms the page to type */
-.dm-ctl .dm-vw .pick select{padding-right:34px}.mp .dm-ctl .mp-search{grid-column:1/-1;order:0;width:100%;margin:0;align-self:end;z-index:5}
-.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
-.mp .dm-ctl .mp-search label:focus-within{border-color:var(--ink2)}
-.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:34px;font:400 15px/1 var(--sans);color:var(--ink)}
-@media (pointer:coarse){.mp .dm-ctl .mp-search input{font-size:16px}}
-.mp .dm-ctl .sugg{top:42px;max-height:min(420px,48vh);border-radius:16px;border-color:var(--rule)}
-/* State, Seat type and the cities, as Dawn's chips: a labelled row each, scrolling sideways */
-.dm-filters{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.dm-filters #dm-filters{display:contents!important}
-.dm-filters #dm-filters.none{display:none!important}
-html.mp-dawn .mp .dm-filters .mp-legend .lg-jump.lg-row,html.mp-dawn .mp .dm-filters .lg-jump.lg-row{display:flex!important;column-gap:6px!important;flex-wrap:nowrap;align-items:center;gap:6px;width:auto;margin:0!important;padding:1px 0!important;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
-.dm-filters .lg-jump::-webkit-scrollbar{display:none}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{display:flex!important;align-items:center;align-self:stretch;position:sticky;left:0;z-index:1;flex:none;width:7.6em;margin:0 -6px 0 0!important;padding:0!important;border-radius:0;background:var(--bg);font:500 12px/1 var(--sans);color:var(--mute);text-align:left}
-.mp .dm-filters .lg-jump .mp-ca{flex:none;display:flex}
-html.mp-dawn .mp .dm-filters .lg-jump button{flex:none;display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--sans);color:var(--ink2);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 11px;text-decoration:none}
-html.mp-dawn .mp .dm-filters .lg-jump button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
-.dm-filters .tw::after{display:none}
-html.mp-dawn .mp .dm-filters .lg-jump button .tw{text-decoration:none!important}
-@media(min-width:900px){.dm-filters{flex-direction:row;flex-wrap:wrap;column-gap:28px}html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{width:auto;margin:0!important}.dm-filters #dm-places{flex-basis:100%}}
-.dm-view.mp-view{position:relative;top:auto;grid-column:auto;grid-row:auto;height:auto;min-height:0;max-height:none;flex:1 1 auto;margin-top:8px}
-.dm-view .mp-stage,.dm-view.mp-view .mp-stage{flex:1 1 0;height:auto;min-height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--rule)}
-/* a phone's map panel: the svh reserve kept the toolbar's full height free below the map, which left a ~70pt band
-   above the folded iOS 26 pill; give 56px of it to the map (the map never resizes as the toolbar folds) */
-@media (pointer:coarse) and (max-width:599px){#map.sec{padding-bottom:calc(12px + env(safe-area-inset-bottom) + max(0px,var(--tbs) - 56px) + var(--ext))}}
-html.mp-dawn:not(.mp-retro) .mp-view:not(.fs) .mp-zoom{border-radius:12px;border-color:var(--rule)}
-/* what the Dawn page leaves to the full map */
-html.mp-fs #zfs,.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off,.mp-zoom .fs-btn,.mp-zoom [data-fs]{display:none!important}
-/* how it's drawn: one segmented row under the map */
-.dm-foot{margin-top:8px}
-.mp #dm-draw .lg-draw{display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.mp #dm-draw .lg-draw>span,.mp #dm-draw .lg-jgap,.mp #dm-draw .lg-jtoggle{display:none!important}
-.mp #dm-draw .lg-draw button{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;height:34px;padding:0 2px;border:0;border-radius:999px;font:500 13.5px/1 var(--sans);color:var(--ink2);text-decoration:none}
-.mp #dm-draw .lg-draw button[aria-pressed=true]{border-bottom:0;font-weight:500;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgb(20 10 40/.08)}
-.mp #dm-draw .lg-draw button:disabled{opacity:.38;cursor:default}
-#dm-draw .tw::after{display:none}
-.mp #dm-draw .lg-draw button .tw{text-decoration:none!important}
-.dm-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:32px;margin-top:4px;border:0;background:none;font:500 13.5px/1 var(--sans);color:var(--ink2);cursor:pointer}
-.dm-more b{font-weight:600;color:var(--ink)}
 
-/* the page below: what the map says of the seat chosen */
-.dm-seat{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));display:block;overflow:visible;scroll-snap-align:start;padding-top:calc(var(--navh) + env(safe-area-inset-top) + 10px)}
-.dm-seat .wrap{display:block;max-width:720px}
-/* the figures' lists of seats share a class name with the top bar's links: theirs stay lists */
-:is(.dm-seat,.dm-info) .links{display:block;gap:0;margin:0}
-.dm-back{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;font:500 13.5px/1 var(--sans);color:var(--ink2);cursor:pointer}
-.dm-hint{margin:4px 0 12px;font-size:14.5px;color:var(--ink2)}
-:is(.dm-seat,.dm-info) .mp-story{grid-column:auto;grid-row:auto;padding:0}
-:is(.dm-seat,.dm-info) .mp-story .st-head h2{font:400 clamp(26px,7.4vw,38px)/1.08 var(--serif);letter-spacing:-.012em}
-.dm-notes{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}
-.mp .dm-notes{margin-top:18px!important;padding-top:12px!important;border-top:1px solid var(--rule)!important}
-.mp .dm-notes.none{display:none}
-.mp .dm-notes .lg-note,.mp .dm-notes .lg-undrawn{display:block;margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--mute)}
-.dm-full{display:inline-block;margin-top:12px;color:var(--ink);font-weight:600;font-size:13.5px}
-@media(min-width:900px){.dm-ctl{grid-template-columns:repeat(2,minmax(0,16em)) 5.4em minmax(0,22em)}.mp .dm-ctl .mp-search{grid-column:4;justify-self:end;width:100%}#dm-draw .lg-draw{max-width:560px;margin:0 auto}.dm-map h2{min-height:1.06em}}
-@media(max-height:700px){.dm-ctl label>span:first-child{display:none}.dm-ctl{margin-top:8px;row-gap:6px}.mp .dm-ctl .mp-search label{height:36px}.mp .dm-ctl .mp-search input{height:34px}.dm-ctl .pick select{height:34px;background-position:calc(100% - 17px) 15px,calc(100% - 12px) 15px}.dm-ctl .pick .fd-trigger{min-height:34px}#dm-places{display:none}.dm-view .mp-stage,.dm-view.mp-view .mp-stage{min-height:150px}.dm-more{height:28px;margin-top:2px}.dm-filters{margin-top:6px;gap:4px}html.mp-dawn .mp .dm-filters .lg-jump button{height:28px}}
+.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top)}
+@supports (height:100svh){.dm{--dm-peek:clamp(176px,calc(100svh - 492px),300px)}}
 
-/* big screens: one screen holds both. The map is a square as tall as the screen allows, on the right;
-   on the left the heading, menus and chips, then the figures of the seat chosen (moved up from the
-   page below by the script, which asks the same question), in a column that scrolls by itself. The
-   square leaves that column 400px at least; the page's width follows, so the top bar still lines up */
-.dm-side{display:contents}
-.dm-info{display:none}
-@media (min-width:1100px) and (min-height:600px){
-.mp .dm-ctl .mp-search{grid-column:1/-1;justify-self:stretch}
-:root{--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 92px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(640px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
-.nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
-.wrap{max-width:var(--em-w)}
-.wrap.dm-map{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);grid-template-rows:var(--em-sq) 48px;column-gap:40px;align-content:start}
-.dm-side{display:block;grid-column:1;grid-row:1/3;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--rule2) transparent}
-.dm-view.mp-view{grid-column:2;grid-row:1;height:var(--em-sq);margin:0}
-.dm-foot{grid-column:2;grid-row:2;min-width:0}
-.dm-map h2{min-height:2.12em;align-items:flex-start;text-wrap:balance}
-.dm-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.4em}
-.mp .dm-ctl .mp-search{grid-column:1/-1}
-/* the chips wrap, beside their label: a mouse can't swipe a row along */
-.dm-filters{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:12px}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row{position:relative;flex-wrap:wrap!important;overflow:visible;row-gap:6px;padding-left:88px!important}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row button{padding:0 9px}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{position:absolute;left:0;top:1px;height:30px;width:86px;margin:0!important}
-html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
-.dm-info{display:block;margin-top:20px;padding-bottom:8px}
-.dm-seat,.dm-more{display:none}
+main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto;min-height:100vh;min-height:100lvh;overflow:visible;padding:var(--dm-top) 0 0;scroll-snap-align:start;scroll-snap-stop:always}
+:is(.dm,.mp-story) button{font-family:var(--sans)}
+.dm :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+
+.dm-bar{position:sticky;top:var(--dm-top);z-index:2;display:flex;align-items:center;gap:8px;height:var(--dm-barh);margin-bottom:calc(-1*var(--dm-barh));padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.dm-bar:has(.fd-pop:not([hidden]),.dm-as.open,.dm-finder.open){z-index:5}
+.dm-bar .seg,.dm-yr,.dm-ib.f,.dm-as .t{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
+.dm-yr{display:flex;align-items:center;flex:0 1 auto;min-width:0;border-radius:999px}
+.dm-ib{flex:none;display:grid;place-items:center;width:36px;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.dm-ib:disabled{opacity:.28;cursor:default}
+.dm-ib svg{width:18px;height:18px}
+.dm-ib.f{width:38px;margin-left:auto;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.dm-yr .pick{min-width:0}
+.dm-yr .pick .fd-trigger{min-height:38px;padding:0 4px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15px;gap:2px;min-width:0}
+.dm-yr .pick .fd-pop{left:-36px;max-height:min(66vh,520px);max-height:min(100svh - var(--dm-top) - var(--dm-barh) - 24px,600px)}
+.dm-bar .seg button{height:32px;padding:0 13px;font-size:14px}
+.dm-bar .seg button[aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media(max-width:599px){.dm-bar.tight{gap:6px}.dm-bar.tight .dm-yr .dm-ib{width:27px}.dm-bar.tight .seg button{padding:0 8px;font-size:13.5px}}
+@media(max-width:374px){.dm-yr .dm-ib{display:none}.dm-yr .pick .fd-trigger{padding:0 8px 0 14px}}
+@media(max-width:340px){.dm-bar.tight .dm-yr .pick .fd-trigger{padding:0 6px 0 10px;font-size:14px}.dm-bar.tight .seg button{padding:0 7px;font-size:13px}}
+
+
+.dm-finder{display:none;position:absolute;left:10px;right:10px;top:calc(100% + 2px);padding:12px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 18px 44px -12px rgb(20 10 40/.35)}
+.dm-finder.open{display:block;z-index:1}
+.mp .dm-ctl .mp-search{order:0;width:100%;margin:0;align-self:auto;position:relative;z-index:5}
+.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
+.mp .dm-ctl .mp-search label:focus-within{border-color:var(--ink2);box-shadow:none}
+
+.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:38px;font:400 16px/1 var(--sans);color:var(--ink)}
+.mp .dm-ctl .sugg{top:48px;max-height:min(420px,46vh);border-radius:16px;border-color:var(--rule)}
+.dm-places{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dm-places button{height:36px;padding:0 13px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+
+
+.dm-as:empty{display:none}
+.dm-as{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(100% + 2px)}
+.dm-as .t{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 9px 0 11px;border:0;border-radius:999px;color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer}
+.dm-as .t svg{width:17px;height:17px;flex:none}
+.dm-as .t .chev{width:16px;height:16px;margin-left:-3px;transition:transform .16s}
+.dm-as.open .t .chev{transform:rotate(180deg)}
+.dm-as .p{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(300px,calc(100vw - 20px));max-height:calc(100vh - var(--dm-top) - 110px);max-height:calc(100svh - var(--dm-top) - 110px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 18px 44px -12px rgb(20 10 40/.35)}
+.dm-as.open .p{display:block}
+.dm-as .p button{display:grid;grid-template-columns:minmax(0,1fr);width:100%;padding:8px 12px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.dm-as .p button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-as .p b{font-size:14.5px;font-weight:600;line-height:1.3}
+.dm-as .p small{font-size:12.5px;line-height:1.35;color:var(--mute)}
+.dm-as .p [role=menuitemradio][aria-checked=true]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.dm-as .tog{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--rule)}
+.dm-as .p .tog button,.dm-as .p .fsb{grid-template-columns:1fr auto;align-items:center;min-height:38px;padding:0 12px;font-size:14.5px;font-weight:500}
+.dm-as .tog button::after{content:"";width:32px;height:19px;border-radius:99px;background:radial-gradient(circle 7px at 9.5px 50%,var(--bg) 98%,transparent) no-repeat,var(--rule2);transition:background-position .16s,background-color .16s}
+.dm-as .tog button[aria-checked=true]::after{background-position:13px 0,0 0;background-color:var(--ink)}
+.dm-as .p .fsb{margin-top:6px;border-top:1px solid var(--rule);border-radius:0 0 12px 12px;padding-top:4px}
+
+
+main .dm .dm-view.mp-view{position:sticky;top:calc(var(--dm-top) - var(--dm-lift,0px));z-index:1;grid-column:auto;grid-row:auto;display:block;height:calc(100vh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));height:calc(100svh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));min-height:0;max-height:none;margin:0;container-type:normal}
+main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
+.dm{--dm-sea:#ecebf6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dm{--dm-sea:#0d1230}}
+:root[data-theme=dark] .dm{--dm-sea:#0d1230}
+.dm-view.v-chamber .mp-stage,.dm-view.v-list .mp-stage{background:var(--bg)!important}
+.dm-view.v-chamber .dm-key{background:none}
+.dm-key .k-side{display:none}
+.dm-key .k-mid{display:contents}
+
+@media (max-width:599px),(max-width:899px) and (min-height:561px){
+.dm-view.v-chamber .dm-foot{left:0;right:0;max-width:none}
+.dm-view.v-chamber .dm-key{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;box-sizing:border-box;width:calc(100% - 28px);max-width:max(402px,var(--dm-room,0px));min-height:56px;margin:0 auto;padding:0}
+.dm-view.v-chamber .dm-key .k-side{display:block;line-height:1.2;white-space:nowrap}
+.dm-key .k-side:last-child{text-align:right}
+.dm-key .k-side :is(b,strong,span){display:block}
+.dm-key .k-side b{font-size:13px;font-weight:600;color:var(--ink)}
+.dm-key .k-side strong{font-size:26px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.dm-key .k-side :is(small,span){font-size:12px;font-weight:400;color:var(--mute)}
+.dm-view.v-chamber .dm-key .k-mid{display:block;text-align:center}
+.dm-view.v-chamber .dm-key .k-sw{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+.dm-view.v-chamber .dm-key .k-sw .lead{display:none}
+
+.dm-view.v-chamber .dm-key .k-t{margin-bottom:4px;font-size:12px;line-height:14px}
+.dm-view.v-chamber .dm-key :is(.k-g,.k-e){width:min(200px,100%);margin-inline:auto}
+.dm-view.v-chamber .dm-key .k-g{height:8px}
+.dm-view.v-chamber .dm-key .k-e{margin-top:2px;font-size:11px;line-height:13px}
+.dm-view.v-chamber .dm-key .k-h{justify-content:center;margin-top:1px;font-size:11px;line-height:13px}
+}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-barh) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.dm .mp-view:not(.fs) .mp-zoom button{border:0!important;width:38px;height:38px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
+.dm .mp-view:not(.fs) .mp-zoom #zfs{display:none}
+
+.dm .mp-view[data-sen="1"]:not(.fs) :is(#zin,#zout){display:none}
+
+@media(pointer:coarse){.dm .mp-view:not(.fs) :is(#zin,#zout){display:none}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-barh) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) :is(.mp-near,.mp-filter){margin-left:46px}}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
+.dm .mp-view:not(.fs) .mp-credit{bottom:calc(var(--dm-lap) + 3px)}
+
+.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off{display:none!important}
+
+
+.dm-foot{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left));bottom:calc(var(--dm-lap) + 8px);max-width:min(66%,250px);pointer-events:none}
+
+@media not all and (min-width:900px){.dm .mp-view:not(.fs):has(#credit:not([hidden])) .dm-foot{bottom:calc(var(--dm-lap) + 21px)}}
+@media(min-width:600px) and (max-height:560px){.dm .mp-view:not(.fs):has(#credit:not([hidden])) .dm-foot{bottom:20px}}
+.dm-key{padding:7px 10px 8px;border-radius:12px;background:color-mix(in srgb,var(--dm-sea) 80%,transparent);color:var(--ink2);font-size:12px;line-height:1.3}
+.dm-key:empty{display:none}
+.dm-key .k-t{margin-bottom:5px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.dm-key .k-g{position:relative;width:min(200px,50vw);height:9px}
+.dm-key .k-g i{display:block;height:100%;border-radius:99px}
+.dm-key .k-e{display:flex;justify-content:space-between;gap:10px;margin-top:4px;font-size:11.5px;font-variant-numeric:tabular-nums;width:min(200px,50vw)}
+.dm-key .k-sw{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:2px 12px}
+.dm-key .k-sw span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+.dm-key .k-sw.one{grid-template-columns:auto}
+.dm-key.one{max-width:114px}
+.dm-key.one .k-sw{grid-template-columns:auto}
+.dm-key.one :is(.k-g,.k-e){width:94px}
+.dm-key.one .k-sh{flex-wrap:wrap;gap:2px 10px}
+.dm-key.one .k-e span:nth-child(2):nth-last-child(2){display:none}
+.dm-key .cs{font-weight:inherit}
+.dm-key .cs em{font-style:normal}
+.dm-key .k-sw i{width:9px;height:9px;border-radius:50%;flex:none}
+.dm-key .k-sw .n{margin-left:-2px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dm-key p{margin:5px 0 0}
+.dm-key .k-sh{display:flex;gap:12px;margin-top:6px}
+.dm-key .k-sh span{display:flex;align-items:center;gap:5px}
+.dm-key .k-sh svg{width:12px;height:12px;fill:none;stroke:var(--ink2);stroke-width:1.4}
+.dm-key .lg-bal{margin-top:6px}
+.dm-key .k-h{display:flex;align-items:flex-start;gap:6px}
+.dm-key .k-h i{width:16px;height:9px;margin-top:.24em;flex:none;border-radius:2px;background:repeating-linear-gradient(135deg,var(--rule2) 0 1.5px,transparent 1.5px 4px),var(--bg)}
+.dm .mp-view:not(.fs) .mp-stamp{display:none}
+
+
+.dm-yr{position:relative}
+.dm.soon .dm-yr::after{content:"";position:absolute;left:18px;right:18px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent) 0 0/45% 100% no-repeat,color-mix(in srgb,var(--ink) 16%,transparent);animation:dm-run 1.1s cubic-bezier(.45,0,.55,1) infinite,dm-in .2s .15s both}
+.dm.soon :is(.mp-story,.dm-notes){opacity:.45;transition:opacity .25s .25s}
+@keyframes dm-run{from{background-position:-82% 0,0 0}to{background-position:182% 0,0 0}}
+@keyframes dm-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dm.soon .dm-yr::after{animation-duration:3s,.2s}}
+
+.dm.cold :is(#dm-house,.dm-as,.dm-tabs>*,.dm-trail,.mp-story),.dm.cold .dm-yr .fd-text{visibility:hidden}
+
+.dm .mp-loading.err{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 40px);padding:10px 16px;border-radius:12px;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.4;text-align:center;text-wrap:balance;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 4px 18px rgb(20 10 40/.16)}
+
+
+.dm-card{position:relative;z-index:3;margin-top:calc(-1*var(--dm-lap));min-height:calc(var(--dm-peek) + var(--tbs));padding:0 max(18px,env(safe-area-inset-right)) calc(max(28px + var(--tbs),76px) + env(safe-area-inset-bottom)) var(--g);border-radius:var(--dm-lap) var(--dm-lap) 0 0;background:var(--bg);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 -10px 30px rgb(20 10 40/.10)}
+.dm-grab{display:block;width:38px;height:4px;margin:0 auto;position:relative;top:7px;border-radius:9px;background:var(--rule2)}
+
+.dm-tabbar{position:sticky;top:var(--dm-tab);z-index:4;margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));border-radius:inherit;background:var(--bg);box-shadow:inset 0 -1px 0 var(--rule)}
+
+.dm-card.up .dm-tabbar{border-radius:0;box-shadow:0 -1px 0 var(--bg),inset 0 -1px 0 var(--rule)}
+.dm-tabs{display:flex;gap:20px;padding:6px max(18px,env(safe-area-inset-right)) 0 var(--g);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+
+.dm-card.lifted{z-index:6}
+.dm-tabs::-webkit-scrollbar{display:none}
+.dm-tabs button:focus-visible{outline-offset:-3px}
+.dm-tabs button{position:relative;flex:none;height:46px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.dm-tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.dm-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:3px 3px 0 0;background:var(--ink)}
+.dm-tabs.dm-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.dm-tabs.dm-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.dm-tabs.dm-fl.dm-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+
+
+.dm-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:11px}
+.dm-trail{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}
+.dm-trail .pick{min-width:0;flex:0 1 auto}
+.dm-trail .pick .fd-trigger,.dm-opts .st-sclab{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;min-height:36px;max-width:100%;padding:0 8px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer}
+.dm-trail .pick.on .fd-trigger{border-color:var(--ink);font-weight:600}
+.dm-trail .fd-pop{max-width:min(280px,calc(100vw - 2*var(--g)));z-index:30}
+
+:is(.dm-yr,.dm-trail) .fd-opt{padding:8px 12px;font-size:14.5px}
+.dm .dm-opts .lg-mgroup{padding:8px 12px 3px;font-weight:600}
+.dm-trail .up .fd-pop{top:auto;bottom:calc(100% + 6px)}
+.dm-trail .sep{flex:none;color:var(--mute);font-style:normal}
+.dm-trail.one .sep,.dm-trail.one #dm-stw{display:none}
+.dm-frame{font-weight:600;font-size:14.5px}
+.dm-bits{display:contents}
+.dm-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;max-width:100%;padding:0 11px 0 13px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;cursor:pointer}
+.dm-chip b{font-weight:400;font-size:17px;line-height:1}
+.dm-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%}
+.dm-opts:empty{display:none}
+.dm-opts .seg button{height:30px}
+.dm-opts em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.dm .dm-opts .lg-bmenu{position:relative;display:inline-flex;max-width:100%}
+.dm .dm-opts .st-sclab svg{flex:none;width:9.5px;height:7px;margin:1px 4px 0 5px;color:var(--ink)}
+.dm .dm-opts .st-scm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;min-width:min(100%,220px);max-width:min(300px,calc(100vw - 2*var(--g)));overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);box-shadow:0 18px 44px -12px rgb(20 10 40/.35)}
+.dm .dm-opts .lg-bmenu.up .st-scm{top:auto;bottom:calc(100% + 6px)}
+.dm .dm-opts .st-scm button{display:block;width:100%;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 14.5px/1.3 var(--sans);text-align:left;white-space:normal;cursor:pointer}
+.dm .dm-opts .st-scm button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm .dm-opts .st-scm button[aria-checked=true]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+
+
+.dm .mp-story{grid-column:auto;grid-row:auto;padding:0;margin-top:14px;font-size:14.5px;color:var(--ink)}
+.dm-hed h2{font:400 clamp(25px,7.1vw,36px)/1.09 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.dm-hed .dek{margin-top:8px;font-size:15.5px;line-height:1.45}
+.dm-by{display:flex;align-items:center;gap:8px;margin:9px 0 0;font-size:15.5px;font-weight:600;line-height:1.35}
+.dm-by i{width:11px;height:11px;flex:none;border-radius:50%}
+.dm-by+.dek{margin-top:4px}
+.dm-sec{margin-top:26px}
+.dm-sec.first{margin-top:18px}
+.dm-sec h3{margin:0 0 9px;font:600 15.5px/1.25 var(--sans);color:var(--ink)}
+.dm-sec h3 small{margin-left:5px;font-weight:400;font-size:13px;color:var(--mute)}
+.dm-sec h4{margin:0 0 4px;font:500 13px/1.3 var(--sans);color:var(--mute)}
+.dm-rg h4{margin:14px 0 0}
+.dm-say{margin:0 0 9px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.dm-note{margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.dm-where2{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.dm-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.dm-btn{min-height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.dm-btn:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+
+.dm-comp{position:relative}
+.dm-comp>div{display:flex;gap:1.5px;height:30px;border-radius:9px;overflow:hidden;background:var(--bg)}
+.dm-comp i{display:grid;place-items:center;min-width:2px;color:#fff;font-style:normal;overflow:hidden}
+.dm-comp i b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+
+.dm-comp i:is(.l,.r) b{width:var(--w);text-align:center}
+.dm-comp i.l b{justify-self:start}
+.dm-comp i.r b{justify-self:end}
+.dm-comp i.vac{background:repeating-linear-gradient(135deg,var(--rule2) 0 2px,transparent 2px 5px)}
+.dm-comp.sm>div{height:20px;border-radius:6px}
+.dm-comp.sm i b{font-size:12px}
+.dm-comp>u{display:block;position:relative;height:19px;text-decoration:none}
+.dm-comp>u::before{content:"";position:absolute;left:50%;top:-34px;height:38px;border-left:2px solid var(--ink);margin-left:-1px;box-shadow:0 0 0 1px var(--bg)}
+.dm-comp>u span{position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:12px;line-height:1.2;color:var(--mute);white-space:nowrap}
+.dm-ps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(max-content,1fr));gap:9px 12px}
+.dm-ps li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+.dm-ps span{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.dm-ps i,.dm-in i,.dm-row .nm>i,.dm-type .nm i{flex:none;width:9px;height:9px;border-radius:50%}
+.dm-row .nm>i,.dm-type .nm i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.dm-ps b{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.dm-ps small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:374px){.dm-ps span{font-size:12px;gap:5px}.dm-ps{column-gap:8px}}
+@media(max-width:339px){.dm-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dm-sec:has(>.dm-ps){container-type:inline-size}
+@media(max-width:599px),(min-width:900px){
+.dm-ps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:376px){.dm-ps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@container (min-width:480px){.dm-ps:has(>li:nth-child(5):last-child){grid-template-columns:repeat(5,auto);justify-content:space-between}}
+}
+@container (min-width:430px){.dm-ps:has(>li:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(max-content,1fr))}}
+@container (min-width:730px){.dm-ps:has(>li:nth-child(7):last-child){grid-template-columns:repeat(7,auto);justify-content:space-between}}
+.dm-in{display:flex;flex-wrap:wrap;gap:3px 14px;margin:9px 0 0;font-size:13.5px;color:var(--ink2)}
+.dm-in span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dm-in b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.dm-rows{border-top:1px solid var(--rule)}
+.dm-row{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,8.2em) minmax(40px,1fr) 4em;align-items:center;gap:0 12px;width:100%;min-height:44px;padding:5px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font-size:14.5px;text-align:left}
+button.dm-row{cursor:pointer}
+button.dm-row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dm-row:has(>.d){grid-template-columns:minmax(0,8.2em) minmax(40px,1fr) 3.8em 3.2em}
+.dm-row .nm{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.25}
+.dm-row .nm>span{min-width:0}
+.dm-row .nm b{font-weight:600}
+.dm-row em{font-style:normal;color:var(--mute);font-weight:400}
+.dm-row small{display:block;font-size:12.5px;line-height:1.3;color:var(--mute);font-weight:400}
+.dm-row .v{text-align:right;font-variant-numeric:tabular-nums}
+.dm-row .d{text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dm-row[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.dm-rows.short .dm-row{grid-template-columns:2.6em minmax(40px,1fr) 4em;min-height:40px}
+.dm-rows.short .dm-row:has(>.d){grid-template-columns:2.6em minmax(40px,1fr) 3.8em 3.2em}
+.dm-rows.bare .dm-row{grid-template-columns:minmax(0,1fr) auto}
+.dm-rows.bare .dm-row .nm>i{align-self:flex-start;margin-top:5px}
+.dm-rows.ranks .dm-row{grid-template-columns:minmax(0,1fr) auto 4.4em}
+.dm-rows.ranks .dm-row .v{font-weight:600}
+.dm-rows.say .dm-row{align-items:start;padding:9px 0}
+.dm-rows.two{border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:16px}
+.dm-rows.two .dm-row .v:empty{display:none}
+.dm-rows.close .dm-row{grid-template-columns:minmax(0,11.4em) minmax(28px,1fr) 76px;min-height:50px}
+.mp-story .dm-rows.close .tr>i{width:calc(100%*var(--m)/var(--top));transition:width .35s ease}
+.dm-rows.cands .dm-row{grid-template-columns:minmax(0,10.6em) minmax(40px,1fr) 3em 3.2em;min-height:48px}
+.dm-rows.cands .dm-row:not(:has(>.d)){grid-template-columns:minmax(0,10.6em) minmax(40px,1fr) 3em}
+.dm-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 24px}
+
+.tr{position:relative;display:block;height:9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mp-story .tr>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;min-width:2px}
+.mp-story .tr.two{display:flex;background:none;gap:1.5px;border-radius:5px;overflow:hidden}
+.mp-story .tr.two>i{position:static;border-radius:0}
+.mp-story :is(.tr.two,.tr.mid)>u{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--bg)}
+.mp-story .tr.mid>u{top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.mp-story .tr.mid>i{left:auto;border-radius:0}
+.mp-story .tr.dot{height:2px}
+.mp-story .tr.dot>i{top:-5px;bottom:auto;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg)}
+.mp-story .tr s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+
+.dm-count p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.dm-count>div{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px}
+.dm-count>div>span{display:grid;align-content:end}
+.dm-count .r{text-align:right}
+.dm-count em{font-style:normal;font-weight:600;font-size:14.5px}
+.dm-count small{font-size:13px;color:var(--mute)}
+.dm-count b{font-size:31px;font-weight:600;line-height:1.15;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.dm-count .tr{height:14px;border-radius:7px}
+.dm-count p.f{margin:9px 0 0;font-size:14.5px;color:var(--ink2)}
+
+.dm-vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.dm-vt th,.dm-vt td{padding:0 0 0 10px;height:42px;border-bottom:1px solid var(--rule);text-align:center;font-weight:400;font-variant-numeric:tabular-nums}
+.dm-vt thead th{height:28px;font-size:12.5px;color:var(--mute);vertical-align:bottom;padding-bottom:5px}
+.dm-vt .p{padding-left:0;text-align:left;white-space:nowrap}
+.dm-vt td.t{width:34%}
+.dm-vt td.c,.dm-vt td.s,.dm-vt td.h{width:4em}
+.dm-vt td.c{color:var(--mute)}
+.dm-vt td:nth-child(3){font-weight:600}
+.dm-vt .p button,.dm-vt .p span{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0 0 0 -8px;padding:0 10px 0 8px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer}
+.dm-vt .p span{cursor:default}
+.dm-vt .p i{width:9px;height:9px;border-radius:50%;flex:none}
+.dm-vt .p button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 9%,transparent);font-weight:600}
+
+.dm-ct{width:100%;border-collapse:collapse;border-top:1px solid var(--rule);font-size:14.5px;font-variant-numeric:tabular-nums}
+.dm-ct :is(th,td){padding:7px 0 7px 10px;border-bottom:1px solid var(--rule);text-align:center;font-weight:400;line-height:1.3}
+.dm-ct tbody th{padding-left:0;text-align:left}
+.dm-ct small{display:block;font-size:12.5px;color:var(--mute)}
+.dm-ct thead th{padding:6px 0 5px 10px;font-size:12.5px;color:var(--mute);vertical-align:bottom}
+.dm-ct td{width:4.6em}
+.dm-ct td:nth-of-type(2){font-weight:600}
+
+@media(max-width:359px){.dm-ct td{width:3.9em}}
+@media(max-width:339px){.dm-vt :is(td.t,thead th[aria-hidden]){display:none}}
+
+.dm-sts{border-top:1px solid var(--rule)}
+.dm-sth,.dm-st{display:grid;grid-template-columns:38px minmax(0,1fr) 82px;align-items:center;column-gap:12px;width:100%}
+.dm-sts.solo :is(.dm-sth,.dm-st){grid-template-columns:38px minmax(0,1fr)}
+.dm-sth{padding:6px 0 0;font-size:12.5px;color:var(--mute)}
+.dm-st{min-height:46px;padding:5px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font-size:14.5px;text-align:left;cursor:pointer}
+.dm-st:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dm-dots{display:grid;grid-template-columns:repeat(6,10px);gap:4px;justify-content:start}
+.dm-dots.two{grid-template-columns:repeat(2,10px)}
+.dm-dots i{width:10px;height:10px;border-radius:50%}
+:is(.dm-dots,.dm-ps,.dm-in,.dm-mx) i.vac{background:none;box-shadow:inset 0 0 0 1.4px var(--mute)}
+.dm-dots.flat{display:flex}
+.dm-dots.flat i{width:13px;height:13px}
+
+.dm-rows.mem .dm-row{position:relative;grid-template-columns:minmax(0,1fr);min-height:50px}
+.dm-rows.mem .dm-row .v{position:absolute;right:0;top:0;height:100%;display:flex;align-items:center}
+.dm-rows.mem .dm-row:has(small){min-height:56px}
+.dm-rows.mem .dm-row:has(small) .v{top:9px;height:auto}
+.dm-rows.mem .dm-row small{margin-top:3px}
+.dm-sr{display:flex;align-items:center;gap:18px}
+.dm-sr .dm-in{margin:0}
+.dm-sr .dm-dots{flex:none;grid-template-columns:repeat(6,13px);gap:5px}
+.dm-sr .dm-dots.two{grid-template-columns:repeat(2,13px)}
+.dm-sr .dm-dots i{width:13px;height:13px}
+.dm-mx{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dm-mx :is(th,td){height:42px;padding:0 2px;border-bottom:1px solid var(--rule);text-align:center;font-weight:500}
+.dm-mx thead th{height:auto;padding-bottom:6px;vertical-align:bottom;font-size:12px;font-weight:400;line-height:1.25;color:var(--mute)}
+.dm-mx thead i{display:block;width:9px;height:9px;margin:0 auto 4px;border-radius:50%}
+.dm-mx tbody th{width:3em;padding:0;text-align:left}
+.dm-mx button{min-height:40px;margin-left:-8px;padding:0 10px 0 8px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer}
+.dm-mx button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-mx .z{color:var(--rule2);font-weight:400}
+.dm-lab{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.dm-lab>span{display:block;margin-bottom:4px}
+.dm-lab>span b{font-weight:600;color:var(--ink)}
+.dm-types{border-top:1px solid var(--rule)}
+.dm-type{display:block;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.dm-type[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dm-type .nm{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14.5px;font-weight:600}
+.dm-type em{font-style:normal;font-weight:400;color:var(--mute)}
+.dm-type small{display:block;margin-top:5px;font-size:12.5px;color:var(--mute)}
+
+.dm-hist{display:block;width:100%;max-width:460px;height:auto;overflow:visible}
+.dm-hist text{font:400 11px var(--sans);fill:var(--mute)}
+.dm-hist text.on{fill:var(--ink);font-weight:600}
+
+.dm-tiles{display:flex;gap:10px;margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding:0 max(18px,env(safe-area-inset-right)) 2px var(--g);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.dm-tiles::-webkit-scrollbar{display:none}
+.dm-tiles button{flex:none;width:112px;padding:0;border:0;background:none;color:var(--ink);font-size:13.5px;font-weight:500;text-align:left;cursor:pointer}
+.dm-tiles canvas,.dm-city.one canvas{display:block;width:100%;height:112px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);margin-bottom:6px}
+.dm-city.one button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.dm-city.one canvas{height:clamp(170px,46vw,240px);margin:0}
+
+.dm-flows .flow{margin-top:0;padding:10px 0;border-top:1px solid var(--rule)}
+.dm-flows .flow .fh{font-size:14.5px}
+.dm-flows .flow .fh span{font-size:13px;color:var(--mute)}
+.dm-flows .flow .fb{height:11px;border-radius:6px;gap:1.5px}
+.dm-flows .flow .fl{font-size:13px;color:var(--ink2)}
+.mp-dawn .mp-story .dist{margin-top:0}
+.mp-dawn .mp-story .dm-note+.dist{margin-top:14px}
+.mp-dawn .mp-story .st-note{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.mp-dawn .mp-story .st-foot{margin-top:28px;padding:12px 0 0;border:0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+.mp-story .facts{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--rule)}
+.mp-story .facts :is(dt,dd){margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.4}
+.mp-story .facts dt{color:var(--mute)}
+.dm-notes{margin-top:10px}
+.dm-notes:empty{display:none}
+.mp .dm-notes .lg-note{display:block;margin:0 0 6px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.dm-full{display:inline-block;margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
+
+
+html.mp-dawn #fs .mp-legend{--lg-col:98px}
+#fs .dm-tiles{margin-inline:-16px;padding-inline:16px}
+html.mp-dawn .fs-toast{left:calc(var(--fs-l) + 10px);top:19px;bottom:auto;transform:none}
+html.mp-dawn .fs.bare .fs-toast{left:calc(var(--fs-g) + var(--fs-bar) + 20px)}
+
+
+.dm-up{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px 0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;box-shadow:0 10px 28px -8px rgb(20 10 40/.5);cursor:pointer}
+.dm-up svg{width:16px;height:16px}
+
+
+:is(.ch-on .dm,.dm:has(>.dm-view:is(.v-list,.v-chamber))) .dm-bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -5px;background:linear-gradient(var(--bg) calc(100% - 12px),transparent)}
+main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(100vh - var(--dm-top) - 38px);height:calc(100svh - var(--dm-top) - 38px)}
+
+main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115vw + 188px);height:min(100svh - var(--dm-top) - 38px,115vw + 188px)}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-barh) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
+.dm .mp-view:not(.fs) .ls-bar{margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding-inline:var(--g) max(18px,env(safe-area-inset-right))}
+.dm .mp-view:not(.fs) .ls-head{padding-inline:0}
+.dm .mp-view:not(.fs) .ls-row{left:0;right:0}
+.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-barh) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
+
+.dm .mp-view:not(.fs) .ch-hed{text-wrap:wrap}
+.dm .mp-view:not(.fs) .ch-hed::before{content:"";float:right;width:104px;height:30px}
+
+.mp-chart{overflow:hidden auto}
+.ch-tag{pointer-events:none}
+.ch-tag rect{fill:var(--ink)}
+.ch-tag text{fill:var(--bg);font-size:12.5px;font-weight:600}
+.ch-plot{min-height:var(--ch-least,0px)}
+.ch-fold,.ch-fold[open]{position:relative;max-height:none;overflow:visible}
+.ch-fold .ch-more{position:absolute;z-index:3;left:-6px;right:-6px;bottom:calc(100% + 6px);max-height:min(46vh,340px);overflow:auto;padding:12px 14px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 14px 36px -12px rgb(20 10 40/.4);font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.ch-fold .ch-dek{margin:0 0 7px;font-size:inherit;color:var(--ink)}
+
+.dm .mp-view:not(.fs) .ls-grid{overscroll-behavior:auto}
+
+
+@media (max-width:599px) and (max-height:600px),(max-width:340px){
+.dm-key{padding:6px 8px;font-size:11px}
+.dm-key .k-t{margin-bottom:4px;font-size:11.5px}
+.dm-key .k-e{font-size:10.5px}
+.dm-key :is(.k-g,.k-e){width:min(170px,46vw)}
+.dm-key .k-sw{gap:1px 9px}
+.dm-key .k-sw span{gap:5px}
+.dm-key .k-sw i{width:8px;height:8px}
+.dm-key .cs em{font-size:0}
+.dm-key .cs em::after{content:".";font-size:11px}
+.dm-key p{margin-top:3px}
+.dm-view.v-chamber .dm-key .k-sw{gap:1px 9px}
 }
 
-/* the closest seats */
-.em-close{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;flex:0 1 auto;min-height:0}
-.em-close li{flex:0 1 56px;min-height:38px;border-bottom:1px solid var(--rule)}
-.em-close button{all:unset;box-sizing:border-box;width:100%;height:100%;display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) auto;align-items:center;column-gap:12px;cursor:pointer}
-.em-close button:focus-visible{outline:2px solid var(--ink)}
-.em-close .nm{min-width:0;line-height:1.2}
-.em-close .nm b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.em-close .nm small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.em-close .tr{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.em-close .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c);min-width:3px}
-.em-close .v{text-align:right;line-height:1.2}
-.em-close .v b{display:block;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.em-close .v small{font-size:11.5px;color:var(--mute);white-space:nowrap}
-@media(min-width:900px){.em-close button{grid-template-columns:minmax(0,20em) minmax(0,1fr) 9em;column-gap:28px}.em-close .nm b{font-size:16px}}
-@media(max-height:700px){.em-close li{min-height:32px}.em-close .nm small,.em-close .v small{display:none}}
+@media (max-width:380px){
+.dm-view.v-chamber .dm-key{column-gap:8px}
+.dm-view.v-chamber .dm-key .k-e{gap:4px}
+.dm-view.v-chamber .dm-key .cs em{font-size:0}
+.dm-view.v-chamber .dm-key .cs em::after{content:".";font-size:11px}
+}
+@media (max-width:340px){
+.dm-view.v-chamber .dm-key{min-height:60px}
+.dm-view.v-chamber .dm-key .k-side :is(small,span){font-size:11px}
+}
+@media (max-width:340px){.dm-trail{gap:4px}.dm-trail .pick .fd-trigger{gap:2px;padding:0 6px 0 10px;font-size:13px}}
+
+@media(min-width:600px){.dm-ps{grid-template-columns:repeat(6,auto);justify-content:space-between}}
+
+
+@media (min-width:900px),(min-width:600px) and (max-height:560px){
+:root{--em-foot:56px;--em-bar:56px;--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(600px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
+.nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
+.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
+main>section.sec.mp.dm:last-child{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);column-gap:40px;align-items:start;align-content:start;padding:var(--dm-top) max(var(--col),env(safe-area-inset-right)) 0 var(--col)}
+.dm-bar{grid-column:1/-1;grid-row:1;z-index:5;gap:12px;margin:0;padding:0;background:var(--bg)}
+.dm-bar .seg,.dm-yr,.dm-as .t{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
+.dm-bar .seg button{height:32px}
+.dm-ib.f{display:none}
+.dm-finder,.dm-finder.open{display:block;position:static;z-index:auto;flex:1 1 auto;min-width:0;max-width:22rem;margin-left:auto;padding:0;border-radius:0;box-shadow:none}
+.dm-finder .dm-places{display:none}
+
+.mp .dm-ctl .mp-search label{height:36px;padding-left:12px}
+.mp .dm-ctl .mp-search input{height:34px;font-size:15px}
+.mp .dm-ctl .sugg{top:42px}
+.dm-as{position:relative;right:auto;top:auto;flex:none}
+.dm-as .t{height:38px;padding:0 11px 0 13px}
+main .dm .dm-view.mp-view{grid-column:2;grid-row:2;top:calc(var(--dm-top) + var(--dm-barh));height:calc(var(--em-sq) + var(--em-foot))}
+main .dm .dm-view .mp-stage{inset:0 0 var(--em-foot);border-radius:18px;border:1px solid var(--rule)}
+main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(var(--em-sq) + var(--em-foot))}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:12px;bottom:0;left:18px;right:18px;padding:0}
+main .dm .dm-view.v-list .mp-stage{inset:0}
+.dm .mp-view:not(.fs) .mp-chart{padding:16px 18px 10px}
+.dm .mp-view:not(.fs) .ch-hed{text-wrap:balance}
+.dm .mp-view:not(.fs) .ch-hed::before{display:none}
+.dm .mp-view:not(.fs) .ls-bar{margin:0;padding-inline:0}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:12px;right:12px;left:auto}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near,.mp-filter){margin-left:0}
+.dm .mp-view:not(.fs) .mp-zoom #zfs{display:grid}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near,.mp-filter){top:12px;left:12px}
+.dm .mp-view:not(.fs) .mp-credit{bottom:4px;right:6px}
+.dm-foot{left:0;right:0;bottom:0;max-width:none;height:var(--em-foot);display:flex;align-items:center}
+.dm-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0;background:none;font-size:13px}
+.dm-key .k-t{margin:0;font-size:13.5px}
+.dm-key :is(.k-g,.k-e){width:240px}
+.dm-key .k-g{height:10px}
+.dm-key .k-e{font-size:12.5px}
+.dm .mp-view:not(.fs,.v-chamber) .mp-stamp{display:block}
+.dm-key .k-sw{display:flex;flex-wrap:wrap;gap:4px 16px}
+.dm-key .k-sw .n{display:none}
+.dm-key p,.dm-key .k-sh{margin:0}
+.dm-card{grid-column:1;grid-row:2;margin:0;padding:0 0 40px;border-radius:0;background:none;box-shadow:none;z-index:auto;min-height:calc(var(--em-sq) + var(--em-foot))}
+.dm-grab,.dm-up{display:none}
+.dm-tabbar{margin:0;border-radius:0;box-shadow:0 -1px 0 var(--bg),inset 0 -1px 0 var(--rule)}
+.dm-tabs{padding:0;gap:18px}
+.dm-tabs.snug{gap:9px}
+.dm-tabs.snug button{font-size:14px}
+.dm-tabs button{height:42px}
+.dm-hed h2{font-size:clamp(28px,2.5vw,38px)}
+.dm-tiles{margin:0;padding:0 0 2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.dm-tiles button{width:auto}
+.dm-city.one canvas{height:200px}
+.dm-ps{grid-template-columns:repeat(3,minmax(max-content,1fr));justify-content:normal}
+}
+@media (min-width:900px) and (max-width:1099px){:root{--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 400px))}main>section.sec.mp.dm:last-child{column-gap:28px}.dm-key .k-sw{column-gap:11px}}
+
+@media (min-width:600px) and (max-height:560px){
+:root{--em-bar:46px;--em-foot:0px;--em-sq:48vw;--em-h:calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - 10px)}
+@supports (height:100svh){:root{--em-h:calc(100svh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - 10px)}}
+main>section.sec.mp.dm:last-child{column-gap:20px}
+main .dm .dm-view.mp-view,main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:var(--em-h)}
+.dm-card{min-height:var(--em-h)}
+.dm-foot{left:6px;right:auto;bottom:6px;height:auto}
+.dm-key .k-sw.one,.dm-view.v-chamber .dm-key .k-sw{display:grid}
+.dm-key .k-sw .lead{display:none}
+.dm-key{display:block;padding:5px 8px;border-radius:10px;background:color-mix(in srgb,var(--dm-sea) 80%,transparent);font-size:11.5px}
+.dm-key :is(.k-g,.k-e){width:130px}
+.dm-key .k-g{height:8px}
+.dm-key .k-t{margin-bottom:4px;font-size:12px}
+.dm-key .k-e{margin-top:3px;font-size:10.5px}
+.dm-key p,.dm-key .k-sh{margin-top:4px}
+.dm-foot{max-width:200px}
+.dm-key .k-sw{gap:1px 10px}
+.dm-key .k-sw i{width:8px;height:8px}
+}
+
+@media (pointer:coarse){.mp .dm-ctl .mp-search input{font-size:16px}}
 </style>
 <style>
 /* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
@@ -761,7 +1142,7 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
     <h1 class="sr">auspol tracker: both houses of Parliament, seat by seat</h1>
     <h2>Electoral map</h2>
     <p class="now-d">Seats in both houses of Parliament, election by election. <span id="em-date">May 2025</span>.</p>
-    <div class="now-mode em-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay every election since 1993"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
+    <div class="now-mode em-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button><button type="button" class="rp rp-l" id="replay" data-st="idle" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span id="rp-t">Replay since 1993</span></button></div>
     <div class="em-chambers">
       <section class="em-chamber" id="em-house" aria-labelledby="em-chapeau">
         <p class="em-chapeau" id="em-chapeau">Labor won 94 of 150 seats:</p>
@@ -781,72 +1162,57 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
   </div>
 </section>
 
-<section class="sec mp" id="map" data-sec="map" aria-labelledby="map-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes emp dm-map">
-    <!-- on a big screen, the left column; elsewhere its parts sit in the panel as if it weren't there -->
-    <div class="dm-side" id="dm-side">
-    <header class="hd"><h2 id="map-h">Labor won a majority: 94 seats to the Coalition’s 43</h2></header>
-    <div class="dm-ctl">
-      <label><span>Election</span><span class="pick"><select id="dm-year" aria-label="Election"></select></span></label>
-      <label><span>Basis</span><span class="pick"><select id="dm-basis" aria-label="Basis: what the map's colours show"></select></span></label>
-      <label class="dm-vw"><span>View</span><span class="pick"><select id="dm-view" aria-label="View: the map, or a list of the seats"><option value="map">Map</option><option value="list">List</option></select></span></label>
-      <!-- the full map's own search: seats, members, towns and polling places -->
-      <div class="mp-search">
+<section class="sec mp dm votes" id="map" data-sec="map" aria-labelledby="map-h">
+  <!-- one bar over the map and its figures: the election, the chamber, how the map is drawn, and the way to a place -->
+  <div class="dm-bar" id="dm-bar">
+    <div class="dm-yr"><button type="button" class="dm-ib" id="dm-prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button><span class="pick"><select id="dm-year" aria-label="Election"><option value="2025" data-short="2025">2025 election</option></select></span><button type="button" class="dm-ib" id="dm-next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></button></div>
+    <div class="seg" id="dm-house" role="radiogroup" aria-label="Chamber"><button type="button" role="radio" aria-checked="true">House</button><button type="button" role="radio" aria-checked="false">Senate</button></div>
+    <button type="button" class="dm-ib f" id="dm-find" aria-expanded="false" aria-controls="dm-finder" aria-label="Find a seat, member, or place"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="m12.8 12.8 4 4"/></svg></button>
+    <div class="dm-finder" id="dm-finder">
+      <!-- the full map's own search: seats, members, towns, and polling places -->
+      <div class="dm-ctl"><div class="mp-search">
         <label><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
-          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a seat, member or place" aria-label="Search seats, members, suburbs and polling places" aria-controls="sugg" aria-expanded="false"></label>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a seat, member, or place" aria-label="Search seats, members, suburbs, and polling places" aria-controls="sugg" aria-expanded="false"></label>
         <div class="sugg" id="sugg" role="listbox" hidden></div>
-      </div>
+      </div></div>
+      <div class="dm-places" id="dm-places" role="group" aria-label="Go to a city"></div>
     </div>
-    <div class="mp-legend dm-slot none" id="dm-opts"></div>
-    <div class="dm-filters"><div class="mp-legend dm-slot none" id="dm-filters"></div><div class="dm-slot none" id="dm-places"></div></div>
-    <div class="dm-info" id="dm-info"></div>
-    </div>
-    <div class="mp-view dm-view" id="view">
-      <div class="mp-stage" id="stage">
-        <canvas id="cv" class="grab" aria-label="Map of the federal electoral divisions. Tap a seat to read its figures."></canvas>
-        <div class="mp-loading" id="loading">Loading the map</div>
-        <div class="mp-filter" id="filterpill" hidden></div>
-        <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back to the whole map" title="Back to the whole map" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button><button type="button" id="zfs" aria-label="Full screen" title="Full screen (F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-        <div class="mp-credit" id="credit" hidden><span class="mp-credit-long">Streets: </span>Powered by <a href="https://www.esri.com/" rel="noopener">Esri</a> · <span class="mp-credit-long">Esri, </span>TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="mp-credit-long"> contributors</span></div>
-        <div class="mp-list" id="list" hidden></div>
-        <div class="mp-tip" id="tip" hidden></div>
-      </div>
-      <div class="mp-foot" id="mapfoot" hidden></div>
-      <div class="mp-legend" id="legend"></div>
-      <div class="mp-frames" id="frames-jump"></div>
-      <div class="mp-time" id="time"></div>
-    </div>
-    <div class="dm-foot">
-      <div class="mp-legend dm-slot none" id="dm-draw"></div>
-      <button type="button" class="dm-more" id="dm-more"><span id="dm-more-t">Tap a seat; its figures are below</span> <span aria-hidden="true">↓</span></button>
-    </div>
-    <!-- parts of the full map's page its script expects, unused here -->
-    <div class="mp-off" hidden><button type="button" id="fsgo" tabindex="-1"></button><div class="mp-sec"><div class="rd-eyebrow"><span id="mp-meta"></span></div></div><div class="mp-lensrow"><div id="lenses"></div></div></div>
+    <div class="dm-as" id="dm-as"><button type="button" class="t"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 2.8 6.8 10 10.6l7.2-3.8zM3.4 10.2 10 13.7l6.6-3.5M3.4 13.4 10 16.9l6.6-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Seats</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-</section>
-
-<section class="sec mp dm-seat" id="seat" data-sec="map" aria-label="The seat chosen">
-  <div class="wrap">
-    <button type="button" class="dm-back" id="dm-back"><span aria-hidden="true">↑</span> The map</button>
-    <p class="dm-hint" id="dm-hint">Tap a seat on the map, or a seat type or state or territory above, to read it here.</p>
-    <article class="mp-story" id="story" aria-live="polite"></article>
-    <div class="mp-legend dm-slot dm-notes none" id="dm-notes"></div>
-    <a class="dm-full" id="dm-full" href="/map/">The full election map ↗︎</a>
+  <div class="mp-view dm-view" id="view">
+    <div class="mp-stage" id="stage">
+      <canvas id="cv" class="grab" aria-label="Map of the electorates. Choose one to read its figures."></canvas>
+      <div class="mp-loading" id="loading">Loading the map</div>
+      <div class="mp-filter" id="filterpill" hidden></div>
+      <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back" title="Back" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button><button type="button" id="zfs" aria-label="Full screen" title="Full screen (F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="mp-credit" id="credit" hidden><span class="mp-credit-long">Streets: </span>Powered by <a href="https://www.esri.com/" rel="noopener">Esri</a> · <span class="mp-credit-long">Esri, </span>TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="mp-credit-long"> contributors</span></div>
+      <div class="mp-list" id="list" hidden></div>
+      <div class="mp-tip" id="tip" hidden></div>
+    </div>
+    <div class="dm-foot"><div class="dm-key" id="dm-key"></div></div>
+    <div class="mp-foot" id="mapfoot" hidden></div>
+    <div class="mp-legend" id="legend"></div>
+    <div class="mp-frames" id="frames-jump"></div>
+    <div class="mp-time" id="time"></div>
   </div>
-</section>
-
-<section class="sec" id="closest" data-sec="map" aria-labelledby="closest-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes emp">
-    <header class="hd"><h2 id="closest-h">Seven seats had margins under a point; the closest, Bradfield, came down to 26 votes</h2><p class="dek">The ten closest seats of 2025. A seat’s margin is how many points over 50% the winner finished in the final two-candidate count.</p></header>
-    <ol class="em-close" id="em-close"></ol>
-    <p class="src">A margin of 1 point means a 51% to 49% finish. Tap a seat to find it on the map.</p>
+  <div class="dm-card" id="dm-card">
+    <i class="dm-grab" aria-hidden="true"></i>
+    <div class="dm-tabbar"><div class="dm-tabs" id="dm-tabs" role="tablist" aria-label="What the map and figures show"><button type="button" role="tab" aria-selected="true">Winner</button><button type="button" role="tab" aria-selected="false">Two-party</button><button type="button" role="tab" aria-selected="false">Primary</button><button type="button" role="tab" aria-selected="false">Preferences</button><button type="button" role="tab" aria-selected="false">Seat type</button><button type="button" role="tab" aria-selected="false">Census</button><button type="button" role="tab" aria-selected="false">Informal</button></div></div>
+    <div class="dm-head">
+      <div class="dm-trail" id="dm-trail"><span class="dm-frame" id="dm-frame" hidden></span><span class="pick" id="dm-stw"><button type="button" class="fd-trigger"><span class="fd-text">Australia</span><svg class="fd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><i class="sep" aria-hidden="true">›</i><span class="pick" id="dm-plw"><button type="button" class="fd-trigger"><span class="fd-text">All seats</span><svg class="fd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><span class="dm-bits" id="dm-bits"></span></div>
+      <div class="dm-opts" id="dm-opts"></div>
+    </div>
+    <article class="mp-story" id="story" role="tabpanel"><header class="dm-hed"><h2 id="map-h">Labor won a majority: 94 seats to the Coalition’s 43</h2></header></article>
+    <div class="dm-notes" id="dm-notes"></div>
+    <a class="dm-full" id="dm-full" href="/map/">The earlier version of this map ↗︎</a>
   </div>
+  <button type="button" class="dm-up" id="dm-up" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4.5M5 9.2l5-5 5 5"/></svg>Map</button>
+  <!-- parts of the full map's page its script expects, unused here -->
+  <div class="mp-off" hidden><button type="button" id="fsgo" tabindex="-1"></button><div class="mp-sec"><div class="rd-eyebrow"><span id="mp-meta"></span></div></div><div class="mp-lensrow"><div id="lenses"></div></div></div>
 </section>
 </main>
 
-<script id="dawn-data" type="application/json">{"v":2,"asOf":"2026-10-25","election":{"date":"2025-05-03"},"seats":[{"n":"Bean","st":"ACT","cls":"Inner Metropolitan","who":"David Smith","ab":"ALP","vs":"Jessie Price","vsAb":"IND","m":0.34,"votes":700},{"n":"Canberra","st":"ACT","cls":"Inner Metropolitan","who":"Alicia Payne","ab":"ALP","vs":"Isabel Mudford","vsAb":"GRN","m":19.52,"votes":36467},{"n":"Fenner","st":"ACT","cls":"Inner Metropolitan","who":"Andrew Leigh","ab":"ALP","vs":"Bola Olatunbosun","vsAb":"LP","m":22.08,"votes":41716},{"n":"Banks","st":"NSW","cls":"Inner Metropolitan","who":"Zhi Soon","ab":"ALP","vs":"David Coleman","vsAb":"LP","m":2.39,"votes":4725},{"n":"Barton","st":"NSW","cls":"Inner Metropolitan","who":"Ash Ambihaipahar","ab":"ALP","vs":"Fiona Douskou","vsAb":"LP","m":16,"votes":31991},{"n":"Bennelong","st":"NSW","cls":"Inner Metropolitan","who":"Jerome Laxale","ab":"ALP","vs":"Scott Yung","vsAb":"LP","m":9.26,"votes":20340},{"n":"Berowra","st":"NSW","cls":"Outer Metropolitan","who":"Julian Leeser","ab":"LP","vs":"Benson Koschinski","vsAb":"ALP","m":1.63,"votes":3778},{"n":"Blaxland","st":"NSW","cls":"Inner Metropolitan","who":"Jason Clare","ab":"ALP","vs":"Courtney Nguyen","vsAb":"LP","m":21.9,"votes":38062},{"n":"Bradfield","st":"NSW","cls":"Inner Metropolitan","who":"Nicolette Boele","ab":"IND","vs":"Gisele Kapterian","vsAb":"LP","m":0.01,"votes":26},{"n":"Calare","st":"NSW","cls":"Rural","who":"Andrew Gee","ab":"IND","vs":"Sam Farraway","vsAb":"NP","m":6.78,"votes":14409},{"n":"Chifley","st":"NSW","cls":"Outer Metropolitan","who":"Ed Husic","ab":"ALP","vs":"Allan Green","vsAb":"LP","m":19.83,"votes":35466},{"n":"Cook","st":"NSW","cls":"Inner Metropolitan","who":"Simon Kennedy","ab":"LP","vs":"Simon Earle","vsAb":"ALP","m":7.19,"votes":15304},{"n":"Cowper","st":"NSW","cls":"Provincial","who":"Pat Conaghan","ab":"NP","vs":"Caz Heise","vsAb":"IND","m":2.54,"votes":5483},{"n":"Cunningham","st":"NSW","cls":"Provincial","who":"Alison Byrnes","ab":"ALP","vs":"Amanda Ivaneza","vsAb":"LP","m":17.52,"votes":40466},{"n":"Dobell","st":"NSW","cls":"Provincial","who":"Emma McBride","ab":"ALP","vs":"Brendan Small","vsAb":"LP","m":9.43,"votes":19503},{"n":"Eden-Monaro","st":"NSW","cls":"Rural","who":"Kristy McBain","ab":"ALP","vs":"Jo van der Plaat","vsAb":"LP","m":7.21,"votes":15452},{"n":"Farrer","st":"NSW","cls":"Rural","who":"Sussan Ley","ab":"LP","vs":"Michelle Milthorpe","vsAb":"IND","m":6.19,"votes":12769,"now":{"who":"David Farley","ab":"ON","text":"David Farley won the by-election for One Nation","date":"2026-05-09"}},{"n":"Fowler","st":"NSW","cls":"Outer Metropolitan","who":"Dai Le","ab":"IND","vs":"Tu Le","vsAb":"ALP","m":2.68,"votes":4974},{"n":"Gilmore","st":"NSW","cls":"Rural","who":"Fiona Phillips","ab":"ALP","vs":"Andrew Constance","vsAb":"LP","m":5.13,"votes":11393},{"n":"Grayndler","st":"NSW","cls":"Inner Metropolitan","who":"Anthony Albanese","ab":"ALP","vs":"Hannah Thomas","vsAb":"GRN","m":16.86,"votes":37398},{"n":"Greenway","st":"NSW","cls":"Outer Metropolitan","who":"Michelle Rowland","ab":"ALP","vs":"Rattan Virk","vsAb":"LP","m":13.76,"votes":28281},{"n":"Hughes","st":"NSW","cls":"Outer Metropolitan","who":"David Moncrieff","ab":"ALP","vs":"Jenny Ware","vsAb":"LP","m":3.06,"votes":6009},{"n":"Hume","st":"NSW","cls":"Outer Metropolitan","who":"Angus Taylor","ab":"LP","vs":"Thomas Huang","vsAb":"ALP","m":8.06,"votes":16027},{"n":"Hunter","st":"NSW","cls":"Rural","who":"Dan Repacholi","ab":"ALP","vs":"Stuart Bonds","vsAb":"ON","m":9.04,"votes":20180},{"n":"Kingsford Smith","st":"NSW","cls":"Inner Metropolitan","who":"Matt Thistlethwaite","ab":"ALP","vs":"Brad Cole","vsAb":"LP","m":17.19,"votes":34076},{"n":"Lindsay","st":"NSW","cls":"Outer Metropolitan","who":"Melissa McIntosh","ab":"LP","vs":"Hollie McLean","vsAb":"ALP","m":2.78,"votes":5462},{"n":"Lyne","st":"NSW","cls":"Rural","who":"Alison Penfold","ab":"NP","vs":"Digby Wilson","vsAb":"ALP","m":9.78,"votes":21388},{"n":"Macarthur","st":"NSW","cls":"Outer Metropolitan","who":"Mike Freelander","ab":"ALP","vs":"Binod Paudel","vsAb":"LP","m":15.61,"votes":29194},{"n":"Mackellar","st":"NSW","cls":"Outer Metropolitan","who":"Sophie Scamps","ab":"IND","vs":"James Brown","vsAb":"LP","m":5.66,"votes":12663},{"n":"Macquarie","st":"NSW","cls":"Provincial","who":"Susan Templeman","ab":"ALP","vs":"Mike Creed","vsAb":"LP","m":7.71,"votes":16907},{"n":"McMahon","st":"NSW","cls":"Outer Metropolitan","who":"Chris Bowen","ab":"ALP","vs":"Carmen Lazar","vsAb":"LP","m":9.02,"votes":17649},{"n":"Mitchell","st":"NSW","cls":"Outer Metropolitan","who":"Alex Hawke","ab":"LP","vs":"Dilvan Bircan","vsAb":"ALP","m":3.81,"votes":8345},{"n":"New England","st":"NSW","cls":"Rural","who":"Barnaby Joyce","ab":"NP","vs":"Laura Hughes","vsAb":"ALP","m":17.06,"votes":39014,"now":{"who":"Barnaby Joyce","ab":"ON","text":"Barnaby Joyce joined One Nation","date":"2025-12-08"}},{"n":"Newcastle","st":"NSW","cls":"Provincial","who":"Sharon Claydon","ab":"ALP","vs":"Charlotte McCabe","vsAb":"GRN","m":15.8,"votes":34222},{"n":"Page","st":"NSW","cls":"Rural","who":"Kevin Hogan","ab":"NP","vs":"Wendy Backhous","vsAb":"ALP","m":9.29,"votes":19982},{"n":"Parkes","st":"NSW","cls":"Rural","who":"Jamie Chaffey","ab":"NP","vs":"Nathan Fell","vsAb":"ALP","m":12.97,"votes":27205},{"n":"Parramatta","st":"NSW","cls":"Inner Metropolitan","who":"Andrew Charlton","ab":"ALP","vs":"Katie Mullens","vsAb":"LP","m":12.55,"votes":24390},{"n":"Paterson","st":"NSW","cls":"Provincial","who":"Meryl Swanson","ab":"ALP","vs":"Laurence Antcliff","vsAb":"LP","m":6.89,"votes":14978},{"n":"Reid","st":"NSW","cls":"Inner Metropolitan","who":"Sally Sitou","ab":"ALP","vs":"Grange Chung","vsAb":"LP","m":12.01,"votes":24307},{"n":"Richmond","st":"NSW","cls":"Rural","who":"Justine Elliot","ab":"ALP","vs":"Kimberly Hone","vsAb":"NP","m":10,"votes":20998},{"n":"Riverina","st":"NSW","cls":"Rural","who":"Michael McCormack","ab":"NP","vs":"Mark Jeffreson","vsAb":"ALP","m":12.62,"votes":26715},{"n":"Robertson","st":"NSW","cls":"Provincial","who":"Gordon Reid","ab":"ALP","vs":"Lucy Wicks","vsAb":"LP","m":9.37,"votes":19007},{"n":"Shortland","st":"NSW","cls":"Provincial","who":"Pat Conroy","ab":"ALP","vs":"Emma King","vsAb":"LP","m":11.51,"votes":24880},{"n":"Sydney","st":"NSW","cls":"Inner Metropolitan","who":"Tanya Plibersek","ab":"ALP","vs":"Luc Velez","vsAb":"GRN","m":20.95,"votes":44929},{"n":"Warringah","st":"NSW","cls":"Inner Metropolitan","who":"Zali Steggall","ab":"IND","vs":"Jaimee Rogers","vsAb":"LP","m":11.2,"votes":25741,"now":{"who":"Zali Steggall","ab":"CSA","text":"Zali Steggall co-founded Community Strong Australia","date":"2026-06-25"}},{"n":"Watson","st":"NSW","cls":"Inner Metropolitan","who":"Tony Burke","ab":"ALP","vs":"Ziad Basyouny","vsAb":"IND","m":16.52,"votes":27364},{"n":"Wentworth","st":"NSW","cls":"Inner Metropolitan","who":"Allegra Spender","ab":"IND","vs":"Ro Knox","vsAb":"LP","m":8.34,"votes":18427,"now":{"who":"Allegra Spender","ab":"CSA","text":"Allegra Spender co-founded Community Strong Australia","date":"2026-06-25"}},{"n":"Werriwa","st":"NSW","cls":"Outer Metropolitan","who":"Anne Maree Stanley","ab":"ALP","vs":"Sam Kayal","vsAb":"LP","m":6.77,"votes":11870},{"n":"Whitlam","st":"NSW","cls":"Provincial","who":"Carol Berry","ab":"ALP","vs":"Nathaniel Smith","vsAb":"LP","m":6.25,"votes":13656},{"n":"Lingiari","st":"NT","cls":"Rural","who":"Marion Scrymgour","ab":"ALP","vs":"Lisa Siebert","vsAb":"CLP","m":8.13,"votes":7416},{"n":"Solomon","st":"NT","cls":"Inner Metropolitan","who":"Luke John Gosling","ab":"ALP","vs":"Lisa Bayliss","vsAb":"CLP","m":1.31,"votes":1576},{"n":"Blair","st":"QLD","cls":"Provincial","who":"Shayne Neumann","ab":"ALP","vs":"Carl Mutzelburg","vsAb":"LNP","m":5.71,"votes":13359},{"n":"Bonner","st":"QLD","cls":"Outer Metropolitan","who":"Kara Cook","ab":"ALP","vs":"Ross Vasta","vsAb":"LNP","m":5,"votes":9906},{"n":"Bowman","st":"QLD","cls":"Outer Metropolitan","who":"Henry Pike","ab":"LNP","vs":"Darcy Brown","vsAb":"ALP","m":2.43,"votes":5243},{"n":"Brisbane","st":"QLD","cls":"Inner Metropolitan","who":"Madonna Jarrett","ab":"ALP","vs":"Trevor Evans","vsAb":"LNP","m":8.96,"votes":19845},{"n":"Capricornia","st":"QLD","cls":"Provincial","who":"Michelle Landry","ab":"LNP","vs":"Emily Mawson","vsAb":"ALP","m":5.83,"votes":11512},{"n":"Dawson","st":"QLD","cls":"Rural","who":"Andrew Willcox","ab":"LNP","vs":"Neil Wallace","vsAb":"ALP","m":11.83,"votes":23294},{"n":"Dickson","st":"QLD","cls":"Outer Metropolitan","who":"Ali France","ab":"ALP","vs":"Peter Dutton","vsAb":"LNP","m":5.99,"votes":12651},{"n":"Fadden","st":"QLD","cls":"Outer Metropolitan","who":"Cameron Caldwell","ab":"LNP","vs":"Letitia Del Fabbro","vsAb":"ALP","m":6.88,"votes":15330},{"n":"Fairfax","st":"QLD","cls":"Rural","who":"Ted O'Brien","ab":"LNP","vs":"Naomi McQueen","vsAb":"ALP","m":3.23,"votes":7172},{"n":"Fisher","st":"QLD","cls":"Rural","who":"Andrew Wallace","ab":"LNP","vs":"Morrison Lakey","vsAb":"ALP","m":6.03,"votes":14298},{"n":"Flynn","st":"QLD","cls":"Rural","who":"Colin Boyce","ab":"LNP","vs":"Helen Madell","vsAb":"ALP","m":10.24,"votes":19981},{"n":"Forde","st":"QLD","cls":"Outer Metropolitan","who":"Rowan Holzberger","ab":"ALP","vs":"Bert Van Manen","vsAb":"LNP","m":1.77,"votes":3796},{"n":"Griffith","st":"QLD","cls":"Inner Metropolitan","who":"Renee Coffey","ab":"ALP","vs":"Max Chandler-Mather","vsAb":"GRN","m":10.57,"votes":23096},{"n":"Groom","st":"QLD","cls":"Provincial","who":"Garth Hamilton","ab":"LNP","vs":"Suzie Holt","vsAb":"IND","m":5.67,"votes":11715},{"n":"Herbert","st":"QLD","cls":"Provincial","who":"Phillip Thompson","ab":"LNP","vs":"Edwina Andrew","vsAb":"ALP","m":13.41,"votes":26386},{"n":"Hinkler","st":"QLD","cls":"Provincial","who":"David Batt","ab":"LNP","vs":"Trish Mears","vsAb":"ALP","m":6.26,"votes":13698},{"n":"Kennedy","st":"QLD","cls":"Rural","who":"Bob Katter","ab":"KAP","vs":"Annette Swaine","vsAb":"LNP","m":15.75,"votes":30614},{"n":"Leichhardt","st":"QLD","cls":"Rural","who":"Matt Smith","ab":"ALP","vs":"Jeremy Neal","vsAb":"LNP","m":6.06,"votes":11454},{"n":"Lilley","st":"QLD","cls":"Inner Metropolitan","who":"Anika Wells","ab":"ALP","vs":"Kimberley Washington","vsAb":"LNP","m":14.52,"votes":30620},{"n":"Longman","st":"QLD","cls":"Provincial","who":"Terry Young","ab":"LNP","vs":"Rhiannyn Douglas","vsAb":"ALP","m":0.11,"votes":269},{"n":"Maranoa","st":"QLD","cls":"Rural","who":"David Littleproud","ab":"LNP","vs":"Sharon Duncan","vsAb":"ON","m":20.1,"votes":39265},{"n":"McPherson","st":"QLD","cls":"Provincial","who":"Leon Rebello","ab":"LNP","vs":"Alice Price","vsAb":"ALP","m":4.44,"votes":8625},{"n":"Moncrieff","st":"QLD","cls":"Provincial","who":"Angie Bell","ab":"LNP","vs":"Blair Stuart","vsAb":"ALP","m":8.8,"votes":17656},{"n":"Moreton","st":"QLD","cls":"Inner Metropolitan","who":"Julie-Ann Campbell","ab":"ALP","vs":"Henry Swindon","vsAb":"LNP","m":16.09,"votes":30197},{"n":"Oxley","st":"QLD","cls":"Outer Metropolitan","who":"Milton Dick","ab":"ALP","vs":"Kevin Burns","vsAb":"LNP","m":19.19,"votes":39944},{"n":"Petrie","st":"QLD","cls":"Outer Metropolitan","who":"Emma Comer","ab":"ALP","vs":"Luke Howarth","vsAb":"LNP","m":1.17,"votes":2730},{"n":"Rankin","st":"QLD","cls":"Outer Metropolitan","who":"Jim Chalmers","ab":"ALP","vs":"Paul Darwen","vsAb":"LNP","m":15.55,"votes":28515},{"n":"Ryan","st":"QLD","cls":"Outer Metropolitan","who":"Elizabeth Watson-Brown","ab":"GRN","vs":"Maggie Forrest","vsAb":"LNP","m":3.27,"votes":6762},{"n":"Wide Bay","st":"QLD","cls":"Rural","who":"Llew O'Brien","ab":"LNP","vs":"Elliott Chalmers","vsAb":"ALP","m":7.63,"votes":16034},{"n":"Wright","st":"QLD","cls":"Rural","who":"Scott Buchholz","ab":"LNP","vs":"Pam McCreadie","vsAb":"ALP","m":7.98,"votes":18648},{"n":"Adelaide","st":"SA","cls":"Inner Metropolitan","who":"Steve Georganas","ab":"ALP","vs":"Amy Grantham","vsAb":"LP","m":19.07,"votes":43503},{"n":"Barker","st":"SA","cls":"Rural","who":"Tony Pasin","ab":"LP","vs":"James Rothe","vsAb":"ALP","m":12.98,"votes":28216},{"n":"Boothby","st":"SA","cls":"Outer Metropolitan","who":"Louise Miller-Frost","ab":"ALP","vs":"Nicolle Flint","vsAb":"LP","m":11.1,"votes":26057},{"n":"Grey","st":"SA","cls":"Rural","who":"Tom Venning","ab":"LP","vs":"Karin Bolton","vsAb":"ALP","m":4.64,"votes":9923},{"n":"Hindmarsh","st":"SA","cls":"Inner Metropolitan","who":"Mark Butler","ab":"ALP","vs":"Chris Lehmann","vsAb":"LP","m":16.35,"votes":36775},{"n":"Kingston","st":"SA","cls":"Outer Metropolitan","who":"Amanda Rishworth","ab":"ALP","vs":"Jim Rishworth","vsAb":"LP","m":20.74,"votes":46747},{"n":"Makin","st":"SA","cls":"Outer Metropolitan","who":"Tony Zappia","ab":"ALP","vs":"Irena Zagladov","vsAb":"LP","m":14.66,"votes":31118},{"n":"Mayo","st":"SA","cls":"Rural","who":"Rebekha Sharkie","ab":"XEN","vs":"Marisa Bell","vsAb":"ALP","m":14.89,"votes":37280},{"n":"Spence","st":"SA","cls":"Outer Metropolitan","who":"Matt Burnell","ab":"ALP","vs":"Daniel Wild","vsAb":"LP","m":15.34,"votes":34224},{"n":"Sturt","st":"SA","cls":"Inner Metropolitan","who":"Claire Clutterham","ab":"ALP","vs":"James Stevens","vsAb":"LP","m":6.62,"votes":15515},{"n":"Bass","st":"TAS","cls":"Provincial","who":"Jess Teesdale","ab":"ALP","vs":"Bridget Kathleen Archer","vsAb":"LP","m":8.01,"votes":11470},{"n":"Braddon","st":"TAS","cls":"Rural","who":"Anne Urquhart","ab":"ALP","vs":"Mal Hingston","vsAb":"LP","m":7.2,"votes":10778},{"n":"Clark","st":"TAS","cls":"Inner Metropolitan","who":"Andrew Wilkie","ab":"IND","vs":"Heidi Heck","vsAb":"ALP","m":20.38,"votes":27531},{"n":"Franklin","st":"TAS","cls":"Outer Metropolitan","who":"Julie Collins","ab":"ALP","vs":"Peter George","vsAb":"IND","m":7.78,"votes":11896},{"n":"Lyons","st":"TAS","cls":"Rural","who":"Rebecca White","ab":"ALP","vs":"Susie Bower","vsAb":"LP","m":11.58,"votes":17800},{"n":"Aston","st":"VIC","cls":"Outer Metropolitan","who":"Mary Doyle","ab":"ALP","vs":"Manny Cicchiello","vsAb":"LP","m":3.43,"votes":7531},{"n":"Ballarat","st":"VIC","cls":"Provincial","who":"Catherine King","ab":"ALP","vs":"Paula Doran","vsAb":"LP","m":10.66,"votes":22298},{"n":"Bendigo","st":"VIC","cls":"Provincial","who":"Lisa Chesters","ab":"ALP","vs":"Andrew Lethlean","vsAb":"NP","m":1.4,"votes":2983},{"n":"Bruce","st":"VIC","cls":"Outer Metropolitan","who":"Julian Hill","ab":"ALP","vs":"Zahid Safi","vsAb":"LP","m":14.62,"votes":32008},{"n":"Calwell","st":"VIC","cls":"Outer Metropolitan","who":"Basem Abdo","ab":"ALP","vs":"Carly Moore","vsAb":"IND","m":5.08,"votes":9131},{"n":"Casey","st":"VIC","cls":"Rural","who":"Aaron Violi","ab":"LP","vs":"Naomi Oakley","vsAb":"ALP","m":2.89,"votes":6395},{"n":"Chisholm","st":"VIC","cls":"Inner Metropolitan","who":"Carina Garland","ab":"ALP","vs":"Katie Allen","vsAb":"LP","m":5.7,"votes":12850},{"n":"Cooper","st":"VIC","cls":"Inner Metropolitan","who":"Ged Kearney","ab":"ALP","vs":"Tara Burnett","vsAb":"GRN","m":9.72,"votes":20906},{"n":"Corangamite","st":"VIC","cls":"Provincial","who":"Libby Coker","ab":"ALP","vs":"Darcy Dunstan","vsAb":"LP","m":8.05,"votes":16742},{"n":"Corio","st":"VIC","cls":"Provincial","who":"Richard Marles","ab":"ALP","vs":"Darren Buller","vsAb":"LP","m":13.23,"votes":29169},{"n":"Deakin","st":"VIC","cls":"Outer Metropolitan","who":"Matt Gregg","ab":"ALP","vs":"Michael Sukkar","vsAb":"LP","m":2.82,"votes":6521},{"n":"Dunkley","st":"VIC","cls":"Outer Metropolitan","who":"Jodie Belyea","ab":"ALP","vs":"Nathan Conroy","vsAb":"LP","m":7.08,"votes":15454},{"n":"Flinders","st":"VIC","cls":"Rural","who":"Zoe McKenzie","ab":"LP","vs":"Ben Smith","vsAb":"IND","m":2.29,"votes":5257},{"n":"Fraser","st":"VIC","cls":"Inner Metropolitan","who":"Daniel Mulino","ab":"ALP","vs":"Huong Truong","vsAb":"GRN","m":9.23,"votes":19831},{"n":"Gellibrand","st":"VIC","cls":"Inner Metropolitan","who":"Tim Watts","ab":"ALP","vs":"Ben Reeson","vsAb":"LP","m":15.1,"votes":31776},{"n":"Gippsland","st":"VIC","cls":"Rural","who":"Darren Chester","ab":"NP","vs":"Sonny Stephens","vsAb":"ALP","m":19.36,"votes":40554},{"n":"Goldstein","st":"VIC","cls":"Inner Metropolitan","who":"Tim Wilson","ab":"LP","vs":"Zoe Daniel","vsAb":"IND","m":0.08,"votes":175},{"n":"Gorton","st":"VIC","cls":"Outer Metropolitan","who":"Alice Jordan-Baird","ab":"ALP","vs":"John Fletcher","vsAb":"LP","m":10.28,"votes":23330},{"n":"Hawke","st":"VIC","cls":"Provincial","who":"Sam Rae","ab":"ALP","vs":"Simmone Cottom","vsAb":"LP","m":7.63,"votes":15843},{"n":"Holt","st":"VIC","cls":"Outer Metropolitan","who":"Cassandra Fernando","ab":"ALP","vs":"Annette Samuel","vsAb":"LP","m":14.03,"votes":27843},{"n":"Hotham","st":"VIC","cls":"Inner Metropolitan","who":"Clare O'Neil","ab":"ALP","vs":"Harmick Singh Matharu","vsAb":"LP","m":16.86,"votes":35813},{"n":"Indi","st":"VIC","cls":"Rural","who":"Helen Haines","ab":"IND","vs":"James Trenery","vsAb":"LP","m":8.64,"votes":18267},{"n":"Isaacs","st":"VIC","cls":"Outer Metropolitan","who":"Mark Dreyfus","ab":"ALP","vs":"Fiona Ottey","vsAb":"LP","m":14.34,"votes":31027},{"n":"Jagajaga","st":"VIC","cls":"Outer Metropolitan","who":"Kate Thwaites","ab":"ALP","vs":"Chris Parr","vsAb":"LP","m":12.88,"votes":28617},{"n":"Kooyong","st":"VIC","cls":"Inner Metropolitan","who":"Monique Ryan","ab":"IND","vs":"Amelia Hamer","vsAb":"LP","m":0.67,"votes":1532},{"n":"La Trobe","st":"VIC","cls":"Provincial","who":"Jason Wood","ab":"LP","vs":"Jeff Springfield","vsAb":"ALP","m":2.06,"votes":4270},{"n":"Lalor","st":"VIC","cls":"Outer Metropolitan","who":"Joanne Ryan","ab":"ALP","vs":"Mira D'Silva","vsAb":"LP","m":13.21,"votes":26238},{"n":"Macnamara","st":"VIC","cls":"Inner Metropolitan","who":"Josh Burns","ab":"ALP","vs":"Benson Saulo","vsAb":"LP","m":11.8,"votes":23670},{"n":"Mallee","st":"VIC","cls":"Rural","who":"Anne Webster","ab":"NP","vs":"Greg Olsen","vsAb":"ALP","m":19.04,"votes":39487},{"n":"Maribyrnong","st":"VIC","cls":"Inner Metropolitan","who":"Jo Briskey","ab":"ALP","vs":"Tim Beddoe","vsAb":"LP","m":12.65,"votes":28123},{"n":"McEwen","st":"VIC","cls":"Rural","who":"Rob Mitchell","ab":"ALP","vs":"Jason McClintock","vsAb":"LP","m":4.76,"votes":9960},{"n":"Melbourne","st":"VIC","cls":"Inner Metropolitan","who":"Sarah Witty","ab":"ALP","vs":"Adam Bandt","vsAb":"GRN","m":3.02,"votes":5878},{"n":"Menzies","st":"VIC","cls":"Outer Metropolitan","who":"Gabriel Ng","ab":"ALP","vs":"Keith Wolahan","vsAb":"LP","m":1.08,"votes":2358},{"n":"Monash","st":"VIC","cls":"Rural","who":"Mary Aldred","ab":"LP","vs":"Tully Fletcher","vsAb":"ALP","m":4.09,"votes":8382},{"n":"Nicholls","st":"VIC","cls":"Rural","who":"Sam Birrell","ab":"NP","vs":"Kim Travers","vsAb":"ALP","m":14.38,"votes":30324},{"n":"Scullin","st":"VIC","cls":"Outer Metropolitan","who":"Andrew Giles","ab":"ALP","vs":"Rohit Taggar","vsAb":"LP","m":14.29,"votes":27599},{"n":"Wannon","st":"VIC","cls":"Rural","who":"Dan Tehan","ab":"LP","vs":"Alex Dyson","vsAb":"IND","m":3.27,"votes":7095},{"n":"Wills","st":"VIC","cls":"Inner Metropolitan","who":"Peter Khalil","ab":"ALP","vs":"Samantha Ratnam","vsAb":"GRN","m":1.43,"votes":3137},{"n":"Brand","st":"WA","cls":"Outer Metropolitan","who":"Madeleine King","ab":"ALP","vs":"Claire Moody","vsAb":"LP","m":16.92,"votes":31739},{"n":"Bullwinkel","st":"WA","cls":"Outer Metropolitan","who":"Trish Cook","ab":"ALP","vs":"Matt Moran","vsAb":"LP","m":0.51,"votes":1066},{"n":"Burt","st":"WA","cls":"Outer Metropolitan","who":"Matt Keogh","ab":"ALP","vs":"Sean Ayres","vsAb":"LP","m":15.71,"votes":30999},{"n":"Canning","st":"WA","cls":"Outer Metropolitan","who":"Andrew Hastie","ab":"LP","vs":"Jarrad Goold","vsAb":"ALP","m":6.55,"votes":13187},{"n":"Cowan","st":"WA","cls":"Inner Metropolitan","who":"Anne Aly","ab":"ALP","vs":"Felicia Adeniyi","vsAb":"LP","m":13.63,"votes":26217},{"n":"Curtin","st":"WA","cls":"Inner Metropolitan","who":"Kate Chaney","ab":"IND","vs":"Tom White","vsAb":"LP","m":3.27,"votes":6888},{"n":"Durack","st":"WA","cls":"Rural","who":"Melissa Price","ab":"LP","vs":"Karen Wheatland","vsAb":"ALP","m":10.15,"votes":17862},{"n":"Forrest","st":"WA","cls":"Rural","who":"Ben Small","ab":"LP","vs":"Tabitha Dowding","vsAb":"ALP","m":2.24,"votes":4447},{"n":"Fremantle","st":"WA","cls":"Inner Metropolitan","who":"Josh Wilson","ab":"ALP","vs":"Kate Hulett","vsAb":"IND","m":0.69,"votes":1400},{"n":"Hasluck","st":"WA","cls":"Outer Metropolitan","who":"Tania Lawrence","ab":"ALP","vs":"David Goode","vsAb":"LP","m":15.97,"votes":30527},{"n":"Moore","st":"WA","cls":"Outer Metropolitan","who":"Tom French","ab":"ALP","vs":"Vince Connelly","vsAb":"LP","m":2.89,"votes":6167},{"n":"O'Connor","st":"WA","cls":"Rural","who":"Rick Wilson","ab":"LP","vs":"Darren Moir","vsAb":"ALP","m":13.28,"votes":26597},{"n":"Pearce","st":"WA","cls":"Outer Metropolitan","who":"Tracey Roberts","ab":"ALP","vs":"Jan Norberger","vsAb":"LP","m":6.44,"votes":12627},{"n":"Perth","st":"WA","cls":"Inner Metropolitan","who":"Patrick Gorman","ab":"ALP","vs":"Susanna Panaia","vsAb":"LP","m":16.51,"votes":32944},{"n":"Swan","st":"WA","cls":"Inner Metropolitan","who":"Zaneta Mascarenhas","ab":"ALP","vs":"Mic Fels","vsAb":"LP","m":13.99,"votes":27496},{"n":"Tangney","st":"WA","cls":"Inner Metropolitan","who":"Sam Lim","ab":"ALP","vs":"Howard Ong","vsAb":"LP","m":6.99,"votes":15515}],"history":[{"y":1993,"date":"1993-03-13","seats":{"alp":80,"lnp":65,"grn":0,"onp":0,"ind":2,"oth":0},"total":147},{"y":1996,"date":"1996-03-02","seats":{"alp":49,"lnp":95,"grn":0,"onp":0,"ind":4,"oth":0},"total":148},{"y":1998,"date":"1998-10-03","seats":{"alp":67,"lnp":80,"grn":0,"onp":0,"ind":1,"oth":0},"total":148},{"y":2001,"date":"2001-11-10","seats":{"alp":65,"lnp":82,"grn":0,"onp":0,"ind":3,"oth":0},"total":150},{"y":2004,"date":"2004-10-09","seats":{"alp":60,"lnp":87,"grn":0,"onp":0,"ind":3,"oth":0},"total":150},{"y":2007,"date":"2007-11-24","seats":{"alp":83,"lnp":65,"grn":0,"onp":0,"ind":2,"oth":0},"total":150},{"y":2010,"date":"2010-08-21","seats":{"alp":72,"lnp":73,"grn":1,"onp":0,"ind":4,"oth":0},"total":150},{"y":2013,"date":"2013-09-07","seats":{"alp":55,"lnp":90,"grn":1,"onp":0,"ind":2,"oth":2},"total":150},{"y":2016,"date":"2016-07-02","seats":{"alp":69,"lnp":76,"grn":1,"onp":0,"ind":2,"oth":2},"total":150},{"y":2019,"date":"2019-05-18","seats":{"alp":68,"lnp":77,"grn":1,"onp":0,"ind":3,"oth":2},"total":151},{"y":2022,"date":"2022-05-21","seats":{"alp":77,"lnp":58,"grn":4,"onp":0,"ind":10,"oth":2},"total":151},{"y":2025,"date":"2025-05-03","seats":{"alp":94,"lnp":43,"grn":1,"onp":0,"ind":10,"oth":2},"total":150}],"today":{"asOf":"2026-10-25","seats":{"alp":94,"lnp":41,"grn":1,"onp":2,"ind":8,"oth":4},"changed":4},"frames":{"vic26":{"y":2026,"label":"Victoria 2026 election","house":"Legislative Assembly","upper":"Legislative Council","assembly":{"date":"2026-11-28","seats":{"alp":3,"lnp":74,"grn":9,"onp":2,"ind":0,"oth":0},"total":88},"upperHouse":{"asOf":"2026-12-18","source":"Victorian Electoral Commission: final Legislative Council distributions and elected roster, 2026","seats":{"alp":6,"lnp":16,"grn":9,"onp":9,"ind":0,"oth":0},"total":40}}},"senate":{"history":[{"y":1993,"asOf":"1993-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":30,"lnp":36,"grn":2,"onp":0,"ind":1,"oth":7},"total":76},{"y":1996,"asOf":"1996-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":37,"grn":2,"onp":0,"ind":1,"oth":7},"total":76},{"y":1998,"asOf":"1999-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":35,"grn":1,"onp":0,"ind":1,"oth":9},"total":75},{"y":2001,"asOf":"2002-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":28,"lnp":35,"grn":2,"onp":1,"ind":2,"oth":8},"total":76},{"y":2004,"asOf":"2005-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":28,"lnp":39,"grn":4,"onp":0,"ind":0,"oth":5},"total":76},{"y":2007,"asOf":"2008-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":32,"lnp":37,"grn":5,"onp":0,"ind":1,"oth":1},"total":76},{"y":2010,"asOf":"2011-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":31,"lnp":34,"grn":9,"onp":0,"ind":1,"oth":1},"total":76},{"y":2013,"asOf":"2014-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":24,"lnp":33,"grn":10,"onp":0,"ind":0,"oth":8},"total":75},{"y":2016,"asOf":"2016-07-02","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":30,"grn":9,"onp":4,"ind":0,"oth":7},"total":76},{"y":2019,"asOf":"2019-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":35,"grn":9,"onp":2,"ind":1,"oth":3},"total":76},{"y":2022,"asOf":"2022-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":32,"grn":12,"onp":2,"ind":1,"oth":3},"total":76},{"y":2025,"asOf":"2025-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":27,"grn":10,"onp":4,"ind":3,"oth":3},"total":76}],"today":{"asOf":"2026-11-26","source":"Parliament of Australia, Senate seating plan as at 2026-11-26; terms from the AEC's Senators Elected lists, 2022 (event 27966) and 2025 (event 31496)","seats":{"alp":30,"lnp":26,"grn":10,"onp":5,"ind":2,"oth":3},"total":76}},"closest":["Bradfield","Goldstein","Longman","Bean","Bullwinkel","Kooyong","Fremantle","Menzies","Petrie","Solomon"],"heads":{"1993":"Labor won a majority: 80 seats to the Coalition’s 65","1996":"The Coalition won a majority: 95 seats to Labor’s 49","1998":"The Coalition won a majority: 80 seats to Labor’s 67","2001":"The Coalition won a majority: 82 seats to Labor’s 65","2004":"The Coalition won a majority: 87 seats to Labor’s 60","2007":"Labor won a majority: 83 seats to the Coalition’s 65","2010":"No party won a majority in the House","2013":"The Coalition won a majority: 90 seats to Labor’s 55","2016":"The Coalition won a majority: 76 seats to Labor’s 69","2019":"The Coalition won a majority: 77 seats to Labor’s 68","2022":"Labor won a majority: 77 seats to the Coalition’s 58","2025":"Labor won a majority: 94 seats to the Coalition’s 43","vic26":"The Coalition won a majority: 74 seats to the Greens’ 9","now":"Labor holds a majority: 94 seats to the Coalition’s 41"},"lastYear":2025}</script>
+<script id="dawn-data" type="application/json">{"history":[{"y":1993,"date":"1993-03-13","seats":{"alp":80,"lnp":65,"grn":0,"onp":0,"ind":2,"oth":0},"total":147},{"y":1996,"date":"1996-03-02","seats":{"alp":49,"lnp":95,"grn":0,"onp":0,"ind":4,"oth":0},"total":148},{"y":1998,"date":"1998-10-03","seats":{"alp":67,"lnp":80,"grn":0,"onp":0,"ind":1,"oth":0},"total":148},{"y":2001,"date":"2001-11-10","seats":{"alp":65,"lnp":82,"grn":0,"onp":0,"ind":3,"oth":0},"total":150},{"y":2004,"date":"2004-10-09","seats":{"alp":60,"lnp":87,"grn":0,"onp":0,"ind":3,"oth":0},"total":150},{"y":2007,"date":"2007-11-24","seats":{"alp":83,"lnp":65,"grn":0,"onp":0,"ind":2,"oth":0},"total":150},{"y":2010,"date":"2010-08-21","seats":{"alp":72,"lnp":73,"grn":1,"onp":0,"ind":4,"oth":0},"total":150},{"y":2013,"date":"2013-09-07","seats":{"alp":55,"lnp":90,"grn":1,"onp":0,"ind":2,"oth":2},"total":150},{"y":2016,"date":"2016-07-02","seats":{"alp":69,"lnp":76,"grn":1,"onp":0,"ind":2,"oth":2},"total":150},{"y":2019,"date":"2019-05-18","seats":{"alp":68,"lnp":77,"grn":1,"onp":0,"ind":3,"oth":2},"total":151},{"y":2022,"date":"2022-05-21","seats":{"alp":77,"lnp":58,"grn":4,"onp":0,"ind":10,"oth":2},"total":151},{"y":2025,"date":"2025-05-03","seats":{"alp":94,"lnp":43,"grn":1,"onp":0,"ind":10,"oth":2},"total":150}],"today":{"asOf":"2026-10-25","seats":{"alp":94,"lnp":41,"grn":1,"onp":2,"ind":8,"oth":4},"changed":4},"senate":{"history":[{"y":1993,"asOf":"1993-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":30,"lnp":36,"grn":2,"onp":0,"ind":1,"oth":7},"total":76},{"y":1996,"asOf":"1996-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":37,"grn":2,"onp":0,"ind":1,"oth":7},"total":76},{"y":1998,"asOf":"1999-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":35,"grn":1,"onp":0,"ind":1,"oth":9},"total":76},{"y":2001,"asOf":"2002-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":28,"lnp":35,"grn":2,"onp":1,"ind":2,"oth":8},"total":76},{"y":2004,"asOf":"2005-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":28,"lnp":39,"grn":4,"onp":0,"ind":0,"oth":5},"total":76},{"y":2007,"asOf":"2008-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":32,"lnp":37,"grn":5,"onp":0,"ind":1,"oth":1},"total":76},{"y":2010,"asOf":"2011-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":31,"lnp":34,"grn":9,"onp":0,"ind":1,"oth":1},"total":76},{"y":2013,"asOf":"2014-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":24,"lnp":33,"grn":10,"onp":0,"ind":0,"oth":8},"total":76},{"y":2016,"asOf":"2016-07-02","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":30,"grn":9,"onp":4,"ind":0,"oth":7},"total":76},{"y":2019,"asOf":"2019-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":35,"grn":9,"onp":2,"ind":1,"oth":3},"total":76},{"y":2022,"asOf":"2022-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":26,"lnp":32,"grn":12,"onp":2,"ind":1,"oth":3},"total":76},{"y":2025,"asOf":"2025-07-01","source":"Parliamentary Handbook (handbookapi.aph.gov.au): senators' terms of service and parties; the Senate on the day the election's senators took their seats","seats":{"alp":29,"lnp":27,"grn":10,"onp":4,"ind":3,"oth":3},"total":76}],"today":{"asOf":"2026-11-26","source":"Parliament of Australia, Senate seating plan as at 2026-11-26; terms from the AEC's Senators Elected lists, 2022 (event 27966) and 2025 (event 31496)","seats":{"alp":30,"lnp":26,"grn":10,"onp":5,"ind":2,"oth":3},"total":76}},"heads":{"1993":"Labor won a majority: 80 seats to the Coalition’s 65","1996":"The Coalition won a majority: 95 seats to Labor’s 49","1998":"The Coalition won a majority: 80 seats to Labor’s 67","2001":"The Coalition won a majority: 82 seats to Labor’s 65","2004":"The Coalition won a majority: 87 seats to Labor’s 60","2007":"Labor won a majority: 83 seats to the Coalition’s 65","2010":"No party won a majority in the House","2013":"The Coalition won a majority: 90 seats to Labor’s 55","2016":"The Coalition won a majority: 76 seats to Labor’s 69","2019":"The Coalition won a majority: 77 seats to Labor’s 68","2022":"Labor won a majority: 77 seats to the Coalition’s 58","2025":"Labor won a majority: 94 seats to the Coalition’s 43","vic26":"The Coalition won a majority: 74 seats to the Greens’ 9","now":"Labor holds a majority: 94 seats to the Coalition’s 41"}}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1226,7 +1592,8 @@ function filterSelect(cfg) {
     trigger.appendChild(chev);
   }
   const valueChosen = value => { const v = selected(); return multi ? (value ? v.has(value) : v.size === 0) : v === value; };
-  const focusCurrent = () => { const b = pop.querySelector('[role="option"][tabindex="0"]'); if (b) b.focus({ preventScroll: true }); };
+  const focusCurrent = () => { const b = pop.querySelector('[role="option"][tabindex="0"]'); if (b) { b.focus({ preventScroll: true }); pop.scrollTop = Math.max(0, b.offsetTop - (pop.clientHeight - b.offsetHeight) / 2); } };
+  const focusAt = i => { const b = pop.querySelectorAll('[role="option"]')[i]; if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" }); } };
   function refresh() {
     shown = optionsOf() || [];
     if (cfg.disabled) { trigger.disabled = !!cfg.disabled(); if (trigger.disabled) close(false); }
@@ -1262,9 +1629,11 @@ function filterSelect(cfg) {
   function fit() {
     text.textContent = full;
     if (!short || short === full) return;
+    // (the letters' own width against their box's: a cut of half a pixel still draws the "…", and whole numbers miss it)
+    const cut = () => { if (!document.createRange) return false; const q = document.createRange(); q.selectNodeContents(text); const box = text.getBoundingClientRect().width; return box > 0 && q.getBoundingClientRect().width > box + 0.1; };
     const over = () => {
       const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
-      return text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
+      return cut() || text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
     };
     for (const form of short.split("|")) { if (!over()) return; text.textContent = form; }
   }
@@ -1294,10 +1663,17 @@ function filterSelect(cfg) {
   pop.addEventListener("keypress", e => { if (e.key === "Escape") { e.preventDefault(); close(true); } });
   function move(delta) {
     if (!shown.length) return;
-    for (let i = 0; i < shown.length; i++) { active = (active + delta + shown.length) % shown.length; if (!shown[active].disabled) { focusCurrent(); return; } }
+    for (let i = 0; i < shown.length; i++) { active = (active + delta + shown.length) % shown.length; if (!shown[active].disabled) { focusAt(active); return; } }
+  }
+  let typed = "", typedAt = 0; // (a name typed in goes to the first option that starts with it, as in an ordinary select)
+  function seek(e) {
+    typed = (e.timeStamp - typedAt < 800 ? typed : "") + e.key.toLowerCase(); typedAt = e.timeStamp;
+    const from = typed.length > 1 ? active : active + 1;
+    for (let i = 0; i < shown.length; i++) { const k = (from + i) % shown.length; if (!shown[k].disabled && shown[k].label.toLowerCase().startsWith(typed)) { focusAt(k); return; } }
   }
   pop.addEventListener("keydown", e => {
     if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+    if (e.key.length === 1 && (e.key !== " " || (typed && e.timeStamp - typedAt < 800)) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); e.stopPropagation(); seek(e); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
     if (e.key === "Home" || e.key === "End") { e.preventDefault(); active = e.key === "Home" ? -1 : shown.length; move(e.key === "Home" ? 1 : -1); }
   });
@@ -1317,127 +1693,106 @@ const E=DATA;
 const GROUPS=[['alp','Labor'],['lnp','Coalition'],['grn','Greens'],['onp','One Nation'],['ind','Independents'],['oth','Others']];
 const HERO_C={alp:'var(--h-alp)',lnp:'var(--h-lnp)',grn:'var(--h-grn)',onp:'var(--h-on)',ind:'var(--h-ind)',oth:'var(--h-rest)'};
 const groupOf=ab=>ab==='ALP'?'alp':['LP','NP','LNP','CLP','LNQ'].includes(ab)?'lnp':ab==='GRN'?'grn':ab==='ON'?'onp':ab==='IND'?'ind':'oth';
-const PARTY={ALP:'Labor',LP:'Liberal',NP:'Nationals',LNP:'Liberal National',CLP:'Country Liberal',GRN:'Greens',ON:'One Nation',IND:'Independent',KAP:'Katter’s Australian',XEN:'Centre Alliance',CSA:'Community Strong Australia'};
-const party=ab=>PARTY[ab]||ab;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- the hero: both federal chambers, at each election and today ---------- */
-const H=E.history,SEN=E.senate,LASTY=H.length-1,SEN_DATE=new Intl.DateTimeFormat("en-AU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-let today=false,yi=LASTY;
-for(const prefix of ['em','em-senate']){
-  $('#'+prefix+'-bar').innerHTML=GROUPS.map(([k])=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
-  $('#'+prefix+'-list').innerHTML=GROUPS.map(([k,n])=>`<li style="--c:${HERO_C[k]}"><span>${n}</span><b></b><small></small></li>`).join('');
+/* ---------- the hero: both houses of Parliament at the election the map is on. The federal ones are this page's own
+   figures, up before the map is; a state's come with the map's event (dawnParl, .build/map/app/app-9-dawn.js) ---------- */
+const H=E.history,SEN=E.senate,LASTY=H.length-1,LAST=H[LASTY].y;
+const LEAD={alp:'Labor',lnp:'The Coalition',grn:'The Greens',onp:'One Nation',ind:'Independents',oth:'Others'};
+const SEATED=['alp','grn','ind','oth','onp','lnp'];   // a bar runs as the map's do: Labor, the crossbench, the Coalition
+for(const p of ['em','em-senate']){
+  $('#'+p+'-bar').innerHTML=SEATED.map(k=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
+  $('#'+p+'-list').innerHTML=GROUPS.map(([k])=>`<li style="--c:${HERO_C[k]}"><span></span><b></b><small></small></li>`).join('');
 }
-function paintComposition(prefix,seats,prev){
-  const bar=$('#'+prefix+'-bar'),list=$('#'+prefix+'-list'),total=Object.values(seats).reduce((t,v)=>t+v,0),need=Math.floor(total/2)+1;
-  GROUPS.forEach(([k],i)=>{bar.children[i].style.setProperty('--w',(100*seats[k]/total)+'%');const li=list.children[i];$('b',li).textContent=seats[k];const d=prev?seats[k]-prev[k]:null;$('small',li).textContent=d==null?'':d>0?'+'+d:d<0?'−'+(-d):'–'});
-  const m=$('#'+prefix+'-maj');m.style.setProperty('--x',(100*need/total)+'%');$('span',m).textContent=need+' for a majority';
-  bar.setAttribute('aria-label',(prefix==='em'?'House: ':'Senate: ')+GROUPS.map(([k,n])=>n+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
-  return {leaders:GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2]),total};
+/* one house: who leads it ("Labor won 94 of 150 House seats:"), the bar with the line a majority needs, and each
+   party's seats with the change. A state's own name for its Coalition goes in both */
+function paintHouse(p,name,verb,{total,seats},was,[lnp,short]=['The Coalition','Coalition']){
+  const need=Math.floor(total/2)+1,li=$('#'+p+'-list').children,bar=$('#'+p+'-bar'),said=GROUPS.map(([k,n])=>k==='lnp'?short:n);
+  GROUPS.forEach(([k],i)=>{const d=was?seats[k]-was[k]:null;$('span',li[i]).textContent=said[i];$('b',li[i]).textContent=seats[k];$('small',li[i]).textContent=d==null?'':d>0?'+'+d:d<0?'−'+-d:'–'});
+  SEATED.forEach((k,i)=>bar.children[i].style.setProperty('--w',100*seats[k]/total+'%'));
+  bar.setAttribute('aria-label',name+': '+GROUPS.map(([k],i)=>said[i]+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
+  const line=$('#'+p+'-maj');line.style.setProperty('--x',100*need/total+'%');$('span',line).textContent=need+' for a majority';
+  const [a,b]=GROUPS.map(g=>g[0]).sort((x,y)=>seats[y]-seats[x]),level=seats[a]===seats[b],who=k=>k==='lnp'?lnp:LEAD[k];
+  $('#'+(p==='em'?'em-chapeau':'em-senate-chapeau')).textContent=who(a)+(level?' and '+who(b).replace('The ','the '):'')+' '+verb(level)+' '+seats[a]+' of '+total+' '+name+' seats'+(level?' each':'')+':';
 }
-const LEAD=([k,n])=>k==='lnp'?'The Coalition':n;
-/* "Labor won 94 of 150 House seats", or two level leaders, "… 28 of 76 Senate seats each" */
-function chamberLine(prefix,leaders,total,verb,house){
-  const [a,b]=leaders,level=b&&b[2]===a[2];
-  return (level?LEAD(a)+' and '+(b[0]==='lnp'?'the Coalition':b[1]):LEAD(a))+' '+verb(level)+' '+a[2]+' of '+total+' '+house+' seats'+(level?' each':'');
+const month=iso=>MONF[+iso.slice(5,7)-1],verbs=(now,past)=>level=>now?(level?'hold':'holds'):past;
+const senateOn=(id,asOf,source)=>{$('#em-senate').title=id+' as at '+new Date(asOf+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+(source?'. '+source:'')};
+function paintFederal(i,now){
+  const h=H[i],s=now?SEN.today:SEN.history[i],k=now?i:i-1,from=SEN.history[i].asOf;
+  paintHouse('em','House',verbs(now,'won'),{total:h.total,seats:now?E.today.seats:h.seats},k<0?null:H[k].seats);
+  paintHouse('em-senate','Senate',verbs(now,'held'),s,k<0?null:SEN.history[k].seats);
+  $('#em-date').textContent=now?'As Parliament sits today, with '+E.today.changed+' House seats changed since the election; the small figures are the change since then':month(h.date)+' '+h.y+', with the Senate as new terms began '+(+from.slice(0,4)===h.y?'that '+month(from):'in '+month(from)+' '+from.slice(0,4))+(i?'; the small figures are the change from the election before':'');
+  $('#em-senate').hidden=false;senateOn('Senate',s.asOf,s.source);
 }
-function paintHouse(){
-  const now=today&&yi===LASTY,{leaders,total}=paintComposition('em',now?E.today.seats:H[yi].seats,now?H[LASTY].seats:yi?H[yi-1].seats:null);
-  $('#em-chapeau').textContent=chamberLine('em',leaders,total,level=>now?(level?'hold':'holds'):'won','House')+':';
-  const sat=SEN.history[yi]&&SEN.history[yi].asOf;
-  $('#em-date').textContent=now?'As Parliament sits today, with '+E.today.changed+' House seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(sat?', with the Senate as it first sat that '+MONF[+sat.slice(5,7)-1]:'')+(yi?'; the small figures are the change from the election before':'');
+function paintState({now,lnp,when,lower,upper}){
+  paintHouse('em',lower.name,verbs(now,'won'),lower,lower.was,lnp);
+  if(upper){paintHouse('em-senate',upper.name,verbs(now,'held'),upper,null,lnp);senateOn(upper.name,upper.asOf,upper.source)}
+  $('#em-senate').hidden=!upper;$('#em-date').textContent=when;
 }
-function paintSenate(){
-  const now=today&&yi===LASTY,row=now?SEN.today:SEN.history[yi],prev=now?SEN.history[LASTY].seats:yi?SEN.history[yi-1].seats:null;
-  const {leaders,total}=paintComposition('em-senate',row.seats,prev);
-  $('#em-senate-chapeau').textContent=chamberLine('em-senate',leaders,total,level=>now?(level?'hold':'holds'):'held','Senate')+':';
-  $('#em-senate').title='Senate composition as at '+SEN_DATE.format(new Date(row.asOf+'T00:00:00Z'))+(row.source?'. '+row.source:'');
-}
-function paintState(key){
-  const f=E.frames[key];if(!f)return false;
-  const a=paintComposition('em',f.assembly.seats,null);
-  $('#em-chapeau').textContent=chamberLine('em',a.leaders,f.assembly.total,()=>'won',f.house)+':';
-  const b=paintComposition('em-senate',f.upperHouse.seats,null);
-  $('#em-senate-chapeau').textContent=chamberLine('em-senate',b.leaders,f.upperHouse.total,()=>'held',f.upper)+':';
-  $('#em-date').textContent=f.label+' · final Electoral Commission counts';
-  $('#em-senate').title=f.upper+' composition as at '+SEN_DATE.format(new Date(f.upperHouse.asOf+'T00:00:00Z'))+'. '+f.upperHouse.source;
-  return true;
-}
-let selectedYear=H[LASTY].y;
-function paintChambers(){
-  if(paintState(selectedYear))return true;
-  const i=selectedYear==='now'?LASTY:H.findIndex(r=>String(r.y)===String(selectedYear));
-  if(i<0)return false;
-  yi=i;paintHouse();paintSenate();return true;
-}
-const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
+/* the election that's up: the address's until the map says, then the map's. One asked for here before the map is up waits for it */
+let on=LAST,parl=null,asked=null,heroIs='';
+{const a=new URLSearchParams(location.hash.slice(1)),y=a.get('y')||(a.get('c')==='senate'?'now':'');if(y==='now'||H.some(h=>String(h.y)===y))on=y==='now'?y:+y}
+const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label'),rpBtn=$('#replay');let rpTimer=0;
 function paintMode(){
-  const f=E.frames[selectedYear];
-  modeLabel.textContent=f?f.label:today?'Parliament today':'At the '+H[yi].y+' election';
-  modeBtn.disabled=!!f||(!today&&yi!==LASTY);
-  modeBtn.setAttribute('aria-label',f?'Showing '+f.label:today?'Showing Parliament as it sits today; switch to the 2025 result':'Showing the '+H[yi].y+' result; switch to Parliament today');
-  modeBtn.title=modeBtn.disabled?'The selected election':'Switch between today and the latest election';
+  modeLabel.textContent=parl?parl.label:on==='now'?'Parliament today':'At the '+on+' election';
+  modeBtn.disabled=!!parl||(on!=='now'&&on!==LAST);rpBtn.hidden=!!parl;
+  modeBtn.setAttribute('aria-label',modeBtn.disabled?modeLabel.textContent:on==='now'?'Parliament as it sits today; show the '+LAST+' result':'The '+LAST+' result; show Parliament as it sits today');
 }
-modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn||modeBtn.disabled)return;today=!today;paintMode();paintChambers()});
-paintMode();paintChambers();
-const rpBtn=$('#replay');let rpTimer=0;
-function finish(){clearTimeout(rpTimer);yi=LASTY;selectedYear=H[LASTY].y;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintChambers();paintNow()}
+function paint(){if(parl)paintState(parl);else paintFederal(on==='now'?LASTY:H.findIndex(h=>h.y===on),on==='now');paintMode()}
+modeBtn.addEventListener('click',e=>{
+  e.stopPropagation();if(rpOn||modeBtn.disabled)return;
+  const y=on==='now'?LAST:'now';if(yearSel.dataset.k)__map.setYear(y);else{asked=on=y;paint()}
+});
+/* the replay: every federal election since 1993, then back to the one the map is on */
+const rpSay=on=>{rpOn=on;rpBtn.dataset.st=on?'play':'idle';rpBtn.setAttribute('aria-pressed',on);$('#rp-t').textContent=on?'Stop the replay':'Replay since '+H[0].y};
+function finish(){clearTimeout(rpTimer);rpSay(false);paint();paintNow()}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){finish();return}
-  rpOn=true;today=false;paintMode();rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
-  const f0=dayFrac();let i=0;
-  const tick=()=>{yi=i;selectedYear=H[yi].y;paintChambers();paintMode();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
+  rpSay(true);const f0=dayFrac();let i=0;
+  const tick=()=>{paintFederal(i,false);modeLabel.textContent='At the '+H[i].y+' election';modeBtn.disabled=true;if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,1100)};tick();
 });
 
-/* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress.
-   It says what it's showing with a dawn-map event; the page's menus and heading follow ---------- */
-const mapSec=$('#map'),seatSec=$('#seat'),yearSel=$('#dm-year'),basisSel=$('#dm-basis'),viewSel=$('#dm-view');
-const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth'});
-const BASIS={informal:'Informality'};
+/* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress. It draws the map, its
+   figures, and their controls (.build/map/app/app-9*.js); it says which election it's on with a dawn-map event, and
+   the hero and this page's election menu follow ---------- */
+window.__dm={filterSelect,heads:E.heads};
+const yearSel=$('#dm-year');
 const ELECTION_GROUPS={Federal:'Federal elections',Victoria:'Victorian state elections','New South Wales':'New South Wales state elections',Queensland:'Queensland state elections',Tasmania:'Tasmanian state elections','the ACT':'ACT general elections','South Australia':'South Australian state elections','Western Australia':'Western Australian state elections','Northern Territory':'Northern Territory general elections'};
 const yv=v=>/^\d+$/.test(v)?+v:v;
-const yearMenu=filterSelect({select:yearSel,label:'Election'}),basisMenu=filterSelect({select:basisSel,label:'Basis'}),viewMenu=filterSelect({select:viewSel,label:'View'});
-/* on a big screen the seat's figures sit in the column left of the map, not on the page below
-   (the same question the stylesheet asks); they move whole, so the map's clicks still work on them */
-const big=matchMedia('(min-width:1100px) and (min-height:600px)'),side=$('#dm-side'),info=$('#dm-info');
-const figures=['#dm-hint','#story','#dm-notes','#dm-full'].map(q=>$(q));
-const placeFigures=()=>{if(!document.documentElement.classList.contains('mp-fs'))(big.matches?info:$('.wrap',seatSec)).append(...figures)};
-big.addEventListener('change',placeFigures);placeFigures();
-/* full screen: the full map's own view, opened from the zoom plate (or F); the button hides in it, so focus goes in with the reader */
+// (the controls and the heading are up from the start as the last election has them: an address for anything else waits for the map's own)
+$('#map').classList.toggle('cold',!['','#y='+LAST].includes(location.hash));
+// (and the tabs are the size, or have the fade, that the map's own code will give them)
+{const t=$('#dm-tabs'),over=n=>t.scrollWidth-t.clientWidth>n;t.classList.toggle('snug',over(1)&&getComputedStyle($('#map')).display==='grid');t.classList.toggle('dm-fr',over(4))}
+paint();
+const yearMenu=filterSelect({select:yearSel,label:'Election',bound:yearSel.closest('.dm-yr')});
+/* full screen: the full map's own view, opened from the "show as" menu (or F); focus goes in with the reader */
 $('#zfs').addEventListener('click',()=>{$('#fsgo').click();const f=$('#fs');if(f&&!f.hidden)f.focus({preventScroll:true})});
-/* a new choice is read from its top: the column goes back there if it had been read past it */
-const sideUp=()=>{const d=info.getBoundingClientRect().top-side.getBoundingClientRect().top;if(d<0)side.scrollBy({top:d,behavior:reduce?'auto':'smooth'})};
-let shown=null;
 document.addEventListener('dawn-map',e=>{
-  const was=shown,d=shown=e.detail;
-  if(big.matches&&was&&(was.level!==d.level||was.seat!==d.seat))sideUp();
-  const yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map(l=>{const o=l.ys.map(([y,t])=>`<option value="${y}">${esc(t)}</option>`).join('');return `<optgroup label="${esc(ELECTION_GROUPS[l.name]||l.name)}">${o}</optgroup>`}).join('')}
-  yearSel.value=String(d.year);
-  const bh=d.lenses.map(l=>l.id).filter(i=>i!=='senpref').join();
-  if(basisSel.dataset.k!==bh){basisSel.dataset.k=bh;basisSel.innerHTML=d.lenses.filter(l=>l.id!=='senpref').map(l=>`<option value="${l.id}">${BASIS[l.id]||l.label}</option>`).join('')}
-  basisSel.value=d.lens;viewSel.value=d.view;
-  yearMenu.refresh();basisMenu.refresh();viewMenu.refresh();
-  today=false;selectedYear=d.year;
-  $('#map-h').textContent=E.heads[d.year]||((yearSel.selectedOptions[0]||{}).textContent||'Selected election');
-  paintChambers();paintMode();
-  $('#dm-more-t').innerHTML=d.seat?`<b>${esc(d.seat)}</b>: details below`:d.level==='state'?'The state’s figures are below':'Tap a seat; its figures are below';
-  $('#dm-hint').hidden=d.level!=='aus';
+  const d=e.detail,yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');
+  if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map(l=>`<optgroup label="${esc(ELECTION_GROUPS[l.name]||l.name)}">${l.ys.map(([y,t,s])=>`<option value="${y}" data-short="${esc(s)}">${esc(t)}</option>`).join('')}</optgroup>`).join('')}
+  // (an election on its way keeps its name in the bar, whatever else changes meanwhile)
+  yearSel.value=String(d.soon??d.year);
+  yearMenu.refresh();$('#map').classList.remove('cold');
   $('#dm-full').href='/map/'+location.hash;
+  if(asked!=null){const y=asked;asked=null;if(y!==d.year){setTimeout(()=>__map.setYear(y));return}}
+  const k=d.year+(d.parl&&d.parl.upper?'+':'');if(k===heroIs)return;
+  heroIs=k;on=d.year;parl=d.parl;if(!rpOn)paint();
 });
 yearSel.addEventListener('change',()=>window.__map&&__map.setYear(yv(yearSel.value)));
-basisSel.addEventListener('change',()=>window.__map&&__map.setLens(basisSel.value));
-viewSel.addEventListener('change',()=>window.__map&&__map.setView(viewSel.value));
-$('#dm-more').addEventListener('click',()=>go(seatSec));
-$('#dm-back').addEventListener('click',()=>go(mapSec));
-/* the map's own links in the seat's figures fly the map; the reader stays on the figures, at their top */
-$('#story').addEventListener('click',e=>{if(!e.target.closest('[data-go]'))return;if(big.matches)sideUp();else if(seatSec.getBoundingClientRect().top<0)go(seatSec)});
+document.addEventListener('dawn-soon',e=>{yearSel.value=String(e.detail);yearMenu.refresh()});
 
-/* ---------- the closest seats ---------- */
-const BY=Object.fromEntries(E.seats.map(s=>[s.n,s]));
-const colOf=ab=>`var(--em-${groupOf(ab)})`;
-const close=E.closest.map(n=>BY[n]),widest=Math.max(...close.map(s=>s.m));
-$('#em-close').innerHTML=close.map(s=>`<li><button type="button" data-n="${esc(s.n)}" style="--c:${colOf(s.ab)}"><span class="nm"><b>${esc(s.n)} <span style="font-weight:400;color:var(--mute)">${s.st}</span></b><small>${esc(party(s.ab))} beat ${esc(party(s.vsAb))}</small></span><span class="tr" aria-hidden="true"><i style="width:${(100*s.m/widest).toFixed(1)}%"></i></span><span class="v"><b>${s.m.toFixed(2)}</b><small>${s.votes.toLocaleString('en-AU')} votes</small></span></button></li>`).join('');
-$('#em-close').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!window.__map)return;const M=window.__map;go(mapSec);await M.setYear(E.lastYear);const i=M.M().byName.get(b.dataset.n);if(i!=null)M.goDiv(i,{fly:true})});
+/* a reload keeps the place, the tab, and the reader's spot. The script the pages share puts a reader back by
+   dropping the address, which elsewhere only names a panel and here says what the map shows, so its record is
+   taken first and used once the page is up, and again when the figures are in */
+let backTo=0;
+{const k='dawn-scroll:'+location.pathname,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+ try{if(n&&n.type==='reload')backTo=Number(sessionStorage.getItem(k))||0;sessionStorage.removeItem(k)}catch(e){}}
+if(backTo){
+  const back=()=>{if(backTo)scrollTo(0,backTo)};
+  new MutationObserver((r,o)=>{if(!root.classList.contains('wait')){o.disconnect();back()}}).observe(root,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('dawn-map',()=>{requestAnimationFrame(()=>{back();backTo=0})},{once:true});
+  for(const t of ['wheel','touchstart','keydown'])addEventListener(t,()=>{backTo=0},{once:true,passive:true});
+}
 
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
@@ -1593,7 +1948,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 </script>
 <script src="/map/vendor/d3-7.9.0.min.js"></script>
 <script src="/map/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="/map/map.js?v=082ab973"></script>
+<script src="/map/map.js?v=c18f9462"></script>
 <script defer src="../ticker.0c288612.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a

@@ -56,7 +56,7 @@ function seatCols(m) {
   const cols = [
     { key: "name", label: "Seat", get: (d) => d.n, txt: true, w: "minmax(140px,1.25fr)", html: (d) => `<span class="c1">${ds(d.n)}</span><span class="c2">${STATE_SHORT[d.st]}${d.cls ? " · " + esc(CLS_SHORT[d.cls]) : ""}</span>` },
     { key: "win", label: now ? "Held by" : "Won by", get: (d) => holdFam(d.hold) + d.hold.n, txt: true, w: "minmax(150px,1.35fr)", cat: true, html: (d) => `<span class="c1"><span class="sw" style="${swc(holdFam(d.hold))}"></span>${ds(d.hold.n)}</span><span class="c2">${ds(leaderName(d.hold))}${now && (d.hold.n !== d.win.n || d.hold.ab !== d.win.ab) ? (d.by ? " · by-election" : " · changed party") : ""}</span>` },
-    { key: "final", label: "Final count", short: "Winning share", get: (d) => d.winPct, num: true, w: "112px", dist: true, fmt: f1, html: (d) => `${fig2(d.winPct, d.win.fam, 100 - d.winPct, d.run.fam)}<span class="c2">${ds(surname(d.win.n))} v ${ds(surname(d.run.n))}</span>` },
+    { key: "final", label: "Final count", short: "Winning share", get: (d) => d.winPct, num: true, w: "112px", dist: true, fmt: f1, html: (d) => `${fig2(d.winPct, d.win.fam, 100 - d.winPct, d.run.fam)}<span class="c2">${dawnOn() ? "" : ds(surname(d.win.n)) + " "}v ${ds(surname(d.run.n))}</span>` },
     { key: "tpp", label: "Labor 2PP", get: (d) => nn(d.tpp), num: true, w: "86px", dist: true, fmt: f1, color: (v) => RAMP.div[dIdx((50 - v) / 20)], ref: (a) => a.tpp, html: (d) => d.tpp == null ? `<span class="c2">–</span>` : `<span class="fig ${d.tpp >= 50 ? "t-alp" : "t-lnp"}">${f1(d.tpp)}</span>` },
     { key: "swing", label: "Swing", short: "Swing to Labor", get: (d) => nn(d.tppSw), num: true, w: "78px", dist: true, fmt: sgn, color: (v) => RAMP.div[dIdx(-v / 10)], ref: (a) => a.tppSw, zero: true, html: (d) => d.tppSw == null ? `<span class="c2">–</span>` : `<span class="fig ${d.tppSw >= 0 ? "t-alp" : "t-lnp"}">${sgn(d.tppSw)}</span>` },
   ];
@@ -91,7 +91,7 @@ function compactCols(m, unit, cols) {
   const b = m.booth;
   const first = unit === "seats"
     ? { ...cols[0], w: "minmax(0,1fr)", html: (d) => `<span class="c1"><span class="sw" style="${swc(holdFam(d.hold))}"></span>${ds(d.n)}</span><span class="c2">${STATE_SHORT[d.st]} · ${ds(d.hold.n)}, ${esc(partyShort(d.hold.ab, d.hold.pn))}</span>` }
-    : { ...cols[0], w: "minmax(0,1fr)", html: (j) => `<span class="c1">${ds(b.name[j])}</span><span class="c2">${ds(m.divs[b.d[j]].n)} · ${int(b.votes[j])} votes</span>` };
+    : { ...cols[0], w: "minmax(0,1fr)", html: (j) => `<span class="c1">${ds(b.name[j])}</span><span class="c2">${ds(m.divs[b.d[j]].n)} · ${votesN(b.votes[j])}</span>` };
   // (the figure's column holds a whole "72.1 – 27.9" and its full head, in either look's face)
   return [first, { ...lensCol, w: "122px" }];
 }
@@ -148,11 +148,12 @@ let distSeq = 0;
 const distReg = new Map(); // id -> { m, unit, key, rows, d, opts }
 function distSVG(D, W, H, opts) {
   const { c, B, counts } = D;
-  const padL = 2, padR = 2, padT = opts.compact ? 6 : 14, padB = opts.compact ? 18 : 22;
+  const padL = 2, padR = 2, padT = opts.compact ? (dawnOn() ? 20 : 6) : 14, padB = opts.compact ? 18 : 22;
   const bw = (W - padL - padR) / B.n, gap = bw > 6 ? 2 : bw > 3 ? 1 : 0;
   // the tenths chart is ordinal (equal-width bars), so a value's x interpolates inside the bin that holds it
   const x = B.qt
     ? (v) => { if (v <= B.cuts[0]) return padL; for (let k = 0; k < B.n; k++) { if (v < B.cuts[k + 1] || k === B.n - 1) { const w2 = B.cuts[k + 1] - B.cuts[k]; return padL + (k + (w2 > 1e-9 ? clamp((v - B.cuts[k]) / w2, 0, 1) : 0.5)) * bw; } } return W - padR; }
+    : opts.flip ? (v) => W - padR - ((v - B.lo) / (B.hi - B.lo)) * (W - padL - padR) // (Labor's end on the left)
     : (v) => padL + ((v - B.lo) / (B.hi - B.lo)) * (W - padL - padR);
   const max = Math.max(...counts, 1);
   const y = (n) => H - padB - (n / max) * (H - padT - padB);
@@ -164,7 +165,7 @@ function distSVG(D, W, H, opts) {
     const v0 = B.qt ? B.cuts[k] : B.lo + k * B.w, mid = B.qt ? (v0 + B.cuts[k + 1]) / 2 : v0 + B.w / 2;
     const col = c.color ? c.color(mid) : null;
     const on = !r || (mid >= r.lo && mid <= r.hi);
-    const bx = (x(v0) + gap / 2).toFixed(1), bwd = Math.max(1, bw - gap).toFixed(1);
+    const bx = (x(opts.flip && !B.qt ? v0 + B.w : v0) + gap / 2).toFixed(1), bwd = Math.max(1, bw - gap).toFixed(1);
     if (stack) {
       // a tenth of the seats each, so the bar's height is fixed: who holds them is the reading
       let acc = H - padB;
@@ -190,7 +191,7 @@ function distSVG(D, W, H, opts) {
   if (ref != null && ref >= B.lo && ref <= B.hi) {
     const rx = x(ref);
     s += `<line x1="${rx}" x2="${rx}" y1="${padT - (opts.compact ? 4 : 8)}" y2="${H - padB}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-    if (!opts.compact) s += `<text x="${rx + (rx > W - 120 ? -5 : 5)}" y="${padT - 2}" text-anchor="${rx > W - 120 ? "end" : "start"}" font-size="11.5" font-weight="600" fill="var(--ink-2)">${refWord} ${fmt(ref)}</text>`;
+    if (!opts.compact || dawnOn()) s += `<text x="${rx + (rx > W - 120 ? -5 : 5)}" y="${opts.compact ? 11 : padT - 2}" text-anchor="${rx > W - 120 ? "end" : "start"}" font-size="11.5" font-weight="600" fill="var(--ink-2)">${refWord} ${fmt(ref)}</text>`;
   }
   // the chosen seat or place
   const selId = D.unit === "seats" ? selDiv() : S.sel.level === "booth" ? S.sel.booth : null;
@@ -228,16 +229,16 @@ function hydrateDists() {
     const D = distData(r.m, r.unit, r.rows, r.key, r.opts.compact ? (r.unit === "seats" ? 18 : 24) : null);
     r.D = D;
     if (!D || D.empty) { el.innerHTML = `<p class="st-note">Not enough values to chart.</p>`; continue; }
-    const W = Math.max(200, el.clientWidth || 300), H = r.opts.compact ? 74 : 150;
+    const W = Math.max(200, el.clientWidth || 300), H = r.opts.compact ? (dawnOn() ? 92 : 74) : 150;
     const n = D.vals.length, unitWord = r.unit === "seats" ? plural(n, "seat") : plural(n, "polling place");
     const stacked = r.unit === "seats" && (D.c.decile || D.B.qt);
-    el.innerHTML = distSVG(D, W, H, r.opts) + (r.opts.compact ? `<p class="st-note">${stacked ? `Each bar is a tenth of the ${n} seats, from the ${D.c.decile ? "least advantaged" : "lowest"} on the left, split by who ${isNowY(M().year) ? "holds" : "won"} them` : `${n.toLocaleString("en-AU")} ${unitWord}. Each bar counts the ${r.unit === "seats" ? "seats" : "places"} in its range`}; choose one to pick them out${S.view === "list" ? "" : " on the " + (S.view === "chamber" ? "chamber" : "map")}.</p>` : "");
+    el.innerHTML = distSVG(D, W, H, r.opts) + (r.opts.compact ? `<p class="st-note">${stacked ? `Each bar is a tenth of the ${n} seats, from the ${D.c.decile ? (dawnOn() && dmIxEnds()[1]) || "least advantaged" : "lowest"} on the left, split by who ${isNowY(M().year) ? "holds" : "won"} them` : dawnOn() ? "" : `${n.toLocaleString("en-AU")} ${unitWord}. Each bar counts the ${r.unit === "seats" ? "seats" : "places"} in its range`}${dawnOn() && !stacked ? `Choose a bar to pick out its ${r.unit === "seats" ? "seats" : "places"}` : "; choose one to pick them out"}${S.view === "list" ? "" : " on the " + (S.view === "chamber" ? "chamber" : "map")}.</p>` : "");
   }
 }
 // hover, click and drag on any distribution chart
 (() => {
   let drag = null;
-  const binAt = (el, r, clientX) => { const svg = el.querySelector("svg"); const bb = svg.getBoundingClientRect(); const D = r.D; if (!D || !D.B) return null; const fx = (clientX - bb.left) / bb.width; return clamp(Math.floor(fx * D.B.n), 0, D.B.n - 1); };
+  const binAt = (el, r, clientX) => { const svg = el.querySelector("svg"); const bb = svg.getBoundingClientRect(); const D = r.D; if (!D || !D.B) return null; const f0x = (clientX - bb.left) / bb.width, fx = r.opts.flip && !D.B.qt ? 1 - f0x : f0x; return clamp(Math.floor(fx * D.B.n), 0, D.B.n - 1); };
   document.addEventListener("pointermove", (e) => {
     const el = e.target.closest && e.target.closest("[data-dist-id]");
     if (!el) { if (distTipOn) { hideTip(); distTipOn = false; } return; }

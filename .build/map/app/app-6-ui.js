@@ -23,15 +23,19 @@ function lensHead() {
     default: return lensShort();
   }
 }
+// (on the Dawn page a state's map names the parties that contest it: "Labor 52.1 · LNP 47.9")
+const tipFam = (f) => (dawnOn() && f === "lnp" ? famLeg("lnp") : FAM_NAME[f]);
 function valueText(v, kind, ctx) {
   if (v == null) {
     switch (S.lens) {
       case "senate": return ctx ? senNoValue(ctx.m, kind, ctx.d) : "No Senate count here";
-      case "tpp": return S.tppMode === "swing" ? (kind === "booth" ? "New place, so no swing" : "No swing recorded") : axisNow(M()) !== "AC" ? "These two didn’t both stand here" : "No Labor v Coalition count";
-      case "flow": return "Final two weren’t Labor and the Coalition";
+      case "tpp": return S.tppMode === "swing" ? (kind === "booth" ? "New place, so no swing" : "No swing recorded") : axisNow(M()) !== "AC" ? "These two didn’t both stand here" : dawnOn() ? `No count between Labor and ${coalW()}` : "No Labor v Coalition count";
+      case "flow": return `Final two weren’t Labor and ${dawnOn() ? vsW() : "the Coalition"}`;
       case "senpref": return ctx ? spNoValue(ctx.m, kind, ctx.d) : "Too few of these ballots";
       case "seifa": return isDemo() ? (S.year !== "now" && S.year < DEMO_FROM ? "Counted from 1993 on" : "No census figure here") : "No score here";
       case "fp":
+        if (dawnOn() && ctx && !(ctx.d.fp[S.party] > 0)) return dmNoStand();
+        if (dawnOn() && kind !== "booth" && S.fpMode === "change") return "No change on file";
         if (S.fpMode !== "change") return "Didn’t stand";
         if (kind !== "booth") return "Didn’t stand both times";
         // a booth's null is never about the party: it's a lapsed venue (the
@@ -41,10 +45,10 @@ function valueText(v, kind, ctx) {
     }
   }
   switch (S.lens) {
-    case "winner": return kind === "booth" ? `${FAM_NAME[v]} led here` : FAM_NAME[v];
+    case "winner": return kind === "booth" ? `${dawnOn() && v === "ind" ? "An independent" : dawnOn() && v === "oth" ? "Another party" : tipFam(v)} led here` : tipFam(v);
     case "tpp": {
-      if (S.tppMode !== "swing" && axisNow(M()) !== "AC") { const [A, B] = axisCap(); return `${A} ${f1(v)} · ${B.replace(/^The /, "")} ${f1(100 - v)}`; }
-      return S.tppMode === "swing" ? (Math.abs(v) < 0.05 ? "No swing" : `${f1(Math.abs(v))} swing to ${v > 0 ? "Labor" : "the Coalition"}`) : `Labor ${f1(v)} · Coalition ${f1(100 - v)}`;
+      if (S.tppMode !== "swing" && axisNow(M()) !== "AC") { const [A, B] = axisCap(); return `${A} ${f1(v)} · ${B.replace(/^The /, "")} ${rest1(v)}`; }
+      return S.tppMode === "swing" ? (Math.abs(v) < 0.05 ? "No swing" : `${f1(Math.abs(v))} swing to ${v > 0 ? "Labor" : dawnOn() ? coalW() : "the Coalition"}`) : `Labor ${f1(v)} · ${tipFam("lnp")} ${rest1(v)}`;
     }
     case "fp": return S.fpMode === "change" ? `${famLeg(S.party)} ${sgn(v)} points` : `${famLeg(S.party)} ${f1(v)}%`;
     case "senate": return senGap() ? `${famLeg(S.party)} ${Math.abs(v) < 0.05 ? "level" : `${pts(v)} ${v > 0 ? "higher" : "lower"}`} in the Senate` : `${famLeg(S.party)} ${f1(v)}% in the Senate`;
@@ -61,8 +65,8 @@ function valueText(v, kind, ctx) {
 // the search box promises as much as its width can show, never clipped mid-word
 let phCtx = null;
 function fitSearchPlaceholder() {
-  const input = $("#q"), sen = S.view === "chamber" && S.house === "senate";
-  const list = sen ? ["Search a senator or state", "Search a senator", "Search"] : ["Search a seat, town, member or place", "Search a seat, member or place", "Search a seat or member", "Search a seat", "Search"];
+  const input = $("#q"), sen = S.house === "senate" && (S.view === "chamber" || dmSenMap());
+  const list = sen && SENM && SENM.lc && dawnOn() ? ["Search a member", "Search"] : sen ? ["Search a senator or state", "Search a senator", "Search"] : ["Search a seat, town, member, or place", "Search a seat, member, or place", "Search a seat or member", "Search a seat", "Search"];
   if (!phCtx) phCtx = document.createElement("canvas").getContext("2d");
   const cs = getComputedStyle(input);
   phCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -332,7 +336,11 @@ function openPanelMenu(wrap) {
   closePanelMenus();
   p.menu.hidden = false; p.trigger.setAttribute("aria-expanded", "true");
   const vv = window.visualViewport, viewportBottom = vv ? vv.height + vv.offsetTop : innerHeight;
-  p.menu.style.maxHeight = `${Math.max(0, Math.floor(viewportBottom - p.menu.getBoundingClientRect().top - 8))}px`;
+  // (the Dawn page's card stands low on a phone: a menu there opens upward, over the map)
+  wrap.classList.remove("up");
+  const tr0 = p.trigger.getBoundingClientRect(), up = dawnOn() && !FS.on && viewportBottom - tr0.bottom < 300 && tr0.top > viewportBottom - tr0.bottom;
+  wrap.classList.toggle("up", up);
+  p.menu.style.maxHeight = up ? `${Math.max(0, Math.floor(tr0.top - 64))}px` : `${Math.max(0, Math.floor(viewportBottom - p.menu.getBoundingClientRect().top - 8))}px`;
   (p.menu.querySelector('[aria-checked="true"]') || p.menu.querySelector("button"))?.focus();
 }
 // one applier for any dropdown item picked in the panel (the native select
@@ -351,6 +359,11 @@ function applyOpt(k, v) {
   else if (k === "party") S.party = v; else if (k === "from") S.from = v; else if (k === "index") S.index = v; else if (k === "infm") S.infMode = v; else if (k === "incv") S.incMode = v; else if (k === "agev") S.ageMode = v; else if (k === "eduv") S.eduMode = v; else if (k === "famv") S.famMode = v; else if (k === "immv") S.immMode = v; else if (k === "cob") S.cob = v || null; else if (k === "rel") S.rel = v || "norel"; else if (k === "ten") S.ten = v || "mort"; else if (k === "anc") S.anc = v || "english"; else if (k === "occ") S.occ = v || "socprof"; else if (k === "ind") S.ind = v || "ag"; else if (k === "mar") S.mar = v || "marr";
   lensParamChanged();
 }
+// a measure with one reading at this election goes by that reading's name, as it has no menu of its own to give it
+function soleView(m, x) {
+  const [ks, names] = x === LENS_AGE ? [ageViews(m), AGE_NAME] : x === LENS_EDU ? [EDU_MODES.filter((k) => !m.hasLane || m.hasLane[k] !== false), EDU_NAME] : [[]];
+  return ks.length === 1 ? names[ks[0]] : "";
+}
 function censusSelects(m, cls = "") {
   const peopleExtra = [
     ...(m.relKeys && m.relKeys.length ? [[LENS_REL, "Religion"]] : []),
@@ -363,19 +376,20 @@ function censusSelects(m, cls = "") {
     [null, "Advantage, ABS SEIFA"],
     ...ixFor(m).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
     [null, "People"],
-    ...dmFor(m).map((x) => [x, DM_NAME[x]]),
+    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
     ...peopleExtra,
   ], S.index, "Census measure")];
   if (isDemo()) {
     // on Household income a second picker reads the measure: the median
     // spectrum lands; the two share views sit beside it (loinc/hiinc as
     // standalone menu lanes until 2026-10-31)
-    if (S.index === LENS_INC && hasInc(m)) out.push(lgMenu("incv", INC_MODES.map((k) => [k, INC_NAME[k]]), S.incMode, "Income measure"));
+    if (S.index === LENS_INC && hasInc(m)) out.push(lgMenu("incv", INC_MODES.map((k) => [k, incName(m, k)]), S.incMode, "Income measure"));
     // on Age the same picker reads the nine views: the median-age spectrum
     // lands, the aged band shares beside it (a65/a2034 as menu lanes
     // until their fold 2026-10-31, the 2026-11-13 band set replacing
     // 20-34 with 18-34 and adding 0-18, 55+ and 85+)
-    if (S.index === LENS_AGE) out.push(lgMenu("agev", AGE_MODES.map((k) => [k, AGE_NAME[k]]), S.ageMode, "Age view"));
+    // (and the ones the election's lanes carry)
+    if (S.index === LENS_AGE && ageViews(m).length > 1) out.push(lgMenu("agev", ageViews(m).map((k) => [k, AGE_NAME[k]]), S.ageMode, "Age view"));
     // on Education the same picker now reads the three schooling views:
     // the university share lands, the two highest-school-year reads
     // beside it ("Year 12 or less" split into "Year 12" and "Year 10
@@ -424,9 +438,10 @@ function censusSelects(m, cls = "") {
   return out;
 }
 function basisHTML() {
-  const sen = S.view === "chamber" && S.house === "senate";
-  const list = sen ? SEN_LENSES : yearLenses(S.year);
-  const cur = sen ? S.senLens : S.lens === "senpref" ? "flow" : S.lens;
+  // (the Dawn page's tabs, House and Senate each their own: app-9c-dawn-senate.js)
+  const dm = dawnOn(), sen = !dm && S.view === "chamber" && S.house === "senate";
+  const list = dm ? dmTabsFor(S.year, S.house).map(([id, label]) => ({ id, label })) : sen ? SEN_LENSES : yearLenses(S.year);
+  const cur = sen ? S.senLens : S.lens === "senpref" && !dm ? "flow" : S.lens;
   const label = (l) => l.id === "informal" ? "Informality" : l.label;
   const current = list.find((l) => l.id === cur) || list[0];
   return `<div class="lg-t lg-basis lg-row"><span class="lg-label" id="base-label">Show</span><span class="lg-bmenu"><button type="button" class="st-sclab" data-basis-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="base-menu" aria-label="Show: ${label(current)}">${label(current)} <svg width="8" height="6" viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3.2L7 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><span class="st-scm" id="base-menu" hidden role="menu" aria-labelledby="base-label">${list.map((l) => `<button type="button" data-base="${l.id}" data-base-house="${sen ? "senate" : "house"}" role="menuitemradio" aria-checked="${cur === l.id}" tabindex="-1">${label(l)}</button>`).join("")}</span></span></div>`;
@@ -440,7 +455,7 @@ function legendHTML(m) {
   // the Draw switch leads the strip's close on the map view — its note right after
   const drawRow = S.view === "map" ? drawRowHTML(m) : "";
   // the chamber view chooses its chamber first
-  let h = (S.view === "chamber" ? houseSwitchHTML() : "") + basisHTML();
+  let h = (S.view === "chamber" || (dawnOn() && dmHasUpper()) ? houseSwitchHTML() : "") + basisHTML();
   // (everything the lens adds — its settings and notes — gathers below into one block under Base)
   const subAt = h.length;
   switch (S.lens) {
@@ -484,7 +499,7 @@ function legendHTML(m) {
       h += `<div class="lg-t">Where ${opt("from", S.from, from)} preferences went</div>${matchup || source ? `<div class="lg-t lg-opts">${matchup}${source}</div>` : ""}`;
 
       const fe = m.res.flBasis === "modelled" ? flowErrOf(m, S.from) : null;
-      if (fe) h += `<div class="lg-note">Modelled estimates — South Australia publishes no per-candidate splits. ${fe.seat ? `Nine in ten of the model’s per-seat estimates land within ${f0(fe.v)} points of a counted split.` : `Labor v One Nation splits are checked only in total, to within about ${f0(fe.v)} points, never seat by seat.`}</div>`;
+      if (fe) h += `<div class="lg-note">Modelled estimates — ${isQld() ? "Queensland" : "South Australia"} publishes no per-candidate splits. ${fe.seat ? `Nine in ten of the model’s per-seat estimates land within ${f0(fe.v)} points of a counted split.` : `Labor v One Nation splits are checked only in total, to within about ${f0(fe.v)} points, never seat by seat.`}</div>`;
       if (m.res.flOpv) h += `<div class="lg-note">Counted, not modelled — New South Wales re-counted every ballot paper. Preferences there are optional, so a ballot can exhaust before the final two; a share reads the ballots that reached them.</div>`;
       break;
     }
@@ -527,7 +542,7 @@ function legendHTML(m) {
         // family's band-share views ride the ageCuts record (medians and
         // pool-computed national reads, never pooled here)
         const ausShare = isAge()
-          ? (S.ageMode === "med" ? (m.ageCuts && m.ageCuts.medAge) : (AGE_CUT_VIEWS.has(S.ageMode) ? (m.ageCuts && m.ageCuts[S.ageMode]) : (aus.demo && demoAreaShare(aus.demo))))
+          ? (S.ageMode === "med" ? (m.ageCuts && m.ageCuts.medAge) : (aus.demo && demoAreaShare(aus.demo)))
           : (aus.demo && demoAreaShare(aus.demo));
         // the median lanes price their axes in dollars and years; every
         // other people lane reads percentages
@@ -536,7 +551,7 @@ function legendHTML(m) {
         // year's dollars — the median spectrum reads the national
         // household line straight — then the same census-basis tail
         // (interpolated years name the blend, never one epoch)
-        const incEpochBrk = `${m.demoInterp ? " (census-year dollars)" : m.incomeCuts && m.incomeCuts.dollarsYear ? ` (${m.incomeCuts.dollarsYear} dollars)` : ""}`;
+        const incEpochBrk = `${m.demoInterp && m.incomeCuts && m.incomeCuts.sides ? " (census-year dollars)" : m.incomeCuts && m.incomeCuts.dollarsYear ? ` (${m.incomeCuts.dollarsYear} dollars)` : ""}`;
         // a frame without a national median record (the state frames'
         // GCP lanes today) shows the seats' medians only — the note says
         // why the places carry none
@@ -557,9 +572,9 @@ function legendHTML(m) {
         // the 2026-10-31 lane notes: each carries its basis the way the
         // older lanes do (the older lanes' honest phrasing is part of
         // the lane-set's contract now)
-        const PT_SINGLE = "Share of employed people whose ONE listed method of travel to work was train, bus or ferry+tram — the 1991 census's journey-to-work print keeps a single method per worker (no multi-method legs before the 1996 edition)";
+        const PT_SINGLE = "Share of employed people whose ONE listed method of travel to work was train, bus, or ferry+tram — the 1991 census's journey-to-work print keeps a single method per worker (no multi-method legs before the 1996 edition)";
         const NOTE_ARC = {
-          pt: "Share of employed people who travelled to work by train, bus, tram or ferry — any one or more of those legs",
+          pt: "Share of employed people who travelled to work by train, bus, tram, or ferry — any one or more of those legs",
           noncit: "Share of residents not listed as Australian citizens (the census doesn't break out a not-stated share separately here: they're inside the complement)",
           bigfam: "Share of women aged 15+ who have had more than two children",
           hl: "Share of residents counted homeless in the ABS's census estimate, measured per SA2 statistical area (coarser than the other census measures)",
@@ -578,18 +593,17 @@ function legendHTML(m) {
           : isRel() ? `Share of residents who ${RELISMS[S.rel]}`
           : isTen() ? `Share of dwellings that ${TENESMS[S.ten]}`
           : isAnc() ? `Share of residents who ${ANCISMS[S.anc]} (people could name up to two ancestries, so the options don't add up to a whole)`
-          : isOcc() ? `Share of workers who ${OCCISMS[S.occ]} (the seven classes aren't exhaustive — technicians, service, clerical and sales workers sit in no class — so the options don't add up to a whole)`
+          : isOcc() ? `Share of workers who ${OCCISMS[S.occ]} (the seven classes aren't exhaustive — technicians, service, clerical, and sales workers sit in no class — so the options don't add up to a whole)`
           : isMar() ? `Share of people aged 15+ who ${MARISMS[S.mar]} (registered marital status; those who never stated one sit outside the share)`
           : isImm() ? NOTE_ARC[S.immMode] || `Share of ${censusWho(m).phrase}`
           : S.index === "pt" ? ptNote
           : NOTE_ARC[S.index] || `Share of ${censusWho(m).phrase}`;
-        const basisTail = m.demoInterp ? `interpolated between the ${m.demoInterp.c0} and ${m.demoInterp.c1} censuses to election day${m.demoBasis === "venue" ? `, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : `, where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.` : m.demoBasis === "venue" ? `${m.year < 2004 ? 2001 : m.year < 2013 ? 2006 : 2011} census, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in.` : m.demoBasis === "sa1" ? `${m.demoYear ?? 2021} census, of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}.` : `2021 census, where each ${boothsOn ? "place’s" : "seat’s"} voters live.`;
-        // a birthplace sub-view's tail ignores the blend epoch (cob rides
-        // the measured census — 2004's measured side is the 2001 census)
-        const cobTail = m.demoBasis === "venue" ? `${m.year < 2007 ? 2001 : m.year < 2013 ? 2006 : 2011} census, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in.` : m.demoBasis === "sa1" ? `${m.demoYear ?? 2021} census, of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}.` : `2021 census, where each ${boothsOn ? "place’s" : "seat’s"} voters live.`;
+        // (the census or pair this measure is read from: demoFrom)
+        const [cA, cB] = demoFrom(m);
+        const basisTail = cB ? `interpolated between the ${cA} and ${cB} censuses to election day${m.demoBasis === "venue" ? `, of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : `, where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.` : `${cA} census, ${m.demoBasis === "venue" ? `of the census areas ${boothsOn ? "the places stand" : "the polling places stand"} in` : m.demoBasis === "sa1" ? `of the SA1 census area${boothsOn ? " each polling place stands in" : "s that make up each district"}` : `where each ${boothsOn ? "place’s" : "seat’s"} voters live`}.`;
         // the Areas drawing names its own ground: the census's areas as counted
         const arTail = arOn ? `${areasVintage(m)} census, as counted in each of the census’s own areas${m.demoInterp && m.demoInterp.nearestSide === areasVintage(m) ? " (this frame’s figures blend two censuses — the areas paint the nearest single one)" : ""}.` : null;
-        h += `<div class="lg-note">${early ? "Census people figures start at the 1993 election: 1993, 1996 and 1998 read blended census shares over the two censuses that bracket each election; 2001 reads its own census; 2004 to 2019 blend between the two censuses that bracket them; 2022 reads the 2021 census." : noInc ? "Income figures follow the era prints — the 1991 household share (weekly-equivalent) on the 1993 and 1996 elections, 2001 onward per-adult (the 1996 census prints no household-income table at all): 2001 to 2013 read the census areas the polling places stand in, from 2016 they follow the voters." : `${headNote}${headNote.endsWith(")") || headNote.endsWith('"') || headNote.endsWith(".") ? " " : ", "}${arOn ? arTail : isCob() ? cobTail : basisTail}${aus.demo && ausShare != null ? ` ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Nationwide"}: ${incMed() ? mny(ausShare) : ageMed() ? Math.round(ausShare) : `${f1(ausShare)}%`}.` : ""}`}</div>`;
+        h += `<div class="lg-note">${early ? "Census people figures start at the 1993 election: 1993, 1996 and 1998 read blended census shares over the two censuses that bracket each election; 2001 reads its own census; 2004 to 2019 blend between the two censuses that bracket them; 2022 reads the 2021 census." : noInc ? "Income figures follow the era prints — the 1991 household share (weekly-equivalent) on the 1993 and 1996 elections, 2001 onward per-adult (the 1996 census prints no household-income table at all): 2001 to 2013 read the census areas the polling places stand in, from 2016 they follow the voters." : `${headNote}${headNote.endsWith(")") || headNote.endsWith('"') || headNote.endsWith(".") ? " " : ", "}${arOn ? arTail : basisTail}${aus.demo && ausShare != null ? ` ${m.demoBasis === "sa1" ? stNameCap(m.year) : "Nationwide"}: ${incMed() ? mny(ausShare) : ageMed() || arrMed() ? Math.round(ausShare) : `${f1(ausShare)}%`}.` : ""}`}</div>`;
         break;
       }
       const arSf = drawOf(m) === "areas" && AR.packOf != null && AR.pack;
@@ -607,7 +621,7 @@ function legendHTML(m) {
   if (S.view === "chamber" && m.seating) {
     const md = seatMode(m);
     const by = { winner: "winning share", tpp: S.tppMode === "swing" ? "swing" : "two-party share", fp: "primary vote", flow: "preference flow", informal: "informal vote", cls: "seat type", seifa: "census measure" }[S.lens];
-    h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the Parliament’s seating plan of ${m.seating.plan}${m.seating.note ? `, ${m.seating.note}` : ""}.` : `By ${by}, each side from the Speaker’s end.`}</span></div>`;
+    h += `<div class="lg-seat" role="group" aria-label="How the chamber is arranged"><button type="button" data-seat="plan" aria-pressed="${md === "plan"}">As seated</button><button type="button" data-seat="sort" aria-pressed="${md === "sort"}">Sorted</button><span>${md === "plan" ? `From the ${dawnOn() ? dmPlanOf(m) : `Parliament’s seating plan of ${m.seating.plan}`}${m.seating.note ? `, ${dawnOn() ? m.seating.note.split(/ — |; /)[0] : m.seating.note}` : ""}.` : `By ${by}, each side from the Speaker’s end.`}</span></div>`;
   }
   if (S.view !== "map" && boothsOn && drawOf(m) !== "balloons") h += `<div class="lg-shapes"><span><i></i>Polling place</span><span><i class="sq"></i>Early voting</span><span>Size: votes</span></div>`;
   if (S.view === "map") {
@@ -775,7 +789,7 @@ function filterHTML(m) {
   const chip = (attr, v, on, label, sw) => `<button type="button" ${attr}="${v}" aria-pressed="${on}">${sw || ""}<span class="tw" data-t="${label}">${label}</span></button>`;
   const states = `<div class="lg-jump lg-filter lg-row" id="state-filters" role="group" aria-label="Filter by state or territory"><b>State/territory</b>${chip("data-state", "", !st, "All")}${CITIES.map(([, s2]) => chip("data-state", s2, st === s2, STATE_ABBR[s2] || s2)).join("")}</div>`;
   const kinds = CLS.map((c, k) => [c, k]).filter(([c]) => m.divs.some((d) => d.cls === c));
-  const types = kinds.length ? `<div class="lg-jump lg-filter lg-typefilter lg-row" id="type-filters" role="group" aria-label="Filter by seat type"><b>Seat type</b>${chip("data-cls", "", !cls, "All")}${kinds.map(([c, k]) => chip("data-cls", c, cls === c, esc(CLS_SHORT[c]), S.lens === "cls" ? `<i style="background:${css(TH.cls[k])}"></i>` : "")).join("")}</div>` : "";
+  const types = kinds.length && !dmDotMap() ? `<div class="lg-jump lg-filter lg-typefilter lg-row" id="type-filters" role="group" aria-label="Filter by seat type"><b>Seat type</b>${chip("data-cls", "", !cls, "All")}${kinds.map(([c, k]) => chip("data-cls", c, cls === c, esc(CLS_SHORT[c]), S.lens === "cls" ? `<i style="background:${css(TH.cls[k])}"></i>` : "")).join("")}</div>` : "";
   return states + types;
 }
 /* a phone's control panel: the chip rows (State, Seat type, the map's Draw and
@@ -789,10 +803,10 @@ function compactPanelHTML(m) {
   if (!STATE_YEARS.has(m.year)) {
     pairs.push(["State/territory", lgMenu("fst", [["", "All"], ...CITIES.map(([, st]) => [st, STATE_ABBR[st] || st])], S.f.st || "", "Filter by state or territory")]);
     const kinds = CLS.filter((c) => m.divs.some((d) => d.cls === c));
-    if (kinds.length) pairs.push(["Seat type", lgMenu("fcls", [["", "All"], ...kinds.map((c) => [c, CLS_SHORT[c]])], S.f.cls || "", "Filter by seat type")]);
+    if (kinds.length && !dmDotMap()) pairs.push(["Seat type", lgMenu("fcls", [["", "All"], ...kinds.map((c) => [c, CLS_SHORT[c]])], S.f.cls || "", "Filter by seat type")]);
   }
-  if (S.view === "map") {
-    pairs.push(["Draw", lgMenu("draw", drawOpts(m).map(({ k, t, why }) => [k, t, !!why, why]), drawOf(m), "Draw the map as")]);
+  if (S.view === "map" && !dmDotMap()) {
+    pairs.push(["Draw", lgMenu("draw", drawOpts(m).map(({ k, t, why }) => [k, t, !!why, why]), chartOn(m) ? "chart" : drawOf(m), "Draw the map as")]);
     const j = stOfYear(S.year);
     pairs.push(["Jump to", lgMenu("jump", [[null, "City"], ...CITIES.map(([n, st], k) => (!j || st === j ? [String(k), n] : null)).filter(Boolean), [null, "On the map"], ["water", S.waterOff ? "Show water" : "Hide water"], ["towns", S.townsOff ? "Show city names" : "Hide city names"]], "", "Go to a city")]);
   }
@@ -814,6 +828,7 @@ function waterToggleHTML(on) {
 }
 /* the map's Jump-to row: cities are jump targets, independent of the filters */
 function jumpHTML() {
+  if (dmDotMap()) return ""; // (the Dawn page's members as dots have no close-up to go to, nor another way to be drawn)
   const j = stOfYear(S.year);
   const cities = CITIES.map(([n, st], k) => !j || st === j ? `<button type="button" data-city="${k}">${n}</button>` : "").join("");
   return `<div class="lg-jump lg-row" id="cities" role="group" aria-label="Go to a city"><b>Jump to</b>${cities}</div>`;
@@ -857,14 +872,17 @@ let tipAt = null, tipClient = null; // the pointer on the map's plane, for the s
 const tipRefresh = () => { if (S.hover && !tip.hidden && tipClient) showTipAt(tipFor(S.hover), tipClient[0], tipClient[1]); };
 function tipFor(h) {
   if (h && h.kind === "sen") return SENM ? senTip(SENM, h.i) : "";
+  if (h && h.kind === "sst") return SENM ? dmStateTip(h.st) : "";
   const m = M(); if (!h || !m) return "";
+  if (h.mem != null) return dmMemTip(m, h.mem);
+  if (h.kind === "div" && dmHcMap()) return dmHcTip(m, h.i);
   if (h.kind === "bal") return balloonTip(m, h.g);
   const goes = h.go ? `<div class="ts">Click to go out to the island</div>` : "";
   if (h.kind === "isl") return `<div class="tn">${esc(h.isl)}</div><div class="ts">In no seat at this election</div>${goes}`;
   if (h.kind === "div") {
     const d = m.divs[h.i];
     const v = divValue(m, h.i);
-    const sp = h.i === m.speaker ? " · Speaker" : "";
+    const sp = h.i === m.speaker && !(dawnOn() && isHareClark(m)) ? " · Speaker" : ""; // (an electorate of several members isn't its Speaker's)
     const holder = d.hold;
     // on a surface the pointer reads the spot first; the seat's own figure follows
     const surf = drawOf(m) === "surface", here = surf && !h.isl && SF.m === m && SF.key === readingKey(m) && !(SF.none && SF.none[h.i]) ? SF.here : null;
@@ -872,13 +890,13 @@ function tipFor(h) {
     const arh = drawOf(m) === "areas" && AR.pack ? AR.here : null;
     const first = arh && arh.v != null
       ? `<div class="tv">This census area: ${esc(valueText(arh.v, "div", { m, d }))}</div><div class="ts">Census SA1 ${esc(arh.code)} · within ${esc(arh.sa2)}</div><div class="ts">A census area of ${int(arh.pop)} residents, as counted at the ${areasVintage(m)} census</div>`
-      : surf ? (h.isl ? `<div class="tv">No surface drawn for this island; select a polling place for its result</div>` : here ? `<div class="tv">Nearby polling places: ${esc(here.fam ? `${FAM_NAME[here.fam]} by ${f0(here.lead)}` : valueText(here.v, "div", { m, d }))}</div><div class="ts">${int(here.count)} contributing places · nearest ${f1(here.nearest)} km · smoothed estimate</div>` : `<div class="tv">No supported local estimate here</div>`) : "";
+      : surf ? (h.isl ? `<div class="tv">No surface drawn for this island; select a polling place for its result</div>` : here ? `<div class="tv">Nearby polling places: ${esc(here.fam ? `${tipFam(here.fam)} by ${f0(here.lead)}` : valueText(here.v, "div", { m, d }))}</div><div class="ts">${int(here.count)} contributing places · nearest ${f1(here.nearest)} km · smoothed estimate</div>` : `<div class="tv">No supported local estimate here</div>`) : "";
     return `<div class="tn">${ds(d.n)}<span>${h.isl ? esc(h.isl) + " · " : ""}${STATE_SHORT[d.st]}${sp}</span></div>${first}<div class="${here || first ? "ts" : "tv"}">${here || first ? "The whole seat: " : ""}${esc(valueText(v, "div", { m, d }))}</div><div class="ts">${ds(holder.n)}, ${esc(leaderName(holder))}${S.lens === "winner" ? ` · ${d.by ? "by-election" : "margin"} ${f1(d.margin)}` : ""}</div>${goes}`;
   }
   const b = m.booth, j = h.i, D = m.divs[b.d[j]];
   const ld = b.lead[j], lname = ld ? pairNames(ld, ld === D.A ? D.B : D.A)[0] : "";
   const nominal = Number.isNaN(b.x[j]) ? `<div class="ts">No fixed spot: placed nominally in its seat</div>` : "";
-  return `<div class="tn">${ds(b.name[j])}<span>${ds(D.n)}</span></div><div class="tv">${esc(valueText(drawOf(m) === "seats" ? boothValue(m, j) : drawValue(m, j), "booth", { m, d: D }))}</div><div class="ts">${int(b.votes[j])} votes${ld ? ` · ${esc(lname)} ${f1(b.leadPct[j])}` : ""}</div>${nominal}`;
+  return `<div class="tn">${ds(b.name[j])}<span>${ds(D.n)}</span></div><div class="tv">${esc(valueText(drawOf(m) === "seats" ? boothValue(m, j) : drawValue(m, j), "booth", { m, d: D }))}</div><div class="ts">${votesN(b.votes[j])}${ld ? ` · ${esc(lname)} ${f1(b.leadPct[j])}` : ""}</div>${nominal}`;
 }
 
 /* =============================== selection =============================== */
@@ -891,8 +909,11 @@ function select(sel, opts = {}) {
   // the frame again, not a slice of it (a seat's way up read "Victoria ·
   // vic22" over the identical figure block the frame head carries)
   if (sel.level === "state" && STATE_YEARS.has(S.year)) sel = { level: "aus" };
-  const prevDiv = selDiv();
+  // the Dawn page's Senators have no seats: one chosen there opens on the Senate's vote in it, or (a council's election) in the House
+  if (dawnOn() && S.house === "senate" && S.lens === "winner" && (sel.level === "div" || sel.level === "booth")) { const v = dmTabsFor(S.year, "senate").some(([id]) => id === "senate"); dmGo(v ? "senate" : "reps", v ? "senate" : "winner", () => select(sel, opts)); return; }
+  const prevDiv = selDiv(), was = S.sel;
   S.sel = sel;
+  if (dawnOn()) { dmTrace(was, sel); dmFollow(sel); }
   /* the State filter IS the map's state selection: a state arrived at any
      side (its chip, search, a seat's way up) turns it on, the whole frame
      again turns it off, and a seat chosen outside it lets it go. The Seat
@@ -913,7 +934,7 @@ function select(sel, opts = {}) {
   renderStory(true);
   if (S.view === "list") renderList(true);
   renderFilterPill(); legendIfChanged(); updateHint(); renderTimeline(); writeURL();
-  if (isPhone() && opts.scroll !== false && sel.level !== "aus") { /* the story sits under the map on a phone: nothing to scroll */ }
+  if (dawnOn() && opts.scroll !== false && sel.level !== "aus") dmHeadUp();
   schedule();
 }
 /* the way back from an island: to its seat on the mainland (or the country,
@@ -956,19 +977,20 @@ function updateHint() {
   // picture (renderLegend's pollKey) — the hint itself stands down in it
   const keyGate = !!(M() && boothsShown() && drawOf(M()) !== "balloons" && (drawOf(M()) === "seats" || selDiv() != null || T.k >= K_ALL));
   el.style.display = keyGate ? "none" : "";
-  const show = S.view === "map" && !keyGate && selDiv() == null && (T.k < K_ALL || drawOf(M()) === "surface") && !!M();
+  const show = S.view === "map" && !dmDotMap() && !keyGate && selDiv() == null && (T.k < K_ALL || drawOf(M()) === "surface") && !!M();
   el.textContent = !show ? "" : drawOf(M()) === "balloons" ? "Balloons join where they’d overlap; zoom in to part them" : drawOf(M()) === "surface" ? "Hover to check local coverage, or choose a seat to see its polling places" : "Zoom in, or choose a seat, to see its polling places";
   el.style.opacity = show ? "1" : "0";
   // the row stays while a jump selection is live, so it can be toggled back off
   jumpRowVis($("#cities"));
   // the jump-back control lives wherever the default view no longer is
-  $("#zback").hidden = !(S.view === "map" && (S.sel.level !== "aus" || T.k > HOME.k * 1.001));
+  const back = S.view === "map" && (S.sel.level !== "aus" || (dmDotMap() ? dmSenMap() && S.ssel.level !== "aus" : T.k > HOME.k * 1.001)) && !(dawnOn() && !FS.on && away), zb = $("#zback"); // (out at an island the Dawn page's one way back says where to)
+  if (zb.hidden === back) { zb.hidden = !back; if (dawnOn() && M()) dmFurn = null; }
 }
 
 /* =============================== search =============================== */
 let sugg = [], suggAt = -1;
 function runSearch() {
-  const m = M(), el = $("#sugg"), q = S.q.trim(), sen = senOn();
+  const m = M(), el = $("#sugg"), q = S.q.trim(), sen = senOn() || (dmSenMap() && !!SENM);
   if (S.view === "list") { el.hidden = true; renderList(); return; }
   if (!m || q.length < 2) { el.hidden = true; sugg = []; $("#q").setAttribute("aria-expanded", "false"); return; }
   const toks = norm(q).split(/\s+/).filter(Boolean);
@@ -986,7 +1008,8 @@ function runSearch() {
   const order = ["state", "sen", "div", "town", "mp", "cand", "booth"];
   sugg = order.flatMap((k) => groups[k]);
   suggAt = sugg.length ? 0 : -1;
-  const label = { state: "States and territories", sen: "Senators", div: "Seats", town: "Towns and cities", mp: isNowY(S.year) ? "Members" : "Members elected", cand: "Candidates", booth: "Polling places" };
+  const lc = sen && SENM.lc && dawnOn();
+  const label = { state: "States and territories", sen: lc ? "Members" : "Senators", div: "Seats", town: "Towns and cities", mp: isNowY(S.year) ? "Members" : "Members elected", cand: "Candidates", booth: "Polling places" };
   let html = "", n = 0;
   for (const k of order) {
     if (!groups[k].length) continue;
@@ -998,7 +1021,7 @@ function runSearch() {
       n++;
     }
   }
-  el.innerHTML = html || `<div class="none">${sen ? "No senator or state" : "No seat, town, member or place"} matches “${esc(q)}”.</div>`;
+  el.innerHTML = html || `<div class="none">${lc ? "No member" : sen ? "No senator or state" : "No seat, town, member, or place"} matches “${esc(q)}”.</div>`;
   el.hidden = false; $("#q").setAttribute("aria-expanded", "true");
 }
 function chooseSugg(k) {
@@ -1047,15 +1070,16 @@ function updateCanvasVis() {
 }
 function setView(v, quiet) {
   if (v === S.view) return;
+  if (dawnOn() && v === "chamber" && dmNeeds(S.year, S.house, S.lens, v).length) { dmToRoom(quiet); return; } // (the room first)
   const prev = S.view;
   // the Senate has no map: into or out of its chamber the view changes without the morph
-  const senate = S.house === "senate" && (prev === "chamber" || v === "chamber");
+  const senate = S.house === "senate" && (prev === "chamber" || v === "chamber"), stood = dawnOn() && v === "chamber" ? dmMapWas() : null, dots = stood && dmDotMap() ? stood : null;
   S.view = v;
   townHits.length = 0; townHiIdx = -1;
   // (a built contest is the map's alone: the chamber and the list go back to the counted figures, colours too)
   if (S.axis !== "AC" && S.lens === "tpp" && S.draw !== "seats") recolor(false);
   $$(".mp-views .rd-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-  if (senate) { renderLenses(); if (v === "chamber") needSenateFloor(); }
+  if (senate) { renderLenses(); if (v === "chamber" && !dawnOn()) needSenateFloor(); }
   // the count word follows the view (divisions / seats / members), so the
   // eyebrow re-words on every swap even when the election stays the same
   $("#mp-meta").textContent = metaLine();
@@ -1074,10 +1098,14 @@ function setView(v, quiet) {
   hideTip(); S.hover = null;
   if (list) { $("#sugg").hidden = true; renderList(); }
   else {
-    if (!senate && ((prev === "map" && v === "chamber") || (prev === "chamber" && v === "map"))) morph = reduceMotion ? null : { t0: performance.now(), dur: 1000, to: v };
+    if (!senate && !dots && !(dawnOn() && dmDotMap()) && ((prev === "map" && v === "chamber") || (prev === "chamber" && v === "map"))) morph = reduceMotion ? null : { t0: performance.now(), dur: 1000, to: v, was: stood && stood.was, F: dawnOn() && v === "map" && chMain ? chMain.F : null };
     // the map always opens at its fit — the transform persists across views,
     // and an unfitted one lands on the country's north-west corner
     if (v === "map" && prev !== "map") fitSelection(0);
+    // (on Dawn a map of members and their chamber trade places member by member)
+    if (dots) dmFlight("chamber", dots); else if (dawnOn() && prev === "chamber" && dmDotMap()) dmFlight("map");
+    // (a phone's key lies on the map: it comes in once the room has gone from under it)
+    if (dawnOn() && prev === "chamber" && !reduceMotion && !FS.on && (dmNarrow() || dmShort())) $("#dm-key").animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], 900);
   }
   renderLegend(); renderFilterPill(); updateHint(); renderBack(); writeURL();
   if (!quiet) renderStory(true);
@@ -1087,6 +1115,7 @@ function setView(v, quiet) {
 // previous, 2001, has none — waiting on it sent the Senate and Preferences lenses round for ever)
 const spPrevOwed = (y) => { const p = prevYearOf(spYear(y)); return p != null && spYear(p) != null && !SPD[spYear(p)]; };
 function setLens(id) {
+  if (dawnOn()) { dmGo(id === "senate" || id === "senpref" ? "senate" : id === "winner" ? S.house : "reps", id); return; }
   if (S.lens === id) return;
   // the Preferences tab, clicked while it reads the Senate's ballots, stays where it is
   if (id === "flow" && S.lens === "senpref" && !lensFlip) return;
@@ -1134,6 +1163,7 @@ function setSenLens(id) {
 let houseFade = null;
 async function setHouse(h) {
   if (h === S.house) return;
+  if (dawnOn()) return dmGo(h, dmAcross(h));
   const spot = takeSpot(), from = CM();
   // a state election has no Senate: the one sitting then is the last federal election's
   if (h === "senate" && !SEN_YEARS.includes(S.year)) await setYear(senYearFor(S.year));
@@ -1173,8 +1203,10 @@ function showLoading(on, msg) {
   const el = $("#loading");
   el.hidden = !on; el.classList.toggle("err", !!msg); el.textContent = msg || "";
   el.setAttribute("aria-label", msg ? "" : "Loading");
+  // (over a map that's still good, the word goes once it's been read)
+  if (dawnOn()) { clearTimeout(showLoading.t); el.toggleAttribute("role", false); if (msg) { el.setAttribute("role", "alert"); if (M() && M().divs) showLoading.t = setTimeout(() => showLoading(false), 7000); } }
   el.style.left = el.style.top = "";
-  if (!on || msg || S.view !== "chamber") return;
+  if (!on || msg || S.view !== "chamber" || dawnOn()) return;
   const r = $("#stage").getBoundingClientRect();
   if (!r.width) return;
   // (the states' floors are drawn from the start; the Senate's only once fetched)
@@ -1183,15 +1215,16 @@ function showLoading(on, msg) {
   el.style.left = F.X(0) + "px"; el.style.top = F.Yp(geom.aisle) + "px";
 }
 async function setYear(y) {
-  if (y === S.year) return;
+  if (y === S.year) { if (dawnOn() && dmSoon.y != null) dmStay(); return; }
   if (!FS.auto) fsStop();
 
   // the spot is taken now, while it's fresh: the election may take a while to load
-  const from = S.year, a = M(), spot = takeSpot();
+  const from = S.year, a = M(), spot = takeSpot(); let sat = null; // (the chamber that was open, on Dawn)
   // a state election on the timeline has no Senate: it opens in the House's chamber
-  if (S.house === "senate" && !SEN_YEARS.includes(y)) { S.house = "reps"; chAnim = null; chLast.clear(); renderLenses(); }
+  // (on Dawn the map stays as it is until the election is here, and settles its chamber and tab then)
+  if (!dawnOn() && S.house === "senate" && !SEN_YEARS.includes(y)) { S.house = "reps"; chAnim = null; chLast.clear(); renderLenses(); }
   // ... and the Senate-vote/seat-type lenses are AEC reads the state frames don't offer
-  if (STATE_YEARS.has(y) && FED_LENS.has(S.lens) && !(S.lens === "senpref" && SEN_PREF_STATE_FRAMES.has(y))) { clsLensShelved ||= S.lens === "cls"; S.lens = S.lens === "senpref" ? "flow" : "winner"; }
+  if (!dawnOn() && STATE_YEARS.has(y) && FED_LENS.has(S.lens) && !(S.lens === "senpref" && SEN_PREF_STATE_FRAMES.has(y))) { clsLensShelved ||= S.lens === "cls"; S.lens = S.lens === "senpref" ? "flow" : "winner"; }
   // the shelved cls lens returns itself on the federal frame that can hold it
   if (!STATE_YEARS.has(y) && clsLensShelved && S.lens === "winner") { S.lens = "cls"; clsLensShelved = false; }
   // the stamp names the election at the press; while it loads the stamp's rule runs and a
@@ -1199,52 +1232,66 @@ async function setYear(y) {
   const dir = yearDir(from, y), tok = ++yearTok;
   showStamp(y, dir);
   const ready = Y[y] && Y[y].divs;
-  if (!ready) { ywait = { t0: performance.now(), dir }; schedule(); }
+  if (!ready) { ywait = { t0: performance.now(), dir }; schedule(); if (dawnOn()) dmSoon(y); }
   // the Senate's chamber moves with the timeline: that election's Senate too
-  try { await Promise.all([needPpl() ? loadYear(y).then(() => loadPpl(y)) : loadYear(y), S.house === "senate" ? loadSenate(y) : null, S.lens === "senate" || (S.lens === "senpref" && svYear(y) != null) ? Promise.all([loadSenateDeck(y), loadSenatePrefsPair(y), loadSenatePair(y), loadSenateFloor()]) : null, S.lens === "senpref" && svYear(y) == null ? loadSenatePrefsPair(y) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[y] != null && !STATE_YEARS.has(y) ? loadSenatePrefs(AXIS_FRAMES[y]) : null]); } catch (e) { if (tok === yearTok) { ywait = null; stampDone(); } console.error(e && e.stack || e); showLoading(true, "That election didn’t load. Try again."); return; }
+  try { await Promise.all([needPpl() ? loadYear(y).then(() => loadPpl(y)) : loadYear(y), ...(dawnOn() ? dmAhead(y) : S.house === "senate" ? [loadSenate(y)] : []), dawnOn() ? null : S.lens === "senate" || (S.lens === "senpref" && svYear(y) != null) ? Promise.all([loadSenateDeck(y), loadSenatePrefsPair(y), loadSenatePair(y), loadSenateFloor()]) : null, !dawnOn() && S.lens === "senpref" && svYear(y) == null ? loadSenatePrefsPair(y) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[y] != null && !STATE_YEARS.has(y) ? loadSenatePrefs(AXIS_FRAMES[y]) : null]); if (dawnOn()) await dmAheadAll(y, () => tok === yearTok); } catch (e) { if (dawnOn()) { if (tok !== yearTok) return; dmSoon(null, true); } if (tok === yearTok) { ywait = null; stampDone(); } console.error(e && e.stack || e); showLoading(true, "That election didn’t load. Try again."); return; }
+  // (one asked for since, by a reader who didn't wait, is the one to show)
+  if (dawnOn()) {
+    if (tok !== yearTok) return;
+    dmSoon(null);
+    if (S.view === "chamber") sat = CM();
+    const h = S.house, v = S.view; dmSettle(y);
+    if (S.house !== h) { chAnim = null; chLast.clear(); }
+    if (S.view !== v) { const to = S.view; S.view = v; setView(to, true); }
+  }
   if (tok === yearTok) ywait = null;
   showLoading(false);
   const b = Y[y];
   // the view the reader left as the page framed it (or the page is still flying to) is framed again in the new election
   const framed = S.view === "map" && a && (atLastFit() || !!flight || T.k <= HOME.k * 1.001);
-  // a year's birthplace menu is its own census edition's: a country it
-  // doesn't print (England/Scotland before 2016) falls back to all overseas-born
-  if (S.cob != null && !(b.cobKeys || []).includes(S.cob)) S.cob = null;
-  // the Religion/Tenure menus appear only where their rows are; an
-  // unknown option falls back to the menu's landing view
-  if (!(b.relKeys || []).includes(S.rel)) S.rel = (b.relKeys || [])[0] || "norel";
-  if (!(b.tenKeys || []).includes(S.ten)) S.ten = (b.tenKeys || [])[0] || "mort";
-  if (!(b.ancKeys || []).includes(S.anc)) S.anc = (b.ancKeys || [])[0] || "english";
-  if (!(b.occKeys || []).includes(S.occ)) S.occ = (b.occKeys || [])[0] || "socprof";
-  // Industry's menu rides the frame's own era list: an option the era
-  // never prints lands its first division (the GCP-era way like the
-  // '93-era keys' era-gap clamps — a frame lacks industry only where
-  // the '91 census side were the measured print (the app reads an era
-  // hole round the stats-era floor, never a picker there))
-  if (!(b.indKeys || []).includes(S.ind)) S.ind = (b.indKeys || [])[0] || "ag";
-  // the Marital status menu appears only where the frame's stores carry
-  // it; an unknown option falls back to the menu's landing view
-  if (!(b.marKeys || []).includes(S.mar)) S.mar = (b.marKeys || [])[0] || "marr";
-  // a People lane the frame's era never printed (menu omits it) drops
-  // the selection to the always-printed language share
-  if (b.hasLane && (DM.includes(S.index) || S.index === LENS_EDU || S.index === LENS_FAM || S.index === LENS_IMM) && b.hasLane[S.index] === false) { S.index = LENS_IMM; S.immMode = "lang"; }
-  // a schooling read the era never prints falls back to the frame's own
-  // (the statistics-era frames keep University educated alone)
-  if (S.index === LENS_EDU && b.hasLane && b.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => b.hasLane[k] !== false) || "uni";
-  // a family read the era never prints falls back the same way
-  if (S.index === LENS_FAM && b.hasLane && b.hasLane[S.famMode] === false) S.famMode = FAMC_MODES.find((k) => b.hasLane[k] !== false) || "u15";
-  // an immigration read the era never prints falls back the same way —
-  // the Ancestry view gates on the frame's own ancestry table, its pickers'
-  // way, over the share lanes' hasLane slots
-  if (S.index === LENS_IMM && ((S.immMode === "anc" && !(b.ancKeys && b.ancKeys.length)) || (S.immMode !== "anc" && b.hasLane && b.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(b.ancKeys && b.ancKeys.length) : !b.hasLane || b.hasLane[k] !== false) || "lang";
-  if (b.hasIx && IX.includes(S.index) && b.hasIx[S.index] === false) S.index = "irsd";
-  if (S.party === "onp" && !famEraOpts(b).includes("onp")) S.party = "lnp";
-  if (!b.relKeys && S.index === LENS_REL) S.index = "irsad";
-  if (!b.tenKeys && S.index === LENS_TEN) S.index = "irsad";
-  if (!b.ancKeys && S.index === LENS_ANC) S.index = "irsad";
-  if (!b.occKeys && S.index === LENS_OCC) S.index = "irsad";
-  if (!b.indKeys && S.index === LENS_IND) S.index = "irsad";
-  if (!b.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  // a reading this election can't show gives way. The Dawn page keeps what was asked for, and goes back to it (dmFit)
+  if (dawnOn()) dmFit(b);
+  else {
+    // a year's birthplace menu is its own census edition's: a country it
+    // doesn't print (England/Scotland before 2016) falls back to all overseas-born
+    if (S.cob != null && !(b.cobKeys || []).includes(S.cob)) S.cob = null;
+    // the Religion/Tenure menus appear only where their rows are; an
+    // unknown option falls back to the menu's landing view
+    if (!(b.relKeys || []).includes(S.rel)) S.rel = (b.relKeys || [])[0] || "norel";
+    if (!(b.tenKeys || []).includes(S.ten)) S.ten = (b.tenKeys || [])[0] || "mort";
+    if (!(b.ancKeys || []).includes(S.anc)) S.anc = (b.ancKeys || [])[0] || "english";
+    if (!(b.occKeys || []).includes(S.occ)) S.occ = (b.occKeys || [])[0] || "socprof";
+    // Industry's menu rides the frame's own era list: an option the era
+    // never prints lands its first division (the GCP-era way like the
+    // '93-era keys' era-gap clamps — a frame lacks industry only where
+    // the '91 census side were the measured print (the app reads an era
+    // hole round the stats-era floor, never a picker there))
+    if (!(b.indKeys || []).includes(S.ind)) S.ind = (b.indKeys || [])[0] || "ag";
+    // the Marital status menu appears only where the frame's stores carry
+    // it; an unknown option falls back to the menu's landing view
+    if (!(b.marKeys || []).includes(S.mar)) S.mar = (b.marKeys || [])[0] || "marr";
+    // a People lane the frame's era never printed (menu omits it) drops
+    // the selection to the always-printed language share
+    if (b.hasLane && (DM.includes(S.index) || S.index === LENS_EDU || S.index === LENS_FAM || S.index === LENS_IMM) && b.hasLane[S.index] === false) { S.index = LENS_IMM; S.immMode = "lang"; }
+    // a schooling read the era never prints falls back to the frame's own
+    // (the statistics-era frames keep University educated alone)
+    if (S.index === LENS_EDU && b.hasLane && b.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => b.hasLane[k] !== false) || "uni";
+    // a family read the era never prints falls back the same way
+    if (S.index === LENS_FAM && b.hasLane && b.hasLane[S.famMode] === false) S.famMode = FAMC_MODES.find((k) => b.hasLane[k] !== false) || "u15";
+    // an immigration read the era never prints falls back the same way —
+    // the Ancestry view gates on the frame's own ancestry table, its pickers'
+    // way, over the share lanes' hasLane slots
+    if (S.index === LENS_IMM && ((S.immMode === "anc" && !(b.ancKeys && b.ancKeys.length)) || (S.immMode !== "anc" && b.hasLane && b.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(b.ancKeys && b.ancKeys.length) : !b.hasLane || b.hasLane[k] !== false) || "lang";
+    if (b.hasIx && IX.includes(S.index) && b.hasIx[S.index] === false) S.index = "irsd";
+    if (S.party === "onp" && !famEraOpts(b).includes("onp")) S.party = "lnp";
+    if (!ageViews(b).includes(S.ageMode)) S.ageMode = ageViews(b)[0] || "med";
+    if (!b.relKeys && S.index === LENS_REL) S.index = "irsad";
+    if (!b.tenKeys && S.index === LENS_TEN) S.index = "irsad";
+    if (!b.ancKeys && S.index === LENS_ANC) S.index = "irsad";
+    if (!b.occKeys && S.index === LENS_OCC) S.index = "irsad";
+    if (!b.indKeys && S.index === LENS_IND) S.index = "irsad";
+    if (!b.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  }
   proj = b.proj; // the year now shown (a year loaded ahead keeps the live projection)
   // carry the selection across by seat name and polling-place ID
   const s = S.sel;
@@ -1275,9 +1322,12 @@ async function setYear(y) {
     // the chosen senator carries across by name where they sat in both Senates, else their state
     const was = SENM, ss = S.ssel;
     syncSenate();
-    if (ss.level === "sen" && was) { const i = SENM.byName.get(was.divs[ss.i].n); S.ssel = i != null ? { level: "sen", st: ss.st, i } : { level: "state", st: ss.st }; }
+    if (ss.level === "sen" && was) { const i = SENM.byName.get(was.divs[ss.i].n); S.ssel = i != null ? { level: "sen", st: SENM.divs[i].st, i } : { level: "state", st: ss.st }; }
+    if (dawnOn()) dmSettleSel();
     renderLenses();
   }
+  // (into another chamber's room, the one gives way to the other)
+  if (sat && S.view === "chamber" && dmRoomId(sat.year, sat.house) !== dmRoomId(y, S.house)) { chAnim = null; chLast.clear(); houseFade = reduceMotion ? null : { from: sat, t0: performance.now(), dur: 420 }; }
   renderLenses(); // the SA frames offer fewer lenses — the chip row changes with the year
   recolor(false);
   setExtent();
@@ -1290,7 +1340,7 @@ async function setYear(y) {
     if (framed || C0.k < HOME.k * 0.999) fitSelection(jurOf(a.year) !== jurOf(y) ? 1000 : 640);
     // (balloons and a surface change election by a crossfade: they aren't made of the seats that morph)
     balloonsLeave(a, b);
-    if (drawOf(b) !== "seats" || !startYearMorph(a, b, framed && lastFit ? lastFit : T, dir)) carryColours(a, b);
+    if (drawOf(b) !== "seats" || dmDotMap() || !startYearMorph(a, b, framed && lastFit ? lastFit : T, dir)) carryColours(a, b);
   }
   const ul = tlMark();
   renderTimeline(); tlGlide(ul); renderLegend(); renderStory(true); renderFilterPill(); renderBack(); writeURL();
@@ -1323,7 +1373,7 @@ const stampEl = (() => {
   return el;
 })();
 let stampShown = "", stampOff = 0;
-const stateAdj = (y) => (NSW_YEARS.has(y) ? "New South Wales" : VIC_YEARS.has(y) ? "Victorian" : QLD_YEARS.has(y) ? "Queensland" : WA_YEARS.has(y) ? "Western Australian" : NT_YEARS.has(y) ? "Northern Territory" : TAS_YEARS.has(y) ? "Tasmanian" : ACT_YEARS.has(y) ? "Canberran" : "South Australian");
+const stateAdj = (y) => (NSW_YEARS.has(y) ? "New South Wales" : VIC_YEARS.has(y) ? "Victorian" : QLD_YEARS.has(y) ? "Queensland" : WA_YEARS.has(y) ? "Western Australian" : NT_YEARS.has(y) ? "Northern Territory" : TAS_YEARS.has(y) ? "Tasmanian" : ACT_YEARS.has(y) ? "ACT" : "South Australian");
 function stampParts(y) {
   if (y === "now") return ["The House today", "Now"];
   if (isNowY(y)) return ["The Assembly today", "Now"];
@@ -1366,7 +1416,7 @@ function tlGlide(r0) {
   l.style.transformBox = "fill-box"; l.style.transformOrigin = "left center";
   l.animate([{ transform: `translate(${r0.left - r1.left}px, ${r0.top - r1.top}px) scaleX(${r0.width / r1.width})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.65,0,.35,1)" });
 }
-function metaLine(m = M(), sen = senOn() ? SENM : null) {
+function metaLine(m = M(), sen = senOn() || dmSenMap() ? SENM : null) {
   if (!m) return "";
   if (sen) return sen.lc ? `${STATE_POSS[stOfYear(sen.year)]} Legislative Council from ${longDate(sen.asOf)} · ${sen.divs.length} members` : sen.year === "now" ? `The Senate as it sits, ${longDate(sen.asOf)} · ${sen.divs.length} senators` : `The Senate from ${longDate(sen.asOf)}, after the ${sen.year} election · ${sen.divs.length} senators`;
   // the federal Now names its last move over a data tick: the newest "Since the election" entry
@@ -1436,7 +1486,7 @@ function frame(ts) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, Wpx, Hpx);
   // the map's sea first, under everything (the chamber's morph fades its own: drawMorph)
-  if (m && m.proj && !morph && S.view === "map") drawOcean(m, 1);
+  if (m && m.proj && !morph && S.view === "map" && !dmFlight.on) drawOcean(m, 1);
   // (nor a frame not yet coloured: at boot the landing election can land before the
   // legend's metadata, and a resize's frame in that gap had no colours to fill with)
   if (!m || !m.divCol) return;
@@ -1445,8 +1495,11 @@ function frame(ts) {
   if (fade) { fadeT = clamp((ts - fade.t0) / fade.dur, 0, 1); if (fadeT < 1) again = true; else { fade = null; for (const y of Object.values(Y)) { y.prevDivCol = y.prevBoothCol = null; } } }
   if (morph) {
     const t = clamp((ts - morph.t0) / morph.dur, 0, 1);
-    drawMorph(m, morph.to === "chamber" ? t : 1 - t);
+    const F = dawnOn() ? morph.F || chamberFrame(chamberGeom(m), Wpx, Hpx, chamberPads()) : undefined;
+    dmAsStood(morph.was, () => drawMorph(m, morph.to === "chamber" ? t : 1 - t, F));
     if (t < 1) again = true; else { morph = null; again = true; }
+  } else if (dmFlight.on) {
+    dmFlightDraw(ts); again = true;
   } else if (S.view === "map") {
     let mt = 1;
     if (ymorph) { mt = clamp((ts - ymorph.t0) / ymorph.dur, 0, 1); if (mt >= 1 || ymorph.to !== m) ymorph = null; }
@@ -1461,8 +1514,11 @@ function frame(ts) {
       drawIslands(m, mo.cross ? smooth(0.4, 1, mt) : 1); drawLabels(m);
       ovA = 1;
     } else {
+      // (the Dawn page's Senators come up as the map's own overlays go: app-9c-dawn-senate.js)
+      const sk = dawnOn() ? dmSenStep(ts) : 0;
       drawGeo(m, 1, streetK());
-      drawFocus(m); drawBooths(m); drawIslands(m); drawLabels(m);
+      if (sk < 1) { ovA = 1 - sk; drawFocus(m); drawBooths(m); drawIslands(m, 1 - sk); drawLabels(m); ovA = 1; } else islDrawn = [];
+      if (dawnOn()) drawSenators(m);
     }
     if (ywait) { waitSheen(ts); again = true; }
   } else if (S.view === "chamber") {
@@ -1523,11 +1579,11 @@ let urlReady = false;
 function writeURL() {
   if (!urlReady) return;
   const m = M(), p = new URLSearchParams();
-  if (S.year !== "now") p.set("y", S.year);
+  if (S.year !== "now" || dawnOn()) p.set("y", S.year); // (Dawn's page opens a bare address on the last election)
   if (S.lens !== "winner") p.set("l", S.lens);
   if (S.lens === "tpp" && S.tppMode === "swing") p.set("m", "swing");
   if (S.lens === "fp") { p.set("p", S.party); if (S.fpMode === "change") p.set("m", "change"); }
-  if (S.lens === "senate") { p.set("p", S.party); if (!senGap()) p.set("m", "share"); }
+  if (S.lens === "senate") { p.set("p", S.party); if (dawnOn() ? senGap() : !senGap()) p.set("m", dawnOn() ? "gap" : "share"); }
   if (S.lens === "flow") { p.set("p", S.from); if (S.vs !== "lnp") p.set("f", S.vs); }
   if (S.lens === "senpref") { p.set("sp", S.spPair); p.set("p", S.spFrom); }
   if (S.lens === "seifa") { p.set("i", S.index); if (isInc() && S.incMode !== "med") p.set("iv", S.incMode); if (isAge() && S.ageMode !== "med") p.set("av", S.ageMode); if (isEdu() && S.eduMode !== "uni") p.set("ev", S.eduMode); if (isFam() && S.famMode !== "u15") p.set("fv", S.famMode); if (isImm() && S.immMode !== "lang") p.set("mv", S.immMode); if (isCob()) p.set("cb", S.cob); if (isRel() && S.rel !== "norel") p.set("rl", S.rel); if (isTen() && S.ten !== "mort") p.set("tn", S.ten); if (isAnc()) p.set("an", S.anc); if (isOcc()) p.set("oc", S.occ); if (isInd()) p.set("in", S.ind); if (isMar() && S.mar !== "marr") p.set("ma", S.mar); }
@@ -1563,6 +1619,7 @@ function readURL() {
   const yr = p.get("y"); if (yr && YEARS.includes(yearOf(yr))) S.year = yearOf(yr);
   const l = p.get("l"); if (l && (yearLenses(S.year).some((x) => x.id === l) || (l === "senpref" && (!STATE_YEARS.has(S.year) || SEN_PREF_STATE_FRAMES.has(S.year))))) S.lens = l;
   const mm = p.get("m"); if (mm === "swing") S.tppMode = "swing"; if (mm === "change") S.fpMode = "change"; if (mm === "share" && S.lens === "senate") S.senMode = "share";
+  if (dawnOn()) S.senMode = mm === "gap" ? "gap" : "share"; // (a Senate tab opens on the Senate's own vote there, as the House's does)
   const dw = p.get("draw"); if (dw && DRAWS.some(([k]) => k === dw)) S.draw = dw;
   if (p.get("cs") === "type") CH.split = true;
   const cv = p.get("cv"); if (cv && CH_VS[cv]) { CH.tpp = "cast"; CH.vs = cv; }
@@ -1606,6 +1663,7 @@ function readURL() {
   const v = p.get("v"); if (v === "chamber" || v === "list") S.view = v;
   const o = p.get("o"); if (o === "plan" || o === "sort") S.seat = o;
   if (p.get("c") === "senate") { S.house = "senate"; if (SEN_LENSES.some((l) => l.id === p.get("sl"))) S.senLens = p.get("sl"); senFromURL = p.get("ss"); }
+  if (dawnOn() && (S.lens === "senate" || S.lens === "senpref")) S.house = "senate"; // (the Dawn page: a Senate reading is in the Senate)
   fsFromURL = p.get("fs") === "1";
   return p.get("s");
 }
@@ -1639,7 +1697,7 @@ canvas.addEventListener("pointermove", (e) => {
     const mm = M(), hit = h && AR.pack ? areasHit(mm, tipAt[0], tipAt[1]) : null;
     AR.here = hit ? { ...hit, v: areasValue(AR.pack, mm, hit.i, AR.lane) } : null;
   }
-  const same = (h && S.hover && h.kind === S.hover.kind && h.i === S.hover.i) || (!h && !S.hover);
+  const same = (h && S.hover && h.kind === S.hover.kind && h.i === S.hover.i && h.st === S.hover.st && h.mem === S.hover.mem) || (!h && !S.hover);
   if (!same) { S.hover = h; schedule(); }
   if (h) showTipAt(tipFor(h), e.clientX, e.clientY); else hideTip();
   canvas.style.cursor = h ? "pointer" : "";
@@ -1652,6 +1710,10 @@ canvas.addEventListener("click", (e) => {
   if (ti >= 0) { flyToTown(ti); return; }
   const h = hitTest(e.clientX - r.left, e.clientY - r.top);
   if (h && h.kind === "sen") { selectSen({ level: "sen", st: SENM.divs[h.i].st, i: h.i }); return; }
+  if (h && h.kind === "sst") { selectSen({ level: "state", st: h.st }); return; }
+  if (dmSenMap()) return;
+  // (a finger on a seat too small to touch, on the Dawn page, goes in to it first)
+  if (dmTap(e.clientX - r.left, e.clientY - r.top, h)) return;
   if (!h && senOn()) { if (S.ssel.level !== "aus") selectSen({ level: "aus" }); return; }
   if (!h) {
     // a click on open water lets the selection out — always in the chamber,
@@ -1670,7 +1732,7 @@ canvas.addEventListener("click", (e) => {
 // a double click on open water takes the map all the way out home (the pair's
 // first click has already let any selection out where the camera stands)
 canvas.addEventListener("dblclick", (e) => {
-  if (S.view !== "map") return;
+  if (S.view !== "map" || dmDotMap()) return;
   const r = canvas.getBoundingClientRect();
   if (hitTest(e.clientX - r.left, e.clientY - r.top)) return;
   goAus();
@@ -1795,7 +1857,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.slens) { setSenLens(t.dataset.slens); return; }
   if (t.dataset.sgo && SENM) { const [k, v] = t.dataset.sgo.split(":"); selectSen(k === "aus" ? { level: "aus" } : k === "state" ? { level: "state", st: v } : { level: "sen", st: SENM.divs[+v].st, i: +v }); return; }
   if (t.dataset.view) { setView(t.dataset.view); return; }
-  if (t.dataset.seat) { if (t.dataset.seat !== seatMode(CM() || M())) { S.seat = t.dataset.seat; startChamberGlide(); renderLegend(); writeURL(); schedule(); miniCh.dirty = true; } return; }
+  if (t.dataset.seat) { if (t.dataset.seat !== seatMode(CM() || M())) { S.seat = t.dataset.seat; startChamberGlide(); renderLegend(); if (dawnOn()) renderStory(true); writeURL(); schedule(); miniCh.dirty = true; } return; }
   if (t.dataset.draw) { setDraw(t.dataset.draw); return; }
   if (t.dataset.flip === "tpp") { S.tppMode = S.tppMode === "swing" ? "share" : "swing"; lensParamChanged(); return; }
   if (t.dataset.flip === "fp") { S.fpMode = S.fpMode === "change" ? "share" : "change"; lensParamChanged(); return; }
@@ -1862,18 +1924,18 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !typing) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
-    if (senOn()) { const s = S.ssel; if (s.level === "sen") selectSen({ level: "state", st: s.st }); else if (s.level === "state") selectSen({ level: "aus" }); }
+    if (senOn() || dmSenMap()) { const s = S.ssel; if (s.level === "sen") selectSen({ level: "state", st: s.st }); else if (s.level === "state") selectSen({ level: "aus" }); }
     else goUp();
   }
   // A focused chart toggle keeps its native keyboard activation.
   if (e.key === " " && e.target.closest("[data-vt-mode],[data-vt-party]")) return;
-  if (e.key === "b") { if (S.view === "map" && !$("#zback").hidden) { e.preventDefault(); goAus(); } }
+  if (e.key === "b") { if (S.view === "map" && !$("#zback").hidden) { e.preventDefault(); $("#zback").click(); } }
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); (lensHover ? walkLens : walkYear)(e.key === "ArrowRight" ? 1 : -1); }
   if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); walkLane(e.key === "ArrowDown" ? 1 : -1); }
 });
 $("#zin").addEventListener("click", () => zoomBy(1.8));
 $("#zout").addEventListener("click", () => zoomBy(1 / 1.8));
-$("#zback").addEventListener("click", () => goAus());
+$("#zback").addEventListener("click", () => (dawnOn() && (!FS.on || dmSenMap()) ? dmBack() : goAus()));
 function themeChanged() {
   TH = readTheme(); buildRamps(); hatchCanvas = null; recolor(false); renderLegend(); renderStory(true); renderTimeline();
   if (S.view === "list") renderList(true);
@@ -1961,7 +2023,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   renderFrames();
   const meta = loadLegendMeta();
   showLoading(true);
-  try { await Promise.all([loadYear(S.year), meta, S.lens === "senate" || (S.lens === "senpref" && svYear(S.year) != null) ? Promise.all([loadSenateDeck(S.year), loadSenatePrefsPair(S.year), loadSenatePair(S.year), loadSenateFloor()]) : null, S.lens === "senpref" && svYear(S.year) == null ? loadSenatePrefsPair(S.year) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[S.year] != null && !STATE_YEARS.has(S.year) ? loadSenatePrefs(AXIS_FRAMES[S.year]) : null]); } catch (err) { console.error("Map data load failed", err.stack || err); showLoading(true, "The map’s data didn’t load. Reload the page to try again."); return; }
+  try { await Promise.all([loadYear(S.year), meta, ...(dawnOn() ? dmNeeds(S.year) : []), dawnOn() ? null : S.lens === "senate" || (S.lens === "senpref" && svYear(S.year) != null) ? Promise.all([loadSenateDeck(S.year), loadSenatePrefsPair(S.year), loadSenatePair(S.year), loadSenateFloor()]) : null, !dawnOn() && S.lens === "senpref" && svYear(S.year) == null ? loadSenatePrefsPair(S.year) : null, S.axis !== "AC" && S.lens === "tpp" && AXIS_FRAMES[S.year] != null && !STATE_YEARS.has(S.year) ? loadSenatePrefs(AXIS_FRAMES[S.year]) : null]); } catch (err) { console.error("Map data load failed", err.stack || err); showLoading(true, "The map’s data didn’t load. Reload the page to try again."); return; }
   warmHi(S.year); // the landing frame earns its hi geometry at once; every other frame's waits for its first visit
   Y[S.year].viewedAt = performance.now();
   // a deep-linked birthplace picks what the year's own menu can't print
@@ -1985,6 +2047,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   if (bmc && !bmc.tenKeys && S.index === LENS_TEN) S.index = "irsad";
   if (bmc && !(bmc.marKeys || []).includes(S.mar)) S.mar = (bmc.marKeys || [])[0] || "marr";
   if (bmc && !bmc.marKeys && S.index === LENS_MAR) S.index = "irsad";
+  if (bmc && !ageViews(bmc).includes(S.ageMode)) S.ageMode = ageViews(bmc)[0] || "med";
   // yesterday's hash on a statistics-era frame: the schooling read falls
   // back to University educated, the era's only education lane
   if (bmc && bmc.hasLane && S.index === LENS_EDU && bmc.hasLane[S.eduMode] === false) S.eduMode = EDU_MODES.find((k) => bmc.hasLane[k] !== false) || "uni";
@@ -1993,7 +2056,8 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   // the immigration read's too — its Ancestry view gating on the boot
   // frame's ancestry table the same way
   if (bmc && S.index === LENS_IMM && ((S.immMode === "anc" && !(bmc.ancKeys && bmc.ancKeys.length)) || (S.immMode !== "anc" && bmc.hasLane && bmc.hasLane[S.immMode] === false))) S.immMode = IMM_MODES.find((k) => k === "anc" ? !!(bmc.ancKeys && bmc.ancKeys.length) : !bmc.hasLane || bmc.hasLane[k] !== false) || "lang";
-  if (S.house === "senate") { try { await Promise.all([loadSenateFloor(), loadSenate(S.year)]); syncSenate(); applySenFromURL(); loadSenates(); } catch (e) { S.house = "reps"; } }
+  if (dawnOn()) { dmSettle(); try { await Promise.all(dmNeeds(S.year)); } catch (e) { S.house = "reps"; S.lens = "winner"; } syncSenate(); }
+  else if (S.house === "senate") { try { await Promise.all([loadSenateFloor(), loadSenate(S.year)]); syncSenate(); applySenFromURL(); loadSenates(); } catch (e) { S.house = "reps"; } }
   showLoading(false);
   $("#mp-meta").textContent = metaLine(); holdEyebrow();
   recolor(false);
@@ -2004,6 +2068,7 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   $("#view").classList.toggle("v-list", S.view === "list");
   $("#view").classList.toggle("v-chamber", S.view === "chamber");
   if (!applySelFromURL(selFromURL)) goAus({ fly: false });
+  if (dawnOn() && S.house === "senate" && senFromURL) { applySenFromURL(); if (!STATE_YEARS.has(S.year) && S.ssel.level !== "aus") goState(S.ssel.st, { fly: false }); renderStory(true); }
   { const at = new URLSearchParams(location.hash.slice(1)).get("at"); if (at && islOf(M(), at)) S.sel = { ...S.sel, isl: at }; }
   fitSelection(0, true); // frame the map's transform even when the page opened on the chamber
   urlReady = true; writeURL();
@@ -2011,8 +2076,9 @@ const FRAME_JUMPS = [["Federal", YEARS_FED], ["Victoria", YEARS_VIC], ["New Sout
   $("#zoomer").dataset.view = S.view; $("#zoomer").hidden = S.view === "list";
   if (fsFromURL) fsEnter({ native: false, push: false, animate: false });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { schedule(); renderTimeline(); paintMiniChamber(); ebHeights.clear(); holdEyebrow(); });
-  window.__map = { S, Y, SF, AR, setDraw, setAxis, axisOf, axisArea, surfaceAt, surfaceData, surfaceEngine, surfaceReason, readingKey, tipFor, balloonSet, balloonLevel, undrawnOf, estBooths, drawOf, areasHit, areasValue, areasLane, areasVintage, M, walk(dir, y) { walkAim(y); walkYear(dir, true); }, walkLane, select, goDiv, goBooth, goState, goAus, setLens, setView, setYear, get T() { return T; }, get townPick() { return townPick; }, get townHitsNow() { return townHits.map((h) => h.slice()); }, get urbanOk() { return townPick >= 0 && !!urbanEntry(townPick); }, get projDrift() { const m = M(), ll = [115.8614, -31.9522], a = proj(ll), b = m.proj(ll); return [proj === m.proj, +((a[0] - b[0]) * T.k).toFixed(1), +((a[1] - b[1]) * T.k).toFixed(1)]; }, get townsDrawn() { return [...townSince.keys()].map((i) => PLACES[i][0]); }, get HOME() { return HOME; }, get ymorph() { return ymorph; }, get seaDrawn() { return [...seaSince.keys()]; },
+  window.__map = { S, Y, SF, AR, setHouse, selectSen, dmGo, get SENM() { return SENM; }, get dmHits() { return dmHits; }, setDraw, setAxis, axisOf, axisArea, surfaceAt, surfaceData, surfaceEngine, surfaceReason, readingKey, tipFor, balloonSet, balloonLevel, undrawnOf, estBooths, drawOf, areasHit, areasValue, areasLane, areasVintage, M, walk(dir, y) { walkAim(y); walkYear(dir, true); }, walkLane, select, goDiv, goBooth, goState, goAus, setLens, setView, setYear, get T() { return T; }, get townPick() { return townPick; }, get townHitsNow() { return townHits.map((h) => h.slice()); }, get urbanOk() { return townPick >= 0 && !!urbanEntry(townPick); }, get projDrift() { const m = M(), ll = [115.8614, -31.9522], a = proj(ll), b = m.proj(ll); return [proj === m.proj, +((a[0] - b[0]) * T.k).toFixed(1), +((a[1] - b[1]) * T.k).toFixed(1)]; }, get townsDrawn() { return [...townSince.keys()].map((i) => PLACES[i][0]); }, get HOME() { return HOME; }, get ymorph() { return ymorph; }, get seaDrawn() { return [...seaSince.keys()]; },
     get away() { return away; },
+    get dmChamber() { return dmChamberNow(); },
     fs: { enter: (o) => fsEnter(o), exit: (o) => fsExit(o), play: () => fsPlay(), stop: () => fsStop(), panel: (v) => fsPanel(v), sheet: (v) => fsSheet(v), get on() { return FS.on; }, get ins() { return { ...FS.ins }; }, get playing() { return !!FS.play; }, get native() { return FS.native; }, get px() { return FS.px; }, set px(v) { FS.px = v; Wpx = 0; resize(); } },
     get islands() { return islDrawn.map((c) => ({ key: c.s.key, r: c.r, docked: c.docked, dots: c.dots.map((d) => ({ j: d.j, x: d.x, y: d.y })) })); },
     landAt(px, py) { const m = M(); if (!m) return false; const g = geoOf(m); if (!g || !g.paths) return false; const bx = (px - T.x) / T.k, by = (py - T.y) / T.k; for (let i = 0; i < m.divs.length; i++) { const q = g.bb[i]; if (!q || bx < q[0][0] || bx > q[1][0] || by < q[0][1] || by > q[1][1]) continue; if (hitCtx.isPointInPath(g.paths[i], bx, by)) return true; } return false; },

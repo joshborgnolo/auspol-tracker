@@ -5,7 +5,7 @@ function divValue(m, i) {
   switch (S.lens) {
     case "winner": return holdFam(d.hold);
     case "tpp": return S.tppMode === "swing" ? nn(d.tppSw) : axisNow(m) !== "AC" ? axisSeat(m, i) : nn(d.tpp);
-    case "fp": return S.fpMode === "change" ? fpChange(m, d, S.party) : d.fp[S.party];
+    case "fp": return dawnOn() && !(d.fp[S.party] > 0) ? null : S.fpMode === "change" ? fpChange(m, d, S.party) : d.fp[S.party]; // (no candidate is not a share of nought)
     case "senate": return senDivValue(m, d);
     case "senpref": return spDivValue(m, d);
     case "flow": return flowSeat(d) ? nn(d.flowAlp[S.from]) : null;
@@ -33,6 +33,8 @@ function fpChange(m, d, fam) {
     const p = d.by.prev; return d.fp[fam] - p.fp[fam];
   }
   let s = 0, any = false;
+  // (a state's figures aren't on file for every candidate: a sum of some of them is no change of the party's)
+  if (dawnOn() && STATE_YEARS.has(m.year) && d.c.some((c) => c.b === fam && c.sw == null)) return null;
   for (const c of d.c) if (c.b === fam && c.sw != null) { s += c.sw; any = true; }
   return any ? s : null;
 }
@@ -42,6 +44,7 @@ function boothValue(m, j) {
     case "winner": return b.lead[j] ? b.lead[j].fam : null;
     case "tpp": return S.tppMode === "swing" ? nn(b.tppSw[j]) : axisNow(m) !== "AC" ? axisBooth(m, j) : nn(b.tpp[j]);
     case "fp": {
+      if (dawnOn() && !(m.divs[b.d[j]].fp[S.party] > 0)) return null;
       if (S.fpMode !== "change") return nn(b.fp[S.party][j]);
       const pf = b.raw.prevFp ? b.raw.prevFp[j] : null;
       if (!pf) return null;
@@ -95,6 +98,7 @@ const lensNumeric = () => !(S.lens === "winner" || S.lens === "cls");
 /* =============================== colours per year =============================== */
 let fade = null, fadeT = 1;
 function recolor(animate) {
+  if (dawnOn()) dmFit(M()); // (a reading this election can't show gives way first: app-9f-dawn-words.js)
   if (needPpl()) pplThen(M()); // the polling places' census lanes, the first time a People measure is shown
   for (const m of [...Object.values(Y), ...Object.values(SENY)]) {
     if (!m || !m.divs) continue;
@@ -120,7 +124,7 @@ let Wpx = 0, Hpx = 0, dpr = 1, T = d3.zoomIdentity, HOME = d3.zoomIdentity;
 // the chamber always, and on the map while it sits at the whole-country fit.
 // Only a zoomed-in map claims finger gestures (pinch, pan) from the page.
 function updateTouch() {
-  const ta = S.view === "map" && T.k > HOME.k * 1.001 ? "none" : "pan-y";
+  const ta = S.view === "map" && T.k > HOME.k * 1.001 && !dmDotMap() ? "none" : "pan-y"; // (the Dawn page's maps of members keep the frame they're given)
   if (canvas.style.touchAction !== ta) canvas.style.touchAction = ta;
 }
 const zoom = d3.zoom().scaleExtent([0.5, 2600]).clickDistance(6)
@@ -128,7 +132,7 @@ const zoom = d3.zoom().scaleExtent([0.5, 2600]).clickDistance(6)
   // At the whole-country fit d3 sits touch out entirely — its preventDefault
   // on touchmove would steal the page scroll it can't use; pinch-in from
   // there is the small handler below
-  .filter((e) => S.view === "map" && e.type !== "wheel" && !e.button && !(e.type === "dblclick")
+  .filter((e) => S.view === "map" && !dmDotMap() && e.type !== "wheel" && !e.button && !(e.type === "dblclick")
     && !(e.type === "touchstart" && T.k <= HOME.k * 1.001))
   .on("start", (e) => {
     // a real grab (mouse, touch) ends any running zoom ease or glide; their own
@@ -413,8 +417,8 @@ function layLand(m, alpha, all) {
   ctx.fillStyle = ctx.strokeStyle = css(th.bg); ctx.lineWidth = 1.5 / T.k;
   for (const s of shown) { ctx.fill(s.path); ctx.stroke(s.path); }
   ctx.lineWidth = 0.7 / T.k;
-  ctx.strokeStyle = css(th.coast, 0.3); for (const s of shown) ctx.stroke(s.lines);
-  ctx.strokeStyle = css(th.coast, 0.55); for (const s of shown) ctx.stroke(s.coast);
+  ctx.strokeStyle = css(th.coast, 0.3 * dmLine()); for (const s of shown) ctx.stroke(s.lines);
+  ctx.strokeStyle = css(th.coast, 0.55 * dmLine()); for (const s of shown) ctx.stroke(s.coast);
   ctx.restore();
 }
 // the sea beneath a frame, at alpha (the map's own, fading into the chamber);
@@ -758,17 +762,20 @@ function drawGeo(m, alpha, streetA) {
   // (how far a surface has come in over the seats: none until its first picture arrives)
   const sfIn = look && look.sf && look.sf.ls.length ? look.surf : 0;
   if (look) ballNow = ball;
+  // (Dawn's Senators: every state plain land, its senators drawn over it)
+  const sk = m === M() ? dmK : 0;
   const fills = [], fillOf = new Array(m.divs.length);
   for (let i = 0; i < m.divs.length; i++) {
     if (!inBox(g.bb[i], x0, y0, x1, y1) && !sa) continue;
     let c = fillDiv(m, i);
     if (ball > 0) c = ball >= 1 || !c ? th.nodata : mixC(c, th.nodata, ball);
+    if (sk > 0) c = sk >= 1 || !c ? th.nodata : mixC(c, th.nodata, sk);
     // under a surface a seat's colour gives way to plain ground as the surface comes in, so a seat with no
     // counted place, which the surface leaves alone, ends plain too (the seats hold until its first picture)
     if (sfIn > 0 && c) c = mixC(c, th.nodata, sfIn);
     // (another year's map, under a year morph, quiets with the zoom alone)
-    const qn = m === M() ? quietness(i, now) : quietAll();
-    if (c && qn > 0) c = towards(c, th.bg, qn);
+    const qn = m === M() ? quietness(i, now) * (1 - sk) : quietAll(), back = sk > 0 ? dmDim(m, i, now) * sk : 0;
+    if (c && (qn > 0 || back > 0)) c = towards(c, th.bg, Math.max(qn, back));
     if (m === M() && qn > 0 && qn < 0.72 && i === selDiv()) needFrame = true;
     fillOf[i] = [c ? css(c) : pat, filt && !passes(m, i), qn];
     if (inBox(g.bb[i], x0, y0, x1, y1)) fills.push(i);
@@ -779,7 +786,8 @@ function drawGeo(m, alpha, streetA) {
   const islFill = (q) => {
     let c = q.owner == null ? th.nodata : fillDiv(m, q.owner);
     if (sfIn > 0 && c) c = mixC(c, th.nodata, sfIn);
-    const qn = q.owner != null && m === M() ? quietness(q.owner, now) : 0;
+    if (sk > 0 && c) c = mixC(c, th.nodata, sk);
+    const qn = q.owner != null && m === M() ? Math.max(quietness(q.owner, now) * (1 - sk), sk > 0 ? dmDim(m, q.owner, now) * sk : 0) : 0;
     if (c && qn > 0) c = towards(c, th.bg, qn);
     return [c ? css(c) : pat, filt && q.owner != null && !passes(m, q.owner)];
   };
@@ -820,13 +828,13 @@ function drawGeo(m, alpha, streetA) {
   if (st) layStreets(st);
   // (paper-white seams vanish on plain land, and a surface's own lines are the story: its seats are a faint guide)
   const surfA = look ? look.surf + (look.are || 0) : 0;
-  if (ball < 1) { ctx.strokeStyle = css(th.seam, th.seamA * (1 - 0.72 * surfA) * (1 - ball)); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
-  if (ball > 0) { ctx.strokeStyle = css(th.coast, 0.3 * ball); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
-  ctx.strokeStyle = ball > 0.5 ? css(th.coast, 0.75) : css(th.seam, th.stateA * (1 - 0.35 * surfA)); ctx.lineWidth = 1.3 / T.k; ctx.stroke(g.meshState);
+  if (ball < 1 && sk < 1) { ctx.strokeStyle = css(th.seam, th.seamA * (1 - 0.72 * surfA) * (1 - ball) * (1 - sk)); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
+  if (ball > 0 || (sk > 0 && dmWho === "mem")) { ctx.strokeStyle = css(th.coast, 0.3 * Math.max(ball, dmWho === "mem" ? sk : 0) * dmLine()); ctx.lineWidth = seamW(T.k) / T.k; ctx.stroke(g.meshDiv); }
+  ctx.strokeStyle = ball > 0.5 || sk > 0.5 ? css(th.coast, 0.75 * dmLine()) : css(th.seam, th.stateA * (1 - 0.35 * surfA)); ctx.lineWidth = 1.3 / T.k; ctx.stroke(g.meshState);
   // the AEC's coast: whole where no sea of Esri's has come in, fading out where one has
   if (sa < 1) {
     const aec = () => { ctx.stroke(g.coast); for (const q of isls) ctx.stroke(q.mpath); };
-    ctx.strokeStyle = css(th.coast, 0.55); ctx.lineWidth = 0.7 / T.k;
+    ctx.strokeStyle = css(th.coast, 0.55 * dmLine()); ctx.lineWidth = 0.7 / T.k;
     if (!sa) aec();
     else {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -838,7 +846,7 @@ function drawGeo(m, alpha, streetA) {
   }
   ctx.restore();
   // the Water switch: the old water cuts stand down with the sea and lakes
-  if (!S.waterOff) drawWater(m, alpha, st, sa);
+  if (!S.waterOff && sk < 0.5) drawWater(m, alpha, st, sa); // (Senators: inland water is only clutter under the dots)
   if (sa) laySea(m, st, alpha * sa);
   if (streetA !== undefined && !sa) warmWaters();
 }
@@ -1428,7 +1436,8 @@ function drawBooths(m) {
 const relLum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const contrastOf = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 function drawLabels(m) {
-  const th = TH, placed = islDrawn.map((c) => c.box), now = performance.now();
+  // (the Dawn page's bar, key and buttons stand on the map: no name goes under them)
+  const th = TH, placed = islDrawn.map((c) => c.box).concat(dawnOn() ? dmFurniture() : []), now = performance.now();
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = ovA;
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -1614,7 +1623,7 @@ function seaMaskOf(m) {
   return null;
 }
 // the stage's clear ground, pad px in from its edges (in full screen, between the plates)
-const clearGround = (pad) => { const q = FS.on ? FS.ins : { t: 0, r: 0, b: 0, l: 0 }; return [q.l + pad, q.t + pad, Wpx - q.r - pad, Hpx - q.b - pad]; };
+const clearGround = (pad) => { const q = FS.on ? FS.ins : dawnOn() ? dmInset() : { t: 0, r: 0, b: 0, l: 0 }; return [q.l + pad, q.t + pad, Wpx - q.r - pad, Hpx - q.b - pad]; };
 const maskLand = (K, x, y) => { const i = Math.floor((x - K.x0) * K.s), j = Math.floor((y - K.y0) * K.s); return i >= 0 && j >= 0 && i < K.w && j < K.h && K.a[j * K.w + i] === 1; };
 // a name's glyphs at one spot, in CSS px: each glyph's middle on its baseline and its turn;
 // null where it can't stand (off the stage, on land). font: its lettering at size (a water's
@@ -2204,7 +2213,7 @@ function drawUrban() {
 }
 // the town whose label (as drawn last pass, in canvas pixels) holds the point, -1 none
 function townAtPoint(x, y) {
-  if (S.view !== "map" || morph) return -1;
+  if (S.view !== "map" || morph || dmDotMap()) return -1;
   for (const h of townHits) if (x >= h[1] && y >= h[2] && x <= h[3] && y <= h[4]) return h[0];
   return -1;
 }
@@ -2696,7 +2705,7 @@ function laySea(m, st, alpha) {
   ctx.globalAlpha = alpha * st.a; ctx.globalCompositeOperation = st.op; ctx.drawImage(seaLay, 0, 0);
   ctx.globalAlpha = alpha; ctx.globalCompositeOperation = "source-over";
   // the coast's hairline, as the AEC's was drawn, along Esri's
-  ctx.strokeStyle = css(TH.coast, 0.55); ctx.lineJoin = "round";
+  ctx.strokeStyle = css(TH.coast, 0.55 * dmLine()); ctx.lineJoin = "round";
   for (const { a: [sea, q, s = 1, ox = 0, oy = 0] } of st.seas) seaQuad(ctx, sea, q, s, ox, oy, 0.7 * dpr);
   // and the AEC's, round an island Esri's sea swallows whole
   if (st.saved.length) {
@@ -2799,7 +2808,7 @@ function drawStreetNames(placed, obst, alpha) {
 let creditOn = false;
 function showCredit(on) {
   if (on === creditOn) return;
-  creditOn = on; $("#credit").hidden = !on;
+  creditOn = on; $("#credit").hidden = !on; if (dawnOn()) dmFurn = null;
 }
 
 /* ----- the islands -----
@@ -2851,7 +2860,7 @@ function goIsland(key, o) {
 const islShows = (q) => { const x0 = q.mbb[0][0] * T.k + T.x, x1 = q.mbb[1][0] * T.k + T.x, y0 = q.mbb[0][1] * T.k + T.y, y1 = q.mbb[1][1] * T.k + T.y; return x1 - x0 > 30 && x1 > 0 && x0 < Wpx && y1 > 0 && y0 < Hpx; };
 // the islands the selection holds: its seat's, or (a state) its seats'
 function heldIslands(m) {
-  if (!m || !m.isl) return [];
+  if (!m || !m.isl || dmDotMap()) return []; // (the Dawn page's maps of members draw no boxes, and leave no room for them)
   const sd = selDiv();
   if (selIsland()) return [];
   if (sd != null) return m.isl.filter((s) => s.seat === sd);
@@ -2863,6 +2872,7 @@ function heldIslands(m) {
 // Read from the stamp's styles, not its box, so it holds before the stamp has text
 // and while it is faded out (it comes up at every year change)
 function stampFoot() {
+  if (dawnOn() && !FS.on && dmNarrow()) return dmKeyFoot(); // (the Dawn phone's key has that corner)
   let el = null; try { el = stampEl; } catch { return 0; } // (app-6 declares it: in its TDZ before boot)
   if (!el || !el.isConnected) return 0;
   const cs = getComputedStyle(el); if (cs.display === "none") return 0;
@@ -2876,11 +2886,13 @@ function stampFoot() {
 // the docked boxes' foot: the stage's pad, or higher where the stamp stands
 const dockFoot = (p) => Math.max(p.b, stampFoot());
 // docked boxes: a column up from the stamp at the stage's left, or a row along the foot above it
+// (or, on the Dawn page, a column up its right side)
 function dockRects(n, side) {
   const p = stagePads(), D = islDock(), out = [], fb = dockFoot(p);
   for (let i = 0; i < n; i++) {
     const h = D + ISL_DCAP;
-    if (side === "left") out.push({ x: p.l, y: Hpx - fb - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
+    if (side === "right") out.push({ x: Wpx - p.l - D, y: Hpx - p.b - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
+    else if (side === "left") out.push({ x: p.l, y: Hpx - fb - h - (n - 1 - i) * (h + ISL_GAP), w: D, h });
     else out.push({ x: p.l + i * (D + ISL_GAP), y: Hpx - fb - h, w: D, h });
   }
   return out;
@@ -2968,11 +2980,13 @@ function islandCards(m) {
   if (!m.isl || !m.isl.length || !Wpx) return [];
   const held = heldIslands(m), now = performance.now(), out = [], A = islSea(), hb = homeBox(m), p = stagePads();
   const docked = dock && held.length ? dockRects(held.length, dock.side) : null;
-  const sea = seaSpots(m, hb, A, p);
+  const sea = dawnOn() ? dmSeaSpots(m, hb, A, p) : seaSpots(m, hb, A, p);
   const dockA = dock ? 1 - smooth(2.2, 3.6, T.k / dock.k) : 1;
   for (const s of m.isl) {
     if (away === s.key || islShows(s)) { islAnim.delete(s.key); continue; } // back without a glide
     const hi = docked ? held.indexOf(s) : -1, mode = hi >= 0 ? "dock" : "sea";
+    // (a phone's sea has no room for the boxes on the Dawn page: they show beside the seat or state that holds them)
+    if (hi < 0 && dawnOn() && !FS.on && dmNarrow()) { islAnim.delete(s.key); continue; }
     let r;
     if (hi >= 0) r = docked[hi];
     else {
@@ -2994,7 +3008,8 @@ function islandCards(m) {
       else a.from = null;
     }
     a.last = r;
-    const alpha = mode === "dock" ? dockA : 1;
+    // (a box the selection doesn't hold goes as the Dawn page's map closes in on it: another state's island, half off the stage)
+    const alpha = mode === "dock" ? dockA : dawnOn() && S.sel.level !== "aus" ? 1 - smooth(1.04, 1.3, T.k / HOME.k) : 1;
     if (alpha <= 0.01 || r.x > Wpx || r.y > Hpx || r.x + r.w < 0 || r.y + r.h + ISL_CAP < 0) continue;
     out.push({ s, r, docked: mode === "dock", alpha });
   }
@@ -3073,7 +3088,8 @@ function drawIslands(m, alpha = 1) {
     ctx.textBaseline = "middle";
     if (c.docked) {
       ctx.font = `500 11px ${SANS}`;
-      const name = ctx.measureText(s.name).width > r.w - 16 && ISL_SHORT[s.key] ? ISL_SHORT[s.key] : s.name;
+      const name = ctx.measureText(s.name).width > r.w - 16 && ISL_SHORT[s.key] ? ISL_SHORT[s.key] : s.name, nw = ctx.measureText(name).width;
+      if (dawnOn() && nw > r.w - 15) ctx.font = `500 ${Math.max(9, (11 * (r.w - 15)) / nw).toFixed(2)}px ${SANS}`;
       ctx.textAlign = "left"; ctx.fillStyle = css(th.ink2); ctx.fillText(name, r.x + 8, r.y + 12);
       islDrawn.push({ s, r, dots, box: [r.x, r.y, r.x + r.w, r.y + r.h] });
     } else {
@@ -3092,16 +3108,18 @@ function drawIslands(m, alpha = 1) {
 // in full screen the plates' room is added at each edge (FS.ins), so a fit centres in the
 // clear ground between them; page: true asks for the page's own (the step out of full screen)
 function stagePads(page) {
+  if (dawnOn() && (!FS.on || page)) return dmPads();
   const phone = isPhone();
   const p = { t: phone ? 12 : 36, b: phone ? 12 : 18, l: phone ? 8 : 12, r: phone ? 44 : 50 };
   if (FS.on && !page) { const q = FS.ins; p.t += q.t; p.r += q.r; p.b += q.b; p.l += q.l; }
   return p;
 }
 // a box framed in a w x h stage inside its pads
+// (a stage smaller than its own pads still leaves the map some room: with none, the zoom came out below zero)
 function fitFor(bb, w, h, p, maxK) {
   const [[x0, y0], [x1, y1]] = bb;
   const bw = Math.max(x1 - x0, 0.05), bh = Math.max(y1 - y0, 0.05);
-  const k = Math.min((w - p.l - p.r) / bw, (h - p.t - p.b) / bh, maxK || 2400);
+  const k = Math.min(Math.max(24, w - p.l - p.r) / bw, Math.max(24, h - p.t - p.b) / bh, maxK || 2400);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   return d3.zoomIdentity.translate(p.l + (w - p.l - p.r) / 2 - cx * k, p.t + (h - p.t - p.b) / 2 - cy * k).scale(k);
 }
@@ -3214,7 +3232,7 @@ function setExtent() {
   // (a zoom easing on the map itself carries on through a resize)
   const rides = S.view !== "map";
   if (rides) glideCancel();
-  HOME = fitTransform(homeBox(m));
+  HOME = (dawnOn() && !FS.on && dmHome(m)) || fitTransform(homeBox(m));
   // (out at an island, the frame stretches to take it in, some way of sea around it)
   let [[ex0, ey0], [ex1, ey1]] = [[-HOME.x / HOME.k, -HOME.y / HOME.k], [(Wpx - HOME.x) / HOME.k, (Hpx - HOME.y) / HOME.k]];
   const q = islOf(m, away);
@@ -3229,7 +3247,7 @@ function selectionBox() {
   if (S.sel.isl && S.sel.level !== "booth") { const q = islOf(m, S.sel.isl); if (q) return q.mbb; }
   switch (S.sel.level) {
     case "aus": return homeBox(m);
-    case "state": return unionBB(m.areas[S.sel.st].idx.map((i) => g.bb[i]));
+    case "state": return (dawnOn() && S.sel.st === "ACT" && dmActBox(m)) || unionBB(m.areas[S.sel.st].idx.map((i) => g.bb[i]));
     case "div": return g.bb[S.sel.div];
     case "booth": {
       const b = m.booth, j = S.sel.booth;
@@ -3258,16 +3276,20 @@ function fly(t, dur, redo) {
 // a capital's button - which every later re-fit (the key growing under it, a resize, a new
 // year) repeats instead of falling back to the selection's box; cleared by the next selection
 let reframe = null;
+// where the selection stands when it's framed, and the side its islands' boxes take
+function selFrame() {
+  const q = selIsland(), n = heldIslands(M()).length, c = dawnOn() && !FS.on ? dmFitSel(n) : null; // (the Dawn page's: clear of what stands on the map)
+  return c || (n ? dockedFit(selectionBox(), n) : { t: fitTransform(selectionBox(), 0, q && S.sel.level !== "booth" ? { t: isPhone() ? 64 : 46 } : null), side: null });
+}
 function fitSelection(dur, force) {
   if (!M() || !Wpx || (S.view !== "map" && !force)) return;
   if (reframe && S.view === "map") { reframe(dur); return; }
   const q = selIsland();
   if ((q ? q.key : null) !== away) { away = q ? q.key : null; setExtent(); }
-  const n = heldIslands(M()).length;
-  let t;
-  if (n) { const f = dockedFit(selectionBox(), n); t = f.t; dock = f.side ? { side: f.side, k: t.k } : null; }
-  else { t = fitTransform(selectionBox(), 0, q && S.sel.level !== "booth" ? { t: isPhone() ? 64 : 46 } : null); dock = null; }
+  const { t, side } = selFrame();
+  dock = side ? { side, k: t.k } : null;
   lastFit = t;
+  if (dawnOn()) dmKeyShape();
   const s = d3.select(canvas);
   if (!dur || reduceMotion) { glideCancel(); flight = null; s.interrupt(); s.call(zoom.transform, t); }
   else fly(t, dur, () => fitSelection(Math.min(dur, 320)));
@@ -3414,7 +3436,7 @@ function panPx(dx, dy) {
   return [T.x - before.x, T.y - before.y];
 }
 canvas.addEventListener("wheel", (e) => {
-  if (S.view !== "map") { if (e.ctrlKey) e.preventDefault(); return; }
+  if (S.view !== "map" || dmDotMap()) { if (e.ctrlKey) e.preventDefault(); return; }
   const now = performance.now();
   if (now - wheelAt > 180) wheelMode = null;
   wheelAt = now;
@@ -3458,7 +3480,7 @@ canvas.addEventListener("wheel", (e) => {
 // finger scrolls the page: two fingers still zoom the map
 let homePinch = null;
 canvas.addEventListener("touchstart", (e) => {
-  if (S.view !== "map" || T.k > HOME.k * 1.001) return;
+  if (S.view !== "map" || dmDotMap() || T.k > HOME.k * 1.001) return;
   if (e.touches.length !== 2) { homePinch = null; return; }
   // from the second finger on, the gesture is the map's: cancel the page
   // actions up front or the first move under touch-action: pan-y can start a
@@ -3483,7 +3505,7 @@ canvas.addEventListener("touchcancel", () => { homePinch = null; });
 // a phone's pinch runs on past the lift too, whoever moved the map under it (d3 or the home pinch)
 let touchPace = null; // {d, v, at, px, py}
 canvas.addEventListener("touchmove", (e) => {
-  if (e.touches.length !== 2 || S.view !== "map") { touchPace = null; return; }
+  if (e.touches.length !== 2 || S.view !== "map" || dmDotMap()) { touchPace = null; return; }
   const p = e.touches[0], q = e.touches[1], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY), now = performance.now();
   if (!d) return;
   const r = canvas.getBoundingClientRect(), px = (p.clientX + q.clientX) / 2 - r.left, py = (p.clientY + q.clientY) / 2 - r.top;
@@ -3513,7 +3535,7 @@ let touchesOn = 0, gesture = null; // {k at the start, s, pace in octaves/s, at,
 for (const t of ["touchstart", "touchend", "touchcancel"]) canvas.addEventListener(t, (e) => { touchesOn = e.touches.length; }, { passive: true });
 canvas.addEventListener("gesturestart", (e) => {
   e.preventDefault();
-  if (touchesOn || S.view !== "map") { gesture = null; return; }
+  if (touchesOn || S.view !== "map" || dmDotMap()) { gesture = null; return; }
   glideCancel();
   gesture = { k: T.k, s: 1, v: 0, at: performance.now(), px: 0, py: 0 };
 });
@@ -3540,6 +3562,8 @@ function hitTest(px, py) {
   const m = M(); if (!m) return null;
   if (S.view === "chamber") { const c = CM(); return c ? chamberHit(c, px, py) : null; }
   if (S.view !== "map") return null;
+  if (dmSenMap()) return dmSenHit(px, py, dmPointer === "touch");
+  if (dmHcMap()) return dmMemHit(px, py);
   // an island's box is on top of the map: its places, else its seat (an island in no seat is nobody's)
   for (let k = islDrawn.length - 1; k >= 0; k--) {
     const c = islDrawn[k], r = c.r;
