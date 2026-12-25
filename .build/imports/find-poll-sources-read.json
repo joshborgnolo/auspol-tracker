@@ -1181,61 +1181,6 @@
   "read": "Read on the page, 25 December 2026"
  },
  {
-  "url": "https://www.pollbludger.net/2022/10/18/freshwater-strategy-54-46-to-labor-in-new-south-wales/",
-  "publisher": "Poll Bludger",
-  "polls": {
-   "2022|leader|Freshwater|2022-10-16": {
-    "pmNet": 24,
-    "oppNet": -1
-   }
-  },
-  "read": "Read on the page, 25 December 2026. New South Wales voters only"
- },
- {
-  "url": "https://www.pollbludger.net/2024/10/29/morgan-50-5-49-5-to-labor-open-thread/",
-  "publisher": "Poll Bludger",
-  "polls": {
-   "2022|leader|RedBridge|2024-10-16": {
-    "pmNet": -19,
-    "oppNet": -3
-   }
-  },
-  "read": "Read on the page, 25 December 2026. Queensland voters only"
- },
- {
-  "url": "https://www.pollbludger.net/2025/03/13/federal-polls-morgan-freshwater-teal-seats-poll-open-thread/",
-  "publisher": "Poll Bludger",
-  "polls": {
-   "2022|leader|Freshwater|2025-03-07": {
-    "pmPpm": 39,
-    "oppPpm": 39
-   }
-  },
-  "read": "Read on the page, 25 December 2026. Voters in six independents' seats only"
- },
- {
-  "url": "https://demosau.com/news/victorian-poll/",
-  "publisher": "DemosAU",
-  "polls": {
-   "2022|leader|DemosAU|2025-03-21": {
-    "pmPpm": 40,
-    "oppPpm": 37
-   }
-  },
-  "read": "Read on the page, 25 December 2026. Victorian voters only"
- },
- {
-  "url": "https://demosau.com/news/nsw-poll-march-2025/",
-  "publisher": "DemosAU",
-  "polls": {
-   "2022|leader|DemosAU|2025-03-29": {
-    "pmPpm": 39,
-    "oppPpm": 38
-   }
-  },
-  "read": "Read on the page, 25 December 2026. New South Wales voters only"
- },
- {
   "url": "https://www.pollbludger.net/fed2025/bludgertrack/xml/current.xml",
   "publisher": "Poll Bludger",
   "polls": {

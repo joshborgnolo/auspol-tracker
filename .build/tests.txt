@@ -34,6 +34,7 @@ test-essential-datawrapper.mjs
 test-assimilate-essential.mjs
 test-essential-question-anchors.mjs
 test-leader-splits.mjs
+test-state-seat-leader-polls.mjs
 test-secnewgate.mjs
 test-emrs.mjs
 test-pollbludger.mjs

@@ -61,6 +61,7 @@ Never edit a page the build writes: the next build replaces it.
 ## More detail
 
 - [polls.md](.build/docs/polls.md): adding a poll, and each pollster's conventions
+- [state-and-seat-leader-polls.md](.build/docs/state-and-seat-leader-polls.md): leader polls of one state or a few seats, kept out of the national ratings
 - [archives.md](.build/docs/archives.md): the archive pages and old polls
 - [build-notes.md](.build/docs/build-notes.md): page weight, share card, fonts and method
 - [frozen-pages.md](.build/docs/frozen-pages.md): `/old/` and `/vic/`

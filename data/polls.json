@@ -79689,12 +79689,6 @@
       },
       {
         "date": "2022-10-16",
-        "firm": "Freshwater",
-        "pmNet": 24,
-        "oppNet": -1
-      },
-      {
-        "date": "2022-10-16",
         "firm": "Essential",
         "pmNet": 32,
         "oppNet": null
@@ -80877,12 +80871,6 @@
         "oppPpm": 37
       },
       {
-        "date": "2024-10-16",
-        "firm": "RedBridge",
-        "pmNet": -19,
-        "oppNet": -3
-      },
-      {
         "date": "2024-10-20",
         "firm": "Essential",
         "pmNet": -4,
@@ -81099,14 +81087,6 @@
         "oppPpm": 38
       },
       {
-        "date": "2025-03-07",
-        "firm": "Freshwater",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 39,
-        "oppPpm": 39
-      },
-      {
         "date": "2025-03-13",
         "firm": "YouGov",
         "pmNet": -6,
@@ -81137,27 +81117,11 @@
         "oppPpm": 40
       },
       {
-        "date": "2025-03-21",
-        "firm": "DemosAU",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 40,
-        "oppPpm": 37
-      },
-      {
         "date": "2025-03-29",
         "firm": "Newspoll",
         "pmNet": -9,
         "oppNet": -18,
         "pmPpm": 49,
-        "oppPpm": 38
-      },
-      {
-        "date": "2025-03-29",
-        "firm": "DemosAU",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 39,
         "oppPpm": 38
       },
       {
