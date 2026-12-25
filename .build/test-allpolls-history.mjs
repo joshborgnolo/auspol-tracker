@@ -416,7 +416,7 @@ try {
     const row = document.querySelector('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]');
     return row?.nextElementSibling?.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]');
   });
-  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.includes("AUSTRALIA SPEAKS")), "the August 1942 expanded poll links its exact Trove article");
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.startsWith("The Herald, 10 August 1942")), "the August 1942 expanded poll links its exact Trove article");
   await page.select("#cycle", "current");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");
@@ -958,7 +958,7 @@ try {
   }, targetKey);
   assert(oldDetail.includes("Interview mode: Telephone") && oldDetail.includes("Random telephone numbers and respondent selection"), "1997 keeps its documented period methods; detail was: " + oldDetail.slice(0, 600));
   assert(oldDetail.includes("published by The Australian"), "1997 retains its documented publication client");
-  assert(oldDetail.includes("Federal Newspoll Archive — Primary vote"), "the proper archive source is named in the detail");
+  assert(oldDetail.includes("Federal Newspoll Archive, primary vote (Infogram)"), "the proper archive source is named in the detail");
   assert.equal(await page.$$eval(".det a", (links) => links.some((a) => a.href.includes("e.infogram.com/federal_newspoll_archive"))), true, "the proper archive source stays linkable inside the details");
   assert(!oldDetail.includes("Rim weighting on age by gender by location") && !oldDetail.includes("methodology ↗︎"), "no modern weighting or method link is fabricated for old Newspoll waves");
   await page.select("#cycle", "1996");

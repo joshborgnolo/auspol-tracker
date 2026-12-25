@@ -296,13 +296,18 @@ const cycWaveFacts = (p, c) => {
   }
   return out;
 };
+/* the page that says who a poll was for. It is evidence on the client, not a report of the poll, so it carries a role:
+   until 25 December 2026 it was labelled with the client's name, and "The Guardian" opened Mediaweek. One rule may
+   cite two pages, "https://… ; https://…". A fact filed for one wave cites that wave's own report, so it drops the role. */
+const clientEvidence = (urls, client) => urls.split(/\s*;\s*/).map((url) => ({ url, role: "client",
+  label: client === "—" ? "Commission/publication statement" : client, publisher: client === "—" ? null : client }));
 const cycleClient = (p, c) => {
   if (p.client) return { client: p.client === "—" ? "Self-published" : p.client };
   const fact = CYC_CLIENT_FACTS.exact?.get?.(`${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`);
   if (fact) {
     return {
       client: fact.client === "—" ? "Self-published" : fact.client,
-      ...(fact.url ? { sources: [{ url: fact.url, label: fact.client === "—" ? "Commission/publication statement" : fact.client, publisher: fact.client === "—" ? null : fact.client }] } : {}),
+      ...(fact.url ? { sources: clientEvidence(fact.url, fact.client).map(({ role, ...s }) => s) } : {}),
     };
   }
   if (fact === undefined) {
@@ -312,7 +317,7 @@ const cycleClient = (p, c) => {
     if (r) {
       return {
         client: r.value === "—" ? "Self-published" : r.value,
-        ...(r.source?.startsWith("https://") ? { sources: [{ url: r.source, label: r.value === "—" ? "Commission/publication statement" : r.value, publisher: r.value === "—" ? null : r.value }] } : {}),
+        ...(r.source?.startsWith("https://") ? { sources: clientEvidence(r.source, r.value) } : {}),
       };
     }
   }
@@ -396,7 +401,7 @@ function confidenceEvidence(id, ym, v) {
   const meta = CONF_SERIES_META[id];
   const out = { firm: meta?.pollster, lab: meta?.product,
     ...(meta?.neutral != null ? { neutral: meta.neutral } : {}),
-    ...(meta?.source ? { sources: [{ url: meta.source, label: meta.product }] } : {}) };
+    ...(meta?.source ? { sources: [{ url: meta.source, label: meta.product, role: "series" }] } : {}) };
   if (id === "consumer" || !CONF_FILE?.[id]) return out;
   const matches = CONF_FILE[id].rows.filter((r) => {
     const period = r.fwm || (id === "nabBusiness" ? r.ym : r.date);

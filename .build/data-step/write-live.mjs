@@ -344,8 +344,8 @@ if (!JUR && PRIMM && TPM) {
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
       if (q.iss?.links?.length) {
-        const merged = new Map([...(o.links || []), ...q.iss.links].map((l) => [l.href, l]));
-        o.links = [...merged.values()];
+        o.links = [...(o.links || [])];
+        for (const l of q.iss.links) if (!o.links.some((x) => x.href === l.href)) o.links.push(l);   // the poll's own words for a page win
       }
       if (q.noAgg) o.na = q.noAggWhy || "It does not count towards the aggregates.";
       if (q.fieldPending) o.tbc = 1;

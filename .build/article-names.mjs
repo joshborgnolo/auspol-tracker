@@ -1,0 +1,87 @@
+/* article-names.mjs – the paper, day and page of each newspaper article a past poll links to on an archive's site
+   (Trove, the National Library, Google News, Newspapers.com, NewsBank, ProQuest) or as our own copy, by linkKey:
+   "The Age, 8 October 1977, page 1". Read from the records that filed the links, never from an address's look. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseCsv } from "./build-trove-leadership.mjs";
+import { articleAddresses, articleFiles } from "./poll-articles.mjs";
+import { linkKey } from "./shared/ledger-links.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/* a paper as its records spell it ("Age, The (Melbourne, Australia)", "TheAge", "The Sun, Sydney") and as the site does */
+const PAPERS = {
+  "age": "The Age", "ageweb": "The Age", "sydney morning herald": "SMH", "smh": "SMH", "smhweb": "SMH", "sun-herald": "The Sun-Herald",
+  "australian": "The Australian", "australianweb": "The Australian", "weekend australian": "The Weekend Australian", "weekendaustralian": "The Weekend Australian",
+  "australian financial review": "AFR", "afr": "AFR", "afrweb": "AFR", "australian associated press": "AAP", "aap": "AAP", "aap finance news wire": "AAP",
+  "canberra times": "The Canberra Times", "canberratimes": "The Canberra Times", "bulletin": "The Bulletin", "guardian": "The Guardian",
+  "conversation": "The Conversation", "courier-mail": "The Courier-Mail", "couriermail": "The Courier-Mail", "advertiser": "The Advertiser",
+  "mercury": "The Mercury", "herald": "The Herald", "sun": "The Sun", "sun news-pictorial": "The Sun News-Pictorial", "sunnewspictorial": "The Sun News-Pictorial",
+  "west australian": "The West Australian", "westaustralian": "The West Australian", "daily news": "The Daily News", "dailynews": "The Daily News",
+  "agepoll": "The Age", "goulburn evening post": "Goulburn Evening Post", "goulburneveningpost": "Goulburn Evening Post", "papua new guinea post-courier": "Papua New Guinea Post-Courier",
+  "dubbo liberal and macquarie advocate": "The Dubbo Liberal", "roy morgan research centre": "Roy Morgan’s release",
+};
+export function paperName(raw) {
+  const plain = String(raw || "").replace(/\s*\(.*$/, "").replace(/, (sydney|melbourne|perth|adelaide|hobart|brisbane)$/i, "").trim()
+    .replace(/^(.*), The$/, "$1").replace(/^The ?(?=[A-Z])/, "");
+  return PAPERS[plain.toLowerCase()] || null;
+}
+const name = ({ paper, date, page }) => `${paper}, ${day(date)}${page ? `, page ${page}` : ""}`;
+const pageOf = (p) => (/^\d+$/.test(String(p ?? "")) ? String(p) : null);
+
+let index;
+export function articleNames() {
+  if (index) return index;
+  index = new Map();
+  const put = (key, paper, date, page) => {
+    const known = paperName(paper);
+    if (!known || !/^\d{4}-\d\d-\d\d$/.test(date || "")) return;
+    const had = index.get(key), row = { paper: known, date, page: pageOf(page) };
+    if (!had) index.set(key, row);
+    else if (!had.page && row.page && had.date === row.date && had.paper === row.paper) had.page = row.page;
+  };
+  // our own files first: Newspoll_Australian_2010-10-26_page-1.pdf, and the address each stands for
+  const addresses = articleAddresses(), copies = [];
+  for (const file of articleFiles().keys()) {
+    const m = /^[^_]+_([A-Za-z]+)_(\d{4}-\d\d-\d\d)(?:_(?:.*-)?page-(\d+))?/.exec(file);
+    const early = !m && (/^(CanberraTimes)_(\d{4}-\d\d-\d\d)_page-(\d+)/.exec(file) || null), trove = /^trove-(\d+)-native\.pdf$/.exec(file);
+    if (early) put("ours:" + file, early[1], early[2], early[3]);
+    if (trove) copies.push([file, "trove:" + trove[1]]);
+    if (!m) continue;
+    put("ours:" + file, m[1], m[2], m[3]);
+    if (addresses[file]) put(linkKey(addresses[file]), m[1], m[2], m[3]);
+  }
+  for (const [id, date, masthead, , page] of parseCsv(fs.readFileSync(path.join(ROOT, "data", "trove-poll-articles.csv"), "utf8")).slice(1))
+    put("trove:" + id, masthead, date, page);
+  for (const [id, issue] of Object.entries(read("data/bulletin-gallup-issue-catalogue.json"))) put("nla:" + id, "The Bulletin", issue.published);
+  const sun = read("data/sun-herald-gallup.json").reports;
+  for (const [date, r] of Object.entries(sun)) for (const x of [r, ...(r.also || [])]) put(linkKey(x.url), "The Sun-Herald", /\d{4}-\d\d-\d\d/.exec(date)[0], x.page);
+  // the source ledgers: any record there that gives an article's address, paper and day
+  const walk = (o) => {
+    if (!o || typeof o !== "object") return;
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    const paper = o.publisher || o.paper || o.masthead, date = (o.published || o.date || "").slice(0, 10);
+    if (typeof paper === "string") for (const v of [o.externalUrl, o.articleUrl, o.sourceUrl, o.newsBankUrl, o.proquestUrl, o.documentUrl, o.url])
+      if (typeof v === "string" && /trove\.nla|nla\.gov\.au\/nla|news\.google|newspapers\.com|newsbank|proquest/.test(v)) put(linkKey(v), paper, date, o.page);
+    Object.values(o).forEach(walk);
+  };
+  const research = ".build/historical-poll-src/research";
+  for (const file of [".build/later-gallup-voting-sources.json", ".build/gallup-1956-1968-sources.json", ".build/historical-poll-src/captured-sources.json",
+    ...fs.readdirSync(path.join(ROOT, research)).filter((f) => f.endsWith(".json")).map((f) => `${research}/${f}`),
+    "data/final-poll-links.json", "data/newspoll-newsbank-receipts.json", "data/newspapers-group-tables.json"]) walk(read(file));
+  for (const [file, of] of copies) if (index.has(of)) index.set("ours:" + file, index.get(of));
+  // read by eye: polls.json's note on the poll of 30 November 1975, and the AGB McNair rows of 1992–93
+  put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);
+  for (const [ref, paper, date] of [["11BCB6B68689DFB8", "SMH", "1992-03-24"], ["11BC46C283EB3450", "The Age", "1993-03-09"], ["11BC46B9637AB7C8", "The Age", "1993-03-13"]])
+    put("newsbank:news/" + ref, paper, date);
+  return index;
+}
+/* the names a set of addresses needs, by linkKey: what the polls page is sent beside a term's polls */
+export function namesFor(hrefs) {
+  const all = articleNames(), out = {};
+  for (const h of hrefs) { const key = linkKey(h), a = all.get(key); if (a) out[key] = name(a); }
+  return out;
+}

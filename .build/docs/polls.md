@@ -74,6 +74,12 @@ new and worth looking at.
   release. Resolve carries one too — SMH's Resolve Political Monitor page
   in `pollsterRules.Resolve.releaseHub`; any house with a living
   collection page gets the same link the same way.
+- **What a poll's links are called.** Never by hand: `.build/shared/ledger-links.mjs` names every link in an opened
+  poll from the page it opens, this term's and past terms' alike. The label says whose page it is ("AFR report", "Roy
+  Morgan's release"), then in brackets where it is kept when that isn't the publisher's own site ("(our copy)", "(Trove)",
+  "(NewsBank, library sign-in)"). A page that backs only part of the poll says which first ("Direction figures: …",
+  "Who commissioned it: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
+  A new site needs a line in the first file; `test-ledger-links.mjs` fails until it has one.
 - **Provisional rows.** When a house's own extractor has not landed a wave
   within 18 hours of it appearing on Poll Bludger's poll-data feed, the
   fallback agent (`.build/extract-pollbludger.mjs`) files it into

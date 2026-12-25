@@ -4,12 +4,17 @@
 
    The table never reads what is dropped here: the monthly lines behind the past terms' vote by group,
    and the issue records' working notes. The full record stays in .build/newtracker/assets/cycle-source.json. */
+import { namesFor } from "../article-names.mjs";
+
 const EARLY = 1987;
 const UNREAD = ["adjudications", "sourceRefs", "sourceResolution", "canonicalElectionWaveId"];
 
 export function tableTerm({ trove, demographics, issues, ...term }) {
+  /* the newspaper articles this term's links open, by name: "The Age, 8 October 1977, page 1" (shared/ledger-links.mjs) */
+  const hrefs = JSON.stringify([term.polls, term.approval, term.direction, demographics, issues]).match(/https:[^"\\]+/g) || [], articles = namesFor(new Set(hrefs));
   return {
     ...term,
+    ...(Object.keys(articles).length ? { articles } : {}),
     ...(issues ? { issues: issues.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !UNREAD.includes(k)))) } : {}),
     ...(demographics?.sets ? { demographics: { sets: Object.fromEntries(Object.entries(demographics.sets).map(([dim, groups]) =>
       [dim, Object.fromEntries(Object.entries(groups).map(([group, series]) => [group, { dots: series.dots }]))])) } } : {}),

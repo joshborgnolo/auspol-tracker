@@ -20,7 +20,9 @@ it. Nothing under `.build` is published, so this folder can grow without the sit
 4. If no reader could open it there (NewsBank needs a library login, or there's no address at all), and the poll has no
    other source, add the name to `public.txt` with the reason, and link the poll to
    `https://auspoltracker.com/poll-articles/<file name>`.
-5. Run `npm test -- poll-articles stage-site`.
+   Either way the link names itself: the paper, date and page from the file's name, then "(our copy)" or the archive's
+   name (`.build/article-names.mjs`), so name the file `<Pollster>_<Paper>_<date>_page-<n>.pdf`.
+5. Run `npm test -- poll-articles stage-site ledger-links`.
 
 Don't put a PDF or picture in `data/` or `downloads/`: the test fails, and the deploy leaves it out.
 

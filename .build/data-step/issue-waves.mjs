@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { FRESHWATER_LABELS } from "../newtracker/issue-readings.mjs";
+import { linkName } from "../shared/ledger-links.mjs";
 import { aesDataUrl, aesReleaseMap, buildAesArchiveRow } from "../newtracker/aes-archive-row.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 import { ROOT, JUR, mx, ymOf, dayOf, r1, ELECTION, fwLabel, fmidIso } from "./polls.mjs";
@@ -146,9 +147,9 @@ const FRESHWATER_ISSUE_WAVES = JUR ? new Map() : (() => {
     let wave = out.get(w.fieldworkEnd);
     if (!wave) {
       const links = [];
-      for (const [k, url, t] of [["release", w.source.releaseUrl, "Freshwater issue release"],
-                                  ["tables", w.source.workbookUrl, "Freshwater data tables"],
-                                  ["tables", w.source.datasetUrl, "Tabulated issue data"],
+      for (const [k, url, t] of [["release", w.source.releaseUrl, linkName(w.source.releaseUrl || "").t],
+                                  ["tables", w.source.workbookUrl, "Freshwater’s data tables"],
+                                  ["tables", w.source.datasetUrl, "Issue figures"],
                                   ["archive", w.source.chartUrl, "Issue chart"]])
         if (url && !links.some((x) => x.href === url)) links.push({ k, href: url, t });
       wave = { date: w.fieldworkEnd, firm: "Freshwater Strategy", dateStart: w.fieldworkStart || null,

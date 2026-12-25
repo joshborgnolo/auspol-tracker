@@ -327,7 +327,7 @@ a.ref-name{text-decoration:underline;text-decoration-color:var(--rule2);text-und
 .det details{border-top:1px solid var(--rule);padding-top:9px}
 .det summary{font-weight:500;cursor:pointer}
 .det details>div{display:grid;gap:9px;margin-top:10px}
-.det .lk>a:first-child{font-weight:600}
+.det .lk>a.main{font-weight:600}
 .eff-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .det .po-line a{font-weight:600;display:inline-block;padding:4px 0;margin-right:8px}
 .det .vs{width:100%}
@@ -656,10 +656,11 @@ function mapHistory(source,cycle){
     },
     sourceMeta=p=>{
       const url=p.url||p.releaseUrl,links=[];
-      if(url)links.push({k:'release',t:'Source release',href:url});
-      if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',t:'Source release',href:p.releaseUrl});
-      for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
-      if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
+      /* what each link is for; ledgerLinks says what it is called, from the page it opens */
+      if(url)links.push({k:'release',href:url});
+      if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl});
+      for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url});
+      if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',href:p.methodUrl});
       return {c:p.client||null,pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
@@ -693,7 +694,7 @@ function mapHistory(source,cycle){
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
         rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
-        links=[...(meta?.links||[]),...(p.sources||[]).map(s=>({k:'archive',t:s.label||'Source report',href:s.url}))]
+        links=[...(meta?.links||[]),...(p.sources||[]).map(s=>({k:'leaders',href:s.url}))]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
         k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
@@ -729,7 +730,7 @@ function mapHistory(source,cycle){
     });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
-        links=[{k:'release',t:'Direction source',href:p.url},{k:'method',t:'Methodology statement',href:p.methodUrl||meta?.methodUrl},...(meta?.links||[]),{k:'tables',t:'Fieldwork and sample evidence',href:p.sampleUrl}]
+        links=[...(meta?.links||[]),{k:'direction',href:p.url},...(p.sources||[]).map(s=>({k:'direction',href:s.url})),{k:'method',href:p.methodUrl||meta?.methodUrl},{k:'sample',href:p.sampleUrl}]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
         h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end):null,pub:p.published||meta?.pub||null,
@@ -743,8 +744,8 @@ function mapHistory(source,cycle){
       if(confidenceSeen.has(sig))return;
       confidenceSeen.add(sig);
       const links=[];
-      if(p.url)links.push({k:'release',t:'Source release',href:p.url});
-      if(p.sourceUrl&&p.sourceUrl!==p.url)links.push({k:'series',t:'Series history',href:p.sourceUrl});
+      if(p.url)links.push({k:'release',href:p.url});
+      for(const s of p.sources||[])if(s.url&&s.url!==p.url)links.push({k:s.role||'release',href:s.url});
       rows.push({k:year+'|confidence|'+p.firm+'|'+p.panel+'|'+p.ym+'|'+i,
         h:p.firm,d:p.ym+'-01',month:p.ym,n:p.n??null,se:p.sampleEff??null,
         ...(p.sampleApprox?{sampleApprox:true}:{}),...(p.published?{pub:p.published}:{}),start:p.dateStart||null,
@@ -769,7 +770,7 @@ function mapHistory(source,cycle){
     for(const w of demWaves.values()){
       if(w.conflict){console.warn('Historical demographic cohort conflict',JSON.stringify({house:w.house,date:w.date,source:w.source}));continue;}
       const meta=metaFor(w.house,w.date),start=w.start||meta?.fieldStart||w.date,dem={},
-        links=[...(w.source?[{k:'archive',t:'Demographic source',href:w.source}]:[]),...(meta?.links||[])]
+        links=[...(meta?.links||[]),...[w.source,...w.sources.map(s=>s.url)].filter(Boolean).map(href=>({k:'demographic',href}))]
           .filter((l,j,a)=>a.findIndex(x=>x.href===l.href)===j);
       for(const [dim,values] of Object.entries(w.groups)){
         const groups=Object.assign({},values);
@@ -1820,6 +1821,7 @@ document.fonts?.ready.then(fitPublishedLabels);
 intervalSwitch.addEventListener('change',()=>{intervalPreference=intervalSwitch.checked;$('#list').setAttribute('aria-busy','true');
   afterPaint(()=>{setIntervals();if(!owed&&!drawing)$('#list').removeAttribute('aria-busy')})});
 compact.addEventListener('change',()=>{setIntervals();if(F==='twopp')respond()});setIntervals();
+/*{{LEDGERLINKS}}*/
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
 /*{{POLLHEADING}}*/
@@ -1938,7 +1940,8 @@ function detail(p){
     else if(p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
   }
   b.push(methodLine(p));
-  if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
+  const links=ledgerLinks(p.links,{articles:ARTICLES,methodUrl:p.methodUrl,house:p.h});
+  if(links.length)b.push('<div class="lk">'+links.map((l,i)=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':i===0&&l.k!=='method'&&l.k!=='client'?' class="main"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':'\u00a0↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs!=null?'; '+num(p.conf.vs)+' is neutral':''}.</p>`]);
   if(p.p&&Object.keys(p.p).length){
@@ -2152,14 +2155,14 @@ async function chooseCycle(id){
 }
 /* each past term's polls are their own file (the short early terms share one), so a term is read without the others;
    a file once read is kept, and "all" asks only for the rest */
-const SOURCE_FILES=new Map();
+const SOURCE_FILES=new Map(),ARTICLES={};   // ARTICLES: the paper, day and page of each newspaper article those polls link to
 async function termSources(id){
   const files=[...new Set(id==='all'?Object.values(DATA.cycleSources):[DATA.cycleSources[id]])];
   const read=file=>{
     if(!SOURCE_FILES.has(file))SOURCE_FILES.set(file,fetch(file,{cache:'force-cache'}).then(response=>{
       if(!response.ok)throw new Error('cycle source HTTP '+response.status);
       return response.json();
-    }).catch(e=>{SOURCE_FILES.delete(file);throw e}));
+    }).then(terms=>{for(const t of Object.values(terms))Object.assign(ARTICLES,t.articles);return terms}).catch(e=>{SOURCE_FILES.delete(file);throw e}));
     return SOURCE_FILES.get(file);
   };
   return Object.assign({},...await Promise.all(files.map(read)));

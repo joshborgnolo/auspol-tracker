@@ -1,0 +1,70 @@
+/* Every link in the poll ledger (the sources of an opened poll) is named by one rule: whose page it opens, then in
+   brackets where that page is kept when it isn't on its publisher's own site (shared/ledger-links.mjs). This reads
+   every row the polls page can draw, this term's and every past term's. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+
+/* ---- the rule, a page at a time ---- */
+const articles = { "ours:Polls_Age_1977-10-08_page-1.pdf": "The Age, 8 October 1977, page 1", "nla:nla.obj-1335338114": "The Bulletin, 1 December 1973" };
+for (const [href, says] of [
+  ["https://www.roymorgan.com/findings/x", "Roy Morgan’s release"],
+  ["https://web.archive.org/web/20110228083203id_/http://www.roymorgan.com/news/polls/2011/4630/", "Roy Morgan’s release (archived copy)"],
+  ["https://www.theaustralian.com.au/nation/x", "The Australian’s report"],
+  ["https://www.afr.com/politics/x", "AFR report"],
+  ["https://www.pollbludger.net/2012/03/19/x/", "Poll Bludger post"],
+  ["https://www.crikey.com.au/wp-content/uploads/sites/3/2023/01/Essential-Report_290310.pdf", "Essential’s release (Crikey)"],
+  ["https://auspoltracker.com/poll-articles/Polls_Age_1977-10-08_page-1.pdf", "The Age, 8 October 1977, page 1 (our copy)"],
+  ["https://nla.gov.au/nla.obj-1335338114/view?sectionId=nla.obj-1335338114", "The Bulletin, 1 December 1973 (National Library of Australia)"],
+  ["https://pyxispolling.com/api.php/images/document/1/NewspollMethodologyStatement4September2023byPyxis.pdf", "APC methodology"],
+]) assert.equal(linkName(href, articles).t, says, href);
+
+const names = (links, more) => ledgerLinks(links, { articles, ...more }).map((l) => l.t);
+assert.deepEqual(names([
+  { k: "client", href: "https://insidestory.org.au/who-controls-opinion-polling-in-australia/" },
+  { k: "direction", href: "https://web.archive.org/web/2012id_/http://www.roymorgan.com/news/polls/2011/4729/index.cfm?printversion=yes" },
+  { k: "method", href: "https://web.archive.org/web/2011id_/http://www.roymorgan.com/news/polls/2011/4630/" },
+  { k: "sample", href: "https://web.archive.org/web/2011id_/http://www.roymorgan.com/news/polls/2011/4630/index.cfm?printversion=yes" },
+  { k: "release", href: "https://www.pollbludger.net/2011/02/11/x/" },
+]), ["Roy Morgan’s release, with methodology (archived copy)", "Poll Bludger post", "Direction figures: Roy Morgan’s release (archived copy)", "Who commissioned it: Inside Story"],
+"a part says which part, a finding and its print version are one page, and the poll's own release comes first");
+assert.deepEqual(names([{ k: "direction", href: "https://www.secnewgate.com.au/x" }]), ["SEC Newgate’s release"], "on a row that is only a direction reading, its source is the poll's own");
+assert.deepEqual(names([{ k: "release", href: "https://www.pollbludger.net/2012/03/19/a/" }, { k: "release", href: "https://www.pollbludger.net/2012/03/20/b/" }]),
+  ["Poll Bludger post, 19 March 2012", "Poll Bludger post, 20 March 2012"], "two pages of one name are told apart by their dates");
+
+/* ---- every row the page can draw ---- */
+const page = read("polls/index.html"), D = JSON.parse(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/.exec(page)[1]);
+assert.ok(page.includes("const ledgerLinks=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
+const tpl = read(".build/dawn/template-polls.html"), start = tpl.indexOf("const WAVE_META="), end = tpl.indexOf("let allRows=", start);
+assert.ok(start > 0 && end > start, "the template keeps the code that reads past terms together");
+const terms = Object.assign({}, ...[...new Set(Object.values(D.cycleSources))].map((f) => JSON.parse(read(f.slice(1)))));
+const past = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],fday=(iso)=>iso;${tpl.slice(tpl.indexOf("function cycleSourceYear("), tpl.indexOf("\n", tpl.indexOf("function cycleSourceYear(")))}
+${tpl.slice(start, end)};mapHistory(${JSON.stringify(terms)},"all")`, { console });
+const named = Object.assign({}, ...Object.values(terms).map((t) => t.articles || {}));
+const KEPT = [[/^https:\/\/auspoltracker\.com\//, "our copy"], [/^https?:\/\/web\.archive\.org\//, "archived copy"], [/^https:\/\/trove\.nla\.gov\.au\//, "Trove"],
+  [/^https:\/\/nla\.gov\.au\//, "National Library of Australia"], [/^https:\/\/news\.google\.com\//, "Google News"], [/^https:\/\/www\.newspapers\.com\//, "Newspapers.com, subscription"],
+  [/^https:\/\/infoweb-newsbank-com\./, "NewsBank, library sign-in"], [/^https:\/\/www\.proquest\.com\//, "ProQuest, library sign-in"], [/^https:\/\/drive\.google\.com\//, "Google Drive"]];
+let rows = 0, links = 0, kept = 0;
+for (const p of [...D.polls, ...D.conf, ...past]) {
+  const out = ledgerLinks(p.links, { articles: named, methodUrl: p.methodUrl, house: p.h }), where = `${p.k}`;
+  rows++;
+  assert.equal(new Set(out.map((l) => l.t)).size, out.length, `${where}: two links share a label: ${out.map((l) => l.t).join(" | ")}`);
+  assert.equal(new Set(out.filter((l) => !l.pending).map((l) => linkKey(l.href))).size, out.filter((l) => !l.pending).length, `${where}: two links open one page`);
+  for (const l of p.links || []) assert.ok(l.pending || out.some((x) => linkKey(x.href) === linkKey(l.href)), `${where}: ${l.href} fell out of the list`);
+  for (const l of out) {
+    links++;
+    assert.match(l.href, /^https?:\/\/\S+$/, `${where}: one address a link, not ${JSON.stringify(l.href)}`);
+    assert.doesNotMatch(l.t, /^(Source|Report on |Report \(|Our copy of the report)|source release|self-hosted|record$/i, `${where}: ${l.href} has no name of its own: say in shared/ledger-links.mjs or article-names.mjs whose page it is`);
+    if (l.pending) continue;
+    const at = KEPT.find(([re]) => re.test(l.href))?.[1];
+    if (at) { kept++; assert.ok(l.t.includes(at), `${where}: "${l.t}" doesn't say it opens ${at}: ${l.href}`); }
+    for (const [re, says] of KEPT) if (l.t.includes(`(${says})`)) assert.match(l.href, re, `${where}: "${l.t}" promises ${says}`);
+  }
+}
+assert.ok(rows > 9000 && links > 15000 && kept > 4000, `the ledger was read whole (${rows} rows, ${links} links, ${kept} kept copies)`);
+console.log(`ledger links: ${links} in ${rows} rows, one rule`);

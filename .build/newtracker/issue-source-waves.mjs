@@ -7,7 +7,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(HERE, "..", "..");
 const cleanLabel = (s) => String(s || "").replace(/^\s*E\d+(?:_\d+)?\s*[-:]?\s*/i, "").trim();
 const numeric = (v) => v == null || v === "" ? null : Number.isFinite(Number(v)) ? Number(v) : null;
-const oneLink = (url, t = "Source release", k = "release") => url ? [{ k, href: url, t }] : [];
+/* a link with no words of its own is named on the page, from the address it opens (shared/ledger-links.mjs) */
+const oneLink = (url, t = null, k = "release") => url ? [{ k, href: url, ...(t ? { t } : {}) }] : [];
 const period = (label, basis, fields = {}) => ({
   label, basis,
   ...(fields.startMonth ? { startMonth: fields.startMonth } : {}),
@@ -62,7 +63,7 @@ const mergePoll = (row, firmAliases, date, days = 0) => {
     ...(p.sample != null ? { sample: p.sample } : {}),
     ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
     ...(p.published ? { published: p.published } : {}),
-    links: oneLink(p.releaseUrl || p.url, "Source release"),
+    links: oneLink(p.releaseUrl || p.url),
   } : { links: [] };
 };
 
@@ -130,8 +131,8 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       const month = sw.month || sw.fieldworkEnd.slice(0, 7), w = addWave("freshwater", "Freshwater Strategy", exactPeriod(sw.fieldworkEnd), month, {
         date: sw.fieldworkEnd, dateStart: sw.fieldworkStart || null, sample: sw.sample ?? null,
         sourceRefs: [{ id: `freshwater-${kind}-${month}`, store: "freshwater-issues.json" }],
-        links: [...oneLink(sw.source?.releaseUrl || sw.source?.articleUrl, "Freshwater issue release"), ...oneLink(sw.source?.workbookUrl, "Freshwater data tables", "tables"),
-          ...oneLink(sw.source?.datasetUrl, "Tabulated issue data", "tables"), ...oneLink(sw.source?.chartUrl, "Issue chart", "archive")],
+        links: [...oneLink(sw.source?.releaseUrl || sw.source?.articleUrl), ...oneLink(sw.source?.workbookUrl, "Freshwater’s data tables", "tables"),
+          ...oneLink(sw.source?.datasetUrl, "Issue figures", "tables"), ...oneLink(sw.source?.chartUrl, "Issue chart", "archive")],
       });
       if (kind === "importance" || kind === "firstPriority") addBattery(w, tableFromRows(kind, kind === "importance" ? "Pick up to three" : "Single most important issue", sw.questionStem, sw.rows || [], {
         measure: kind === "importance" ? "Pick up to three" : "Single most important issue",
@@ -147,7 +148,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
         date: end, dateStart: ownMonth ? sw.fieldworkStart : sibling?.fieldworkStart || null,
         sample: ownMonth ? sw.sample : sibling?.sample ?? null,
         sourceRefs: [{ id: `freshwater-net-${month}`, store: "freshwater-issues.json", printedPeriod: row.printedPeriod }],
-        links: [...oneLink(sw.source?.datasetUrl, "Net-lead chart data", "tables"), ...oneLink(sw.source?.chartUrl, "Net-lead chart", "archive")],
+        links: [...oneLink(sw.source?.datasetUrl, "Net-lead figures", "tables"), ...oneLink(sw.source?.chartUrl, "Net-lead chart", "archive")],
       });
       addBattery(w, questionBattery("netLeadSupplement", "Labor net lead on issue management", null,
         sw.issues.map((issue, i) => ({ issue, share: row.netLeads[i] })), {
@@ -178,7 +179,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
   }
   const ipAnnualNeeded = (year) => (ipMonthlyCoverage.get(String(year))?.size || 0) < 12;
   if (H) for (const r of H.reports.filter((x) => x.scope === "Australia")) {
-    const refs = [{ id: r.source, store: "ipsos-issues-history.json", url: r.sourceUrl || null }], links = oneLink(r.sourceUrl, "Ipsos Issues Monitor report");
+    const refs = [{ id: r.source, store: "ipsos-issues-history.json", url: r.sourceUrl || null }], links = oneLink(r.sourceUrl);
     for (const s of r.salience || []) {
       if (s.basis === "annual average" && !ipAnnualNeeded(s.year)) continue;
       const year = s.year || s.endMonth?.slice(0, 4), rawLabel = s.label || s.year || s.endMonth;
@@ -201,7 +202,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       if (r.ownership) addBattery(w, matrixFromOwn("ownership-current", "Party most capable of managing each issue", H.ownershipQuestion,
         r.ownership, H.issueLabels));
       const method = (H.methods || []).find((m) => m.scope === "Australia" && m.ym === r.ym);
-      const methodLinks = method?.methodUrl ? oneLink(method.methodUrl, "Ipsos methodology statement", "method") : [];
+      const methodLinks = method?.methodUrl ? oneLink(method.methodUrl, "APC methodology", "method") : [];
       if (method) {
         const reportTiming = { date: r.date || null, dateStart: r.dateStart || null, sample: r.sample ?? null };
         const differs = ["date", "dateStart", "sample"].some((k) => reportTiming[k] != null && reportTiming[k] !== method[{ date: "end", dateStart: "start", sample: "sample" }[k]]);
@@ -218,23 +219,23 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
   if (liveIpsos && H) {
     for (const sw of liveIpsos.salience || []) if (sw.pollster === "Ipsos") {
       const ym = sw.date.slice(0, 7), refs = [{ id: `live-${sw.date}`, store: "issues.json", url: sw.source || null }];
-      const links = [...oneLink(sw.source, "Ipsos Issues Monitor report"), ...oneLink(sw.methodUrl, "Ipsos methodology statement", "method")];
+      const links = [...oneLink(sw.source), ...oneLink(sw.methodUrl, "APC methodology", "method")];
       const w = ipMonthWave(ym, refs, links);
       addBattery(w, tableFromRows("salience", "Three most important issues", H.question,
         Object.entries(sw.issues || {}).filter(([, v]) => v?.top3 != null).map(([k, v]) => ({ issue: H.issueLabels?.[k] || k, share: v.top3 })), {
           measure: "Current live Issues Monitor row; pick three, unranked", sourceRank: 4, provenance: "issues.json|" + sw.date,
         }));
       registerIpMethod(w, 4, { date: sw.date, dateStart: sw.dateStart || null,
-        sample: sw.sample ?? null, sampleEff: sw.sampleEff ?? null, methodLinks: oneLink(sw.methodUrl, "Ipsos methodology statement", "method") });
+        sample: sw.sample ?? null, sampleEff: sw.sampleEff ?? null, methodLinks: oneLink(sw.methodUrl, "APC methodology", "method") });
     }
     for (const sw of liveIpsos.ownership || []) if (sw.pollster === "Ipsos") {
       const ym = sw.date.slice(0, 7), refs = [{ id: `live-${sw.date}`, store: "issues.json", url: sw.source || null }];
-      const w = ipMonthWave(ym, refs, [...oneLink(sw.source, "Ipsos Issues Monitor report"), ...oneLink(sw.methodUrl, "Ipsos methodology statement", "method")]);
+      const w = ipMonthWave(ym, refs, [...oneLink(sw.source), ...oneLink(sw.methodUrl, "APC methodology", "method")]);
       const own = matrixFromOwn("ownership-current", "Party most capable of managing each issue", H.ownershipQuestion, sw.issues, H.issueLabels);
       own.sourceRank = 4;
       addBattery(w, own);
       registerIpMethod(w, 4, { date: sw.date, dateStart: sw.dateStart || null,
-        sample: sw.sample ?? null, sampleEff: sw.sampleEff ?? null, methodLinks: oneLink(sw.methodUrl, "Ipsos methodology statement", "method") });
+        sample: sw.sample ?? null, sampleEff: sw.sampleEff ?? null, methodLinks: oneLink(sw.methodUrl, "APC methodology", "method") });
     }
   }
   for (const [id, method] of ipMethods) {
@@ -256,7 +257,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       date: sw.end, dateStart: sw.start || null, sample: sw.sample?.australia ?? null,
       notes: sw.sample?.australiaApprox ? ["The source describes the Australian sample as approximate."] : [],
       sourceRefs: (sw.sources || []).map((s, i) => ({ id: s.capture || `${sw.month}-${i}`, store: "ipsos-worries.json", url: s.sourceUrl })),
-      links: (sw.sources || []).flatMap((s) => oneLink(s.sourceUrl, "What Worries the World report")),
+      links: (sw.sources || []).flatMap((s) => oneLink(s.sourceUrl)),
     });
     addBattery(w, tableFromRows("worries", "Three most worrying topics", W.question, sw.australia, {
       measure: "Australian country row; three topics, unranked", sampleBase: sw.sample?.australiaApprox ? "approximately 1,000" : null,
@@ -309,7 +310,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
     const sourceUrl = sw.url || String(sw.source || "").match(/https:\/\/\S+?\.pdf(?:\s|$)/)?.[0] || null;
     const w = addWave("spectre", "Spectre Strategy", per, month, {
       date: end, dateStart: sw.fieldworkStart || null, sample: sw.sample ?? null, published: sw.published || null,
-      sourceRefs: [{ id: month, store: "spectre-issues.json", source: sw.source }], links: oneLink(sourceUrl, "Spectre issue source"),
+      sourceRefs: [{ id: month, store: "spectre-issues.json", source: sw.source }], links: oneLink(String(sourceUrl || "").trim()),
       notes: [sw.coverage, sw.note],
     });
     addBattery(w, tableFromRows("importance", "Most important issues for Australia to address", sw.question || null, sw.rows, {
@@ -327,7 +328,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       const w = addWave("sec-newgate", "SEC Newgate", per, month, {
         date: end, dateStart: start, sample: dm?.sample ?? dm?.n ?? null,
         published: dm?.published || null,
-        sourceRefs: [{ id: month, store: "sec-issues.json" }], links: oneLink(dm?.url || dm?.releaseUrl, "SEC Newgate report"),
+        sourceRefs: [{ id: month, store: "sec-issues.json" }], links: oneLink(dm?.url || dm?.releaseUrl),
       });
       const concerns = Object.entries(C.series || {}).map(([issue, rows]) => ({ issue, share: rows.find((r) => r.month === month)?.mention }))
         .filter((r) => r.share != null);
@@ -398,7 +399,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
         sample: sameMonth ? source.sample ?? null : null,
         published: np.read.releaseDate || source.releaseDate || null,
         sourceRefs: [{ id: `finding-${np.read.finding}`, store: "roymorgan-issues.json", reprints: (np.reprints || []).map((r) => r.finding) }],
-        links: oneLink(source.url, "Roy Morgan issue release"),
+        links: oneLink(source.url),
         notes: [sameMonth ? source.fieldwork : null, ...(np.reprintDifferences?.length ? [`Unresolved reprint differences: ${np.reprintDifferences.length}`] : [])],
       });
       if (np.reprintDifferences?.length) conflicts.push({ wave: w.id, battery: "open-nomination", differences: np.reprintDifferences });
@@ -412,7 +413,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       const sp = sw.period, per = period(sp.label, sp.basis, sp), source = (P.sources || []).find((s) => s.finding === 9797);
       const w = addWave("roy-morgan", "Roy Morgan", per, sp.id, {
         sample: sw.sample ?? sp.sample ?? null, published: source?.releaseDate || null,
-        sourceRefs: [{ id: `pick-three-${sp.id}`, store: "roymorgan-issues.json" }], links: oneLink(source?.url, "Roy Morgan issue release"),
+        sourceRefs: [{ id: `pick-three-${sp.id}`, store: "roymorgan-issues.json" }], links: oneLink(source?.url),
         notes: ["The later release's publication date documents this reprinted quarter; it is not a fieldwork date."],
       });
       addBattery(w, tableFromRows("pick-three", "Most important issues", P.families.pickThree.question, sw.issues, {
@@ -452,7 +453,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       sampleEff: ds.sample?.weightedEffectiveResponses ?? null,
       published: pubs.map((p) => p.publishedAt).filter(Boolean).sort()[0]?.slice(0, 10) || null,
       sourceRefs: [{ id: ds.id, store: "vote-compass-issues.json", timing: ds.timing }],
-      links: [...pubs.flatMap((p) => oneLink(p.url, p.title || "Vote Compass release")), ...(ds.sources || []).flatMap((s) => oneLink(s.archivedUrl || s.url, "Published chart data", "tables"))],
+      links: [...pubs.flatMap((p) => oneLink(p.url)), ...(ds.sources || []).flatMap((s) => oneLink(s.archivedUrl || s.url, "ABC’s chart data", "tables"))],
       notes: [ds.sample?.statement, ds.question?.note, V.methodology?.design, V.methodology?.populationCaveat, ...(ds.notes || [])],
     });
     w.electionYear = year;
@@ -473,7 +474,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       date: null, dateStart: null, sample: sw.sample ?? null, published: sw.published,
       sourceRefs: [{ id: sw.source.id, store: "trove-issues.json", url: sw.source.url,
         ocrTextSha256: sw.source.ocrTextSha256 }],
-      links: oneLink(sw.source.url, `${sw.source.publisher} report`),
+      links: oneLink(sw.source.url),
       notes: sw.notes,
     });
     const b = sw.battery;
@@ -493,7 +494,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       sampleEff: matched?.sampleEff ?? null, published: matched?.published || null,
       sourceRefs: [{ id: `resolve-${seriesDate}`, store: "issues.json", seriesDate,
         matchOffsetDays: matched ? Math.round((Date.parse(matched.date) - at) / 86400000) : null }],
-      links: matched ? oneLink(matched.releaseUrl || matched.url, "Resolve release") : [],
+      links: matched ? oneLink(matched.releaseUrl || matched.url) : [],
       notes: [sw.note, "Read from the generated Resolve ownership series; only one exact or one-day historical poll row may supply wave metadata."],
     });
     /* Keep the canonical ownership map too: both historical viewers render

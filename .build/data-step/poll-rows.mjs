@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
+import { linkName } from "../shared/ledger-links.mjs";
 import {
   ROOT, JUR, POLLS, NO_AGG_HOUSES, noAggPoll, noAggNoteFor, PROVISIONAL_APPR, mx, ymOf, dayOf, LATEST_ISO, fwLabel, fmidIso,
 } from "./polls.mjs";
@@ -64,30 +65,12 @@ const waybackAnnotate = (l) => {
    under the same words. Each link says whose it is: the house's own release
    ("Accent’s release"), its APC methodology statement, or the press report
    the row was read from, named by outlet ("AFR report"), which also tells
-   a reader before the click that it is probably paywalled. A house whose
+   a reader before the click that it is probably paywalled. The names come
+   from shared/ledger-links.mjs, which names the past terms' links too. A house whose
    releases also have a home — pollsterRules.releaseHub, today Essential's
    Federal Political Insights and SMH's Resolve Political Monitor page —
    gets its rolling series page as a further link, sitting beside the
    dated release it complements. */
-// hosts that are the pollster's own (its release, report PDF or statement)
-const OWN_HOSTS = ["roymorgan.com", "spectrestrategy.com", "demosau.com", "essentialreport.com.au",
-  "usrfiles.com", "accent-research.com", "foxhedgehog.com.au", "freshwaterstrategy.com", "yougov.com",
-  "pyxispolling.com", "resolvestrategic.com", "secnewgate.com.au", "ipsos.com"];
-// the press or commissioning page a row cites, as its link reads
-const CITE_LABEL = {
-  "afr.com": "AFR report", "theaustralian.com.au": "The Australian’s report", "smh.com.au": "SMH report",
-  "theage.com.au": "The Age’s report", "thenewdaily.com.au": "The New Daily’s report",
-  "thenightly.com.au": "The Nightly’s report", "skynews.com.au": "Sky News report", "news24.com.au": "News24 report",
-  "capitalbrief.com": "Capital Brief report", "theguardian.com": "Guardian report",
-  "dailytelegraph.com.au": "Telegraph report", "heraldsun.com.au": "Herald Sun report",
-  "couriermail.com.au": "Courier-Mail report", "thechronicle.com.au": "Chronicle report",
-  "news.com.au": "news.com.au report", "theadvertiser.com.au": "Advertiser report",
-  "thewest.com.au": "West Australian report", "abc.net.au": "ABC report", "heraldsun.com": "Herald Sun report",
-  "pollbludger.net": "Poll Bludger post", "x.com": "Post on X", "twitter.com": "Post on X",
-  "australiainstitute.org.au": "Australia Institute report", "climatecouncil.org.au": "Climate Council report",
-  // Blueprint's report sits on a raw S3 host - name it, else it fell back to "Report (<host>)"
-  "blueprintinstitute.s3.ap-southeast-2.amazonaws.com": "Report",
-};
 // the house as its own release is signed (Accent files RedBridge/Accent's)
 const RELEASE_BY = { "RedBridge/Accent": "Accent", Redbridge: "RedBridge", "Spectre Strategy": "Spectre" };
 /* Where a house files each wave's release / APC statement, for a link it
@@ -111,10 +94,8 @@ export const effTbcUrls = Object.fromEntries(Object.entries(PENDING_AT).map(([ho
 const PENDING_DAYS = 60;
 const NEWEST_OF = new Map();
 for (const p of POLLS) if (!NEWEST_OF.has(p.pollster) || p.date > NEWEST_OF.get(p.pollster)) NEWEST_OF.set(p.pollster, p.date);
-const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
-const onHost = (h, list) => list.some((d) => h === d || h.endsWith("." + d));
 export const linksOf = (p) => {
-  const urlOwn = p.url && onHost(hostOf(p.url), OWN_HOSTS);
+  const urlOwn = p.url && linkName(p.url).own;
   const rel = p.releaseUrl || (urlOwn ? p.url : null);
   const house = p.pollster.replace(/\s*\(.*\)$/, "");   // "Roy Morgan (SMS)", "DemosAU (MRP)"
   const by = RELEASE_BY[house] || house;
@@ -123,8 +104,11 @@ export const linksOf = (p) => {
   const both = rel && p.methodUrl === rel;
   const runningData = p.pollster === "DemosAU" && p.date >= "2026-10-26";
   const out = [];
-  if (rel) out.push({ k: "release", t: by + "’s release" + (runningData ? " (with running data series)" : "") + (both ? ", with methodology" : ""), href: rel,
-    title: both ? by + "’s own release of this poll, which includes its APC methodology statement" : by + "’s own release of this poll" });
+  /* a "release" on someone else's site is that site's report, whoever ran the poll (the Australia Institute's
+     summary of its YouGov poll); an Ipsos Issues Monitor is named by its month, as the past terms' are */
+  const relName = rel ? linkName(rel) : null, relOwn = relName?.own && !relName.edition;
+  if (rel) out.push({ k: relName.own ? "release" : "cite", t: (relOwn ? by + "’s release" : relName.t) + (runningData ? " (with running data series)" : "") + (both ? ", with methodology" : ""), href: rel,
+    title: !relName.own ? "The published report this poll’s figures were read from" : both ? by + "’s own release of this poll, which includes its APC methodology statement" : by + "’s own release of this poll" });
   else if (waiting && at.release) out.push({ k: "release", pending: true, t: by + "’s release" + (at.release === at.method ? (at.oneDoc ? ", with methodology" : " and methodology") : "") + ": not yet out", href: at.release,
     title: by + " hasn’t posted this poll’s release yet. This opens the page where it files them." });
   if (RELEASE_HUB.has(house)) out.push({ k: "series", t: "Running data series", href: RELEASE_HUB.get(house),
@@ -136,12 +120,14 @@ export const linksOf = (p) => {
   // Newspoll's pooled waves are the only rows carrying a tablesUrl: The
   // Australian posts its demographic-tables supplement on its origin CDN
   // (no redirect off the article page), so it links alongside the release
-  if (p.tablesUrl) out.push({ k: "tables", t: "Demographic tables (PDF)", href: p.tablesUrl,
+  if (p.tablesUrl) out.push({ k: "tables", t: "The Australian’s demographic tables", href: p.tablesUrl,
     title: "The Australian’s published demographic and breakdown tables for this poll" });
   /* RedBridge/Accent's APC statement is the wave's accent-research.com
      publication in full - label the link what it opens, not the statement's
      Polling-Council role alone (user call 2026-11-12) */
-  const methodLabel = /^redbridge/i.test(house) ? "Full publication" : "APC methodology";
+  const methodHost = p.methodUrl ? linkName(p.methodUrl).keeper : null,   // a statement someone else put up says where: "(Australia Institute)"
+    /* the Australia Institute files RedBridge's bare disclosure statement, not Accent's publication */
+    methodLabel = (/^redbridge/i.test(house) && !/disclosure/i.test(p.methodUrl || "") ? "Full publication" : "APC methodology") + (methodHost ? ` (${methodHost})` : "");
   if (p.methodUrl && !both) out.push({ k: "method", t: methodLabel, href: p.methodUrl,
     title: /^redbridge/i.test(house)
       ? "The full Accent Research publication – this poll’s Australian Polling Council methodology statement"
@@ -150,10 +136,8 @@ export const linksOf = (p) => {
     out.push({ k: "method", pending: true, t: methodLabel + ": not yet out", href: at.method,
       title: by + " hasn’t posted this poll’s Australian Polling Council methodology statement yet. This opens the page where it files them." });
   if (p.url && !urlOwn) {
-    const h = hostOf(p.url);
-    const key = Object.keys(CITE_LABEL).find((d) => onHost(h, [d]));
-    out.push({ k: "cite", t: key ? CITE_LABEL[key] : "Report (" + h + ")", href: p.url, title: "The published report this poll’s figures were read from" });
-    if (REPORT_OVERVIEW.has(house)) out.push({ k: "overview", t: by + " landing-page overview", href: REPORT_OVERVIEW.get(house),
+    out.push({ k: "cite", t: linkName(p.url).t, href: p.url, title: "The published report this poll’s figures were read from" });
+    if (REPORT_OVERVIEW.has(house)) out.push({ k: "overview", t: "The Australian’s " + by + " page", href: REPORT_OVERVIEW.get(house),
       title: "The publisher’s standing overview of this pollster’s coverage and latest reports" });
   }
   // the archived copy rides on the link it falls back for (§6a header)
