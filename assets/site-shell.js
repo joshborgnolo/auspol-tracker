@@ -1105,7 +1105,7 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
      own. Runs BEFORE fillHead, whose value pass writes into the fresh
      spans. */
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-  var TAB_HREFS = {"now":"/","cycles":"/past-cycles/","allpolls":"/polls/","disagreement":"/poll-disagreement/","leans":"/poll-disagreement/","flows":"/preference-flows/","flows-explained":"/old/flows-explained/","map":"/map/","model":"/model/","public-opinion":"/public-opinion/","changelog":"/changelog/","info":"/old/info/"};
+  var TAB_HREFS = {"now":"/","cycles":"/past-cycles/","allpolls":"/polls/","disagreement":"/poll-disagreement/","leans":"/poll-disagreement/","flows":"/preference-flows/","flows-explained":"/old/flows-explained/","map":"/electoral-map/","model":"/model/","public-opinion":"/public-opinion/","changelog":"/changelog/","info":"/old/info/"};
   var TAB_EXTRAS = {"cycles":{"short":"Cycles"}};
   var fillCopy = function (cp) {
     /* the tab list, rebuilt in the main page's order with its labels (the
