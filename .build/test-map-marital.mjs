@@ -73,7 +73,7 @@ try {
   const baseNames = ["Married", "Never married", "Separated", "Divorced", "Widowed"];
   check("the picker lists exactly the five options", baseNames.every((n) => menu.includes(n)));
   check("the picker's wording is option-order Married first",
-    menu.indexOf("Married") < menu.indexOf("Never married") && menu.indexOf("Never married") < menu.indexOf("Separated") && menu.indexOf("Separated") < menu.indexOf("Divorced") && menu.indexOf("Divorced") < menu.indexOf("Widowed"));
+    menu.indexOf("Married") < menu.indexOf("Never married") && menu.indexOf("Never married") < menu.indexOf("Divorced") && menu.indexOf("Divorced") < menu.indexOf("Separated") && menu.indexOf("Separated") < menu.indexOf("Widowed"));
   await page.close();
 
   // 3. URL state round-trip at a picked option

@@ -602,7 +602,7 @@ function dmHistory(m, d, holders) {
 function dmFacts(m, dm) {
   if (!dm) return "";
   const p = (v) => f0(100 * v), inc = dmIncome(m, dm);
-  const rows = [["Language", `${p(dm.lang)}% of residents speak a language other than English at home`], ["Origin", `${p(dm.fborn)}% ${DM_VERB.fborn}`], ["Education", `${p(dm.uni)}% of people aged 15+ ${DM_VERB.uni}`], ["Work", `${p(dm.blue)}% of workers ${DM_VERB.blue}`], ["Age", `${p(dm.a65)}% are 65 or older, ${p(dm.a2034)}% are 20 to 34`], inc ? ["Income", inc] : null].filter(Boolean);
+  const rows = [["Education", `${p(dm.uni)}% of people aged 15+ ${DM_VERB.uni}`], ["Age", `${p(dm.a65)}% of residents are 65 or older, ${p(dm.a2034)}% are 20 to 34`], ["Language", `${p(dm.lang)}% speak a language other than English at home`], ["Origin", `${p(dm.fborn)}% ${DM_VERB.fborn}`], inc ? ["Income", inc] : null, ["Work", `${p(dm.blue)}% of workers ${DM_VERB.blue}`]].filter(Boolean);
   return `<dl class="facts">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
 }
 

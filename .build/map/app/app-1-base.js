@@ -1096,9 +1096,25 @@ function walkHold(spot) {
   };
 }
 
+/* The census menus' order: the most useful reading of a seat first (the lists above are positional against the data, and stay
+   as they are). It goes by how closely seats' votes followed each measure in 2022 and 2025 (the mean r² over the two-party vote
+   and the Labor, Coalition, Greens, and One Nation primaries), and by what a reader would look for: university education, age,
+   and birthplace are up with the best; being homeless tracks nothing. Religions go by size. */
+const CEN_ORDER = {
+  people: [LENS_EDU, LENS_AGE, LENS_IMM, LENS_INC, LENS_TEN, LENS_OCC, "blue", LENS_REL, LENS_IND, LENS_FAM, LENS_MAR, "pt", "unemp", "uny", "atsci", "hl"],
+  ix: ["irsad", "ieo", "irsd", "ier"],
+  imm: ["lang", "fborn", "anc", "noncit", "arr10", "arrmed", "engpoor"],
+  rel: ["norel", "cath", "angl", "isl", "hind", "unch", "budd", "orth", "pres", "jew"],
+  occ: ["socprof", "biztech", "trades", "routine", "hospmgr", "farmer", "farmwrk"],
+  ind: ["ag", "mining", "manuf", "constr", "prof", "propbiz", "health", "educ", "pubadm", "retail", "accom", "transport", "fin", "arts", "media", "comms", "rental", "admin", "othersvc", "whole", "utils"],
+  mar: ["marr", "never", "div", "sep", "wid"],
+};
+// (one the order doesn't name goes last)
+const cenSort = (of, ks) => { const at = (k) => { const i = CEN_ORDER[of].indexOf(k); return i < 0 ? 99 : i; }; return [...ks].sort((a, b) => at(a) - at(b)); };
+
 /* =============================== state =============================== */
 const S = {
-  year: "now", lens: "winner", party: "onp", from: "onp", vs: "lnp", index: "irsad", tppMode: "share", fpMode: "share",
+  year: "now", lens: "winner", party: "onp", from: "onp", vs: "lnp", index: dawnOn() ? LENS_EDU : "irsad", tppMode: "share", fpMode: "share",
   // how the map view draws the lens (app-2b-draw.js), and the contest the Two-party lens reads when it isn't seats
   draw: "seats", axis: "AC",
   // the informal lens's exhausted-ballot view (New South Wales' optional-preferential count)

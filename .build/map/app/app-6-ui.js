@@ -365,19 +365,20 @@ function soleView(m, x) {
   return ks.length === 1 ? names[ks[0]] : "";
 }
 function censusSelects(m, cls = "") {
-  const peopleExtra = [
+  const people = [
+    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
     ...(m.relKeys && m.relKeys.length ? [[LENS_REL, "Religion"]] : []),
     ...(m.tenKeys && m.tenKeys.length ? [[LENS_TEN, "Housing tenure"]] : []),
     ...(m.occKeys && m.occKeys.length ? [[LENS_OCC, "Occupation"]] : []),
     ...(m.indKeys && m.indKeys.length ? [[LENS_IND, "Industry"]] : []),
     ...(m.marKeys && m.marKeys.length ? [[LENS_MAR, "Marital status"]] : []),
   ];
+  const byId = new Map(people);
   const out = [lgMenu("index", [
-    [null, "Advantage, ABS SEIFA"],
-    ...ixFor(m).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
     [null, "People"],
-    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
-    ...peopleExtra,
+    ...cenSort("people", byId.keys()).map((x) => [x, byId.get(x)]),
+    [null, "Advantage, ABS SEIFA"],
+    ...cenSort("ix", ixFor(m)).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
   ], S.index, "Census measure")];
   if (isDemo()) {
     // on Household income a second picker reads the measure: the median
@@ -413,7 +414,7 @@ function censusSelects(m, cls = "") {
     // (Ancestry appears only where the frame's census print carries the
     // ancestry table; the shares gate on the printed can-share lane)
     {
-      const immOpts = IMM_MODES.filter((k) => k === "anc" ? !!(m.ancKeys && m.ancKeys.length) : !m.hasLane || m.hasLane[k] !== false);
+      const immOpts = cenSort("imm", IMM_MODES).filter((k) => k === "anc" ? !!(m.ancKeys && m.ancKeys.length) : !m.hasLane || m.hasLane[k] !== false);
       if (S.index === LENS_IMM && immOpts.length > 1) out.push(lgMenu("immv", immOpts.map((k) => [k, IMM_NAME[k]]), S.immMode, "Immigration view"));
     }
     // on Born overseas a second picker reads a birthplace country per year
@@ -423,17 +424,17 @@ function censusSelects(m, cls = "") {
     if ((S.index === "fborn" || S.index === LENS_IMM && S.immMode === "fborn") && m.cobKeys && m.cobKeys.length) out.push(lgMenu("cob", [["", "All overseas-born"], ...m.cobKeys.map((k) => [k, `Born in ${COB_BORN[k]}`])], S.cob, "Birthplace country"));
     // the Religion and Housing-tenure lenses' own option pickers
     // (No religion and owned-with-mortgage are the landing views)
-    if (S.index === LENS_REL && m.relKeys && m.relKeys.length) out.push(lgMenu("rel", m.relKeys.map((k) => [k, REL_NAME[k]]), S.rel, "Religion"));
+    if (S.index === LENS_REL && m.relKeys && m.relKeys.length) out.push(lgMenu("rel", cenSort("rel", m.relKeys).map((k) => [k, REL_NAME[k]]), S.rel, "Religion"));
     if (S.index === LENS_TEN && m.tenKeys && m.tenKeys.length) out.push(lgMenu("ten", m.tenKeys.map((k) => [k, TEN_NAME[k]]), S.ten, "Housing tenure"));
     // the Ancestry picker rides along when its folded-home read is picked
     if ((S.index === LENS_ANC || S.index === LENS_IMM && S.immMode === "anc") && m.ancKeys && m.ancKeys.length) out.push(lgMenu("anc", m.ancKeys.map((k) => [k, ANC_NAME[k]]), S.anc, "Ancestry"));
     // the Occupation classes picker (2021-census-era frames alone publish occKeys)
-    if (S.index === LENS_OCC && m.occKeys && m.occKeys.length) out.push(lgMenu("occ", m.occKeys.map((k) => [k, OCC_NAME[k]]), S.occ, "Occupation"));
+    if (S.index === LENS_OCC && m.occKeys && m.occKeys.length) out.push(lgMenu("occ", cenSort("occ", m.occKeys).map((k) => [k, OCC_NAME[k]]), S.occ, "Occupation"));
     // the Industry divisions picker (every frame with a print era's
     // industry table — the GCP-era nineteen or the '93 seventeen)
-    if (S.index === LENS_IND && m.indKeys && m.indKeys.length) out.push(lgMenu("ind", m.indKeys.map((k) => [k, IND_NAME[k]]), S.ind, "Industry"));
+    if (S.index === LENS_IND && m.indKeys && m.indKeys.length) out.push(lgMenu("ind", cenSort("ind", m.indKeys).map((k) => [k, IND_NAME[k]]), S.ind, "Industry"));
     // the Marital status lens's own option picker (Married lands)
-    if (S.index === LENS_MAR && m.marKeys && m.marKeys.length) out.push(lgMenu("mar", m.marKeys.map((k) => [k, MAR_NAME[k]]), S.mar, "Marital status"));
+    if (S.index === LENS_MAR && m.marKeys && m.marKeys.length) out.push(lgMenu("mar", cenSort("mar", m.marKeys).map((k) => [k, MAR_NAME[k]]), S.mar, "Marital status"));
   }
   return out;
 }

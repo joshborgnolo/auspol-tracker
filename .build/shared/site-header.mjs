@@ -13,7 +13,7 @@ export const TABS = [
   { id: "leans", label: "Pollster leans", href: "/poll-disagreement/", menu: true, tip: "How each pollster leans against the others" },
   { id: "flows", label: "Respondent-allocated preference flows", href: "/preference-flows/", menu: true, tip: "Where minor-party preferences are flowing now, against the last election" },
   { id: "flows-explained", label: "Preference flows explained", href: "/old/flows-explained/", menu: true, tip: "How preferences decide the two-party figure" },
-  { id: "map", label: "Electoral map", href: "/map/", menu: true, tip: "Every federal seat and polling place since 2004, plus state elections and the Senate, on the map and in the chamber" },
+  { id: "map", label: "Electoral map", href: "/electoral-map/", menu: true, tip: "Every federal seat and polling place since 2004, plus state elections and the Senate, on the map and in the chamber" },
   { id: "model", label: "Election model (beta)", href: "/model/", menu: true, tip: "Who would win the House: 20,000 simulated elections from the polls, seat by seat" },
   { id: "public-opinion", label: "Public opinion", href: "/public-opinion/", menu: true, tip: "What Australians tell the pollsters beyond their vote, by topic" },
   { id: "changelog", label: "Changelog", href: "/changelog/", menu: true, tip: "What has moved the aggregate, each finding and the confidence gauges, entry by entry" },

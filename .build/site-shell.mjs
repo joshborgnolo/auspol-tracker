@@ -81,7 +81,7 @@ export const SHELL_PAGES = [
   { file: "atlas/index.html" },
   { file: "lef-success/index.html" },                       // hand-maintained: bonham-lef-track-record.mjs written up (renamed from /LEF-performance/ 2026-10-23; a redirect stub sits at the old path)
   { file: "model/index.html", menu: "model" },              // the Election model: built by .build/model/assemble.mjs (+ export.mjs), a ☰ menu page outside the main build (TABS' ext entry "model")
-  { file: "map/index.html", menu: "map" },                  // Electoral map: built by .build/map/assemble.mjs, a ☰ menu page outside the main build (TABS' ext entry); /maps/ is a redirect stub (2026-11-07, from the same-day /map/ → /maps/ → /map/ rename dance)
+  { file: "map/index.html" },                               // the electoral map before /electoral-map/, which the menu opens: built by .build/map/assemble.mjs; nothing links here since 2026-12-25; /maps/ is a redirect stub (2026-11-07, from the same-day /map/ → /maps/ → /map/ rename dance)
   { file: "provenance/index.html", page: "archives" },        // hand-maintained: the Provenance hub (moved from /archives/ 2026-10-24, which reverted to a redirect stub)
   { file: "archives/newspoll/index.html", page: "archives" },
   { file: "archives/acnielsen/index.html", page: "archives" },

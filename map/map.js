@@ -1098,9 +1098,25 @@ function walkHold(spot) {
   };
 }
 
+/* The census menus' order: the most useful reading of a seat first (the lists above are positional against the data, and stay
+   as they are). It goes by how closely seats' votes followed each measure in 2022 and 2025 (the mean r² over the two-party vote
+   and the Labor, Coalition, Greens, and One Nation primaries), and by what a reader would look for: university education, age,
+   and birthplace are up with the best; being homeless tracks nothing. Religions go by size. */
+const CEN_ORDER = {
+  people: [LENS_EDU, LENS_AGE, LENS_IMM, LENS_INC, LENS_TEN, LENS_OCC, "blue", LENS_REL, LENS_IND, LENS_FAM, LENS_MAR, "pt", "unemp", "uny", "atsci", "hl"],
+  ix: ["irsad", "ieo", "irsd", "ier"],
+  imm: ["lang", "fborn", "anc", "noncit", "arr10", "arrmed", "engpoor"],
+  rel: ["norel", "cath", "angl", "isl", "hind", "unch", "budd", "orth", "pres", "jew"],
+  occ: ["socprof", "biztech", "trades", "routine", "hospmgr", "farmer", "farmwrk"],
+  ind: ["ag", "mining", "manuf", "constr", "prof", "propbiz", "health", "educ", "pubadm", "retail", "accom", "transport", "fin", "arts", "media", "comms", "rental", "admin", "othersvc", "whole", "utils"],
+  mar: ["marr", "never", "div", "sep", "wid"],
+};
+// (one the order doesn't name goes last)
+const cenSort = (of, ks) => { const at = (k) => { const i = CEN_ORDER[of].indexOf(k); return i < 0 ? 99 : i; }; return [...ks].sort((a, b) => at(a) - at(b)); };
+
 /* =============================== state =============================== */
 const S = {
-  year: "now", lens: "winner", party: "onp", from: "onp", vs: "lnp", index: "irsad", tppMode: "share", fpMode: "share",
+  year: "now", lens: "winner", party: "onp", from: "onp", vs: "lnp", index: dawnOn() ? LENS_EDU : "irsad", tppMode: "share", fpMode: "share",
   // how the map view draws the lens (app-2b-draw.js), and the contest the Two-party lens reads when it isn't seats
   draw: "seats", axis: "AC",
   // the informal lens's exhausted-ballot view (New South Wales' optional-preferential count)
@@ -10514,7 +10530,7 @@ function boothSpRows(m, j) {
   return cells ? spRowSet(m, (dd) => spCellFor(cells, dd)) : "";
 }
 function decileRows(get, labelFor) {
-  return `<div class="dec">${IX.map((ix) => { const v = get(ix); const cells = Array.from({ length: 10 }, (_, k) => `<i style="${v && k + 1 <= v ? `background:${css(RAMP.seifa[Math.round((k / 9) * 100)])}` : ""}"></i>`).join(""); return `<div class="nm">${IX_NAME[ix]}<small>${IX_ABBR[ix]}${v ? ` · decile ${v}` : " · no score"}${labelFor ? labelFor(ix, v) : ""}</small></div><div class="cells" role="img" aria-label="Decile ${v ?? "unknown"} of 10">${cells}</div>`; }).join("")}</div>`;
+  return `<div class="dec">${cenSort("ix", IX).map((ix) => { const v = get(ix); const cells = Array.from({ length: 10 }, (_, k) => `<i style="${v && k + 1 <= v ? `background:${css(RAMP.seifa[Math.round((k / 9) * 100)])}` : ""}"></i>`).join(""); return `<div class="nm">${IX_NAME[ix]}<small>${IX_ABBR[ix]}${v ? ` · decile ${v}` : " · no score"}${labelFor ? labelFor(ix, v) : ""}</small></div><div class="cells" role="img" aria-label="Decile ${v ?? "unknown"} of 10">${cells}</div>`; }).join("")}</div>`;
 }
 function linkRows(m, items, fmt, colOf) {
   // the state tag only earns its space when the rows span more than one
@@ -13051,19 +13067,20 @@ function soleView(m, x) {
   return ks.length === 1 ? names[ks[0]] : "";
 }
 function censusSelects(m, cls = "") {
-  const peopleExtra = [
+  const people = [
+    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
     ...(m.relKeys && m.relKeys.length ? [[LENS_REL, "Religion"]] : []),
     ...(m.tenKeys && m.tenKeys.length ? [[LENS_TEN, "Housing tenure"]] : []),
     ...(m.occKeys && m.occKeys.length ? [[LENS_OCC, "Occupation"]] : []),
     ...(m.indKeys && m.indKeys.length ? [[LENS_IND, "Industry"]] : []),
     ...(m.marKeys && m.marKeys.length ? [[LENS_MAR, "Marital status"]] : []),
   ];
+  const byId = new Map(people);
   const out = [lgMenu("index", [
-    [null, "Advantage, ABS SEIFA"],
-    ...ixFor(m).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
     [null, "People"],
-    ...dmFor(m).map((x) => [x, soleView(m, x) || DM_NAME[x]]),
-    ...peopleExtra,
+    ...cenSort("people", byId.keys()).map((x) => [x, byId.get(x)]),
+    [null, "Advantage, ABS SEIFA"],
+    ...cenSort("ix", ixFor(m)).map((x) => [x, `${IX_NAME[x]} (${IX_ABBR[x]})`]),
   ], S.index, "Census measure")];
   if (isDemo()) {
     // on Household income a second picker reads the measure: the median
@@ -13099,7 +13116,7 @@ function censusSelects(m, cls = "") {
     // (Ancestry appears only where the frame's census print carries the
     // ancestry table; the shares gate on the printed can-share lane)
     {
-      const immOpts = IMM_MODES.filter((k) => k === "anc" ? !!(m.ancKeys && m.ancKeys.length) : !m.hasLane || m.hasLane[k] !== false);
+      const immOpts = cenSort("imm", IMM_MODES).filter((k) => k === "anc" ? !!(m.ancKeys && m.ancKeys.length) : !m.hasLane || m.hasLane[k] !== false);
       if (S.index === LENS_IMM && immOpts.length > 1) out.push(lgMenu("immv", immOpts.map((k) => [k, IMM_NAME[k]]), S.immMode, "Immigration view"));
     }
     // on Born overseas a second picker reads a birthplace country per year
@@ -13109,17 +13126,17 @@ function censusSelects(m, cls = "") {
     if ((S.index === "fborn" || S.index === LENS_IMM && S.immMode === "fborn") && m.cobKeys && m.cobKeys.length) out.push(lgMenu("cob", [["", "All overseas-born"], ...m.cobKeys.map((k) => [k, `Born in ${COB_BORN[k]}`])], S.cob, "Birthplace country"));
     // the Religion and Housing-tenure lenses' own option pickers
     // (No religion and owned-with-mortgage are the landing views)
-    if (S.index === LENS_REL && m.relKeys && m.relKeys.length) out.push(lgMenu("rel", m.relKeys.map((k) => [k, REL_NAME[k]]), S.rel, "Religion"));
+    if (S.index === LENS_REL && m.relKeys && m.relKeys.length) out.push(lgMenu("rel", cenSort("rel", m.relKeys).map((k) => [k, REL_NAME[k]]), S.rel, "Religion"));
     if (S.index === LENS_TEN && m.tenKeys && m.tenKeys.length) out.push(lgMenu("ten", m.tenKeys.map((k) => [k, TEN_NAME[k]]), S.ten, "Housing tenure"));
     // the Ancestry picker rides along when its folded-home read is picked
     if ((S.index === LENS_ANC || S.index === LENS_IMM && S.immMode === "anc") && m.ancKeys && m.ancKeys.length) out.push(lgMenu("anc", m.ancKeys.map((k) => [k, ANC_NAME[k]]), S.anc, "Ancestry"));
     // the Occupation classes picker (2021-census-era frames alone publish occKeys)
-    if (S.index === LENS_OCC && m.occKeys && m.occKeys.length) out.push(lgMenu("occ", m.occKeys.map((k) => [k, OCC_NAME[k]]), S.occ, "Occupation"));
+    if (S.index === LENS_OCC && m.occKeys && m.occKeys.length) out.push(lgMenu("occ", cenSort("occ", m.occKeys).map((k) => [k, OCC_NAME[k]]), S.occ, "Occupation"));
     // the Industry divisions picker (every frame with a print era's
     // industry table — the GCP-era nineteen or the '93 seventeen)
-    if (S.index === LENS_IND && m.indKeys && m.indKeys.length) out.push(lgMenu("ind", m.indKeys.map((k) => [k, IND_NAME[k]]), S.ind, "Industry"));
+    if (S.index === LENS_IND && m.indKeys && m.indKeys.length) out.push(lgMenu("ind", cenSort("ind", m.indKeys).map((k) => [k, IND_NAME[k]]), S.ind, "Industry"));
     // the Marital status lens's own option picker (Married lands)
-    if (S.index === LENS_MAR && m.marKeys && m.marKeys.length) out.push(lgMenu("mar", m.marKeys.map((k) => [k, MAR_NAME[k]]), S.mar, "Marital status"));
+    if (S.index === LENS_MAR && m.marKeys && m.marKeys.length) out.push(lgMenu("mar", cenSort("mar", m.marKeys).map((k) => [k, MAR_NAME[k]]), S.mar, "Marital status"));
   }
   return out;
 }
@@ -16469,7 +16486,7 @@ function dmHistory(m, d, holders) {
 function dmFacts(m, dm) {
   if (!dm) return "";
   const p = (v) => f0(100 * v), inc = dmIncome(m, dm);
-  const rows = [["Language", `${p(dm.lang)}% of residents speak a language other than English at home`], ["Origin", `${p(dm.fborn)}% ${DM_VERB.fborn}`], ["Education", `${p(dm.uni)}% of people aged 15+ ${DM_VERB.uni}`], ["Work", `${p(dm.blue)}% of workers ${DM_VERB.blue}`], ["Age", `${p(dm.a65)}% are 65 or older, ${p(dm.a2034)}% are 20 to 34`], inc ? ["Income", inc] : null].filter(Boolean);
+  const rows = [["Education", `${p(dm.uni)}% of people aged 15+ ${DM_VERB.uni}`], ["Age", `${p(dm.a65)}% of residents are 65 or older, ${p(dm.a2034)}% are 20 to 34`], ["Language", `${p(dm.lang)}% speak a language other than English at home`], ["Origin", `${p(dm.fborn)}% ${DM_VERB.fborn}`], inc ? ["Income", inc] : null, ["Work", `${p(dm.blue)}% of workers ${DM_VERB.blue}`]].filter(Boolean);
   return `<dl class="facts">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
 }
 

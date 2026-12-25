@@ -2741,7 +2741,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(Object.keys(data).sort().join(), "heads,history,senate,today", "the page carries what its own script reads: seats and state elections come with the engine");
   ok(!/ won /.test(data.heads.now), "electoral map: today's House holds, it didn't win");
   ok([emapHead(E), emapChapeau(E)].every((w) => built.includes(w)), "electoral map: its heads are today's rules");
-  ok(built.includes('href="/map/"') && indexed(built), "electoral map: links the full map, indexed");
+  ok(!built.includes('href="/map/"') && indexed(built), "electoral map: no link to the version before it (user call 2026-12-25), indexed");
   ok(Buffer.byteLength(built) < 200e3, "electoral map: the page stays light");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html", "template-disagree.html", "template-decided.html"]) {
     const src = fs.readFileSync(path.join(HERE, "dawn", f), "utf8");

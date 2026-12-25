@@ -453,7 +453,6 @@ button.dm-row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .dm-notes{margin-top:10px}
 .dm-notes:empty{display:none}
 .mp .dm-notes .lg-note{display:block;margin:0 0 6px;font-size:12.5px;line-height:1.5;color:var(--mute)}
-.dm-full{display:inline-block;margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
 
 /* in the engine's full screen: its labels' column as wide as its longest, and the strip of cities to its panel's edges */
 html.mp-dawn #fs .mp-legend{--lg-col:98px}
@@ -711,7 +710,6 @@ main .dm .dm-view.mp-view,main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on
     </div>
     <article class="mp-story" id="story" role="tabpanel"><header class="dm-hed"><h2 id="map-h">{{mapHead}}</h2></header></article>
     <div class="dm-notes" id="dm-notes"></div>
-    <a class="dm-full" id="dm-full" href="/map/">The earlier version of this map ↗︎</a>
   </div>
   <button type="button" class="dm-up" id="dm-up" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4.5M5 9.2l5-5 5 5"/></svg>Map</button>
   <!-- parts of the full map's page its script expects, unused here -->
@@ -816,7 +814,6 @@ document.addEventListener('dawn-map',e=>{
   // (an election on its way keeps its name in the bar, whatever else changes meanwhile)
   yearSel.value=String(d.soon??d.year);
   yearMenu.refresh();$('#map').classList.remove('cold');
-  $('#dm-full').href='/map/'+location.hash;
   if(asked!=null){const y=asked;asked=null;if(y!==d.year){setTimeout(()=>__map.setYear(y));return}}
   const k=d.year+(d.parl&&d.parl.upper?'+':'');if(k===heroIs)return;
   heroIs=k;on=d.year;parl=d.parl;if(!rpOn)paint();

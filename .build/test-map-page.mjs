@@ -26,13 +26,12 @@ const sum2 = (p) => (p ? p[0] + p[1] : 0);
 assert.ok(shellJs().includes("var two = vw >= 1060") && shellJs().includes('"sh-menu-col"'), "the shell's menu splits from 1060px");
 assert.ok(shellCss().includes(".sh-menu.sh-menu-two { background: none; border: 0; box-shadow: none; }") && shellCss().includes(".sh-menu-col {"), "each column a sheet of its own (shell)");
 
-// ---- the shell: every satellite's menu links /map/; the map page marks itself
+// ---- the shell: every satellite's menu links the new map, /electoral-map/, from the old one too
 const opts = SHELL_PAGES.find((p) => p.file === "map/index.html");
-assert.ok(opts && opts.menu === "map", "map/index.html carries the shell as the map's menu page");
-assert.ok(/<a role="menuitem"[^>]*href="\/map\/"[^>]*data-id="map"/.test(shellHeader({})), "the shell's menu links /map/");
+assert.ok(opts && !opts.menu, "map/index.html carries the shell, and isn't the menu's map");
+assert.ok(/<a role="menuitem"[^>]*href="\/electoral-map\/"[^>]*data-id="map"/.test(shellHeader({})), "the shell's menu links /electoral-map/");
 const own = shellHeader(opts);
-assert.ok(/class="sh-menu-item on" href="\/map\/" data-id="map" aria-current="page"/.test(own), "the map's row is current on its own page");
-assert.ok(own.includes('<span class="sh-menu-lab">Electoral map</span>') && own.includes('aria-label="More pages – on Electoral map"'), "the button names the page");
+assert.ok(!own.includes('href="/map/"') && !/data-id="map" aria-current/.test(own), "the old map's own menu leads to the new one");
 assert.ok(!/<span class="sh-menu-lab">Electoral map/.test(shellHeader({})), "other pages' buttons still say More");
 
 // ---- the page: its assembled script and styles current, its data present, the sitemap
@@ -1160,7 +1159,7 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
   assert.ok(base.includes("m.hasLane[LENS_IMM] = m.hasLane.lang;"), "the menu gate rides the language share");
   assert.ok(!ui.includes('[LENS_ANC, "Ancestry"]'), "the standalone Ancestry menu entry folded away into Immigration");
   assert.ok(ui.includes('lgMenu("immv",'), "the immigration picker rides the panel dropdown idiom");
-  assert.ok(ui.includes("IMM_MODES.filter((k) =>"), "the picker offers only reads the frame printed (Ancestry gated on its table)");
+  assert.ok(ui.includes('cenSort("imm", IMM_MODES).filter((k) =>'), "the picker offers only reads the frame printed (Ancestry gated on its table)");
   assert.ok(ui.includes('else if (k === "immv") S.immMode = v;'), "the picker change handler is wired");
   assert.ok(ui.includes("IMM_MODES.includes(i)") && ui.includes('p.get("mv")'), "legacy lang/fborn/noncit/anc hashes alias onto the lens");
   assert.ok(ui.includes('p.set("mv", S.immMode);'), "the hash carries the immigration read");
@@ -1282,7 +1281,12 @@ assert.ok(!/(?:href=|href:\s*)"(?:https:\/\/auspoltracker\.com)?\/(?:prediction|
 {
   const ui = part("app-6-ui.js"), list = part("app-5-list.js");
   assert.ok(ui.includes("function censusSelects(m, cls = \"\")"), "the shared census-picker builder");
-  assert.ok(ui.includes("[null, \"Advantage, ABS SEIFA\"]"), "the census measure dropdown opens with its ABS group, panel-idiom");
+  assert.ok(ui.indexOf('[null, "People"]') > 0 && ui.indexOf('[null, "People"]') < ui.indexOf('[null, "Advantage, ABS SEIFA"]'), "the census measure dropdown opens with people, the ABS's indexes after them (user call 2026-12-25)");
+  {
+    const base = R(".build/map/app/app-1-base.js"), order = new Function(...["EDU", "AGE", "IMM", "INC", "TEN", "OCC", "REL", "IND", "FAM", "MAR"].map((k) => "LENS_" + k), base.match(/const CEN_ORDER = \{[\s\S]*?\n\};/)[0] + "return CEN_ORDER")("edu", "age", "imm", "inc", "ten", "occ", "rel", "ind", "fam", "mar");
+    const names = (c) => Object.keys(new Function(base.match(new RegExp(`const ${c} = \\{[^;]*\\};`))[0] + `return ${c}`)()).sort();
+    for (const [k, c] of [["ix", "IX_NAME"], ["imm", "IMM_NAME"], ["rel", "REL_NAME"], ["occ", "OCC_NAME"], ["ind", "IND_NAME"], ["mar", "MAR_NAME"]]) assert.deepEqual([...order[k]].sort(), names(c), `the menus' order names every reading in ${c}, once`);
+  }
   assert.ok(ui.includes('out.push(lgMenu("cob",') && ui.includes('out.push(lgMenu("rel",') && ui.includes('out.push(lgMenu("ten",'), "the active lane's own pickers ride the panel builder too");
   assert.ok(ui.includes('for (const s of censusSelects(m)) h += `<div class="lg-t">${s}</div>`;'), "the legend lays each picker out in its own block");
   assert.ok(ui.includes("if (!m) { el.hidden = true; return; }"), "the legend renders regardless of view");
