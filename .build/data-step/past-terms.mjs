@@ -533,8 +533,19 @@ if (!JUR) {
   const enriched = applyHistoricalPublicationDates(cycleSource);
   Object.assign(cycleSource, enriched.source);
   // pages found since for polls that had none (data/poll-source-links.json)
-  for (const [term, { polls = [], approval = [] }] of Object.entries(cycleSource)) for (const [kind, rows] of [["vote", polls], ["leader", approval]])
-    for (const r of rows) { const more = sourcesFor(term, kind, r.firm, r.date); if (more.length) r.sources = [...(r.sources || []), ...more]; }
+  for (const [term, { polls = [], approval = [], issues = [], demographics }] of Object.entries(cycleSource)) {
+    for (const [kind, rows] of [["vote", polls], ["leader", approval]])
+      for (const r of rows) { const more = sourcesFor(term, kind, r.firm, r.date); if (more.length) r.sources = [...(r.sources || []), ...more]; }
+    issues.forEach((w, i) => {
+      const more = sourcesFor(term, "issues", w.firm, w.released || w.date || w.period?.sort);
+      if (more.length) issues[i] = { ...w, links: [...(w.links || []), ...more.map(({ url }) => ({ k: "release", href: url }))] };
+    });
+    // a group table's poll keeps its page on every dot
+    for (const sets of Object.values(demographics?.sets || {})) for (const { dots = [] } of Object.values(sets)) for (const dot of dots) {
+      const [page] = sourcesFor(term, "dem", dot[2], dot[0]);
+      if (page && dot[15] && !dot[15].source) dot[15].source = page.url;
+    }
+  }
   let shown = 0;
   for (const [r, w] of cycUndReadings(cycleSource)) {
     if (r.undShown) continue;

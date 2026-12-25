@@ -30,7 +30,10 @@ for (const s of pollSourceLinks()) {
     const row = (at.get(id) || []).find((p) => linksOf(p).some((l) => l.href === url && isSource(l)));
     assert.ok(row, id + ": its opened poll doesn't show " + url);
     const net = (who) => row.ap?.[who]?.net ?? null, best = Object.assign({}, ...(row.ppms || []).map((x) => x.s || {}));
-    const holds = { alp: row.p?.alp, lnp: row.p?.lnp, grn: row.p?.grn, pmNet: row.ap?.nets?.alb ?? net("pm"), oppNet: net("opp"), pmPpm: best.PM, oppPpm: best.Opposition };
+    const men = row.dem?.gender?.Men, women = row.dem?.gender?.Women, asked = (row.iss?.batteries || []).map((b) => b.question);
+    if (prints.question) { assert.ok(asked.includes(prints.question), `${id}: the page asks "${prints.question}", the site holds ${asked.join("; ")}`); polls++; continue; }
+    const holds = { alp: row.p?.alp, lnp: row.p?.lnp, grn: row.p?.grn, pmNet: row.ap?.nets?.alb ?? net("pm"), oppNet: row.ap?.nets?.taylor ?? net("opp"), pmPpm: row.ppm?.alb ?? best.PM, oppPpm: row.ppm?.ley ?? best.Opposition,
+      menAlp: men?.alp.share, menLnp: men?.lnp.share, womenAlp: women?.alp.share, womenLnp: women?.lnp.share };
     for (const [k, v] of Object.entries(holds)) if (typeof prints[k] === "number")
       assert.ok(near(prints[k], v, /Net$/.test(k) ? 1 : 0.05), `${id}: the page prints ${k} ${prints[k]}, the site holds ${v}`);
     assert.ok(Object.entries(holds).some(([k, v]) => typeof prints[k] === "number" && v != null), id + ": nothing on the page to hold it to");
@@ -39,6 +42,6 @@ for (const s of pollSourceLinks()) {
 }
 const without = rows.filter((p) => /^\d{4}\|/.test(p.k) && !/\|confidence\|/.test(p.k) && !linksOf(p).some(isSource));
 /* the ones looked for and not found; a poll added to a past term comes with its source */
-const LEFT = 120;
+const LEFT = 70;
 assert.ok(without.length <= LEFT, `${without.length} past polls show no page that prints them, up from ${LEFT}: ${without.slice(0, 8).map(idOf).join("; ")}`);
 console.log(`poll source links: ${polls} polls held to the pages found for them, ${without.length} past polls still without one`);

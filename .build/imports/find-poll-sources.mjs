@@ -139,5 +139,5 @@ if (unnamed.length) console.log("pages with no paper or day:", unnamed);
 if (process.argv.includes("--left")) fs.writeFileSync(process.argv[process.argv.indexOf("--left") + 1], JSON.stringify(left, null, 1));
 if (process.argv.includes("--apply")) {
   const order = [...pages.values()].map((p) => ({ ...p, polls: Object.fromEntries(Object.entries(p.polls).sort(([a], [b]) => a.localeCompare(b))) })).sort((a, b) => a.url.localeCompare(b.url));
-  fs.writeFileSync(STORE, JSON.stringify({ _note: "Pages that print polls the ledger had no source for, found 25 December 2026 by .build/imports/find-poll-sources.mjs. A key is the term's opening year (or 'now'), vote or leader, the pollster and the poll's date; its value is what the page prints. test-poll-source-links.mjs holds every poll to those figures.", sources: order }, null, 1) + "\n");
+  fs.writeFileSync(STORE, JSON.stringify({ _note: "Pages that print polls the ledger had no source for, found 25 December 2026 by .build/imports/find-poll-sources.mjs. A key is the term's opening year (or 'now'), vote, leader, issues or dem (its group table), the pollster and the poll's date; its value is what the page prints. test-poll-source-links.mjs holds every poll to those figures.", sources: order }, null, 1) + "\n");
 }

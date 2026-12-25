@@ -691,5 +691,757 @@
    }
   },
   "read": "The figures, paper, date and page are in data/polls.json's note on the poll (cyclePollBases); the page's address is in data/newspapers-coverage-audit.md"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=MDQ-9Oe3GGUC&dat=19800428&printsec=frontpage&hl=en",
+  "publisher": "The Age",
+  "date": "1980-04-28",
+  "page": 3,
+  "polls": {
+   "1977|vote|Saulwick|1978-03-19": {
+    "alp": 42.5,
+    "lnp": 44.2
+   },
+   "1977|vote|Saulwick|1978-11-19": {
+    "alp": 50.4,
+    "lnp": 40
+   },
+   "1977|vote|Saulwick|1979-04-22": {
+    "alp": 48,
+    "lnp": 43.6
+   },
+   "1977|vote|Saulwick|1979-09-16": {
+    "alp": 50.3,
+    "lnp": 39.6
+   },
+   "1977|vote|Saulwick|1979-11-18": {
+    "alp": 49.4,
+    "lnp": 41.8
+   },
+   "1977|vote|Saulwick|1980-04-13": {
+    "alp": 48.1,
+    "lnp": 41.7
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 ('Voting intentions 1', the table has a column a poll)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=MDQ-9Oe3GGUC&dat=19810520&printsec=frontpage&hl=en",
+  "publisher": "The Age",
+  "date": "1981-05-20",
+  "page": 4,
+  "polls": {
+   "1977|vote|Saulwick|1980-09-28": {
+    "alp": 54.6,
+    "lnp": 38.7
+   },
+   "1980|vote|Saulwick|1981-05-03": {
+    "alp": 49.9,
+    "lnp": 40.3
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 ('Voting intentions 1', the table has a column a poll)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=MDQ-9Oe3GGUC&dat=19820514&printsec=frontpage&hl=en",
+  "publisher": "The Age",
+  "date": "1982-05-14",
+  "page": 4,
+  "polls": {
+   "1980|vote|Saulwick|1981-08-23": {
+    "alp": 52.6,
+    "lnp": 32.7
+   },
+   "1980|vote|Saulwick|1981-11-22": {
+    "alp": 50.5,
+    "lnp": 38.8
+   },
+   "1980|vote|Saulwick|1982-05-02": {
+    "alp": 49.3,
+    "lnp": 40.4
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 ('Voting intentions 1', the table has a column a poll)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19850806&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1985-08-06",
+  "page": 1,
+  "polls": {
+   "1984|vote|Saulwick|1985-03-31": {
+    "alp": 48,
+    "lnp": 43
+   },
+   "1984|vote|Saulwick|1985-06-30": {
+    "alp": 44,
+    "lnp": 47
+   },
+   "1984|vote|Saulwick|1985-07-28": {
+    "alp": 42,
+    "lnp": 51
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 (the table has a column a poll)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19851007&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1985-10-07",
+  "page": 5,
+  "polls": {
+   "1984|vote|Saulwick|1985-08-31": {
+    "alp": 47,
+    "lnp": 45
+   },
+   "1984|vote|Saulwick|1985-09-29": {
+    "alp": 45,
+    "lnp": 46
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19851216&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1985-12-16",
+  "page": 3,
+  "polls": {
+   "1984|vote|Saulwick|1985-11-30": {
+    "alp": 47,
+    "lnp": 45
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19860407&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1986-04-07",
+  "page": 1,
+  "polls": {
+   "1984|vote|Saulwick|1986-03-30": {
+    "alp": 50,
+    "lnp": 43
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19860505&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1986-05-05",
+  "page": 5,
+  "polls": {
+   "1984|vote|Saulwick|1986-04-27": {
+    "alp": 50,
+    "lnp": 42
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19860609&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1986-06-09",
+  "page": 8,
+  "polls": {
+   "1984|vote|Saulwick|1986-05-25": {
+    "alp": 49,
+    "lnp": 41
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19870702&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1987-07-02",
+  "page": 1,
+  "polls": {
+   "1984|vote|Saulwick|1987-07-01": {
+    "alp": 49,
+    "lnp": 41
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 (Liberal 32 and National 9 are printed apart)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19870707&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1987-07-07",
+  "page": 9,
+  "polls": {
+   "1984|vote|Saulwick|1987-06-24": {
+    "alp": 48,
+    "lnp": 40
+   },
+   "1984|vote|Saulwick|1987-07-06": {
+    "alp": 46,
+    "lnp": 39
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 (the table has a column a poll)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19870709&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1987-07-09",
+  "page": 8,
+  "polls": {
+   "1984|vote|Saulwick|1987-07-08": {
+    "alp": 45,
+    "lnp": 39
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19880205&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1988-02-05",
+  "page": 3,
+  "polls": {
+   "1984|vote|Saulwick|1987-02-28": {
+    "alp": 43,
+    "lnp": 47
+   },
+   "1987|vote|Saulwick|1987-12-01": {
+    "alp": 42,
+    "lnp": 42
+   },
+   "1987|vote|Saulwick|1988-02-02": {
+    "alp": 44,
+    "lnp": 40
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026 (the table has a column a poll; its October 1987 column has the Coalition on 42, where the site holds 43 for 5 November)"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19880405&printsec=frontpage&hl=en",
+  "publisher": "SMH",
+  "date": "1988-04-05",
+  "page": 3,
+  "polls": {
+   "1987|vote|Saulwick|1988-03-30": {
+    "alp": 36,
+    "lnp": 48
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19811018&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1981-10-18",
+  "page": 2,
+  "polls": {
+   "1980|vote|McNair Anderson|1981-10-11": {
+    "alp": 49,
+    "lnp": 40
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19820221&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1982-02-21",
+  "page": 2,
+  "polls": {
+   "1980|vote|McNair Anderson|1982-02-14": {
+    "alp": 49,
+    "lnp": 40
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19820815&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1982-08-15",
+  "page": 3,
+  "polls": {
+   "1980|vote|McNair Anderson|1982-08-08": {
+    "alp": 48,
+    "lnp": 44
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19821121&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1982-11-21",
+  "page": 2,
+  "polls": {
+   "1980|vote|McNair Anderson|1982-11-14": {
+    "alp": 51,
+    "lnp": 41
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19840617&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1984-06-17",
+  "page": 41,
+  "polls": {
+   "1983|vote|McNair Anderson|1984-06-10": {
+    "alp": 55,
+    "lnp": 38
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19840819&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1984-08-19",
+  "page": 44,
+  "polls": {
+   "1983|vote|McNair Anderson|1984-08-12": {
+    "alp": 53,
+    "lnp": 40
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=19840916&printsec=frontpage&hl=en",
+  "publisher": "The Sun-Herald",
+  "date": "1984-09-16",
+  "page": 2,
+  "polls": {
+   "1983|vote|McNair Anderson|1984-09-09": {
+    "alp": 55,
+    "lnp": 38
+   }
+  },
+  "read": "Read off the page in Google's newspaper archive, 26 December 2026"
+ },
+ {
+  "url": "https://www.pollbludger.net/wp-content/uploads/2009/03/essential-report_100309.pdf",
+  "publisher": "Essential",
+  "polls": {
+   "2007|vote|Essential|2009-03-08": {
+    "alp": 50,
+    "lnp": 35,
+    "grn": 8
+   }
+  },
+  "read": "Read on the page, 25 December 2026"
+ },
+ {
+  "url": "https://www.pollbludger.net/wp-content/uploads/2008/10/essential-report_201008.pdf",
+  "publisher": "Essential",
+  "polls": {
+   "2007|leader|Essential|2008-10-19": {
+    "pmPpm": 55,
+    "oppPpm": 20
+   }
+  },
+  "read": "Read on the page, 25 December 2026"
+ },
+ {
+  "url": "https://www.pollbludger.net/2015/10/23/reachtel-53-47-to-coalition-3/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2013|leader|Morgan|2015-10-22": {
+    "pmNet": 50,
+    "oppNet": -37
+   }
+  },
+  "read": "Read on the page, 25 December 2026: Turnbull 66 to 16, Shorten 25 to 62"
+ },
+ {
+  "url": "https://www.pollbludger.net/2026/02/15/resolve-strategic-labor-32-coalition-23-one-nation-23-greens-11-open-thread/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "now|leader|Resolve|2026-02-12": {
+    "oppNet": -23,
+    "pmPpm": 38,
+    "oppPpm": 22
+   }
+  },
+  "read": "Read on the page, 25 December 2026: Ley 27 to 50, preferred prime minister 38 to 22"
+ },
+ {
+  "url": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-31",
+  "publisher": "Essential",
+  "polls": {
+   "2010|vote|Essential|2010-08-22": {
+    "alp": 38,
+    "lnp": 45,
+    "grn": 11
+   }
+  },
+  "read": "Read on the page, 25 December 2026 (its 'Last week' column)"
+ },
+ {
+  "url": "https://essentialvision.com.au/federal-politics-voting-intention-8",
+  "publisher": "Essential",
+  "polls": {
+   "2013|vote|Essential|2013-09-08": {
+    "alp": 35,
+    "lnp": 45,
+    "grn": 9
+   }
+  },
+  "read": "Read on the page, 25 December 2026 (its 'Last week, 9 Sep 13' column)"
+ },
+ {
+  "url": "https://www.pollbludger.net/2022/02/08/essential-research-2pp-labor-47-coalition-46-undecided-8/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2019|vote|Essential|2022-01-23": {
+    "alp": 37,
+    "lnp": 36,
+    "grn": 8
+   }
+  },
+  "read": "Read on the page, 26 December 2026: it gives the poll of a fortnight before beside the new one"
+ },
+ {
+  "url": "https://www.pollbludger.net/2023/07/16/weekend-miscellany-china-polling-voice-polling-and-the-future-of-morrison-open-thread/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2022|leader|CT Group|2023-06-12": {
+    "pmNet": 6
+   }
+  },
+  "read": "Read on the page, 25 December 2026: 42 to 36"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2025_Australian_federal_election",
+  "publisher": "Wikipedia",
+  "polls": {
+   "2022|leader|Morning Consult|2022-11-22": {
+    "pmNet": 25
+   }
+  },
+  "read": "Read on the page, 25 December 2026: 56 to 31"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Leadership_approval_opinion_polling_for_the_next_Australian_federal_election",
+  "publisher": "Wikipedia",
+  "polls": {
+   "now|leader|Morning Consult|2025-05-08": {
+    "pmNet": 24
+   },
+   "now|leader|Morning Consult|2025-07-10": {
+    "pmNet": 19
+   }
+  },
+  "read": "Read on the page, 25 December 2026: 57 to 33, and 54 to 35"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Australian_federal_election",
+  "publisher": "Wikipedia",
+  "polls": {
+   "now|vote|YouGov|2025-12-02": {
+    "alp": 32,
+    "lnp": 24,
+    "grn": 13
+   },
+   "now|vote|YouGov|2025-12-23": {
+    "alp": 30,
+    "lnp": 24,
+    "grn": 13
+   }
+  },
+  "read": "Read on the page, 25 December 2026"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2022_Australian_federal_election",
+  "publisher": "Wikipedia",
+  "polls": {
+   "2019|vote|Essential|2021-11-07": {
+    "alp": 37,
+    "lnp": 35,
+    "grn": 9
+   },
+   "2019|vote|Essential|2021-11-21": {
+    "alp": 37,
+    "lnp": 36,
+    "grn": 10
+   },
+   "2019|vote|Essential|2021-12-05": {
+    "alp": 35,
+    "lnp": 38,
+    "grn": 10
+   },
+   "2019|vote|Essential|2021-12-13": {
+    "alp": 36,
+    "lnp": 36,
+    "grn": 9
+   }
+  },
+  "read": "Read on the page, 25 December 2026"
+ },
+ {
+  "url": "https://www.pollbludger.net/2022/10/18/freshwater-strategy-54-46-to-labor-in-new-south-wales/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2022|leader|Freshwater|2022-10-16": {
+    "pmNet": 24,
+    "oppNet": -1
+   }
+  },
+  "read": "Read on the page, 25 December 2026. New South Wales voters only"
+ },
+ {
+  "url": "https://www.pollbludger.net/2024/10/29/morgan-50-5-49-5-to-labor-open-thread/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2022|leader|RedBridge|2024-10-16": {
+    "pmNet": -19,
+    "oppNet": -3
+   }
+  },
+  "read": "Read on the page, 25 December 2026. Queensland voters only"
+ },
+ {
+  "url": "https://www.pollbludger.net/2025/03/13/federal-polls-morgan-freshwater-teal-seats-poll-open-thread/",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2022|leader|Freshwater|2025-03-07": {
+    "pmPpm": 39,
+    "oppPpm": 39
+   }
+  },
+  "read": "Read on the page, 25 December 2026. Voters in six independents' seats only"
+ },
+ {
+  "url": "https://demosau.com/news/victorian-poll/",
+  "publisher": "DemosAU",
+  "polls": {
+   "2022|leader|DemosAU|2025-03-21": {
+    "pmPpm": 40,
+    "oppPpm": 37
+   }
+  },
+  "read": "Read on the page, 25 December 2026. Victorian voters only"
+ },
+ {
+  "url": "https://demosau.com/news/nsw-poll-march-2025/",
+  "publisher": "DemosAU",
+  "polls": {
+   "2022|leader|DemosAU|2025-03-29": {
+    "pmPpm": 39,
+    "oppPpm": 38
+   }
+  },
+  "read": "Read on the page, 25 December 2026. New South Wales voters only"
+ },
+ {
+  "url": "https://www.pollbludger.net/fed2025/bludgertrack/xml/current.xml",
+  "publisher": "Poll Bludger",
+  "polls": {
+   "2022|dem|Newspoll (pooled)|2025-01-24": {
+    "menAlp": 34,
+    "menLnp": 40,
+    "womenAlp": 29,
+    "womenLnp": 38
+   },
+   "2022|dem|Newspoll (pooled)|2025-02-14": {
+    "menAlp": 34,
+    "menLnp": 40,
+    "womenAlp": 29,
+    "womenLnp": 38
+   },
+   "2022|dem|Newspoll (pooled)|2025-03-07": {
+    "menAlp": 34,
+    "menLnp": 40,
+    "womenAlp": 29,
+    "womenLnp": 38
+   },
+   "2022|dem|Newspoll (pooled)|2025-03-30": {
+    "menAlp": 33,
+    "menLnp": 38,
+    "womenAlp": 35,
+    "womenLnp": 33
+   },
+   "2022|dem|Newspoll (pooled)|2025-04-04": {
+    "menAlp": 33,
+    "menLnp": 38,
+    "womenAlp": 35,
+    "womenLnp": 33
+   },
+   "2022|dem|Newspoll (pooled)|2025-04-10": {
+    "menAlp": 33,
+    "menLnp": 38,
+    "womenAlp": 35,
+    "womenLnp": 33
+   },
+   "2022|dem|Newspoll (pooled)|2025-04-17": {
+    "menAlp": 33,
+    "menLnp": 38,
+    "womenAlp": 35,
+    "womenLnp": 33
+   }
+  },
+  "read": "The feed's rows for Newspoll's pooled quarters, as copied in .build/analysis/group-poll-error-2025/bludgertrack-2022-25.json; each pool covers its fortnightly polls"
+ },
+ {
+  "url": "https://essentialvision.com.au/party-trust-to-handle-issues-18",
+  "publisher": "Essential",
+  "polls": {
+   "2019|issues|Essential|2021-11-11": {
+    "question": "Party trust to handle issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026, figures and all"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/23-november-2021",
+  "publisher": "Essential",
+  "polls": {
+   "2019|issues|Essential|2021-11-22": {
+    "question": "Party trust to help manage household expenses"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/25-january-2022",
+  "publisher": "Essential",
+  "polls": {
+   "2019|issues|Essential|2022-01-25": {
+    "question": "Government priorities (Top 3)"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/05-april-2022",
+  "publisher": "Essential",
+  "polls": {
+   "2019|issues|Essential|2022-04-04": {
+    "question": "Most important economic issue"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/21-february-2023",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2023-02-20": {
+    "question": "Party most trusted to handle economic issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/13-june-2023",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2023-06-13": {
+    "question": "Party most trusted to handle economic issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/17-october-2023",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2023-10-16": {
+    "question": "Main priorities for the government right now"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/28-november-2023",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2023-11-27": {
+    "question": "Better party on issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/13-february-2024",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-02-12": {
+    "question": "Party most trusted on tax"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/27-february-2024",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-02-26": {
+    "question": "Better party on issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/12-march-2024",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-03-12": {
+    "question": "Better party on international relations issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/questions/party-most-trusted-to-deal-with-crime",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-05-06": {
+    "question": "& E898. Party most trusted to deal with crime / create a safe community"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/18-june-2024",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-06-17": {
+    "question": "Better party on issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/30-july-2024",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2024-07-29": {
+    "question": "Better political party for workers"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/04-march-2025",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2025-03-03": {
+    "question": "Most trusted party on issues"
+   }
+  },
+  "read": "Read on the page, 25 December 2026, figures and all"
+ },
+ {
+  "url": "https://essentialreport.com.au/reports/29-april-2025",
+  "publisher": "Essential",
+  "polls": {
+   "2022|issues|Essential|2025-04-28": {
+    "question": "Most important election issue"
+   }
+  },
+  "read": "Read on the page, 25 December 2026: the question is on the page and its figures are in the page's charts, which data/essential-report.csv was taken from"
  }
 ]

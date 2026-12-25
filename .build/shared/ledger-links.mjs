@@ -43,7 +43,7 @@ const LINK_SITES = [
   ["australianpolitics.com", "AustralianPolitics.com page"], ["scanloninstitute.org.au", "Scanlon Institute report"],
   ["poll.lowyinstitute.org", "Lowy Institute report"], ["australianelectionstudy.org", "Australian Election Study report"],
   ["e.infogram.com", "Infogram"], ["infogram.com", "Infogram"], ["datawrapper.dwcdn.net", "Datawrapper"],
-  ["rba.gov.au", "Reserve Bank of Australia"], ["tradays.com", "Tradays calendar"],
+  ["rba.gov.au", "Reserve Bank of Australia"], ["wikipedia.org", "Wikipedia’s list of polls"], ["tradays.com", "Tradays calendar"],
 ];
 /* where a kept page is kept, and whether it needs an account to read */
 const LINK_STORES = [
