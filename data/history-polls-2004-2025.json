@@ -10780,7 +10780,17 @@
       "alp": 33,
       "lnp": 45,
       "grn": 13,
-      "oth": 9
+      "oth": 9,
+      "sourceNote": "Poll throws Gillard a lifeline, Sydney Morning Herald, The (Australia), 2012-02-06; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+          "publisher": "Sydney Morning Herald, The (Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0"
     },
     {
       "house": "Essential",
@@ -10899,7 +10909,17 @@
       "alp": 34,
       "lnp": 44,
       "grn": 12,
-      "oth": 11
+      "oth": 11,
+      "sourceNote": "Labor war as Rudd unloads, Age, The (Melbourne, Australia), 2012-02-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098"
     },
     {
       "house": "Galaxy",
@@ -11091,7 +11111,17 @@
       "alp": 27,
       "lnp": 47,
       "grn": 13,
-      "oth": 12
+      "oth": 12,
+      "sourceNote": "Poll misery for Labor: 27 per cent - National figures as bad as Queensland, Age, The (Melbourne, Australia), 2012-04-02; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0"
     },
     {
       "house": "Essential",
@@ -14295,7 +14325,18 @@
       "alp": 33,
       "lnp": 46,
       "grn": 11,
-      "oth": 0
+      "oth": 0,
+      "published": "2013-09-07",
+      "sourceNote": "Abbott on verge of victory - EXCLUSIVE, Age, The (Melbourne, Australia), 2013-09-07; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+          "publisher": "Age, The (Melbourne, Australia)"
+        }
+      ],
+      "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0"
     },
     {
       "house": "ReachTEL",

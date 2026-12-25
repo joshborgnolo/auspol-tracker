@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/148A7FD4C77D53F0",
+  "title": "Abbott on verge of victory - EXCLUSIVE",
+  "published": "September 7, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-09-07_page-1.pdf",
+  "captureSha256": "a81be3eed2add2e55efaec31b7be5cf21e11b58f9db217c66d0b5a30ef8836fe",
+  "pdfSha256": "a81be3eed2add2e55efaec31b7be5cf21e11b58f9db217c66d0b5a30ef8836fe",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-09-07_page-1.txt",
+  "bodyTextSha256": "6ff99999efee6ca6d0735867e223d8812c326ee8178108ce32a52073fb705b66"
+}

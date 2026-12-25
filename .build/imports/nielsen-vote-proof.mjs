@@ -12,6 +12,6 @@ export function nielsenPrimaryProof(text, field, value, equalMajors = false) {
   }
   // Reports often drop "per cent": "the Coalition primary vote has risen 3 points to 47".
   // Only a sentence about the primary vote counts, never a two-party one.
-  const figure = new RegExp(`${PARTY[field]}[^.;!?]{0,80}?\\b(?:to|at|on)\\s+${value}(?![\\d.]|\\s*-?\\s*(?:points?|to\\b|-))`, "i");
+  const figure = new RegExp(`${PARTY[field]}[^.;!?]{0,80}?\\b(?:to|at|on)\\s+${value}(?![\\d.]|-|\\s*points?\\b|\\s*to\\b)`, "i");
   return text.split(/(?<=[.!?])\s+/).find(sentence => /\bprimary\b/i.test(sentence) && !/two[- ]party|preferred/i.test(sentence) && figure.test(sentence)) || null;
 }

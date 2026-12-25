@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC031E7AC66300",
+  "title": "Docks fight mishandled, poll finds - DOCK WARS",
+  "published": "April 21, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.pdf",
+  "captureSha256": "7c95bacc4339760b7751eb810f30d5d17ec3bd9e863b162698031e8f8ba985e9",
+  "pdfSha256": "7c95bacc4339760b7751eb810f30d5d17ec3bd9e863b162698031e8f8ba985e9",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.txt",
+  "bodyTextSha256": "9ae39cdf4ecaec1d4587b04f696b03c402de40fc6666bfbf1f8d82d46c16b91f"
+}

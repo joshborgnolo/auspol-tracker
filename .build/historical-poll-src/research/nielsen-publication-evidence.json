@@ -1,6 +1,18 @@
 {
   "candidates": [
     {
+      "end": "1998-03-01",
+      "firm": "ACNielsen",
+      "docref": "news/11BC9E8E7AA40620",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.receipt.json"
+    },
+    {
+      "end": "1998-04-19",
+      "firm": "ACNielsen",
+      "docref": "news/11BC031E7AC66300",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.receipt.json"
+    },
+    {
       "end": "2010-10-23",
       "firm": "Nielsen",
       "docref": "news/133114782E35D968",
@@ -71,6 +83,24 @@
       "firm": "Nielsen",
       "docref": "news/13B9378B53977508",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-12-12_page-1.receipt.json"
+    },
+    {
+      "end": "2012-02-04",
+      "firm": "Nielsen",
+      "docref": "news/13CBACC53157E5A0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-02-06_page-1.receipt.json"
+    },
+    {
+      "end": "2012-02-23",
+      "firm": "Nielsen",
+      "docref": "news/13D21049CD0F0098",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-02-25_page-1.receipt.json"
+    },
+    {
+      "end": "2012-03-31",
+      "firm": "Nielsen",
+      "docref": "news/13DE44B764E530C0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-04-02_page-1.receipt.json"
     },
     {
       "end": "2012-06-02",
@@ -155,6 +185,12 @@
       "docref": "news/1485E0116EA23798",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.receipt.json",
       "firstReport": true
+    },
+    {
+      "end": "2013-09-05",
+      "firm": "Nielsen",
+      "docref": "news/148A7FD4C77D53F0",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-09-07_page-1.receipt.json"
     },
     {
       "end": "2013-11-23",

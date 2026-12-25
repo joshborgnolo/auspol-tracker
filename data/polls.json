@@ -31817,7 +31817,18 @@
         "onp": 6,
         "oth": 12,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "1998-03-03",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+        "sourceNote": "Howard preferred PM but Labor would have won, Sydney Morning Herald, The (Australia), 1998-03-03; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1998-03-01",
@@ -31970,7 +31981,19 @@
         "onp": 9,
         "oth": 10,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "1998-04-21",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+        "sample": 2059,
+        "sourceNote": "Docks fight mishandled, poll finds - DOCK WARS, Age, The (Melbourne, Australia), 1998-04-21; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "1998-04-19",
@@ -47204,7 +47227,17 @@
         "oth": 9,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2012/02/05/nielsen-53-47-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2012/02/05/nielsen-53-47-to-coalition-2/",
+        "published": "2012-02-06",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+        "sourceNote": "Poll throws Gillard a lifeline, Sydney Morning Herald, The (Australia), 2012-02-06; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2012-02-05",
@@ -47304,7 +47337,17 @@
         "oth": 11,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2012/02/25/nielsen-53-47-to-coalition-among-other-things/"
+        "url": "https://www.pollbludger.net/2012/02/25/nielsen-53-47-to-coalition-among-other-things/",
+        "published": "2012-02-25",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+        "sourceNote": "Labor war as Rudd unloads, Age, The (Melbourne, Australia), 2012-02-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2012-02-24",
@@ -47483,7 +47526,17 @@
         "oth": 12,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.pollbludger.net/2012/04/01/nielsen-57-43-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2012/04/01/nielsen-57-43-to-coalition-2/",
+        "published": "2012-04-02",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+        "sourceNote": "Poll misery for Labor: 27 per cent - National figures as bad as Queensland, Age, The (Melbourne, Australia), 2012-04-02; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2012-04-01",
@@ -50424,7 +50477,17 @@
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.pollbludger.net/2013/09/07/newspoll-and-nielsen-54-46-morgan-53-5-46-5/"
+        "url": "https://www.pollbludger.net/2013/09/07/newspoll-and-nielsen-54-46-morgan-53-5-46-5/",
+        "published": "2013-09-07",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+        "sourceNote": "Abbott on verge of victory - EXCLUSIVE, Age, The (Melbourne, Australia), 2013-09-07; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2013-09-05",

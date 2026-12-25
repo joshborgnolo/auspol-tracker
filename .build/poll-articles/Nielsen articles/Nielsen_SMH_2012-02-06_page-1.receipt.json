@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13CBACC53157E5A0",
+  "title": "Poll throws Gillard a lifeline",
+  "published": "February 6, 2012",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-02-06_page-1.pdf",
+  "captureSha256": "2de63ea9d475e19ea22b4e3293b1c7532f1f8f53e2ddd176b4456c71e9ca9c63",
+  "pdfSha256": "2de63ea9d475e19ea22b4e3293b1c7532f1f8f53e2ddd176b4456c71e9ca9c63",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-02-06_page-1.txt",
+  "bodyTextSha256": "440caf56680624ac7d6c41bf1ccf27abb36707c7451575d09c30567e05732def"
+}

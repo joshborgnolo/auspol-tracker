@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9E8E7AA40620",
+  "title": "Howard preferred PM but Labor would have won",
+  "published": "March 3, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.pdf",
+  "captureSha256": "57594740b60b3e5e45670b4db0bb7b73c921c7e3b03d0645c962755a6f1ba4ec",
+  "pdfSha256": "57594740b60b3e5e45670b4db0bb7b73c921c7e3b03d0645c962755a6f1ba4ec",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.txt",
+  "bodyTextSha256": "1cd73a667a65762baa79cfb1fe79a630dca583eb607059346a5db1f0191d479d"
+}

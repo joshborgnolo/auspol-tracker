@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13DE44B764E530C0",
+  "title": "Poll misery for Labor: 27 per cent - National figures as bad as Queensland",
+  "published": "April 2, 2012",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-04-02_page-1.pdf",
+  "captureSha256": "a4e42ee67e6fdcac365616df7a9316e9553b14fde39bea4cd389f3b68c36a53e",
+  "pdfSha256": "a4e42ee67e6fdcac365616df7a9316e9553b14fde39bea4cd389f3b68c36a53e",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-04-02_page-1.txt",
+  "bodyTextSha256": "9b1e39042933cabedaa9b115c12de7eaea96cb80dce8c1c86691fe672394e32f"
+}

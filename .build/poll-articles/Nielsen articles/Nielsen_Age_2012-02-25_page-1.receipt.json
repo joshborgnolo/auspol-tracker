@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13D21049CD0F0098",
+  "title": "Labor war as Rudd unloads",
+  "published": "February 25, 2012",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-02-25_page-1.pdf",
+  "captureSha256": "419a470353e8f95bb2d387f3f2ee3b5683b9692cbfcc12ff69fb3936d908354c",
+  "pdfSha256": "419a470353e8f95bb2d387f3f2ee3b5683b9692cbfcc12ff69fb3936d908354c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-02-25_page-1.txt",
+  "bodyTextSha256": "b42c11899e2f817f9cf018855fb460daca3de3abef2a735c08b5221bbe20e642"
+}

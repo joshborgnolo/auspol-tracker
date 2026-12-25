@@ -86,6 +86,40 @@
       }
     },
     {
+      "cycle": "1998",
+      "date": "1998-03-01",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC9E8E7AA40620",
+        "title": "Howard preferred PM but Labor would have won",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9E8E7AA40620",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
+      "date": "1998-04-19",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC031E7AC66300",
+        "title": "Docks fight mishandled, poll finds - DOCK WARS",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
       "cycle": "2013",
       "date": "2010-10-23",
       "firm": "Nielsen",
@@ -286,6 +320,57 @@
         "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2011-12-12_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-02-04",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/13CBACC53157E5A0",
+        "title": "Poll throws Gillard a lifeline",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-02-06_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2012-02-06_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-02-23",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/13D21049CD0F0098",
+        "title": "Labor war as Rudd unloads",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-02-25_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-02-25_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13D21049CD0F0098",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2012-03-31",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/13DE44B764E530C0",
+        "title": "Poll misery for Labor: 27 per cent - National figures as bad as Queensland",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-04-02_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-04-02_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13DE44B764E530C0",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
@@ -507,6 +592,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-08-24_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1485E0116EA23798",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2013",
+      "date": "2013-09-05",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/148A7FD4C77D53F0",
+        "title": "Abbott on verge of victory - EXCLUSIVE",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-09-07_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2013-09-07_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148A7FD4C77D53F0",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
