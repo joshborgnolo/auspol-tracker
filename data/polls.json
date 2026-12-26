@@ -10594,6 +10594,11 @@
         "han": {
           "app": 47,
           "dis": 40
+        },
+        "fav": {
+          "alb": -19,
+          "opp": 11,
+          "han": 5
         }
       },
       "assimilated": true

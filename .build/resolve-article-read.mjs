@@ -32,6 +32,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeAtomic } from "./atomic-write.mjs";
+import { annualCoreOf, annualRowsOf } from "./resolve-likeability-lib.mjs";
 
 const TOPIC = "https://www.smh.com.au/topic/resolve-political-monitor-6fhy";
 const ORIGIN = "https://www.smh.com.au";
@@ -248,16 +249,23 @@ export function storiesOf(topicHtml) {
 // 20261207), and a same-day-only match left the row TBC and its one-offs unfiled
 export const storyOnDay = (s, pubDay) => s.day === pubDay || s.day === iso(Date.parse(pubDay) + DAY);
 
+// The annual all-politicians table lands three weeks after the December wave,
+// not beside its monthly release. Its differently shaped charts are parsed by
+// annualRowsOf; unrelated stories never enter this candidate set.
+export const annualStoryOn = (s, pubDay) => /like|popular/i.test(s.url)
+  && Date.parse(s.day) > Date.parse(pubDay)
+  && Date.parse(s.day) - Date.parse(pubDay) <= 45 * DAY;
+
 async function main() {
   const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
   const todo = D.polls.filter((p) => p.pollster === "Resolve" && p.assimilated && (p.fieldworkPending || !p.dateStart)
     && Date.parse(p.date) >= Date.parse("2026-09-01"));
-  // the newest wave's leadership, for a fortnight after release: Hanson's
-  // performance and the likeability nets the payload doesn't carry
+  // the newest wave's leadership: monthly stories for a fortnight, and the
+  // later annual all-politicians table for 45 days after release
   const appr = D.approval.filter((a) => a.firm === "Resolve").sort((a, b) => a.date.localeCompare(b.date));
   const lastA = appr.at(-1), lastP = D.polls.filter((p) => p.pollster === "Resolve").at(-1);
   const lead = lastA && lastP && lastA.date === lastP.date && lastA.date >= "2026-10-01"
-    && Date.now() - Date.parse(lastP.published ?? lastP.date) < 14 * DAY
+    && Date.now() - Date.parse(lastP.published ?? lastP.date) < 45 * DAY
     && !(lastA.detail?.han && ["alb", "opp", "han"].every((k) => lastA.detail?.fav?.[k] != null)) ? lastA : null;
   const status = { stamped: [], pending: [], leaders: [], warnings: [] };
   const sampleDue = D.polls.some((p) => p.pollster === "Resolve" && p.assimilated && p.dateStart && p.published
@@ -266,20 +274,21 @@ async function main() {
 
   const stories = storiesOf(await get(TOPIC));
   const dwCache = new Map();
-  const readDay = async (pubDay) => {
+  const readStories = async (candidates, extra = {}) => {
     const read = [];
-    for (const s of stories.filter((x) => storyOnDay(x, pubDay))) {
+    for (const s of candidates) {
       try {
         const html = await get(s.url);
         const text = textOf(html);
         if (!/Resolve Political Monitor/i.test(text)) continue;
         const pub = publishedOf(html);
         const dws = [...new Set(html.match(/datawrapper\.dwcdn\.net\/[A-Za-z0-9]+\/\d+/g) || [])];
-        read.push({ ...s, pub, text, dws, win: windowOf(text, s.day), n: sampleOf(text) });
+        read.push({ ...s, ...extra, pub, text, dws, win: windowOf(text, s.day), n: sampleOf(text) });
       } catch (e) { status.warnings.push(`${s.url}: ${e.message}`); }
     }
     return read;
   };
+  const readDay = (pubDay) => readStories(stories.filter((x) => storyOnDay(x, pubDay)));
   let changed = false;
   for (const row of todo) {
     // the published day: the row's own stamp, else the csv day (date + 1)
@@ -350,14 +359,20 @@ async function main() {
   if (lead) {
     const vi = D.polls.find((p) => p.pollster === "Resolve" && p.date === lead.date);
     const pubDay = (vi.published ?? iso(Date.parse(lead.date) + DAY)).slice(0, 10);
-    const read = (await readDay(pubDay)).sort((a, b) => (a.pub || "").localeCompare(b.pub || ""));
-    const perf = {}, likeT = {};
+    const read = [...await readDay(pubDay),
+      ...await readStories(stories.filter((s) => annualStoryOn(s, pubDay)), { annual: true })]
+      .sort((a, b) => (a.pub || "").localeCompare(b.pub || ""));
+    const perf = {}, likeT = {}, annualT = {};
     for (const r of read) for (const id of r.dws) {
       try {
         if (!dwCache.has(id)) dwCache.set(id, dwTable(await get(`https://${id}/dataset.csv`)));
         const t = dwCache.get(id);
-        for (const [k, v] of Object.entries(perfOf(t))) perf[k] ??= v;
-        for (const [k, v] of Object.entries(likeTableOf(t, lead.date))) likeT[k] ??= v;
+        if (r.annual) {
+          for (const [k, v] of Object.entries(annualCoreOf(annualRowsOf(t)))) annualT[k] ??= v;
+        } else {
+          for (const [k, v] of Object.entries(perfOf(t))) perf[k] ??= v;
+          for (const [k, v] of Object.entries(likeTableOf(t, lead.date))) likeT[k] ??= v;
+        }
       } catch (e) { status.warnings.push(`${id}: ${e.message}`); }
     }
     // the previous wave's likeability, Hanson's in her pre-July slot too
@@ -365,14 +380,14 @@ async function main() {
     const prev = Object.fromEntries(["alb", "opp", "han"].map((k) => [k,
       prevA?.detail?.fav?.[k] ?? (k === "han" && prevA && prevA.date < "2026-07-06" ? prevA.han : null)]));
     if (prevA && prevA.oppName !== lead.oppName) prev.opp = null;
-    for (const r of read) for (const [k, v] of Object.entries(perfProseOf(r.text))) perf[k] ??= v;
+    for (const r of read.filter((x) => !x.annual)) for (const [k, v] of Object.entries(perfProseOf(r.text))) perf[k] ??= v;
     const prose = {};
-    for (const r of read) {
+    for (const r of read.filter((x) => !x.annual)) {
       const { ok, refused } = likeProseOf(r.text, prev);
       for (const [k, v] of Object.entries(ok)) prose[k] ??= v;
       for (const x of refused) status.warnings.push(`Resolve ${lead.date} likeability refused — ${x}`);
     }
-    const fav = { ...prose, ...likeT };
+    const fav = { ...prose, ...likeT, ...annualT };
     const det = lead.detail ?? {};
     const did = {};
     // the payload's own splits stand; a disagreeing table is reported, never filed
@@ -389,7 +404,7 @@ async function main() {
       if (det.fav) det.fav = Object.fromEntries(["alb", "opp", "han"].filter((k) => det.fav[k] != null).map((k) => [k, det.fav[k]]));
       lead.detail = Object.fromEntries(["alb", "opp", "han", "fav"].filter((k) => det[k]).map((k) => [k, det[k]]));
       changed = true;
-      status.leaders.push({ date: lead.date, ...did, from: { table: Object.keys(likeT), prose: Object.keys(prose).filter((k) => !(k in likeT)) } });
+      status.leaders.push({ date: lead.date, ...did, from: { table: Object.keys(likeT), annual: Object.keys(annualT), prose: Object.keys(prose).filter((k) => !(k in likeT) && !(k in annualT)) } });
     }
   }
   if (changed && APPLY) {
