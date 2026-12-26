@@ -13,7 +13,7 @@
 
      node .build/map/senate.mjs            writes map/data/senate-now.json and senate-floor-<date>.json
      SENATE_PLAN=<dir> node …              reads another filed plan */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,10 +23,14 @@ const PLAN = process.env.SENATE_PLAN || join(ROOT, ".build/map/src/senate-aph-20
 const AS_OF = PLAN.match(/(\d{4}-\d{2}-\d{2})$/)[1];
 const require = createRequire(join(ROOT, "package.json"));
 const puppeteer = require("puppeteer-core");
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || [
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+].find((p) => existsSync(p));
+if (!CHROME) throw new Error("Set CHROME to the installed Chrome/Chromium binary");
 
 const ST = { "New South Wales": "NSW", Victoria: "VIC", Queensland: "QLD", "Western Australia": "WA", "South Australia": "SA", Tasmania: "TAS", "Australian Capital Territory": "ACT", "Northern Territory": "NT" };
-const AB = { "Australian Labor Party": "ALP", "Liberal Party of Australia": "LP", "Liberal National Party of Queensland": "LNP", "The Nationals": "NP", "Australian Greens": "GRN", "Pauline Hanson's One Nation": "ON", Independent: "IND", "Jacqui Lambie Network": "JLN", "Australia's Voice": "AV", "United Australia Party": "UAPP" };
+const AB = { "Australian Labor Party": "ALP", "Liberal Party of Australia": "LP", "Liberal National Party of Queensland": "LNP", "The Nationals": "NP", "Australian Greens": "GRN", "Pauline Hanson's One Nation": "ON", "One Nation": "ON", Independent: "IND", "Jacqui Lambie Network": "JLN", "Australia's Voice": "AV", "United Australia Party": "UAPP" };
 // the AEC's ballot-group codes, as the parties' own: a candidate's group (DAVI, GVIC …) read as their party
 const AEC_AB = { DAVI: "IND", GVIC: "GRN", CLP: "CLP", LNP: "LNP", LP: "LP", NP: "NP", ALP: "ALP", GRN: "GRN", ON: "ON", JLN: "JLN", UAPP: "UAPP" };
 const TERRITORY = new Set(["ACT", "NT"]);
@@ -56,8 +60,10 @@ const senators = sitting.map((x) => {
 });
 // the vacancies: an elected senator no longer sitting; each casual senator takes the one of their own state and party
 const gone = ELECTED.filter((r) => !claimed.has(r) && !(TERRITORY.has(r.st) && r.year === 2022));
-// where one state and party had two vacancies, the appointments name whose seat each filled
-const CASUAL_FOR = { "Maria Kovacic": "MOLAN", "Dave Sharma": "PAYNE" }; // Molan died in January 2023, Payne resigned in October 2024
+const previousNow = JSON.parse(readFileSync(join(ROOT, "map/data/senate-now.json"), "utf8"));
+const previousCasual = Object.fromEntries(previousNow.senators.filter((s) => s.casual?.for).map((s) => [s.n, s.casual.for.toUpperCase().split(/\s+/).at(-1)]));
+// Preserve known vacancy identities, with explicit covers for two same-party appointments.
+const CASUAL_FOR = { ...previousCasual, "Maria Kovacic": "MOLAN", "Dave Sharma": "PAYNE" }; // Molan died in January 2023, Payne resigned October 2024
 // a party switch after appointment must not move the senator's term to another party's vacancy
 const CASUAL_AB = { "Leah Blyth": "LP" };
 for (const s of senators) {
@@ -72,8 +78,17 @@ for (const s of senators) {
   s.casual = cands[0];
   gone.splice(gone.indexOf(cands[0]), 1);
 }
-if (gone.length) throw new Error("elected senators neither sitting nor replaced: " + gone.map((r) => `${r.given} ${r.sur}`).join(", "));
 const termOf = (st, year) => (TERRITORY.has(st) ? "next" : year === 2022 ? 2028 : 2031);
+// APH omits an empty seat from senators.json; keep its chair and term visible
+// until a replacement is appointed, using the previous deck for that seat only.
+const previousRoster = [...previousNow.senators, ...(previousNow.vacant || [])];
+const usedSeats = new Set(sitting.map((s) => s.seatID));
+const openSeats = previousRoster.filter((s) => !usedSeats.has(s.seat));
+const vacant = gone.map((r, i) => {
+  const previous = previousRoster.find((s) => s.st === r.st && s.n.toUpperCase().endsWith(` ${r.sur}`));
+  if (!previous || !openSeats[i]) throw new Error(`cannot place vacancy ${r.st} / ${r.sur}`);
+  return { seat: openSeats[i].seat, st: r.st, ab: r.ab, term: termOf(r.st, r.year), n: previous.n };
+});
 const title = (s) => s.charAt(0) + s.slice(1).toLowerCase();
 
 /* ----- the floor, read off the plan's SVG ----- */
@@ -208,10 +223,11 @@ const out = {
     else if (x.seatID === "leader_of_the_opposition") o.role = "oppLeader";
     return o;
   }),
+  ...(vacant.length ? { vacant } : {}),
 };
 const counts = {};
 for (const s of out.senators) counts[s.ab] = (counts[s.ab] || 0) + 1;
-if (out.senators.length !== 76) throw new Error(`expected 76 senators, have ${out.senators.length}`);
+if (out.senators.length + vacant.length !== 76) throw new Error(`expected 76 Senate seats, have ${out.senators.length} senators and ${vacant.length} vacancies`);
 writeFileSync(join(ROOT, "map/data", FLOOR), JSON.stringify(floor) + "\n");
 writeFileSync(join(ROOT, "map/data/senate-now.json"), JSON.stringify(out) + "\n");
 console.log(`${FLOOR}: ${seats.length} seats, centre ${floor.centre}; senate-now.json: ${out.senators.length} senators, as at ${AS_OF}`);

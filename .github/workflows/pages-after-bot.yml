@@ -34,6 +34,7 @@ on:
       - schedule-tune
       - seat-model-refresh
       - external-models-update
+      - senate-plan-update
       - secnewgate-update
       - spectre-update
     types: [completed]

@@ -348,7 +348,9 @@ function senHedDek(m) {
   const has = tv(m, "holds", "held"), needs = tv(m, "needs", "needed"), opposes = tv(m, "opposes", "opposed");
   const holds = `${GN} ${has} ${nW(b.G)} of the ${b.N} seats${presOwn ? ", the President’s among them" : ""}`;
   const tail = `${cap(oppThe)} ${has} ${nW(b.O)}`;
-  const vacant = m.vacant.length ? ` ${cap(words(m.vacant.length))} ${STATE_NAME[m.vacant[0].st]} seat ${m.vacant.length > 1 ? "were" : "was"} vacant that day, until ${longDate(m.vacant[0].filled)}.` : "";
+  const vacant = m.vacant.length ? senNow(m)
+    ? ` ${cap(words(m.vacant.length))} ${STATE_NAME[m.vacant[0].st]} ${m.vacant.length > 1 ? "seats are" : "seat is"} currently vacant.`
+    : ` ${cap(words(m.vacant.length))} ${STATE_NAME[m.vacant[0].st]} seat ${m.vacant.length > 1 ? "were" : "was"} vacant that day${m.vacant[0].filled ? `, until ${longDate(m.vacant[0].filled)}` : ""}.` : "";
   if (b.need <= 0) return { hed: `${GN} ${has} a majority in ${coThe(m)}`, dek: `${holds}, ${b.G === b.maj ? "exactly" : `${words(b.G - b.maj)} more than`} the ${b.maj} a bill ${needs}. ${tail}; the crossbench ${nW(b.C)}.${vacant}` };
   // (Tasmania's council is mostly independents, no bloc of anyone's: how many of the crossbench it takes)
   if (m.yearly) return { hed: `${GN} ${needs} ${words(b.need)} of the ${nW(b.C)} ${b.cross.length > 1 ? "crossbenchers" : "independents"} to pass a bill ${oppThe} ${opposes}`,

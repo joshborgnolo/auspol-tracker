@@ -253,6 +253,7 @@ test-map-geo-build.mjs
 test-map-boundary-vintages.mjs
 test-map-history.mjs
 test-vic26-prep.mjs
+test-senate-refresh.mjs
 test-map-senate.mjs
 test-map-islands.mjs
 test-map-occ.mjs

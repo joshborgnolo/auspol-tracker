@@ -23,15 +23,19 @@ const now = JSON.parse(R("map/data/senate-now.json"));
 const floor = JSON.parse(R(`map/data/${now.floor}`));
 
 // ---- the senators
-const S = now.senators;
-assert.equal(S.length, 76, "76 senators");
+const S = now.senators, V = now.vacant || [];
+assert.equal(S.length + V.length, 76, "76 seats, with empty seats explicit");
 const per = {};
 for (const s of S) per[s.st] = (per[s.st] || 0) + 1;
-for (const st of ["NSW", "VIC", "QLD", "WA", "SA", "TAS"]) assert.equal(per[st], 12, `${st} has 12 senators`);
-for (const st of ["ACT", "NT"]) assert.equal(per[st], 2, `${st} has 2 senators`);
-assert.equal(new Set(S.map((s) => s.n)).size, 76, "every senator named once (names key the chairs)");
-assert.equal(new Set(S.map((s) => s.seat)).size, 76, "every senator in a seat of their own");
+for (const st of ["NSW", "VIC", "QLD", "WA", "SA", "TAS"]) assert.equal(per[st] + V.filter((v) => v.st === st).length, 12, `${st} has 12 seats`);
+for (const st of ["ACT", "NT"]) assert.equal(per[st] + V.filter((v) => v.st === st).length, 2, `${st} has 2 senators`);
+assert.equal(new Set(S.map((s) => s.n)).size, S.length, "every sitting senator named once (names key the chairs)");
+assert.equal(new Set(S.map((s) => s.seat)).size, S.length, "every sitting senator in a seat of their own");
 const seatIds = new Set(floor.seats.map((c) => c.id));
+for (const v of V) {
+  assert.ok(seatIds.has(v.seat) && !S.some((s) => s.seat === v.seat), `${v.n} old seat ${v.seat} is vacant on the floor`);
+  assert.ok(v.term === 2028 || v.term === 2031 || v.term === "next", `${v.n} vacancy preserves the term`);
+}
 for (const s of S) assert.ok(seatIds.has(s.seat), `${s.n}'s seat ${s.seat} is on the floor`);
 for (const [role, seat] of [["president", "president"], ["leader", "leader_of_the_government"], ["oppLeader", "leader_of_the_opposition"]]) {
   const x = S.filter((s) => s.role === role);
@@ -44,7 +48,7 @@ for (const s of S) {
   else if (s.elected) assert.equal(s.term, s.elected === 2022 ? 2028 : 2031, `${s.n}: term from their election`);
   else assert.ok(s.casual && s.term === (s.casual.elected === 2022 ? 2028 : 2031), `${s.n}: a casual senator serves out the vacancy's term`);
 }
-assert.equal(S.filter((s) => s.term !== 2031).length, 40, "40 seats up at the next election: 36 from 2022, 4 territory");
+assert.equal(S.filter((s) => s.term !== 2031).length + V.filter((v) => v.term !== 2031).length, 40, "40 seats up at the next election, including any current vacancy: 36 from 2022, 4 territory");
 {
   const blyth = S.find((s) => s.n === "Leah Blyth");
   assert.equal(blyth.ab, "ON", "Blyth defected to One Nation on 26 November 2026");
