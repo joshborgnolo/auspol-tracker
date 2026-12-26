@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9F95C0C2B7A8",
+  "title": "Howard's popularity sinks to lowest level - Election now would return Labor",
+  "published": "November 25, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-11-25_page-6.pdf",
+  "captureSha256": "4a7757bd7e391660667c05651c233b935953d6dacea5460ee0823a50dd543983",
+  "pdfSha256": "4a7757bd7e391660667c05651c233b935953d6dacea5460ee0823a50dd543983",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-11-25_page-6.txt",
+  "bodyTextSha256": "13dbe5bedf5981e94ae4b4c378fce9a47b1d3594933015f73cdb1d17e58cc263"
+}

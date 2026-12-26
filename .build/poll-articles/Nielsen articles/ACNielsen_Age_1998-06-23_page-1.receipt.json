@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC029E80625BB0",
+  "title": "Howard's support dives",
+  "published": "June 23, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-06-23_page-1.pdf",
+  "captureSha256": "41e8ad70a9ffcd11cb91001ef461e2e92951f632e24e884c2c6581b5f2b3db2b",
+  "pdfSha256": "41e8ad70a9ffcd11cb91001ef461e2e92951f632e24e884c2c6581b5f2b3db2b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-06-23_page-1.txt",
+  "bodyTextSha256": "da1a790cf6f1a5d327bb4cc1f605c2821aa9e5939e7138a64abae8cd8971f84b"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9FF3EC745348",
+  "title": "Defection gives ALP poll boost - Liberals ready for parliamentary assault on Kernot",
+  "published": "October 20, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-20_page-2.pdf",
+  "captureSha256": "fb00343cffb40b228dadff3eac5e7b6df8ae47ac523f0eb40c145af6e37053b2",
+  "pdfSha256": "fb00343cffb40b228dadff3eac5e7b6df8ae47ac523f0eb40c145af6e37053b2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-20_page-2.txt",
+  "bodyTextSha256": "0f761eed9575b9e5fc0b5fdbdceb9314d3af2607f0850624ba61cc8266f8326d"
+}

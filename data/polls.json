@@ -31480,7 +31480,18 @@
         "onp": 6,
         "oth": 11,
         "tpp_lnp": 47,
-        "tpp_alp": 53
+        "tpp_alp": 53,
+        "published": "1997-10-20",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+        "sourceNote": "Defection gives ALP poll boost - Liberals ready for parliamentary assault on Kernot, Sydney Morning Herald, The (Australia), 1997-10-20; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1997-10-19",
@@ -31579,7 +31590,18 @@
         "onp": 7,
         "oth": 11,
         "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_alp": 54,
+        "published": "1997-11-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+        "sourceNote": "Howard's popularity sinks to lowest level - Election now would return Labor, Sydney Morning Herald, The (Australia), 1997-11-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1997-11-23",
@@ -32224,7 +32246,18 @@
         "onp": 12,
         "oth": 8,
         "tpp_lnp": 44,
-        "tpp_alp": 56
+        "tpp_alp": 56,
+        "published": "1998-06-23",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+        "sourceNote": "Howard's support dives, Age, The (Melbourne, Australia), 1998-06-23; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "1998-06-21",
@@ -32371,7 +32404,18 @@
         "onp": 10,
         "oth": 7,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "1998-08-17",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+        "sourceNote": "GST boost for Howard but Labor still in front, Sydney Morning Herald, The (Australia), 1998-08-17; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1998-08-16",
@@ -32591,7 +32635,19 @@
         "onp": 7,
         "oth": 8,
         "tpp_lnp": 48,
-        "tpp_alp": 52
+        "tpp_alp": 52,
+        "published": "1998-09-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
+        "sample": 1988,
+        "sourceNote": "GST fuels coalition's slippage, Age, The (Melbourne, Australia), 1998-09-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "1998-09-24",

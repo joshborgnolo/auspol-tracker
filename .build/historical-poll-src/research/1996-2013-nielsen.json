@@ -87,6 +87,40 @@
     },
     {
       "cycle": "1998",
+      "date": "1997-10-18",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC9FF3EC745348",
+        "title": "Defection gives ALP poll boost - Liberals ready for parliamentary assault on Kernot",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-20_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-20_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
+      "date": "1997-11-23",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC9F95C0C2B7A8",
+        "title": "Howard's popularity sinks to lowest level - Election now would return Labor",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-11-25_page-6.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-11-25_page-6.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
       "date": "1998-03-01",
       "firm": "ACNielsen",
       "source": {
@@ -116,6 +150,57 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC031E7AC66300",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
+      "date": "1998-06-21",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC029E80625BB0",
+        "title": "Howard's support dives",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-06-23_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-06-23_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
+      "date": "1998-08-15",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC9CD41C58F158",
+        "title": "GST boost for Howard but Labor still in front",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-08-17_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-08-17_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
+      "date": "1998-09-23",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BC02047052BA40",
+        "title": "GST fuels coalition's slippage",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-09-25_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-09-25_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

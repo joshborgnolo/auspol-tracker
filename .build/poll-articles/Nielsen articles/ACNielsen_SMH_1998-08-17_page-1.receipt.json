@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9CD41C58F158",
+  "title": "GST boost for Howard but Labor still in front",
+  "published": "August 17, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-08-17_page-1.pdf",
+  "captureSha256": "7dbbd1b64366d85614a3262bd5a7ee3324bf215172ef67f922b76ac9dae5add7",
+  "pdfSha256": "7dbbd1b64366d85614a3262bd5a7ee3324bf215172ef67f922b76ac9dae5add7",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-08-17_page-1.txt",
+  "bodyTextSha256": "8c66f4f9013630f2934f449987e2a89797487ba6e54568e20952bee376ab2dda"
+}

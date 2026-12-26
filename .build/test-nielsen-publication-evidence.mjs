@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { articleLink } from "./poll-articles.mjs";
+import { nielsenPrimaryProof } from "./imports/nielsen-vote-proof.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -9,6 +10,15 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 const digest = file => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+/* the vote check reads the papers' own phrasing, and no more */
+for (const [text, field, value, proves] of [
+  ["Labor's primary support now sits at 40 - up 6 points.", "alp", 40, true],
+  ["The Coalition's primary vote fell to 3-point lows.", "lnp", 3, false],
+  ["The Government is now holding only 34 per cent of the primary vote, the Labor Party has 42 per cent.", "lnp", 34, true],
+  ["The Government's primary vote dipped to 43, with Labor's sliding to 35.", "lnp", 43, true],
+  ["The Government's primary vote fell to 30.", "lnp", 30, false],
+  ["The Labor Government's primary vote fell to 30.", "lnp", 30, false],
+]) assert.equal(Boolean(nielsenPrimaryProof(text, field, value)), proves, text);
 const runAdmission = () => execFileSync(process.execPath, [".build/imports/admit-newsbank-2011-2014.mjs", "--apply"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const canonicalBefore = JSON.parse(execFileSync("git", ["show", "HEAD:data/polls.json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
 

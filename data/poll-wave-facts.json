@@ -112,8 +112,32 @@
     {
       "house": "ACNielsen",
       "end": "1997-10-18",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9FF3EC745348"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-18",
+      "field": "published",
+      "value": "1997-10-20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-18",
       "field": "start",
       "value": "1997-10-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-11-23",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F95C0C2B7A8"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-11-23",
+      "field": "published",
+      "value": "1997-11-25"
     },
     {
       "house": "ACNielsen",
@@ -184,6 +208,18 @@
     {
       "house": "ACNielsen",
       "end": "1998-06-21",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC029E80625BB0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-06-21",
+      "field": "published",
+      "value": "1998-06-23"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-06-21",
       "field": "start",
       "value": "1998-06-19"
     },
@@ -192,6 +228,18 @@
       "end": "1998-07-19",
       "field": "start",
       "value": "1998-07-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-08-15",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CD41C58F158"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-08-15",
+      "field": "published",
+      "value": "1998-08-17"
     },
     {
       "house": "ACNielsen",
@@ -216,6 +264,24 @@
       "end": "1998-09-16",
       "field": "start",
       "value": "1998-09-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-23",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-23",
+      "field": "published",
+      "value": "1998-09-25"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-23",
+      "field": "sample",
+      "value": 1988
     },
     {
       "house": "ACNielsen",

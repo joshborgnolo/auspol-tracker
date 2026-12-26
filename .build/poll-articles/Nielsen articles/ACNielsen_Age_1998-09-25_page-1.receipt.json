@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC02047052BA40",
+  "title": "GST fuels coalition's slippage",
+  "published": "September 25, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC02047052BA40",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-09-25_page-1.pdf",
+  "captureSha256": "989af1dadeb97a32df67fe77b75b760be230b54d60139086712be4b24135a075",
+  "pdfSha256": "989af1dadeb97a32df67fe77b75b760be230b54d60139086712be4b24135a075",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-09-25_page-1.txt",
+  "bodyTextSha256": "fd2e103c6066eb1cdc22db6795faeac360f07bbf446175f2b9c1ed1120a0e86b"
+}
