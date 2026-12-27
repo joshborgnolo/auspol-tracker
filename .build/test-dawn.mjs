@@ -1208,9 +1208,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("$('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):"), "the primary subtitles distinguish first preferences with an italic would-consider phrase; a past term adds its election result (owner, 20 Dec 2026)");
   const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecided(p){"), ph.indexOf("function resultCells(p")) + ";undecided", { num: String });
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
+  eq(undecidedFor({ h: "Resolve (pooled)", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve's quarterly subseries shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
   eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
+  eq(undecidedFor({ u: { v: 5, label: "included" } }), "5%, included", "a known included share takes a comma before its basis");
+  eq(undecidedFor({ u: { v: 6.5, label: "excluded" } }), "6.5%, excluded", "a known excluded share takes a comma before its basis");
+  ok(ph.includes("esc(undecided(p)).replace('%','%'+_ci)"), "the undecided interval goes after the share and before its comma");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
   const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
