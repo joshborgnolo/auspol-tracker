@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053B7921AE915F2",
+  "title": "Poll puts Labor in election box seat",
+  "published": "August 15, 2000",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7921AE915F2",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-08-15_page-4.pdf",
+  "captureSha256": "7b2b88d8e33636c573f15d375e894d570bd1c5bf978d9abb3a3301331fe431be",
+  "pdfSha256": "7b2b88d8e33636c573f15d375e894d570bd1c5bf978d9abb3a3301331fe431be",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-08-15_page-4.txt",
+  "bodyTextSha256": "f24dd3d06b81be7c0306589743633fe58938c7ad57a8d96fc406e318c25d7f1f"
+}

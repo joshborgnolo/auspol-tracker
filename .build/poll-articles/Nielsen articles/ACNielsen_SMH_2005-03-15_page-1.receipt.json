@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/108D6B3CE1DE0EEE",
+  "title": "Spooked voters put ALP back in front",
+  "published": "March 15, 2005",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108D6B3CE1DE0EEE",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-03-15_page-1.pdf",
+  "captureSha256": "d492c1c8e0935ede45f393d8edb4e16464284cea0514205e241a67249eb44553",
+  "pdfSha256": "d492c1c8e0935ede45f393d8edb4e16464284cea0514205e241a67249eb44553",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-03-15_page-1.txt",
+  "bodyTextSha256": "1242157f418268cd076f1878004bd2ab433a5d7453ace3a1785fdb1716388964"
+}

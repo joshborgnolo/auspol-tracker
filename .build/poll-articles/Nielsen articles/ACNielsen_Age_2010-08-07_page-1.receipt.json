@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13170A42CA919CB8",
+  "title": "Under pressure, on edge As she struggles in polls, PM to meet Rudd - 14 DAYS TO GO The election is anyone's to claim",
+  "published": "August 7, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13170A42CA919CB8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-07_page-1.pdf",
+  "captureSha256": "b06683ec94975fdd8e8b1eb028a53aa321f746791b93597f69651e0027c539b4",
+  "pdfSha256": "b06683ec94975fdd8e8b1eb028a53aa321f746791b93597f69651e0027c539b4",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-07_page-1.txt",
+  "bodyTextSha256": "ec0e34a7a664f22f9e45cf24f3b4d211165be837623da9962cf2157d7f72abcd"
+}

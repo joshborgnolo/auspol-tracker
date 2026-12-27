@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105465DE5853C448",
+  "title": "Howard losing at Games: AgePoll - AGE POLL",
+  "published": "September 26, 2000",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465DE5853C448",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-09-26_page-1.pdf",
+  "captureSha256": "d1789a4e1ff5d5662142a005a3f31be53c7a336b225d6094f7f48d8d1892f86d",
+  "pdfSha256": "d1789a4e1ff5d5662142a005a3f31be53c7a336b225d6094f7f48d8d1892f86d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-09-26_page-1.txt",
+  "bodyTextSha256": "8204150e02abb707a92f0f3236df93cb275b80bdfdbc74acaeb174759ea4ffb6"
+}

@@ -240,6 +240,23 @@
     },
     {
       "cycle": "1998",
+      "date": "1996-12-01",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BCA2E7893A2308",
+        "title": "PM poll-axes Beazley in leadership ratings",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-12-07_page-7.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-12-07_page-7.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA2E7893A2308",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA2E7893A2308",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
       "date": "1997-01-19",
       "firm": "ACNielsen",
       "source": {
@@ -563,6 +580,40 @@
     },
     {
       "cycle": "2001",
+      "date": "1999-02-27",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BBFF9BF655D9E0",
+        "title": "Howard on top and cruising: poll - FEDERAL POLITICS",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-03-03_page-6.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-03-03_page-6.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF9BF655D9E0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF9BF655D9E0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "1999-04-11",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BBFF570FC016D8",
+        "title": "Labor ahead as GST opposition grows",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-04-13_page-3.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-04-13_page-3.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF570FC016D8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF570FC016D8",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "1999-05-16",
       "firm": "ACNielsen",
       "source": {
@@ -648,6 +699,23 @@
     },
     {
       "cycle": "2001",
+      "date": "1999-12-05",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/105381EF0642ABD5",
+        "title": "Voters support Timor tax, but boomers flinch",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-12-07_page-9.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-12-07_page-9.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105381EF0642ABD5",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105381EF0642ABD5",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "2000-02-13",
       "firm": "ACNielsen",
       "source": {
@@ -677,6 +745,74 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-03-28_page-2.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466C198830805",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466C198830805",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-05-21",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1053B825D7FA1967",
+        "title": "Rural regions suffering - Despite Howard's push for the bush, Labor is ahead",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-05-23_page-6.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-05-23_page-6.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B825D7FA1967",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B825D7FA1967",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-07-16",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1053B7C2F4BBA651",
+        "title": "Beazley dives as Della and GST hit hard",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-07-18_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-07-18_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7C2F4BBA651",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7C2F4BBA651",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-08-13",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1053B7921AE915F2",
+        "title": "Poll puts Labor in election box seat",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-08-15_page-4.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-08-15_page-4.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7921AE915F2",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7921AE915F2",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2000-09-24",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/105465DE5853C448",
+        "title": "Howard losing at Games: AgePoll - AGE POLL",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-09-26_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-09-26_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465DE5853C448",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465DE5853C448",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
@@ -745,6 +881,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-04-10_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461807781F865",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461807781F865",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2001-05-06",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1053B0A3CDE5C808",
+        "title": "Democrats surge, and Labor pays for it",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-05-08_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-05-08_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B0A3CDE5C808",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B0A3CDE5C808",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
@@ -886,6 +1039,23 @@
     },
     {
       "cycle": "2004",
+      "date": "2003-01-14",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/10546E91AB31D106",
+        "title": "PM nabs a record with 38-point lead - AGEPOLL",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-01-18_page-4.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-01-18_page-4.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546E91AB31D106",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546E91AB31D106",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2004",
       "date": "2003-05-04",
       "firm": "ACNielsen",
       "source": {
@@ -1000,6 +1170,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2004",
+      "date": "2004-06-19",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/103621AC0069472F",
+        "title": "Bush attack on Labor turns off voters",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-06-22_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-06-22_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103621AC0069472F",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103621AC0069472F",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
@@ -1124,6 +1311,23 @@
     },
     {
       "cycle": "2007",
+      "date": "2005-03-13",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/108D6B3CE1DE0EEE",
+        "title": "Spooked voters put ALP back in front",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-03-15_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-03-15_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108D6B3CE1DE0EEE",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F108D6B3CE1DE0EEE",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
       "date": "2005-04-10",
       "firm": "ACNielsen",
       "source": {
@@ -1136,6 +1340,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2005-06-05",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/10A91E74FAC6276C",
+        "title": "Heat on Beazley after poll reversal",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-06-07_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-06-07_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A91E74FAC6276C",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A91E74FAC6276C",
         "pdfLabel": "Self-hosted article PDF"
       }
     },
@@ -1668,6 +1889,23 @@
     },
     {
       "cycle": "2010",
+      "date": "2008-11-15",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/12480D6E3ABDE338",
+        "title": "Optimistic Australians defy the global gloom",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2008-11-17_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2008-11-17_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12480D6E3ABDE338",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12480D6E3ABDE338",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
       "date": "2009-03-27",
       "firm": "ACNielsen",
       "source": {
@@ -1935,6 +2173,40 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-07-31_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1314BAD0360C5D60",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1314BAD0360C5D60",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2010-08-05",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/13170A42CA919CB8",
+        "title": "Under pressure, on edge As she struggles in polls, PM to meet Rudd - 14 DAYS TO GO The election is anyone's to claim",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-07_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-07_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13170A42CA919CB8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13170A42CA919CB8",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2010-08-12",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1319596CF92380A0",
+        "title": "Labor surge as Abbott's approval falls",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-14_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-14_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1319596CF92380A0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1319596CF92380A0",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

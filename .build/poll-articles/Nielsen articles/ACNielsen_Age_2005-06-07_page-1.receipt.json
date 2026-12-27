@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10A91E74FAC6276C",
+  "title": "Heat on Beazley after poll reversal",
+  "published": "June 7, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10A91E74FAC6276C",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-06-07_page-1.pdf",
+  "captureSha256": "1ab32ea88171034992033bb72e2c76fafe50c0d6e84a8143ddf1f8626d428833",
+  "pdfSha256": "1ab32ea88171034992033bb72e2c76fafe50c0d6e84a8143ddf1f8626d428833",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-06-07_page-1.txt",
+  "bodyTextSha256": "e87733f7ce650f46b3ed5925ef8f246749fcaa05ea461931ea37022ffc97a074"
+}

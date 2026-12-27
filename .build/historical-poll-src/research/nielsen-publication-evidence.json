@@ -74,6 +74,17 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-11-05_page-1.receipt.json"
     },
     {
+      "end": "1996-12-01",
+      "firm": "ACNielsen",
+      "docref": "news/11BCA2E7893A2308",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-12-07_page-7.receipt.json",
+      "quoted": {
+        "lnp": "The Coalition has dropped a point to 47 per cent, while support for Labor is up 3 points to 37 per cent.",
+        "alp": "The Coalition has dropped a point to 47 per cent, while support for Labor is up 3 points to 37 per cent."
+      },
+      "published": null
+    },
+    {
       "end": "1997-01-19",
       "firm": "ACNielsen",
       "docref": "news/11BCA268CF24E460",
@@ -198,6 +209,33 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-01_page-1.receipt.json"
     },
     {
+      "end": "1999-02-27",
+      "firm": "ACNielsen",
+      "docref": "news/11BBFF9BF655D9E0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-03-03_page-6.receipt.json",
+      "quoted": {
+        "lnp": "Since the last poll taken on the eve of the October election, the coalition has gained five points (from 39 to 44 per cent) while Labor has dipped two points (from 40 to 38 per cent).",
+        "alp": "Since the last poll taken on the eve of the October election, the coalition has gained five points (from 39 to 44 per cent) while Labor has dipped two points (from 40 to 38 per cent)."
+      },
+      "published": "1999-03-02",
+      "publishedEvidence": {
+        "docref": "news/11BBFF9DD7086C60",
+        "title": "Challenge to coalition on GST mandate",
+        "publisher": "The Age",
+        "quote": "An Age/ACNielsen poll found that 40 per cent of voters support the 10 per cent GST, up 2 per cent."
+      }
+    },
+    {
+      "end": "1999-04-11",
+      "firm": "ACNielsen",
+      "docref": "news/11BBFF570FC016D8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-04-13_page-3.receipt.json",
+      "quoted": {
+        "lnp": "Support for the coalition has dropped three percentage points to 41, while the ALP vote is up one to 39.",
+        "alp": "Support for the coalition has dropped three percentage points to 41, while the ALP vote is up one to 39."
+      }
+    },
+    {
       "end": "1999-05-16",
       "firm": "ACNielsen",
       "docref": "news/11BBFF06C9608728",
@@ -228,6 +266,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-10-12_page-1.receipt.json"
     },
     {
+      "end": "1999-12-05",
+      "firm": "ACNielsen",
+      "docref": "news/105381EF0642ABD5",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-12-07_page-9.receipt.json",
+      "quoted": {
+        "lnp": "Its primary vote is on 42 per cent, down one point, leading Labor, steady on 40 per cent.",
+        "alp": "Its primary vote is on 42 per cent, down one point, leading Labor, steady on 40 per cent."
+      }
+    },
+    {
       "end": "2000-02-13",
       "firm": "ACNielsen",
       "docref": "news/105466F40FB9A686",
@@ -238,6 +286,46 @@
       "firm": "ACNielsen",
       "docref": "news/105466C198830805",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-03-28_page-2.receipt.json"
+    },
+    {
+      "end": "2000-05-21",
+      "firm": "ACNielsen",
+      "docref": "news/1053B825D7FA1967",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-05-23_page-6.receipt.json",
+      "quoted": {
+        "lnp": "The Opposition was up one point since March to 43 per cent of the primary vote, while the Coalition had increased one point to 41 per cent.",
+        "alp": "The Opposition was up one point since March to 43 per cent of the primary vote, while the Coalition had increased one point to 41 per cent."
+      }
+    },
+    {
+      "end": "2000-07-16",
+      "firm": "ACNielsen",
+      "docref": "news/1053B7C2F4BBA651",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-07-18_page-2.receipt.json",
+      "quoted": {
+        "lnp": "The momentum has been enough to take the Coalition, which rose one point to 42 per cent on primary votes, a whisker ahead of Labor .",
+        "alp": "The Opposition fell two points to 41 per cent."
+      }
+    },
+    {
+      "end": "2000-08-13",
+      "firm": "ACNielsen",
+      "docref": "news/1053B7921AE915F2",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-08-15_page-4.receipt.json",
+      "quoted": {
+        "lnp": "Labor received only a minor bounce up one point to 42 per cent out of its national conference, held the week before last, but the Government's vote has slipped four points to 38 per cent, in the poll taken at the weekend.",
+        "alp": "Labor received only a minor bounce up one point to 42 per cent out of its national conference, held the week before last, but the Government's vote has slipped four points to 38 per cent, in the poll taken at the weekend."
+      }
+    },
+    {
+      "end": "2000-09-24",
+      "firm": "ACNielsen",
+      "docref": "news/105465DE5853C448",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-09-26_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The latest AC Nielsen AgePoll shows support for the Labor Party up 1 per cent to 43 per cent while the Coalition's support remained steady at 38 per cent.",
+        "alp": "The latest AC Nielsen AgePoll shows support for the Labor Party up 1 per cent to 43 per cent while the Coalition's support remained steady at 38 per cent."
+      }
     },
     {
       "end": "2000-11-05",
@@ -266,6 +354,16 @@
       "firm": "ACNielsen",
       "docref": "news/105461807781F865",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-04-10_page-1.receipt.json"
+    },
+    {
+      "end": "2001-05-06",
+      "firm": "ACNielsen",
+      "docref": "news/1053B0A3CDE5C808",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-05-08_page-1.receipt.json",
+      "quoted": {
+        "lnp": "But the ALP is down five points, to 41 per cent, and the Coalition is up three, to 34 per cent.",
+        "alp": "But the ALP is down five points, to 41 per cent, and the Coalition is up three, to 34 per cent."
+      }
     },
     {
       "end": "2001-05-27",
@@ -331,6 +429,16 @@
       }
     },
     {
+      "end": "2003-01-14",
+      "firm": "ACNielsen",
+      "docref": "news/10546E91AB31D106",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-01-18_page-4.receipt.json",
+      "quoted": {
+        "lnp": "Around the country, the government registered 45 per cent primary support compared to Labor's 34 per cent.",
+        "alp": "Around the country, the government registered 45 per cent primary support compared to Labor's 34 per cent."
+      }
+    },
+    {
       "end": "2003-05-04",
       "firm": "ACNielsen",
       "docref": "news/1053B4BE8B23B5D8",
@@ -371,6 +479,23 @@
       "firm": "ACNielsen",
       "docref": "news/102697A519D8CA6B",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.receipt.json"
+    },
+    {
+      "end": "2004-06-19",
+      "firm": "ACNielsen",
+      "docref": "news/103621AC0069472F",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-06-22_page-1.receipt.json",
+      "quoted": {
+        "lnp": "According to the poll, Labor would win a tight election with a 52-48 per cent two-party preferred vote, but the Coalition leads on primaries (43-42 per cent) for the first time this year.",
+        "alp": "According to the poll, Labor would win a tight election with a 52-48 per cent two-party preferred vote, but the Coalition leads on primaries (43-42 per cent) for the first time this year."
+      },
+      "published": "2004-06-21",
+      "publishedEvidence": {
+        "docref": "news/103622C9E419A95C",
+        "title": "Garrett gives ALP youth appeal and a greenish tinge",
+        "publisher": "Sydney Morning Herald",
+        "quote": "But the poll, taken nationally over the weekend, also shows Labor did not get quite the ``bounce'' it had hoped for"
+      }
     },
     {
       "end": "2004-07-18",
@@ -421,10 +546,30 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.receipt.json"
     },
     {
+      "end": "2005-03-13",
+      "firm": "ACNielsen",
+      "docref": "news/108D6B3CE1DE0EEE",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-03-15_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The Government's primary vote support has also fallen by six points in the past month, to 41 per cent.",
+        "alp": "The Herald Poll showed Labor's primary vote increased three points to 39 per cent but a majority of minor party preferences favoured the rise."
+      }
+    },
+    {
       "end": "2005-04-10",
       "firm": "ACNielsen",
       "docref": "news/1096A93D139A7CB3",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.receipt.json"
+    },
+    {
+      "end": "2005-06-05",
+      "firm": "ACNielsen",
+      "docref": "news/10A91E74FAC6276C",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-06-07_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The Government's primary vote lead over Labor is 44 per cent (up 1 point) to 38 per cent (down 1).",
+        "alp": "The Government's primary vote lead over Labor is 44 per cent (up 1 point) to 38 per cent (down 1)."
+      }
     },
     {
       "end": "2005-07-03",
@@ -613,6 +758,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-10-20_page-1.receipt.json"
     },
     {
+      "end": "2008-11-15",
+      "firm": "ACNielsen",
+      "docref": "news/12480D6E3ABDE338",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2008-11-17_page-1.receipt.json",
+      "quoted": {
+        "lnp": "On the primary vote, Labor leads by 45 per cent to 39 per cent, compared with 43 per cent to 42 at the election.",
+        "alp": "On the primary vote, Labor leads by 45 per cent to 39 per cent, compared with 43 per cent to 42 at the election."
+      }
+    },
+    {
       "end": "2009-03-27",
       "firm": "ACNielsen",
       "docref": "news/1273E4E6ADE00C90",
@@ -707,6 +862,26 @@
       "firm": "ACNielsen",
       "docref": "news/1314BAD0360C5D60",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-07-31_page-1.receipt.json"
+    },
+    {
+      "end": "2010-08-05",
+      "firm": "ACNielsen",
+      "docref": "news/13170A42CA919CB8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-07_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The Coalition is on 44 per cent (down a point) and the Greens have risen one point to 13 per cent.",
+        "alp": "Its primary vote remains steady at 36 per cent."
+      }
+    },
+    {
+      "end": "2010-08-12",
+      "firm": "ACNielsen",
+      "docref": "news/1319596CF92380A0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-14_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The Coalition has lost 3 points in a week from its primary vote — on 41 per cent, it is only slightly ahead of Labor.",
+        "alp": "Its primary vote was also up 4 points to 40 per cent — about the level it needs to be confident of hanging on."
+      }
     },
     {
       "end": "2010-08-19",

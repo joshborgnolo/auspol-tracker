@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053B0A3CDE5C808",
+  "title": "Democrats surge, and Labor pays for it",
+  "published": "May 8, 2001",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B0A3CDE5C808",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-05-08_page-1.pdf",
+  "captureSha256": "27e7d84672eb8e83910b6900c4100f3e2bbb1e790b126be7077c5161aac0eb57",
+  "pdfSha256": "27e7d84672eb8e83910b6900c4100f3e2bbb1e790b126be7077c5161aac0eb57",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-05-08_page-1.txt",
+  "bodyTextSha256": "7014b1a10e2976083d8558fb6fdace4cbf0e19003ab48394c12e66fdaab2f8aa"
+}

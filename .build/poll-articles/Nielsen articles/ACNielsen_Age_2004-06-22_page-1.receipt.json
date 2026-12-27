@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/103621AC0069472F",
+  "title": "Bush attack on Labor turns off voters",
+  "published": "June 22, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103621AC0069472F",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-06-22_page-1.pdf",
+  "captureSha256": "20d44de919dacf405f0814924a35e1c81fc7e64d9d39dbbcee921efd8956cda2",
+  "pdfSha256": "20d44de919dacf405f0814924a35e1c81fc7e64d9d39dbbcee921efd8956cda2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-06-22_page-1.txt",
+  "bodyTextSha256": "ff4355c97d1b378a21c526bfd7600baffae43e473249aa3a0bdc36ce770fb132"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053B7C2F4BBA651",
+  "title": "Beazley dives as Della and GST hit hard",
+  "published": "July 18, 2000",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B7C2F4BBA651",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-07-18_page-2.pdf",
+  "captureSha256": "8c4ff55c19974bd5f66647a97807dece3f5328dcedf1c8961488e2998923f626",
+  "pdfSha256": "8c4ff55c19974bd5f66647a97807dece3f5328dcedf1c8961488e2998923f626",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-07-18_page-2.txt",
+  "bodyTextSha256": "a6d6068411f17af0d8eda8c558870ce36cf424e95d83e3ec7304970cbd468f93"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1319596CF92380A0",
+  "title": "Labor surge as Abbott's approval falls",
+  "published": "August 14, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1319596CF92380A0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-14_page-1.pdf",
+  "captureSha256": "89fab9dd3ba788e66e74fd5a981bb09bcbf8a88392f765c9494f4faa2eb889df",
+  "pdfSha256": "89fab9dd3ba788e66e74fd5a981bb09bcbf8a88392f765c9494f4faa2eb889df",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-14_page-1.txt",
+  "bodyTextSha256": "3a95a3aaecece07662039747973bdf8a9f419c58c321780148c493323a4ee120"
+}

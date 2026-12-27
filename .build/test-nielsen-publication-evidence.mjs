@@ -54,7 +54,7 @@ const byDate = new Map([
   ["2000-02-13", ["2000-02-15", "2000-02-15"]],
 ]);
 const earlierReport = new Map(read(".build/historical-poll-src/research/nielsen-publication-evidence.json").candidates
-  .filter(c => c.published).map(c => [`${c.firm}|${c.end}`, c.published]));
+  .filter(c => c.published !== undefined).map(c => [`${c.firm}|${c.end}`, c.published]));
 const { loadNielsenNewspapers, newspaperVoteProof } = await import("./imports/nielsen-newspapers.mjs");
 const printSourceDocs = loadNielsenNewspapers(ROOT);
 assert.equal(printSourceDocs.length, 2);
@@ -64,7 +64,7 @@ for (const { date, firm, source, cycle } of receipts.candidates) {
   // one wave can have both a NewsBank report and a scanned page: each NewsBank record is read by its own receipt
   const [isoPublished, printedPublished] = (source.provider === "newspapers.com" && byDate.get(date)) || (printed => [new Date(`${printed} UTC`).toISOString().slice(0, 10), printed])(read(source.receipt).published);
   // where an earlier report dates the poll, the research file says so
-  assert.equal(sourceRow.published, earlierReport.get(`${firm}|${date}`) || isoPublished);
+  assert.equal(sourceRow.published, earlierReport.has(`${firm}|${date}`) ? earlierReport.get(`${firm}|${date}`) ?? undefined : isoPublished);
   if (source.provider === "newspapers.com") {
     assert.match(source.articleId, /^newspapers\/\d+$/);
     assert.equal(source.kind, "newspapers-image-scan");
@@ -148,7 +148,7 @@ for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   if (held.some(c => c.docref === docref)) continue;
   const historic = history.polls.find(row => row.house === firm && row.end === end);
   if (historic) assert.equal(historic.published, row.published, `${key}: history gives the article's date`);
-  assert.equal(row.published, earlierReport.get(`${firm}|${end}`) || new Date(`${read(receipt).published} UTC`).toISOString().slice(0, 10), key);
+  assert.equal(row.published, earlierReport.has(`${firm}|${end}`) ? earlierReport.get(`${firm}|${end}`) ?? undefined : new Date(`${read(receipt).published} UTC`).toISOString().slice(0, 10), key);
   assert.equal(row.sources.filter(source => source.url.includes(encodeURIComponent(docref))).length, 1, `${key}: one record link`);
   /* owner's call, 27 Dec 2026: our copy is published and linked beside the record */
   const ours = articleLink(receipt.replace(/\.receipt\.json$/, ".pdf"));

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BBFF570FC016D8",
+  "title": "Labor ahead as GST opposition grows",
+  "published": "April 13, 1999",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF570FC016D8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-04-13_page-3.pdf",
+  "captureSha256": "e84dd81eaaab1a74caa3876dada12394dd2fdf18e21f4fb224b22d14c75c4c0c",
+  "pdfSha256": "e84dd81eaaab1a74caa3876dada12394dd2fdf18e21f4fb224b22d14c75c4c0c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-04-13_page-3.txt",
+  "bodyTextSha256": "555dc08cfc6834c46092a14cb8f461378921696feaa366023372902b778ab765"
+}

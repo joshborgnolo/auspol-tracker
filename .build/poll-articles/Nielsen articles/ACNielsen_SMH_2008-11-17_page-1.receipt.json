@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12480D6E3ABDE338",
+  "title": "Optimistic Australians defy the global gloom",
+  "published": "November 17, 2008",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12480D6E3ABDE338",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2008-11-17_page-1.pdf",
+  "captureSha256": "ea0f8d4a39df3488b26a5b7a3b4e842359fef6f961bfec2a5b485c3508ac9b96",
+  "pdfSha256": "ea0f8d4a39df3488b26a5b7a3b4e842359fef6f961bfec2a5b485c3508ac9b96",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2008-11-17_page-1.txt",
+  "bodyTextSha256": "4b11b625481a159c1bc7d90c076ce02b94426950834ef1bb972093a0470411dd"
+}

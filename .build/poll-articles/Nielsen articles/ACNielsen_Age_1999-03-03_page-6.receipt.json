@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BBFF9BF655D9E0",
+  "title": "Howard on top and cruising: poll - FEDERAL POLITICS",
+  "published": "March 3, 1999",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF9BF655D9E0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-03-03_page-6.pdf",
+  "captureSha256": "96af50dd66a611bef8f4ca0e09b551bac5381236d960a0a118cd22a78b836258",
+  "pdfSha256": "96af50dd66a611bef8f4ca0e09b551bac5381236d960a0a118cd22a78b836258",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-03-03_page-6.txt",
+  "bodyTextSha256": "87f11317365582dffe9178491b86c44abfe28863db5d365ff7078d22c7ca84c8"
+}

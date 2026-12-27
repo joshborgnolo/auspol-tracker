@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10546E91AB31D106",
+  "title": "PM nabs a record with 38-point lead - AGEPOLL",
+  "published": "January 18, 2003",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546E91AB31D106",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-01-18_page-4.pdf",
+  "captureSha256": "62a6341af5a394f36c08d0b7840f0d7e002abcabc3b6a8b9433fe15baa841812",
+  "pdfSha256": "62a6341af5a394f36c08d0b7840f0d7e002abcabc3b6a8b9433fe15baa841812",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-01-18_page-4.txt",
+  "bodyTextSha256": "ee8710d0bb1cdb0146c86a685f8569dc71cb7d05bb265197e659f466dc90c083"
+}

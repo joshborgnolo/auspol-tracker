@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA2E7893A2308",
+  "title": "PM poll-axes Beazley in leadership ratings",
+  "published": "December 7, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA2E7893A2308",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-12-07_page-7.pdf",
+  "captureSha256": "0969e68758e5f53f38e427245c003149ae02fe4b4a4a47351fd3f3657fc48b59",
+  "pdfSha256": "0969e68758e5f53f38e427245c003149ae02fe4b4a4a47351fd3f3657fc48b59",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-12-07_page-7.txt",
+  "bodyTextSha256": "c3a43741c427185522187e23e1f66d443b2e61eb6f3499ab8e67dc68edf39d9f"
+}

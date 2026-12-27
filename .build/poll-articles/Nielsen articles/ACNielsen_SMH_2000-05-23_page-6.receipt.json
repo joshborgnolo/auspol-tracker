@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053B825D7FA1967",
+  "title": "Rural regions suffering - Despite Howard's push for the bush, Labor is ahead",
+  "published": "May 23, 2000",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B825D7FA1967",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-05-23_page-6.pdf",
+  "captureSha256": "f2b4ef073c41f0ea480bfbc866a5fc322914de1c1a6d7197ce61b25dceaac6ab",
+  "pdfSha256": "f2b4ef073c41f0ea480bfbc866a5fc322914de1c1a6d7197ce61b25dceaac6ab",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2000-05-23_page-6.txt",
+  "bodyTextSha256": "6d6bd6f1186dbe9f414f1a5a709991a3f5ab9af3cd23b8567dfbb96bc4f4d6a3"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105381EF0642ABD5",
+  "title": "Voters support Timor tax, but boomers flinch",
+  "published": "December 7, 1999",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105381EF0642ABD5",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-12-07_page-9.pdf",
+  "captureSha256": "d5dfdfc18a2f8eb039c4da5a72c9b7e060d704688c16ac97b4592fc8f7a30a11",
+  "pdfSha256": "d5dfdfc18a2f8eb039c4da5a72c9b7e060d704688c16ac97b4592fc8f7a30a11",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-12-07_page-9.txt",
+  "bodyTextSha256": "78da7da1b03eb9e590ee785cd7707d023d1b778bd356459bc531d3772010c459"
+}

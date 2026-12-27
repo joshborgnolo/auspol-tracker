@@ -231,8 +231,8 @@ if (fs.existsSync(registeredFile)) {
     nielsenAdditional.push([candidate.firm, candidate.end, sourceKey]);
     if (candidate.quoted) sources.get(candidate.docref).quoted = candidate.quoted;
     if (candidate.firstReport) firstReports.add(candidate.docref);
-    // an earlier report of the same poll, too thin to file, dates its first appearance
-    if (candidate.published) sources.get(candidate.docref).firstPublished = candidate.published;
+    // an earlier report of the same poll, too thin to file, dates its first appearance; null: a follow-up, which dates nothing
+    if (candidate.published !== undefined) sources.get(candidate.docref).firstPublished = candidate.published;
   }
 }
 for (const document of loadNielsenNewspapers(ROOT)) {
@@ -259,6 +259,7 @@ for (const [firm, end, sourceKey] of [
   const supplied = admitNielsen(checkedRow, sources.get(document.id), `${firm}|${end}`);
   const earlier = sources.get(document.id).firstPublished;
   if (earlier) checkedRow.published = supplied.published = earlier;
+  if (earlier === null) delete checkedRow.published;
   const existingPublication = facts.waves.find(row => row.house === firm && row.end === end && row.field === "published");
   if (existingPublication && existingPublication.value !== supplied.published) {
     changes.push(`${firm} ${end}: preserved existing publication ${existingPublication.value}; did not accept ${supplied.published} from ${document.id}`);
@@ -270,7 +271,7 @@ for (const [firm, end, sourceKey] of [
     continue;
   }
   Object.assign(matches[0], checkedRow);
-  fact(firm, end, "published", supplied.published);
+  if (earlier !== null) fact(firm, end, "published", supplied.published);
   // the link first recorded stands, so publishing our copy does not change it
   if (!facts.waves.some(row => row.house === firm && row.end === end && row.field === "method_url")) fact(firm, end, "method_url", sources.get(document.id).documentUrl);
   if (matches[0].dateStart) fact(firm, end, "start", matches[0].dateStart);
