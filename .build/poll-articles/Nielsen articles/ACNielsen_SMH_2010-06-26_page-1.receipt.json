@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/130938FB8C981730",
+  "title": "Gillard saves Labor - ●First poll reveals 10-point lead ●Early election temptation",
+  "published": "June 26, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F130938FB8C981730",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-26_page-1.pdf",
+  "captureSha256": "5a3ce3906bac0426b47d828c0328fd13a81ee4b9eb23d02d6c5923037d968f2f",
+  "pdfSha256": "5a3ce3906bac0426b47d828c0328fd13a81ee4b9eb23d02d6c5923037d968f2f",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-26_page-1.txt",
+  "bodyTextSha256": "77a17a8cae15f260e350199c870974b4adee82f512beb5070f9e52e50e08b3dd"
+}

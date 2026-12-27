@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/13126B5CF64C5C30",
+  "title": "Women rally to Gillard as ALP leads - ELECTION 2010 - COMPREHENSIVE COVERAGE, NEWS & INSIGHT",
+  "published": "July 24, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13126B5CF64C5C30",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-24_page-1.pdf",
+  "captureSha256": "f68f11539939b85008a28cf641422055de88afdbc0ddb92589f47c06deb6cf56",
+  "pdfSha256": "f68f11539939b85008a28cf641422055de88afdbc0ddb92589f47c06deb6cf56",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-24_page-1.txt",
+  "bodyTextSha256": "39c3e8b5534e1aa60c983d5b9a6617550733782044e0d9545796543dd740b2f8"
+}

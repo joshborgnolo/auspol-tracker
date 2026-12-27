@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12BDBC5AF4898238",
+  "title": "Nation split on asylum seekers",
+  "published": "November 9, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12BDBC5AF4898238",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-09_page-1.pdf",
+  "captureSha256": "79405cf7917a56eb06a8ff4273a75a170c0eb1409835db191770f215e7d160e8",
+  "pdfSha256": "79405cf7917a56eb06a8ff4273a75a170c0eb1409835db191770f215e7d160e8",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-09_page-1.txt",
+  "bodyTextSha256": "7bb0d12eef3708ded6e405accd14d73182c9044afe8d21a985ed54270c52ac5d"
+}

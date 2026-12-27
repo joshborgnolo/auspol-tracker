@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12E4F897D9C14300",
+  "title": "Labor in box seat, but Abbott will be smiling - TODAY",
+  "published": "March 8, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12E4F897D9C14300",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-03-08_page-2.pdf",
+  "captureSha256": "22d562c4b25f14d0ceb4919809a6848009fe481acdbbe38ae9d9b61ff7bcdbae",
+  "pdfSha256": "22d562c4b25f14d0ceb4919809a6848009fe481acdbbe38ae9d9b61ff7bcdbae",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-03-08_page-2.txt",
+  "bodyTextSha256": "4003bb1221d4dcfe20ad46ea9c2cc34a17ae0eb8a4d3650255112fd4e9908bfe"
+}

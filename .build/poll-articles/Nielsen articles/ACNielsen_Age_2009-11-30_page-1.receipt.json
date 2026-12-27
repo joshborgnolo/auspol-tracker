@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12C4A650CF767730",
+  "title": "Support grows for likely chief",
+  "published": "November 30, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12C4A650CF767730",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-30_page-1.pdf",
+  "captureSha256": "772957108217965443e11202d8427459829635a9695a9f2c76aaf88c17bd44e2",
+  "pdfSha256": "772957108217965443e11202d8427459829635a9695a9f2c76aaf88c17bd44e2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-30_page-1.txt",
+  "bodyTextSha256": "8165e3648776c6447263430478df76b16d14f7f18f4593a098c8ece650f2dcfd"
+}

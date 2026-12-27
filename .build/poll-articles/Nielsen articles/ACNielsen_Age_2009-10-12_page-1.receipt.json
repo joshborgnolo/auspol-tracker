@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12B4AD46756D7998",
+  "title": "Turnbull's Joe blow: Hockey is front-runner",
+  "published": "October 12, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12B4AD46756D7998",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-10-12_page-1.pdf",
+  "captureSha256": "5a0adacca12ce8de04028c3f17a7c23b71d4e06e561d8720050fe227add0b9a2",
+  "pdfSha256": "5a0adacca12ce8de04028c3f17a7c23b71d4e06e561d8720050fe227add0b9a2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-10-12_page-1.txt",
+  "bodyTextSha256": "7c82fa19e1d0c18234a36b3c930aaeed0d74e7e99d80f2b7041617c39ce06128"
+}

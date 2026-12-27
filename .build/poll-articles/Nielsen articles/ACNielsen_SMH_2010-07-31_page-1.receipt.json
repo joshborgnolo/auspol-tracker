@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1314BAD0360C5D60",
+  "title": "Abbott seizes the lead - Decision 2010",
+  "published": "July 31, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1314BAD0360C5D60",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-07-31_page-1.pdf",
+  "captureSha256": "ac398cee6380f8f2a08da19c509346b64a0bf80cd49213a7608060ce7bcdef6d",
+  "pdfSha256": "ac398cee6380f8f2a08da19c509346b64a0bf80cd49213a7608060ce7bcdef6d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-07-31_page-1.txt",
+  "bodyTextSha256": "670e9b0074fb36d00329cd4068ada9b74d0d03e50f1348fc006755b09b5e1633"
+}

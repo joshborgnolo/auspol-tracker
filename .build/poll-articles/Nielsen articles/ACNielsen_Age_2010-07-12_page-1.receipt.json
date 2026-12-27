@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/130E749E0BA80DF8",
+  "title": "Labor hangs on despite poll slip - Gillard well placed as preferred PM",
+  "published": "July 12, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F130E749E0BA80DF8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-12_page-1.pdf",
+  "captureSha256": "4d40633e6d5b9259dafb0192bdc14afda20610588916842a65a33a995b45b66d",
+  "pdfSha256": "4d40633e6d5b9259dafb0192bdc14afda20610588916842a65a33a995b45b66d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-12_page-1.txt",
+  "bodyTextSha256": "91435579c33d2041972196b2d59886c642a7f0fb2832c0220344ef9a1033a5f5"
+}

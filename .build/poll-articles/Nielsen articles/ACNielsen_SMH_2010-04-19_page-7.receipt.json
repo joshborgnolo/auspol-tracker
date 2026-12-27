@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12F2CAE6A4239640",
+  "title": "Tough line on immigration hurts Labor - HERALD/NIELSEN POLL",
+  "published": "April 19, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F2CAE6A4239640",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-04-19_page-7.pdf",
+  "captureSha256": "bd3f35aeb09ecc6de43a74c82dedc0a438a083550dc8817a3f90d54ba349f0ec",
+  "pdfSha256": "bd3f35aeb09ecc6de43a74c82dedc0a438a083550dc8817a3f90d54ba349f0ec",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-04-19_page-7.txt",
+  "bodyTextSha256": "f7da8835f39b2133875a7c5f1577fd4ab418d80851fc671bdf34db7a393bc4b1"
+}

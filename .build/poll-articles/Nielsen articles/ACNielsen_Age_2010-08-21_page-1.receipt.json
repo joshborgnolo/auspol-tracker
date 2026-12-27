@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/131BA7D80810AAB0",
+  "title": "It's down to the undecideds - Gillard's fate rests on regional swings",
+  "published": "August 21, 2010",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131BA7D80810AAB0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-21_page-1.pdf",
+  "captureSha256": "03e936ec0aaf5c988ee3bf28f210dd316375ea626a3e37209ee5a636c9142cbb",
+  "pdfSha256": "03e936ec0aaf5c988ee3bf28f210dd316375ea626a3e37209ee5a636c9142cbb",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-21_page-1.txt",
+  "bodyTextSha256": "6457d538766b000b4bcf11fb12936f3a0975ac9f11cdcf9007e4e9c937bb3797"
+}

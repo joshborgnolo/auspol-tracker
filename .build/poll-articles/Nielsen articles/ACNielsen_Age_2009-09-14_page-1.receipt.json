@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12AB647DC9B46000",
+  "title": "Poll backs stimulus strategy",
+  "published": "September 14, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12AB647DC9B46000",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-09-14_page-1.pdf",
+  "captureSha256": "bfac48a55edf56f94a801ae3395a0f6ef702b6ebcdc957b247784eb90daa4b35",
+  "pdfSha256": "bfac48a55edf56f94a801ae3395a0f6ef702b6ebcdc957b247784eb90daa4b35",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-09-14_page-1.txt",
+  "bodyTextSha256": "6b76da2a1ba9a36480a69c720bbc328c489d493b2090a96b88ca33e62be74413"
+}

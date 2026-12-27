@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1302EEF106D3E4F0",
+  "title": "Labor faces wipeout - EXCLUSIVE HERALD POLL; Coalition bolts to the lead Abbott remains its liability",
+  "published": "June 7, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1302EEF106D3E4F0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-07_page-1.pdf",
+  "captureSha256": "22fecb662f1dd7fcaaea2cea5f6d349b22236b2125be4b8d161159d50167ff92",
+  "pdfSha256": "22fecb662f1dd7fcaaea2cea5f6d349b22236b2125be4b8d161159d50167ff92",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-07_page-1.txt",
+  "bodyTextSha256": "d16756907fdab79abe7238f68ae253f17a6b6a978e27947841822b8b9c19dc56"
+}

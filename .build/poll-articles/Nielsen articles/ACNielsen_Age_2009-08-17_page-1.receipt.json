@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12A2304D6A1210B8",
+  "title": "Most want a national carbon law - Turnbull's approval rating is his lowest ever",
+  "published": "August 17, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12A2304D6A1210B8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-08-17_page-1.pdf",
+  "captureSha256": "26ad8b52bc2e0e90379f4caad9499bc382198b1d2eac25016bd9c32d73f6161e",
+  "pdfSha256": "26ad8b52bc2e0e90379f4caad9499bc382198b1d2eac25016bd9c32d73f6161e",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-08-17_page-1.txt",
+  "bodyTextSha256": "7327cc0036f5a36061289b229d03fe0a7f79cebd70f79ba201db8889a11f3a2c"
+}

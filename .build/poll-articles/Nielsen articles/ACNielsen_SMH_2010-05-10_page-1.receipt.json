@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12F9B360464D4FD0",
+  "title": "Rudd in free fall :voters lose faith - . Election-losing result . Mining tax rejected- EXCLUSIVE POLL",
+  "published": "May 10, 2010",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12F9B360464D4FD0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-05-10_page-1.pdf",
+  "captureSha256": "56fc0cd2e1f77ac50149f7439dc1ba270bf7ecffe38cad5a24b8b27b9cb627a4",
+  "pdfSha256": "56fc0cd2e1f77ac50149f7439dc1ba270bf7ecffe38cad5a24b8b27b9cb627a4",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-05-10_page-1.txt",
+  "bodyTextSha256": "77f0a5abb066e2a5ab6febfa0168042d42e0017c86ad20798bf0a90a86e751aa"
+}

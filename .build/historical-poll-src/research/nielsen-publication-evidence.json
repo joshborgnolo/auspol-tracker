@@ -410,6 +410,90 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-06-29_page-1.receipt.json"
     },
     {
+      "end": "2009-08-15",
+      "firm": "ACNielsen",
+      "docref": "news/12A2304D6A1210B8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-08-17_page-1.receipt.json"
+    },
+    {
+      "end": "2009-09-12",
+      "firm": "ACNielsen",
+      "docref": "news/12AB647DC9B46000",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-09-14_page-1.receipt.json"
+    },
+    {
+      "end": "2009-10-10",
+      "firm": "ACNielsen",
+      "docref": "news/12B4AD46756D7998",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-10-12_page-1.receipt.json"
+    },
+    {
+      "end": "2009-11-07",
+      "firm": "ACNielsen",
+      "docref": "news/12BDBC5AF4898238",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-09_page-1.receipt.json"
+    },
+    {
+      "end": "2009-11-28",
+      "firm": "ACNielsen",
+      "docref": "news/12C4A650CF767730",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-30_page-1.receipt.json"
+    },
+    {
+      "end": "2010-03-06",
+      "firm": "ACNielsen",
+      "docref": "news/12E4F897D9C14300",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-03-08_page-2.receipt.json"
+    },
+    {
+      "end": "2010-04-17",
+      "firm": "ACNielsen",
+      "docref": "news/12F2CAE6A4239640",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-04-19_page-7.receipt.json"
+    },
+    {
+      "end": "2010-05-08",
+      "firm": "ACNielsen",
+      "docref": "news/12F9B360464D4FD0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-05-10_page-1.receipt.json"
+    },
+    {
+      "end": "2010-06-05",
+      "firm": "ACNielsen",
+      "docref": "news/1302EEF106D3E4F0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-07_page-1.receipt.json"
+    },
+    {
+      "end": "2010-06-25",
+      "firm": "ACNielsen",
+      "docref": "news/130938FB8C981730",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-06-26_page-1.receipt.json"
+    },
+    {
+      "end": "2010-07-10",
+      "firm": "ACNielsen",
+      "docref": "news/130E749E0BA80DF8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-12_page-1.receipt.json"
+    },
+    {
+      "end": "2010-07-22",
+      "firm": "ACNielsen",
+      "docref": "news/13126B5CF64C5C30",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-07-24_page-1.receipt.json"
+    },
+    {
+      "end": "2010-07-29",
+      "firm": "ACNielsen",
+      "docref": "news/1314BAD0360C5D60",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2010-07-31_page-1.receipt.json"
+    },
+    {
+      "end": "2010-08-19",
+      "firm": "ACNielsen",
+      "docref": "news/131BA7D80810AAB0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2010-08-21_page-1.receipt.json"
+    },
+    {
       "end": "2010-10-23",
       "firm": "Nielsen",
       "docref": "news/133114782E35D968",
