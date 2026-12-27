@@ -324,7 +324,11 @@ menuThemeSwitch(document.getElementById("menu"));})();
      bar the favicon and the font */
   const ghPath = path.join(assets, "group-history.json");
   const ghUrl = fs.existsSync(ghPath) && fs.readFileSync(ghPath, "utf8").trim() !== "null" ? side("group-history.json", "ghist", (g) => {
-    for (const t of g.terms || []) for (const groups of Object.values(t.sets || {})) for (const s of Object.values(groups)) for (const dot of s.dots || []) dot[2] = pollsterLabel(dot[2], dot[0]);
+    /* a dot is one poll, dated by its own fieldwork; a part of a longer release is named by the release's */
+    for (const t of g.terms || []) for (const groups of Object.values(t.sets || {})) for (const s of Object.values(groups)) for (const dot of s.dots || []) {
+      const [start, end] = (dot[15] && dot[15].release) || [dot[1], dot[0]];
+      dot[2] = pollsterLabel(dot[2], end, start);
+    }
     return g;
   }) : "";
   /* the browser copy of the primary model, for the pollster menu */
@@ -425,6 +429,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{PANELCSS}}*/", () => [["@supports (height:100dvh){:root{--tbd", ".hero{position:relative"], ["/* only a panel's top edge snaps.", ".tbd{position:absolute"], [".sec{position:relative;", ".wrap{width:100%"]].map(([a, b]) => cut(votes, a, b)).join(""))
       .replace("/*{{PANELPULL}}*/", () => cut(votes, "/* the last panel's pull:", "/* ?debug=scroll:"))
       .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font)
+      .replace("/*{{POLLSTERLABEL}}*/", () => pollsterLabel.toString())
       .replace("{{NEXT}}", () => steady(ND).replace(/</g, "\\u003c"));
     const leftN = nh.replace("/*{{NPPROJECT}}*/", "").replace("/*{{NEXTCOPY}}*/", "").match(/\{\{[A-Za-z]+\}\}/);
     if (leftN) throw new Error("dawn: next template placeholder left unfilled: " + leftN[0]);

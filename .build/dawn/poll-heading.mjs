@@ -28,9 +28,16 @@ const out = stamp => {
    - AGB McNair keeps the name its polls were printed under. So do the polls of May 1996 to May 1997, stored as
      ACNielsen after Nielsen's own yearly tables (owner's call, 27 Dec 2026): the Herald and The Age printed them as
      AGB McNair to 28 May 1997, and as AC Nielsen-McNair from August.
+   - Newspoll's tables of each group's vote, stored as "Newspoll (pooled)", are Newspoll (quarterly) (owner's call, 28 Dec
+     2026), but for a release that covers no quarter, which its dates show: the one to three weeks of a campaign, or the
+     four months of April to July 2007 and July to December 2022. Pass the fieldwork's start with its end.
    Self-contained, because the downloads page carries a copy of this function's text. */
-export function pollsterLabel(house, date) {
+export function pollsterLabel(house, date, start) {
   const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
+  if (house === "Newspoll (pooled)") {
+    const days = day && start ? (Date.parse(day) - Date.parse(String(start).slice(0, 10))) / 86400000 : 90;
+    return days >= 30 && days <= 100 ? "Newspoll (quarterly)" : house;
+  }
   if (gallup || /^(Roy )?Morgan( Gallup)?$/.test(house)) {
     if (day && day < "1973-07-01" && day !== "1973-06-15") return "Gallup (Roy Morgan)";
     return !gallup ? "Roy Morgan" : day ? "Gallup (McNair Anderson)" : house;
@@ -44,9 +51,9 @@ export function pollsterLabel(house, date) {
 /* why McNair Anderson's poll, and not Roy Morgan's, is called Gallup after June 1973 */
 export const GALLUP_NOTE = "From July 1973 two polls used the Gallup name: McNair Anderson’s, for the newspapers that owned the original, and Roy Morgan’s, in The Bulletin. By convention, only McNair Anderson’s is called Gallup here.";
 
-export function houseName(house, date) {
+export function houseName(house, date, start) {
   // Newspoll-YouGov is the brand Newspoll in its YouGov years: one brand, the firm named on the row (20 Dec 2026)
-  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : pollsterLabel(house, date);
+  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : pollsterLabel(house, date, start);
 }
 
 export function sampleBase(code) {

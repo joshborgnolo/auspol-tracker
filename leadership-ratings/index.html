@@ -729,11 +729,20 @@ function pollPublishedMs(iso) {
   return ms;
 }
 
+/* A release in a sentence: "Essential’s", or, where its name carries a kind in brackets, the pollster's and the kind in
+   words, "Newspoll’s quarterly breakdown". DemosAU's MRP has come out every quarter since December 2025; the others'
+   keep no such interval, so theirs is an MRP alone (owner's call, 28 Dec 2026). */
+function releaseInWords(h) {
+  const [, house, kind] = /^(.*?)(?: \(([^()]+)\))?$/.exec(h);
+  const words = { quarterly: "quarterly breakdown", pooled: "pooled breakdown", MRP: house === "DemosAU" ? "quarterly MRP" : "MRP", SMS: "SMS poll", Tas: "Tasmanian poll" };
+  return `${house}’s${kind ? " " + (words[kind] || kind + " poll") : ""}`;
+}
+
+/* the latest poll, by the name a reader sees (pollsterLabel): D.latestPoll is { h, pub } */
 function latestPollLine(D, nowMs = Date.now()) {
   const p = D.latestPoll;
   if (!p || !p.h) return "";
-  const h = /^(.*?)( \([^()]+\))?$/.exec(p.h);
-  let s = `Latest poll is ${h[1]}’s${h[2] || ""}`;
+  const s = `Latest poll is ${releaseInWords(p.h)}`;
   const published = pollPublishedMs(p.pub);
   if (published == null) return s + ".";
   const age = Math.max(0, nowMs - published);

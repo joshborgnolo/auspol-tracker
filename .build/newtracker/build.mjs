@@ -169,7 +169,7 @@ const shellNow = (() => {
   const newest = L.newest || null;
   return { latest: { published: L.published, publishedISO: L.publishedISO, nextElectionDue: L.nextElectionDue, nextElectionFixed: !!L.nextElectionFixed,
                      pollsTracked: L.pollsTracked, housesTracked: L.housesTracked,
-                     fact: newest ? newest.pollster + ", " + (newest.fieldPending ? "TBC" : newest.field) : null,
+                     fact: newest ? newest.label + ", " + (newest.fieldPending ? "TBC" : newest.field) : null,
                      factUrl: newest ? newest.url : null,
                      // a TBC links where the fieldwork dates will appear, as on the main page
                      ...(newest && newest.fieldPending ? { factHouse: newest.pollster, factTbcUrl: newest.fieldUrl || null } : {}) },

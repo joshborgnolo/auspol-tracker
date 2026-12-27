@@ -17,7 +17,7 @@ assert.ok(start >= 0 && end > start, "the poll row renderer is findable");
 const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "rowMarkup = function rowMarkup");
 {
   const ctx = vm.createContext({
-    F: "primary", esc: String, houseName: (h) => h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
+    F: "primary", esc: String, nameOf: (p) => p.h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
     facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
     dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. undisclosed", effWord: () => "TBC", hidePreApcEffective,
   });

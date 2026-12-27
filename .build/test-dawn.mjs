@@ -308,8 +308,10 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(age(9 * 86400000), "Latest poll is Essential’s, published nine days ago.");
   eq(age(10 * 86400000), "Latest poll is Essential’s, published 10 days ago.");
   for (const pub of [undefined, null, "", "2026-11-25"]) eq(latestPollLine({ latestPoll: { h: "Essential", pub } }, at), "Latest poll is Essential’s.", "no age when the clock time is unknown");
-  eq(latestPollLine({ latestPoll: { h: "DemosAU (MRP)" } }, at), "Latest poll is DemosAU’s (MRP).");
-  eq(latestPollLine({ latestPoll: { h: "Newspoll (pooled)" } }, at), "Latest poll is Newspoll’s (pooled).");
+  /* a kind in brackets reads as words in the sentence (owner's call, 28 Dec 2026) */
+  for (const [h, line] of [["Newspoll (quarterly)", "Newspoll’s quarterly breakdown"], ["DemosAU (MRP)", "DemosAU’s quarterly MRP"], ["RedBridge/Accent (MRP)", "RedBridge/Accent’s MRP"],
+    ["YouGov (MRP)", "YouGov’s MRP"], ["Newspoll (pooled)", "Newspoll’s pooled breakdown"], ["Roy Morgan (SMS)", "Roy Morgan’s SMS poll"], ["EMRS (Tas)", "EMRS’s Tasmanian poll"], ["Wolf & Smith", "Wolf & Smith’s"]])
+    eq(latestPollLine({ latestPoll: { h, pub: P.latestPoll.pub } }, at + 86400000), `Latest poll is ${line}, published yesterday.`);
   eq(latestPollLine({}, at), "", "no latest-poll clause when no poll is on record");
 }
 

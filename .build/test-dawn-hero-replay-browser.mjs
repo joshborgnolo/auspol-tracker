@@ -9,6 +9,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { latestPollLine } from "./dawn/poll-meta.mjs";
 
 const ROOT = path.resolve(process.env.HERO_ROOT || fileURLToPath(new URL("..", import.meta.url)));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -71,13 +72,16 @@ async function open({ width = 390, height = 844, clock = false, media = [] } = {
       window.cancelAnimationFrame = (i) => { q = q.filter((e) => e[0] !== i); };
       window.stepFrame = (ms) => { now += ms; const run = q; q = []; run.forEach(([, f]) => f(now)); return run.length; };
     }
+    /* the page's own data, for the parts that try other latest polls: it reads them afresh each time it paints the line */
+    const parse = JSON.parse;
+    JSON.parse = (...a) => { const v = parse(...a); if (v && v.latestByGroup && v.prim) window.heroData = v; return v; };
     const $ = (s) => document.querySelector(s);
     window.pick = (v) => { const s = $("#hero-grp-sel"); s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); };
     window.tap = () => $("#replay").click();
     window.look = () => {
       const vw = document.documentElement.clientWidth;
       return {
-        state: $("#replay").dataset.st, words: $("#rp-t").textContent, date: $("#now-date").textContent, busy: $("#pv").classList.contains("wait"),
+        state: $("#replay").dataset.st, words: $("#rp-t").textContent, date: $("#now-date").textContent, latest: $("#now-latest").textContent, busy: $("#pv").classList.contains("wait"),
         group: $("#hero-grp-sel").value, name: $(".hero-voters .fd-text").textContent, lines: $("#bgl").classList.contains("on"),
         figures: Object.fromEntries([...document.querySelectorAll("#pv .pr")].map((r) => [r.dataset.k, r.querySelector(".pval .rl-t").textContent.trim()])),
         path: [...document.querySelectorAll("#bgl path:not(.bd)")].map((p) => p.getAttribute("d") || "").join("|"),
@@ -191,27 +195,58 @@ async function changeSince() {
     ok(s.spoken.every((t) => t.endsWith(since ? ` since ${since}` : " since 2025")) && s.names[1].endsWith(`change since ${since || "the 2025 election"}`) && (!since || s.names[0].includes(`change since ${since}`)), `${at}: and what a screen reader hears: ${JSON.stringify([s.spoken[0], s.names])}`);
     ok(s.fits && s.height === plain.height, `${at}: on one line, moving nothing at 390px`);
   }
-  /* the note shares a sentence with the latest poll, whose words change with the day: whatever they are, picking such a
-     population must not take the sentence down a line and lift the figures (it did, on the day this was written) */
-  for (const width of [375, 390, 430]) {
+  /* the note shares a sentence with the latest poll, whose words change with the day and with the population: whatever they
+     are, no pick may take the sentence to another line and move the figures (one did, on the day this was written) */
+  for (const width of [320, 375, 390, 430, 768, 1280]) {
     await page.setViewport({ width, height: 844 }); await sleep(100);
     const moved = await page.evaluate(async (label) => {
-      const line = document.querySelector(".now-d"), latest = document.querySelector("#now-latest"), out = [];
-      const after = async (v) => { window.pick(v); await new Promise((r) => setTimeout(r, 40)); return line.offsetHeight; };
+      const line = document.querySelector(".now-d"), pv = document.querySelector("#pv"), out = [], D = window.heroData, ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+      const top = () => Math.round(pv.getBoundingClientRect().top + scrollY);
+      const after = async (v) => { window.pick(v); await new Promise((r) => setTimeout(r, 15)); const at = top(), held = line.style.minHeight; line.style.minHeight = ""; const own = line.offsetHeight; line.style.minHeight = held; return [at, own]; };
+      const other = D.latestByGroup.map((q) => q.groups[0]);
       let natural = 0;
-      for (let len = 20; len <= 90; len += 5) {
-        latest.textContent = "Latest poll is by a pollster whose name and method run on and on, published ninety-nine days ago, or more.".slice(0, len);
-        const all = await after(""), own = await after(label);
-        line.style.minHeight = ""; if (line.offsetHeight !== all) natural++;
-        if (own !== all) out.push(`${len} letters: ${all} to ${own}px`);
+      for (const [all, group] of [["Resolve", "Newspoll (quarterly)"], ["RedBridge/Accent (MRP)", "YouGov"], ["Newspoll (quarterly)", "Resolve"], ["DemosAU (MRP)", "RedBridge/Accent (MRP)"]]) for (const min of [1, 59, 240, 1440, 17280]) {
+        D.latestPoll = { h: all, pub: ago(17280) };
+        D.latestByGroup.forEach((q, i) => Object.assign(q, { h: i ? all : group, pub: ago(i ? 17280 : min) }));
+        dispatchEvent(new Event("resize"));            // measured again, as it is each minute
+        const seen = []; for (const g of ["", ...other, label, ""]) seen.push(await after(g));
+        if (new Set(seen.map((s) => s[0])).size > 1) out.push(`${all}, then ${group} ${min} minutes old: figures at ${seen.map((s) => s[0]).join(", ")}`);
+        if (new Set(seen.map((s) => s[1])).size > 1) natural++;
       }
-      await after(label); await new Promise((r) => setTimeout(r, 900));
-      const held = line.offsetHeight; await after(""); if (line.offsetHeight !== held) out.push(`at rest: ${held} to ${line.offsetHeight}px`);
       return { out, natural };
     }, late[0]);
-    ok(!moved.out.length, `${late[0]} at ${width}px: picking it moves nothing, however long the latest poll's line is: ${moved.out.join("; ")}`);
-    ok(moved.natural > 0, `${width}px: and some of those lines would have moved it`);
+    ok(!moved.out.length, `${width}px: picking a population moves nothing, whatever the latest polls are called: ${moved.out.join("; ")}`);
+    /* at 430px these all happen to take three lines, so there they show nothing either way */
+    if (width < 400) ok(moved.natural > 0, `${width}px: and some of those sentences would have moved the figures`);
   }
+  await page.close();
+}
+
+/* the sentence names the latest poll that counts in the figures shown: all voters', or the picked population's own
+   (Josh, 28 Dec 2026), and changes when the figures do */
+async function latestPoll() {
+  const said = (q) => latestPollLine({ latestPoll: q }).replace(/, published.*/, "");
+  const page = await open();
+  const choose = async (v) => {
+    await page.click(".hero-voters .fd-trigger"); await sleep(100);
+    await page.evaluate((v) => [...document.querySelectorAll("#hero-grp-sel-pop [data-value]")].find((b) => b.dataset.value === v).click(), v);
+    await page.waitForFunction(() => !look().busy); await sleep(100);
+  };
+  let s = await look(page);
+  ok(s.latest.startsWith(said(DATA.latestPoll)), `all voters: ${s.latest}`);
+  const rows = s.rows;
+  for (const q of DATA.latestByGroup) for (const g of [q.groups[0], q.groups.at(-1)]) {
+    await choose(g); s = await look(page);
+    ok(s.latest.startsWith(said(q)), `${g}: the latest poll that counts for it is ${q.h}: ${s.latest}`);
+    eq(s.rows, rows, `${g}: and the figures stay where they are`);
+  }
+  await choose(""); eq((await look(page)).latest.startsWith(said(DATA.latestPoll)), true, "back to all voters, their own again");
+  /* the same in a replay, playing or paused: changing population there moves nothing either */
+  const [a, b] = [DATA.latestByGroup[0].groups[0], DATA.latestByGroup.at(-1).groups.at(-1)];
+  await tap(page); await sleep(1200);
+  for (const g of [a, "", b, a]) { await choose(g); s = await look(page); ok(s.state === "play" && s.rows === rows, `in a replay, ${g || "all voters"}: figures at ${s.rows}, from ${rows}`); }
+  await tap(page); await sleep(300);
+  for (const g of ["", b]) { await choose(g); s = await look(page); ok(s.state === "pause" && s.rows === rows, `paused, ${g || "all voters"}: figures at ${s.rows}, from ${rows}`); }
   await page.close();
 }
 
@@ -220,6 +255,8 @@ async function slowOrFailedFetch() {
   let page = await open();
   await pick(page, "Women"); await sleep(100); let s = await look(page);
   ok(s.busy && shows(s, "", LAST), "until a population's figures land, all voters' are dimmed");
+  const national = latestPollLine(DATA).replace(/, published.*/, "");
+  ok(s.latest.startsWith(national), "and the sentence still names their latest poll");
   await tap(page); await sleep(1700); s = await look(page);
   ok(s.state === "play" && !s.busy && s.points > 1, `figures landing mid-run don't stop it: ${JSON.stringify([s.state, s.busy, s.points])}`);
   await page.close(); groupsWait = 0;
@@ -229,7 +266,7 @@ async function slowOrFailedFetch() {
   await page.close();
   groupsFail = true; page = await open();
   await pick(page, "Women"); await sleep(400); s = await look(page);
-  ok(s.group === "" && s.name === "all voters" && !s.busy && shows(s, "", LAST), `if they never land, the menu goes back to all voters: ${JSON.stringify([s.group, s.name, s.busy])}`);
+  ok(s.group === "" && s.name === "all voters" && !s.busy && s.latest.startsWith(national) && shows(s, "", LAST), `if they never land, the menu goes back to all voters: ${JSON.stringify([s.group, s.name, s.busy])}`);
   groupsFail = false; await pick(page, "Women"); await sleep(1100); s = await look(page);
   ok(s.group === "Women" && shows(s, "Women", LAST), "and the next pick asks again");
   await page.close();
@@ -322,7 +359,7 @@ async function interruptions() {
 }
 
 try {
-  await all(everyWeek, quickSwitches, changeSince, slowOrFailedFetch, throughTheMenu, interruptions);
+  await all(everyWeek, quickSwitches, changeSince, latestPoll, slowOrFailedFetch, throughTheMenu, interruptions);
   assert.deepEqual(errors, [], "no page errors");
   console.log(`PASS: the primaries hero's replay, ${n} checks`);
 } finally {
