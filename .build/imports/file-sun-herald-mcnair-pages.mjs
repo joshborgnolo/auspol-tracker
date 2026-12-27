@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* The McNair Anderson (Gallup) polls of 1980-85, from their own papers' pages in Google News Archive.
+/* The McNair Anderson (Gallup) polls of 1980-85, from their own papers' pages in Google News Archive
+   and, for 1975, ProQuest.
    Each page was read by eye. A page dates its poll only where it is, or names, the first report of it; a
    fieldwork start is set only where the report names the weekends.
    A scan folder may hold a ready PDF (page, then an enlarged clipping) in place of the page image. No vote figure is changed.
@@ -13,6 +14,8 @@ const [SCANS, APPLY] = [process.argv[2], process.argv.includes("--apply")];
 const FIRM = "McNair Anderson", DIR = ".build/poll-articles/McNair articles", SITE = "https://auspoltracker.com/poll-articles/";
 // wave, paper, issue, page, published?, fieldwork start
 const PAGES = [
+  // saved by hand from ProQuest: a column quoting the Gallup's 51-42 a few days after it first appeared
+  ["1975-11-27", "Sun-Herald", "1975-11-30", 15, false, null, { url: "https://www.proquest.com/docview/2525783681" }],
   ["1980-05-11", "SMH", "1980-05-22", 9, false, null],
   ["1980-09-14", "Sun-Herald", "1980-09-21", 2, true, "1980-09-06"],
   ["1981-10-11", "Sun-Herald", "1981-10-18", 2, true, "1981-10-03"],
@@ -56,7 +59,7 @@ for (const [end, paper, issue, page, first, start, said = {}] of PAGES) {
   const name = `McNair-Anderson_${paper}_${issue}_page-${page}.pdf`, row = rowOf(end);
   named.set(end, name);
   if (!(name in addresses)) added.push(name);
-  addresses[name] = `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=${issue.replaceAll("-", "")}&printsec=frontpage&hl=en`;
+  addresses[name] = said.url || `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=${issue.replaceAll("-", "")}&printsec=frontpage&hl=en`;
   if (APPLY && !fs.existsSync(`${DIR}/${name}`)) {
     const ready = `${SCANS}/${said.scan || end}.pdf`;
     if (fs.existsSync(ready)) fs.copyFileSync(ready, `${DIR}/${name}`);

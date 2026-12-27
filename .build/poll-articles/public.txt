@@ -333,3 +333,4 @@ McNair-Anderson_SMH_1985-12-27_page-3.pdf  # a Nielsen or McNair poll's report, 
 McNair-Anderson_SMH_1983-02-11_page-11.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 McNair-Anderson_SMH_1983-03-04_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 McNair-Anderson_SMH_1983-03-03_page-10.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_Sun-Herald_1975-11-30_page-15.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026

@@ -15359,7 +15359,14 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from."
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1975-11-30_page-15.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1975-11-29",
