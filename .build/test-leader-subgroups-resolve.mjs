@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
+  LAST_ERA_END,
   buildWaves,
   buildWavesFromRows,
   leadersAt,
@@ -13,7 +14,9 @@ import {
   SOURCE_PATH,
 } from "./leader-subgroups-resolve.mjs";
 
-const waves = buildWaves();
+/* the polls to here are pinned one by one; how a later one arrives is test-leader-groups-replay.mjs's */
+const checked = (list) => list.filter((w) => w.date <= LAST_ERA_END);
+const waves = checked(buildWaves());
 const byDate = new Map(waves.map((wave) => [wave.date, wave]));
 const leader = (date, slot) => byDate.get(date).leaders[slot];
 const cellsOf = (entry) => [entry.total, ...Object.values(entry.dims).flatMap((groups) => Object.values(groups))];
@@ -147,7 +150,7 @@ const parsed = parseResolveCsv(`${header}\npm_performance,Q17,"How would you rat
 assert.equal(parsed.length, 1);
 assert.equal(parsed[0].question, "How would you rate this, in recent weeks?");
 assert.equal(parsed[0].value_pct, "42");
-assert.deepEqual(buildWaves(), waves, "repeated builds are deterministic");
+assert.deepEqual(checked(buildWaves()), waves, "repeated builds are deterministic");
 console.log("5. helper normalisers, quoted CSV fields and determinism: OK");
 
 console.log(`Resolve leader-subgroup tests passed: ${waves.length} waves, ${allLeaders.length} leader entries, ${allCells.length} cells, ${allCells.filter((cell) => "net" in cell).length} net cells.`);

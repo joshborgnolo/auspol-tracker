@@ -49,5 +49,6 @@ jobs:
     with:
       house: newspoll
       wrapper: .build/newspoll-updater.sh
+      apt_packages: poppler-utils # the quarterly tables PDF
       simulate_failure: ${{ inputs.simulate_failure }}
     secrets: inherit

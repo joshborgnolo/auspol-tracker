@@ -30,7 +30,13 @@ on:
     - cron: '4,24 10 * * 0'   # Sun 21:04–21:24 — watch: the habitual hour, every 20 min
     # tune-schedules:end
     - cron: '30 21 * * *' # 07:30 AEST daily — catch-all for off-pattern releases
-  workflow_dispatch:
+  workflow_dispatch: # the dispatch clock's Sunday slots come in this way too
+    inputs:
+      quarterly:
+        description: 'Also check for a quarterly breakdown the site has not got (otherwise daily)'
+        required: false
+        default: false
+        type: boolean
 
 # read-only by default; the filer job declares what it needs
 permissions:
@@ -49,6 +55,25 @@ jobs:
 
       - name: Check for an unlanded Newspoll release
         run: node .build/check-newspoll-release.mjs
+
+  # Newspoll's quarterly breakdowns (the vote and the leaders by state, age
+  # and so on) sit inside a subscriber story no runner can read. This job says
+  # when one is out and the site hasn't got it: its failure is the message
+  # too. Once a day is enough, so it sits out the Sunday evening comb.
+  quarterly:
+    if: inputs.quarterly || github.event.schedule == '30 21 * * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Pin Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install poppler (reads the quarterly tables PDF)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Check for a quarterly breakdown the site hasn't got
+        run: node .build/check-newspoll-quarterly.mjs
 
   # The watch job's failure IS its message, so its outputs can't be trusted
   # from a failed job — this gate re-runs the (anonymous, seconds-cheap)

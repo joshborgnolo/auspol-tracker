@@ -82,6 +82,12 @@ elif echo "$QLAST" | grep -q '"changed":true'; then
   Q_CHANGED=1
 fi
 
+# The leaders' ratings by group from the same quarter's tables (newspoll-quarterly-leadership.mjs), read
+# where the pass above could find them. A quarter it can't read is the daily crosstabs run's to report.
+L_OUT="$(node .build/newspoll-quarterly-leadership.mjs 2>&1)"
+echo "$L_OUT" | grep '^\(problem\|waiting\|NPQL_\)' >> "$LOG" || true
+if echo "$L_OUT" | tail -1 | grep -q '^NPQL_STATUS.*"changed":true'; then Q_CHANGED=1; fi
+
 if [ $Q_CHANGED -eq 0 ] && ! echo "$LAST_LINE" | grep -q '"changed":true'; then
   exit 0
 fi
@@ -98,7 +104,7 @@ if ! refresh_site; then
   exit 1
 fi
 
-FILES=(data/polls.json data/newspoll-quarterly.json .build/newspoll-src/ .build/newspoll-quarterly-src/ "${SITE_FILES[@]}")
+FILES=(data/polls.json data/newspoll-quarterly.json data/newspoll-quarterly-leadership.json .build/newspoll-src/ .build/newspoll-quarterly-src/ "${SITE_FILES[@]}")
 git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
 MSG="Update Newspoll data $(date '+%Y-%m-%d')"
 if ! git commit -m "$MSG" >> "$LOG" 2>&1; then

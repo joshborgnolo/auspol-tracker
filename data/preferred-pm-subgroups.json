@@ -30,6 +30,13 @@
    "lastDate": "2026-05-15"
   },
   {
+   "house": "RedBridge/Accent",
+   "questions": 11,
+   "groupReadings": 309,
+   "firstDate": "2025-11-13",
+   "lastDate": "2026-11-06"
+  },
+  {
    "house": "Essential",
    "questions": 143,
    "groupReadings": 523,
@@ -12189,6 +12196,3003 @@
      "One Nation": 357,
      "The Greens": 142,
      "Other": 74
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2025-11-13",
+   "dateStart": "2025-11-07",
+   "sample": 1011,
+   "sampleEff": 855,
+   "article": "https://www.afr.com/politics/federal/one-nation-closing-in-on-coalition-as-ley-s-rating-hits-record-low-20251116-p5nfq2",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr-redbridge-group-and-accent-research-november-2025-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_abdcc3923bde4644b76c7f976a0f0034.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "ley",
+     "name": "Sussan Ley",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "total": {
+    "albanese": 40,
+    "ley": 10,
+    "same": 9,
+    "none": 28,
+    "notSure": 13
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 76,
+      "ley": 2,
+      "same": 6,
+      "none": 7,
+      "notSure": 9
+     },
+     "Coalition": {
+      "albanese": 11,
+      "ley": 31,
+      "same": 12,
+      "none": 35,
+      "notSure": 11
+     },
+     "One Nation": {
+      "albanese": 4,
+      "ley": 11,
+      "same": 7,
+      "none": 69,
+      "notSure": 9
+     },
+     "Greens": {
+      "albanese": 65,
+      "ley": 1,
+      "same": 7,
+      "none": 9,
+      "notSure": 18
+     },
+     "Other parties and candidates": {
+      "albanese": 32,
+      "ley": 9,
+      "same": 15,
+      "none": 34,
+      "notSure": 10
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 46,
+      "ley": 15,
+      "same": 6,
+      "none": 27,
+      "notSure": 6
+     },
+     "Soft": {
+      "albanese": 41,
+      "ley": 9,
+      "same": 10,
+      "none": 25,
+      "notSure": 15
+     },
+     "Very soft": {
+      "albanese": 22,
+      "ley": 5,
+      "same": 17,
+      "none": 41,
+      "notSure": 15
+     }
+    },
+    "Household income": {
+     "$3,000 or more per week": {
+      "albanese": 44,
+      "ley": 11,
+      "same": 9,
+      "none": 25,
+      "notSure": 11
+     },
+     "$2,000 to $2,999 per week": {
+      "albanese": 42,
+      "ley": 10,
+      "same": 12,
+      "none": 25,
+      "notSure": 11
+     },
+     "$1,000 to $1,999 per week": {
+      "albanese": 38,
+      "ley": 12,
+      "same": 7,
+      "none": 31,
+      "notSure": 12
+     },
+     "Less than $1,000 per week": {
+      "albanese": 43,
+      "ley": 9,
+      "same": 9,
+      "none": 26,
+      "notSure": 13
+     },
+     "Prefer not to say": {
+      "albanese": 30,
+      "ley": 9,
+      "same": 9,
+      "none": 34,
+      "notSure": 18
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 40,
+      "ley": 12,
+      "same": 9,
+      "none": 30,
+      "notSure": 9
+     },
+     "Owned with a mortgage": {
+      "albanese": 36,
+      "ley": 10,
+      "same": 8,
+      "none": 32,
+      "notSure": 14
+     },
+     "Renting and other": {
+      "albanese": 43,
+      "ley": 9,
+      "same": 10,
+      "none": 23,
+      "notSure": 15
+     }
+    },
+    "Financial stress": {
+     "A great deal of stress": {
+      "albanese": 28,
+      "ley": 9,
+      "same": 9,
+      "none": 36,
+      "notSure": 18
+     },
+     "Some stress": {
+      "albanese": 39,
+      "ley": 12,
+      "same": 8,
+      "none": 28,
+      "notSure": 13
+     },
+     "Not much stress": {
+      "albanese": 47,
+      "ley": 9,
+      "same": 11,
+      "none": 23,
+      "notSure": 10
+     },
+     "No stress at all": {
+      "albanese": 50,
+      "ley": 5,
+      "same": 10,
+      "none": 30,
+      "notSure": 5
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 50,
+      "ley": 8,
+      "same": 7,
+      "none": 18,
+      "notSure": 17
+     },
+     "Millennials": {
+      "albanese": 35,
+      "ley": 13,
+      "same": 11,
+      "none": 26,
+      "notSure": 15
+     },
+     "Gen-X": {
+      "albanese": 38,
+      "ley": 11,
+      "same": 7,
+      "none": 30,
+      "notSure": 14
+     },
+     "Baby Boomers": {
+      "albanese": 38,
+      "ley": 9,
+      "same": 9,
+      "none": 36,
+      "notSure": 8
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 35,
+      "ley": 10,
+      "same": 9,
+      "none": 29,
+      "notSure": 17
+     },
+     "Men": {
+      "albanese": 44,
+      "ley": 11,
+      "same": 8,
+      "none": 28,
+      "notSure": 9
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 42,
+      "ley": 10,
+      "same": 11,
+      "none": 26,
+      "notSure": 11
+     },
+     "Outer Metropolitan": {
+      "albanese": 42,
+      "ley": 9,
+      "same": 10,
+      "none": 24,
+      "notSure": 15
+     },
+     "Provincial": {
+      "albanese": 40,
+      "ley": 11,
+      "same": 8,
+      "none": 28,
+      "notSure": 13
+     },
+     "Rural": {
+      "albanese": 35,
+      "ley": 12,
+      "same": 6,
+      "none": 36,
+      "notSure": 11
+     }
+    },
+    "Religion": {
+     "Protestant": {
+      "albanese": 32,
+      "ley": 14,
+      "same": 10,
+      "none": 34,
+      "notSure": 10
+     },
+     "Catholic": {
+      "albanese": 36,
+      "ley": 12,
+      "same": 13,
+      "none": 32,
+      "notSure": 7
+     },
+     "Other religions": {
+      "albanese": 41,
+      "ley": 9,
+      "same": 5,
+      "none": 27,
+      "notSure": 18
+     },
+     "No religion": {
+      "albanese": 46,
+      "ley": 8,
+      "same": 8,
+      "none": 23,
+      "notSure": 15
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 38,
+      "ley": 9,
+      "same": 10,
+      "none": 30,
+      "notSure": 13
+     },
+     "Year 12 or equivalent": {
+      "albanese": 42,
+      "ley": 12,
+      "same": 10,
+      "none": 22,
+      "notSure": 14
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 37,
+      "ley": 10,
+      "same": 8,
+      "none": 32,
+      "notSure": 13
+     },
+     "University degree": {
+      "albanese": 43,
+      "ley": 10,
+      "same": 8,
+      "none": 27,
+      "notSure": 12
+     }
+    },
+    "Language spoken at home": {
+     "English only": {
+      "albanese": 40,
+      "ley": 11,
+      "same": 9,
+      "none": 28,
+      "notSure": 12
+     },
+     "Other languages": {
+      "albanese": 35,
+      "ley": 5,
+      "same": 9,
+      "none": 28,
+      "notSure": 23
+     }
+    },
+    "Birthplace": {
+     "Australia": {
+      "albanese": 39,
+      "ley": 10,
+      "same": 9,
+      "none": 29,
+      "notSure": 13
+     },
+     "Another country": {
+      "albanese": 41,
+      "ley": 11,
+      "same": 9,
+      "none": 27,
+      "notSure": 12
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2025-12-12",
+   "dateStart": "2025-12-05",
+   "sample": 1012,
+   "sampleEff": 776,
+   "article": "https://www.afr.com/politics/federal/labor-loses-skin-over-expenses-scandal-but-keeps-strong-poll-lead-20251214-p5nnhe",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_4df02b5e2ec545b3b4faf83f1d87c7eb.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "ley",
+     "name": "Sussan Ley",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "total": {
+    "albanese": 41,
+    "ley": 12,
+    "same": 9,
+    "none": 25,
+    "notSure": 13
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 78,
+      "ley": 2,
+      "same": 6,
+      "none": 6,
+      "notSure": 8
+     },
+     "Coalition": {
+      "albanese": 15,
+      "ley": 33,
+      "same": 13,
+      "none": 26,
+      "notSure": 13
+     },
+     "One Nation": {
+      "albanese": 6,
+      "ley": 17,
+      "same": 8,
+      "none": 63,
+      "notSure": 6
+     },
+     "Greens": {
+      "albanese": 63,
+      "ley": 2,
+      "same": 7,
+      "none": 11,
+      "notSure": 17
+     },
+     "Other parties and candidates": {
+      "albanese": 40,
+      "ley": 5,
+      "same": 7,
+      "none": 36,
+      "notSure": 12
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 45,
+      "ley": 15,
+      "same": 5,
+      "none": 29,
+      "notSure": 6
+     },
+     "Soft": {
+      "albanese": 47,
+      "ley": 11,
+      "same": 11,
+      "none": 18,
+      "notSure": 13
+     },
+     "Very soft": {
+      "albanese": 22,
+      "ley": 8,
+      "same": 14,
+      "none": 33,
+      "notSure": 23
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 48,
+      "ley": 10,
+      "same": 15,
+      "none": 13,
+      "notSure": 14
+     },
+     "Millennials": {
+      "albanese": 38,
+      "ley": 13,
+      "same": 5,
+      "none": 22,
+      "notSure": 22
+     },
+     "Gen-X": {
+      "albanese": 39,
+      "ley": 11,
+      "same": 10,
+      "none": 28,
+      "notSure": 12
+     },
+     "Baby Boomers": {
+      "albanese": 43,
+      "ley": 12,
+      "same": 7,
+      "none": 31,
+      "notSure": 7
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 35,
+      "ley": 11,
+      "same": 8,
+      "none": 27,
+      "notSure": 19
+     },
+     "Men": {
+      "albanese": 47,
+      "ley": 13,
+      "same": 9,
+      "none": 23,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 44,
+      "ley": 9,
+      "same": 9,
+      "none": 26,
+      "notSure": 12
+     },
+     "Outer Metropolitan": {
+      "albanese": 40,
+      "ley": 12,
+      "same": 8,
+      "none": 25,
+      "notSure": 15
+     },
+     "Provincial": {
+      "albanese": 37,
+      "ley": 13,
+      "same": 8,
+      "none": 27,
+      "notSure": 15
+     },
+     "Rural": {
+      "albanese": 44,
+      "ley": 14,
+      "same": 9,
+      "none": 22,
+      "notSure": 11
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 36,
+      "ley": 9,
+      "same": 8,
+      "none": 34,
+      "notSure": 13
+     },
+     "Year 12 or equivalent": {
+      "albanese": 45,
+      "ley": 9,
+      "same": 11,
+      "none": 21,
+      "notSure": 14
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 36,
+      "ley": 15,
+      "same": 9,
+      "none": 29,
+      "notSure": 11
+     },
+     "University degree": {
+      "albanese": 49,
+      "ley": 10,
+      "same": 7,
+      "none": 18,
+      "notSure": 16
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 40,
+      "ley": 14,
+      "same": 7,
+      "none": 31,
+      "notSure": 8
+     },
+     "Owned with a mortgage": {
+      "albanese": 40,
+      "ley": 16,
+      "same": 10,
+      "none": 20,
+      "notSure": 14
+     },
+     "Renting and other": {
+      "albanese": 44,
+      "ley": 5,
+      "same": 9,
+      "none": 24,
+      "notSure": 18
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-01-29",
+   "dateStart": "2026-01-22",
+   "sample": 1003,
+   "sampleEff": 782,
+   "article": "https://www.afr.com/politics/federal/libs-nats-in-freefall-while-hanson-surges-poll-20260201-p5nylo",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-january-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_a04c3282929c4378a2f96d0134bfd344.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "ley",
+     "name": "Sussan Ley",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "total": {
+    "albanese": 37,
+    "ley": 9,
+    "same": 8,
+    "none": 34,
+    "notSure": 12
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 81,
+      "ley": 1,
+      "same": 5,
+      "none": 6,
+      "notSure": 7
+     },
+     "Liberal": {
+      "albanese": 5,
+      "ley": 30,
+      "same": 17,
+      "none": 29,
+      "notSure": 19
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 4,
+      "ley": 28,
+      "same": 11,
+      "none": 50,
+      "notSure": 7
+     },
+     "One Nation": {
+      "albanese": 4,
+      "ley": 14,
+      "same": 7,
+      "none": 72,
+      "notSure": 3
+     },
+     "Greens": {
+      "albanese": 55,
+      "ley": 1,
+      "same": 14,
+      "none": 13,
+      "notSure": 17
+     },
+     "Other parties and candidates": {
+      "albanese": 34,
+      "ley": 4,
+      "same": 10,
+      "none": 42,
+      "notSure": 10
+     },
+     "Undecided / will not vote": {
+      "albanese": 10,
+      "ley": 1,
+      "same": 3,
+      "none": 35,
+      "notSure": 51
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 41,
+      "ley": 12,
+      "same": 7,
+      "none": 36,
+      "notSure": 4
+     },
+     "Soft": {
+      "albanese": 40,
+      "ley": 9,
+      "same": 9,
+      "none": 30,
+      "notSure": 12
+     },
+     "Very soft": {
+      "albanese": 24,
+      "ley": 6,
+      "same": 16,
+      "none": 34,
+      "notSure": 20
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 41,
+      "ley": 7,
+      "same": 17,
+      "none": 17,
+      "notSure": 18
+     },
+     "Millennials": {
+      "albanese": 36,
+      "ley": 9,
+      "same": 9,
+      "none": 29,
+      "notSure": 17
+     },
+     "Gen-X": {
+      "albanese": 40,
+      "ley": 7,
+      "same": 7,
+      "none": 36,
+      "notSure": 10
+     },
+     "Baby Boomers": {
+      "albanese": 34,
+      "ley": 12,
+      "same": 5,
+      "none": 43,
+      "notSure": 6
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 37,
+      "ley": 9,
+      "same": 10,
+      "none": 28,
+      "notSure": 16
+     },
+     "Men": {
+      "albanese": 37,
+      "ley": 9,
+      "same": 7,
+      "none": 39,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 46,
+      "ley": 9,
+      "same": 11,
+      "none": 22,
+      "notSure": 12
+     },
+     "Outer Metropolitan": {
+      "albanese": 30,
+      "ley": 7,
+      "same": 8,
+      "none": 42,
+      "notSure": 13
+     },
+     "Provincial": {
+      "albanese": 43,
+      "ley": 6,
+      "same": 7,
+      "none": 37,
+      "notSure": 7
+     },
+     "Rural": {
+      "albanese": 31,
+      "ley": 15,
+      "same": 7,
+      "none": 35,
+      "notSure": 12
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 21,
+      "ley": 7,
+      "same": 10,
+      "none": 50,
+      "notSure": 12
+     },
+     "Year 12 or equivalent": {
+      "albanese": 39,
+      "ley": 8,
+      "same": 12,
+      "none": 28,
+      "notSure": 13
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 37,
+      "ley": 10,
+      "same": 6,
+      "none": 37,
+      "notSure": 10
+     },
+     "University degree": {
+      "albanese": 43,
+      "ley": 11,
+      "same": 9,
+      "none": 24,
+      "notSure": 13
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 35,
+      "ley": 11,
+      "same": 7,
+      "none": 40,
+      "notSure": 7
+     },
+     "Owned with a mortgage": {
+      "albanese": 38,
+      "ley": 10,
+      "same": 10,
+      "none": 31,
+      "notSure": 11
+     },
+     "Renting and other": {
+      "albanese": 36,
+      "ley": 6,
+      "same": 9,
+      "none": 31,
+      "notSure": 18
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-02-27",
+   "dateStart": "2026-02-23",
+   "sample": 1006,
+   "sampleEff": 762,
+   "article": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_50fedc6a824243918bd9f1b3552cc5c0.pdf",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-february-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_50fedc6a824243918bd9f1b3552cc5c0.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 34,
+    "taylor": 10,
+    "hanson": 23,
+    "same": 4,
+    "none": 14,
+    "notSure": 15
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 80,
+      "taylor": 1,
+      "hanson": 1,
+      "same": 4,
+      "none": 5,
+      "notSure": 9
+     },
+     "Liberal": {
+      "albanese": 6,
+      "taylor": 40,
+      "hanson": 18,
+      "same": 7,
+      "none": 12,
+      "notSure": 17
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 23,
+      "taylor": 39,
+      "hanson": 8,
+      "same": 0,
+      "none": 11,
+      "notSure": 19
+     },
+     "One Nation": {
+      "albanese": 1,
+      "taylor": 10,
+      "hanson": 70,
+      "same": 2,
+      "none": 8,
+      "notSure": 9
+     },
+     "Greens": {
+      "albanese": 49,
+      "taylor": 2,
+      "hanson": 2,
+      "same": 4,
+      "none": 29,
+      "notSure": 14
+     },
+     "Other parties and candidates": {
+      "albanese": 35,
+      "taylor": 5,
+      "hanson": 13,
+      "same": 5,
+      "none": 29,
+      "notSure": 13
+     },
+     "Undecided / will not vote": {
+      "albanese": 14,
+      "taylor": 2,
+      "hanson": 5,
+      "same": 4,
+      "none": 29,
+      "notSure": 46
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 36,
+      "taylor": 11,
+      "hanson": 34,
+      "same": 2,
+      "none": 10,
+      "notSure": 7
+     },
+     "Soft": {
+      "albanese": 38,
+      "taylor": 13,
+      "hanson": 18,
+      "same": 6,
+      "none": 12,
+      "notSure": 13
+     },
+     "Very soft": {
+      "albanese": 33,
+      "taylor": 4,
+      "hanson": 13,
+      "same": 4,
+      "none": 23,
+      "notSure": 23
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 37,
+      "taylor": 4,
+      "hanson": 17,
+      "same": 7,
+      "none": 22,
+      "notSure": 13
+     },
+     "Millennials": {
+      "albanese": 35,
+      "taylor": 5,
+      "hanson": 28,
+      "same": 4,
+      "none": 14,
+      "notSure": 14
+     },
+     "Gen-X": {
+      "albanese": 35,
+      "taylor": 11,
+      "hanson": 27,
+      "same": 3,
+      "none": 8,
+      "notSure": 16
+     },
+     "Baby Boomers": {
+      "albanese": 32,
+      "taylor": 18,
+      "hanson": 19,
+      "same": 2,
+      "none": 13,
+      "notSure": 16
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 32,
+      "taylor": 8,
+      "hanson": 22,
+      "same": 3,
+      "none": 15,
+      "notSure": 20
+     },
+     "Men": {
+      "albanese": 37,
+      "taylor": 13,
+      "hanson": 24,
+      "same": 5,
+      "none": 12,
+      "notSure": 9
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 43,
+      "taylor": 11,
+      "hanson": 9,
+      "same": 4,
+      "none": 14,
+      "notSure": 19
+     },
+     "Outer Metropolitan": {
+      "albanese": 33,
+      "taylor": 8,
+      "hanson": 27,
+      "same": 5,
+      "none": 14,
+      "notSure": 13
+     },
+     "Provincial": {
+      "albanese": 30,
+      "taylor": 14,
+      "hanson": 30,
+      "same": 2,
+      "none": 9,
+      "notSure": 15
+     },
+     "Rural": {
+      "albanese": 30,
+      "taylor": 10,
+      "hanson": 29,
+      "same": 2,
+      "none": 17,
+      "notSure": 12
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 23,
+      "taylor": 11,
+      "hanson": 32,
+      "same": 3,
+      "none": 13,
+      "notSure": 18
+     },
+     "Year 12 or equivalent": {
+      "albanese": 30,
+      "taylor": 11,
+      "hanson": 22,
+      "same": 3,
+      "none": 20,
+      "notSure": 14
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 31,
+      "taylor": 11,
+      "hanson": 26,
+      "same": 4,
+      "none": 13,
+      "notSure": 15
+     },
+     "University degree": {
+      "albanese": 49,
+      "taylor": 9,
+      "hanson": 15,
+      "same": 3,
+      "none": 11,
+      "notSure": 13
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 33,
+      "taylor": 18,
+      "hanson": 22,
+      "same": 2,
+      "none": 11,
+      "notSure": 14
+     },
+     "Owned with a mortgage": {
+      "albanese": 36,
+      "taylor": 8,
+      "hanson": 25,
+      "same": 2,
+      "none": 12,
+      "notSure": 17
+     },
+     "Renting and other": {
+      "albanese": 36,
+      "taylor": 4,
+      "hanson": 22,
+      "same": 7,
+      "none": 18,
+      "notSure": 13
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-04-30",
+   "dateStart": "2026-04-24",
+   "sample": 1014,
+   "sampleEff": 774,
+   "article": "https://www.afr.com/politics/federal/pm-arrests-popularity-decline-one-nation-plateaus-poll-20260501-p5zsuy",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-april-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_61030f1f0f4d4ba49b6c3a10f141c992.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 33,
+    "taylor": 14,
+    "hanson": 23,
+    "same": 5,
+    "none": 14,
+    "notSure": 11
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 73,
+      "taylor": 2,
+      "hanson": 5,
+      "same": 5,
+      "none": 7,
+      "notSure": 8
+     },
+     "Liberal": {
+      "albanese": 5,
+      "taylor": 54,
+      "hanson": 13,
+      "same": 8,
+      "none": 10,
+      "notSure": 10
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 7,
+      "taylor": 49,
+      "hanson": 19,
+      "same": 1,
+      "none": 17,
+      "notSure": 7
+     },
+     "One Nation": {
+      "albanese": 4,
+      "taylor": 10,
+      "hanson": 68,
+      "same": 5,
+      "none": 7,
+      "notSure": 6
+     },
+     "Greens": {
+      "albanese": 65,
+      "taylor": 1,
+      "hanson": 4,
+      "same": 3,
+      "none": 16,
+      "notSure": 11
+     },
+     "Other parties and candidates": {
+      "albanese": 29,
+      "taylor": 7,
+      "hanson": 16,
+      "same": 4,
+      "none": 32,
+      "notSure": 12
+     },
+     "Undecided / will not vote": {
+      "albanese": 7,
+      "taylor": 0,
+      "hanson": 4,
+      "same": 11,
+      "none": 38,
+      "notSure": 40
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 37,
+      "taylor": 19,
+      "hanson": 32,
+      "same": 2,
+      "none": 7,
+      "notSure": 3
+     },
+     "Soft": {
+      "albanese": 35,
+      "taylor": 13,
+      "hanson": 18,
+      "same": 9,
+      "none": 14,
+      "notSure": 11
+     },
+     "Very soft": {
+      "albanese": 25,
+      "taylor": 6,
+      "hanson": 16,
+      "same": 3,
+      "none": 21,
+      "notSure": 29
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 34,
+      "taylor": 9,
+      "hanson": 20,
+      "same": 4,
+      "none": 18,
+      "notSure": 15
+     },
+     "Millennials": {
+      "albanese": 31,
+      "taylor": 11,
+      "hanson": 23,
+      "same": 7,
+      "none": 16,
+      "notSure": 12
+     },
+     "Gen-X": {
+      "albanese": 30,
+      "taylor": 12,
+      "hanson": 28,
+      "same": 7,
+      "none": 10,
+      "notSure": 13
+     },
+     "Baby Boomers": {
+      "albanese": 35,
+      "taylor": 21,
+      "hanson": 21,
+      "same": 3,
+      "none": 12,
+      "notSure": 8
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 29,
+      "taylor": 12,
+      "hanson": 22,
+      "same": 6,
+      "none": 16,
+      "notSure": 15
+     },
+     "Men": {
+      "albanese": 37,
+      "taylor": 16,
+      "hanson": 24,
+      "same": 4,
+      "none": 11,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 37,
+      "taylor": 14,
+      "hanson": 21,
+      "same": 5,
+      "none": 13,
+      "notSure": 10
+     },
+     "Outer Metropolitan": {
+      "albanese": 36,
+      "taylor": 15,
+      "hanson": 20,
+      "same": 7,
+      "none": 12,
+      "notSure": 10
+     },
+     "Provincial": {
+      "albanese": 29,
+      "taylor": 17,
+      "hanson": 28,
+      "same": 4,
+      "none": 8,
+      "notSure": 14
+     },
+     "Rural": {
+      "albanese": 26,
+      "taylor": 11,
+      "hanson": 26,
+      "same": 5,
+      "none": 20,
+      "notSure": 12
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 20,
+      "taylor": 16,
+      "hanson": 31,
+      "same": 7,
+      "none": 12,
+      "notSure": 14
+     },
+     "Year 12 or equivalent": {
+      "albanese": 37,
+      "taylor": 11,
+      "hanson": 23,
+      "same": 5,
+      "none": 11,
+      "notSure": 13
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 30,
+      "taylor": 14,
+      "hanson": 28,
+      "same": 4,
+      "none": 15,
+      "notSure": 9
+     },
+     "University degree": {
+      "albanese": 40,
+      "taylor": 15,
+      "hanson": 13,
+      "same": 6,
+      "none": 14,
+      "notSure": 12
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 34,
+      "taylor": 21,
+      "hanson": 24,
+      "same": 2,
+      "none": 12,
+      "notSure": 7
+     },
+     "Owned with a mortgage": {
+      "albanese": 33,
+      "taylor": 12,
+      "hanson": 23,
+      "same": 7,
+      "none": 11,
+      "notSure": 14
+     },
+     "Renting and other": {
+      "albanese": 31,
+      "taylor": 8,
+      "hanson": 22,
+      "same": 7,
+      "none": 18,
+      "notSure": 14
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-05-28",
+   "dateStart": "2026-05-25",
+   "sample": 1005,
+   "sampleEff": 815,
+   "article": "https://www.afr.com/politics/federal/one-nation-surges-ahead-of-labor-as-budget-flops-poll-20260531-p602d9",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-may-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_c99eef2ffb4242f3b2d0da6311abf61e.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 31,
+    "taylor": 14,
+    "hanson": 25,
+    "same": 3,
+    "none": 15,
+    "notSure": 12
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 75,
+      "taylor": 2,
+      "hanson": 4,
+      "same": 3,
+      "none": 10,
+      "notSure": 6
+     },
+     "Liberal": {
+      "albanese": 8,
+      "taylor": 51,
+      "hanson": 10,
+      "same": 5,
+      "none": 17,
+      "notSure": 9
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 4,
+      "taylor": 47,
+      "hanson": 7,
+      "same": 5,
+      "none": 22,
+      "notSure": 15
+     },
+     "One Nation": {
+      "albanese": 1,
+      "taylor": 10,
+      "hanson": 71,
+      "same": 1,
+      "none": 6,
+      "notSure": 11
+     },
+     "Greens": {
+      "albanese": 63,
+      "taylor": 4,
+      "hanson": 0,
+      "same": 3,
+      "none": 20,
+      "notSure": 10
+     },
+     "Other parties and candidates": {
+      "albanese": 30,
+      "taylor": 13,
+      "hanson": 10,
+      "same": 5,
+      "none": 33,
+      "notSure": 9
+     },
+     "Undecided / will not vote": {
+      "albanese": 12,
+      "taylor": 0,
+      "hanson": 9,
+      "same": 8,
+      "none": 27,
+      "notSure": 44
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 37,
+      "taylor": 16,
+      "hanson": 31,
+      "same": 1,
+      "none": 11,
+      "notSure": 4
+     },
+     "Soft": {
+      "albanese": 29,
+      "taylor": 15,
+      "hanson": 24,
+      "same": 4,
+      "none": 14,
+      "notSure": 14
+     },
+     "Very soft": {
+      "albanese": 24,
+      "taylor": 12,
+      "hanson": 11,
+      "same": 8,
+      "none": 24,
+      "notSure": 21
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 31,
+      "taylor": 9,
+      "hanson": 20,
+      "same": 4,
+      "none": 21,
+      "notSure": 15
+     },
+     "Millennials": {
+      "albanese": 36,
+      "taylor": 7,
+      "hanson": 27,
+      "same": 3,
+      "none": 15,
+      "notSure": 12
+     },
+     "Gen-X": {
+      "albanese": 27,
+      "taylor": 14,
+      "hanson": 30,
+      "same": 6,
+      "none": 10,
+      "notSure": 13
+     },
+     "Baby Boomers": {
+      "albanese": 29,
+      "taylor": 22,
+      "hanson": 22,
+      "same": 2,
+      "none": 14,
+      "notSure": 11
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 32,
+      "taylor": 11,
+      "hanson": 24,
+      "same": 3,
+      "none": 13,
+      "notSure": 17
+     },
+     "Men": {
+      "albanese": 29,
+      "taylor": 17,
+      "hanson": 26,
+      "same": 3,
+      "none": 17,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 37,
+      "taylor": 14,
+      "hanson": 20,
+      "same": 3,
+      "none": 15,
+      "notSure": 11
+     },
+     "Outer Metropolitan": {
+      "albanese": 32,
+      "taylor": 13,
+      "hanson": 23,
+      "same": 4,
+      "none": 15,
+      "notSure": 13
+     },
+     "Provincial": {
+      "albanese": 28,
+      "taylor": 13,
+      "hanson": 28,
+      "same": 2,
+      "none": 18,
+      "notSure": 11
+     },
+     "Rural": {
+      "albanese": 25,
+      "taylor": 15,
+      "hanson": 31,
+      "same": 3,
+      "none": 12,
+      "notSure": 14
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 15,
+      "taylor": 17,
+      "hanson": 37,
+      "same": 3,
+      "none": 13,
+      "notSure": 15
+     },
+     "Year 12 or equivalent": {
+      "albanese": 34,
+      "taylor": 13,
+      "hanson": 23,
+      "same": 4,
+      "none": 15,
+      "notSure": 11
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 25,
+      "taylor": 14,
+      "hanson": 30,
+      "same": 3,
+      "none": 15,
+      "notSure": 13
+     },
+     "University degree": {
+      "albanese": 43,
+      "taylor": 13,
+      "hanson": 14,
+      "same": 4,
+      "none": 14,
+      "notSure": 12
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 27,
+      "taylor": 22,
+      "hanson": 25,
+      "same": 2,
+      "none": 15,
+      "notSure": 9
+     },
+     "Owned with a mortgage": {
+      "albanese": 32,
+      "taylor": 11,
+      "hanson": 26,
+      "same": 4,
+      "none": 14,
+      "notSure": 13
+     },
+     "Renting and other": {
+      "albanese": 34,
+      "taylor": 8,
+      "hanson": 23,
+      "same": 4,
+      "none": 15,
+      "notSure": 16
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-06-26",
+   "dateStart": "2026-06-22",
+   "sample": 1006,
+   "sampleEff": 764,
+   "article": "https://www.afr.com/politics/federal/hanson-takes-a-hit-as-labor-claws-back-the-lead-poll-20260628-p60ao9",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-june-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_0fe4f080e2cd4654906be0f94268f9b2.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 33,
+    "taylor": 11,
+    "hanson": 23,
+    "same": 4,
+    "none": 17,
+    "notSure": 12
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 79,
+      "taylor": 0,
+      "hanson": 1,
+      "same": 4,
+      "none": 9,
+      "notSure": 7
+     },
+     "Liberal": {
+      "albanese": 8,
+      "taylor": 49,
+      "hanson": 9,
+      "same": 8,
+      "none": 15,
+      "notSure": 11
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 2,
+      "taylor": 49,
+      "hanson": 11,
+      "same": 2,
+      "none": 21,
+      "notSure": 15
+     },
+     "One Nation": {
+      "albanese": 0,
+      "taylor": 7,
+      "hanson": 73,
+      "same": 5,
+      "none": 6,
+      "notSure": 9
+     },
+     "Greens": {
+      "albanese": 51,
+      "taylor": 5,
+      "hanson": 6,
+      "same": 1,
+      "none": 27,
+      "notSure": 10
+     },
+     "Other parties and candidates": {
+      "albanese": 30,
+      "taylor": 4,
+      "hanson": 8,
+      "same": 5,
+      "none": 44,
+      "notSure": 9
+     },
+     "Undecided / will not vote": {
+      "albanese": 4,
+      "taylor": 0,
+      "hanson": 0,
+      "same": 7,
+      "none": 38,
+      "notSure": 51
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 36,
+      "taylor": 14,
+      "hanson": 32,
+      "same": 2,
+      "none": 11,
+      "notSure": 5
+     },
+     "Soft": {
+      "albanese": 38,
+      "taylor": 10,
+      "hanson": 21,
+      "same": 5,
+      "none": 15,
+      "notSure": 11
+     },
+     "Very soft": {
+      "albanese": 18,
+      "taylor": 8,
+      "hanson": 7,
+      "same": 11,
+      "none": 31,
+      "notSure": 25
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 36,
+      "taylor": 2,
+      "hanson": 19,
+      "same": 8,
+      "none": 22,
+      "notSure": 13
+     },
+     "Millennials": {
+      "albanese": 32,
+      "taylor": 9,
+      "hanson": 22,
+      "same": 7,
+      "none": 19,
+      "notSure": 11
+     },
+     "Gen-X": {
+      "albanese": 27,
+      "taylor": 12,
+      "hanson": 31,
+      "same": 3,
+      "none": 13,
+      "notSure": 14
+     },
+     "Baby Boomers": {
+      "albanese": 35,
+      "taylor": 17,
+      "hanson": 22,
+      "same": 1,
+      "none": 14,
+      "notSure": 11
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 31,
+      "taylor": 9,
+      "hanson": 20,
+      "same": 4,
+      "none": 19,
+      "notSure": 17
+     },
+     "Men": {
+      "albanese": 35,
+      "taylor": 13,
+      "hanson": 27,
+      "same": 4,
+      "none": 13,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 39,
+      "taylor": 10,
+      "hanson": 18,
+      "same": 5,
+      "none": 17,
+      "notSure": 11
+     },
+     "Outer Metropolitan": {
+      "albanese": 34,
+      "taylor": 9,
+      "hanson": 24,
+      "same": 6,
+      "none": 15,
+      "notSure": 12
+     },
+     "Provincial": {
+      "albanese": 28,
+      "taylor": 15,
+      "hanson": 29,
+      "same": 3,
+      "none": 14,
+      "notSure": 11
+     },
+     "Rural": {
+      "albanese": 27,
+      "taylor": 12,
+      "hanson": 25,
+      "same": 3,
+      "none": 19,
+      "notSure": 14
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 19,
+      "taylor": 15,
+      "hanson": 34,
+      "same": 4,
+      "none": 14,
+      "notSure": 14
+     },
+     "Year 12 or equivalent": {
+      "albanese": 32,
+      "taylor": 10,
+      "hanson": 24,
+      "same": 5,
+      "none": 14,
+      "notSure": 15
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 31,
+      "taylor": 10,
+      "hanson": 26,
+      "same": 4,
+      "none": 19,
+      "notSure": 10
+     },
+     "University degree": {
+      "albanese": 42,
+      "taylor": 11,
+      "hanson": 14,
+      "same": 5,
+      "none": 16,
+      "notSure": 12
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 32,
+      "taylor": 18,
+      "hanson": 21,
+      "same": 2,
+      "none": 14,
+      "notSure": 13
+     },
+     "Owned with a mortgage": {
+      "albanese": 31,
+      "taylor": 10,
+      "hanson": 26,
+      "same": 4,
+      "none": 17,
+      "notSure": 12
+     },
+     "Renting and other": {
+      "albanese": 35,
+      "taylor": 4,
+      "hanson": 23,
+      "same": 7,
+      "none": 19,
+      "notSure": 12
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-07-30",
+   "dateStart": "2026-07-27",
+   "sample": 1001,
+   "sampleEff": 857,
+   "article": "https://www.afr.com/politics/federal/arm-wrestle-one-nation-retakes-lead-over-labor-in-latest-poll-20260802-p60kn6",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr,-redbridge-group-and-accent-research-july-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_e09c2025b9df424e98b0f2737e7ae4ca.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 32,
+    "taylor": 15,
+    "hanson": 24,
+    "same": 5,
+    "none": 12,
+    "notSure": 12
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 82,
+      "taylor": 2,
+      "hanson": 1,
+      "same": 3,
+      "none": 5,
+      "notSure": 7
+     },
+     "Liberal": {
+      "albanese": 6,
+      "taylor": 51,
+      "hanson": 6,
+      "same": 10,
+      "none": 16,
+      "notSure": 11
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 2,
+      "taylor": 64,
+      "hanson": 5,
+      "same": 1,
+      "none": 15,
+      "notSure": 13
+     },
+     "One Nation": {
+      "albanese": 2,
+      "taylor": 8,
+      "hanson": 76,
+      "same": 4,
+      "none": 4,
+      "notSure": 6
+     },
+     "Greens": {
+      "albanese": 51,
+      "taylor": 7,
+      "hanson": 1,
+      "same": 5,
+      "none": 23,
+      "notSure": 13
+     },
+     "Other parties and candidates": {
+      "albanese": 30,
+      "taylor": 8,
+      "hanson": 6,
+      "same": 10,
+      "none": 35,
+      "notSure": 11
+     },
+     "Undecided / will not vote": {
+      "albanese": 11,
+      "taylor": 1,
+      "hanson": 7,
+      "same": 5,
+      "none": 22,
+      "notSure": 54
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 33,
+      "taylor": 19,
+      "hanson": 34,
+      "same": 2,
+      "none": 7,
+      "notSure": 5
+     },
+     "Soft": {
+      "albanese": 36,
+      "taylor": 15,
+      "hanson": 20,
+      "same": 7,
+      "none": 13,
+      "notSure": 9
+     },
+     "Very soft": {
+      "albanese": 21,
+      "taylor": 7,
+      "hanson": 7,
+      "same": 11,
+      "none": 29,
+      "notSure": 25
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 39,
+      "taylor": 10,
+      "hanson": 18,
+      "same": 5,
+      "none": 14,
+      "notSure": 14
+     },
+     "Millennials": {
+      "albanese": 29,
+      "taylor": 12,
+      "hanson": 25,
+      "same": 7,
+      "none": 12,
+      "notSure": 15
+     },
+     "Gen-X": {
+      "albanese": 33,
+      "taylor": 12,
+      "hanson": 32,
+      "same": 3,
+      "none": 14,
+      "notSure": 6
+     },
+     "Baby Boomers": {
+      "albanese": 28,
+      "taylor": 23,
+      "hanson": 21,
+      "same": 4,
+      "none": 11,
+      "notSure": 13
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 30,
+      "taylor": 14,
+      "hanson": 23,
+      "same": 4,
+      "none": 13,
+      "notSure": 16
+     },
+     "Men": {
+      "albanese": 33,
+      "taylor": 16,
+      "hanson": 25,
+      "same": 6,
+      "none": 12,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 39,
+      "taylor": 16,
+      "hanson": 15,
+      "same": 7,
+      "none": 10,
+      "notSure": 13
+     },
+     "Outer Metropolitan": {
+      "albanese": 28,
+      "taylor": 12,
+      "hanson": 27,
+      "same": 4,
+      "none": 16,
+      "notSure": 13
+     },
+     "Provincial": {
+      "albanese": 32,
+      "taylor": 15,
+      "hanson": 27,
+      "same": 5,
+      "none": 10,
+      "notSure": 11
+     },
+     "Rural": {
+      "albanese": 26,
+      "taylor": 18,
+      "hanson": 31,
+      "same": 3,
+      "none": 12,
+      "notSure": 10
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 16,
+      "taylor": 15,
+      "hanson": 41,
+      "same": 2,
+      "none": 11,
+      "notSure": 15
+     },
+     "Year 12 or equivalent": {
+      "albanese": 33,
+      "taylor": 16,
+      "hanson": 24,
+      "same": 5,
+      "none": 13,
+      "notSure": 9
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 28,
+      "taylor": 16,
+      "hanson": 26,
+      "same": 5,
+      "none": 13,
+      "notSure": 12
+     },
+     "University degree": {
+      "albanese": 42,
+      "taylor": 13,
+      "hanson": 16,
+      "same": 5,
+      "none": 11,
+      "notSure": 13
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 29,
+      "taylor": 21,
+      "hanson": 23,
+      "same": 4,
+      "none": 10,
+      "notSure": 13
+     },
+     "Owned with a mortgage": {
+      "albanese": 33,
+      "taylor": 13,
+      "hanson": 24,
+      "same": 5,
+      "none": 12,
+      "notSure": 13
+     },
+     "Renting and other": {
+      "albanese": 32,
+      "taylor": 11,
+      "hanson": 26,
+      "same": 5,
+      "none": 16,
+      "notSure": 10
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-08-28",
+   "dateStart": "2026-08-24",
+   "sample": 1006,
+   "sampleEff": 808,
+   "article": "https://www.afr.com/politics/federal/cost-of-living-still-king-for-voters-but-immigration-debt-on-the-rise-20260830-p60srn",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr-redbridge-group-and-accent-research-august-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cab524c6cbb54cdc80cfeed7d9863703.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 31,
+    "taylor": 15,
+    "hanson": 24,
+    "same": 5,
+    "none": 14,
+    "notSure": 11
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 81,
+      "taylor": 2,
+      "hanson": 1,
+      "same": 4,
+      "none": 5,
+      "notSure": 7
+     },
+     "Liberal": {
+      "albanese": 6,
+      "taylor": 46,
+      "hanson": 8,
+      "same": 8,
+      "none": 13,
+      "notSure": 19
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 4,
+      "taylor": 57,
+      "hanson": 8,
+      "same": 9,
+      "none": 8,
+      "notSure": 14
+     },
+     "One Nation": {
+      "albanese": 2,
+      "taylor": 11,
+      "hanson": 75,
+      "same": 3,
+      "none": 5,
+      "notSure": 4
+     },
+     "Greens": {
+      "albanese": 51,
+      "taylor": 9,
+      "hanson": 3,
+      "same": 4,
+      "none": 23,
+      "notSure": 10
+     },
+     "Other parties and candidates": {
+      "albanese": 17,
+      "taylor": 5,
+      "hanson": 13,
+      "same": 11,
+      "none": 44,
+      "notSure": 10
+     },
+     "Undecided / will not vote": {
+      "albanese": 12,
+      "taylor": 2,
+      "hanson": 5,
+      "same": 4,
+      "none": 39,
+      "notSure": 38
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 36,
+      "taylor": 17,
+      "hanson": 32,
+      "same": 3,
+      "none": 8,
+      "notSure": 4
+     },
+     "Soft": {
+      "albanese": 33,
+      "taylor": 17,
+      "hanson": 19,
+      "same": 7,
+      "none": 14,
+      "notSure": 10
+     },
+     "Very soft": {
+      "albanese": 19,
+      "taylor": 7,
+      "hanson": 14,
+      "same": 8,
+      "none": 25,
+      "notSure": 27
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 37,
+      "taylor": 8,
+      "hanson": 19,
+      "same": 9,
+      "none": 13,
+      "notSure": 14
+     },
+     "Millennials": {
+      "albanese": 31,
+      "taylor": 10,
+      "hanson": 28,
+      "same": 4,
+      "none": 14,
+      "notSure": 13
+     },
+     "Gen-X": {
+      "albanese": 31,
+      "taylor": 13,
+      "hanson": 27,
+      "same": 4,
+      "none": 14,
+      "notSure": 11
+     },
+     "Baby Boomers": {
+      "albanese": 28,
+      "taylor": 25,
+      "hanson": 19,
+      "same": 4,
+      "none": 15,
+      "notSure": 9
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 28,
+      "taylor": 14,
+      "hanson": 22,
+      "same": 5,
+      "none": 16,
+      "notSure": 15
+     },
+     "Men": {
+      "albanese": 34,
+      "taylor": 16,
+      "hanson": 25,
+      "same": 5,
+      "none": 12,
+      "notSure": 8
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 34,
+      "taylor": 14,
+      "hanson": 18,
+      "same": 7,
+      "none": 13,
+      "notSure": 14
+     },
+     "Outer Metropolitan": {
+      "albanese": 38,
+      "taylor": 16,
+      "hanson": 21,
+      "same": 4,
+      "none": 11,
+      "notSure": 10
+     },
+     "Provincial": {
+      "albanese": 28,
+      "taylor": 20,
+      "hanson": 20,
+      "same": 8,
+      "none": 17,
+      "notSure": 7
+     },
+     "Rural": {
+      "albanese": 23,
+      "taylor": 12,
+      "hanson": 34,
+      "same": 3,
+      "none": 16,
+      "notSure": 12
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 21,
+      "taylor": 19,
+      "hanson": 31,
+      "same": 3,
+      "none": 16,
+      "notSure": 10
+     },
+     "Year 12 or equivalent": {
+      "albanese": 36,
+      "taylor": 13,
+      "hanson": 17,
+      "same": 7,
+      "none": 13,
+      "notSure": 14
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 25,
+      "taylor": 14,
+      "hanson": 31,
+      "same": 6,
+      "none": 14,
+      "notSure": 10
+     },
+     "University degree": {
+      "albanese": 42,
+      "taylor": 17,
+      "hanson": 13,
+      "same": 4,
+      "none": 13,
+      "notSure": 11
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 29,
+      "taylor": 23,
+      "hanson": 21,
+      "same": 4,
+      "none": 13,
+      "notSure": 10
+     },
+     "Owned with a mortgage": {
+      "albanese": 31,
+      "taylor": 13,
+      "hanson": 27,
+      "same": 6,
+      "none": 13,
+      "notSure": 10
+     },
+     "Renting and other": {
+      "albanese": 33,
+      "taylor": 9,
+      "hanson": 22,
+      "same": 6,
+      "none": 16,
+      "notSure": 14
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-10-02",
+   "dateStart": "2026-09-28",
+   "sample": 1000,
+   "sampleEff": 809,
+   "article": "https://www.afr.com/politics/federal/voters-turn-on-albanese-and-chalmers-as-economic-concerns-bite-20261004-p612n5",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr-redbridge-group-and-accent-research-september-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_db6216a1a7594e93b08dbc9ca3c9e51b.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 31,
+    "taylor": 15,
+    "hanson": 26,
+    "same": 4,
+    "none": 14,
+    "notSure": 10
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 77,
+      "taylor": 2,
+      "hanson": 3,
+      "same": 4,
+      "none": 7,
+      "notSure": 7
+     },
+     "Liberal": {
+      "albanese": 8,
+      "taylor": 52,
+      "hanson": 12,
+      "same": 4,
+      "none": 14,
+      "notSure": 10
+     },
+     "CLP/LNP/Nat": {
+      "albanese": 6,
+      "taylor": 65,
+      "hanson": 3,
+      "same": 5,
+      "none": 13,
+      "notSure": 8
+     },
+     "One Nation": {
+      "albanese": 1,
+      "taylor": 6,
+      "hanson": 79,
+      "same": 3,
+      "none": 5,
+      "notSure": 6
+     },
+     "Greens": {
+      "albanese": 53,
+      "taylor": 1,
+      "hanson": 6,
+      "same": 4,
+      "none": 27,
+      "notSure": 9
+     },
+     "Other parties and candidates": {
+      "albanese": 31,
+      "taylor": 18,
+      "hanson": 12,
+      "same": 9,
+      "none": 24,
+      "notSure": 6
+     },
+     "Undecided / will not vote": {
+      "albanese": 14,
+      "taylor": 0,
+      "hanson": 7,
+      "same": 4,
+      "none": 36,
+      "notSure": 39
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 34,
+      "taylor": 17,
+      "hanson": 38,
+      "same": 0,
+      "none": 9,
+      "notSure": 2
+     },
+     "Soft": {
+      "albanese": 34,
+      "taylor": 17,
+      "hanson": 22,
+      "same": 5,
+      "none": 14,
+      "notSure": 8
+     },
+     "Very soft": {
+      "albanese": 21,
+      "taylor": 9,
+      "hanson": 13,
+      "same": 15,
+      "none": 17,
+      "notSure": 25
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 36,
+      "taylor": 8,
+      "hanson": 23,
+      "same": 8,
+      "none": 17,
+      "notSure": 8
+     },
+     "Millennials": {
+      "albanese": 35,
+      "taylor": 7,
+      "hanson": 24,
+      "same": 5,
+      "none": 17,
+      "notSure": 12
+     },
+     "Gen-X": {
+      "albanese": 25,
+      "taylor": 17,
+      "hanson": 32,
+      "same": 1,
+      "none": 14,
+      "notSure": 11
+     },
+     "Baby Boomers": {
+      "albanese": 29,
+      "taylor": 24,
+      "hanson": 26,
+      "same": 2,
+      "none": 10,
+      "notSure": 9
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 29,
+      "taylor": 12,
+      "hanson": 25,
+      "same": 4,
+      "none": 17,
+      "notSure": 13
+     },
+     "Men": {
+      "albanese": 33,
+      "taylor": 18,
+      "hanson": 28,
+      "same": 4,
+      "none": 10,
+      "notSure": 7
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 35,
+      "taylor": 15,
+      "hanson": 19,
+      "same": 3,
+      "none": 17,
+      "notSure": 11
+     },
+     "Outer Metropolitan": {
+      "albanese": 30,
+      "taylor": 13,
+      "hanson": 29,
+      "same": 5,
+      "none": 12,
+      "notSure": 11
+     },
+     "Provincial": {
+      "albanese": 34,
+      "taylor": 17,
+      "hanson": 28,
+      "same": 5,
+      "none": 8,
+      "notSure": 8
+     },
+     "Rural": {
+      "albanese": 26,
+      "taylor": 15,
+      "hanson": 30,
+      "same": 4,
+      "none": 16,
+      "notSure": 9
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 17,
+      "taylor": 11,
+      "hanson": 43,
+      "same": 3,
+      "none": 15,
+      "notSure": 11
+     },
+     "Year 12 or equivalent": {
+      "albanese": 32,
+      "taylor": 16,
+      "hanson": 23,
+      "same": 3,
+      "none": 17,
+      "notSure": 9
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 26,
+      "taylor": 16,
+      "hanson": 30,
+      "same": 6,
+      "none": 13,
+      "notSure": 9
+     },
+     "University degree": {
+      "albanese": 44,
+      "taylor": 15,
+      "hanson": 15,
+      "same": 3,
+      "none": 12,
+      "notSure": 11
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 27,
+      "taylor": 23,
+      "hanson": 26,
+      "same": 1,
+      "none": 13,
+      "notSure": 10
+     },
+     "Owned with a mortgage": {
+      "albanese": 33,
+      "taylor": 10,
+      "hanson": 28,
+      "same": 4,
+      "none": 14,
+      "notSure": 11
+     },
+     "Renting and other": {
+      "albanese": 33,
+      "taylor": 10,
+      "hanson": 26,
+      "same": 8,
+      "none": 15,
+      "notSure": 8
+     }
+    }
+   }
+  },
+  {
+   "house": "RedBridge/Accent",
+   "pollster": "RedBridge/Accent",
+   "date": "2026-11-06",
+   "dateStart": "2026-11-02",
+   "sample": 1005,
+   "sampleEff": 826,
+   "article": "https://www.afr.com/politics/federal/blow-for-pm-as-coalition-closes-in-on-labor-20261108-p61cbv",
+   "measure": "better-pm",
+   "question": "Of the following, who would make the better Prime Minister?",
+   "source": {
+    "kind": "pdf",
+    "path": ".build/redbridge-src/afr-redbridge-group-and-accent-research-november-2026-federal-poll.txt",
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf"
+   },
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "taylor",
+     "name": "Angus Taylor",
+     "roleAtWave": "Leader of the Opposition"
+    },
+    {
+     "leader": "hanson",
+     "name": "Pauline Hanson",
+     "roleAtWave": "Leader of One Nation"
+    }
+   ],
+   "total": {
+    "albanese": 30,
+    "taylor": 16,
+    "hanson": 24,
+    "same": 4,
+    "none": 15,
+    "notSure": 11
+   },
+   "dims": {
+    "Federal vote intention": {
+     "Labor": {
+      "albanese": 79,
+      "taylor": 2,
+      "hanson": 4,
+      "same": 4,
+      "none": 7,
+      "notSure": 4
+     },
+     "Coalition": {
+      "albanese": 5,
+      "taylor": 55,
+      "hanson": 8,
+      "same": 5,
+      "none": 16,
+      "notSure": 11
+     },
+     "One Nation": {
+      "albanese": 1,
+      "taylor": 8,
+      "hanson": 76,
+      "same": 2,
+      "none": 6,
+      "notSure": 7
+     },
+     "Greens": {
+      "albanese": 49,
+      "taylor": 4,
+      "hanson": 4,
+      "same": 3,
+      "none": 29,
+      "notSure": 11
+     },
+     "Other parties and candidates": {
+      "albanese": 33,
+      "taylor": 6,
+      "hanson": 5,
+      "same": 7,
+      "none": 35,
+      "notSure": 14
+     },
+     "Undecided / will not vote": {
+      "albanese": 12,
+      "taylor": 2,
+      "hanson": 4,
+      "same": 8,
+      "none": 32,
+      "notSure": 42
+     }
+    },
+    "Vote softness": {
+     "Solid": {
+      "albanese": 32,
+      "taylor": 18,
+      "hanson": 32,
+      "same": 2,
+      "none": 11,
+      "notSure": 5
+     },
+     "Soft": {
+      "albanese": 33,
+      "taylor": 17,
+      "hanson": 19,
+      "same": 5,
+      "none": 16,
+      "notSure": 10
+     },
+     "Very soft": {
+      "albanese": 18,
+      "taylor": 12,
+      "hanson": 14,
+      "same": 14,
+      "none": 20,
+      "notSure": 22
+     }
+    },
+    "Generation": {
+     "Gen-Z": {
+      "albanese": 38,
+      "taylor": 8,
+      "hanson": 21,
+      "same": 6,
+      "none": 14,
+      "notSure": 13
+     },
+     "Millennials": {
+      "albanese": 31,
+      "taylor": 11,
+      "hanson": 25,
+      "same": 6,
+      "none": 15,
+      "notSure": 12
+     },
+     "Gen-X": {
+      "albanese": 26,
+      "taylor": 17,
+      "hanson": 28,
+      "same": 3,
+      "none": 18,
+      "notSure": 8
+     },
+     "Baby Boomers": {
+      "albanese": 28,
+      "taylor": 24,
+      "hanson": 22,
+      "same": 3,
+      "none": 13,
+      "notSure": 10
+     }
+    },
+    "Gender": {
+     "Women": {
+      "albanese": 29,
+      "taylor": 12,
+      "hanson": 24,
+      "same": 5,
+      "none": 15,
+      "notSure": 15
+     },
+     "Men": {
+      "albanese": 31,
+      "taylor": 20,
+      "hanson": 25,
+      "same": 4,
+      "none": 15,
+      "notSure": 5
+     }
+    },
+    "Location": {
+     "Inner Metropolitan": {
+      "albanese": 37,
+      "taylor": 18,
+      "hanson": 16,
+      "same": 3,
+      "none": 18,
+      "notSure": 8
+     },
+     "Outer Metropolitan": {
+      "albanese": 27,
+      "taylor": 13,
+      "hanson": 26,
+      "same": 6,
+      "none": 16,
+      "notSure": 12
+     },
+     "Provincial": {
+      "albanese": 32,
+      "taylor": 20,
+      "hanson": 26,
+      "same": 3,
+      "none": 10,
+      "notSure": 9
+     },
+     "Rural": {
+      "albanese": 26,
+      "taylor": 16,
+      "hanson": 30,
+      "same": 4,
+      "none": 12,
+      "notSure": 12
+     }
+    },
+    "Education": {
+     "Less than year 12": {
+      "albanese": 19,
+      "taylor": 12,
+      "hanson": 33,
+      "same": 2,
+      "none": 14,
+      "notSure": 20
+     },
+     "Year 12 or equivalent": {
+      "albanese": 39,
+      "taylor": 13,
+      "hanson": 22,
+      "same": 3,
+      "none": 14,
+      "notSure": 9
+     },
+     "TAFE, trade or vocational": {
+      "albanese": 24,
+      "taylor": 19,
+      "hanson": 27,
+      "same": 6,
+      "none": 16,
+      "notSure": 8
+     },
+     "University degree": {
+      "albanese": 37,
+      "taylor": 15,
+      "hanson": 19,
+      "same": 3,
+      "none": 15,
+      "notSure": 11
+     }
+    },
+    "Home ownership": {
+     "Owned outright": {
+      "albanese": 26,
+      "taylor": 23,
+      "hanson": 22,
+      "same": 3,
+      "none": 16,
+      "notSure": 10
+     },
+     "Owned with a mortgage": {
+      "albanese": 29,
+      "taylor": 17,
+      "hanson": 24,
+      "same": 6,
+      "none": 14,
+      "notSure": 10
+     },
+     "Renting and other": {
+      "albanese": 37,
+      "taylor": 6,
+      "hanson": 27,
+      "same": 4,
+      "none": 15,
+      "notSure": 11
+     }
     }
    }
   },

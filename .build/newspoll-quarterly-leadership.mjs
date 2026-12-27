@@ -14,6 +14,8 @@ const pdf = (url) => ({ kind: "pdf", url });
 const Q4_2025_PDF = "https://origin.theaustralian.com.au/wp-content/uploads/2025/12/Newspoll.pdf";
 const Q1_2026_PDF = "https://origin.theaustralian.com.au/wp-content/uploads/2026/04/newspoll5april2026.pdf";
 
+/* Where each quarter's tables were read. A quarter that isn't here is looked up in newspoll-quarterly-src/sources.json,
+   which extract-newspoll-quarterly.mjs fills in when it finds the tables PDF or can read the article. */
 export const SOURCES = {
   "2025-09-11": {},
   "2025-11-20": {
@@ -157,78 +159,137 @@ const readJson = (file, fallback = null) => {
 };
 const leaderComparable = (l) => ({ name: l.name, role: l.role, question: l.question, basisNote: l.basisNote ?? null, total: l.total, dims: l.dims });
 
+/* A quarter's two charts of the ranked choice of prime minister, as ranked-<date>.json holds them. */
+export function parseRankedEmbed(html, url) {
+  const data = infographicDataOf(html), title = clean(String(data?.title ?? ""));
+  const slot = /Quarterly Ranked 1st PM/i.test(title) ? "ranked1st" : /Quarterly 2PMP/i.test(title) ? "twoPmp" : null;
+  if (!slot) return null;
+  const charts = [], questions = new Set();
+  (function walk(o) {
+    if (!o || typeof o !== "object") return;
+    if (typeof o.text === "string" && /^Please rank the following/.test(clean(o.text))) questions.add(clean(o.text));
+    const cd = o.chartData;
+    if (Array.isArray(cd?.sheetnames) && Array.isArray(cd.data) && cd.data.length === cd.sheetnames.length) charts.push(cd);
+    for (const k in o) walk(o[k]);
+  })(data);
+  if (charts.length !== 1 || questions.size !== 1) throw new Error(`${title}: ${charts.length} charts and ${questions.size} questions where one of each was expected`);
+  const text = (c) => String(c?.value ?? c ?? "").trim(), sheets = {};
+  charts[0].sheetnames.forEach((name, i) => {
+    const [header, ...rows] = charts[0].data[i];
+    const cols = header.slice(1).map(text), figures = {};
+    for (const row of rows) figures[text(row[0])] = row.slice(1).map((c) => { const v = text(c); if (!/^\d+$/.test(v)) throw new Error(`${title} ${name}: "${v}" is not a whole percentage`); return +v; });
+    if (Object.values(figures).some((v) => v.length !== cols.length)) throw new Error(`${title} ${name}: a row of another length`);
+    sheets[name] = { cols, ...figures };
+  });
+  return [slot, { url, title, question: [...questions][0], sheets }];
+}
+
+/* A quarter pools the quarter's own polls, so each leader's rating has to sit near those polls' average:
+   an embed that has rolled on to another quarter, or another table, doesn't. */
+export function nearOwnPolls(leader, table, wave, approval) {
+  const own = approval.filter((r) => r.firm === "Newspoll" && r.date <= wave.date && (!wave.dateStart || r.date >= wave.dateStart));
+  const nets = own.map((r) => (leader === "albanese" ? r.alb : leader === "hanson" ? r.han : r.oppName?.toLowerCase() === leader ? r.opp : null)).filter((v) => v != null);
+  if (!nets.length) return null;
+  const mean = nets.reduce((a, b) => a + b, 0) / nets.length, net = table.total.sat - table.total.dis;
+  return Math.abs(net - mean) <= 4 ? null : `${wave.date} ${leader}: ${net} net in the quarterly table, ${mean.toFixed(1)} on average in the quarter's own polls`;
+}
+
 export async function run(overrides = {}) {
   const ctx = {
     pollsPath: path.join(ROOT, "data", "polls.json"),
     outPath: path.join(ROOT, "data", "newspoll-quarterly-leadership.json"),
+    srcDir: path.join(HERE, "newspoll-quarterly-src"),
     writeFiles: !process.argv.includes("--check"),
+    verify: process.argv.includes("--verify"),   // read the quarters on file again as well, at their sources
     onlyDates: null,
     fetchText: async (url) => (await fetchText(url)).text,
     pdfText: async (url) => pdfToText(Buffer.from(await (await fetch(url)).arrayBuffer()), path.basename(new URL(url).pathname, ".pdf")),
     ...overrides,
   };
-  const polls = readJson(ctx.pollsPath, {}).polls ?? [];
+  const { polls = [], approval = [] } = readJson(ctx.pollsPath, {});
   const previous = readJson(ctx.outPath, { waves: [] });
-  const waves = [], unavailable = [];
-  const sourceText = new Map();
+  const found = readJson(path.join(ctx.srcDir, "sources.json"), {});
+  const waves = [], unavailable = [], added = [], problems = [], waiting = [], pdfs = new Map();
+  let changed = false;
+  const keep = (name, text) => {
+    const file = path.join(ctx.srcDir, name);
+    if (fs.existsSync(file) || !ctx.writeFiles) return;
+    fs.mkdirSync(ctx.srcDir, { recursive: true });
+    writeAtomic(file, text); changed = true;
+  };
+  const readPdf = async (url) => { if (!pdfs.has(url)) { const text = await ctx.pdfText(url); pdfs.set(url, { text, leaders: parseLeaderPdfs(text) }); } return pdfs.get(url); };
+  const entry = (parsed, kind, source) => ({ name: parsed.name, role: parsed.role, question: parsed.question, basisNote: parsed.basisNote ?? null, kind, source, total: parsed.total, dims: parsed.dims });
+
   for (const p of polls.filter((p) => p.pollster === "Newspoll (pooled)")) {
     if (ctx.onlyDates && !ctx.onlyDates.includes(p.date)) continue;
-    const sources = SOURCES[p.date];
-    if (!sources) throw new Error(`no quarterly leadership source map for ${p.date}`);
-    if (Object.keys(sources).length === 0) {
+    const sources = SOURCES[p.date], old = (previous.waves ?? []).find((w) => w.date === p.date);
+    const envelope = { date: p.date, dateStart: p.dateStart ?? null, published: p.published ?? null, sample: p.sample ?? null, article: p.url };
+    if (sources && !Object.keys(sources).length) {
       unavailable.push({ date: p.date, article: p.url,
         reason: "No immutable per-group satisfaction table located; the article's surviving projects are rolling charts that now show later quarters. No figures filed." });
       continue;
     }
+    if (old && !ctx.verify) { waves.push({ ...envelope, leaders: old.leaders }); continue; }
     const leaders = {};
-    for (const [expected, source] of Object.entries(sources)) {
-      let parsed;
-      if (source.kind === "pdf") {
-        if (!sourceText.has(source.url)) sourceText.set(source.url, parseLeaderPdfs(await ctx.pdfText(source.url)));
-        parsed = sourceText.get(source.url)[expected];
-        if (!parsed) throw new Error(`${p.date} ${expected}: PERFORMANCE block missing from ${source.url}`);
-      } else {
-        parsed = parseLeaderEmbed(await ctx.fetchText(source.url));
+    try {
+      if (sources) for (const [expected, source] of Object.entries(sources)) {
+        const parsed = source.kind === "pdf" ? (await readPdf(source.url)).leaders[expected] : parseLeaderEmbed(await ctx.fetchText(source.url));
         if (!parsed) throw new Error(`${p.date} ${expected}: no unambiguous performance table at ${source.url}`);
         if (parsed.leader !== expected) throw new Error(`${p.date} ${expected}: source instead names ${parsed.leader}`);
+        leaders[expected] = entry(parsed, source.kind, source.url);
       }
-      leaders[expected] = {
-        name: parsed.name, role: parsed.role, question: parsed.question,
-        basisNote: parsed.basisNote ?? null, kind: source.kind, source: source.url,
-        total: parsed.total, dims: parsed.dims,
-      };
+      else if (found[p.date]) {
+        const { pdf: file, embeds = [] } = found[p.date], ranked = {};
+        if (file) for (const [id, parsed] of Object.entries((await readPdf(file)).leaders)) leaders[id] = entry(parsed, "pdf", file);
+        else for (const embed of embeds) {
+          const url = ig(embed).url, html = await ctx.fetchText(url), parsed = parseLeaderEmbed(html), chart = parsed ? null : parseRankedEmbed(html, url);
+          if (parsed && leaders[parsed.leader]) throw new Error(`${p.date} ${parsed.leader}: two charts of the same rating`);
+          if (parsed) leaders[parsed.leader] = entry(parsed, "infogram", url);
+          if (chart) ranked[chart[0]] = chart[1];
+        }
+        for (const [id, table] of Object.entries(leaders)) { const bad = nearOwnPolls(id, table, p, approval); if (bad) throw new Error(bad); }
+        if (Object.keys(leaders).length && !leaders.albanese) throw new Error(`${p.date}: the Prime Minister's table is missing`);
+        if (file && /^BETTER PRIME MINISTER/m.test(pdfs.get(file).text)) keep(`tables-${p.date}.txt`, pdfs.get(file).text);
+        if (Object.keys(ranked).length) keep(`ranked-${p.date}.json`, JSON.stringify({ _read: `Read by newspoll-quarterly-leadership.mjs from the charts in ${found[p.date].article}. Column order as printed.`, ...ranked }, null, 1) + "\n");
+      }
+      if (!Object.keys(leaders).length) throw Object.assign(new Error(`Newspoll quarterly ${p.date}: its vote by group is on file and its leader ratings by group are not; no tables PDF or readable article was found`), { waiting: true });
+      for (const [id, before] of Object.entries(old?.leaders ?? {})) {
+        if (!leaders[id]) throw new Error(`${p.date} ${id}: source map dropped a recorded leader`);
+        if (JSON.stringify(leaderComparable(before)) !== JSON.stringify(leaderComparable(leaders[id])))
+          throw new Error(`${p.date} ${id}: live source figures or basis drifted from the store`);
+      }
+      waves.push({ ...envelope, leaders });
+      if (!old) added.push(p.date);
+    } catch (e) {
+      (e.waiting ? waiting : problems).push(String(e.message || e).slice(0, 240));
+      if (old) waves.push(old);
     }
-    waves.push({ date: p.date, dateStart: p.dateStart ?? null, published: p.published ?? null,
-      sample: p.sample ?? null, article: p.url, leaders });
   }
   for (const old of previous.waves ?? []) {
     if (ctx.onlyDates && !ctx.onlyDates.includes(old.date)) continue;
-    const current = waves.find((w) => w.date === old.date);
-    if (!current) throw new Error(`${old.date}: wave would disappear`);
-    for (const [leader, before] of Object.entries(old.leaders ?? {})) {
-      const after = current.leaders[leader];
-      if (!after) throw new Error(`${old.date} ${leader}: source map dropped a recorded leader`);
-      if (JSON.stringify(leaderComparable(before)) !== JSON.stringify(leaderComparable(after)))
-        throw new Error(`${old.date} ${leader}: live source figures or basis drifted from the store`);
-    }
+    if (!waves.some((w) => w.date === old.date)) { problems.push(`${old.date}: a quarter on file is no longer in data/polls.json`); waves.push(old); }
   }
+  waves.sort((a, b) => a.date.localeCompare(b.date));
   const store = {
     _about: "Newspoll (pooled) quarterly leader-satisfaction breakdowns, rebuilt from the cited PDFs/static Infograms by .build/newspoll-quarterly-leadership.mjs. Printed sat/dis/uncommitted shares, never inferred. Read by .build/data-step/leader-groups.mjs for the leadership page's groups. Source drift is a guard, not a rewrite.",
     waves,
     unavailable,
   };
   const output = JSON.stringify(store, null, 2) + "\n";
-  const changed = !fs.existsSync(ctx.outPath) || fs.readFileSync(ctx.outPath, "utf8") !== output;
-  if (changed && ctx.writeFiles) writeAtomic(ctx.outPath, output);
-  return { changed, waves: waves.length, leaders: waves.reduce((n, w) => n + Object.keys(w.leaders).length, 0), unavailable: unavailable.map((w) => w.date) };
+  const moved = !fs.existsSync(ctx.outPath) || fs.readFileSync(ctx.outPath, "utf8") !== output;
+  if (moved && ctx.writeFiles) writeAtomic(ctx.outPath, output);
+  return { changed: changed || moved, added, problems, waiting, waves: waves.length, leaders: waves.reduce((n, w) => n + Object.keys(w.leaders).length, 0), unavailable: unavailable.map((w) => w.date) };
 }
 
 if (!LIB_MODE) {
   run().then((r) => {
+    for (const p of r.problems) console.log(`problem ${p}`);
+    for (const w of r.waiting) console.log(`waiting ${w}`);
     console.log(`NPQL_STATUS ${JSON.stringify(r)}`);
+    if (r.problems.length) process.exitCode = 2;
   }).catch((e) => {
     console.error(`NPQL_GUARD ${String(e?.stack || e).slice(0, 700)}`);
-    console.log(`NPQL_STATUS ${JSON.stringify({ changed: false, guard: String(e.message || e).slice(0, 240) })}`);
+    console.log(`NPQL_STATUS ${JSON.stringify({ changed: false, problems: [String(e.message || e).slice(0, 240)] })}`);
     process.exit(2);
   });
 }

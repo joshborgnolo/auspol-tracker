@@ -320,7 +320,7 @@ async function bodyOf(ctx, url) {
 export function bodyFacts(html, anchorIso) {
   if (!html) return {};
   const ids = [...new Set([
-    ...[...html.matchAll(/e\.infogram\.com\/(_\/)?([A-Za-z0-9]+)/g)].map((m) => `${m[1] ?? ""}${m[2]}`),
+    ...[...html.matchAll(/e\.infogram\.com\/(_\/)?([A-Za-z0-9-]+)/g)].map((m) => `${m[1] ?? ""}${m[2]}`),
     ...[...html.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]).filter((v) => /^(_\/)?[A-Za-z0-9_-]{4,}$/.test(v)),
   ])];
   const tables = [...html.matchAll(/https:\/\/origin\.theaustralian\.com\.au\/wp-content\/uploads\/[\d/]+[^"'\s]+\.pdf/g)][0]?.[0] ?? null;
@@ -374,6 +374,24 @@ export async function run(overrides = {}) {
     } catch { /* the origin CDN serving a stale 404 for a while is not news */ }
   }
 
+  /* The same article (or tables PDF) carries the leaders' ratings by group and the
+     better prime minister table. Where this run could see them is written down for
+     newspoll-quarterly-leadership.mjs, whether or not the quarter's vote was filed
+     by hand first. `unread`: a quarterly story newer than the last quarter on file
+     that this run could find but not read – what check-newspoll-quarterly.mjs says out loud. */
+  const sourcesPath = path.join(ctx.srcDir, "sources.json");
+  const sources = readJson(sourcesPath, {});
+  const unread = [];
+  const remember = (date, found) => {
+    if (!date || (!found.pdf && !found.embeds?.length)) return;
+    const had = sources[date] ?? {}, next = { ...had, ...(found.article ? { article: found.article } : {}), ...(found.pdf ? { pdf: found.pdf } : {}),
+      embeds: [...new Set([...(had.embeds ?? []), ...(found.embeds ?? [])])] };
+    if (canon(next) === canon(had)) return;
+    sources[date] = next;
+    if (ctx.writeFiles) { fs.mkdirSync(ctx.srcDir, { recursive: true }); writeAtomic(sourcesPath, JSON.stringify(sources, null, 2) + "\n"); }
+    changed = true;
+  };
+
   const latestPooled = poolRows.map((p) => (p.published ?? p.date).slice(0, 10)).sort().pop() ?? null;
   for (const c of await discover(ctx, latestPooled)) {
     const pubDay = (c.pubIso ?? "").slice(0, 10);
@@ -384,6 +402,10 @@ export async function run(overrides = {}) {
     // rung 1: full-tables PDF (body-linked, else blind probe of its month)
     let pdfUrl = facts.tables ?? null;
     if (!pdfUrl && pubDay) for (const u of probeNames(pubDay)) { if (await ctx.headOk(u)) { pdfUrl = u; break; } }
+    // Poll Bludger's thread is dated only in its address, and follows the story by up to two days
+    const threadDay = pubDay ? null : /\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(c.url)?.slice(1, 4).join("-") ?? null;
+    if (!pdfUrl && threadDay && latestPooled && (Date.parse(threadDay) - Date.parse(latestPooled)) / DAY > 14)
+      for (const back of [1, 0, 2]) for (const u of pdfUrl ? [] : probeNames(new Date(Date.parse(threadDay) - back * DAY).toISOString().slice(0, 10))) { if (await ctx.headOk(u)) { pdfUrl = u; break; } }
     if (pdfUrl) {
       try {
         const text = ctx.pdfText(await ctx.fetchBuffer(pdfUrl), "np-quarterly");
@@ -398,6 +420,7 @@ export async function run(overrides = {}) {
         // an already-filed wave must not re-enter the guard path (the 2025
         // quarterly PDFs legitimately print a two-party table – guarded
         // on new filings, but expected on those older rows).
+        remember(win?.end, { article: c.url, pdf: pdfUrl, embeds: facts.ids });
         if (win?.end && filedDates.has(win.end)) {
           skippedExisting.push(`${POOLSTER}|${win.end}`);
           const ex = rows.find((p) => p.pollster === POOLSTER && p.date === win.end);
@@ -437,7 +460,14 @@ export async function run(overrides = {}) {
         break;
       }
     }
-    if (!wave || !wave.date) { if (body || pdfUrl) notes.push(`pending ${c.url}: no quarterly wave parsed`); continue; }
+    if (wave?.kind === "infogram") remember(wave.date, { article: c.url, embeds: facts.ids });
+    if (!wave || !wave.date) {
+      if (body || pdfUrl) notes.push(`pending ${c.url}: no quarterly wave parsed`);
+      const day = pubDay || threadDay;
+      // Poll Bludger's thread and The Australian's own story follow a quarter by days, not weeks
+      if (day && latestPooled && (Date.parse(day) - Date.parse(latestPooled)) / DAY > 14) unread.push({ title: clean(c.title), url: c.url, day });
+      continue;
+    }
 
     const url = /theaustralian\.com\.au|msn\.com|news\.com\.au|skynews\.com\.au/.test(c.url) ? c.url
       : (wave.kind === "pdf" ? wave.source : c.url);
@@ -490,7 +520,7 @@ export async function run(overrides = {}) {
     writeAtomic(ctx.outPath, JSON.stringify(store, null, 2) + "\n");
     writeAtomic(ctx.pollsPath, JSON.stringify(D, null, 2) + "\n");
   }
-  return { changed, filed, healed, guarded, skippedExisting, notes, exit: 0 };
+  return { changed, filed, healed, guarded, skippedExisting, notes, unread, exit: 0 };
 }
 
 async function main() {
@@ -502,7 +532,7 @@ async function main() {
     return r.exit ?? 2;
   }
   for (const g of r.guarded ?? []) console.log(`NPQ_GUARD ${g}`);
-  console.log(`NPQ_STATUS ${JSON.stringify({ changed: r.changed, filed: r.filed, healed: r.healed, guarded: r.guarded, skippedExisting: r.skippedExisting, notes: r.notes })}`);
+  console.log(`NPQ_STATUS ${JSON.stringify({ changed: r.changed, filed: r.filed, healed: r.healed, guarded: r.guarded, skippedExisting: r.skippedExisting, unread: r.unread, notes: r.notes })}`);
   return r.exit ?? 0;
 }
 

@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildStore, guardAgainstDrift, recordId, run, subgroupCount } from "./leader-rating-subgroups.mjs";
+import { buildStore, recordId, run, subgroupCount } from "./leader-rating-subgroups.mjs";
 
-const store = await buildStore();
+const { store, problems } = await buildStore({ previous: JSON.parse(fs.readFileSync(new URL("../data/leader-rating-subgroups.json", import.meta.url), "utf8")) });
+assert.deepEqual(problems, [], "every house reads");
 const summary = Object.fromEntries(store.houses.map((h) => [h.house, h]));
 const expected = {
   "Resolve": { waves: 67, leaders: 134, subgroupObservations: 1206, people: 5 },
@@ -42,24 +43,20 @@ const freshwaterMarch = store.waves.find((w) => w.house === "Freshwater Strategy
 assert.ok(Object.values(freshwaterMarch.leaders[0].dims).some((g) => Object.keys(g).length === 3));
 console.log("2. corrected leader identities and formerly missing coverage: OK");
 
-const exemplar = store.waves[0];
-for (const mutation of [
-  (w) => { w.sample = 999; },
-  (w) => { w.dateStart = "not-the-source-window"; },
-  (w) => { w.question = "changed question"; },
-  (w) => { w.article = "https://example.test/changed"; },
-  (w) => { w.pollster = "changed source"; },
-  (w) => { w.notes = ["changed note"]; },
-  (w) => { w.leaders[0].total.totalGood += 1; },
-]) {
-  const previous = { waves: [structuredClone(exemplar)] };
-  mutation(previous.waves[0]);
-  assert.throws(() => guardAgainstDrift(store, previous), /drifted/);
+/* how a house takes in a new poll, and what stops it, is test-leader-groups-replay.mjs's */
+const own = store.waves.filter((w) => w.house === "Resolve"), houses = { Resolve: () => structuredClone(own) };
+const against = async (mutate) => { const previous = { waves: structuredClone(own) }; mutate(previous.waves[0]); return { previous, ...await buildStore({ previous, houses }) }; };
+for (const mutate of [(w) => { w.question = "changed question"; }, (w) => { w.pollster = "changed source"; }, (w) => { w.leaders[0].total.totalGood += 1; }, (w) => { w.leaders.push({ ...w.leaders[0], leader: "somebody" }); }]) {
+  const r = await against(mutate);
+  assert.equal(r.problems.length, 1, "what is on file differs from the source");
+  assert.deepEqual(r.store.waves, r.previous.waves, "and stays until someone looks");
 }
-const disappeared = structuredClone(store);
-disappeared.waves[0].leaders.pop();
-assert.throws(() => guardAgainstDrift(disappeared, store), /disappeared/);
-console.log("3. wave metadata, figures and disappearance guards: OK");
+for (const mutate of [(w) => { w.sample = 999; }, (w) => { w.dateStart = "2021-04-01"; }, (w) => { w.article = "https://example.test/changed"; }]) {
+  const r = await against(mutate);
+  assert.deepEqual(r.problems, [], "a poll's sample, dates and article follow the site's own row");
+  assert.deepEqual(r.store.waves, own);
+}
+console.log("3. figures and questions are held, a poll's details follow the site: OK");
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "leader-subgroups-test-"));
 const outPath = path.join(dir, "store.json");

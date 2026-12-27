@@ -25,6 +25,7 @@ import { cardAltOf, cardContest, cardFigs, headlineView } from "./share-card.mjs
 import { sunGlyph } from "./sun-glyph.mjs";
 import { rewriteTideArt } from "./tide-art.mjs";
 import { run as updateLeaderSubgroups } from "../leader-rating-subgroups.mjs";
+import { run as updateLeaderQuestions } from "../leader-questions-by-group.mjs";
 import { validate } from "./validate.mjs";
 
 const HERE = import.meta.dirname, ROOT = path.resolve(HERE, "..", "..");
@@ -52,13 +53,16 @@ if (errors.length) {
 }
 console.log(`validated ${DATA.polls.length} polls · ${exempted.length} documented exceptions · ${orphans.length} leadership-only rows`);
 
-/* ---- 1b. the leaders' ratings by group, from the tables the updaters save ----
-   A table it can't read, or one whose old figures have changed, leaves the store as it was and the site still builds;
-   test-leader-rating-subgroups.mjs is what fails until someone looks. */
-try {
-  const r = await updateLeaderSubgroups();
-  if (r.changed) console.log(`leader ratings by group: store rebuilt, ${r.waves} waves`);
-} catch (e) { console.warn(`leader ratings by group: store left as it was – ${String(e && e.message || e).slice(0, 200)}`); }
+/* ---- 1b. the leaders' ratings and preferred prime minister by group, from the tables the updaters save ----
+   So a new poll's groups go up with the poll. A house whose tables can't be read, or whose old figures have changed,
+   stays as it was and the site still builds: leader-groups-update.mjs, run daily, is what fails until someone looks. */
+for (const [what, update] of [["leader ratings", updateLeaderSubgroups], ["leader questions", updateLeaderQuestions]]) {
+  try {
+    const r = await update();
+    if (r.changed) console.log(`${what} by group: store rebuilt${r.added.length ? `, ${r.added.length} new` : ""}`);
+    for (const p of r.problems) console.warn(`${what} by group: left as it was – ${p}`);
+  } catch (e) { console.warn(`${what} by group: store left as it was – ${String(e && e.message || e).slice(0, 200)}`); }
+}
 
 /* ---- 2. the figures ---------------------------------------------------- */
 /* run in this process, with its forty or so lines of diagnostics muted; `node gen-data.mjs` prints them */

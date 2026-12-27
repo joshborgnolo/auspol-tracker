@@ -1,9 +1,11 @@
 /* Run: node .build/test-leader-subgroups-demosau.mjs */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import {
   assertSiteRatingsAgree,
+  LAST_CHECKED,
   buildWaves,
   interactiveLeaders,
   MEASURE,
@@ -13,10 +15,13 @@ import {
   trendLeaders,
   TRENDS_PATH,
 } from "./leader-subgroups-demosau.mjs";
-import { loadInteractive, loadTrends, TRENDS_URL } from "./demosau-trends.mjs";
+import { loadInteractive, TRENDS_URL } from "./demosau-trends.mjs";
 
-const waves = await buildWaves();
-const trends = await loadTrends();
+/* The page as it stood when October 2026 was its current poll, which is the only time it prints October in full.
+   The polls to here are pinned one by one; how a later one arrives is test-leader-groups-replay.mjs's. */
+const trends = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/demosau-trends-october-2026.json.gz", import.meta.url))));
+const checked = (list) => list.filter((w) => w.date <= LAST_CHECKED);
+const waves = checked(await buildWaves({ trends }));
 const novemberUrl = NOVEMBER_URL;
 const november = await loadInteractive(novemberUrl);
 const byDate = new Map(waves.map((wave) => [wave.date, wave]));
@@ -186,7 +191,7 @@ assert.throws(() => trendLeaders(duplicateSubgroup, "p02"), /duplicate subgroup 
 const conflictingPrint = structuredClone(trends);
 conflictingPrint.ratings.find((row) => row.poll === "p02" && row.leader === "albanese").net = -10;
 assert.throws(() => trendLeaders(conflictingPrint, "p02"), /printed net -10 disagrees/);
-assert.deepEqual(await buildWaves(), waves, "two cache-only builds are byte-for-byte deterministic");
+assert.deepEqual(checked(await buildWaves({ trends })), waves, "two cache-only builds are byte-for-byte deterministic");
 console.log("6. duplicate/net guards and stable repeats: OK");
 
 console.log(`DemosAU leader-subgroup tests passed: ${waves.length} waves, ${allLeaders.length} leader entries, ${allCells.length} cells, ${allCells.filter((cell) => cell.neu === null).length} null-neutral cells.`);

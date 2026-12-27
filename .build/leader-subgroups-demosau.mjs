@@ -68,6 +68,14 @@ const GROUP_INFO = {
   vi_on: ["vote", "One Nation"], vi_oth: ["vote", "Other"], vi_dk: ["vote", "Undecided"],
 };
 
+/* The waves to here are read against exact lists of people and groups. A later
+   one is new, and comes in either of the house's two forms: a row on the trends
+   page, or an interactive of its own (the poll's releaseUrl). It has to rate the
+   Prime Minister, the Opposition Leader and Pauline Hanson; a person or a group
+   this file doesn't know is left out and named to `notice`. */
+export const LAST_CHECKED = "2026-11-22";
+export const isInteractive = (url) => /^https:\/\/demosau\.com\/wp-content\/uploads\/DemosAU\/(?!.*poll-trends).+\.html$/i.test(url || "");
+
 function sameSet(actual, expected, where) {
   const a = [...actual].sort(), e = [...expected].sort();
   if (a.length !== e.length || a.some((v, i) => v !== e[i])) {
@@ -164,11 +172,13 @@ function sourceFor(kind) {
 /* p01–p09 are the trend rows alone. October's report table is authoritative
  * because it adds Shoebridge and raw/effective group bases; every duplicate
  * trend cell must agree with it before the richer table is emitted. */
-export function trendLeaders(data, poll) {
-  if (!TREND_POLLS.includes(poll)) throw new Error(`unknown DemosAU trend wave ${poll}`);
+export function trendLeaders(data, poll, notice = () => {}) {
   const wave = data.polls.find((w) => w.poll === poll);
   if (!wave) throw new Error(`${poll}: wave metadata missing`);
-  const isOctober = poll === "p10";
+  // the page gives its current wave a report table of its own (October's, so far)
+  const isOctober = data.oct?.meta?.poll === poll;
+  const isNew = !TREND_POLLS.includes(poll);
+  if (isNew || (poll === "p10" && !isOctober) || (isOctober && poll !== "p10")) return anyTrendLeaders(data, wave, isOctober, notice);
   const metaGroups = isOctober ? data.oct?.groups : data.trend_groups?.groups;
   const groups = groupMap(metaGroups, `${poll} groups`);
   const source = sourceFor("trends");
@@ -276,6 +286,42 @@ export function trendLeaders(data, poll) {
   return [...leaders.values()];
 }
 
+/* A trend wave with no exact list to hold it to. Each cell is still checked, and
+   with a report table every cell it shares with the trend rows must agree. */
+function anyTrendLeaders(data, wave, isCurrent, notice) {
+  const poll = wave.poll, where = `DemosAU ${wave.end}`, source = sourceFor("trends");
+  const groups = groupMap([...(data.trend_groups?.groups || []), ...(isCurrent ? data.oct.groups || [] : [])
+    .filter((g) => !(data.trend_groups?.groups || []).some((t) => t.group === g.group))], where);
+  const people = [...identities(wave.opp), { source: "shoebridge", ...PEOPLE.shoebridge }];
+  const leaders = new Map();
+  const put = (person, group, value) => {
+    const identity = people.find((p) => p.source === person);
+    if (!identity) { notice(`${where}: "${person}" is rated and isn't mapped`); return; }
+    if (group !== "total" && !GROUP_INFO[group]) { notice(`${where}: group "${group}" isn't mapped, and is left out`); return; }
+    if (!leaders.has(person)) leaders.set(person, emptyLeader(identity, source));
+    const leader = leaders.get(person);
+    const meta = group === "total" ? null : requireGroupMeta(groups, group, where);
+    const had = meta ? leader.dims[meta.dim]?.[group] : leader.total;
+    if (!had) { if (meta) insertGroup(leader, meta, group, value); else leader.total = value; return; }
+    for (const k of ["pos", "neu", "neg"]) if (had[k] != null && value[k] != null && had[k] !== value[k]) throw new Error(`${where} ${person} ${group}: ${k} is ${had[k]} in one table and ${value[k]} in another`);
+    for (const k of ["net", "n", "ess"]) if (had[k] == null && value[k] != null) had[k] = value[k];
+  };
+  if (isCurrent) for (const row of (data.oct.results || []).filter((r) => /^r_/.test(r.q))) put(row.q.slice(2), row.group, basedCell(row, `${where} ${row.q} ${row.group}`));
+  for (const row of (data.ratings || []).filter((r) => r.poll === poll)) put(row.leader, "total", cell(row, `${where} total ${row.leader}`, row.net));
+  for (const row of (data.trend_groups?.ratings || []).filter((r) => r.poll === poll)) put(row.leader, row.group, cell(row, `${where} ${row.leader} ${row.group}`, row.net));
+  const out = people.map((p) => leaders.get(p.source)).filter(Boolean);
+  requireSiteLeaders(out, where, notice);
+  return out;
+}
+
+/* National figures for the three leaders the site follows, or it isn't this poll's table. */
+function requireSiteLeaders(leaders, where, notice) {
+  for (const id of ["albanese", "hanson"]) if (!leaders.some((l) => l.leader === id)) throw new Error(`${where}: no rating of ${PEOPLE[id].name}`);
+  if (!leaders.some((l) => l.roleAtWave === "Opposition Leader")) throw new Error(`${where}: no rating of the Opposition Leader`);
+  for (const l of leaders) if (!l.total) throw new Error(`${where}: no national rating of ${l.name}`);
+  if (!leaders.some((l) => Object.keys(l.dims).length)) notice(`${where}: national ratings only so far, none by group`, { waiting: true });
+}
+
 const NOVEMBER_QUESTIONS = {
   ppl1: { leader: "albanese", title: "Anthony Albanese (Prime Minister, Labor)" },
   ppl2: { leader: "taylor", title: "Angus Taylor (Opposition Leader, Liberal)" },
@@ -333,6 +379,39 @@ export function interactiveLeaders(read) {
   return leaders;
 }
 
+/* Any later interactive, by the same contract: script#poll-data, the "ppl"
+   battery, Positive/Neutral/Negative in that order. */
+export function anyInteractiveLeaders(read, { url, path: file, date }, notice = () => {}) {
+  const data = read.data, where = `DemosAU ${date} interactive`, groups = groupMap(data.groups, where);
+  const national = data.groups.find((g) => g.group === "total"), survey = data.survey?.[0];
+  if (!Number.isInteger(national?.n) || survey?.sample_size !== national.n) throw new Error(`${where}: national sample missing or inconsistent`);
+  const source = { kind: "interactive", path: file, url }, leaders = [];
+  for (const q of (data.questions || []).filter((row) => row.battery === "ppl")) {
+    const [, name, office] = /^(.+?) \(([^)]+)\)$/.exec(q.title) || [];
+    const identity = Object.values(PEOPLE).find((p) => p.name === name);
+    if (!identity) {
+      if (!name || /Prime Minister|Opposition Leader/.test(office)) throw new Error(`${where}: ${q.title} isn't a leader this reader knows`);
+      notice(`${where}: ${q.title} is rated and isn't mapped`);
+      continue;
+    }
+    if (/^Prime Minister/.test(office) !== (identity.roleAtWave === "Prime Minister") || /^Opposition Leader/.test(office) !== (identity.roleAtWave === "Opposition Leader")) throw new Error(`${where}: ${name} is now titled ${office}`);
+    if (q.wording !== QUESTION || q.kind !== "scale" || q.a_label !== "Positive" || q.b_label !== "Negative") throw new Error(`${where}: ${name}'s question or its answers changed`);
+    const options = (data.options || []).filter((o) => o.question === q.question).sort((a, b) => a.pos - b.pos).map((o) => o.option);
+    if (options.join("|") !== "Positive|Neutral|Negative") throw new Error(`${where}: ${name}'s answers are ${options}`);
+    const leader = emptyLeader(identity, source);
+    for (const [gid, values] of Object.entries(data.results?.[q.question] || {})) {
+      if (gid !== "total" && !GROUP_INFO[gid]) { notice(`${where}: group "${gid}" isn't mapped, and is left out`); continue; }
+      if (!Array.isArray(values) || values.length !== 3) throw new Error(`${where}: ${name} ${gid} is not a row of three answers`);
+      const value = basedCell({ values: { pos: values[0], neu: values[1], neg: values[2] }, n: data.groups.find((g) => g.group === gid)?.n }, `${where} ${name} ${gid}`);
+      if (gid === "total") leader.total = { ...value, ess: survey.effective_sample_size };
+      else insertGroup(leader, requireGroupMeta(groups, gid, where), gid, value);
+    }
+    leaders.push(leader);
+  }
+  requireSiteLeaders(leaders, where, notice);
+  return leaders;
+}
+
 function canonicalFor(polls, date) {
   const rows = polls.filter((row) => row.pollster === "DemosAU" && row.date === date);
   if (rows.length !== 1) throw new Error(`${date}: expected one canonical DemosAU poll row, found ${rows.length}`);
@@ -369,13 +448,17 @@ function observations(waves) {
   return { national, subgroup, nullNeutral, total: national + subgroup };
 }
 
-function assertCoverage(waves) {
+/* October 2026 keeps its report table (Shoebridge, and each group's base) only
+   while it is the page's current wave; the store keeps what was read then. */
+function assertCoverage(all, octoberTable) {
+  const waves = all.filter((w) => w.date <= LAST_CHECKED);
   sameSet(waves.map((w) => w.date), [
     "2026-01-06", "2026-01-21", "2026-02-20", "2026-04-14", "2026-05-20",
     "2026-06-18", "2026-07-08", "2026-08-20", "2026-09-14", "2026-10-26", "2026-11-22",
   ], "DemosAU wave dates");
   const count = observations(waves);
-  if (count.subgroup !== 698 || count.national !== 34 || count.total !== 732 || count.nullNeutral !== 36) {
+  const [subgroup, national] = octoberTable ? [698, 34] : [673, 33];
+  if (count.subgroup !== subgroup || count.national !== national || count.total !== subgroup + national || count.nullNeutral !== 36) {
     throw new Error(`DemosAU observation coverage changed: ${JSON.stringify(count)}`);
   }
 }
@@ -388,38 +471,63 @@ export function assertSiteRatingsAgree(wave, approval) {
   for (const { leader, name, total } of wave.leaders) {
     const slot = leader === "albanese" ? "alb" : leader === "hanson" ? "han"
       : leader === approval.oppName?.toLowerCase() ? "opp" : null;
-    if (slot && approval[slot] != null && approval[slot] !== total.net) {
-      throw new Error(`${wave.date}: DemosAU prints ${name} at ${total.net}; polls.json has ${approval[slot]}`);
+    const net = total.net ?? Math.round((total.pos - total.neg) * 10) / 10;
+    if (slot && approval[slot] != null && approval[slot] !== net) {
+      throw new Error(`${wave.date}: DemosAU prints ${name} at ${net}; polls.json has ${approval[slot]}`);
     }
   }
 }
 
-export async function buildWaves() {
-  const [trends, november] = await Promise.all([loadTrends(), loadInteractive(NOVEMBER_URL)]);
-  const canonical = JSON.parse(fs.readFileSync(POLLS_PATH, "utf8"));
+/* The site's DemosAU polls that have an interactive release of their own. */
+export function interactiveRows(polls) {
+  return polls.filter((row) => row.pollster === "DemosAU" && isInteractive(row.releaseUrl));
+}
+
+/* trends, canonical and interactive(url) stand in for the committed copies in the tests */
+export async function buildWaves({ notice = () => {}, trends: given = null, canonical: site = null, interactive = loadInteractive } = {}) {
+  const trends = given ?? await loadTrends();
+  const canonical = site ?? JSON.parse(fs.readFileSync(POLLS_PATH, "utf8"));
   const polls = canonical.polls || [];
-  sameSet(trends.polls.map((w) => w.poll), TREND_POLLS, "trend wave inventory");
+  const ratingOn = (date) => (canonical.approval || []).find((r) => r.firm === "DemosAU" && r.date === date);
+  const missing = TREND_POLLS.filter((p) => !trends.polls.some((w) => w.poll === p));
+  if (missing.length) throw new Error(`DemosAU's trends page no longer has ${missing}`);
   const waves = [];
 
+  const own = interactiveRows(polls);
+  if (own.filter((row) => row.releaseUrl === NOVEMBER_URL).length !== 1) throw new Error("November: expected one canonical interactive-wave join");
+  for (const row of own) {
+    const read = await interactive(row.releaseUrl);
+    interactiveFacts(read, { row });
+    if (row.releaseUrl === NOVEMBER_URL) { waves.push(joinedWave(row, interactiveLeaders(read))); continue; }
+    if (row.date <= LAST_CHECKED) throw new Error(`${row.date}: an interactive nobody has read for a poll already checked`);
+    const file = `.build/demosau-src/${path.basename(new URL(row.releaseUrl).pathname, ".html")}.interactive.json`;
+    const wave = joinedWave(row, anyInteractiveLeaders(read, { url: row.releaseUrl, path: file, date: row.date }, notice));
+    assertSiteRatingsAgree(wave, ratingOn(row.date));
+    waves.push(wave);
+  }
+
   for (const wave of trends.polls) {
+    // a poll with its own interactive has the fuller table there
+    if (waves.some((w) => w.date === wave.end)) continue;
+    const isNew = !TREND_POLLS.includes(wave.poll);
+    if (isNew && !polls.some((row) => row.pollster === "DemosAU" && row.date === wave.end)) {
+      notice(`DemosAU ${wave.end}: on the trends page, and not yet a poll on the site`, { waiting: true });
+      continue;
+    }
     const row = canonicalFor(polls, wave.end);
     for (const [key, source, matched] of [["dateStart", wave.start, row.dateStart], ["sample", wave.n, row.sample], ["sampleEff", wave.ess, row.sampleEff]]) {
+      if (isNew && matched == null) continue;
       if (source !== matched) throw new Error(`${wave.poll}: canonical ${key} ${matched} does not match source ${source}`);
     }
-    const out = joinedWave(row, trendLeaders(trends, wave.poll));
+    const out = joinedWave(row, trendLeaders(trends, wave.poll, notice));
     if (wave.poll === "p01") {
       out.notes = ["Early January publishes national ratings for Anthony Albanese and Sussan Ley only; no subgroup leader-rating rows are present in the source."];
     }
-    assertSiteRatingsAgree(out, (canonical.approval || []).find((r) => r.firm === "DemosAU" && r.date === row.date));
+    assertSiteRatingsAgree(out, ratingOn(row.date));
     waves.push(out);
   }
 
-  const novemberRows = polls.filter((row) => row.pollster === "DemosAU" && row.releaseUrl === NOVEMBER_URL);
-  if (novemberRows.length !== 1) throw new Error(`November: expected one canonical interactive-wave join, found ${novemberRows.length}`);
-  const novemberRow = novemberRows[0];
-  interactiveFacts(november, { row: novemberRow });
-  waves.push(joinedWave(novemberRow, interactiveLeaders(november)));
   waves.sort((a, b) => a.date.localeCompare(b.date));
-  assertCoverage(waves);
+  assertCoverage(waves, trends.oct?.meta?.poll === "p10");
   return waves;
 }

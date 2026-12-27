@@ -11,12 +11,17 @@
    nothing here pools them. Everything is read from files in the repo:
 
      Resolve      data/resolve-political-monitor.csv
-     Newspoll     .build/newspoll-quarterly-src/ (two quarterly PDFs' text, and
-                  the September 2026 quarter's two charts)
-     DemosAU      its trends page and November 2026 interactive
+     Newspoll     .build/newspoll-quarterly-src/ (each quarterly PDF's text,
+                  tables-<date>.txt, and each quarter's ranked charts,
+                  ranked-<date>.json)
+     DemosAU      its trends page and each poll's own interactive
      Freshwater   its workbooks
+     RedBridge    its reports' text, .build/redbridge-src/
      Nielsen, Essential's archive, Newspoll to 2025    .build/leader-subgroups-src/
      Essential    data/essential-report.csv
+
+   A new poll joins by itself once an updater has saved its tables; how the
+   stores take it in, and what stops them, is leader-store-merge.mjs's.
 
    Usage: node .build/leader-questions-by-group.mjs [--check] [--accept] */
 import fs from "node:fs";
@@ -24,12 +29,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeAtomic } from "./extract-common.mjs";
 import { steady } from "./steady-json.mjs";
-import { parseResolveCsv, leadersAt } from "./leader-subgroups-resolve.mjs";
+import { mergeHouses } from "./leader-store-merge.mjs";
+import { LAST_ERA_END, parseResolveCsv, leadersAt } from "./leader-subgroups-resolve.mjs";
 import { parseEssentialCsv } from "./leader-subgroups-essential.mjs";
 import { PDF_GROUPS } from "./extract-newspoll-quarterly.mjs";
 import { loadInteractive, loadTrends } from "./demosau-trends.mjs";
-import { NOVEMBER_URL, NOVEMBER_PATH, TRENDS_PATH } from "./leader-subgroups-demosau.mjs";
+import { interactiveRows, TRENDS_PATH } from "./leader-subgroups-demosau.mjs";
 import { TRENDS_URL } from "./demosau-trends.mjs";
+import { preferredWaves as redbridgePreferred } from "./leader-subgroups-redbridge.mjs";
 import { preferredPmWaves as freshwaterPreferred } from "./leader-subgroups-freshwater.mjs";
 import { essentialArchivePreferredWaves, newspollPastPreferredWaves, nielsenPreferredWaves } from "./leader-subgroups-past.mjs";
 
@@ -58,7 +65,7 @@ function checked(table, where, slack = 1.05) {
 }
 
 /* ---- Resolve: monthly, two names until May 2026 and three since ----------- */
-export function resolvePreferred(rows = parseResolveCsv(read("data/resolve-political-monitor.csv"))) {
+export function resolvePreferred(rows = parseResolveCsv(read("data/resolve-political-monitor.csv")), approval = null) {
   const byDate = new Map();
   for (const r of rows) {
     if (r.dataset !== "preferred_pm") continue;
@@ -66,7 +73,7 @@ export function resolvePreferred(rows = parseResolveCsv(read("data/resolve-polit
     byDate.get(r.date).push(r);
   }
   return [...byDate].sort(([a], [b]) => a.localeCompare(b)).map(([date, own]) => {
-    const where = `Resolve ${date} preferred PM`, holders = Object.values(leadersAt(date));
+    const where = `Resolve ${date} preferred PM`, holders = Object.values(leadersAt(date, approval));
     const pm = holders.find((h) => h.roleAtWave === "Prime Minister").leader, opp = holders.find((h) => h.leader !== pm).leader;
     const total = {}, dims = { region: {}, age: {}, gender: {} };
     for (const r of own) {
@@ -79,7 +86,9 @@ export function resolvePreferred(rows = parseResolveCsv(read("data/resolve-polit
       if (cell[key] != null && Math.round(cell[key]) !== Math.round(value)) throw new Error(`${where} ${r.key} ${key}: ${cell[key]} and ${value}`);
       if (cell[key] == null || r.dimension === "region") cell[key] = value;
     }
-    const names = Object.keys(total).filter((k) => k !== "undecided"), want = date >= "2026-06-01" ? [pm, opp, "hanson"] : [pm, opp];
+    const names = Object.keys(total).filter((k) => k !== "undecided");
+    // a poll nobody has checked by hand may ask about two or three, but always the two leaders
+    const want = (date > LAST_ERA_END ? names.includes("hanson") : date >= "2026-06-01") ? [pm, opp, "hanson"] : [pm, opp];
     if ([...names].sort().join() !== [...want].sort().join()) throw new Error(`${where}: names ${names}, expected ${want}`);
     const order = (c) => Object.fromEntries([...want, "undecided"].map((k) => { if (!Number.isFinite(c[k])) throw new Error(`${where}: no ${k}`); return [k, c[k]]; }));
     const table = { total: order(total), dims: Object.fromEntries(Object.entries(dims).map(([d, gs]) => [d, Object.fromEntries(Object.entries(gs).map(([g, c]) => [g, order(c)]))])) };
@@ -112,7 +121,7 @@ export function newspollBetterPm(text, base) {
 const SHEETS = { State: "state", Sex: "gender", Age: "age", Education: "education", "Household Income": "income", "Working Status": "working", "Language at home": "language", Religion: "religion", Housing: "housing" };
 const NP_LABEL = { VIC: "Vic", QLD: "Qld", Male: "Men", Female: "Women", "TAFE / College": "TAFE", "<$50k": "Under $50k", "$50k - $99k": "$50–99k", "$100k - $149k": "$100–149k", "Other / Not working": "Other", "Speak other language": "Other language" };
 export function newspollRanked(capture, base) {
-  return [["ranked1st", "ranked-first-pm"], ["twoPmp", "two-candidate-preferred-pm"]].map(([key, measure]) => {
+  return [["ranked1st", "ranked-first-pm"], ["twoPmp", "two-candidate-preferred-pm"]].filter(([key]) => capture[key]).map(([key, measure]) => {
     const chart = capture[key], total = {}, dims = {};
     let options = null;
     for (const [sheet, { cols, ...people }] of Object.entries(chart.sheets)) {
@@ -135,10 +144,11 @@ export function newspollPreferred() {
     if (!p) throw new Error(`Newspoll: no quarterly poll on ${date}`);
     return { house: "Newspoll", pollster: "Newspoll (pooled)", date, dateStart: p.dateStart ?? null, sample: p.sample ?? null, sampleEff: null, article: p.url ?? null, source };
   };
-  const dir = ".build/newspoll-quarterly-src/";
+  const dir = ".build/newspoll-quarterly-src/", files = fs.readdirSync(path.join(ROOT, dir)).sort();
+  const dated = (re) => files.flatMap((file) => { const date = re.exec(file)?.[1]; return date ? [[date, dir + file]] : []; });
   return [
-    ...["2025-11-20", "2026-03-26"].flatMap((date) => { const file = `${dir}tables-${date}.txt`; return newspollBetterPm(read(file), base(date, { kind: "pdf", path: file })); }),
-    ...["2026-09-18"].flatMap((date) => { const file = `${dir}ranked-${date}.json`; return newspollRanked(JSON.parse(read(file)), base(date, { path: file })); }),
+    ...dated(/^tables-(\d{4}-\d\d-\d\d)\.txt$/).flatMap(([date, file]) => newspollBetterPm(read(file), base(date, { kind: "pdf", path: file }))),
+    ...dated(/^ranked-(\d{4}-\d\d-\d\d)\.json$/).flatMap(([date, file]) => newspollRanked(JSON.parse(read(file)), base(date, { path: file }))),
   ];
 }
 
@@ -154,9 +164,12 @@ const groupDims = (cells, meta, where) => {
   }
   return dims;
 };
-export async function demosauPreferred() {
-  const [trends, november] = [await loadTrends(), (await loadInteractive(NOVEMBER_URL)).data];
-  const polls = JSON.parse(read("data/polls.json")).polls.filter((p) => p.pollster === "DemosAU");
+const interactiveSource = (row) => ({ kind: "interactive", path: `.build/demosau-src/${path.basename(new URL(row.releaseUrl).pathname, ".html")}.interactive.json`, url: row.releaseUrl });
+const sitePolls = () => JSON.parse(read("data/polls.json")).polls;
+/* the rest stand in for the committed copies in the tests */
+export async function demosauPreferred(notice = () => {}, { trends: given = null, polls: rows = sitePolls(), interactive = loadInteractive } = {}) {
+  const trends = given ?? await loadTrends();
+  const polls = rows.filter((p) => p.pollster === "DemosAU");
   const out = [];
   const add = (poll, measure, opp, values, meta, source, question) => {
     const where = `DemosAU ${poll.date} ${measure}`;
@@ -167,48 +180,59 @@ export async function demosauPreferred() {
       options: Object.keys(cells.total).filter((k) => k !== "dontKnow").map((id) => who(id)), source, ...checked({ total: cells.total, dims: groupDims(cells, meta, where) }, where) });
   };
   const src = { kind: "trends", path: TRENDS_PATH, url: TRENDS_URL };
+  const own = interactiveRows(polls);
   for (const wave of trends.polls) {
-    const poll = polls.find((p) => p.date === wave.end), opp = idOf(wave.opp);
-    if (!poll) throw new Error(`DemosAU: no poll ends ${wave.end}`);
+    if (own.some((p) => p.date === wave.end)) continue;   // its interactive has the fuller table
+    const poll = polls.find((p) => p.date === wave.end), opp = idOf(wave.opp), current = trends.oct?.meta?.poll === wave.poll;
+    if (!poll) { notice(`DemosAU ${wave.end}: on the trends page, and not yet a poll on the site`, { waiting: true }); continue; }
     for (const measure of ["three", "h2h_opp", "h2h_hanson"]) {
       const cells = {};
       for (const r of trends.ppm.filter((q) => q.poll === wave.poll && q.measure === measure)) (cells.total ??= {})[r.person] = r.pct;
       if (!cells.total) continue;
       if (measure === "three") for (const r of trends.trend_groups.ppm.filter((q) => q.poll === wave.poll)) (cells[r.group] ??= {})[r.person] = r.pct;
-      if (wave.poll === "p10") for (const r of trends.oct.results.filter((q) => q.q === (measure === "three" ? "ppm" : measure))) {
+      if (current) for (const r of trends.oct.results.filter((q) => q.q === (measure === "three" ? "ppm" : measure))) {
         const { group, values } = r;
-        for (const [k, v] of Object.entries(cells[group] ?? {})) if (values[k] !== v) throw new Error(`DemosAU October ${measure} ${group} ${k}: ${v} and ${values[k]}`);
+        for (const [k, v] of Object.entries(cells[group] ?? {})) if (values[k] !== v) throw new Error(`DemosAU ${wave.end} ${measure} ${group} ${k}: ${v} and ${values[k]}`);
         cells[group] = values;
       }
-      // the trends page has the pairs by group for October alone: the other months' are national figures, on file in polls.json
+      // the trends page has the pairs by group for its current poll alone: the others' are national figures, on file in polls.json
       if (Object.keys(cells).length === 1) continue;
-      add(poll, measure === "three" ? "preferred-pm" : "preferred-pm-of-two", opp, cells, wave.poll === "p10" ? trends.oct.groups : trends.trend_groups.groups, src, measure === "three" ? ASK : ASK_TWO);
+      add(poll, measure === "three" ? "preferred-pm" : "preferred-pm-of-two", opp, cells, current ? trends.oct.groups : trends.trend_groups.groups, src, measure === "three" ? ASK : ASK_TWO);
     }
   }
-  const nov = JSON.parse(read("data/polls.json")).polls.find((p) => p.pollster === "DemosAU" && p.releaseUrl === NOVEMBER_URL);
   const keyOf = (label) => (/Don.t know/.test(label) ? "dk" : idOf(label.replace(/ \(.*/, "")));
-  for (const [q, measure, question] of [["ppm", "preferred-pm", ASK], ["h2h_taylor", "preferred-pm-of-two", ASK_TWO], ["h2h_hanson", "preferred-pm-of-two", ASK_TWO]]) {
-    if (november.questions.find((x) => x.question === q)?.wording !== question) throw new Error(`DemosAU November ${q}: wording changed`);
-    const keys = november.options.filter((o) => o.question === q).sort((a, b) => a.pos - b.pos).map((o) => keyOf(o.option));
-    const cells = Object.fromEntries(Object.entries(november.results[q]).map(([g, v]) => [g, Object.fromEntries(keys.map((k, i) => [k, v[i]]))]));
-    add(nov, measure, "taylor", cells, november.groups, { kind: "interactive", path: NOVEMBER_PATH, url: NOVEMBER_URL }, question);
+  for (const row of own) {
+    const { data } = await interactive(row.releaseUrl);
+    for (const q of data.questions.filter((x) => x.question === "ppm" || /^h2h_/.test(x.question))) {
+      const three = q.question === "ppm", where = `DemosAU ${row.date} ${q.question}`;
+      if (q.wording !== (three ? ASK : ASK_TWO)) throw new Error(`${where}: wording changed`);
+      const keys = data.options.filter((o) => o.question === q.question).sort((a, b) => a.pos - b.pos).map((o) => keyOf(o.option));
+      if (!keys.includes("albanese") || keys.filter((k) => k !== "dk").length < 2) throw new Error(`${where}: a choice of ${keys}`);
+      const cells = Object.fromEntries(Object.entries(data.results[q.question]).map(([g, v]) => [g, Object.fromEntries(keys.map((k, i) => [k, v[i]]))]));
+      add(row, three ? "preferred-pm" : "preferred-pm-of-two", keys.find((k) => !["albanese", "hanson", "dk"].includes(k)), cells, data.groups, interactiveSource(row), q.wording);
+    }
   }
   return out;
 }
 
 /* ---- the leaders' qualities, party leaders and the like ------------------- */
-export async function demosauQualities() {
-  const nov = (await loadInteractive(NOVEMBER_URL)).data;
-  const poll = JSON.parse(read("data/polls.json")).polls.find((p) => p.pollster === "DemosAU" && p.releaseUrl === NOVEMBER_URL);
-  return nov.questions.filter((q) => ["albanese", "taylor", "hanson"].includes(q.battery)).map((q) => {
-    const where = `DemosAU November ${q.question}`;
-    if (q.wording !== `Do you agree or disagree with the following descriptions of ${PEOPLE[q.battery][0]}?`) throw new Error(`${where}: wording changed`);
-    const keys = nov.options.filter((o) => o.question === q.question).sort((a, b) => a.pos - b.pos).map((o) => o.option);
-    if (keys.join("|") !== "Agree|Don’t know|Disagree") throw new Error(`${where}: answers are ${keys}`);
-    const cells = Object.fromEntries(Object.entries(nov.results[q.question]).map(([g, v]) => [g, { agree: v[0], dontKnow: v[1], disagree: v[2] }]));
-    return { house: "DemosAU", date: poll.date, dateStart: poll.dateStart, sample: nov.bases.find((b) => b.question === q.question && b.group === "total")?.n ?? poll.sample, article: poll.url, topic: "quality", about: q.battery, item: q.title,
-      question: q.wording, source: { kind: "interactive", path: NOVEMBER_PATH, url: NOVEMBER_URL }, ...checked({ total: cells.total, dims: groupDims(cells, nov.groups, where) }, where) };
-  });
+export async function demosauQualities(notice = () => {}, { polls = sitePolls(), interactive = loadInteractive } = {}) {
+  const out = [];
+  for (const poll of interactiveRows(polls)) {
+    const { data } = await interactive(poll.releaseUrl);
+    for (const q of data.questions.filter((x) => PEOPLE[x.battery])) {
+      const where = `DemosAU ${poll.date} ${q.question}`;
+      if (q.wording !== `Do you agree or disagree with the following descriptions of ${PEOPLE[q.battery][0]}?`) throw new Error(`${where}: wording changed`);
+      const keys = data.options.filter((o) => o.question === q.question).sort((a, b) => a.pos - b.pos).map((o) => o.option);
+      if (keys.join("|") !== "Agree|Don’t know|Disagree") throw new Error(`${where}: answers are ${keys}`);
+      const cells = Object.fromEntries(Object.entries(data.results[q.question]).map(([g, v]) => [g, { agree: v[0], dontKnow: v[1], disagree: v[2] }]));
+      out.push({ house: "DemosAU", date: poll.date, dateStart: poll.dateStart, sample: data.bases.find((b) => b.question === q.question && b.group === "total")?.n ?? poll.sample, article: poll.url, topic: "quality", about: q.battery, item: q.title,
+        question: q.wording, source: interactiveSource(poll), ...checked({ total: cells.total, dims: groupDims(cells, data.groups, where) }, where) });
+    }
+    const unread = data.questions.filter((x) => /Descriptions of|descriptions of/.test(x.wording || "") && !PEOPLE[x.battery]);
+    if (unread.length) notice(`DemosAU ${poll.date}: ${[...new Set(unread.map((x) => x.battery))]}'s qualities are asked about, and that person isn't mapped`);
+  }
+  return out;
 }
 
 const ESSENTIAL = [
@@ -217,11 +241,19 @@ const ESSENTIAL = [
   ["effect-on-vote", "taylor", "angus_taylor_impact"], ["effect-on-vote", "dutton", "effect_of_peter_dutton_leadership_on_voting_intention"],
   ["confidence-with-trump", "albanese", "confidence_in_albanese_to_work_with_trump"], ["best-pm-in-history", null, "best_prime_minister"], ["favourability", "trump", "donald_trump_favourability"],
 ];
+const ESSENTIAL_CHECKED = "2026-12-16";
 const GROUP_VISUAL = { Gender: "gender", Age: "age", "Voting intention": "voting_intention", "Previous vote": "previous_vote", "2022 Vote": "vote_2022" };
 const GROUP_NAME = /^(Male|Female|18-34|35-54|55\+|Labor|TOTAL: Coalition|Coalition|Greens|One Nation|TOTAL: Minor parties\/Independents|TOTAL: Other|Independent or [Oo]ther [Pp]arty|Undecided)$/;
-export function essentialQuestions(rows = parseEssentialCsv(read("data/essential-report.csv")), reports = JSON.parse(read(".build/essential-src/report-index.json"))) {
-  const out = [];
-  for (const [topic, about, dataset] of ESSENTIAL) {
+export function essentialQuestions(rows = parseEssentialCsv(read("data/essential-report.csv")), reports = JSON.parse(read(".build/essential-src/report-index.json")), notice = () => {}) {
+  const out = [], sets = [...ESSENTIAL];
+  // leader questions Essential has asked since the list above was checked
+  for (const dataset of [...new Set(rows.filter((r) => r.date > ESSENTIAL_CHECKED && GROUP_VISUAL[r.visual]).map((r) => r.dataset))]) {
+    if (sets.some(([, , d]) => d === dataset)) continue;
+    const surname = /^leadership_attributes_(?:[a-z]+_)?([a-z]+)$/.exec(dataset)?.[1];
+    if (surname && PEOPLE[surname]) sets.push(["quality", surname, dataset]);
+    else if (/^leadership_attributes|^preferred_.*(leader|prime_minister)|(albanese|taylor|hanson)_impact$|^effect_of_.*leadership|^leaders?_favourability/.test(dataset)) notice(`Essential's "${dataset}" has figures by group and isn't mapped (ESSENTIAL in leader-questions-by-group.mjs)`);
+  }
+  for (const [topic, about, dataset] of sets) {
     const own = rows.filter((r) => r.dataset === dataset), dates = [...new Set(own.filter((r) => GROUP_VISUAL[r.visual]).map((r) => r.date))].sort();
     if (!dates.length) throw new Error(`Essential ${dataset}: no figures by group`);
     for (const date of dates) {
@@ -258,7 +290,7 @@ export function essentialQuestions(rows = parseEssentialCsv(read("data/essential
 }
 
 /* ---- the two files -------------------------------------------------------- */
-const HOUSES = ["Resolve", "Newspoll", "DemosAU", "Freshwater Strategy", "Essential", "Nielsen"];
+const HOUSES = ["Resolve", "Newspoll", "DemosAU", "Freshwater Strategy", "RedBridge/Accent", "Essential", "Nielsen"];
 const groupsIn = (w) => Object.values(w.dims).reduce((n, g) => n + Object.keys(g).length, 0);
 const summary = (waves) => HOUSES.filter((h) => waves.some((w) => w.house === h)).map((house) => {
   const own = waves.filter((w) => w.house === house), dates = own.map((w) => w.date).sort();
@@ -266,39 +298,48 @@ const summary = (waves) => HOUSES.filter((h) => waves.some((w) => w.house === h)
 });
 export const preferredId = (w) => [w.house, w.date, w.measure, w.options.map((o) => o.leader).join("+"), ...(w.house === "Essential" ? [Object.keys(w.dims).join("+")] : [])].join("|");
 export const questionId = (w) => [w.house, w.date, w.source.dataset ?? w.about, w.item ?? ""].join("|");
-const sorted = (waves, id) => {
-  const ids = waves.map(id);
-  if (new Set(ids).size !== ids.length) throw new Error(`the same reading twice: ${ids.find((x, i) => ids.indexOf(x) !== i)}`);
-  return [...waves].sort((a, b) => HOUSES.indexOf(a.house) - HOUSES.indexOf(b.house) || a.date.localeCompare(b.date) || id(a).localeCompare(id(b)));
+const sorted = (waves, id) => [...waves].sort((a, b) => HOUSES.indexOf(a.house) - HOUSES.indexOf(b.house) || a.date.localeCompare(b.date) || id(a).localeCompare(id(b)));
+export const PREFERRED_HOUSES = {
+  Resolve: () => resolvePreferred(),
+  Newspoll: () => [...newspollPastPreferredWaves(), ...newspollPreferred()],
+  DemosAU: (notice) => demosauPreferred(notice),
+  "Freshwater Strategy": () => freshwaterPreferred(),
+  "RedBridge/Accent": (notice) => redbridgePreferred({ notice }).map((w) => ({ ...w, options: w.options.map((o) => who(o.leader)) })),
+  Essential: () => essentialArchivePreferredWaves(),
+  Nielsen: () => nielsenPreferredWaves(),
 };
-export async function buildPreferred() {
-  const waves = sorted([...resolvePreferred(), ...newspollPastPreferredWaves(), ...newspollPreferred(), ...await demosauPreferred(), ...freshwaterPreferred(), ...nielsenPreferredWaves(), ...essentialArchivePreferredWaves()], preferredId);
-  return { _about: "Preferred prime minister by group of voters, from each pollster's own tables, rebuilt by .build/leader-questions-by-group.mjs. Percentages as printed. The measures are different questions (a choice of two or of three, better or preferred, first of a ranking, a contest after preferences) and are not interchangeable. `withheld` names a column whose printed answers can't come to 100.", houses: summary(waves), waves };
+export const QUESTION_HOUSES = {
+  DemosAU: (notice) => demosauQualities(notice),
+  Essential: (notice) => essentialQuestions(undefined, undefined, notice),
+};
+/* previous is the store on file, if any; houses stands in for the readers in the tests */
+const merged = (houses, previous, idOf, accept) => mergeHouses({ houses, previous: previous ?? [], idOf, houseOf: (w) => w.house, accept });
+export async function buildPreferred({ previous = null, houses = PREFERRED_HOUSES, accept = false } = {}) {
+  const { readings, ...report } = await merged(houses, previous?.waves, preferredId, accept), waves = sorted(readings, preferredId);
+  return { ...report, store: { _about: "Preferred prime minister by group of voters, from each pollster's own tables, rebuilt by .build/leader-questions-by-group.mjs. Percentages as printed. The measures are different questions (a choice of two or of three, better or preferred, first of a ranking, a contest after preferences) and are not interchangeable. `withheld` names a column whose printed answers can't come to 100.", houses: summary(waves), waves } };
 }
-export async function buildQuestions() {
-  const readings = sorted([...await demosauQualities(), ...essentialQuestions()], questionId);
-  return { _about: "Other questions about the federal leaders by group of voters (what they are like, who should lead a party, what a leader does to the vote), rebuilt by .build/leader-questions-by-group.mjs from each pollster's own tables. Percentages as printed; `total` is null where the source has no national figure.", houses: summary(readings), readings };
+export async function buildQuestions({ previous = null, houses = QUESTION_HOUSES, accept = false } = {}) {
+  const { readings: all, ...report } = await merged(houses, previous?.readings, questionId, accept), readings = sorted(all, questionId);
+  return { ...report, store: { _about: "Other questions about the federal leaders by group of voters (what they are like, who should lead a party, what a leader does to the vote), rebuilt by .build/leader-questions-by-group.mjs from each pollster's own tables. Percentages as printed; `total` is null where the source has no national figure.", houses: summary(readings), readings } };
 }
 export const FILES = [["data/preferred-pm-subgroups.json", buildPreferred, "waves", preferredId], ["data/leader-question-subgroups.json", buildQuestions, "readings", questionId]];
 
-/* A figure once stored doesn't change unless its line in the source did, and
-   then on purpose: --accept writes the new one. */
-export function guard(next, before, list, id) {
-  const now = new Map(next[list].map((w) => [id(w), steady(w)]));
-  for (const w of before?.[list] ?? []) {
-    if (!now.has(id(w))) throw new Error(`${id(w)}: a stored reading has gone`);
-    if (now.get(id(w)) !== steady(w)) throw new Error(`${id(w)}: a stored reading has changed`);
-  }
-}
+/* A figure once stored doesn't change by itself: --accept writes the new one. */
 export async function run({ outDir = ROOT, writeFiles = !process.argv.includes("--check"), accept = process.argv.includes("--accept") } = {}) {
-  const out = {};
-  for (const [file, build, list, id] of FILES) {
+  const out = { changed: false, added: [], problems: [], unknown: [], waiting: [], files: {} };
+  for (const [file, build] of FILES) {
     const target = path.join(outDir, file), had = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
-    const next = await build(), text = steady(next, { space: 1 }) + "\n";
-    if (had && !accept) guard(next, JSON.parse(had), list, id);
+    const { store, ...report } = await build({ previous: had ? JSON.parse(had) : null, accept }), text = steady(store, { space: 1 }) + "\n";
     if (had !== text && writeFiles) { fs.mkdirSync(path.dirname(target), { recursive: true }); writeAtomic(target, text); }
-    out[file] = { changed: had !== text, houses: next.houses };
+    out.changed ||= had !== text;
+    for (const k of ["added", "problems", "unknown", "waiting"]) out[k].push(...report[k].filter((x) => !out[k].includes(x)));
+    out.files[file] = { changed: had !== text, houses: store.houses };
   }
   return out;
 }
-if (!LIB_MODE) run().then((r) => console.log(`LEADER_QUESTIONS_STATUS ${JSON.stringify(r)}`)).catch((e) => { console.error(e); process.exit(2); });
+if (!LIB_MODE) run().then((r) => {
+  for (const p of r.problems) console.log(`problem ${p}`);
+  for (const w of r.waiting) console.log(`waiting ${w}`);
+  console.log(`LEADER_QUESTIONS_STATUS ${JSON.stringify(r)}`);
+  if (r.problems.length) process.exitCode = 2;
+}).catch((e) => { console.error(e); process.exit(2); });
