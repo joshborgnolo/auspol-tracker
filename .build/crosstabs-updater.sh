@@ -22,6 +22,9 @@
 # page's debt chart)
 # + gov-spending.mjs (the IMF's government spending as a share of GDP, for
 # that page's spending chart)
+# + leader-groups-update.mjs (the leaders' ratings and preferred prime minister by
+# group, every house: what the updaters saved, Freshwater's workbooks and Newspoll's
+# quarters; LAST in the loop, since demographics.mjs refreshes DemosAU's trends page)
 # -> if any file changed -> validate -> render-card -> build -> commit -> push.
 # Run in CI by crosstabs-update.yml.
 #
@@ -146,13 +149,13 @@ case "$SCANLAST" in
     UNFINISHED="$UNFINISHED scanlon-cohesion"
     ;;
 esac
-for b in vote-switching demographics issues confidence macro bulk-billing population homes-peers house-prices tax-burden public-debt gov-spending spend-functions abs-releases; do
+for b in vote-switching demographics issues confidence macro bulk-billing population homes-peers house-prices tax-burden public-debt gov-spending spend-functions abs-releases leader-groups-update; do
   OUT="$(node ".build/$b.mjs" 2>&1)"
   CODE=$?
   LAST="$(echo "$OUT" | tail -1)"
   echo "$OUT" | grep '^\(pending\|dropped\|reminder\|warning\) ' | while IFS= read -r l; do log "$b: $l"; done
   case "$LAST" in
-    VS_STATUS*|DEMO_STATUS*|ISSUES_STATUS*|CONFIDENCE_STATUS*|MACRO_STATUS*|BULKBILLING_STATUS*|POPULATION_STATUS*|HOMESPEERS_STATUS*|HOUSEPRICES_STATUS*|TAXBURDEN_STATUS*|PUBLICDEBT_STATUS*|GOVSPEND_STATUS*|SPENDFN_STATUS*|ABSREL_STATUS*) ;;
+    VS_STATUS*|DEMO_STATUS*|ISSUES_STATUS*|CONFIDENCE_STATUS*|MACRO_STATUS*|BULKBILLING_STATUS*|POPULATION_STATUS*|HOMESPEERS_STATUS*|HOUSEPRICES_STATUS*|TAXBURDEN_STATUS*|PUBLICDEBT_STATUS*|GOVSPEND_STATUS*|SPENDFN_STATUS*|ABSREL_STATUS*|LEADERGROUPS_STATUS*) ;;
     *) [ $CODE -eq 0 ] && CODE=1 ;;
   esac
   if [ $CODE -ne 0 ]; then
@@ -162,6 +165,8 @@ for b in vote-switching demographics issues confidence macro bulk-billing popula
   fi
   log "$LAST"
   if echo "$LAST" | grep -q '"changed":true'; then CHANGED=true; fi
+  # leader-groups-update keeps a house that threw as it was and files the rest: committed, then red
+  if echo "$LAST" | grep -q '"problems":\["'; then UNFINISHED="$UNFINISHED $b"; fi
   S="$(echo "$LAST" | sed -n 's/.*"stale":\[\([^]]*\)\].*/\1/p')"
   if [ -n "$S" ]; then STALE="$STALE $b: $S"; fi
   D="$(echo "$LAST" | sed -n 's/.*"dropped":\[\([^]]*\)\].*/\1/p')"
@@ -185,7 +190,7 @@ esac
 if [ $HCODE -ne 0 ]; then UNFINISHED="$UNFINISHED ipsos-history"; fi
 if echo "$HISTORY_LAST" | grep -q '"changed":true'; then CHANGED=true; fi
 
-if [ -n "$(git status --porcelain -- .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json)" ]; then CHANGED=true; fi
+if [ -n "$(git status --porcelain -- .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json .build/freshwater-src .build/newspoll-quarterly-src)" ]; then CHANGED=true; fi
 
 if $CHANGED; then
   log "crosstab tables changed; running validate/build/commit/push"
@@ -199,7 +204,9 @@ if $CHANGED; then
     log "FAIL build; no commit made"
     exit 1
   fi
-  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/bulk-billing.json data/population.json data/nom-outlook.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/spend-functions.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
+  FILES=(data/newspoll-quarterly-leadership.json data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/bulk-billing.json data/population.json data/nom-outlook.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/spend-functions.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src .build/newspoll-quarterly-src "${SITE_FILES[@]}")
+  # there from the first workbook Freshwater puts out after May 2026
+  if [ -d .build/freshwater-src ]; then FILES+=(.build/freshwater-src); fi
   git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
   MSG="Update crosstab tables $(date '+%Y-%m-%d')"
   if ! git commit -m "$MSG" >> "$LOG" 2>&1; then
@@ -223,13 +230,13 @@ if [ -n "$STALE" ]; then
   exit 1
 fi
 if [ -n "$UNKNOWN" ]; then
-  log "FAIL unknown issue labels – left out of the figures until issues-parse.mjs maps them:$UNKNOWN"
-  echo "::error::issue labels not mapped:$UNKNOWN"
+  log "FAIL unknown labels – left out of the figures until someone maps them (issues: issues-parse.mjs; leaders: the reader the line names):$UNKNOWN"
+  echo "::error::labels not mapped:$UNKNOWN"
   exit 1
 fi
 if [ -n "$REMIND" ]; then
   log "FAIL reminders – hand-entered houses' releases waiting on hand-entry or a KNOWN_SKIP mark:$REMIND"
-  echo "::error::demographic hand-entry reminders:$REMIND"
+  echo "::error::hand-entry reminders:$REMIND"
   exit 1
 fi
 if [ -n "$DROPPED" ]; then

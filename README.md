@@ -49,7 +49,7 @@ Never edit a page the build writes: the next build replaces it.
 | Victorian polls | `vic-polls.json` | by hand; final since the November 2026 election |
 | Who published each pollster, and where to read it | `data/pollster-sources.csv` | by hand |
 | Vote by group | `demographics.json` | `.build/demographics.mjs` |
-| Leader ratings by group | `leader-rating-subgroups.json`, `newspoll-quarterly-leadership.json`; preferred prime minister and other questions: `preferred-pm-subgroups.json`, `leader-question-subgroups.json` | `.build/leader-rating-subgroups.mjs`, `.build/newspoll-quarterly-leadership.mjs`, `.build/leader-questions-by-group.mjs` |
+| Leader ratings by group | `leader-rating-subgroups.json`, `newspoll-quarterly-leadership.json`; preferred prime minister and other questions: `preferred-pm-subgroups.json`, `leader-question-subgroups.json` | `.build/leader-rating-subgroups.mjs`, `.build/newspoll-quarterly-leadership.mjs`, `.build/leader-questions-by-group.mjs`, all run daily by `.build/leader-groups-update.mjs`, which is also the alarm for a poll whose tables never came: `.build/docs/leader-groups.md` |
 | Issues | `issues.json`, `<pollster>-issues.json` | `.build/issues.mjs`; each pollster's extractor |
 | Confidence, vote switching, economy | `confidence.json`, `vote-switching.json`, `macro.json` | `.build/confidence.mjs`, `vote-switching.mjs`, `macro.mjs` |
 | Past terms | `historical-poll-waves.json`, `history-polls-2004-2025.json`, `trove-*`, `newspapers-*`, `newspoll-*` | the one-off imports |

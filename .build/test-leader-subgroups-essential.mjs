@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
+  LAST_CHECKED,
   buildWaves,
   buildWavesFromRows,
   CSV_HEADER,
@@ -19,7 +20,9 @@ const rows = parseEssentialCsv(sourceText);
 const reportIndex = JSON.parse(fs.readFileSync(indexPath, "utf8"));
 const polls = JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls;
 const options = { reportIndex, polls };
-const waves = buildWavesFromRows(rows, options);
+/* the polls to here are pinned one by one; how a later one arrives is test-leader-groups-replay.mjs's */
+const checked = (list) => list.filter((w) => w.date <= LAST_CHECKED);
+const waves = checked(buildWavesFromRows(rows, options));
 const leaders = waves.flatMap((wave) => wave.leaders);
 const cellsOf = (leader) => Object.values(leader.dims).flatMap((groups) => Object.values(groups));
 const at = (date, dataset = "leaders_favourability_ratings") => {
@@ -143,8 +146,8 @@ transposed.find((row) => row.dataset === "approval_of_pauline_hanson" && row.vis
 assert.throws(() => buildWavesFromRows(transposed, options), /duplicate cell|roster differs/);
 console.log("4. sum, unique-cell, roster and source-orientation guards: OK");
 
-assert.deepEqual(buildWaves(), waves, "direct cache build equals row-injected build");
-assert.deepEqual(buildWavesFromRows(rows, options), waves, "repeat build is byte-stable");
+assert.deepEqual(checked(buildWaves()), waves, "direct cache build equals row-injected build");
+assert.deepEqual(checked(buildWavesFromRows(rows, options)), waves, "repeat build is byte-stable");
 const parsed = parseEssentialCsv(`${CSV_HEADER}\nleaders_favourability_ratings,Q39,"Leaders, favourability ratings",Overall,Positive (Rated 7-10),item,Prime Minister Anthony Albanese,2022-08-22,43,`);
 assert.equal(parsed.length, 1);
 assert.equal(parsed[0].question, "Leaders, favourability ratings");

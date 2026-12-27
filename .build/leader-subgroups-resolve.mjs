@@ -46,6 +46,23 @@ const ERAS = [
   ["2026-03-15", "2026-12-06", "albanese", "taylor"],
 ];
 
+export const LAST_ERA_END = ERAS.at(-1)[1];
+
+/* A wave after the eras above takes its opposition leader from the site's own
+   row for that poll in data/polls.json, which the updater writes from the
+   release as it comes out. The CSV's label can't say: Resolve rewrites it on
+   every old wave when the job changes hands. No row, or a name not in PEOPLE,
+   stops the reader. */
+const POLLS_PATH = fileURLToPath(new URL("../data/polls.json", import.meta.url));
+const days = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
+let siteRows = null;
+export const siteApproval = () => (siteRows ??= JSON.parse(readFileSync(POLLS_PATH, "utf8")).approval);
+export function approvalNear(date, approval) {
+  const near = approval.filter((r) => r.firm === "Resolve" && days(r.date, date) <= 3).sort((a, b) => days(a.date, date) - days(b.date, date));
+  if (!near.length) throw new Error(`Resolve ${date}: data/polls.json has no leader ratings for this poll yet, so its opposition leader isn't known`);
+  return near[0];
+}
+
 export function normaliseAnswer(answer) {
   return ANSWER_TO_KEY.get(answer) ?? null;
 }
@@ -67,8 +84,13 @@ export function parseResolveCsv(text) {
   return lines.filter((line) => line.trim() !== "").map(parseLine);
 }
 
-export function leadersAt(date) {
-  const era = ERAS.find(([start, end]) => date >= start && date <= end);
+export function leadersAt(date, approval = null) {
+  let era = ERAS.find(([start, end]) => date >= start && date <= end);
+  if (!era && date > LAST_ERA_END) {
+    const row = approvalNear(date, approval ?? siteApproval()), opp = String(row.oppName || "").toLowerCase();
+    if (row.alb == null || !PEOPLE[opp]) throw new Error(`Resolve ${date}: ${row.oppName || "nobody"} is not an opposition leader this reader knows`);
+    era = [date, date, "albanese", opp];
+  }
   if (!era) throw new Error(`no Resolve leader-role mapping for ${date}`);
   const [, , pm, opp] = era;
   // Before the 2022 election the two datasets track the people under the
@@ -138,7 +160,7 @@ function requireCompleteCell(cell, where) {
 
 // Exported separately from buildWaves so focused fixtures can exercise the
 // normalisers and duplicate guards without manufacturing all 67 real waves.
-export function buildWavesFromRows(inputRows) {
+export function buildWavesFromRows(inputRows, { approval = null } = {}) {
   const rowsByDate = new Map();
   const seen = new Map();
 
@@ -162,7 +184,7 @@ export function buildWavesFromRows(inputRows) {
   const waves = [];
   for (const date of [...rowsByDate.keys()].sort()) {
     const rows = rowsByDate.get(date);
-    const identities = leadersAt(date);
+    const identities = leadersAt(date, approval);
     const leaders = [];
     // Output order follows the leaders' roles at the wave, never the names
     // of the source datasets: the pre-election Morrison PM rating comes
@@ -215,6 +237,15 @@ export function buildWavesFromRows(inputRows) {
       });
     }
 
+    // a new wave's national figures are the ones the site shows for the poll
+    if (date > LAST_ERA_END) {
+      const row = approvalNear(date, approval ?? siteApproval());
+      for (const [slot, l] of [["alb", leaders[0]], ["opp", leaders[1]]]) {
+        const net = l.total.totalGood - l.total.totalPoor;
+        if (row[slot] != null && Math.abs(net - row[slot]) > 1.5) throw new Error(`Resolve ${date}: ${l.name} is ${net.toFixed(1)} net in the table and ${row[slot]} on the site`);
+      }
+    }
+
     waves.push({
       house: "Resolve",
       pollster: "Resolve",
@@ -230,11 +261,12 @@ export function buildWavesFromRows(inputRows) {
   return waves;
 }
 
-export function buildWaves() {
+export function buildWaves({ rows = null, approval = null } = {}) {
   const csvPath = fileURLToPath(new URL("../data/resolve-political-monitor.csv", import.meta.url));
-  const waves = buildWavesFromRows(parseResolveCsv(readFileSync(csvPath, "utf8")));
+  const waves = buildWavesFromRows(rows ?? parseResolveCsv(readFileSync(csvPath, "utf8")), { approval });
   const dates = waves.map((wave) => wave.date);
-  if (waves.length !== 67 || dates[0] !== "2021-04-16" || dates.at(-1) !== "2026-12-06") {
+  // the 67 waves to December 2026 are all there; any later one is new
+  if (dates.filter((d) => d <= LAST_ERA_END).length !== 67 || dates[0] !== "2021-04-16") {
     throw new Error(`Resolve leader-performance coverage changed: ${waves.length} waves, ${dates[0]}..${dates.at(-1)}`);
   }
   for (const date of ["2025-04-27", "2025-04-28", "2026-02-12"]) {

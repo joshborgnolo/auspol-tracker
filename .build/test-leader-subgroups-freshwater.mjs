@@ -1,5 +1,6 @@
 /* Run: node .build/test-leader-subgroups-freshwater.mjs */
 import assert from "node:assert/strict";
+import path from "node:path";
 import {
   buildWaves,
   buildWavesFromModern,
@@ -7,7 +8,7 @@ import {
   MEASURE,
   SOURCE_DIRECTORY,
 } from "./leader-subgroups-freshwater.mjs";
-import { modernWorkbookData } from "./extract-freshwater-issues.mjs";
+import { CACHE, modernWorkbookData } from "./extract-freshwater-issues.mjs";
 
 const modern = modernWorkbookData();
 const waves = buildWavesFromModern(modern);
@@ -97,12 +98,14 @@ assert.deepEqual(Object.values(leaderAt("2026-03", "albanese").dims.income), [
 ]);
 assert.ok(!leaderAt("2026-04", "albanese").dims.income, "April's workbook has no HHI lane to invent");
 assert.deepEqual(buildWavesFromModern(modern), waves, "repeat store build is stable");
-const full = buildWaves();
+// the five typed in; a workbook found since is test-leader-groups-replay.mjs's
+const none = { newCache: path.join(CACHE, "none") };
+const full = buildWaves(undefined, none);
 assert.deepEqual(full.map((w) => ({ ...w, leaders: w.leaders.filter((l) => leaders.some((k) => k.leader === l.leader)) })), waves, "the leaders are the same with the other politicians beside them");
 assert.deepEqual(full.map((w) => w.leaders.length), [10, 14, 14, 14, 12], "every politician the workbooks rate");
 assert.ok(!full.some((w) => w.leaders.some((l) => /Waters/.test(l.name))), "Larissa Waters was rated nationally only, so she has no table by group");
 for (const w of full) for (const l of w.leaders) for (const c of [l.total, ...cellsOf(l)]) assert.ok(Number.isFinite(c.net) && Math.abs(c.net) <= 100, `${w.date} ${l.leader}: a net rating`);
-const preferred = preferredPmWaves();
+const preferred = preferredPmWaves(undefined, none);
 assert.equal(preferred.length, 5);
 for (const w of preferred) assert.ok(Math.abs(Object.values(w.total).reduce((a, b) => a + b, 0) - 100) < 1.5, `${w.date}: preferred prime minister comes to 100`);
 console.log("3. every printed subgroup cell included; stable cache-only builds: OK");

@@ -170,6 +170,7 @@ test-leader-subgroups-redbridge.mjs
 test-leader-rating-subgroups.mjs
 test-leader-subgroups-past.mjs
 test-leader-questions-by-group.mjs
+test-leader-groups-replay.mjs
 test-leader-groups.mjs
 test-vote-subgroups.mjs
 test-poll-subgroups.mjs

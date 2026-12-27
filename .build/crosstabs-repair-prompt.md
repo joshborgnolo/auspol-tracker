@@ -90,6 +90,34 @@ verifiably stopped printing it, add a `KNOWN_DROP` entry in
 `.build/demographics.mjs` under the exact key from the log, with the
 evidence in its reason.
 
+## The leaders by group (`leader-groups-update`)
+
+`.build/leader-groups-update.mjs` brings the leaders' ratings and preferred
+prime minister by group up to date for every house; `.build/docs/leader-groups.md`
+says where each house's tables come from. Each house is on its own: one that
+fails keeps what it has on file and the rest are committed.
+
+- `did not finish: leader-groups-update` – a `warning <house>: …` line says
+  which house and why. "has changed" or "has gone" means the source no longer
+  agrees with a figure on file: open the source. If the pollster corrected it,
+  run the store's script with `--accept` and say so in the commit; never
+  loosen `.build/leader-store-merge.mjs`. Anything else is a changed layout:
+  fix that house's reader (`.build/leader-subgroups-<house>.mjs`) against the
+  release's own printed numbers, keeping its checks.
+- `stale` – "<house> <date> leader ratings by group": the poll is on the site
+  and its tables by group aren't. Its `pending` line may say why. If the
+  release verifiably printed none, add it to `NONE_PRINTED` in
+  `leader-groups-update.mjs` with the evidence. Never file a state or seat
+  poll, and never type a figure into a store.
+- `unknown` – a person, group or question the reader left out. Add it to the
+  list the line names, spelled as printed.
+- a `Newspoll quarterly <date>` reminder – the quarter's vote is filed and its
+  leader tables aren't: The Australian's story is for subscribers, so this one
+  is a person's. Make NO commit and say so.
+
+`node .build/test-leader-groups-replay.mjs` plays a past poll of each house
+again; add the new layout there when you fix a reader.
+
 ## Reading a reminder
 
 Roy Morgan, Newspoll, Fox & Hedgehog and Freshwater breakdowns are

@@ -404,7 +404,7 @@ stage_dataset() {
   local p
   for p in $SITE_PAGE_DIRS 'hist.*.json' 'ghist.*.json' 'groups.*.json' 'leadgroups.*.json' 'issueshist.*.json' \
            'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' '.build/newtracker/assets/dawn-*.json' \
-           data/leader-rating-subgroups.json; do
+           data/leader-rating-subgroups.json data/preferred-pm-subgroups.json data/leader-question-subgroups.json; do
     git add -A -- "$p" >> "$LOG" 2>&1 || true
   done
 }

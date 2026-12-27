@@ -293,6 +293,78 @@ function morrisonWave(date, allRows, context) {
   return joinedWave(date, "approval", "Approval of Scott Morrison", [leader], context, dataset);
 }
 
+/* ---- a rating published after the lists above ------------------------------
+   Essential asks how voters rate a leader every month, and only now and then
+   prints it by group. When it does, the question names one leader ("Approval of
+   Pauline Hanson as One Nation Leader") and each chart is a table of groups by
+   answers, laid out either way round; the label on a chart says which groups.
+   Anything that looks like such a table and can't be read whole goes to `notice`. */
+export const LAST_CHECKED = "2026-04-28";
+const RATED = {
+  albanese: "Anthony Albanese", taylor: "Angus Taylor", hanson: "Pauline Hanson", ley: "Sussan Ley", waters: "Larissa Waters", littleproud: "David Littleproud",
+  canavan: "Matt Canavan", joyce: "Barnaby Joyce", hastie: "Andrew Hastie", chalmers: "Jim Chalmers", hume: "Jane Hume",
+};
+const ratedIn = (question) => Object.entries(RATED).find(([, name]) => new RegExp(`(?:approval|favourability|performance) (?:rating )?(?:of )+${name}(?!['’]s)|${name} (?:approval|favourability)`, "i").test(question))?.[0] ?? null;
+const plain = (text) => String(text).trim().toLowerCase().replace(/’/g, "'");
+const ANSWERS = new Map([["strongly approve", "stronglyApprove"], ["approve", "approve"], ["don't know", "dontKnow"], ["unsure", "dontKnow"], ["disapprove", "disapprove"], ["strongly disapprove", "stronglyDisapprove"]]);
+const ANSWER_ORDER = [...new Set(ANSWERS.values())];
+const NEW_GROUPS = {
+  gender: ["Male", "Female"], age: ["18-34", "35-54", "55+"],
+  voting_intention: ["Labor", "TOTAL: Coalition", "Coalition", "One Nation", "Greens", "Independent or other party", "TOTAL: Other", "TOTAL: Minor parties/Independents", "Undecided"],
+};
+const chartDim = (row) => [[/gender/i, "gender"], [/\bage\b/i, "age"], [/voting int|by vote/i, "voting_intention"]].find(([re]) => re.test(row.visual))?.[1] ?? null;
+
+export function newRatingWaves(rows, context, notice = () => {}) {
+  const tables = new Map(), out = [];
+  for (const row of rows) {
+    if (row.date <= LAST_CHECKED || row.visual === "Trend") continue;
+    if (row.dataset === "leaders_favourability_ratings" || /^preferred_prime_minister/.test(row.dataset)) { notice(`Essential ${row.date}: ${row.dataset} is back, and this reader doesn't know its new layout`); continue; }
+    const leader = ratedIn(row.question);
+    if (!leader) continue;
+    const key = `${row.date}|${leader}`;
+    if (!tables.has(key)) tables.set(key, []);
+    tables.get(key).push(row);
+  }
+  for (const [key, own] of [...tables].sort(([a], [b]) => a.localeCompare(b))) {
+    const [date, id] = key.split("|"), where = `Essential ${date} ${RATED[id]}`;
+    const total = {}, dims = {}, overall = own.filter((r) => /^overall$/i.test(r.visual) || /^(overall|total australia)$/i.test(r.key));
+    const put = (cell, answer, value, at) => {
+      if (answer in cell && cell[answer] !== value) throw new Error(`${at}: ${answer} is both ${cell[answer]} and ${value}`);
+      cell[answer] = value;
+    };
+    const charts = own.filter((r) => !overall.includes(r));
+    if (!charts.length) continue;
+    for (const row of overall) { const a = ANSWERS.get(plain(row.answer)); if (a) put(total, a, finiteShare(row, where), `${where} national`); }
+    for (const row of charts) {
+      const dim = chartDim(row);
+      if (!dim) { notice(`${where}: a chart "${row.visual}" isn't one this reader knows`); continue; }
+      if (/^total: ?(dis)?approve$/i.test(row.answer) || /^total: ?(dis)?approve$/i.test(row.key)) continue;
+      const [group, answer] = ANSWERS.has(plain(row.key)) ? [row.answer, row.key] : [row.key, row.answer];
+      if (!ANSWERS.has(plain(answer))) throw new Error(`${where} ${row.visual}: neither "${row.answer}" nor "${row.key}" is an answer this reader knows`);
+      if (!NEW_GROUPS[dim].includes(group)) { notice(`${where}: "${group}" isn't a ${dim} group this reader knows, and is left out`); continue; }
+      put((dims[dim] ??= {})[group] ??= {}, ANSWERS.get(plain(answer)), finiteShare(row, where), `${where} ${group}`);
+    }
+    const whole = (cell, at) => {
+      if (ANSWER_ORDER.some((k) => !Number.isFinite(cell[k]))) throw new Error(`${at}: has ${Object.keys(cell)}, not all five answers`);
+      const sum = ANSWER_ORDER.reduce((a, k) => a + cell[k], 0);
+      if (Math.abs(sum - 100) > 1.05) throw new Error(`${at}: answers add to ${sum}`);
+      return Object.fromEntries(ANSWER_ORDER.map((k) => [k, cell[k]]));
+    };
+    const site = (context.approval ?? []).filter((r) => r.firm === "Essential" && Math.abs(Date.parse(r.date) - Date.parse(date)) <= 4 * 864e5).at(-1);
+    const slot = id === "albanese" ? "alb" : id === "hanson" ? "han" : site?.oppName?.toLowerCase() === id ? "opp" : null;
+    const national = whole(total, `${where} national`), net = national.stronglyApprove + national.approve - national.disapprove - national.stronglyDisapprove;
+    if (slot && site?.[slot] != null && Math.abs(site[slot] - net) > 2) throw new Error(`${where}: ${net} net here and ${site[slot]} on the site`);
+    const leader = {
+      ...domestic(id, RATED[id], id === "albanese" ? "Prime Minister" : slot === "opp" ? "Opposition Leader" : undefined),
+      source: { kind: "csv", path: SOURCE_PATH, dataset: own[0].dataset }, total: national,
+      dims: Object.fromEntries(Object.entries(dims).map(([dim, groups]) => [dim, Object.fromEntries(Object.entries(groups).map(([g, c]) => [g, whole(c, `${where} ${g}`)]))])),
+    };
+    for (const dim of ["gender", "age"]) if (Object.keys(leader.dims[dim] || {}).length !== NEW_GROUPS[dim].length) notice(`${where}: no full table by ${dim}`);
+    out.push(joinedWave(date, "approval", (overall[0] ?? charts[0]).question, [leader], context, own[0].dataset, true));
+  }
+  return out;
+}
+
 function canonicalSample(date, article, polls) {
   const candidates = polls.filter((row) => row.pollster === "Essential" && row.releaseUrl === article
     && [date, new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10)].includes(row.date));
@@ -303,10 +375,10 @@ function canonicalSample(date, article, polls) {
   return sample;
 }
 
-function joinedWave(date, measure, question, leaders, context, dataset = "leaders_favourability_ratings") {
+function joinedWave(date, measure, question, leaders, context, dataset = "leaders_favourability_ratings", isNew = false) {
   const article = context.reportIndex[date] ?? null;
   if (article !== null && (typeof article !== "string" || !article.startsWith("https://essentialreport.com.au/reports/"))) throw new Error(`${date}: report-index URL invalid for ${dataset}`);
-  if (article === null && dataset !== "approval_of_scott_morrison") throw new Error(`${date}: report-index URL missing for ${dataset}`);
+  if (article === null && dataset !== "approval_of_scott_morrison" && !isNew) throw new Error(`${date}: report-index URL missing for ${dataset}`);
   return {
     house: "Essential",
     pollster: "Essential",
@@ -331,9 +403,9 @@ export function parseEssentialCsv(text) {
   });
 }
 
-export function buildWavesFromRows(rows, { reportIndex, polls = [] }) {
+export function buildWavesFromRows(rows, { reportIndex, polls = [], approval = [], notice }) {
   if (!reportIndex || typeof reportIndex !== "object") throw new Error("Essential report index is required");
-  const context = { reportIndex, polls };
+  const context = { reportIndex, polls, approval };
   const waves = [
     ...FAVOURABILITY_WAVES.map((spec) => favourabilityWave(spec, rows, context)),
     ...APPROVAL_WAVES.map((spec) => approvalWave(spec, rows, context)),
@@ -345,15 +417,15 @@ export function buildWavesFromRows(rows, { reportIndex, polls = [] }) {
   }
   const subgroups = people.flatMap((leader) => Object.values(leader.dims).flatMap((groups) => Object.values(groups)));
   if (subgroups.length !== 350) throw new Error(`Essential subgroup cell count changed: ${subgroups.length}`);
-  return waves;
+  return [...waves, ...newRatingWaves(rows, context, notice)];
 }
 
-export function buildWaves() {
+export function buildWaves({ notice } = {}) {
   const csvPath = fileURLToPath(new URL("../data/essential-report.csv", import.meta.url));
   const indexPath = fileURLToPath(new URL("./essential-src/report-index.json", import.meta.url));
   const pollsPath = fileURLToPath(new URL("../data/polls.json", import.meta.url));
   const rows = parseEssentialCsv(fs.readFileSync(csvPath, "utf8"));
   const reportIndex = JSON.parse(fs.readFileSync(indexPath, "utf8"));
-  const polls = JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls;
-  return buildWavesFromRows(rows, { reportIndex, polls });
+  const { polls, approval } = JSON.parse(fs.readFileSync(pollsPath, "utf8"));
+  return buildWavesFromRows(rows, { reportIndex, polls, approval, notice });
 }

@@ -5,12 +5,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildPreferred, buildQuestions, FILES, guard, preferredId, questionId, run } from "./leader-questions-by-group.mjs";
+import { FILES, preferredId, questionId, run } from "./leader-questions-by-group.mjs";
 
-const pref = await buildPreferred(), ques = await buildQuestions();
+const [pref, ques] = await Promise.all(FILES.map(async ([file, build]) => (await build({ previous: JSON.parse(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8")) })).store));
 const count = (s) => Object.fromEntries(s.houses.map((h) => [h.house, [h.questions, h.groupReadings]]));
 /* a house still in the field can only add to these */
-const least = { Resolve: [67, 603], Newspoll: [5, 136], DemosAU: [14, 216], "Freshwater Strategy": [5, 94] };
+const least = { Resolve: [67, 603], Newspoll: [5, 136], DemosAU: [14, 216], "Freshwater Strategy": [5, 94], "RedBridge/Accent": [11, 309] };
 for (const [house, [q, g]] of Object.entries(least)) assert.ok(count(pref)[house][0] >= q && count(pref)[house][1] >= g, `${house}: ${count(pref)[house]}`);
 assert.deepEqual([count(pref).Essential, count(pref).Nielsen], [[143, 523], [35, 453]], "the past terms are closed");
 assert.ok(count(ques).DemosAU[1] >= 744 && count(ques).Essential[1] >= 910);
@@ -34,7 +34,7 @@ console.log("2. one question a reading, and answers that come to 100: OK");
 
 /* this term's national lines are the polls the site shows */
 const P = JSON.parse(fs.readFileSync(new URL("../data/polls.json", import.meta.url), "utf8")), days = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
-const firm = { Resolve: "Resolve", DemosAU: "DemosAU", "Freshwater Strategy": "Freshwater" };
+const firm = { Resolve: "Resolve", DemosAU: "DemosAU", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge/Accent" };
 let held = 0;
 for (const w of pref.waves.filter((x) => firm[x.house] && x.date >= "2025-05-04")) {
   const ids = w.options.map((o) => o.leader), t = w.total;
@@ -46,14 +46,18 @@ for (const w of pref.waves.filter((x) => firm[x.house] && x.date >= "2025-05-04"
 console.log(`3. ${held} of this term's national figures agree with data/polls.json: OK`);
 
 for (const [file, build, list, id] of FILES) {
-  const store = JSON.parse(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8"));
-  guard(await build(), store, list, id);
-  const changed = structuredClone(store); changed[list][0].question += "?";
-  assert.throws(() => guard(store, changed, list, id), /has changed/);
-  assert.throws(() => guard({ ...store, [list]: store[list].slice(1) }, store, list, id), /has gone/);
+  const store = JSON.parse(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8")), now = await build({ previous: store });
+  assert.deepEqual([now.problems, now.added, now.unknown], [[], [], []], `${file}: nothing on file has moved`);
+  const house = store[list][0].house, changed = structuredClone(store); changed[list][0].question += "?";
+  const held = await build({ previous: changed });
+  assert.match(held.problems.join(), new RegExp(`^${house}: .*has changed`));
+  assert.ok(held.store[list].some((w) => w.question === changed[list][0].question), "the house stays as it was");
+  const gone = await build({ previous: { ...store, [list]: [...store[list], { ...store[list].find((w) => w.house === "Essential"), date: "2001-01-01" }] } });
+  assert.match(gone.problems.join(), /Essential: .*has gone/);
 }
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "leader-questions-"));
-await run({ outDir: dir, writeFiles: true });
-for (const [file] of FILES) assert.equal(fs.readFileSync(path.join(dir, file), "utf8"), fs.readFileSync(new URL("../" + file, import.meta.url), "utf8"), `${file} is what the script writes`);
+fs.mkdirSync(path.join(dir, "data"));
+for (const [file] of FILES) fs.copyFileSync(new URL("../" + file, import.meta.url), path.join(dir, file));
+assert.equal((await run({ outDir: dir, writeFiles: true })).changed, false, "the files on file are what the script writes");
 fs.rmSync(dir, { recursive: true, force: true });
 console.log("4. the stored files are the script's own, and a changed or missing figure is refused: OK");

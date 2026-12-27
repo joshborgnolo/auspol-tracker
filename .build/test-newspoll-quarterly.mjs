@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import {
   POOLSTER, NPQ, proseDate, proseWindow, proseSample, tidyGroup,
   quarterlyChartsOf, parseQuarterlyEmbed, parseTablesPdf, guardWave,
-  probeNames, run,
+  probeNames, run, bodyFacts,
 } from "./extract-newspoll-quarterly.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -181,6 +181,7 @@ function sandbox({ q1Text = Q1_TXT, undatedQ1 = false, dropRows = ["2026-03-26",
     pollsPath: path.join(sb, "data", "polls.json"),
     outPath: path.join(sb, "data", "newspoll-quarterly.json"),
     demographicsPath: path.join(sb, "data", "demographics.json"),
+    srcDir: path.join(sb, ".build", "newspoll-quarterly-src"),
     writeFiles: true,
     nowIso: "2026-10-09T00:00:00.000Z",
     chrome: () => null,
@@ -311,3 +312,26 @@ console.log("9. samplePending + in-place n heal: OK");
   fs.rmSync(sb, { recursive: true, force: true });
 }
 console.log("10. two-party guard on a new wave: OK");
+
+// ---- 11. where the leaders' tables are, and a quarter nobody could read ------
+{
+  const { sb, ctx } = sandbox();
+  await run(ctx);
+  const sources = JSON.parse(fs.readFileSync(path.join(sb, ".build", "newspoll-quarterly-src", "sources.json"), "utf8"));
+  assert.equal(sources["2026-03-26"].pdf, Q1_PDF, "a quarter read from its PDF leaves the PDF's address for the leaders' reader");
+  assert.deepEqual(sources["2026-09-18"].embeds, ["8Tko917VckLB6BkkGNwe"], "one read from an article leaves every chart in it");
+  assert.deepEqual(bodyFacts('<iframe src="https://e.infogram.com/d7ae9b26-1527-49c4-b1c7-0a090b1652d3?src=embed">').ids, ["d7ae9b26-1527-49c4-b1c7-0a090b1652d3"], "a chart's long address is kept whole");
+  // the next quarter: Poll Bludger's thread is up, and nothing in it or at The Australian's own address can be read
+  const thread = "https://www.pollbludger.net/2027/04/05/newspoll-quarterly-breakdowns-january-to-march-open-thread-3/", asked = [];
+  const base = ctx.fetchText;
+  const next = { ...ctx, headOk: async (u) => { asked.push(u); return false; }, fetchText: async (url) => {
+    if (url.includes("pollbludger.net/wp-json")) return JSON.stringify([{ title: "Newspoll quarterly breakdowns: January to March", url: thread }]);
+    if (url === thread) return "<html>An open thread.</html>";
+    return base(url);
+  } };
+  const r = await run(next);
+  assert.deepEqual(r.unread.map((u) => [u.url, u.day]), [[thread, "2027-04-05"]], "it is reported as out and unread");
+  assert.ok(asked.some((u) => u.endsWith("/2027/04/newspoll4april2027.pdf")), "after The Australian's own tables PDF was looked for");
+  fs.rmSync(sb, { recursive: true, force: true });
+}
+console.log("11. leaders' sources kept, an unreadable new quarter reported: OK");

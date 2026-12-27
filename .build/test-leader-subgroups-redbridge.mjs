@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  LAST_CHECKED,
   buildWaves,
   buildWavesFromCorpus,
   MEASURE,
@@ -14,7 +15,9 @@ import {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPORTS = path.join(HERE, "redbridge-src");
 const polls = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "polls.json"), "utf8"));
-const waves = await buildWaves();
+/* the polls to here are pinned one by one; how a later one arrives is test-leader-groups-replay.mjs's */
+const checked = (list) => list.filter((w) => w.date <= LAST_CHECKED);
+const waves = checked(await buildWaves());
 const byDate = new Map(waves.map((wave) => [wave.date, wave]));
 const leaderAt = (date, id) => {
   const leader = byDate.get(date)?.leaders.find((entry) => entry.leader === id);
@@ -191,9 +194,9 @@ console.log("5. duplicate-total, arithmetic, note-retention and national-summary
 // 6. Two independent cache-only builds are exactly stable, including property
 // order, source notes and the no-subgroup records.
 const previousGuard = process.env.RB_LIB;
-assert.deepEqual(await buildWaves(), waves);
+assert.deepEqual(checked(await buildWaves()), waves);
 assert.equal(process.env.RB_LIB, previousGuard);
-assert.equal(JSON.stringify(await buildWaves()), JSON.stringify(waves));
+assert.equal(JSON.stringify(checked(await buildWaves())), JSON.stringify(waves));
 console.log("6. exact stable repeat builds without timestamps or network: OK");
 
 console.log(`RedBridge leader-subgroup tests passed: ${waves.length} waves, ${allLeaders.length} leader records, ${allSubgroups.length} subgroup rows, ${new Set(allLeaders.map((leader) => leader.leader)).size} people.`);
