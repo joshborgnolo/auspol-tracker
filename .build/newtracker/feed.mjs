@@ -2,6 +2,7 @@
    not a change to a page, and it links to the pollster's own release where there is one. */
 import fs from "node:fs";
 import path from "node:path";
+import { pollsterLabel } from "../dawn/poll-heading.mjs";
 
 const XML_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 const xesc = (v) => String(v).replace(/[&<>"']/g, (c) => XML_ESC[c]);
@@ -88,7 +89,7 @@ const items = feedWaves.map((w) => {
     : w.sw ? "vote switching"
     : w.demo ? "the vote by group"
     : "polling release");
-  const title = `${w.house}, ${fieldLabel(w)} ${year} – ${head}`;
+  const title = `${pollsterLabel(w.house, w.date, w.dateStart)}, ${fieldLabel(w)} ${year} – ${head}`;
   const parts = [];
   if (p) {
     if (prim) parts.push(`Primary vote: ${prim}.`);

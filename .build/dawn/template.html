@@ -669,8 +669,10 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
 /*{{POLLMETA}}*/
 /*{{FILTERSJS}}*/
 const DATA=JSON.parse($('#dawn-data').textContent);
-const paintLatestPoll=()=>{$('#now-latest').textContent=latestPollLine(DATA)};
-paintLatestPoll();setInterval(paintLatestPoll,60000);
+/* the latest poll that counts in the figures shown: all voters', or the picked population's own (write-live.mjs) */
+const nowLatest=$('#now-latest');let latestOf=DATA;
+const paintLatestPoll=()=>{nowLatest.textContent=latestPollLine(latestOf)};
+paintLatestPoll();setInterval(()=>{paintLatestPoll();fitNow()},60000);
 /*{{HZCOPY}}*/
 /* the corner note, on the reader's Sydney date (en-CA writes YYYY-MM-DD) */
 const paintHorizon=()=>{const el=$('#hz');const n=horizonNote(DATA.horizon,DATA.nextElection,new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney'}).format(new Date()));el.hidden=!n;if(!n)return;el.dataset.band=n.band;$('#hz-lead').textContent=n.lead;$('#hz-body').textContent=n.body;$('#hz-how').textContent=n.how};
@@ -1777,21 +1779,24 @@ function paintWhiskMode(){
   pv.setAttribute('aria-label','Estimated primary vote, %, and '+(ciMode?'95% credible interval half-width':'change since '+from));
   if(!rpOn)holdLine();
 }
-wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true);if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)))}});
+wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true);if(rpOn)fitNow()});
 const nowDate=$('#now-date'),nowLine=nowDate.closest('.now-d');
 /* the date sits mid-sentence, so a longer one could wrap the sentence to a further line and push the figures
    down. fitDates holds the sentence to the lines it has at rest, setting the replay's dates in the fullest form
    that never needs another: day and month, else month alone */
 const elName='the 2025 election',monthOf=j=>fdate(G[j]).replace(/^\d+ /,'');
 let dateEl=elName,dateOf=j=>fdate(G[j]);
-/* and a population measured from a later month has a shorter note than "the 2025 election", which could take the
-   sentence down a line and lift the figures as it is picked: the space it takes at rest is always the longer note's */
+/* and a pick changes the sentence itself: each population names its own latest poll, and one measured from a later month
+   has a shorter note than "the 2025 election". So that no pick moves the figures, the space it takes at rest is always
+   that of its longest wording for any population */
 function restHeight(){
-  const date=nowDate.textContent,note=whiskNote.textContent;
+  const was=[nowDate,whiskNote,nowLatest].map(el=>[el,el.textContent]);
   nowLine.style.minHeight='';nowDate.textContent=fdate(G[LAST]);if(heroSince&&!ciMode)whiskNote.textContent='Whiskers mark '+elName;
-  const h=nowLine.getBoundingClientRect().height;nowDate.textContent=date;whiskNote.textContent=note;return h;
+  const lines=new Set([DATA,...(DATA.latestByGroup||[]).map(q=>({latestPoll:q}))].map(d=>latestPollLine(d)));
+  const h=Math.max(...[...lines].map(line=>{nowLatest.textContent=line;return nowLine.getBoundingClientRect().height}));
+  was.forEach(([el,t])=>{el.textContent=t});return h;
 }
-function holdLine(){nowLine.style.minHeight=heroSince&&!ciMode?restHeight()+'px':''}
+function holdLine(){nowLine.style.minHeight=restHeight()+'px'}
 function fitDates(){
   const was=nowDate.textContent,h=t=>{nowDate.textContent=t;return nowLine.getBoundingClientRect().height};
   const rest=restHeight(),fits=t=>h(t)<rest+1,all=f=>G.every((d,j)=>fits(f(j)));
@@ -1799,6 +1804,8 @@ function fitDates(){
   dateEl=[elName,dateOf(0)].find(fits)||monthOf(0);
   nowDate.textContent=was;nowLine.style.minHeight=rest+'px';
 }
+/* the sentence's words or its width changed: its space is measured again, and in a replay the date's form with it */
+function fitNow(){if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)))}else holdLine()}
 function setDate(j){nowDate.textContent=!rpOn?fdate(G[j]):j===0?dateEl:dateOf(j)}
 /* rows in the order of the figures they show: mid-glide, two rows swap as their figures cross */
 const orderOf=(j,W)=>[...PK].sort((a,b)=>(W?W[b]-W[a]:TEN[b][j]-TEN[a][j])||EST[b][j].m-EST[a][j].m);
@@ -1902,6 +1909,7 @@ rpBtn.addEventListener('click',e=>{
 /* the population changes under whatever is happening: a replay keeps its week (or takes up the first one the new
    population has), a paused one stays paused, and finished lines still in the sky become the new population's */
 function showGroup(){
+  latestOf=heroGroup?{latestPoll:(DATA.latestByGroup||[]).find(q=>q.groups.includes(heroGroup))}:DATA;paintLatestPoll();
   const from=SHOW;applyGroupEstimates();const to=aim();paintWhiskMode();
   if(rpOn){rpWk=Math.max(rpWk,heroFrom);fitDates()}
   if(reduce){SHOW=to;glide=null;bgDone=null}else glide={t:0,from,to};
@@ -1909,8 +1917,8 @@ function showGroup(){
 }
 /* rotating the phone or resizing the window: the lines, the sun and the date's fit are all measured from the page */
 addEventListener('resize',()=>{
-  bgSize();
-  if(rpOn){fitDates();setDate(Math.min(LAST,Math.round(rpWk)));paintCycle(rpF0+rpDay)}else holdLine();
+  bgSize();fitNow();
+  if(rpOn)paintCycle(rpF0+rpDay);
   if(bgUp&&!rpIntro)bgDraw(rpOn?rpWk:LAST);
 });
 

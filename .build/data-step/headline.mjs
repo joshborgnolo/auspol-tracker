@@ -2,6 +2,7 @@
 import { FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
 import { PRIM_MISS, quant as pmQuant, PARTIES as PM_PARTIES } from "../newtracker/primary-model.mjs";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
+import { pollsterLabel } from "../dawn/poll-heading.mjs";
 import { FLOW, NEXT_ELECTION, POLLS, noAggPoll, MN, MNF, r1, r2, LATEST_ISO, refNow, LATEST_PUB_ISO, MONTHS, fwLabel } from "./polls.mjs";
 import {
   SHRINK_K, HL_DEFF, rowN, midMs, ddays, HL_WINDOW, HL_HALF, HL_TAPER, recencyW, tppRows, tppRowsSynth, tppRowsSynthOn, houseEffectsFor,
@@ -262,7 +263,7 @@ export const latest = {
   /* the masthead's "Latest poll" (see NEWEST_PUB): pollster and fieldwork,
      linked to the release – the pollster's own page over a media citation */
   newest: NEWEST_PUB && {
-    pollster: NEWEST_PUB.pollster, field: fwLabel(NEWEST_PUB.dateStart, NEWEST_PUB.date),
+    pollster: NEWEST_PUB.pollster, label: pollsterLabel(NEWEST_PUB.pollster, NEWEST_PUB.date, NEWEST_PUB.dateStart), field: fwLabel(NEWEST_PUB.dateStart, NEWEST_PUB.date),
     ...(NEWEST_PUB.fieldworkPending ? { fieldPending: true, fieldUrl: fieldTbcUrl(NEWEST_PUB.pollster) } : {}),
     url: NEWEST_PUB.releaseUrl || NEWEST_PUB.url || null,
   },

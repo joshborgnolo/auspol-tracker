@@ -286,6 +286,7 @@ test-hero-subgroup-reactivity.mjs
 test-vote-caption-fit.mjs
 test-dawn-hover.mjs
 test-dawn-hero-replay-browser.mjs
+test-latest-poll.mjs
 test-tpp-inline-switch.mjs
 test-tpp-solo-compare-browser.mjs
 test-dawn-final-return.mjs

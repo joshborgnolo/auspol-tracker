@@ -5,10 +5,11 @@ import path from "node:path";
 import { writeAtomic } from "../atomic-write.mjs";
 import { FLOW_3CNR, FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
 import { steady } from "../steady-json.mjs";
+import { pollsterLabel } from "../dawn/poll-heading.mjs";
 import { fitDirection, mean as dmean, quant as dquant } from "../newtracker/direction-model.mjs";
 import { lineMoments as ldMoments, drawReads as ldDrawReads } from "../newtracker/leader-model.mjs";
 import { drawsAt, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "../newtracker/primary-model.mjs";
-import { ROOT, D, SAMPLE_NOT_STATED, JUR, FLOW, NEXT_ELECTION, OUT_DIR, dx, r1, r2, ELECTION, LATEST_ISO } from "./polls.mjs";
+import { ROOT, D, SAMPLE_NOT_STATED, JUR, FLOW, NEXT_ELECTION, OUT_DIR, dx, r1, r2, ELECTION, LATEST_ISO, POLLS, lastOut } from "./polls.mjs";
 import { HL_DEFF, agg2ppSynth, agg2ppSynthOn, PRIMM, POLL_BY_KEY, alt2pp, TPM } from "./averages.mjs";
 import { leaderNow } from "./leaders.mjs";
 import { DIR_DAY, DIR_ISO, DIR_JUMPS, DIRM, directionOnlyPolls } from "./direction.mjs";
@@ -20,8 +21,8 @@ import { DEMO_GROUPS } from "./group-tables.mjs";
 import { individualPolls } from "./poll-rows.mjs";
 import { extAgg } from "./latest.mjs";
 import { pvHouses, primModel } from "./primary-now.mjs";
-import { DEMO_STATE_ELECTION, DEMO_LOC_ELECTION, demographics, demoIncome } from "./group-model.mjs";
-import { NEWEST_PUB, latest } from "./headline.mjs";
+import { DEMO_STATE_ELECTION, DEMO_LOC_ELECTION, GROUP_SPAN, demographics, demoIncome } from "./group-model.mjs";
+import { latest } from "./headline.mjs";
 import { events, MS_MONTH } from "./cycles.mjs";
 import { LDM, leaderModel } from "./leader-model.mjs";
 import { CYCLE_DEFS } from "./accuracy.mjs";
@@ -42,6 +43,9 @@ import { cycleSource, voteHistory } from "./past-terms.mjs";
 const DAWN_ASSET = path.join(OUT_DIR, "dawn-data.json"), DAWN_HIST_ASSET = path.join(OUT_DIR, "dawn-hist.json"), DAWN_GROUPS_ASSET = path.join(OUT_DIR, "dawn-groups.json"), DAWN_POLLS_ASSET = path.join(OUT_DIR, "dawn-polls.json"); const DAWN_NEXT_ASSET = path.join(OUT_DIR, "dawn-next.json");
 /* a poll's address on the site's polls page: its house and its fieldwork's last day (unique, as validate.mjs keeps them) */
 export const dawnKey = (q) => q.pollster.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + q.released;
+/* the poll a page's "Latest poll is …" names (dawn/poll-meta.mjs), by the name a reader sees. Takes a row of
+   polls.json or of individualPolls */
+export const latestPollOf = (p) => (p ? { h: pollsterLabel(p.pollster, p.date || p.released, p.dateStart), ...(p.published ? { pub: p.published } : {}) } : null);
 if (!JUR && PRIMM && TPM) {
   try {
     const tW = Date.now();
@@ -165,9 +169,19 @@ if (!JUR && PRIMM && TPM) {
     /* the events the site's charts mark (rd.jsx rdChartEvents: the major
        ones and two kept by hand) */
     const KEPT = ["2026-02-12", "2025-12-08"];
+    /* the primaries page names the latest poll that counts in the figures it shows (owner's call, 28 Dec 2026): for all
+       voters, of the polls the model reads; for a group, of the releases whose table for that group the group model
+       reads, listed by release with the groups each is the latest for. A release that counts in neither, a model that
+       reuses a pollster's own respondents say, is never named. */
+    const byRelease = new Map();
+    if (GROUP_SPAN && demographics && demographics.tabs) for (const t of [...demographics.tabs, ...(demoIncome ? [demoIncome] : [])]) for (const st of t.sets) for (const g of st.groups) {
+      const p = GROUP_SPAN.last.get(st.id + "|" + g.label);
+      if (p) (byRelease.get(p) || byRelease.set(p, []).get(p)).push(g.label);
+    }
     const dawn = {
       v: 1, asOf: isoD(t1), updated: latest.updated, published: latest.publishedISO,
-      latestPoll: NEWEST_PUB && { h: NEWEST_PUB.pollster, ...(NEWEST_PUB.published ? { pub: NEWEST_PUB.published } : {}) },
+      latestPoll: latestPollOf(lastOut(PRIMM.readings.map((r) => POLLS[r.idx]))),
+      latestByGroup: [...byRelease].map(([p, groups]) => ({ ...latestPollOf(p), groups })),
       election: { date: ELECTION.date, tpp: ELECTION.tpp_alp },
       /* the hero's corner note counts down to it (dawn/horizon-copy.js) */
       nextElection: { date: NEXT_ELECTION.date, announced: NEXT_ELECTION.announced },
@@ -556,7 +570,7 @@ if (!JUR && LDM && leaderModel) {
     const ppmHistory = leaderModel.ppm.filter((s) => s.contest === "pm-opp").map((s) => ({ pm: s.pm, opp: s.opp, pmParty: s.pmParty, oppParty: s.oppParty,
       m: s.m.filter((m) => m[0] < dx(ELECTION.date)).map((m) => [m[0], r1(50 + m[1] / 2), r1(50 + m[2] / 2), r1(50 + m[3] / 2)]) })).filter((s) => s.m.length);
     writeAtomic(DAWN_LEAD_ASSET, steady({
-      v: 1, asOf: isoD(t1), latestPoll: newest ? { h: newest.pollster, ...(newest.published ? { pub: newest.published } : {}) } : null,
+      v: 1, asOf: isoD(t1), latestPoll: latestPollOf(newest),
       election: { date: ELECTION.date }, weeks: weeks.map(isoD), series: series.map((s) => s.out), rank,
       polls, history, people: people.map(({ key, ...p }) => p), past: past.sort(byDay), firstX: Math.floor(firstX * 100) / 100,
       ppm: { series: pairs, polls: ppmPolls, history: ppmHistory, past: ppmPast.sort(byDay), firstX: Math.floor(Math.min(...ppmHistory.map((s) => s.m[0][0])) * 100) / 100 },
@@ -631,7 +645,7 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.dir);
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
     writeAtomic(DAWN_MOOD_ASSET, steady({
-      v: 1, asOf: DIR_ISO(t1), latestPoll: newest ? { h: newest.pollster, ...(newest.published ? { pub: newest.published } : {}) } : null,
+      v: 1, asOf: DIR_ISO(t1), latestPoll: latestPollOf(newest),
       election: { date: ELECTION.date }, weeks: weeks.map(DIR_ISO), ...wk, since, polls, past, pastPolls,
       trust: {
         ref: TM.ref, now: TM.now, firstOn: TM.firstOn, firstFaint: TM.firstFaint,
