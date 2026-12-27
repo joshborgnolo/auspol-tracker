@@ -508,7 +508,7 @@
      "pmNet": -18,
      "at": "p1994-07-20-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1994-08-03": {
+    "1993|leader|AGB McNair|1994-08-07": {
      "pmNet": -16,
      "at": "p1994-08-03-agb-mcnair"
     },
@@ -544,7 +544,7 @@
      "pmNet": -3,
      "at": "p1994-12-07-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-02-11": {
+    "1993|leader|AGB McNair|1995-02-12": {
      "pmNet": -16,
      "at": "p1995-02-11-agb-mcnair"
     },
@@ -552,15 +552,15 @@
      "pmNet": -21,
      "at": "p1995-02-25-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-03-25": {
+    "1993|leader|AGB McNair|1995-03-26": {
      "pmNet": -23,
      "at": "p1995-03-25-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-04-08": {
+    "1993|leader|AGB McNair|1995-04-09": {
      "pmNet": -18,
      "at": "p1995-04-08-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-04-22": {
+    "1993|leader|AGB McNair|1995-04-23": {
      "pmNet": -21,
      "at": "p1995-04-22-agb-mcnair"
     },
@@ -730,7 +730,7 @@
      "lnp": 45,
      "at": "p1994-07-20-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1994-08-03": {
+    "1993|vote|AGB McNair|1994-08-07": {
      "alp": 43,
      "lnp": 44,
      "at": "p1994-08-03-agb-mcnair"
@@ -780,7 +780,7 @@
      "lnp": 44,
      "at": "p1995-01-28-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-02-11": {
+    "1993|vote|AGB McNair|1995-02-12": {
      "alp": 37,
      "lnp": 47,
      "at": "p1995-02-11-agb-mcnair"
@@ -790,17 +790,17 @@
      "lnp": 50,
      "at": "p1995-02-25-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-03-25": {
+    "1993|vote|AGB McNair|1995-03-26": {
      "alp": 35,
      "lnp": 49,
      "at": "p1995-03-25-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-04-08": {
+    "1993|vote|AGB McNair|1995-04-09": {
      "alp": 36,
      "lnp": 49,
      "at": "p1995-04-08-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-04-22": {
+    "1993|vote|AGB McNair|1995-04-23": {
      "alp": 37,
      "lnp": 49,
      "at": "p1995-04-22-agb-mcnair"
@@ -5679,11 +5679,11 @@
    "page": 28,
    "read": "The table 'Coalition increases lead', read from the page's scan 25 December 2026",
    "polls": {
-    "1993|leader|AGB McNair|1996-02-16": {
+    "1993|leader|AGB McNair|1996-02-18": {
      "pmPpm": 44,
      "oppPpm": 46
     },
-    "1993|leader|AGB McNair|1996-02-23": {
+    "1993|leader|AGB McNair|1996-02-25": {
      "pmPpm": 44,
      "oppPpm": 45
     },
@@ -5691,12 +5691,12 @@
      "pmPpm": 45,
      "oppPpm": 44
     },
-    "1993|vote|AGB McNair|1996-02-16": {
+    "1993|vote|AGB McNair|1996-02-18": {
      "alp": 39,
      "lnp": 47,
      "grn": 3
     },
-    "1993|vote|AGB McNair|1996-02-23": {
+    "1993|vote|AGB McNair|1996-02-25": {
      "alp": 39,
      "lnp": 47,
      "grn": 3

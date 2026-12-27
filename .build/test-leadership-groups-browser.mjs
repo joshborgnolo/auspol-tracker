@@ -116,7 +116,7 @@ await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([
     ok(s.fig >= 225 && s.wide <= w, `${w}: ${g.group}: room for the chart ${s.fig}`);
     if (h > 600) eq((await size()).h, before.h, `${w}: the panel is the size it was`);
   }
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `chart-${w}.png`) });
+  if (SHOTS) { await page.evaluate(() => document.querySelector("#ratings").scrollIntoView()); await sleep(900); await page.screenshot({ path: path.join(SHOTS, `chart-${w}.png`) }); }
   await pick(page, "#ratings", "");
   const back = await page.evaluate(() => ({ off: [...document.querySelectorAll("#ratings [data-w]")].some((b) => b.disabled), head: document.querySelector("#ratings-h").textContent, view: document.querySelector('#ratings [data-view="approval"]').disabled }));
   ok(!back.off && !back.view && !/than all voters do/.test(back.head), `${w}: all voters again, every window open ${JSON.stringify(back)}`);
