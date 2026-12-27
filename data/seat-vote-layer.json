@@ -3,8 +3,8 @@
  "_provenance": {
   "generated": "2026-12-27",
   "inputs": {
-   "data/polls.json": "d40396098b9b0bbf",
-   "data/demographics.json": "e51dd0fb8b44ad88",
+   "data/polls.json": "cbfbb3c66b7bf2a3",
+   "data/demographics.json": "05f4bcbb39ae4cde",
    "data/census-2021-divisions.json": "0131bfe18529aefe",
    "data/seats-2025-baseline.json": "a076ea5a2877dfa0",
    "data/aes-2025-groups.json": "00823a6ddedb8345"
@@ -727,6 +727,7 @@
     "Essential 2026-11-24",
     "YouGov 2026-12-01",
     "DemosAU (MRP) 2026-12-02",
+    "Resolve (pooled) 2026-12-05",
     "Resolve 2026-12-06",
     "Newspoll (pooled) 2026-12-10",
     "Essential 2026-12-15",
