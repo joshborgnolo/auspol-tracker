@@ -1,4 +1,4 @@
-/* Store-only RedBridge/Accent leader-favourability subgroup readings.
+/* RedBridge/Accent leader-favourability subgroup readings.
  * Reads the committed report text, parsed-wave caches and canonical poll data;
  * never fetches. Persons and their rotating wave rosters come from each table
  * caption, not from the leaders in the most recent report.

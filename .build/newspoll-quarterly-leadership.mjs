@@ -213,7 +213,7 @@ export async function run(overrides = {}) {
     }
   }
   const store = {
-    _about: "Store-only Newspoll (pooled) quarterly leader-satisfaction breakdowns, rebuilt from the cited PDFs/static Infograms by .build/newspoll-quarterly-leadership.mjs. Printed sat/dis/uncommitted shares, never inferred. No gen-data or display consumer. Source drift is a guard, not a rewrite.",
+    _about: "Newspoll (pooled) quarterly leader-satisfaction breakdowns, rebuilt from the cited PDFs/static Infograms by .build/newspoll-quarterly-leadership.mjs. Printed sat/dis/uncommitted shares, never inferred. Read by .build/data-step/leader-groups.mjs for the leadership page's groups. Source drift is a guard, not a rewrite.",
     waves,
     unavailable,
   };

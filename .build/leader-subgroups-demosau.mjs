@@ -1,4 +1,4 @@
-/* Store-only DemosAU federal leader positive/neutral/negative breakdowns.
+/* DemosAU federal leader positive/neutral/negative breakdowns.
  * Reads only the committed trend and November-interactive caches. National
  * figures are kept with each wave, while `dims` uses DemosAU's own dimension
  * and group ids (for example vote/vi_alp and pastvote/pv_alp). */

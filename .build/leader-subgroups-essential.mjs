@@ -1,4 +1,4 @@
-/* Store-only Essential federal-leader rating subgroups.
+/* Essential federal-leader rating subgroups.
  * Reads the committed report CSV, never the network. The four source
  * orientations are parsed explicitly so a row/key transposition cannot be
  * mistaken for a different response or cohort.

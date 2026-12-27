@@ -23,7 +23,7 @@ const LINK_OWNERS = [
   [/(^|\.)accent-research\.com$|\.usrfiles\.com$/, "Accent"], [/(^|\.)redbridgegroup\.com\.au$/, "RedBridge"],
   [/(^|\.)spectrestrategy\.com$/, "Spectre"], [/(^|\.)resolvestrategic\.com$/, "Resolve"], [/(^|\.)secnewgate\.com\.au$/, "SEC Newgate"],
   [/(^|\.)jwsresearch\.com$/, "JWS"], [/(^|\.)emrs\.com\.au$/, "EMRS"], [/(^|\.)wolfandsmith\.com$/, "Wolf & Smith"],
-  [/(^|\.)nab\.com\.au$/, "NAB"], [/(^|\.)westpaciq\.com\.au$/, "Westpac–MI"], [/(^|\.)polis\.cass\.anu\.edu\.au$/, "ANU"],
+  [/(^|\.)nab\.com\.au$/, "NAB"], [/(^|\.)westpaciq\.com\.au$/, "Westpac–MI"], [/(^|\.)(polis|csrm)\.cass\.anu\.edu\.au$/, "ANU"],
 ];
 /* everyone else's: a name that starts with The takes a possessive, or "The Australian report" reads as a report on Australians */
 const LINK_SITES = [

@@ -222,6 +222,12 @@ for (const [term, date, firm, figures, { hirst: at, poll, exact, ...extra }] of 
 }
 NOW();
 for (const set of ["cyclePolls", "cycleApproval"]) for (const list of Object.values(P[set])) list.forEach((r, i) => Object.defineProperty(r, "at", { value: i, configurable: true })), list.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.at - b.at));
+/* a poll moved to its own last day takes its source link with it; one that now has Morgan's own page needs the copy's no longer */
+for (const src of L.sources) {
+  const was = "2022|vote|Roy Morgan|2022-08-18", now = "2022|vote|Roy Morgan|2022-08-21";
+  if (src.polls[was]) src.polls = Object.fromEntries(Object.entries(src.polls).map(([k, v]) => [k === was ? now : k, v]));
+  delete src.polls["2022|vote|Roy Morgan|2022-12-01"];
+}
 if (APPLY) for (const [f, v] of [["data/polls.json", P], ["data/poll-source-links.json", L]]) fs.writeFileSync(f, JSON.stringify(v, null, f.includes("links") ? LINKS_INDENT() : 2) + "\n");
 function LINKS_INDENT() { return /^\{\n( +)/.exec(fs.readFileSync("data/poll-source-links.json", "utf8"))?.[1].length ?? 0; }
 console.log(JSON.stringify({ applied: APPLY, ...done, held }, null, 2));

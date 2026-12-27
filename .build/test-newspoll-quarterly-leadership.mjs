@@ -74,6 +74,6 @@ assert.deepEqual(Object.keys(store.waves.at(-1).leaders), ["albanese", "taylor",
 assert.deepEqual(store.waves.at(-1).leaders.hanson.total, { sat: 46, dis: 49, unc: 5 });
 assert.equal(store.waves.at(-1).leaders.hanson.dims.housing.Renting.sat, 41);
 assert.deepEqual(store.unavailable.map((w) => w.date), ["2025-09-11"]);
-assert.match(store._about, /Store-only/);
+assert.match(store._about, /quarterly leader-satisfaction breakdowns/);
 for (const wave of store.waves) for (const leader of Object.values(wave.leaders)) assert.equal(guardLeaderTable(leader), null);
 console.log("5. committed store shape, availability and all printed sums: OK");

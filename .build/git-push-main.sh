@@ -402,8 +402,9 @@ stage_dataset() {
   # intermediates, each in its own add: a pathspec that matched nothing must
   # never cost the dataset above its staging.
   local p
-  for p in $SITE_PAGE_DIRS 'hist.*.json' 'ghist.*.json' 'groups.*.json' 'issueshist.*.json' \
-           'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' '.build/newtracker/assets/dawn-*.json'; do
+  for p in $SITE_PAGE_DIRS 'hist.*.json' 'ghist.*.json' 'groups.*.json' 'leadgroups.*.json' 'issueshist.*.json' \
+           'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' '.build/newtracker/assets/dawn-*.json' \
+           data/leader-rating-subgroups.json; do
     git add -A -- "$p" >> "$LOG" 2>&1 || true
   done
 }

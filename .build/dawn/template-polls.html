@@ -694,7 +694,7 @@ function mapHistory(source,cycle){
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
         rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
-        links=[...(meta?.links||[]),...(p.sources||[]).map(s=>({k:'leaders',href:s.url}))]
+        links=[...(meta?.links||[]),...[p.url,...(p.sources||[]).map(s=>s.url)].map(href=>({k:'leaders',href}))]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
         k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,

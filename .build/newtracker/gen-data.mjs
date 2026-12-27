@@ -35,6 +35,7 @@ import "../data-step/issues-model.mjs";          // What matters to voters and w
 import "../data-step/headline.mjs";              // Labor against One Nation, the headline readings, and the rows that show their working
 import "../data-step/cycles.mjs";                // Events, and past terms lined up on the elections that opened them
 import "../data-step/leader-model.mjs";          // Leader ratings on the model
+import "../data-step/leader-groups.mjs";         // Leader ratings by group on the model
 import "../data-step/economy.mjs";               // Confidence against past terms, and the inflation and growth series
 import "../data-step/accuracy.mjs";              // How final polls have done against results, each pollster's lean, and past terms' two-party votes
 import "../data-step/next-polls.mjs";            // Each pollster's publishing rhythm, for the next expected polls
