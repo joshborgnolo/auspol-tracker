@@ -18,13 +18,13 @@ export async function run(overrides = {}) {
     ...overrides,
   };
   const previous = fs.existsSync(ctx.outPath) ? JSON.parse(fs.readFileSync(ctx.outPath, "utf8")) : { waves: [] };
-  const latest = previous.waves.find((w) => w.date === "2026-12-05");
-  const waves = previous.waves.filter((w) => w.date === "2026-03-14" || w.date === "2026-06-13" || w.date === "2026-09-12");
-  if (!latest) throw new Error("Q4 2026 record missing before historical catalogue storage");
+  // every filed quarter stays, whatever its date
+  const waves = previous.waves || [];
+  if (!waves.length) throw new Error("current quarterly records missing before historical catalogue storage");
   const catalogue = ctx.verifyNative ? await buildCatalogue({ fetchText: ctx.fetchText }) : CATALOGUE;
   const store = {
     _about: "Resolve Political Monitor pooled quarters and their source-native subgroup tables. waves holds the current (2026) releases ingested by the site's NO_AGG poll rows. historicalWaves, noStandaloneArticle and rollingAnalysis preserve source evidence without entering the ordinary vote, group or leadership aggregates. Independents, United Australia and Others are distinct. No residual-derived figures.",
-    waves: [...waves, latest].sort((a, b) => a.date.localeCompare(b.date)),
+    waves: [...waves].sort((a, b) => a.date.localeCompare(b.date)),
     seriesDefinition: catalogue.seriesDefinition,
     historicalWaves: catalogue.historicalWaves,
     noStandaloneArticle: catalogue.noStandaloneArticle,

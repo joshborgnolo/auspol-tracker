@@ -54,6 +54,7 @@
       "2025-09-11|Newspoll",
       "2025-09-11|Newspoll (pooled)",
       "2025-09-13|Resolve",
+      "2025-09-13|Resolve (pooled)",
       "2025-09-21|Roy Morgan",
       "2025-09-29|Essential",
       "2025-09-30|YouGov",
@@ -77,6 +78,7 @@
       "2025-11-26|RedBridge/Accent",
       "2025-12-02|YouGov",
       "2025-12-07|Resolve",
+      "2025-12-07|Resolve (pooled)",
       "2025-12-08|Essential",
       "2025-12-12|RedBridge/Accent",
       "2025-12-14|Roy Morgan",
@@ -373,12 +375,12 @@
         "DemosAU": 0.2,
         "Essential": -0.1,
         "Fox & Hedgehog": -1,
-        "Freshwater": -0.6,
+        "Freshwater": -0.5,
         "Newspoll": 1.5,
         "RedBridge/Accent": -0.2,
         "RedBridge/Accent (MRP)": -0.6,
-        "Resolve": 0.3,
-        "Roy Morgan": 0.6,
+        "Resolve": 0.2,
+        "Roy Morgan": 0.7,
         "Spectre Strategy": -1.2,
         "YouGov": 0.6
       }
@@ -1690,18 +1692,21 @@
       "label": "28 Dec 2026",
       "kind": "poll",
       "text": "3 polls added — Resolve (quarterly) (fieldwork 12 Jan–14 Mar, n=5,400); Resolve (quarterly) (fieldwork 13 Apr–13 Jun, n=5,400); Resolve (quarterly) (fieldwork 6 Jul–12 Sep, n=6,750) — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held.",
+      "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+    },
+    {
+      "date": "2026-12-28",
+      "label": "28 Dec 2026",
+      "kind": "poll",
+      "text": "2 polls added — Resolve (quarterly) (fieldwork 13 Jul–13 Sep, n=5,911); Resolve (quarterly) (fieldwork 7 Oct–7 Dec, n=5,400) — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held.",
       "links": [
         {
           "name": "Resolve (quarterly)",
-          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+          "url": "https://www.smh.com.au/politics/federal/wealthier-graduates-who-deserted-dutton-warm-to-ley-but-not-to-liberals-20250925-p5my07.html"
         },
         {
           "name": "Resolve (quarterly)",
-          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
-        },
-        {
-          "name": "Resolve (quarterly)",
-          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+          "url": "https://www.smh.com.au/politics/federal/one-nation-support-surges-with-women-wealthy-city-voters-20260602-p6036c.html"
         }
       ]
     }

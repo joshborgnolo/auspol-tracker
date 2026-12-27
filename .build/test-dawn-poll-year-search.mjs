@@ -63,10 +63,12 @@ console.log(`PASS: Sources and fieldwork sentence-case months – ${uppercasePer
 
 const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => [
   ...(source.polls || []).filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })),
+  // quarterly releases that print primaries are rows of their term
+  ...(source.quarterlies || []).filter((p) => p.p).map((p) => ({ ...p, cycle: Number(cycle), date: p.d, dateStart: p.start })),
   ...(source.issues || []).filter((p) => p.family === "aes" && p.released).map((p) => ({ ...p, cycle: Number(cycle), date: p.released, dateStart: null, published: null })),
 ]);
 /* AES is already added from every issue store above, including the current one. */
-const livePrimary = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8")).polls.filter((p) => p.p && p.h !== "AES");
+const livePrimary = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8")).polls.filter((p) => p.p && Object.values(p.p).some((v) => v != null) && p.h !== "AES");
 function expectedRange(lo, hi, cycle = null) {
   const rows = primary.filter((p) => cycle == null || p.cycle === cycle);
   if (cycle == null) rows.push(...livePrimary);

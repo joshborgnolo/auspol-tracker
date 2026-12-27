@@ -24,6 +24,7 @@ import { confidence, confidenceOnlyPolls } from "./confidence.mjs";
 import { onSources, switchFlows } from "./switching.mjs";
 import { DEMO_GROUPS } from "./group-tables.mjs";
 import { effTbcUrls, individualPolls } from "./poll-rows.mjs";
+import { QUARTERLIES } from "./quarterly-rows.mjs";
 import { extAgg, pollsterTable, synthNow, synth1mo, synthChg } from "./latest.mjs";
 import { flowDrift, flowDriftOn, flowForced, altLatest, flowHistory, primaryHistory, informalHistory, twoPPHistory } from "./flow-drift.mjs";
 import { aggSpec, pvHouses, primModel } from "./primary-now.mjs";
@@ -636,6 +637,8 @@ window.AUSPOL = (function () {
 writeAtomic(DATA_ASSET, out);
 /* Sidecar, inlined by build.mjs as an application/json block. Kept out of the
    JS module on purpose – see the note beside loadCycleSource above. */
+/* the quarterly releases, for the polls table only: no model or chart reads this key */
+for (const [year, rows] of Object.entries(QUARTERLIES)) if (cycleSource[year]) cycleSource[year].quarterlies = rows;
 writeAtomic(CYCLE_SOURCE_ASSET, steady(cycleSource));
 /* The /public-opinion/ page's sidecar (§8e); federal-only – the Vic build's
    client never mounts the page, and its AP_ONEOFF_SRC is null. */

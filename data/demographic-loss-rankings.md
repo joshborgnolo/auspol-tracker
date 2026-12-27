@@ -12,91 +12,91 @@ The lists cover the 31 common demographic groups. One Nation has its own lists a
 
 ### National benchmark
 
-- Since 12 May 2026: **−16.21%** (29.33% → 24.58%)
-- Since 3 May 2025: **−28.89%** (34.56% → 24.58%)
+- Since 12 May 2026: **−16.22%** (29.33% → 24.58%)
+- Since 3 May 2025: **−28.90%** (34.56% → 24.58%)
 
 ### Against the national change
 
 Groups furthest above and below the national change, at most one from each dimension. A gap marked † is wider than the model's 95% uncertainty for it.
 
-- Since 12 May 2026, nationally −4.8 pts (−16.21%)
-  - Above: WA (−3.3 pts, −11.10%; +1.4 pts against the nation); Rural (−3.4 pts, −17.28%; +1.4 pts against the nation); TAFE or trade (−3.8 pts, −14.03%; +0.9 pts against the nation)
-  - Below: Non-NSW/Vic/Qld (−6.1 pts, −17.29%; −1.3 pts against the nation); Other language (−5.8 pts, −16.61%; −1.0 pts against the nation); 35–54 (−5.6 pts, −18.15%; −0.8 pts against the nation)
-- Since 3 May 2025, nationally −10.0 pts (−28.89%)
-  - Above: Retired (−7.5 pts, −23.32%; +2.5 pts against the nation) †; Provincial (−7.9 pts, −22.55%; +2.0 pts against the nation); Boomers (−8.1 pts, −25.31%; +1.9 pts against the nation)
-  - Below: Vic (−12.5 pts, −36.70%; −2.5 pts against the nation) †; Part time (−11.8 pts, −33.57%; −1.8 pts against the nation) †; Gen Z (−11.7 pts, −30.93%; −1.7 pts against the nation)
+- Since 12 May 2026, nationally −4.8 pts (−16.22%)
+  - Above: WA (−3.3 pts, −11.11%; +1.4 pts against the nation); Rural (−3.4 pts, −17.29%; +1.4 pts against the nation); TAFE or trade (−3.8 pts, −14.03%; +0.9 pts against the nation)
+  - Below: Non-NSW/Vic/Qld (−6.1 pts, −17.30%; −1.3 pts against the nation); Other language (−5.8 pts, −16.62%; −1.0 pts against the nation); 35–54 (−5.6 pts, −18.16%; −0.8 pts against the nation)
+- Since 3 May 2025, nationally −10.0 pts (−28.90%)
+  - Above: Retired (−7.5 pts, −23.33%; +2.5 pts against the nation) †; Provincial (−7.9 pts, −22.55%; +2.0 pts against the nation); Boomers (−8.1 pts, −25.32%; +1.9 pts against the nation)
+  - Below: Vic (−12.5 pts, −36.71%; −2.5 pts against the nation) †; Part time (−11.8 pts, −33.57%; −1.8 pts against the nation) †; Gen Z (−11.7 pts, −30.92%; −1.7 pts against the nation)
 
 ### Relative change since 12 May 2026
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Vic | 27.47% | 21.49% | −21.78% |
-| 2 | 35–54 | 30.69% | 25.12% | −18.15% |
-| 3 | SA | 34.15% | 28.09% | −17.73% |
+| 1 | Vic | 27.47% | 21.48% | −21.79% |
+| 2 | 35–54 | 30.69% | 25.12% | −18.16% |
+| 3 | SA | 34.15% | 28.09% | −17.74% |
 | 4 | Part time | 28.36% | 23.41% | −17.44% |
-| 5 | Qld | 26.17% | 21.62% | −17.41% |
-| 6 | Non-NSW/Vic/Qld | 35.06% | 28.99% | −17.29% |
-| 7 | Rural | 19.65% | 16.25% | −17.28% |
-| 8 | Men | 30.48% | 25.26% | −17.13% |
-| 9 | 55+ | 26.57% | 22.06% | −16.98% |
-| 10 | Boomers | 28.78% | 23.93% | −16.86% |
-| 11 | English only | 28.36% | 23.59% | −16.84% |
+| 5 | Qld | 26.17% | 21.61% | −17.42% |
+| 6 | Non-NSW/Vic/Qld | 35.06% | 28.99% | −17.30% |
+| 7 | Rural | 19.65% | 16.25% | −17.29% |
+| 8 | Men | 30.48% | 25.26% | −17.14% |
+| 9 | 55+ | 26.57% | 22.05% | −17.00% |
+| 10 | Boomers | 28.78% | 23.93% | −16.87% |
+| 11 | English only | 28.37% | 23.59% | −16.84% |
 | 12 | Gen X | 28.28% | 23.55% | −16.72% |
-| 13 | Other language | 34.82% | 29.03% | −16.61% |
-| 14 | Outer metro | 33.49% | 27.99% | −16.43% |
-| 15 | Own outright | 27.73% | 23.17% | −16.43% |
-| 16 | Retired | 29.48% | 24.66% | −16.35% |
-| 17 | Mortgage | 30.18% | 25.40% | −15.85% |
-| 18 | Inner metro | 32.36% | 27.27% | −15.72% |
+| 13 | Other language | 34.82% | 29.03% | −16.62% |
+| 14 | Own outright | 27.73% | 23.17% | −16.44% |
+| 15 | Outer metro | 33.49% | 27.99% | −16.44% |
+| 16 | Retired | 29.48% | 24.65% | −16.37% |
+| 17 | Mortgage | 30.18% | 25.40% | −15.86% |
+| 18 | Inner metro | 32.36% | 27.27% | −15.73% |
 | 19 | Women | 28.22% | 23.87% | −15.40% |
 | 20 | Renting | 30.82% | 26.10% | −15.32% |
-| 21 | Gen Z | 30.70% | 26.16% | −14.80% |
-| 22 | Year 12 or less | 26.50% | 22.58% | −14.76% |
-| 23 | University | 33.88% | 28.97% | −14.49% |
+| 21 | Gen Z | 30.70% | 26.16% | −14.79% |
+| 22 | Year 12 or less | 26.50% | 22.58% | −14.77% |
+| 23 | University | 33.88% | 28.97% | −14.50% |
 | 24 | TAFE or trade | 27.33% | 23.50% | −14.03% |
 | 25 | 18–34 | 31.52% | 27.11% | −13.99% |
-| 26 | Full time | 31.00% | 26.68% | −13.94% |
+| 26 | Full time | 31.00% | 26.68% | −13.95% |
 | 27 | Millennials | 30.27% | 26.06% | −13.90% |
-| 28 | ACT/NT/Tas | 34.36% | 29.85% | −13.12% |
-| 29 | Provincial | 30.98% | 27.26% | −11.99% |
+| 28 | ACT/NT/Tas | 34.36% | 29.85% | −13.13% |
+| 29 | Provincial | 30.98% | 27.26% | −12.00% |
 | 30 | NSW | 29.93% | 26.47% | −11.55% |
-| 31 | WA | 29.90% | 26.58% | −11.10% |
+| 31 | WA | 29.90% | 26.57% | −11.11% |
 
 ### Relative change since the term began
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Vic | 33.95% | 21.49% | −36.70% |
+| 1 | Vic | 33.95% | 21.48% | −36.71% |
 | 2 | Part time | 35.25% | 23.41% | −33.57% |
 | 3 | Rural | 24.41% | 16.25% | −33.43% |
-| 4 | Gen Z | 37.87% | 26.16% | −30.93% |
+| 4 | Gen Z | 37.87% | 26.16% | −30.92% |
 | 5 | Year 12 or less | 32.39% | 22.58% | −30.28% |
-| 6 | Qld | 30.98% | 21.62% | −30.24% |
-| 7 | Gen X | 33.69% | 23.55% | −30.08% |
-| 8 | 55+ | 31.53% | 22.06% | −30.06% |
-| 9 | 35–54 | 35.84% | 25.12% | −29.91% |
+| 6 | Qld | 30.98% | 21.61% | −30.24% |
+| 7 | Gen X | 33.69% | 23.55% | −30.09% |
+| 8 | 55+ | 31.53% | 22.05% | −30.07% |
+| 9 | 35–54 | 35.84% | 25.12% | −29.92% |
 | 10 | Women | 33.96% | 23.87% | −29.71% |
-| 11 | Mortgage | 35.79% | 25.40% | −29.04% |
-| 12 | Inner metro | 38.35% | 27.27% | −28.89% |
+| 11 | Mortgage | 35.79% | 25.40% | −29.05% |
+| 12 | Inner metro | 38.35% | 27.27% | −28.90% |
 | 13 | TAFE or trade | 32.99% | 23.50% | −28.78% |
-| 14 | Outer metro | 39.28% | 27.99% | −28.75% |
+| 14 | Outer metro | 39.28% | 27.99% | −28.76% |
 | 15 | English only | 33.06% | 23.59% | −28.65% |
 | 16 | Millennials | 36.40% | 26.06% | −28.41% |
-| 17 | Men | 35.23% | 25.26% | −28.29% |
-| 18 | Other language | 40.34% | 29.03% | −28.02% |
+| 17 | Men | 35.23% | 25.26% | −28.30% |
+| 18 | Other language | 40.34% | 29.03% | −28.03% |
 | 19 | Renting | 35.97% | 26.10% | −27.45% |
-| 20 | Own outright | 31.88% | 23.17% | −27.32% |
+| 20 | Own outright | 31.88% | 23.17% | −27.33% |
 | 21 | ACT/NT/Tas | 40.95% | 29.85% | −27.10% |
 | 22 | SA | 38.31% | 28.09% | −26.67% |
 | 23 | 18–34 | 36.66% | 27.11% | −26.05% |
-| 24 | WA | 35.59% | 26.58% | −25.32% |
-| 25 | Boomers | 32.04% | 23.93% | −25.31% |
+| 24 | WA | 35.59% | 26.57% | −25.33% |
+| 25 | Boomers | 32.04% | 23.93% | −25.32% |
 | 26 | NSW | 35.20% | 26.47% | −24.80% |
 | 27 | Full time | 35.37% | 26.68% | −24.57% |
-| 28 | Retired | 32.15% | 24.66% | −23.32% |
+| 28 | Retired | 32.15% | 24.65% | −23.33% |
 | 29 | Non-NSW/Vic/Qld | 37.64% | 28.99% | −22.98% |
 | 30 | Provincial | 35.20% | 27.26% | −22.55% |
-| 31 | University | 37.19% | 28.97% | −22.11% |
+| 31 | University | 37.19% | 28.97% | −22.12% |
 
 ### Biggest rank differences
 
@@ -119,9 +119,9 @@ Ranked by the absolute difference between the two period ranks.
 | ACT/NT/Tas | 28 | 21 | 7 places more prominent over the whole term |
 | WA | 31 | 24 | 7 places more prominent over the whole term |
 | Mortgage | 17 | 11 | 6 places more prominent over the whole term |
+| Own outright | 14 | 20 | 6 places more prominent since 12 May |
 | Inner metro | 18 | 12 | 6 places more prominent over the whole term |
 | Gen X | 12 | 7 | 5 places more prominent over the whole term |
-| Own outright | 15 | 20 | 5 places more prominent since 12 May |
 | Other language | 13 | 18 | 5 places more prominent since 12 May |
 | English only | 11 | 15 | 4 places more prominent since 12 May |
 | Rural | 7 | 3 | 4 places more prominent over the whole term |
@@ -130,101 +130,101 @@ Ranked by the absolute difference between the two period ranks.
 | Part time | 4 | 2 | 2 places more prominent over the whole term |
 | 55+ | 9 | 8 | 1 place more prominent over the whole term |
 | Renting | 20 | 19 | 1 place more prominent over the whole term |
+| Outer metro | 15 | 14 | 1 place more prominent over the whole term |
 | Provincial | 29 | 30 | 1 place more prominent since 12 May |
 | Qld | 5 | 6 | 1 place more prominent since 12 May |
 | Full time | 26 | 27 | 1 place more prominent since 12 May |
-| Outer metro | 14 | 14 | No change |
 | Vic | 1 | 1 | No change |
 
 ## Coalition
 
 ### National benchmark
 
-- Since 12 May 2026: **+16.40%** (22.87% → 26.62%)
-- Since 3 May 2025: **−16.36%** (31.82% → 26.62%)
+- Since 12 May 2026: **+16.50%** (22.87% → 26.64%)
+- Since 3 May 2025: **−16.30%** (31.82% → 26.64%)
 
 ### Against the national change
 
 Groups furthest above and below the national change, at most one from each dimension. A gap marked † is wider than the model's 95% uncertainty for it.
 
-- Since 12 May 2026, nationally +3.8 pts (+16.40%)
-  - Above: Vic (+6.8 pts, +26.92%; +3.0 pts against the nation); Inner metro (+5.4 pts, +25.70%; +1.6 pts against the nation); Retired (+4.9 pts, +16.20%; +1.2 pts against the nation)
-  - Below: Qld (+1.7 pts, +7.19%; −2.0 pts against the nation); Renting (+2.0 pts, +13.77%; −1.8 pts against the nation); Rural (+2.2 pts, +8.22%; −1.5 pts against the nation)
-- Since 3 May 2025, nationally −5.2 pts (−16.36%)
-  - Above: Vic (−0.3 pts, −0.97%; +4.9 pts against the nation) †; Other language (−1.3 pts, −4.62%; +3.9 pts against the nation) †; Inner metro (−1.8 pts, −6.36%; +3.4 pts against the nation) †
-  - Below: Qld (−9.1 pts, −26.16%; −3.9 pts against the nation) †; 55+ (−8.5 pts, −20.44%; −3.3 pts against the nation) †; Rural (−8.3 pts, −21.99%; −3.1 pts against the nation)
+- Since 12 May 2026, nationally +3.8 pts (+16.50%)
+  - Above: Vic (+6.8 pts, +27.02%; +3.0 pts against the nation); Inner metro (+5.4 pts, +25.80%; +1.6 pts against the nation); Retired (+4.9 pts, +16.28%; +1.2 pts against the nation)
+  - Below: Qld (+1.8 pts, +7.28%; −2.0 pts against the nation); Renting (+2.0 pts, +13.88%; −1.8 pts against the nation); Rural (+2.3 pts, +8.30%; −1.5 pts against the nation)
+- Since 3 May 2025, nationally −5.2 pts (−16.30%)
+  - Above: Vic (−0.3 pts, −0.89%; +4.9 pts against the nation) †; Other language (−1.2 pts, −4.54%; +3.9 pts against the nation) †; Inner metro (−1.8 pts, −6.28%; +3.4 pts against the nation) †
+  - Below: Qld (−9.1 pts, −26.10%; −3.9 pts against the nation) †; 55+ (−8.5 pts, −20.38%; −3.3 pts against the nation) †; Rural (−8.3 pts, −21.92%; −3.1 pts against the nation)
 
 ### Relative change since 12 May 2026
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Qld | 24.05% | 25.78% | +7.19% |
-| 2 | Rural | 27.16% | 29.40% | +8.22% |
-| 3 | WA | 22.98% | 25.27% | +9.95% |
-| 4 | Provincial | 22.54% | 25.27% | +12.11% |
-| 5 | NSW | 22.21% | 25.11% | +13.06% |
-| 6 | Year 12 or less | 23.09% | 26.16% | +13.30% |
-| 7 | Own outright | 30.34% | 34.47% | +13.62% |
-| 8 | Renting | 14.19% | 16.15% | +13.77% |
-| 9 | Boomers | 29.84% | 34.09% | +14.25% |
-| 10 | 18–34 | 17.13% | 19.60% | +14.43% |
-| 11 | Full time | 22.16% | 25.49% | +15.05% |
-| 12 | Millennials | 19.26% | 22.25% | +15.50% |
-| 13 | 55+ | 28.45% | 33.01% | +16.03% |
-| 14 | Outer metro | 21.78% | 25.28% | +16.07% |
-| 15 | Retired | 30.30% | 35.20% | +16.20% |
-| 16 | Men | 23.81% | 27.67% | +16.20% |
-| 17 | Women | 21.93% | 25.59% | +16.67% |
-| 18 | University | 24.48% | 28.65% | +17.01% |
-| 19 | Gen Z | 13.79% | 16.18% | +17.29% |
-| 20 | English only | 22.81% | 26.79% | +17.42% |
-| 21 | ACT/NT/Tas | 18.14% | 21.50% | +18.56% |
-| 22 | Gen X | 23.14% | 27.45% | +18.63% |
-| 23 | 35–54 | 20.59% | 24.44% | +18.71% |
-| 24 | Mortgage | 22.91% | 27.20% | +18.73% |
-| 25 | TAFE or trade | 21.29% | 25.30% | +18.80% |
-| 26 | Part time | 20.12% | 23.92% | +18.86% |
-| 27 | Non-NSW/Vic/Qld | 20.52% | 24.53% | +19.57% |
-| 28 | Other language | 21.39% | 25.99% | +21.53% |
-| 29 | Inner metro | 20.84% | 26.20% | +25.70% |
-| 30 | SA | 19.16% | 24.28% | +26.71% |
-| 31 | Vic | 25.12% | 31.89% | +26.92% |
+| 1 | Qld | 24.05% | 25.80% | +7.28% |
+| 2 | Rural | 27.16% | 29.42% | +8.30% |
+| 3 | WA | 22.98% | 25.29% | +10.04% |
+| 4 | Provincial | 22.54% | 25.29% | +12.21% |
+| 5 | NSW | 22.21% | 25.13% | +13.15% |
+| 6 | Year 12 or less | 23.09% | 26.18% | +13.39% |
+| 7 | Own outright | 30.34% | 34.50% | +13.70% |
+| 8 | Renting | 14.19% | 16.16% | +13.88% |
+| 9 | Boomers | 29.84% | 34.12% | +14.33% |
+| 10 | 18–34 | 17.13% | 19.62% | +14.53% |
+| 11 | Full time | 22.16% | 25.52% | +15.14% |
+| 12 | Millennials | 19.26% | 22.26% | +15.60% |
+| 13 | 55+ | 28.45% | 33.04% | +16.12% |
+| 14 | Outer metro | 21.78% | 25.30% | +16.16% |
+| 15 | Retired | 30.30% | 35.23% | +16.28% |
+| 16 | Men | 23.81% | 27.69% | +16.29% |
+| 17 | Women | 21.93% | 25.61% | +16.77% |
+| 18 | University | 24.48% | 28.67% | +17.10% |
+| 19 | Gen Z | 13.79% | 16.19% | +17.40% |
+| 20 | English only | 22.81% | 26.81% | +17.52% |
+| 21 | ACT/NT/Tas | 18.14% | 21.52% | +18.68% |
+| 22 | Gen X | 23.14% | 27.48% | +18.72% |
+| 23 | 35–54 | 20.59% | 24.46% | +18.81% |
+| 24 | Mortgage | 22.91% | 27.22% | +18.82% |
+| 25 | TAFE or trade | 21.29% | 25.32% | +18.90% |
+| 26 | Part time | 20.12% | 23.94% | +18.96% |
+| 27 | Non-NSW/Vic/Qld | 20.52% | 24.55% | +19.67% |
+| 28 | Other language | 21.39% | 26.02% | +21.63% |
+| 29 | Inner metro | 20.84% | 26.22% | +25.80% |
+| 30 | SA | 19.16% | 24.30% | +26.82% |
+| 31 | Vic | 25.12% | 31.91% | +27.02% |
 
 ### Relative change since the term began
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Renting | 21.91% | 16.15% | −26.30% |
-| 2 | Qld | 34.91% | 25.78% | −26.16% |
-| 3 | Year 12 or less | 34.04% | 26.16% | −23.15% |
-| 4 | Provincial | 32.60% | 25.27% | −22.48% |
-| 5 | Rural | 37.68% | 29.40% | −21.99% |
-| 6 | Gen Z | 20.45% | 16.18% | −20.88% |
-| 7 | 55+ | 41.49% | 33.01% | −20.44% |
-| 8 | NSW | 31.53% | 25.11% | −20.36% |
-| 9 | WA | 31.55% | 25.27% | −19.92% |
-| 10 | Full time | 31.39% | 25.49% | −18.77% |
-| 11 | Retired | 43.24% | 35.20% | −18.58% |
-| 12 | TAFE or trade | 31.01% | 25.30% | −18.41% |
-| 13 | English only | 32.62% | 26.79% | −17.88% |
-| 14 | Men | 33.49% | 27.67% | −17.38% |
-| 15 | Boomers | 41.07% | 34.09% | −16.98% |
-| 16 | Gen X | 32.95% | 27.45% | −16.67% |
-| 17 | Outer metro | 30.21% | 25.28% | −16.34% |
-| 18 | Non-NSW/Vic/Qld | 29.01% | 24.53% | −15.44% |
-| 19 | Own outright | 40.61% | 34.47% | −15.10% |
-| 20 | Women | 30.05% | 25.59% | −14.85% |
-| 21 | SA | 28.45% | 24.28% | −14.64% |
-| 22 | Mortgage | 31.49% | 27.20% | −13.61% |
-| 23 | 35–54 | 28.24% | 24.44% | −13.43% |
-| 24 | Millennials | 25.55% | 22.25% | −12.95% |
-| 25 | ACT/NT/Tas | 24.52% | 21.50% | −12.31% |
-| 26 | 18–34 | 22.19% | 19.60% | −11.69% |
-| 27 | Part time | 26.14% | 23.92% | −8.49% |
-| 28 | University | 31.13% | 28.65% | −7.97% |
-| 29 | Inner metro | 27.98% | 26.20% | −6.36% |
-| 30 | Other language | 27.25% | 25.99% | −4.62% |
-| 31 | Vic | 32.20% | 31.89% | −0.97% |
+| 1 | Renting | 21.91% | 16.16% | −26.23% |
+| 2 | Qld | 34.91% | 25.80% | −26.10% |
+| 3 | Year 12 or less | 34.04% | 26.18% | −23.08% |
+| 4 | Provincial | 32.60% | 25.29% | −22.41% |
+| 5 | Rural | 37.68% | 29.42% | −21.92% |
+| 6 | Gen Z | 20.45% | 16.19% | −20.81% |
+| 7 | 55+ | 41.49% | 33.04% | −20.38% |
+| 8 | NSW | 31.53% | 25.13% | −20.30% |
+| 9 | WA | 31.55% | 25.29% | −19.85% |
+| 10 | Full time | 31.39% | 25.52% | −18.71% |
+| 11 | Retired | 43.24% | 35.23% | −18.52% |
+| 12 | TAFE or trade | 31.01% | 25.32% | −18.34% |
+| 13 | English only | 32.62% | 26.81% | −17.81% |
+| 14 | Men | 33.49% | 27.69% | −17.31% |
+| 15 | Boomers | 41.07% | 34.12% | −16.93% |
+| 16 | Gen X | 32.95% | 27.48% | −16.61% |
+| 17 | Outer metro | 30.21% | 25.30% | −16.27% |
+| 18 | Non-NSW/Vic/Qld | 29.01% | 24.55% | −15.37% |
+| 19 | Own outright | 40.61% | 34.50% | −15.04% |
+| 20 | Women | 30.05% | 25.61% | −14.78% |
+| 21 | SA | 28.45% | 24.30% | −14.57% |
+| 22 | Mortgage | 31.49% | 27.22% | −13.54% |
+| 23 | 35–54 | 28.24% | 24.46% | −13.35% |
+| 24 | Millennials | 25.55% | 22.26% | −12.87% |
+| 25 | ACT/NT/Tas | 24.52% | 21.52% | −12.22% |
+| 26 | 18–34 | 22.19% | 19.62% | −11.61% |
+| 27 | Part time | 26.14% | 23.94% | −8.41% |
+| 28 | University | 31.13% | 28.67% | −7.90% |
+| 29 | Inner metro | 27.98% | 26.22% | −6.28% |
+| 30 | Other language | 27.25% | 26.02% | −4.54% |
+| 31 | Vic | 32.20% | 31.91% | −0.89% |
 
 ### Biggest rank differences
 
@@ -268,91 +268,91 @@ Ranked by the absolute difference between the two period ranks.
 
 ### National benchmark
 
-- Since 12 May 2026: **+0.72%** (25.94% → 26.13%)
-- Since 3 May 2025: **+308.19%** (6.40% → 26.13%)
+- Since 12 May 2026: **+0.68%** (25.94% → 26.12%)
+- Since 3 May 2025: **+308.03%** (6.40% → 26.12%)
 
 ### Against the national change
 
 Groups furthest above and below the national change, at most one from each dimension. A gap marked † is wider than the model's 95% uncertainty for it.
 
-- Since 12 May 2026, nationally +0.2 pts (+0.72%)
-  - Above: Rural (+1.1 pts, +3.44%; +0.9 pts against the nation); Qld (+0.9 pts, +3.16%; +0.8 pts against the nation); 35–54 (+0.6 pts, +2.13%; +0.4 pts against the nation)
-  - Below: TAFE or trade (−1.0 pts, −3.38%; −1.2 pts against the nation); Other language (−0.8 pts, −4.48%; −1.0 pts against the nation); Inner metro (−0.8 pts, −4.37%; −1.0 pts against the nation)
-- Since 3 May 2025, nationally +19.7 pts (+308.19%)
-  - Above: Rural (+24.5 pts, +274.30%; +4.8 pts against the nation) †; 55+ (+23.5 pts, +326.38%; +3.8 pts against the nation) †; Qld (+23.0 pts, +293.50%; +3.3 pts against the nation) †
-  - Below: Gen Z (+10.7 pts, +574.36%; −9.0 pts against the nation) †; Other language (+13.1 pts, +274.66%; −6.7 pts against the nation) †; 18–34 (+13.1 pts, +332.23%; −6.7 pts against the nation) †
+- Since 12 May 2026, nationally +0.2 pts (+0.68%)
+  - Above: Rural (+1.1 pts, +3.40%; +0.9 pts against the nation); Qld (+0.9 pts, +3.13%; +0.8 pts against the nation); 35–54 (+0.6 pts, +2.10%; +0.4 pts against the nation)
+  - Below: TAFE or trade (−1.0 pts, −3.42%; −1.2 pts against the nation); Other language (−0.8 pts, −4.51%; −1.0 pts against the nation); Inner metro (−0.8 pts, −4.40%; −1.0 pts against the nation)
+- Since 3 May 2025, nationally +19.7 pts (+308.03%)
+  - Above: Rural (+24.5 pts, +274.14%; +4.8 pts against the nation) †; 55+ (+23.5 pts, +326.18%; +3.8 pts against the nation) †; Qld (+23.0 pts, +293.36%; +3.3 pts against the nation) †
+  - Below: Gen Z (+10.7 pts, +574.17%; −9.0 pts against the nation) †; Other language (+13.1 pts, +274.53%; −6.7 pts against the nation) †; 18–34 (+13.1 pts, +332.10%; −6.6 pts against the nation) †
 
 ### Relative change since 12 May 2026
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Other language | 18.66% | 17.82% | −4.48% |
-| 2 | Inner metro | 18.50% | 17.69% | −4.37% |
-| 3 | TAFE or trade | 30.52% | 29.48% | −3.38% |
-| 4 | Vic | 24.61% | 23.90% | −2.88% |
-| 5 | NSW | 25.47% | 25.16% | −1.21% |
-| 6 | Provincial | 27.64% | 27.36% | −1.02% |
-| 7 | 55+ | 30.99% | 30.72% | −0.88% |
-| 8 | Part time | 23.29% | 23.21% | −0.35% |
-| 9 | Women | 25.19% | 25.11% | −0.32% |
-| 10 | Year 12 or less | 29.81% | 29.73% | −0.26% |
-| 11 | Mortgage | 26.76% | 26.74% | −0.10% |
-| 12 | Gen X | 30.90% | 30.93% | +0.10% |
-| 13 | University | 16.77% | 16.82% | +0.24% |
-| 14 | Millennials | 24.30% | 24.37% | +0.29% |
-| 15 | Retired | 28.14% | 28.24% | +0.35% |
-| 16 | SA | 23.28% | 23.39% | +0.46% |
-| 17 | Own outright | 27.12% | 27.35% | +0.85% |
-| 18 | ACT/NT/Tas | 20.30% | 20.49% | +0.91% |
-| 19 | 18–34 | 16.79% | 17.01% | +1.31% |
-| 20 | Non-NSW/Vic/Qld | 23.49% | 23.82% | +1.40% |
-| 21 | WA | 26.62% | 27.06% | +1.67% |
-| 22 | Men | 26.66% | 27.12% | +1.72% |
-| 23 | English only | 27.08% | 27.55% | +1.76% |
-| 24 | Boomers | 29.56% | 30.08% | +1.78% |
-| 25 | Gen Z | 12.39% | 12.62% | +1.84% |
-| 26 | Full time | 25.97% | 26.48% | +1.97% |
-| 27 | Renting | 25.71% | 26.22% | +1.99% |
-| 28 | 35–54 | 26.66% | 27.23% | +2.13% |
-| 29 | Qld | 29.91% | 30.86% | +3.16% |
-| 30 | Outer metro | 25.14% | 25.98% | +3.32% |
-| 31 | Rural | 32.35% | 33.46% | +3.44% |
+| 1 | Other language | 18.66% | 17.82% | −4.51% |
+| 2 | Inner metro | 18.50% | 17.68% | −4.40% |
+| 3 | TAFE or trade | 30.51% | 29.47% | −3.42% |
+| 4 | Vic | 24.61% | 23.89% | −2.92% |
+| 5 | NSW | 25.47% | 25.15% | −1.25% |
+| 6 | Provincial | 27.64% | 27.35% | −1.06% |
+| 7 | 55+ | 30.99% | 30.71% | −0.93% |
+| 8 | Part time | 23.29% | 23.20% | −0.39% |
+| 9 | Women | 25.19% | 25.10% | −0.36% |
+| 10 | Year 12 or less | 29.81% | 29.72% | −0.30% |
+| 11 | Mortgage | 26.76% | 26.72% | −0.14% |
+| 12 | Gen X | 30.89% | 30.91% | +0.05% |
+| 13 | University | 16.77% | 16.81% | +0.20% |
+| 14 | Millennials | 24.30% | 24.36% | +0.26% |
+| 15 | Retired | 28.14% | 28.22% | +0.30% |
+| 16 | SA | 23.28% | 23.38% | +0.41% |
+| 17 | Own outright | 27.12% | 27.34% | +0.80% |
+| 18 | ACT/NT/Tas | 20.30% | 20.48% | +0.88% |
+| 19 | 18–34 | 16.79% | 17.01% | +1.27% |
+| 20 | Non-NSW/Vic/Qld | 23.49% | 23.81% | +1.36% |
+| 21 | WA | 26.62% | 27.05% | +1.63% |
+| 22 | Men | 26.66% | 27.11% | +1.68% |
+| 23 | English only | 27.08% | 27.54% | +1.72% |
+| 24 | Boomers | 29.56% | 30.07% | +1.74% |
+| 25 | Gen Z | 12.39% | 12.62% | +1.81% |
+| 26 | Full time | 25.97% | 26.47% | +1.93% |
+| 27 | Renting | 25.71% | 26.22% | +1.96% |
+| 28 | 35–54 | 26.66% | 27.22% | +2.10% |
+| 29 | Qld | 29.91% | 30.85% | +3.13% |
+| 30 | Outer metro | 25.14% | 25.97% | +3.28% |
+| 31 | Rural | 32.35% | 33.45% | +3.40% |
 
 ### Relative change since the term began
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Provincial | 8.01% | 27.36% | +241.55% |
-| 2 | TAFE or trade | 8.50% | 29.48% | +246.93% |
-| 3 | Boomers | 8.47% | 30.08% | +255.05% |
-| 4 | WA | 7.61% | 27.06% | +255.68% |
-| 5 | 35–54 | 7.44% | 27.23% | +265.99% |
-| 6 | Gen X | 8.36% | 30.93% | +269.98% |
-| 7 | Rural | 8.94% | 33.46% | +274.30% |
-| 8 | Other language | 4.76% | 17.82% | +274.66% |
-| 9 | Non-NSW/Vic/Qld | 6.34% | 23.82% | +275.60% |
-| 10 | SA | 6.15% | 23.39% | +280.41% |
-| 11 | Mortgage | 7.02% | 26.74% | +281.01% |
-| 12 | Part time | 6.08% | 23.21% | +281.58% |
-| 13 | Year 12 or less | 7.57% | 29.73% | +292.82% |
-| 14 | Qld | 7.84% | 30.86% | +293.50% |
-| 15 | Renting | 6.66% | 26.22% | +293.95% |
-| 16 | Women | 6.28% | 25.11% | +300.08% |
-| 17 | Full time | 6.55% | 26.48% | +304.14% |
-| 18 | English only | 6.78% | 27.55% | +306.62% |
-| 19 | Men | 6.64% | 27.12% | +308.43% |
-| 20 | Vic | 5.79% | 23.90% | +312.77% |
-| 21 | Own outright | 6.61% | 27.35% | +313.91% |
-| 22 | NSW | 6.02% | 25.16% | +317.88% |
-| 23 | Outer metro | 6.18% | 25.98% | +320.31% |
-| 24 | Retired | 6.67% | 28.24% | +323.08% |
-| 25 | 55+ | 7.21% | 30.72% | +326.38% |
-| 26 | Millennials | 5.70% | 24.37% | +327.37% |
-| 27 | 18–34 | 3.94% | 17.01% | +332.23% |
-| 28 | University | 3.46% | 16.82% | +385.85% |
-| 29 | Inner metro | 3.49% | 17.69% | +406.85% |
-| 30 | ACT/NT/Tas | 3.97% | 20.49% | +416.13% |
-| 31 | Gen Z | 1.87% | 12.62% | +574.36% |
+| 1 | Provincial | 8.01% | 27.35% | +241.41% |
+| 2 | TAFE or trade | 8.50% | 29.47% | +246.79% |
+| 3 | Boomers | 8.47% | 30.07% | +254.89% |
+| 4 | WA | 7.61% | 27.05% | +255.51% |
+| 5 | 35–54 | 7.44% | 27.22% | +265.85% |
+| 6 | Gen X | 8.36% | 30.91% | +269.82% |
+| 7 | Rural | 8.94% | 33.45% | +274.14% |
+| 8 | Other language | 4.76% | 17.82% | +274.53% |
+| 9 | Non-NSW/Vic/Qld | 6.34% | 23.81% | +275.45% |
+| 10 | SA | 6.15% | 23.38% | +280.23% |
+| 11 | Mortgage | 7.02% | 26.72% | +280.85% |
+| 12 | Part time | 6.08% | 23.20% | +281.44% |
+| 13 | Year 12 or less | 7.57% | 29.72% | +292.67% |
+| 14 | Qld | 7.84% | 30.85% | +293.36% |
+| 15 | Renting | 6.66% | 26.22% | +293.83% |
+| 16 | Women | 6.28% | 25.10% | +299.92% |
+| 17 | Full time | 6.55% | 26.47% | +303.97% |
+| 18 | English only | 6.78% | 27.54% | +306.47% |
+| 19 | Men | 6.64% | 27.11% | +308.26% |
+| 20 | Vic | 5.79% | 23.89% | +312.60% |
+| 21 | Own outright | 6.61% | 27.34% | +313.70% |
+| 22 | NSW | 6.02% | 25.15% | +317.73% |
+| 23 | Outer metro | 6.18% | 25.97% | +320.14% |
+| 24 | Retired | 6.67% | 28.22% | +322.86% |
+| 25 | 55+ | 7.21% | 30.71% | +326.18% |
+| 26 | Millennials | 5.70% | 24.36% | +327.20% |
+| 27 | 18–34 | 3.94% | 17.01% | +332.10% |
+| 28 | University | 3.46% | 16.81% | +385.63% |
+| 29 | Inner metro | 3.49% | 17.68% | +406.64% |
+| 30 | ACT/NT/Tas | 3.97% | 20.48% | +415.94% |
+| 31 | Gen Z | 1.87% | 12.62% | +574.17% |
 
 ### Biggest rank differences
 
@@ -396,91 +396,91 @@ Ranked by the absolute difference between the two period ranks.
 
 ### National benchmark
 
-- Since 12 May 2026: **+11.03%** (12.19% → 13.54%)
-- Since 3 May 2025: **+10.96%** (12.20% → 13.54%)
+- Since 12 May 2026: **+10.98%** (12.19% → 13.53%)
+- Since 3 May 2025: **+10.91%** (12.20% → 13.53%)
 
 ### Against the national change
 
 Groups furthest above and below the national change, at most one from each dimension. A gap marked † is wider than the model's 95% uncertainty for it.
 
-- Since 12 May 2026, nationally +1.3 pts (+11.03%)
-  - Above: Gen Z (+2.8 pts, +9.01%; +1.5 pts against the nation); Other language (+2.8 pts, +17.60%; +1.4 pts against the nation); Renting (+2.4 pts, +13.41%; +1.1 pts against the nation)
-  - Below: Retired (+0.4 pts, +11.68%; −0.9 pts against the nation) †; Boomers (+0.4 pts, +12.00%; −0.9 pts against the nation); Own outright (+0.7 pts, +11.42%; −0.7 pts against the nation)
-- Since 3 May 2025, nationally +1.3 pts (+10.96%)
-  - Above: Gen Z (+5.2 pts, +18.04%; +3.9 pts against the nation) †; Other language (+3.3 pts, +21.91%; +2.0 pts against the nation); Inner metro (+2.9 pts, +17.85%; +1.6 pts against the nation)
-  - Below: Boomers (+0.2 pts, +5.68%; −1.1 pts against the nation) †; Own outright (+0.4 pts, +6.23%; −1.0 pts against the nation) †; Full time (+0.5 pts, +4.29%; −0.8 pts against the nation)
+- Since 12 May 2026, nationally +1.3 pts (+10.98%)
+  - Above: Gen Z (+2.8 pts, +8.97%; +1.5 pts against the nation); Other language (+2.8 pts, +17.55%; +1.4 pts against the nation); Renting (+2.4 pts, +13.37%; +1.1 pts against the nation)
+  - Below: Retired (+0.4 pts, +11.61%; −0.9 pts against the nation) †; Boomers (+0.4 pts, +11.94%; −0.9 pts against the nation); Own outright (+0.7 pts, +11.35%; −0.7 pts against the nation)
+- Since 3 May 2025, nationally +1.3 pts (+10.91%)
+  - Above: Gen Z (+5.2 pts, +18.00%; +3.9 pts against the nation) †; Other language (+3.3 pts, +21.85%; +2.0 pts against the nation); Inner metro (+2.9 pts, +17.80%; +1.6 pts against the nation)
+  - Below: Boomers (+0.2 pts, +5.62%; −1.1 pts against the nation) †; Own outright (+0.4 pts, +6.17%; −1.0 pts against the nation) †; Full time (+0.5 pts, +4.25%; −0.8 pts against the nation)
 
 ### Relative change since 12 May 2026
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | SA | 15.03% | 15.84% | +5.39% |
-| 2 | NSW | 10.89% | 11.57% | +6.23% |
-| 3 | WA | 12.61% | 13.57% | +7.56% |
-| 4 | Part time | 18.56% | 20.06% | +8.08% |
-| 5 | 18–34 | 25.17% | 27.23% | +8.18% |
-| 6 | Mortgage | 11.43% | 12.38% | +8.36% |
-| 7 | Gen Z | 31.33% | 34.15% | +9.01% |
-| 8 | Women | 14.77% | 16.11% | +9.11% |
-| 9 | Inner metro | 17.77% | 19.44% | +9.44% |
-| 10 | Millennials | 15.93% | 17.45% | +9.54% |
-| 11 | Rural | 8.32% | 9.12% | +9.59% |
-| 12 | Full time | 11.28% | 12.37% | +9.64% |
-| 13 | University | 14.46% | 15.88% | +9.86% |
-| 14 | Gen X | 8.00% | 8.81% | +10.17% |
-| 15 | Year 12 or less | 12.43% | 13.71% | +10.24% |
-| 16 | English only | 11.88% | 13.21% | +11.19% |
-| 17 | Own outright | 5.83% | 6.49% | +11.42% |
-| 18 | Retired | 3.51% | 3.92% | +11.68% |
-| 19 | Outer metro | 11.15% | 12.46% | +11.77% |
-| 20 | Boomers | 3.58% | 4.00% | +12.00% |
-| 21 | TAFE or trade | 10.52% | 11.79% | +12.14% |
-| 22 | Provincial | 11.62% | 13.08% | +12.59% |
-| 23 | 35–54 | 11.55% | 13.03% | +12.75% |
-| 24 | Vic | 13.57% | 15.30% | +12.76% |
-| 25 | ACT/NT/Tas | 12.53% | 14.14% | +12.79% |
-| 26 | Renting | 18.19% | 20.63% | +13.41% |
-| 27 | Men | 9.72% | 11.05% | +13.61% |
-| 28 | Qld | 11.07% | 12.59% | +13.75% |
-| 29 | Non-NSW/Vic/Qld | 12.36% | 14.08% | +13.95% |
-| 30 | 55+ | 4.65% | 5.35% | +15.23% |
-| 31 | Other language | 15.68% | 18.44% | +17.60% |
+| 1 | SA | 15.03% | 15.84% | +5.35% |
+| 2 | NSW | 10.89% | 11.56% | +6.18% |
+| 3 | WA | 12.61% | 13.56% | +7.52% |
+| 4 | Part time | 18.56% | 20.06% | +8.04% |
+| 5 | 18–34 | 25.17% | 27.22% | +8.14% |
+| 6 | Mortgage | 11.43% | 12.38% | +8.32% |
+| 7 | Gen Z | 31.33% | 34.14% | +8.97% |
+| 8 | Women | 14.77% | 16.11% | +9.06% |
+| 9 | Inner metro | 17.77% | 19.44% | +9.40% |
+| 10 | Millennials | 15.93% | 17.44% | +9.50% |
+| 11 | Rural | 8.32% | 9.12% | +9.55% |
+| 12 | Full time | 11.28% | 12.36% | +9.59% |
+| 13 | University | 14.46% | 15.88% | +9.81% |
+| 14 | Gen X | 8.00% | 8.81% | +10.13% |
+| 15 | Year 12 or less | 12.43% | 13.70% | +10.19% |
+| 16 | English only | 11.88% | 13.20% | +11.13% |
+| 17 | Own outright | 5.83% | 6.49% | +11.35% |
+| 18 | Retired | 3.51% | 3.92% | +11.61% |
+| 19 | Outer metro | 11.15% | 12.45% | +11.73% |
+| 20 | Boomers | 3.57% | 4.00% | +11.94% |
+| 21 | TAFE or trade | 10.52% | 11.79% | +12.09% |
+| 22 | Provincial | 11.62% | 13.07% | +12.54% |
+| 23 | Vic | 13.57% | 15.29% | +12.70% |
+| 24 | 35–54 | 11.55% | 13.02% | +12.70% |
+| 25 | ACT/NT/Tas | 12.53% | 14.13% | +12.74% |
+| 26 | Renting | 18.19% | 20.62% | +13.37% |
+| 27 | Men | 9.72% | 11.04% | +13.56% |
+| 28 | Qld | 11.07% | 12.58% | +13.70% |
+| 29 | Non-NSW/Vic/Qld | 12.36% | 14.08% | +13.90% |
+| 30 | 55+ | 4.65% | 5.35% | +15.16% |
+| 31 | Other language | 15.68% | 18.43% | +17.55% |
 
 ### Relative change since the term began
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Full time | 11.86% | 12.37% | +4.29% |
-| 2 | NSW | 11.06% | 11.57% | +4.62% |
-| 3 | Renting | 19.68% | 20.63% | +4.85% |
-| 4 | Outer metro | 11.87% | 12.46% | +4.96% |
-| 5 | Boomers | 3.79% | 4.00% | +5.68% |
-| 6 | Gen X | 8.30% | 8.81% | +6.18% |
-| 7 | Own outright | 6.11% | 6.49% | +6.23% |
-| 8 | Millennials | 16.41% | 17.45% | +6.36% |
-| 9 | Qld | 11.76% | 12.59% | +7.04% |
-| 10 | 35–54 | 12.15% | 13.03% | +7.17% |
-| 11 | TAFE or trade | 10.88% | 11.79% | +8.42% |
-| 12 | Rural | 8.41% | 9.12% | +8.43% |
-| 13 | 18–34 | 24.95% | 27.23% | +9.15% |
-| 14 | English only | 12.06% | 13.21% | +9.54% |
-| 15 | Women | 14.68% | 16.11% | +9.79% |
-| 16 | Year 12 or less | 12.41% | 13.71% | +10.48% |
-| 17 | Mortgage | 11.14% | 12.38% | +11.16% |
-| 18 | Non-NSW/Vic/Qld | 12.55% | 14.08% | +12.20% |
-| 19 | Part time | 17.82% | 20.06% | +12.57% |
-| 20 | Vic | 13.59% | 15.30% | +12.60% |
-| 21 | ACT/NT/Tas | 12.49% | 14.14% | +13.18% |
-| 22 | WA | 11.97% | 13.57% | +13.34% |
-| 23 | Men | 9.74% | 11.05% | +13.37% |
-| 24 | University | 13.92% | 15.88% | +14.14% |
-| 25 | Retired | 3.39% | 3.92% | +15.65% |
-| 26 | Provincial | 11.22% | 13.08% | +16.58% |
-| 27 | Inner metro | 16.50% | 19.44% | +17.85% |
-| 28 | Gen Z | 28.93% | 34.15% | +18.04% |
-| 29 | SA | 13.42% | 15.84% | +18.05% |
-| 30 | Other language | 15.13% | 18.44% | +21.91% |
-| 31 | 55+ | 4.39% | 5.35% | +22.04% |
+| 1 | Full time | 11.86% | 12.36% | +4.25% |
+| 2 | NSW | 11.06% | 11.56% | +4.57% |
+| 3 | Renting | 19.68% | 20.62% | +4.82% |
+| 4 | Outer metro | 11.87% | 12.45% | +4.92% |
+| 5 | Boomers | 3.79% | 4.00% | +5.62% |
+| 6 | Gen X | 8.30% | 8.81% | +6.14% |
+| 7 | Own outright | 6.11% | 6.49% | +6.17% |
+| 8 | Millennials | 16.41% | 17.44% | +6.32% |
+| 9 | Qld | 11.76% | 12.58% | +6.99% |
+| 10 | 35–54 | 12.15% | 13.02% | +7.12% |
+| 11 | TAFE or trade | 10.88% | 11.79% | +8.38% |
+| 12 | Rural | 8.41% | 9.12% | +8.39% |
+| 13 | 18–34 | 24.95% | 27.22% | +9.11% |
+| 14 | English only | 12.06% | 13.20% | +9.49% |
+| 15 | Women | 14.68% | 16.11% | +9.74% |
+| 16 | Year 12 or less | 12.41% | 13.70% | +10.43% |
+| 17 | Mortgage | 11.14% | 12.38% | +11.11% |
+| 18 | Non-NSW/Vic/Qld | 12.55% | 14.08% | +12.15% |
+| 19 | Part time | 17.82% | 20.06% | +12.52% |
+| 20 | Vic | 13.59% | 15.29% | +12.54% |
+| 21 | ACT/NT/Tas | 12.49% | 14.13% | +13.13% |
+| 22 | WA | 11.97% | 13.56% | +13.29% |
+| 23 | Men | 9.74% | 11.04% | +13.32% |
+| 24 | University | 13.92% | 15.88% | +14.08% |
+| 25 | Retired | 3.39% | 3.92% | +15.58% |
+| 26 | Provincial | 11.22% | 13.07% | +16.53% |
+| 27 | Inner metro | 16.50% | 19.44% | +17.80% |
+| 28 | Gen Z | 28.93% | 34.14% | +18.00% |
+| 29 | SA | 13.42% | 15.84% | +18.01% |
+| 30 | Other language | 15.13% | 18.43% | +21.85% |
+| 31 | 55+ | 4.39% | 5.35% | +21.97% |
 
 ### Biggest rank differences
 
@@ -497,7 +497,7 @@ Ranked by the absolute difference between the two period ranks.
 | Boomers | 20 | 5 | 15 places more prominent over the whole term |
 | Outer metro | 19 | 4 | 15 places more prominent over the whole term |
 | Part time | 4 | 19 | 15 places more prominent since 12 May |
-| 35–54 | 23 | 10 | 13 places more prominent over the whole term |
+| 35–54 | 24 | 10 | 14 places more prominent over the whole term |
 | University | 13 | 24 | 11 places more prominent since 12 May |
 | Mortgage | 6 | 17 | 11 places more prominent since 12 May |
 | Non-NSW/Vic/Qld | 29 | 18 | 11 places more prominent over the whole term |
@@ -511,7 +511,7 @@ Ranked by the absolute difference between the two period ranks.
 | Men | 27 | 23 | 4 places more prominent over the whole term |
 | Provincial | 22 | 26 | 4 places more prominent since 12 May |
 | ACT/NT/Tas | 25 | 21 | 4 places more prominent over the whole term |
-| Vic | 24 | 20 | 4 places more prominent over the whole term |
+| Vic | 23 | 20 | 3 places more prominent over the whole term |
 | Millennials | 10 | 8 | 2 places more prominent over the whole term |
 | English only | 16 | 14 | 2 places more prominent over the whole term |
 | 55+ | 30 | 31 | 1 place more prominent since 12 May |
@@ -524,91 +524,91 @@ Ranked by the absolute difference between the two period ranks.
 
 ### National benchmark
 
-- Since 12 May 2026: **−5.45%** (9.67% → 9.14%)
-- Since 3 May 2025: **−39.11%** (15.01% → 9.14%)
+- Since 12 May 2026: **−5.48%** (9.67% → 9.14%)
+- Since 3 May 2025: **−39.13%** (15.01% → 9.14%)
 
 ### Against the national change
 
 Groups furthest above and below the national change, at most one from each dimension. A gap marked † is wider than the model's 95% uncertainty for it.
 
-- Since 12 May 2026, nationally −0.5 pts (−5.45%)
-  - Above: Qld (+0.4 pts, +4.08%; +0.9 pts against the nation); Outer metro (−0.1 pts, −1.69%; +0.4 pts against the nation); Renting (−0.2 pts, −1.63%; +0.3 pts against the nation)
-  - Below: Vic (−1.8 pts, −19.55%; −1.3 pts against the nation); Inner metro (−1.1 pts, −10.80%; −0.6 pts against the nation); English only (−1.0 pts, −10.17%; −0.5 pts against the nation)
-- Since 3 May 2025, nationally −5.9 pts (−39.11%)
-  - Above: Gen Z (0.0 pts, +0.13%; +5.9 pts against the nation) †; 18–34 (−3.2 pts, −26.23%; +2.7 pts against the nation) †; Other language (−3.8 pts, −30.49%; +2.1 pts against the nation) †
-  - Below: Rural (−8.8 pts, −42.74%; −2.9 pts against the nation) †; Gen X (−7.5 pts, −44.60%; −1.6 pts against the nation); Vic (−7.0 pts, −48.69%; −1.2 pts against the nation) †
+- Since 12 May 2026, nationally −0.5 pts (−5.48%)
+  - Above: Qld (+0.4 pts, +4.04%; +0.9 pts against the nation); Outer metro (−0.1 pts, −1.73%; +0.4 pts against the nation); Renting (−0.2 pts, −1.65%; +0.3 pts against the nation)
+  - Below: Vic (−1.8 pts, −19.58%; −1.3 pts against the nation); Inner metro (−1.1 pts, −10.84%; −0.6 pts against the nation); English only (−1.0 pts, −10.20%; −0.5 pts against the nation)
+- Since 3 May 2025, nationally −5.9 pts (−39.13%)
+  - Above: Gen Z (0.0 pts, +0.10%; +5.9 pts against the nation) †; 18–34 (−3.2 pts, −26.25%; +2.7 pts against the nation) †; Other language (−3.8 pts, −30.52%; +2.1 pts against the nation) †
+  - Below: Rural (−8.8 pts, −42.76%; −2.9 pts against the nation) †; Gen X (−7.5 pts, −44.62%; −1.6 pts against the nation); Vic (−7.1 pts, −48.71%; −1.2 pts against the nation) †
 
 ### Relative change since 12 May 2026
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Vic | 9.23% | 7.43% | −19.55% |
-| 2 | Inner metro | 10.53% | 9.40% | −10.80% |
-| 3 | English only | 9.87% | 8.86% | −10.17% |
-| 4 | Other language | 9.45% | 8.71% | −7.89% |
-| 5 | Gen Z | 11.78% | 10.89% | −7.55% |
-| 6 | Retired | 8.57% | 7.98% | −6.95% |
-| 7 | University | 10.41% | 9.69% | −6.94% |
-| 8 | Full time | 9.60% | 8.98% | −6.38% |
-| 9 | Rural | 12.52% | 11.77% | −5.98% |
-| 10 | Women | 9.89% | 9.31% | −5.83% |
-| 11 | Own outright | 8.98% | 8.51% | −5.26% |
-| 12 | 55+ | 9.34% | 8.85% | −5.19% |
-| 13 | Mortgage | 8.72% | 8.28% | −4.98% |
-| 14 | WA | 7.89% | 7.53% | −4.63% |
-| 15 | Men | 9.32% | 8.90% | −4.48% |
-| 16 | Gen X | 9.68% | 9.26% | −4.40% |
-| 17 | ACT/NT/Tas | 14.66% | 14.02% | −4.40% |
-| 18 | Year 12 or less | 8.17% | 7.82% | −4.33% |
-| 19 | Boomers | 8.24% | 7.89% | −4.30% |
-| 20 | TAFE or trade | 10.34% | 9.93% | −4.00% |
-| 21 | 18–34 | 9.39% | 9.05% | −3.63% |
-| 22 | Millennials | 10.24% | 9.87% | −3.62% |
-| 23 | 35–54 | 10.50% | 10.18% | −3.07% |
-| 24 | Part time | 9.67% | 9.40% | −2.78% |
-| 25 | Provincial | 7.22% | 7.03% | −2.73% |
-| 26 | Outer metro | 8.44% | 8.30% | −1.69% |
-| 27 | Renting | 11.08% | 10.90% | −1.63% |
-| 28 | Non-NSW/Vic/Qld | 8.58% | 8.57% | −0.08% |
-| 29 | SA | 8.37% | 8.39% | +0.23% |
-| 30 | NSW | 11.50% | 11.69% | +1.62% |
-| 31 | Qld | 8.80% | 9.16% | +4.08% |
+| 1 | Vic | 9.23% | 7.43% | −19.58% |
+| 2 | Inner metro | 10.53% | 9.39% | −10.84% |
+| 3 | English only | 9.87% | 8.86% | −10.20% |
+| 4 | Other language | 9.45% | 8.70% | −7.93% |
+| 5 | Gen Z | 11.78% | 10.89% | −7.58% |
+| 6 | Retired | 8.57% | 7.97% | −6.99% |
+| 7 | University | 10.41% | 9.68% | −6.98% |
+| 8 | Full time | 9.60% | 8.98% | −6.41% |
+| 9 | Rural | 12.52% | 11.77% | −6.02% |
+| 10 | Women | 9.89% | 9.31% | −5.86% |
+| 11 | Own outright | 8.98% | 8.51% | −5.30% |
+| 12 | 55+ | 9.34% | 8.85% | −5.23% |
+| 13 | Mortgage | 8.72% | 8.28% | −5.01% |
+| 14 | WA | 7.89% | 7.53% | −4.64% |
+| 15 | Men | 9.32% | 8.90% | −4.52% |
+| 16 | Gen X | 9.68% | 9.25% | −4.44% |
+| 17 | ACT/NT/Tas | 14.66% | 14.01% | −4.43% |
+| 18 | Year 12 or less | 8.17% | 7.81% | −4.35% |
+| 19 | Boomers | 8.24% | 7.88% | −4.35% |
+| 20 | TAFE or trade | 10.34% | 9.92% | −4.03% |
+| 21 | 18–34 | 9.39% | 9.04% | −3.66% |
+| 22 | Millennials | 10.24% | 9.87% | −3.64% |
+| 23 | 35–54 | 10.50% | 10.18% | −3.11% |
+| 24 | Part time | 9.67% | 9.39% | −2.81% |
+| 25 | Provincial | 7.22% | 7.02% | −2.76% |
+| 26 | Outer metro | 8.44% | 8.29% | −1.73% |
+| 27 | Renting | 11.08% | 10.90% | −1.65% |
+| 28 | Non-NSW/Vic/Qld | 8.58% | 8.57% | −0.11% |
+| 29 | SA | 8.37% | 8.39% | +0.21% |
+| 30 | NSW | 11.50% | 11.68% | +1.58% |
+| 31 | Qld | 8.80% | 9.16% | +4.04% |
 
 ### Relative change since the term began
 
 | Rank | Group | Baseline | Current | Relative change |
 |---:|---|---:|---:|---:|
-| 1 | Vic | 14.48% | 7.43% | −48.69% |
-| 2 | Boomers | 14.63% | 7.89% | −46.08% |
-| 3 | Provincial | 12.97% | 7.03% | −45.83% |
-| 4 | Retired | 14.54% | 7.98% | −45.14% |
-| 5 | Gen X | 16.71% | 9.26% | −44.60% |
-| 6 | WA | 13.28% | 7.53% | −43.32% |
-| 7 | Mortgage | 14.56% | 8.28% | −43.12% |
-| 8 | English only | 15.49% | 8.86% | −42.78% |
-| 9 | Rural | 20.56% | 11.77% | −42.74% |
-| 10 | Year 12 or less | 13.59% | 7.82% | −42.50% |
-| 11 | Own outright | 14.79% | 8.51% | −42.47% |
-| 12 | 55+ | 15.38% | 8.85% | −42.43% |
-| 13 | Non-NSW/Vic/Qld | 14.45% | 8.57% | −40.67% |
-| 14 | TAFE or trade | 16.62% | 9.93% | −40.29% |
-| 15 | Men | 14.90% | 8.90% | −40.24% |
-| 16 | Full time | 14.84% | 8.98% | −39.45% |
-| 17 | SA | 13.68% | 8.39% | −38.64% |
-| 18 | Millennials | 15.93% | 9.87% | −38.05% |
-| 19 | Women | 15.03% | 9.31% | −38.03% |
-| 20 | 35–54 | 16.33% | 10.18% | −37.65% |
-| 21 | Qld | 14.50% | 9.16% | −36.84% |
-| 22 | Part time | 14.71% | 9.40% | −36.11% |
-| 23 | Outer metro | 12.45% | 8.30% | −33.37% |
-| 24 | University | 14.30% | 9.69% | −32.29% |
-| 25 | Inner metro | 13.68% | 9.40% | −31.32% |
-| 26 | Renting | 15.79% | 10.90% | −30.94% |
-| 27 | Other language | 12.52% | 8.71% | −30.49% |
-| 28 | NSW | 16.19% | 11.69% | −27.80% |
-| 29 | 18–34 | 12.26% | 9.05% | −26.23% |
-| 30 | ACT/NT/Tas | 18.07% | 14.02% | −22.43% |
-| 31 | Gen Z | 10.88% | 10.89% | +0.13% |
+| 1 | Vic | 14.48% | 7.43% | −48.71% |
+| 2 | Boomers | 14.63% | 7.88% | −46.11% |
+| 3 | Provincial | 12.97% | 7.02% | −45.85% |
+| 4 | Retired | 14.54% | 7.97% | −45.16% |
+| 5 | Gen X | 16.71% | 9.25% | −44.62% |
+| 6 | WA | 13.28% | 7.53% | −43.33% |
+| 7 | Mortgage | 14.56% | 8.28% | −43.14% |
+| 8 | English only | 15.49% | 8.86% | −42.80% |
+| 9 | Rural | 20.56% | 11.77% | −42.76% |
+| 10 | Year 12 or less | 13.59% | 7.81% | −42.51% |
+| 11 | Own outright | 14.79% | 8.51% | −42.50% |
+| 12 | 55+ | 15.38% | 8.85% | −42.46% |
+| 13 | Non-NSW/Vic/Qld | 14.45% | 8.57% | −40.69% |
+| 14 | TAFE or trade | 16.62% | 9.92% | −40.31% |
+| 15 | Men | 14.90% | 8.90% | −40.26% |
+| 16 | Full time | 14.84% | 8.98% | −39.47% |
+| 17 | SA | 13.68% | 8.39% | −38.65% |
+| 18 | Millennials | 15.93% | 9.87% | −38.07% |
+| 19 | Women | 15.03% | 9.31% | −38.05% |
+| 20 | 35–54 | 16.33% | 10.18% | −37.68% |
+| 21 | Qld | 14.50% | 9.16% | −36.86% |
+| 22 | Part time | 14.71% | 9.39% | −36.13% |
+| 23 | Outer metro | 12.45% | 8.29% | −33.40% |
+| 24 | University | 14.30% | 9.68% | −32.32% |
+| 25 | Inner metro | 13.68% | 9.39% | −31.34% |
+| 26 | Renting | 15.79% | 10.90% | −30.95% |
+| 27 | Other language | 12.52% | 8.70% | −30.52% |
+| 28 | NSW | 16.19% | 11.68% | −27.83% |
+| 29 | 18–34 | 12.26% | 9.04% | −26.25% |
+| 30 | ACT/NT/Tas | 18.07% | 14.01% | −22.45% |
+| 31 | Gen Z | 10.88% | 10.89% | +0.10% |
 
 ### Biggest rank differences
 

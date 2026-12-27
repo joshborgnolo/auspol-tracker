@@ -16,17 +16,17 @@ const QUOTES = [
   "in the September quarter, only 20 per cent of Australians wanted him to be prime minister, while Hanson was the preferred leader of Australia for 26 per cent of respondents",
 ];
 const QUARTERS = [
-  { id: "2026-q1", end: "2026-03-14", startMonth: "2026-01-01", sample: 5400, moe: 1.3, total: { lnp: 23 },
+  { id: "2026-q1", flags: { partial: true }, end: "2026-03-14", startMonth: "2026-01-01", sample: 5400, moe: 1.3, total: { lnp: 23 },
     ppm: { alb: null, opp: 31, oppName: "Taylor", han: null },
     notes: ["The year review explicitly publishes Coalition 23 and Taylor 31 as preferred PM. Albanese's share is not derived from the separate four-points-behind statement."],
     proseCuts: {
       gender: { Men: { alp: 31, lnp: 25 }, Women: { lnp: 22 } },
       age: { "55+": { lnp: 29, onp: 28 } },
     } },
-  { id: "2026-q2", end: "2026-06-13", startMonth: "2026-04-01", sample: 5400, moe: 1.3, total: {},
+  { id: "2026-q2", flags: { partial: true }, end: "2026-06-13", startMonth: "2026-04-01", sample: 5400, moe: 1.3, total: {},
     ppm: { alb: 32, opp: 33, oppName: "Taylor", han: null, und: 36 },
     notes: ["No quarter primary figure is published for April–June. The rolling analysis ends at Apr–May and is not relabelled as this quarter."] },
-  { id: "2026-q3", end: "2026-09-12", startMonth: "2026-07-01", sample: 6750, moe: 1.2, total: {},
+  { id: "2026-q3", flags: { partial: true, threeWay: true }, end: "2026-09-12", startMonth: "2026-07-01", sample: 6750, moe: 1.2, total: {},
     ppm: { alb: null, opp: 20, oppName: "Taylor", han: 26 },
     notes: ["No national primary or primary-breakdown tables are published for July–September."] },
 ];
@@ -87,7 +87,7 @@ export async function run(overrides = {}) {
       tpp_alp: null, tpp_lnp: null, url: ARTICLE,
       releaseBundle: "resolve-2026-review",
     };
-    const ppm = { date: q.end, firm: POLLSTER, ...q.ppm, extra: null };
+    const ppm = { date: q.end, firm: POLLSTER, ...q.ppm, extra: null, ...q.flags };
     upsert(store, {
       id: wave.id, recordType: wave.recordType,
       date: wave.date, dateStart: wave.dateStart, published: wave.published,

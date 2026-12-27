@@ -25,6 +25,7 @@ import "../data-step/decidedness.mjs";           // Undecided voters, soft votes
 import "../data-step/confidence.mjs";            // Business and consumer confidence
 import "../data-step/switching.mjs";             // Where One Nation's voters came from, and the switching model
 import "../data-step/group-tables.mjs";          // The vote by group as pollsters print it
+import "../data-step/quarterly-rows.mjs";     // Resolve's quarterly releases, as the polls table alone lists them
 import "../data-step/poll-rows.mjs";             // Every poll of the term as its own row, with its links
 import "../data-step/latest.mjs";                // Other sites' averages, each pollster's latest poll, and the headline two-party vote
 import "../data-step/flow-drift.mjs";            // How pollsters' own two-party figures drift from fixed preference flows, and what voters say when forced to choose

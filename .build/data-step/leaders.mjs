@@ -1,13 +1,11 @@
 /* leaders.mjs: Leader ratings and preferred prime minister: the months, the current readings, each wave's
    gaps. */
-import { D, JUR, NO_AGG_HOUSES, ppm as ppmInput, apprAgg, metricOf, APPR_BY, mx, ymOf, r1, r2, refNow, MONTHS } from "./polls.mjs";
+import { D, JUR, ppmAgg as ppm, apprAgg, metricOf, APPR_BY, mx, ymOf, r1, r2, refNow, MONTHS } from "./polls.mjs";
 import {
   rowN, midMs, HEADLINE_K, SPARSE_K, heV, houseEffectsStrat, eraOf, holderOf, curOf, whoAt, weightedWithSe, currentReading, ymMidMs, KF_T1,
   POLL_BY_KEY,
 } from "./averages.mjs";
 import { YARD_STEP, trimPatch, aroundPts } from "./poll-footprints.mjs";
-
-const ppm = ppmInput.filter((p) => !NO_AGG_HOUSES.has(p.firm));
 
 /* ---- 4. leadership monthly – gap-aware (no interpolation) --------------
    Rows exist only for months with at least one published leadership reading;
