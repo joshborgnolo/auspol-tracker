@@ -24511,7 +24511,14 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-02-17_AGB-McNair.html",
         "sourceId": "historical:1990:1990-02-17:AGB McNair",
-        "sourceNote": "Verified native-report excerpts — AGB McNair, 1990-02-17, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — AGB McNair, 1990-02-17, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-02-21-131180529.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1990-02-18",
@@ -26588,7 +26595,14 @@
         "onp": null,
         "oth": 20,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1992-08-29",

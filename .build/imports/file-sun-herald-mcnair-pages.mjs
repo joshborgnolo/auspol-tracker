@@ -114,6 +114,19 @@ for (const end of [...NOT_PUBLICATION.map(([e]) => e), ...PAGES.filter(p => p[6]
   if (!wave) continue;
   if (row.published) wave.poll.published = row.published; else delete wave.poll.published;
 }
+/* AGB McNair waves of 1990 and 1992 that the Canberra Times reported, naming AGB, in copies the site
+   already holds: [wave, Lib-NCP, ALP, saved article] */
+const TIMES = [
+  ["1990-02-17", 32, 38, "trove-The-Canberra-Times-1990-02-21-131180529.pdf"],
+  ["1992-08-26", 43, 37, "trove-The-Canberra-Times-1992-09-12-126942162.pdf"],
+];
+for (const [end, lnp, alp, name] of TIMES) {
+  const m = rows.filter(r => r.firm === "AGB McNair" && r.date === end);
+  assert.equal(m.length, 1, `${end}: one wave`);
+  assert(m[0].lnp === lnp && m[0].alp === alp, `${end}: the report prints ${lnp}-${alp}`);
+  assert(name in addresses && fs.existsSync(`.build/poll-articles/Trove articles/${name}`), name);
+  link(m[0], name, "The Canberra Times");
+}
 // each new address goes in beside its neighbours, leaving the file's own order alone
 const order = Object.entries(addresses).filter(([n]) => !added.includes(n));
 for (const n of added) { const at = order.findIndex(([k]) => k > n); order.splice(at < 0 ? order.length : at, 0, [n, addresses[n]]); }
