@@ -14,6 +14,14 @@ import { fileURLToPath } from "node:url";
 import { impliedAlp2pp, FLOW_ERAS, impliedEraAlp2pp } from "./flows.mjs";
 import { canonHouse } from "./house-renames.mjs";
 import { fieldTbcUrl } from "./field-tbc.mjs";
+import { statementFits, statementWaves } from "../method-statements.mjs";
+/* the reason a linked methodology statement isn't this poll's, or null (also where nobody has filed what it says) */
+const otherPolls = (url, poll) => {
+  if (typeof url !== "string" || !/^https:\/\/[^/]+\//.test(url)) return null;
+  const waves = statementWaves(url, poll);
+  return !waves || waves.some((s) => statementFits(s, poll)) ? null
+    : `the linked statement is for another poll: ${waves.map((s) => `${s.start} to ${s.end}, ${s.sample}`).join("; ")}`;
+};
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -339,8 +347,7 @@ export function validate(D) {
     //      (YouGov's statement PDF, Newspoll's Pyxis statement page, the
     //      RedBridge/Accent wave's usrfiles.com report PDF, DemosAU's
     //      statement PDF off its methodology-statements index, Essential's
-    //      ONE living disclosure-statement PDF shared by every covered wave
-    //      – refreshed in place when the house re-uploads it, Fox &
+    //      disclosure statement as uploaded for that wave, Fox &
     //      Hedgehog's per-wave APC statement off its news-den release
     //      page, hand-entered – that house has no extractor; the
     //      Australia Institute's Redbridge wave, its long disclosure
@@ -349,8 +356,12 @@ export function validate(D) {
     //      the automated houses. Only those houses have a source to link.
     if (p.methodUrl != null && (typeof p.methodUrl !== "string" || !/^https:\/\/.+\..+\//.test(p.methodUrl)))
       fail("method-url", `methodUrl = ${JSON.stringify(p.methodUrl)}`);
-    if (p.methodUrl != null && !["YouGov", "Newspoll", "RedBridge/Accent", "RedBridge/Accent (MRP)", "Redbridge", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
+    if (p.methodUrl != null && !["YouGov", "Newspoll", "Newspoll (pooled)", "RedBridge/Accent", "RedBridge/Accent (MRP)", "Redbridge", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
       fail("method-url", `methodUrl on a row for ${p.pollster}`);
+    //      A statement goes only on the poll it describes: where its text is
+    //      on file, its fieldwork and sample must be this row's.
+    const said = otherPolls(p.methodUrl, p);
+    if (said) fail("method-url", said);
     // 2c3. tablesUrl is The Australian's demographic-tables supplement PDF
     //      for a pooled Newspoll wave, hosted on its origin CDN – only those
     //      rows have such a document to link.
@@ -581,6 +592,8 @@ export function validate(D) {
     // as the poll rows' check 2c2. Only SEC has a source to link.
     if (d.methodUrl != null && (typeof d.methodUrl !== "string" || !/^https:\/\/.+\..+\//.test(d.methodUrl)))
       errors.push({ type: "method-url", poll: `direction #${i} ${d.date} · ${d.pollster}`, detail: `methodUrl = ${JSON.stringify(d.methodUrl)}` });
+    const said = otherPolls(d.methodUrl, d);
+    if (said) errors.push({ type: "method-url", poll: `direction #${i} ${d.date} · ${d.pollster}`, detail: said });
     if (d.methodUrl != null && d.pollster !== "SEC Newgate")
       errors.push({ type: "method-url", poll: `direction #${i} ${d.date} · ${d.pollster}`, detail: "methodUrl on a direction row with no APC statement source" });
   });

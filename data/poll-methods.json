@@ -1,11 +1,12 @@
 {
- "_note": "Interview mode (how the interview was administered) and sampling (how respondents were selected, never how figures were weighted); weighting is what was done to the sample afterwards by house, for the polls table's 'Sources and fieldwork'. tier: stated = the house's own current methodology statement or release; era = its last disclosed method (not restated for each wave). A house not listed here has no method this site has read: the table says 'not stated'. Gaps filled 2026-12-09 from the statements linked; a field with no source stays null and the page says 'not stated'. Checked 2026-12-08 against the linked statements.",
+ "_note": "Interview mode (how the interview was administered) and sampling (how respondents were selected, never how figures were weighted); weighting is what was done to the sample afterwards by house, for the polls table's 'Sources and fieldwork'. url is where a house's entry was read, and of says whose it is: the last day of the one poll it describes, or 'general' for an account of the house's polling that is no single poll's. Only that poll, or a general account, is ever linked: a poll with no statement of its own shows these words as the house's usual method, with no link (Josh, 28 December 2026). tier: stated = the house's own current methodology statement or release; era = its last disclosed method (not restated for each wave). A house not listed here has no method this site has read: the table says 'not stated'. Gaps filled 2026-12-09 from the statements linked; a field with no source stays null and the page says 'not stated'. Checked 2026-12-08 against the linked statements.",
  "houses": {
   "YouGov": {
    "mode": "Online",
    "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_25_APC_Methodology_Statement_03_12_26.pdf",
+   "of": "2026-11-17",
    "weighting": "Rim weighting on age, gender, education, region, household income, 2025 vote, and 2023 Voice vote"
   },
   "Newspoll": {
@@ -13,6 +14,7 @@
    "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://pyxispolling.com/api.php/images/document/29512003/NewspollMethodologyStatement23November2026byPyxis-WPUE81Z70vMWIidssO-lkw.pdf",
+   "of": "2026-11-19",
    "weighting": "Rim weighting on age by gender by location, region by income, house tenure, age by education, and 2025 vote"
   },
   "Essential": {
@@ -20,6 +22,7 @@
    "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf",
+   "of": "2026-11-24",
    "weighting": "Rim and cell weighting on age, gender, location, education, and 2025 vote"
   },
   "DemosAU": {
@@ -27,6 +30,7 @@
    "sampling": "Online panel",
    "tier": "stated",
    "url": "https://demosau.com/wp-content/uploads/2026/11/DemosAU_National_Poll_November_2026_Methodology_Statement.pdf",
+   "of": "2026-11-22",
    "weighting": "Rim weighting on age by gender, education, personal income, residential tenure, region, 2025 vote, and left–right self-placement"
   },
   "RedBridge/Accent": {
@@ -34,6 +38,7 @@
    "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf",
+   "of": "2026-11-06",
    "weighting": "Rim weighting on age, gender, education, religion, and location"
   },
   "Ipsos": {
@@ -41,6 +46,7 @@
    "sampling": "Online panel",
    "tier": "stated",
    "url": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026_4.pdf",
+   "of": "2026-10-15",
    "weighting": "Cell weighting on age, gender, and location"
   },
   "EMRS (Tas)": {
@@ -48,6 +54,7 @@
    "sampling": "Quota sample",
    "tier": "stated",
    "url": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20Nov%202026.pdf",
+   "of": "2026-11-12",
    "weighting": "Method not named; weighted on age group, gender, federal electorate, education, and past vote"
   },
   "Roy Morgan": {
@@ -55,6 +62,7 @@
    "sampling": null,
    "tier": "era",
    "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "of": "general",
    "note": "Polling manager Julian McCrann told The Guardian (May 2025) that Roy Morgan interviews about 1,500 Australians a week in three modes: online, telephone and face-to-face. Sampling design not stated.",
    "weighting": "Weighted on sex, age, area, and 2022 vote (method not stated)"
   },
@@ -63,6 +71,7 @@
    "sampling": null,
    "tier": "stated",
    "url": "https://www.roymorgan.com/findings/10221-federal-voting-post-budget-special-sms-morgan-poll-may-14-2026",
+   "of": "2026-05-14",
    "weighting": null
   },
   "Resolve": {
@@ -70,6 +79,7 @@
    "sampling": "Online panel and telephone (telephone selection not stated)",
    "tier": "era",
    "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "of": "general",
    "weighting": null
   },
   "Freshwater": {
@@ -77,6 +87,7 @@
    "sampling": "Online panel",
    "tier": "stated",
    "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx",
+   "of": "2026-03-29",
    "weighting": "Weighted on age by sex, education, state, and 2025 federal election vote (method not stated)"
   },
   "Agenda C Synesis": {
@@ -84,35 +95,40 @@
    "sampling": null,
    "weighting": "Weighted on age, gender, and location (method not stated)",
    "tier": "stated",
-   "url": "https://www.spectator.com.au/?p=10930215"
+   "url": "https://www.spectator.com.au/?p=10930215",
+   "of": "2026-05-26"
   },
   "Spectre Strategy": {
    "mode": null,
    "sampling": null,
    "weighting": "Weighted (method not stated)",
    "tier": "era",
-   "url": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf"
+   "url": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf",
+   "of": "2026-11-03"
   },
   "Fox & Hedgehog": {
    "mode": "Online",
    "sampling": "Online panel",
    "weighting": "Rim weighting on age by gender by education, region, income, and state by 2025 federal vote",
    "tier": "stated",
-   "url": "https://drive.google.com/file/d/1AqnfByNKcQKiRDKisB3PzFBivz6PE0Mb/view"
+   "url": "https://drive.google.com/file/d/1AqnfByNKcQKiRDKisB3PzFBivz6PE0Mb/view",
+   "of": "2026-05-26"
   },
   "SEC Newgate": {
    "mode": "Online",
    "sampling": "Online panel",
    "weighting": "Weighted on age, gender, location, and occupation (method not stated)",
    "tier": "stated",
-   "url": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2026.pdf"
+   "url": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2026.pdf",
+   "of": "2026-09-14"
   },
   "Morning Consult": {
    "mode": "Online",
    "sampling": null,
    "weighting": "Weighted (method not stated)",
    "tier": "era",
-   "url": "https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf"
+   "url": "https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf",
+   "of": "general"
   }
  },
  "waves": {

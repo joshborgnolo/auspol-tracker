@@ -196,7 +196,7 @@ const renderedMethod = vm.runInNewContext(`${template.slice(template.indexOf("co
 ${methodLineSource}
 methodLine(input)`, { input: eraLine, DATA: { methods: {} } });
 assert(renderedMethod.includes("last disclosed"), "era evidence is not relabelled as a wave-specific methodology disclosure: " + renderedMethod);
-const sharedMethod = { mode: "Online", url: "https://example.test/method", tier: "stated" };
+const sharedMethod = { mode: "Online", url: "https://example.test/method", tier: "stated", of: "general" };
 const renderedShared = (input) => vm.runInNewContext(`${template.slice(template.indexOf("const esc="), template.indexOf("const fdate="))}
 ${methodLineSource}
 methodLine(input)`, { input, DATA: { methods: { ExampleHouse: sharedMethod } } });
