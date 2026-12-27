@@ -1,10 +1,10 @@
 {
  "_about": "W4 of .build/analysis/seat-model-plan.md — vote layer: national nowcast ΔV (gen-data §7e primaryNow vs certified 2025), per-state swing deviations (self-centred per house, DL-pooled, shrunk toward 0), and differential-swing β for age/gender (Resolve difference-in-differences vs its 2025-05-03 baseline wave, self-centred so Σ w_g β_g = 0). lnp = combined Coalition. Deviations/β are pp. NOT ESTIMABLE: education/income/location/housing/generation — no May-2025 baseline wave carries them (the polling-day Resolve wave carries age/gender/state only). Tas/NT/ACT are composition-only. Marginals, not joints; no interaction terms exist for layer 3. Structural uncertainty exceeds everything these SEs express — intervals are floor, not ceiling.",
  "_provenance": {
-  "generated": "2026-12-24",
+  "generated": "2026-12-27",
   "inputs": {
-   "data/polls.json": "5dc6754d87e360c1",
-   "data/demographics.json": "349d7ca3ae47f6ae",
+   "data/polls.json": "d40396098b9b0bbf",
+   "data/demographics.json": "e51dd0fb8b44ad88",
    "data/census-2021-divisions.json": "0131bfe18529aefe",
    "data/seats-2025-baseline.json": "a076ea5a2877dfa0",
    "data/aes-2025-groups.json": "00823a6ddedb8345"
@@ -111,293 +111,318 @@
   "dev": {
    "NSW": {
     "alp": {
-     "dev": 0.42,
-     "se": 0.49,
+     "dev": 0.66,
+     "se": 0.46,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -0.54,
-     "se": 0.68,
+     "dev": -1.02,
+     "se": 0.72,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": 0.08,
-     "se": 0.5,
+     "dev": 0.26,
+     "se": 0.47,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.09,
-     "se": 0.37,
+     "dev": 0.2,
+     "se": 0.34,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": 0.1,
-     "se": 0.4,
+     "dev": -0.06,
+     "se": 0.36,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     }
    },
    "VIC": {
     "alp": {
-     "dev": -1.8,
-     "se": 0.5,
+     "dev": -2.03,
+     "se": 0.47,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": 3.77,
-     "se": 0.68,
+     "dev": 4.02,
+     "se": 0.59,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -1.18,
-     "se": 0.87,
+     "dev": -1.74,
+     "se": 0.91,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": -0.18,
-     "se": 0.61,
+     "dev": 0.02,
+     "se": 0.56,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": -0.14,
-     "se": 0.66,
+     "dev": -0.01,
+     "se": 0.6,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     }
    },
    "QLD": {
     "alp": {
-     "dev": 1.01,
-     "se": 0.8,
+     "dev": 0.99,
+     "se": 0.73,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -4.25,
-     "se": 0.8,
+     "dev": -3.74,
+     "se": 0.81,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": 2.64,
-     "se": 1.05,
+     "dev": 2.89,
+     "se": 0.87,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": -0.32,
-     "se": 0.44,
+     "dev": -0.54,
+     "se": 0.4,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": -0.13,
-     "se": 0.58,
+     "dev": -0.11,
+     "se": 0.47,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     }
    },
    "SA": {
     "alp": {
-     "dev": -1.14,
+     "dev": -1.25,
      "se": 0.81,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": 0.21,
-     "se": 1.05,
+     "dev": 0.22,
+     "se": 0.85,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -0.32,
-     "se": 1.6,
+     "dev": -0.04,
+     "se": 1.53,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.21,
-     "se": 0.72,
+     "dev": -0.05,
+     "se": 0.69,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": -0.07,
-     "se": 0.71,
+     "dev": -0.12,
+     "se": 0.6,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     }
    },
    "WA": {
     "alp": {
-     "dev": 0.74,
-     "se": 0.98,
+     "dev": 1.15,
+     "se": 0.92,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -1.11,
-     "se": 1.26,
+     "dev": -1.09,
+     "se": 1.01,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -1.74,
-     "se": 0.84,
+     "dev": -1.61,
+     "se": 0.76,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.16,
-     "se": 0.85,
+     "dev": 0.07,
+     "se": 0.78,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": 0.18,
-     "se": 0.68,
+     "dev": 0.21,
+     "se": 0.58,
      "houses": [
       "YouGov",
       "Resolve",
       "Roy Morgan",
-      "DemosAU (MRP)"
+      "DemosAU (MRP)",
+      "Newspoll (pooled)"
      ],
      "compositionOnly": false
     }
    },
    "TAS": {
     "alp": {
-     "dev": -0.53,
-     "se": 1.05,
+     "dev": -0.63,
+     "se": 1.14,
      "houses": [
       "YouGov",
       "Resolve"
@@ -405,8 +430,8 @@
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 1.11,
-     "se": 2.53,
+     "dev": 1.08,
+     "se": 2.5,
      "houses": [
       "YouGov",
       "Resolve"
@@ -414,8 +439,8 @@
      "compositionOnly": true
     },
     "on": {
-     "dev": -1.79,
-     "se": 1.78,
+     "dev": -1.98,
+     "se": 1.87,
      "houses": [
       "YouGov",
       "Resolve"
@@ -443,8 +468,8 @@
    },
    "NT": {
     "alp": {
-     "dev": -0.53,
-     "se": 1.05,
+     "dev": -0.63,
+     "se": 1.14,
      "houses": [
       "YouGov",
       "Resolve"
@@ -452,8 +477,8 @@
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 1.11,
-     "se": 2.53,
+     "dev": 1.08,
+     "se": 2.5,
      "houses": [
       "YouGov",
       "Resolve"
@@ -461,8 +486,8 @@
      "compositionOnly": true
     },
     "on": {
-     "dev": -1.79,
-     "se": 1.78,
+     "dev": -1.98,
+     "se": 1.87,
      "houses": [
       "YouGov",
       "Resolve"
@@ -490,8 +515,8 @@
    },
    "ACT": {
     "alp": {
-     "dev": -0.53,
-     "se": 1.05,
+     "dev": -0.63,
+     "se": 1.14,
      "houses": [
       "YouGov",
       "Resolve"
@@ -499,8 +524,8 @@
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 1.11,
-     "se": 2.53,
+     "dev": 1.08,
+     "se": 2.5,
      "houses": [
       "YouGov",
       "Resolve"
@@ -508,8 +533,8 @@
      "compositionOnly": true
     },
     "on": {
-     "dev": -1.79,
-     "se": 1.78,
+     "dev": -1.98,
+     "se": 1.87,
      "houses": [
       "YouGov",
       "Resolve"
@@ -703,6 +728,7 @@
     "YouGov 2026-12-01",
     "DemosAU (MRP) 2026-12-02",
     "Resolve 2026-12-06",
+    "Newspoll (pooled) 2026-12-10",
     "Essential 2026-12-15",
     "YouGov 2026-12-15"
    ]
@@ -1109,261 +1135,286 @@
   "stateDetail": {
    "NSW": {
     "alp": {
-     "rawDev": 0.49,
-     "rawSe": 0.53,
+     "rawDev": 0.72,
+     "rawSe": 0.48,
      "obs": [
       "YouGov:NSW 0.42±0.89",
       "Resolve:NSW 0.41±1.19",
       "Roy Morgan:NSW 1.92±1.59",
-      "DemosAU (MRP):NSW 0.17±0.89"
+      "DemosAU (MRP):NSW 0.17±0.89",
+      "Newspoll (pooled):NSW 1.86±1.17"
      ]
     },
     "lnp": {
-     "rawDev": -0.57,
-     "rawSe": 0.7,
+     "rawDev": -1.07,
+     "rawSe": 0.74,
      "obs": [
       "YouGov:NSW -2.25±0.83",
       "Resolve:NSW 0.1±1.13",
       "Roy Morgan:NSW 0.34±1.48",
-      "DemosAU (MRP):NSW 0.19±0.87"
+      "DemosAU (MRP):NSW 0.19±0.87",
+      "Newspoll (pooled):NSW -3.17±1.01"
      ]
     },
     "on": {
-     "rawDev": 0.09,
-     "rawSe": 0.52,
+     "rawDev": 0.27,
+     "rawSe": 0.48,
      "obs": [
       "YouGov:NSW 0.75±0.91",
       "Resolve:NSW 1±1.17",
       "Roy Morgan:NSW -0.73±1.5",
-      "DemosAU (MRP):NSW -0.75±0.88"
+      "DemosAU (MRP):NSW -0.75±0.88",
+      "Newspoll (pooled):NSW 1.15±1.15"
      ]
     },
     "grn": {
-     "rawDev": 0.1,
-     "rawSe": 0.4,
+     "rawDev": 0.23,
+     "rawSe": 0.36,
      "obs": [
       "YouGov:NSW 0.76±0.71",
       "Resolve:NSW -0.33±0.85",
       "Roy Morgan:NSW -1.47±1.15",
-      "DemosAU (MRP):NSW 0.31±0.66"
+      "DemosAU (MRP):NSW 0.31±0.66",
+      "Newspoll (pooled):NSW 0.91±0.89"
      ]
     },
     "oth": {
-     "rawDev": 0.12,
-     "rawSe": 0.44,
+     "rawDev": -0.07,
+     "rawSe": 0.38,
      "obs": [
       "YouGov:NSW 1.02±0.7",
       "Resolve:NSW -1.02±0.86",
       "Roy Morgan:NSW -0.06±1.23",
-      "DemosAU (MRP):NSW 0.09±0.68"
+      "DemosAU (MRP):NSW 0.09±0.68",
+      "Newspoll (pooled):NSW -0.76±0.77"
      ]
     }
    },
    "VIC": {
     "alp": {
-     "rawDev": -2.1,
-     "rawSe": 0.54,
+     "rawDev": -2.24,
+     "rawSe": 0.49,
      "obs": [
       "YouGov:Vic -2.74±0.91",
       "Resolve:Vic -2.23±1.23",
       "Roy Morgan:Vic -1.34±1.63",
-      "DemosAU (MRP):Vic -1.59±0.93"
+      "DemosAU (MRP):Vic -1.59±0.93",
+      "Newspoll (pooled):Vic -2.89±1.18"
      ]
     },
     "lnp": {
-     "rawDev": 3.95,
-     "rawSe": 0.7,
+     "rawDev": 4.16,
+     "rawSe": 0.6,
      "obs": [
       "YouGov:Vic 3.88±1",
       "Resolve:Vic 5.77±1.33",
       "Roy Morgan:Vic 4.68±1.72",
-      "DemosAU (MRP):Vic 2.52±0.98"
+      "DemosAU (MRP):Vic 2.52±0.98",
+      "Newspoll (pooled):Vic 5.16±1.25"
      ]
     },
     "on": {
-     "rawDev": -1.43,
-     "rawSe": 0.96,
+     "rawDev": -2.1,
+     "rawSe": 1,
      "obs": [
       "YouGov:Vic -1.34±0.96",
       "Resolve:Vic 0.38±1.26",
       "Roy Morgan:Vic -4.99±1.51",
-      "DemosAU (MRP):Vic -0.51±0.95"
+      "DemosAU (MRP):Vic -0.51±0.95",
+      "Newspoll (pooled):Vic -4.61±1.16"
      ]
     },
     "grn": {
-     "rawDev": -0.29,
-     "rawSe": 0.77,
+     "rawDev": 0.03,
+     "rawSe": 0.67,
      "obs": [
       "YouGov:Vic 1.67±0.84",
       "Resolve:Vic -1.3±0.98",
       "Roy Morgan:Vic -2±1.34",
-      "DemosAU (MRP):Vic -0.21±0.76"
+      "DemosAU (MRP):Vic -0.21±0.76",
+      "Newspoll (pooled):Vic 1.39±1.05"
      ]
     },
     "oth": {
-     "rawDev": -0.25,
-     "rawSe": 0.88,
+     "rawDev": -0.02,
+     "rawSe": 0.75,
      "obs": [
       "YouGov:Vic -1.06±0.66",
       "Resolve:Vic -2.12±0.82",
       "Roy Morgan:Vic 3.65±1.41",
-      "DemosAU (MRP):Vic -0.21±0.69"
+      "DemosAU (MRP):Vic -0.21±0.69",
+      "Newspoll (pooled):Vic 0.95±0.84"
      ]
     }
    },
    "QLD": {
     "alp": {
-     "rawDev": 1.56,
-     "rawSe": 0.99,
+     "rawDev": 1.28,
+     "rawSe": 0.83,
      "obs": [
       "YouGov:Qld 1.95±1.06",
       "Resolve:Qld 4.11±1.46",
       "Roy Morgan:Qld -1.87±1.75",
-      "DemosAU (MRP):Qld 1.38±1.05"
+      "DemosAU (MRP):Qld 1.38±1.05",
+      "Newspoll (pooled):Qld 0.08±1.33"
      ]
     },
     "lnp": {
-     "rawDev": -4.52,
-     "rawSe": 0.82,
+     "rawDev": -4,
+     "rawSe": 0.84,
      "obs": [
       "YouGov:Qld -3.65±1.06",
       "Resolve:Qld -6.64±1.33",
       "Roy Morgan:Qld -5.54±1.75",
-      "DemosAU (MRP):Qld -3.2±1.07"
+      "DemosAU (MRP):Qld -3.2±1.07",
+      "Newspoll (pooled):Qld -1.55±1.35"
      ]
     },
     "on": {
-     "rawDev": 3.56,
-     "rawSe": 1.22,
+     "rawDev": 3.43,
+     "rawSe": 0.95,
      "obs": [
       "YouGov:Qld 2.52±1.17",
       "Resolve:Qld 2.11±1.5",
       "Roy Morgan:Qld 8.95±2.08",
-      "DemosAU (MRP):Qld 2.43±1.15"
+      "DemosAU (MRP):Qld 2.43±1.15",
+      "Newspoll (pooled):Qld 3.33±1.48"
      ]
     },
     "grn": {
-     "rawDev": -0.4,
-     "rawSe": 0.49,
+     "rawDev": -0.65,
+     "rawSe": 0.44,
      "obs": [
       "YouGov:Qld -0.97±0.84",
       "Resolve:Qld -0.29±1.08",
       "Roy Morgan:Qld 1.33±1.58",
-      "DemosAU (MRP):Qld -0.38±0.81"
+      "DemosAU (MRP):Qld -0.38±0.81",
+      "Newspoll (pooled):Qld -1.78±1.03"
      ]
     },
     "oth": {
-     "rawDev": -0.2,
-     "rawSe": 0.71,
+     "rawDev": -0.14,
+     "rawSe": 0.54,
      "obs": [
       "YouGov:Qld 0.41±0.79",
       "Resolve:Qld 1.24±1.08",
       "Roy Morgan:Qld -2.87±1.28",
-      "DemosAU (MRP):Qld -0.23±0.78"
+      "DemosAU (MRP):Qld -0.23±0.78",
+      "Newspoll (pooled):Qld -0.07±0.91"
      ]
     }
    },
    "SA": {
     "alp": {
-     "rawDev": -1.82,
-     "rawSe": 1.03,
+     "rawDev": -1.73,
+     "rawSe": 0.95,
      "obs": [
       "YouGov:SA -3.7±1.81",
       "Resolve:Rest of Australia -1.67±1.96",
       "Roy Morgan:SA -1.69±3.26",
-      "DemosAU (MRP):SA 0.05±1.89"
+      "DemosAU (MRP):SA 0.05±1.89",
+      "Newspoll (pooled):SA -1.25±2.4"
      ]
     },
     "lnp": {
-     "rawDev": 0.23,
-     "rawSe": 1.11,
+     "rawDev": 0.24,
+     "rawSe": 0.88,
      "obs": [
       "YouGov:SA -0.86±1.65",
       "Resolve:Rest of Australia -0.84±1.78",
       "Roy Morgan:SA 5.93±3.16",
-      "DemosAU (MRP):SA 0.27±1.7"
+      "DemosAU (MRP):SA 0.27±1.7",
+      "Newspoll (pooled):SA 0.91±2.11"
      ]
     },
     "on": {
-     "rawDev": -0.82,
-     "rawSe": 2.54,
+     "rawDev": -0.07,
+     "rawSe": 2.12,
      "obs": [
       "YouGov:SA 5.97±1.97",
       "Resolve:Rest of Australia -3.72±1.82",
       "Roy Morgan:SA -6.35±2.8",
-      "DemosAU (MRP):SA 0.12±1.83"
+      "DemosAU (MRP):SA 0.12±1.83",
+      "Newspoll (pooled):SA 3.02±2.42"
      ]
     },
     "grn": {
-     "rawDev": 0.43,
-     "rawSe": 1.02,
+     "rawDev": -0.1,
+     "rawSe": 0.96,
      "obs": [
       "YouGov:SA -1.64±1.45",
       "Resolve:Rest of Australia 2.22±1.6",
       "Roy Morgan:SA 3.17±2.86",
-      "DemosAU (MRP):SA -0.04±1.45"
+      "DemosAU (MRP):SA -0.04±1.45",
+      "Newspoll (pooled):SA -2.44±1.78"
      ]
     },
     "oth": {
-     "rawDev": -0.13,
-     "rawSe": 0.99,
+     "rawDev": -0.19,
+     "rawSe": 0.75,
      "obs": [
       "YouGov:SA -1.63±1.15",
       "Resolve:Rest of Australia 2.74±1.52",
       "Roy Morgan:SA -1.05±2.23",
-      "DemosAU (MRP):SA -0.4±1.25"
+      "DemosAU (MRP):SA -0.4±1.25",
+      "Newspoll (pooled):SA -0.24±1.43"
      ]
     }
    },
    "WA": {
     "alp": {
-     "rawDev": 1.61,
-     "rawSe": 1.45,
+     "rawDev": 1.78,
+     "rawSe": 1.14,
      "obs": [
       "YouGov:WA 4.75±1.63",
       "Resolve:Rest of Australia -1.67±1.96",
       "Roy Morgan:WA 2.52±2.78",
-      "DemosAU (MRP):WA 0.77±1.56"
+      "DemosAU (MRP):WA 0.77±1.56",
+      "Newspoll (pooled):WA 2.47±2.04"
      ]
     },
     "lnp": {
-     "rawDev": -1.3,
-     "rawSe": 1.37,
+     "rawDev": -1.21,
+     "rawSe": 1.07,
      "obs": [
       "YouGov:WA 1.28±1.52",
       "Resolve:Rest of Australia -0.84±1.78",
       "Roy Morgan:WA -6.17±2.25",
-      "DemosAU (MRP):WA -0.83±1.48"
+      "DemosAU (MRP):WA -0.83±1.48",
+      "Newspoll (pooled):WA -1.19±1.81"
      ]
     },
     "on": {
-     "rawDev": -2.09,
-     "rawSe": 0.92,
+     "rawDev": -1.83,
+     "rawSe": 0.81,
      "obs": [
       "YouGov:WA -2.91±1.53",
       "Resolve:Rest of Australia -3.72±1.82",
       "Roy Morgan:WA 1.69±2.74",
-      "DemosAU (MRP):WA -1.33±1.54"
+      "DemosAU (MRP):WA -1.33±1.54",
+      "Newspoll (pooled):WA -0.44±2"
      ]
     },
     "grn": {
-     "rawDev": 0.59,
-     "rawSe": 1.62,
+     "rawDev": 0.18,
+     "rawSe": 1.26,
      "obs": [
       "YouGov:WA -3.34±1.09",
       "Resolve:Rest of Australia 2.22±1.6",
       "Roy Morgan:WA 4.62±2.41",
-      "DemosAU (MRP):WA 0.4±1.18"
+      "DemosAU (MRP):WA 0.4±1.18",
+      "Newspoll (pooled):WA -1±1.5"
      ]
     },
     "oth": {
-     "rawDev": 0.33,
-     "rawSe": 0.93,
+     "rawDev": 0.31,
+     "rawSe": 0.71,
      "obs": [
       "YouGov:WA -0.17±1.03",
       "Resolve:Rest of Australia 2.74±1.52",
       "Roy Morgan:WA -2.65±1.71",
-      "DemosAU (MRP):WA 1±1.1"
+      "DemosAU (MRP):WA 1±1.1",
+      "Newspoll (pooled):WA 0.15±1.21"
      ]
     }
    },
