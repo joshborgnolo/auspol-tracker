@@ -235,7 +235,7 @@ export function admitMcnair() {
     if (doc.start) factEntry("start", doc.start);
     if (doc.sample) factEntry("sample", doc.sample);
     if (doc.method) factEntry("mode", doc.method);
-    if (!fact("client")) factEntry("client", doc.publisher);
+    // No client here: the paper that reports a poll is not who commissioned it. data/poll-eras.json names the client.
     if (!doc.privateDocument && !fact("method_url")) factEntry("method_url", articleLink(doc.pdf));
     ledger.candidates.push({
       cycle, date, firm: FIRM,

@@ -1554,7 +1554,7 @@
    "house": "AGB McNair",
    "end": "1993-03-11",
    "field": "client",
-   "value": "Nine News",
+   "value": "Nine Network",
    "source": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-03-13_page-8.pdf",
    "quote": "The AGB McNair poll, on the rival Nine network, reverses this finding"
   },
@@ -1562,7 +1562,7 @@
    "house": "AGB McNair",
    "end": "1990-03-22",
    "field": "client",
-   "value": "Daily Mirror/Melbourne Herald",
+   "value": "Daily Mirror/The Herald",
    "source": "data/final-poll-links.json",
    "quote": "AGB McNair's final Mirror/Melbourne Herald poll on 22 March (Morgan 1990 Appendix B, Table 2)"
   },

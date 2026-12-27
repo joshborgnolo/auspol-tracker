@@ -129,9 +129,6 @@ function fact(house, end, field, value) {
     if (seen[0].value !== value) throw new Error(`${house}|${end}: preserve conflicting ${field}: ${seen[0].value} versus ${value}`);
   } else facts.waves.push({ house, end, field, value });
 }
-fact("Nielsen", "2012-08-25", "client", "Sydney Morning Herald / Fairfax");
-fact("Nielsen", "2013-04-14", "client", "The Age / Fairfax");
-fact("Nielsen", "2014-02-15", "client", "Australian Financial Review / Fairfax");
 fact("Galaxy", "2014-05-16", "published", "2014-05-18");
 fact("Galaxy", "2014-05-16", "client", "News Corp");
 fact("Galaxy", "2014-05-16", "method_url", evidence.galaxy.url);

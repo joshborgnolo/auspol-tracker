@@ -2447,7 +2447,7 @@
       "house": "AGB McNair",
       "end": "1990-02-17",
       "field": "client",
-      "value": "The Herald, Melbourne"
+      "value": "The Herald"
     },
     {
       "house": "AGB McNair",
@@ -2477,13 +2477,7 @@
       "house": "AGB McNair",
       "end": "1990-03-22",
       "field": "client",
-      "value": "Daily Mirror/Melbourne Herald"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1992-03-11",
-      "field": "client",
-      "value": "Sydney Morning Herald, The (Australia)"
+      "value": "Daily Mirror/The Herald"
     },
     {
       "house": "AGB McNair",
@@ -2508,12 +2502,6 @@
       "end": "1992-04-22",
       "field": "start",
       "value": "1992-04-17"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1992-05-06",
-      "field": "client",
-      "value": "The Canberra Times"
     },
     {
       "house": "AGB McNair",
@@ -2560,12 +2548,6 @@
     {
       "house": "AGB McNair",
       "end": "1993-01-16",
-      "field": "client",
-      "value": "The Canberra Times"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1993-01-16",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/126973231"
     },
@@ -2584,12 +2566,6 @@
     {
       "house": "AGB McNair",
       "end": "1993-02-27",
-      "field": "client",
-      "value": "The Canberra Times"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1993-02-27",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/127199003"
     },
@@ -2598,12 +2574,6 @@
       "end": "1993-02-27",
       "field": "published",
       "value": "1993-03-02"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1993-03-06",
-      "field": "client",
-      "value": "Age, The (Melbourne, Australia)"
     },
     {
       "house": "AGB McNair",
@@ -2621,19 +2591,13 @@
       "house": "AGB McNair",
       "end": "1993-03-11",
       "field": "client",
-      "value": "Nine News"
+      "value": "Nine Network"
     },
     {
       "house": "AGB McNair",
       "end": "1993-03-11",
       "field": "published",
       "value": "1993-03-13"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1993-04-05",
-      "field": "client",
-      "value": "The Canberra Times"
     },
     {
       "house": "AGB McNair",
@@ -2758,12 +2722,6 @@
     {
       "house": "AGB McNair",
       "end": "1994-06-08",
-      "field": "client",
-      "value": "Sydney Morning Herald, The (Australia)"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1994-06-08",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/Polls_SMH_1994-06-20_page-3.pdf"
     },
@@ -2772,12 +2730,6 @@
       "end": "1994-06-08",
       "field": "published",
       "value": "1994-06-20"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-03-11",
-      "field": "client",
-      "value": "Sydney Morning Herald"
     },
     {
       "house": "AGB McNair",
@@ -2812,12 +2764,6 @@
     {
       "house": "AGB McNair",
       "end": "1995-07-01",
-      "field": "client",
-      "value": "Sydney Morning Herald, The (Australia)"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-07-01",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-07-04_page-1.pdf"
     },
@@ -2826,12 +2772,6 @@
       "end": "1995-07-01",
       "field": "published",
       "value": "1995-07-04"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-07-29",
-      "field": "client",
-      "value": "Sydney Morning Herald"
     },
     {
       "house": "AGB McNair",
@@ -2866,12 +2806,6 @@
     {
       "house": "AGB McNair",
       "end": "1995-08-12",
-      "field": "client",
-      "value": "Sydney Morning Herald"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-08-12",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-08-16_page-2.pdf"
     },
@@ -2898,12 +2832,6 @@
       "end": "1995-08-12",
       "field": "start",
       "value": "1995-08-11"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-09-09",
-      "field": "client",
-      "value": "Sydney Morning Herald"
     },
     {
       "house": "AGB McNair",
@@ -2938,12 +2866,6 @@
     {
       "house": "AGB McNair",
       "end": "1995-09-23",
-      "field": "client",
-      "value": "Sydney Morning Herald"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-09-23",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-09-27_page-2.pdf"
     },
@@ -2970,12 +2892,6 @@
       "end": "1995-09-23",
       "field": "start",
       "value": "1995-09-22"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1995-11-18",
-      "field": "client",
-      "value": "Sydney Morning Herald"
     },
     {
       "house": "AGB McNair",
@@ -3010,12 +2926,6 @@
     {
       "house": "AGB McNair",
       "end": "1996-01-26",
-      "field": "client",
-      "value": "Sydney Morning Herald / The Age"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1996-01-26",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-01-29_page-2.pdf"
     },
@@ -3046,12 +2956,6 @@
     {
       "house": "AGB McNair",
       "end": "1996-02-02",
-      "field": "client",
-      "value": "The Sydney Morning Herald"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1996-02-02",
       "field": "method_url",
       "value": "https://www.newspapers.com/image/120906871/"
     },
@@ -3064,12 +2968,6 @@
     {
       "house": "AGB McNair",
       "end": "1996-02-09",
-      "field": "client",
-      "value": "The Sydney Morning Herald"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1996-02-09",
       "field": "method_url",
       "value": "https://www.newspapers.com/image/120396440/"
     },
@@ -3078,12 +2976,6 @@
       "end": "1996-02-09",
       "field": "published",
       "value": "1996-02-12"
-    },
-    {
-      "house": "AGB McNair",
-      "end": "1996-02-29",
-      "field": "client",
-      "value": "Sydney Morning Herald, The (Australia)"
     },
     {
       "house": "AGB McNair",
@@ -29590,12 +29482,6 @@
     {
       "house": "Nielsen",
       "end": "2012-08-25",
-      "field": "client",
-      "value": "Sydney Morning Herald / Fairfax"
-    },
-    {
-      "house": "Nielsen",
-      "end": "2012-08-25",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/Nielsen_SMH_2012-08-27_page-1.pdf"
     },
@@ -29733,12 +29619,6 @@
     },
     {
       "house": "Nielsen",
-      "end": "2013-04-14",
-      "field": "client",
-      "value": "The Age / Fairfax"
-    },
-    {
-      "house": "Nielsen",
       "end": "2013-05-18",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BCA20E5A0433B8"
@@ -29832,12 +29712,6 @@
       "end": "2013-11-23",
       "field": "start",
       "value": "2013-11-21"
-    },
-    {
-      "house": "Nielsen",
-      "end": "2014-02-15",
-      "field": "client",
-      "value": "Australian Financial Review / Fairfax"
     },
     {
       "house": "Nielsen",

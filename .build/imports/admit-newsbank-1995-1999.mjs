@@ -354,7 +354,6 @@ export function applyNewsBank1995to1999({ apply = APPLY } = {}) {
         fact(F, "AGB McNair", w.date, "mode", "Telephone");
         fact(F, "AGB McNair", w.date, "start", w.start);
         fact(F, "AGB McNair", w.date, "published", w.published);
-        fact(F, "AGB McNair", w.date, "client", "Sydney Morning Herald");
         fact(F, "AGB McNair", w.date, "method_url", hosted(w.source));
       }
       changes.push(`AGB McNair ${w.date} metadata/PPM${w.noMetadata ? " (PPM only; sample/mode unprinted)" : ""}`);
@@ -362,7 +361,6 @@ export function applyNewsBank1995to1999({ apply = APPLY } = {}) {
     fact(F, "AGB McNair", "1996-01-26", "sample", 1276);
     fact(F, "AGB McNair", "1996-01-26", "mode", "Telephone");
     fact(F, "AGB McNair", "1996-01-26", "published", "1996-01-29");
-    fact(F, "AGB McNair", "1996-01-26", "client", "Sydney Morning Herald / The Age");
     fact(F, "AGB McNair", "1996-01-26", "method_url", hosted(R.smhJan));
     fact(F, "Morgan", "1995-09-13", "sample", 2816);
     fact(F, "Morgan", "1995-09-13", "method_url", hosted(R.morganSep));

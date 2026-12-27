@@ -164,6 +164,14 @@ for (const document of printSourceDocs) {
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/\/undefined$/.test(link.url)), `${document.id}: all source URLs must be real`);
   assert(row.sources.some(link => link.url === document.documentUrl && link.label === "Newspapers.com page"));
 }
+// The client is who commissioned the poll, one name per commissioner, never the paper that reported it.
+const clients = {};
+for (const file of fs.readdirSync(ROOT).filter(file => /^cycle-source(\.[\d-]+)?\.[a-f0-9]+\.json$/.test(file)))
+  for (const cycle of Object.values(read(file)))
+    for (const row of cycle?.polls ?? [])
+      if (/McNair|Nielsen/.test(row.firm)) (clients[row.client ?? "none"] ??= new Set()).add(row.date.slice(0, 4));
+assert.deepEqual(Object.keys(clients).sort(), ["Daily Mirror/The Herald", "Daily Telegraph", "Herald and Weekly Times group", "Melbourne Sun", "Nine Network", "SMH/Age", "The Bulletin", "The Herald", "none"]);
+assert.deepEqual([...clients.none], ["1987"], "only the 9 July 1987 poll has no established client");
 console.log(`PASS: ${admitted} verified publications, ${held.length} held on conflicting dates, preserved vote figures, immutable documents, and idempotent admission`);
 
 function sourceNotValid(note) {
