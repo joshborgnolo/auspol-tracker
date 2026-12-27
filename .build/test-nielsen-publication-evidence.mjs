@@ -172,6 +172,12 @@ for (const file of fs.readdirSync(ROOT).filter(file => /^cycle-source(\.[\d-]+)?
       if (/McNair|Nielsen/.test(row.firm)) (clients[row.client ?? "none"] ??= new Set()).add(row.date.slice(0, 4));
 assert.deepEqual(Object.keys(clients).sort(), ["Daily Mirror/The Herald", "Daily Telegraph", "Herald and Weekly Times group", "Melbourne Sun", "Nine Network", "SMH/Age", "The Bulletin", "The Herald", "none"]);
 assert.deepEqual([...clients.none], ["1987"], "only the 9 July 1987 poll has no established client");
+// Every report registered for an AGB McNair wave is linked from it, as a plain record and as our copy.
+for (const { firm, end, docref } of read(".build/historical-poll-src/research/mcnair-newsbank-evidence.json").candidates) {
+  const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
+  assert(row.sources.some(source => source.label === "NewsBank record" && source.url.endsWith(encodeURIComponent(docref))), `${firm}|${end}: NewsBank record linked`);
+  assert(row.sources.some(source => source.label === "Self-hosted article PDF"), `${firm}|${end}: saved copy linked`);
+}
 console.log(`PASS: ${admitted} verified publications, ${held.length} held on conflicting dates, preserved vote figures, immutable documents, and idempotent admission`);
 
 function sourceNotValid(note) {

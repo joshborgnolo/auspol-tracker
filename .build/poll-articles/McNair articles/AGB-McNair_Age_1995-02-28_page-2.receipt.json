@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0E52B3040730",
+  "title": "Howard rides wave of support",
+  "published": "February 28, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E52B3040730",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.pdf",
+  "captureSha256": "9e8d9b7925ed3f275584f52788e1d20dcee453daa2d308e488c7bbdacd0d290f",
+  "pdfSha256": "9e8d9b7925ed3f275584f52788e1d20dcee453daa2d308e488c7bbdacd0d290f",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.txt",
+  "bodyTextSha256": "564e3d9534a20cf018c81a7e6ec2abf73c76ca8eea198e5c3b956271ebc3dcfc"
+}

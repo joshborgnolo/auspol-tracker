@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA8FCD8DAA008",
+  "title": "Howard fortunes fade dramatically in NSW",
+  "published": "May 9, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8FCD8DAA008",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-09_page-2.pdf",
+  "captureSha256": "233285be19ce2a571e8fe97a075718d44ffaa93418429cb8bead71f859e89443",
+  "pdfSha256": "233285be19ce2a571e8fe97a075718d44ffaa93418429cb8bead71f859e89443",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-09_page-2.txt",
+  "bodyTextSha256": "470d84c8015c0c39125b3d9aa4308676d78e307a40faa8f64c86b717c2511637"
+}

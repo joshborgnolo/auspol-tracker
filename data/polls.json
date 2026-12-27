@@ -24095,7 +24095,21 @@
         "oth": 4,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC8309A15500",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1990-03-26_page-31.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC8309A15500",
+        "sourceNote": "NARROW VICTORY FOR THE NUMBERS - MEN - POLLWATCH, Sydney Morning Herald, The (Australia), 1990-03-26; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1990-03-22",
@@ -26519,7 +26533,21 @@
         "oth": 13,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46EFB2DEB098",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-02-15_page-7.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46EFB2DEB098",
+        "sourceNote": "Opinion polls offer something for both sides, Age, The (Melbourne, Australia), 1993-02-15; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1993-02-10",
@@ -28770,7 +28798,22 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-02-14_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0",
+        "sourceNote": "Poll- Howard streaks away, Age, The (Melbourne, Australia), 1995-02-14; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-02-14"
       },
       {
         "date": "1995-02-12",
@@ -28803,7 +28846,22 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 56,
-        "tpp_alp": 44
+        "tpp_alp": 44,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E52B3040730",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-02-28_page-2.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E52B3040730",
+        "sourceNote": "Howard rides wave of support, Age, The (Melbourne, Australia), 1995-02-28; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-02-28"
       },
       {
         "date": "1995-02-26",
@@ -28983,7 +29041,23 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8FCD8DAA008",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-05-09_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8FCD8DAA008",
+        "sourceNote": "Howard fortunes fade dramatically in NSW, Sydney Morning Herald, The (Australia), 1995-05-09; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-05-09",
+        "sample": 2060
       },
       {
         "date": "1995-05-06",
@@ -29027,7 +29101,23 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 54,
-        "tpp_alp": 46
+        "tpp_alp": 46,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8DF1F5817F8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-05-23_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8DF1F5817F8",
+        "sourceNote": "Snap poll off agenda as Labor fails to measure up, Sydney Morning Herald, The (Australia), 1995-05-23; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-05-23",
+        "sample": 2054
       },
       {
         "date": "1995-05-21",
@@ -29093,7 +29183,22 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D8F6965CB28",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-06-20_page-2.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D8F6965CB28",
+        "sourceNote": "ALP gains on coalition, Age, The (Melbourne, Australia), 1995-06-20; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-06-20"
       },
       {
         "date": "1995-06-18",

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0D8F6965CB28",
+  "title": "ALP gains on coalition",
+  "published": "June 20, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D8F6965CB28",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-20_page-2.pdf",
+  "captureSha256": "21312db294a25443f2b6e52de67d88ef67ce251ac72962154e4df1a120c68c5a",
+  "pdfSha256": "21312db294a25443f2b6e52de67d88ef67ce251ac72962154e4df1a120c68c5a",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-20_page-2.txt",
+  "bodyTextSha256": "6dbd04f7a1eaebde469f6e8815dcdc134c5fde333d36661a97efc35ab8e7f740"
+}

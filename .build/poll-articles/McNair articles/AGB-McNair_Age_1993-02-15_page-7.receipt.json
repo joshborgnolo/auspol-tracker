@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC46EFB2DEB098",
+  "title": "Opinion polls offer something for both sides",
+  "published": "February 15, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46EFB2DEB098",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-15_page-7.pdf",
+  "captureSha256": "1b906e84ab9573b5034ac084a1ef47e9f2783201458298b2e8fa2334af77035a",
+  "pdfSha256": "1b906e84ab9573b5034ac084a1ef47e9f2783201458298b2e8fa2334af77035a",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-15_page-7.txt",
+  "bodyTextSha256": "8424c42b05ece82cd9b147ce688fcada9958d7b293983e0aa590b20cd2e0db62"
+}

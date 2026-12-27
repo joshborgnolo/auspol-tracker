@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    {
+      "end": "1990-03-22",
+      "firm": "AGB McNair",
+      "docref": "news/11BCEC8309A15500",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1990-03-26_page-31.receipt.json",
+      "quoted": {
+        "alp": "AGB:McNair's final poll for the for the Daily Mirror had Labor ahead 42:41",
+        "lnp": "AGB:McNair's final poll for the for the Daily Mirror had Labor ahead 42:41"
+      }
+    },
+    {
+      "end": "1993-02-07",
+      "firm": "AGB McNair",
+      "docref": "news/11BC46EFB2DEB098",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-15_page-7.receipt.json"
+    },
+    {
+      "end": "1995-02-11",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0E6B20887DC0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-14_page-1.receipt.json"
+    },
+    {
+      "end": "1995-02-25",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0E52B3040730",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.receipt.json"
+    },
+    {
+      "end": "1995-05-06",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA8FCD8DAA008",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-09_page-2.receipt.json"
+    },
+    {
+      "end": "1995-05-20",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA8DF1F5817F8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-23_page-1.receipt.json"
+    },
+    {
+      "end": "1995-06-17",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0D8F6965CB28",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-20_page-2.receipt.json"
+    }
+  ]
+}

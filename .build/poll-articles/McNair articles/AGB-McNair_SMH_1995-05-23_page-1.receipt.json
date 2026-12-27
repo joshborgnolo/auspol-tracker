@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA8DF1F5817F8",
+  "title": "Snap poll off agenda as Labor fails to measure up",
+  "published": "May 23, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8DF1F5817F8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-23_page-1.pdf",
+  "captureSha256": "885dd33d23388598bbf8e028d0669e6bade324d2f486a7af664d81a522bde70c",
+  "pdfSha256": "885dd33d23388598bbf8e028d0669e6bade324d2f486a7af664d81a522bde70c",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-23_page-1.txt",
+  "bodyTextSha256": "eff88109ca8e8938ba15277bb4ef3fa804c7fa9cb2de56b61e53e2f24456c039"
+}

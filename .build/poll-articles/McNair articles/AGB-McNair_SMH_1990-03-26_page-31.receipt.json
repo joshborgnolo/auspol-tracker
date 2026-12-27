@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEC8309A15500",
+  "title": "NARROW VICTORY FOR THE NUMBERS - MEN - POLLWATCH",
+  "published": "March 26, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "31",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC8309A15500",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1990-03-26_page-31.pdf",
+  "captureSha256": "7143ed7c7a3bf8b828c9694d9d1be2ce4d416fcd6469e1bb873fcc2f325cdb94",
+  "pdfSha256": "7143ed7c7a3bf8b828c9694d9d1be2ce4d416fcd6469e1bb873fcc2f325cdb94",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1990-03-26_page-31.txt",
+  "bodyTextSha256": "651b1a79b75011bfc72016ddc4303fce8cbea4c4cf34a11b59c86e9ecd33ce65"
+}

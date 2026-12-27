@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0E6B20887DC0",
+  "title": "Poll- Howard streaks away",
+  "published": "February 14, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-14_page-1.pdf",
+  "captureSha256": "453afa0c66285de32f3e21d9ebe3ce3358adc49272390d12f2627d2092a83ff5",
+  "pdfSha256": "453afa0c66285de32f3e21d9ebe3ce3358adc49272390d12f2627d2092a83ff5",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-14_page-1.txt",
+  "bodyTextSha256": "50e06a5777e58e919e09e989ea873adc25eb14ebe4a84a25390fbd1d962383e7"
+}
