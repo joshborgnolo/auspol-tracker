@@ -50,6 +50,7 @@ newtracker/test-allpolls-und.mjs
 
 [history]  # polls of past terms: Trove, NewsBank, Newspoll and the archives
 test-newspoll-quarterly.mjs
+test-newspoll-quarterly-leadership.mjs
 test-undecided-history.mjs
 test-trove-undecided.mjs
 test-trove-source-ledger.mjs

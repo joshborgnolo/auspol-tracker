@@ -262,7 +262,7 @@ function defaultCtx() {
   };
 }
 
-function pdfToText(buf, slug) {
+export function pdfToText(buf, slug) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "npq-"));
   const f = path.join(tmp, slug + ".pdf");
   try {

@@ -1,0 +1,1930 @@
+{
+  "_about": "Store-only Newspoll (pooled) quarterly leader-satisfaction breakdowns, rebuilt from the cited PDFs/static Infograms by .build/newspoll-quarterly-leadership.mjs. Printed sat/dis/uncommitted shares, never inferred. No gen-data or display consumer. Source drift is a guard, not a rewrite.",
+  "waves": [
+    {
+      "date": "2025-11-20",
+      "dateStart": "2025-09-29",
+      "published": "2025-12-25T19:00",
+      "sample": 3774,
+      "article": "https://www.theaustralian.com.au/nation/politics/key-groups-shift-from-coalition-to-pauline-hanson-newspoll-finds/news-story/8826bb431e5ebcd98764193fa481603c",
+      "leaders": {
+        "albanese": {
+          "name": "Anthony Albanese",
+          "role": "Prime Minister",
+          "question": "Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as Prime Minister?",
+          "basisNote": null,
+          "kind": "pdf",
+          "source": "https://origin.theaustralian.com.au/wp-content/uploads/2025/12/Newspoll.pdf",
+          "total": {
+            "sat": 46,
+            "dis": 49,
+            "unc": 5
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 46,
+                "dis": 49,
+                "unc": 5
+              },
+              "Vic": {
+                "sat": 47,
+                "dis": 47,
+                "unc": 6
+              },
+              "Qld": {
+                "sat": 44,
+                "dis": 53,
+                "unc": 3
+              },
+              "SA": {
+                "sat": 52,
+                "dis": 45,
+                "unc": 3
+              },
+              "WA": {
+                "sat": 45,
+                "dis": 50,
+                "unc": 5
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 47,
+                "dis": 50,
+                "unc": 3
+              },
+              "Women": {
+                "sat": 46,
+                "dis": 48,
+                "unc": 6
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 51,
+                "dis": 42,
+                "unc": 7
+              },
+              "35–49": {
+                "sat": 46,
+                "dis": 49,
+                "unc": 5
+              },
+              "50–64": {
+                "sat": 47,
+                "dis": 48,
+                "unc": 5
+              },
+              "65+": {
+                "sat": 42,
+                "dis": 55,
+                "unc": 3
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 39,
+                "dis": 56,
+                "unc": 5
+              },
+              "TAFE": {
+                "sat": 42,
+                "dis": 53,
+                "unc": 5
+              },
+              "University": {
+                "sat": 54,
+                "dis": 41,
+                "unc": 5
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 43,
+                "dis": 51,
+                "unc": 6
+              },
+              "$50–99k": {
+                "sat": 45,
+                "dis": 50,
+                "unc": 5
+              },
+              "$100–149k": {
+                "sat": 50,
+                "dis": 46,
+                "unc": 4
+              },
+              "$150k+": {
+                "sat": 50,
+                "dis": 46,
+                "unc": 4
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 50,
+                "dis": 46,
+                "unc": 4
+              },
+              "Part time": {
+                "sat": 46,
+                "dis": 47,
+                "unc": 7
+              },
+              "Retired": {
+                "sat": 42,
+                "dis": 54,
+                "unc": 4
+              },
+              "Other": {
+                "sat": 41,
+                "dis": 51,
+                "unc": 8
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 46,
+                "dis": 49,
+                "unc": 5
+              },
+              "Other language": {
+                "sat": 48,
+                "dis": 46,
+                "unc": 6
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 41,
+                "dis": 55,
+                "unc": 4
+              },
+              "No religion": {
+                "sat": 50,
+                "dis": 45,
+                "unc": 5
+              }
+            }
+          }
+        },
+        "ley": {
+          "name": "Sussan Ley",
+          "role": "Leader of the Opposition",
+          "question": "Are you satisfied or dissatisfied with the way Sussan Ley is doing her job as Leader of the Opposition?",
+          "basisNote": null,
+          "kind": "pdf",
+          "source": "https://origin.theaustralian.com.au/wp-content/uploads/2025/12/Newspoll.pdf",
+          "total": {
+            "sat": 27,
+            "dis": 55,
+            "unc": 18
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 25,
+                "dis": 55,
+                "unc": 20
+              },
+              "Vic": {
+                "sat": 27,
+                "dis": 55,
+                "unc": 18
+              },
+              "Qld": {
+                "sat": 27,
+                "dis": 57,
+                "unc": 16
+              },
+              "SA": {
+                "sat": 31,
+                "dis": 49,
+                "unc": 20
+              },
+              "WA": {
+                "sat": 30,
+                "dis": 53,
+                "unc": 17
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 27,
+                "dis": 60,
+                "unc": 13
+              },
+              "Women": {
+                "sat": 28,
+                "dis": 49,
+                "unc": 23
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 31,
+                "dis": 47,
+                "unc": 22
+              },
+              "35–49": {
+                "sat": 25,
+                "dis": 54,
+                "unc": 21
+              },
+              "50–64": {
+                "sat": 25,
+                "dis": 59,
+                "unc": 16
+              },
+              "65+": {
+                "sat": 28,
+                "dis": 60,
+                "unc": 12
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 27,
+                "dis": 54,
+                "unc": 19
+              },
+              "TAFE": {
+                "sat": 24,
+                "dis": 57,
+                "unc": 19
+              },
+              "University": {
+                "sat": 30,
+                "dis": 54,
+                "unc": 16
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 26,
+                "dis": 56,
+                "unc": 18
+              },
+              "$50–99k": {
+                "sat": 30,
+                "dis": 55,
+                "unc": 15
+              },
+              "$100–149k": {
+                "sat": 27,
+                "dis": 56,
+                "unc": 17
+              },
+              "$150k+": {
+                "sat": 29,
+                "dis": 53,
+                "unc": 18
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 28,
+                "dis": 55,
+                "unc": 17
+              },
+              "Part time": {
+                "sat": 27,
+                "dis": 51,
+                "unc": 22
+              },
+              "Retired": {
+                "sat": 26,
+                "dis": 61,
+                "unc": 13
+              },
+              "Other": {
+                "sat": 26,
+                "dis": 49,
+                "unc": 25
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 27,
+                "dis": 56,
+                "unc": 17
+              },
+              "Other language": {
+                "sat": 29,
+                "dis": 49,
+                "unc": 22
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 32,
+                "dis": 52,
+                "unc": 16
+              },
+              "No religion": {
+                "sat": 24,
+                "dis": 57,
+                "unc": 19
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-03-26",
+      "dateStart": "2026-01-12",
+      "published": "2026-04-05T19:00",
+      "sample": 4927,
+      "article": "https://www.theaustralian.com.au/nation/politics/newspoll-one-nation-surges-to-lead-labor-and-coalition-in-queensland/news-story/8e578a11d7ab609c38221490203dfc59",
+      "leaders": {
+        "albanese": {
+          "name": "Anthony Albanese",
+          "role": "Prime Minister",
+          "question": "Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as Prime Minister?",
+          "basisNote": null,
+          "kind": "pdf",
+          "source": "https://origin.theaustralian.com.au/wp-content/uploads/2026/04/newspoll5april2026.pdf",
+          "total": {
+            "sat": 41,
+            "dis": 55,
+            "unc": 4
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 41,
+                "dis": 55,
+                "unc": 4
+              },
+              "Vic": {
+                "sat": 43,
+                "dis": 52,
+                "unc": 5
+              },
+              "Qld": {
+                "sat": 36,
+                "dis": 60,
+                "unc": 4
+              },
+              "SA": {
+                "sat": 43,
+                "dis": 53,
+                "unc": 4
+              },
+              "WA": {
+                "sat": 41,
+                "dis": 55,
+                "unc": 4
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 43,
+                "dis": 54,
+                "unc": 3
+              },
+              "Women": {
+                "sat": 39,
+                "dis": 55,
+                "unc": 6
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 43,
+                "dis": 51,
+                "unc": 6
+              },
+              "35–49": {
+                "sat": 42,
+                "dis": 53,
+                "unc": 5
+              },
+              "50–64": {
+                "sat": 41,
+                "dis": 56,
+                "unc": 3
+              },
+              "65+": {
+                "sat": 37,
+                "dis": 60,
+                "unc": 3
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 35,
+                "dis": 59,
+                "unc": 6
+              },
+              "TAFE": {
+                "sat": 36,
+                "dis": 60,
+                "unc": 4
+              },
+              "University": {
+                "sat": 49,
+                "dis": 48,
+                "unc": 3
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 39,
+                "dis": 55,
+                "unc": 6
+              },
+              "$50–99k": {
+                "sat": 40,
+                "dis": 57,
+                "unc": 3
+              },
+              "$100–149k": {
+                "sat": 39,
+                "dis": 57,
+                "unc": 4
+              },
+              "$150k+": {
+                "sat": 46,
+                "dis": 51,
+                "unc": 3
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 43,
+                "dis": 53,
+                "unc": 4
+              },
+              "Part time": {
+                "sat": 41,
+                "dis": 53,
+                "unc": 6
+              },
+              "Retired": {
+                "sat": 38,
+                "dis": 59,
+                "unc": 3
+              },
+              "Other": {
+                "sat": 37,
+                "dis": 57,
+                "unc": 6
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 41,
+                "dis": 55,
+                "unc": 4
+              },
+              "Other language": {
+                "sat": 44,
+                "dis": 51,
+                "unc": 5
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 36,
+                "dis": 61,
+                "unc": 3
+              },
+              "No religion": {
+                "sat": 45,
+                "dis": 50,
+                "unc": 5
+              }
+            }
+          }
+        },
+        "ley": {
+          "name": "Sussan Ley",
+          "role": "Leader of the Opposition",
+          "question": "Are you satisfied or dissatisfied with the way Sussan Ley is doing her job as Leader of the Opposition?",
+          "basisNote": "Smaller than usual base",
+          "kind": "pdf",
+          "source": "https://origin.theaustralian.com.au/wp-content/uploads/2026/04/newspoll5april2026.pdf",
+          "total": {
+            "sat": 25,
+            "dis": 59,
+            "unc": 16
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 25,
+                "dis": 58,
+                "unc": 17
+              },
+              "Vic": {
+                "sat": 26,
+                "dis": 59,
+                "unc": 15
+              },
+              "Qld": {
+                "sat": 26,
+                "dis": 60,
+                "unc": 14
+              },
+              "SA": {
+                "sat": 26,
+                "dis": 58,
+                "unc": 16
+              },
+              "WA": {
+                "sat": 26,
+                "dis": 57,
+                "unc": 17
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 24,
+                "dis": 64,
+                "unc": 12
+              },
+              "Women": {
+                "sat": 27,
+                "dis": 54,
+                "unc": 19
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 30,
+                "dis": 49,
+                "unc": 21
+              },
+              "35–49": {
+                "sat": 21,
+                "dis": 61,
+                "unc": 18
+              },
+              "50–64": {
+                "sat": 23,
+                "dis": 61,
+                "unc": 16
+              },
+              "65+": {
+                "sat": 27,
+                "dis": 65,
+                "unc": 8
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 26,
+                "dis": 58,
+                "unc": 16
+              },
+              "TAFE": {
+                "sat": 24,
+                "dis": 58,
+                "unc": 18
+              },
+              "University": {
+                "sat": 27,
+                "dis": 60,
+                "unc": 13
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 22,
+                "dis": 64,
+                "unc": 14
+              },
+              "$50–99k": {
+                "sat": 28,
+                "dis": 59,
+                "unc": 13
+              },
+              "$100–149k": {
+                "sat": 27,
+                "dis": 58,
+                "unc": 15
+              },
+              "$150k+": {
+                "sat": 27,
+                "dis": 57,
+                "unc": 16
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 26,
+                "dis": 58,
+                "unc": 16
+              },
+              "Part time": {
+                "sat": 26,
+                "dis": 53,
+                "unc": 21
+              },
+              "Retired": {
+                "sat": 27,
+                "dis": 65,
+                "unc": 8
+              },
+              "Other": {
+                "sat": 18,
+                "dis": 63,
+                "unc": 19
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 26,
+                "dis": 59,
+                "unc": 15
+              },
+              "Other language": {
+                "sat": 22,
+                "dis": 58,
+                "unc": 20
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 30,
+                "dis": 56,
+                "unc": 14
+              },
+              "No religion": {
+                "sat": 22,
+                "dis": 61,
+                "unc": 17
+              }
+            }
+          }
+        },
+        "taylor": {
+          "name": "Angus Taylor",
+          "role": "Leader of the Opposition",
+          "question": "Are you satisfied or dissatisfied with the way Angus Taylor is doing his job as Leader of the Opposition?",
+          "basisNote": "Smaller than usual base",
+          "kind": "pdf",
+          "source": "https://origin.theaustralian.com.au/wp-content/uploads/2026/04/newspoll5april2026.pdf",
+          "total": {
+            "sat": 35,
+            "dis": 40,
+            "unc": 25
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 37,
+                "dis": 38,
+                "unc": 25
+              },
+              "Vic": {
+                "sat": 32,
+                "dis": 45,
+                "unc": 23
+              },
+              "Qld": {
+                "sat": 37,
+                "dis": 39,
+                "unc": 24
+              },
+              "SA": {
+                "sat": 28,
+                "dis": 41,
+                "unc": 31
+              },
+              "WA": {
+                "sat": 40,
+                "dis": 34,
+                "unc": 26
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 36,
+                "dis": 44,
+                "unc": 20
+              },
+              "Women": {
+                "sat": 34,
+                "dis": 36,
+                "unc": 30
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 27,
+                "dis": 47,
+                "unc": 26
+              },
+              "35–49": {
+                "sat": 31,
+                "dis": 41,
+                "unc": 28
+              },
+              "50–64": {
+                "sat": 38,
+                "dis": 40,
+                "unc": 22
+              },
+              "65+": {
+                "sat": 45,
+                "dis": 32,
+                "unc": 23
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 30,
+                "dis": 39,
+                "unc": 31
+              },
+              "TAFE": {
+                "sat": 35,
+                "dis": 39,
+                "unc": 26
+              },
+              "University": {
+                "sat": 38,
+                "dis": 41,
+                "unc": 21
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 28,
+                "dis": 41,
+                "unc": 31
+              },
+              "$50–99k": {
+                "sat": 40,
+                "dis": 40,
+                "unc": 20
+              },
+              "$100–149k": {
+                "sat": 35,
+                "dis": 42,
+                "unc": 23
+              },
+              "$150k+": {
+                "sat": 36,
+                "dis": 43,
+                "unc": 21
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 35,
+                "dis": 43,
+                "unc": 22
+              },
+              "Part time": {
+                "sat": 31,
+                "dis": 41,
+                "unc": 28
+              },
+              "Retired": {
+                "sat": 44,
+                "dis": 33,
+                "unc": 23
+              },
+              "Other": {
+                "sat": 24,
+                "dis": 41,
+                "unc": 35
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 36,
+                "dis": 39,
+                "unc": 25
+              },
+              "Other language": {
+                "sat": 29,
+                "dis": 44,
+                "unc": 27
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 43,
+                "dis": 34,
+                "unc": 23
+              },
+              "No religion": {
+                "sat": 29,
+                "dis": 44,
+                "unc": 27
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "dateStart": "2026-04-12",
+      "published": "2026-07-03T19:00",
+      "sample": 4962,
+      "article": "https://www.theaustralian.com.au/nation/politics/labor-and-anthony-albanese-on-the-slide-in-three-states-newspoll-finds/news-story/04a868def1628a7d516955cdd4bb5222",
+      "leaders": {
+        "albanese": {
+          "name": "Anthony Albanese",
+          "role": "Prime Minister",
+          "question": "Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as Prime Minister?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/_/FfjQirWWdSiox3f3OJFg?src=embed",
+          "total": {
+            "sat": 39,
+            "dis": 58,
+            "unc": 3
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 40,
+                "dis": 56,
+                "unc": 4
+              },
+              "Vic": {
+                "sat": 42,
+                "dis": 56,
+                "unc": 2
+              },
+              "Qld": {
+                "sat": 34,
+                "dis": 64,
+                "unc": 2
+              },
+              "SA": {
+                "sat": 37,
+                "dis": 59,
+                "unc": 4
+              },
+              "WA": {
+                "sat": 39,
+                "dis": 57,
+                "unc": 4
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 41,
+                "dis": 57,
+                "unc": 2
+              },
+              "Women": {
+                "sat": 38,
+                "dis": 58,
+                "unc": 4
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 42,
+                "dis": 53,
+                "unc": 5
+              },
+              "35–49": {
+                "sat": 39,
+                "dis": 57,
+                "unc": 4
+              },
+              "50–64": {
+                "sat": 37,
+                "dis": 60,
+                "unc": 3
+              },
+              "65+": {
+                "sat": 38,
+                "dis": 61,
+                "unc": 1
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 32,
+                "dis": 64,
+                "unc": 4
+              },
+              "TAFE": {
+                "sat": 35,
+                "dis": 62,
+                "unc": 3
+              },
+              "University": {
+                "sat": 48,
+                "dis": 49,
+                "unc": 3
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 43,
+                "dis": 53,
+                "unc": 4
+              },
+              "$50–99k": {
+                "sat": 37,
+                "dis": 61,
+                "unc": 2
+              },
+              "$100–149k": {
+                "sat": 37,
+                "dis": 60,
+                "unc": 3
+              },
+              "$150k+": {
+                "sat": 43,
+                "dis": 54,
+                "unc": 3
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 40,
+                "dis": 57,
+                "unc": 3
+              },
+              "Part time": {
+                "sat": 39,
+                "dis": 57,
+                "unc": 4
+              },
+              "Retired": {
+                "sat": 39,
+                "dis": 60,
+                "unc": 1
+              },
+              "Other": {
+                "sat": 37,
+                "dis": 58,
+                "unc": 5
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 39,
+                "dis": 58,
+                "unc": 3
+              },
+              "Other language": {
+                "sat": 41,
+                "dis": 55,
+                "unc": 4
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 33,
+                "dis": 64,
+                "unc": 3
+              },
+              "No religion": {
+                "sat": 44,
+                "dis": 53,
+                "unc": 3
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 37,
+                "dis": 61,
+                "unc": 2
+              },
+              "Mortgage": {
+                "sat": 39,
+                "dis": 57,
+                "unc": 4
+              },
+              "Renting": {
+                "sat": 42,
+                "dis": 54,
+                "unc": 4
+              }
+            }
+          }
+        },
+        "taylor": {
+          "name": "Angus Taylor",
+          "role": "Leader of the Opposition",
+          "question": "Are you satisfied or dissatisfied with the way Angus Taylor is doing his job as Leader of the Opposition?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/_/BEiaxKvaiuPcvaBqPzrL?src=embed",
+          "total": {
+            "sat": 34,
+            "dis": 48,
+            "unc": 18
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 32,
+                "dis": 49,
+                "unc": 19
+              },
+              "Vic": {
+                "sat": 32,
+                "dis": 48,
+                "unc": 20
+              },
+              "Qld": {
+                "sat": 37,
+                "dis": 47,
+                "unc": 16
+              },
+              "SA": {
+                "sat": 31,
+                "dis": 46,
+                "unc": 23
+              },
+              "WA": {
+                "sat": 39,
+                "dis": 43,
+                "unc": 18
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 36,
+                "dis": 51,
+                "unc": 13
+              },
+              "Women": {
+                "sat": 32,
+                "dis": 45,
+                "unc": 23
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 27,
+                "dis": 49,
+                "unc": 24
+              },
+              "35–49": {
+                "sat": 31,
+                "dis": 50,
+                "unc": 19
+              },
+              "50–64": {
+                "sat": 35,
+                "dis": 48,
+                "unc": 17
+              },
+              "65+": {
+                "sat": 44,
+                "dis": 43,
+                "unc": 13
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 35,
+                "dis": 43,
+                "unc": 22
+              },
+              "TAFE": {
+                "sat": 33,
+                "dis": 48,
+                "unc": 19
+              },
+              "University": {
+                "sat": 34,
+                "dis": 51,
+                "unc": 15
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 31,
+                "dis": 49,
+                "unc": 20
+              },
+              "$50–99k": {
+                "sat": 37,
+                "dis": 50,
+                "unc": 13
+              },
+              "$100–149k": {
+                "sat": 32,
+                "dis": 50,
+                "unc": 18
+              },
+              "$150k+": {
+                "sat": 36,
+                "dis": 48,
+                "unc": 16
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 33,
+                "dis": 49,
+                "unc": 18
+              },
+              "Part time": {
+                "sat": 33,
+                "dis": 47,
+                "unc": 20
+              },
+              "Retired": {
+                "sat": 42,
+                "dis": 45,
+                "unc": 13
+              },
+              "Other": {
+                "sat": 23,
+                "dis": 47,
+                "unc": 30
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 35,
+                "dis": 47,
+                "unc": 18
+              },
+              "Other language": {
+                "sat": 28,
+                "dis": 52,
+                "unc": 20
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 43,
+                "dis": 42,
+                "unc": 15
+              },
+              "No religion": {
+                "sat": 27,
+                "dis": 52,
+                "unc": 21
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 43,
+                "dis": 43,
+                "unc": 14
+              },
+              "Mortgage": {
+                "sat": 32,
+                "dis": 49,
+                "unc": 19
+              },
+              "Renting": {
+                "sat": 26,
+                "dis": 52,
+                "unc": 22
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "dateStart": "2026-07-13",
+      "published": "2026-09-27T20:00",
+      "sample": 4967,
+      "article": "https://www.theaustralian.com.au/nation/politics/one-nation-supports-rockets-in-queensland-nsw-and-wa-with-hanson-top-pm-choice-up-north/news-story/076a02f293b8834f3dc00dfa73b637b6",
+      "leaders": {
+        "albanese": {
+          "name": "Anthony Albanese",
+          "role": "Prime Minister",
+          "question": "Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as Prime Minister?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/_/KB7xrDkH0J4UIsKIZGAS?src=embed",
+          "total": {
+            "sat": 37,
+            "dis": 59,
+            "unc": 4
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 38,
+                "dis": 58,
+                "unc": 4
+              },
+              "Vic": {
+                "sat": 40,
+                "dis": 56,
+                "unc": 4
+              },
+              "Qld": {
+                "sat": 29,
+                "dis": 67,
+                "unc": 4
+              },
+              "SA": {
+                "sat": 38,
+                "dis": 59,
+                "unc": 3
+              },
+              "WA": {
+                "sat": 40,
+                "dis": 57,
+                "unc": 3
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 39,
+                "dis": 58,
+                "unc": 3
+              },
+              "Women": {
+                "sat": 36,
+                "dis": 60,
+                "unc": 4
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 44,
+                "dis": 50,
+                "unc": 6
+              },
+              "35–49": {
+                "sat": 36,
+                "dis": 61,
+                "unc": 3
+              },
+              "50–64": {
+                "sat": 35,
+                "dis": 62,
+                "unc": 3
+              },
+              "65+": {
+                "sat": 33,
+                "dis": 65,
+                "unc": 2
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 32,
+                "dis": 64,
+                "unc": 4
+              },
+              "TAFE": {
+                "sat": 31,
+                "dis": 66,
+                "unc": 3
+              },
+              "University": {
+                "sat": 50,
+                "dis": 47,
+                "unc": 3
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 33,
+                "dis": 63,
+                "unc": 4
+              },
+              "$50–99k": {
+                "sat": 38,
+                "dis": 59,
+                "unc": 3
+              },
+              "$100–149k": {
+                "sat": 35,
+                "dis": 62,
+                "unc": 3
+              },
+              "$150k+": {
+                "sat": 43,
+                "dis": 54,
+                "unc": 3
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 39,
+                "dis": 58,
+                "unc": 3
+              },
+              "Part time": {
+                "sat": 40,
+                "dis": 56,
+                "unc": 4
+              },
+              "Retired": {
+                "sat": 35,
+                "dis": 63,
+                "unc": 2
+              },
+              "Other": {
+                "sat": 29,
+                "dis": 63,
+                "unc": 8
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 36,
+                "dis": 60,
+                "unc": 4
+              },
+              "Other language": {
+                "sat": 42,
+                "dis": 55,
+                "unc": 3
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 32,
+                "dis": 66,
+                "unc": 2
+              },
+              "No religion": {
+                "sat": 42,
+                "dis": 53,
+                "unc": 5
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 36,
+                "dis": 62,
+                "unc": 2
+              },
+              "Mortgage": {
+                "sat": 38,
+                "dis": 58,
+                "unc": 4
+              },
+              "Renting": {
+                "sat": 37,
+                "dis": 58,
+                "unc": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "dateStart": "2026-10-05",
+      "published": "2026-12-27T20:00",
+      "sample": 4902,
+      "article": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
+      "leaders": {
+        "albanese": {
+          "name": "Anthony Albanese",
+          "role": "Prime Minister",
+          "question": "Are you satisfied or dissatisfied with the way Anthony Albanese is doing his job as Prime Minister?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/d7ae9b26-1527-49c4-b1c7-0a090b1652d3?src=embed",
+          "total": {
+            "sat": 35,
+            "dis": 61,
+            "unc": 4
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 37,
+                "dis": 59,
+                "unc": 4
+              },
+              "Vic": {
+                "sat": 33,
+                "dis": 63,
+                "unc": 4
+              },
+              "Qld": {
+                "sat": 30,
+                "dis": 66,
+                "unc": 4
+              },
+              "SA": {
+                "sat": 35,
+                "dis": 63,
+                "unc": 2
+              },
+              "WA": {
+                "sat": 35,
+                "dis": 60,
+                "unc": 5
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 36,
+                "dis": 61,
+                "unc": 3
+              },
+              "Women": {
+                "sat": 33,
+                "dis": 62,
+                "unc": 5
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 42,
+                "dis": 52,
+                "unc": 6
+              },
+              "35–49": {
+                "sat": 33,
+                "dis": 63,
+                "unc": 4
+              },
+              "50–64": {
+                "sat": 30,
+                "dis": 66,
+                "unc": 4
+              },
+              "65+": {
+                "sat": 32,
+                "dis": 66,
+                "unc": 2
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 30,
+                "dis": 66,
+                "unc": 4
+              },
+              "TAFE": {
+                "sat": 28,
+                "dis": 68,
+                "unc": 4
+              },
+              "University": {
+                "sat": 45,
+                "dis": 52,
+                "unc": 3
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 36,
+                "dis": 58,
+                "unc": 6
+              },
+              "$50–99k": {
+                "sat": 34,
+                "dis": 63,
+                "unc": 3
+              },
+              "$100–149k": {
+                "sat": 33,
+                "dis": 65,
+                "unc": 2
+              },
+              "$150k+": {
+                "sat": 40,
+                "dis": 56,
+                "unc": 4
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 36,
+                "dis": 60,
+                "unc": 4
+              },
+              "Part time": {
+                "sat": 34,
+                "dis": 62,
+                "unc": 4
+              },
+              "Retired": {
+                "sat": 33,
+                "dis": 65,
+                "unc": 2
+              },
+              "Other": {
+                "sat": 36,
+                "dis": 57,
+                "unc": 7
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 34,
+                "dis": 62,
+                "unc": 4
+              },
+              "Other language": {
+                "sat": 41,
+                "dis": 56,
+                "unc": 3
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 31,
+                "dis": 67,
+                "unc": 2
+              },
+              "No religion": {
+                "sat": 38,
+                "dis": 57,
+                "unc": 5
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 35,
+                "dis": 63,
+                "unc": 2
+              },
+              "Mortgage": {
+                "sat": 35,
+                "dis": 62,
+                "unc": 3
+              },
+              "Renting": {
+                "sat": 35,
+                "dis": 59,
+                "unc": 6
+              }
+            }
+          }
+        },
+        "taylor": {
+          "name": "Angus Taylor",
+          "role": "Leader of the Opposition",
+          "question": "Are you satisfied or dissatisfied with the way Angus Taylor is doing his job as Leader of the Opposition?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/c0195f36-7a91-4b13-9c77-42fce613247e?src=embed",
+          "total": {
+            "sat": 37,
+            "dis": 46,
+            "unc": 17
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 37,
+                "dis": 45,
+                "unc": 18
+              },
+              "Vic": {
+                "sat": 36,
+                "dis": 48,
+                "unc": 16
+              },
+              "Qld": {
+                "sat": 39,
+                "dis": 45,
+                "unc": 16
+              },
+              "SA": {
+                "sat": 38,
+                "dis": 43,
+                "unc": 19
+              },
+              "WA": {
+                "sat": 37,
+                "dis": 46,
+                "unc": 17
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 40,
+                "dis": 50,
+                "unc": 10
+              },
+              "Women": {
+                "sat": 34,
+                "dis": 42,
+                "unc": 24
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 33,
+                "dis": 45,
+                "unc": 22
+              },
+              "35–49": {
+                "sat": 35,
+                "dis": 47,
+                "unc": 18
+              },
+              "50–64": {
+                "sat": 37,
+                "dis": 46,
+                "unc": 17
+              },
+              "65+": {
+                "sat": 45,
+                "dis": 44,
+                "unc": 11
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 39,
+                "dis": 39,
+                "unc": 22
+              },
+              "TAFE": {
+                "sat": 35,
+                "dis": 48,
+                "unc": 17
+              },
+              "University": {
+                "sat": 37,
+                "dis": 50,
+                "unc": 13
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 35,
+                "dis": 45,
+                "unc": 20
+              },
+              "$50–99k": {
+                "sat": 38,
+                "dis": 48,
+                "unc": 14
+              },
+              "$100–149k": {
+                "sat": 39,
+                "dis": 46,
+                "unc": 15
+              },
+              "$150k+": {
+                "sat": 40,
+                "dis": 45,
+                "unc": 15
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 38,
+                "dis": 47,
+                "unc": 15
+              },
+              "Part time": {
+                "sat": 34,
+                "dis": 45,
+                "unc": 21
+              },
+              "Retired": {
+                "sat": 43,
+                "dis": 45,
+                "unc": 12
+              },
+              "Other": {
+                "sat": 26,
+                "dis": 45,
+                "unc": 29
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 37,
+                "dis": 46,
+                "unc": 17
+              },
+              "Other language": {
+                "sat": 34,
+                "dis": 46,
+                "unc": 20
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 45,
+                "dis": 41,
+                "unc": 14
+              },
+              "No religion": {
+                "sat": 30,
+                "dis": 50,
+                "unc": 20
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 47,
+                "dis": 43,
+                "unc": 10
+              },
+              "Mortgage": {
+                "sat": 37,
+                "dis": 45,
+                "unc": 18
+              },
+              "Renting": {
+                "sat": 27,
+                "dis": 50,
+                "unc": 23
+              }
+            }
+          }
+        },
+        "hanson": {
+          "name": "Pauline Hanson",
+          "role": "Leader of One Nation",
+          "question": "Are you satisfied or dissatisfied with the way Pauline Hanson is doing her job as Leader of One Nation?",
+          "basisNote": null,
+          "kind": "infogram",
+          "source": "https://e.infogram.com/38422563-33ee-465f-b08a-7b60d042c860?src=embed",
+          "total": {
+            "sat": 46,
+            "dis": 49,
+            "unc": 5
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "sat": 46,
+                "dis": 49,
+                "unc": 5
+              },
+              "Vic": {
+                "sat": 43,
+                "dis": 52,
+                "unc": 5
+              },
+              "Qld": {
+                "sat": 51,
+                "dis": 45,
+                "unc": 4
+              },
+              "SA": {
+                "sat": 45,
+                "dis": 49,
+                "unc": 6
+              },
+              "WA": {
+                "sat": 47,
+                "dis": 47,
+                "unc": 6
+              }
+            },
+            "gender": {
+              "Men": {
+                "sat": 49,
+                "dis": 47,
+                "unc": 4
+              },
+              "Women": {
+                "sat": 43,
+                "dis": 51,
+                "unc": 6
+              }
+            },
+            "age": {
+              "18–34": {
+                "sat": 36,
+                "dis": 58,
+                "unc": 6
+              },
+              "35–49": {
+                "sat": 49,
+                "dis": 46,
+                "unc": 5
+              },
+              "50–64": {
+                "sat": 50,
+                "dis": 45,
+                "unc": 5
+              },
+              "65+": {
+                "sat": 49,
+                "dis": 47,
+                "unc": 4
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "sat": 50,
+                "dis": 44,
+                "unc": 6
+              },
+              "TAFE": {
+                "sat": 50,
+                "dis": 45,
+                "unc": 5
+              },
+              "University": {
+                "sat": 38,
+                "dis": 58,
+                "unc": 4
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "sat": 43,
+                "dis": 51,
+                "unc": 6
+              },
+              "$50–99k": {
+                "sat": 50,
+                "dis": 46,
+                "unc": 4
+              },
+              "$100–149k": {
+                "sat": 47,
+                "dis": 49,
+                "unc": 4
+              },
+              "$150k+": {
+                "sat": 44,
+                "dis": 53,
+                "unc": 3
+              }
+            },
+            "working": {
+              "Full time": {
+                "sat": 48,
+                "dis": 47,
+                "unc": 5
+              },
+              "Part time": {
+                "sat": 42,
+                "dis": 52,
+                "unc": 6
+              },
+              "Retired": {
+                "sat": 48,
+                "dis": 48,
+                "unc": 4
+              },
+              "Other": {
+                "sat": 38,
+                "dis": 56,
+                "unc": 6
+              }
+            },
+            "language": {
+              "English only": {
+                "sat": 47,
+                "dis": 48,
+                "unc": 5
+              },
+              "Other language": {
+                "sat": 37,
+                "dis": 58,
+                "unc": 5
+              }
+            },
+            "religion": {
+              "Christian": {
+                "sat": 57,
+                "dis": 39,
+                "unc": 4
+              },
+              "No religion": {
+                "sat": 36,
+                "dis": 58,
+                "unc": 6
+              }
+            },
+            "housing": {
+              "Own outright": {
+                "sat": 50,
+                "dis": 46,
+                "unc": 4
+              },
+              "Mortgage": {
+                "sat": 47,
+                "dis": 49,
+                "unc": 4
+              },
+              "Renting": {
+                "sat": 41,
+                "dis": 53,
+                "unc": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "date": "2025-09-11",
+      "article": "https://www.theaustralian.com.au/nation/politics/newspoll-men-young-voters-desert-coalition/news-story/a4900d97e061d1e17f19af7cde5db432",
+      "reason": "No immutable per-group satisfaction table located; the article's surviving projects are rolling charts that now show later quarters. No figures filed."
+    }
+  ]
+}
