@@ -470,31 +470,31 @@ try {
   const allHouses = await page.$$eval("#house option", (os) => Object.fromEntries(os.map((o) => [o.value, o.textContent])));
   for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
-  assert.match(allHouses["Nielsen"], /^Nielsen \(1975, 1987–2014; McNair Anderson to July 1987, AGB McNair to May 1997, owned by Nielsen from 1994, ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
+  assert.match(allHouses["Nielsen"], /^Nielsen \(1996–2014; ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–; published as Morgan Gallup to April 1992)", "a currently releasing house has no end year, and Roy Morgan's names its poll's earlier title");
   assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
-  assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
-  assert(!("AGB McNair" in allHouses), "McNair Anderson and AGB McNair sit in the Nielsen entry, as Galaxy does in YouGov Galaxy");
+  assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then by McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
+  assert.match(allHouses["AGB McNair"], /^AGB McNair \(.*; McNair Anderson to July 1987\)$/);
   assert.match(allHouses["YouGov Galaxy"], /^YouGov Galaxy \(2004–19; Galaxy to December 2017, then owned by YouGov\)$/, "Galaxy's own polls name the firm's later owner");
   assert.match(allHouses["RedBridge/Accent"], /; RedBridge Group to February–March 2025\)$/, "a former name says when it was last used");
   assert.match(allHouses["YouGov"], /^YouGov \(2017, 2023–\d*\)$/, "YouGov's All-elections entry keeps only its active years");
   assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; run by Newspoll Market Research to June 2015, Galaxy and YouGov to July 2023, then Pyxis\)$/, "the Newspoll entry names the firms that ran it without implying a rename");
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
-  for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1975, 1987–2014\)$/]]) {
+  for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1996–2014\)$/]]) {
     await page.select("#house", house);
     assert.match(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), closed, `${house}'s closed filter keeps the years but not the firm description`);
     await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());
     assert.equal(await page.$eval(`#house-pop [data-value="${house}"]`, (o) => o.textContent.trim()), allHouses[house], `${house}'s menu entry keeps its firm description`);
     await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());
   }
-  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["ACNielsen", "AGB McNair", "McNair Anderson", "Nielsen"], "the Nielsen entry takes in the whole line, each row under the name of its day");
+  assert.deepEqual(await page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort()), ["ACNielsen", "Nielsen"], "the Nielsen entry takes in both names, each row under the name of its day");
   await page.select("#house", "");
   await page.$eval("#q", (el) => { el.value = "ACNielsen"; el.dispatchEvent(new Event("input", { bubbles: true })); });
   /* the table redraws a moment after typing: wait for the names a search should leave, and say what was there if they never come */
   const names = () => page.$$eval("tr.poll .expand", (els) => [...new Set(els.map((e) => e.textContent))].sort());
   const settles = async (want, why) => { await page.waitForFunction((w) => JSON.stringify([...new Set([...document.querySelectorAll("tr.poll .expand")].map((e) => e.textContent))].sort()) === w, { timeout: 5000 }, JSON.stringify(want)).catch(() => {}); assert.deepEqual(await names(), want, why); };
-  await settles(["ACNielsen", "AGB McNair", "McNair Anderson", "Nielsen"], "searching a former name finds the whole line, and only it");
+  await settles(["ACNielsen", "Nielsen"], "searching the former name finds the series, and only it");
   /* Gallup (owner's call, 20 Dec 2026): never named without the firm that ran it, and Roy Morgan's rival poll is Roy Morgan's */
   const search = (q) => page.$eval("#q", (el, value) => { el.value = value; el.dispatchEvent(new Event("input", { bubbles: true })); }, q);
   await search("");
@@ -512,7 +512,7 @@ try {
   await settles(["Gallup (McNair Anderson)", "Gallup (Roy Morgan)", "Roy Morgan"], "searching Gallup also finds the Morgan Gallup Poll");
   assert(await page.$$eval("tr.poll", (rows) => rows.filter((r) => r.querySelector(".expand").textContent === "Roy Morgan").length < 500), "but not Roy Morgan's later polls");
   await search("mcnair anderson");
-  await settles(["ACNielsen", "AGB McNair", "Gallup (McNair Anderson)", "McNair Anderson", "Nielsen"], "searching McNair Anderson finds its Gallup polls, its own, and the line it became");
+  await settles(["AGB McNair", "Gallup (McNair Anderson)", "McNair Anderson"], "searching McNair Anderson finds its Gallup polls, its own, and the firm it became");
   await search("");
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
   await page.setViewport({ width: 390, height: 850 });
@@ -524,7 +524,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 3000);
   await page.$eval("#q", (el) => { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.setViewport({ width: 390, height: 850 });
-  await page.select("#house", "Nielsen");
+  await page.select("#house", "AGB McNair");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "a long series label does not overflow at 390px");
   assert(await page.$eval("#house", (s) => { const t = s.closest(".pick").querySelector(".fd-trigger"), r = t.getBoundingClientRect(); return r.right <= window.innerWidth && t.scrollWidth <= t.clientWidth + 1; }), "the pollster trigger fits at 390px");
   await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());

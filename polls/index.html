@@ -1660,9 +1660,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
      YouGov's own online polls (Fifty Acres 2017, self-published from 2023) are another method: their own entry.
    - ACNielsen and Nielsen are one company: ACNielsen to its August 2007 poll, Nielsen from its next, in September
      (Sydney Morning Herald, 13 August and 10 September 2007, p. 1).
-   - McNair Anderson, AGB McNair and Nielsen are one line, so one entry, as YouGov Galaxy takes in Galaxy (owner's
-     call, 27 Dec 2026). AGB took 60% of McNair Anderson in 1980, and Nielsen bought AGB McNair in 1994 (AFR, 2 May
-     1994). The papers printed AGB McNair to May 1997, the polls filed as ACNielsen from May 1996 among them.
+   - AGB took 60% of McNair Anderson in 1980; the polls not called Gallup carry McNair Anderson to 1987 and AGB
+     McNair from 1990.
    - RedBridge's own polls and its polls with Accent Research are one house (the current term already merges
      them). POLIS@ANU is the ANU's own poll.
    - uComms is not ReachTEL renamed: a separate company that used ReachTEL's technology. Both stay their own.
@@ -1676,8 +1675,8 @@ const SERIES=[
   {name:'YouGov (MRP)',of:['YouGov MRP','YouGov (MRP)']},
   {name:'YouGov Galaxy exit poll',of:['YouGov Galaxy Exit']},
   {name:'Dynata exit poll',of:['Dynata Exit']},
-  {name:'Nielsen',of:['McNair Anderson','AGB McNair','ACNielsen','Nielsen'],
-    was:[['McNair Anderson','July 1987'],['AGB McNair','May 1997, owned by Nielsen from 1994'],['ACNielsen','August 2007']]},
+  {name:'Nielsen',of:['ACNielsen','Nielsen'],was:['ACNielsen','August 2007']},
+  {name:'AGB McNair',of:['McNair Anderson','AGB McNair'],was:['McNair Anderson','July 1987']},
   {name:'RedBridge/Accent',of:['RedBridge Group','RedBridge','Redbridge','RedBridge/Accent'],was:['RedBridge Group','February–March 2025']},
   {name:'Resolve',of:['Resolve Strategic','Resolve']},
   {name:'Freshwater',of:['Freshwater Strategy','Freshwater']},
@@ -1690,8 +1689,7 @@ const SERIES_BY=new Map();SERIES.forEach(s=>s.of.forEach(h=>(SERIES_BY.get(h)||S
 const GALLUP={name:'Gallup',of:[],brand:true},GALLUP_BOTH='Gallup (Roy Morgan, then McNair Anderson)';
 /* the series a row belongs to: its own name where no series takes it in */
 function seriesOf(p){
-  const shown=houseName(p.h,p.d);
-  if(shown.startsWith('Gallup ('))return GALLUP;
+  if(houseName(p.h,p.d).startsWith('Gallup ('))return GALLUP;
   const day=String(p.d||'').slice(0,10),hit=(SERIES_BY.get(p.h)||[]).find(s=>(!s.from||day>=s.from)&&(!s.to||day<=s.to));
   return hit||{name:p.h,of:[p.h]};
 }
@@ -1731,7 +1729,7 @@ function houses(rows){
   return [...c.values()].sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name)).map(e=>{
     /* Gallup is never named without its firm: both of them where the list holds both */
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
-    const was=both?'run by Roy Morgan to June 1973, then McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):(Array.isArray(e.s.was?.[0])?e.s.was:e.s.was?[e.s.was]:[]).filter(([w])=>e.shown.has(w)).map(([w,to])=>w+' to '+to).join(', ');
+    const was=both?'run by Roy Morgan to June 1973, then by McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):e.s.was&&e.shown.has(e.s.was[0])?e.s.was[0]+' to '+e.s.was[1]:'';
     const note=[CYCLE==='all'?(e.s.name==='AES'?'1987–':yearSpans(e.years,e.latest)):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
     const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
