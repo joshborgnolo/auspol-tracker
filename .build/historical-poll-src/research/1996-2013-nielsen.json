@@ -2127,6 +2127,23 @@
     },
     {
       "cycle": "2010",
+      "date": "2010-02-06",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/12DBCC0331E08630",
+        "title": "Rudd support hit by rise of Abbott and climate standoff",
+        "publisher": "Australian, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Australian_2010-02-08_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Australian_2010-02-08_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DBCC0331E08630",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DBCC0331E08630",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
       "date": "2010-03-06",
       "firm": "ACNielsen",
       "source": {

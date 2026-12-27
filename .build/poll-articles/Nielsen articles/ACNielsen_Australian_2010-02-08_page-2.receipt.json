@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12DBCC0331E08630",
+  "title": "Rudd support hit by rise of Abbott and climate standoff",
+  "published": "February 8, 2010",
+  "source": "Australian, The (Australia)",
+  "page": "002",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DBCC0331E08630",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Australian_2010-02-08_page-2.pdf",
+  "captureSha256": "45eabcd1e9b9e577804f92ac92f90f1a52f68fe12e8c8c27d39051e38d1dc81a",
+  "pdfSha256": "45eabcd1e9b9e577804f92ac92f90f1a52f68fe12e8c8c27d39051e38d1dc81a",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Australian_2010-02-08_page-2.txt",
+  "bodyTextSha256": "110130ce574ac6558d07da5bf2231ed7f88664ae06831ffb346bdb70fcfbcdb6"
+}

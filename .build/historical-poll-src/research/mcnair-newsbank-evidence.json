@@ -137,6 +137,16 @@
       }
     },
     {
+      "end": "1994-10-05",
+      "firm": "AGB McNair",
+      "docref": "news/18BD4C55AE666B00",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-10-10_page-5.receipt.json",
+      "quoted": {
+        "lnp": "The latest AGB McNair poll, to be published in this week's The Bulletin magazine, shows Labor with a hefty lead over the Coalition of 47 per cent to 39 per cent.",
+        "alp": "The latest AGB McNair poll, to be published in this week's The Bulletin magazine, shows Labor with a hefty lead over the Coalition of 47 per cent to 39 per cent."
+      }
+    },
+    {
       "end": "1994-10-15",
       "firm": "AGB McNair",
       "docref": "news/11C728034A9AE3B8",

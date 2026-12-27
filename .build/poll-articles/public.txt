@@ -299,3 +299,5 @@ ACNielsen_SMH_2004-05-25_page-1.pdf  # a Nielsen or McNair poll's report, publis
 ACNielsen_SMH_2005-02-15_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 ACNielsen_AAP_2007-03-11_page-none.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 AGB-McNair_AFR_1994-12-05_page-3.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Australian_2010-02-08_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+AGB-McNair_AFR_1994-10-10_page-5.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026

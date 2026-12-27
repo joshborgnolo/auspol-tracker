@@ -857,6 +857,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-11-30_page-1.receipt.json"
     },
     {
+      "end": "2010-02-06",
+      "firm": "ACNielsen",
+      "docref": "news/12DBCC0331E08630",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Australian_2010-02-08_page-2.receipt.json",
+      "quoted": {
+        "lnp": "The poll has Labor on 42 per cent to the Coalition's 41 per cent, while Labor's two-party-preferred lead has been cut from 12 points to eight.",
+        "alp": "The poll has Labor on 42 per cent to the Coalition's 41 per cent, while Labor's two-party-preferred lead has been cut from 12 points to eight."
+      }
+    },
+    {
       "end": "2010-03-06",
       "firm": "ACNielsen",
       "docref": "news/12E4F897D9C14300",

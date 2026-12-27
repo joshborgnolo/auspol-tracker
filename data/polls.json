@@ -28680,7 +28680,21 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C55AE666B00",
+            "publisher": "Australian Financial Review, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_AFR_1994-10-10_page-5.pdf",
+            "publisher": "Australian Financial Review, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C55AE666B00",
+        "sourceNote": "POLL LEAD NO LURE FOR EARLY ELECTION, Australian Financial Review, The (Australia), 1994-10-10; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1994-10-08",
@@ -46294,8 +46308,22 @@
         "tpp_lnp_flow": 47,
         "tpp_alp_flow": 53,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-02-04–2010-02-06 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 3; literal sub-threshold cells stay labelled, not guessed to a numeric share. Direct components make OTH=9 (ALP 42 + Coalition 41 + Greens 10 = 93), distinguishing this from the previous history value 10; do not force the table's printed total to 100.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-02-04–2010-02-06 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 3; literal sub-threshold cells stay labelled, not guessed to a numeric share. Direct components make OTH=9 (ALP 42 + Coalition 41 + Greens 10 = 93), distinguishing this from the previous history value 10; do not force the table's printed total to 100. Rudd support hit by rise of Abbott and climate standoff, Australian, The (Australia), 2010-02-08; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf",
+        "published": "2010-02-08",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DBCC0331E08630",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Australian_2010-02-08_page-2.pdf",
+            "publisher": "Australian, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12DBCC0331E08630",
+            "publisher": "Australian, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2010-02-07",

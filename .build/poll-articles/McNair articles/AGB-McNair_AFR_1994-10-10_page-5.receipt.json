@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD4C55AE666B00",
+  "title": "POLL LEAD NO LURE FOR EARLY ELECTION",
+  "published": "October 10, 1994",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C55AE666B00",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-10-10_page-5.pdf",
+  "captureSha256": "2a89c04126da82c1f3fbb817039b149a36701b14cd3943fd1a9afd867037a5d3",
+  "pdfSha256": "2a89c04126da82c1f3fbb817039b149a36701b14cd3943fd1a9afd867037a5d3",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-10-10_page-5.txt",
+  "bodyTextSha256": "9977c20843d2b5ff3951578787463c85fa9a682565c171dfeb51ce33c784e012"
+}
