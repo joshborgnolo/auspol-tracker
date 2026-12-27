@@ -237,7 +237,7 @@ for (const record of [...actual.tables, ...actual.leaderTables, ...actual.switch
   assert.equal(record.url, `https://trove.nla.gov.au/newspaper/article/${record.troveId}`, `${record.id}: original Trove source-host URL is stored`);
 }
 assert.deepEqual(actual, expectedStore(), "generated records reproduce the store exactly and idempotently");
-const head = JSON.parse(execFileSync("git", ["show", "HEAD:data/newspapers-group-tables.json"], { cwd: ROOT, encoding: "utf8" }));
+const head = JSON.parse(execFileSync("git", ["show", "HEAD:data/newspapers-group-tables.json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
 assert.deepEqual(actual.tables.filter((record) => !record.troveId && !record.newsBankDocRef), head.tables.filter((record) => !record.troveId && !record.newsBankDocRef), "every existing Newspapers.com voting table is byte-for-byte preserved");
 assert.deepEqual((actual.leaderTables || []).filter((record) => !record.troveId && !record.newsBankDocRef), (head.leaderTables || []).filter((record) => !record.troveId && !record.newsBankDocRef), "every existing ASRB leader table is preserved");
 assert.equal(actual.tables.filter((record) => !record.troveId).length, head.tables.filter((record) => !record.troveId).length, "all existing non-Trove voting tables plus the new sourced NewsBank tables are preserved");

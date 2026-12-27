@@ -1,10 +1,16 @@
 import { articleLink } from "./poll-articles.mjs";
+import { buildEvidence } from "./resolve-quarterly-historical-store.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const f = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "newspapers-group-tables.json"), "utf8"));
+/* Resolve's quarterly vote tables are filed beside the printed pages', from charts and not pages: they are exactly what
+   their builder makes, and the checks below are the printed pages' */
+const isQuarterly = (t) => t.pollster === "Resolve (pooled)";
+assert.deepEqual(f.tables.filter(isQuarterly), buildEvidence().filter((r) => r.measurement === "primary"), "Resolve's quarterly vote tables, as built");
+f.tables = f.tables.filter((t) => !isQuarterly(t));
 assert.ok(f.tables.length >= 7, "group tables present");
 const ids = new Set();
 const existsInData = (relative) => {
