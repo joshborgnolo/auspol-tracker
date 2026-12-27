@@ -395,7 +395,8 @@ export function diffChangelog(prevState, committed, nextState, iso, pollInfo = {
       { name: (k.split("|")[1] || k), fw: null, sample: null, url: null });
     /* gen-data's fw is either a range ("8–10 Oct") or the whole phrase
        "fieldwork dates TBC" – prefix only the range */
-    const descr = (p) => `${p.name}` + (p.fw
+    const shown = (p) => p.label || p.name;   // the name a reader sees; `name` is the stored one
+    const descr = (p) => shown(p) + (p.fw
       ? ` (${/^fieldwork\b/.test(p.fw) ? p.fw : `fieldwork ${p.fw}`}${p.sample != null ? `, n=${p.sample.toLocaleString("en-AU")}` : ""})`
       : "");
     const flowsToo = appended.some((e) => e.kind === "flows");
@@ -412,7 +413,7 @@ export function diffChangelog(prevState, committed, nextState, iso, pollInfo = {
       : `${ps.length} polls added — ${ps.map(descr).join("; ")}` + (clause ? ` — ${clause}.` : ".")) +
       figs.map((t) => ` ${t}`).join("");
     if (ps.length === 1) appended.push(entry(iso, "poll", text, ps[0].url || null));
-    else appended.push(entry(iso, "poll", text, null, ps.filter((p) => p.url).map((p) => ({ name: p.name, url: p.url }))));
+    else appended.push(entry(iso, "poll", text, null, ps.filter((p) => p.url).map((p) => ({ name: shown(p), url: p.url }))));
   }
 
   /* the leads (2026-12-09): one entry per lead that changed hands, after the

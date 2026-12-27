@@ -20,7 +20,7 @@ import { onImp } from "./headline.mjs";
 import { events } from "./cycles.mjs";
 import { CYCLE_DEFS } from "./accuracy.mjs";
 import { CAD_RECENT, dowSamples, pollCadence, subCadence } from "./next-polls.mjs";
-import { dawnKey } from "./write-live.mjs";
+import { dawnKey, latestPollOf } from "./write-live.mjs";
 
 /* ---- sanity summary ---------------------------------------------------- */
 console.log("cycle leader splits:", CYCLE_DEFS.map((c) => {
@@ -120,7 +120,7 @@ if (!JUR && SWM && onSources) {
     const newest = polls.reduce((a, b) => (!a || b.end > a.end ? b : a), null);
     const NP = newest && POLL_BY_KEY.get(newest.end + "|" + newest.h);
     writeAtomic(DAWN_SWITCH_ASSET, steady({
-      v: 1, asOf: isoD(SWM.t1), latestPoll: newest ? { h: newest.h, ...(NP && NP.published ? { pub: NP.published } : {}) } : null,
+      v: 1, asOf: isoD(SWM.t1), latestPoll: latestPollOf(NP || (newest && { pollster: newest.h, date: newest.end })),
       election: { date: ELECTION.date }, shares: SW_SHARE25, since: SWM.firstYm, months, tables: SW_TABLES.length,
       houses: [...new Set(onSourceWaves.map((w) => w.pollster))],
       rows, toOn, gains, drawn: onSources.now.drawn, compare: onSources.compare, keptApart: SWM.keptApart,

@@ -96,7 +96,7 @@ const ctx = {
   ABBR: { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", oth: "OTH" },
   num: (v) => (v == null ? "–" : String(v)),
   esc: (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
-  houseName: (h) => h,
+  nameOf: (p) => p.h,
 };
 vm.runInNewContext(page.slice(fnStart, fnEnd) + "\nthis.subgroupMarkup=subgroupMarkup;", ctx);
 const html = ctx.subgroupMarkup(withSg[0]);

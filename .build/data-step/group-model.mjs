@@ -9,7 +9,7 @@ import {
   DEMO_TABS, DEMO_SETS, DEMO_SHARE, ageStandardise, INCOME_GRIDS, INCOME_STD_BANDS, INCOME_POOL_BASES, incomeEdge,
 } from "../newtracker/demo-groups.mjs";
 import { buildDemographicLossRankings, DEMO_LOSS_RECENT_DATE } from "../newtracker/demographic-loss-rankings.mjs";
-import { ROOT, D, JUR, ELECTIONS, reusesWaves, mx, dx, ymOf, r1, r2, ELECTION, refNow, MONTHS, fwLabel } from "./polls.mjs";
+import { ROOT, D, JUR, ELECTIONS, reusesWaves, lastOut, mx, dx, ymOf, r1, r2, ELECTION, refNow, MONTHS, fwLabel } from "./polls.mjs";
 import { HL_DEFF, rowN, midMs, ddays, SPARSE_K, weightedWithSe, nowcastPts, monthWithSe, pmDay, PRIMM, aggPrimary } from "./averages.mjs";
 import { creditHouses } from "./leaders.mjs";
 import {
@@ -210,10 +210,12 @@ export const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOG
   const dotRaw = [];
   const dayMid = (q) => Math.round((pmDay(q.dateStart || q.date) + pmDay(q.date)) / 2);
   const read = (src, set, group, house, g, t, reads) => {
+    const from = raw.length;
     for (const r of reads) {
       const q = gapReading({ g, t, n: r.n * DEMO_SHARE[group], s: DEMO_SHARE[group] });
       if (q) raw.push({ src, set, group, house: GROUP_HOUSE[house] || house, day: r.day, ...q });
     }
+    return raw.length > from;   // whether the model took anything from it
   };
   const harmSets = (w, norm) => {
     const h = harmonize(w), out = [];
@@ -235,11 +237,14 @@ export const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOG
         if (!end) continue;
         dotRaw.push({ set: setId, group, house: GROUP_HOUSE[w.pollster] || w.pollster, end, start: q.dateStart || w.dateStart || null,
           sample: q.sample || w.sample || null, pooled: !!(w.parts && w.parts.length), waveId, source: q.source || w.source || null, parties: DEMO_KEYS,
+          ...(q !== w && w.dateStart ? { release: [w.dateStart, w.date] } : {}),   // one part of a release that ran this long
           off: DEMO_KEYS.map((k) => (g[k] != null && tot[k] != null ? r1(g[k] - tot[k]) : null)), pr: DEMO_KEYS.map((k) => (g[k] != null ? r1(g[k]) : null)) });
       }
     }
   }
-  /* this term's (§7g's reading) */
+  /* this term's (§7g's reading). `last`: for each group, the release that came
+     out last among those read here, which the primaries page names */
+  const last = new Map();
   for (const w of DEMOGRAPHICS.waves) {
     const p = demoPollOf(w), tot = demoTotalOf(w, p);
     if (!tot || (p && reusesWaves(p))) continue;
@@ -247,9 +252,13 @@ export const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOG
     if (isPooledRelease(w) && !parts) continue;
     const r0 = p || w, n = rowN(p || { sample: w.sample });
     const reads = (parts || [r0]).map((q) => ({ day: dayMid(q), n: (parts ? rowN(q) : n) / HL_DEFF }));
-    for (const [setId, group, g] of harmSets(w, demoNorm)) read("poll", setId, group, w.pollster, g, tot, reads);
+    const feed = (setId, group, g) => {
+      const k = setId + "|" + group;
+      if (read("poll", setId, group, w.pollster, g, tot, reads) && p) last.set(k, lastOut([last.get(k), p].filter(Boolean)));
+    };
+    for (const [setId, group, g] of harmSets(w, demoNorm)) feed(setId, group, g);
     const inc = incomeStandardise(w.pollster, w.dims && w.dims.income, midMs(r0));
-    if (inc) for (const b of INCOME_STD_BANDS) { const g = inc.shares[b.group] && demoNorm(inc.shares[b.group]); if (g) read("poll", "income", b.group, w.pollster, g, tot, reads); }
+    if (inc) for (const b of INCOME_STD_BANDS) { const g = inc.shares[b.group] && demoNorm(inc.shares[b.group]); if (g) feed("income", b.group, g); }
   }
   /* the AES at every election: each group against the AES's own total, on
      polling day (weighted samples: design effect ~1.5, else 1.2) */
@@ -466,7 +475,7 @@ export const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOG
     term: Object.fromEntries(PM_PARTIES.map((k, q) => [k, 100 * resSh[q]])),
     current: nationalMeans(natNest.get(t1)),
   };
-  return { gapSets, cur, hist, vhTerms, aesYears, dotRaw, lossNational };
+  return { gapSets, cur, hist, last, vhTerms, aesYears, dotRaw, lossNational };
 })();
 export const DEMOGRAPHIC_LOSS_RANKINGS = GROUP_SPAN ? buildDemographicLossRankings({
   cur: GROUP_SPAN.cur, sets: DEMO_SETS,
@@ -498,7 +507,7 @@ export const GROUP_HIST = GROUP_SPAN && GROUP_SPAN.hist.size ? (() => {
       const dots = GROUP_SPAN.dotRaw.filter((r) => r.set === setId && r.group === group && r.end > from && r.end <= to)
         .sort((p, q) => (p.end < q.end ? -1 : p.end > q.end ? 1 : 0))
         .map((r) => [r.end, r.start && r.start !== r.end ? r.start : null, r.house, r.sample, r.pooled ? 1 : 0, ...r.off, ...r.pr,
-          ...(r.waveId != null ? [{ id: r.waveId, ...(r.source ? { source: r.source } : {}), parties: r.parties }] : [])]);
+          ...(r.waveId != null ? [{ id: r.waveId, ...(r.source ? { source: r.source } : {}), ...(r.release ? { release: r.release } : {}), parties: r.parties }] : [])]);
       (sets[setId] ||= {})[group] = { open: T.open, close: T.close, counted: T.counted, months: T.months, ...(T.inc ? { inc: T.inc } : {}), ...(dots.length ? { dots } : {}) };
     }
     return { year: t.year, src: t.src, from, to,

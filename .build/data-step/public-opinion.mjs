@@ -6,6 +6,7 @@ import { FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
 import { stateOf, flowsOf, initChangelog, diffChangelog } from "../changelog.mjs";
 import { readStores as readOneOffStores, buildPublicOpinion, HOUSES as PUBOP_HOUSES } from "../newtracker/public-opinion.mjs";
 import { HOUSE_RENAMES } from "../newtracker/house-renames.mjs";
+import { pollsterLabel } from "../dawn/poll-heading.mjs";
 import { ROOT, JUR, FLOW, POLLS, fwLabel } from "./polls.mjs";
 import { HL_DEFF, PRIMARY_KEYS, houseEffectM, onpubEffectM, synthEffectM, synthOnEffectM } from "./averages.mjs";
 import { leaderNow, ppmMarginNow, ppmHMarginNow } from "./leaders.mjs";
@@ -55,7 +56,7 @@ export const changelog = JUR ? null : (() => {
   const pollInfo = {};
   for (const p of POLLS) {
     pollInfo[`${p.date}|${p.pollster}`] = {
-      name: p.pollster,
+      name: p.pollster, label: pollsterLabel(p.pollster, p.date, p.dateStart),
       fw: p.fieldworkPending || !p.dateStart ? "fieldwork dates TBC" : fwLabel(p.dateStart, p.date),
       sample: p.sample ?? null,
       url: p.releaseUrl || p.url || null,

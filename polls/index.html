@@ -729,7 +729,7 @@ function subgroupMarkup(p){
   const sgTables=sg.c.map(c=>c.t).filter(Boolean);
   const from=sgTables.length?' ('+sgTables.join(' and ')+(sg.src?` of <a href="${esc(sg.src)}" target="_blank" rel="noopener">its report ↗︎</a>`:'')+')':'';
   return '<h4>The vote by subgroup</h4><div class="demo-cols" data-cols="'+Math.min(2,sgTabs.length)+'">'+sgTabs.join('')+'</div>'
-    +'<p class="sgn">Primary vote within each subgroup, %, as '+esc(houseName(p.h,p.d))+' printed it'+from+'. Each row is one group within another, measured from the poll’s own sample.</p>';
+    +'<p class="sgn">Primary vote within each subgroup, %, as '+esc(nameOf(p))+' printed it'+from+'. Each row is one group within another, measured from the poll’s own sample.</p>';
 }
 const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)<10&&!Number.isInteger(Math.round(v*10)/10)?f1(Math.abs(v)):num(Math.abs(Math.round(v*10)/10)));
 const typographicText=s=>String(s==null?'':s)
@@ -974,7 +974,7 @@ function mapHistory(source,cycle){
         const info=dot[15]||{},key=waveKey(dot[2],dot[0])+'|'+(dot[1]||'')+'|'+(info.id??info.source??''),
           source=/^https:\/\//.test(info.source||'')?info.source:null,
           values=Object.fromEntries((info.parties||['alp','lnp','onp','grn','oth']).map((k,j)=>[k,{g:dot[5+j],share:dot[10+j]}]));
-        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,id:info.id??null,source,published:info.published??null,sources:info.sources||[],groups:{}});
+        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,id:info.id??null,source,published:info.published??null,sources:info.sources||[],release:info.release||null,groups:{}});
         const w=demWaves.get(key);
         if(w.sample!=null&&dot[3]!=null&&w.sample!==dot[3])w.sample=null;
         w.groups[dim]||={};
@@ -991,7 +991,7 @@ function mapHistory(source,cycle){
         if(Object.keys(values).length===1){const [group,v]=Object.entries(values)[0];Object.assign(groups,{name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:PK.map(k=>v[k].g)}]})}
         dem[dim]=groups;
       }
-      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,...(w.start?{start:w.start}:{}),
+      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,...(w.start?{start:w.start}:{}),...(w.release?{release:w.release}:{}),
         ...(links.length?{links}:{}),
         f:fieldSpan(start,w.date),n:w.sample,pub:w.published??meta?.pub??null,
         ...(w.sources.length?{sources:w.sources}:{}),
@@ -1171,7 +1171,7 @@ function changeSummary(p){
     else if(unknown.length<changes.length)verdict.push('none significant'+(unknown.length?' among those assessed':''));
     if(unknown.length)verdict.push(overlaps?'significance unavailable for overlapping fieldwork':'significance unavailable'+(unknown.length<changes.length?' for '+unknown.join(', '):''));
     const comparison=byReference.size===1?'last poll':'poll of '+(ref?fdate(ref):'unknown date');
-    return '<p>Against '+esc(houseName(p.h,p.d))+'’s '+comparison+', '+changes.map(({k,delta})=>ABBR[k]+' '+sg(delta)).join(', ')+' ('+verdict.join('; ')+').</p>';
+    return '<p>Against '+esc(nameOf(p))+'’s '+comparison+', '+changes.map(({k,delta})=>ABBR[k]+' '+sg(delta)).join(', ')+' ('+verdict.join('; ')+').</p>';
   }).join('');
 }
 const shareMoe=(p,v)=>{const n=nEff(p);if(v==null||!n)return null;const s=Math.max(0,Math.min(100,+v))/100;return 196*Math.sqrt(s*(1-s)/n)};
@@ -1686,6 +1686,8 @@ const SERIES=[
   {name:'Ipsos (online and phone)',of:['Ipsos'],from:'2020-01-01',to:'2025-05-03'},
   {name:'Ipsos',of:['Ipsos'],from:'2025-05-04'},
 ];
+/* the name a row goes by (houseName, poll-heading.mjs): its dates decide some, or its release's where it is one part of a longer one */
+const nameOf=p=>houseName(p.h,p.release?p.release[1]:p.d,p.release?p.release[0]:p.fieldStart||p.start);
 const SERIES_BY=new Map();SERIES.forEach(s=>s.of.forEach(h=>(SERIES_BY.get(h)||SERIES_BY.set(h,[]).get(h)).push(s)));
 const GALLUP={name:'Gallup',of:[],brand:true},GALLUP_BOTH='Gallup (Roy Morgan, then McNair Anderson)';
 /* the series a row belongs to: its own name where no series takes it in */
@@ -1724,7 +1726,7 @@ function houses(rows){
   const c=new Map();
   rows.forEach(p=>{
     const s=seriesOf(p),e=c.get(s.name)||{s,n:0,years:[],names:new Set(),shown:new Set(),latest:''};
-    e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);e.shown.add(houseName(p.h,p.d));(e.by||(e.by=new Set())).add(runBy(p)||'');
+    e.n++;e.years.push(Number(String(p.d).slice(0,4)));e.names.add(p.h);e.shown.add(nameOf(p));(e.by||(e.by=new Set())).add(runBy(p)||'');
     if(s.printed&&printedAs(p)===s.printed[0])e.printed=s.printed[1];
     const release=String(p.pub||p.d||'').slice(0,10);if(release>e.latest)e.latest=release;c.set(s.name,e)
   });
@@ -1733,7 +1735,8 @@ function houses(rows){
     const gallup=e.s===GALLUP,both=gallup&&e.shown.size>1;
     const was=both?'run by Roy Morgan to June 1973, then by McNair Anderson':e.s.name==='Newspoll'?newspollFirms(e.by):(Array.isArray(e.s.was?.[0])?e.s.was:e.s.was?[e.s.was]:[]).filter(([w])=>e.shown.has(w)).map(([w,to])=>w+' to '+to).join(', ');
     const note=[CYCLE==='all'?(e.s.name==='AES'?'1987–':yearSpans(e.years,e.latest)):'',was,e.printed||'',e.s.note||''].filter(Boolean).join('; ');
-    const name=gallup&&!both?[...e.shown][0]:houseName(e.s.name);
+    /* one entry for Newspoll's tables by group, named for what the list holds: some past ones cover no quarter */
+    const tables=e.s.name==='Newspoll (pooled)',name=tables&&e.shown.size>1?'Newspoll (quarterly or pooled)':tables||gallup&&!both?[...e.shown][0]:houseName(e.s.name);
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
   });
 }
@@ -1754,7 +1757,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [houseName(p.h,p.d),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1978,7 +1981,7 @@ function seatChart(p){
   </section>`;
 }
 function rowMarkup(p,colCount,family,parties){
-  const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h,p.d)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
+  const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row); and how
      the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
@@ -2508,9 +2511,16 @@ const out = stamp => {
    - AGB McNair keeps the name its polls were printed under. So do the polls of May 1996 to May 1997, stored as
      ACNielsen after Nielsen's own yearly tables (owner's call, 27 Dec 2026): the Herald and The Age printed them as
      AGB McNair to 28 May 1997, and as AC Nielsen-McNair from August.
+   - Newspoll's tables of each group's vote, stored as "Newspoll (pooled)", are Newspoll (quarterly) (owner's call, 28 Dec
+     2026), but for a release that covers no quarter, which its dates show: the one to three weeks of a campaign, or the
+     four months of April to July 2007 and July to December 2022. Pass the fieldwork's start with its end.
    Self-contained, because the downloads page carries a copy of this function's text. */
-function pollsterLabel(house, date) {
+function pollsterLabel(house, date, start) {
   const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
+  if (house === "Newspoll (pooled)") {
+    const days = day && start ? (Date.parse(day) - Date.parse(String(start).slice(0, 10))) / 86400000 : 90;
+    return days >= 30 && days <= 100 ? "Newspoll (quarterly)" : house;
+  }
   if (gallup || /^(Roy )?Morgan( Gallup)?$/.test(house)) {
     if (day && day < "1973-07-01" && day !== "1973-06-15") return "Gallup (Roy Morgan)";
     return !gallup ? "Roy Morgan" : day ? "Gallup (McNair Anderson)" : house;
@@ -2524,9 +2534,9 @@ function pollsterLabel(house, date) {
 /* why McNair Anderson's poll, and not Roy Morgan's, is called Gallup after June 1973 */
 const GALLUP_NOTE = "From July 1973 two polls used the Gallup name: McNair Anderson’s, for the newspapers that owned the original, and Roy Morgan’s, in The Bulletin. By convention, only McNair Anderson’s is called Gallup here.";
 
-function houseName(house, date) {
+function houseName(house, date, start) {
   // Newspoll-YouGov is the brand Newspoll in its YouGov years: one brand, the firm named on the row (20 Dec 2026)
-  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : pollsterLabel(house, date);
+  return house === "EMRS (Tas)" ? "EMRS" : house === "Newspoll-YouGov" ? "Newspoll" : pollsterLabel(house, date, start);
 }
 
 function sampleBase(code) {

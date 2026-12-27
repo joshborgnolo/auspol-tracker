@@ -123,7 +123,7 @@ assert.equal(yearSpans(saulwickYears, "1994-06-30", spanNow), "1973–94", "an i
 assert.equal(yearSpans([2010, 2012, 2017, 2019, 2023, 2026], "2026-12-20", spanNow), "2010–12, 2017–19, 2023–", "only the newest span opens");
 assert.equal(yearSpans([2026], "2026-12-20", spanNow), "2026–", "a newly active house gets an open first-year span");
 const houses = vm.runInNewContext(`const CYCLE = "all", GALLUP = { name: "Gallup" }, GALLUP_BOTH = "";
-const seriesOf = p => ({ name: p.h, of: [p.h] }), houseName = h => h, runBy = () => null, newspollFirms = () => "", printedAs = () => "";
+const seriesOf = p => ({ name: p.h, of: [p.h] }), houseName = h => h, nameOf = p => p.h, runBy = () => null, newspollFirms = () => "", printedAs = () => "";
 ${yearSpanSource}
 ${dawnPolls.slice(dawnPolls.indexOf("function houses("), dawnPolls.indexOf("function fillHouses("))}
 houses`);
