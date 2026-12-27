@@ -13605,9 +13605,141 @@
     },
     {
       "house": "McNair Anderson",
+      "end": "1980-09-14",
+      "field": "published",
+      "value": "1980-09-21"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1980-09-14",
+      "field": "start",
+      "value": "1980-09-06"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1981-10-11",
+      "field": "published",
+      "value": "1981-10-18"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1981-10-11",
+      "field": "start",
+      "value": "1981-10-03"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1982-02-14",
+      "field": "published",
+      "value": "1982-02-21"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1982-02-14",
+      "field": "start",
+      "value": "1982-02-06"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1982-08-08",
+      "field": "published",
+      "value": "1982-08-15"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1982-08-08",
+      "field": "start",
+      "value": "1982-08-07"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1982-11-14",
+      "field": "published",
+      "value": "1982-11-21"
+    },
+    {
+      "house": "McNair Anderson",
       "end": "1983-02-27",
       "field": "sample",
       "value": 2183
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1984-06-10",
+      "field": "published",
+      "value": "1984-06-17"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1984-06-10",
+      "field": "start",
+      "value": "1984-06-02"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1984-08-12",
+      "field": "published",
+      "value": "1984-08-19"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1984-08-12",
+      "field": "start",
+      "value": "1984-08-11"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1984-09-09",
+      "field": "published",
+      "value": "1984-09-16"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-05-12",
+      "field": "published",
+      "value": "1985-05-19"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-05-12",
+      "field": "start",
+      "value": "1985-05-11"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-07-14",
+      "field": "published",
+      "value": "1985-07-21"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-07-14",
+      "field": "start",
+      "value": "1985-07-06"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-08-11",
+      "field": "published",
+      "value": "1985-08-18"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-08-11",
+      "field": "start",
+      "value": "1985-08-03"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-09-15",
+      "field": "published",
+      "value": "1985-09-22"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1985-09-15",
+      "field": "start",
+      "value": "1985-09-07"
     },
     {
       "house": "McNair Anderson",
