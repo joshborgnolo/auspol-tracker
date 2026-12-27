@@ -13605,6 +13605,24 @@
     },
     {
       "house": "McNair Anderson",
+      "end": "1973-10-15",
+      "field": "published",
+      "value": "1973-10-21"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1975-11-30",
+      "field": "published",
+      "value": "1975-12-05"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1975-11-30",
+      "field": "start",
+      "value": "1975-11-22"
+    },
+    {
+      "house": "McNair Anderson",
       "end": "1976-08-15",
       "field": "published",
       "value": "1976-08-22"
@@ -13620,6 +13638,18 @@
       "end": "1976-12-12",
       "field": "start",
       "value": "1976-12-04"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1977-08-14",
+      "field": "published",
+      "value": "1977-08-21"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1977-08-14",
+      "field": "start",
+      "value": "1977-08-06"
     },
     {
       "house": "McNair Anderson",
@@ -13710,6 +13740,12 @@
       "end": "1983-02-27",
       "field": "start",
       "value": "1983-02-26"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1983-03-04",
+      "field": "start",
+      "value": "1983-03-03"
     },
     {
       "house": "McNair Anderson",

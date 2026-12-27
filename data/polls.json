@@ -14375,7 +14375,6 @@
         "date": "1973-07-15",
         "firm": "McNair Anderson",
         "dateApprox": "month",
-        "published": "1973-10-22",
         "alp": 49,
         "lnp": 45,
         "grn": null,
@@ -14403,6 +14402,11 @@
           {
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-demographics-110753120.pdf"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-10-21_page-4.pdf",
+            "publisher": "Sun-Herald"
           }
         ]
       },
@@ -14482,7 +14486,7 @@
         "date": "1973-10-15",
         "firm": "McNair Anderson",
         "dateApprox": "month",
-        "published": "1973-10-22",
+        "published": "1973-10-21",
         "alp": 42,
         "lnp": 49,
         "grn": null,
@@ -14505,7 +14509,14 @@
         "undBasis": "decided",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-10-15_McNair-Anderson.html",
         "sourceId": "historical:1974:1973-10-15:McNair Anderson",
-        "sourceNote": "Verified native-report excerpts — McNair Anderson, 1973-10-15, The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day. Only 'earlier this month' dates the fieldwork; 15 October is a month-approximation token, not an exact day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — McNair Anderson, 1973-10-15, The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day. Only 'earlier this month' dates the fieldwork; 15 October is a month-approximation token, not an exact day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-10-21_page-4.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1973-10-22",
@@ -15436,7 +15447,16 @@
         "tpp_alp": 42.9,
         "tpp_lnp": 57.1,
         "tppEra": "1974",
-        "url": "https://www.newspapers.com/image/123964839/"
+        "url": "https://www.newspapers.com/image/123964839/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1975-12-06_page-5.pdf",
+            "publisher": "SMH"
+          }
+        ],
+        "published": "1975-12-05",
+        "dateStart": "1975-11-22"
       },
       {
         "date": "1975-12-06",
@@ -15605,7 +15625,14 @@
         "tpp_alp": 43.1,
         "tpp_lnp": 56.9,
         "tppEra": "1975",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1976-04-17",
@@ -15734,7 +15761,14 @@
         "tpp_alp": 45.1,
         "tpp_lnp": 54.9,
         "tppEra": "1975",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1976-06-26",
@@ -15917,7 +15951,14 @@
         "tpp_alp": 46.6,
         "tpp_lnp": 53.4,
         "tppEra": "1975",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1976-10-16",
@@ -16083,7 +16124,14 @@
         "sample": 1880,
         "tpp_alp": 49.2,
         "tpp_lnp": 50.8,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1977-02-19",
@@ -16181,7 +16229,14 @@
         "sample": 1978,
         "tpp_alp": 47.2,
         "tpp_lnp": 52.8,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1977-04-16",
@@ -16250,7 +16305,14 @@
         "tpp_alp": 46.6,
         "tpp_lnp": 53.4,
         "tppEra": "1975",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1977-05-28",
@@ -16293,7 +16355,14 @@
         "sample": 2035,
         "tpp_alp": 46.7,
         "tpp_lnp": 53.3,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1977-06-25",
@@ -16422,7 +16491,16 @@
         "sample": 1933,
         "tpp_alp": 49.9,
         "tpp_lnp": 50.1,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ],
+        "published": "1977-08-21",
+        "dateStart": "1977-08-06"
       },
       {
         "date": "1977-08-27",
@@ -19520,7 +19598,15 @@
         "oth": 1,
         "tpp_alp": 54.2,
         "tpp_lnp": 45.8,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1983-03-05_page-2.pdf",
+            "publisher": "SMH"
+          }
+        ],
+        "dateStart": "1983-03-03"
       },
       {
         "date": "1983-03-05",
