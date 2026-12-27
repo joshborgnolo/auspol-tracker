@@ -206,6 +206,22 @@ export function leaderGroupHead(g, name) {
 }
 export const leaderGroupDek = (g, name, weeks) => "% approving each leader\u2019s job performance less % disapproving, among " + name + ", since " + monthYear(weeks[Math.min(...g.series.map((x) => x.i0))].slice(0, 7));
 
+/* preferred prime minister among one group: ppmHead's rule on the group's own lines, a leader ahead only when the band on
+   today's share leaves out 50. Two running pairings that read the same way share one clause. The line under it says what they lead at: the headline has to
+   leave a phone's chart its room */
+export function ppmGroupHead(p, name) {
+  const pairs = p.series.filter((x) => !x.to).sort((a, b) => (a.contest === "alb-han") - (b.contest === "alb-han")).map((x) => ({ x, side: x.lo.at(-1) > 50 ? 1 : x.hi.at(-1) < 50 ? -1 : 0 }));
+  if (!pairs.length) return "Preferred prime minister among " + name;
+  const { pm } = pairs[0].x, tail = " among " + name;
+  if (pairs.length > 1 && pairs.every((q) => q.side === pairs[0].side)) {
+    const both = pairs.map((q) => q.x.opp).join(" and ");
+    return pairs[0].side > 0 ? pm + " leads both " + both + tail : pairs[0].side < 0 ? "Both " + both + " lead " + pm + tail : pm + " is level with both " + both + tail;
+  }
+  const say = ({ x, side }) => (side > 0 ? pm + " leads " + x.opp : side < 0 ? x.opp + " leads " + pm : pm + " and " + x.opp + " are level");
+  return say(pairs[0]) + tail + pairs.slice(1).map((q) => "; " + say(q)).join("");
+}
+export const ppmGroupDek = (p, weeks) => "% preferring each as prime minister, of those who chose one of the two, since " + monthYear(weeks[Math.min(...p.series.map((x) => x.i0))].slice(0, 7));
+
 /* a share as the nearest plain fraction a reader would say (the site's
    plainShare): "About" within half a point of it */
 const PLAIN = [[1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [7, 10], [3, 4], [4, 5], [9, 10]];

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* The leadership page's population menus, in the browser: for every group, the columns, ranks and names against the
    groups' file; the replay kept going through a switch; the columns staying put on the page; the ratings chart's lines,
-   words and windows among a group; and a file that never comes. Phone sizes and a laptop.
+   words and windows among a group; the preferred PM chart's, beside its Against switch; and a file that never comes.
+   Phone sizes and a laptop.
    LEAD_SHOTS=dir saves pictures. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -147,6 +148,37 @@ if (before.length) await Promise.all([[375, 667], [1280, 800]].map(async ([w, h]
   await page.close();
 }));
 
+/* 3c. the preferred PM chart among each group it offers: its own words, both pairings, this term's windows, and the rival and
+   the group on one line of a panel that keeps its size */
+const PM = FILE.filter((g) => g.ppm), share = (x) => (x.to ? "" : (Math.round(x.v.at(-1) * 10) / 10).toFixed(1) + "–" + (Math.round((100 - x.v.at(-1)) * 10) / 10).toFixed(1));
+eq(DATA.ppmMenu.flatMap((t) => t.groups).sort(), PM.map((g) => g.group).sort(), "the menu offers the groups that have it");
+if (PM.length) await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([w, h]) => {
+  const page = await open(w, h), read = () => page.evaluate(() => { const q = (x) => document.querySelector("#ppm " + x), h = (x) => q(x).offsetHeight; return { head: q("h2").textContent, dek: q(".dek").textContent, src: q(".src").textContent, cap: q("caption").textContent, cells: [...q("table").rows].at(-1).textContent && [...[...q("table").rows].at(-1).cells].slice(1).map((c) => c.textContent),
+    panel: document.querySelector("#ppm").offsetHeight, fig: h(".fig"), opts: h(".opts"), wide: document.documentElement.scrollWidth, off: [...document.querySelectorAll("#ppm [data-w]")].filter((b) => b.disabled).map((b) => b.dataset.w), rival: q("#ppm-rival").textContent, ends: [...document.querySelectorAll("#ppm-svg text")].map((t) => t.textContent), pill: getComputedStyle(q("#ppm-rival")).borderRadius }; });
+  const all = await read();
+  ok(all.pill !== "0px", `${w}: the Against switch is styled`); eq(all.off, [], `${w}: every window for all voters`);
+  if (w === 1280) await page.evaluate(() => document.querySelector('#ppm [data-w="10"]').click());
+  for (const g of PM) {
+    await pick(page, "#ppm", g.group);
+    await page.waitForFunction((t) => document.querySelector("#ppm-h").textContent === t, { timeout: 9000 }, g.ppm.head);
+    const s = await read(), at = `${w}: preferred PM, ${g.group}`;
+    eq([s.dek, s.off, s.cells], [g.ppm.dek, ["10", "all"], g.ppm.series.map(share)], `${at}: its words, windows and figures`);
+    ok(/ among /.test(s.cap) && /plus the group’s gap/.test(s.src), `${at}: says whose, and how`);
+    ok(s.opts <= 40 && s.wide <= w && s.fig >= 225, `${at}: one line of controls and room for the chart ${JSON.stringify([s.opts, s.wide, s.fig])}`);
+    if (h > 600) eq(s.panel, all.panel, `${at}: the panel is the size it was`); else ok(s.panel <= all.panel, `${at}: no taller than for all voters`);
+  }
+  const running = PM[0].ppm.series.filter((x) => !x.to), rivalOf = (c) => running.find((x) => x.contest === c).opp, NAMES = [running[0].pm, ...running.map((x) => x.opp)];
+  const drawn = () => read().then((s) => [s.rival, NAMES.filter((n) => s.ends.includes(n))]);
+  eq(await drawn(), [rivalOf("pm-opp"), [running[0].pm, rivalOf("pm-opp")]], `${w}: against the opposition leader`);
+  await page.evaluate(() => document.querySelector("#ppm-rival").click()); await sleep(150);
+  eq(await drawn(), [rivalOf("alb-han"), [running[0].pm, rivalOf("alb-han")]], `${w}: and against One Nation's, among the same group`);
+  if (SHOTS) { await page.evaluate(() => document.querySelector("#ppm").scrollIntoView()); await sleep(900); await page.screenshot({ path: path.join(SHOTS, `ppm-${w}.png`) }); }
+  await pick(page, "#ppm", ""); const back = await read();
+  eq([back.head, back.dek, back.off], [all.head, all.dek, []], `${w}: all voters again`);
+  eq(await page.evaluate(() => [document.querySelector("#ratings-grp").value, document.querySelector("#hero-grp-sel").value]), ["", ""], `${w}: the other menus are left alone`);
+  await page.close();
+}));
+
 /* 4. figures that never come: the menu goes back to all voters, and works once they do */
 {
   fail = true; const page = await open(390, 844);
@@ -158,4 +190,4 @@ if (before.length) await Promise.all([[375, 667], [1280, 800]].map(async ([w, h]
 }
 eq(errors, [], "no page errors");
 await Promise.all(browsers.map((b) => b.close().catch(() => {}))); server.close();
-console.log(`PASS: leadership groups in the browser – ${FILE.length} groups, ${n} checks`);
+console.log(`PASS: leadership groups in the browser – ${FILE.length} groups, ${PM.length} with preferred PM, ${n} checks`);

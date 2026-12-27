@@ -1,5 +1,6 @@
 /* The leaders' net ratings by group of voters (gen-data's leader-groups.mjs calls this; pinned by
-   .build/test-leader-groups.mjs). Pure: the stores in, readings and fitted gaps out.
+   .build/test-leader-groups.mjs), and their preferred prime minister figures (ppmReadings, below). Pure: the stores in,
+   readings and fitted gaps out.
 
    WHAT IT ESTIMATES. For each leader and group, the GAP: the group's net rating less all voters' net rating in the
    same poll. The poll's lean on the leader's level cancels in the gap, as it does in the vote by group, so approval,
@@ -26,9 +27,15 @@ export const HOUSES = { Resolve: "Resolve", DemosAU: "DemosAU", "Freshwater Stra
 export const LAST_LEADERS = { albanese: { role: "pm", person: "Albanese" }, dutton: { role: "opp", person: "Dutton" } };
 export const LEADERS = { albanese: { role: "pm", person: "Albanese" }, ley: { role: "opp", person: "Ley" }, taylor: { role: "opp", person: "Taylor" }, hanson: { role: "han", person: "Hanson" } };
 
-/* the published answers as [for, against, neither], in points; a store that prints only the net leaves the rest null */
+/* the other name in each preferred prime minister question of two, against Albanese */
+export const RIVALS = { ley: { role: "opp", person: "Ley" }, taylor: { role: "opp", person: "Taylor" }, hanson: { role: "han", person: "Hanson" } };
+
+/* the published answers as [for, against, neither], in points; a store that prints only the net leaves the rest null.
+   A preferred prime minister cell ({ a, b }: Albanese's figure and the other's) is read among those who chose one of the
+   two, and carries their part of everyone asked (of) */
 export function cell(c) {
   if (!c) return null;
+  if (c.a != null && c.b != null) { const R = 100 * c.a / (c.a + c.b); return { net: 2 * R - 100, R, W: 100 - R, U: 0, a: c.a, b: c.b, of: (c.a + c.b) / 100 }; }
   const n = (...ks) => ks.reduce((a, k) => a + (c[k] ?? 0), 0);
   let R, W;
   if (c.totalGood != null) [R, W] = [c.totalGood, c.totalPoor];
@@ -46,14 +53,14 @@ export function cell(c) {
    DemosAU's regional is provincial and rural together, RedBridge's renters come with others, and neither does. */
 const SAME = {
   gender: { Male: "Men", Female: "Women", male: "Men", female: "Women", Men: "Men", Women: "Women" },
-  age: { "age-18-34": "18–34", "age-35-54": "35–54", "age-55+": "55+", a18: "18–34", a35: "35–54", a55: "55+", "18-34": "18–34", "35-54": "35–54", "55+": "55+",
+  age: { "age-18-34": "18–34", "age-35-54": "35–54", "age-55+": "55+", a18: "18–34", a35: "35–54", a55: "55+", "18-34": "18–34", "35-54": "35–54", "18–34": "18–34", "35–54": "35–54", "55+": "55+",
     "18-34 years": "18–34", "35-54 years": "35–54", "55+ years": "55+", "18-35 years": "18–34", "36-53 years": "35–54", "54+ years": "55+" },
   generation: { "Gen-Z": "Gen Z", Millennials: "Millennials", "Gen-X": "Gen X", "Baby Boomers": "Boomers" },
   education: { edu_school: "Year 12 or less", edu_tafe: "TAFE or trade", edu_uni: "University", "TAFE, trade or vocational": "TAFE or trade", "University degree": "University",
-    "No tertiary": "Year 12 or less", TAFE: "TAFE or trade", University: "University" },
+    "No tertiary": "Year 12 or less", School: "Year 12 or less", TAFE: "TAFE or trade", University: "University" },
   state: { NSW: "NSW", Vic: "Vic", Qld: "Qld", "Rest of Australia": "Non-NSW/Vic/Qld", VIC: "Vic", QLD: "Qld", SA: "SA", WA: "WA" },
   location: { inner: "Inner metro", outer: "Outer metro", "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" },
-  housing: { own: "Own outright", mortgage: "Mortgage", rent: "Renting", "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage", "Own outright": "Own outright", Mortgage: "Mortgage", Renting: "Renting",
+  housing: { own: "Own outright", mortgage: "Mortgage", rent: "Renting", "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage", "Own outright": "Own outright", Mortgage: "Mortgage", "Paying a mortgage": "Mortgage", Renting: "Renting",
     "Owned Outright": "Own outright", "Owned with Mortgage": "Mortgage", Rented: "Renting" },
   language: { eng: "English only", lote: "Other language", "English only": "English only", "Other languages": "Other language", "Other language": "Other language" },
 };
@@ -86,22 +93,37 @@ export function groupsOf(dims, ageDist = null) {
 
 const DAY = (iso) => Math.floor(Date.parse(iso + "T00:00:00Z") / 864e5);
 /* every group reading of the leaders asked for, this term's unless told otherwise: [{ leader, set, group, house, date, day, y, v, net, total }], y and v on the 0–1 scale.
-   A poll stands at the middle of its fieldwork, or of the part of it a leader was in office for (tenure: { taylor: [first day, last day] }) */
-export function readings({ ratings, newspoll, from, to = "9999", leaders = LEADERS, ageDist = null, tenure = {} }) {
+   A poll stands at the middle of its fieldwork, or of the part of it a leader was in office for (tenure: { taylor: [first day, last day] }).
+   sizeOf(house, wave, tenure) gives the people asked about that leader where the store has only the whole wave's sample, or none */
+export function readings({ ratings, newspoll, from, to = "9999", leaders = LEADERS, ageDist = null, tenure = {}, sizeOf = () => null }) {
   const out = [];
   const add = (house, wave, leader, total, dims) => {
     const T = cell(total), H = HOUSES[house];
     if (!T || !H || !leaders[leader] || wave.date < from || wave.date > to) return;
-    const n = wave.sampleEff || (wave.sample || N0) / DEFF, [t0, t1] = tenure[leader] || [-Infinity, Infinity], end = Math.min(DAY(wave.date), t1);
+    const [t0, t1] = tenure[leader] || [-Infinity, Infinity], n = wave.sampleEff || (sizeOf(house, wave, [t0, t1]) || wave.sample || N0) / DEFF, end = Math.min(DAY(wave.date), t1);
     const begin = /^\d{4}-\d\d-\d\d$/.test(wave.dateStart || "") ? Math.min(end, Math.max(DAY(wave.dateStart), t0)) : end - 2, day = Math.round((begin + end) / 2);
     for (const [set, groups] of Object.entries(groupsOf(dims, ageDist))) for (const [group, c] of Object.entries(groups)) {
       const s = DEMO_SHARE[group], net = c.net / 100, decided = c.U != null ? 1 - c.U / 100 : T.U != null ? 1 - T.U / 100 : 0.8;
-      out.push({ leader, set, group, house: H, date: wave.date, dateStart: wave.dateStart || null, day, y: (c.net - T.net) / 100, v: Math.max(0.05, decided - net * net) * (1 - s) / (n * s), net: c.net, total: T.net });
+      out.push({ leader, set, group, house: H, date: wave.date, dateStart: wave.dateStart || null, day, y: (c.net - T.net) / 100, v: Math.max(0.05, decided - net * net) * (1 - s) / (n * s * (c.of ?? T.of ?? 1)), net: c.net, total: T.net, ...(c.a != null ? { a: c.a, b: c.b } : {}) });
     }
   };
   for (const w of ratings.waves) for (const l of w.leaders) add(w.house, w, l.leader, l.total, l.dims);
   for (const w of newspoll?.waves || []) for (const [leader, l] of Object.entries(w.leaders)) add("Newspoll", w, leader, l.total, l.dims);
   return out.sort((a, b) => a.day - b.day || a.house.localeCompare(b.house));
+}
+/* Preferred prime minister, read the same way: "net" is Albanese's lead among those who chose one of the two, so half of it
+   is his share's distance from 50, which is what the page prints. Only questions of two count (the choices offered were
+   Albanese and one other, or what was left after preferences). A choice of three is another question, as it is on the
+   national line: Hanson's voters leave Taylor's side of it and not Albanese's, unevenly by group. */
+export const twoWay = (w) => { const others = w.options.map((o) => o.leader).filter((k) => k !== "albanese"); return w.options.length === 2 && others.length === 1 && RIVALS[others[0]] ? others[0] : null; };
+export function ppmReadings({ ppm, ...rest }) {
+  const waves = ppm.waves.flatMap((w) => {
+    const rival = twoWay(w); if (!rival) return [];
+    const at = (c) => (c && c.albanese != null && c[rival] != null && c.albanese + c[rival] > 0 ? { a: c.albanese, b: c[rival] } : null);
+    const dims = Object.fromEntries(Object.entries(w.dims).map(([d, gs]) => [d, Object.fromEntries(Object.entries(gs).map(([g, c]) => [g, at(c)]).filter(([, c]) => c))]));
+    return at(w.total) ? [{ house: w.house, date: w.date, dateStart: w.dateStart, sample: w.sample, sampleEff: w.sampleEff, leaders: [{ leader: rival, total: at(w.total), dims }] }] : [];
+  });
+  return readings({ ratings: { waves }, leaders: RIVALS, ...rest });
 }
 export const seriesOf = (rows) => { const m = new Map(); for (const r of rows) { const k = r.leader + "|" + r.set + "|" + r.group; (m.get(k) || m.set(k, []).get(k)).push(r); } return m; };
 
@@ -161,6 +183,10 @@ export function gaps(rs, settings, days, { mass = 0.99 } = {}) {
    provincial and rural seats), as do ones asked of too few people (SA, WA) and ones pollsters plainly don't count alike
    (language at home: DemosAU has other-language speakers 33 points above all voters on Albanese, Newspoll 8). */
 export const MIN_HOUSES = 2, MAX_HALF = 8, MAX_SPLIT = 4;
+/* preferred prime minister's limit, on the lead: 4.5 points of the share the page prints. On 28 December 2026 the widest
+   two groups offered (TAFE or trade, university) stood at 4.0 against Taylor, so a limit of 4 would have taken them off the
+   menu and put them back as weeks passed between polls. Nothing else sits between the two limits */
+export const MAX_HALF_PPM = 9;
 export function apart(rs, s) {
   const by = {}; for (const r of rs) { const b = (by[r.house] ||= [0, 0]); b[0] += r.y * r.c / r.v; b[1] += r.c * r.c / r.v; }
   const h = Object.entries(by).map(([house, [a, w]]) => ({ house, m: a / w, v: 1 / w + s * s }));
@@ -168,11 +194,11 @@ export function apart(rs, s) {
   h.forEach((a, i) => h.slice(i + 1).forEach((b) => { const z = Math.abs(a.m - b.m) / Math.sqrt(a.v + b.v); if (z > top.z) top = { z, a: a.house, b: b.house, gap: Math.abs(a.m - b.m) }; }));
   return top;
 }
-export function coverage(rs, settings, today) {
+export function coverage(rs, settings, today, max = MAX_HALF) {
   const n = {}; for (const r of rs || []) n[r.house] = (n[r.house] || 0) + 1;
   if (!rs || !rs.length) return { houses: n, ok: false, why: "nobody has asked" };
   const half = 196 * gaps(rs, settings, [today])[0].sd, d = apart(rs, settings.best.s);
-  const why = Object.keys(n).length < MIN_HOUSES ? "one pollster only" : half > MAX_HALF ? "margin too wide" : d.z > MAX_SPLIT ? "pollsters disagree" : "";
+  const why = Object.keys(n).length < MIN_HOUSES ? "one pollster only" : half > max ? "margin too wide" : d.z > MAX_SPLIT ? "pollsters disagree" : "";
   return { houses: n, half, apart: d, ok: !why, ...(why ? { why } : {}) };
 }
 export const SETS = DEMO_SETS.filter((s) => SAME[s.id]).map((s) => ({ ...s, groups: s.groups.filter((g) => Object.values(SAME[s.id]).includes(g)) }));
