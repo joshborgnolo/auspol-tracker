@@ -179,6 +179,12 @@
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.receipt.json"
     },
     {
+      "end": "1995-03-25",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0E22D7AA45F8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-03-28_page-2.receipt.json"
+    },
+    {
       "end": "1995-04-08",
       "firm": "AGB McNair",
       "docref": "news/11BCA9300EE29F88",
@@ -275,6 +281,12 @@
         "alp": "Labor remained on 37 per cent; the coalition rose one to 48 per cent",
         "lnp": "Labor remained on 37 per cent; the coalition rose one to 48 per cent"
       }
+    },
+    {
+      "end": "1996-02-09",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0A0C8564DFE8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-12_page-1.receipt.json"
     }
   ]
 }

@@ -3093,6 +3093,18 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1995-03-25",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-03-25",
+      "field": "published",
+      "value": "1995-03-28"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1995-04-08",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9300EE29F88"

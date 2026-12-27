@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0A0C8564DFE8",
+  "title": "ALP falls further behind coalition",
+  "published": "February 12, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A0C8564DFE8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-12_page-1.pdf",
+  "captureSha256": "77e0fd2432cb4e431756fa7d7bee0c31ade3af58f2a1ce251dc5d97a6940ea50",
+  "pdfSha256": "77e0fd2432cb4e431756fa7d7bee0c31ade3af58f2a1ce251dc5d97a6940ea50",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-12_page-1.txt",
+  "bodyTextSha256": "1cb39d9673aa3490a0953fafb4277218a68c8686eefcfcf026acc371387c7904"
+}

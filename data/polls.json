@@ -29150,7 +29150,22 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 56,
-        "tpp_alp": 44
+        "tpp_alp": 44,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-03-28_page-2.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8",
+        "sourceNote": "Howard retains lead over Keating, Age, The (Melbourne, Australia), 1995-03-28; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-03-28"
       },
       {
         "date": "1995-03-26",
@@ -30200,10 +30215,21 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1996-02-12_page-7.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A0C8564DFE8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1996-02-12_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
           }
         ],
         "releaseUrl": "https://www.newspapers.com/image/120396440/",
-        "sourceNote": "Herald-AGB McNair poll, 9-11 February 1996, The Sydney Morning Herald, 1996-02-12; a contemporary McNair table retained as a Newspapers.com image scan."
+        "sourceNote": "Herald-AGB McNair poll, 9-11 February 1996, The Sydney Morning Herald, 1996-02-12; a contemporary McNair table retained as a Newspapers.com image scan. ALP falls further behind coalition, Age, The (Melbourne, Australia), 1996-02-12; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A0C8564DFE8"
       },
       {
         "date": "1996-02-10",

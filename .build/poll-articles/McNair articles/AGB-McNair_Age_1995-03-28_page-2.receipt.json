@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0E22D7AA45F8",
+  "title": "Howard retains lead over Keating",
+  "published": "March 28, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-03-28_page-2.pdf",
+  "captureSha256": "d5472ccd1489f3182fd3008d9552aab79759dfddbac599c71fb63df9aea1a81e",
+  "pdfSha256": "d5472ccd1489f3182fd3008d9552aab79759dfddbac599c71fb63df9aea1a81e",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-03-28_page-2.txt",
+  "bodyTextSha256": "ab1db68d6741651b1b06f8c86316af877fabda86a9032bf63937f01acd5f940b"
+}

@@ -240,3 +240,5 @@ AGB-McNair_SMH_1994-11-09_page-1.pdf  # a Nielsen or McNair poll's report, publi
 AGB-McNair_SMH_1995-01-30_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 AGB-McNair_SMH_1995-04-11_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 AGB-McNair_SMH_1995-10-24_page-6.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+AGB-McNair_Age_1995-03-28_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+AGB-McNair_Age_1996-02-12_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
