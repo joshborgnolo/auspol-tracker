@@ -562,6 +562,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.receipt.json"
     },
     {
+      "end": "2005-05-08",
+      "firm": "ACNielsen",
+      "docref": "news/109FE02431466139",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-05-10_page-5.receipt.json",
+      "quoted": {
+        "lnp": "On primary votes, the Government maintained a lead of 43 per cent to 39 per cent over Labor.",
+        "alp": "On primary votes, the Government maintained a lead of 43 per cent to 39 per cent over Labor."
+      }
+    },
+    {
       "end": "2005-06-05",
       "firm": "ACNielsen",
       "docref": "news/10A91E74FAC6276C",
@@ -1080,6 +1090,12 @@
       "firm": "Nielsen",
       "docref": "news/14C97346583D1BD0",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.receipt.json"
+    },
+    {
+      "end": "2014-04-13",
+      "firm": "Nielsen",
+      "docref": "news/18BC9C11D23D53A8",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.receipt.json"
     },
     {
       "end": "2014-05-17",

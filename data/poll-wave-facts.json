@@ -1870,6 +1870,18 @@
     {
       "house": "ACNielsen",
       "end": "2005-05-08",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109FE02431466139"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-05-08",
+      "field": "published",
+      "value": "2005-05-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-05-08",
       "field": "sample",
       "value": 1409
     },
@@ -4014,6 +4026,18 @@
       "end": "1996-02-23",
       "field": "published",
       "value": "1996-02-26"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-27",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09E93960E760"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-27",
+      "field": "published",
+      "value": "1996-02-29"
     },
     {
       "house": "AGB McNair",
@@ -30790,8 +30814,20 @@
     {
       "house": "Nielsen",
       "end": "2014-04-13",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-04-13",
       "field": "published",
       "value": "2014-04-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-04-13",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",

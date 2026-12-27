@@ -1345,6 +1345,23 @@
     },
     {
       "cycle": "2007",
+      "date": "2005-05-08",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/109FE02431466139",
+        "title": "Little joy for Labor despite Libs' woes",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-05-10_page-5.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-05-10_page-5.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109FE02431466139",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109FE02431466139",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
       "date": "2005-06-05",
       "firm": "ACNielsen",
       "source": {
@@ -2751,6 +2768,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14C97346583D1BD0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2016",
+      "date": "2014-04-13",
+      "firm": "Nielsen",
+      "source": {
+        "articleId": "news/18BC9C11D23D53A8",
+        "title": "Abbott on the nose in regions",
+        "publisher": "Australian Financial Review, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

@@ -293,6 +293,12 @@
       }
     },
     {
+      "end": "1996-02-02",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0A1A6BBF8620",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-05_page-1.receipt.json"
+    },
+    {
       "end": "1996-02-09",
       "firm": "AGB McNair",
       "docref": "news/11BC0A0C8564DFE8",
@@ -309,6 +315,12 @@
       "firm": "AGB McNair",
       "docref": "news/11BCA557342B31B0",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1996-02-26_page-1.receipt.json"
+    },
+    {
+      "end": "1996-02-27",
+      "firm": "AGB McNair",
+      "docref": "news/11BC09E93960E760",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-29_page-1.receipt.json"
     }
   ]
 }

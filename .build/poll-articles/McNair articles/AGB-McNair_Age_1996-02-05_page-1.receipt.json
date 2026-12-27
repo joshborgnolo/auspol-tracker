@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0A1A6BBF8620",
+  "title": "Strong lead to Liberals",
+  "published": "February 5, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A1A6BBF8620",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-05_page-1.pdf",
+  "captureSha256": "9c2f0cf5b97cb0650d202b8caec0097fe8ee84012700f59ab3532baccc23cab6",
+  "pdfSha256": "9c2f0cf5b97cb0650d202b8caec0097fe8ee84012700f59ab3532baccc23cab6",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-05_page-1.txt",
+  "bodyTextSha256": "36026b7c6bdc27d4f5cede727855804729bb8865adfb62f3187d18837e670a04"
+}

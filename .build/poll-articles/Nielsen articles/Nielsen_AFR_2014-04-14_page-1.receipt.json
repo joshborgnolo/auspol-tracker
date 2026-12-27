@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BC9C11D23D53A8",
+  "title": "Abbott on the nose in regions",
+  "published": "April 14, 2014",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.pdf",
+  "captureSha256": "c7db3c86384ffe995e91d101308c3db2f02f85e59c449fd7d19c58d02d7b1610",
+  "pdfSha256": "c7db3c86384ffe995e91d101308c3db2f02f85e59c449fd7d19c58d02d7b1610",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.txt",
+  "bodyTextSha256": "5e3e21d1330cc750cf2fd321d29a97f8bc4ce3c391eed276c6d3442bdb2e0bc8"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/109FE02431466139",
+  "title": "Little joy for Labor despite Libs' woes",
+  "published": "May 10, 2005",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F109FE02431466139",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-05-10_page-5.pdf",
+  "captureSha256": "db2078a588d3ee29c052bd15a54e70c63d7ad396962da88621f0ba428b997247",
+  "pdfSha256": "db2078a588d3ee29c052bd15a54e70c63d7ad396962da88621f0ba428b997247",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-05-10_page-5.txt",
+  "bodyTextSha256": "10edc92284f3b700d8aa01dec78d45be231d28850e76f103a451431798f7f63b"
+}

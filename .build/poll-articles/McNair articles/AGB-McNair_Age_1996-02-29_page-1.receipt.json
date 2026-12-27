@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC09E93960E760",
+  "title": "Labor closes on Libs - AgePoll",
+  "published": "February 29, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09E93960E760",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-29_page-1.pdf",
+  "captureSha256": "fee5a5e7ad652b05e074e3b312f01d728cbddfbd7a4dbe9e80ef459b84bbc89e",
+  "pdfSha256": "fee5a5e7ad652b05e074e3b312f01d728cbddfbd7a4dbe9e80ef459b84bbc89e",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-29_page-1.txt",
+  "bodyTextSha256": "d086d92ef06896f9c7341057d9ab7bc4ff49d01852545b4efddc2eebed19f5a5"
+}
