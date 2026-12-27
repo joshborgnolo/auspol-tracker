@@ -580,6 +580,23 @@
     },
     {
       "cycle": "2001",
+      "date": "2000-02-13",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/105466F40FB9A686",
+        "title": "Coalition poll slump",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-02-15_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-02-15_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466F40FB9A686",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466F40FB9A686",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "2000-03-26",
       "firm": "ACNielsen",
       "source": {

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC470AA0E6DDE8",
+  "title": "Coalition maintains primary vote lead",
+  "published": "February 1, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC470AA0E6DDE8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-01_page-4.pdf",
+  "captureSha256": "60570b73cb9834055a68180a5084ef379a98827c94aca1d6317aeda761ffdc7d",
+  "pdfSha256": "60570b73cb9834055a68180a5084ef379a98827c94aca1d6317aeda761ffdc7d",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-01_page-4.txt",
+  "bodyTextSha256": "0408aed1f3a4786f238f455b5af12548ccfc569d88a32d384c63d6ac519db262"
+}

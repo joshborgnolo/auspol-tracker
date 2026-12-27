@@ -2859,6 +2859,12 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1993-05-12",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC462A1160F1B0"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1993-05-15",
       "field": "method_url",
       "value": "https://trove.nla.gov.au/newspaper/article/126990297"
@@ -2898,6 +2904,18 @@
       "end": "1993-06-23",
       "field": "published",
       "value": "1993-06-23"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-08-03",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC457D5F2893E8"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1993-09-29",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148"
     },
     {
       "house": "AGB McNair",

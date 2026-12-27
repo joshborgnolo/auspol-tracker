@@ -11,10 +11,50 @@
       }
     },
     {
+      "end": "1993-01-16",
+      "firm": "AGB McNair",
+      "docref": "news/11BC470AA0E6DDE8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-01_page-4.receipt.json",
+      "quoted": {
+        "alp": "showed support for the federal ALP rose to 45 per cent (from 43 per cent) during the month, while support for the coalition was down one per cent to 41 per cent.",
+        "lnp": "showed support for the federal ALP rose to 45 per cent (from 43 per cent) during the month, while support for the coalition was down one per cent to 41 per cent."
+      }
+    },
+    {
       "end": "1993-02-07",
       "firm": "AGB McNair",
       "docref": "news/11BC46EFB2DEB098",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-02-15_page-7.receipt.json"
+    },
+    {
+      "end": "1993-05-12",
+      "firm": "AGB McNair",
+      "docref": "news/11BC462A1160F1B0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-05-26_page-8.receipt.json",
+      "quoted": {
+        "alp": "Support for Labor stood at 48 per cent with the coalition at 41 per cent.",
+        "lnp": "Support for Labor stood at 48 per cent with the coalition at 41 per cent."
+      }
+    },
+    {
+      "end": "1993-08-03",
+      "firm": "AGB McNair",
+      "docref": "news/11BC457D5F2893E8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-08-18_page-8.receipt.json",
+      "quoted": {
+        "alp": "support for the ALP was down four per cent to 41 per cent since late July.",
+        "lnp": "Support for the coalition has risen three points to 44 per cent."
+      }
+    },
+    {
+      "end": "1993-09-29",
+      "firm": "AGB McNair",
+      "docref": "news/11BC452B50254148",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-09-29_page-5.receipt.json",
+      "quoted": {
+        "alp": "The poll found that support for the coalition parties dropped two points to 44 per cent while the ALP remained steady on 36 per cent.",
+        "lnp": "The poll found that support for the coalition parties dropped two points to 44 per cent while the ALP remained steady on 36 per cent."
+      }
     },
     {
       "end": "1995-02-11",

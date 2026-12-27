@@ -200,6 +200,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-08-17_page-1.receipt.json"
     },
     {
+      "end": "2000-02-13",
+      "firm": "ACNielsen",
+      "docref": "news/105466F40FB9A686",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-02-15_page-1.receipt.json"
+    },
+    {
       "end": "2000-03-26",
       "firm": "ACNielsen",
       "docref": "news/105466C198830805",

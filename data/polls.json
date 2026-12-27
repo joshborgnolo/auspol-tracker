@@ -26429,10 +26429,21 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-demographics-126973231.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC470AA0E6DDE8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-02-01_page-4.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
           }
         ],
         "releaseUrl": "https://trove.nla.gov.au/newspaper/article/126973231",
-        "sourceNote": "ALP stretches lead and people choose Keating, The Canberra Times, 1993-02-01; a contemporary McNair report retained as a text rendition of the public Trove OCR page."
+        "sourceNote": "ALP stretches lead and people choose Keating, The Canberra Times, 1993-02-01; a contemporary McNair report retained as a text rendition of the public Trove OCR page. Coalition maintains primary vote lead, Age, The (Melbourne, Australia), 1993-02-01; a newspaper report of this AGB McNair poll, retained as a NewsBank record.",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC470AA0E6DDE8"
       },
       {
         "date": "1993-01-18",
@@ -27028,7 +27039,21 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC462A1160F1B0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-05-26_page-8.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC462A1160F1B0",
+        "sourceNote": "Liberals under more pressure for change, Age, The (Melbourne, Australia), 1993-05-26; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1993-05-16",
@@ -27285,7 +27310,21 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC457D5F2893E8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-08-18_page-8.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC457D5F2893E8",
+        "sourceNote": "Coalition 'more popular', Age, The (Melbourne, Australia), 1993-08-18; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1993-08-08",
@@ -27467,7 +27506,21 @@
         "onp": null,
         "oth": 20,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-09-29_page-5.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148",
+        "sourceNote": "(Not guilty over nightclub death), Age, The (Melbourne, Australia), 1993-09-29; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1993-10-02",
@@ -34353,7 +34406,7 @@
         "releaseUrl": "https://www.newspapers.com/image/829157059/",
         "dateStart": "2000-02-11",
         "sample": 2061,
-        "sourceNote": "Political blindspots leave Howard bruised, The Sydney Morning Herald, 2000-02-15; a contemporary Nielsen poll table retained as a Newspapers.com image scan.",
+        "sourceNote": "Political blindspots leave Howard bruised, The Sydney Morning Herald, 2000-02-15; a contemporary Nielsen poll table retained as a Newspapers.com image scan. Coalition poll slump, Age, The (Melbourne, Australia), 2000-02-15; a contemporary Nielsen report retained as a NewsBank original PDF.",
         "sources": [
           {
             "label": "Newspapers.com page",
@@ -34364,6 +34417,16 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Polls_SMH_2000-02-15_page-2.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2000-02-15_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466F40FB9A686",
+            "publisher": "Age, The (Melbourne, Australia)"
           }
         ]
       },

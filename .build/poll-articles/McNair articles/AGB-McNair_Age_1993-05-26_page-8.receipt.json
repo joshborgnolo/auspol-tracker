@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC462A1160F1B0",
+  "title": "Liberals under more pressure for change",
+  "published": "May 26, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC462A1160F1B0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-05-26_page-8.pdf",
+  "captureSha256": "b94a422a6b03e8b79901638c14ce8aad47792334681da802e3dcb3fedbe72949",
+  "pdfSha256": "b94a422a6b03e8b79901638c14ce8aad47792334681da802e3dcb3fedbe72949",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-05-26_page-8.txt",
+  "bodyTextSha256": "819d295ad82d7628f9db2ed87f807f6ed38364a3e265b6e141790a97ed06f555"
+}

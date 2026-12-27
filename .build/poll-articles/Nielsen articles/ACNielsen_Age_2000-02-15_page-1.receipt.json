@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105466F40FB9A686",
+  "title": "Coalition poll slump",
+  "published": "February 15, 2000",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466F40FB9A686",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-02-15_page-1.pdf",
+  "captureSha256": "1aded21ba0cc355b53023b54c18f90449db1b978cf20cee53cdff5c68cb8a1c5",
+  "pdfSha256": "1aded21ba0cc355b53023b54c18f90449db1b978cf20cee53cdff5c68cb8a1c5",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-02-15_page-1.txt",
+  "bodyTextSha256": "a7c0562fb9dab6518f25264e47931af799fc1992f490806de8a1bd8c4b161dc8"
+}

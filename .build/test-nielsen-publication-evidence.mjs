@@ -59,7 +59,8 @@ assert.equal(printSourceDocs.length, 2);
 for (const { date, firm, source, cycle } of receipts.candidates) {
   assert(["Nielsen", "ACNielsen"].includes(firm));
   const sourceRow = polls.cyclePolls[cycle].find(row => row.firm === firm && row.date === date);
-  const [isoPublished, printedPublished] = byDate.get(date) || (printed => [new Date(`${printed} UTC`).toISOString().slice(0, 10), printed])(read(source.receipt).published);
+  // one wave can have both a NewsBank report and a scanned page: each NewsBank record is read by its own receipt
+  const [isoPublished, printedPublished] = (source.provider === "newspapers.com" && byDate.get(date)) || (printed => [new Date(`${printed} UTC`).toISOString().slice(0, 10), printed])(read(source.receipt).published);
   assert.equal(sourceRow.published, isoPublished);
   if (source.provider === "newspapers.com") {
     assert.match(source.articleId, /^newspapers\/\d+$/);

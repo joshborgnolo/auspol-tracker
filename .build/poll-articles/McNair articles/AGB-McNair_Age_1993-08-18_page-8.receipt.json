@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC457D5F2893E8",
+  "title": "Coalition 'more popular'",
+  "published": "August 18, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC457D5F2893E8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-08-18_page-8.pdf",
+  "captureSha256": "d7494004408d18789565189790ea6f8b9ff579e751ab3c2251aa5a49305fe1a9",
+  "pdfSha256": "d7494004408d18789565189790ea6f8b9ff579e751ab3c2251aa5a49305fe1a9",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-08-18_page-8.txt",
+  "bodyTextSha256": "53c7eec87442ae9df521d7d8546601b6ef3e297b22dc1f5a02bcb4db2cdb4416"
+}

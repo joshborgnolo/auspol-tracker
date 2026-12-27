@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC452B50254148",
+  "title": "(Not guilty over nightclub death)",
+  "published": "September 29, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-09-29_page-5.pdf",
+  "captureSha256": "425b0c8a18c0fc0faec0eda3b8e394d885c26cc29d2395ed9544b5352e866bbe",
+  "pdfSha256": "425b0c8a18c0fc0faec0eda3b8e394d885c26cc29d2395ed9544b5352e866bbe",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1993-09-29_page-5.txt",
+  "bodyTextSha256": "113697fc6cc3f471e7dc2287b5eeb7c51ec316fa94b3f3d06b012785076448b8"
+}
