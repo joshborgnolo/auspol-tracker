@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAD0D40AC16B0",
+  "title": "BISHOP'S INVASION ANGERS COLLEAGUE",
+  "published": "March 14, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAD0D40AC16B0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-14_page-6.pdf",
+  "captureSha256": "972ff02ab55a582bf1c676141e7c2e164d07862300a67e0c6adec0970034e40d",
+  "pdfSha256": "972ff02ab55a582bf1c676141e7c2e164d07862300a67e0c6adec0970034e40d",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-14_page-6.txt",
+  "bodyTextSha256": "76e8f654fd8f70671f5c4a7c25d36f5294a6ead53b1d00c54b6e969c5c7dc8bd"
+}

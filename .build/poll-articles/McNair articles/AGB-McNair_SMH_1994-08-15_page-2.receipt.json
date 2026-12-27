@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCABF5F65E9C10",
+  "title": "NUMBERS SLIP FROM DOWNER",
+  "published": "August 15, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABF5F65E9C10",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-08-15_page-2.pdf",
+  "captureSha256": "1fe2e01cf2b3d5a11553cd218afdd553b3fa2b73630c898919f16777a070d363",
+  "pdfSha256": "1fe2e01cf2b3d5a11553cd218afdd553b3fa2b73630c898919f16777a070d363",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-08-15_page-2.txt",
+  "bodyTextSha256": "18631dfb0271cc9a26d2b5c5065e8946f3ffdefda0359cc42e2a10ef0e548129"
+}

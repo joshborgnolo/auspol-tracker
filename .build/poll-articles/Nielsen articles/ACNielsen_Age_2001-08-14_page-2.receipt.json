@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105460FB9F0683E6",
+  "title": "Howard re-enters the race, Beazley sets the pace - VICTORIA'S INDUSTRIAL STRIFE - COMMENT",
+  "published": "August 14, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460FB9F0683E6",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-08-14_page-2.pdf",
+  "captureSha256": "5a3b325190ed797c377c10b94839adad4e5affd3055f710ac718972e7b19321b",
+  "pdfSha256": "5a3b325190ed797c377c10b94839adad4e5affd3055f710ac718972e7b19321b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-08-14_page-2.txt",
+  "bodyTextSha256": "63f294009a8ca071b0fe331cb15e0977e2ecf1a6fb9e4951e8ed9ba73382030f"
+}

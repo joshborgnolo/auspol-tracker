@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0D040C11D418",
+  "title": "Voters ignore Easton uproar",
+  "published": "August 29, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D040C11D418",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-08-29_page-4.pdf",
+  "captureSha256": "9475f86004cb0f57463ed156ac24ad0d3cc34c80b467149e3722b42b17967823",
+  "pdfSha256": "9475f86004cb0f57463ed156ac24ad0d3cc34c80b467149e3722b42b17967823",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-08-29_page-4.txt",
+  "bodyTextSha256": "c6dfa385ddd6108cab7391d80d3567dd55c84f2ba7782b3e41ae0465e89d43cb"
+}

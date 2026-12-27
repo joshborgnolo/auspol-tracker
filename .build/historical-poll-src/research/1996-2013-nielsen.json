@@ -614,6 +614,23 @@
     },
     {
       "cycle": "2001",
+      "date": "2000-11-05",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/105465AEF80670F4",
+        "title": "PM winning war of words on fuel",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-11-07_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-11-07_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465AEF80670F4",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465AEF80670F4",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "2001-02-11",
       "firm": "ACNielsen",
       "source": {
@@ -682,6 +699,23 @@
     },
     {
       "cycle": "2001",
+      "date": "2001-08-12",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/105460FB9F0683E6",
+        "title": "Howard re-enters the race, Beazley sets the pace - VICTORIA'S INDUSTRIAL STRIFE - COMMENT",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-08-14_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-08-14_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460FB9F0683E6",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460FB9F0683E6",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
       "date": "2001-10-10",
       "firm": "ACNielsen",
       "source": {
@@ -711,6 +745,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-30_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460A790BE4C56",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460A790BE4C56",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2001",
+      "date": "2001-11-08",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1054609B46F67CD7",
+        "title": "Poll says it's Howard - ELECTION 2001 - POLLING DAY",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-11-10_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-11-10_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054609B46F67CD7",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054609B46F67CD7",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

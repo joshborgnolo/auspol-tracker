@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0D50214EEAA0",
+  "title": "Federal ALP support sags in Queensland",
+  "published": "July 18, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D50214EEAA0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-07-18_page-2.pdf",
+  "captureSha256": "7006d0cad040bd5312b60893b8c89c21074935739d7a324984f2bc4ff3d77e73",
+  "pdfSha256": "7006d0cad040bd5312b60893b8c89c21074935739d7a324984f2bc4ff3d77e73",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-07-18_page-2.txt",
+  "bodyTextSha256": "17b819daaab3c912c06ea9be9afcba4c5d8e21a8adb8c95bb360c75863099eb6"
+}

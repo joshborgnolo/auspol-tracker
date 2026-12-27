@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1054609B46F67CD7",
+  "title": "Poll says it's Howard - ELECTION 2001 - POLLING DAY",
+  "published": "November 10, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054609B46F67CD7",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-11-10_page-1.pdf",
+  "captureSha256": "a8e361a39e62a6e342cf601987d6a697751424f071fe994c20d3e9789075e7e9",
+  "pdfSha256": "a8e361a39e62a6e342cf601987d6a697751424f071fe994c20d3e9789075e7e9",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-11-10_page-1.txt",
+  "bodyTextSha256": "9921dc8f00fe64cbdd4fd3aba12f69bc1b47f04b7dc502ca21d4206774fa2922"
+}

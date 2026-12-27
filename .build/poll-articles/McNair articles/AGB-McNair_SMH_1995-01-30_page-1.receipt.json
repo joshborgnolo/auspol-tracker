@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA9C03888DEB0",
+  "title": "Howard to beat PM, poll - finds",
+  "published": "January 30, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9C03888DEB0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-01-30_page-1.pdf",
+  "captureSha256": "424a7a3c479c996971b5af05fd358ca05133bc12574219f7e07bd9dfeb09eaf9",
+  "pdfSha256": "424a7a3c479c996971b5af05fd358ca05133bc12574219f7e07bd9dfeb09eaf9",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-01-30_page-1.txt",
+  "bodyTextSha256": "460d8a12e122c26116e18afa723975be4ddd0fcd579e454f2cae3cf7870319ad"
+}

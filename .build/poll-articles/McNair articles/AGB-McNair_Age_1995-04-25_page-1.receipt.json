@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0DF2561BE1B0",
+  "title": "Poll - Lawrence affair has little impact",
+  "published": "April 25, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0DF2561BE1B0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-04-25_page-1.pdf",
+  "captureSha256": "ce1b70989f779d2652713659a1f06ff2a70d8561eea271d47d1d8442929c93e0",
+  "pdfSha256": "ce1b70989f779d2652713659a1f06ff2a70d8561eea271d47d1d8442929c93e0",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-04-25_page-1.txt",
+  "bodyTextSha256": "38a614fba41dc88feb26d1f07227bce3e1bca0a5a8c629981202c78a43672b39"
+}

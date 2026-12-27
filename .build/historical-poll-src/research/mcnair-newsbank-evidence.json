@@ -57,6 +57,116 @@
       }
     },
     {
+      "end": "1994-01-05",
+      "firm": "AGB McNair",
+      "docref": "news/11BCAD6EA0B82CC8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-01-17_page-3.receipt.json",
+      "quoted": {
+        "alp": "support for Labor at 38 per cent and the Opposition at 47 per cent",
+        "lnp": "support for Labor at 38 per cent and the Opposition at 47 per cent"
+      }
+    },
+    {
+      "end": "1994-01-15",
+      "firm": "AGB McNair",
+      "docref": "news/11C72A53DDBED288",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-01-31_page-1.receipt.json",
+      "quoted": {
+        "alp": "coalition support down three points to 44 per cent and Labor up five points to 43 per cent",
+        "lnp": "coalition support down three points to 44 per cent and Labor up five points to 43 per cent"
+      }
+    },
+    {
+      "end": "1994-02-16",
+      "firm": "AGB McNair",
+      "docref": "news/11C72A210C26F258",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-02-28_page-1.receipt.json",
+      "quoted": {
+        "alp": "Support for the coalition fell one point to 44 per cent while Labor stayed steady on 41 per cent",
+        "lnp": "Support for the coalition fell one point to 44 per cent while Labor stayed steady on 41 per cent"
+      }
+    },
+    {
+      "end": "1994-03-02",
+      "firm": "AGB McNair",
+      "docref": "news/11BCAD0D40AC16B0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-14_page-6.receipt.json",
+      "quoted": {
+        "alp": "support for the Coalition had fallen 2 percentage points to 42 per cent, one point ahead of the ALP, which was steady on 41 per cent",
+        "lnp": "support for the Coalition had fallen 2 percentage points to 42 per cent, one point ahead of the ALP, which was steady on 41 per cent"
+      }
+    },
+    {
+      "end": "1994-03-16",
+      "firm": "AGB McNair",
+      "docref": "news/11BCACF2B7071CC8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-28_page-1.receipt.json",
+      "quoted": {
+        "alp": "shows the ALP ahead of the Coalition (43 per cent to 42 per cent)",
+        "lnp": "shows the ALP ahead of the Coalition (43 per cent to 42 per cent)"
+      }
+    },
+    {
+      "end": "1994-08-03",
+      "firm": "AGB McNair",
+      "docref": "news/11BCABF5F65E9C10",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-08-15_page-2.receipt.json",
+      "quoted": {
+        "alp": "Support for the Coalition as a whole fell from 45 to 44, while support for Labor increased 2 to 43 per cent",
+        "lnp": "Support for the Coalition as a whole fell from 45 to 44, while support for Labor increased 2 to 43 per cent"
+      }
+    },
+    {
+      "end": "1994-08-17",
+      "firm": "AGB McNair",
+      "docref": "news/11C728785EC9FD10",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-08-29_page-1.receipt.json",
+      "quoted": {
+        "alp": "Support for the coalition was steady on 44 per cent, while Labor backing fell two points to 41 per cent",
+        "lnp": "Support for the coalition was steady on 44 per cent, while Labor backing fell two points to 41 per cent"
+      }
+    },
+    {
+      "end": "1994-08-31",
+      "firm": "AGB McNair",
+      "docref": "news/11BCABBF342B87A0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-09-12_page-2.receipt.json",
+      "quoted": {
+        "alp": "The Labor Party now leads the Opposition by 45 per cent to 41",
+        "lnp": "The Labor Party now leads the Opposition by 45 per cent to 41"
+      }
+    },
+    {
+      "end": "1994-10-15",
+      "firm": "AGB McNair",
+      "docref": "news/11C728034A9AE3B8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-10-24_page-1.receipt.json",
+      "quoted": {
+        "alp": "coalition support was up two points to 41 per cent, only three points behind Labor's 44 per cent",
+        "lnp": "coalition support was up two points to 41 per cent, only three points behind Labor's 44 per cent"
+      }
+    },
+    {
+      "end": "1994-10-26",
+      "firm": "AGB McNair",
+      "docref": "news/11BCAB520FBABFA8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-11-09_page-1.receipt.json",
+      "quoted": {
+        "alp": "The Government's support has grown three points in less than a month to 47 per cent, while support for the Coalition, at 40 per cent, is down a point",
+        "lnp": "The Government's support has grown three points in less than a month to 47 per cent, while support for the Coalition, at 40 per cent, is down a point"
+      }
+    },
+    {
+      "end": "1995-01-28",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA9C03888DEB0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-01-30_page-1.receipt.json",
+      "quoted": {
+        "alp": "support for the Coalition has surged to 44 per cent, while Labor has slipped to 40 per cent",
+        "lnp": "support for the Coalition has surged to 44 per cent, while Labor has slipped to 40 per cent"
+      }
+    },
+    {
       "end": "1995-02-11",
       "firm": "AGB McNair",
       "docref": "news/11BC0E6B20887DC0",
@@ -67,6 +177,26 @@
       "firm": "AGB McNair",
       "docref": "news/11BC0E52B3040730",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.receipt.json"
+    },
+    {
+      "end": "1995-04-08",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA9300EE29F88",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-04-11_page-2.receipt.json",
+      "quoted": {
+        "alp": "the ALP's support nationwide rose one point to 36 per cent and the Coalition's support remained steady at 49 per cent",
+        "lnp": "the ALP's support nationwide rose one point to 36 per cent and the Coalition's support remained steady at 49 per cent"
+      }
+    },
+    {
+      "end": "1995-04-22",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0DF2561BE1B0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-04-25_page-1.receipt.json",
+      "quoted": {
+        "alp": "ALP support rose from 36 to 37 per cent, while the coalition stayed steady on 49 per cent",
+        "lnp": "ALP support rose from 36 to 37 per cent, while the coalition stayed steady on 49 per cent"
+      }
     },
     {
       "end": "1995-05-06",
@@ -81,10 +211,70 @@
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-05-23_page-1.receipt.json"
     },
     {
+      "end": "1995-06-03",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0DA682C657A8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-06_page-2.receipt.json",
+      "quoted": {
+        "alp": "The coalition leads Labor with 50 per cent (up three points) to Labor's 36 per cent",
+        "lnp": "The coalition leads Labor with 50 per cent (up three points) to Labor's 36 per cent"
+      }
+    },
+    {
       "end": "1995-06-17",
       "firm": "AGB McNair",
       "docref": "news/11BC0D8F6965CB28",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-20_page-2.receipt.json"
+    },
+    {
+      "end": "1995-07-15",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0D50214EEAA0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-07-18_page-2.receipt.json",
+      "quoted": {
+        "alp": "Coalition support rose by three points to 47 per cent, while the ALP fell two to 38 per cent",
+        "lnp": "Coalition support rose by three points to 47 per cent, while the ALP fell two to 38 per cent"
+      }
+    },
+    {
+      "end": "1995-08-26",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0D040C11D418",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-08-29_page-4.receipt.json",
+      "quoted": {
+        "alp": "Support for the coalition is down one point to 46 per cent, while the Government's vote has also fallen by one, to 38 per cent",
+        "lnp": "Support for the coalition is down one point to 46 per cent, while the Government's vote has also fallen by one, to 38 per cent"
+      }
+    },
+    {
+      "end": "1995-09-23",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0CD25F24CF10",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-09-26_page-5.receipt.json",
+      "quoted": {
+        "alp": "with Labor support climbing two points to 37 per cent and the Opposition falling two to 46 per cent",
+        "lnp": "with Labor support climbing two points to 37 per cent and the Opposition falling two to 46 per cent"
+      }
+    },
+    {
+      "end": "1995-10-21",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA7AB92B5E6D8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-24_page-6.receipt.json",
+      "quoted": {
+        "alp": "47 per cent of voters supporting the Coalition and 37 per cent Labor",
+        "lnp": "47 per cent of voters supporting the Coalition and 37 per cent Labor"
+      }
+    },
+    {
+      "end": "1995-11-04",
+      "firm": "AGB McNair",
+      "docref": "news/11BC0C85CA939888",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-11-08_page-4.receipt.json",
+      "quoted": {
+        "alp": "Labor remained on 37 per cent; the coalition rose one to 48 per cent",
+        "lnp": "Labor remained on 37 per cent; the coalition rose one to 48 per cent"
+      }
     }
   ]
 }

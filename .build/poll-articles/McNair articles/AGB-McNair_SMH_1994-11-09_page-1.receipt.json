@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAB520FBABFA8",
+  "title": "MPS IN SWING BACK TO HOWARD",
+  "published": "November 9, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAB520FBABFA8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-11-09_page-1.pdf",
+  "captureSha256": "396c11764ea454dca3bdbcb568e27947b8b577024af3953ed8140827e903b40d",
+  "pdfSha256": "396c11764ea454dca3bdbcb568e27947b8b577024af3953ed8140827e903b40d",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-11-09_page-1.txt",
+  "bodyTextSha256": "3df610dc36b87bfdae68b8f3081b620584d1c617efacc7397c718c0b3a8eb59d"
+}

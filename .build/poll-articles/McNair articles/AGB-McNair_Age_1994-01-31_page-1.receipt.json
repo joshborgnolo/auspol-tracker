@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C72A53DDBED288",
+  "title": "Hewson hits a new low",
+  "published": "January 31, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C72A53DDBED288",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-01-31_page-1.pdf",
+  "captureSha256": "3f64d1a90f21e3062151142951d8d4f3e5bef179c2cab5caabbc181d36f6a9f1",
+  "pdfSha256": "3f64d1a90f21e3062151142951d8d4f3e5bef179c2cab5caabbc181d36f6a9f1",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-01-31_page-1.txt",
+  "bodyTextSha256": "9822ed2420aa8b95537f86e58c9bd28c3acdca7fc44819c7299ec6601a51486b"
+}

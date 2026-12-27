@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0CD25F24CF10",
+  "title": "Poll boost for Labor buoys election hopes",
+  "published": "September 26, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0CD25F24CF10",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-09-26_page-5.pdf",
+  "captureSha256": "e37a1f81b3b0bd5748bc4608c356e045f5a62988f989a0d6f319076249501c7a",
+  "pdfSha256": "e37a1f81b3b0bd5748bc4608c356e045f5a62988f989a0d6f319076249501c7a",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-09-26_page-5.txt",
+  "bodyTextSha256": "3f990f418aff8cc502d00a21b541a0e74ccdb4f50ebcf54454b8465f2bdd5bcc"
+}

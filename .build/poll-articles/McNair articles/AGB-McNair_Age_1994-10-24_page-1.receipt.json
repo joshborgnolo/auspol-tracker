@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C728034A9AE3B8",
+  "title": "Downer must lift his game, say key Liberals",
+  "published": "October 24, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C728034A9AE3B8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-10-24_page-1.pdf",
+  "captureSha256": "b8770a934063144b4f568f1bade48d9c1471d4b1fb0728da1b5c5d20065344bc",
+  "pdfSha256": "b8770a934063144b4f568f1bade48d9c1471d4b1fb0728da1b5c5d20065344bc",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-10-24_page-1.txt",
+  "bodyTextSha256": "e178e1fa887606e15bae1c3cd3f0edd2948a4b4beee86ca31d71590ff8914733"
+}

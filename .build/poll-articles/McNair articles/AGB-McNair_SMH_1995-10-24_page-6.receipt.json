@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA7AB92B5E6D8",
+  "title": "Libs fear Labor blitz on industrial laws",
+  "published": "October 24, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7AB92B5E6D8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-24_page-6.pdf",
+  "captureSha256": "06e2f6328825f22966d5b97e3f93fd67637c27d8e486b1feb8e90dfcac6de5f4",
+  "pdfSha256": "06e2f6328825f22966d5b97e3f93fd67637c27d8e486b1feb8e90dfcac6de5f4",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-24_page-6.txt",
+  "bodyTextSha256": "aac17ff33ebf9c9f03bc28f4b610889f6b63d00a05dc6cc9ec11368bf89aab41"
+}

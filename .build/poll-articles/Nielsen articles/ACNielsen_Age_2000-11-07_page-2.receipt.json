@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105465AEF80670F4",
+  "title": "PM winning war of words on fuel",
+  "published": "November 7, 2000",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105465AEF80670F4",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-11-07_page-2.pdf",
+  "captureSha256": "f2705c9543c6df29837cee9d7c87d08419cb47d784108babd4dcb2273dd68de0",
+  "pdfSha256": "f2705c9543c6df29837cee9d7c87d08419cb47d784108babd4dcb2273dd68de0",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-11-07_page-2.txt",
+  "bodyTextSha256": "b22dafdfe143ede7d028b162cc08b031b9a586abc2bc618b814b3243582456b6"
+}

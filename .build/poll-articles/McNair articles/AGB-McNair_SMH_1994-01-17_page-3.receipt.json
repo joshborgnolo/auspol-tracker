@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAD6EA0B82CC8",
+  "title": "HEWSON SLIDES AS BISHOP BUOYED",
+  "published": "January 17, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAD6EA0B82CC8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-01-17_page-3.pdf",
+  "captureSha256": "c36a8436aa4de9f1bc1ed72406f4402a83f07012caf1691d143cc7f9c586f1be",
+  "pdfSha256": "c36a8436aa4de9f1bc1ed72406f4402a83f07012caf1691d143cc7f9c586f1be",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-01-17_page-3.txt",
+  "bodyTextSha256": "29227cf7c81e796ecf30b46c374cfb2e5f6b70392b3d41591d7d1b3d6cde4107"
+}

@@ -212,6 +212,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-03-28_page-2.receipt.json"
     },
     {
+      "end": "2000-11-05",
+      "firm": "ACNielsen",
+      "docref": "news/105465AEF80670F4",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-11-07_page-2.receipt.json",
+      "quoted": {
+        "alp": "support for the opposition was down two percentage points to 41 per cent on first preferences and the Coalition support rose one point to 39 per cent",
+        "lnp": "support for the opposition was down two percentage points to 41 per cent on first preferences and the Coalition support rose one point to 39 per cent"
+      }
+    },
+    {
       "end": "2001-02-11",
       "firm": "ACNielsen",
       "docref": "news/105461C00908B2C9",
@@ -236,6 +246,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-05-29_page-1.receipt.json"
     },
     {
+      "end": "2001-08-12",
+      "firm": "ACNielsen",
+      "docref": "news/105460FB9F0683E6",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-08-14_page-2.receipt.json",
+      "quoted": {
+        "alp": "Labor 40.1 45 46 41 43 40 Coalition 39.5 32 31 34 34 38",
+        "lnp": "Labor 40.1 45 46 41 43 40 Coalition 39.5 32 31 34 34 38"
+      }
+    },
+    {
       "end": "2001-10-10",
       "firm": "ACNielsen",
       "docref": "news/105460BA5B5B50E8",
@@ -246,6 +266,16 @@
       "firm": "ACNielsen",
       "docref": "news/105460A790BE4C56",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-30_page-1.receipt.json"
+    },
+    {
+      "end": "2001-11-08",
+      "firm": "ACNielsen",
+      "docref": "news/1054609B46F67CD7",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-11-10_page-1.receipt.json",
+      "quoted": {
+        "alp": "both the Coalition and Labor steady at 46- 38",
+        "lnp": "both the Coalition and Labor steady at 46- 38"
+      }
     },
     {
       "end": "2003-05-18",

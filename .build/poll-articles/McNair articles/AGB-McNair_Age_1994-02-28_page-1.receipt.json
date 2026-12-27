@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C72A210C26F258",
+  "title": "Kelly offered to resign. - Embattled minister in talks at Lodge",
+  "published": "February 28, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C72A210C26F258",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-02-28_page-1.pdf",
+  "captureSha256": "ff11bdbc36e0eefd763c0d5d7af8d172b61660e052f661a113291800061339d8",
+  "pdfSha256": "ff11bdbc36e0eefd763c0d5d7af8d172b61660e052f661a113291800061339d8",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-02-28_page-1.txt",
+  "bodyTextSha256": "e5b1f225d0c91a5a3dd45421c979b3bfb1404ca6d6c412cebe2258e3ac92ee0f"
+}

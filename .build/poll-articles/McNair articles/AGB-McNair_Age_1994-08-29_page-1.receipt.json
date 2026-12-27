@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C728785EC9FD10",
+  "title": "Angry Hewson leaves leadership door ajar",
+  "published": "August 29, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C728785EC9FD10",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-08-29_page-1.pdf",
+  "captureSha256": "201b93dbad98d9eb4ff16b30e67bf4d3b442559f7a2d776889e2f34f1231cc7e",
+  "pdfSha256": "201b93dbad98d9eb4ff16b30e67bf4d3b442559f7a2d776889e2f34f1231cc7e",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1994-08-29_page-1.txt",
+  "bodyTextSha256": "79f519b1b74541f76caf733f2de3b89a7f60e10c7bfd2c197a83d29404b64300"
+}

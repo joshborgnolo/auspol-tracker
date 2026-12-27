@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0DA682C657A8",
+  "title": "Coalition lead on rise - poll",
+  "published": "June 6, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0DA682C657A8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-06_page-2.pdf",
+  "captureSha256": "f4225672840d422a8ed0e321d2bf3d26829a8a97a99782389e77c87374848d99",
+  "pdfSha256": "f4225672840d422a8ed0e321d2bf3d26829a8a97a99782389e77c87374848d99",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-06-06_page-2.txt",
+  "bodyTextSha256": "1c9bc64f8d4b4f6f6959c1dda64c30834cffccbfa3eec10aa2b82c79f39338b0"
+}

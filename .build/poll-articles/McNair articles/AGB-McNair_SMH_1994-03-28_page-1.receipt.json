@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCACF2B7071CC8",
+  "title": "BISHOP IN, BUT LIB VOTE FALLS - MACKELLAR RESULT 'COULD HAVE BEEN BETTER', SAYS KENNETT",
+  "published": "March 28, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCACF2B7071CC8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-28_page-1.pdf",
+  "captureSha256": "716dedf2ddd100d6b96c3ae34c2a48eb16d0b8d08671c391ac5928eee0a5eca3",
+  "pdfSha256": "716dedf2ddd100d6b96c3ae34c2a48eb16d0b8d08671c391ac5928eee0a5eca3",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-03-28_page-1.txt",
+  "bodyTextSha256": "31633afa147f7661f1a0064b2c0a4d25867a3200ce4a925f58dda59625dca5fa"
+}

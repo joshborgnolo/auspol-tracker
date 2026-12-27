@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCABBF342B87A0",
+  "title": "DOWNER RATES LESS THAN HEWSON",
+  "published": "September 12, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABBF342B87A0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-09-12_page-2.pdf",
+  "captureSha256": "97f2ff2f5a1c0e0415b7faf6a9b9fec997206f7fec142779524f7b897af7e850",
+  "pdfSha256": "97f2ff2f5a1c0e0415b7faf6a9b9fec997206f7fec142779524f7b897af7e850",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-09-12_page-2.txt",
+  "bodyTextSha256": "d9346cd9e0757bf8d143671f3faa09edf9d9a3db4859d92c3115c4ba56a3c941"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0C85CA939888",
+  "title": "Big drift of Labor voters - poll",
+  "published": "November 8, 1995",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0C85CA939888",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-11-08_page-4.pdf",
+  "captureSha256": "e03206dc8edb2d3aafcbc55bb03d9c088246b37a03e3a253baab073c6cc524f4",
+  "pdfSha256": "e03206dc8edb2d3aafcbc55bb03d9c088246b37a03e3a253baab073c6cc524f4",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-11-08_page-4.txt",
+  "bodyTextSha256": "e69d114a233c7cd2b8755645548cabccb1c7e9aa327a7868633d3687b23273df"
+}

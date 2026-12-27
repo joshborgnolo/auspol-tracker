@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA9300EE29F88",
+  "title": "Howard momentum barely stalled",
+  "published": "April 11, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9300EE29F88",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-04-11_page-2.pdf",
+  "captureSha256": "afd374056e6e58a6fc64a24cb7d64326d6f2082a146dadc4fdaa418a759a14af",
+  "pdfSha256": "afd374056e6e58a6fc64a24cb7d64326d6f2082a146dadc4fdaa418a759a14af",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-04-11_page-2.txt",
+  "bodyTextSha256": "302ccd190f3246448a7eb7eaf9c2d79b666f8f79620e40c6376fa41995a72876"
+}
