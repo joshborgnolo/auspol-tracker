@@ -107,10 +107,14 @@ export function decidedData(assets, { keys = new Set(), key = () => "" } = {}) {
   const now = { ym: months[months.length - 1].ym, ...ofHundred(by.first.now.v, by.soft.now.v) };
   months[months.length - 1] = now;
   const gaps = (U.gaps || []).filter((g) => by[g.a] && by[g.b]).map((g) => ({ ...g, an: LINE[g.a][0], bn: LINE[g.b][0] }));
-  const newest = [...und, ...soft].flatMap((s) => by[s.id].polls).sort((a, b) => (a.released < b.released ? 1 : -1))[0];
+  /* the last out of the polls behind the opening bar: its two lines', since the others ask a different question.
+     Of two out together, the one whose fieldwork ended later */
+  const rowOf = new Map(D.individualPolls.map((p) => [p.pollster + "|" + p.released, p])), out = (p) => p.published || p.released;
+  const newest = [by.first, by.soft].flatMap((s) => s.polls).map((q) => rowOf.get(q.pollster + "|" + q.released) || q)
+    .sort((a, b) => (out(a) === out(b) ? (a.released < b.released ? 1 : -1) : out(a) < out(b) ? 1 : -1))[0];
   const election = (D.elections && D.elections.e2025 && D.elections.e2025.date) || "2025-05-03";
   return {
-    v: 1, asOf: D.latest.updatedISO || newest.released, latestPoll: { h: newest.pollster }, election: { date: election },
+    v: 1, asOf: D.latest.updatedISO || newest.released, latestPoll: { h: pollsterLabel(newest.pollster, newest.released, newest.dateStart), ...(newest.published ? { pub: newest.published } : {}) }, election: { date: election },
     hero: { months, now, shares: { und: by.first.now.v, soft: by.soft.now.v, undHouses: by.first.houses, softHouses: by.soft.houses } },
     story: decidedStory(U, F), und, soft, undPast, softPast, undPastPolls: pastPolls(H.polls), softPastPolls: pastPolls(softTerms.flatMap((t) => t.polls)), gaps,
     party: F ? partyStory(F) : null, age: U.softAge ? ageStory(U.softAge) : null,
