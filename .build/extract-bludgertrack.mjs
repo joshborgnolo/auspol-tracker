@@ -110,16 +110,19 @@ async function fetchFeed() {
 }
 
 // ---- parse ---------------------------------------------------------------------
-const mdy = (s) => {
+/* The feed writes MM/DD, but slips some points in as DD/MM. A day past the 12th gives itself away; "12/11/2026" could
+   be either, so the week of the term each point carries (week 1 opened on 29 April 2025) says which: in week 81 it is
+   12 November, in week 85 it is 11 December. */
+const WEEK_ONE = Date.parse("2025-04-29T00:00:00Z"), DAY_MS = 86400000;
+const isoDay = (y, m, d) => { const t = Date.parse(`${y}-${m}-${d}T00:00:00Z`); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === `${y}-${m}-${d}` ? `${y}-${m}-${d}` : null; };
+const inWeek = (iso, week) => iso != null && Math.abs(Math.floor((Date.parse(iso + "T00:00:00Z") - WEEK_ONE) / (7 * DAY_MS)) + 1 - Number(week)) <= 1;
+function pointDate(s, week) {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || "");
   if (!m) return null;
-  let [, mm, dd, yyyy] = m;
-  // The feed occasionally slips a DD/MM point into its MM/DD series.
-  if (+mm > 12 && +dd <= 12) [mm, dd] = [dd, mm];
-  const iso = `${yyyy}-${mm}-${dd}`;
-  const date = new Date(`${iso}T00:00:00Z`);
-  return !Number.isNaN(date.valueOf()) && date.getUTCFullYear() === +yyyy && date.getUTCMonth() + 1 === +mm && date.getUTCDate() === +dd ? iso : null;
-};
+  const monthFirst = isoDay(m[3], m[1], m[2]), dayFirst = isoDay(m[3], m[2], m[1]);
+  if (week && !inWeek(monthFirst, week) && inWeek(dayFirst, week)) return dayFirst;
+  return monthFirst ?? dayFirst;
+}
 function parseFeed(xml) {
   const root = /<root\s+date="([^"]+)"/.exec(xml);
   if (!root) throw new Error("no <root date=…> — feed structure changed");
@@ -132,7 +135,7 @@ function parseFeed(xml) {
   const raw = [];
   for (const m of fed.slice(ci, ce).matchAll(/<point\s+([^>]*)>([\s\S]*?)<\/point>/g)) {
     const attrs = Object.fromEntries([...m[1].matchAll(/(\w+)="([^"]*)"/g)].map((a) => [a[1], a[2]]));
-    const date = mdy(attrs.date);
+    const date = pointDate(attrs.date, attrs.week);
     const vals = {};
     for (const v of m[2].matchAll(/<(\w+)>([^<]*)<\/\1>/g)) vals[v[1]] = v[2].trim() === "" ? null : Number(v[2]);
     const a = vals.ALP2out, l = vals.LNC2out;
