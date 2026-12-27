@@ -1056,12 +1056,16 @@ if(/[?&]debug=scroll\b/.test(location.search)){
   box.append(btn,pre);document.body.append(box);
   const t0=performance.now(),log=[],all=[],last=()=>$('main>section.sec:last-child');
   const vv=window.visualViewport;
+  /* whether the last panel's pull is on, how far its content runs past its box and its box past the screen (either turns it
+     off), its place, and how far what is seen of it stands from there */
+  const pull=l=>{const w=l&&$(':scope>.wrap',l);if(!w)return{};const c=getComputedStyle(l),r=l.getBoundingClientRect();
+    return{on:+root.classList.contains('pulls'),over:w.scrollHeight-w.clientHeight,more:Math.round(l.offsetHeight-parseFloat(c.minHeight)),at:l.style.getPropertyValue('--at'),held:Math.round((w.getBoundingClientRect().top-r.top-parseFloat(c.paddingTop))*10)/10}};
   const snap=()=>{const l=last(),de=document.documentElement;return{ih:innerHeight,vh:vv?Math.round(vv.height*10)/10:null,vt:vv?Math.round(vv.offsetTop*10)/10:null,
     sy:Math.round(scrollY*10)/10,sh:de.scrollHeight,max:de.scrollHeight-innerHeight,lt:l?l.offsetTop:null,lh:l?l.offsetHeight:null,
-    pb:l?Math.round(parseFloat(getComputedStyle(l).paddingBottom)*10)/10:null}};
+    pb:l?Math.round(parseFloat(getComputedStyle(l).paddingBottom)*10)/10:null,...pull(l)}};
   const note=m=>{const line=`${((performance.now()-t0)/1000).toFixed(2)} ${m}`;log.push(line);all.push(line);if(log.length>28)log.shift()};
   let prev=snap(),touching=0,lastY=scrollY,dir=0,still=0,moved=false;
-  note('start '+JSON.stringify(prev));
+  note('start '+JSON.stringify(prev)+` w=${innerWidth} coarse=${+matchMedia('(pointer:coarse)').matches} tall=${+matchMedia('(min-height:601px)').matches} timeline=${+!!(window.CSS&&CSS.supports('animation-timeline','scroll()'))} ${navigator.userAgent}`);
   addEventListener('resize',()=>note(`resize ih=${innerHeight}`));
   if(vv){vv.addEventListener('resize',()=>note(`vv.resize h=${vv.height.toFixed(1)}`))}
   addEventListener('touchstart',()=>{touching++;note(`touchstart sy=${scrollY.toFixed(1)}`)},{passive:true});
@@ -1072,13 +1076,13 @@ if(/[?&]debug=scroll\b/.test(location.search)){
   new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==='class'&&m.target===document.documentElement)note(`html.class=${document.documentElement.className}`)}}).observe(document.documentElement,{attributes:true});
   btn.addEventListener('click',()=>{const txt=all.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Copy failed'})});
   const tick=()=>{const n=snap(),ch=[];
-    for(const k of ['ih','vh','vt','sh','max','lt','lh','pb'])if(n[k]!==prev[k])ch.push(`${k} ${prev[k]}→${n[k]}`);
+    for(const k of ['ih','vh','vt','sh','max','lt','lh','pb','on','over','more','at'])if(n[k]!==prev[k])ch.push(`${k} ${prev[k]}→${n[k]}`);
     if(ch.length)note(ch.join(' ')+` sy=${n.sy}`);
     const dy=scrollY-lastY;
     if(dy){moved=true;still=0;const d=Math.sign(dy);if(!touching&&dir&&d!==dir)note(`flip ${dir>0?'down→up':'up→down'} sy=${n.sy} max=${n.max}`);dir=d}
     else if(moved&&++still===10){moved=false;dir=0;const l=last();note(`rest sy=${n.sy} max=${n.max}`+(l?` lastTop=${l.offsetTop} off=${(scrollY-l.offsetTop).toFixed(1)}`:''))}
     lastY=scrollY;prev=n;
-    pre.textContent=`ih ${n.ih}  vv ${n.vh} (top ${n.vt})  sy ${n.sy}\nscrollH ${n.sh}  max ${n.max}  last top ${n.lt} h ${n.lh} pb ${n.pb}  max−top ${n.lt==null?'':n.max-n.lt}\n`+log.join('\n');
+    pre.textContent=`ih ${n.ih}  vv ${n.vh} (top ${n.vt})  sy ${n.sy}\nscrollH ${n.sh}  max ${n.max}  last top ${n.lt} h ${n.lh} pb ${n.pb}  max−top ${n.lt==null?'':n.max-n.lt}\npull ${n.on?'on':'OFF'}  over ${n.over}  more ${n.more}  at ${n.at}  held ${n.held}\n`+log.join('\n');
     requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
 }
