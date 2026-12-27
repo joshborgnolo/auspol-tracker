@@ -107,13 +107,13 @@ await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([
   const page = await open(w, h), size = () => page.evaluate(() => ({ h: document.querySelector("#ratings").offsetHeight, next: document.querySelector("#ppm").offsetHeight }));
   const before = await size();
   await page.evaluate(() => document.querySelector('#ratings [data-view="approval"]').click());
-  if (w === 1280) await page.evaluate(() => document.querySelector('#ratings [data-w="all"]').click());
+  if (w === 1280) await page.evaluate(() => document.querySelector('#ratings [data-w="10"]').click());
   for (const g of [FILE[0], FILE.find((x) => x.group === "TAFE or trade") || FILE[1]]) {
     await pick(page, "#ratings", g.group);
     await page.waitForFunction((t) => document.querySelector("#ratings-h").textContent === t, { timeout: 9000 }, g.head);
-    const s = await page.evaluate(() => ({ head: document.querySelector("#ratings-h").textContent, net: document.querySelector('#ratings [data-view="net"]').getAttribute("aria-checked"), off: [...document.querySelectorAll("#ratings [data-view]:not([data-view=net]), #ratings [data-w='10'], #ratings [data-w=all]")].every((b) => b.disabled), term: document.querySelector('#ratings [data-w="term"]').getAttribute("aria-checked"), rows: document.querySelectorAll("#ratings-table tr").length, cap: document.querySelector("#ratings-table caption").textContent, cells: [...document.querySelectorAll("#ratings-table tr:last-child td")].slice(1).map((x) => x.textContent), fig: document.querySelector("#ratings-fig").offsetHeight, wide: document.documentElement.scrollWidth }));
+    const s = await page.evaluate(() => ({ head: document.querySelector("#ratings-h").textContent, net: document.querySelector('#ratings [data-view="net"]').getAttribute("aria-checked"), off: [...document.querySelectorAll("#ratings [data-view]:not([data-view=net]), #ratings [data-w='10']")].every((b) => b.disabled), all: !document.querySelector("#ratings [data-w=all]").disabled, term: document.querySelector('#ratings [data-w="term"]').getAttribute("aria-checked"), rows: document.querySelectorAll("#ratings-table tr").length, cap: document.querySelector("#ratings-table caption").textContent, cells: [...document.querySelectorAll("#ratings-table tr:last-child td")].slice(1).map((x) => x.textContent), fig: document.querySelector("#ratings-fig").offsetHeight, wide: document.documentElement.scrollWidth }));
     eq(await page.evaluate(() => document.querySelector("#ratings-dek").textContent), g.dek, `${w}: the line under the headline`);
-    ok(s.net === "true" && s.off && s.term === "true", `${w}: net approval, this term ${JSON.stringify(s)}`);
+    ok(s.net === "true" && s.off && s.term === "true" && s.all === !!g.last, `${w}: net approval, this term ${JSON.stringify(s)}`);
     ok(/ among /.test(s.cap), `${w}: the table says who`);
     eq(s.cells, g.series.map((x) => (x.to ? "" : sgn(x.v.at(-1)))), `${w}: the table's last row`);
     ok(s.fig >= 225 && s.wide <= w, `${w}: ${g.group}: room for the chart ${s.fig}`);
@@ -124,6 +124,26 @@ await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([
   const back = await page.evaluate(() => ({ off: [...document.querySelectorAll("#ratings [data-w]")].some((b) => b.disabled), head: document.querySelector("#ratings-h").textContent, view: document.querySelector('#ratings [data-view="approval"]').disabled }));
   ok(!back.off && !back.view && !/than all voters do/.test(back.head), `${w}: all voters again, every window open ${JSON.stringify(back)}`);
   eq(await cols(page).then((c) => c.map((x) => x[2])), want(DATA, LAST).map((x) => sgn(x[2])), `${w}: the chart's menu leaves the columns alone`);
+  await page.close();
+}));
+
+/* 3b. a group that two pollsters asked last term steps back to it, on the term before's own lines and words; another doesn't */
+const before = FILE.filter((g) => g.last);
+if (before.length) await Promise.all([[375, 667], [1280, 800]].map(async ([w, h]) => {
+  const page = await open(w, h), g = before[0], alone = FILE.find((x) => !x.last), tap = (q) => page.evaluate((x) => document.querySelector("#ratings " + x).click(), q);
+  const read = () => page.evaluate(() => ({ prev: document.querySelector('#ratings [data-d="-1"]').disabled, off: [...document.querySelectorAll("#ratings [data-w]")].filter((b) => b.disabled).map((b) => b.dataset.w), dek: document.querySelector("#ratings-dek").textContent, src: document.querySelector("#ratings-src").textContent,
+    lines: document.querySelectorAll("#ratings-svg path").length, fig: document.querySelector("#ratings-fig").offsetHeight, panel: document.querySelector("#ratings").offsetHeight, sub: document.querySelector("#ratings").textContent.includes("The 2022 term") }));
+  await pick(page, "#ratings", g.group); await page.waitForFunction((t) => document.querySelector("#ratings-h").textContent === t, { timeout: 9000 }, g.head);
+  const now = await read(); eq([now.prev, now.off], [false, ["10"]], `${w}: ${g.group} can step back a term`);
+  await tap('[data-d="-1"]'); await sleep(300);
+  const back = await read();
+  ok(back.sub && back.prev, `${w}: at the 2022 term, and no further back`);
+  ok(!/since/.test(back.dek) && /monthly estimates/.test(back.src) && /Resolve’s monthly polls and Newspoll’s quarterly tables/.test(back.src), `${w}: its own words: ${back.dek} ${back.src}`);
+  ok(back.lines >= 2 && back.fig >= 225 && back.panel === now.panel, `${w}: drawn, in the same panel ${JSON.stringify(back)}`);
+  await tap('[data-w="all"]'); await sleep(300);
+  ok(/monthly to the 2025 election and weekly since/.test((await read()).src), `${w}: both terms at once`);
+  await pick(page, "#ratings", alone.group); await page.waitForFunction((t) => document.querySelector("#ratings-h").textContent === t, { timeout: 9000 }, alone.head);
+  const one = await read(); eq([one.prev, one.off, one.dek], [true, ["10", "all"], alone.dek], `${w}: ${alone.group} comes forward to this term`);
   await page.close();
 }));
 

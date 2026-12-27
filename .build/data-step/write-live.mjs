@@ -9,7 +9,7 @@ import { pollsterLabel } from "../dawn/poll-heading.mjs";
 import { fitDirection, mean as dmean, quant as dquant } from "../newtracker/direction-model.mjs";
 import { lineMoments as ldMoments, drawReads as ldDrawReads } from "../newtracker/leader-model.mjs";
 import { drawsAt, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "../newtracker/primary-model.mjs";
-import { ROOT, D, SAMPLE_NOT_STATED, JUR, FLOW, NEXT_ELECTION, OUT_DIR, dx, r1, r2, ELECTION, LATEST_ISO, POLLS, lastOut } from "./polls.mjs";
+import { ROOT, D, SAMPLE_NOT_STATED, JUR, FLOW, NEXT_ELECTION, OUT_DIR, dx, r1, r2, ELECTION, LATEST_ISO, POLLS, fwLabel, lastOut } from "./polls.mjs";
 import { HL_DEFF, agg2ppSynth, agg2ppSynthOn, PRIMM, POLL_BY_KEY, alt2pp, TPM } from "./averages.mjs";
 import { leaderNow } from "./leaders.mjs";
 import { DIR_DAY, DIR_ISO, DIR_JUMPS, DIRM, directionOnlyPolls } from "./direction.mjs";
@@ -25,7 +25,7 @@ import { DEMO_STATE_ELECTION, DEMO_LOC_ELECTION, GROUP_SPAN, demographics, demoI
 import { latest } from "./headline.mjs";
 import { events, MS_MONTH } from "./cycles.mjs";
 import { LDM, leaderModel } from "./leader-model.mjs";
-import { leaderGroupLines } from "./leader-groups.mjs";
+import { LEADER_GROUPS_LAST, leaderGroupLines } from "./leader-groups.mjs";
 import { CYCLE_DEFS } from "./accuracy.mjs";
 import { pollCadence, subCadence } from "./next-polls.mjs";
 import { cycleSource, voteHistory } from "./past-terms.mjs";
@@ -508,7 +508,12 @@ if (!JUR && LDM && leaderModel) {
       const dots = [], seen = lines.flatMap((l) => l.rs).sort((a, b) => a.date < b.date ? -1 : 1).at(-1), key = groupPoll(seen), P = key && onPage.get(key);
       lines.forEach((l, s) => { for (const r of l.rs) { const k = groupPoll(r), on = k && onPage.get(k);
         dots.push({ ...(k ? { k } : {}), h: on ? latestPollOf(on).h : r.house, m: isoD(r.day), f: on ? on.field : null, s, net: r1(r.net) }); } });
-      return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: seen.house },
+      /* the term before, where two pollsters asked: month by month, on the all-voters line's own months */
+      const before = LEADER_GROUPS_LAST[group], x = (d) => r2(dx(isoD(d)));
+      const last = before && { firstX: Math.floor(dx(before.map((l) => l.S.from).sort()[0]) * 1e4) / 1e4,
+        history: before.map(({ S, months }) => ({ id: S.id, role: S.role, person: S.person, party: S.party, from: S.from, ...(S.to < "2099" ? { to: S.to } : {}), m: months.map((m) => [x(m.d), r1(m.v), r1(m.ci)]) })),
+        past: before.flatMap(({ S, rs }) => rs.map((r) => { const pooled = r.house === "Newspoll"; return [isoD(r.day), pooled ? pollsterLabel("Newspoll (pooled)", r.date, r.dateStart) : r.house, pIx(S), r1(r.net), null, null, ...(pooled ? [fwLabel(r.dateStart, r.date) + " " + r.date.slice(0, 4)] : [])]; })).sort((a, b) => (a[0] < b[0] ? -1 : 1)) };
+      return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: seen.house }, ...(last ? { last } : {}),
         series: lines.map((l) => { const { id, role, person, party, from, to } = series[l.s].out; return { id, role, person, party, from, ...(to ? { to } : {}), i0: l.i0, v: l.v, lo: l.lo, hi: l.hi, since: l.since, gap: l.gap }; }), polls: dots };
     });
     writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));

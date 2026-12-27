@@ -1,11 +1,11 @@
-/* test-leader-groups.mjs: the leaders' net ratings by group of voters, this term (newtracker/leader-groups.mjs, data-step/leader-groups.mjs).
+/* test-leader-groups.mjs: the leaders' net ratings by group of voters, this term and last (newtracker/leader-groups.mjs, data-step/leader-groups.mjs).
    The gap model on made-up polls with known answers; the stores' groups read onto the site's common ones; and the written file:
    which groups it offers and why, each line as all voters' plus the group's gap, the ranks, and the page's menu and words.
    Run: node .build/test-leader-groups.mjs */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { GRID, MAX_HALF, MAX_SPLIT, SETS, apart, coverage, fit, gaps, groupsOf, readings, seriesOf } from "./newtracker/leader-groups.mjs";
+import { GRID, LAST_LEADERS, MAX_HALF, MAX_SPLIT, SETS, apart, coverage, fit, gaps, groupsOf, readings, seriesOf } from "./newtracker/leader-groups.mjs";
 import { DEMO_SHARE } from "./newtracker/demo-groups.mjs";
 import { leaderGroupHead } from "./dawn/copy.mjs";
 
@@ -100,6 +100,37 @@ for (const set of ["age", "gender", "education", "housing"]) {
   assert.ok(!settings.edges.length, "the settings sit inside the grid " + JSON.stringify(GRID));
 }
 
+/* ---- the term before: the groups that two pollsters asked then, month by month ---- */
+const lastRows = readings({ ratings, from: "2022-05-21", to: "2025-05-02", leaders: LAST_LEADERS, ageDist }), Z = seriesOf(lastRows), before = F.groups.filter((g) => g.last);
+{
+  assert.ok(!before.length || before.every((g) => ["age", "gender", "state"].includes(g.set)), "ages, men and women, and states");
+  assert.ok(before.length >= 6, "last term's groups: " + before.map((g) => g.group).join(", "));
+  const E = (iso) => { const y = +iso.slice(0, 4); return y + (DAY(iso) - DAY(y + "-01-01")) / (DAY(y + 1 + "-01-01") - DAY(y + "-01-01")); }, end = E(L.election.date), gapOf = {};
+  for (const g of before) {
+    assert.deepEqual(g.last.history.map((h) => h.person), ["Albanese", "Dutton"], g.group + ": the prime minister and the opposition leader of the term");
+    near(g.last.firstX, E("2022-05-21"), 0.001, g.group + ": the term's first day");
+    for (const h of g.last.history) {
+      const all = L.history.find((x) => x.id === h.id), at = g.group + ", " + h.person, rs = Z.get(h.person.toLowerCase() + "|" + g.set + "|" + g.group);
+      assert.ok(h.m.length > 25 && h.m.every(([x]) => x >= g.last.firstX && x < end), at + ": the term's months");
+      const gap = h.m.map(([x, v, ci]) => { const m = all.m.find((q) => q[0] === x); assert.ok(m && ci >= m[2], at + ": on all voters' own months, and never surer"); return v - m[1]; });
+      const own = 100 * rs.reduce((t, r) => t + r.y, 0) / rs.length, mean = gap.reduce((t, v) => t + v, 0) / gap.length;
+      near(mean, own, 2.5, at + ": the gap is the one its polls print");
+      gapOf[g.group + h.person] = mean;
+    }
+    assert.ok(new Set(g.last.past.map((r) => r[1].split(" ")[0])).size >= 2 && g.last.past.every((r) => r[0] > "2022-05-21" && r[0] < L.election.date && Number.isFinite(r[3])), g.group + ": two pollsters' dots, in the term");
+    assert.ok(g.last.past.every((r) => ["Albanese", "Dutton"].includes(L.people[r[2]].person)), g.group + ": each dot has its leader");
+  }
+  for (const set of ["age", "gender"]) for (const who of ["Albanese", "Dutton"]) { const mine = before.filter((g) => g.set === set); if (mine.length === SETS.find((q) => q.id === set).groups.length) near(mine.reduce((t, g) => t + DEMO_SHARE[g.group] * gapOf[g.group + who], 0), 0, 2, set + ", " + who + ": last term's groups average out to all voters"); }
+  /* Resolve's months say where Newspoll's quarters fall, inside the margins the page draws */
+  const plain = (rs) => rs.map((r) => ({ ...r, c: 1 })), settings = fit(new Map([...S].map(([k, rs]) => [k, plain(rs)])));
+  let n = 0, inside = 0, miss = 0, none = 0;
+  for (const rs of Z.values()) {
+    const rest = plain(rs.filter((r) => r.house !== "Newspoll")), held = rs.filter((r) => r.house === "Newspoll"); if (!rest.length || !held.length) continue;
+    gaps(rest, settings, held.map((r) => r.day)).forEach((q, i) => { const d = held[i].y - q.m; n++; miss += Math.abs(d); none += Math.abs(held[i].y); inside += Math.abs(d) <= 1.96 * Math.sqrt(q.sd ** 2 + held[i].v + settings.best.s ** 2); });
+  }
+  assert.ok(n >= 60 && inside / n >= 0.9 && miss < 0.75 * none, `Newspoll left out: ${n} readings, ${Math.round(100 * inside / n)}% inside, missed by ${(100 * miss / n).toFixed(1)} against ${(100 * none / n).toFixed(1)}`);
+}
+
 /* ---- the page ---- */
 const html = fs.readFileSync(path.join(ROOT, "leadership-ratings", "index.html"), "utf8"), side = html.match(/href="\/(leadgroups\.[0-9a-f]{8}\.json)" data-groups/);
 assert.ok(side, "the page names the groups' file");
@@ -109,4 +140,4 @@ P.groups.forEach((g, i) => { assert.deepEqual(g.series, F.groups[i].series, g.gr
 const say = (vs) => leaderGroupHead({ series: vs.map(([person, v, lo, hi, to]) => ({ person, gap: { v, lo, hi }, ...(to ? { to } : {}) })) }, "over-55s");
 assert.equal(say([["Albanese", -14.1, -18, -10], ["Hanson", 7, 2, 12], ["Ley", -30, -35, -25, "2026-02-13"]]), "Over-55s rate Albanese 14.1 points lower than all voters do", "the biggest clear gap, of a leader in office");
 assert.equal(say([["Albanese", 3, -1, 7]]), "Over-55s rate the leaders much as all voters do", "no gap outside its margin, no claim");
-console.log(`PASS: leader groups – ${F.groups.length} groups shown, ${rows.length} readings in ${S.size} gaps`);
+console.log(`PASS: leader groups – ${F.groups.length} groups shown, ${rows.length} readings in ${S.size} gaps; last term, ${before.length} groups from ${lastRows.length} readings`);

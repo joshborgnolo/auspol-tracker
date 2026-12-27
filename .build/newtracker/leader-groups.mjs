@@ -22,6 +22,8 @@ export const DEFF = 1.6, P0 = 0.3;
 const N0 = 1000;
 export const GRID = { w: [0.001, 0.0015, 0.002, 0.0025, 0.003], s: [0.02, 0.025, 0.03, 0.035, 0.04, 0.05], tau: [0, 0.01, 0.02] };
 export const HOUSES = { Resolve: "Resolve", DemosAU: "DemosAU", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge/Accent", Essential: "Essential", Newspoll: "Newspoll" };
+/* the leaders of the term before, whose groups two pollsters print (Resolve's monthly tables and Newspoll's quarters) */
+export const LAST_LEADERS = { albanese: { role: "pm", person: "Albanese" }, dutton: { role: "opp", person: "Dutton" } };
 export const LEADERS = { albanese: { role: "pm", person: "Albanese" }, ley: { role: "opp", person: "Ley" }, taylor: { role: "opp", person: "Taylor" }, hanson: { role: "han", person: "Hanson" } };
 
 /* the published answers as [for, against, neither], in points; a store that prints only the net leaves the rest null */
@@ -32,6 +34,7 @@ export function cell(c) {
   if (c.totalGood != null) [R, W] = [c.totalGood, c.totalPoor];
   else if (c.pos != null) [R, W] = [c.pos, c.neg];
   else if (c.sat != null) [R, W] = [c.sat, c.dis];
+  else if (c.satisfied != null) [R, W] = [c.satisfied, c.dissatisfied];
   else if (c.favourable != null) [R, W] = [c.favourable, c.unfavourable];
   else if (c.stronglyApprove != null) [R, W] = [n("stronglyApprove", "approve"), n("disapprove", "stronglyDisapprove")];
   else if (c.approve != null) [R, W] = [c.approve, c.disapprove];
@@ -50,7 +53,8 @@ const SAME = {
     "No tertiary": "Year 12 or less", TAFE: "TAFE or trade", University: "University" },
   state: { NSW: "NSW", Vic: "Vic", Qld: "Qld", "Rest of Australia": "Non-NSW/Vic/Qld", VIC: "Vic", QLD: "Qld", SA: "SA", WA: "WA" },
   location: { inner: "Inner metro", outer: "Outer metro", "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" },
-  housing: { own: "Own outright", mortgage: "Mortgage", rent: "Renting", "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage", "Own outright": "Own outright", Mortgage: "Mortgage", Renting: "Renting" },
+  housing: { own: "Own outright", mortgage: "Mortgage", rent: "Renting", "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage", "Own outright": "Own outright", Mortgage: "Mortgage", Renting: "Renting",
+    "Owned Outright": "Own outright", "Owned with Mortgage": "Mortgage", Rented: "Renting" },
   language: { eng: "English only", lote: "Other language", "English only": "English only", "Other languages": "Other language", "Other language": "Other language" },
 };
 const DIM = { gender: "gender", Gender: "gender", age: "age", Generation: "generation", edu: "education", Education: "education", education: "education", state: "state", region: "state",
@@ -81,13 +85,13 @@ export function groupsOf(dims, ageDist = null) {
 }
 
 const DAY = (iso) => Math.floor(Date.parse(iso + "T00:00:00Z") / 864e5);
-/* every group reading of this term's leaders: [{ leader, set, group, house, date, day, y, v, net, total }], y and v on the 0–1 scale.
+/* every group reading of the leaders asked for, this term's unless told otherwise: [{ leader, set, group, house, date, day, y, v, net, total }], y and v on the 0–1 scale.
    A poll stands at the middle of its fieldwork, or of the part of it a leader was in office for (tenure: { taylor: [first day, last day] }) */
-export function readings({ ratings, newspoll, from, ageDist = null, tenure = {} }) {
+export function readings({ ratings, newspoll, from, to = "9999", leaders = LEADERS, ageDist = null, tenure = {} }) {
   const out = [];
   const add = (house, wave, leader, total, dims) => {
     const T = cell(total), H = HOUSES[house];
-    if (!T || !H || !LEADERS[leader] || wave.date < from) return;
+    if (!T || !H || !leaders[leader] || wave.date < from || wave.date > to) return;
     const n = wave.sampleEff || (wave.sample || N0) / DEFF, [t0, t1] = tenure[leader] || [-Infinity, Infinity], end = Math.min(DAY(wave.date), t1);
     const begin = /^\d{4}-\d\d-\d\d$/.test(wave.dateStart || "") ? Math.min(end, Math.max(DAY(wave.dateStart), t0)) : end - 2, day = Math.round((begin + end) / 2);
     for (const [set, groups] of Object.entries(groupsOf(dims, ageDist))) for (const [group, c] of Object.entries(groups)) {

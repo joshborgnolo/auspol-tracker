@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, ELECTION } from "./polls.mjs";
 import { LDM } from "./leader-model.mjs";
-import { LEADERS, SETS, readings, seriesOf, fit, gaps, coverage } from "../newtracker/leader-groups.mjs";
+import { LAST_LEADERS, LEADERS, MAX_HALF, SETS, readings, seriesOf, fit, gaps, coverage } from "../newtracker/leader-groups.mjs";
 
 /* ---- 4m''. the leaders' net ratings by group of voters, this term -------
    (user ask 2026-12-27: "consider whether there's enough data to implement any subpopulations view in leadership like there
@@ -19,8 +19,14 @@ import { LEADERS, SETS, readings, seriesOf, fit, gaps, coverage } from "../newtr
    (8.5 with no gap at all), and 95% of 184 fell inside the 95% margin. Best for Hanson (2.8 against 11.5), good for
    Albanese (5.4 against 9.8), least useful for Taylor (5.5 against 6.4), whose ratings differ little by group.
 
-   This term only: the earlier terms' groups come from one pollster at a time (Nielsen, Essential, Resolve). */
+   The term before (2022 to 2025) is on the ratings chart for the eight groups that both Resolve (monthly) and Newspoll
+   (five quarters) asked of both leaders: men and women, the three age groups, NSW, Victoria and Queensland. It is read with
+   this term's settings, since two pollsters say too little about how far pollsters differ. Checked 27 Dec 2026: Resolve alone
+   missed Newspoll's 80 readings by 2.3 net points (4.4 with no gap at all), 97.5% of them inside the 95% margin. Terms
+   before that have one pollster at a time for most groups (Nielsen, Essential, Newspoll, Resolve), and none is shown. */
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
+/* a line opens when a group was first asked within this many days of its first point */
+const BACK = 28;
 const DAY = (iso) => Math.floor(Date.parse(iso.slice(0, 10) + "T00:00:00Z") / 864e5);
 
 export const LEADER_GROUPS = !LDM ? null : (() => {
@@ -46,10 +52,31 @@ export const LEADER_GROUPS = !LDM ? null : (() => {
   return { office, settings, groups };
 })();
 
+/* last term's monthly lines, group by group: { "18–34": [{ S, months: [{ d, v, ci }], rs }, …] }, v and ci (the 95% half-width)
+   in points. The months are the model's own for all voters, from the month the group was first asked in. */
+export const LEADER_GROUPS_LAST = !LEADER_GROUPS ? {} : (() => {
+  const held = Object.entries(LAST_LEADERS).map(([key, { role, person }]) => [key, LDM.rSeries.find(({ S }) => S.role === role && S.person === person && S.from < ELECTION.date && S.to >= ELECTION.date)]);
+  if (held.some(([, X]) => !X)) return {};
+  const from = held.map(([, X]) => X.S.from).sort()[0], eve = DAY(ELECTION.date) - 1;
+  const rows = readings({ ratings: read("leader-rating-subgroups.json"), from, to: new Date(eve * 864e5).toISOString().slice(0, 10), leaders: LAST_LEADERS, ageDist: read("age-dist.json") });
+  for (const r of rows) { const { S } = held.find(([k]) => k === r.leader)[1]; r.c = S.houses.includes(r.house) ? S.cOf(r.house) : 1; }
+  const series = seriesOf(rows), out = {};
+  for (const { set, group, ok } of LEADER_GROUPS.groups) {
+    const each = held.map(([key, X]) => ({ X, rs: series.get(key + "|" + set + "|" + group) }));
+    if (!ok || each.some(({ rs }) => !rs)) continue;
+    const lines = each.map(({ X, rs }) => {
+      const months = X.months.filter((m) => m.d <= eve && m.d >= rs[0].day - BACK), G = gaps(rs, LEADER_GROUPS.settings, months.map((m) => m.d));
+      return { S: X.S, rs, months: months.map((m, i) => ({ d: m.d, v: m.v + 100 * G[i].m, ci: Math.hypot(m.ci, 196 * G[i].sd) })), ok: coverage(rs, LEADER_GROUPS.settings, eve).ok && Math.max(...G.map((g) => 196 * g.sd)) <= MAX_HALF };
+    });
+    if (lines.every((l) => l.ok && l.months.length > 1)) out[group] = lines;
+  }
+  console.log(`leader groups, last term: ${rows.length} readings; shown ${Object.keys(out).join(", ")}`);
+  return out;
+})();
+
 /* the groups' weekly lines. series: the page's leaders this term, each { out: { id, i0, v, lo, hi, since }, dsd } on the
    0–100 scale, with dsd the sd of the change since its first week; a week is its day in weeks. A line opens at the leader's
    first week when the group was first asked within BACK days of it, otherwise at the first poll that asked. */
-const BACK = 28;
 export function leaderGroupLines(weeks, series, { r1, r2, tie = 1.96 }) {
   const { office, settings, groups } = LEADER_GROUPS, ROLES = ["pm", "opp", "han"];
   return groups.filter((g) => g.ok).map((g) => {
