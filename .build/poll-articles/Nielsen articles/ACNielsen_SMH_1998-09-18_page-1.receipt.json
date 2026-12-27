@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9C8839F98D80",
+  "title": "Labor strides out as GST appeal tumbles",
+  "published": "September 18, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9C8839F98D80",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-18_page-1.pdf",
+  "captureSha256": "0c8b46e5123d63dd7508a5aa8c4b3d8080f6ff93ab76626c97222951380217ec",
+  "pdfSha256": "0c8b46e5123d63dd7508a5aa8c4b3d8080f6ff93ab76626c97222951380217ec",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-18_page-1.txt",
+  "bodyTextSha256": "4fbd8c240829231d6c8cbb78c48b6588732b792279a7145e712b74a05e56e372"
+}

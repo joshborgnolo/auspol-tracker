@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC09296AAF7D80",
+  "title": "Bad week shows in poll as coalition rating falls",
+  "published": "July 2, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09296AAF7D80",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-07-02_page-4.pdf",
+  "captureSha256": "da5c444d0b089f67b60f328a35b279ea57e0c208bddf061a8a60409379ff0437",
+  "pdfSha256": "da5c444d0b089f67b60f328a35b279ea57e0c208bddf061a8a60409379ff0437",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-07-02_page-4.txt",
+  "bodyTextSha256": "0fb37efc229ca9dc96dd6e6fdf838d10758b4c908e637bf2cdd1893365f82a43"
+}

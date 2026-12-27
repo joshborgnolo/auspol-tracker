@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9CADE05E29D0",
+  "title": "Economic management, tax push Coalition ahead of ALP in poll - CAMPAIGN 98 WEEK ONE",
+  "published": "September 3, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "10",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CADE05E29D0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-03_page-10.pdf",
+  "captureSha256": "a7cabbf45541c2f6f971a6ed593f071acffda9d64995a533c603ec013ba7ac14",
+  "pdfSha256": "a7cabbf45541c2f6f971a6ed593f071acffda9d64995a533c603ec013ba7ac14",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-03_page-10.txt",
+  "bodyTextSha256": "e0a8d3c2b7e9d3c8ba9ac78637a5d9475fe5d46476a8a9abe54a362e765c5d2a"
+}

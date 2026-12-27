@@ -124,6 +124,11 @@ for (const wave of actualManifest.waves) {
   // "the report prints no sample" is marked on the row alone (apply-newspoll-native-updates.mjs)
   const { sampleUnreported, ...published } = row;
   if (sampleUnreported) assert.equal(p.sample ?? null, null, `${p.sourceId}: marked unreported, yet its manifest has a sample`);
+  // our own copy of the article is linked after the manifest was verified (owner's call, 27 Dec 2026)
+  if (published.sources) {
+    const kept = published.sources.filter(s => s.label !== "Self-hosted article PDF" || (p.sources || []).some(o => o.url === s.url));
+    if (kept.length || p.sources) published.sources = kept; else delete published.sources;
+  }
   assert.deepStrictEqual(published, p, `${p.sourceId}: canonical row differs from its verified manifest`);
   if (p.raw?.und != null) assert.equal(p.und, p.raw.und, `${p.sourceId}: raw undecided lost`);
   if (p.dateApprox) {

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105466C198830805",
+  "title": "ALP still ahead but voters turn from Beazley",
+  "published": "March 28, 2000",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466C198830805",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-03-28_page-2.pdf",
+  "captureSha256": "17173dceadc4597b1e946769d41a5e91963ea25d7fca575e2bc66b5fa4b76a54",
+  "pdfSha256": "17173dceadc4597b1e946769d41a5e91963ea25d7fca575e2bc66b5fa4b76a54",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2000-03-28_page-2.txt",
+  "bodyTextSha256": "2920fb79392844c8d2f6b1c0e9a47d19bfaab3344397df698b4121eb86d896db"
+}

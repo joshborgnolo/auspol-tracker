@@ -11,6 +11,9 @@ it. Nothing under `.build` is published, so this folder can grow without the sit
   and only those, to `https://auspoltracker.com/poll-articles/<file name>`. One exception, by request of 25 December
   2026: the `Morgan_Bulletin_…` pages behind 19 Morgan polls of 1983–84 are there too, though readers can also open
   them at the National Library, and each of those polls links to both. It covers those polls only.
+  A second, by request of 27 December 2026: the article PDFs behind Nielsen and McNair polls are published and linked
+  from their polls (`.build/imports/publish-nielsen-scans.mjs`), alongside each article's NewsBank address. If the
+  site gains readers, the owner may ask for those links to come off the polls, leaving the address only.
 
 ## Adding a scan
 

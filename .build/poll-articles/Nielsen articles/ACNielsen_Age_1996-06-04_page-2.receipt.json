@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC094D2A41C3A8",
+  "title": "Budget plans end honeymoon",
+  "published": "June 4, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC094D2A41C3A8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-06-04_page-2.pdf",
+  "captureSha256": "824f69538759474e7f8b6ae1d06461cfba9f22b7aec0c98acc0c10247a83c31d",
+  "pdfSha256": "824f69538759474e7f8b6ae1d06461cfba9f22b7aec0c98acc0c10247a83c31d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-06-04_page-2.txt",
+  "bodyTextSha256": "86de618bee17382e32312b8e8e38ea58e8be3f2e1ec9d4dd76f7faec207469b6"
+}

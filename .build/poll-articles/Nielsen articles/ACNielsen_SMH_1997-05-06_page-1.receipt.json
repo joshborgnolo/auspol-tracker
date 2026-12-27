@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA18775F9C790",
+  "title": "Hanson boost for Labor - One Nation steering defecting battlers back to ALP, poll finds",
+  "published": "May 6, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA18775F9C790",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-05-06_page-1.pdf",
+  "captureSha256": "c63ea9e3a4924dbdffe2f8782bfb762b1c170c77b4ac5ee5554ad4f4e7a6f809",
+  "pdfSha256": "c63ea9e3a4924dbdffe2f8782bfb762b1c170c77b4ac5ee5554ad4f4e7a6f809",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-05-06_page-1.txt",
+  "bodyTextSha256": "32c6922afa2ea5fa58d6c27ed0258a949da123d0e9894903cb1139bd92311a6b"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA0842C713668",
+  "title": "Labor ahead as Hanson backers defect",
+  "published": "August 22, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA0842C713668",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-08-22_page-1.pdf",
+  "captureSha256": "67bd422ad9d882ca8933328bea6ce6ec192ff373a0bba591c7b8b3d5aeba96f8",
+  "pdfSha256": "67bd422ad9d882ca8933328bea6ce6ec192ff373a0bba591c7b8b3d5aeba96f8",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-08-22_page-1.txt",
+  "bodyTextSha256": "1560a556871860a7ee26221c6f6e69f1643b7078d64a6e2e1dc31ac8fa0f25c2"
+}

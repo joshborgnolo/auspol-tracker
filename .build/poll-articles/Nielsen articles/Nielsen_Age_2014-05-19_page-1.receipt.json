@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14DE3590EFDAD2F0",
+  "title": "VOTERS TURN ON ABBOTT - EXCLUSIVE AGE/NEILSEN POLL - AUSTRALIANS SAY BUDGET IS UNFAIR AND BAD FOR THE NATION",
+  "published": "May 19, 2014",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14DE3590EFDAD2F0",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Age_2014-05-19_page-1.pdf",
+  "captureSha256": "86629f9603a870269e20a6ca9e712286f8e4ec3c63ef5fdca619c043329e0dfa",
+  "pdfSha256": "86629f9603a870269e20a6ca9e712286f8e4ec3c63ef5fdca619c043329e0dfa",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Age_2014-05-19_page-1.txt",
+  "bodyTextSha256": "77910656bc2fec6510e1d45475ea6318ebf06a5c2837a73b400ce0338e71c219"
+}

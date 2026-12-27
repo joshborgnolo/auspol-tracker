@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BBFF06C9608728",
+  "title": "Voters abandon the GST",
+  "published": "May 18, 1999",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF06C9608728",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-05-18_page-1.pdf",
+  "captureSha256": "76ad2399d9f8dfad0802488ac1bfcf6328933248d2569c581d606fc013d3dfd8",
+  "pdfSha256": "76ad2399d9f8dfad0802488ac1bfcf6328933248d2569c581d606fc013d3dfd8",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-05-18_page-1.txt",
+  "bodyTextSha256": "053df01c347f73850ff3e0f86f69066389b0d0b28c97d2c71710717aa0fb88b7"
+}

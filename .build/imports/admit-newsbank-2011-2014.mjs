@@ -165,7 +165,9 @@ function adjacentValue(row, key, value, where) {
 }
 export function admitNielsen(row, doc, where) {
   assert.match(doc.title || "", /\S/, `${where}: report title is required`);
-  assert(doc.text.includes("Nielsen"), `${where}: Nielsen is not identified in the report`);
+  // the Herald and The Age printed the polls of May 1996 to May 1997 as AGB McNair (owner's call, 27 Dec 2026)
+  const mcnair = row.date < "1997-06-01";
+  assert((mcnair ? /AGB[ -]?McNair|Nielsen/ : /Nielsen/).test(doc.text), `${where}: the pollster is not identified in the report`);
   assert(!/token|cookie|session|attemptId/i.test(doc.documentUrl), `${where}: record URL must not contain session material`);
   const published = isoPublication(doc.date);
   const lag = (Date.parse(`${published}T00:00:00Z`) - Date.parse(`${row.date}T00:00:00Z`)) / 86400000;
@@ -173,6 +175,13 @@ export function admitNielsen(row, doc, where) {
   const pairs = ["lnp", "alp"].flatMap(field => row[field] == null ? [] : [[field, row[field]]]);
   assert(pairs.length >= 2, `${where}: two exact primary figures are required to identify the wave`);
   for (const [field, value] of pairs) {
+    // where the paper's wording is outside the check, a sentence read by hand stands in
+    const read = doc.quoted?.[field];
+    if (read) {
+      assert(doc.text.includes(read), `${where}: hand-read ${field} sentence is not in the retained article`);
+      assert(new RegExp(`(?<![\\d.])${value}(?!\\d|\\.\\d)`).test(read), `${where}: hand-read ${field} sentence does not print ${value}`);
+      continue;
+    }
     const isNewspaperTable = doc.receipt.kind === "newspapers-image-scan";
     const proof = isNewspaperTable
       ? newspaperVoteProof(doc, field, value)
@@ -185,15 +194,17 @@ export function admitNielsen(row, doc, where) {
   }
   const isNewspaperTable = doc.receipt.kind === "newspapers-image-scan";
   const sampleText = doc.text.match(/poll of ([\d,]+) voters\b/i);
-  const sample = isNewspaperTable ? doc.sample : sampleText ? Number(sampleText[1].replace(/,/g, "")) : null;
+  const printedSample = isNewspaperTable ? doc.sample : sampleText ? Number(sampleText[1].replace(/,/g, "")) : null;
   const fieldwork = isNewspaperTable ? doc.fieldwork : reportedThursdayToSaturday(doc.text) ? { start: isoOffset(published, -4), end: isoOffset(published, -2) } : null;
+  // a sample already held (from Nielsen's own table) stands: a report may quote the part asked another question
+  const sample = row.sample != null && row.sample !== printedSample ? null : printedSample;
   if (fieldwork) assert.equal(fieldwork.end, row.date, `${where}: reported weekday range does not match fieldwork end ${row.date}`);
   adjacentValue(row, "published", published, where);
   if (!row.url) row.url = doc.url || doc.documentUrl;
   if (!row.releaseUrl || row.releaseUrl === doc.receipt.documentUrl) row.releaseUrl = doc.documentUrl;
   if (fieldwork) adjacentValue(row, "dateStart", fieldwork.start, where);
   if (sample) adjacentValue(row, "sample", sample, where);
-  const sourceNote = `${doc.title}, ${doc.publisher}, ${published}; ${isNewspaperTable ? "a contemporary Nielsen poll table retained as a Newspapers.com image scan" : `a contemporary Nielsen report retained as a NewsBank ${doc.receipt.kind === "newsbank-text-rendition" ? "full-text document" : "original PDF"}`}.`;
+  const sourceNote = `${doc.title}, ${doc.publisher}, ${published}; ${isNewspaperTable ? "a contemporary Nielsen poll table retained as a Newspapers.com image scan" : `a contemporary ${mcnair ? "AGB McNair" : "Nielsen"} report retained as a NewsBank ${doc.receipt.kind === "newsbank-text-rendition" ? "full-text document" : "original PDF"}`}.`;
   if (!row.sourceNote || row.sourceNote.startsWith("undefined, ")) row.sourceNote = sourceNote;
   else if (!row.sourceNote.includes(doc.title)) row.sourceNote += ` ${sourceNote}`;
   const links = new Map((row.sources || []).filter(source => !doc.receipt.documentUrl || source.url !== doc.receipt.documentUrl).map(source => [source.url, source]));
@@ -219,6 +230,7 @@ if (fs.existsSync(registeredFile)) {
     const sourceKey = `retained:${candidate.docref}`;
     evidence[sourceKey] = source(receipt.pdf, receipt.title, receipt.source, receipt.published);
     nielsenAdditional.push([candidate.firm, candidate.end, sourceKey]);
+    if (candidate.quoted) sources.get(candidate.docref).quoted = candidate.quoted;
     if (candidate.firstReport) firstReports.add(candidate.docref);
   }
 }
@@ -242,6 +254,7 @@ for (const [firm, end, sourceKey] of [
   const matches = Object.values(D.cyclePolls).flatMap(rows => rows.filter(row => row.firm === firm && row.date === end));
   assert.equal(matches.length, 1, `${firm}|${end}: exactly one canonical wave is required`);
   const checkedRow = { ...matches[0] };
+  delete checkedRow.published;   // a date already recorded is weighed below, not asserted here
   const supplied = admitNielsen(checkedRow, sources.get(document.id), `${firm}|${end}`);
   const existingPublication = facts.waves.find(row => row.house === firm && row.end === end && row.field === "published");
   if (existingPublication && existingPublication.value !== supplied.published) {
@@ -255,7 +268,8 @@ for (const [firm, end, sourceKey] of [
   }
   Object.assign(matches[0], checkedRow);
   fact(firm, end, "published", supplied.published);
-  fact(firm, end, "method_url", document.url);
+  // the link first recorded stands, so publishing our copy does not change it
+  if (!facts.waves.some(row => row.house === firm && row.end === end && row.field === "method_url")) fact(firm, end, "method_url", sources.get(document.id).documentUrl);
   if (matches[0].dateStart) fact(firm, end, "start", matches[0].dateStart);
   if (supplied.sample) fact(firm, end, "sample", supplied.sample);
   const historyRow = history.polls.find(row => row.house === firm && row.end === end);

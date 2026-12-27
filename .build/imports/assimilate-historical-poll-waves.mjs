@@ -146,6 +146,11 @@ export function insertHistoricalManifest(D, manifest) {
         assert.equal(duplicate.length, 1, `${year} ${rowKey(p)}: existing house/date duplicates need adjudication`);
         // the "report prints no sample" mark is the row's own, not the manifest's (apply-newspoll-native-updates.mjs)
         const { sampleUnreported, ...prior } = duplicate[0];
+        // our own copy of the article is linked after the manifest was verified (owner's call, 27 Dec 2026)
+        if (prior.sources) {
+          const kept = prior.sources.filter(s => s.label !== "Self-hosted article PDF" || (p.sources || []).some(o => o.url === s.url));
+          if (kept.length || p.sources) prior.sources = kept; else delete prior.sources;
+        }
         if (SOURCE_UPGRADES.has(sourceId)) {
           if (isDeepStrictEqual(prior, p)) {
             identical.push(sourceId);

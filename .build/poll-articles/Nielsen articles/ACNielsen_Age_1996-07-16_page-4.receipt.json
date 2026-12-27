@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0915E667B9E0",
+  "title": "Coalition's lead widens",
+  "published": "July 16, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0915E667B9E0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-07-16_page-4.pdf",
+  "captureSha256": "3d12be9ecc9816cb89376690a4f77265bef8b5605e4ad0699ae828f8f9a8400d",
+  "pdfSha256": "3d12be9ecc9816cb89376690a4f77265bef8b5605e4ad0699ae828f8f9a8400d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-07-16_page-4.txt",
+  "bodyTextSha256": "9efbc1d8cc278e755f8b8d0fc393cf21fa9f6f01d071b4f1d3eb3bacf9f659b9"
+}

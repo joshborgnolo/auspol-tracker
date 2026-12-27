@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA004094A6B00",
+  "title": "Voters turn backs on big parties",
+  "published": "October 14, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA004094A6B00",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-14_page-1.pdf",
+  "captureSha256": "295c7a20712294d058f17b07d250962d6be293d936a9c972ed412e9f371d93a3",
+  "pdfSha256": "295c7a20712294d058f17b07d250962d6be293d936a9c972ed412e9f371d93a3",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-10-14_page-1.txt",
+  "bodyTextSha256": "d7c13892fa16eae7364879e28f99b3f5a418a241511a031bfc496f5a79a48e17"
+}

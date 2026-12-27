@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA3E1D2165F00",
+  "title": "Voters support veto on Budget",
+  "published": "August 13, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA3E1D2165F00",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-08-13_page-1.pdf",
+  "captureSha256": "2c900433bb3c7b7736b914333ed676a147f561258c39c721b378d9b4f40dac21",
+  "pdfSha256": "2c900433bb3c7b7736b914333ed676a147f561258c39c721b378d9b4f40dac21",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-08-13_page-1.txt",
+  "bodyTextSha256": "ef9882ab65b0bbe16877154a9d05ead2a0de375d7419e75041698d24e0877e16"
+}

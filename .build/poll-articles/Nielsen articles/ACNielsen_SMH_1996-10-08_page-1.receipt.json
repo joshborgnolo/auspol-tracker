@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA36A6952E350",
+  "title": "Howard urged to tackle racism",
+  "published": "October 8, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA36A6952E350",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-10-08_page-1.pdf",
+  "captureSha256": "f06053871b41b9bf9ebcd9d8612c39b938b4aebdaae70a0545a06f0caf4bdb57",
+  "pdfSha256": "f06053871b41b9bf9ebcd9d8612c39b938b4aebdaae70a0545a06f0caf4bdb57",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-10-08_page-1.txt",
+  "bodyTextSha256": "49a65240b17ad23b41f9953ab321446041246b9969a717412ca463af25967d92"
+}

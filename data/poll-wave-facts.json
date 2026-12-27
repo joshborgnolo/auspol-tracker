@@ -4,8 +4,44 @@
     {
       "house": "ACNielsen",
       "end": "1996-05-05",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA4BB7B8C7220"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-05-05",
+      "field": "published",
+      "value": "1996-05-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-05-05",
+      "field": "sample",
+      "value": 2058
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-05-05",
       "field": "start",
       "value": "1996-05-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-02",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC094D2A41C3A8"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-02",
+      "field": "published",
+      "value": "1996-06-04"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-02",
+      "field": "sample",
+      "value": 2062
     },
     {
       "house": "ACNielsen",
@@ -16,8 +52,44 @@
     {
       "house": "ACNielsen",
       "end": "1996-06-16",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC093A1E508368"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-16",
+      "field": "published",
+      "value": "1996-06-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-16",
+      "field": "sample",
+      "value": 2063
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-16",
       "field": "start",
       "value": "1996-06-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-30",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09296AAF7D80"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-30",
+      "field": "published",
+      "value": "1996-07-02"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-06-30",
+      "field": "sample",
+      "value": 2057
     },
     {
       "house": "ACNielsen",
@@ -28,8 +100,44 @@
     {
       "house": "ACNielsen",
       "end": "1996-07-14",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0915E667B9E0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-07-14",
+      "field": "published",
+      "value": "1996-07-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-07-14",
+      "field": "sample",
+      "value": 2055
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-07-14",
       "field": "start",
       "value": "1996-07-12"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-08-11",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA3E1D2165F00"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-08-11",
+      "field": "published",
+      "value": "1996-08-13"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-08-11",
+      "field": "sample",
+      "value": 2059
     },
     {
       "house": "ACNielsen",
@@ -40,8 +148,32 @@
     {
       "house": "ACNielsen",
       "end": "1996-08-25",
+      "field": "sample",
+      "value": 2057
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-08-25",
       "field": "start",
       "value": "1996-08-23"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-10-06",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA36A6952E350"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-10-06",
+      "field": "published",
+      "value": "1996-10-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-10-06",
+      "field": "sample",
+      "value": 2078
     },
     {
       "house": "ACNielsen",
@@ -52,8 +184,32 @@
     {
       "house": "ACNielsen",
       "end": "1996-11-03",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA32F70CF5898"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-11-03",
+      "field": "published",
+      "value": "1996-11-05"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-11-03",
+      "field": "sample",
+      "value": 2060
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-11-03",
       "field": "start",
       "value": "1996-11-01"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1996-12-01",
+      "field": "sample",
+      "value": 2065
     },
     {
       "house": "ACNielsen",
@@ -64,8 +220,32 @@
     {
       "house": "ACNielsen",
       "end": "1997-01-19",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA268CF24E460"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-01-19",
+      "field": "published",
+      "value": "1997-01-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-01-19",
+      "field": "sample",
+      "value": 1956
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-01-19",
       "field": "start",
       "value": "1997-01-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-02-16",
+      "field": "sample",
+      "value": 2053
     },
     {
       "house": "ACNielsen",
@@ -76,8 +256,32 @@
     {
       "house": "ACNielsen",
       "end": "1997-04-13",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA1B56C421400"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-04-13",
+      "field": "published",
+      "value": "1997-04-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-04-13",
+      "field": "sample",
+      "value": 2064
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-04-13",
       "field": "start",
       "value": "1997-04-11"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-04-27",
+      "field": "sample",
+      "value": 2055
     },
     {
       "house": "ACNielsen",
@@ -88,8 +292,44 @@
     {
       "house": "ACNielsen",
       "end": "1997-05-04",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA18775F9C790"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-04",
+      "field": "published",
+      "value": "1997-05-06"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-04",
+      "field": "sample",
+      "value": 1032
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-04",
       "field": "start",
       "value": "1997-05-02"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-25",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA15390579FD0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-25",
+      "field": "published",
+      "value": "1997-05-28"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-05-25",
+      "field": "sample",
+      "value": 2065
     },
     {
       "house": "ACNielsen",
@@ -100,8 +340,44 @@
     {
       "house": "ACNielsen",
       "end": "1997-08-17",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA0842C713668"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-08-17",
+      "field": "published",
+      "value": "1997-08-22"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-08-17",
+      "field": "sample",
+      "value": 2053
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-08-17",
       "field": "start",
       "value": "1997-08-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-12",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA004094A6B00"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-12",
+      "field": "published",
+      "value": "1997-10-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-12",
+      "field": "sample",
+      "value": 2057
     },
     {
       "house": "ACNielsen",
@@ -124,6 +400,12 @@
     {
       "house": "ACNielsen",
       "end": "1997-10-18",
+      "field": "sample",
+      "value": 1230
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-10-18",
       "field": "start",
       "value": "1997-10-17"
     },
@@ -142,8 +424,20 @@
     {
       "house": "ACNielsen",
       "end": "1997-11-23",
+      "field": "sample",
+      "value": 2071
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1997-11-23",
       "field": "start",
       "value": "1997-11-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-02-01",
+      "field": "sample",
+      "value": 2059
     },
     {
       "house": "ACNielsen",
@@ -166,8 +460,20 @@
     {
       "house": "ACNielsen",
       "end": "1998-03-01",
+      "field": "sample",
+      "value": 2062
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-03-01",
       "field": "start",
       "value": "1998-02-28"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-03-29",
+      "field": "sample",
+      "value": 2071
     },
     {
       "house": "ACNielsen",
@@ -202,6 +508,12 @@
     {
       "house": "ACNielsen",
       "end": "1998-05-24",
+      "field": "sample",
+      "value": 2054
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-05-24",
       "field": "start",
       "value": "1998-05-22"
     },
@@ -220,8 +532,32 @@
     {
       "house": "ACNielsen",
       "end": "1998-06-21",
+      "field": "sample",
+      "value": 2075
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-06-21",
       "field": "start",
       "value": "1998-06-19"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-07-19",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0273E0E14068"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-07-19",
+      "field": "published",
+      "value": "1998-07-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-07-19",
+      "field": "sample",
+      "value": 2067
     },
     {
       "house": "ACNielsen",
@@ -244,8 +580,32 @@
     {
       "house": "ACNielsen",
       "end": "1998-08-15",
+      "field": "sample",
+      "value": 2072
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-08-15",
       "field": "start",
       "value": "1998-08-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-01",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9CADE05E29D0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-01",
+      "field": "published",
+      "value": "1998-09-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-01",
+      "field": "sample",
+      "value": 2083
     },
     {
       "house": "ACNielsen",
@@ -256,8 +616,44 @@
     {
       "house": "ACNielsen",
       "end": "1998-09-09",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9C9B1C05C460"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-09",
+      "field": "published",
+      "value": "1998-09-11"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-09",
+      "field": "sample",
+      "value": 2077
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-09",
       "field": "start",
       "value": "1998-09-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-16",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9C8839F98D80"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-16",
+      "field": "published",
+      "value": "1998-09-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-16",
+      "field": "sample",
+      "value": 1960
     },
     {
       "house": "ACNielsen",
@@ -292,8 +688,20 @@
     {
       "house": "ACNielsen",
       "end": "1998-09-29",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC01F641EC1C78"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-29",
       "field": "published",
       "value": "1998-10-01"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-09-29",
+      "field": "sample",
+      "value": 2029
     },
     {
       "house": "ACNielsen",
@@ -310,8 +718,20 @@
     {
       "house": "ACNielsen",
       "end": "1999-02-27",
+      "field": "sample",
+      "value": 2063
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-02-27",
       "field": "start",
       "value": "1999-02-25"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-04-11",
+      "field": "sample",
+      "value": 2059
     },
     {
       "house": "ACNielsen",
@@ -322,8 +742,44 @@
     {
       "house": "ACNielsen",
       "end": "1999-05-16",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFF06C9608728"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-05-16",
+      "field": "published",
+      "value": "1999-05-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-05-16",
+      "field": "sample",
+      "value": 2060
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-05-16",
       "field": "start",
       "value": "1999-05-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-06-05",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9A2F85BB3960"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-06-05",
+      "field": "published",
+      "value": "1999-06-07"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-06-05",
+      "field": "sample",
+      "value": 2063
     },
     {
       "house": "ACNielsen",
@@ -334,14 +790,44 @@
     {
       "house": "ACNielsen",
       "end": "1999-07-18",
+      "field": "sample",
+      "value": 2061
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-07-18",
       "field": "start",
       "value": "1999-07-16"
     },
     {
       "house": "ACNielsen",
       "end": "1999-08-15",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFE6D43FAA958"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-08-15",
+      "field": "published",
+      "value": "1999-08-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-08-15",
+      "field": "sample",
+      "value": 2063
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-08-15",
       "field": "start",
       "value": "1999-08-13"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1999-10-10",
+      "field": "sample",
+      "value": 2057
     },
     {
       "house": "ACNielsen",
@@ -400,8 +886,32 @@
     {
       "house": "ACNielsen",
       "end": "2000-03-26",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105466C198830805"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-03-26",
+      "field": "published",
+      "value": "2000-03-28"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-03-26",
+      "field": "sample",
+      "value": 2077
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-03-26",
       "field": "start",
       "value": "2000-03-24"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-05-21",
+      "field": "sample",
+      "value": 2063
     },
     {
       "house": "ACNielsen",
@@ -412,8 +922,20 @@
     {
       "house": "ACNielsen",
       "end": "2000-07-16",
+      "field": "sample",
+      "value": 2057
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-07-16",
       "field": "start",
       "value": "2000-07-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-08-13",
+      "field": "sample",
+      "value": 2062
     },
     {
       "house": "ACNielsen",
@@ -424,8 +946,20 @@
     {
       "house": "ACNielsen",
       "end": "2000-09-24",
+      "field": "sample",
+      "value": 2063
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-09-24",
       "field": "start",
       "value": "2000-09-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2000-11-05",
+      "field": "sample",
+      "value": 2066
     },
     {
       "house": "ACNielsen",
@@ -436,8 +970,32 @@
     {
       "house": "ACNielsen",
       "end": "2001-02-11",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461C00908B2C9"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-02-11",
+      "field": "published",
+      "value": "2001-02-13"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-02-11",
+      "field": "sample",
+      "value": 2068
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-02-11",
       "field": "start",
       "value": "2001-02-09"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-03-11",
+      "field": "sample",
+      "value": 2059
     },
     {
       "house": "ACNielsen",
@@ -448,8 +1006,32 @@
     {
       "house": "ACNielsen",
       "end": "2001-04-08",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461807781F865"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-04-08",
+      "field": "published",
+      "value": "2001-04-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-04-08",
+      "field": "sample",
+      "value": 1868
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-04-08",
       "field": "start",
       "value": "2001-04-06"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-05-06",
+      "field": "sample",
+      "value": 2072
     },
     {
       "house": "ACNielsen",
@@ -460,14 +1042,44 @@
     {
       "house": "ACNielsen",
       "end": "2001-05-27",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054614D93398F95"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-05-27",
+      "field": "published",
+      "value": "2001-05-29"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-05-27",
+      "field": "sample",
+      "value": 2082
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-05-27",
       "field": "start",
       "value": "2001-05-25"
     },
     {
       "house": "ACNielsen",
       "end": "2001-08-12",
+      "field": "sample",
+      "value": 2065
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-08-12",
       "field": "start",
       "value": "2001-08-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-09-02",
+      "field": "sample",
+      "value": 2058
     },
     {
       "house": "ACNielsen",
@@ -484,8 +1096,20 @@
     {
       "house": "ACNielsen",
       "end": "2001-09-23",
+      "field": "sample",
+      "value": 2070
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-09-23",
       "field": "start",
       "value": "2001-09-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-10-10",
+      "field": "sample",
+      "value": 2059
     },
     {
       "house": "ACNielsen",
@@ -496,14 +1120,56 @@
     {
       "house": "ACNielsen",
       "end": "2001-10-21",
+      "field": "sample",
+      "value": 2068
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-10-21",
       "field": "start",
       "value": "2001-10-18"
     },
     {
       "house": "ACNielsen",
       "end": "2001-10-28",
+      "field": "sample",
+      "value": 1925
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-10-28",
       "field": "start",
       "value": "2001-10-26"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-11-08",
+      "field": "sample",
+      "value": 2024
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2001-11-08",
+      "field": "start",
+      "value": "2001-11-07"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-01-14",
+      "field": "sample",
+      "value": 1549
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-01-14",
+      "field": "start",
+      "value": "2003-01-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-05-04",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "ACNielsen",
@@ -514,8 +1180,20 @@
     {
       "house": "ACNielsen",
       "end": "2003-05-18",
+      "field": "sample",
+      "value": 1413
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-05-18",
       "field": "start",
       "value": "2003-05-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-09-21",
+      "field": "sample",
+      "value": 1423
     },
     {
       "house": "ACNielsen",
@@ -526,8 +1204,20 @@
     {
       "house": "ACNielsen",
       "end": "2003-12-07",
+      "field": "sample",
+      "value": 1363
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2003-12-07",
       "field": "start",
       "value": "2003-12-05"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-02-29",
+      "field": "sample",
+      "value": 1426
     },
     {
       "house": "ACNielsen",
@@ -538,8 +1228,20 @@
     {
       "house": "ACNielsen",
       "end": "2004-03-28",
+      "field": "sample",
+      "value": 1403
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-03-28",
       "field": "start",
       "value": "2004-03-26"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-04-25",
+      "field": "sample",
+      "value": 1411
     },
     {
       "house": "ACNielsen",
@@ -550,8 +1252,20 @@
     {
       "house": "ACNielsen",
       "end": "2004-05-23",
+      "field": "sample",
+      "value": 1409
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-05-23",
       "field": "start",
       "value": "2004-05-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-06-19",
+      "field": "sample",
+      "value": 1419
     },
     {
       "house": "ACNielsen",
@@ -562,8 +1276,20 @@
     {
       "house": "ACNielsen",
       "end": "2004-07-18",
+      "field": "sample",
+      "value": 1414
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-07-18",
       "field": "start",
       "value": "2004-07-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-08-15",
+      "field": "sample",
+      "value": 1413
     },
     {
       "house": "ACNielsen",
@@ -574,8 +1300,20 @@
     {
       "house": "ACNielsen",
       "end": "2004-09-05",
+      "field": "sample",
+      "value": 1415
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-09-05",
       "field": "start",
       "value": "2004-09-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-09-16",
+      "field": "sample",
+      "value": 1408
     },
     {
       "house": "ACNielsen",
@@ -586,8 +1324,20 @@
     {
       "house": "ACNielsen",
       "end": "2004-09-23",
+      "field": "sample",
+      "value": 1417
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-09-23",
       "field": "start",
       "value": "2004-09-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-10-02",
+      "field": "sample",
+      "value": 1397
     },
     {
       "house": "ACNielsen",
@@ -603,9 +1353,321 @@
     },
     {
       "house": "ACNielsen",
+      "end": "2004-10-07",
+      "field": "sample",
+      "value": 2029
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2004-10-07",
+      "field": "start",
+      "value": "2004-10-05"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-01-22",
+      "field": "sample",
+      "value": 1413
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-01-22",
+      "field": "start",
+      "value": "2005-01-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-02-13",
+      "field": "sample",
+      "value": 1407
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-02-13",
+      "field": "start",
+      "value": "2005-02-11"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-03-13",
+      "field": "sample",
+      "value": 1415
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-03-13",
+      "field": "start",
+      "value": "2005-03-11"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-04-10",
+      "field": "sample",
+      "value": 1384
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-04-10",
+      "field": "start",
+      "value": "2005-04-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-05-08",
+      "field": "sample",
+      "value": 1409
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-05-08",
+      "field": "start",
+      "value": "2005-05-06"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-06-05",
+      "field": "sample",
+      "value": 1401
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-06-05",
+      "field": "start",
+      "value": "2005-06-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-07-03",
+      "field": "sample",
+      "value": 1416
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-07-03",
+      "field": "start",
+      "value": "2005-07-01"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-07-31",
+      "field": "sample",
+      "value": 1428
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-07-31",
+      "field": "start",
+      "value": "2005-07-29"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-08-28",
+      "field": "sample",
+      "value": 1360
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-08-28",
+      "field": "start",
+      "value": "2005-08-26"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-09-25",
+      "field": "sample",
+      "value": 1418
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-09-25",
+      "field": "start",
+      "value": "2005-09-22"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-10-23",
+      "field": "sample",
+      "value": 1409
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-10-23",
+      "field": "start",
+      "value": "2005-10-20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-11-20",
+      "field": "sample",
+      "value": 1413
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-11-20",
+      "field": "start",
+      "value": "2005-11-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-12-18",
+      "field": "sample",
+      "value": 1423
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2005-12-18",
+      "field": "start",
+      "value": "2005-12-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-01-29",
+      "field": "sample",
+      "value": 1325
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-01-29",
+      "field": "start",
+      "value": "2006-01-26"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-02-26",
+      "field": "sample",
+      "value": 1399
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-02-26",
+      "field": "start",
+      "value": "2006-02-23"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-03-26",
+      "field": "sample",
+      "value": 1442
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-03-26",
+      "field": "start",
+      "value": "2006-03-23"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-04-23",
+      "field": "sample",
+      "value": 1189
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-04-23",
+      "field": "start",
+      "value": "2006-04-20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-05-20",
+      "field": "sample",
+      "value": 1427
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-05-20",
+      "field": "start",
+      "value": "2006-05-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-06-17",
+      "field": "sample",
+      "value": 1425
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2006-06-17",
+      "field": "start",
+      "value": "2006-06-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-02-10",
+      "field": "sample",
+      "value": 1412
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-02-10",
+      "field": "start",
+      "value": "2007-02-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-03-10",
+      "field": "sample",
+      "value": 1404
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-03-10",
+      "field": "start",
+      "value": "2007-03-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-04-21",
+      "field": "sample",
+      "value": 1107
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-04-21",
+      "field": "start",
+      "value": "2007-04-19"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-05-19",
+      "field": "sample",
+      "value": 1403
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-05-19",
+      "field": "start",
+      "value": "2007-05-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-06-16",
+      "field": "sample",
+      "value": 1403
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-06-16",
+      "field": "start",
+      "value": "2007-06-14"
+    },
+    {
+      "house": "ACNielsen",
       "end": "2007-07-14",
       "field": "published",
       "value": "2007-07-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-07-14",
+      "field": "sample",
+      "value": 1412
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-07-14",
+      "field": "start",
+      "value": "2007-07-12"
     },
     {
       "house": "ACNielsen",
@@ -615,9 +1677,33 @@
     },
     {
       "house": "ACNielsen",
+      "end": "2007-08-11",
+      "field": "sample",
+      "value": 1410
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-08-11",
+      "field": "start",
+      "value": "2007-08-09"
+    },
+    {
+      "house": "ACNielsen",
       "end": "2007-09-08",
       "field": "published",
       "value": "2007-09-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-09-08",
+      "field": "sample",
+      "value": 1380
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-09-08",
+      "field": "start",
+      "value": "2007-09-06"
     },
     {
       "house": "ACNielsen",
@@ -627,9 +1713,45 @@
     },
     {
       "house": "ACNielsen",
+      "end": "2007-10-06",
+      "field": "sample",
+      "value": 1405
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-06",
+      "field": "start",
+      "value": "2007-10-04"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-17",
+      "field": "sample",
+      "value": 1126
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-17",
+      "field": "start",
+      "value": "2007-10-15"
+    },
+    {
+      "house": "ACNielsen",
       "end": "2007-10-31",
       "field": "published",
       "value": "2007-11-02"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-31",
+      "field": "sample",
+      "value": 1476
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-31",
+      "field": "start",
+      "value": "2007-10-29"
     },
     {
       "house": "ACNielsen",
@@ -639,9 +1761,357 @@
     },
     {
       "house": "ACNielsen",
+      "end": "2007-11-14",
+      "field": "sample",
+      "value": 1465
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-11-14",
+      "field": "start",
+      "value": "2007-11-12"
+    },
+    {
+      "house": "ACNielsen",
       "end": "2007-11-21",
       "field": "published",
       "value": "2007-11-23"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-11-21",
+      "field": "sample",
+      "value": 2071
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-11-21",
+      "field": "start",
+      "value": "2007-11-19"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-05-17",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-05-17",
+      "field": "start",
+      "value": "2008-05-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-06-14",
+      "field": "sample",
+      "value": 1401
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-06-14",
+      "field": "start",
+      "value": "2008-06-12"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-07-19",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-07-19",
+      "field": "start",
+      "value": "2008-07-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-08-16",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-08-16",
+      "field": "start",
+      "value": "2008-08-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-09-20",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-09-20",
+      "field": "start",
+      "value": "2008-09-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-10-18",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-10-18",
+      "field": "start",
+      "value": "2008-10-16"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-11-15",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-11-15",
+      "field": "start",
+      "value": "2008-11-13"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-03-27",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-03-27",
+      "field": "start",
+      "value": "2009-03-25"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-05-16",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-05-16",
+      "field": "start",
+      "value": "2009-05-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-06-27",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-06-27",
+      "field": "start",
+      "value": "2009-06-25"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-08-15",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-08-15",
+      "field": "start",
+      "value": "2009-08-13"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-09-12",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-09-12",
+      "field": "start",
+      "value": "2009-09-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-10-10",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-10-10",
+      "field": "start",
+      "value": "2009-10-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-11-07",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-11-07",
+      "field": "start",
+      "value": "2009-11-05"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-11-28",
+      "field": "sample",
+      "value": 1200
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-11-28",
+      "field": "start",
+      "value": "2009-11-27"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-02-06",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-02-06",
+      "field": "start",
+      "value": "2010-02-04"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-03-06",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-03-06",
+      "field": "start",
+      "value": "2010-03-04"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-04-17",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-04-17",
+      "field": "start",
+      "value": "2010-04-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-05-08",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-05-08",
+      "field": "start",
+      "value": "2010-05-06"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-06-05",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-06-05",
+      "field": "start",
+      "value": "2010-06-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-06-25",
+      "field": "sample",
+      "value": 993
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-06-25",
+      "field": "start",
+      "value": "2010-06-24"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-10",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-10",
+      "field": "start",
+      "value": "2010-07-08"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-22",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-22",
+      "field": "start",
+      "value": "2010-07-20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-29",
+      "field": "sample",
+      "value": 1356
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-07-29",
+      "field": "start",
+      "value": "2010-07-27"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-05",
+      "field": "sample",
+      "value": 1369
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-05",
+      "field": "start",
+      "value": "2010-08-03"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-12",
+      "field": "sample",
+      "value": 1346
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-12",
+      "field": "start",
+      "value": "2010-08-10"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-19",
+      "field": "sample",
+      "value": 2040
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2010-08-19",
+      "field": "start",
+      "value": "2010-08-17"
     },
     {
       "house": "AGB McNair",
@@ -27393,6 +28863,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2010-10-23",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2010-10-23",
+      "field": "start",
+      "value": "2010-10-21"
+    },
+    {
+      "house": "Nielsen",
       "end": "2010-11-20",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F133A4CE481B9D560"
@@ -27411,6 +28893,12 @@
     },
     {
       "house": "Nielsen",
+      "end": "2010-11-20",
+      "field": "start",
+      "value": "2010-11-18"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-02-12",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0"
@@ -27420,6 +28908,12 @@
       "end": "2011-02-12",
       "field": "published",
       "value": "2011-02-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-02-12",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",
@@ -27441,6 +28935,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-03-12",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-03-12",
+      "field": "start",
+      "value": "2011-03-10"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-04-16",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F136ACB085079BA48"
@@ -27453,6 +28959,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-04-16",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-04-16",
+      "field": "start",
+      "value": "2011-04-14"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-05-14",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F137405960F54ED40"
@@ -27462,6 +28980,12 @@
       "end": "2011-05-14",
       "field": "published",
       "value": "2011-05-16"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-05-14",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",
@@ -27483,6 +29007,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-06-16",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-06-16",
+      "field": "start",
+      "value": "2011-06-14"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-07-16",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1388C743933F17F0"
@@ -27501,6 +29037,12 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-07-16",
+      "field": "start",
+      "value": "2011-07-14"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-08-13",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F139201819A721888"
@@ -27510,6 +29052,12 @@
       "end": "2011-08-13",
       "field": "published",
       "value": "2011-08-15"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-08-13",
+      "field": "sample",
+      "value": 1400
     },
     {
       "house": "Nielsen",
@@ -27537,6 +29085,12 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-09-10",
+      "field": "start",
+      "value": "2011-09-08"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-10-15",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13A6C2029D996868"
@@ -27546,6 +29100,18 @@
       "end": "2011-10-15",
       "field": "published",
       "value": "2011-10-17"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-10-15",
+      "field": "sample",
+      "value": 1401
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-10-15",
+      "field": "start",
+      "value": "2011-10-13"
     },
     {
       "house": "Nielsen",
@@ -27561,6 +29127,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-11-12",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-11-12",
+      "field": "start",
+      "value": "2011-11-10"
+    },
+    {
+      "house": "Nielsen",
       "end": "2011-12-10",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13B9378B53977508"
@@ -27573,6 +29151,18 @@
     },
     {
       "house": "Nielsen",
+      "end": "2011-12-10",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2011-12-10",
+      "field": "start",
+      "value": "2011-12-08"
+    },
+    {
+      "house": "Nielsen",
       "end": "2012-02-04",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13CBACC53157E5A0"
@@ -27582,6 +29172,18 @@
       "end": "2012-02-04",
       "field": "published",
       "value": "2012-02-06"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-02-04",
+      "field": "sample",
+      "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2012-02-04",
+      "field": "start",
+      "value": "2012-02-02"
     },
     {
       "house": "Nielsen",
@@ -27948,6 +29550,24 @@
       "end": "2014-04-13",
       "field": "published",
       "value": "2014-04-14"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-05-17",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14DE3590EFDAD2F0"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-05-17",
+      "field": "published",
+      "value": "2014-05-19"
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-05-17",
+      "field": "start",
+      "value": "2014-05-15"
     },
     {
       "house": "Quadrant",

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9A2F85BB3960",
+  "title": "The GST deal you want, even if you'll be worse off",
+  "published": "June 7, 1999",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9A2F85BB3960",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-06-07_page-1.pdf",
+  "captureSha256": "711a0cd9aec96da4246a45e5ea50635814467c8a0910ce36576cb7f2a9bd0183",
+  "pdfSha256": "711a0cd9aec96da4246a45e5ea50635814467c8a0910ce36576cb7f2a9bd0183",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-06-07_page-1.txt",
+  "bodyTextSha256": "7fa22de1bbf11b6c49bc2820c76b4b69896cfde279437f60ee6f39619b9b3722"
+}

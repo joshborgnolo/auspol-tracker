@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9C9B1C05C460",
+  "title": "Labor suffers early setback",
+  "published": "September 11, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9C9B1C05C460",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-11_page-1.pdf",
+  "captureSha256": "c287959b8a9a79043190431f3ea457541dd6f5da77d1e58155138b11b7535410",
+  "pdfSha256": "c287959b8a9a79043190431f3ea457541dd6f5da77d1e58155138b11b7535410",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-09-11_page-1.txt",
+  "bodyTextSha256": "dc076a0b810965f62e4010ebebad7dd25290e30e7ebe022671877122b0bd27c3"
+}

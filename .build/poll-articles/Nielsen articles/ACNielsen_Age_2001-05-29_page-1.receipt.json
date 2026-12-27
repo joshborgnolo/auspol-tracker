@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1054614D93398F95",
+  "title": "Voter tick for budget, poll shows",
+  "published": "May 29, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054614D93398F95",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-05-29_page-1.pdf",
+  "captureSha256": "b1388f81ec4845a48ef8b41d3eb12fb6dc8ae2971f5170ace7e8f489055d2e46",
+  "pdfSha256": "b1388f81ec4845a48ef8b41d3eb12fb6dc8ae2971f5170ace7e8f489055d2e46",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-05-29_page-1.txt",
+  "bodyTextSha256": "b03bb2102398bc8fc03c9fd869fe2edb7257bf6f5f68ca1839e13183be9c1f95"
+}

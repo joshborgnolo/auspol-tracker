@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC0273E0E14068",
+  "title": "Beazley losing votes to Hanson",
+  "published": "July 21, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0273E0E14068",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-07-21_page-1.pdf",
+  "captureSha256": "5af3692b1cb3c7fffb2cdba0f9a55d3f6f0748d1d891762a5643bb6dfd5f1aef",
+  "pdfSha256": "5af3692b1cb3c7fffb2cdba0f9a55d3f6f0748d1d891762a5643bb6dfd5f1aef",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-07-21_page-1.txt",
+  "bodyTextSha256": "886ac37a593f6798cb8f3999554b31338343db99294ef608dbbc294f3a4320ee"
+}

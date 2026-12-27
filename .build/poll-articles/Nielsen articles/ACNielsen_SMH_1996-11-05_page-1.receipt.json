@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA32F70CF5898",
+  "title": "Nation divided over the Hanson agenda",
+  "published": "November 5, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA32F70CF5898",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-11-05_page-1.pdf",
+  "captureSha256": "6acbe7b6fe38dfdd67d3a8b83a77332fe3ebdef524771c0b591f6bce51e64915",
+  "pdfSha256": "6acbe7b6fe38dfdd67d3a8b83a77332fe3ebdef524771c0b591f6bce51e64915",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-11-05_page-1.txt",
+  "bodyTextSha256": "05450ba9ccf75303006ab6bb9df6008c3fcaf6875afcce14c67040721d7e8410"
+}

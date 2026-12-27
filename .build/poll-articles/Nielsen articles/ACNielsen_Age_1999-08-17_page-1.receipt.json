@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BBFE6D43FAA958",
+  "title": "Republic now a chance",
+  "published": "August 17, 1999",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BBFE6D43FAA958",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-08-17_page-1.pdf",
+  "captureSha256": "e98b1fe093820155db55dec16ec013bf7d13c76025cd8ca9f43a94710196e49d",
+  "pdfSha256": "e98b1fe093820155db55dec16ec013bf7d13c76025cd8ca9f43a94710196e49d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-08-17_page-1.txt",
+  "bodyTextSha256": "a57652ec23ad6c0c7e4ae167a83766814f2c7a30e11d7d18a3e478ced15bd1bf"
+}

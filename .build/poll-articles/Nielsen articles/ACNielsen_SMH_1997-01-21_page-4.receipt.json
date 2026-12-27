@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA268CF24E460",
+  "title": "Poll gives returning PM a warm welcome",
+  "published": "January 21, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA268CF24E460",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-01-21_page-4.pdf",
+  "captureSha256": "156bd961afd53a1c6c4839ed61d52e5dd3ab25e362cd0076291efcf0722b88bc",
+  "pdfSha256": "156bd961afd53a1c6c4839ed61d52e5dd3ab25e362cd0076291efcf0722b88bc",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-01-21_page-4.txt",
+  "bodyTextSha256": "f115422947dea404c8dc49ff7b441209b7f177070513fafbe8ad7ce1a0c22bd7"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC01F641EC1C78",
+  "title": "Coalition puts its nose in front: poll",
+  "published": "October 1, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC01F641EC1C78",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-01_page-1.pdf",
+  "captureSha256": "4e693c6002910f47e830f4df3f0882f90b94e751f262fe0f9df5c8426449169d",
+  "pdfSha256": "4e693c6002910f47e830f4df3f0882f90b94e751f262fe0f9df5c8426449169d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-01_page-1.txt",
+  "bodyTextSha256": "184cd01a0b1dcbd44c9373d0019b0f2dbe4e888a1974d1d8741f76573f0da023"
+}

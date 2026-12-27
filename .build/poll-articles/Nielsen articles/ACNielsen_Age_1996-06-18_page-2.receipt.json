@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC093A1E508368",
+  "title": "Unscathed coalition gains from small fry",
+  "published": "June 18, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC093A1E508368",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-06-18_page-2.pdf",
+  "captureSha256": "572a97f03405bed3262e1d64459aae5c175c2e61e019eeff0bbe76098996f7dd",
+  "pdfSha256": "572a97f03405bed3262e1d64459aae5c175c2e61e019eeff0bbe76098996f7dd",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-06-18_page-2.txt",
+  "bodyTextSha256": "17d4601b67a2fb999e8594370e9291d70c06fa65e0f6745167493d16c6e1b756"
+}

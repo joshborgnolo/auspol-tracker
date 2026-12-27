@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA4BB7B8C7220",
+  "title": "Polls give Howard dream start in top job",
+  "published": "May 8, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA4BB7B8C7220",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-05-08_page-3.pdf",
+  "captureSha256": "773860c1850849ff2d2ea8d630d392fa37edc0d788e320f0feb2965a6a716331",
+  "pdfSha256": "773860c1850849ff2d2ea8d630d392fa37edc0d788e320f0feb2965a6a716331",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-05-08_page-3.txt",
+  "bodyTextSha256": "74f35a907161014c9874c2757944a71e370ba9e007268ae31fb7817b3e909a38"
+}

@@ -18,6 +18,9 @@ for (const [text, field, value, proves] of [
   ["The Government's primary vote dipped to 43, with Labor's sliding to 35.", "lnp", 43, true],
   ["The Government's primary vote fell to 30.", "lnp", 30, false],
   ["The Labor Government's primary vote fell to 30.", "lnp", 30, false],
+  ["The Coalition's primary vote rose 3 points, with Labor also up one point to 42.", "alp", 42, true],
+  ["Labor's primary vote rose to 42.5 per cent.", "alp", 42, false],
+  ["Labor's vote also rose by 1 per cent to 42, giving the Coalition a lead on first preferences.", "alp", 42, true],
 ]) assert.equal(Boolean(nielsenPrimaryProof(text, field, value)), proves, text);
 const runAdmission = () => execFileSync(process.execPath, [".build/imports/admit-newsbank-2011-2014.mjs", "--apply"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const canonicalBefore = JSON.parse(execFileSync("git", ["show", "HEAD:data/polls.json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
@@ -25,7 +28,7 @@ const canonicalBefore = JSON.parse(execFileSync("git", ["show", "HEAD:data/polls
 const firstRun = JSON.parse(runAdmission());
 const registeredSources = read(".build/historical-poll-src/research/nielsen-publication-evidence.json");
 /* a registered article whose date the history or facts already contradict is logged, not admitted */
-const held = registeredSources.candidates.filter(c => firstRun.changes.some(change => change.startsWith(`${c.firm} ${c.end}: `) && change.includes("did not accept")));
+const held = registeredSources.candidates.filter(c => firstRun.changes.some(change => change.startsWith(`${c.firm} ${c.end}: `) && change.includes("did not accept") && change.endsWith(`from ${c.docref}`)));
 const admitted = 5 + registeredSources.candidates.length - held.length + 2;
 assert.equal(firstRun.nielsenSourceDocuments, admitted);
 for (const file of ["data/polls.json", "data/poll-wave-facts.json", "data/history-polls-2004-2025.json"]) {
@@ -75,9 +78,8 @@ for (const { date, firm, source, cycle } of receipts.candidates) {
     assert.equal(sourceRow.sample, document.sample);
     assert(sourceRow.sourceNote.includes("Newspapers.com"));
     assert(sourceRow.sources.some(link => link.label === "Newspapers.com page" && link.url === document.documentUrl));
-    /* the scan stays in .build/poll-articles/ and is not published: the row links to the page outside */
-    assert.equal(document.url, document.documentUrl);
-    assert(sourceRow.sources.every(link => !link.url.startsWith("https://auspoltracker.com/")));
+    /* the row keeps the page's address; our copy is linked beside it (owner's call, 27 Dec 2026) */
+    assert(document.url === document.documentUrl || document.url.startsWith("https://auspoltracker.com/poll-articles/"));
     for (const [field, value] of [["published", byDate.get(date)[0]], ["start", document.fieldwork.start], ["sample", document.sample]]) {
       assert.equal(facts.waves.find(item => item.house === firm && item.end === date && item.field === field).value, value);
     }
@@ -98,7 +100,7 @@ for (const { date, firm, source, cycle } of receipts.candidates) {
 }
 
 for (const { end, expectedStart, expectedPublished, expectedSample, title, historicStart } of [
-  { end: "2011-02-12", expectedStart: "2011-02-10", expectedPublished: "2011-02-14", expectedSample: undefined, title: "Coalition surges to decisive lead" },
+  { end: "2011-02-12", expectedStart: "2011-02-10", expectedPublished: "2011-02-14", expectedSample: 1400, title: "Coalition surges to decisive lead" },
   { end: "2012-05-10", expectedStart: undefined, expectedPublished: "2012-05-12", expectedSample: undefined, historicStart: "2012-05-09", title: "PM's cash splash leaves voters cold" },
   { end: "2012-08-25", expectedStart: "2012-08-23", expectedPublished: "2012-08-27", expectedSample: 1400, title: "Poll gives Labor glimmer of hope" },
   { end: "2012-10-20", expectedStart: undefined, expectedPublished: "2012-10-22", expectedSample: 1400, historicStart: "2012-10-18", title: "Gillard puts Abbott to shame" },
@@ -129,11 +131,11 @@ for (const end of ["2012-08-25", "2012-10-20", "2012-11-17", "2014-02-15"]) {
   assert.equal(facts.waves.find(row => row.house === "Nielsen" && row.end === end && row.field === "sample").value, 1400);
 }
 const conflicted1998 = Object.values(polls.cyclePolls).flat().find(row => row.firm === "ACNielsen" && row.date === "1998-09-29");
-assert.equal(conflicted1998.published, undefined);
+assert.equal(conflicted1998.published, "1998-10-01");   // the first report; the 3 October article is a later mention
 assert(!conflicted1998.sources?.some(source => source.url.includes("11BC9C596280A058")));
 assert.equal(facts.waves.find(row => row.house === "ACNielsen" && row.end === "1998-09-29" && row.field === "published").value, "1998-10-01");
 assert(firstRun.changes.some(change => change.includes("preserved existing publication 1998-10-01") && change.includes("1998-10-03")));
-/* every registered article: figures as they were, one record link, the scan not published */
+/* every registered article: figures as they were, one record link, our copy linked */
 for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   const key = `${firm} ${end}`;
   const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
@@ -144,8 +146,10 @@ for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   if (historic) assert.equal(historic.published, row.published, `${key}: history gives the article's date`);
   assert.equal(row.published, new Date(`${read(receipt).published} UTC`).toISOString().slice(0, 10), key);
   assert.equal(row.sources.filter(source => source.url.includes(encodeURIComponent(docref))).length, 1, `${key}: one record link`);
-  assert.equal(articleLink(receipt.replace(/\.receipt\.json$/, ".pdf")), read(receipt).documentUrl, `${key}: the scan's address is its NewsBank record`);
-  assert(row.sources.every(source => !source.url.startsWith("https://auspoltracker.com/poll-articles/") || !source.url.includes("Nielsen_") || previous.sources?.some(old => old.url === source.url)), `${key}: no new public copy`);
+  /* owner's call, 27 Dec 2026: our copy is published and linked beside the record */
+  const ours = articleLink(receipt.replace(/\.receipt\.json$/, ".pdf"));
+  assert.match(ours, /^https:\/\/auspoltracker\.com\/poll-articles\//, `${key}: our copy is published`);
+  assert(row.sources.some(source => source.url === ours), `${key}: our copy is linked`);
 }
 execFileSync(process.execPath, [".build/newtracker/gen-data.mjs"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.1998\.[a-f0-9]+\.json$/.test(file));

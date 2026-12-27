@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105461C00908B2C9",
+  "title": "Voters deserting Howard",
+  "published": "February 13, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461C00908B2C9",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-02-13_page-1.pdf",
+  "captureSha256": "3121850e5ae65da69e19489c14553665d0ddc6d39fa71b8157e90b4489c61814",
+  "pdfSha256": "3121850e5ae65da69e19489c14553665d0ddc6d39fa71b8157e90b4489c61814",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-02-13_page-1.txt",
+  "bodyTextSha256": "136817b89f9b6a2600d40c156c66a18be95ebbba037d3eaec82064dd1153744b"
+}

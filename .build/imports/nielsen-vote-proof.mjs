@@ -12,12 +12,12 @@ export function nielsenPrimaryProof(text, field, value, equalMajors = false) {
   }
   // Reports often drop "per cent": "the Coalition primary vote has risen 3 points to 47".
   // Only a sentence about the primary vote counts, never a two-party one.
-  const figure = new RegExp(`${PARTY[field]}[^.;!?]{0,80}?\\b(?:to|at|on)\\s+${value}(?![\\d.]|-|\\s*points?\\b|\\s*to\\b)`, "i");
-  const primary = text.split(/(?<=[.!?])\s+/).filter(sentence => /\bprimary\b/i.test(sentence) && !/two[- ]party|preferred/i.test(sentence));
+  const figure = new RegExp(`${PARTY[field]}[^.;!?]{0,80}?\\b(?:to|at|on)\\s+${value}(?!\\d|\\.\\d|-|\\s*points?\\b|\\s*to\\b)`, "i");
+  const primary = text.split(/(?<=[.!?])\s+/).filter(sentence => /\bprimary\b|\bfirst[- ]preference/i.test(sentence) && !/two[- ]party|preferred/i.test(sentence));
   const named = primary.find(sentence => figure.test(sentence));
   if (named || field !== "lnp") return named || null;
   // "The Government is holding only 34 per cent of the primary vote, the Labor Party has 42":
   // the Government is the Coalition only where Labor has a figure of its own beside it.
-  const government = new RegExp(`\\bGovernment(?:'s)?\\b[^.;!?]{0,80}?\\b(?:to|at|on|holding(?:\\s+only)?)\\s+${value}(?![\\d.]|-|\\s*points?\\b|\\s*to\\b)`, "i");
+  const government = new RegExp(`\\bGovernment(?:'s)?\\b[^.;!?]{0,80}?\\b(?:to|at|on|holding(?:\\s+only)?)\\s+${value}(?!\\d|\\.\\d|-|\\s*points?\\b|\\s*to\\b)`, "i");
   return primary.find(sentence => government.test(sentence) && /\bLabor\b(?!\s+Government)[^.;!?]{0,80}?\b\d{2}\b/i.test(sentence)) || null;
 }

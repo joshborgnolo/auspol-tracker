@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA15390579FD0",
+  "title": "Wide support for GST as part of tax reform",
+  "published": "May 28, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA15390579FD0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-05-28_page-2.pdf",
+  "captureSha256": "eb5369c311567e430ccebe5ebba8b2bd937bcda58be72acdb2909c2bc19b402b",
+  "pdfSha256": "eb5369c311567e430ccebe5ebba8b2bd937bcda58be72acdb2909c2bc19b402b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-05-28_page-2.txt",
+  "bodyTextSha256": "38ef96f5ad94ad569e5caf8fea37dcc99907fa2be1a3d0b3545b16effed11bd7"
+}

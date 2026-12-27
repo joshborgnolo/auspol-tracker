@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105461807781F865",
+  "title": "Voters smile on Stott Despoja switch - AGE POLL",
+  "published": "April 10, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105461807781F865",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-04-10_page-1.pdf",
+  "captureSha256": "457146ad4a1c2cecb6b72915a10dd52fa8a172781c4b0e930744140bf1459497",
+  "pdfSha256": "457146ad4a1c2cecb6b72915a10dd52fa8a172781c4b0e930744140bf1459497",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-04-10_page-1.txt",
+  "bodyTextSha256": "83f8f1db28e5bc240bd70e0c9342d6413438dace446bf71f5a09359d6f6a382d"
+}

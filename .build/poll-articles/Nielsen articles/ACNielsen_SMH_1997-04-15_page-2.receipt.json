@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA1B56C421400",
+  "title": "Colston baggage hurts Liberals - Poll reveals a backlash over handling of rorts affair",
+  "published": "April 15, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA1B56C421400",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-04-15_page-2.pdf",
+  "captureSha256": "2edb0e00ca47ba2d7f97d18ad1ee2406f94bbe7de112cae4d2fef6ae07dcf947",
+  "pdfSha256": "2edb0e00ca47ba2d7f97d18ad1ee2406f94bbe7de112cae4d2fef6ae07dcf947",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-04-15_page-2.txt",
+  "bodyTextSha256": "18090cea9d588012a20fc0eb02d9e3630ba57b346606d2735382d17e628ad6a3"
+}
