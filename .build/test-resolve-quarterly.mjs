@@ -44,9 +44,10 @@ const prose = [
   "But by the December quarter, as Labor's economic woes increased, Taylor recovered 4 percentage points to end the year on 24 per cent.",
   "One in four Australians want her to be prime minister.",
   "sample size of 6750 people",
+  "and a 4 per cent primary vote for the Greens.",
 ].join(" ");
 const p = proseTotals(prose);
-assert.deepEqual(p, { total: { alp: 27, lnp: 24, onp: 25 }, ppm: { alb: 30, opp: 24, oppName: "Taylor", han: 25 } });
+assert.deepEqual(p, { total: { alp: 27, lnp: 24, onp: 25 }, ppm: { alb: 30, opp: 24, oppName: "Taylor", han: null } });
 assert.throws(() => proseTotals(prose.replace("end the year on 24 per cent", "end the year on 23 per cent")), /Taylor preferred-PM/);
 console.log("2. exact published clause guards: OK");
 
@@ -95,7 +96,7 @@ assert.equal(pooled.lnp, 24);
 assert.equal(pooled.onp, 25);
 assert.equal(doc.ppm.length, 1);
 assert.equal(doc.ppm[0].alb, 30);
-assert.equal(doc.ppm[0].han, 25);
+assert.equal(doc.ppm[0].han, null);
 const second = await run({ fetchText, pollsPath, outPath });
 assert.equal(second.changed, false);
 fs.rmSync(dir, { recursive: true, force: true });

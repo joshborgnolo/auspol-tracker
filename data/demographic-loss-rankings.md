@@ -34,7 +34,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 2 | 35–54 | 30.69% | 25.12% | −18.15% |
 | 3 | SA | 34.15% | 28.09% | −17.73% |
 | 4 | Part time | 28.36% | 23.41% | −17.44% |
-| 5 | Qld | 26.17% | 21.61% | −17.41% |
+| 5 | Qld | 26.17% | 21.62% | −17.41% |
 | 6 | Non-NSW/Vic/Qld | 35.06% | 28.99% | −17.29% |
 | 7 | Rural | 19.65% | 16.25% | −17.28% |
 | 8 | Men | 30.48% | 25.26% | −17.13% |
@@ -49,9 +49,9 @@ Groups furthest above and below the national change, at most one from each dimen
 | 17 | Mortgage | 30.18% | 25.40% | −15.85% |
 | 18 | Inner metro | 32.36% | 27.27% | −15.72% |
 | 19 | Women | 28.22% | 23.87% | −15.40% |
-| 20 | Renting | 30.82% | 26.10% | −15.33% |
+| 20 | Renting | 30.82% | 26.10% | −15.32% |
 | 21 | Gen Z | 30.70% | 26.16% | −14.80% |
-| 22 | Year 12 or less | 26.50% | 22.58% | −14.77% |
+| 22 | Year 12 or less | 26.50% | 22.58% | −14.76% |
 | 23 | University | 33.88% | 28.97% | −14.49% |
 | 24 | TAFE or trade | 27.33% | 23.50% | −14.03% |
 | 25 | 18–34 | 31.52% | 27.11% | −13.99% |
@@ -71,7 +71,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 3 | Rural | 24.41% | 16.25% | −33.43% |
 | 4 | Gen Z | 37.87% | 26.16% | −30.93% |
 | 5 | Year 12 or less | 32.39% | 22.58% | −30.28% |
-| 6 | Qld | 30.98% | 21.61% | −30.24% |
+| 6 | Qld | 30.98% | 21.62% | −30.24% |
 | 7 | Gen X | 33.69% | 23.55% | −30.08% |
 | 8 | 55+ | 31.53% | 22.06% | −30.06% |
 | 9 | 35–54 | 35.84% | 25.12% | −29.91% |
@@ -324,7 +324,7 @@ Groups furthest above and below the national change, at most one from each dimen
 |---:|---|---:|---:|---:|
 | 1 | Provincial | 8.01% | 27.36% | +241.55% |
 | 2 | TAFE or trade | 8.50% | 29.48% | +246.93% |
-| 3 | Boomers | 8.47% | 30.08% | +255.06% |
+| 3 | Boomers | 8.47% | 30.08% | +255.05% |
 | 4 | WA | 7.61% | 27.06% | +255.68% |
 | 5 | 35–54 | 7.44% | 27.23% | +265.99% |
 | 6 | Gen X | 8.36% | 30.93% | +269.98% |
@@ -334,7 +334,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 10 | SA | 6.15% | 23.39% | +280.41% |
 | 11 | Mortgage | 7.02% | 26.74% | +281.01% |
 | 12 | Part time | 6.08% | 23.21% | +281.58% |
-| 13 | Year 12 or less | 7.57% | 29.73% | +292.83% |
+| 13 | Year 12 or less | 7.57% | 29.73% | +292.82% |
 | 14 | Qld | 7.84% | 30.86% | +293.50% |
 | 15 | Renting | 6.66% | 26.22% | +293.95% |
 | 16 | Women | 6.28% | 25.11% | +300.08% |
@@ -555,7 +555,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 11 | Own outright | 8.98% | 8.51% | −5.26% |
 | 12 | 55+ | 9.34% | 8.85% | −5.19% |
 | 13 | Mortgage | 8.72% | 8.28% | −4.98% |
-| 14 | WA | 7.89% | 7.53% | −4.62% |
+| 14 | WA | 7.89% | 7.53% | −4.63% |
 | 15 | Men | 9.32% | 8.90% | −4.48% |
 | 16 | Gen X | 9.68% | 9.26% | −4.40% |
 | 17 | ACT/NT/Tas | 14.66% | 14.02% | −4.40% |

@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { buildEvidence, run } from "./resolve-quarterly-historical-store.mjs";
+
+const records = buildEvidence();
+assert.ok(records.length > 100);
+assert.ok(records.every((r) => r.pollster === "Resolve (pooled)"));
+assert.ok(records.every((r) => r.sourceUrl && r.evidenceArticle && r.question));
+assert.ok(records.every((r) => r.populationUse.startsWith("prohibited:")));
+assert.ok(records.every((r) => !Object.values(r.responses).some((v) => typeof v === "string" || Number.isNaN(v))));
+assert.equal(records.find((r) => r.id.includes("smruG") && r.group === "Male").responses.alp, 34);
+const q222 = records.find((r) => r.sourceUrl.includes("Y96Lq") && r.group === "National");
+assert.deepEqual(q222.responses, { alp: 40, lnp: 31, grn: 12, onp: 4, uap: 2, ind: 8, oth: 3 });
+const q325 = records.find((r) => r.sourceUrl.includes("IkgKj"));
+assert.equal(q325.evidenceScope, "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares");
+console.log("1. complete and partial native groups keep raw UAP/ind/oth categories and bounded uses: OK");
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resolve-historical-store-test-"));
+const outPath = path.join(dir, "evidence.json");
+const baseline = JSON.parse(fs.readFileSync("data/newspapers-group-tables.json", "utf8"));
+baseline.tables = baseline.tables.filter((r) => r.pollster !== "Resolve (pooled)");
+baseline.pooledLeadershipTables = baseline.pooledLeadershipTables.filter((r) => r.pollster !== "Resolve (pooled)");
+const output = path.join(dir, "out.json");
+fs.writeFileSync(outPath, JSON.stringify(baseline, null, 2) + "\n");
+const first = await run({ outPath });
+assert.equal(first.changed, true);
+const after = JSON.parse(fs.readFileSync(outPath, "utf8"));
+const ids = [...after.tables, ...after.pooledLeadershipTables].filter((r) => r.pollster === "Resolve (pooled)").map((r) => r.id);
+assert.equal(new Set(ids).size, ids.length);
+assert.equal(ids.length, records.length);
+assert.equal(baseline.tables.filter((r) => r.pollster === "Resolve (pooled)").length, 0);
+assert.equal((await run({ outPath })).changed, false);
+fs.rmSync(dir, { recursive: true, force: true });
+console.log("2. bounded table upserts are unique and idempotent: OK");

@@ -1954,6 +1954,7 @@ try {
   })();
   for (const w of rqFile?.waves ?? []) {
     const k = "Resolve (pooled)|" + w.date;
+    if (!w.dims) continue;
     if (!refresh && have.has(k)) { waves.push(have.get(k)); continue; }
     const p = polls.find((x) => x.pollster === "Resolve (pooled)" && x.date === w.date);
     if (!p) { pend(k, "no Resolve (pooled) poll row for this wave's date yet"); continue; }

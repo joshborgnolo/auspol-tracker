@@ -115,6 +115,7 @@
       "2026-03-08|Roy Morgan",
       "2026-03-10|YouGov",
       "2026-03-14|Resolve",
+      "2026-03-14|Resolve (pooled)",
       "2026-03-15|Roy Morgan",
       "2026-03-19|RedBridge/Accent",
       "2026-03-19|YouGov",
@@ -162,6 +163,7 @@
       "2026-06-04|Newspoll",
       "2026-06-07|Roy Morgan",
       "2026-06-13|Resolve",
+      "2026-06-13|Resolve (pooled)",
       "2026-06-14|Roy Morgan",
       "2026-06-16|YouGov",
       "2026-06-18|DemosAU",
@@ -203,6 +205,7 @@
       "2026-09-06|Roy Morgan",
       "2026-09-08|YouGov",
       "2026-09-12|Resolve",
+      "2026-09-12|Resolve (pooled)",
       "2026-09-13|Roy Morgan",
       "2026-09-14|DemosAU",
       "2026-09-17|Newspoll",
@@ -1681,6 +1684,26 @@
       "kind": "poll",
       "text": "Resolve (pooled) (fieldwork 6 Oct–5 Dec, n=6,750) added — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held. Leader ratings: Hanson’s net approval +3.1 → +3.3, Hanson’s net favourability −0.7 → −0.8.",
       "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+    },
+    {
+      "date": "2026-12-28",
+      "label": "28 Dec 2026",
+      "kind": "poll",
+      "text": "3 polls added — Resolve (quarterly) (fieldwork 12 Jan–14 Mar, n=5,400); Resolve (quarterly) (fieldwork 13 Apr–13 Jun, n=5,400); Resolve (quarterly) (fieldwork 6 Jul–12 Sep, n=6,750) — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held.",
+      "links": [
+        {
+          "name": "Resolve (quarterly)",
+          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+        },
+        {
+          "name": "Resolve (quarterly)",
+          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+        },
+        {
+          "name": "Resolve (quarterly)",
+          "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
+        }
+      ]
     }
   ]
 }

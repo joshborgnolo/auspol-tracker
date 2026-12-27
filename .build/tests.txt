@@ -52,6 +52,10 @@ newtracker/test-allpolls-und.mjs
 test-newspoll-quarterly.mjs
 test-newspoll-quarterly-leadership.mjs
 test-resolve-quarterly.mjs
+test-resolve-quarterly-catalogue.mjs
+test-resolve-quarterly-year-review.mjs
+test-resolve-quarterly-store.mjs
+test-resolve-quarterly-historical-store.mjs
 test-undecided-history.mjs
 test-trove-undecided.mjs
 test-trove-source-ledger.mjs

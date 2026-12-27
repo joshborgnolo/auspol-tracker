@@ -38,7 +38,7 @@ export function proseTotals(text) {
     throw new Error("Q4 Albanese preferred-PM sentence missing");
   if (!/One in four Australians want her to be prime minister/.test(text))
     throw new Error("Q4 Hanson preferred-PM sentence missing");
-  return { total, ppm: { alb: 30, opp: 24, oppName: "Taylor", han: 25 } };
+  return { total, ppm: { alb: 30, opp: 24, oppName: "Taylor", han: null } };
 }
 
 const valuesOf = (line) => line.includes("\t")
@@ -97,6 +97,7 @@ export async function readQuarterly(ctx = {}) {
   const { total, ppm } = proseTotals(text);
   const sampleMatch = /sample (?:size )?of 6750 people/.exec(text);
   if (!sampleMatch) throw new Error("quarterly sample of 6750 not stated in the article");
+  if (!text.includes("and a 4 per cent primary vote for the Greens.")) throw new Error("Q4 high-income Greens chart/prose discrepancy could not be verified");
   const publishedUtc = /"datePublished":"(\d{4}-\d{2}-\d{2}T[\d:.]+Z)"/.exec(html)?.[1];
   if (!publishedUtc) throw new Error("article datePublished missing");
   const monthly = (ctx.polls ?? []).filter((p) => p.pollster === "Resolve" && p.date >= "2026-10-01" && p.date <= "2026-12-05");
@@ -109,6 +110,7 @@ export async function readQuarterly(ctx = {}) {
     client: "SMH/The Age", sample: 6750,
     ...total, grn: null, ind: null, oth: null, tpp_alp: null, tpp_lnp: null,
     url: ARTICLE,
+    releaseBundle: "resolve-2026-review",
   };
   const demoTotal = { ...total, grn: null, oth: null };
   if (totalProblem(demoTotal, wave) || dimsProblem(dims)) throw new Error("quarterly demographic guard failed");
@@ -116,6 +118,8 @@ export async function readQuarterly(ctx = {}) {
     date: wave.date, dateStart: wave.dateStart, published: wave.published,
     sample: 6750, article: ARTICLE, total: demoTotal,
     dims, sources, preferredPm: ppm,
+    preferredPmNote: "The article says One Nation leader Pauline Hanson was preferred by 'one in four' Australians; no exact percentage is printed, so han is null.",
+    sourceNotes: ["The bRo6W chart reports higher-income Greens 14; the article prose reports 4. The complete native chart supplies the stored table figure 14 and the discrepancy is retained here."],
   };
   return { wave, storeWave };
 }
@@ -130,9 +134,13 @@ export async function run(overrides = {}) {
   const doc = JSON.parse(fs.readFileSync(ctx.pollsPath, "utf8"));
   const { wave, storeWave } = await readQuarterly({ fetchText: ctx.fetchText, polls: doc.polls });
   const previous = fs.existsSync(ctx.outPath) ? JSON.parse(fs.readFileSync(ctx.outPath, "utf8")) : { waves: [] };
-  if ((previous.waves || []).some((w) => w.date === storeWave.date && JSON.stringify(w) !== JSON.stringify(storeWave)))
+  const reconciledPrevious = (previous.waves || []).map((w) => {
+    if (w.date !== storeWave.date || w.preferredPm?.han !== 25) return w;
+    return { ...w, preferredPm: { ...w.preferredPm, han: null }, preferredPmNote: storeWave.preferredPmNote, sourceNotes: storeWave.sourceNotes };
+  });
+  if (reconciledPrevious.some((w) => w.date === storeWave.date && JSON.stringify(w) !== JSON.stringify(storeWave)))
     throw new Error(`${storeWave.date}: live quarterly figures differ from the existing store`);
-  const waves = [...(previous.waves || []).filter((w) => w.date !== storeWave.date), storeWave]
+  const waves = [...reconciledPrevious.filter((w) => w.date !== storeWave.date), storeWave]
     .sort((a, b) => a.date.localeCompare(b.date));
   const store = {
     _about: "Built by .build/extract-resolve-quarterly.mjs. Resolve Political Monitor quarterly pooled aggregates and complete published Datawrapper demographic tables; unpublished national primary cells are null rather than reconstructed from rounded monthly rows. Read by demographics.mjs; NO_AGG poll rows.",
@@ -140,23 +148,39 @@ export async function run(overrides = {}) {
   };
   const out = JSON.stringify(store, null, 2) + "\n";
   const existed = doc.polls.some((p) => p.pollster === POLLSTER && p.date === wave.date);
-  const ppmExisted = (doc.ppm || []).some((p) => p.firm === POLLSTER && p.date === wave.date);
-  if (existed && existed !== (JSON.stringify(doc.polls.find((p) => p.pollster === POLLSTER && p.date === wave.date)) === JSON.stringify(wave)))
+  const ppmRecord = { date: wave.date, firm: POLLSTER, ...storeWave.preferredPm, extra: null };
+  const existingPpm = (doc.ppm || []).find((p) => p.firm === POLLSTER && p.date === wave.date);
+  let ppmCorrected = false;
+  if (existingPpm && JSON.stringify(existingPpm) !== JSON.stringify(ppmRecord)) {
+    const onlyMissingHanson = ["alb", "opp", "oppName", "han", "extra"].every((k) => k === "han" || existingPpm[k] === ppmRecord[k]);
+    if (wave.date === "2026-12-05" && existingPpm.han === 25 && ppmRecord.han == null && onlyMissingHanson) {
+      existingPpm.han = null;
+      ppmCorrected = true;
+    } else throw new Error(`${wave.date}: existing Resolve preferred-PM row changed`);
+  }
+  const existingWave = doc.polls.find((p) => p.pollster === POLLSTER && p.date === wave.date);
+  let bundleAdded = false;
+  if (existingWave && !existingWave.releaseBundle && wave.releaseBundle
+      && JSON.stringify({ ...existingWave, releaseBundle: wave.releaseBundle }) === JSON.stringify(wave)) {
+    existingWave.releaseBundle = wave.releaseBundle;
+    bundleAdded = true;
+  }
+  if (existingWave && JSON.stringify(existingWave) !== JSON.stringify(wave))
     throw new Error(`${wave.date}: existing Resolve quarterly poll row changed`);
   if (!existed) {
     const at = doc.polls.findIndex((p) => p.date > wave.date);
     doc.polls.splice(at < 0 ? doc.polls.length : at, 0, wave);
   }
-  if (!ppmExisted) {
-    doc.ppm.push({ date: wave.date, firm: POLLSTER, ...storeWave.preferredPm, extra: null });
+  if (!existingPpm) {
+    doc.ppm.push(ppmRecord);
     doc.ppm.sort((a, b) => a.date.localeCompare(b.date));
   }
-  const changed = !fs.existsSync(ctx.outPath) || fs.readFileSync(ctx.outPath, "utf8") !== out || !existed || !ppmExisted;
+  const changed = !fs.existsSync(ctx.outPath) || fs.readFileSync(ctx.outPath, "utf8") !== out || !existed || !existingPpm || ppmCorrected || bundleAdded;
   if (changed && ctx.writeFiles) {
     writeAtomic(ctx.outPath, out);
     writeAtomic(ctx.pollsPath, JSON.stringify(doc, null, 2) + "\n");
   }
-  return { changed, filed: !existed ? [`${POLLSTER}|${wave.date}`] : [], ppmAdded: !ppmExisted, sample: wave.sample, total: storeWave.total, groups: Object.fromEntries(Object.entries(storeWave.dims).map(([d, g]) => [d, Object.keys(g)])) };
+  return { changed, filed: !existed ? [`${POLLSTER}|${wave.date}`] : [], ppmAdded: !existingPpm, ppmCorrected, sample: wave.sample, total: storeWave.total, groups: Object.fromEntries(Object.entries(storeWave.dims).map(([d, g]) => [d, Object.keys(g)])) };
 }
 
 if (!LIB_MODE) {

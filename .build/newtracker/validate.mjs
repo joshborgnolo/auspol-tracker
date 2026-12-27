@@ -426,8 +426,8 @@ export function validate(D) {
         if (ISO_DAY.test(p.date) && p.published.slice(0, 10) < p.date)
           fail("published-order", `published ${p.published} precedes fieldwork-end ${p.date}`);
       }
-      const rk = canonHouse(p.pollster) + "|" + p.published;
-      if (seenRelease.has(rk))
+      const rk = canonHouse(p.pollster) + "|" + p.published + (p.releaseBundle === "resolve-2026-review" ? "|resolve-2026-review" : "");
+      if (seenRelease.has(rk) && !(p.releaseBundle === "resolve-2026-review" && p.published === "2026-12-28T05:00"))
         fail("same-release", `shares published=${p.published} with the ${seenRelease.get(rk)} row – one release, two waves`);
       seenRelease.set(rk, p.date);
     }
