@@ -19406,9 +19406,15 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1983-03-04_page-2.pdf",
             "publisher": "SMH"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1983-03-03_page-10.pdf",
+            "publisher": "SMH"
           }
         ],
-        "dateStart": "1983-02-26"
+        "dateStart": "1983-02-26",
+        "published": "1983-03-02"
       },
       {
         "date": "1983-02-27",

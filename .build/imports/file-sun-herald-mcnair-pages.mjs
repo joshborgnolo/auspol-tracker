@@ -32,6 +32,8 @@ const PAGES = [
   ["1983-02-06", "SMH", "1983-02-11", 11, true, "1983-02-05", { published: "1983-02-10", sample: 1105 }],
   // one column of the Herald's election-eve table; it prints a sample, but the middle digit is not legible
   ["1983-02-27", "SMH", "1983-03-04", 2, false, "1983-02-26"],
+  // the Herald of 3 March names the Sydney Sun's issue of the day before as this poll's appearance
+  ["1983-02-27", "SMH", "1983-03-03", 10, true, "1983-02-26", { published: "1983-03-02", scan: "1983-02-27-mar3" }],
 ];
 /* The Sun-Herald of 21 September 1980 also tables every Gallup result from May 1978: [wave, Lib-NCP, ALP] */
 const TABLE = [["1978-05-15", 50, 36], ["1978-08-13", 46, 43], ["1978-10-15", 40, 49], ["1978-12-15", 43, 45], ["1979-02-15", 44, 45], ["1979-04-15", 44, 45], ["1979-05-15", 43, 46], ["1979-08-12", 41, 48], ["1979-10-14", 44, 46], ["1980-02-15", 44, 47], ["1980-04-15", 44, 46], ["1980-05-11", 44, 47], ["1980-06-15", 47, 46], ["1980-07-13", 44, 46], ["1980-08-15", 43, 46]];
@@ -56,7 +58,7 @@ for (const [end, paper, issue, page, first, start, said = {}] of PAGES) {
   if (!(name in addresses)) added.push(name);
   addresses[name] = `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=${issue.replaceAll("-", "")}&printsec=frontpage&hl=en`;
   if (APPLY && !fs.existsSync(`${DIR}/${name}`)) {
-    const ready = `${SCANS}/${end}.pdf`;
+    const ready = `${SCANS}/${said.scan || end}.pdf`;
     if (fs.existsSync(ready)) fs.copyFileSync(ready, `${DIR}/${name}`);
     else execFileSync("/usr/bin/sips", ["-s", "format", "pdf", `${SCANS}/${end}.png`, "--out", `${DIR}/${name}`]);
   }

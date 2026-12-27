@@ -13678,6 +13678,12 @@
     {
       "house": "McNair Anderson",
       "end": "1983-02-27",
+      "field": "published",
+      "value": "1983-03-02"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1983-02-27",
       "field": "sample",
       "value": 2183
     },
