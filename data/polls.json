@@ -7188,7 +7188,8 @@
       "tpp_alp": null,
       "tpp_lnp": null,
       "url": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
-      "sample": 4902
+      "sample": 4902,
+      "sampleEff": 3672
     },
     {
       "date": "2026-12-13",
