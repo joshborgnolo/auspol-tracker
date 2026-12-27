@@ -197,7 +197,7 @@ assert.equal(readFileSync(POLLS, "utf8"), before, "a guard trip writes nothing")
 
 // ---- BludgerTrack comparator: three DD/MM typos inside an MM/DD series -------
 const BT_OUT = path.join(dir, "bludgertrack.json");
-const btPoint = (id, date, alp) => `<point Id="${id}" date="${date}"><ALP2out>${alp}</ALP2out><LNC2out>${(100 - alp).toFixed(1)}</LNC2out></point>`;
+const btPoint = (id, date, alp, week) => `<point Id="${id}" date="${date}"${week ? ` week="${week}"` : ""}><ALP2out>${alp}</ALP2out><LNC2out>${(100 - alp).toFixed(1)}</LNC2out></point>`;
 const usDate = (date) => `${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}/${date.getUTCFullYear()}`;
 const btPoints = Array.from({ length: 100 }, (_, i) => btPoint(i, usDate(new Date(Date.UTC(2025, 4, 19 + i))), 50));
 btPoints.push(
@@ -217,8 +217,18 @@ const btRun = () => {
   assert.ok(last.startsWith("BT_STATUS "), `no status line: ${res.stdout}\n${res.stderr}`);
   return { code: res.status, status: JSON.parse(last.slice(10)) };
 };
-writeFileSync(XML, btFeed());
+/* "12/11" reads either way: the point's own week settles it, and with no week it stays MM/DD */
+writeFileSync(XML, btFeed().replace('Id="106" date="12/11/2026"', 'Id="106" date="12/11/2026" week="81"').replace('Id="100" date="11/12/2026"', 'Id="100" date="11/10/2026" week="81"'));
 let btRunResult = btRun();
+assert.equal(btRunResult.code, 0);
+assert.deepEqual(JSON.parse(readFileSync(BT_OUT, "utf8")).series.slice(-6), [
+  ["2026-11-10", 50.4], ["2026-11-12", 50.5], ["2026-11-13", 50.5], ["2026-11-18", 50.2], ["2026-11-20", 50.3], ["2026-12-09", 49.3],
+], "12/11 in week 81 is 12 November");
+writeFileSync(XML, btFeed().replace('Id="106" date="12/11/2026"', 'Id="106" date="12/11/2026" week="85"'));
+btRunResult = btRun();
+assert.deepEqual(JSON.parse(readFileSync(BT_OUT, "utf8")).series.at(-1), ["2026-12-11", 50.5], "12/11 in week 85 is 11 December");
+writeFileSync(XML, btFeed());
+btRunResult = btRun();
 assert.equal(btRunResult.code, 0);
 assert.equal(btRunResult.status.points, 106, "the duplicate 20 November keeps its newest reading");
 const bt = JSON.parse(readFileSync(BT_OUT, "utf8"));
