@@ -20553,7 +20553,14 @@
         "sample": 1000,
         "tpp_alp": 61.8,
         "tpp_lnp": 38.2,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1984-10-21",
@@ -20609,7 +20616,14 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1984-10-28_Saulwick.html",
         "sourceId": "historical:1984:1984-10-28:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1984-11-04",
@@ -24272,7 +24286,14 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-10-09_Saulwick.html",
         "sourceId": "historical:1990:1989-10-09:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1989-10-14-122092367.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1989-10-22",
@@ -24575,7 +24596,14 @@
         "undBasis": "decided",
         "url": "https://trove.nla.gov.au/newspaper/article/131182400",
         "sourceId": "historical:1990:1990-02-26:Saulwick",
-        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1990-03-04",
@@ -24869,7 +24897,14 @@
         "url": "https://trove.nla.gov.au/newspaper/article/120889894",
         "sourceId": "historical:1993:1990-05-30:Saulwick",
         "sum": 80,
-        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Only 80% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Only 80% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1990-06-03",
@@ -28024,7 +28059,14 @@
         "url": "https://trove.nla.gov.au/newspaper/article/127244923",
         "sourceId": "historical:1996:1993-09-01:Saulwick",
         "sum": 75,
-        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "1993-09-04",

@@ -344,3 +344,8 @@ McNair-Anderson_Sun-Herald_1977-11-20_page-7.pdf  # a Nielsen or McNair poll's r
 McNair-Anderson_Sun-Herald_1983-02-20_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 trove-The-Canberra-Times-1990-02-21-131180529.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 trove-The-Canberra-Times-1992-09-12-126942162.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+trove-The-Canberra-Times-1984-11-03-122526447.pdf  # a Saulwick poll's report, published by the owner's request of 27 December 2026
+trove-The-Canberra-Times-1989-10-14-122092367.pdf  # a Saulwick poll's report, published by the owner's request of 27 December 2026
+trove-The-Canberra-Times-1990-02-28-131182400.pdf  # a Saulwick poll's report, published by the owner's request of 27 December 2026
+trove-The-Canberra-Times-1990-06-02-120889894.pdf  # a Saulwick poll's report, published by the owner's request of 27 December 2026
+trove-The-Canberra-Times-1993-09-05-127244923.pdf  # a Saulwick poll's report, published by the owner's request of 27 December 2026
