@@ -1,10 +1,12 @@
-/* Fixture test for extract-pollbludger.mjs — the Poll Bludger fallback.
-   Runs the extractor as a child process against a synthetic feed and a
-   scratch dataset, and asserts the behaviours the header promises: the
+/* Fixture tests for the Poll Bludger feed readers.
+   Runs extract-pollbludger.mjs as a child process against a synthetic feed
+   and a scratch dataset, and asserts the behaviours its header promises: the
    grace period, filing into fallbackPolls (never polls[]), pruning once a
    canonical row lands, the MRP / ignore / unmapped / stale-wave skips, the
    2PP basis per house, Essential's wider date slack, the shape-guard exits,
-   and validate.mjs accepting what it writes. Run: node .build/test-pollbludger.mjs */
+   and validate.mjs accepting what it writes. The final section pins the
+   BludgerTrack comparator's mixed MM/DD and erroneous DD/MM point dates.
+   Run: node .build/test-pollbludger.mjs */
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -192,5 +194,47 @@ writeFileSync(XML, "<html>not the feed</html>");
 r = run(["--apply", "--now", NOW2]);
 assert.equal(r.code, 2); assert.match(r.status.error, /root date/);
 assert.equal(readFileSync(POLLS, "utf8"), before, "a guard trip writes nothing");
+
+// ---- BludgerTrack comparator: three DD/MM typos inside an MM/DD series -------
+const BT_OUT = path.join(dir, "bludgertrack.json");
+const btPoint = (id, date, alp) => `<point Id="${id}" date="${date}"><ALP2out>${alp}</ALP2out><LNC2out>${(100 - alp).toFixed(1)}</LNC2out></point>`;
+const usDate = (date) => `${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}/${date.getUTCFullYear()}`;
+const btPoints = Array.from({ length: 100 }, (_, i) => btPoint(i, usDate(new Date(Date.UTC(2025, 4, 19 + i))), 50));
+btPoints.push(
+  btPoint(100, "11/12/2026", 50.4),
+  btPoint(101, "13/11/2026", 50.5),
+  btPoint(102, "18/11/2026", 50.2),
+  btPoint(103, "20/11/2026", 50.2),
+  btPoint(104, "11/20/2026", 50.3),
+  btPoint(105, "12/09/2026", 49.3),
+  btPoint(106, "12/11/2026", 50.5),
+);
+const btFeed = () => `<root date="2026-12-27 18:54:55+00:00"><federal><charts>${btPoints.join("")}</charts></federal></root>`;
+const btRun = () => {
+  const res = spawnSync(process.execPath, [".build/extract-bludgertrack.mjs", "--xml", XML, "--apply", "--now", "2026-12-27T19:03:00Z"],
+    { env: { ...process.env, OUT_JSON: BT_OUT, PB_SRC_DIR: SRC }, encoding: "utf8" });
+  const last = res.stdout.trim().split("\n").pop();
+  assert.ok(last.startsWith("BT_STATUS "), `no status line: ${res.stdout}\n${res.stderr}`);
+  return { code: res.status, status: JSON.parse(last.slice(10)) };
+};
+writeFileSync(XML, btFeed());
+let btRunResult = btRun();
+assert.equal(btRunResult.code, 0);
+assert.equal(btRunResult.status.points, 106, "the duplicate 20 November keeps its newest reading");
+const bt = JSON.parse(readFileSync(BT_OUT, "utf8"));
+assert.deepEqual(bt.series.slice(-6), [
+  ["2026-11-12", 50.4], ["2026-11-13", 50.5], ["2026-11-18", 50.2],
+  ["2026-11-20", 50.3], ["2026-12-09", 49.3], ["2026-12-11", 50.5],
+]);
+assert.ok(bt.series.every(([date]) => {
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date;
+}), "every emitted point is a real ISO calendar date");
+const btBefore = readFileSync(BT_OUT, "utf8");
+writeFileSync(XML, btFeed().replace('Id="100" date="11/12/2026"', 'Id="100" date="02/30/2026"'));
+btRunResult = btRun();
+assert.equal(btRunResult.code, 2, "an impossible date trips the feed-shape guard");
+assert.match(btRunResult.status.error, /unparseable point date "02\/30\/2026"/);
+assert.equal(readFileSync(BT_OUT, "utf8"), btBefore, "a bad date never reaches the mirror");
 
 console.log("test-pollbludger: ok");

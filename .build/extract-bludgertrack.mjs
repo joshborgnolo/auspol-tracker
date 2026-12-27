@@ -110,7 +110,16 @@ async function fetchFeed() {
 }
 
 // ---- parse ---------------------------------------------------------------------
-const mdy = (s) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ""); return m ? `${m[3]}-${m[1]}-${m[2]}` : null; };
+const mdy = (s) => {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || "");
+  if (!m) return null;
+  let [, mm, dd, yyyy] = m;
+  // The feed occasionally slips a DD/MM point into its MM/DD series.
+  if (+mm > 12 && +dd <= 12) [mm, dd] = [dd, mm];
+  const iso = `${yyyy}-${mm}-${dd}`;
+  const date = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(date.valueOf()) && date.getUTCFullYear() === +yyyy && date.getUTCMonth() + 1 === +mm && date.getUTCDate() === +dd ? iso : null;
+};
 function parseFeed(xml) {
   const root = /<root\s+date="([^"]+)"/.exec(xml);
   if (!root) throw new Error("no <root date=…> — feed structure changed");
