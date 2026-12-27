@@ -157,6 +157,12 @@ test-economy-missing-canvas.mjs
 
 [groups]  # the vote by group
 test-crosstabs.mjs
+test-leader-subgroups-resolve.mjs
+test-leader-subgroups-demosau.mjs
+test-leader-subgroups-essential.mjs
+test-leader-subgroups-freshwater.mjs
+test-leader-subgroups-redbridge.mjs
+test-leader-rating-subgroups.mjs
 test-vote-subgroups.mjs
 test-poll-subgroups.mjs
 test-demo-watch.mjs

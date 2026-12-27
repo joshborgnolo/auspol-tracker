@@ -810,11 +810,28 @@ function modernWorkbook(spec, cache) {
   }
   const ratings = {};
   const preferredPm = {};
+  const leadershipNetBreakdowns = {};
+  let leadershipQuestion = null;
   for (let i = 0; i < tables.length; i++) {
     const text = String(tables[i]?.A || "");
     const start = i;
     const isRatings = text.startsWith("Below are a list of figures in Australian politics and culture") && !text.startsWith("NET");
     const isNet = text.startsWith("NET");
+    const isLeadershipNet = isNet && text.includes("figures in Australian politics and culture");
+    if (isRatings) leadershipQuestion = workbookQuestion(text);
+    const netColumns = [];
+    if (isLeadershipNet) {
+      const header = tables[start + 1] || {};
+      if (header.A !== "Average" || header.B !== "Total") throw new Error(`${cacheFile}: leadership NET header is not Average / Total`);
+      let ended = false;
+      for (const col of "CDEFGHIJKLMNOPQRSTUVWXYZ") {
+        const label = header[col];
+        if (label == null) { ended = true; continue; }
+        if (ended || typeof label !== "string" || !label.length) throw new Error(`${cacheFile}: leadership NET crossbreak header changed`);
+        netColumns.push({ col, label });
+      }
+      // "Other" is legitimately printed once under State and once under Vote.
+    }
     if (isRatings || isNet) {
       const target = isRatings ? ratings : (ratings.nets ||= {});
       for (const [key, name] of Object.entries(LEADER_ROWS)) {
@@ -826,6 +843,17 @@ function modernWorkbook(spec, cache) {
           neutral: row.D * 100,
           neverHeard: row.C * 100,
         } : { net: row.B };
+        if (isLeadershipNet) {
+          const netAt = (value, label) => {
+            if (typeof value !== "number" || !Number.isFinite(value) || Math.abs(value) > 100) throw new Error(`${cacheFile}: ${key} ${label} is not a finite NET cell`);
+            return value;
+          };
+          leadershipNetBreakdowns[key] = {
+            question: leadershipQuestion,
+            totalNet: netAt(row.B, "Total"),
+            groups: netColumns.map(({ col, label }) => ({ column: col, label, net: netAt(row[col], label) })),
+          };
+        }
       }
     }
     if (/^Who would you prefer to be Prime Minister of Australia\?/i.test(text)) {
@@ -846,7 +874,7 @@ function modernWorkbook(spec, cache) {
     .map(([key, row]) => [key, Object.fromEntries(Object.entries(row).map(([k, v]) => [k, +v.toFixed(1)]))]));
   const leadershipNets = Object.fromEntries(Object.entries(ratings.nets || {}).map(([key, row]) => [key, row.net]));
   if (!leadership.Albanese) throw new Error(`${cacheFile}: missing Albanese favourability`);
-  const out = { importance: [], firstPriority: [], management: [], leadership, leadershipNets, preferredPm,
+  const out = { importance: [], firstPriority: [], management: [], leadership, leadershipNets, leadershipNetBreakdowns, preferredPm,
     metadata: { month: spec.month, fieldworkStart: dates.fieldworkStart, fieldworkEnd: dates.fieldworkEnd, sample, releaseUrl: spec.releaseUrl, workbookUrl: spec.workbookUrl, workbookCache: cacheFile, workbookSha256: sha256 } };
   for (const [kind, block] of Object.entries(blocks)) if (block) out[kind].push({ ...block, questionStem: block.questionStem });
   return out;
@@ -860,6 +888,7 @@ export function modernWorkbookData(cache = CACHE) {
     management: parts.flatMap((p) => p.management).sort((a, b) => a.month.localeCompare(b.month)),
     leadership: Object.fromEntries(parts.map((p) => [p.metadata.month, p.leadership])),
     leadershipNets: Object.fromEntries(parts.map((p) => [p.metadata.month, p.leadershipNets])),
+    leadershipNetBreakdowns: Object.fromEntries(parts.map((p) => [p.metadata.month, p.leadershipNetBreakdowns])),
     preferredPm: Object.fromEntries(parts.map((p) => [p.metadata.month, p.preferredPm])),
     metadata: Object.fromEntries(parts.map((p) => [p.metadata.month, p.metadata])),
   };
