@@ -486,6 +486,8 @@ if (!JUR && LDM && leaderModel) {
     });
     /* the dots */
     const onPage = new Map(individualPolls.concat(directionOnlyPolls || [], issuesOnlyPolls || []).map((x) => [dawnKey(x), x]));
+    /* the last out of these poll rows, by their keys: the poll the page names as its latest (owner's calls, 28 Dec 2026) */
+    const lastOnPage = (keys) => lastOut(keys.map((k) => onPage.get(k)).filter(Boolean).map((x) => ({ ...x, date: x.released })));
     const polls = [], past = [];
     const people = [], pIx = (S) => { const key = S.person + "|" + S.party + "|" + S.role; let i = people.findIndex((p) => p.key === key); if (i < 0) { i = people.length; people.push({ key, person: S.person, party: S.party, role: S.role }); } return i; };
     const favPolls = [], favPast = [];
@@ -505,7 +507,7 @@ if (!JUR && LDM && leaderModel) {
     /* the same lines among one group of voters (data-step/leader-groups.mjs), read by the page when its menu first opens */
     const groupPoll = (r) => { const names = r.house === "Newspoll" ? ["Newspoll (pooled)", "Newspoll"] : [r.house]; return names.map((h) => dawnKey({ pollster: h, released: r.date })).find((k) => onPage.has(k)); };
     const groups = leaderGroupLines(weeks, series, { r1, r2 }).map(({ set, group, rank, lines }) => {
-      const dots = [], seen = lines.flatMap((l) => l.rs).sort((a, b) => a.date < b.date ? -1 : 1).at(-1), key = groupPoll(seen), P = key && onPage.get(key);
+      const dots = [], asked = lines.flatMap((l) => l.rs), P = lastOnPage(asked.map(groupPoll));
       lines.forEach((l, s) => { for (const r of l.rs) { const k = groupPoll(r), on = k && onPage.get(k);
         dots.push({ ...(k ? { k } : {}), h: on ? latestPollOf(on).h : r.house, m: isoD(r.day), f: on ? on.field : null, s, net: r1(r.net) }); } });
       /* the term before, where two pollsters asked: month by month, on the all-voters line's own months */
@@ -513,12 +515,12 @@ if (!JUR && LDM && leaderModel) {
       const last = before && { firstX: Math.floor(dx(before.map((l) => l.S.from).sort()[0]) * 1e4) / 1e4,
         history: before.map(({ S, months }) => ({ id: S.id, role: S.role, person: S.person, party: S.party, from: S.from, ...(S.to < "2099" ? { to: S.to } : {}), m: months.map((m) => [x(m.d), r1(m.v), r1(m.ci)]) })),
         past: before.flatMap(({ S, rs }) => rs.map((r) => { const pooled = r.house === "Newspoll"; return [isoD(r.day), pooled ? pollsterLabel("Newspoll (pooled)", r.date, r.dateStart) : r.house, pIx(S), r1(r.net), null, null, ...(pooled ? [fwLabel(r.dateStart, r.date) + " " + r.date.slice(0, 4)] : [])]; })).sort((a, b) => (a[0] < b[0] ? -1 : 1)) };
-      return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: seen.house }, ...(last ? { last } : {}),
+      return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: asked.reduce((a, b) => (b.date > a.date ? b : a)).house }, ...(last ? { last } : {}),
         series: lines.map((l) => { const { id, role, person, party, from, to } = series[l.s].out; return { id, role, person, party, from, ...(to ? { to } : {}), i0: l.i0, v: l.v, lo: l.lo, hi: l.hi, since: l.since, gap: l.gap }; }), polls: dots };
     });
     writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));
-    const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.appr && (x.appr.alb != null || x.appr.taylor != null || x.appr.hanson != null));
-    const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
+    /* only a poll whose ratings the model reads: Roy Morgan's SMS polls ask too, and count in nothing */
+    const newest = lastOnPage(cur.flatMap(({ S }) => S.obs.filter((o) => o.raw.date >= ELECTION.date).map((o) => dawnKey({ pollster: o.raw.house.replace(" (likeability)", ""), released: o.raw.date }))));
     const yearOfDate = d => {
       const iso = isoD(d), y = +iso.slice(0, 4);
       return y + (Date.parse(iso + "T00:00:00Z") - Date.parse(y + "-01-01T00:00:00Z")) / (Date.parse((y + 1) + "-01-01T00:00:00Z") - Date.parse(y + "-01-01T00:00:00Z"));

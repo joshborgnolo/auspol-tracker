@@ -3,6 +3,11 @@
        table for that group the group model reads, Newspoll's quarterly tables included. Each worked out here again from
        data/polls.json and data/demographics.json;
      - a release that counts in neither, like DemosAU's MRP, is never named;
+     - the leadership page by the same rule: the last out among the polls whose ratings it counts (no SMS poll), or, for a
+       group, among those that rated the leaders by that group;
+     - the decidedness page: the last out among the polls behind its opening bar;
+     - the demographics notes: the day the last of each chart's polls came out, not the day its fieldwork ended, and only
+       polls that count credited;
      - "Newspoll (pooled)" is shown as Newspoll (quarterly), but for a release that covers no quarter, on every page and in
        the feed; the stored name, a poll's address and the feed's ids stay as they are.
    The line following the menu in a browser is test-dawn-hero-replay-browser.mjs's. Run after a build. */
@@ -62,6 +67,35 @@ const [yg, rb] = [{ pollster: "YouGov", date: "2026-12-15", published: "2026-12-
 for (const rows of [[yg, rb], [rb, yg]]) assert.equal(lastOut(rows), yg, "of two out together, the one whose fieldwork ended later");
 assert.equal(lastOut([{ ...yg, published: undefined }, rb]), rb, "a release with no clock time goes by its fieldwork's end");
 assert.equal(lastOut([]), null);
+
+/* ---- the leadership page: all voters, then each group, whose dots are the polls that rated the leaders by it */
+const UNCOUNTED = /\((MRP|pooled|SMS|Tas)\)$/, bySlug = new Map(POLLS.map((p) => [slug(p), p]));
+const L = json(".build/newtracker/assets/dawn-leaders.json"), LG = json(".build/newtracker/assets/dawn-leader-groups.json");
+const APPR = json("data/polls.json").approval.map((a) => ({ ...a, firm: current(a.firm) })).filter((a) => a.date >= L.election.date && [a.alb, a.opp, a.han].some((v) => v != null));
+assert.ok(APPR.some((a) => UNCOUNTED.test(a.firm)), "an uncounted poll rated the leaders this term (Roy Morgan's by SMS, May 2026)");
+assert.deepEqual(L.latestPoll, named(newest(APPR.filter((a) => !UNCOUNTED.test(a.firm)).map((a) => bySlug.get(slug({ pollster: a.firm, date: a.date }))).filter(Boolean))), "leaders: the last out of the polls whose ratings count");
+for (const g of LG.groups) assert.deepEqual(g.latestPoll, named(newest([...new Set(g.polls.map((q) => q.k).filter(Boolean))].map((k) => bySlug.get(k)))), `leaders, ${g.group}: the last out of the polls that rated them by it`);
+
+/* ---- the decidedness page: its opening bar is the undecided share asked once, and Resolve's soft share */
+const DEC = JSON.parse(read("decidedness/index.html").match(/<script[^>]*type="application\/json"[^>]*>(\{"v":1,"asOf"[\s\S]*?)<\/script>/)[1]);
+const bar = POLLS.filter((p) => p.date > DEC.election.date && !UNCOUNTED.test(p.pollster) && (p.undecided != null || (p.pollster === "Resolve" && p.soft != null)));
+assert.deepEqual(DEC.latestPoll, named(newest(bar)), "decidedness: the last out of the polls behind the opening bar");
+
+/* ---- the demographics notes */
+const demo = read("demographics/index.html"), MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const SET_OF = { "seat-type": "location", "state-territory": "state" }, STATES6 = ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"];
+const notes = [...demo.matchAll(/<section id="([a-z-]+)" class="sec chart-panel"[\s\S]*?ecent polls from (.*?), the latest published (\d+ \w+ \d{4})/g)];
+assert.equal(notes.length, 10, "every chart's note says when its latest poll came out");
+for (const [, id, credit, said] of notes) {
+  const set = G.tabs.flatMap((t) => t.sets).find((st) => st.id === (SET_OF[id] || id)), labels = set.groups.map((g) => g.label).filter((g) => id !== "state-territory" || STATES6.includes(g));
+  const mine = tables.filter((t) => labels.some((g) => t.groups.has(g))).map((t) => t.p), last = newest(mine), [y, m, d] = (last.published || last.date).slice(0, 10).split("-").map(Number);
+  assert.equal(said, `${d} ${MONTH[m - 1]} ${y}`, `${id}: the day its latest poll came out`);
+  for (const h of credit.split(/, | and /)) assert.ok(mine.some((p) => pollsterLabel(p.pollster) === h), `${id}: ${h} counts in it`);
+}
+/* an all-voters row that leaves parties out is already in shares of all voters: shown as printed, never taken to 100 */
+const partial = WAVES.filter((w) => w.pollster === "Resolve (pooled)" && w.total && w.total.grn == null), shown = new Map(json(".build/newtracker/assets/dawn-polls.json").polls.map((q) => [q.k, q]));
+assert.ok(partial.length);
+for (const w of partial) assert.deepEqual(shown.get(slug(w)).grp.t, ["alp", "lnp", "grn", "onp", "oth"].map((k) => w.total[k] ?? null), `Resolve (quarterly) to ${w.date}: all voters as printed`);
 
 /* ---- the name */
 const NOT_A_QUARTER = ["2007-03-30 2007-07-22", "2010-07-23 2010-08-01", "2010-08-01 2010-08-08", "2013-06-28 2013-07-07", "2022-07-27 2022-12-03", "2025-03-27 2025-04-17"];

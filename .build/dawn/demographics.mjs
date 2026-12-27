@@ -267,7 +267,7 @@ export function demographicCharts(demographics, shares = null, income = null, ga
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
     facetGroups.push(groups);
-    const chart = { ...facet, label: GRP_HEADS[facet.label] || facet.label, groups: groups.map((g, i) => g.bare || facet.groups[i]), labels: facet.groups.map(grpName), share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups, facet.set), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    const chart = { ...facet, label: GRP_HEADS[facet.label] || facet.label, groups: groups.map((g, i) => g.bare || facet.groups[i]), labels: facet.groups.map(grpName), share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups, facet.set), houses, latest: recent.map((q) => q.o || q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),

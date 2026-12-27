@@ -81,7 +81,10 @@ export const demoNorm = (s) => {
 /* a shares-map's own five-party total – the group tables' and the income
    bands' common normaliser beside demoNorm */
 export const total = (s) => DEMO_KEYS.reduce((a, k) => a + s[k], 0);
-export const demoTotalOf = (w, p) => (w.total && Object.keys(w.total).length ? demoNorm(w.total)
+/* An all-voters row that leaves out a party its own tables print is already in shares of all voters, so it stays as
+   printed: taken to 100 over the parties it names, Resolve's 27, 24 and 25 of December 2026 would read 36, 32 and 33. */
+const partTotal = (w) => DEMO_KEYS.some((k) => w.total[k] == null && Object.values(w.dims || {}).some((d) => Object.values(d || {}).some((g) => g?.[k] != null)));
+export const demoTotalOf = (w, p) => (w.total && Object.keys(w.total).length ? (partTotal(w) ? Object.fromEntries(DEMO_KEYS.map((k) => [k, w.total[k] ?? null])) : demoNorm(w.total))
   : p && p.alp != null ? demoNorm({ alp: p.alp, lnp: p.lnp, onp: p.onp ?? 0, grn: p.grn ?? 0, oth: (p.ind ?? 0) + (p.oth ?? 0) }) : null);
 /* Each wave's figures for the common groups – exactly what §7g pools – keyed
    onto its poll row, so the archive's CSV export carries them. `v` follows

@@ -717,7 +717,7 @@ function demoBuild(rows, rowsM, setsSpec, allbyYm, ALL, ALL_T, SPARSE, SHARES) {
       // a pooled release's parts are one poll here: one dot, their samples summed
       const win = [...(rows[key("alp")] || []).filter(inW).sort((a, b) => a.mid - b.mid)
         .reduce((m, r) => { const e = m.get(wId(r)); if (e) e.n += r.n; else m.set(wId(r), { ...r }); return m; }, new Map()).values()];
-      const pd = win.map((r) => ({ f: r.firm, l: r.lab, n: Math.round(r.n), r: r.rel }));
+      const pd = win.map((r) => ({ f: r.firm, l: r.lab, n: Math.round(r.n), r: r.rel, ...(r.out ? { o: r.out } : {}) }));   // r its fieldwork's end, o when it came out
       const px = Object.fromEntries(DEMO_KEYS.map((k) => {
         const byW = new Map((rows[key(k)] || []).filter(inW).map((r) => [wId(r), r.x]));
         return [k, win.map((r) => { const x = byW.get(wId(r)); return x == null ? null : r1(ALL_T * x / t); })];
@@ -790,9 +790,10 @@ export const { demo: demographics, income: demoIncome } = (() => {
     // a model reusing the house's own waves' respondents (reusesWaves) sits out
     if (p && reusesWaves(p)) continue;
     const r0 = p || w, n = rowN(p || { sample: w.sample });
-    // a pooled release reads as its parts; one without parts sits out
+    // a pooled release reads as its parts; one without parts sits out, and so does one whose all-voters figure leaves
+    // parties out, which the group model can't read (Resolve's: its monthly polls' own tables, of the same people, count)
     const parts = isPooledRelease(w) ? pooledParts(p) : null;
-    if (isPooledRelease(w) && !parts) continue;
+    if (isPooledRelease(w) && (!parts || DEMO_KEYS.some((k) => tot[k] == null))) continue;
     const reads = (parts || [r0]).map((q) => ({ mid: midMs(q), ym: ymOf(q.date), n: parts ? rowN(q) : n }));
     const h = harmonize(w);
     // the fieldwork label the Who-votes rug cites for each dot's poll
@@ -808,7 +809,7 @@ export const { demo: demographics, income: demoIncome } = (() => {
           // a party the wave never printed contributes nothing – the fold
           // of its Others is not a zero share of the unprinted party
           if (g[k] == null || tot[k] == null) continue;
-          (rows[set.id + "|" + group + "|" + k] ||= []).push({ mid, x: ALL[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[group], firm: w.pollster, lab, rel: r0.date });
+          (rows[set.id + "|" + group + "|" + k] ||= []).push({ mid, x: ALL[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[group], firm: w.pollster, lab, rel: r0.date, out: r0.published });
           if (M) (rowsM[set.id + "|" + group + "|" + k] ||= []).push({ ym, mid, x: M[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[group], firm: w.pollster });
         }
       }
@@ -843,7 +844,7 @@ export const { demo: demographics, income: demoIncome } = (() => {
         for (const { mid, ym, n } of reads) {
           for (const k of DEMO_KEYS) {
             if (g[k] == null || tot[k] == null) continue;
-            (iRows["income|" + grp + "|" + k] ||= []).push({ mid, x: ALL[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[grp], firm: w.pollster, lab, rel: r0.date });
+            (iRows["income|" + grp + "|" + k] ||= []).push({ mid, x: ALL[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[grp], firm: w.pollster, lab, rel: r0.date, out: r0.published });
             const M = allByYm.get(ym);
             if (M) (iRowsM["income|" + grp + "|" + k] ||= []).push({ ym, mid, x: M[k] + (g[k] - tot[k]), n: n * DEMO_SHARE[grp], firm: w.pollster });
           }

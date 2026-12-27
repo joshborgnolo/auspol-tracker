@@ -221,7 +221,7 @@ const NO_AGG_NOTE = {
      the aggregates; its group tables count in §7g, read as those polls
      (pooledParts) */
   "Newspoll (pooled)": "This release combines the Newspoll polls from these dates, which already count in the aggregates, so its vote figures don’t count a second time. Its tables of each group’s vote do count in Who votes for whom, read as those polls.",
-  "Resolve (pooled)": "This release combines the three Resolve monthly polls from these dates, which already count in the aggregates, so its figures don’t count a second time. Its published tables of each group’s vote do count in Who votes for whom, read as those polls.",
+  "Resolve (pooled)": "This release combines the three Resolve monthly polls from these dates, which already count in the aggregates, so its figures don’t count a second time. Nor do its tables of each group’s vote, which come from the same interviews.",
   "EMRS (Tas)": "Because this poll surveyed Tasmanian voters only, its state-level figures sit outside the national aggregates.",
 };
 export const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ? NO_AGG_ROW_NOTE[p.noAgg] : undefined)
