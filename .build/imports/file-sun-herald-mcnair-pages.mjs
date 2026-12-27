@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+/* The McNair Anderson (Gallup) polls of 1980-85, from their own papers' pages in Google News Archive.
+   Each page was read by eye. A page dates its poll only where it is the paper's first report of it; a
+   fieldwork start is set only where the report names the weekends. No vote figure is changed.
+   node .build/imports/file-sun-herald-mcnair-pages.mjs <folder of page scans> [--apply] */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const [SCANS, APPLY] = [process.argv[2], process.argv.includes("--apply")];
+const FIRM = "McNair Anderson", DIR = ".build/poll-articles/McNair articles", SITE = "https://auspoltracker.com/poll-articles/";
+// wave, paper, issue, page, published?, fieldwork start
+const PAGES = [
+  ["1980-05-11", "SMH", "1980-05-22", 9, false, null],
+  ["1980-09-14", "Sun-Herald", "1980-09-21", 2, true, "1980-09-06"],
+  ["1981-10-11", "Sun-Herald", "1981-10-18", 2, true, "1981-10-03"],
+  ["1982-02-14", "Sun-Herald", "1982-02-21", 2, true, "1982-02-06"],
+  ["1982-08-08", "Sun-Herald", "1982-08-15", 3, true, "1982-08-07"],
+  ["1982-11-14", "Sun-Herald", "1982-11-21", 2, true, null],
+  ["1983-08-14", "Sun-Herald", "1983-08-21", 3, false, null],
+  ["1984-06-10", "Sun-Herald", "1984-06-17", 41, true, "1984-06-02"],
+  ["1984-08-12", "Sun-Herald", "1984-08-19", 44, true, "1984-08-11"],
+  ["1984-09-09", "Sun-Herald", "1984-09-16", 2, true, null],
+  ["1985-05-12", "Sun-Herald", "1985-05-19", 13, true, "1985-05-11"],
+  ["1985-07-14", "Sun-Herald", "1985-07-21", 2, true, "1985-07-06"],
+  ["1985-08-11", "Sun-Herald", "1985-08-18", 2, true, "1985-08-03"],
+  ["1985-09-15", "Sun-Herald", "1985-09-22", 3, true, "1985-09-07"],
+  ["1985-12-15", "SMH", "1985-12-27", 3, false, null],
+];
+/* The Sun-Herald of 21 September 1980 also tables every Gallup result from May 1978: [wave, Lib-NCP, ALP] */
+const TABLE = [["1978-05-15", 50, 36], ["1978-08-13", 46, 43], ["1978-10-15", 40, 49], ["1978-12-15", 43, 45], ["1979-02-15", 44, 45], ["1979-04-15", 44, 45], ["1979-05-15", 43, 46], ["1979-08-12", 41, 48], ["1979-10-14", 44, 46], ["1980-02-15", 44, 47], ["1980-04-15", 44, 46], ["1980-05-11", 44, 47], ["1980-06-15", 47, 46], ["1980-07-13", 44, 46], ["1980-08-15", 43, 46]];
+
+const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
+const D = read("data/polls.json"), facts = read("data/poll-wave-facts.json"), addresses = read(".build/poll-articles/addresses.json");
+const rows = Object.values(D.cyclePolls).flat();
+const rowOf = end => { const m = rows.filter(r => r.firm === FIRM && r.date === end); assert.equal(m.length, 1, `${end}: one wave`); return m[0]; };
+const named = new Map(), added = [];
+function link(row, name, paper) {
+  const url = SITE + name;
+  if (!(row.sources || []).some(s => s.url === url)) row.sources = [...(row.sources || []), { label: "Self-hosted article PDF", url, publisher: paper }];
+}
+function fill(row, field, key, value) {
+  if (value == null || row[key] != null) return;
+  row[key] = value;
+  if (!facts.waves.some(w => w.house === FIRM && w.end === row.date && w.field === field)) facts.waves.push({ house: FIRM, end: row.date, field, value });
+}
+for (const [end, paper, issue, page, first, start] of PAGES) {
+  const name = `McNair-Anderson_${paper}_${issue}_page-${page}.pdf`, row = rowOf(end);
+  named.set(end, name);
+  if (!(name in addresses)) added.push(name);
+  addresses[name] = `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=${issue.replaceAll("-", "")}&printsec=frontpage&hl=en`;
+  if (APPLY && !fs.existsSync(`${DIR}/${name}`)) execFileSync("/usr/bin/sips", ["-s", "format", "pdf", `${SCANS}/${end}.png`, "--out", `${DIR}/${name}`]);
+  link(row, name, paper);
+  if (first) fill(row, "published", "published", issue);
+  fill(row, "start", "dateStart", start);
+}
+for (const [end, lnp, alp] of TABLE) {
+  const row = rowOf(end);
+  assert(row.lnp === lnp && row.alp === alp, `${end}: the table prints ${lnp}-${alp}`);
+  link(row, named.get("1980-09-14"), "Sun-Herald");
+}
+// each new address goes in beside its neighbours, leaving the file's own order alone
+const order = Object.entries(addresses).filter(([n]) => !added.includes(n));
+for (const n of added) { const at = order.findIndex(([k]) => k > n); order.splice(at < 0 ? order.length : at, 0, [n, addresses[n]]); }
+if (APPLY) {
+  const json = v => JSON.stringify(v, null, 2) + "\n";
+  facts.waves.sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field));
+  fs.writeFileSync("data/polls.json", json(D));
+  fs.writeFileSync("data/poll-wave-facts.json", json(facts));
+  fs.writeFileSync(".build/poll-articles/addresses.json", JSON.stringify(Object.fromEntries(order), null, 1) + "\n");
+  if (added.length) fs.appendFileSync(".build/poll-articles/public.txt", added.map(n => `${n}  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026\n`).join(""));
+}
+console.log(JSON.stringify({ applied: APPLY, pages: PAGES.length, newPages: added.length, tabled: TABLE.length }));
