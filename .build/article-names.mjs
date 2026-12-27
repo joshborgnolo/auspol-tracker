@@ -49,6 +49,8 @@ export function articleNames() {
     const m = /^[^_]+_([A-Za-z-]+)_(\d{4}-\d\d-\d\d)(?:_(?:.*-)?page-(\d+))?/.exec(file);
     const early = !m && (/^(CanberraTimes)_(\d{4}-\d\d-\d\d)_page-(\d+)/.exec(file) || null), trove = /^trove-(\d+)-native\.pdf$/.exec(file);
     if (early) put("ours:" + file, early[1], early[2], early[3]);
+    const dated = /^trove-The-Canberra-Times-(\d{4}-\d\d-\d\d)-\d+(?:-hi)?\.pdf$/.exec(file);
+    if (dated) put("ours:" + file, "The Canberra Times", dated[1]);
     if (trove) copies.push([file, "trove:" + trove[1]]);
     if (!m) continue;
     put("ours:" + file, m[1], m[2], m[3]);

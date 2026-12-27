@@ -2,6 +2,7 @@
    brackets where that page is kept when it isn't on its publisher's own site (shared/ledger-links.mjs). This reads
    every row the polls page can draw, this term's and every past term's. */
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { ledgerRows } from "./ledger-rows.mjs";
 import { ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
 
@@ -55,5 +56,10 @@ for (const p of all) {
     for (const [re, says] of KEPT) if (l.t.includes(`(${says})`)) assert.match(l.href, re, `${where}: "${l.t}" promises ${says}`);
   }
 }
+/* a saved article filed on a poll reaches its row */
+const drawn = new Set(all.flatMap((p) => linksOf(p).map((l) => l.href)));
+const filed = Object.values(JSON.parse(fs.readFileSync(new URL("../data/polls.json", import.meta.url), "utf8")).cyclePolls).flat()
+  .flatMap((p) => (p.sources || []).filter((s) => s.label === "Self-hosted article PDF" && !/\/trove-demographics-/.test(s.url)).map((s) => s.url));
+assert.deepEqual(filed.filter((u) => !drawn.has(u)), [], "saved articles filed on a poll but missing from its row");
 assert.ok(rows > 9000 && links > 15000 && kept > 4000, `the ledger was read whole (${rows} rows, ${links} links, ${kept} kept copies)`);
 console.log(`ledger links: ${links} in ${rows} rows, one rule`);
