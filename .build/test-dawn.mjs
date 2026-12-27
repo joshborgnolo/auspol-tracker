@@ -1276,6 +1276,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const PL = JSON.parse(ph.match(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).polls;
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-10-20")), "Undecided excluded, share unreported", "a YouGov row whose statement prints no share names its decided-only basis");
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-12-15")), "9% undecided excluded", "a YouGov row whose statement prints the share shows it, excluded");
+  const pooled = PL.filter((q) => q.h === "Newspoll (pooled)");
+  ok(pooled.length > 0 && pooled.every((q) => q.u?.v === null && q.u.label === "excluded"), "Newspoll pooled rows inherit the ordinary waves' undecided treatment even without a published pooled share");
+  eq(undecidedFor(pooled[0]), "Share unreported, excluded", "Newspoll pooled undecided cell names its treatment beside the unreported share");
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");
   ok(D0.polls.every((q) => keys.has(q.k)), "every chart poll's dot has a row to open");

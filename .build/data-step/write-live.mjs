@@ -298,7 +298,7 @@ if (!JUR && PRIMM && TPM) {
       const base = baseOf(q, "primary");
       if (base === "F") return { v: 0, label: "not allowed" };
       const v = typeof q.undIn === "number" ? q.undIn : q.undecidedLeaner != null ? q.undecidedLeaner : q.undecidedBasis === "soft" ? null : q.undecided;
-      if (v == null) return undPending(q) ? { label: "TBC" } : q.pollster === "DemosAU (MRP)" && base === "D+L" ? { v: null, label: "excluded" } : null;
+      if (v == null) return undPending(q) ? { label: "TBC" } : ["DemosAU (MRP)", "Newspoll (pooled)"].includes(q.pollster) && base === "D+L" ? { v: null, label: "excluded" } : null;
       const inc = base === "A" || typeof q.undIn === "number";
       return { v: Math.round(v * 2) / 2, label: inc ? "included" : "excluded" };
     };

@@ -515,7 +515,7 @@ window.AUSPOL = (function () {
         : p.undecidedLeaner != null ? p.undecidedLeaner
         : p.undecidedBasis === "soft" ? null : p.undecided;
       if (v == null) {
-        if (p.pollster === "DemosAU (MRP)" && base === "D+L") return { v: null, included: false, label: "excluded" };
+        if (["DemosAU (MRP)", "Newspoll (pooled)"].includes(p.pollster) && base === "D+L") return { v: null, included: false, label: "excluded" };
         return null;
       }
       const included = base === "A" || typeof p.undIn === "number";

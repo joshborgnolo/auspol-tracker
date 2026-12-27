@@ -11,6 +11,8 @@ assert.deepEqual(D.undecidedCellOf({ pollster: "Essential", undIn: 6, undecided:
   { v: 6, included: true, label: "included" }, "a printed undecided-inclusive share wins over the two-party residue");
 assert.deepEqual(D.undecidedCellOf({ pollster: "Newspoll", undecidedLeaner: 5 }),
   { v: 5, included: false, label: "excluded" }, "an after-leaner share is excluded from the printed party base");
+assert.deepEqual(D.undecidedCellOf({ pollster: "Newspoll (pooled)" }),
+  { v: null, included: false, label: "excluded" }, "a pooled wave inherits Newspoll's treatment without inventing a share");
 assert.deepEqual(D.undecidedCellOf({ pollster: "Roy Morgan", undecided: 6.5, undecidedBasis: "first" }),
   { v: 6.5, included: false, label: "excluded" }, "a can't-say share is excluded from the printed party base");
 assert.deepEqual(D.undecidedCellOf({ pollster: "EMRS (Tas)", undecidedLeaner: 3.2 }),
