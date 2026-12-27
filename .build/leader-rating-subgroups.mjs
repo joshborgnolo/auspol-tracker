@@ -8,12 +8,13 @@ import { buildWaves as demosauWaves } from "./leader-subgroups-demosau.mjs";
 import { buildWaves as essentialWaves } from "./leader-subgroups-essential.mjs";
 import { buildWaves as freshwaterWaves } from "./leader-subgroups-freshwater.mjs";
 import { buildWaves as redbridgeWaves } from "./leader-subgroups-redbridge.mjs";
+import { essentialArchiveRatingWaves, nielsenRatingWaves } from "./leader-subgroups-past.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const LIB_MODE = !process.argv[1] || path.resolve(process.argv[1]) !== fileURLToPath(import.meta.url);
-const LANES = [resolveWaves, demosauWaves, essentialWaves, freshwaterWaves, redbridgeWaves];
-const HOUSE_ORDER = ["Resolve", "DemosAU", "Essential", "Freshwater Strategy", "RedBridge/Accent"];
+const LANES = [resolveWaves, demosauWaves, essentialWaves, freshwaterWaves, redbridgeWaves, essentialArchiveRatingWaves, nielsenRatingWaves];
+const HOUSE_ORDER = ["Resolve", "DemosAU", "Essential", "Freshwater Strategy", "RedBridge/Accent", "Nielsen"];
 
 export const recordId = (wave, leader) => [wave.house, wave.date, wave.measure, leader.leader].join("|");
 export const subgroupCount = (leader) => Object.values(leader.dims).reduce((n, groups) => n + Object.keys(groups).length, 0);

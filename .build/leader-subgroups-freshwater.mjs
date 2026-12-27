@@ -2,7 +2,8 @@
  * National gross reads and every emitted NET cell come from the committed
  * workbooks via extract-freshwater-issues' mechanical XLSX reader.
  */
-import { CACHE, modernWorkbookData } from "./extract-freshwater-issues.mjs";
+import path from "node:path";
+import { CACHE, modernWorkbookData, xlsxRows } from "./extract-freshwater-issues.mjs";
 
 export const MEASURE = "net-favourability";
 export const SOURCE_DIRECTORY = ".build/freshwater-issues-src";
@@ -190,6 +191,95 @@ export function buildWavesFromModern(modern) {
   return waves;
 }
 
+/* The same question rates a dozen other federal politicians, whom the issues
+   reader has no use for: read here from the same two tables of each workbook
+   (the national answers, and NET by crossbreaks). Everyone in the table must be
+   known: a party, or the US President, is passed over by name. */
+const POLITICIANS = {
+  "Penny Wong": "wong", "Jacinta Price": "price", "Barnaby Joyce": "joyce", "Jim Chalmers": "chalmers", "David Littleproud": "littleproud",
+  "Andrew Hastie": "hastie", "Chris Bowen": "bowen", "Matt Canavan": "canavan", "Ted O'Brien": "obrien", "Tim Wilson": "wilson",
+  "Darren Chester": "chester",
+};
+// rated nationally, but left out of the workbook's table by group
+const NATIONAL_ONLY = { "2026-05": ["Larissa Waters"] };
+const NOT_READ = new Set(["Federal Labor Party", "Federal Liberal Party", "Federal National Party", "Federal Greens", "One Nation", "Donald Trump",
+  "Anthony Albanese", "Sussan Ley", "Angus Taylor", "Pauline Hanson"]);
+const ENDS = /^(Weight|Column n|Unweighted n|Weighted n)/;
+const tenth = (share) => Math.round(share * 1000) / 10;
+
+function tableRows(tables, start) {
+  const out = new Map();
+  for (let i = start + 2; typeof tables[i]?.A === "string" && !ENDS.test(tables[i].A); i++) {
+    if (out.has(tables[i].A)) throw new Error(`Freshwater: ${tables[i].A} twice in one table`);
+    out.set(tables[i].A, tables[i]);
+  }
+  return out;
+}
+
+export function otherPoliticians(month, tables, source) {
+  const starts = tables.flatMap((row, i) => (/^(NET:? )?Below are a list of figures in Australian politics and culture/.test(String(row?.A || "")) ? [i] : []));
+  const nets = starts.filter((i) => tables[i].A.startsWith("NET")), gross = starts.filter((i) => !tables[i].A.startsWith("NET"));
+  if (nets.length !== 1 || gross.length !== 1) throw new Error(`${month}: expected one ratings table and one NET table`);
+  const header = tables[gross[0] + 1], netHeader = tables[nets[0] + 1];
+  if (["B", "C", "D", "E"].map((c) => header[c]).join("|") !== "Favourable|Never heard of|Neutral / Unsure|Unfavourable" || netHeader.B !== "Total") throw new Error(`${month}: ratings columns changed`);
+  for (const group of SPECS[month].groups) if (netHeader[group.column] !== group.label) throw new Error(`${month}: ${group.column} is no longer ${group.label}`);
+  const grossRows = tableRows(tables, gross[0]), netRows = tableRows(tables, nets[0]);
+  for (const name of NATIONAL_ONLY[month] || []) if (!grossRows.delete(name)) throw new Error(`${month}: ${name} is not in the ratings table`);
+  sameRoster(netRows.keys(), [...grossRows.keys()], `${month} people rated`);
+  return [...grossRows].filter(([name]) => !NOT_READ.has(name)).map(([name, row]) => {
+    const leader = POLITICIANS[name];
+    if (!leader) throw new Error(`${month}: ${name} is new to the ratings table`);
+    const net = netRows.get(name);
+    const total = { ...grossCell({ app: tenth(row.B), neverHeard: tenth(row.C), neutral: tenth(row.D), dis: tenth(row.E) }, `${month} ${name} national`), net: finiteNet(net.B, `${month} ${name}`) };
+    if (Math.abs(total.favourable - total.unfavourable - total.net) > 0.2) throw new Error(`${month} ${name}: the national answers and NET disagree`);
+    const dims = {};
+    for (const g of SPECS[month].groups) (dims[g.dimension] ||= {})[g.label] = { net: finiteNet(net[g.column], `${month} ${name} ${g.label}`) };
+    return { leader, name, roleAtWave: "Federal politician", source, total, dims };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/* "Who would you prefer to be Prime Minister of Australia? (Squeezed)", from
+   the same workbooks and the same columns. */
+const PPM_PEOPLE = { "Anthony Albanese": PM, "Sussan Ley": LEY_OPP, "Angus Taylor": TAYLOR_OPP };
+export function preferredPmTable(month, tables) {
+  const starts = tables.flatMap((row, i) => (/^Who would you prefer to be Prime Minister of Australia\?/.test(String(row?.A || "")) && /by CROSSBREAKS/.test(row.A) ? [i] : []));
+  if (starts.length !== 1) throw new Error(`${month}: expected one preferred prime minister table`);
+  const header = tables[starts[0] + 1], rows = tableRows(tables, starts[0]);
+  const names = [...rows.keys()];
+  if (names.length !== 4 || names[0] !== "Anthony Albanese" || !PPM_PEOPLE[names[1]] || names[2] !== "Neither" || names[3] !== "Unsure") throw new Error(`${month}: preferred prime minister answers changed: ${names}`);
+  if (names[1] !== (month < "2026-02" ? "Sussan Ley" : "Angus Taylor")) throw new Error(`${month}: ${names[1]} was not the Opposition Leader`);
+  const keys = ["albanese", PPM_PEOPLE[names[1]].leader, "neither", "unsure"];
+  const cell = (column, where) => {
+    const values = names.map((n) => rows.get(n)[column]);
+    if (values.some((v) => typeof v !== "number" || v < 0 || v > 1) || Math.abs(values.reduce((a, b) => a + b, 0) - 1) > 0.0001) throw new Error(`${month} preferred prime minister ${where}: not shares of one`);
+    return Object.fromEntries(keys.map((k, i) => [k, tenth(values[i])]));
+  };
+  if (header.B !== "Total") throw new Error(`${month}: preferred prime minister total moved`);
+  const dims = {};
+  for (const g of SPECS[month].groups) {
+    if (header[g.column] !== g.label) throw new Error(`${month}: preferred prime minister ${g.column} is no longer ${g.label}`);
+    (dims[g.dimension] ||= {})[g.label] = cell(g.column, g.label);
+  }
+  const counts = tables.slice(starts[0], starts[0] + 10).find((r) => /^(Unweighted n|Column n)$/.test(String(r?.A || "")));
+  const bases = counts ? {} : null;
+  if (counts) for (const g of SPECS[month].groups) (bases[g.dimension] ||= {})[g.label] = counts[g.column];
+  return { question: tables[starts[0]].A.replace(/\s+by CROSSBREAKS\s*$/, ""), options: names.slice(0, 2).map((n) => PPM_PEOPLE[n]), total: cell("B", "total"), dims, ...(bases ? { bases } : {}) };
+}
+
+const workbook = (cache, meta) => xlsxRows(path.join(cache, meta.workbookCache), "Tables");
+const sourceOf = (meta) => ({ kind: "workbook", path: `${SOURCE_DIRECTORY}/${meta.workbookCache}`, url: meta.workbookUrl, sha256: meta.workbookSha256 });
+
 export function buildWaves(cache = CACHE) {
-  return buildWavesFromModern(modernWorkbookData(cache));
+  const modern = modernWorkbookData(cache);
+  const waves = buildWavesFromModern(modern);
+  for (const [month, meta] of Object.entries(modern.metadata)) waves.find((w) => w.date === meta.fieldworkEnd).leaders.push(...otherPoliticians(month, workbook(cache, meta), sourceOf(meta)));
+  return waves;
+}
+
+export function preferredPmWaves(cache = CACHE) {
+  return Object.entries(modernWorkbookData(cache).metadata).map(([month, meta]) => {
+    const { question, ...table } = preferredPmTable(month, workbook(cache, meta));
+    return { house: "Freshwater Strategy", pollster: "Freshwater Strategy", date: meta.fieldworkEnd, dateStart: meta.fieldworkStart, sample: meta.sample, sampleEff: null,
+      article: meta.releaseUrl, measure: "preferred-pm", question, source: sourceOf(meta), ...table };
+  }).sort((a, b) => a.date.localeCompare(b.date));
 }

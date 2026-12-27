@@ -152,6 +152,8 @@ export function parsePersonTable(lines, start, end, date, source) {
       continue;
     }
     if (!dimension) throw new Error(`${date} ${name} ${label}: group has no source dimension heading`);
+    // December 2025 prints the Women and Men rows straight under the generations, with no Gender heading.
+    if (["Women", "Men"].includes(label)) dimension = "Gender";
     if (!label || PEOPLE[label]) throw new Error(`${date} ${name}: invalid subgroup label ${label}`);
     const groups = dims[dimension] ||= {};
     if (groups[label]) throw new Error(`${date} ${name}: duplicate ${dimension}/${label}`);
