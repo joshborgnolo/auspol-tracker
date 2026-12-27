@@ -11,6 +11,16 @@
       }
     },
     {
+      "end": "1992-12-30",
+      "firm": "AGB McNair",
+      "docref": "news/18BD5083A2EBBA50",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1993-01-19_page-1.receipt.json",
+      "quoted": {
+        "lnp": "The latest AGB McNair opinion poll, to be published in this week's Bulletin magazine, shows Labor and the coalition neck and neck at 43-42.",
+        "alp": "The latest AGB McNair opinion poll, to be published in this week's Bulletin magazine, shows Labor and the coalition neck and neck at 43-42."
+      }
+    },
+    {
       "end": "1993-01-16",
       "firm": "AGB McNair",
       "docref": "news/11BC470AA0E6DDE8",

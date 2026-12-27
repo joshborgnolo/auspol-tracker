@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FC265ECCF0B9E29",
+  "title": "Courage is clear favorite in the count",
+  "published": "April 4, 1998",
+  "source": "Advertiser, The (Adelaide, Australia)",
+  "page": "061",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Advertiser_1998-04-04_page-61.pdf",
+  "captureSha256": "4e566ece7a446284ff4fec8f7b0ca9cb37606d11071b98d8f6b3a46f488508d2",
+  "pdfSha256": "4e566ece7a446284ff4fec8f7b0ca9cb37606d11071b98d8f6b3a46f488508d2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Advertiser_1998-04-04_page-61.txt",
+  "bodyTextSha256": "ef43d0967d47035a846be0655a06c6bd0e463a265ac7ed7d62363d002d034d13"
+}

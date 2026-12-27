@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD5083A2EBBA50",
+  "title": "MARKET JITTERS RULE OUT RATE CUTS: RBA",
+  "published": "January 19, 1993",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD5083A2EBBA50",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1993-01-19_page-1.pdf",
+  "captureSha256": "3cc8af0eb1fd169f9d9212e12914705cef226a414cc0b1fc5cbefbeec78317dc",
+  "pdfSha256": "3cc8af0eb1fd169f9d9212e12914705cef226a414cc0b1fc5cbefbeec78317dc",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1993-01-19_page-1.txt",
+  "bodyTextSha256": "9d3ffc70bb666674648c219dabc5e5f6679809a1a2d9234a294291d6684b01cf"
+}

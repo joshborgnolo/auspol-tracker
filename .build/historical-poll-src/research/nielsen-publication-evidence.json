@@ -149,6 +149,17 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-03-03_page-7.receipt.json"
     },
     {
+      "end": "1998-03-29",
+      "firm": "ACNielsen",
+      "docref": "news/0FC265ECCF0B9E29",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Advertiser_1998-04-04_page-61.receipt.json",
+      "quoted": {
+        "lnp": "It has the Coalition at 40 per cent and Labor at 41 per cent.",
+        "alp": "It has the Coalition at 40 per cent and Labor at 41 per cent."
+      },
+      "published": null
+    },
+    {
       "end": "1998-04-19",
       "firm": "ACNielsen",
       "docref": "news/11BC031E7AC66300",

@@ -26445,7 +26445,21 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD5083A2EBBA50",
+            "publisher": "Australian Financial Review, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_AFR_1993-01-19_page-1.pdf",
+            "publisher": "Australian Financial Review, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD5083A2EBBA50",
+        "sourceNote": "MARKET JITTERS RULE OUT RATE CUTS: RBA, Australian Financial Review, The (Australia), 1993-01-19; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1993-01-09",
@@ -32944,7 +32958,22 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "1998-03-27",
-        "sample": 2071
+        "sample": 2071,
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+        "sourceNote": "Courage is clear favorite in the count, Advertiser, The (Adelaide, Australia), 1998-04-04; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Advertiser_1998-04-04_page-61.pdf",
+            "publisher": "Advertiser, The (Adelaide, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+            "publisher": "Advertiser, The (Adelaide, Australia)"
+          }
+        ]
       },
       {
         "date": "1998-03-29",

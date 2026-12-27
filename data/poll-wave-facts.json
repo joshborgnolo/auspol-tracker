@@ -502,6 +502,12 @@
     {
       "house": "ACNielsen",
       "end": "1998-03-29",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "1998-03-29",
       "field": "sample",
       "value": 2071
     },
@@ -3330,6 +3336,12 @@
       "end": "1992-07-29",
       "field": "start",
       "value": "1992-07-24"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1992-12-30",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD5083A2EBBA50"
     },
     {
       "house": "AGB McNair",

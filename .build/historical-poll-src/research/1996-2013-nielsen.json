@@ -427,6 +427,23 @@
     },
     {
       "cycle": "1998",
+      "date": "1998-03-29",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/0FC265ECCF0B9E29",
+        "title": "Courage is clear favorite in the count",
+        "publisher": "Advertiser, The (Adelaide, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Advertiser_1998-04-04_page-61.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Advertiser_1998-04-04_page-61.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC265ECCF0B9E29",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
       "date": "1998-04-19",
       "firm": "ACNielsen",
       "source": {
