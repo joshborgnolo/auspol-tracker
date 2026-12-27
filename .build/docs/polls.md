@@ -123,11 +123,21 @@ new and worth looking at.
   rows the statement PDF off the house's own methodology-statements
   index (demosau.com — plain HTML, no rendering; the two filed MRP
   statements link too, though they print "n/a for MRP" for effective
-  sample). Essential's waves carry ONE shared link — the disclosure-
-  statement PDF on essentialreport.com.au, a living document the house
-  appends each wave to and re-uploads (the extractor re-reads the href
-  off /methodology weekly and refreshes every covered wave's link, so
-  the newest wave stays unlinked until the PDF adds it). Absent, not
+  sample). Essential uploads its disclosure statement again for each wave;
+  the copy then on its /methodology page goes only to the newest wave in its
+  table, and what it says is filed in `.build/sampleeff-src/statements-read.json`.
+  **A poll links only its own statement** (Josh, 28 December 2026: "nothing
+  should be linked until it is" out). `.build/method-statements.mjs` holds the
+  rule: the statement's fieldwork dates and sample must be the poll's, and
+  exactly so for a Newspoll quarterly, which ends on the same day as an
+  ordinary Newspoll. The extractor, `validate.mjs` and
+  `.build/test-method-statements.mjs` all ask it. Until its statement is out
+  a poll shows the house's usual method in words, says that it is that, and
+  links nothing (`data/poll-methods.json`, where `of` names the one poll an
+  entry was read from, or `general`). Pyxis had never listed a statement for a
+  quarterly by 28 December 2026; the weekly sweep links one if it ever does.
+  A statement linked by hand needs its text kept, or its dates and sample
+  added to `statements-read.json`. Absent, not
   zero: only YouGov, Newspoll, RedBridge/Accent, DemosAU and Essential
   have a statement source to link, commissioned YouGov waves
   file none, Accent waves with no Accent project page (the 2025 AFR-only

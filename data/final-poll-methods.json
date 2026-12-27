@@ -1,5 +1,5 @@
 {
-  "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-09.",
+  "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. methodUrl is the poll's own statement or an account that covers it; usualMethodSource, never linked, is another poll's document that era facts were read from. Sources and evidence checked 2026-12-09.",
   "polls": [
     {
       "year": 2025,
@@ -34,7 +34,8 @@
       "firm": "Freshwater",
       "mode": "Online",
       "modeTier": "era",
-      "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
+      "methodUrl": null,
+      "usualMethodSource": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
       "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure.",
       "sampling": "Online panel",
       "weighting": "Weighted (method not stated)",
@@ -133,7 +134,8 @@
       "modeTier": "era",
       "sampling": "Quota sample from an online panel",
       "samplingTier": "era",
-      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+      "methodUrl": null,
+      "usualMethodSource": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
       "evidence": "The preceding standard-wave statement gives online research-panel recruitment and quotas loosely based on its weighting frame and past vote. The final wave's own standard-poll methodology statement was not found; the 1 May MRP statement is a different exercise and is not used.",
       "weighting": "Rim weighting on age, gender, education, AEC region, household income, and federal and referendum vote",
       "weightingTier": "era"

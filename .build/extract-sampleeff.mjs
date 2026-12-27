@@ -93,7 +93,8 @@
 //
 // Matching: a statement is stamped onto the polls.json row of the SAME
 // pollster whose `date` (fieldwork end) is within ±1 day of the statement's
-// parsed fieldwork end. Fieldwork end is always parsed from the statement
+// parsed fieldwork end, and whose first day and sample agree too
+// (statementFits in method-statements.mjs, where the rule is). Fieldwork end is always parsed from the statement
 // text – statement titles/filenames carry publication-ish dates and are used
 // only to shortlist candidates, never to match. Ambiguity (two statements for
 // one row, or a statement that matches no row) stamps NOTHING and is logged;
@@ -140,6 +141,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchBuffer as fetchDauBuffer, passSgCaptcha } from "./demosau-fetch.mjs";
 import { parseUndecidedHandling } from "./apc-undecided.mjs";
+import { READ_FILE, fieldworkDates, stateOnly, statementFits } from "./method-statements.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -254,8 +256,10 @@ function parseApcStatement(txt) {
   /* n/a ("n/a for MRP") statements carry no eff, but their sample and
      fieldwork end are still parsed – DemosAU MRP waves link the statement
      as methodUrl even though they never take a sampleEff. */
-  if (eff == null) return naEff ? { na: true, sample, end, undecidedLeaner } : null;
-  return { eff, sample, end, undecidedLeaner };
+  /* the first day too, so that a statement can be told from one for another poll that ended the same day */
+  const start = fieldworkDates(txt)?.start ?? null, state = stateOnly(txt);
+  if (eff == null) return naEff ? { na: true, sample, start, end, state, undecidedLeaner } : null;
+  return { eff, sample, start, end, state, undecidedLeaner };
 }
 
 /* ---- leg: YouGov APC listing (News24 / Sky Pulse / Public Data) -------- */
@@ -400,6 +404,28 @@ async function legNewspollLinks(needDates) {
   return out;
 }
 
+/* Newspoll's quarterlies ("Newspoll (pooled)"): Pyxis had never listed a statement for one by 28 December 2026
+   (79 statements since September 2023, five quarterlies this term already out), so nothing is linked, and a
+   quarterly must not take the fortnightly statement that ends the same day. If one is ever listed, under whatever
+   name, it is linked here: its two fieldwork dates and its sample must all be exactly the quarterly's. */
+const PYXIS_STATE = /^(victoria|queensland|qld|south-australia|sa|western-australia|wa|new-south-wales|nsw|tasmania|tas|act|nt|northern-territory)-/;
+async function legNewspollPooled(rows) {
+  const used = new Set(D.polls.map((p) => p.methodUrl).filter(Boolean)), out = [];
+  const items = JSON.parse(await fetchText(PYXIS_API)).collection || [];
+  for (const it of items) {
+    const c = it.columns || {}, slug = String(c.slug || ""), when = String(c.date || "").slice(0, 10);
+    const href = c.file && c.file.url && new URL(c.file.url, "https://pyxispolling.com").toString();
+    if (!/newspoll/.test(slug) || PYXIS_STATE.test(slug) || !href || used.has(href)) continue;
+    if (!rows.some((p) => when >= p.date && ddays(when, p.date) <= 180)) continue;
+    const m = /^newspoll-(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(slug), name = m ? "newspoll-" + iso(+m[3], +m[2], +m[1]) : slug, kept = join(SRC_DIR, name + ".txt");
+    try {
+      const rec = existsSync(kept) ? parseApcStatement(readFileSync(kept, "utf8")) : await parsePdfAt(href, name);
+      if (rec?.end && !rec.state) out.push({ ...rec, href });
+    } catch (e) { console.log("  warn: " + href + ": " + e.message); }
+  }
+  return out;
+}
+
 /* Accent/RedBridge methodUrl leg: the wave's project page on
    accent-research.com only resolves its methodology-report PDF URL when the
    site's document widget is CLICKED (headless Chrome needed), but
@@ -412,14 +438,15 @@ async function legNewspollLinks(needDates) {
    Institute row files no Accent statement (commissioned wave – the same
    precedent as YouGov's Australia-Institute waves). Cache `date` IS the
    row's fieldwork end, so the match is exact (not ±days like the other
-   legs). Pollster prefix-matches so "(MRP)" rows are covered. */
+   legs), and the sample must agree: a standard poll and an MRP can end on
+   the same day (3 December 2026). Pollster prefix-matches so "(MRP)" rows are covered. */
 function legAccentLinks() {
   const dir = join(ROOT, ".build", "redbridge-src");
   const out = [];
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     const j = JSON.parse(readFileSync(join(dir, f), "utf8"));
     if (j.date && typeof j.pdfUrl === "string" && /^https:\/\/[a-z0-9-]+\.usrfiles\.com\//.test(j.pdfUrl))
-      out.push({ date: j.date, href: j.pdfUrl });
+      out.push({ start: j.dateStart ?? null, end: j.date, sample: Number.isInteger(j.sample) ? j.sample : null, href: j.pdfUrl });
   }
   // Accent pages the redbridge extractor never enumerates (its sitemap regex
   // only matches the afr,-redbridge-group-and-accent-research-*federal-poll
@@ -429,8 +456,8 @@ function legAccentLinks() {
   // 200 application/pdf. A cache later landing for the same date with a
   // DIFFERENT href trips the >1-href ambiguity guard – deliberately.
   out.push(
-    { date: "2025-10-07", href: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_bfa36468f2104c90ba79a9bc66da0ab5.pdf" },
-    { date: "2026-05-14", href: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf" },
+    { start: "2025-09-25", end: "2025-10-07", sample: 1997, href: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_bfa36468f2104c90ba79a9bc66da0ab5.pdf" },
+    { start: "2026-04-29", end: "2026-05-14", sample: 6015, href: "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf" },
   );
   return out;
 }
@@ -479,7 +506,7 @@ function parseEssentialTable(txt) {
   let cur = null;
   for (const l of region) {
     const d = l.match(new RegExp(`^\\s{0,14}(${TOK})\\s+(${TOK})\\s+(${TOK})`));
-    if (d) { cur = { pub: ddMmmYy(d[1]), fwEnd: ddMmmYy(d[3]), lines: [l] }; groups.push(cur); }
+    if (d) { cur = { pub: ddMmmYy(d[1]), fwStart: ddMmmYy(d[2]), fwEnd: ddMmmYy(d[3]), lines: [l] }; groups.push(cur); }
     else if (cur) cur.lines.push(l);
   }
   const rows = [];
@@ -489,7 +516,7 @@ function parseEssentialTable(txt) {
     // (NSW…, "with WA and SA boost") always follow it
     const win = g.lines.map((l) => l.match(NUM)).find(Boolean);
     if (!win) { console.log("  warn: essential group with no numbers at " + g.fwEnd); continue; }
-    rows.push({ end: g.fwEnd, pub: g.pub, sample: Number(win[1].replace(/,/g, "")),
+    rows.push({ start: g.fwStart, end: g.fwEnd, pub: g.pub, sample: Number(win[1].replace(/,/g, "")),
                 eff: Number(win[3].replace(/,/g, "")), moe: win[4] });
   }
   return rows;
@@ -501,7 +528,7 @@ async function legEssential() {
   if (!hrefM) throw new Error("Essential methodology page: disclosure href not found");
   const pdfUrl = new URL(hrefM[1] || hrefM[2], "https://essentialreport.com.au/methodology").toString();
   const txt = cachedText("essential-disclosure", pdfToText(await fetchBuffer(pdfUrl), "essential-disclosure"));
-  return parseEssentialTable(txt).map((r) => ({ pollster: "Essential", series: "essential", eff: r.eff, sample: r.sample, end: r.end, href: pdfUrl, src: "Essential disclosure " + r.pub }));
+  return parseEssentialTable(txt).map((r) => ({ pollster: "Essential", series: "essential", eff: r.eff, sample: r.sample, start: r.start <= r.end ? r.start : null, end: r.end, href: pdfUrl, src: "Essential disclosure " + r.pub }));
 }
 
 /* ---- leg: DemosAU methodology-statements index -------------------------- */
@@ -697,7 +724,7 @@ const stamped = [], ambiguous = [];
 let failed = 0;
 for (const p of unstamped) {
   // eff==null records are link-only (DemosAU n/a-for-MRP): never eff-stamp
-  let cands = [...seen.values()].filter((r) => r.eff != null && r.pollster === p.pollster && r.end && Math.abs(ddays(r.end, p.date)) <= 1);
+  let cands = [...seen.values()].filter((r) => r.eff != null && r.pollster === p.pollster && !r.state && statementFits(r, p));
   if (!cands.length) continue;
   let pick = null;
   if (p.pollster === "YouGov") {
@@ -795,21 +822,34 @@ if (!tailOff && !OFFLINE_ONLY && D.polls.some((p) => p.pollster === "Newspoll" &
   try { npLinks = await legNewspollLinks(needDates); }
   catch (e) { errors.push("leg newspoll-links: " + String(e.message).slice(0, 180)); }
 }
+let npPooledLinks = [];
+const npPooled = D.polls.filter((p) => p.pollster === "Newspoll (pooled)" && p.methodUrl == null && p.sample != null);
+if (!tailOff && !OFFLINE_ONLY && (!LEG_ONLY || LEG_ONLY === "newspoll") && npPooled.length) {
+  try { npPooledLinks = await legNewspollPooled(npPooled); }
+  catch (e) { errors.push("leg newspoll-pooled: " + String(e.message).slice(0, 180)); }
+}
 const accentLinks = !tailOff && D.polls.some((p) => p.pollster.startsWith("RedBridge/Accent") && p.methodUrl == null)
   ? legAccentLinks()
   : [];
 const methods = [];
-/* Essential link: stamp the current statement URL only on rows that have
-   NO methodUrl (the newly appended wave) and never refresh existing links –
-   rows carry per-wave statement PDFs now, so overwriting would rot
-   historic links. A wave not yet in the living table keeps no link. */
+/* what a statement says, for one whose text is kept under no name its link leads to (method-statements.mjs) */
+const fileStatement = (url, s, what) => {
+  const filed = JSON.parse(readFileSync(READ_FILE, "utf8"));
+  filed[url] = { waves: [{ start: s.start, end: s.end, sample: s.sample }], read: `by extract-sampleeff.mjs, ${what}` };
+  writeFileSync(READ_FILE, JSON.stringify(filed, null, 1) + "\n");
+};
+/* Essential link: the statement now on its methodology page is the newest wave's, though its table lists every
+   wave since 2021. So it goes only to the row that newest wave is, never over a link already there: a row
+   filled later would take a later poll's copy. What it says is filed in statements-read.json, since the
+   text kept here is overwritten by the next one. A wave not yet in the table keeps no link. */
 const essUrl = (records.find((r) => r.pollster === "Essential") || {}).href;
 if (essUrl) {
-  const essEnds = [...seen.values()].filter((r) => r.pollster === "Essential" && r.end).map((r) => r.end);
+  const newest = records.filter((r) => r.pollster === "Essential" && r.end).sort((x, y) => (x.end < y.end ? 1 : -1))[0];
   for (const p of D.polls) {
     if (p.pollster !== "Essential") continue;
     if (p.methodUrl != null) continue;
-    if (!essEnds.some((e) => Math.abs(ddays(e, p.date)) <= 1)) continue;
+    if (!statementFits(newest, p) || D.polls.some((q) => q.methodUrl === essUrl)) continue;
+    fileStatement(essUrl, newest, "the newest wave in its table");
     const after = "releaseUrl" in p ? "releaseUrl" : "url";
     const rebuilt = {};
     for (const [k, v] of Object.entries(p)) {
@@ -826,17 +866,19 @@ for (const p of D.polls) {
   if (p.methodUrl != null) continue;
   const hrefs = p.pollster === "YouGov"
     ? [...new Set(records
-        .filter((r) => r.pollster === "YouGov" && r.end && Math.abs(ddays(r.end, p.date)) <= 1 && r.series === rowSeries(p))
+        .filter((r) => r.pollster === "YouGov" && statementFits(r, p) && r.series === rowSeries(p))
         .map((r) => r.href))]
     : p.pollster === "Newspoll"
     ? [...new Set(npLinks
-        .filter((l) => Math.abs(ddays(l.end, p.date)) <= 1 && Math.abs(ddays(l.when, (p.published || p.date).slice(0, 10))) <= 7)
+        .filter((l) => !l.state && statementFits(l, p) && Math.abs(ddays(l.when, (p.published || p.date).slice(0, 10))) <= 7)
         .map((l) => l.href))]
+    : p.pollster === "Newspoll (pooled)"
+    ? [...new Set(npPooledLinks.filter((l) => statementFits(l, p)).map((l) => l.href))]
     : p.pollster.startsWith("RedBridge/Accent")
-    ? [...new Set(accentLinks.filter((l) => l.date === p.date).map((l) => l.href))]
+    ? [...new Set(accentLinks.filter((l) => l.end === p.date && statementFits(l, p)).map((l) => l.href))]
     : p.pollster.startsWith("DemosAU")
     ? [...new Set(records
-        .filter((r) => r.pollster === p.pollster && r.end && Math.abs(ddays(r.end, p.date)) <= 1)
+        .filter((r) => r.pollster === p.pollster && statementFits(r, p))
         .map((r) => r.href))]
     : [];
   if (!hrefs.length) continue;
@@ -851,6 +893,7 @@ for (const p of D.polls) {
   if (!("methodUrl" in rebuilt)) rebuilt.methodUrl = hrefs[0];
   for (const k of Object.keys(p)) delete p[k];
   Object.assign(p, rebuilt);
+  if (p.pollster === "Newspoll (pooled)") fileStatement(hrefs[0], npPooledLinks.find((l) => l.href === hrefs[0]), "its two dates and sample exactly the quarterly's");
   methods.push(`${p.date} ${p.pollster} (${rebuilt.methodUrl.split("/").pop().slice(0, 50)})`);
 }
 
@@ -870,7 +913,7 @@ for (const p of D.polls) {
 const sampleFromCache = (file) => {
   const rec = parseApcStatement(readFileSync(join(SRC_DIR, file), "utf8"));
   return rec && Number.isInteger(rec.sample) && rec.end
-    ? { end: rec.end, sample: rec.sample, undecidedLeaner: rec.undecidedLeaner, src: "cache " + file }
+    ? { start: rec.start, end: rec.end, state: rec.state, sample: rec.sample, undecidedLeaner: rec.undecidedLeaner, src: "cache " + file }
     : null;
 };
 const cacheTxts = readdirSync(SRC_DIR).filter((f) => f.endsWith(".txt"));
@@ -880,15 +923,18 @@ for (const f of cacheTxts) {
     : f.startsWith("demosau-") ? samplePools[/mrp/i.test(f) ? "DemosAU (MRP)" : "DemosAU"]
     : null; // yougov-* resolve url-exactly below; Essential handled next
   const rec = pool && sampleFromCache(f);
-  if (rec) pool.push(rec);
+  if (rec && !rec.state) pool.push(rec);
 }
+/* a cached statement is a row's by its dates alone here: the sample is what the passes below correct. Its first day
+   counts too, since a quarterly's statement ends the same day as an ordinary Newspoll's. */
+const sameDays = (r, p) => statementFits({ ...r, sample: null }, p);
 /* Leaner exclusions are display-only data, independently of sampleEff.
    Fresh statement records plus every committed cache reach all NP rows in
    one idempotent pass; a future source change reconciles rather than edits. */
 const npLeanerRecords = [...records.filter((r) => r.pollster === "Newspoll"), ...samplePools.Newspoll];
 for (const p of D.polls) {
   if (p.pollster !== "Newspoll") continue;
-  const cands = npLeanerRecords.filter((r) => r.undecidedLeaner != null && r.end && Math.abs(ddays(r.end, p.date)) <= 1);
+  const cands = npLeanerRecords.filter((r) => r.undecidedLeaner != null && !r.state && sameDays(r, p));
   const wants = [...new Set(cands.map((r) => r.undecidedLeaner))];
   if (!wants.length) continue;
   if (wants.length > 1) { errors.push(`leaner exclusion: ${p.date} Newspoll has conflicting statements ${wants.join(" vs ")}`); continue; }
@@ -966,7 +1012,7 @@ for (const p of tailOff ? [] : D.polls) {
     const rec = cacheTxts.includes(f) ? sampleFromCache(f) : null;
     cands = rec ? [rec] : [];
   } else {
-    cands = (samplePools[p.pollster] || []).filter((r) => Math.abs(ddays(r.end, p.date)) <= 1);
+    cands = (samplePools[p.pollster] || []).filter((r) => sameDays(r, p));
   }
   const wants = [...new Set(cands.map((r) => r.sample))];
   if (!wants.length) continue;

@@ -81,7 +81,7 @@ const decemberDisclosure = (start) => `Individual Survey Details
   Publication Date  Fieldwork Start  Fieldwork End  Target  Sample Weighting  Effective Sample  Margin
   16-Dec-26  ${start}  14-Dec-26  National  1,010  79%  799  ±3.5%
 Questionnaire Content`;
-const decemberRow = [{ end: "2026-12-14", pub: "2026-12-16", sample: 1010, eff: 799, moe: "3.5" }];
+const decemberRow = [{ start: "2026-12-09", end: "2026-12-14", pub: "2026-12-16", sample: 1010, eff: 799, moe: "3.5" }];
 for (const start of ["9-Dec-26", "09-Dec-26"]) {
   const parsed = JSON.parse(JSON.stringify(disclosureParser.parseEssentialTable(decemberDisclosure(start))));
   assert.deepEqual(parsed, decemberRow, `December statement with ${start} start date parses`);
