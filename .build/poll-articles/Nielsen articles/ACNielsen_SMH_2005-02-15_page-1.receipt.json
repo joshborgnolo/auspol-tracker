@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1084340A61F89F54",
+  "title": "Beazley for PM? Not yet, but it's narrowing",
+  "published": "February 15, 2005",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-02-15_page-1.pdf",
+  "captureSha256": "891334701857b0ccfa48968742c2e81d4ac104b7271ca369c54c9d0cd5d5d3eb",
+  "pdfSha256": "891334701857b0ccfa48968742c2e81d4ac104b7271ca369c54c9d0cd5d5d3eb",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-02-15_page-1.txt",
+  "bodyTextSha256": "77ad616e525b1b132f0129e6151f87f66b578a0b5382c3aedb4dee7dcc2a5b79"
+}

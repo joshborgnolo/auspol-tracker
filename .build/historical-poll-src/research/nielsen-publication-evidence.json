@@ -91,6 +91,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-01-21_page-4.receipt.json"
     },
     {
+      "end": "1997-02-16",
+      "firm": "ACNielsen",
+      "docref": "news/11BCA228A368ED18",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-02-21_page-2.receipt.json"
+    },
+    {
       "end": "1997-04-13",
       "firm": "ACNielsen",
       "docref": "news/11BCA1B56C421400",
@@ -481,6 +487,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.receipt.json"
     },
     {
+      "end": "2004-05-23",
+      "firm": "ACNielsen",
+      "docref": "news/102C93E6D4F3F6E2",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-05-25_page-1.receipt.json"
+    },
+    {
       "end": "2004-06-19",
       "firm": "ACNielsen",
       "docref": "news/103621AC0069472F",
@@ -544,6 +556,12 @@
       "firm": "ACNielsen",
       "docref": "news/107CF121F932C5CD",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.receipt.json"
+    },
+    {
+      "end": "2005-02-13",
+      "firm": "ACNielsen",
+      "docref": "news/1084340A61F89F54",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-02-15_page-1.receipt.json"
     },
     {
       "end": "2005-03-13",

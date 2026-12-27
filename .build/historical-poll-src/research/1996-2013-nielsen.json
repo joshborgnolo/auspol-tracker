@@ -274,6 +274,23 @@
     },
     {
       "cycle": "1998",
+      "date": "1997-02-16",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11BCA228A368ED18",
+        "title": "Stutters fail to wound Coalition",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-02-21_page-2.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-02-21_page-2.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "1998",
       "date": "1997-04-13",
       "firm": "ACNielsen",
       "source": {
@@ -1175,6 +1192,23 @@
     },
     {
       "cycle": "2004",
+      "date": "2004-05-23",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/102C93E6D4F3F6E2",
+        "title": "Latham winning the war",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-05-25_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-05-25_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2004",
       "date": "2004-06-19",
       "firm": "ACNielsen",
       "source": {
@@ -1306,6 +1340,23 @@
         "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.pdf",
         "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
         "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2005-02-13",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1084340A61F89F54",
+        "title": "Beazley for PM? Not yet, but it's narrowing",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-02-15_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-02-15_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
         "pdfLabel": "Self-hosted article PDF"
       }
     },

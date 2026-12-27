@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA228A368ED18",
+  "title": "Stutters fail to wound Coalition",
+  "published": "February 21, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-02-21_page-2.pdf",
+  "captureSha256": "b13c71a0ac5d0b38716cd0349311b4cb861c182b2e779f2fc4564648dccbe996",
+  "pdfSha256": "b13c71a0ac5d0b38716cd0349311b4cb861c182b2e779f2fc4564648dccbe996",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1997-02-21_page-2.txt",
+  "bodyTextSha256": "6f92b0b6c2bd707ecceefc3382c771f2a89222866ef8d14413e52c30b49031d3"
+}

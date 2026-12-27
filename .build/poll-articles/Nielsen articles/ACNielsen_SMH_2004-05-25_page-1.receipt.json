@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/102C93E6D4F3F6E2",
+  "title": "Latham winning the war",
+  "published": "May 25, 2004",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-05-25_page-1.pdf",
+  "captureSha256": "aaa305be6455359dba5a52d8a11e3926c6ec2616b0869e5d4cc5426bbceba43c",
+  "pdfSha256": "aaa305be6455359dba5a52d8a11e3926c6ec2616b0869e5d4cc5426bbceba43c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-05-25_page-1.txt",
+  "bodyTextSha256": "9701bb574547e965d9997b2443fec2d1e510bd93a6c89bfb141376fe9c075f45"
+}

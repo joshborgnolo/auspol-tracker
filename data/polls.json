@@ -31508,7 +31508,23 @@
         "tpp_lnp": 54,
         "tpp_alp": 46,
         "dateStart": "1997-02-14",
-        "sample": 2053
+        "sample": 2053,
+        "published": "1997-02-21",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+        "sourceNote": "Stutters fail to wound Coalition, Sydney Morning Herald, The (Australia), 1997-02-21; a contemporary AGB McNair report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1997-02-21_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA228A368ED18",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1997-02-16",
@@ -38590,7 +38606,23 @@
         "tpp_lnp": 44,
         "tpp_alp": 56,
         "dateStart": "2004-05-21",
-        "sample": 1409
+        "sample": 1409,
+        "published": "2004-05-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+        "sourceNote": "Latham winning the war, Sydney Morning Herald, The (Australia), 2004-05-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2004-05-25_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102C93E6D4F3F6E2",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2004-05-30",
@@ -39504,7 +39536,23 @@
         "tpp_lnp": 52,
         "tpp_alp": 48,
         "dateStart": "2005-02-11",
-        "sample": 1407
+        "sample": 1407,
+        "published": "2005-02-15",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
+        "sourceNote": "Beazley for PM? Not yet, but it's narrowing, Sydney Morning Herald, The (Australia), 2005-02-15; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2005-02-15_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1084340A61F89F54",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2005-02-20",
