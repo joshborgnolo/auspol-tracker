@@ -343,7 +343,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 19 | Men | 6.64% | 27.12% | +308.43% |
 | 20 | Vic | 5.79% | 23.90% | +312.77% |
 | 21 | Own outright | 6.61% | 27.35% | +313.91% |
-| 22 | NSW | 6.02% | 25.16% | +317.89% |
+| 22 | NSW | 6.02% | 25.16% | +317.88% |
 | 23 | Outer metro | 6.18% | 25.98% | +320.31% |
 | 24 | Retired | 6.67% | 28.24% | +323.08% |
 | 25 | 55+ | 7.21% | 30.72% | +326.38% |
@@ -469,7 +469,7 @@ Groups furthest above and below the national change, at most one from each dimen
 | 17 | Mortgage | 11.14% | 12.38% | +11.16% |
 | 18 | Non-NSW/Vic/Qld | 12.55% | 14.08% | +12.20% |
 | 19 | Part time | 17.82% | 20.06% | +12.57% |
-| 20 | Vic | 13.59% | 15.30% | +12.59% |
+| 20 | Vic | 13.59% | 15.30% | +12.60% |
 | 21 | ACT/NT/Tas | 12.49% | 14.14% | +13.18% |
 | 22 | WA | 11.97% | 13.57% | +13.34% |
 | 23 | Men | 9.74% | 11.05% | +13.37% |

@@ -107,7 +107,7 @@
       }
     },
     {
-      "end": "1994-08-03",
+      "end": "1994-08-07",
       "firm": "AGB McNair",
       "docref": "news/11BCABF5F65E9C10",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1994-08-15_page-2.receipt.json",
@@ -167,7 +167,7 @@
       }
     },
     {
-      "end": "1995-02-11",
+      "end": "1995-02-12",
       "firm": "AGB McNair",
       "docref": "news/11BC0E6B20887DC0",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-14_page-1.receipt.json"
@@ -179,13 +179,13 @@
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-02-28_page-2.receipt.json"
     },
     {
-      "end": "1995-03-25",
+      "end": "1995-03-26",
       "firm": "AGB McNair",
       "docref": "news/11BC0E22D7AA45F8",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-03-28_page-2.receipt.json"
     },
     {
-      "end": "1995-04-08",
+      "end": "1995-04-09",
       "firm": "AGB McNair",
       "docref": "news/11BCA9300EE29F88",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-04-11_page-2.receipt.json",
@@ -195,7 +195,7 @@
       }
     },
     {
-      "end": "1995-04-22",
+      "end": "1995-04-23",
       "firm": "AGB McNair",
       "docref": "news/11BC0DF2561BE1B0",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1995-04-25_page-1.receipt.json",
@@ -293,25 +293,25 @@
       }
     },
     {
-      "end": "1996-02-02",
+      "end": "1996-02-04",
       "firm": "AGB McNair",
       "docref": "news/11BC0A1A6BBF8620",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-05_page-1.receipt.json"
     },
     {
-      "end": "1996-02-09",
+      "end": "1996-02-11",
       "firm": "AGB McNair",
       "docref": "news/11BC0A0C8564DFE8",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-12_page-1.receipt.json"
     },
     {
-      "end": "1996-02-16",
+      "end": "1996-02-18",
       "firm": "AGB McNair",
       "docref": "news/11BC09FE6F666258",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-19_page-1.receipt.json"
     },
     {
-      "end": "1996-02-23",
+      "end": "1996-02-25",
       "firm": "AGB McNair",
       "docref": "news/11BCA557342B31B0",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1996-02-26_page-1.receipt.json"

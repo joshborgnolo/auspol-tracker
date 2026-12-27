@@ -22,7 +22,7 @@ const CANONICAL = {
   "1995-09-09": "AGB-McNair_SMH_1995-09-12_page-2.pdf",
   "1995-09-23": "AGB-McNair_SMH_1995-09-26_page-1.pdf",
   "1995-11-18": "AGB-McNair_SMH_1995-11-21_page-2.pdf",
-  "1996-01-26": "AGB-McNair_SMH_1996-01-29_page-1.pdf",
+  "1996-01-28": "AGB-McNair_SMH_1996-01-29_page-1.pdf",
   "1996-02-29": "AGB-McNair_SMH_1996-03-01_page-27.pdf",
 };
 const QUOTES = {
@@ -34,7 +34,7 @@ const QUOTES = {
   "1995-09-09": "Support for the Coalition has jumped two points in a fortnight",
   "1995-09-23": "The national figures in the poll conducted last weekend",
   "1995-11-18": "say they intend voting Labor, while 46 per cent",
-  "1996-01-26": "The nationwide Herald-McNair poll taken at the weekend",
+  "1996-01-28": "The nationwide Herald-McNair poll taken at the weekend",
   "1996-02-29": "Support for Labor dropped two points in only a few days",
   "1993-03-06": "The ALP support was up one point to 46 per cent, while the coalition had fallen one point, to be also on 46 per cent.",
   "1993-03-11": "An AGB McNair poll on Wednesday and Thursday had the coalition on 48 per cent (up two), the ALP on 43 per cent (down three)",
@@ -199,7 +199,7 @@ export function admitMcnair() {
   for (const id of ["agb-1996-02a", "agb-1996-02b"]) {
     const table = tables.find(table => table.id === id);
     assert(table, `${id}: missing retained print-table source`);
-    docs.set({ "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id], newspaperSource(table, { ...Object.values(D.cyclePolls).flat().find(row => row.firm === FIRM && row.date === { "agb-1996-02a": "1996-02-02", "agb-1996-02b": "1996-02-09" }[id]) }));
+    docs.set({ "agb-1996-02a": "1996-02-04", "agb-1996-02b": "1996-02-11" }[id], newspaperSource(table, { ...Object.values(D.cyclePolls).flat().find(row => row.firm === FIRM && row.date === { "agb-1996-02a": "1996-02-04", "agb-1996-02b": "1996-02-11" }[id]) }));
   }
   for (const record of TROVE_RECORDS) docs.set(record.date, troveSource(record));
   for (const date of ["1992-03-11", "1993-03-06", "1993-03-11"]) docs.set(date, restrictedMcNairReference(date));

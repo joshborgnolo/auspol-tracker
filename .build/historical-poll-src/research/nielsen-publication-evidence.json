@@ -1110,7 +1110,7 @@
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_SMH_2014-03-17_page-7.receipt.json"
     },
     {
-      "end": "2014-04-13",
+      "end": "2014-04-12",
       "firm": "Nielsen",
       "docref": "news/18BC9C11D23D53A8",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-04-14_page-1.receipt.json"

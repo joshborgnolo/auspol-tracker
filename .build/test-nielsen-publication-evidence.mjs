@@ -55,6 +55,7 @@ const byDate = new Map([
 ]);
 const earlierReport = new Map(read(".build/historical-poll-src/research/nielsen-publication-evidence.json").candidates
   .filter(c => c.published !== undefined).map(c => [`${c.firm}|${c.end}`, c.published]));
+const filedAs = new Map(read(".build/historical-poll-src/research/fieldwork-date-corrections.json").waves.map(c => [`${c.house}|${c.end}`, c.was]));
 const { loadNielsenNewspapers, newspaperVoteProof } = await import("./imports/nielsen-newspapers.mjs");
 const printSourceDocs = loadNielsenNewspapers(ROOT);
 assert.equal(printSourceDocs.length, 2);
@@ -143,7 +144,8 @@ assert(firstRun.changes.some(change => change.includes("preserved existing publi
 for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   const key = `${firm} ${end}`;
   const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
-  const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === firm && row.date === end);
+  // the snapshot may hold the wave under the date it was first filed by
+  const previous = Object.values(canonicalBefore.cyclePolls).flat().find(row => row.firm === firm && (row.date === end || row.date === filedAs.get(`${firm}|${end}`)));
   for (const field of ["alp", "lnp", "grn", "onp", "oth", "tpp_alp", "tpp_lnp"]) assert.deepEqual(row[field], previous[field], `${key}/${field}: vote figures unchanged`);
   if (held.some(c => c.docref === docref)) continue;
   const historic = history.polls.find(row => row.house === firm && row.end === end);

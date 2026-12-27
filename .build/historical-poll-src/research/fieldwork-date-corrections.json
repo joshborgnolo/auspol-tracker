@@ -1,0 +1,18 @@
+{
+  "note": "Fieldwork dates corrected from the newspapers' own statements (owner's rule: the newspaper wins on fieldwork dates). 'was' is the date the wave was first filed under. The 1996 campaign waves had been filed by first fieldwork day; the 1994 and 1995 waves by a middle day.",
+  "waves": [
+    { "house": "AGB McNair", "was": "1994-08-03", "start": "1994-07-30", "end": "1994-08-07", "evidence": "SMH 15 Aug 1994, NUMBERS SLIP FROM DOWNER: 'The AGB Bulletin survey was taken over the last weekend in July and first weekend in August'", "docref": "news/11BCABF5F65E9C10" },
+    { "house": "AGB McNair", "was": "1995-02-11", "start": "1995-02-11", "end": "1995-02-12", "evidence": "The Age 14 Feb 1995: 'conducted on Saturday and Sunday'", "docref": "news/11BC0E6B20887DC0" },
+    { "house": "AGB McNair", "was": "1995-03-25", "start": "1995-03-24", "end": "1995-03-26", "evidence": "The Age 28 Mar 1995: 'conducted on Friday, Saturday and Sunday'", "docref": "news/11BC0E22D7AA45F8" },
+    { "house": "AGB McNair", "was": "1995-04-08", "start": "1995-04-07", "end": "1995-04-09", "evidence": "The Age 11 Apr 1995: 'Conducted by AGB McNair on April 7-9'" },
+    { "house": "AGB McNair", "was": "1995-04-22", "start": "1995-04-21", "end": "1995-04-23", "evidence": "The Age 25 Apr 1995: 'taken on Friday, Saturday and Sunday'", "docref": "news/11BC0DF2561BE1B0" },
+    { "house": "AGB McNair", "was": "1996-01-26", "start": "1996-01-26", "end": "1996-01-28", "evidence": "SMH 1 Mar 1996, table column 'Jan 26-28' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-02", "start": "1996-02-02", "end": "1996-02-04", "evidence": "SMH 1 Mar 1996, table column 'Feb 2-4' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-09", "start": "1996-02-09", "end": "1996-02-11", "evidence": "SMH 1 Mar 1996, table column 'Feb 9-11' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-16", "start": "1996-02-16", "end": "1996-02-18", "evidence": "SMH 1 Mar 1996, table column 'Feb 16-18' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-23", "start": "1996-02-23", "end": "1996-02-25", "evidence": "SMH 1 Mar 1996, table column 'Feb 23-25' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-27", "start": "1996-02-26", "end": "1996-02-27", "evidence": "SMH 1 Mar 1996, table column 'Feb 26-27' (newspapers.com image 120369948)" },
+    { "house": "AGB McNair", "was": "1996-02-29", "start": "1996-02-26", "end": "1996-02-29", "evidence": "SMH 1 Mar 1996, table column 'Feb 26-29' (newspapers.com image 120369948)" },
+    { "house": "Nielsen", "was": "2014-04-13", "start": "2014-04-10", "end": "2014-04-12", "evidence": "AFR 14 Apr 2014: 'taken from Thursday night to Saturday night'", "docref": "news/18BC9C11D23D53A8" }
+  ]
+}

@@ -28446,7 +28446,7 @@
         "tpp_alp": 47
       },
       {
-        "date": "1994-08-03",
+        "date": "1994-08-07",
         "firm": "AGB McNair",
         "lnp": 44,
         "alp": 43,
@@ -28468,7 +28468,8 @@
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABF5F65E9C10",
-        "sourceNote": "NUMBERS SLIP FROM DOWNER, Sydney Morning Herald, The (Australia), 1994-08-15; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
+        "sourceNote": "NUMBERS SLIP FROM DOWNER, Sydney Morning Herald, The (Australia), 1994-08-15; a newspaper report of this AGB McNair poll, retained as a NewsBank record.",
+        "dateStart": "1994-07-30"
       },
       {
         "date": "1994-08-07",
@@ -29019,7 +29020,7 @@
         "tpp_alp": 45
       },
       {
-        "date": "1995-02-11",
+        "date": "1995-02-12",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 37,
@@ -29042,7 +29043,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0",
         "sourceNote": "Poll- Howard streaks away, Age, The (Melbourne, Australia), 1995-02-14; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-02-14"
+        "published": "1995-02-14",
+        "dateStart": "1995-02-11"
       },
       {
         "date": "1995-02-12",
@@ -29163,7 +29165,7 @@
         "tpp_alp": 47
       },
       {
-        "date": "1995-03-25",
+        "date": "1995-03-26",
         "firm": "AGB McNair",
         "lnp": 49,
         "alp": 35,
@@ -29186,7 +29188,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8",
         "sourceNote": "Howard retains lead over Keating, Age, The (Melbourne, Australia), 1995-03-28; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-03-28"
+        "published": "1995-03-28",
+        "dateStart": "1995-03-24"
       },
       {
         "date": "1995-03-26",
@@ -29211,7 +29214,7 @@
         "tpp_alp": 47.5
       },
       {
-        "date": "1995-04-08",
+        "date": "1995-04-09",
         "firm": "AGB McNair",
         "lnp": 49,
         "alp": 36,
@@ -29235,7 +29238,8 @@
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9300EE29F88",
         "sourceNote": "Howard momentum barely stalled, Sydney Morning Herald, The (Australia), 1995-04-11; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-04-11",
-        "sample": 2079
+        "sample": 2079,
+        "dateStart": "1995-04-07"
       },
       {
         "date": "1995-04-09",
@@ -29260,7 +29264,7 @@
         "tpp_alp": 47
       },
       {
-        "date": "1995-04-22",
+        "date": "1995-04-23",
         "firm": "AGB McNair",
         "lnp": 49,
         "alp": 37,
@@ -29284,7 +29288,8 @@
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0DF2561BE1B0",
         "sourceNote": "Poll - Lawrence affair has little impact, Age, The (Melbourne, Australia), 1995-04-25; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-04-25",
-        "sample": 2055
+        "sample": 2055,
+        "dateStart": "1995-04-21"
       },
       {
         "date": "1995-04-23",
@@ -30134,7 +30139,20 @@
         "tpp_alp": 46
       },
       {
-        "date": "1996-01-26",
+        "date": "1996-01-27",
+        "firm": "Quadrant",
+        "lnp": 48,
+        "alp": 41,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 53,
+        "tpp_alp": 47,
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB3F6A5ABD450",
+        "sourceNote": "AAP 29 Jan 1996: n=1,527, Thursday–Saturday, preferred PM Howard 48 / Keating 47; AAP gives ALP 43 / Coalition 46. SMH Pollwatch 3 Feb gives the retained 48 / 41 and 53 / 47. The different primary account, and whether the author called the outlet Herald Sun or Daily Telegraph, remain explicit conflicts; existing fieldwork start 1996-01-26 is not overwritten."
+      },
+      {
+        "date": "1996-01-28",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 36,
@@ -30157,20 +30175,8 @@
             "publisher": "Sydney Morning Herald, The (Australia)"
           }
         ],
-        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5920ECB0490"
-      },
-      {
-        "date": "1996-01-27",
-        "firm": "Quadrant",
-        "lnp": 48,
-        "alp": 41,
-        "grn": null,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 53,
-        "tpp_alp": 47,
-        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB3F6A5ABD450",
-        "sourceNote": "AAP 29 Jan 1996: n=1,527, Thursday–Saturday, preferred PM Howard 48 / Keating 47; AAP gives ALP 43 / Coalition 46. SMH Pollwatch 3 Feb gives the retained 48 / 41 and 53 / 47. The different primary account, and whether the author called the outlet Herald Sun or Daily Telegraph, remain explicit conflicts; existing fieldwork start 1996-01-26 is not overwritten."
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5920ECB0490",
+        "dateStart": "1996-01-26"
       },
       {
         "date": "1996-01-28",
@@ -30184,7 +30190,18 @@
         "tpp_alp": 48
       },
       {
-        "date": "1996-02-02",
+        "date": "1996-02-03",
+        "firm": "Morgan (second series)",
+        "lnp": 46,
+        "alp": 38.5,
+        "grn": 3,
+        "onp": null,
+        "oth": 12.5,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
+        "date": "1996-02-04",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 39,
@@ -30218,18 +30235,8 @@
         ],
         "releaseUrl": "https://www.newspapers.com/image/120906871/",
         "sourceNote": "Herald-AGB McNair poll, 2-4 February 1996, The Sydney Morning Herald, 1996-02-05; a contemporary McNair table retained as a Newspapers.com image scan. Strong lead to Liberals, Age, The (Melbourne, Australia), 1996-02-05; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A1A6BBF8620"
-      },
-      {
-        "date": "1996-02-03",
-        "firm": "Morgan (second series)",
-        "lnp": 46,
-        "alp": 38.5,
-        "grn": 3,
-        "onp": null,
-        "oth": 12.5,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A1A6BBF8620",
+        "dateStart": "1996-02-02"
       },
       {
         "date": "1996-02-04",
@@ -30243,7 +30250,18 @@
         "tpp_alp": 46
       },
       {
-        "date": "1996-02-09",
+        "date": "1996-02-10",
+        "firm": "Morgan",
+        "lnp": 45,
+        "alp": 41.5,
+        "grn": 3,
+        "onp": null,
+        "oth": 10.5,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
+      },
+      {
+        "date": "1996-02-11",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 36,
@@ -30277,18 +30295,8 @@
         ],
         "releaseUrl": "https://www.newspapers.com/image/120396440/",
         "sourceNote": "Herald-AGB McNair poll, 9-11 February 1996, The Sydney Morning Herald, 1996-02-12; a contemporary McNair table retained as a Newspapers.com image scan. ALP falls further behind coalition, Age, The (Melbourne, Australia), 1996-02-12; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A0C8564DFE8"
-      },
-      {
-        "date": "1996-02-10",
-        "firm": "Morgan",
-        "lnp": 45,
-        "alp": 41.5,
-        "grn": 3,
-        "onp": null,
-        "oth": 10.5,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A0C8564DFE8",
+        "dateStart": "1996-02-09"
       },
       {
         "date": "1996-02-11",
@@ -30302,7 +30310,18 @@
         "tpp_alp": 46
       },
       {
-        "date": "1996-02-16",
+        "date": "1996-02-17",
+        "firm": "Morgan (second series)",
+        "lnp": 45,
+        "alp": 40.5,
+        "grn": 3,
+        "onp": null,
+        "oth": 11.5,
+        "tpp_lnp": 52.5,
+        "tpp_alp": 47.5
+      },
+      {
+        "date": "1996-02-18",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 39,
@@ -30325,18 +30344,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09FE6F666258",
         "sourceNote": "Keating closing the gap - AgePoll, Age, The (Melbourne, Australia), 1996-02-19; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1996-02-19"
-      },
-      {
-        "date": "1996-02-17",
-        "firm": "Morgan (second series)",
-        "lnp": 45,
-        "alp": 40.5,
-        "grn": 3,
-        "onp": null,
-        "oth": 11.5,
-        "tpp_lnp": 52.5,
-        "tpp_alp": 47.5
+        "published": "1996-02-19",
+        "dateStart": "1996-02-16"
       },
       {
         "date": "1996-02-18",
@@ -30350,7 +30359,7 @@
         "tpp_alp": 47.5
       },
       {
-        "date": "1996-02-23",
+        "date": "1996-02-25",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 39,
@@ -30373,7 +30382,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA557342B31B0",
         "sourceNote": "Howard retains edge in new poll, Sydney Morning Herald, The (Australia), 1996-02-26; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1996-02-26"
+        "published": "1996-02-26",
+        "dateStart": "1996-02-23"
       },
       {
         "date": "1996-02-25",
@@ -30421,7 +30431,8 @@
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09E93960E760",
-        "published": "1996-02-29"
+        "published": "1996-02-29",
+        "dateStart": "1996-02-26"
       },
       {
         "date": "1996-02-29",
@@ -30449,7 +30460,8 @@
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA54D80358B08",
-        "sourceNote": "Letters affair helps push Coalition ahead by 6% - ELECTION '96, Sydney Morning Herald, The (Australia), 1996-03-01; a contemporary McNair report retained as a NewsBank full-text document."
+        "sourceNote": "Letters affair helps push Coalition ahead by 6% - ELECTION '96, Sydney Morning Herald, The (Australia), 1996-03-01; a contemporary McNair report retained as a NewsBank full-text document.",
+        "dateStart": "1996-02-26"
       },
       {
         "date": "1996-02-29",
@@ -54337,7 +54349,7 @@
         "releaseUrl": "https://www.pollbludger.net/wp-content/uploads/2014/04/Essential-Report_140408.pdf"
       },
       {
-        "date": "2014-04-13",
+        "date": "2014-04-12",
         "firm": "Nielsen",
         "lnp": 40,
         "alp": 34,
@@ -54362,7 +54374,8 @@
             "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8",
             "publisher": "Australian Financial Review, The (Australia)"
           }
-        ]
+        ],
+        "dateStart": "2014-04-10"
       },
       {
         "date": "2014-04-14",
@@ -73304,7 +73317,7 @@
         "oppPpm": null
       },
       {
-        "date": "1994-08-03",
+        "date": "1994-08-07",
         "firm": "AGB McNair",
         "pmNet": -16,
         "oppNet": null
@@ -73551,7 +73564,7 @@
         "oppPpm": 37
       },
       {
-        "date": "1995-02-11",
+        "date": "1995-02-12",
         "firm": "AGB McNair",
         "pmNet": -16,
         "oppNet": null
@@ -73596,7 +73609,7 @@
         "oppPpm": 47
       },
       {
-        "date": "1995-03-25",
+        "date": "1995-03-26",
         "firm": "AGB McNair",
         "pmNet": -23,
         "oppNet": null
@@ -73610,7 +73623,7 @@
         "oppPpm": 44
       },
       {
-        "date": "1995-04-08",
+        "date": "1995-04-09",
         "firm": "AGB McNair",
         "pmNet": -18,
         "oppNet": null
@@ -73624,7 +73637,7 @@
         "oppPpm": 44
       },
       {
-        "date": "1995-04-22",
+        "date": "1995-04-23",
         "firm": "AGB McNair",
         "pmNet": -21,
         "oppNet": null
@@ -73951,7 +73964,7 @@
         "oppPpm": 39
       },
       {
-        "date": "1996-01-26",
+        "date": "1996-01-28",
         "firm": "AGB McNair",
         "pmNet": -12,
         "oppNet": 14,
@@ -73960,7 +73973,7 @@
         "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 5 and 12 Feb 1996); net approval not asked in that table. NewsBank retained report: Howard leads as preferred PM - ELECTION'96; Sydney Morning Herald, The (Australia), January 29, 1996; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-01-29_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end. Post-announcement approval: Keating 40 approve / 52 disapprove; Howard 53 / 39, hence -12 / +14. This replaces the former inaccurate statement that net approval was not asked; pre/post comparison baselines differ from SMH's mid-January comparison and are not mixed."
       },
       {
-        "date": "1996-02-02",
+        "date": "1996-02-04",
         "firm": "AGB McNair",
         "pmNet": null,
         "oppNet": null,
@@ -73977,7 +73990,7 @@
         "oppPpm": 38
       },
       {
-        "date": "1996-02-09",
+        "date": "1996-02-11",
         "firm": "AGB McNair",
         "pmNet": null,
         "oppNet": null,
@@ -73994,7 +74007,7 @@
         "oppPpm": 38
       },
       {
-        "date": "1996-02-16",
+        "date": "1996-02-18",
         "firm": "AGB McNair",
         "pmNet": null,
         "oppNet": null,
@@ -74011,7 +74024,7 @@
         "oppPpm": 38
       },
       {
-        "date": "1996-02-23",
+        "date": "1996-02-25",
         "firm": "AGB McNair",
         "pmNet": null,
         "oppNet": null,
@@ -79427,7 +79440,7 @@
         "oppNet": -4
       },
       {
-        "date": "2014-04-13",
+        "date": "2014-04-12",
         "firm": "Nielsen",
         "pmNet": -7,
         "oppNet": 2

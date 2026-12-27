@@ -15406,7 +15406,22 @@
       "alp": 34,
       "lnp": 40,
       "grn": 17,
-      "oth": 9
+      "oth": 9,
+      "sourceNote": "Abbott on the nose in regions, Australian Financial Review, The (Australia), 2014-04-14; a contemporary Nielsen report retained as a NewsBank original PDF.",
+      "sources": [
+        {
+          "label": "Self-hosted article PDF",
+          "url": "https://auspoltracker.com/poll-articles/Nielsen_AFR_2014-04-14_page-1.pdf",
+          "publisher": "Australian Financial Review, The (Australia)"
+        },
+        {
+          "label": "NewsBank record",
+          "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8",
+          "publisher": "Australian Financial Review, The (Australia)"
+        }
+      ],
+      "url": "https://auspoltracker.com/poll-articles/Nielsen_AFR_2014-04-14_page-1.pdf",
+      "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8"
     },
     {
       "house": "Essential",

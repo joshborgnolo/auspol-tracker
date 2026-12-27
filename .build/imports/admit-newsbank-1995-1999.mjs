@@ -139,7 +139,7 @@ quote(R.morganSep, "CANBERRA, Sept 24 AAP");
 quote(R.morganSep, "preferred prime minister");
 quote(R.morganSep, "The Morgan poll was conducted");
 preferred.push({ date: "1996-01-27", cycle: "1996", firm: "Quadrant", pm: 47, opp: 48, pmName: "paul_keating", oppName: "john_howard", pollster: "Quadrant", source: R.qJan, pmQuote: "John Howard narrowly ahead on 48 per cent as preferred prime minister, with incumbent PaulKeating on 47 per cent", startConflict: "AAP reports Thursday–Saturday, whereas the existing Friday start is 1996-01-26; do not overwrite from inference. AAP has ALP 43 / Coalition 46 on primary, contrary to SMH Pollwatch's 41 / 48 retained in cyclePolls." });
-preferred.push({ date: "1996-01-26", cycle: "1993", firm: "AGB McNair", pm: 43, opp: 46, pmName: "paul_keating", oppName: "john_howard", pollster: "AGB McNair", source: R.smhJan, pmQuote: "Forty-six per cent of respondents nominated him as preferred Prime Minister, compared with 43 per cent for Mr Keating", postApproval: true });
+preferred.push({ date: "1996-01-28", cycle: "1993", firm: "AGB McNair", pm: 43, opp: 46, pmName: "paul_keating", oppName: "john_howard", pollster: "AGB McNair", source: R.smhJan, pmQuote: "Forty-six per cent of respondents nominated him as preferred Prime Minister, compared with 43 per cent for Mr Keating", postApproval: true });
 preferred.push({ date: "1998-09-29", cycle: "1996", firm: "Quadrant", pm: 46, opp: 51, pmName: "john_howard", oppName: "kim_beazley", pollster: "Quadrant", source: R.q98, pmQuote: "Beazley has stretched his lead as preferred prime minister, shading Mr Howard by 51 per cent to 46 per cent" });
 
 function mutateJson(relative, fn) {
@@ -358,10 +358,10 @@ export function applyNewsBank1995to1999({ apply = APPLY } = {}) {
       }
       changes.push(`AGB McNair ${w.date} metadata/PPM${w.noMetadata ? " (PPM only; sample/mode unprinted)" : ""}`);
     }
-    fact(F, "AGB McNair", "1996-01-26", "sample", 1276);
-    fact(F, "AGB McNair", "1996-01-26", "mode", "Telephone");
-    fact(F, "AGB McNair", "1996-01-26", "published", "1996-01-29");
-    fact(F, "AGB McNair", "1996-01-26", "method_url", hosted(R.smhJan));
+    fact(F, "AGB McNair", "1996-01-28", "sample", 1276);
+    fact(F, "AGB McNair", "1996-01-28", "mode", "Telephone");
+    fact(F, "AGB McNair", "1996-01-28", "published", "1996-01-29");
+    fact(F, "AGB McNair", "1996-01-28", "method_url", hosted(R.smhJan));
     fact(F, "Morgan", "1995-09-13", "sample", 2816);
     fact(F, "Morgan", "1995-09-13", "method_url", hosted(R.morganSep));
     fact(F, "Morgan", "1995-09-13", "client", "The Bulletin");

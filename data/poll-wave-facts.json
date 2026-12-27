@@ -3549,9 +3549,15 @@
     },
     {
       "house": "AGB McNair",
-      "end": "1994-08-03",
+      "end": "1994-08-07",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABF5F65E9C10"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-08-07",
+      "field": "start",
+      "value": "1994-07-30"
     },
     {
       "house": "AGB McNair",
@@ -3591,15 +3597,21 @@
     },
     {
       "house": "AGB McNair",
-      "end": "1995-02-11",
+      "end": "1995-02-12",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-02-11",
+      "end": "1995-02-12",
       "field": "published",
       "value": "1995-02-14"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-02-12",
+      "field": "start",
+      "value": "1995-02-11"
     },
     {
       "house": "AGB McNair",
@@ -3645,51 +3657,69 @@
     },
     {
       "house": "AGB McNair",
-      "end": "1995-03-25",
+      "end": "1995-03-26",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E22D7AA45F8"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-03-25",
+      "end": "1995-03-26",
       "field": "published",
       "value": "1995-03-28"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-08",
+      "end": "1995-03-26",
+      "field": "start",
+      "value": "1995-03-24"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-04-09",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9300EE29F88"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-08",
+      "end": "1995-04-09",
       "field": "published",
       "value": "1995-04-11"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-08",
+      "end": "1995-04-09",
       "field": "sample",
       "value": 2079
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-22",
+      "end": "1995-04-09",
+      "field": "start",
+      "value": "1995-04-07"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-04-23",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0DF2561BE1B0"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-22",
+      "end": "1995-04-23",
       "field": "published",
       "value": "1995-04-25"
     },
     {
       "house": "AGB McNair",
-      "end": "1995-04-22",
+      "end": "1995-04-23",
       "field": "sample",
       "value": 2055
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1995-04-23",
+      "field": "start",
+      "value": "1995-04-21"
     },
     {
       "house": "AGB McNair",
@@ -3987,81 +4017,105 @@
     },
     {
       "house": "AGB McNair",
-      "end": "1996-01-26",
+      "end": "1996-01-28",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-01-29_page-2.pdf"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-01-26",
+      "end": "1996-01-28",
       "field": "mode",
       "value": "Telephone"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-01-26",
+      "end": "1996-01-28",
       "field": "published",
       "value": "1996-01-29"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-01-26",
+      "end": "1996-01-28",
       "field": "sample",
       "value": 1276
     },
     {
       "house": "AGB McNair",
-      "end": "1996-01-26",
+      "end": "1996-01-28",
       "field": "start",
       "value": "1996-01-26"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-02",
+      "end": "1996-02-04",
       "field": "method_url",
       "value": "https://www.newspapers.com/image/120906871/"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-02",
+      "end": "1996-02-04",
       "field": "published",
       "value": "1996-02-05"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-09",
+      "end": "1996-02-04",
+      "field": "start",
+      "value": "1996-02-02"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-11",
       "field": "method_url",
       "value": "https://www.newspapers.com/image/120396440/"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-09",
+      "end": "1996-02-11",
       "field": "published",
       "value": "1996-02-12"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-16",
+      "end": "1996-02-11",
+      "field": "start",
+      "value": "1996-02-09"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-18",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09FE6F666258"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-16",
+      "end": "1996-02-18",
       "field": "published",
       "value": "1996-02-19"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-23",
+      "end": "1996-02-18",
+      "field": "start",
+      "value": "1996-02-16"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-25",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA557342B31B0"
     },
     {
       "house": "AGB McNair",
-      "end": "1996-02-23",
+      "end": "1996-02-25",
       "field": "published",
       "value": "1996-02-26"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-25",
+      "field": "start",
+      "value": "1996-02-23"
     },
     {
       "house": "AGB McNair",
@@ -4077,6 +4131,12 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1996-02-27",
+      "field": "start",
+      "value": "1996-02-26"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1996-02-29",
       "field": "method_url",
       "value": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-03-01_page-27.pdf"
@@ -4086,6 +4146,12 @@
       "end": "1996-02-29",
       "field": "published",
       "value": "1996-03-01"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1996-02-29",
+      "field": "start",
+      "value": "1996-02-26"
     },
     {
       "house": "AMR",
@@ -30844,26 +30910,26 @@
     {
       "house": "Nielsen",
       "end": "2014-04-12",
-      "field": "published",
-      "value": "2014-04-14"
-    },
-    {
-      "house": "Nielsen",
-      "end": "2014-04-13",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9C11D23D53A8"
     },
     {
       "house": "Nielsen",
-      "end": "2014-04-13",
+      "end": "2014-04-12",
       "field": "published",
       "value": "2014-04-14"
     },
     {
       "house": "Nielsen",
-      "end": "2014-04-13",
+      "end": "2014-04-12",
       "field": "sample",
       "value": 1400
+    },
+    {
+      "house": "Nielsen",
+      "end": "2014-04-12",
+      "field": "start",
+      "value": "2014-04-10"
     },
     {
       "house": "Nielsen",
