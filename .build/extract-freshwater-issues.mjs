@@ -648,7 +648,7 @@ const PICK_THREE_RE = /^Which of the following do you think are the most importa
 const FIRST_PRIORITY_RE = /which is the SINGLE MOST important issue facing Australia\?/i;
 const BEST_MANAGE_RE = /^In your view, which of the following would be best to manage the following issues\?$/i;
 
-function xlsxRows(file, sheetName) {
+export function xlsxRows(file, sheetName) {
   const part = (name) => execFileSync("unzip", ["-p", file, name], { encoding: "utf8", maxBuffer: 32 << 20 });
   const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const book = [...part("xl/workbook.xml").matchAll(/<sheet\b[^>]*>/g)].map((m) => attrs(m[0])).find((a) => a.name === sheetName);

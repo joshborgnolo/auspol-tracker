@@ -163,6 +163,8 @@ test-leader-subgroups-essential.mjs
 test-leader-subgroups-freshwater.mjs
 test-leader-subgroups-redbridge.mjs
 test-leader-rating-subgroups.mjs
+test-leader-subgroups-past.mjs
+test-leader-questions-by-group.mjs
 test-vote-subgroups.mjs
 test-poll-subgroups.mjs
 test-demo-watch.mjs
