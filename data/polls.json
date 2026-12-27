@@ -15805,7 +15805,16 @@
         "sample": 1895,
         "tpp_alp": 46.7,
         "tpp_lnp": 53.3,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1976-08-22_page-7.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ],
+        "published": "1976-08-22",
+        "dateStart": "1976-08-07"
       },
       {
         "date": "1976-08-21",
@@ -16009,7 +16018,15 @@
         "sample": 1980,
         "tpp_alp": 47.1,
         "tpp_lnp": 52.9,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1976-12-26_page-5.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ],
+        "dateStart": "1976-12-04"
       },
       {
         "date": "1976-12-18",

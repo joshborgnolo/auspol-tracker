@@ -13605,6 +13605,24 @@
     },
     {
       "house": "McNair Anderson",
+      "end": "1976-08-15",
+      "field": "published",
+      "value": "1976-08-22"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1976-08-15",
+      "field": "start",
+      "value": "1976-08-07"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1976-12-12",
+      "field": "start",
+      "value": "1976-12-04"
+    },
+    {
+      "house": "McNair Anderson",
       "end": "1980-09-14",
       "field": "published",
       "value": "1980-09-21"

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* The McNair Anderson (Gallup) polls of 1980-85, from their own papers' pages in Google News Archive
-   and, for 1975, ProQuest.
+   and, for 1975, ProQuest; also two of 1976.
    Each page was read by eye. A page dates its poll only where it is, or names, the first report of it; a
    fieldwork start is set only where the report names the weekends.
    A scan folder may hold a ready PDF (page, then an enlarged clipping) in place of the page image. No vote figure is changed.
@@ -16,6 +16,10 @@ const FIRM = "McNair Anderson", DIR = ".build/poll-articles/McNair articles", SI
 const PAGES = [
   // saved by hand from ProQuest: a column quoting the Gallup's 51-42 a few days after it first appeared
   ["1975-11-27", "Sun-Herald", "1975-11-30", 15, false, null, { url: "https://www.proquest.com/docview/2525783681" }],
+  // the Sun-Herald's own release, naming both weekends
+  ["1976-08-15", "Sun-Herald", "1976-08-22", 7, true, "1976-08-07"],
+  // an approval-ratings release a fortnight on, which repeats the voting figures
+  ["1976-12-12", "Sun-Herald", "1976-12-26", 5, false, "1976-12-04"],
   ["1980-05-11", "SMH", "1980-05-22", 9, false, null],
   ["1980-09-14", "Sun-Herald", "1980-09-21", 2, true, "1980-09-06"],
   ["1981-10-11", "Sun-Herald", "1981-10-18", 2, true, "1981-10-03"],
