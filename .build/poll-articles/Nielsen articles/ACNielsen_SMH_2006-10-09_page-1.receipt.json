@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/114A4B42CC969090",
+  "title": "Labor vote creeping up on Howard",
+  "published": "October 9, 2006",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F114A4B42CC969090",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-10-09_page-1.pdf",
+  "captureSha256": "e7958631b296329b52070515c4aeca7149a122e9927122d5e53a0aae7de6449d",
+  "pdfSha256": "e7958631b296329b52070515c4aeca7149a122e9927122d5e53a0aae7de6449d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-10-09_page-1.txt",
+  "bodyTextSha256": "08b412318aa450e518e8022cec642e914595aa62fd4f8b76ec05d8764fb081bc"
+}

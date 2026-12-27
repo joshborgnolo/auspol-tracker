@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1829E2E0A2E24858",
+  "title": "FED:Poll shows voters against carbon tax",
+  "published": "July 1, 2012",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1829E2E0A2E24858",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AAP_2012-07-01_page-none.pdf",
+  "captureSha256": "de88c86547573d5883b952b39fb092ab75a62e651ce2887f27ea42caab21f613",
+  "pdfSha256": "de88c86547573d5883b952b39fb092ab75a62e651ce2887f27ea42caab21f613",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_AAP_2012-07-01_page-none.txt",
+  "bodyTextSha256": "0d3bb05cd81fd6d6e9c2c43e02714a0cb5ac6106bf51f0a443513fa856fdf6ec"
+}

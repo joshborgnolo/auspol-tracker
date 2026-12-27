@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC01F2C68330C8",
+  "title": "Marginal seats to decide the victor - ELECTION '98 - The politicians, the polls and the pollsters are agreed...with all things being equal this morning, the poll of the century is poised to be one of the closet of them all.",
+  "published": "October 3, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "13",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC01F2C68330C8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-03_page-13.pdf",
+  "captureSha256": "3990e2ec316e63342718c6eb95e8f2499f63cb6c10b0d1c63001b160a602a72b",
+  "pdfSha256": "3990e2ec316e63342718c6eb95e8f2499f63cb6c10b0d1c63001b160a602a72b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-03_page-13.txt",
+  "bodyTextSha256": "872d65da8c359b406374015fccb25158c4a765536d5cd5ced388b4a7d4c5ca2a"
+}

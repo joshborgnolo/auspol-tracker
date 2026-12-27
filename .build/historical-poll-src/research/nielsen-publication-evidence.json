@@ -226,6 +226,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-01_page-1.receipt.json"
     },
     {
+      "end": "1998-10-01",
+      "firm": "ACNielsen",
+      "docref": "news/11BC01F2C68330C8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-10-03_page-13.receipt.json"
+    },
+    {
       "end": "1999-02-27",
       "firm": "ACNielsen",
       "docref": "news/11BBFF9BF655D9E0",
@@ -689,6 +695,46 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-06-19_page-1.receipt.json"
     },
     {
+      "end": "2006-07-15",
+      "firm": "ACNielsen",
+      "docref": "news/112E967A172FC698",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-07-17_page-1.receipt.json",
+      "quoted": {
+        "alp": "Labor's primary support has risen 5 points, to 41 per cent, its highest in more than two years.",
+        "lnp": "But the Government also improved its primary support, up by 2 percentage points to 43 per cent, indicating the electoral damage from the leadership row may be less than Mr Howard expected."
+      }
+    },
+    {
+      "end": "2006-08-12",
+      "firm": "ACNielsen",
+      "docref": "news/1137D6469C5CF0C8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-08-14_page-4.receipt.json"
+    },
+    {
+      "end": "2006-09-09",
+      "firm": "ACNielsen",
+      "docref": "news/11410A8883DAE870",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-09-11_page-4.receipt.json"
+    },
+    {
+      "end": "2006-10-07",
+      "firm": "ACNielsen",
+      "docref": "news/114A4B42CC969090",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-10-09_page-1.receipt.json"
+    },
+    {
+      "end": "2006-11-04",
+      "firm": "ACNielsen",
+      "docref": "news/1153825B6B6E1A60",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-11-06_page-1.receipt.json"
+    },
+    {
+      "end": "2006-12-02",
+      "firm": "ACNielsen",
+      "docref": "news/115CBF8D2914FF90",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-12-04_page-6.receipt.json"
+    },
+    {
       "end": "2007-02-10",
       "firm": "ACNielsen",
       "docref": "news/1173CFF1E3F02E18",
@@ -1048,6 +1094,18 @@
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2012-06-04_page-1.receipt.json"
     },
     {
+      "end": "2012-06-30",
+      "firm": "Nielsen",
+      "docref": "news/1829E2E0A2E24858",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AAP_2012-07-01_page-none.receipt.json",
+      "published": "2012-07-02",
+      "publishedEvidence": {
+        "docref": "news/1829E2E0A2E24858",
+        "publisher": "AAP",
+        "note": "The wire report is stamped 1 July (US time) on the Fairfax/Nielsen poll the papers printed on 2 July."
+      }
+    },
+    {
       "end": "2012-07-28",
       "firm": "Nielsen",
       "docref": "news/14055A10025F3168",
@@ -1154,6 +1212,18 @@
       "firm": "Nielsen",
       "docref": "news/14DE3590EFDAD2F0",
       "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Age_2014-05-19_page-1.receipt.json"
+    },
+    {
+      "end": "2014-06-21",
+      "firm": "Nielsen",
+      "docref": "news/14E9D79AACF8BDB8",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_Border-Mail_2014-06-23_page-4.receipt.json"
+    },
+    {
+      "end": "2014-07-19",
+      "firm": "Nielsen",
+      "docref": "news/18BC9D0E2DB41E78",
+      "receipt": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-07-21_page-4.receipt.json"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14E9D79AACF8BDB8",
+  "title": "‘Unfair' Abbott budget key to Labor poll lead",
+  "published": "June 23, 2014",
+  "source": "Border Mail, The (Albury-Wodonga, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14E9D79AACF8BDB8",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_Border-Mail_2014-06-23_page-4.pdf",
+  "captureSha256": "482a469cd0d01cfc0e97c1894e60dfcfc9b4d60b009b75550e4e7c87e33a2dd6",
+  "pdfSha256": "482a469cd0d01cfc0e97c1894e60dfcfc9b4d60b009b75550e4e7c87e33a2dd6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_Border-Mail_2014-06-23_page-4.txt",
+  "bodyTextSha256": "8c9c3c39261608ca7943e6921e87d0768d4ec31004f10713b89754b32fb46d1d"
+}

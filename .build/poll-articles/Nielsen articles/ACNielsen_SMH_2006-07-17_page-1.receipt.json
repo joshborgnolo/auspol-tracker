@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/112E967A172FC698",
+  "title": "Voters believe Costello but still prefer Howard",
+  "published": "July 17, 2006",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F112E967A172FC698",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-07-17_page-1.pdf",
+  "captureSha256": "fd7d9ae684fd4f6071934545ab2af9c04150fd7be7bcaac353ea302b3167e31d",
+  "pdfSha256": "fd7d9ae684fd4f6071934545ab2af9c04150fd7be7bcaac353ea302b3167e31d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2006-07-17_page-1.txt",
+  "bodyTextSha256": "e0fc479fb17767a948e7b7b5047a81603e83db2fa89e8979e31d746be4fb3dd0"
+}

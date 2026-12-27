@@ -279,10 +279,10 @@ for (const [firm, end, sourceKey] of [
   const historyRow = history.polls.find(row => row.house === firm && row.end === end);
   if (historyRow) {
     const historyCandidate = { ...historyRow, date: historyRow.end, dateStart: historyRow.start, sample: historyRow.n };
-    if (firstReports.has(document.id)) delete historyCandidate.published;
+    if (firstReports.has(document.id) || earlier !== undefined) delete historyCandidate.published;
     const suppliedHistory = admitNielsen(historyCandidate, sources.get(document.id), `${firm}|${end}`);
     Object.assign(historyRow, {
-      published: suppliedHistory.published,
+      published: earlier === undefined ? suppliedHistory.published : earlier ?? historyRow.published,
       start: historyCandidate.dateStart,
       n: historyCandidate.sample,
       sourceNote: historyCandidate.sourceNote,

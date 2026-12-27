@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1153825B6B6E1A60",
+  "title": "Voters back Howard on rates",
+  "published": "November 6, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1153825B6B6E1A60",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-11-06_page-1.pdf",
+  "captureSha256": "ff8521b7e6ede6c3c4bbd1bd50aaaaa30c69cb5e36e8a939689e447ac6fded7a",
+  "pdfSha256": "ff8521b7e6ede6c3c4bbd1bd50aaaaa30c69cb5e36e8a939689e447ac6fded7a",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-11-06_page-1.txt",
+  "bodyTextSha256": "6b4fd520898e6388d9d36605ddf8573936898eebda7f7b688d3e7fe2c6bd90c5"
+}

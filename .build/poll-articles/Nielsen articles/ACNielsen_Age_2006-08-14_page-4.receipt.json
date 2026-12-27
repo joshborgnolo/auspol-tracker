@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1137D6469C5CF0C8",
+  "title": "Public send message on rates to PM - But Beazley's approval down - AGE POLL",
+  "published": "August 14, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1137D6469C5CF0C8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-08-14_page-4.pdf",
+  "captureSha256": "30930db4e2ec7f9b55a5701b5343a7ee2a5cab0dec6021ef399c31c902a7c43f",
+  "pdfSha256": "30930db4e2ec7f9b55a5701b5343a7ee2a5cab0dec6021ef399c31c902a7c43f",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-08-14_page-4.txt",
+  "bodyTextSha256": "a878c37daee85f24ae7758c0ac5991d7c1a18b2d2d32c80303a86471f8790bb2"
+}

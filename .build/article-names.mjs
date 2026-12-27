@@ -14,7 +14,7 @@ const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-AU", { 
 
 /* a paper as its records spell it ("Age, The (Melbourne, Australia)", "TheAge", "The Sun, Sydney") and as the site does */
 const PAPERS = {
-  "age": "The Age", "ageweb": "The Age", "sydney morning herald": "SMH", "smh": "SMH", "smhweb": "SMH", "sun-herald": "The Sun-Herald",
+  "age": "The Age", "border-mail": "The Border Mail", "border mail": "The Border Mail", "ageweb": "The Age", "sydney morning herald": "SMH", "smh": "SMH", "smhweb": "SMH", "sun-herald": "The Sun-Herald",
   "australian": "The Australian", "australianweb": "The Australian", "weekend australian": "The Weekend Australian", "weekendaustralian": "The Weekend Australian",
   "australian financial review": "AFR", "afr": "AFR", "afrweb": "AFR", "australian associated press": "AAP", "aap": "AAP", "aap finance news wire": "AAP",
   "canberra times": "The Canberra Times", "canberratimes": "The Canberra Times", "bulletin": "The Bulletin", "guardian": "The Guardian",
@@ -46,7 +46,7 @@ export function articleNames() {
   // our own files first: Newspoll_Australian_2010-10-26_page-1.pdf, and the address each stands for
   const addresses = articleAddresses(), copies = [];
   for (const file of articleFiles().keys()) {
-    const m = /^[^_]+_([A-Za-z]+)_(\d{4}-\d\d-\d\d)(?:_(?:.*-)?page-(\d+))?/.exec(file);
+    const m = /^[^_]+_([A-Za-z-]+)_(\d{4}-\d\d-\d\d)(?:_(?:.*-)?page-(\d+))?/.exec(file);
     const early = !m && (/^(CanberraTimes)_(\d{4}-\d\d-\d\d)_page-(\d+)/.exec(file) || null), trove = /^trove-(\d+)-native\.pdf$/.exec(file);
     if (early) put("ours:" + file, early[1], early[2], early[3]);
     if (trove) copies.push([file, "trove:" + trove[1]]);

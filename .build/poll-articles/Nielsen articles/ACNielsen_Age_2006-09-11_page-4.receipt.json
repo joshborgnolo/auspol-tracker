@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11410A8883DAE870",
+  "title": "Labor holds edge in federal gridlock - Beazley defends himself over low personal approval POLITICS",
+  "published": "September 11, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11410A8883DAE870",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-09-11_page-4.pdf",
+  "captureSha256": "97c4b63ed6ffc7bd0f1fc43c9b315a8ffdca4cdfd2148ea9818d2693ffdb87b2",
+  "pdfSha256": "97c4b63ed6ffc7bd0f1fc43c9b315a8ffdca4cdfd2148ea9818d2693ffdb87b2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-09-11_page-4.txt",
+  "bodyTextSha256": "ea6f7a6d4a59e8af2802448a42da6b1d7bbea51178476b55cbd7e7c18a32b6af"
+}

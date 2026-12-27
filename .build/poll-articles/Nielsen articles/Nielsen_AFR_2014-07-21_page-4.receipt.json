@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BC9D0E2DB41E78",
+  "title": "Coalition flags despite carbon repeal",
+  "published": "July 21, 2014",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9D0E2DB41E78",
+  "pdf": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-07-21_page-4.pdf",
+  "captureSha256": "47c299d5626cc5e81cee01f7a5a9621c1669fb219c867b4aa87ba29d660f75ac",
+  "pdfSha256": "47c299d5626cc5e81cee01f7a5a9621c1669fb219c867b4aa87ba29d660f75ac",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/Nielsen_AFR_2014-07-21_page-4.txt",
+  "bodyTextSha256": "cf2e02cd90c72faeea6ba281f0a08cecda775134f4ac4222f292f2e701a94b2e"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/115CBF8D2914FF90",
+  "title": "Labor vote increases after AWB finding - The challenge - ALP's two-party vote surges: poll",
+  "published": "December 4, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F115CBF8D2914FF90",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-12-04_page-6.pdf",
+  "captureSha256": "6299e16bb83e8af7ec04c3ed2516002df397fbad99a39c1ef1d1d7cbae2f58df",
+  "pdfSha256": "6299e16bb83e8af7ec04c3ed2516002df397fbad99a39c1ef1d1d7cbae2f58df",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-12-04_page-6.txt",
+  "bodyTextSha256": "0e5c86d01d12af3cfd0a69d13fdf6b991cc2829ee5bd3d8fea1676a4bd8b2195"
+}
