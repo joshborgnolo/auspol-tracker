@@ -3746,7 +3746,7 @@
             {
               "set": "language",
               "group": "Other language",
-              "changePts": 2.75985862,
+              "changePts": 2.75985861,
               "changePct": 17.5980332,
               "gapPts": 1.41506406,
               "gapPct": 6.56987041,
@@ -4256,7 +4256,7 @@
           "current": 18.442626,
           "changePct": 17.5980332,
           "gapHalfWidth": 3.16104765,
-          "changePts": 2.75985862,
+          "changePts": 2.75985861,
           "gapPts": 1.41506406,
           "gapPct": 6.56987041,
           "notable": false
