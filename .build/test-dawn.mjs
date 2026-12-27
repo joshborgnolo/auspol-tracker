@@ -578,7 +578,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(st(50, 53, 1, 1), LOST, "not clear against One Nation");
   eq(st(54, 51, 1, 1), LOST, "not clear against the Coalition");
   eq(st(52.5, 52.5, 1, 1), KEPT, "clear over both rivals");
-  eq(tppStory(D0).dek, "% preferring Labor over its rivals after preferences are distributed in the major two-party-preferred contests", "the subtitle names the measure, not the lines' movement");
+  eq(tppStory(D0).dek, "% preferring Labor over its rivals after preferences are distributed in the two major two-party-preferred contests", "the subtitle names the measure, not the lines' movement");
 }
 /* the flow diagram's curated heading; its numerical verdicts stay live */
 {
@@ -1136,7 +1136,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(settledWhisk.sr, "±0.7 percentage points, 95% credible interval", "the settled figure names the snapped tenth");
   const C = copyFor(D0);
   eq((html.match(/S\.govShade=1/g) || []).length, 2, "the primary and 2PP scenes both retain government shading under long-window events");
-  for (const k of ["votesHead", "tppHead", "flowsHead"]) ok(html.includes(C[k].replace(/&/g, "&amp;")), k + " in the page");
+  for (const k of ["votesHead", "votesDek", "tppHead", "tppDek", "flowsHead"]) ok(html.includes(C[k].replace(/&/g, "&amp;")), k + " in the page");
+  ok(html.includes(".tpp .hd>.dek{text-wrap:wrap}"), "the 2PP measure may end a line after either hyphen");
   ok(html.replace(/<[^>]+>/g, "").includes("% of the vote received by Labor versus the Coalition after preferences are distributed under preference-flow assumptions"), "the two-party explanatory dek names its rival and preference-flow assumptions");
   ok(html.includes(".flow-match h3{margin:0 0 10px;font:500 19.5px var(--sans);color:var(--mute)}") && html.includes(".flow-phone-title{margin:0 0 10px;font:500 19.5px var(--sans)}"), "the Sankey margin heading is 1.5× its former 13px size on both layouts");
   ok(html.includes(".votes .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}") && html.includes(".votes .ctl .opts{margin-top:0;flex-shrink:0}"), "the time window and chart filters share a wrapping row");

@@ -106,7 +106,7 @@ export function tppStory(D) {
   const on = D.months.on.map(([ym, a, ci95]) => ({ ym, a, ci95 })), co = D.months.imp.map(([ym, a, ci95]) => ({ ym, a, ci95 }));
   const coBy = Object.fromEntries(co.map((d) => [d.ym, d]));
   const both = on.filter((d) => coBy[d.ym]);
-  const dek = "% preferring Labor over its rivals after preferences are distributed in the major two-party-preferred contests";
+  const dek = "% preferring Labor over its rivals after preferences are distributed in the two major two-party-preferred contests";
   if (both.length < 3) return { head: "Labor’s two-party vote against each rival", dek };
   const l = both[both.length - 1];
   /* Owner's wording (25 Nov 2026 / 7 Dec 2026). The lead is "clear" on the
