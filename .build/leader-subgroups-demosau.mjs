@@ -380,6 +380,20 @@ function assertCoverage(waves) {
   }
 }
 
+// The site's own national row for the same wave must carry the net DemosAU
+// prints. Mid-January 2026 filed Albanese at -10 where DemosAU has 27 positive,
+// 32 neutral and 41 negative, -14; polls.json was corrected on 27 Dec 2026.
+export function assertSiteRatingsAgree(wave, approval) {
+  if (!approval) return;
+  for (const { leader, name, total } of wave.leaders) {
+    const slot = leader === "albanese" ? "alb" : leader === "hanson" ? "han"
+      : leader === approval.oppName?.toLowerCase() ? "opp" : null;
+    if (slot && approval[slot] != null && approval[slot] !== total.net) {
+      throw new Error(`${wave.date}: DemosAU prints ${name} at ${total.net}; polls.json has ${approval[slot]}`);
+    }
+  }
+}
+
 export async function buildWaves() {
   const [trends, november] = await Promise.all([loadTrends(), loadInteractive(NOVEMBER_URL)]);
   const canonical = JSON.parse(fs.readFileSync(POLLS_PATH, "utf8"));
@@ -396,14 +410,7 @@ export async function buildWaves() {
     if (wave.poll === "p01") {
       out.notes = ["Early January publishes national ratings for Anthony Albanese and Sussan Ley only; no subgroup leader-rating rows are present in the source."];
     }
-    if (wave.poll === "p02") {
-      const approval = (canonical.approval || []).find((r) => r.firm === "DemosAU" && r.date === row.date);
-      const sourceNet = out.leaders.find((leader) => leader.leader === "albanese").total.net;
-      if (!approval || sourceNet !== -14 || approval.alb !== -10) {
-        throw new Error(`${wave.poll}: expected the documented source/canonical Albanese net conflict (-14/-10)`);
-      }
-      out.notes = [`DemosAU's trend source prints Anthony Albanese's national net rating as ${sourceNet}; the canonical polls.json approval row records ${approval.alb}. The source figure and all subgroups are preserved here; polls.json is not changed.`];
-    }
+    assertSiteRatingsAgree(out, (canonical.approval || []).find((r) => r.firm === "DemosAU" && r.date === row.date));
     waves.push(out);
   }
 

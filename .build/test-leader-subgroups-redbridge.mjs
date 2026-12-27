@@ -117,7 +117,7 @@ assert.notEqual(
   leaderAt("2026-01-29", "ley").dims["Federal vote intention"]["CLP/LNP/Nat"],
 );
 assert.equal(leaderAt("2026-01-29", "ley").total.net, -32);
-assert.match(byDate.get("2026-01-29").notes[0], /canonical data\/polls\.json currently records -11/);
+assert.equal(byDate.get("2026-01-29").notes, undefined, "polls.json carries the report's own net");
 console.log("3. Nov 2025 two-table merge, verbatim crossbreaks and distinct Liberal/CLP-LNP-Nat: OK");
 
 // 4. Later-summary history is attached by exact calendar month to the monthly

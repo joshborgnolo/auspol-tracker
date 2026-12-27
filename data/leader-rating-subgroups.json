@@ -15735,7 +15735,7 @@
             "veryPoor": 15.31,
             "undecided": 25.43,
             "totalGood": 40.96,
-            "totalPoor": 32
+            "totalPoor": 33.61
           },
           "dims": {
             "region": {
@@ -15825,7 +15825,10 @@
                 "totalPoor": 31.44
               }
             }
-          }
+          },
+          "notes": [
+            "Resolve's export gives TOTAL POOR 32 nationally, which its own parts contradict (18.3 + 15.31 = 33.61); the parts' sum is stored."
+          ]
         }
       ]
     },
@@ -16856,9 +16859,6 @@
             }
           }
         }
-      ],
-      "notes": [
-        "DemosAU's trend source prints Anthony Albanese's national net rating as -14; the canonical polls.json approval row records -10. The source figure and all subgroups are preserved here; polls.json is not changed."
       ]
     },
     {
@@ -35194,9 +35194,6 @@
             }
           }
         }
-      ],
-      "notes": [
-        "Sussan Ley: committed report NET -32; canonical data/polls.json currently records -11. The cited report figure is preserved and canonical data is not changed."
       ]
     },
     {

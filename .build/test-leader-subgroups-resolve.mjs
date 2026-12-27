@@ -9,6 +9,7 @@ import {
   normaliseValue,
   parseResolveCsv,
   QUESTION,
+  repairTotals,
   SOURCE_PATH,
 } from "./leader-subgroups-resolve.mjs";
 
@@ -90,6 +91,14 @@ assert.deepEqual(leader("2026-03-15", 0).dims.gender.Female, {
 assert.deepEqual(leader("2026-12-06", 1).total, {
   veryGood: 11.54, good: 30.86, poor: 17.2, veryPoor: 14.03, undecided: 26.34, totalGood: 42.4, totalPoor: 31.24,
 });
+// Resolve's export repeats "Good" (32) as Taylor's national TOTAL POOR here;
+// its parts give 33.61, which also brings the wave to 100, and the SMH printed 34.
+assert.deepEqual(leader("2026-10-11", 1).total, {
+  veryGood: 8.48, good: 32, poor: 18.3, veryPoor: 15.31, undecided: 25.43, totalGood: 40.96, totalPoor: 33.61,
+});
+assert.match(leader("2026-10-11", 1).notes[0], /TOTAL POOR 32 nationally.*18\.3 \+ 15\.31 = 33\.61/);
+assert.equal(allLeaders.filter((entry) => entry.notes).length, 1, "only one stored total needed its parts' sum");
+assert.deepEqual(repairTotals({ veryGood: 5, good: 30, poor: 25, veryPoor: 16, totalGood: 36, totalPoor: 41 }), [], "a whole-number wave's rounding stands");
 assert.ok(!("net" in leader("2026-12-06", 1).total));
 assert.ok(!("net" in leader("2025-04-27", 0).total));
 assert.equal(leader("2025-04-27", 0).total.totalGood, 45.47);

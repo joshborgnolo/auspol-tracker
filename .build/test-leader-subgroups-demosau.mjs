@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
+  assertSiteRatingsAgree,
   buildWaves,
   interactiveLeaders,
   MEASURE,
@@ -158,7 +159,7 @@ wrongLabel.data.groups.find((group) => group.group === "male").label = "Male";
 assert.throws(() => interactiveLeaders(wrongLabel), /male is gender\/Male, expected gender\/Men/);
 console.log("4. November all-four roster, response order, past/current vote and raw n: OK");
 
-// 5. Exact canonical joins and the explicitly retained p02 source conflict.
+// 5. Exact canonical joins, and the site's national ratings against DemosAU's own.
 const polls = JSON.parse(readFileSync(fileURLToPath(new URL("../data/polls.json", import.meta.url)), "utf8"));
 for (const wave of waves) {
   const canonical = polls.polls.find((row) => row.pollster === "DemosAU" && row.date === wave.date);
@@ -171,9 +172,11 @@ for (const wave of waves) {
 assert.equal(leaderAt("2026-01-21", "albanese").total.net, -14);
 assert.equal(leaderAt("2026-01-21", "albanese").total.pos - leaderAt("2026-01-21", "albanese").total.neg, -14);
 assert.equal(subgroupCells(leaderAt("2026-01-21", "albanese")).length, 23);
-assert.match(byDate.get("2026-01-21").notes[0], /source.*-14.*canonical.*-10/i);
-assert.equal(polls.approval.find((row) => row.firm === "DemosAU" && row.date === "2026-01-21").alb, -10, "canonical polls.json remains untouched");
-console.log("5. stable fieldwork/sample/article joins and -14/-10 source note: OK");
+assert.equal(byDate.get("2026-01-21").notes, undefined);
+const midJanuary = polls.approval.find((row) => row.firm === "DemosAU" && row.date === "2026-01-21");
+assert.equal(midJanuary.alb, -14, "27 positive less 41 negative on DemosAU's own page");
+assert.throws(() => assertSiteRatingsAgree(byDate.get("2026-01-21"), { ...midJanuary, alb: -10 }), /DemosAU prints Anthony Albanese at -14; polls\.json has -10/);
+console.log("5. stable fieldwork/sample/article joins and the site's national nets: OK");
 
 // 6. Earlier-wave duplicates and stable repeat builds.
 const duplicateSubgroup = structuredClone(trends);

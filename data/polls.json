@@ -8905,7 +8905,7 @@
     {
       "date": "2026-01-21",
       "firm": "DemosAU",
-      "alb": -10,
+      "alb": -14,
       "opp": -18,
       "oppName": "Ley",
       "han": -5,
@@ -8942,13 +8942,17 @@
       "date": "2026-01-29",
       "firm": "RedBridge/Accent",
       "alb": -10,
-      "opp": -11,
+      "opp": -32,
       "oppName": "Ley",
       "han": -3,
       "detail": {
         "alb": {
           "app": 34,
           "dis": 44
+        },
+        "opp": {
+          "app": 10,
+          "dis": 42
         },
         "han": {
           "app": 38,

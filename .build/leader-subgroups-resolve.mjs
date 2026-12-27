@@ -109,6 +109,27 @@ function newCell() {
   return {};
 }
 
+// A total that its own unrounded components contradict is a fault in the
+// export, not rounding, and the components' sum stands: the rule
+// assimilate-resolve-vi.mjs already applies to the site's national rows. Whole-
+// number waves are left alone, where a one-point gap is the house's rounding.
+// One cell needs it: Angus Taylor's national TOTAL POOR on 2026-10-11 is 32, a
+// copy of "Good", while Poor 18.3 + Very poor 15.31 = 33.61. That sum also
+// brings the wave to 100.00 (40.96 good, 25.43 undecided), and the SMH story
+// printed 34.
+const TOTAL_PARTS = [["totalGood", "TOTAL GOOD", "veryGood", "good"], ["totalPoor", "TOTAL POOR", "poor", "veryPoor"]];
+export function repairTotals(cell) {
+  const repaired = [];
+  for (const [key, label, a, b] of TOTAL_PARTS) {
+    if (Number.isInteger(cell[a]) && Number.isInteger(cell[b])) continue;
+    const sum = Math.round((cell[a] + cell[b]) * 100) / 100;
+    if (Math.abs(cell[key] - sum) <= 0.6) continue;
+    repaired.push(`Resolve's export gives ${label} ${cell[key]} nationally, which its own parts contradict (${cell[a]} + ${cell[b]} = ${sum}); the parts' sum is stored.`);
+    cell[key] = sum;
+  }
+  return repaired;
+}
+
 function requireCompleteCell(cell, where) {
   for (const key of REQUIRED_KEYS) {
     if (!Number.isFinite(cell[key])) throw new Error(`${where}: missing ${key}`);
@@ -173,8 +194,13 @@ export function buildWavesFromRows(inputRows) {
         }
       }
       for (const [dimension, groups] of Object.entries(dims)) {
-        for (const [group, cell] of Object.entries(groups)) requireCompleteCell(cell, `${dataset} ${date} ${dimension}/${group}`);
+        for (const [group, cell] of Object.entries(groups)) {
+          const where = `${dataset} ${date} ${dimension}/${group}`;
+          requireCompleteCell(cell, where);
+          if (repairTotals({ ...cell }).length) throw new Error(`${where}: a total contradicts its own parts`);
+        }
       }
+      const notes = repairTotals(total);
 
       // Keep a stable response order regardless of the CSV's row order.
       const ordered = (cell) => Object.fromEntries(RESPONSES.map(([, key]) => key).filter((key) => key in cell).map((key) => [key, cell[key]]));
@@ -185,6 +211,7 @@ export function buildWavesFromRows(inputRows) {
         source: { kind: "csv", path: SOURCE_PATH, dataset },
         total: ordered(total),
         dims: orderedDims,
+        ...(notes.length ? { notes } : {}),
       });
     }
 
