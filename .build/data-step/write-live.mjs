@@ -25,7 +25,7 @@ import { DEMO_STATE_ELECTION, DEMO_LOC_ELECTION, GROUP_SPAN, demographics, demoI
 import { latest } from "./headline.mjs";
 import { events, MS_MONTH } from "./cycles.mjs";
 import { LDM, leaderModel } from "./leader-model.mjs";
-import { LEADER_GROUPS_LAST, leaderGroupLines } from "./leader-groups.mjs";
+import { LEADER_GROUPS_LAST, leaderGroupLines, ppmGroupLines } from "./leader-groups.mjs";
 import { CYCLE_DEFS } from "./accuracy.mjs";
 import { pollCadence, subCadence } from "./next-polls.mjs";
 import { cycleSource, voteHistory } from "./past-terms.mjs";
@@ -516,7 +516,6 @@ if (!JUR && LDM && leaderModel) {
       return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: seen.house }, ...(last ? { last } : {}),
         series: lines.map((l) => { const { id, role, person, party, from, to } = series[l.s].out; return { id, role, person, party, from, ...(to ? { to } : {}), i0: l.i0, v: l.v, lo: l.lo, hi: l.hi, since: l.since, gap: l.gap }; }), polls: dots };
     });
-    writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.appr && (x.appr.alb != null || x.appr.taylor != null || x.appr.hanson != null));
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
     const yearOfDate = d => {
@@ -573,6 +572,15 @@ if (!JUR && LDM && leaderModel) {
       if (running && LDM.pnow[key]) { const L = LDM.pnow[key].lead; out.lead = { v: L.v, lo: L.lo, hi: L.hi }; }
       return out;
     });
+    /* the pairings among one group of voters, for the groups that both of today's rivals' questions cover */
+    const byGroup = ppmGroupLines(weeks, pairs, { r2 });
+    for (const g of groups) {
+      const lines = byGroup.get(g.group); if (!lines) continue;
+      g.ppm = { series: lines.map(({ s, i0, v, lo, hi }) => { const { contest, pm, opp, pmParty, oppParty, to } = pairs[s]; return { contest, pm, opp, pmParty, oppParty, ...(to ? { to } : {}), i0, v, lo, hi }; }),
+        polls: lines.flatMap((l, s) => l.rs.map((r) => { const k = groupPoll(r), on = k && onPage.get(k);
+          return { ...(k ? { k } : {}), h: on ? latestPollOf(on).h : r.house, m: isoD(r.day), f: on ? on.field : null, s, v: r1(50 + r.net / 2), ...(r.a != null ? { a: r.a, b: r.b } : {}) }; })) };
+    }
+    writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));
     const ppmPolls = [], ppmPast = [];
     for (const { S } of LDM.pSeries) for (const o of S.obs) {
       const r = o.raw; if (r.kind === "neither" || !(r.a + r.b > 0)) continue;
@@ -596,7 +604,7 @@ if (!JUR && LDM && leaderModel) {
         .sort((a, b) => (a.e < b.e ? -1 : 1)),
       events: events.filter((e) => e.major || ["2026-02-12", "2025-12-08"].includes(e.date)).map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })),
     }));
-    console.log(`dawn leaders: ${series.length} leaders this term over ${W} weeks, ${history.length} past runs, ${polls.length} + ${past.length} readings; favourability ${favSeries.length} lines from ${Math.floor(favFirstX)}, ${favPolls.length} + ${favPast.length}; preferred PM ${pairs.length} pairings, ${ppmPolls.length} + ${ppmPast.length}`);
+    console.log(`dawn leaders: ${byGroup.size} groups with preferred PM; ${series.length} leaders this term over ${W} weeks, ${history.length} past runs, ${polls.length} + ${past.length} readings; favourability ${favSeries.length} lines from ${Math.floor(favFirstX)}, ${favPolls.length} + ${favPast.length}; preferred PM ${pairs.length} pairings, ${ppmPolls.length} + ${ppmPast.length}`);
   } catch (e) {
     throw new Error("Dawn leadership data failed: " + (e && e.message ? e.message : e));
   }

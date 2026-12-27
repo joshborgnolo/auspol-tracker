@@ -48,8 +48,16 @@
 @media(max-width:359px){.cl-lab small{font-size:11.5px}}
 .leaders .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 .leaders .ctl .opts{margin-top:0}
-.leaders .rival-toggle{min-height:32px;font-size:13.5px}
-.leaders .rival-toggle:disabled{opacity:.55}
+.leaders .rival-toggle{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--lnp);font:500 13.5px/1.25 var(--sans);white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
+.leaders .rival-toggle::after{content:"⇄";color:var(--mute)}
+.leaders .rival-toggle[data-r=on]{color:var(--on)}
+.leaders .rival-toggle:hover{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.leaders .rival-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.leaders .rival-toggle:disabled{opacity:.55;cursor:default;background:var(--bg)}
+.leaders .rival-toggle:disabled::after{content:none}
+/* the rival and the group stay on one line on a phone, the group's name in its short form where it must */
+@media (max-width:899px){#ppm .opts:has(.tgl[hidden]){flex-wrap:nowrap}}
+@media (max-width:359px){#ppm .opts .pick:first-child .pl{display:none}}
 @media (min-width:900px){.leaders .ctl{margin-top:16px}.leaders .fig{margin-top:8px}}
 </style>
 </head>
@@ -130,10 +138,10 @@
   <div class="wrap votes leaders">
     <header class="hd">
       <h2 id="ppm-h">{{ppmHead}}</h2>
-      <p class="dek">{{ppmDek}}</p>
+      <p class="dek" id="ppm-dek">{{ppmDek}}</p>
     </header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><div class="pick"><span class="pl">Against&nbsp;</span><button type="button" class="rival-toggle" id="ppm-rival" data-r="lnp">Taylor</button></div><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
+      <div class="opts"><div class="pick"><span class="pl">Against&nbsp;</span><button type="button" class="rival-toggle" id="ppm-rival" data-r="lnp">Taylor</button></div><label class="pick"><span class="pl">Among&nbsp;</span><select id="ppm-grp"></select></label><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="ppm-fig"><div class="tip" aria-live="polite"></div><svg id="ppm-svg" tabindex="0" aria-label="Line chart of preferred prime minister: the share choosing each of two leaders. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="ppm-src"></p>
     <div class="sr"><table id="ppm-table"></table></div>
@@ -167,8 +175,8 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
 /*{{POLLMETA}}*/
 const DATA=JSON.parse($('#dawn-data').textContent);
 /* the same ratings among one group of voters: this term's lines, dots, ranks and words, fetched the first time a
-   population menu opens. HG is the hero's group and RG the ratings chart's; '' is every voter */
-let HG='',RG='',groupsP=null;
+   population menu opens. HG is the hero's group, RG the ratings chart's and PG the preferred PM chart's; '' is every voter */
+let HG='',RG='',PG='',groupsP=null;
 const GROUPS={};
 const loadGroups=()=>groupsP||(groupsP=fetch($('link[data-groups]').href).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
   if(d)for(const g of d.groups)GROUPS[g.group]={...g,history:g.last?g.last.history:[],past:g.last?g.last.past:[]};else groupsP=null;return !!d}));
@@ -427,9 +435,9 @@ function showGroup(){
 /* the menus: all voters, then the groups that enough pollsters ask about. A name picked before the figures land would
    stand over all voters' figures, so those dim until they do; if they never do, the menu goes back to all voters */
 const grpOption=g=>{const sh=(GRP_WORDS[g]||[])[1];return `<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:''}>${esc(grpName(g))}</option>`};
-const groupMenu=(sel,show,busy)=>{
-  sel.innerHTML='<optgroup label="Overall"><option value="">all voters</option></optgroup>'+DATA.groupMenu.map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(grpOption).join('')}</optgroup>`).join('');
-  sel.closest('.pick').hidden=!DATA.groupMenu.length;let waiting=false;
+const groupMenu=(sel,show,busy,menu=DATA.groupMenu)=>{
+  sel.innerHTML='<optgroup label="Overall"><option value="">all voters</option></optgroup>'+menu.map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(grpOption).join('')}</optgroup>`).join('');
+  sel.closest('.pick').hidden=!menu.length;let waiting=false;
   sel.addEventListener('change',()=>{
     if(!sel.value||GROUPS[sel.value]){busy(false);show(sel.value);return}
     busy(true);if(waiting)return;waiting=true;
@@ -452,11 +460,14 @@ filterSelect({select:$('#hero-grp-sel'),label:'Subpopulation',fixedToViewport:tr
 
 /* ---------- preferred prime minister: each side's share of those who chose one of the two ---------- */
 const PPM=DATA.ppm;
+/* one group's pairings, this term's only, once one is picked */
+const ppmSet=()=>PG?{...GROUPS[PG].ppm,history:[],past:[]}:PPM;
 const PNAMES={opp:(PPM.series.find(p=>p.contest==='pm-opp'&&!p.to)||{}).opp,han:(PPM.series.find(p=>p.contest==='alb-han')||{}).opp};
 let AGAINST='opp';
 /* Labor v One Nation has been asked only this term: a window wholly before it is always the PM v the opposition leader */
 const againstNow=()=>PNAMES.han&&winRange(WIN)[1]>CUR.a+1e-3?AGAINST:'opp';
 function ppmScene(narrow,W=600){
+  const M=ppmSet();
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6,vs=againstNow();
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
   const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],names:[],direct:true};
@@ -467,7 +478,7 @@ function ppmScene(narrow,W=600){
   const mine=p=>(vs==='han')===(p.contest==='alb-han');
   if(cur){
     const stops=new Map();
-    PPM.series.forEach(p=>{if(!mine(p))return;
+    M.series.forEach(p=>{if(!mine(p))return;
       sides(p).forEach(([who,party,f],si)=>{
         const col=COLOR(party),pts=[],bd=[];
         for(let k=0;k<p.v.length;k++){const i=p.i0+k;if(!inWin(i))continue;const v=f(p.v[k]),u=f(p.lo[k]),w=f(p.hi[k]);pts.push({x:GX[i],y:v});bd.push({x:GX[i],lo:Math.min(u,w),hi:Math.max(u,w)});
@@ -481,14 +492,14 @@ function ppmScene(narrow,W=600){
       })});
     S.ends.sort((p,q)=>q.v-p.v);S.endX=NOWX;
     S.stops=[...stops.values()].sort((p,q)=>p.x-q.x);S.stops.forEach(t=>t.items.sort((p,q)=>q.v-p.v));
-    if(dots){const memo=new Map();for(const q of PPM.polls){const x=isoX(q.m);if(x<x0||x>x1)continue;const p=PPM.series[q.s];if(!p||!mine(p))continue;
+    if(dots){const memo=new Map();for(const q of M.polls){const x=isoX(q.m);if(x<x0||x>x1)continue;const p=M.series[q.s];if(!p||!mine(p))continue;
       const key=q.k||q.m+'|'+q.h;
-      if(!memo.has(key))memo.set(key,{who:q.h,when:q.f?q.f+(+q.m.slice(0,4)!==YR?' '+q.m.slice(0,4):''):fdate(q.m),n:p.pm+' '+q.a+', '+p.opp+' '+q.b+' as printed',k:q.k,q:'?facet=leaders'});
+      if(!memo.has(key))memo.set(key,{who:q.h,when:q.f?q.f+(+q.m.slice(0,4)!==YR?' '+q.m.slice(0,4):''):fdate(q.m),n:q.a==null?'':p.pm+' '+q.a+', '+p.opp+' '+q.b+' as printed',k:q.k,q:'?facet=leaders'});
       sides(p).forEach(([who,party,f])=>S.dots.push({x,y:f(q.v),color:COLOR(party),poll:memo.get(key),txt:who+' '+f1(f(q.v))}))}}
   }
   if(!curOnly){
     const past=[],stops=new Map();
-    for(const h of PPM.history){
+    for(const h of M.history){
       if(!h.m.length||h.m[h.m.length-1][0]<a-.05||h.m[0][0]>b+.05)continue;
       sides(h).forEach(([who,party,f])=>{
         const col=COLOR(party),all=h.m.map(m=>({x:m[0],y:f(m[1]),lo:Math.min(f(m[2]),f(m[3])),hi:Math.max(f(m[2]),f(m[3]))})).map(p=>({...p,ci:(p.hi-p.lo)/2}));
@@ -507,7 +518,7 @@ function ppmScene(narrow,W=600){
     S.lines.unshift(...past);
     const st=[...stops.values()];st.forEach(t=>t.items.sort((p,q)=>q.v-p.v));
     S.stops=st.concat(S.stops).sort((p,q)=>p.x-q.x);
-    if(dots){const memo=new Map();for(const r of PPM.past){const x=isoX(r[0]);if(x<a||x>b)continue;const key=r[0]+'|'+r[1];
+    if(dots){const memo=new Map();for(const r of M.past){const x=isoX(r[0]);if(x<a||x>b)continue;const key=r[0]+'|'+r[1];
       if(!memo.has(key))memo.set(key,{who:r[1],when:fdate(r[0]),n:''});
       S.dots.push({x,y:r[2],color:COLOR(r[4]),poll:memo.get(key),txt:r[3]+' '+f1(r[2])},{x,y:100-r[2],color:COLOR(r[6]),poll:memo.get(key),txt:r[5]+' '+f1(100-r[2])})}}
     if(!cur)S.ends=[];
@@ -530,8 +541,15 @@ function paintSmooth(){
   WIN=was;HIST.terms[0].a=lo;
 }
 const smoothSaid=curOnly=>!curOnly&&SMOOTH?' Smoothed across months for display.':'';
+const PPM_WORDS={head:$('#ppm-h').textContent,dek:$('#ppm-dek').textContent};
 function ppmSrc(c){
   useWindow(c);paintSmooth();
+  const {head,dek}=PG?ppmSet():PPM_WORDS;$('#ppm-h').textContent=head;$('#ppm-dek').textContent=dek;
+  if(PG){
+    $('#ppm-src').textContent='Lines are the model’s weekly estimates: all voters’ share plus the group’s gap from it at the average pollster, with 95% bands. '
+      +'Dots are individual polls that offered a choice of two. Tap a dot for its poll, a number for its event.';
+    return;
+  }
   const [a,b]=winRange(WIN),curOnly=a>=CUR.a-1e-6,cur=b>CUR.a+1e-3,dots=b-a<=4.6,bands=b-a<=LONG?', with 95% bands':'';
   const lines=curOnly?'Lines are the model’s weekly estimates':'Past terms are the model’s monthly estimates'+(cur?' (this term is weekly)':'');
   $('#ppm-src').textContent=lines+' of each leader’s share of those who chose one of the two'+bands+(cur?'':'; each pair is the prime minister and the opposition leader')+'.'+smoothSaid(curOnly)
@@ -629,7 +647,8 @@ const reachOf=g=>GROUPS[g].last?GROUPS[g].last.firstX:CUR.a;
 const wRatings=lineChart('ratings',()=>RG?reachOf(RG):DATA.firstX,bar=>$$('.seg button',bar).forEach(b=>{if(RG&&(b.dataset.w==='10'||b.dataset.w==='all'&&!GROUPS[RG].last))b.disabled=true}));
 let wPpm=null;
 const ppmNotes=()=>{ppmSrc(wPpm);paintRival(wPpm)};
-wPpm=windowedChart({section:$('#ppm'),lo:PPM.firstX,src:()=>{if(wPpm)ppmNotes()},make:use=>chart({fig:$('#ppm-fig'),svg:$('#ppm-svg'),scene:ppmScene,use})});
+/* a group's pairings reach back to this term alone, so the longer windows wait for all voters */
+wPpm=windowedChart({section:$('#ppm'),lo:()=>PG?CUR.a:PPM.firstX,painted:bar=>$$('.seg button',bar).forEach(b=>{if(PG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}),src:()=>{if(wPpm)ppmNotes()},make:use=>chart({fig:$('#ppm-fig'),svg:$('#ppm-svg'),scene:ppmScene,use})});
 ppmNotes();
 $('#ppm-rival').addEventListener('click',()=>{AGAINST=againstNow()==='opp'?'han':'opp';ppmNotes();wPpm.chart.clear();wPpm.chart.draw()});
 const wFav=lineChart('fav',FAV.firstX);
@@ -663,7 +682,12 @@ for(const id of ['ratings','fav']){
 
 /* screen-reader tables, one row a month */
 const idx=[];let lm=-1;G.forEach((d,i)=>{const m=+d.slice(5,7);if(m!==lm){idx.push(i);lm=m}});if(idx[idx.length-1]!==LAST)idx.push(LAST);
-$('#ppm-table').innerHTML=`<caption>Preferred prime minister, share of those who chose one of the two, %</caption><tr><th>Week of</th>${PPM.series.map(p=>`<th>${esc(p.pm)} v ${esc(p.opp)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${PPM.series.map(p=>{const q=at(p,i);return `<td>${q?f1(q.m)+'–'+f1(100-q.m):''}</td>`}).join('')}</tr>`).join('');
+const paintPpmTable=()=>{
+  const M=ppmSet(),who=PG?' among '+grpName(PG):'';
+  $('#ppm-svg').setAttribute('aria-label','Line chart of preferred prime minister'+who+': the share choosing each of two leaders. Use the left and right arrow keys to read values.');
+  $('#ppm-table').innerHTML=`<caption>Preferred prime minister${esc(who)}, share of those who chose one of the two, %</caption><tr><th>Week of</th>${M.series.map(p=>`<th>${esc(p.pm)} v ${esc(p.opp)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${M.series.map(p=>{const q=at(p,i);return `<td>${q?f1(q.m)+'–'+f1(100-q.m):''}</td>`}).join('')}</tr>`).join('');
+};
+paintPpmTable();
 function paintViewTable(id){
   const M=measureOf(id),mode=VIEW[id];
   $('#'+id+'-table').innerHTML=`<caption>Estimated ${VIEW_NAMES[id][mode]}${esc(among(id))}, ${mode==='net'?'points':'%'}</caption><tr><th>Week of</th>${M.series.map(s=>`<th>${esc(s.person)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${M.series.map(s=>{
@@ -679,6 +703,13 @@ groupMenu($('#ratings-grp'),g=>{
   paintWindow(wRatings);paintView('ratings',wRatings);
 },on=>$('#ratings-fig').setAttribute('aria-busy',String(on)));
 filterSelect({select:$('#ratings-grp'),label:'Subpopulation',beforeOpen:()=>{loadGroups()}});
+/* and preferred prime minister's, on this term's windows only */
+groupMenu($('#ppm-grp'),g=>{
+  PG=g;const w=wPpm.win;
+  if(PG&&!(w.kind==='term'?w.year===CUR.year:w.kind!=='all'&&w.years<10&&w.a>=CUR.a-1e-3))wPpm.win={kind:'term',year:CUR.year};
+  paintWindow(wPpm);paintPpmTable();ppmNotes();wPpm.chart.clear();wPpm.chart.draw();
+},on=>$('#ppm-fig').setAttribute('aria-busy',String(on)),DATA.ppmMenu);
+filterSelect({select:$('#ppm-grp'),label:'Subpopulation',bound:$('#ppm .ctl'),beforeOpen:()=>{loadGroups()}});
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>charts.forEach(c=>c.draw()));
 
