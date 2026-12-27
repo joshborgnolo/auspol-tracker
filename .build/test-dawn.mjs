@@ -1858,7 +1858,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.includes("const lifeFirst=LF.months[0][0];") && !/LF\.scanlon\.(filter|map)/.test(built), "mood: All opens where the line does");
   ok(built.includes("let HILDA=false;") && !/color:'var\(--(alp|lnp|grn|on)\)'[^\n]*(HILDA|lifeKeys)/.test(built), "mood: HILDA is off until asked, and wears no party's colour");
   new vm.Script(built.slice(built.lastIndexOf("<script>") + 8, built.lastIndexOf("</script>"))); n++;
-  ok([moodHead(M0), moodDek(M0), trustHead(M0), trustDek(M0), lifeHead(M0), lifeDek(M0)].every((w) => built.includes(w)), "mood: its words are today's rules");
+  eq(moodDek(), "% saying the country is heading in the right direction and % saying it is on the wrong track", "the owner's wording, no start date");
+  ok(built.includes(`<p class="dek">${moodDek()}</p>`), "the direction subtitle is that sentence and nothing after it");
+  ok([moodHead(M0), moodDek(), trustHead(M0), trustDek(M0), lifeHead(M0), lifeDek(M0)].every((w) => built.includes(w)), "mood: its words are today's rules");
   ok(built.includes('id="life-svg"') && built.includes("wLife=windowedChart"), "mood: life satisfaction has its own chart window");
   eq((built.match(/aria-checked="true" data-smooth hidden/g) || []).length, 4, "all four long-series mood charts have a default-on display smoother");
   ok(built.includes("let SMOOTH=true;") && !built.includes("/*{{SHARED:smoothing}}*/"), "mood reuses the vote page's display smoother and default");

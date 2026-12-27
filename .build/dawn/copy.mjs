@@ -210,9 +210,8 @@ export function moodHead(M) {
   const most = side.v[L] >= Math.max(...side.v) - 0.05;
   return plainShare(side.v[L]) + " say Australia is " + (wrongLeads ? "on the wrong track" : "heading in the right direction") + (most ? ", the most this term" : "");
 }
-export function moodDek(M) {
-  const [y, mo] = M.election.date.split("-").map(Number);
-  return "% saying the country is heading in the right direction and % saying it is on the wrong track, since the " + MONF[mo - 1] + " " + y + " election";
+export function moodDek() {
+  return "% saying the country is heading in the right direction and % saying it is on the wrong track";
 }
 /* trust reads in tenths, from the nearer side (the owner's wording for 27.4: "Fewer than three in
    ten"): "Fewer than" the ten above from the half-way point up, else "More than" the ten below, and
