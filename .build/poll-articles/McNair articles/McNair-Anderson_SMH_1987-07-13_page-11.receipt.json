@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF55DE0D06400",
+  "title": "POLLSTERS, MEDIA 'LACK PROFESSIONALISM' - THE HAWKE VICTORY",
+  "published": "July 13, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "11",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF55DE0D06400",
+  "pdf": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-13_page-11.pdf",
+  "captureSha256": "04883a1016cd43ce71f45b0a77c00d3f0efb618154324eeedaf1dfdb8aee2f4e",
+  "pdfSha256": "04883a1016cd43ce71f45b0a77c00d3f0efb618154324eeedaf1dfdb8aee2f4e",
+  "bodyTextFile": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-13_page-11.txt",
+  "bodyTextSha256": "f08b44039d7f6436b238b2658c53e45301ba817e6cede0c9beb6faf54e16f1fd"
+}

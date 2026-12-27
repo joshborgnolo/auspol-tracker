@@ -313,3 +313,5 @@ ACNielsen_SMH_2006-10-09_page-1.pdf  # a Nielsen or McNair poll's report, publis
 Nielsen_AAP_2012-07-01_page-none.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 Nielsen_AFR_2014-07-21_page-4.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 Nielsen_Border-Mail_2014-06-23_page-4.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_SMH_1987-07-06_page-13.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_SMH_1987-07-13_page-11.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF57033974A68",
+  "title": "UNDECIDED VOTE TENDS TO FIRM UP SUPPORT FOR CONSERVATIVE PARTIES - THE WINTER CAMPAIGN",
+  "published": "July 6, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "13",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF57033974A68",
+  "pdf": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-06_page-13.pdf",
+  "captureSha256": "5a7520c23915cde8bf2c9404c7ee6fa22cb296af3a2de5c19f9b6f1be6b2c578",
+  "pdfSha256": "5a7520c23915cde8bf2c9404c7ee6fa22cb296af3a2de5c19f9b6f1be6b2c578",
+  "bodyTextFile": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-06_page-13.txt",
+  "bodyTextSha256": "5fab738618502c68fa73666e93c3ba3cd5db3922197233d4fbd876bdf7c8b2b1"
+}

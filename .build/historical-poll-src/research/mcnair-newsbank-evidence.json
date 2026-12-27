@@ -1,6 +1,30 @@
 {
   "candidates": [
     {
+      "end": "1987-07-01",
+      "firm": "McNair Anderson",
+      "docref": "news/11BCF57033974A68",
+      "receipt": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-06_page-13.receipt.json",
+      "quoted": {
+        "alp": "McNair Anderson: Melbourne Sun (1,212 respondents, phone) July 1 47 37 8 8",
+        "lnp": "McNair Anderson: Melbourne Sun (1,212 respondents, phone) July 1 47 37 8 8",
+        "parts": [
+          37,
+          8
+        ]
+      }
+    },
+    {
+      "end": "1987-07-09",
+      "firm": "McNair Anderson",
+      "docref": "news/11BCF55DE0D06400",
+      "receipt": ".build/poll-articles/McNair articles/McNair-Anderson_SMH_1987-07-13_page-11.receipt.json",
+      "quoted": {
+        "alp": "McNair Anderson: (1,882 respondents) July 9 47 41 12",
+        "lnp": "McNair Anderson: (1,882 respondents) July 9 47 41 12"
+      }
+    },
+    {
       "end": "1990-03-22",
       "firm": "AGB McNair",
       "docref": "news/11BCEC8309A15500",

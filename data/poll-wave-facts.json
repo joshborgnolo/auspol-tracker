@@ -3363,6 +3363,18 @@
     },
     {
       "house": "AGB McNair",
+      "end": "1987-07-01",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF57033974A68"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1987-07-09",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF55DE0D06400"
+    },
+    {
+      "house": "AGB McNair",
       "end": "1990-02-17",
       "field": "client",
       "value": "The Herald"

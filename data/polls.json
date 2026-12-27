@@ -22229,7 +22229,21 @@
         "sample": 1212,
         "tpp_alp": 50.6,
         "tpp_lnp": 49.4,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF57033974A68",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1987-07-06_page-13.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF57033974A68",
+        "sourceNote": "UNDECIDED VOTE TENDS TO FIRM UP SUPPORT FOR CONSERVATIVE PARTIES - THE WINTER CAMPAIGN, Sydney Morning Herald, The (Australia), 1987-07-06; a newspaper report of this McNair Anderson poll, retained as a NewsBank record."
       },
       {
         "date": "1987-07-05",
@@ -22317,7 +22331,21 @@
         "oth": 12,
         "tpp_lnp": 47.6,
         "tpp_alp": 52.4,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF55DE0D06400",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1987-07-13_page-11.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF55DE0D06400",
+        "sourceNote": "POLLSTERS, MEDIA 'LACK PROFESSIONALISM' - THE HAWKE VICTORY, Sydney Morning Herald, The (Australia), 1987-07-13; a newspaper report of this McNair Anderson poll, retained as a NewsBank record."
       },
       {
         "date": "1987-07-09",

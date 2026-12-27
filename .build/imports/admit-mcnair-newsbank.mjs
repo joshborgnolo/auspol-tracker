@@ -29,12 +29,12 @@ function fact(end, field, value) {
 }
 
 for (const { end, firm, docref, receipt: file, quoted } of registry.candidates) {
-  assert.equal(firm, "AGB McNair");
+  assert(["AGB McNair", "McNair Anderson"].includes(firm), firm);
   const where = `${firm}|${end}`;
   const { receipt, text: pdfText } = normaliseNewsBankReceipt(read(file), { root: ROOT, receiptPath: path.join(ROOT, file) });
   assert.equal(receipt.docref, docref, `${where}: registry and receipt IDs must match`);
   const text = plain(pdfText);
-  assert(/(AGB|Herald|Age)[ :-]?McNair/i.test(text), `${where}: the pollster is not identified in the report`);
+  assert(/(AGB|Herald|Age)[ :-]?McNair|McNair[ -]Anderson/i.test(text), `${where}: the pollster is not identified in the report`);
   const matches = rows.filter(row => row.firm === firm && row.date === end);
   assert.equal(matches.length, 1, `${where}: exactly one canonical wave is required`);
   const row = matches[0];
@@ -42,7 +42,10 @@ for (const { end, firm, docref, receipt: file, quoted } of registry.candidates) 
     const said = quoted?.[field];
     if (said) {
       assert(text.includes(plain(said)), `${where}: hand-read ${field} sentence is not in the retained article`);
-      assert(new RegExp(`(?<![\\d.])${row[field]}(?!\\d|\\.\\d)`).test(said), `${where}: hand-read ${field} sentence does not print ${row[field]}`);
+      // a table that prints Liberal and National apart proves their sum
+      const figures = field === "lnp" && quoted.parts || [row[field]];
+      assert.equal(figures.reduce((a, b) => a + b), row[field], `${where}: the ${field} parts do not add to ${row[field]}`);
+      for (const v of figures) assert(new RegExp(`(?<![\\d.])${v}(?!\\d|\\.\\d)`).test(said), `${where}: hand-read ${field} sentence does not print ${v}`);
     } else assert(nielsenPrimaryProof(text, field, row[field], row.alp === row.lnp), `${where}: no clearly labelled primary-vote figure for ${field}=${row[field]}`);
   }
   const day = new Date(`${receipt.published} UTC`).toISOString().slice(0, 10);
@@ -57,7 +60,7 @@ for (const { end, firm, docref, receipt: file, quoted } of registry.candidates) 
   if (!facts.waves.some(w => w.house === firm && w.end === end && w.field === "method_url")) fact(end, "method_url", documentUrl);
 
   const own = end >= "1995-01-01" && lag <= 5 && !/Bulletin/.test(text);
-  const note = `${receipt.title}, ${receipt.source}, ${day}; ${own ? "the paper's report of its AGB McNair poll" : "a newspaper report of this AGB McNair poll"}, retained as a NewsBank record.`;
+  const note = `${receipt.title}, ${receipt.source}, ${day}; ${own ? `the paper's report of its ${firm} poll` : `a newspaper report of this ${firm} poll`}, retained as a NewsBank record.`;
   if (!row.sourceNote) row.sourceNote = note;
   else if (!row.sourceNote.includes(receipt.title)) row.sourceNote += ` ${note}`;
   if (!own) { changes.push(`${where}: linked`); continue; }
