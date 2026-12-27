@@ -2365,6 +2365,88 @@
     "now|leader|Morning Consult|2026-04-04": {
      "pmNet": -12,
      "at": "p2026-04-04-morning-consult"
+    },
+    "2004|vote|ACNielsen|2006-07-15": {
+     "alp": 41,
+     "lnp": 43,
+     "grn": 10,
+     "at": "p2006-07-14-nielsen"
+    },
+    "2004|vote|ACNielsen|2006-08-12": {
+     "alp": 41,
+     "lnp": 42,
+     "grn": 9,
+     "at": "p2006-08-11-nielsen"
+    },
+    "2004|vote|ACNielsen|2006-09-09": {
+     "alp": 39,
+     "lnp": 42,
+     "grn": 10,
+     "at": "p2006-09-08-nielsen"
+    },
+    "2004|vote|ACNielsen|2006-10-07": {
+     "alp": 42,
+     "lnp": 39,
+     "grn": 9,
+     "at": "p2006-10-06-nielsen"
+    },
+    "2004|vote|ACNielsen|2006-11-04": {
+     "alp": 40,
+     "lnp": 40,
+     "grn": 11,
+     "at": "p2006-11-03-nielsen"
+    },
+    "2004|vote|ACNielsen|2006-12-02": {
+     "alp": 41,
+     "lnp": 39,
+     "grn": 12,
+     "at": "p2006-12-01-nielsen"
+    },
+    "2007|vote|Galaxy|2009-05-31": {
+     "alp": 43,
+     "lnp": 40,
+     "grn": 11,
+     "at": "p2009-05-30-galaxy"
+    },
+    "2007|vote|Morgan|2010-05-02": {
+     "alp": 43.5,
+     "lnp": 40,
+     "grn": 9,
+     "at": "p2010-05-02-f2f-morgan"
+    },
+    "2013|vote|Nielsen|2014-07-19": {
+     "alp": 40,
+     "lnp": 39,
+     "grn": 12,
+     "at": "p2014-07-18-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-07-15": {
+     "pmNet": 9,
+     "at": "p2006-07-14-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-08-12": {
+     "pmNet": 8,
+     "at": "p2006-08-11-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-09-09": {
+     "pmNet": 17,
+     "at": "p2006-09-08-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-10-07": {
+     "pmNet": 12,
+     "at": "p2006-10-06-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-11-04": {
+     "pmNet": 9,
+     "at": "p2006-11-03-nielsen"
+    },
+    "2004|leader|ACNielsen|2006-12-02": {
+     "pmNet": 1,
+     "at": "p2006-12-01-nielsen"
+    },
+    "2013|leader|Nielsen|2014-07-19": {
+     "pmNet": -18,
+     "at": "p2014-07-18-nielsen"
     }
    }
   },

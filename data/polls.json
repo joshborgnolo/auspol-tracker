@@ -8186,11 +8186,16 @@
     {
       "date": "2026-11-22",
       "firm": "DemosAU",
-      "alb": 37,
-      "opp": 38,
+      "alb": 34,
+      "opp": 25,
       "oppName": "Taylor",
-      "han": null,
-      "extra": null
+      "han": 23,
+      "extra": [
+        {
+          "alb": 37,
+          "opp": 38
+        }
+      ]
     },
     {
       "date": "2026-12-01",
@@ -8836,6 +8841,24 @@
       "detail": null
     },
     {
+      "date": "2026-01-06",
+      "firm": "DemosAU",
+      "alb": -12,
+      "opp": -11,
+      "oppName": "Ley",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 29,
+          "dis": 41
+        },
+        "opp": {
+          "app": 17,
+          "dis": 28
+        }
+      }
+    },
+    {
       "date": "2026-01-16",
       "firm": "Newspoll",
       "alb": -11,
@@ -9360,7 +9383,7 @@
       "alb": -10,
       "opp": 0,
       "oppName": "Taylor",
-      "han": null,
+      "han": 18,
       "detail": {
         "alb": {
           "app": 41,
@@ -9368,6 +9391,10 @@
         },
         "opp": {
           "app": 34,
+          "dis": 34
+        },
+        "han": {
+          "app": 52,
           "dis": 34
         }
       }
@@ -10828,6 +10855,12 @@
       "firm": "YouGov",
       "alb": 52,
       "han": 38
+    },
+    {
+      "date": "2026-11-22",
+      "firm": "DemosAU",
+      "alb": 41,
+      "han": 35
     },
     {
       "date": "2026-12-01",
@@ -33878,6 +33911,21 @@
         "tpp_alp": 50
       },
       {
+        "date": "1998-10-01",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 40,
+        "grn": 2,
+        "onp": 7,
+        "oth": 8,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "dateStart": "1998-09-30",
+        "sample": 2025,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+        "sourceNote": "Nielsen's yearly table for 1998. Its Democrats (5), independents (2) and others (1) are in Others."
+      },
+      {
         "date": "1998-10-03",
         "firm": "Morgan",
         "lnp": 41,
@@ -41050,6 +41098,19 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "2006-07-15",
+        "firm": "ACNielsen",
+        "lnp": 43,
+        "alp": 41,
+        "grn": 10,
+        "onp": 1,
+        "oth": 7,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2006-07-13",
+        "sample": 1416
+      },
+      {
         "date": "2006-07-16",
         "firm": "Newspoll",
         "lnp": 42,
@@ -41117,6 +41178,19 @@
         "sourceNote": "The Australian, 2006-08-08 NewsBank record linked below. Recorded fieldwork start: 2006-08-04. No fieldwork end printed in this document. No whole-sample size stated in this document."
       },
       {
+        "date": "2006-08-12",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 41,
+        "grn": 9,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "dateStart": "2006-08-10",
+        "sample": 1411
+      },
+      {
         "date": "2006-08-13",
         "firm": "Newspoll",
         "lnp": 44,
@@ -41167,6 +41241,19 @@
         "oth": 10.5,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "2006-09-09",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 39,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2006-09-07",
+        "sample": 1415
       },
       {
         "date": "2006-09-10",
@@ -41221,6 +41308,19 @@
         "tpp_alp": 53
       },
       {
+        "date": "2006-10-07",
+        "firm": "ACNielsen",
+        "lnp": 39,
+        "alp": 42,
+        "grn": 9,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "dateStart": "2006-10-05",
+        "sample": 1408
+      },
+      {
         "date": "2006-10-08",
         "firm": "Morgan",
         "lnp": 39,
@@ -41273,6 +41373,19 @@
         "sourceNote": "The Australian, 2006-10-31 NewsBank record linked below. Recorded fieldwork start: 2006-10-27. No fieldwork end printed in this document. No whole-sample size stated in this document."
       },
       {
+        "date": "2006-11-04",
+        "firm": "ACNielsen",
+        "lnp": 40,
+        "alp": 40,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2006-11-02",
+        "sample": 1408
+      },
+      {
         "date": "2006-11-05",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -41323,6 +41436,19 @@
         "dateStart": "2006-11-24",
         "sample": 1156,
         "sourceNote": "The Australian, 2006-11-28 NewsBank record linked below. Printed fieldwork window: 2006-11-24–2006-11-26. No whole-sample size stated in this document."
+      },
+      {
+        "date": "2006-12-02",
+        "firm": "ACNielsen",
+        "lnp": 39,
+        "alp": 41,
+        "grn": 12,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "dateStart": "2006-11-30",
+        "sample": 1414
       },
       {
         "date": "2006-12-03",
@@ -45076,6 +45202,19 @@
         "sourceNote": "The Australian, 2009-06-02 NewsBank record linked below. Printed fieldwork window: 2009-05-29–2009-05-31. No whole-sample size stated in this document."
       },
       {
+        "date": "2009-05-31",
+        "firm": "Galaxy",
+        "lnp": 40,
+        "alp": 43,
+        "grn": 11,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "dateStart": "2009-05-29",
+        "sample": 1004
+      },
+      {
         "date": "2009-06-04",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -45236,6 +45375,21 @@
         "dateStart": "2009-06-26",
         "sample": 1156,
         "sourceNote": "The Australian, 2009-06-29 NewsBank record linked below. Printed fieldwork window: 2009-06-26–2009-06-28. No whole-sample size stated in this document."
+      },
+      {
+        "date": "2009-06-28",
+        "firm": "Galaxy",
+        "lnp": 38,
+        "alp": 44,
+        "grn": 12,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "dateStart": "2009-06-26",
+        "sample": 1016,
+        "url": "https://www.pollbludger.net/2009/06/29/newspoll-56-44-acnielsen-58-42-galaxy-56-44/",
+        "sourceNote": "The post prints the Coalition at 30, down two from May's 40: a slip for 38, which is what Simon Jackman's poll files hold and what brings the parties to 100."
       },
       {
         "date": "2009-07-02",
@@ -46751,6 +46905,19 @@
         "sourceNote": "The Australian, 2010-05-04 NewsBank record linked below. Printed fieldwork window: 2010-04-30–2010-05-02. No whole-sample size stated in this document."
       },
       {
+        "date": "2010-05-02",
+        "firm": "Morgan",
+        "lnp": 40,
+        "alp": 43.5,
+        "grn": 9,
+        "onp": null,
+        "oth": 7.5,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "dateStart": "2010-05-01",
+        "sample": 931
+      },
+      {
         "date": "2010-05-05",
         "firm": "Morgan",
         "lnp": 44.5,
@@ -47097,6 +47264,19 @@
         "tpp_alp": 54,
         "url": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/",
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13095B8C666EC690"
+      },
+      {
+        "date": "2010-06-24",
+        "firm": "Galaxy",
+        "lnp": 42,
+        "alp": 41,
+        "grn": 11,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "sample": 800,
+        "url": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/"
       },
       {
         "firm": "ACNielsen",
@@ -48310,6 +48490,21 @@
         "published": "2010-12-07"
       },
       {
+        "date": "2010-12-09",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 30,
+        "grn": 13.5,
+        "onp": null,
+        "oth": 9.5,
+        "tpp_lnp": 55,
+        "tpp_alp": 45,
+        "dateStart": "2010-12-08",
+        "sample": 550,
+        "url": "https://www.pollbludger.net/2010/12/10/morgan-phone-poll-55-45-to-coalition/",
+        "sourceNote": "A phone poll. Another 528 people were asked over the weekend; the 1,078 together gave Labor 31, the Coalition 46 and 45.5 to 54.5."
+      },
+      {
         "date": "2010-12-12",
         "firm": "Essential",
         "lnp": 46,
@@ -48409,6 +48604,20 @@
         "tpp_alp": 49,
         "url": "https://www.pollbludger.net/2011/01/31/essential-research-51-49-to-coalition-6/",
         "releaseUrl": "https://www.pollbludger.net/wp-content/uploads/2011/01/Essential-Report_310111.pdf"
+      },
+      {
+        "date": "2011-02-03",
+        "firm": "Morgan",
+        "lnp": 42.5,
+        "alp": 35,
+        "grn": 12,
+        "onp": null,
+        "oth": 10.5,
+        "tpp_lnp": 51,
+        "tpp_alp": 49,
+        "dateStart": "2011-02-01",
+        "sample": 561,
+        "url": "https://www.pollbludger.net/2011/02/04/morgan-phone-poll-51-49-to-coalition/"
       },
       {
         "date": "2011-02-06",
@@ -48530,6 +48739,20 @@
         "published": "2011-02-22"
       },
       {
+        "date": "2011-02-23",
+        "firm": "Morgan",
+        "lnp": 45.5,
+        "alp": 36,
+        "grn": 9.5,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 53,
+        "tpp_alp": 47,
+        "dateStart": "2011-02-21",
+        "sample": 519,
+        "url": "https://www.pollbludger.net/2011/02/24/morgan-53-47-to-coalition-phone-poll-51-49-to-labor-face-to-face/"
+      },
+      {
         "date": "2011-02-27",
         "firm": "Essential",
         "lnp": 45,
@@ -48592,6 +48815,21 @@
         "published": "2011-03-08"
       },
       {
+        "date": "2011-03-10",
+        "firm": "Morgan",
+        "lnp": 47.5,
+        "alp": 31.5,
+        "grn": 10,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 56,
+        "tpp_alp": 44,
+        "dateStart": "2011-03-08",
+        "sample": 524,
+        "url": "https://www.pollbludger.net/2011/03/25/morgan-phone-poll-54-46/",
+        "sourceNote": "A phone poll. The post gives its two-party vote; its primary votes are in Simon Jackman's poll files and AE Forecasts alike."
+      },
+      {
         "date": "2011-03-12",
         "firm": "Nielsen",
         "lnp": 45,
@@ -48645,6 +48883,20 @@
         "tpp_alp": 49.5
       },
       {
+        "date": "2011-03-17",
+        "firm": "Morgan",
+        "lnp": 42.5,
+        "alp": 35.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 51,
+        "tpp_alp": 49,
+        "dateStart": "2011-03-16",
+        "url": "https://www.pollbludger.net/2011/03/25/morgan-phone-poll-54-46/",
+        "sourceNote": "A phone poll. The post gives its two-party vote, and its primary votes as the change to the next poll."
+      },
+      {
         "date": "2011-03-20",
         "firm": "Essential",
         "lnp": 46,
@@ -48681,6 +48933,20 @@
         "url": "https://resources.news.com.au/files/2011/03/22/1226025/752537-110322-newspoll.pdf",
         "releaseUrl": "https://www.pollbludger.net/2011/03/21/essential-research-53-47-to-coalition/",
         "published": "2011-03-22"
+      },
+      {
+        "date": "2011-03-24",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 34.5,
+        "grn": 10,
+        "onp": null,
+        "oth": 8.5,
+        "tpp_lnp": 54,
+        "tpp_alp": 46,
+        "dateStart": "2011-03-22",
+        "sample": 542,
+        "url": "https://www.pollbludger.net/2011/03/25/morgan-phone-poll-54-46/"
       },
       {
         "date": "2011-03-27",
@@ -50466,6 +50732,21 @@
         "releaseUrl": "https://web.archive.org/web/20120324184821id_/http://essentialvision.com.au:80/documents/essential_report_120319.pdf"
       },
       {
+        "date": "2012-03-18",
+        "firm": "Morgan",
+        "lnp": 45.5,
+        "alp": 37,
+        "grn": 10.5,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 52,
+        "tpp_alp": 48,
+        "dateStart": "2012-03-10",
+        "sample": 1939,
+        "url": "https://www.pollbludger.net/2012/03/30/morgan-face-to-face-55-45-to-coalition/",
+        "sourceNote": "The post gives its primary votes as the change to the next poll."
+      },
+      {
         "date": "2012-03-25",
         "firm": "Essential",
         "lnp": 47,
@@ -51008,6 +51289,21 @@
         "published": "2012-06-25"
       },
       {
+        "date": "2012-06-30",
+        "firm": "Nielsen",
+        "lnp": 48,
+        "alp": 28,
+        "grn": 12,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 58,
+        "tpp_alp": 42,
+        "dateStart": "2012-06-28",
+        "sample": 1400,
+        "published": "2012-07-02",
+        "url": "https://www.pollbludger.net/2012/07/01/nielsen-58-42-to-coalition-3/"
+      },
+      {
         "date": "2012-07-01",
         "firm": "Essential",
         "lnp": 49,
@@ -51402,6 +51698,20 @@
         "url": "http://www.theaustralian.com.au/national-affairs/newspoll-shows-boost-for-julia-gillard-and-alp/story-fn59niix-1226475234900",
         "releaseUrl": "https://www.pollbludger.net/2012/09/16/newspoll-50-50-7/",
         "published": "2012-09-17"
+      },
+      {
+        "date": "2012-09-20",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 39.5,
+        "grn": 8,
+        "onp": null,
+        "oth": 5.5,
+        "tpp_lnp": 52.5,
+        "tpp_alp": 47.5,
+        "dateStart": "2012-09-17",
+        "sample": 668,
+        "url": "https://www.pollbludger.net/2012/09/21/morgan-phone-poll-50-5-49-5-to-coalition/"
       },
       {
         "date": "2012-09-23",
@@ -52718,6 +53028,20 @@
         "url": "https://www.pollbludger.net/2013/06/11/bludgertrack-55-8-44-2-to-coalition/"
       },
       {
+        "date": "2013-06-12",
+        "firm": "Morgan",
+        "lnp": 50.5,
+        "alp": 26,
+        "grn": 12,
+        "onp": null,
+        "oth": 11.5,
+        "tpp_lnp": 59,
+        "tpp_alp": 41,
+        "dateStart": "2013-06-11",
+        "sample": 475,
+        "url": "https://www.pollbludger.net/2013/06/15/tasmanian-and-federal-leadership-polling/"
+      },
+      {
         "date": "2013-06-13",
         "firm": "Galaxy",
         "lnp": 47,
@@ -52819,6 +53143,20 @@
         "url": "https://www.theaustralian.com.au/national-affairs/tony-abbott-widens-gap-as-preferred-pm-over-julia-gillard-in-latest-newspoll/story-fn59niix-1226668507117",
         "releaseUrl": "https://www.pollbludger.net/2013/06/23/newspoll-57-43-to-coalition-5/",
         "published": "2013-06-23"
+      },
+      {
+        "date": "2013-06-26",
+        "firm": "Morgan",
+        "lnp": 43,
+        "alp": 38,
+        "grn": 8.5,
+        "onp": null,
+        "oth": 10.5,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5,
+        "sample": 2530,
+        "url": "https://www.pollbludger.net/2013/06/26/rudd-57-gillard-45/",
+        "sourceNote": "A text-message poll on the night Kevin Rudd replaced Julia Gillard."
       },
       {
         "date": "2013-06-27",
@@ -54127,6 +54465,21 @@
         "published": "2014-02-11"
       },
       {
+        "date": "2014-02-09",
+        "firm": "Morgan",
+        "lnp": 40.5,
+        "alp": 37,
+        "grn": 10.5,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2014-02-01",
+        "sample": 2709,
+        "url": "https://www.pollbludger.net/2014/02/24/newspoll-54-46-to-labor/",
+        "sourceNote": "The post gives its primary votes as the change to the next poll."
+      },
+      {
         "date": "2014-02-10",
         "firm": "Essential",
         "lnp": 43,
@@ -54356,6 +54709,20 @@
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5,
         "url": "https://www.pollbludger.net/2014/03/24/newspoll-52-48-to-labor-7/"
+      },
+      {
+        "date": "2014-03-30",
+        "firm": "Galaxy",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 10,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "dateStart": "2014-03-28",
+        "sample": 998,
+        "url": "https://www.pollbludger.net/2014/03/31/galaxy-50-50-plus-quarterly-newspoll-breakdowns/"
       },
       {
         "date": "2014-03-31",
@@ -54771,6 +55138,20 @@
         "releaseUrl": "https://www.pollbludger.net/wp-content/uploads/2014/06/Essential-Report_140616.pdf"
       },
       {
+        "date": "2014-06-21",
+        "firm": "Nielsen",
+        "lnp": 39,
+        "alp": 37,
+        "grn": 13,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "dateStart": "2014-06-19",
+        "sample": 1400,
+        "url": "https://www.pollbludger.net/2014/06/22/nielsen-53-47-to-labor-2/"
+      },
+      {
         "date": "2014-06-22",
         "firm": "Essential",
         "lnp": 40,
@@ -54886,6 +55267,21 @@
         "url": "https://essentialvision.com.au/federal-politics-voting-intention-43"
       },
       {
+        "date": "2014-07-19",
+        "firm": "Nielsen",
+        "lnp": 39,
+        "alp": 40,
+        "grn": 12,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "dateStart": "2014-07-17",
+        "sample": 1400,
+        "url": "https://www.pollbludger.net/2014/07/24/bludgertrack-53-3-46-7-to-labor/",
+        "sourceNote": "The post gives the fieldwork and the two-party lead; the primary votes are the same in Simon Jackman's poll files and AE Forecasts."
+      },
+      {
         "date": "2014-07-21",
         "firm": "Essential",
         "lnp": 39,
@@ -54920,6 +55316,20 @@
         "oth": 12.5,
         "tpp_lnp": 46,
         "tpp_alp": 54,
+        "url": "https://www.pollbludger.net/2014/07/27/galaxy-52-48-to-labor-5/"
+      },
+      {
+        "date": "2014-07-25",
+        "firm": "Galaxy",
+        "lnp": 39,
+        "alp": 37,
+        "grn": 11,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2014-07-23",
+        "sample": 1400,
         "url": "https://www.pollbludger.net/2014/07/27/galaxy-52-48-to-labor-5/"
       },
       {
@@ -56089,6 +56499,20 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.pollbludger.net/2015/05/14/reachtel-53-47-to-labor-4/"
+      },
+      {
+        "date": "2015-05-15",
+        "firm": "Galaxy",
+        "lnp": 41,
+        "alp": 39,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "dateStart": "2015-05-13",
+        "sample": 1683,
+        "url": "https://www.pollbludger.net/2015/05/16/galaxy-52-48-to-labor-6/"
       },
       {
         "date": "2015-05-17",
@@ -59061,6 +59485,18 @@
         "published": "2017-08-07"
       },
       {
+        "date": "2017-08-07",
+        "firm": "YouGov",
+        "lnp": 34,
+        "alp": 32,
+        "grn": 11,
+        "onp": 9,
+        "oth": 14,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "url": "https://www.pollbludger.net/2017/08/09/yougov-fifty-acres-50-50-2/"
+      },
+      {
         "date": "2017-08-08",
         "firm": "Essential",
         "lnp": 37,
@@ -59269,6 +59705,18 @@
         "url": "https://www.pollbludger.net/2017/10/04/essential-research-54-46-labor-13/"
       },
       {
+        "date": "2017-10-01",
+        "firm": "YouGov",
+        "lnp": 34,
+        "alp": 33,
+        "grn": 11,
+        "onp": 9,
+        "oth": 13,
+        "tpp_lnp": 51,
+        "tpp_alp": 49,
+        "url": "https://www.pollbludger.net/2017/10/04/essential-research-54-46-labor-13/"
+      },
+      {
         "date": "2017-10-04",
         "firm": "Essential",
         "lnp": 36,
@@ -59318,6 +59766,18 @@
         "published": "2017-10-16"
       },
       {
+        "date": "2017-10-15",
+        "firm": "YouGov",
+        "lnp": 34,
+        "alp": 32,
+        "grn": 11,
+        "onp": 11,
+        "oth": 12,
+        "tpp_lnp": 51,
+        "tpp_alp": 49,
+        "url": "https://www.pollbludger.net/2017/10/17/essential-research-52-48-labor-14/"
+      },
+      {
         "date": "2017-10-24",
         "firm": "Essential",
         "lnp": 37,
@@ -59328,6 +59788,19 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.theguardian.com/australia-news/2017/oct/24/sixty-per-cent-of-postal-survey-voters-have-said-yes-to-marriage-equality-guardian-essential-poll"
+      },
+      {
+        "date": "2017-10-25",
+        "firm": "ReachTEL",
+        "lnp": 37.1,
+        "alp": 37.8,
+        "grn": 9.5,
+        "onp": 9.3,
+        "oth": 6.3,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.pollbludger.net/2017/10/26/reachtel-53-47-labor-2/",
+        "sourceNote": "The post gives the shares with 9% undecided set aside; the unrounded shares are Wikipedia's, in data/history-polls-2004-2025.json."
       },
       {
         "date": "2017-10-29",
@@ -59342,6 +59815,19 @@
         "url": "https://www.theaustralian.com.au/national-affairs/turnbull-sinks-as-week-of-turmoil-takes-its-toll/news-story/ebdca78cce2b18f8a925dd2f2afb7c70",
         "published": "2017-10-29",
         "releaseUrl": "https://www.pollbludger.net/2017/10/29/newspoll-54-46-labor-4/"
+      },
+      {
+        "date": "2017-10-29",
+        "firm": "YouGov",
+        "lnp": 36,
+        "alp": 33,
+        "grn": 10,
+        "onp": 9,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "url": "https://www.pollbludger.net/2017/11/14/essential-research-54-46-labor-16/",
+        "sourceNote": "The post gives its primary votes as the change to the next poll."
       },
       {
         "date": "2017-10-30",
@@ -60453,6 +60939,18 @@
         "url": "https://www.smh.com.au/politics/federal/ipsos-poll-support-for-labor-falls-after-clash-over-refugees-and-border-security-20190217-p50ycu.html"
       },
       {
+        "date": "2019-02-17",
+        "firm": "Roy Morgan",
+        "lnp": 37,
+        "alp": 34.5,
+        "grn": 11.5,
+        "onp": 3.5,
+        "oth": 13.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
         "date": "2019-02-24",
         "firm": "Newspoll",
         "lnp": 37,
@@ -60951,6 +61449,21 @@
         "tpp_alp": 52,
         "url": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-vote-gets-burnt-by-fires-rorts/news-story/c027d9e4500e0fc151af4245589f582a",
         "published": "2020-02-01"
+      },
+      {
+        "date": "2020-02-03",
+        "firm": "ANU",
+        "lnp": 37.2,
+        "alp": 35.8,
+        "grn": 15.7,
+        "onp": null,
+        "oth": 11.2,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "dateStart": "2020-01-20",
+        "sample": 3249,
+        "url": "https://www.pollbludger.net/2020/02/26/essential-research-carbon-coal-coronavirus/",
+        "sourceNote": "The shares set aside the 6.6% who gave no party. The post prints the Greens at 14.7, their share with those left in."
       },
       {
         "date": "2020-02-22",
@@ -62985,7 +63498,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2022-08-18",
+        "date": "2022-08-21",
         "firm": "Roy Morgan",
         "lnp": 38.3,
         "alp": 37.3,
@@ -63014,6 +63527,19 @@
         "url": "https://www.theage.com.au/politics/federal/post-election-surge-in-support-for-anthony-albanese-s-new-labor-government-20220822-p5bbol.html"
       },
       {
+        "date": "2022-08-28",
+        "firm": "Roy Morgan",
+        "lnp": 40,
+        "alp": 36,
+        "grn": 10.5,
+        "onp": 3.5,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2022-09-03",
         "firm": "Newspoll-YouGov",
         "lnp": 31,
@@ -63039,6 +63565,19 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
+        "date": "2022-09-11",
+        "firm": "Roy Morgan",
+        "lnp": 37.5,
+        "alp": 36.5,
+        "grn": 12,
+        "onp": 4,
+        "oth": 10,
+        "tpp_lnp": 46.4,
+        "tpp_alp": 53.6,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2022-09-18",
         "firm": "Resolve Strategic",
         "lnp": 32,
@@ -63055,6 +63594,19 @@
           "55+": 19
         },
         "url": "https://www.theage.com.au/politics/federal/labor-s-primary-vote-has-slipped-but-it-continues-to-hold-a-significant-lead-over-the-coalition-new-polling-reveals-20220919-p5bjai.html"
+      },
+      {
+        "date": "2022-09-18",
+        "firm": "Roy Morgan",
+        "lnp": 36,
+        "alp": 37,
+        "grn": 12,
+        "onp": 4,
+        "oth": 11,
+        "tpp_lnp": 45.3,
+        "tpp_alp": 54.7,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2022-09-25",
@@ -63099,6 +63651,19 @@
         "url": "https://www.smh.com.au/politics/federal/labor-leads-coalition-on-climate-change-economy-new-rpm-data-shows-20221010-p5booh.html"
       },
       {
+        "date": "2022-10-09",
+        "firm": "Roy Morgan",
+        "lnp": 37.5,
+        "alp": 37,
+        "grn": 10.5,
+        "onp": 3.5,
+        "oth": 11.5,
+        "tpp_lnp": 45.1,
+        "tpp_alp": 54.9,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2022-10-16",
         "firm": "Roy Morgan",
         "lnp": 36.5,
@@ -63109,6 +63674,19 @@
         "tpp_lnp": 45.2,
         "tpp_alp": 54.8,
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2022-10-23",
+        "firm": "Roy Morgan",
+        "lnp": 37.5,
+        "alp": 36.5,
+        "grn": 11,
+        "onp": 4.5,
+        "oth": 10.5,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2022-10-30",
@@ -63202,15 +63780,17 @@
         "url": "https://www.theguardian.com/australia-news/2022/nov/29/guardian-essential-poll-anthony-albanese-heading-to-the-holidays-on-a-high-note"
       },
       {
-        "date": "2022-12-01",
+        "date": "2022-11-27",
         "firm": "Roy Morgan",
-        "lnp": 33.5,
-        "alp": 35.8,
-        "grn": 14,
-        "onp": 2.7,
-        "oth": 14.1,
-        "tpp_lnp": 45.5,
-        "tpp_alp": 54.5
+        "lnp": 37.5,
+        "alp": 37.5,
+        "grn": 11,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": 47.7,
+        "tpp_alp": 52.3,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2022-12-03",
@@ -63225,6 +63805,18 @@
         "url": "https://www.theaustralian.com.au/nation/anthony-albanese-on-a-high-after-year-of-success-newspoll/news-story/62b116c4ad5c0cb60cf04457eb79f618",
         "published": "2022-12-04",
         "releaseUrl": "https://www.pollbludger.net/2022/12/04/newspoll-55-45-to-labor-open-thread/"
+      },
+      {
+        "date": "2022-12-04",
+        "firm": "Roy Morgan",
+        "lnp": 33.5,
+        "alp": 36.5,
+        "grn": 14,
+        "onp": null,
+        "oth": 16,
+        "tpp_lnp": 45.4,
+        "tpp_alp": 54.6,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
         "date": "2022-12-04",
@@ -63257,6 +63849,20 @@
         "url": "https://www.pollbludger.net/2022/12/14/essential-research-2pp-labor-51-coalition-44-undecided-5-open-thread/"
       },
       {
+        "date": "2022-12-11",
+        "firm": "Roy Morgan",
+        "lnp": 33,
+        "alp": 37,
+        "grn": 12.5,
+        "onp": 4.5,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention",
+        "sourceNote": "Morgan's table prints two two-party votes for this week, 56.6 and 58.5 to Labor, so neither is held."
+      },
+      {
         "date": "2022-12-16",
         "firm": "Roy Morgan",
         "lnp": 32.5,
@@ -63279,6 +63885,19 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "url": "https://freshwaterstrategy.com/2022/12/19/afr-freshwater-strategy-federal-polling/"
+      },
+      {
+        "date": "2023-01-08",
+        "firm": "Roy Morgan",
+        "lnp": 31,
+        "alp": 39.5,
+        "grn": 11.5,
+        "onp": 5.2,
+        "oth": 12.8,
+        "tpp_lnp": 41.4,
+        "tpp_alp": 58.6,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2023-01-15",
@@ -63323,6 +63942,19 @@
         "url": "https://www.smh.com.au/politics/federal/albanese-still-well-ahead-of-dutton-as-preferred-prime-minister-resolve-poll-20230124-p5ceyd.html"
       },
       {
+        "date": "2023-01-22",
+        "firm": "Roy Morgan",
+        "lnp": 32.5,
+        "alp": 39,
+        "grn": 11.5,
+        "onp": 4,
+        "oth": 13,
+        "tpp_lnp": 41.1,
+        "tpp_alp": 58.9,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-01-29",
         "firm": "Roy Morgan",
         "lnp": 33.5,
@@ -63348,6 +63980,19 @@
         "published": "2023-02-05"
       },
       {
+        "date": "2023-02-05",
+        "firm": "Roy Morgan",
+        "lnp": 33,
+        "alp": 37.5,
+        "grn": 12.5,
+        "onp": 5.5,
+        "oth": 11.5,
+        "tpp_lnp": 41.6,
+        "tpp_alp": 58.4,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-02-06",
         "firm": "Essential",
         "lnp": 30,
@@ -63358,6 +64003,19 @@
         "tpp_lnp": 40,
         "tpp_alp": 55,
         "url": "https://www.pollbludger.net/2023/02/08/essential-research-2pp-labor-55-coalition-40-undecided-5-open-thread/"
+      },
+      {
+        "date": "2023-02-12",
+        "firm": "Roy Morgan",
+        "lnp": 33.5,
+        "alp": 37,
+        "grn": 12.5,
+        "onp": 5,
+        "oth": 12,
+        "tpp_lnp": 43.6,
+        "tpp_alp": 56.4,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2023-02-19",
@@ -63449,6 +64107,19 @@
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5,
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2023-03-12",
+        "firm": "Roy Morgan",
+        "lnp": 34,
+        "alp": 37,
+        "grn": 12.5,
+        "onp": 5,
+        "oth": 11.5,
+        "tpp_lnp": 43.7,
+        "tpp_alp": 56.3,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2023-03-16",
@@ -63645,16 +64316,17 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2023-05-11",
+        "date": "2023-05-07",
         "firm": "Roy Morgan",
-        "lnp": 33.5,
-        "alp": 36.5,
-        "grn": 13,
-        "onp": 4.9,
-        "oth": 12.1,
-        "tpp_lnp": 43,
-        "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2023/05/18/resolve-strategic-labor-42-coalition-30-greens-12-open-thread/"
+        "lnp": 35.5,
+        "alp": 35.5,
+        "grn": 12.5,
+        "onp": null,
+        "oth": 16.5,
+        "tpp_lnp": 45.3,
+        "tpp_alp": 54.7,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2023-05-13",
@@ -63669,6 +64341,18 @@
         "url": "https://www.theaustralian.com.au/nation/politics/deflated-voters-arent-buying-treasurers-spin-on-budget/news-story/36fdc118056b6b0ca8f4ea0006501752",
         "published": "2023-05-14",
         "releaseUrl": "https://www.pollbludger.net/2023/05/14/newspoll-55-45-to-labor-open-thread-4/"
+      },
+      {
+        "date": "2023-05-14",
+        "firm": "Roy Morgan",
+        "lnp": 33.5,
+        "alp": 36.5,
+        "grn": 13,
+        "onp": 4.9,
+        "oth": 12.1,
+        "tpp_lnp": 43,
+        "tpp_alp": 57,
+        "url": "https://www.pollbludger.net/2023/05/18/resolve-strategic-labor-42-coalition-30-greens-12-open-thread/"
       },
       {
         "date": "2023-05-14",
@@ -63763,6 +64447,19 @@
         "published": "2023-06-04"
       },
       {
+        "date": "2023-06-04",
+        "firm": "Roy Morgan",
+        "lnp": 34.5,
+        "alp": 35,
+        "grn": 13,
+        "onp": 5.5,
+        "oth": 12,
+        "tpp_lnp": 44.6,
+        "tpp_alp": 55.4,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-06-11",
         "firm": "Essential",
         "lnp": 32,
@@ -63793,7 +64490,20 @@
         "url": "https://www.pollbludger.net/2023/06/14/polls-resolve-strategic-and-essential-research-federal-voting-intention-open-thread/"
       },
       {
-        "date": "2023-06-15",
+        "date": "2023-06-11",
+        "firm": "Roy Morgan",
+        "lnp": 33,
+        "alp": 35,
+        "grn": 13,
+        "onp": null,
+        "oth": 19,
+        "tpp_lnp": 44.2,
+        "tpp_alp": 55.8,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
+        "date": "2023-06-18",
         "firm": "Roy Morgan",
         "lnp": 34,
         "alp": 36.5,
@@ -63840,6 +64550,19 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2023-07-02",
+        "firm": "Roy Morgan",
+        "lnp": 33.5,
+        "alp": 36.5,
+        "grn": 13,
+        "onp": 6.5,
+        "oth": 10.5,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
       },
       {
         "date": "2023-07-09",
@@ -63897,6 +64620,19 @@
         "url": "https://www.pollbludger.net/2023/07/18/resolve-strategic-labor-39-coalition-30-greens-11-open-thread/"
       },
       {
+        "date": "2023-07-16",
+        "firm": "Roy Morgan",
+        "lnp": 35,
+        "alp": 35.5,
+        "grn": 12.5,
+        "onp": 5.5,
+        "oth": 11.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-07-23",
         "firm": "Essential",
         "lnp": 32,
@@ -63945,6 +64681,19 @@
         "url": "https://www.pollbludger.net/2023/08/08/indigenous-voice-polling-essential-newspoll-and-redbridge-open-thread/"
       },
       {
+        "date": "2023-08-06",
+        "firm": "Roy Morgan",
+        "lnp": 35,
+        "alp": 33.5,
+        "grn": 13,
+        "onp": 5.5,
+        "oth": 13,
+        "tpp_lnp": 46.5,
+        "tpp_alp": 53.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-08-13",
         "firm": "Resolve Strategic",
         "lnp": 33,
@@ -63963,6 +64712,19 @@
         "url": "https://www.pollbludger.net/2023/08/15/resolve-strategic-labor-37-coalition-33-greens-11-open-thread/"
       },
       {
+        "date": "2023-08-13",
+        "firm": "Roy Morgan",
+        "lnp": 34.5,
+        "alp": 35.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 18,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-08-14",
         "firm": "RedBridge Group",
         "lnp": 32,
@@ -63975,7 +64737,7 @@
         "url": "https://redbridgegroup.com.au/wp-content/uploads/2023/08/National-Poll-August-2023.pdf"
       },
       {
-        "date": "2023-08-17",
+        "date": "2023-08-20",
         "firm": "Roy Morgan",
         "lnp": 36.5,
         "alp": 34,
@@ -64102,6 +64864,19 @@
         "url": "https://www.pollbludger.net/2023/09/20/essential-research-2pp-labor-49-coalition-45-open-thread/"
       },
       {
+        "date": "2023-09-17",
+        "firm": "Roy Morgan",
+        "lnp": 34.5,
+        "alp": 32,
+        "grn": 15.5,
+        "onp": 5.5,
+        "oth": 12.5,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-09-22",
         "firm": "Newspoll",
         "lnp": 36,
@@ -64207,6 +64982,19 @@
         "releaseUrl": "https://www.pollbludger.net/2023/10/08/newspoll-53-47-to-labor-open-thread-2/"
       },
       {
+        "date": "2023-10-08",
+        "firm": "Roy Morgan",
+        "lnp": 34,
+        "alp": 33,
+        "grn": 13.5,
+        "onp": null,
+        "oth": 19.5,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention",
+        "releaseUrl": "https://www.roymorgan.com/morgan-poll/two-party-preferred-voting-intention"
+      },
+      {
         "date": "2023-10-10",
         "firm": "YouGov",
         "lnp": 36,
@@ -64232,7 +65020,7 @@
         "published": "2023-10-13"
       },
       {
-        "date": "2023-10-12",
+        "date": "2023-10-15",
         "firm": "Roy Morgan",
         "lnp": 34,
         "alp": 35,
@@ -74921,6 +75709,15 @@
         "oppNet": 17,
         "pmPpm": 40,
         "oppPpm": 41
+      },
+      {
+        "date": "1998-10-01",
+        "firm": "ACNielsen",
+        "pmNet": 11,
+        "oppNet": 15,
+        "pmPpm": 44,
+        "oppPpm": 43,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf"
       }
     ],
     "1998": [
@@ -76945,6 +77742,12 @@
         "oppPpm": 29
       },
       {
+        "date": "2006-07-15",
+        "firm": "ACNielsen",
+        "pmNet": 9,
+        "oppNet": null
+      },
+      {
         "date": "2006-07-16",
         "firm": "Newspoll",
         "pmNet": 4,
@@ -76959,6 +77762,12 @@
         "oppNet": -15,
         "pmPpm": 53,
         "oppPpm": 26
+      },
+      {
+        "date": "2006-08-12",
+        "firm": "ACNielsen",
+        "pmNet": 8,
+        "oppNet": null
       },
       {
         "date": "2006-08-13",
@@ -76977,6 +77786,12 @@
         "oppPpm": 26
       },
       {
+        "date": "2006-09-09",
+        "firm": "ACNielsen",
+        "pmNet": 17,
+        "oppNet": null
+      },
+      {
         "date": "2006-09-10",
         "firm": "Newspoll",
         "pmNet": 0,
@@ -76991,6 +77806,12 @@
         "oppNet": -19,
         "pmPpm": 52,
         "oppPpm": 26
+      },
+      {
+        "date": "2006-10-07",
+        "firm": "ACNielsen",
+        "pmNet": 12,
+        "oppNet": null
       },
       {
         "date": "2006-10-15",
@@ -77009,6 +77830,12 @@
         "oppPpm": 26
       },
       {
+        "date": "2006-11-04",
+        "firm": "ACNielsen",
+        "pmNet": 9,
+        "oppNet": null
+      },
+      {
         "date": "2006-11-12",
         "firm": "Newspoll",
         "pmNet": 6,
@@ -77023,6 +77850,12 @@
         "oppNet": -30,
         "pmPpm": 55,
         "oppPpm": 25
+      },
+      {
+        "date": "2006-12-02",
+        "firm": "ACNielsen",
+        "pmNet": 1,
+        "oppNet": null
       },
       {
         "date": "2006-12-10",
@@ -77503,6 +78336,15 @@
         "oppPpm": 9
       },
       {
+        "date": "2008-05-17",
+        "firm": "ACNielsen",
+        "pmNet": 47,
+        "oppNet": -14,
+        "pmPpm": 70,
+        "oppPpm": 17,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+      },
+      {
         "date": "2008-05-18",
         "firm": "Newspoll",
         "pmNet": 40,
@@ -77517,6 +78359,15 @@
         "oppNet": -4,
         "pmPpm": 66,
         "oppPpm": 17
+      },
+      {
+        "date": "2008-06-14",
+        "firm": "ACNielsen",
+        "pmNet": 40,
+        "oppNet": -9,
+        "pmPpm": 68,
+        "oppPpm": 20,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-06-15",
@@ -77543,6 +78394,15 @@
         "oppPpm": 14
       },
       {
+        "date": "2008-07-19",
+        "firm": "ACNielsen",
+        "pmNet": 39,
+        "oppNet": -10,
+        "pmPpm": 65,
+        "oppPpm": 20,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+      },
+      {
         "date": "2008-07-20",
         "firm": "Essential",
         "pmNet": 23,
@@ -77563,6 +78423,15 @@
         "oppNet": -17,
         "pmPpm": 68,
         "oppPpm": 12
+      },
+      {
+        "date": "2008-08-16",
+        "firm": "ACNielsen",
+        "pmNet": 29,
+        "oppNet": -22,
+        "pmPpm": 65,
+        "oppPpm": 19,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-08-24",
@@ -77591,6 +78460,15 @@
         "firm": "Essential",
         "pmNet": 17,
         "oppNet": null
+      },
+      {
+        "date": "2008-09-20",
+        "firm": "ACNielsen",
+        "pmNet": 30,
+        "oppNet": 19,
+        "pmPpm": 56,
+        "oppPpm": 33,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-09-21",
@@ -77625,6 +78503,15 @@
         "oppNet": 25,
         "pmPpm": 54,
         "oppPpm": 26
+      },
+      {
+        "date": "2008-10-18",
+        "firm": "ACNielsen",
+        "pmNet": 51,
+        "oppNet": 25,
+        "pmPpm": 64,
+        "oppPpm": 26,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-10-19",
@@ -77665,6 +78552,15 @@
         "oppNet": 28,
         "pmPpm": 62,
         "oppPpm": 22
+      },
+      {
+        "date": "2008-11-15",
+        "firm": "ACNielsen",
+        "pmNet": 48,
+        "oppNet": 16,
+        "pmPpm": 65,
+        "oppPpm": 27,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-11-23",
@@ -77751,6 +78647,15 @@
         "oppPpm": 20
       },
       {
+        "date": "2009-03-27",
+        "firm": "ACNielsen",
+        "pmNet": 52,
+        "oppNet": -4,
+        "pmPpm": 69,
+        "oppPpm": 24,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-03-29",
         "firm": "Essential",
         "pmNet": 50,
@@ -77779,6 +78684,15 @@
         "oppNet": -9,
         "pmPpm": 64,
         "oppPpm": 19
+      },
+      {
+        "date": "2009-05-16",
+        "firm": "ACNielsen",
+        "pmNet": 32,
+        "oppNet": -4,
+        "pmPpm": 64,
+        "oppPpm": 28,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-05-17",
@@ -77815,6 +78729,15 @@
         "oppNet": 7,
         "pmPpm": 57,
         "oppPpm": 25
+      },
+      {
+        "date": "2009-06-27",
+        "firm": "ACNielsen",
+        "pmNet": 38,
+        "oppNet": -28,
+        "pmPpm": 66,
+        "oppPpm": 25,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-06-28",
@@ -77867,6 +78790,15 @@
         "oppPpm": 17
       },
       {
+        "date": "2009-08-15",
+        "firm": "ACNielsen",
+        "pmNet": 41,
+        "oppNet": -29,
+        "pmPpm": 67,
+        "oppPpm": 24,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-08-23",
         "firm": "Newspoll",
         "pmNet": 32,
@@ -77881,6 +78813,15 @@
         "oppNet": -21,
         "pmPpm": 67,
         "oppPpm": 19
+      },
+      {
+        "date": "2009-09-12",
+        "firm": "ACNielsen",
+        "pmNet": 45,
+        "oppNet": -20,
+        "pmPpm": 69,
+        "oppPpm": 23,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-09-20",
@@ -77905,6 +78846,15 @@
         "oppPpm": 18
       },
       {
+        "date": "2009-10-10",
+        "firm": "ACNielsen",
+        "pmNet": 48,
+        "oppNet": -18,
+        "pmPpm": 69,
+        "oppPpm": 23,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-10-18",
         "firm": "Newspoll",
         "pmNet": 35,
@@ -77921,6 +78871,15 @@
         "oppPpm": 19
       },
       {
+        "date": "2009-11-07",
+        "firm": "ACNielsen",
+        "pmNet": 40,
+        "oppNet": -16,
+        "pmPpm": 68,
+        "oppPpm": 24,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-11-08",
         "firm": "Essential",
         "pmNet": 29,
@@ -77933,6 +78892,15 @@
         "oppNet": -16,
         "pmPpm": 63,
         "oppPpm": 22
+      },
+      {
+        "date": "2009-11-28",
+        "firm": "ACNielsen",
+        "pmNet": 37,
+        "oppNet": -10,
+        "pmPpm": 67,
+        "oppPpm": 21,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-11-29",
@@ -77985,6 +78953,15 @@
         "oppPpm": 26
       },
       {
+        "date": "2010-02-06",
+        "firm": "ACNielsen",
+        "pmNet": 27,
+        "oppNet": 3,
+        "pmPpm": 58,
+        "oppPpm": 31,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-02-14",
         "firm": "Newspoll",
         "pmNet": 10,
@@ -78005,6 +78982,15 @@
         "oppNet": 10,
         "pmPpm": 55,
         "oppPpm": 30
+      },
+      {
+        "date": "2010-03-06",
+        "firm": "ACNielsen",
+        "pmNet": 20,
+        "oppNet": 9,
+        "pmPpm": 57,
+        "oppPpm": 35,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-03-14",
@@ -78037,6 +79023,15 @@
         "oppPpm": 27
       },
       {
+        "date": "2010-04-17",
+        "firm": "ACNielsen",
+        "pmNet": 23,
+        "oppNet": 1,
+        "pmPpm": 59,
+        "oppPpm": 34,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-04-18",
         "firm": "Newspoll",
         "pmNet": 9,
@@ -78057,6 +79052,15 @@
         "oppNet": 2,
         "pmPpm": 50,
         "oppPpm": 32
+      },
+      {
+        "date": "2010-05-08",
+        "firm": "ACNielsen",
+        "pmNet": -4,
+        "oppNet": 1,
+        "pmPpm": 53,
+        "oppPpm": 38,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-05-13",
@@ -78087,6 +79091,15 @@
         "oppPpm": 33
       },
       {
+        "date": "2010-06-05",
+        "firm": "ACNielsen",
+        "pmNet": -11,
+        "oppNet": -10,
+        "pmPpm": 49,
+        "oppPpm": 39,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-06-20",
         "firm": "Essential",
         "pmNet": null,
@@ -78111,6 +79124,15 @@
         "oppPpm": 35.2
       },
       {
+        "date": "2010-06-25",
+        "firm": "ACNielsen",
+        "pmNet": null,
+        "oppNet": -6,
+        "pmPpm": 55,
+        "oppPpm": 34,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-06-27",
         "firm": "Essential",
         "pmNet": null,
@@ -78125,6 +79147,15 @@
         "oppNet": -10,
         "pmPpm": 53,
         "oppPpm": 26
+      },
+      {
+        "date": "2010-07-10",
+        "firm": "ACNielsen",
+        "pmNet": 22,
+        "oppNet": -8,
+        "pmPpm": 56,
+        "oppPpm": 35,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-07-18",
@@ -78149,6 +79180,15 @@
         "oppNet": null
       },
       {
+        "date": "2010-07-22",
+        "firm": "ACNielsen",
+        "pmNet": 23,
+        "oppNet": -8,
+        "pmPpm": 55,
+        "oppPpm": 34,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-07-25",
         "firm": "Essential",
         "pmNet": 16,
@@ -78169,6 +79209,15 @@
         "firm": "Morgan",
         "pmNet": 9,
         "oppNet": null
+      },
+      {
+        "date": "2010-07-29",
+        "firm": "ACNielsen",
+        "pmNet": 12,
+        "oppNet": 4,
+        "pmPpm": 49,
+        "oppPpm": 41,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-08-01",
@@ -78193,6 +79242,15 @@
         "oppNet": null
       },
       {
+        "date": "2010-08-05",
+        "firm": "ACNielsen",
+        "pmNet": 14,
+        "oppNet": 7,
+        "pmPpm": 49,
+        "oppPpm": 41,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-08-08",
         "firm": "Essential",
         "pmNet": 5,
@@ -78207,6 +79265,15 @@
         "oppNet": -8,
         "pmPpm": 49,
         "oppPpm": 34
+      },
+      {
+        "date": "2010-08-12",
+        "firm": "ACNielsen",
+        "pmNet": 18,
+        "oppNet": -3,
+        "pmPpm": 52,
+        "oppPpm": 38,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-08-15",
@@ -78231,6 +79298,15 @@
         "oppNet": -8,
         "pmPpm": 50,
         "oppPpm": 37
+      },
+      {
+        "date": "2010-08-19",
+        "firm": "ACNielsen",
+        "pmNet": 9,
+        "oppNet": -3,
+        "pmPpm": 51,
+        "oppPpm": 40,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       }
     ],
     "2010": [
@@ -78238,7 +79314,19 @@
         "date": "2010-08-26",
         "firm": "Morgan",
         "pmNet": 12,
-        "oppNet": null
+        "oppNet": 15,
+        "pmPpm": 44,
+        "oppPpm": 36,
+        "url": "https://www.pollbludger.net/2010/08/27/morgan-phone-poll-51-5-48-5-to-labor/"
+      },
+      {
+        "date": "2010-08-29",
+        "firm": "Essential",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 46,
+        "oppPpm": 36,
+        "url": "https://essentialvision.com.au/better-prime-minister-9"
       },
       {
         "date": "2010-09-12",
@@ -78276,7 +79364,10 @@
         "date": "2010-10-23",
         "firm": "Nielsen",
         "pmNet": 15,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 53,
+        "oppPpm": 39,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-10-24",
@@ -78298,7 +79389,10 @@
         "date": "2010-11-20",
         "firm": "Nielsen",
         "pmNet": 15,
-        "oppNet": -1
+        "oppNet": -1,
+        "pmPpm": 53,
+        "oppPpm": 40,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-11-21",
@@ -78350,7 +79444,10 @@
         "date": "2011-02-02",
         "firm": "Morgan",
         "pmNet": 4,
-        "oppNet": null
+        "oppNet": -7,
+        "pmPpm": 49,
+        "oppPpm": 36,
+        "url": "https://www.pollbludger.net/2011/02/04/morgan-phone-poll-51-49-to-coalition/"
       },
       {
         "date": "2011-02-06",
@@ -78364,7 +79461,10 @@
         "date": "2011-02-12",
         "firm": "Nielsen",
         "pmNet": 9,
-        "oppNet": -3
+        "oppNet": -3,
+        "pmPpm": 51,
+        "oppPpm": 41,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-02-13",
@@ -78386,7 +79486,10 @@
         "date": "2011-02-22",
         "firm": "Morgan",
         "pmNet": 6,
-        "oppNet": null
+        "oppNet": -20,
+        "pmPpm": 51,
+        "oppPpm": 35,
+        "url": "https://www.pollbludger.net/2011/02/24/morgan-53-47-to-coalition-phone-poll-51-49-to-labor-face-to-face/"
       },
       {
         "date": "2011-03-06",
@@ -78400,7 +79503,10 @@
         "date": "2011-03-12",
         "firm": "Nielsen",
         "pmNet": 0,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 51,
+        "oppPpm": 42,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-03-13",
@@ -78438,7 +79544,10 @@
         "date": "2011-04-16",
         "firm": "Nielsen",
         "pmNet": -5,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 50,
+        "oppPpm": 42,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-05-01",
@@ -78460,7 +79569,10 @@
         "date": "2011-05-14",
         "firm": "Nielsen",
         "pmNet": -9,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 47,
+        "oppPpm": 44,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-05-15",
@@ -78498,7 +79610,10 @@
         "date": "2011-06-16",
         "firm": "Nielsen",
         "pmNet": -22,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 46,
+        "oppPpm": 46,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-06-26",
@@ -78528,7 +79643,10 @@
         "date": "2011-07-16",
         "firm": "Nielsen",
         "pmNet": -28,
-        "oppNet": -1
+        "oppNet": -1,
+        "pmPpm": 40,
+        "oppPpm": 51,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-07-24",
@@ -78550,7 +79668,10 @@
         "date": "2011-08-13",
         "firm": "Nielsen",
         "pmNet": -19,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 44,
+        "oppPpm": 47,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-08-14",
@@ -78580,7 +79701,10 @@
         "date": "2011-09-10",
         "firm": "Nielsen",
         "pmNet": -30,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 40,
+        "oppPpm": 48,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-09-11",
@@ -78610,7 +79734,10 @@
         "date": "2011-10-15",
         "firm": "Nielsen",
         "pmNet": -29,
-        "oppNet": -13
+        "oppNet": -13,
+        "pmPpm": 44,
+        "oppPpm": 48,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-10-16",
@@ -78640,7 +79767,10 @@
         "date": "2011-11-12",
         "firm": "Nielsen",
         "pmNet": -18,
-        "oppNet": -13
+        "oppNet": -13,
+        "pmPpm": 45,
+        "oppPpm": 45,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-11-13",
@@ -78670,7 +79800,10 @@
         "date": "2011-12-10",
         "firm": "Nielsen",
         "pmNet": -23,
-        "oppNet": -12
+        "oppNet": -12,
+        "pmPpm": 42,
+        "oppPpm": 46,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf"
       },
       {
         "date": "2011-12-11",
@@ -78700,7 +79833,10 @@
         "date": "2012-02-04",
         "firm": "Nielsen",
         "pmNet": -15,
-        "oppNet": -13
+        "oppNet": -13,
+        "pmPpm": 48,
+        "oppPpm": 46,
+        "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2012.pdf"
       },
       {
         "date": "2012-02-12",
@@ -78722,7 +79858,10 @@
         "date": "2012-02-23",
         "firm": "Nielsen",
         "pmNet": -24,
-        "oppNet": -15
+        "oppNet": -15,
+        "pmPpm": 46,
+        "oppPpm": 47,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/02/nielsen-120225.png"
       },
       {
         "date": "2012-02-26",
@@ -78760,7 +79899,10 @@
         "date": "2012-03-31",
         "firm": "Nielsen",
         "pmNet": -23,
-        "oppNet": -17
+        "oppNet": -17,
+        "pmPpm": 45,
+        "oppPpm": 48,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/04/nielsen-120402.png"
       },
       {
         "date": "2012-04-15",
@@ -78790,7 +79932,10 @@
         "date": "2012-05-10",
         "firm": "Nielsen",
         "pmNet": -25,
-        "oppNet": -8
+        "oppNet": -8,
+        "pmPpm": 42,
+        "oppPpm": 50,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/05/nielsen-120512.png"
       },
       {
         "date": "2012-05-13",
@@ -78820,7 +79965,10 @@
         "date": "2012-06-02",
         "firm": "Nielsen",
         "pmNet": -24,
-        "oppNet": -18
+        "oppNet": -18,
+        "pmPpm": 44,
+        "oppPpm": 46,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/06/nielsen-120604.png"
       },
       {
         "date": "2012-06-10",
@@ -78845,6 +79993,15 @@
         "oppNet": -27,
         "pmPpm": 39,
         "oppPpm": 38
+      },
+      {
+        "date": "2012-06-30",
+        "firm": "Nielsen",
+        "pmNet": -25,
+        "oppNet": -16,
+        "pmPpm": 42,
+        "oppPpm": 46,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/07/nielsen-120702.png"
       },
       {
         "date": "2012-07-08",
@@ -78874,7 +80031,10 @@
         "date": "2012-07-28",
         "firm": "Nielsen",
         "pmNet": -21,
-        "oppNet": -17
+        "oppNet": -17,
+        "pmPpm": 43,
+        "oppPpm": 48,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/07/nielsen-120730.png"
       },
       {
         "date": "2012-08-05",
@@ -78930,7 +80090,10 @@
         "date": "2012-09-15",
         "firm": "Nielsen",
         "pmNet": -11,
-        "oppNet": -23
+        "oppNet": -23,
+        "pmPpm": 47,
+        "oppPpm": 44,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/09/nielsen-120917.png"
       },
       {
         "date": "2012-09-16",
@@ -78944,7 +80107,10 @@
         "date": "2012-09-19",
         "firm": "Morgan",
         "pmNet": -11,
-        "oppNet": null
+        "oppNet": -28,
+        "pmPpm": 45,
+        "oppPpm": 37,
+        "url": "https://www.pollbludger.net/2012/09/21/morgan-phone-poll-50-5-49-5-to-coalition/"
       },
       {
         "date": "2012-10-07",
@@ -78966,7 +80132,10 @@
         "date": "2012-10-20",
         "firm": "Nielsen",
         "pmNet": -1,
-        "oppNet": -23
+        "oppNet": -23,
+        "pmPpm": 50,
+        "oppPpm": 40,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/10/nielsen-121022.png"
       },
       {
         "date": "2012-10-28",
@@ -78996,7 +80165,10 @@
         "date": "2012-11-17",
         "firm": "Nielsen",
         "pmNet": -1,
-        "oppNet": -24
+        "oppNet": -24,
+        "pmPpm": 51,
+        "oppPpm": 42,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/11/nielsen-121119.png"
       },
       {
         "date": "2012-11-25",
@@ -79026,7 +80198,10 @@
         "date": "2012-12-15",
         "firm": "Nielsen",
         "pmNet": -4,
-        "oppNet": -29
+        "oppNet": -29,
+        "pmPpm": 50,
+        "oppPpm": 40,
+        "url": "https://ghostwhovotes.files.wordpress.com/2012/12/nielsen-121217.png"
       },
       {
         "date": "2013-01-13",
@@ -79064,7 +80239,10 @@
         "date": "2013-02-16",
         "firm": "Nielsen",
         "pmNet": -16,
-        "oppNet": -13
+        "oppNet": -13,
+        "pmPpm": 45,
+        "oppPpm": 49,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/02/nielsen-130218.png"
       },
       {
         "date": "2013-02-24",
@@ -79094,7 +80272,10 @@
         "date": "2013-03-16",
         "firm": "Nielsen",
         "pmNet": -20,
-        "oppNet": -10
+        "oppNet": -10,
+        "pmPpm": 43,
+        "oppPpm": 49,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/03/nielsen-130318.png"
       },
       {
         "date": "2013-03-24",
@@ -79139,6 +80320,16 @@
         "oppPpm": 40
       },
       {
+        "date": "2013-05-02",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 40.6,
+        "oppPpm": 59.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2013/05/06/newspoll-56-44-to-coalition-4/"
+      },
+      {
         "date": "2013-05-05",
         "firm": "Newspoll",
         "pmNet": -32,
@@ -79158,7 +80349,10 @@
         "date": "2013-05-18",
         "firm": "Nielsen",
         "pmNet": -16,
-        "oppNet": -12
+        "oppNet": -12,
+        "pmPpm": 46,
+        "oppPpm": 46,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/05/nielsen-130520.png"
       },
       {
         "date": "2013-05-19",
@@ -79188,13 +80382,19 @@
         "date": "2013-06-12",
         "firm": "Morgan",
         "pmNet": -38,
-        "oppNet": null
+        "oppNet": -10,
+        "pmPpm": 35,
+        "oppPpm": 47,
+        "url": "https://www.pollbludger.net/2013/06/15/tasmanian-and-federal-leadership-polling/"
       },
       {
         "date": "2013-06-15",
         "firm": "Nielsen",
         "pmNet": -25,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 41,
+        "oppPpm": 50,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/06/nielsen-130617.png"
       },
       {
         "date": "2013-06-23",
@@ -79203,6 +80403,16 @@
         "oppNet": -17,
         "pmPpm": 33,
         "oppPpm": 45
+      },
+      {
+        "date": "2013-06-27",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 51.6,
+        "oppPpm": 48.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2013/06/28/whole-lot-of-shakin-goin-on/"
       },
       {
         "date": "2013-06-30",
@@ -79224,7 +80434,10 @@
         "date": "2013-07-13",
         "firm": "Nielsen",
         "pmNet": 8,
-        "oppNet": -21
+        "oppNet": -15,
+        "pmPpm": 55,
+        "oppPpm": 41,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/07/nielsen-130715.png"
       },
       {
         "date": "2013-07-14",
@@ -79233,6 +80446,16 @@
         "oppNet": -12,
         "pmPpm": 50,
         "oppPpm": 35
+      },
+      {
+        "date": "2013-07-18",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 52.4,
+        "oppPpm": 47.6,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2013/07/19/reachtel-51-49-to-coalition/"
       },
       {
         "date": "2013-07-21",
@@ -79251,10 +80474,23 @@
         "oppPpm": 33
       },
       {
+        "date": "2013-08-04",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 49.1,
+        "oppPpm": 50.9,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2013/08/04/reachtel-52-48-to-coalition/"
+      },
+      {
         "date": "2013-08-08",
         "firm": "Nielsen",
         "pmNet": 1,
-        "oppNet": -7
+        "oppNet": -7,
+        "pmPpm": 50,
+        "oppPpm": 42,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/08/nielsen-130810.png"
       },
       {
         "date": "2013-08-10",
@@ -79294,7 +80530,10 @@
         "date": "2013-08-22",
         "firm": "Nielsen",
         "pmNet": -8,
-        "oppNet": -8
+        "oppNet": -8,
+        "pmPpm": 48,
+        "oppPpm": 45,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/08/nielsen-130824.png"
       },
       {
         "date": "2013-08-25",
@@ -79329,12 +80568,32 @@
         "oppPpm": 43
       },
       {
+        "date": "2013-09-03",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 53,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2013/09/04/reachtel-52-48-to-coalition-2/"
+      },
+      {
         "date": "2013-09-05",
         "firm": "Newspoll",
         "pmNet": -25,
         "oppNet": -6,
         "pmPpm": 43,
         "oppPpm": 45
+      },
+      {
+        "date": "2013-09-05",
+        "firm": "Nielsen",
+        "pmNet": -9,
+        "oppNet": -5,
+        "pmPpm": 47,
+        "oppPpm": 46,
+        "url": "https://www.pollbludger.net/2013/09/07/newspoll-and-nielsen-54-46-morgan-53-5-46-5/",
+        "sourceNote": "Leader figures from The Age's report of 7 September 2013, page 1 (.build/poll-articles)."
       }
     ],
     "2013": [
@@ -79386,7 +80645,10 @@
         "date": "2013-11-23",
         "firm": "Nielsen",
         "pmNet": 1,
-        "oppNet": 21
+        "oppNet": 21,
+        "pmPpm": 49,
+        "oppPpm": 41,
+        "url": "https://ghostwhovotes.files.wordpress.com/2013/11/nielsen-131125.png"
       },
       {
         "date": "2013-11-24",
@@ -79474,7 +80736,10 @@
         "date": "2014-03-15",
         "firm": "Nielsen",
         "pmNet": -4,
-        "oppNet": 0
+        "oppNet": 0,
+        "pmPpm": 48,
+        "oppPpm": 43,
+        "url": "https://ghostwhovotes.files.wordpress.com/2014/03/nielsen-140317.png"
       },
       {
         "date": "2014-03-23",
@@ -79496,19 +80761,25 @@
         "date": "2014-04-07",
         "firm": "Essential",
         "pmNet": -6,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 42,
+        "oppPpm": 32,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-53"
       },
       {
         "date": "2014-04-12",
         "firm": "Nielsen",
         "pmNet": -7,
-        "oppNet": 2
+        "oppNet": 2,
+        "pmPpm": 45,
+        "oppPpm": 44
       },
       {
         "date": "2014-05-03",
         "firm": "ReachTEL",
         "pmNet": -30.3,
-        "oppNet": null
+        "oppNet": -21.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2014-05-04",
@@ -79530,7 +80801,9 @@
         "date": "2014-05-17",
         "firm": "Nielsen",
         "pmNet": -28,
-        "oppNet": 8
+        "oppNet": 8,
+        "pmPpm": 40,
+        "oppPpm": 51
       },
       {
         "date": "2014-05-18",
@@ -79571,6 +80844,15 @@
         "oppPpm": 40
       },
       {
+        "date": "2014-06-21",
+        "firm": "Nielsen",
+        "pmNet": -25,
+        "oppNet": 1,
+        "pmPpm": 40,
+        "oppPpm": 47,
+        "url": "https://www.pollbludger.net/2014/06/22/nielsen-53-47-to-labor-2/"
+      },
+      {
         "date": "2014-06-29",
         "firm": "Newspoll",
         "pmNet": -31,
@@ -79593,6 +80875,12 @@
         "oppNet": -9,
         "pmPpm": 36,
         "oppPpm": 41
+      },
+      {
+        "date": "2014-07-19",
+        "firm": "Nielsen",
+        "pmNet": -18,
+        "oppNet": null
       },
       {
         "date": "2014-07-27",
@@ -79660,7 +80948,10 @@
         "date": "2014-10-13",
         "firm": "Essential",
         "pmNet": -8,
-        "oppNet": -1
+        "oppNet": -1,
+        "pmPpm": 38,
+        "oppPpm": 32,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-59"
       },
       {
         "date": "2014-10-19",
@@ -79692,7 +80983,10 @@
         "date": "2014-11-10",
         "firm": "Essential",
         "pmNet": -11,
-        "oppNet": -1
+        "oppNet": -1,
+        "pmPpm": 36,
+        "oppPpm": 34,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-60"
       },
       {
         "date": "2014-11-16",
@@ -79714,7 +81008,10 @@
         "date": "2014-12-05",
         "firm": "Ipsos",
         "pmNet": -19,
-        "oppNet": null
+        "oppNet": 5,
+        "pmPpm": 39,
+        "oppPpm": 47,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2014-12-08",
@@ -79736,7 +81033,10 @@
         "date": "2015-01-12",
         "firm": "Essential",
         "pmNet": -16,
-        "oppNet": 6
+        "oppNet": 6,
+        "pmPpm": 35,
+        "oppPpm": 37,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-62"
       },
       {
         "date": "2015-01-14",
@@ -79784,7 +81084,10 @@
         "date": "2015-02-28",
         "firm": "Ipsos",
         "pmNet": -30,
-        "oppNet": 0
+        "oppNet": 0,
+        "pmPpm": 39,
+        "oppPpm": 44,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-03-08",
@@ -79820,13 +81123,10 @@
         "date": "2015-04-11",
         "firm": "Ipsos",
         "pmNet": -26,
-        "oppNet": -2
-      },
-      {
-        "date": "2015-04-12",
-        "firm": "Essential",
-        "pmNet": -18,
-        "oppNet": -9
+        "oppNet": -2,
+        "pmPpm": 38,
+        "oppPpm": 46,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-04-12",
@@ -79840,7 +81140,10 @@
         "date": "2015-04-13",
         "firm": "Essential",
         "pmNet": -25,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 32,
+        "oppPpm": 35,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-65"
       },
       {
         "date": "2015-04-22",
@@ -79871,10 +81174,23 @@
         "oppPpm": 32
       },
       {
+        "date": "2015-05-13",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42.8,
+        "oppPpm": 57.2,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2015/05/14/reachtel-53-47-to-labor-4/"
+      },
+      {
         "date": "2015-05-17",
         "firm": "Ipsos",
         "pmNet": -8,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 44,
+        "oppPpm": 39,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-05-17",
@@ -79904,7 +81220,10 @@
         "date": "2015-06-12",
         "firm": "Ipsos",
         "pmNet": -14,
-        "oppNet": null
+        "oppNet": -6,
+        "pmPpm": 41,
+        "oppPpm": 42,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-06-13",
@@ -79918,13 +81237,19 @@
         "date": "2015-06-25",
         "firm": "ReachTEL",
         "pmNet": -25,
-        "oppNet": null
+        "oppNet": -26.2,
+        "pmPpm": 43.7,
+        "oppPpm": 56.3,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2015-07-03",
         "firm": "Ipsos",
         "pmNet": -23,
-        "oppNet": null
+        "oppNet": -20,
+        "pmPpm": 39,
+        "oppPpm": 43,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-07-06",
@@ -79968,13 +81293,19 @@
         "date": "2015-08-11",
         "firm": "Essential",
         "pmNet": -15,
-        "oppNet": -23
+        "oppNet": -23,
+        "pmPpm": 36,
+        "oppPpm": 32,
+        "url": "https://essentialvision.com.au/approval-of-tony-abbott-69"
       },
       {
         "date": "2015-08-15",
         "firm": "Ipsos",
         "pmNet": -24,
-        "oppNet": -10
+        "oppNet": -10,
+        "pmPpm": 39,
+        "oppPpm": 45,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-08-23",
@@ -79988,7 +81319,10 @@
         "date": "2015-08-27",
         "firm": "ReachTEL",
         "pmNet": -27.8,
-        "oppNet": null
+        "oppNet": -20.6,
+        "pmPpm": 42.1,
+        "oppPpm": 57.9,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2015-09-06",
@@ -80007,12 +81341,31 @@
         "oppPpm": 41
       },
       {
+        "date": "2015-09-15",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": -29.8,
+        "pmPpm": 61.9,
+        "oppPpm": 38.1,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2015/09/16/reachtel-50-50/"
+      },
+      {
         "date": "2015-09-20",
         "firm": "Newspoll",
         "pmNet": 18,
         "oppNet": -25,
         "pmPpm": 55,
         "oppPpm": 21
+      },
+      {
+        "date": "2015-09-21",
+        "firm": "Essential",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 53,
+        "oppPpm": 17,
+        "url": "https://essentialvision.com.au/better-prime-minister-73"
       },
       {
         "date": "2015-10-04",
@@ -80034,13 +81387,26 @@
         "date": "2015-10-17",
         "firm": "Ipsos",
         "pmNet": 51,
-        "oppNet": -24
+        "oppNet": -24,
+        "pmPpm": 67,
+        "oppPpm": 21,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2015-10-22",
         "firm": "Morgan",
         "pmNet": 50,
         "oppNet": -37
+      },
+      {
+        "date": "2015-10-22",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 68.9,
+        "oppPpm": 31.1,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2015/10/23/reachtel-53-47-to-coalition-3/"
       },
       {
         "date": "2015-10-25",
@@ -80084,7 +81450,10 @@
         "date": "2015-11-26",
         "firm": "ReachTEL",
         "pmNet": 33.4,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 71.3,
+        "oppPpm": 28.7,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2015-12-06",
@@ -80114,7 +81483,10 @@
         "date": "2016-01-21",
         "firm": "ReachTEL",
         "pmNet": 41.1,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 80.8,
+        "oppPpm": 19.2,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-01-31",
@@ -80136,13 +81508,19 @@
         "date": "2016-02-11",
         "firm": "ReachTEL",
         "pmNet": 15.3,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 75,
+        "oppPpm": 25,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-02-13",
         "firm": "Ipsos",
         "pmNet": 38,
-        "oppNet": -25
+        "oppNet": -25,
+        "pmPpm": 64,
+        "oppPpm": 19,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-02-21",
@@ -80172,7 +81550,10 @@
         "date": "2016-03-12",
         "firm": "Ipsos",
         "pmNet": 23,
-        "oppNet": -19
+        "oppNet": -19,
+        "pmPpm": 61,
+        "oppPpm": 22,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-03-21",
@@ -80181,6 +81562,16 @@
         "oppNet": -24,
         "pmPpm": 52,
         "oppPpm": 21
+      },
+      {
+        "date": "2016-03-21",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 60,
+        "oppPpm": 40,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2016/03/22/reachtel-52-48-to-coalition-3/"
       },
       {
         "date": "2016-04-03",
@@ -80202,13 +81593,19 @@
         "date": "2016-04-14",
         "firm": "ReachTEL",
         "pmNet": -11.1,
-        "oppNet": null
+        "oppNet": -19,
+        "pmPpm": 58.4,
+        "oppPpm": 41.6,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-04-16",
         "firm": "Ipsos",
         "pmNet": 13,
-        "oppNet": -22
+        "oppNet": -22,
+        "pmPpm": 54,
+        "oppPpm": 27,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-04-17",
@@ -80222,13 +81619,19 @@
         "date": "2016-05-05",
         "firm": "Morgan",
         "pmNet": 2,
-        "oppNet": -15
+        "oppNet": -15,
+        "pmPpm": 57,
+        "oppPpm": 24,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-05-05",
         "firm": "ReachTEL",
         "pmNet": -6,
-        "oppNet": null
+        "oppNet": -19.4,
+        "pmPpm": 57.7,
+        "oppPpm": 42.3,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-05-07",
@@ -80248,19 +81651,28 @@
         "date": "2016-05-15",
         "firm": "Essential",
         "pmNet": -2,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 43,
+        "oppPpm": 28,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-8"
       },
       {
         "date": "2016-05-19",
         "firm": "Ipsos",
         "pmNet": 10,
-        "oppNet": -6
+        "oppNet": -6,
+        "pmPpm": 47,
+        "oppPpm": 30,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-05-19",
         "firm": "ReachTEL",
         "pmNet": -6.5,
-        "oppNet": null
+        "oppNet": -10.5,
+        "pmPpm": 55.6,
+        "oppPpm": 44.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-05-22",
@@ -80274,19 +81686,38 @@
         "date": "2016-05-26",
         "firm": "ReachTEL",
         "pmNet": -7.4,
-        "oppNet": null
+        "oppNet": -7.8,
+        "pmPpm": 54.9,
+        "oppPpm": 45.1,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-05-29",
         "firm": "Essential",
         "pmNet": 2,
-        "oppNet": -10
+        "oppNet": -10,
+        "pmPpm": 40,
+        "oppPpm": 27,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-9"
       },
       {
         "date": "2016-06-02",
         "firm": "Ipsos",
         "pmNet": 3,
-        "oppNet": -6
+        "oppNet": -6,
+        "pmPpm": 49,
+        "oppPpm": 31,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
+      },
+      {
+        "date": "2016-06-02",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 55.6,
+        "oppPpm": 44.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2016/06/03/reachtel-2/"
       },
       {
         "date": "2016-06-05",
@@ -80300,25 +81731,37 @@
         "date": "2016-06-09",
         "firm": "ReachTEL",
         "pmNet": -9.1,
-        "oppNet": null
+        "oppNet": -11.1,
+        "pmPpm": 55.4,
+        "oppPpm": 44.6,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-06-12",
         "firm": "Essential",
         "pmNet": -2,
-        "oppNet": -6
+        "oppNet": -6,
+        "pmPpm": 40,
+        "oppPpm": 29,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-10"
       },
       {
         "date": "2016-06-16",
         "firm": "Ipsos",
         "pmNet": 5,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 48,
+        "oppPpm": 34,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-06-16",
         "firm": "ReachTEL",
         "pmNet": -8.9,
-        "oppNet": null
+        "oppNet": -10.1,
+        "pmPpm": 57.6,
+        "oppPpm": 42.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-06-19",
@@ -80332,13 +81775,19 @@
         "date": "2016-06-23",
         "firm": "ReachTEL",
         "pmNet": 0.2,
-        "oppNet": null
+        "oppNet": -7.1,
+        "pmPpm": 58.4,
+        "oppPpm": 41.6,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-06-26",
         "firm": "Essential",
         "pmNet": 0,
-        "oppNet": -2
+        "oppNet": -2,
+        "pmPpm": 40,
+        "oppPpm": 29,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-11"
       },
       {
         "date": "2016-06-26",
@@ -80352,13 +81801,19 @@
         "date": "2016-06-29",
         "firm": "Ipsos",
         "pmNet": 8,
-        "oppNet": -8
+        "oppNet": -8,
+        "pmPpm": 49,
+        "oppPpm": 35,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-06-30",
         "firm": "ReachTEL",
         "pmNet": -5.7,
-        "oppNet": null
+        "oppNet": -3.8,
+        "pmPpm": 52.9,
+        "oppPpm": 47.1,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister."
       },
       {
         "date": "2016-07-01",
@@ -80374,13 +81829,19 @@
         "date": "2016-07-10",
         "firm": "Essential",
         "pmNet": -11,
-        "oppNet": -2
+        "oppNet": -2,
+        "pmPpm": 39,
+        "oppPpm": 31,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-12"
       },
       {
         "date": "2016-08-08",
         "firm": "Essential",
         "pmNet": -5,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 40,
+        "oppPpm": 30,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-13"
       },
       {
         "date": "2016-08-28",
@@ -80402,7 +81863,10 @@
         "date": "2016-09-12",
         "firm": "Essential",
         "pmNet": -8,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 41,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-14"
       },
       {
         "date": "2016-09-27",
@@ -80470,7 +81934,10 @@
         "date": "2016-11-26",
         "firm": "Ipsos",
         "pmNet": 0,
-        "oppNet": -16
+        "oppNet": -16,
+        "pmPpm": 51,
+        "oppPpm": 30,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2016-12-04",
@@ -80524,7 +81991,10 @@
         "date": "2017-03-13",
         "firm": "Essential",
         "pmNet": -17,
-        "oppNet": -19
+        "oppNet": -19,
+        "pmPpm": 38,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/approval-of-malcolm-turnbull-20"
       },
       {
         "date": "2017-03-15",
@@ -80544,7 +82014,10 @@
         "date": "2017-03-24",
         "firm": "Ipsos",
         "pmNet": -8,
-        "oppNet": null
+        "oppNet": -18,
+        "pmPpm": 45,
+        "oppPpm": 33,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2017-04-02",
@@ -80588,7 +82061,10 @@
         "date": "2017-05-12",
         "firm": "Ipsos",
         "pmNet": 1,
-        "oppNet": null
+        "oppNet": -5,
+        "pmPpm": 47,
+        "oppPpm": 35,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2017-05-14",
@@ -80623,6 +82099,16 @@
         "oppPpm": 31
       },
       {
+        "date": "2017-06-29",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 54.1,
+        "oppPpm": 45.9,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2017/06/30/reachtel-52-48-labor/"
+      },
+      {
         "date": "2017-07-09",
         "firm": "Essential",
         "pmNet": -12,
@@ -80637,6 +82123,16 @@
         "oppNet": -20,
         "pmPpm": 41,
         "oppPpm": 33
+      },
+      {
+        "date": "2017-07-19",
+        "firm": "ReachTEL",
+        "pmNet": -8,
+        "oppNet": -12,
+        "pmPpm": 54.5,
+        "oppPpm": 45.5,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2017/07/20/reachtel-51-49-labor/"
       },
       {
         "date": "2017-07-24",
@@ -80671,6 +82167,16 @@
         "oppPpm": 33
       },
       {
+        "date": "2017-08-23",
+        "firm": "ReachTEL",
+        "pmNet": -14.4,
+        "oppNet": -6.5,
+        "pmPpm": 51.6,
+        "oppPpm": 48.4,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://ghostwhovotes.net/wp-content/uploads/2017/08/reachtel-170823-federal.pdf"
+      },
+      {
         "date": "2017-09-03",
         "firm": "Newspoll",
         "pmNet": -20,
@@ -80682,7 +82188,10 @@
         "date": "2017-09-08",
         "firm": "Ipsos",
         "pmNet": -5,
-        "oppNet": null
+        "oppNet": -16,
+        "pmPpm": 48,
+        "oppPpm": 31,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2017-09-10",
@@ -80719,6 +82228,16 @@
         "oppPpm": 33
       },
       {
+        "date": "2017-10-25",
+        "firm": "ReachTEL",
+        "pmNet": -15,
+        "oppNet": -10.5,
+        "pmPpm": 51,
+        "oppPpm": 49,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2017/10/26/reachtel-53-47-labor-2/"
+      },
+      {
         "date": "2017-10-30",
         "firm": "Newspoll",
         "pmNet": -28,
@@ -80743,10 +82262,23 @@
         "oppPpm": 34
       },
       {
+        "date": "2017-11-29",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 52,
+        "oppPpm": 48,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2017/11/29/reachtel-53-47-labor-3/"
+      },
+      {
         "date": "2017-12-02",
         "firm": "Ipsos",
         "pmNet": -7,
-        "oppNet": null
+        "oppNet": -14,
+        "pmPpm": 48,
+        "oppPpm": 31,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2017-12-03",
@@ -80781,6 +82313,16 @@
         "oppPpm": 25
       },
       {
+        "date": "2018-01-25",
+        "firm": "ReachTEL",
+        "pmNet": -2,
+        "oppNet": -5,
+        "pmPpm": 54,
+        "oppPpm": 46,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2018/01/28/reachtel-52-48-labor-4/"
+      },
+      {
         "date": "2018-02-04",
         "firm": "Newspoll",
         "pmNet": -13,
@@ -80805,6 +82347,16 @@
         "oppPpm": 33
       },
       {
+        "date": "2018-02-24",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 53,
+        "oppPpm": 47,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2018/02/25/reachtel-54-46-labor-2/"
+      },
+      {
         "date": "2018-03-04",
         "firm": "Newspoll",
         "pmNet": -25,
@@ -80827,6 +82379,16 @@
         "oppNet": -20,
         "pmPpm": 39,
         "oppPpm": 36
+      },
+      {
+        "date": "2018-03-28",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 52.3,
+        "oppPpm": 47.7,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2018/03/29/reachtel-54-46-labor-3/"
       },
       {
         "date": "2018-04-04",
@@ -80859,16 +82421,32 @@
         "oppPpm": 35
       },
       {
+        "date": "2018-04-30",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 54.5,
+        "oppPpm": 45.5,
+        "sourceNote": "ReachTEL asked for a rating from very good to very poor, and made people choose a preferred prime minister.",
+        "url": "https://www.pollbludger.net/2018/05/02/reachtel-52-48-labor-5/"
+      },
+      {
         "date": "2018-05-06",
         "firm": "Essential",
         "pmNet": -2,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 40,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/malcolm-turnbull-15"
       },
       {
         "date": "2018-05-11",
         "firm": "Ipsos",
         "pmNet": 12,
-        "oppNet": null
+        "oppNet": -12,
+        "pmPpm": 52,
+        "oppPpm": 32,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-05-13",
@@ -80906,7 +82484,10 @@
         "date": "2018-06-23",
         "firm": "Ipsos",
         "pmNet": 6,
-        "oppNet": null
+        "oppNet": -13,
+        "pmPpm": 51,
+        "oppPpm": 33,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-07-01",
@@ -80936,7 +82517,10 @@
         "date": "2018-07-21",
         "firm": "Ipsos",
         "pmNet": 17,
-        "oppNet": -16
+        "oppNet": -16,
+        "pmPpm": 57,
+        "oppPpm": 30,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-07-29",
@@ -80966,7 +82550,8 @@
         "date": "2018-08-17",
         "firm": "Ipsos",
         "pmNet": -2,
-        "oppNet": null
+        "oppNet": -11,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-08-26",
@@ -81000,7 +82585,10 @@
         "date": "2018-09-14",
         "firm": "Ipsos",
         "pmNet": 10,
-        "oppNet": null
+        "oppNet": -4,
+        "pmPpm": 47,
+        "oppPpm": 37,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-09-23",
@@ -81014,7 +82602,10 @@
         "date": "2018-09-24",
         "firm": "Essential",
         "pmNet": 6,
-        "oppNet": 4
+        "oppNet": 4,
+        "pmPpm": 39,
+        "oppPpm": 27,
+        "url": "https://essentialvision.com.au/preferred-prime-minister-18"
       },
       {
         "date": "2018-10-07",
@@ -81028,7 +82619,10 @@
         "date": "2018-10-12",
         "firm": "Ipsos",
         "pmNet": 17,
-        "oppNet": null
+        "oppNet": -8,
+        "pmPpm": 48,
+        "oppPpm": 35,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-10-15",
@@ -81072,7 +82666,10 @@
         "date": "2018-11-16",
         "firm": "Ipsos",
         "pmNet": 12,
-        "oppNet": null
+        "oppNet": -7,
+        "pmPpm": 47,
+        "oppPpm": 35,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2018-11-25",
@@ -81102,7 +82699,10 @@
         "date": "2018-12-15",
         "firm": "Ipsos",
         "pmNet": 8,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 46,
+        "oppPpm": 37,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2019-01-13",
@@ -81132,7 +82732,10 @@
         "date": "2019-02-17",
         "firm": "Ipsos",
         "pmNet": 9,
-        "oppNet": -12
+        "oppNet": -12,
+        "pmPpm": 48,
+        "oppPpm": 38,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2019-02-24",
@@ -81145,10 +82748,11 @@
       {
         "date": "2019-03-10",
         "firm": "Essential",
-        "pmNet": null,
-        "oppNet": null,
+        "pmNet": 2,
+        "oppNet": -6,
         "pmPpm": 44,
-        "oppPpm": 31
+        "oppPpm": 31,
+        "url": "https://essentialvision.com.au/wp-content/uploads/2019/03/Essential-Report-110319-D2.pdf"
       },
       {
         "date": "2019-03-10",
@@ -81159,16 +82763,13 @@
         "oppPpm": 36
       },
       {
-        "date": "2019-04-04",
-        "firm": "Ipsos",
-        "pmNet": 3,
-        "oppNet": -11
-      },
-      {
         "date": "2019-04-06",
         "firm": "Ipsos",
         "pmNet": 9,
-        "oppNet": -15
+        "oppNet": -15,
+        "pmPpm": 46,
+        "oppPpm": 35,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2019-04-07",
@@ -81206,7 +82807,10 @@
         "date": "2019-05-03",
         "firm": "Ipsos",
         "pmNet": 3,
-        "oppNet": null
+        "oppNet": -11,
+        "pmPpm": 45,
+        "oppPpm": 40,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2019-05-05",
@@ -81244,7 +82848,10 @@
         "date": "2019-05-15",
         "firm": "Ipsos",
         "pmNet": 5,
-        "oppNet": -5
+        "oppNet": -5,
+        "pmPpm": 47,
+        "oppPpm": 40,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2019-05-16",
@@ -81256,6 +82863,22 @@
       }
     ],
     "2019": [
+      {
+        "date": "2019-06-27",
+        "firm": "Essential",
+        "pmNet": 12,
+        "oppNet": 10,
+        "url": "https://essentialvision.com.au/performance-scott-morrison"
+      },
+      {
+        "date": "2019-07-24",
+        "firm": "Essential",
+        "pmNet": 14,
+        "oppNet": 15,
+        "pmPpm": 44,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/performance-scott-morrison-2"
+      },
       {
         "date": "2019-07-28",
         "firm": "Newspoll",
@@ -81271,6 +82894,15 @@
         "oppNet": 7,
         "pmPpm": 48,
         "oppPpm": 30
+      },
+      {
+        "date": "2019-08-20",
+        "firm": "Essential",
+        "pmNet": 11,
+        "oppNet": 9,
+        "pmPpm": 44,
+        "oppPpm": 28,
+        "url": "https://essentialvision.com.au/performance-scott-morrison-3"
       },
       {
         "date": "2019-09-07",
@@ -81356,9 +82988,10 @@
         "date": "2020-01-11",
         "firm": "Essential",
         "pmNet": -12,
-        "oppNet": null,
+        "oppNet": 13,
         "pmPpm": 36,
-        "oppPpm": 39
+        "oppPpm": 39,
+        "url": "https://essentialvision.com.au/performance-scott-morrison-8"
       },
       {
         "date": "2020-01-11",
@@ -81450,7 +83083,10 @@
         "date": "2020-04-06",
         "firm": "Essential",
         "pmNet": 28,
-        "oppNet": 15
+        "oppNet": 15,
+        "pmPpm": 46,
+        "oppPpm": 27,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-3"
       },
       {
         "date": "2020-04-12",
@@ -81488,7 +83124,10 @@
         "date": "2020-05-05",
         "firm": "Essential",
         "pmNet": 37,
-        "oppNet": 15
+        "oppNet": 15,
+        "pmPpm": 50,
+        "oppPpm": 25,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-4"
       },
       {
         "date": "2020-05-10",
@@ -81580,7 +83219,10 @@
         "date": "2020-07-12",
         "firm": "Essential",
         "pmNet": 36,
-        "oppNet": 16
+        "oppNet": 16,
+        "pmPpm": 50,
+        "oppPpm": 27,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-6"
       },
       {
         "date": "2020-07-12",
@@ -81626,7 +83268,10 @@
         "date": "2020-08-09",
         "firm": "Essential",
         "pmNet": 43,
-        "oppNet": 14
+        "oppNet": 14,
+        "pmPpm": 52,
+        "oppPpm": 22,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-7"
       },
       {
         "date": "2020-08-09",
@@ -81665,6 +83310,15 @@
         "firm": "Morning Consult",
         "pmNet": 29,
         "oppNet": null
+      },
+      {
+        "date": "2020-09-07",
+        "firm": "Essential",
+        "pmNet": 36,
+        "oppNet": 15,
+        "pmPpm": 49,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-8"
       },
       {
         "date": "2020-09-13",
@@ -81719,6 +83373,15 @@
         "oppNet": null
       },
       {
+        "date": "2020-10-19",
+        "firm": "Essential",
+        "pmNet": 36,
+        "oppNet": 15,
+        "pmPpm": 50,
+        "oppPpm": 25,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-9"
+      },
+      {
         "date": "2020-10-25",
         "firm": "Morning Consult",
         "pmNet": 29,
@@ -81749,6 +83412,15 @@
         "firm": "Morning Consult",
         "pmNet": 31,
         "oppNet": null
+      },
+      {
+        "date": "2020-11-16",
+        "firm": "Essential",
+        "pmNet": 41,
+        "oppNet": 7,
+        "pmPpm": 53,
+        "oppPpm": 24,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
       },
       {
         "date": "2020-11-22",
@@ -81786,7 +83458,10 @@
         "date": "2020-12-15",
         "firm": "Essential",
         "pmNet": 34,
-        "oppNet": 14
+        "oppNet": 14,
+        "pmPpm": 50,
+        "oppPpm": 24,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
       },
       {
         "date": "2020-12-20",
@@ -81819,6 +83494,15 @@
         "oppNet": null
       },
       {
+        "date": "2021-01-18",
+        "firm": "Essential",
+        "pmNet": 31,
+        "oppNet": 9,
+        "pmPpm": 51,
+        "oppPpm": 25,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
+      },
+      {
         "date": "2021-01-24",
         "firm": "Morning Consult",
         "pmNet": 30,
@@ -81849,6 +83533,15 @@
         "firm": "Morning Consult",
         "pmNet": 27,
         "oppNet": null
+      },
+      {
+        "date": "2021-02-15",
+        "firm": "Essential",
+        "pmNet": 37,
+        "oppNet": 7,
+        "pmPpm": 52,
+        "oppPpm": 24,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
       },
       {
         "date": "2021-02-20",
@@ -81893,8 +83586,11 @@
       {
         "date": "2021-03-16",
         "firm": "Essential",
-        "pmNet": 22,
-        "oppNet": 9
+        "pmNet": 33,
+        "oppNet": 9,
+        "pmPpm": 52,
+        "oppPpm": 26,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
       },
       {
         "date": "2021-03-21",
@@ -81917,6 +83613,13 @@
         "oppNet": null
       },
       {
+        "date": "2021-03-29",
+        "firm": "Essential",
+        "pmNet": 22,
+        "oppNet": null,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
+      },
+      {
         "date": "2021-04-04",
         "firm": "Morning Consult",
         "pmNet": 16,
@@ -81932,13 +83635,18 @@
         "date": "2021-04-12",
         "firm": "Essential",
         "pmNet": 17,
-        "oppNet": 5
+        "oppNet": 5,
+        "pmPpm": 47,
+        "oppPpm": 28,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
       },
       {
         "date": "2021-04-16",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -6
+        "pmNet": 12,
+        "oppNet": -6,
+        "pmPpm": 47,
+        "oppPpm": 25
       },
       {
         "date": "2021-04-18",
@@ -81973,6 +83681,15 @@
         "oppNet": null
       },
       {
+        "date": "2021-05-10",
+        "firm": "Essential",
+        "pmNet": 26,
+        "oppNet": 4,
+        "pmPpm": 50,
+        "oppPpm": 24,
+        "url": "https://essentialvision.com.au/performance-of-scott-morrison-17"
+      },
+      {
         "date": "2021-05-16",
         "firm": "Morning Consult",
         "pmNet": 17,
@@ -81989,8 +83706,10 @@
       {
         "date": "2021-05-16",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -13
+        "pmNet": 15,
+        "oppNet": -13,
+        "pmPpm": 48,
+        "oppPpm": 25
       },
       {
         "date": "2021-05-23",
@@ -82022,7 +83741,11 @@
         "date": "2021-06-08",
         "firm": "Essential",
         "pmNet": 21,
-        "oppNet": 3
+        "oppNet": 3,
+        "pmPpm": 48,
+        "oppPpm": 28,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2021-06-13",
@@ -82034,7 +83757,9 @@
         "date": "2021-06-13",
         "firm": "Resolve",
         "pmNet": 7,
-        "oppNet": -13
+        "oppNet": -13,
+        "pmPpm": 46,
+        "oppPpm": 23
       },
       {
         "date": "2021-06-20",
@@ -82066,7 +83791,11 @@
         "date": "2021-07-06",
         "firm": "Essential",
         "pmNet": 11,
-        "oppNet": 6
+        "oppNet": 6,
+        "pmPpm": 46,
+        "oppPpm": 28,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2021-07-11",
@@ -82092,7 +83821,9 @@
         "date": "2021-07-18",
         "firm": "Resolve",
         "pmNet": -1,
-        "oppNet": -16
+        "oppNet": -16,
+        "pmPpm": 45,
+        "oppPpm": 24
       },
       {
         "date": "2021-07-25",
@@ -82105,6 +83836,15 @@
         "firm": "Morning Consult",
         "pmNet": 7,
         "oppNet": null
+      },
+      {
+        "date": "2021-08-01",
+        "firm": "Essential",
+        "pmNet": 10,
+        "oppNet": -4,
+        "pmPpm": 45,
+        "oppPpm": 26,
+        "url": "https://www.pollbludger.net/2021/08/04/essential-research-leadership-ratings-and-covid-management-2/"
       },
       {
         "date": "2021-08-07",
@@ -82135,8 +83875,10 @@
       {
         "date": "2021-08-22",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -19
+        "pmNet": -0.7,
+        "oppNet": -19,
+        "pmPpm": 45.7,
+        "oppPpm": 23.4
       },
       {
         "date": "2021-08-28",
@@ -82151,6 +83893,16 @@
         "firm": "Morning Consult",
         "pmNet": 2,
         "oppNet": null
+      },
+      {
+        "date": "2021-08-29",
+        "firm": "Essential",
+        "pmNet": 9,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 26,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2021-09-05",
@@ -82181,8 +83933,10 @@
       {
         "date": "2021-09-19",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -16
+        "pmNet": 4.2,
+        "oppNet": -16,
+        "pmPpm": 44.5,
+        "oppPpm": 26.2
       },
       {
         "date": "2021-09-26",
@@ -82211,6 +83965,16 @@
         "oppNet": null
       },
       {
+        "date": "2021-10-10",
+        "firm": "Essential",
+        "pmNet": 17,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 29,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
+      },
+      {
         "date": "2021-10-17",
         "firm": "Morning Consult",
         "pmNet": -1,
@@ -82233,8 +83997,10 @@
       {
         "date": "2021-10-24",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -10
+        "pmNet": 4.4,
+        "oppNet": -10,
+        "pmPpm": 43.9,
+        "oppPpm": 25.6
       },
       {
         "date": "2021-10-31",
@@ -82247,6 +84013,16 @@
         "firm": "Morning Consult",
         "pmNet": -3,
         "oppNet": null
+      },
+      {
+        "date": "2021-11-07",
+        "firm": "Essential",
+        "pmNet": 6,
+        "oppNet": 5,
+        "pmPpm": 44,
+        "oppPpm": 28,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2021-11-13",
@@ -82265,8 +84041,10 @@
       {
         "date": "2021-11-20",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -14
+        "pmNet": -8.7,
+        "oppNet": -14,
+        "pmPpm": 40.3,
+        "oppPpm": 28.5
       },
       {
         "date": "2021-11-21",
@@ -82307,6 +84085,15 @@
         "oppNet": null
       },
       {
+        "date": "2021-12-19",
+        "firm": "Essential",
+        "pmNet": 2,
+        "oppNet": 4,
+        "pmPpm": 42,
+        "oppPpm": 31,
+        "url": "https://www.pollbludger.net/2021/12/22/essential-research-leadership-ratings-and-end-of-year-review/"
+      },
+      {
         "date": "2021-12-26",
         "firm": "Morning Consult",
         "pmNet": -4,
@@ -82328,7 +84115,9 @@
         "date": "2022-01-15",
         "firm": "Resolve",
         "pmNet": -9,
-        "oppNet": -7
+        "oppNet": -7,
+        "pmPpm": 37.7,
+        "oppPpm": 30.7
       },
       {
         "date": "2022-01-16",
@@ -82340,7 +84129,11 @@
         "date": "2022-01-23",
         "firm": "Essential",
         "pmNet": 0,
-        "oppNet": 0
+        "oppNet": 0,
+        "pmPpm": 42,
+        "oppPpm": 34,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2022-01-23",
@@ -82391,14 +84184,20 @@
       {
         "date": "2022-02-20",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -5
+        "pmNet": -17.2,
+        "oppNet": -5,
+        "pmPpm": 38.9,
+        "oppPpm": 29.7
       },
       {
         "date": "2022-02-21",
         "firm": "Essential",
         "pmNet": -5,
-        "oppNet": 3
+        "oppNet": 3,
+        "pmPpm": 40,
+        "oppPpm": 35,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2022-02-26",
@@ -82441,6 +84240,15 @@
         "oppNet": null
       },
       {
+        "date": "2022-03-20",
+        "firm": "Essential",
+        "pmNet": -3,
+        "oppNet": 7,
+        "pmPpm": 39,
+        "oppPpm": 36,
+        "url": "https://www.pollbludger.net/2022/03/22/essential-research-and-roy-morgan-polls-2/"
+      },
+      {
         "date": "2022-03-26",
         "firm": "Morning Consult",
         "pmNet": -9,
@@ -82450,7 +84258,10 @@
         "date": "2022-04-02",
         "firm": "Ipsos",
         "pmNet": -15,
-        "oppNet": -2
+        "oppNet": -2,
+        "pmPpm": 37,
+        "oppPpm": 38,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2022-04-02",
@@ -82470,7 +84281,9 @@
         "date": "2022-04-03",
         "firm": "Resolve",
         "pmNet": -14,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 35.7,
+        "oppPpm": 36.6
       },
       {
         "date": "2022-04-09",
@@ -82496,7 +84309,9 @@
         "date": "2022-04-16",
         "firm": "Resolve",
         "pmNet": -3,
-        "oppNet": -9
+        "oppNet": -9,
+        "pmPpm": 38.2,
+        "oppPpm": 29.8
       },
       {
         "date": "2022-04-18",
@@ -82510,13 +84325,20 @@
         "date": "2022-04-19",
         "firm": "Essential",
         "pmNet": -4,
-        "oppNet": 0
+        "oppNet": 0,
+        "pmPpm": 40,
+        "oppPpm": 36,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2022-04-23",
         "firm": "Ipsos",
         "pmNet": -14,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 38,
+        "oppPpm": 40,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2022-04-23",
@@ -82549,14 +84371,19 @@
       {
         "date": "2022-04-30",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -11
+        "pmNet": -8.9,
+        "oppNet": -11,
+        "pmPpm": 39,
+        "oppPpm": 32.9
       },
       {
         "date": "2022-05-07",
         "firm": "Ipsos",
         "pmNet": -19,
-        "oppNet": -6
+        "oppNet": -6,
+        "pmPpm": 36,
+        "oppPpm": 41,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2022-05-07",
@@ -82589,14 +84416,29 @@
       {
         "date": "2022-05-17",
         "firm": "Resolve",
-        "pmNet": null,
-        "oppNet": -8
+        "pmNet": -6.9,
+        "oppNet": -8,
+        "pmPpm": 40.5,
+        "oppPpm": 36.5
+      },
+      {
+        "date": "2022-05-17",
+        "firm": "Essential",
+        "pmNet": -6,
+        "oppNet": 1,
+        "pmPpm": 40,
+        "oppPpm": 37,
+        "url": "https://essentialreport.com.au/reports/federal-political-insights",
+        "sourceNote": "From the figures behind Essential's own charts, kept in data/essential-report.csv, which date them by month; the day is the end of that month's poll."
       },
       {
         "date": "2022-05-18",
         "firm": "Ipsos",
         "pmNet": -17,
-        "oppNet": -4
+        "oppNet": -4,
+        "pmPpm": 39,
+        "oppPpm": 42,
+        "sourceNote": "Preferred prime minister as the Poll Bludger printed it on the day."
       },
       {
         "date": "2022-05-19",
@@ -82727,6 +84569,14 @@
         "oppNet": null
       },
       {
+        "date": "2022-08-22",
+        "firm": "Essential",
+        "pmNet": 20,
+        "oppNet": -8,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/23-august-2022"
+      },
+      {
         "date": "2022-08-28",
         "firm": "Morning Consult",
         "pmNet": 30,
@@ -82771,6 +84621,14 @@
         "firm": "Morning Consult",
         "pmNet": 29,
         "oppNet": null
+      },
+      {
+        "date": "2022-09-19",
+        "firm": "Essential",
+        "pmNet": 29,
+        "oppNet": -10,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/20-september-2022"
       },
       {
         "date": "2022-09-25",
@@ -82839,6 +84697,14 @@
         "oppNet": null
       },
       {
+        "date": "2022-10-31",
+        "firm": "Essential",
+        "pmNet": 25,
+        "oppNet": -3,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/01-november-2022"
+      },
+      {
         "date": "2022-11-06",
         "firm": "Morning Consult",
         "pmNet": 24,
@@ -82867,6 +84733,14 @@
         "firm": "Morning Consult",
         "pmNet": 26,
         "oppNet": null
+      },
+      {
+        "date": "2022-11-28",
+        "firm": "Essential",
+        "pmNet": 23,
+        "oppNet": -5,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/29-november-2022"
       },
       {
         "date": "2022-12-03",
@@ -82981,6 +84855,14 @@
         "oppNet": null
       },
       {
+        "date": "2023-02-06",
+        "firm": "Essential",
+        "pmNet": 25,
+        "oppNet": -9,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/07-february-2023"
+      },
+      {
         "date": "2023-02-12",
         "firm": "Morning Consult",
         "pmNet": 24,
@@ -83025,6 +84907,14 @@
         "firm": "Morning Consult",
         "pmNet": 26,
         "oppNet": null
+      },
+      {
+        "date": "2023-03-06",
+        "firm": "Essential",
+        "pmNet": 13,
+        "oppNet": -7,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/07-march-2023"
       },
       {
         "date": "2023-03-11",
@@ -83117,6 +85007,14 @@
         "firm": "Morning Consult",
         "pmNet": 20,
         "oppNet": null
+      },
+      {
+        "date": "2023-05-01",
+        "firm": "Essential",
+        "pmNet": 17,
+        "oppNet": -12,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/02-may-2023"
       },
       {
         "date": "2023-05-06",
@@ -83228,6 +85126,14 @@
         "oppNet": null
       },
       {
+        "date": "2023-06-26",
+        "firm": "Essential",
+        "pmNet": 9,
+        "oppNet": -7,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/27-june-2023"
+      },
+      {
         "date": "2023-07-01",
         "firm": "Morning Consult",
         "pmNet": 24,
@@ -83304,6 +85210,14 @@
         "firm": "Morning Consult",
         "pmNet": 18,
         "oppNet": null
+      },
+      {
+        "date": "2023-08-21",
+        "firm": "Essential",
+        "pmNet": 8,
+        "oppNet": -8,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/22-august-2023"
       },
       {
         "date": "2023-08-26",
@@ -83476,6 +85390,14 @@
         "firm": "Morning Consult",
         "pmNet": 1,
         "oppNet": null
+      },
+      {
+        "date": "2023-11-13",
+        "firm": "Essential",
+        "pmNet": -2,
+        "oppNet": -3,
+        "metric": "fav",
+        "url": "https://essentialreport.com.au/reports/14-november-2023"
       },
       {
         "date": "2023-11-14",
@@ -84120,12 +86042,6 @@
         "oppNet": null
       },
       {
-        "date": "2025-02-11",
-        "firm": "RedBridge/Accent",
-        "pmNet": -16,
-        "oppNet": -11
-      },
-      {
         "date": "2025-02-14",
         "firm": "Newspoll",
         "pmNet": -21,
@@ -84154,12 +86070,6 @@
         "oppNet": -8,
         "pmPpm": 45,
         "oppPpm": 43
-      },
-      {
-        "date": "2025-02-25",
-        "firm": "RedBridge/Accent",
-        "pmNet": -13,
-        "oppNet": -4
       },
       {
         "date": "2025-02-27",

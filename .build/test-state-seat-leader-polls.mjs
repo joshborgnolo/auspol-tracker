@@ -9,7 +9,7 @@ const table = doc.split("\n").filter((l) => l.startsWith("|")).map((l) => l.spli
 const [head, , ...rows] = table;
 const col = (name) => { const i = head.indexOf(name); assert.ok(i >= 0, `the record has a "${name}" column`); return i; };
 const firm = col("Pollster"), filed = col("Filed as"), polled = col("Voters polled"), source = col("Source");
-assert.ok(rows.length >= 5, "the five polls taken out on 26 December 2026 are on record");
+assert.ok(rows.length >= 7, "the seven polls taken out on 26 and 27 December 2026 are on record");
 
 const D = JSON.parse(fs.readFileSync(new URL("../data/polls.json", import.meta.url), "utf8"));
 const national = [...Object.values(D.cycleApproval).flat(), ...D.approval, ...D.ppm];
