@@ -15,14 +15,15 @@ const expected = {
   "Nielsen": { waves: 35, leaders: 69, subgroupObservations: 896, people: 5 },
 };
 for (const [house, counts] of Object.entries(expected)) {
-  for (const [key, value] of Object.entries(counts)) assert.equal(summary[house][key], value, `${house} ${key}`);
+  /* at least: a new poll from an updater adds to them (the full build rebuilds this store) */
+  for (const [key, value] of Object.entries(counts)) assert.ok(summary[house][key] >= value, `${house} ${key}`);
 }
-assert.equal(store.waves.length, 251);
-assert.equal(store.houses.reduce((n, h) => n + h.leaders, 0), 626);
-assert.equal(store.houses.reduce((n, h) => n + h.subgroupObservations, 0), 7564);
+assert.ok(store.waves.length >= 251);
+assert.ok(store.houses.reduce((n, h) => n + h.leaders, 0) >= 626);
+assert.ok(store.houses.reduce((n, h) => n + h.subgroupObservations, 0) >= 7564);
 const ids = store.waves.flatMap((w) => w.leaders.map((l) => recordId(w, l)));
 assert.equal(new Set(ids).size, ids.length);
-assert.equal(ids.filter((id) => id.includes("morrison")).length, 59);
+assert.ok(ids.filter((id) => id.includes("morrison")).length >= 59);
 console.log("1. unified corpus inventory and unique IDs: OK");
 
 const resolveFirst = store.waves.find((w) => w.house === "Resolve" && w.date === "2021-04-16");

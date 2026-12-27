@@ -1,5 +1,5 @@
 {
-  "_about": "Store-only federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, favourability and positive/neutral/negative opinion are not interchangeable. No inferred subgroup bases or missing gross cells, no gen-data or display consumer.",
+  "_about": "Federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, favourability and positive/neutral/negative opinion are not interchangeable as levels. No inferred subgroup bases or missing gross cells. This term's waves are read by .build/data-step/leader-groups.mjs, as each group's gap from all voters in the same poll, for the leadership page's groups; earlier terms' are stored only.",
   "houses": [
     {
       "house": "Resolve",

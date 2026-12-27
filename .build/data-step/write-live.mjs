@@ -25,6 +25,7 @@ import { DEMO_STATE_ELECTION, DEMO_LOC_ELECTION, GROUP_SPAN, demographics, demoI
 import { latest } from "./headline.mjs";
 import { events, MS_MONTH } from "./cycles.mjs";
 import { LDM, leaderModel } from "./leader-model.mjs";
+import { leaderGroupLines } from "./leader-groups.mjs";
 import { CYCLE_DEFS } from "./accuracy.mjs";
 import { pollCadence, subCadence } from "./next-polls.mjs";
 import { cycleSource, voteHistory } from "./past-terms.mjs";
@@ -427,6 +428,7 @@ if (!JUR && LDM && leaderModel) {
       /* the change since the leader's first week, from the same draws */
       const last = dr[dr.length - 1], diff = last.map((x, i) => x - dr[0][i]);
       out.since = { chg: r1(r1(out.v[out.v.length - 1]) - r1(out.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
+      const dsd = Math.sqrt(avg(diff.map((x) => x * x)) - avg(diff) ** 2);
       /* the published sides of each question are separate views of the same fitted trend family */
       const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField], n) => {
         const q = LDM.part(S, metric, rawField, "now");
@@ -460,7 +462,7 @@ if (!JUR && LDM && leaderModel) {
         fav.since = { chg: r1(r1(fav.v[fav.v.length - 1]) - r1(fav.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
         fav.parts = favBySide;
       }
-      return { out, dr, idx, fav };
+      return { out, dr, idx, fav, dsd };
     });
     const favSeries = series.map((s) => s.fav).filter(Boolean);
     /* each week's ranking, the primaries' rule: a leader joins the group above
@@ -500,6 +502,16 @@ if (!JUR && LDM && leaderModel) {
         ...(r.R != null ? { [isFav ? "favourability" : "approval"]: r.R } : {}),
         ...(r.W != null ? { [isFav ? "unfavourability" : "disapproval"]: r.W } : {}) });
     }
+    /* the same lines among one group of voters (data-step/leader-groups.mjs), read by the page when its menu first opens */
+    const groupPoll = (r) => { const names = r.house === "Newspoll" ? ["Newspoll (pooled)", "Newspoll"] : [r.house]; return names.map((h) => dawnKey({ pollster: h, released: r.date })).find((k) => onPage.has(k)); };
+    const groups = leaderGroupLines(weeks, series, { r1, r2 }).map(({ set, group, rank, lines }) => {
+      const dots = [], seen = lines.flatMap((l) => l.rs).sort((a, b) => a.date < b.date ? -1 : 1).at(-1), key = groupPoll(seen), P = key && onPage.get(key);
+      lines.forEach((l, s) => { for (const r of l.rs) { const k = groupPoll(r), on = k && onPage.get(k);
+        dots.push({ ...(k ? { k } : {}), h: on ? on.pollster : r.house, m: isoD(r.day), f: on ? on.field : null, s, net: r1(r.net) }); } });
+      return { set, group, rank, latestPoll: { h: P ? P.pollster : seen.house, ...(P && P.published ? { pub: P.published } : {}) },
+        series: lines.map((l) => { const { id, role, person, party, from, to } = series[l.s].out; return { id, role, person, party, from, ...(to ? { to } : {}), i0: l.i0, v: l.v, lo: l.lo, hi: l.hi, since: l.since, gap: l.gap }; }), polls: dots };
+    });
+    writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.appr && (x.appr.alb != null || x.appr.taylor != null || x.appr.hanson != null));
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
     const yearOfDate = d => {

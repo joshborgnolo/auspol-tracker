@@ -195,6 +195,17 @@ export const favDek = (L, mode = "net") => {
   return wording + ", " + (mode === "net" ? sinceElection(L) : sinceSide(L, L.fav.series, mode));
 };
 
+/* one group of voters' ratings (assets/dawn-leader-groups.json): the leader in office it rates most unlike all voters do,
+   when that gap is outside its margin; a leader's gap is the group's net rating less all voters' */
+const Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+/* the menu's two longest names, shorter: the headline has to leave a phone's chart its room */
+export const leaderGroupName = (g, name) => ({ "Year 12 or less": "voters with Year 12 or less", "TAFE or trade": "voters with TAFE or a trade" })[g] || name;
+export function leaderGroupHead(g, name) {
+  const top = g.series.filter((x) => !x.to && (x.gap.lo > 0 || x.gap.hi < 0)).sort((a, b) => Math.abs(b.gap.v) - Math.abs(a.gap.v))[0];
+  return Cap(name) + (top ? " rate " + top.person + " " + f1(Math.abs(top.gap.v)) + " points " + (top.gap.v > 0 ? "higher" : "lower") + " than all voters do" : " rate the leaders much as all voters do");
+}
+export const leaderGroupDek = (g, name, weeks) => "% approving each leader\u2019s job performance less % disapproving, among " + name + ", since " + monthYear(weeks[Math.min(...g.series.map((x) => x.i0))].slice(0, 7));
+
 /* a share as the nearest plain fraction a reader would say (the site's
    plainShare): "About" within half a point of it */
 const PLAIN = [[1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [7, 10], [3, 4], [4, 5], [9, 10]];

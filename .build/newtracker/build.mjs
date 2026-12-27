@@ -24,6 +24,7 @@ import { makeEngineSource } from "./pm-engine-src.mjs";
 import { cardAltOf, cardContest, cardFigs, headlineView } from "./share-card.mjs";
 import { sunGlyph } from "./sun-glyph.mjs";
 import { rewriteTideArt } from "./tide-art.mjs";
+import { run as updateLeaderSubgroups } from "../leader-rating-subgroups.mjs";
 import { validate } from "./validate.mjs";
 
 const HERE = import.meta.dirname, ROOT = path.resolve(HERE, "..", "..");
@@ -51,6 +52,14 @@ if (errors.length) {
 }
 console.log(`validated ${DATA.polls.length} polls · ${exempted.length} documented exceptions · ${orphans.length} leadership-only rows`);
 
+/* ---- 1b. the leaders' ratings by group, from the tables the updaters save ----
+   A table it can't read, or one whose old figures have changed, leaves the store as it was and the site still builds;
+   test-leader-rating-subgroups.mjs is what fails until someone looks. */
+try {
+  const r = await updateLeaderSubgroups();
+  if (r.changed) console.log(`leader ratings by group: store rebuilt, ${r.waves} waves`);
+} catch (e) { console.warn(`leader ratings by group: store left as it was – ${String(e && e.message || e).slice(0, 200)}`); }
+
 /* ---- 2. the figures ---------------------------------------------------- */
 /* run in this process, with its forty or so lines of diagnostics muted; `node gen-data.mjs` prints them */
 const _mutelog = console.log, _mutewarn = console.warn;
@@ -67,7 +76,7 @@ if (generated.DEMOGRAPHIC_LOSS_RANKINGS) {
 for (const rel of ["9f09dca2-bd46-49a8-8ae1-51847608cf92.js", "cycle-source.json",
                    "oneoffs-source.json", "group-history.json", "issues-history.json",
                                    "dawn-data.json", "dawn-hist.json", "dawn-groups.json", "dawn-polls.json",
-                                   "dawn-leaders.json", "dawn-mood.json", "dawn-cycles.json", "dawn-next.json", "dawn-switching.json", "dawn-group-gaps.json"]) {
+                                   "dawn-leaders.json", "dawn-leader-groups.json", "dawn-mood.json", "dawn-cycles.json", "dawn-next.json", "dawn-switching.json", "dawn-group-gaps.json"]) {
   const exists = fs.existsSync(DA(rel));
   if (!exists || fs.statSync(DA(rel)).size === 0) {
     console.error(`\n.build/newtracker/${"assets/" + rel} is ${exists ? "empty" : "missing"} after gen-data – build stopped`);

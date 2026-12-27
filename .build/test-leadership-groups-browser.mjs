@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/* The leadership page's population menus, in the browser: for every group, the columns, ranks and names against the
+   groups' file; the replay kept going through a switch; the columns staying put on the page; the ratings chart's lines,
+   words and windows among a group; and a file that never comes. Phone sizes and a laptop.
+   LEAD_SHOTS=dir saves pictures. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the leadership groups browser test");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+let fail = false;
+const server = http.createServer((req, res) => {
+  let file = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (file.endsWith("/")) file += "index.html";
+  if (fail && /leadgroups/.test(file)) { res.writeHead(503); res.end(); return; }
+  const absolute = path.join(ROOT, file);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const URL_ = `http://127.0.0.1:${server.address().port}/leadership-ratings/`, SHOTS = process.env.LEAD_SHOTS;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+
+const html = fs.readFileSync(path.join(ROOT, "leadership-ratings", "index.html"), "utf8");
+const DATA = JSON.parse(html.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const FILE = JSON.parse(fs.readFileSync(path.join(ROOT, html.match(/href="\/(leadgroups\.[0-9a-f]{8}\.json)"/)[1]), "utf8")).groups;
+const LAST = DATA.weeks.length - 1, ROLES = ["pm", "opp", "han"];
+/* what the columns should say in a week, worked out here: highest first, [name, rank, net] */
+const want = (set, i) => ROLES.map((role, o) => { const s = set.series.find((x) => x.role === role && i >= x.i0 && i < x.i0 + x.v.length), r = set.rank[i][o]; return s && [s.person, (r < 0 ? "=" : "") + Math.abs(r), s.v[i - s.i0], s.v[0]]; }).filter(Boolean).sort((a, b) => b[2] - a[2]);
+const sgn = (v) => { const r = Math.round(v * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(1); };
+
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: process.env.CHROME_HEADLESS || "new", args: ["--no-sandbox"], env: process.env });
+let n = 0;
+const ok = (c, m) => { assert.ok(c, m); n++; }, eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; }, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const errors = [];
+async function open(width, height) {
+  const page = await browser.newPage(); page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewport({ width, height, isMobile: width < 900, hasTouch: width < 900 });
+  await page.goto(URL_, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector("#top .hero-voters .fd-trigger") && !document.documentElement.classList.contains("wait"));
+  return page;
+}
+/* through the menu itself, as a reader would */
+const pick = async (page, panel, group) => {
+  await page.evaluate((p) => document.querySelector(p + " .fd-trigger").click(), panel);
+  await page.waitForFunction((p) => document.querySelector(p + " [role=option]"), {}, panel);
+  await page.evaluate((p, g) => { const i = [...document.querySelector(p + " select").querySelectorAll("option")].findIndex((o) => o.value === g); document.querySelectorAll(p + " [role=option]")[i].click(); }, panel, group);
+};
+const cols = (page) => page.evaluate(() => [...document.querySelectorAll("#pv .cl")].map((c) => [c.querySelector(".who").textContent, c.querySelector(".cl-n .sr").textContent.replace(/ranked |equal |: /g, (m) => (m === "equal " ? "=" : "")), c.querySelector(".cl-val .sr").textContent, c.querySelector(".cl-d .sr").textContent]));
+const still = (page) => page.waitForFunction(() => !document.querySelector("#pv").classList.contains("live") && !document.querySelector("#pv").classList.contains("wait"), { timeout: 9000 });
+const check = async (page, set, label) => eq((await cols(page)).map((c) => c.slice(0, 3)), want(set, LAST).map(([p, r, v]) => [p, r, sgn(v)]), label);
+
+/* 1. every group, on a phone and a laptop: the figures, the words, and nothing moving */
+await Promise.all([[375, 667], [1280, 800]].map(async ([w, h]) => {
+  const page = await open(w, h);
+  await check(page, DATA, w + ": all voters first");
+  const box = () => page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { top: Math.round(r("#pv").top), right: Math.round(Math.max(...[...document.querySelectorAll("#pv .cl")].map((c) => c.getBoundingClientRect().right))), wide: document.documentElement.scrollWidth, trigger: Math.round(r("#top .hero-voters .fd-trigger").right), replay: Math.round(r("#replay").left) }; });
+  let prev = null;
+  for (const g of FILE) {
+    await pick(page, "#top", g.group); await still(page);
+    await check(page, g, `${w}: ${g.group}`);
+    const c = await cols(page), exp = want(g, LAST);
+    ok(c.every((x, i) => x[3].startsWith(sgn(Math.round(exp[i][2] * 10) / 10 - Math.round(exp[i][3] * 10) / 10)) && / since the first estimate for this group$/.test(x[3])), `${w}: ${g.group}: change since its first estimate ${JSON.stringify(c)}`);
+    const b = await box();
+    ok(b.wide <= w && b.right <= w && b.trigger <= b.replay, `${w}: ${g.group}: fits across ${JSON.stringify(b)}`);
+    if (prev !== null) ok(Math.abs(b.top - prev) <= 1, `${w}: ${g.group}: the columns stay put (${prev} to ${b.top})`);
+    prev = b.top;
+  }
+  const seen = await page.evaluate(() => [...document.querySelectorAll("#pv .cl")].every((c) => { const a = c.querySelector(".cl-plot").getBoundingClientRect(), v = c.querySelector(".cl-val").getBoundingClientRect(); return v.top >= a.top - 1 && v.bottom <= a.bottom + 1; }));
+  ok(seen, w + ": the figures stay inside the plot");
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `hero-${w}.png`) });
+  await pick(page, "#top", ""); await still(page); await check(page, DATA, w + ": and back to all voters");
+  await page.close();
+}));
+
+/* 2. a replay plays on through a switch, from the first week the new population has, and rests on today */
+{
+  const page = await open(390, 844), late = FILE.reduce((a, b) => (Math.max(...a.series.map((s) => s.i0)) >= Math.max(...b.series.map((s) => s.i0)) ? a : b)), first = (g) => { let i = LAST; while (i > 0 && want(g, i - 1).length === 3) i--; return i; };
+  await page.evaluate(() => document.querySelector("#replay").click()); await sleep(1500);
+  await pick(page, "#top", late.group);
+  await page.waitForFunction(() => !document.querySelector("#pv").classList.contains("wait"));
+  await sleep(500);
+  const mid = await page.evaluate(() => ({ on: document.querySelector("#replay").getAttribute("aria-pressed"), date: document.querySelector("#now-date").textContent }));
+  eq(mid.on, "true", "still playing after the switch");
+  const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), at = DATA.weeks.findIndex((d) => { const [y, m, q] = d.split("-").map(Number); return `${q} ${MON[m - 1]} ${y}` === mid.date; });
+  ok(at >= first(late) && at < LAST, `at a week ${late.group} has figures for: ${mid.date}`);
+  await page.evaluate(() => document.querySelector("#replay").click()); await still(page);
+  await check(page, late, "stopped: today's figures among " + late.group);
+  /* switched twice in quick succession at rest: the last one wins */
+  await pick(page, "#top", FILE[0].group); await sleep(120); await pick(page, "#top", FILE[1].group); await still(page);
+  await check(page, FILE[1], "the last of two quick picks");
+  await page.close();
+}
+
+/* 3. the ratings chart among a group: this term's weeks, its own words, and the panel still one screen */
+await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([w, h]) => {
+  const page = await open(w, h), size = () => page.evaluate(() => ({ h: document.querySelector("#ratings").offsetHeight, next: document.querySelector("#ppm").offsetHeight }));
+  const before = await size();
+  await page.evaluate(() => document.querySelector('#ratings [data-view="approval"]').click());
+  if (w === 1280) await page.evaluate(() => document.querySelector('#ratings [data-w="all"]').click());
+  for (const g of [FILE[0], FILE.find((x) => x.group === "TAFE or trade") || FILE[1]]) {
+    await pick(page, "#ratings", g.group);
+    await page.waitForFunction((t) => document.querySelector("#ratings-h").textContent === t, { timeout: 9000 }, g.head);
+    const s = await page.evaluate(() => ({ head: document.querySelector("#ratings-h").textContent, net: document.querySelector('#ratings [data-view="net"]').getAttribute("aria-checked"), off: [...document.querySelectorAll("#ratings [data-view]:not([data-view=net]), #ratings [data-w='10'], #ratings [data-w=all]")].every((b) => b.disabled), term: document.querySelector('#ratings [data-w="term"]').getAttribute("aria-checked"), rows: document.querySelectorAll("#ratings-table tr").length, cap: document.querySelector("#ratings-table caption").textContent, cells: [...document.querySelectorAll("#ratings-table tr:last-child td")].slice(1).map((x) => x.textContent), fig: document.querySelector("#ratings-fig").offsetHeight, wide: document.documentElement.scrollWidth }));
+    eq(await page.evaluate(() => document.querySelector("#ratings-dek").textContent), g.dek, `${w}: the line under the headline`);
+    ok(s.net === "true" && s.off && s.term === "true", `${w}: net approval, this term ${JSON.stringify(s)}`);
+    ok(/ among /.test(s.cap), `${w}: the table says who`);
+    eq(s.cells, g.series.map((x) => (x.to ? "" : sgn(x.v.at(-1)))), `${w}: the table's last row`);
+    ok(s.fig >= 225 && s.wide <= w, `${w}: ${g.group}: room for the chart ${s.fig}`);
+    if (h > 600) eq((await size()).h, before.h, `${w}: the panel is the size it was`);
+  }
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `chart-${w}.png`) });
+  await pick(page, "#ratings", "");
+  const back = await page.evaluate(() => ({ off: [...document.querySelectorAll("#ratings [data-w]")].some((b) => b.disabled), head: document.querySelector("#ratings-h").textContent, view: document.querySelector('#ratings [data-view="approval"]').disabled }));
+  ok(!back.off && !back.view && !/than all voters do/.test(back.head), `${w}: all voters again, every window open ${JSON.stringify(back)}`);
+  eq(await cols(page).then((c) => c.map((x) => x[2])), want(DATA, LAST).map((x) => sgn(x[2])), `${w}: the chart's menu leaves the columns alone`);
+  await page.close();
+}));
+
+/* 4. figures that never come: the menu goes back to all voters, and works once they do */
+{
+  fail = true; const page = await open(390, 844);
+  await pick(page, "#top", FILE[0].group);
+  await page.waitForFunction(() => document.querySelector("#hero-grp-sel").value === "" && !document.querySelector("#pv").classList.contains("wait"), { timeout: 9000 });
+  await still(page); await check(page, DATA, "a failed fetch leaves all voters' figures under all voters' name");
+  fail = false; await pick(page, "#top", FILE[0].group); await still(page); await check(page, FILE[0], "and the next try works");
+  await page.close();
+}
+eq(errors, [], "no page errors");
+await browser.close(); server.close();
+console.log(`PASS: leadership groups in the browser – ${FILE.length} groups, ${n} checks`);

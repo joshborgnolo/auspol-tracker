@@ -9,6 +9,7 @@
 <title>auspol tracker – Leadership ratings</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/json" href="{{leadGroups}}" data-groups>
 <style>
 /*{{SHARED:css}}*/
 /* the hero is a column chart: a column a leader, highest first, up from the zero line when more approve
@@ -37,6 +38,11 @@
 .cl-lab small{font-size:12.5px;line-height:1.25;color:rgb(238 238 255/.62)}
 .cl-d{font-size:clamp(13.5px,3.8vw,16px);font-weight:500;color:rgb(238 238 255/.82);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cols-key{display:flex;justify-content:flex-end}
+/* who is counted, on the replay's line: right above the columns it changes */
+.ld-hero .pv-h.now-title-row{align-items:center;justify-content:space-between}
+.ld-hero .now-title-row .hero-voters{margin:0 auto 0 0}
+.ld-hero .hero-voters .pl{color:rgb(238 238 255/.72)}
+.cols.wait{opacity:.45;transition:opacity .3s ease .15s}
 /* a short screen keeps the names clear of the sun */
 @media(max-height:660px){.ld-hero .now-d{font-size:13px}.cl-plot{height:max(136px,26vh)}.cl-area{top:28px;bottom:28px}.cl-lab{gap:0}}
 @media(max-width:359px){.cl-lab small{font-size:11.5px}}
@@ -98,7 +104,7 @@
     <h2>Leadership ratings</h2>
     <p class="now-d">Estimated net approval at <span id="now-date">{{asOf}}</span>: the share who approve less the share who disapprove. <span id="now-latest">{{latestPoll}}</span> <span id="whisk-note">White lines mark where each leader started</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">Change since each started</span> <span aria-hidden="true">⇄</span></button></div>
-    <div class="pv-h"><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
+    <div class="pv-h now-title-row"><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select><div class="hv-twin" id="hv-twin" aria-hidden="true"><div class="hv-off"><div class="tsky"><div class="stars"><canvas id="hv-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="hv-grain"></div></div></div></div></label><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="cols still" id="pv" role="table" aria-label="Estimated net approval of each leader"></div>
   </div>
 </section>
@@ -112,7 +118,7 @@
     </header>
     <div class="now-mode"><div class="seg view-switch" id="ratings-view" role="radiogroup" aria-label="Job-performance rating measure"><button type="button" role="radio" data-view="net" aria-checked="true">Net approval</button><button type="button" role="radio" data-view="approval" aria-checked="false" tabindex="-1">Approval only</button><button type="button" role="radio" data-view="disapproval" aria-checked="false" tabindex="-1">Disapproval only</button></div></div>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
+      <div class="opts"><label class="pick"><span class="pl">Among&nbsp;</span><select id="ratings-grp"></select></label><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="ratings-fig"><div class="tip" aria-live="polite"></div><svg id="ratings-svg" tabindex="0" aria-label="Line chart of each leader’s estimated net approval. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="ratings-src"></p>
     <div class="sr"><table id="ratings-table"></table></div>
@@ -160,13 +166,21 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{POLLMETA}}*/
 const DATA=JSON.parse($('#dawn-data').textContent);
-const paintLatestPoll=()=>{$('#now-latest').textContent=latestPollLine(DATA)};
+/* the same ratings among one group of voters: this term's lines, dots, ranks and words, fetched the first time a
+   population menu opens. HG is the hero's group and RG the ratings chart's; '' is every voter */
+let HG='',RG='',groupsP=null;
+const GROUPS={};
+const loadGroups=()=>groupsP||(groupsP=fetch($('link[data-groups]').href).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  if(d)for(const g of d.groups)GROUPS[g.group]={...g,history:[],past:[]};else groupsP=null;return !!d}));
+const paintLatestPoll=()=>{$('#now-latest').textContent=latestPollLine(HG?GROUPS[HG]:DATA)};
 paintLatestPoll();setInterval(paintLatestPoll,60000);
 
 /*{{SHARED:sky}}*/
 
 /* ---------- the data: the leader model, week by week ---------- */
 /*{{SHARED:dates}}*/
+/*{{FILTERSJS}}*/
+/*{{GROUPLABELS}}*/
 const G=DATA.weeks,LAST=G.length-1,GX=G.map(isoX),NOWX=GX[LAST],ELX=GX[0];
 const YR=+DATA.asOf.slice(0,4);
 const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
@@ -181,12 +195,15 @@ const CV={alp:'alp',lnp:'lnp',onp:'on'};
 const COLOR=p=>`var(--${CV[p]||'oth'})`;
 /* a series' figure in week i, null outside its weeks */
 const at=(s,i)=>i<s.i0||i>=s.i0+s.v.length?null:{m:s.v[i-s.i0],lo:s.lo[i-s.i0],hi:s.hi[i-s.i0]};
-const holder=(o,i)=>DATA.series.find(s=>s.role===o&&at(s,i));
+const heroSet=()=>HG?GROUPS[HG]:DATA;
+const holder=(o,i)=>heroSet().series.find(s=>s.role===o&&at(s,i));
 /* the two measures: net approval of each leader's job performance, and net favourability */
 const FAV=DATA.fav;
 const APPROVAL={series:DATA.series,polls:DATA.polls,history:DATA.history,past:DATA.past};
 const VIEW={ratings:'net',fav:'net'};
-const modeOf=M=>M===APPROVAL?VIEW.ratings:VIEW.fav;
+const modeOf=M=>M===FAV?VIEW.fav:VIEW.ratings;
+/* what a chart draws from: the ratings chart's own group, once one is picked */
+const measureOf=id=>id==='fav'?FAV:RG?GROUPS[RG]:APPROVAL;
 let SMOOTH=true;
 
 /*{{SHARED:window}}*/
@@ -293,29 +310,34 @@ function ratingScene(M,narrow,W=600){
 /* fitted to every week's figure and today's intervals: room for the widest early interval would leave
    the columns adrift in empty sky (one can run a little past, into the figures' margin, in a replay) */
 const FIT=DATA.series.flatMap(s=>[...s.v,...(s.to?[]:[s.lo[s.lo.length-1],s.hi[s.hi.length-1]])]);
-const AX0=Math.floor(Math.min(0,...FIT)/5)*5,AX1=Math.ceil(Math.max(0,...FIT)/5)*5;
-const py=v=>(AX1-v)/(AX1-AX0)*100,pc=v=>v.toFixed(2)+'%';
+const axisOf=vs=>({a:Math.floor(Math.min(0,...vs)/5)*5,b:Math.ceil(Math.max(0,...vs)/5)*5});
+/* groups run further from zero than all voters do. The first one picked opens the scale to hold them all, and it
+   stays open, so any two populations are read against the same scale */
+const AXALL=axisOf(FIT),AXGRP=axisOf([...FIT,...DATA.groupFit]);
+let AX={...AXALL},axTo=AXALL;
+const py=v=>(AX.b-v)/(AX.b-AX.a)*100,pc=v=>v.toFixed(2)+'%';
 const pv=$('#pv');
 const OFF=OFFICES.filter(o=>holder(o,LAST));
-pv.style.setProperty('--z0',pc(py(0)));
 pv.innerHTML=OFF.map(o=>`<div class="cl" role="row" data-k="${o}"><div class="cl-plot"><div class="cl-area"><i class="cl-bar" aria-hidden="true"></i><s class="cl-mark" aria-hidden="true"></s><span class="cl-val" role="cell"><span class="sr"></span><b class="rv" aria-hidden="true"></b></span></div></div><div class="cl-lab"><span class="cl-n" role="rowheader"><span class="rk" aria-hidden="true"></span><span class="sr"></span><span class="who"></span></span><small>${OFFNAME[o]}</small><span class="cl-d" role="cell"><span class="sr"></span><b class="rv" aria-hidden="true" style="font-weight:inherit"></b></span></div></div>`).join('');
 const rowOf=Object.fromEntries($$('.cl',pv).map(r=>[r.dataset.k,r]));
 const RV={},DV={},DS={},MK={},BAR={},RK={};
 OFF.forEach(o=>{const r=rowOf[o];RV[o]=$('.cl-val .rv',r);DV[o]=$('.cl-d .rv',r);DS[o]=$('.cl-d .sr',r);MK[o]=$('.cl-mark',r);BAR[o]=$('.cl-bar',r);RK[o]=$('.rk',r);mkOdo(RV[o],true);mkOdo(DV[o],true);mkRoll(RK[o],[{a:[' ','=']},{a:[...'123']}])});
 /* a column's width, which the start line is cut to */
 new ResizeObserver(()=>pv.style.setProperty('--cw',(pv.clientWidth/OFF.length)+'px')).observe(pv);
-/* the replay opens on the first week every office has a rating (One Nation's leader and the
-   opposition leader were first asked about weeks after polling day) */
-const FIRST=Math.max(0,G.findIndex((g,i)=>OFF.every(o=>holder(o,i))));
+/* the replay opens on the first week from which every office has a rating (One Nation's leader and the
+   opposition leader were first asked about weeks after polling day; some groups later still) */
+const firstOf=()=>{let i=LAST;while(i>0&&OFF.every(o=>holder(o,i-1)))i--;return i};
+let FIRST=firstOf();
 const ten=v=>Math.round(v*10);
 const shown={};
 let ciMode=false;
 /* one office's figures in week j, in tenths; th is where that week's leader started */
 const weekVals=(o,j)=>{const s=holder(o,j),q=at(s,j);return {w:ten(q.m),lo:ten(q.lo),hi:ten(q.hi),th:ten(s.v[0]),half:(q.hi-q.lo)*5}};
 function renderW(snap=false){
+  pv.style.setProperty('--z0',pc(py(0)));
   OFF.forEach(o=>{const {w,lo,hi,th}=shown[o],half=snap?Math.round(shown[o].half):shown[o].half,r=rowOf[o],neg=w<0;
     odoSet(RV[o],w);odoSet(DV[o],ciMode?half:w-th,ciMode);
-    DS[o].textContent=ciMode?`±${f1(half/10)} points, 95% credible interval`:sgn((w-th)/10)+' points since they started';
+    DS[o].textContent=ciMode?`±${f1(half/10)} points, 95% credible interval`:sgn((w-th)/10)+(HG?' points since the first estimate for this group':' points since they started');
     const y=t=>py(t/10);
     r.style.setProperty('--bt',pc(y(Math.max(0,w))));r.style.setProperty('--bh',pc(y(Math.min(0,w))-y(Math.max(0,w))));BAR[o].classList.toggle('neg',neg);
     /* since the start: a line at the start's level, with a stem back to the column's end when it lies
@@ -330,15 +352,15 @@ function renderW(snap=false){
 }
 const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
 function paintWhiskMode(){
-  const now=ciMode?'95% credible intervals':'Change since each started',next=ciMode?'change since each leader started':'95% credible intervals';
+  const now=ciMode?'95% credible intervals':HG?'Change since first estimate':'Change since each started',next=ciMode?HG?'change since the first estimate for this group':'change since each leader started':'95% credible intervals';
   modeLabel.textContent=now;modeBtn.title='Switch the white lines to '+next;
   modeBtn.setAttribute('aria-label','The white lines show '+now.replace(/^C/,'c')+'; switch them to '+next);
-  $('#whisk-note').textContent=ciMode?'White lines mark 95% credible intervals':'White lines mark where each leader started';
+  $('#whisk-note').textContent=ciMode?'White lines mark 95% credible intervals':HG?'White lines mark the first estimates':'White lines mark where each leader started';
 }
 modeBtn.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true)});
 const nowDate=$('#now-date');
 function setWeek(j,instant){
-  const rk=DATA.rank[j],order=[...OFF].sort((p,q)=>at(holder(q,j),j).m-at(holder(p,j),j).m),dom=[...pv.children],cw=dom[0].offsetWidth;
+  const rk=heroSet().rank[j],order=[...OFF].sort((p,q)=>at(holder(q,j),j).m-at(holder(p,j),j).m),dom=[...pv.children],cw=dom[0].offsetWidth;
   OFF.forEach(o=>{const r=rowOf[o],s=holder(o,j),n=rk[OFFICES.indexOf(o)],eq=n<0;
     rollTo(RK[o],[eq?'=':' ',String(Math.abs(n))],instant);
     $('.who',r).textContent=s.person;r.style.setProperty('--c',`var(--h-${CV[s.party]||'oth'})`);
@@ -349,39 +371,84 @@ function setWeek(j,instant){
 }
 function settle(j){pv.classList.add('still');const order=setWeek(j,true);order.forEach(o=>{pv.appendChild(rowOf[o]);rowOf[o].style.transform=''});pv.offsetHeight;pv.classList.remove('still')}
 OFF.forEach(o=>shown[o]=weekVals(o,LAST));paintWhiskMode();renderW(true);settle(LAST);
-const rpBtn=$('#replay'),STEP=reduce?120:200;let rpRaf=0;
-const KEYS=['w','lo','hi','half'];
+const rpBtn=$('#replay'),STEP=reduce?120:200,GLIDE=600;let rpRaf=0,rpWk=null,rpGlide=null;
+const KEYS=['w','lo','hi','half'],e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const copyShown=()=>Object.fromEntries(OFF.map(o=>[o,{...shown[o]}]));
+/* the scale opens with the figures, on the same glide */
+const axAt=(from,e)=>{AX={a:from.a+(axTo.a-from.a)*e,b:from.b+(axTo.b-from.b)*e}};
 function tweenTo(j,ms,then){
-  const from=Object.fromEntries(OFF.map(o=>[o,{...shown[o]}])),to=Object.fromEntries(OFF.map(o=>[o,weekVals(o,j)])),e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
+  const from=copyShown(),ax={...AX},to=Object.fromEntries(OFF.map(o=>[o,weekVals(o,j)]));let t0=null;
   setWeek(j);
-  if(!ms){OFF.forEach(o=>shown[o]=to[o]);renderW(true);then&&then();return}
-  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);OFF.forEach(o=>{shown[o].th=to[o].th;KEYS.forEach(k=>shown[o][k]=from[o][k]+(to[o][k]-from[o][k])*e)});renderW();if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
+  if(!ms){OFF.forEach(o=>shown[o]=to[o]);AX={...axTo};renderW(true);then&&then();return}
+  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);axAt(ax,e);OFF.forEach(o=>{shown[o].th=to[o].th;KEYS.forEach(k=>shown[o][k]=from[o][k]+(to[o][k]-from[o][k])*e)});renderW();if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
   rpRaf=requestAnimationFrame(f);
 }
-function finish(){pv.classList.remove('live');settle(LAST);OFF.forEach(o=>shown[o]=weekVals(o,LAST));renderW(true);rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week');paintNow()}
-function stopReplay(){cancelAnimationFrame(rpRaf);tweenTo(LAST,reduce?0:700,finish)}
+function finish(){pv.classList.remove('live');rpWk=rpGlide=null;AX={...axTo};settle(LAST);OFF.forEach(o=>shown[o]=weekVals(o,LAST));renderW(true);rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week');paintNow()}
+function stopReplay(){cancelAnimationFrame(rpRaf);rpWk=rpGlide=null;tweenTo(LAST,reduce?0:700,finish)}
+function playOn(){
+  rpWk=FIRST;let prev=null,last=FIRST,day=0;const f0=dayFrac();
+  const step=ts=>{
+    const dt=prev===null?0:ts-prev,left=LAST-rpWk,go=Math.min(left,dt/STEP);prev=ts;
+    /* the sky turns through four days, however far into the term the replay is */
+    if(left>0)day+=(4-day)*go/left;
+    rpWk+=go;
+    const i0=Math.min(LAST,Math.floor(rpWk)),u=reduce?0:rpWk-i0,g=rpGlide;
+    let e=1;if(g){g.t+=dt;if(g.t>=GLIDE)rpGlide=null;else e=e3(g.t/GLIDE);axAt(g.ax,e)}
+    OFF.forEach(o=>{
+      /* the spline stays inside one leader's weeks: a handover is a cut, never a glide */
+      const s=holder(o,i0),A=n=>weekVals(o,Math.max(Math.max(FIRST,s.i0),Math.min(s.i0+s.v.length-1,n))),P=[A(i0-1),A(i0),A(i0+1),A(i0+2)];
+      shown[o].th=P[1].th;
+      KEYS.forEach(k=>{const [p0,p1,p2,p3]=P.map(q=>q[k]),v=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));shown[o][k]=e<1?g.from[o][k]+(v-g.from[o][k])*e:v})});
+    renderW();
+    const j=Math.min(LAST,Math.round(rpWk));if(j!==last||g&&!g.set){setWeek(j);last=j;if(g)g.set=1}
+    if(!reduce)paintCycle(f0+day);
+    if(rpWk<LAST||rpGlide)rpRaf=requestAnimationFrame(step);else finish();
+  };
+  rpRaf=requestAnimationFrame(step);
+}
+addEventListener('resize',()=>{$('#top .now-d').style.minHeight=''});
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){stopReplay();return}
   rpOn=true;rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
-  pv.classList.add('live');
-  const f0=dayFrac();
-  tweenTo(FIRST,reduce?0:700,()=>{
-    const span=LAST-FIRST,T=span*STEP;let t0=null,last=FIRST;
-    const step=ts=>{
-      if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/T),fi=FIRST+t*span,i0=Math.min(LAST,Math.floor(fi)),u=reduce?0:fi-i0;
-      OFF.forEach(o=>{
-        /* the spline stays inside one leader's weeks: a handover is a cut, never a glide */
-        const s=holder(o,i0),A=n=>weekVals(o,Math.max(Math.max(FIRST,s.i0),Math.min(s.i0+s.v.length-1,n))),P=[A(i0-1),A(i0),A(i0+1),A(i0+2)];
-        shown[o].th=P[1].th;
-        KEYS.forEach(k=>{const [p0,p1,p2,p3]=P.map(q=>q[k]);shown[o][k]=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)))})});
-      renderW();
-      const j=Math.min(LAST,Math.round(fi));if(j!==last){setWeek(j);last=j}
-      if(!reduce)paintCycle(f0+4*t);
-      if(t<1)rpRaf=requestAnimationFrame(step);else finish();
-    };
-    rpRaf=requestAnimationFrame(step);
-  });
+  cancelAnimationFrame(rpRaf);pv.classList.add('live');
+  tweenTo(FIRST,reduce?0:700,playOn);
 });
+/* the population changes under whatever is happening: a replay plays on from its week, or from the first one the new
+   population has, and at rest the columns glide to its figures */
+function showGroup(){
+  /* the words over the columns change length with the population: their box never gets shorter, so the columns stay put */
+  const words=$('#top .now-d');words.style.minHeight=words.offsetHeight+'px';
+  FIRST=firstOf();if(HG)axTo=AXGRP;paintWhiskMode();paintLatestPoll();
+  pv.setAttribute('aria-label','Estimated net approval of each leader'+(HG?' among '+grpName(HG):''));
+  if(rpOn&&rpWk!==null){rpWk=Math.max(rpWk,FIRST);if(reduce)AX={...axTo};else rpGlide={t:0,from:copyShown(),ax:{...AX}};return}
+  cancelAnimationFrame(rpRaf);pv.classList.add('live');
+  tweenTo(rpOn?FIRST:LAST,reduce?0:700,rpOn?playOn:finish);
+}
+/* the menus: all voters, then the groups that enough pollsters ask about. A name picked before the figures land would
+   stand over all voters' figures, so those dim until they do; if they never do, the menu goes back to all voters */
+const grpOption=g=>{const sh=(GRP_WORDS[g]||[])[1];return `<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:''}>${esc(grpName(g))}</option>`};
+const groupMenu=(sel,show,busy)=>{
+  sel.innerHTML='<optgroup label="Overall"><option value="">all voters</option></optgroup>'+DATA.groupMenu.map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(grpOption).join('')}</optgroup>`).join('');
+  sel.closest('.pick').hidden=!DATA.groupMenu.length;let waiting=false;
+  sel.addEventListener('change',()=>{
+    if(!sel.value||GROUPS[sel.value]){busy(false);show(sel.value);return}
+    busy(true);if(waiting)return;waiting=true;
+    loadGroups().then(()=>{waiting=false;if(!sel.value)return;
+      if(!GROUPS[sel.value]){sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}));return}
+      busy(false);show(sel.value)});
+  });
+};
+groupMenu($('#hero-grp-sel'),g=>{HG=g;showGroup()},on=>{pv.classList.toggle('wait',on);pv.setAttribute('aria-busy',String(on))});
+filterSelect({select:$('#hero-grp-sel'),label:'Subpopulation',fixedToViewport:true,beforeOpen:()=>{loadGroups()}});
+/* the list's sky, as on the votes page: kept on the list's box and fed the sky's colours and sun as they turn */
+{const pop=$('#hero-grp-sel-pop'),bd=$('#hv-twin'),off=$('.hv-off',bd);
+ const vars=()=>{if(!bd.classList.contains('on'))return;for(const k of sky.style)if(k.startsWith('--'))bd.style.setProperty(k,sky.style.getPropertyValue(k))};
+ const put=()=>{const on=!pop.hidden;bd.classList.toggle('on',on);if(!on)return;
+   const r=pop.getBoundingClientRect();Object.assign(bd.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+   Object.assign(off.style,{top:-r.top+'px',left:-r.left+'px',width:document.documentElement.clientWidth+'px'});vars()};
+ new MutationObserver(put).observe(pop,{attributes:true,attributeFilter:['hidden','style']});
+ new ResizeObserver(put).observe(pop);addEventListener('resize',put);
+ new MutationObserver(vars).observe(sky,{attributes:true,attributeFilter:['style']});}
 
 /* ---------- preferred prime minister: each side's share of those who chose one of the two ---------- */
 const PPM=DATA.ppm;
@@ -499,10 +566,11 @@ const VIEW_NAMES={ratings:{net:'net approval',approval:'approval',disapproval:'d
 /* all three choices stay visible; unavailable component shares are disabled rather than skipped */
 const paintViewChoices=(id,M)=>{
   const group=$('#'+id+'-view'),parts=Object.keys(VIEW_NAMES[id]).slice(1),can=mode=>offersComponent(M,mode);
-  group.title=parts.some(can)?'':'No separate shares are on file for this period';
+  const why=M.group?'By group, net approval only':'';
+  group.title=parts.some(can)?'':why||'No separate shares are on file for this period';
   for(const b of $$('button[data-view]',group)){
     const mode=b.dataset.view,enabled=mode==='net'||can(mode),on=enabled&&mode===VIEW[id];
-    b.disabled=!enabled;b.title=enabled?'':'No '+VIEW_NAMES[id][mode]+' shares are on file for this period';
+    b.disabled=!enabled;b.title=enabled?'':why||'No '+VIEW_NAMES[id][mode]+' shares are on file for this period';
     b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1;
   }
 };
@@ -513,6 +581,11 @@ const ASKED={ratings:'approval of, or satisfaction with, each leader’s job per
 function noteFor(id,M,c){
   const mode=VIEW[id];
   useWindow(c);paintSmooth();
+  if(M.group){
+    VIEW[id]='net';$('#'+id+'-h').textContent=M.head;$('#'+id+'-dek').textContent=M.dek;paintViewChoices(id,M);
+    $('#'+id+'-src').textContent='Lines are the model’s weekly estimates: all voters’ rating plus the group’s gap from it at the average pollster, with 95% bands. Dots are individual polls, of approval or favourability. Tap a dot for its poll, a number for its event.';
+    return;
+  }
   paintWords(id,mode);
   const parts=Object.keys(VIEW_NAMES[id]).slice(1),missing=parts.every(p=>!offersComponent(M,p));
   if(missing||mode!=='net'&&!offersComponent(M,mode)){
@@ -539,21 +612,23 @@ function noteFor(id,M,c){
   $('#'+id+'-src').textContent=lines+' of'+source+bands+'.'+only+gap+smoothSaid(curOnly)
     +(dots?' Dots are individual polls.'+(cur?' Tap a dot for its poll'+(curOnly?', a number for its event.':'.'):''):'');
 }
-const lineChart=(id,M,lo)=>{
+const among=id=>id==='ratings'&&RG?' among '+grpName(RG):'';
+const lineChart=(id,lo,painted)=>{
   let c;
-  c=windowedChart({section:$('#'+id),lo,src:()=>{if(c)noteFor(id,M,c)},
-    make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:(n,w)=>ratingScene(M,n,w),use})});
+  c=windowedChart({section:$('#'+id),lo,painted,src:()=>{if(c)noteFor(id,measureOf(id),c)},
+    make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:(n,w)=>ratingScene(measureOf(id),n,w),use})});
   return c;
 };
 const ownNote=(w,note)=>{w.src=()=>note(w);w.src();return w.chart};
-const wRatings=lineChart('ratings',APPROVAL,DATA.firstX);
+/* a group's figures are this term's: its chart reaches no further back, so the longer windows wait for all voters */
+const wRatings=lineChart('ratings',()=>RG?CUR.a:DATA.firstX,bar=>$$('.seg button',bar).forEach(b=>{if(RG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}));
 let wPpm=null;
 const ppmNotes=()=>{ppmSrc(wPpm);paintRival(wPpm)};
 wPpm=windowedChart({section:$('#ppm'),lo:PPM.firstX,src:()=>{if(wPpm)ppmNotes()},make:use=>chart({fig:$('#ppm-fig'),svg:$('#ppm-svg'),scene:ppmScene,use})});
 ppmNotes();
 $('#ppm-rival').addEventListener('click',()=>{AGAINST=againstNow()==='opp'?'han':'opp';ppmNotes();wPpm.chart.clear();wPpm.chart.draw()});
-const wFav=lineChart('fav',FAV,FAV.firstX);
-const charts=[ownNote(wRatings,w=>noteFor('ratings',APPROVAL,w)),wPpm.chart,ownNote(wFav,w=>noteFor('fav',FAV,w))];
+const wFav=lineChart('fav',FAV.firstX);
+const charts=[ownNote(wRatings,w=>noteFor('ratings',measureOf('ratings'),w)),wPpm.chart,ownNote(wFav,w=>noteFor('fav',FAV,w))];
 sBtns.forEach(b=>b.addEventListener('click',()=>{SMOOTH=!SMOOTH;
   for(const c of WINDOWS){c.use();c.src();c.chart.clear();c.chart.draw()}
 }));
@@ -561,10 +636,10 @@ sBtns.forEach(b=>b.addEventListener('click',()=>{SMOOTH=!SMOOTH;
 /* the selected measure drives the chart, heading, source note and accessible table together */
 function paintView(id,w){
   w.use();
-  const M=id==='ratings'?APPROVAL:FAV;
+  const M=measureOf(id);
   if(VIEW[id]!=='net'&&!offersComponent(M,VIEW[id]))VIEW[id]='net';
   const mode=VIEW[id];
-  $('#'+id+'-svg').setAttribute('aria-label','Line chart of each leader’s estimated '+VIEW_NAMES[id][mode]+'. Use the left and right arrow keys to read values.');
+  $('#'+id+'-svg').setAttribute('aria-label','Line chart of each leader’s estimated '+VIEW_NAMES[id][mode]+among(id)+'. Use the left and right arrow keys to read values.');
   paintViewTable(id);w.src();w.chart.clear();w.chart.draw()
 }
 for(const id of ['ratings','fav']){
@@ -585,13 +660,20 @@ for(const id of ['ratings','fav']){
 const idx=[];let lm=-1;G.forEach((d,i)=>{const m=+d.slice(5,7);if(m!==lm){idx.push(i);lm=m}});if(idx[idx.length-1]!==LAST)idx.push(LAST);
 $('#ppm-table').innerHTML=`<caption>Preferred prime minister, share of those who chose one of the two, %</caption><tr><th>Week of</th>${PPM.series.map(p=>`<th>${esc(p.pm)} v ${esc(p.opp)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${PPM.series.map(p=>{const q=at(p,i);return `<td>${q?f1(q.m)+'–'+f1(100-q.m):''}</td>`}).join('')}</tr>`).join('');
 function paintViewTable(id){
-  const M=id==='ratings'?APPROVAL:FAV,mode=VIEW[id];
-  $('#'+id+'-table').innerHTML=`<caption>Estimated ${VIEW_NAMES[id][mode]}, ${mode==='net'?'points':'%'}</caption><tr><th>Week of</th>${M.series.map(s=>`<th>${esc(s.person)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${M.series.map(s=>{
+  const M=measureOf(id),mode=VIEW[id];
+  $('#'+id+'-table').innerHTML=`<caption>Estimated ${VIEW_NAMES[id][mode]}${esc(among(id))}, ${mode==='net'?'points':'%'}</caption><tr><th>Week of</th>${M.series.map(s=>`<th>${esc(s.person)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${M.series.map(s=>{
     const p=s.parts?.[mode],v=mode==='net'?at(s,i)?.m:p?.v[i-(p?.i0??s.i0)];
     return `<td>${v==null?'':(mode==='net'?sgn(v):f1(v))}</td>`;
   }).join('')}</tr>`).join('');
 }
 for(const id of ['ratings','fav'])paintView(id,id==='ratings'?wRatings:wFav);
+/* the ratings chart among one group: a window before this term comes forward to it */
+groupMenu($('#ratings-grp'),g=>{
+  RG=g;const w=wRatings.win,here=w.kind==='term'?w.year===CUR.year:w.years<1&&w.a>=CUR.a;
+  if(RG&&!here)wRatings.win={kind:'term',year:CUR.year};
+  paintWindow(wRatings);paintView('ratings',wRatings);
+},on=>$('#ratings-fig').setAttribute('aria-busy',String(on)));
+filterSelect({select:$('#ratings-grp'),label:'Subpopulation',beforeOpen:()=>{loadGroups()}});
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>charts.forEach(c=>c.draw()));
 

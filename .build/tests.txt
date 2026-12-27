@@ -165,6 +165,7 @@ test-leader-subgroups-redbridge.mjs
 test-leader-rating-subgroups.mjs
 test-leader-subgroups-past.mjs
 test-leader-questions-by-group.mjs
+test-leader-groups.mjs
 test-vote-subgroups.mjs
 test-poll-subgroups.mjs
 test-demo-watch.mjs
@@ -299,6 +300,7 @@ test-dawn-poll-samples.mjs
 test-dawn-poll-columns.mjs
 test-dawn-leadership-2pmp.mjs
 test-leaders-measure.mjs
+test-leadership-groups-browser.mjs
 test-dawn.mjs
 test-dawn-offcuts.mjs
 test-dawn-not-found.mjs

@@ -1,4 +1,4 @@
-/* Store-only Freshwater Strategy leader NET-favourability crossbreaks.
+/* Freshwater Strategy leader NET-favourability crossbreaks.
  * National gross reads and every emitted NET cell come from the committed
  * workbooks via extract-freshwater-issues' mechanical XLSX reader.
  */
