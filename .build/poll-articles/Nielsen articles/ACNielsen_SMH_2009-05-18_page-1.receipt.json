@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12840D99435D2520",
+  "title": "Labor counts the cost of global crisis - Voter support plummets",
+  "published": "May 18, 2009",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2009-05-18_page-1.pdf",
+  "captureSha256": "dcadf422b4ad0c52f26b7b435af22ab13136f3bbc68ad9ae415478224c9553be",
+  "pdfSha256": "dcadf422b4ad0c52f26b7b435af22ab13136f3bbc68ad9ae415478224c9553be",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2009-05-18_page-1.txt",
+  "bodyTextSha256": "42271f4c37f42d8c78d7a64f177d78b536b47599563806879c22593198fedfc4"
+}

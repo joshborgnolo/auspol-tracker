@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1235A11EF32D9FA0",
+  "title": "New leader puts Coalition in front",
+  "published": "September 22, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-09-22_page-1.pdf",
+  "captureSha256": "c7f9eba437b74dff776bbc3d36b9bfd89ec9e483684c521cff0bfa5999509d8a",
+  "pdfSha256": "c7f9eba437b74dff776bbc3d36b9bfd89ec9e483684c521cff0bfa5999509d8a",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-09-22_page-1.txt",
+  "bodyTextSha256": "f14ecd9466d5b9a29134e874143044c517bb5559b45b6dd911fc72bfad079d0a"
+}

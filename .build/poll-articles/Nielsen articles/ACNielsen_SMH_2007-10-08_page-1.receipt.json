@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C2402BAC9CDA48",
+  "title": "Rudd beats PM on trust and vision",
+  "published": "October 8, 2007",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-10-08_page-1.pdf",
+  "captureSha256": "cf763f3d97d3dba67558dbeaf3a796a46a65ec65e88f515eb614251e64c6cca2",
+  "pdfSha256": "cf763f3d97d3dba67558dbeaf3a796a46a65ec65e88f515eb614251e64c6cca2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-10-08_page-1.txt",
+  "bodyTextSha256": "08dcac7dc527ebcf73cf9aa4d5a85a4ed28bdb29cfd46bee8ba1fb65572727c4"
+}

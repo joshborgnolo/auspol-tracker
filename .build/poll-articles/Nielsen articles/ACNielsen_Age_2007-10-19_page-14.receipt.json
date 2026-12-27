@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C5E1B24E6D1998",
+  "title": "Poll gives both Howard and Rudd pause for thought - Election 2007 - AUSTRALIA DECIDES",
+  "published": "October 19, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "14",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-10-19_page-14.pdf",
+  "captureSha256": "a3372503227ed3c0de6c9ad9397874b3fdd19fac5c36e282db9089ce61ef26c3",
+  "pdfSha256": "a3372503227ed3c0de6c9ad9397874b3fdd19fac5c36e282db9089ce61ef26c3",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-10-19_page-14.txt",
+  "bodyTextSha256": "da0523c2ec9382b81be9f1fbc0b73996ba564adaa688cdd079a7d617b97fb25f"
+}

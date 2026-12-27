@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/122A1242D2A65E48",
+  "title": "Costello well ahead: poll - Ex-treasurer favoured as Opposition Leader",
+  "published": "August 18, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-08-18_page-1.pdf",
+  "captureSha256": "c7484082c03a5bd1f432eef9831ffb9fcec127ab8d8b6dfb6687fb0d936dcb44",
+  "pdfSha256": "c7484082c03a5bd1f432eef9831ffb9fcec127ab8d8b6dfb6687fb0d936dcb44",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-08-18_page-1.txt",
+  "bodyTextSha256": "5f1f0a0042d5bb6a919fddbcaff47d5abc82118d7375b44fe1626a89c5563b7b"
+}

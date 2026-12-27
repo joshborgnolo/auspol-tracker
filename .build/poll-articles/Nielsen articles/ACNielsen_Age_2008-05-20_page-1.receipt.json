@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/120C687DD315D570",
+  "title": "Labor surges as Liberals reel - AGE POLL - Rudd closing in on most-popular PM status - Nelson-Turnbull blame game over damaging leak",
+  "published": "May 20, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-05-20_page-1.pdf",
+  "captureSha256": "9ee994a03b0e69ae24738545a027824e4d28e926bcf688f8ece33c473bf24568",
+  "pdfSha256": "9ee994a03b0e69ae24738545a027824e4d28e926bcf688f8ece33c473bf24568",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-05-20_page-1.txt",
+  "bodyTextSha256": "a488c3f1afbe479039f7ee13c129b14ca1f6e8d30aa0ebaf41f27c4eb4faf5d9"
+}

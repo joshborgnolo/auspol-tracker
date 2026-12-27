@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1220D95B2DDD3600",
+  "title": "Big tick for emissions cuts - Rudd's climate change action strongly endorsed",
+  "published": "July 21, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-07-21_page-1.pdf",
+  "captureSha256": "5fa35c6030462a74b70b349a6116af1ad6479550652be5bac048afbbc4afed05",
+  "pdfSha256": "5fa35c6030462a74b70b349a6116af1ad6479550652be5bac048afbbc4afed05",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-07-21_page-1.txt",
+  "bodyTextSha256": "3ee2c1ca98900a217cd46f966f9794f555610370e2a9dec97687dae6434a9bfd"
+}

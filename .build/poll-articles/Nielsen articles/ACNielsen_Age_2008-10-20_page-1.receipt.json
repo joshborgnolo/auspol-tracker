@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/123ED80134D57B70",
+  "title": "Labor vote surges on world crisis - Optimism stays strong despite slump",
+  "published": "October 20, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-10-20_page-1.pdf",
+  "captureSha256": "8c54cb0c393e5a110415b8ca20170011492a825fdae488a06c693cf629896254",
+  "pdfSha256": "8c54cb0c393e5a110415b8ca20170011492a825fdae488a06c693cf629896254",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-10-20_page-1.txt",
+  "bodyTextSha256": "da81b1abe4171f94d334bafcecba085f3ce70262c421f402c32a901868b6e6a0"
+}

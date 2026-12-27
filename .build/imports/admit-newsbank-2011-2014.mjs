@@ -158,6 +158,8 @@ function isoPublication(value) {
 function reportedThursdayToSaturday(text) {
   return /\bpoll\b[^.]{0,120}\btaken(?:\s+from)? Thursday to Saturday(?: nights)?/i.test(text);
 }
+// the Saturday before publication: two days back from a Monday paper, three from a Tuesday one
+function saturdayBefore(day) { return isoOffset(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 1) % 7 || 7)); }
 function isoOffset(day, offset) { return new Date(Date.parse(`${day}T00:00:00Z`) + offset * 86400000).toISOString().slice(0, 10); }
 function adjacentValue(row, key, value, where) {
   if (row[key] != null) assert.equal(row[key], value, `${where}: preserve ${key}, do not replace ${row[key]} with ${value}`);
@@ -195,7 +197,7 @@ export function admitNielsen(row, doc, where) {
   const isNewspaperTable = doc.receipt.kind === "newspapers-image-scan";
   const sampleText = doc.text.match(/poll of ([\d,]+) voters\b/i);
   const printedSample = isNewspaperTable ? doc.sample : sampleText ? Number(sampleText[1].replace(/,/g, "")) : null;
-  const fieldwork = isNewspaperTable ? doc.fieldwork : reportedThursdayToSaturday(doc.text) ? { start: isoOffset(published, -4), end: isoOffset(published, -2) } : null;
+  const fieldwork = isNewspaperTable ? doc.fieldwork : reportedThursdayToSaturday(doc.text) ? { start: isoOffset(saturdayBefore(published), -2), end: saturdayBefore(published) } : null;
   // a sample already held (from Nielsen's own table) stands: a report may quote the part asked another question
   const sample = row.sample != null && row.sample !== printedSample ? null : printedSample;
   if (fieldwork) assert.equal(fieldwork.end, row.date, `${where}: reported weekday range does not match fieldwork end ${row.date}`);

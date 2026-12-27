@@ -40891,7 +40891,23 @@
         "tpp_lnp": 44,
         "tpp_alp": 56,
         "dateStart": "2007-10-04",
-        "sample": 1405
+        "sample": 1405,
+        "published": "2007-10-08",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+        "sourceNote": "Rudd beats PM on trust and vision, Sydney Morning Herald, The (Australia), 2007-10-08; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2007-10-08_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2007-10-07",
@@ -40952,7 +40968,23 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "dateStart": "2007-10-15",
-        "sample": 1126
+        "sample": 1126,
+        "published": "2007-10-19",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+        "sourceNote": "Poll gives both Howard and Rudd pause for thought - Election 2007 - AUSTRALIA DECIDES, Age, The (Melbourne, Australia), 2007-10-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-10-19_page-14.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-10-17",
@@ -41050,7 +41082,23 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "dateStart": "2007-10-29",
-        "sample": 1476
+        "sample": 1476,
+        "published": "2007-11-02",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+        "sourceNote": "Poll figures are no substitute for a crystal ball - Election 2007 - AUSTRALIA DECIDES, Age, The (Melbourne, Australia), 2007-11-02; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-11-02_page-10.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-11-04",
@@ -41137,7 +41185,23 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "dateStart": "2007-11-12",
-        "sample": 1465
+        "sample": 1465,
+        "published": "2007-11-16",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+        "sourceNote": "Poll creep not enough to save PM - Election 2007 - AUSTRALIA DECIDES, Age, The (Melbourne, Australia), 2007-11-16; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-11-16_page-8.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-11-17",
@@ -41187,7 +41251,23 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "dateStart": "2007-11-19",
-        "sample": 2071
+        "sample": 2071,
+        "published": "2007-11-23",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+        "sourceNote": "It's time, say voters - Election 2007 - AUSTRALIA DECIDES - Poll shows Labor in a winning position as scandal derails Howard's campaign finale, Age, The (Melbourne, Australia), 2007-11-23; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-11-23_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-11-22",
@@ -41821,8 +41901,22 @@
         "tpp_lnp_flow": 44,
         "tpp_alp_flow": 56,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-05-15–2008-05-17 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-05-15–2008-05-17 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share. Labor surges as Liberals reel - AGE POLL - Rudd closing in on most-popular PM status - Nelson-Turnbull blame game over damaging leak, Age, The (Melbourne, Australia), 2008-05-20; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-05-20",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-05-20_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-05-18",
@@ -41975,8 +42069,22 @@
         "tpp_lnp_flow": 45,
         "tpp_alp_flow": 55,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-06-12–2008-06-14 (n=1,401), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-06-12–2008-06-14 (n=1,401), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share. Rudd urged to act on fuel prices - Support for leader and Labor cools, Age, The (Melbourne, Australia), 2008-06-16; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-06-16",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-06-16_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-06-15",
@@ -42137,8 +42245,22 @@
         "tpp_lnp_flow": 46,
         "tpp_alp_flow": 54,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-07-17–2008-07-19 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-07-17–2008-07-19 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share. Big tick for emissions cuts - Rudd's climate change action strongly endorsed, Age, The (Melbourne, Australia), 2008-07-21; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-07-21",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-07-21_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-07-20",
@@ -42259,8 +42381,22 @@
         "tpp_lnp_flow": 46,
         "tpp_alp_flow": 54,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-08-14–2008-08-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-08-14–2008-08-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share. Costello well ahead: poll - Ex-treasurer favoured as Opposition Leader, Age, The (Melbourne, Australia), 2008-08-18; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-08-18",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-08-18_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-08-17",
@@ -42409,8 +42545,22 @@
         "tpp_lnp_flow": 49,
         "tpp_alp_flow": 51,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-09-18–2008-09-20 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-09-18–2008-09-20 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share. New leader puts Coalition in front, Age, The (Melbourne, Australia), 2008-09-22; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-09-22",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-09-22_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-09-21",
@@ -42570,8 +42720,22 @@
         "tpp_lnp_flow": 45,
         "tpp_alp_flow": 55,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-10-16–2008-10-18 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-10-16–2008-10-18 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share. Labor vote surges on world crisis - Optimism stays strong despite slump, Age, The (Melbourne, Australia), 2008-10-20; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+        "published": "2008-10-20",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2008-10-20_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2008-10-26",
@@ -43160,8 +43324,22 @@
         "tpp_lnp_flow": 43,
         "tpp_alp_flow": 57,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-03-25–2009-03-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-03-25–2009-03-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share. Mr 74% Rudd widens gulf over Coalition, Age, The (Melbourne, Australia), 2009-03-30; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf",
+        "published": "2009-03-30",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2009-03-30_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2009-03-29",
@@ -43362,8 +43540,22 @@
         "tpp_lnp_flow": 48,
         "tpp_alp_flow": 52,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-05-14–2009-05-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-05-14–2009-05-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share. Labor counts the cost of global crisis - Voter support plummets, Sydney Morning Herald, The (Australia), 2009-05-18; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf",
+        "published": "2009-05-18",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2009-05-18_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2009-05-17",
@@ -43589,8 +43781,22 @@
         "tpp_lnp_flow": 43,
         "tpp_alp_flow": 57,
         "tpp_alt_basis": "preferences as they flowed at the 2007 election",
-        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-06-25–2009-06-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
-        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-06-25–2009-06-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share. Support for Turnbull plunges - Voter approval hits new low in wake of OzCar, Age, The (Melbourne, Australia), 2009-06-29; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf",
+        "published": "2009-06-29",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2009-06-29_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2009-06-28",

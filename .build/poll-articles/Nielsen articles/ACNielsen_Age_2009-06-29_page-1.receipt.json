@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1291DFACA9414F50",
+  "title": "Support for Turnbull plunges - Voter approval hits new low in wake of OzCar",
+  "published": "June 29, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-06-29_page-1.pdf",
+  "captureSha256": "9b1cf8886c381501dc87062be02878db000df461bcc4ede9f44b9e68ba95a9d0",
+  "pdfSha256": "9b1cf8886c381501dc87062be02878db000df461bcc4ede9f44b9e68ba95a9d0",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-06-29_page-1.txt",
+  "bodyTextSha256": "eddf28a25e4a8cc895660ed08ae1815b6fc452fb5924881cf62b14d13508088d"
+}

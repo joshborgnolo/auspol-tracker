@@ -178,3 +178,17 @@ ACNielsen_SMH_2004-10-06_page-19.pdf  # a Nielsen or McNair poll's report, publi
 ACNielsen_SMH_2005-07-05_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 ACNielsen_SMH_2007-02-12_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
 ACNielsen_SMH_2007-04-23_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2007-10-19_page-14.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2007-11-02_page-10.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2007-11-16_page-8.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2007-11-23_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-05-20_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-06-16_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-07-21_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-08-18_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-09-22_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2008-10-20_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2009-03-30_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_Age_2009-06-29_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_SMH_2007-10-08_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+ACNielsen_SMH_2009-05-18_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1273E4E6ADE00C90",
+  "title": "Mr 74% Rudd widens gulf over Coalition",
+  "published": "March 30, 2009",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-03-30_page-1.pdf",
+  "captureSha256": "f3f1ed47ccc182a1a53726951cf25f8f7b43277c8ff4fe58fe823935a7c05509",
+  "pdfSha256": "f3f1ed47ccc182a1a53726951cf25f8f7b43277c8ff4fe58fe823935a7c05509",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-03-30_page-1.txt",
+  "bodyTextSha256": "44d6adb713dd5b0970a56d1a96dcc871ac30890cf44eb1721ac5e9aa17de2541"
+}

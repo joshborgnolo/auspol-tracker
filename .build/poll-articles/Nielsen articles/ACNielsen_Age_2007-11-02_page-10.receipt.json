@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11CA7BC1A2114870",
+  "title": "Poll figures are no substitute for a crystal ball - Election 2007 - AUSTRALIA DECIDES",
+  "published": "November 2, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "10",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-02_page-10.pdf",
+  "captureSha256": "c05cc62ad38f8b25ab95bcd678f57629b86bba6a040bfff72204ab2d429dd190",
+  "pdfSha256": "c05cc62ad38f8b25ab95bcd678f57629b86bba6a040bfff72204ab2d429dd190",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-02_page-10.txt",
+  "bodyTextSha256": "28024a5c0a8ade7c1892cc5ffc29357b29a200993c4c3123e2e32d820a8b88d8"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11D1674452857480",
+  "title": "It's time, say voters - Election 2007 - AUSTRALIA DECIDES - Poll shows Labor in a winning position as scandal derails Howard's campaign finale",
+  "published": "November 23, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-23_page-1.pdf",
+  "captureSha256": "a7ba1b43cd64d4b058733b82626744768ccfe90fabfafe671706a718cb9e367f",
+  "pdfSha256": "a7ba1b43cd64d4b058733b82626744768ccfe90fabfafe671706a718cb9e367f",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-23_page-1.txt",
+  "bodyTextSha256": "1b298947705d6eb73c528d125c9d3d5daef778e8b579e35539d9f2495281528e"
+}

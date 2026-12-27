@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/12154E9E2EA21088",
+  "title": "Rudd urged to act on fuel prices - Support for leader and Labor cools",
+  "published": "June 16, 2008",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-06-16_page-1.pdf",
+  "captureSha256": "66efbdd96a115275be8f97f80f8bb86e4f41c860f5dc3f02627b5d9dd1ba9a0e",
+  "pdfSha256": "66efbdd96a115275be8f97f80f8bb86e4f41c860f5dc3f02627b5d9dd1ba9a0e",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-06-16_page-1.txt",
+  "bodyTextSha256": "c667496f5683b167db577a760a29231ef74badcb0e9385f0a360df7f6d80276f"
+}

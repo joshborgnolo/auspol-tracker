@@ -1894,6 +1894,12 @@
     {
       "house": "ACNielsen",
       "end": "2007-10-06",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-06",
       "field": "published",
       "value": "2007-10-08"
     },
@@ -1912,6 +1918,18 @@
     {
       "house": "ACNielsen",
       "end": "2007-10-17",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-17",
+      "field": "published",
+      "value": "2007-10-19"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-17",
       "field": "sample",
       "value": 1126
     },
@@ -1920,6 +1938,12 @@
       "end": "2007-10-17",
       "field": "start",
       "value": "2007-10-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-10-31",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870"
     },
     {
       "house": "ACNielsen",
@@ -1942,6 +1966,12 @@
     {
       "house": "ACNielsen",
       "end": "2007-11-14",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-11-14",
       "field": "published",
       "value": "2007-11-16"
     },
@@ -1956,6 +1986,12 @@
       "end": "2007-11-14",
       "field": "start",
       "value": "2007-11-12"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-11-21",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480"
     },
     {
       "house": "ACNielsen",
@@ -1978,6 +2014,18 @@
     {
       "house": "ACNielsen",
       "end": "2008-05-17",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-05-17",
+      "field": "published",
+      "value": "2008-05-20"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-05-17",
       "field": "sample",
       "value": 1400
     },
@@ -1986,6 +2034,18 @@
       "end": "2008-05-17",
       "field": "start",
       "value": "2008-05-15"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-06-14",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-06-14",
+      "field": "published",
+      "value": "2008-06-16"
     },
     {
       "house": "ACNielsen",
@@ -2002,6 +2062,18 @@
     {
       "house": "ACNielsen",
       "end": "2008-07-19",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-07-19",
+      "field": "published",
+      "value": "2008-07-21"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-07-19",
       "field": "sample",
       "value": 1400
     },
@@ -2010,6 +2082,18 @@
       "end": "2008-07-19",
       "field": "start",
       "value": "2008-07-17"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-08-16",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-08-16",
+      "field": "published",
+      "value": "2008-08-18"
     },
     {
       "house": "ACNielsen",
@@ -2026,6 +2110,18 @@
     {
       "house": "ACNielsen",
       "end": "2008-09-20",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-09-20",
+      "field": "published",
+      "value": "2008-09-22"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-09-20",
       "field": "sample",
       "value": 1400
     },
@@ -2034,6 +2130,18 @@
       "end": "2008-09-20",
       "field": "start",
       "value": "2008-09-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-10-18",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2008-10-18",
+      "field": "published",
+      "value": "2008-10-20"
     },
     {
       "house": "ACNielsen",
@@ -2062,6 +2170,18 @@
     {
       "house": "ACNielsen",
       "end": "2009-03-27",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-03-27",
+      "field": "published",
+      "value": "2009-03-30"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-03-27",
       "field": "sample",
       "value": 1400
     },
@@ -2074,6 +2194,18 @@
     {
       "house": "ACNielsen",
       "end": "2009-05-16",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-05-16",
+      "field": "published",
+      "value": "2009-05-18"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-05-16",
       "field": "sample",
       "value": 1400
     },
@@ -2082,6 +2214,18 @@
       "end": "2009-05-16",
       "field": "start",
       "value": "2009-05-14"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-06-27",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2009-06-27",
+      "field": "published",
+      "value": "2009-06-29"
     },
     {
       "house": "ACNielsen",

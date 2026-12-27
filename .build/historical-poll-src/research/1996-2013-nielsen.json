@@ -919,6 +919,244 @@
       }
     },
     {
+      "cycle": "2007",
+      "date": "2007-10-06",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11C2402BAC9CDA48",
+        "title": "Rudd beats PM on trust and vision",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-10-08_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-10-08_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C2402BAC9CDA48",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2007-10-17",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11C5E1B24E6D1998",
+        "title": "Poll gives both Howard and Rudd pause for thought - Election 2007 - AUSTRALIA DECIDES",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-10-19_page-14.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-10-19_page-14.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C5E1B24E6D1998",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2007-10-31",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11CA7BC1A2114870",
+        "title": "Poll figures are no substitute for a crystal ball - Election 2007 - AUSTRALIA DECIDES",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-02_page-10.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-02_page-10.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CA7BC1A2114870",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2007-11-14",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11CF1A590FF3CD20",
+        "title": "Poll creep not enough to save PM - Election 2007 - AUSTRALIA DECIDES",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-16_page-8.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-16_page-8.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
+      "date": "2007-11-21",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/11D1674452857480",
+        "title": "It's time, say voters - Election 2007 - AUSTRALIA DECIDES - Poll shows Labor in a winning position as scandal derails Howard's campaign finale",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-23_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-23_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11D1674452857480",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-05-17",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/120C687DD315D570",
+        "title": "Labor surges as Liberals reel - AGE POLL - Rudd closing in on most-popular PM status - Nelson-Turnbull blame game over damaging leak",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-05-20_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-05-20_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F120C687DD315D570",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-06-14",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/12154E9E2EA21088",
+        "title": "Rudd urged to act on fuel prices - Support for leader and Labor cools",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-06-16_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-06-16_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12154E9E2EA21088",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-07-19",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1220D95B2DDD3600",
+        "title": "Big tick for emissions cuts - Rudd's climate change action strongly endorsed",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-07-21_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-07-21_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1220D95B2DDD3600",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-08-16",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/122A1242D2A65E48",
+        "title": "Costello well ahead: poll - Ex-treasurer favoured as Opposition Leader",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-08-18_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-08-18_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F122A1242D2A65E48",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-09-20",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1235A11EF32D9FA0",
+        "title": "New leader puts Coalition in front",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-09-22_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-09-22_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1235A11EF32D9FA0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2008-10-18",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/123ED80134D57B70",
+        "title": "Labor vote surges on world crisis - Optimism stays strong despite slump",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-10-20_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2008-10-20_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F123ED80134D57B70",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2009-03-27",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1273E4E6ADE00C90",
+        "title": "Mr 74% Rudd widens gulf over Coalition",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-03-30_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-03-30_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1273E4E6ADE00C90",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2009-05-16",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/12840D99435D2520",
+        "title": "Labor counts the cost of global crisis - Voter support plummets",
+        "publisher": "Sydney Morning Herald, The (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2009-05-18_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2009-05-18_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F12840D99435D2520",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2010",
+      "date": "2009-06-27",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/1291DFACA9414F50",
+        "title": "Support for Turnbull plunges - Voter approval hits new low in wake of OzCar",
+        "publisher": "Age, The (Melbourne, Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-06-29_page-1.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2009-06-29_page-1.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1291DFACA9414F50",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
       "cycle": "2013",
       "date": "2010-10-23",
       "firm": "Nielsen",

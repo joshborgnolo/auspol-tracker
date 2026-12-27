@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11CF1A590FF3CD20",
+  "title": "Poll creep not enough to save PM - Election 2007 - AUSTRALIA DECIDES",
+  "published": "November 16, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11CF1A590FF3CD20",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-16_page-8.pdf",
+  "captureSha256": "b92ae4ff47f14a6ed61f2e010cc85bdaf4c6b3b838f328b6093db8446011efa6",
+  "pdfSha256": "b92ae4ff47f14a6ed61f2e010cc85bdaf4c6b3b838f328b6093db8446011efa6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-11-16_page-8.txt",
+  "bodyTextSha256": "2ebe85dbbd2601a1e448f31d7a4c86e21c47d5565335a3650e579e394ac7ef2d"
+}
